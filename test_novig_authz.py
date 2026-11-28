@@ -141,6 +141,48 @@ ck("the executor still carries it (orders would otherwise fail closed)",
    "executor-dry-run.yml" in disp, True)
 
 print()
+print("6. the migration is FINISHED in code: one read helper, one dispatch credential")
+print("=" * 78)
+# Nov 28 (Peter). NOVIG_SNAPSHOT_TOKEN answered HTTP 401 on the runner repo while NOVIG_READ_TOKEN
+# answered fine, and Novig balances still went blind - because section 1's helper was only ever
+# wired into book_live. balances.py, executor._snap_read's callers, signal_alerts.py and
+# tracker_build.py each read os.environ["NOVIG_SNAPSHOT_TOKEN"] directly, so the healthy narrow
+# token sat unused while the dead broad one took positions, fills, balances and fill reports down
+# with it. The staged migration is only worth anything if every read actually goes through it.
+#
+# ONE legitimate mention of the env var survives: the fallback inside _read_token itself. Anything
+# else reading it directly is this defect coming back.
+runtime = sorted(set(glob.glob("*.py")) - set(glob.glob("test_*.py")))
+direct = []
+for f in runtime:
+    if f in ("book_live.py", "novig_dispatch_trace.py"):
+        continue          # the helper's own fallback; and the audit tool whose SUBJECT is that token
+    for i, line in enumerate(open(f).read().split("\n"), 1):
+        if "NOVIG_SNAPSHOT_TOKEN" in line and "os.environ" in line:
+            direct.append(f"{f}:{i}")
+ck("no runtime module reads the broad token directly", direct, [])
+bl_direct = [i for i, line in enumerate(open("book_live.py").read().split("\n"), 1)
+             if "NOVIG_SNAPSHOT_TOKEN" in line and "os.environ" in line]
+ck("book_live reads it in exactly one place (the _read_token fallback)", len(bl_direct), 1)
+ck("that one place IS _read_token", "NOVIG_SNAPSHOT_TOKEN" in inspect.getsource(b._read_token), True)
+
+# A dispatch is an authorization, so the refresh dispatch must use the dispatch credential and must
+# fail closed without it - never reach for a read token, and never dispatch from a read-only job.
+import executor as _ex
+rsrc = inspect.getsource(_ex._snap_refresh)
+ck("_snap_refresh dispatches with the dispatch credential", "_dispatch_token()" in rsrc, True)
+ck("_snap_refresh names no read secret", "SNAPSHOT" not in rsrc.split('"""')[-1]
+   and "READ_TOKEN" not in rsrc, True)
+for k in ("NOVIG_DISPATCH_TOKEN", "NOVIG_READ_TOKEN", "NOVIG_SNAPSHOT_TOKEN"):
+    os.environ.pop(k, None)
+ck("no dispatch credential -> no refresh, and no network reached", _ex._snap_refresh(), False)
+os.environ["NOVIG_SNAPSHOT_TOKEN"] = "broad-token"
+ck("the broad token alone still does NOT dispatch a refresh", _ex._snap_refresh(), False)
+ck("and the tripwire was never tripped by either call", REACHED, [])
+os.environ["NOVIG_READ_TOKEN"] = "narrow-read"
+ck("reads work from the narrow token alone", b._read_token(), "narrow-read")
+
+print()
 print("=" * 78)
 print(f"PASS {len(OK)}   FAIL {len(BAD)}")
 for x in BAD:

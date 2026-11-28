@@ -10,7 +10,7 @@ WHAT IT CHECKS
   2. The dispatch token can SEE the runner workflow - a GET on the workflow, never a POST to its
      dispatches endpoint. This proves reachability and authorisation without creating a run.
   3. The result-reading path: novig_results() against snapshot/novig_orders.json with the
-     read-only NOVIG_SNAPSHOT_TOKEN. None means unreadable (fail-closed), [] means no rows yet.
+     narrow read credential (book_live._read_token). None means unreadable (fail-closed), [] means no rows yet.
   4. Reconciliation input: how many runner result rows exist, how many carry a venue order id, and
      how many are still unresolved. "No unknown submissions" cannot be concluded from zero intents,
      so this reports the rows themselves.
@@ -41,8 +41,9 @@ tok = (os.environ.get("NOVIG_DISPATCH_TOKEN") or "").strip()
 say("NOVIG_DISPATCH_TOKEN present", bool(tok),
     "absent -> novig_place() refuses: 'no dispatch credential for the home runner'" if not tok else "")
 
-snap = (os.environ.get("NOVIG_SNAPSHOT_TOKEN") or "").strip()
-say("NOVIG_SNAPSHOT_TOKEN present", bool(snap))
+snap = bl._read_token()
+say("a Novig read token is present", bool(snap),
+    "NOVIG_READ_TOKEN preferred; the broad NOVIG_SNAPSHOT_TOKEN is only the migration fallback")
 
 # 2. Reachability WITHOUT dispatching: a GET on the workflow the executor would POST to.
 repo = getattr(bl, "NV_REPO", None)

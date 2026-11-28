@@ -3144,9 +3144,23 @@ def _snap_read(tok):
     return snap, age
 
 
-def _snap_refresh(tok):
+def _snap_refresh(_unused=None):
     """Oct 28: GitHub runs the home PC's 5-minute schedule late (gaps of an hour seen), so when the snapshot is stale the
-    executor asks the home PC for a fresh one now (workflow_dispatch; the token has Actions write on novig-runner)."""
+    executor asks the home PC for a fresh one now (workflow_dispatch, which needs Actions write on novig-runner).
+
+    Nov 28 (Peter, finishing the Nov 12 migration): this used to dispatch with the token the READS use, which is why
+    every one of the 14 read-only workflows carrying NOVIG_SNAPSHOT_TOKEN could trigger a workflow on the runner repo.
+    A dispatch is an authorization, so it now uses the dispatch credential and nothing else - the same rule
+    book_live._dispatch_token() already enforces for orders, and the reason it has no fallback.
+
+    Where that credential is absent - balances, signal-alerts, the board, every read-only job - there is simply no
+    refresh, and the caller fails closed on a stale snapshot exactly as it did before. That costs nothing now:
+    novig-positions is chained to novig-order-status as of today, so a fresh snapshot lands every ~5 minutes on its
+    own, and this is the backup rather than the only trigger. Keeping the dispatch credential OUT of those jobs is
+    the whole point of test_novig_authz's DISPATCH_ALLOWED list."""
+    tok = book_live._dispatch_token()
+    if not tok:
+        return False
     for wf in ("novig-positions_1.yml", "novig-positions.yml"):
         try:
             req = urllib.request.Request(f"https://api.github.com/repos/faros4life/novig-runner/actions/workflows/{wf}/dispatches",
@@ -3163,9 +3177,10 @@ def _snap_refresh(tok):
 
 def novig_snapshot():
     """Novig positions written by Peter's home runner (private repo novig-runner), read with a token scoped to that repo
-    (secret NOVIG_SNAPSHOT_TOKEN). Stale (>15 min) -> ask the home PC for a fresh one and wait up to ~90 s.
-    Still stale, failed, or unreadable -> None (held)."""
-    tok = (os.environ.get("NOVIG_SNAPSHOT_TOKEN") or "").strip()
+    read with the narrow read credential (book_live._read_token: NOVIG_READ_TOKEN, falling back to the broad
+    NOVIG_SNAPSHOT_TOKEN only while that migration finishes). Stale (>15 min) -> ask the home PC for a fresh one and
+    wait up to ~90 s. Still stale, failed, or unreadable -> None (held)."""
+    tok = book_live._read_token()
     if not tok:
         _NVERR["why"] += " | no snapshot token"
         return None
@@ -7064,8 +7079,8 @@ def novig_refusal_writeback():
     with no refusal costs one snapshot read.
     """
     import novig_writeback as nw
-    if not (os.environ.get("NOVIG_SNAPSHOT_TOKEN") or "").strip():
-        print("novig writeback: no snapshot token - nothing read, nothing released")
+    if not book_live._read_token():
+        print("novig writeback: no read token - nothing read, nothing released")
         return 0
     with perf("novig refusal writeback (read-only until a release is proven)"):
         recs = book_live.novig_results() or []
@@ -7128,7 +7143,7 @@ def novig_reports():
     """Oct 28: the home runner writes each Novig order's result to snapshot/novig_orders.json; report each new or
     changed result to Telegram once (token email = the record, the same pattern as the watchdog). Counts only in the log."""
     with perf("novig snapshot read (private repo)"):
-        recs = book_live.novig_results() if (os.environ.get("NOVIG_SNAPSHOT_TOKEN") or "").strip() else []
+        recs = book_live.novig_results() if book_live._read_token() else []
     if not recs:
         return 0
     # Nov 12 (Peter, "path 2 ok"): a resting bid's outcome is reported ONCE, promptly AT EXPIRY. The home
