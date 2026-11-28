@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Nov 28, 10:00 AM ET. This run: 4 new, 0 not confirmed, 1 pending. Open alerts: 29.
+Updated Sat Nov 28, 10:10 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 30.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Nov 28 10:10AM | NCAAB | Weber St. vs Cal State Fullerton | moneyline: Cal State Fullerton | kalshi | $45k | -525 |  |  | +0.0c |  | pending |
 | Nov 28 10:00AM | NCAAB | Portland State @ Southern Illinois | moneyline: Southern Illinois (0) | novig | $28k | -264 | ✅ kalshi |  | +0.0c |  | pending |
 | Nov 28 10:00AM | NCAAB | Rider @ Army | moneyline: ARMY (0) | novig | $32k | -376 | ✅ kalshi |  | +0.0c |  | pending |
 | Nov 28 10:00AM | NCAAB | Delaware @ Stony Brook | moneyline: STBK (0) | novig | $25k | -245 |  | ❌ | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 23 11:00AM | NCAAB | Illinois St. vs Santa Clara | moneyline: Illinois St. | kalshi | $29k | +138 |  | ✅ | -1.0c | yes | L |
 | Nov 23 10:40AM | NCAAB | Indiana St. vs East Carolina | moneyline: East Carolina | kalshi | $45k | -138 | ✅ novig |  | -3.0c | yes | L |
 | Nov 23 9:31AM | NCAAB | Long Beach State @ Florida International | moneyline: FIU (0) | novig | $25k | -365 | ✅ kalshi |  | -2.0c |  | W |
-| Nov 23 9:00AM | NCAAB | Middle Tennessee vs Southern Illinois | moneyline: Southern Illinois | kalshi | $62k | -133 | ✅ novig |  | +4.0c | yes | L |

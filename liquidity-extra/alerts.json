@@ -1,6 +1,207 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-11-28T15:10:20Z",
+   "base_depth": 90822,
+   "best_price": 0.835,
+   "best_price_american": -506,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.84,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-11-28",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 4099,
+     "new_this_side": 44556,
+     "other_side": 6803,
+     "other_side_all_levels": 14651,
+     "ratio": 4.7,
+     "this_side": 31741,
+     "this_side_all_levels": 136391
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "CSF (0)",
+     "price": 0.835,
+     "this_side": 6908
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Cal State Fullerton",
+     "price": 0.8361,
+     "this_side": 3627
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 789.13,
+    "volume_24h_fp": 764.64,
+    "volume_fp": 789.13
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 16.66,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 16.66
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 772.47,
+    "volume_24h_fp": 764.64,
+    "volume_fp": 772.47
+   },
+   "fade_price": 0.17,
+   "first_seen_utc": "2026-11-28T15:00:30Z",
+   "game": "Weber St. vs Cal State Fullerton",
+   "game_surge_books": [],
+   "game_x": 1.21,
+   "key": "kalshi|KXNCAAMBGAME-26NOV28WEBCSF|ml|1",
+   "lead_min": 410,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 44556,
+   "new_x": 0.91,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 789.13,
+      "volume_24h_fp": 764.64,
+      "volume_fp": 789.13
+     },
+     "game_normal": 112883,
+     "game_x": 1.21,
+     "normal": 48863,
+     "now": 136391,
+     "type": "ML",
+     "x": 2.79
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 564101.0,
+      "volume": 790572.0
+     },
+     "game_normal": 19863,
+     "game_x": 1.03,
+     "normal": 2322,
+     "now": 20553,
+     "type": "ML",
+     "x": 8.85
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 3518,
+     "game_x": 1.05,
+     "normal": 680,
+     "now": 3708,
+     "type": "ML",
+     "x": 5.45
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.84,
+   "price_american": -525,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.84,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -600
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -565
+    },
+    "betrivers": {
+     "point": null,
+     "price": -560
+    },
+    "betus": {
+     "point": null,
+     "price": -565
+    },
+    "bovada": {
+     "point": null,
+     "price": -675
+    },
+    "circasports": {
+     "point": null,
+     "price": -525
+    },
+    "draftkings": {
+     "point": null,
+     "price": -600
+    },
+    "fanatics": {
+     "point": null,
+     "price": -650
+    },
+    "fanduel": {
+     "point": null,
+     "price": -580
+    },
+    "kalshi": {
+     "point": null,
+     "price": -525
+    },
+    "lowvig": {
+     "point": null,
+     "price": -565
+    },
+    "novig": {
+     "point": null,
+     "price": -506
+    },
+    "polymarket": {
+     "point": null,
+     "price": -567
+    },
+    "prophetx": {
+     "point": null,
+     "price": -510
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -600
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26NOV28WEBCSF-CSF"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Cal State Fullerton",
+   "side_label": "Cal State Fullerton",
+   "size_x": 2.79,
+   "start_source": "odds",
+   "start_utc": "2026-11-28T22:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "Weber St.",
+    "Cal State Fullerton"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-11-28T15:00:30Z",
    "base_depth": 16350,
    "best_price": 0.725,
@@ -48,6 +249,10 @@
    "ex_stats_change": {
     "openInterest": 867499.0,
     "volume": 867499.0
+   },
+   "ex_stats_close": {
+    "openInterest": 1335387.0,
+    "volume": 1395205.0
    },
    "ex_stats_first": {
     "openInterest": 467888.0,
@@ -251,6 +456,10 @@
     "openInterest": 0.0,
     "volume": 0.0
    },
+   "ex_stats_close": {
+    "openInterest": 42707.0,
+    "volume": 42707.0
+   },
    "ex_stats_first": {
     "openInterest": 42707.0,
     "volume": 42707.0
@@ -438,6 +647,10 @@
     "openInterest": 32.0,
     "volume": 32.0
    },
+   "ex_stats_close": {
+    "openInterest": 1421951.0,
+    "volume": 1903208.0
+   },
    "ex_stats_first": {
     "openInterest": 1415798.0,
     "volume": 1891429.0
@@ -554,6 +767,10 @@
    "ex_stats_change": {
     "openInterest": 0.0,
     "volume": 0.0
+   },
+   "ex_stats_close": {
+    "openInterest": 81931.0,
+    "volume": 82519.0
    },
    "ex_stats_first": {
     "openInterest": 76931.0,
@@ -755,9 +972,9 @@
     "volume_fp": 396.71
    },
    "ex_stats_close": {
-    "open_interest_fp": 13433.560000000001,
-    "volume_24h_fp": 16243.6,
-    "volume_fp": 16948.84
+    "open_interest_fp": 13359.849999999999,
+    "volume_24h_fp": 16864.920000000002,
+    "volume_fp": 17761.41
    },
    "ex_stats_first": {
     "open_interest_fp": 12838.25,
@@ -805,6 +1022,8 @@
    "norm_ready_books": 2,
    "paper_only": false,
    "price": 0.56,
+   "price_after_15m": 0.5872,
+   "price_after_15m_book": "kalshi",
    "price_american": -127,
    "price_rule": "ml_edge_fail",
    "price_when_first_seen": 0.56,
@@ -891,6 +1110,7 @@
    "size_x": 2.72,
    "start_source": "odds",
    "start_utc": "2026-11-28T17:00:00Z",
+   "still_actionable": false,
    "surge_books": [
     "kalshi",
     "prophetx"
@@ -954,9 +1174,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 347.71000000000004,
+    "open_interest_fp": 375.82000000000005,
     "volume_24h_fp": 314.47,
-    "volume_fp": 352.13
+    "volume_fp": 380.24
    },
    "ex_stats_first": {
     "open_interest_fp": 347.71000000000004,
@@ -1017,6 +1237,8 @@
    "norm_ready_books": 3,
    "paper_only": false,
    "price": 0.67,
+   "price_after_15m": 0.68,
+   "price_after_15m_book": "novig",
    "price_american": -203,
    "price_rule": "ml_edge_fail",
    "price_when_first_seen": 0.67,
@@ -1101,6 +1323,7 @@
    "size_x": 3.1,
    "start_source": "odds",
    "start_utc": "2026-11-28T22:00:00Z",
+   "still_actionable": true,
    "surge_books": [
     "kalshi",
     "novig",
@@ -1159,9 +1382,9 @@
     "volume_fp": 1.39
    },
    "ex_stats_close": {
-    "open_interest_fp": 50849.049999999996,
-    "volume_24h_fp": 50934.44,
-    "volume_fp": 51170.049999999996
+    "open_interest_fp": 50850.58,
+    "volume_24h_fp": 51168.049999999996,
+    "volume_fp": 51171.58
    },
    "ex_stats_first": {
     "open_interest_fp": 50615.44,
@@ -1209,6 +1432,8 @@
    "norm_ready_books": 2,
    "paper_only": false,
    "price": 0.7,
+   "price_after_15m": 0.7012,
+   "price_after_15m_book": "prophetx",
    "price_american": -233,
    "price_rule": "ml_edge_fail",
    "price_when_first_seen": 0.7,
@@ -1298,6 +1523,7 @@
    "size_x": 3.48,
    "start_source": "odds",
    "start_utc": "2026-11-28T21:00:00Z",
+   "still_actionable": true,
    "surge_books": [
     "kalshi",
     "prophetx"
@@ -1356,7 +1582,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 500.55,
-    "volume_24h_fp": 510.6,
+    "volume_24h_fp": 536.14,
     "volume_fp": 536.14
    },
    "ex_stats_first": {
@@ -1403,6 +1629,8 @@
    "norm_ready_books": 2,
    "paper_only": false,
    "price": 0.57,
+   "price_after_15m": 0.5775,
+   "price_after_15m_book": "prophetx",
    "price_american": -133,
    "price_rule": "ml_edge_fail",
    "price_when_first_seen": 0.57,
@@ -1424,6 +1652,7 @@
    "size_x": 1.81,
    "start_source": "prophetx",
    "start_utc": "2026-11-28T20:00:00Z",
+   "still_actionable": true,
    "surge_books": [
     "prophetx"
    ],
@@ -1480,9 +1709,9 @@
     "volume_fp": 2.58
    },
    "ex_stats_close": {
-    "open_interest_fp": 12928.69,
-    "volume_24h_fp": 12974.57,
-    "volume_fp": 12996.9
+    "open_interest_fp": 12930.210000000001,
+    "volume_24h_fp": 12995.9,
+    "volume_fp": 12998.42
    },
    "ex_stats_first": {
     "open_interest_fp": 12904.779999999999,
@@ -1531,6 +1760,8 @@
    "norm_ready_books": 2,
    "paper_only": false,
    "price": 0.64,
+   "price_after_15m": 0.6525,
+   "price_after_15m_book": "prophetx",
    "price_american": -178,
    "price_rule": "ml_edge_fail",
    "price_when_first_seen": 0.64,
@@ -1615,6 +1846,7 @@
    "size_x": 3.5,
    "start_source": "odds",
    "start_utc": "2026-11-29T00:00:00Z",
+   "still_actionable": false,
    "surge_books": [
     "kalshi",
     "prophetx"
@@ -1742,6 +1974,8 @@
    "norm_ready_books": 3,
    "paper_only": false,
    "price": 0.81,
+   "price_after_15m": 0.8208,
+   "price_after_15m_book": "kalshi",
    "price_american": -426,
    "price_rule": "ml_edge_fail",
    "price_when_first_seen": 0.81,
@@ -1826,6 +2060,7 @@
    "size_x": 3.49,
    "start_source": "odds",
    "start_utc": "2026-11-29T00:00:00Z",
+   "still_actionable": true,
    "surge_books": [
     "kalshi",
     "novig",
@@ -1890,9 +2125,9 @@
     "volume_fp": 40.53
    },
    "ex_stats_close": {
-    "open_interest_fp": 1026.94,
-    "volume_24h_fp": 1382.42,
-    "volume_fp": 1599.3300000000002
+    "open_interest_fp": 1030.18,
+    "volume_24h_fp": 1422.95,
+    "volume_fp": 1602.5700000000002
    },
    "ex_stats_first": {
     "open_interest_fp": 986.41,
@@ -1952,6 +2187,8 @@
    "norm_ready_books": 3,
    "paper_only": false,
    "price": 0.6,
+   "price_after_15m": 0.615,
+   "price_after_15m_book": "novig",
    "price_american": -150,
    "price_rule": "ml_edge_fail",
    "price_when_first_seen": 0.6,
@@ -2040,6 +2277,7 @@
    "size_x": 2.09,
    "start_source": "odds",
    "start_utc": "2026-11-28T20:30:00Z",
+   "still_actionable": true,
    "surge_books": [
     "kalshi",
     "novig",
@@ -2105,7 +2343,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 1096.6799999999998,
-    "volume_24h_fp": 1614.96,
+    "volume_24h_fp": 1615.79,
     "volume_fp": 1615.79
    },
    "ex_stats_first": {
@@ -2308,9 +2546,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 1747.74,
-    "volume_24h_fp": 1858.6799999999998,
-    "volume_fp": 1920.5700000000002
+    "open_interest_fp": 1757.71,
+    "volume_24h_fp": 1867.9099999999999,
+    "volume_fp": 1930.54
    },
    "ex_stats_first": {
     "open_interest_fp": 840.66,
@@ -2721,9 +2959,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 333.72,
+    "open_interest_fp": 453.15999999999997,
     "volume_24h_fp": 340.14,
-    "volume_fp": 340.14
+    "volume_fp": 459.58
    },
    "ex_stats_first": {
     "open_interest_fp": 15.47,
@@ -2928,9 +3166,9 @@
     "volume_fp": 4.73
    },
    "ex_stats_close": {
-    "open_interest_fp": 7834.0,
-    "volume_24h_fp": 8320.369999999999,
-    "volume_fp": 8330.869999999999
+    "open_interest_fp": 7845.4,
+    "volume_24h_fp": 8330.869999999999,
+    "volume_fp": 8342.27
    },
    "ex_stats_first": {
     "open_interest_fp": 1225.17,
@@ -3108,9 +3346,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 615.46,
-    "volume_24h_fp": 570.37,
-    "volume_fp": 615.46
+    "open_interest_fp": 623.71,
+    "volume_24h_fp": 582.74,
+    "volume_fp": 623.71
    },
    "ex_stats_first": {
     "open_interest_fp": 235.12,
@@ -3464,7 +3702,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 941.88,
-    "volume_24h_fp": 796.4,
+    "volume_24h_fp": 807.83,
     "volume_fp": 946.88
    },
    "ex_stats_first": {
@@ -3634,7 +3872,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 1382.94,
-    "volume_24h_fp": 1285.58,
+    "volume_24h_fp": 1291.48,
     "volume_fp": 1400.46
    },
    "ex_stats_first": {
@@ -4010,9 +4248,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 69.57,
-    "volume_24h_fp": 51.87,
-    "volume_fp": 69.57
+    "open_interest_fp": 75.47,
+    "volume_24h_fp": 69.57,
+    "volume_fp": 75.47
    },
    "ex_stats_first": {
     "open_interest_fp": 15.23,
