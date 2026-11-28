@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Nov 28, 4:30 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 36.
+Updated Sat Nov 28, 4:40 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 37.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,8 +10,9 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Nov 28 4:40PM | NCAAB | California vs Minnesota | moneyline: Minnesota | kalshi | $30k | -257 | ✅ novig |  | +0.0c |  | pending |
 | Nov 28 2:20PM | NCAAB | San Jose St. vs Utah Valley | moneyline: Utah Valley | kalshi | $31k | -245 | ✅ novig | ✅ | +0.0c |  | pending |
-| Nov 28 2:20PM | NCAAB | North Dakota St. vs Drake | moneyline: Drake | kalshi | $25k | -194 |  |  | +0.0c |  | pending |
+| Nov 28 2:20PM | NCAAB | North Dakota St. vs Drake | moneyline: Drake | kalshi | $25k | -194 |  |  | -1.0c |  | pending |
 | Nov 28 2:20PM | NCAAB | Maine vs Lafayette | moneyline: Lafayette | kalshi | $29k | -257 |  |  | +1.0c |  | pending |
 | Nov 28 2:20PM | NCAAB | UMass Lowell vs American | moneyline: American | kalshi | $27k | -170 | ✅ novig | ❌ | +0.0c |  | pending |
 | Nov 28 1:20PM | NCAAB | Troy vs Chattanooga | moneyline: Chattanooga | kalshi | $144k | -203 | ✅ prophetx | ✅ | +1.0c | yes | W |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 24 12:30AM | NCAAB | Elon vs Furman | moneyline: Furman | kalshi | $148k | -317 |  |  | -1.0c |  | W |
 | Nov 24 12:30AM | NCAAB | Binghamton vs Lehigh | moneyline: Lehigh | kalshi | $154k | -355 |  |  | +1.0c |  | L |
 | Nov 23 8:40PM | NCAAB | Seattle vs Loyola Chicago | moneyline: Loyola Chicago | kalshi | $28k | +108 | ✅ novig |  | +0.0c |  | L |
-| Nov 23 8:20PM | NCAAB | FDU vs Iona | moneyline: FDU | kalshi | $62k | -270 |  |  | +10.0c | yes | W |
