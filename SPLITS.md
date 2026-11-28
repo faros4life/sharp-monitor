@@ -1,4 +1,4 @@
-# Paper splits (updated 2026-11-28T20:05:33Z)
+# Paper splits (updated 2026-11-28T20:10:30Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
@@ -16,11 +16,11 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 | Fade alerts sent 12-24h out | scan | 2026-10-26 | 94-80-0 | -10.81 | -0.062 | -1.26 | CLOSED |
 | Tier 2 core (paper) | tier | 2026-10-27 | 27-25-0 | -1.84 | -0.035 | -2.71 | CLOSED |
 | Evening sends, ex-Hard Rock | scan | 2026-10-26 | 28-23-0 | +1.44 | +0.028 | -1.98 | OPEN |
-| Muted midday (11 AM-2 PM ET) | scan | 2026-10-26 | 132-121-0 | -3.70 | -0.015 | -0.56 | OPEN |
+| Muted midday (11 AM-2 PM ET) | scan | 2026-10-26 | 133-121-0 | -2.76 | -0.011 | -0.56 | OPEN |
 | Liquidity totals, no sharp agree | scan | 2026-10-22 | 348-327-0 | +8.29 | +0.012 |  | OPEN |
 | Liquidity vs sharp (oppose) | scan | 2026-10-22 | 279-249-0 | -11.44 | -0.022 |  | CLOSED |
-| Liquidity spreads | scan | 2026-10-22 | 643-600-0 | -32.45 | -0.026 |  | CLOSED (by decision, 2026-10-27) |
-| Liquidity overnight (12-5 AM ET) | scan | 2026-10-26 | 190-129-0 | -2.40 | -0.008 |  | CLOSED |
+| Liquidity spreads | scan | 2026-10-22 | 643-601-0 | -33.45 | -0.027 |  | CLOSED (by decision, 2026-10-27) |
+| Liquidity overnight (12-5 AM ET) | scan | 2026-10-26 | 191-129-0 | -1.80 | -0.006 |  | CLOSED |
 | Liquidity evening (5-8 PM ET) | scan | 2026-10-26 | 354-297-0 | -24.03 | -0.037 |  | CLOSED |
 | NBA liquidity totals (lane) | scan | 2026-10-28 | 146-123-0 | +17.71 | +0.066 |  | OPEN |
 | NBA liquidity totals - unders | scan | 2026-10-28 | 79-65-0 | +11.93 | +0.083 |  | OPEN |
@@ -30,7 +30,7 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 | NBA liquidity totals - evacuation | scan | 2026-10-28 | 41-45-0 | -5.39 | -0.063 |  | CLOSED |
 | NBA liquidity, price -129..-105 | scan | 2026-10-28 | 137-128-0 | -3.60 | -0.014 |  | OPEN |
 
-**All-history reference (every resulted play in the feed, not forward; read only):** Tier 2 core (paper) 34-28-0, +1.03u (+0.017/play); Evening sends, ex-Hard Rock 36-31-0, +0.12u (+0.002/play); Muted midday (11 AM-2 PM ET) 156-129-0, +8.90u (+0.031/play); Liquidity overnight (12-5 AM ET) 225-150-0, +2.21u (+0.006/play); Liquidity evening (5-8 PM ET) 402-354-0, -48.38u (-0.064/play)
+**All-history reference (every resulted play in the feed, not forward; read only):** Tier 2 core (paper) 34-28-0, +1.03u (+0.017/play); Evening sends, ex-Hard Rock 36-31-0, +0.12u (+0.002/play); Muted midday (11 AM-2 PM ET) 157-129-0, +9.84u (+0.034/play); Liquidity overnight (12-5 AM ET) 226-150-0, +2.81u (+0.007/play); Liquidity evening (5-8 PM ET) 402-354-0, -48.38u (-0.064/play)
 
 **Muted midday (11 AM-2 PM ET): breakdowns** (resulted plays only)
 
@@ -39,11 +39,11 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 | Book | prophetx | 24-22-0, -1.09u (-0.024/play), n=46 | 40-23-0, +11.58u (+0.184/play), n=63 |
 | Book | hardrockbet | 78-62-0, +7.33u (+0.052/play), n=140 | 78-65-0, +4.33u (+0.030/play), n=143 |
 | Book | fanduel | - | 1-0-0, +0.87u (+0.870/play), n=1 |
-| Book | novig | 22-21-0, -0.42u (-0.010/play), n=43 | 23-22-0, -0.46u (-0.010/play), n=45 |
+| Book | novig | 23-21-0, +0.52u (+0.012/play), n=44 | 24-22-0, +0.48u (+0.010/play), n=46 |
 | Book | kalshi | 8-16-0, -9.52u (-0.397/play), n=24 | 14-19-0, -7.42u (-0.225/play), n=33 |
 | Market | spread | 74-62-0, +3.76u (+0.028/play), n=136 | 90-67-0, +12.50u (+0.080/play), n=157 |
 | Market | total over | 21-21-0, -2.25u (-0.054/play), n=42 | 27-24-0, -0.20u (-0.004/play), n=51 |
-| Market | total under | 37-38-0, -5.21u (-0.069/play), n=75 | 39-38-0, -3.40u (-0.044/play), n=77 |
+| Market | total under | 38-38-0, -4.27u (-0.056/play), n=76 | 40-38-0, -2.46u (-0.032/play), n=78 |
 
 **Closed by decision:** Liquidity spreads: Closed by Peter, Oct 27, on Muse's complete-log read: 191 resulted, -32.15u (-0.17/play), negative in every time block and every lead window.
 
