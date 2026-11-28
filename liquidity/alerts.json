@@ -1,6 +1,464 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-11-28T19:50:22Z",
+   "base_depth": 35227,
+   "best_price": 0.725,
+   "best_price_american": -264,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "novig",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.725,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 4,
+   "date": "2026-11-28",
+   "depth_by_book": {
+    "novig": {
+     "new_other_side": 10240,
+     "new_this_side": 33680,
+     "other_side": 10277,
+     "other_side_all_levels": 23346,
+     "ratio": 2.8,
+     "this_side": 28800,
+     "this_side_all_levels": 70023
+    }
+   },
+   "ex_stats_alert": {
+    "openInterest": 3721394.0,
+    "volume": 5626854.0
+   },
+   "ex_stats_change": {
+    "openInterest": 3714.0,
+    "volume": 3714.0
+   },
+   "ex_stats_first": {
+    "openInterest": 3717680.0,
+    "volume": 5623140.0
+   },
+   "fade_price": 0.28,
+   "first_seen_utc": "2026-11-28T19:46:00Z",
+   "game": "Texas State @ Utah State",
+   "game_surge_books": [],
+   "game_x": 1.62,
+   "key": "novig|{\"market_id\": \"01a20273-5d2b-7e42-b163-2328f87946d6\", \"outcome_id\": \"01a20273-5d2b-7e42-b163-234676dd0d15\"}",
+   "lead_min": 400,
+   "league": "NCAAF",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 33680,
+   "new_x": 1.06,
+   "norm_by_book": {
+    "novig": {
+     "ex_stats": {
+      "openInterest": 3721394.0,
+      "volume": 5626854.0
+     },
+     "game_normal": 43164,
+     "game_x": 1.62,
+     "normal": 31707,
+     "now": 70023,
+     "type": "ML",
+     "x": 2.21
+    }
+   },
+   "norm_ready_books": 1,
+   "paper_only": false,
+   "price": 0.725,
+   "price_american": -264,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.725,
+   "prices_by_book": {},
+   "pulled": false,
+   "ref": {
+    "market_id": "01a20273-5d2b-7e42-b163-2328f87946d6",
+    "outcome_id": "01a20273-5d2b-7e42-b163-234676dd0d15"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "no_match",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "TXST (0)",
+   "side_label": "TXST (0)",
+   "size_x": 2.21,
+   "start_source": "odds",
+   "start_utc": "2026-11-29T02:30:00Z",
+   "surge_books": [
+    "novig"
+   ],
+   "teams": [
+    "Texas State",
+    "Utah State"
+   ],
+   "top25": false,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-11-28T19:50:22Z",
+   "base_depth": 50819,
+   "best_price": 0.8333,
+   "best_price_american": -500,
+   "best_price_book": "prophetx",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "novig",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.835,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 4,
+   "date": "2026-11-28",
+   "depth_by_book": {
+    "novig": {
+     "new_other_side": -196,
+     "new_this_side": 53867,
+     "other_side": 7034,
+     "other_side_all_levels": 8117,
+     "ratio": 5.8,
+     "this_side": 40611,
+     "this_side_all_levels": 104888
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Hawaii",
+     "price": 0.8305,
+     "this_side": 10602
+    }
+   },
+   "ex_stats_alert": {
+    "openInterest": 3143685.0,
+    "volume": 3752635.0
+   },
+   "ex_stats_change": {
+    "openInterest": 0.0,
+    "volume": 0.0
+   },
+   "ex_stats_first": {
+    "openInterest": 3143685.0,
+    "volume": 3752635.0
+   },
+   "fade_price": 0.17,
+   "first_seen_utc": "2026-11-28T19:46:00Z",
+   "game": "Sacramento State @ Hawaii",
+   "game_surge_books": [],
+   "game_x": 1.77,
+   "key": "novig|{\"market_id\": \"01a1fd16-6e99-7de0-94be-770f45bab174\", \"outcome_id\": \"01a1fd16-6e99-7de0-94be-7711be11effd\"}",
+   "lead_min": 490,
+   "league": "NCAAF",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 53867,
+   "new_x": 1.7,
+   "norm_by_book": {
+    "novig": {
+     "ex_stats": {
+      "openInterest": 3143685.0,
+      "volume": 3752635.0
+     },
+     "game_normal": 59406,
+     "game_x": 1.77,
+     "normal": 31707,
+     "now": 104888,
+     "type": "ML",
+     "x": 3.31
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 9321,
+     "game_x": 1.19,
+     "normal": 11666,
+     "now": 11046,
+     "type": "ML",
+     "x": 0.95
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.835,
+   "price_american": -506,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.835,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -550
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -575
+    },
+    "betopenly": {
+     "point": null,
+     "price": -525
+    },
+    "betrivers": {
+     "point": null,
+     "price": -715
+    },
+    "betus": {
+     "point": null,
+     "price": -575
+    },
+    "bovada": {
+     "point": null,
+     "price": -550
+    },
+    "circasports": {
+     "point": null,
+     "price": -550
+    },
+    "draftkings": {
+     "point": null,
+     "price": -575
+    },
+    "fanatics": {
+     "point": null,
+     "price": -575
+    },
+    "fanduel": {
+     "point": null,
+     "price": -580
+    },
+    "kalshi": {
+     "point": null,
+     "price": -488
+    },
+    "lowvig": {
+     "point": null,
+     "price": -575
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -659
+    },
+    "novig": {
+     "point": null,
+     "price": -506
+    },
+    "polymarket": {
+     "point": null,
+     "price": -488
+    },
+    "prophetx": {
+     "point": null,
+     "price": -490
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -590
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "market_id": "01a1fd16-6e99-7de0-94be-770f45bab174",
+    "outcome_id": "01a1fd16-6e99-7de0-94be-7711be11effd"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "prophetx"
+   ],
+   "second_book_fresh": false,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Hawaii",
+   "side_label": "HAW (0)",
+   "size_x": 3.31,
+   "start_source": "odds",
+   "start_utc": "2026-11-29T04:00:00Z",
+   "surge_books": [
+    "novig"
+   ],
+   "teams": [
+    "Sacramento State",
+    "Hawaii"
+   ],
+   "top25": false,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-11-28T19:50:22Z",
+   "base_depth": 88021,
+   "best_price": 0.85,
+   "best_price_american": -567,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "novig",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.85,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 4,
+   "date": "2026-11-28",
+   "depth_by_book": {
+    "novig": {
+     "new_other_side": 3585,
+     "new_this_side": 69937,
+     "other_side": 12293,
+     "other_side_all_levels": 17186,
+     "ratio": 5.0,
+     "this_side": 61168,
+     "this_side_all_levels": 157586
+    }
+   },
+   "ex_stats_alert": {
+    "openInterest": 14043191.0,
+    "volume": 18411237.0
+   },
+   "ex_stats_change": {
+    "openInterest": 0.0,
+    "volume": 4470.0
+   },
+   "ex_stats_first": {
+    "openInterest": 14043191.0,
+    "volume": 18406767.0
+   },
+   "fade_price": 0.155,
+   "first_seen_utc": "2026-11-28T19:46:00Z",
+   "game": "Auburn @ Alabama",
+   "game_surge_books": [],
+   "game_x": 1.66,
+   "key": "novig|{\"market_id\": \"01a1f9f5-5ac8-7032-b566-90ad893acb70\", \"outcome_id\": \"01a1f9f5-5ac8-7032-b566-90b68ed8873c\"}",
+   "lead_min": 280,
+   "league": "NCAAF",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 69937,
+   "new_x": 2.21,
+   "norm_by_book": {
+    "novig": {
+     "ex_stats": {
+      "openInterest": 14043191.0,
+      "volume": 18411237.0
+     },
+     "game_normal": 94984,
+     "game_x": 1.66,
+     "normal": 31707,
+     "now": 157586,
+     "type": "ML",
+     "x": 4.97
+    }
+   },
+   "norm_ready_books": 1,
+   "paper_only": false,
+   "price": 0.85,
+   "price_american": -567,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.85,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -650
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -700
+    },
+    "betopenly": {
+     "point": null,
+     "price": -562
+    },
+    "betrivers": {
+     "point": null,
+     "price": -715
+    },
+    "betus": {
+     "point": null,
+     "price": -650
+    },
+    "bovada": {
+     "point": null,
+     "price": -700
+    },
+    "circasports": {
+     "point": null,
+     "price": -650
+    },
+    "draftkings": {
+     "point": null,
+     "price": -625
+    },
+    "fanatics": {
+     "point": null,
+     "price": -700
+    },
+    "fanduel": {
+     "point": null,
+     "price": -670
+    },
+    "kalshi": {
+     "point": null,
+     "price": -567
+    },
+    "lowvig": {
+     "point": null,
+     "price": -700
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -721
+    },
+    "novig": {
+     "point": null,
+     "price": -567
+    },
+    "polymarket": {
+     "point": null,
+     "price": -567
+    },
+    "prophetx": {
+     "point": null,
+     "price": -570
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -750
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "market_id": "01a1f9f5-5ac8-7032-b566-90ad893acb70",
+    "outcome_id": "01a1f9f5-5ac8-7032-b566-90b68ed8873c"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "no_match",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Alabama",
+   "side_label": "ALA (0)",
+   "size_x": 4.97,
+   "start_source": "odds",
+   "start_utc": "2026-11-29T00:30:00Z",
+   "surge_books": [
+    "novig"
+   ],
+   "teams": [
+    "Auburn",
+    "Alabama"
+   ],
+   "top25": true,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-11-28T19:46:00Z",
    "base_depth": 62129,
    "best_price": 0.835,
@@ -42,6 +500,10 @@
    "ex_stats_change": {
     "openInterest": 117011.0,
     "volume": 133998.0
+   },
+   "ex_stats_close": {
+    "openInterest": 26140960.0,
+    "volume": 34631757.0
    },
    "ex_stats_first": {
     "openInterest": 25916609.0,
@@ -247,6 +709,10 @@
     "openInterest": 0.0,
     "volume": 0.0
    },
+   "ex_stats_close": {
+    "openInterest": 1068873.0,
+    "volume": 1317972.0
+   },
    "ex_stats_first": {
     "openInterest": 1068873.0,
     "volume": 1317972.0
@@ -439,6 +905,10 @@
     "openInterest": 0.0,
     "volume": 26.0
    },
+   "ex_stats_close": {
+    "openInterest": 10193910.0,
+    "volume": 16973270.0
+   },
    "ex_stats_first": {
     "openInterest": 10193910.0,
     "volume": 16972860.0
@@ -553,8 +1023,8 @@
     "volume": 40094.0
    },
    "ex_stats_close": {
-    "openInterest": 34094804.0,
-    "volume": 45065220.0
+    "openInterest": 34399743.0,
+    "volume": 46733445.0
    },
    "ex_stats_first": {
     "openInterest": 33574673.0,
@@ -948,9 +1418,9 @@
     "volume_fp": 2052.16
    },
    "ex_stats_close": {
-    "open_interest_fp": 132318.55,
+    "open_interest_fp": 138351.77,
     "volume_24h_fp": 161274.58,
-    "volume_fp": 181896.24
+    "volume_fp": 187969.01
    },
    "ex_stats_first": {
     "open_interest_fp": 114847.96,
@@ -1162,9 +1632,9 @@
     "volume_fp": 5738.72
    },
    "ex_stats_close": {
-    "open_interest_fp": 149877.42,
+    "open_interest_fp": 165585.06,
     "volume_24h_fp": 157164.97,
-    "volume_fp": 181549.6
+    "volume_fp": 201484.94
    },
    "ex_stats_first": {
     "open_interest_fp": 111827.79,
@@ -1374,9 +1844,9 @@
     "volume_fp": 1269.79
    },
    "ex_stats_close": {
-    "open_interest_fp": 150113.58000000002,
+    "open_interest_fp": 150715.52000000002,
     "volume_24h_fp": 127955.89000000001,
-    "volume_fp": 157078.24
+    "volume_fp": 157722.95
    },
    "ex_stats_first": {
     "open_interest_fp": 140636.01,
@@ -1581,9 +2051,9 @@
     "volume_fp": 432.73
    },
    "ex_stats_close": {
-    "open_interest_fp": 13653.56,
+    "open_interest_fp": 13811.59,
     "volume_24h_fp": 16527.07,
-    "volume_fp": 17351.01
+    "volume_fp": 17509.04
    },
    "ex_stats_first": {
     "open_interest_fp": 10545.66,
@@ -1774,9 +2244,9 @@
     "volume_fp": 2586.23
    },
    "ex_stats_close": {
-    "open_interest_fp": 15954.83,
+    "open_interest_fp": 16677.89,
     "volume_24h_fp": 12388.21,
-    "volume_fp": 15965.08
+    "volume_fp": 16688.14
    },
    "ex_stats_first": {
     "open_interest_fp": 3628.8,
@@ -1969,9 +2439,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 2198.4,
+    "open_interest_fp": 2574.09,
     "volume_24h_fp": 1898.22,
-    "volume_fp": 2283.58
+    "volume_fp": 2659.27
    },
    "ex_stats_first": {
     "open_interest_fp": 1743.14,
@@ -2334,8 +2804,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.2,
-   "clv_cents": -63.0,
+   "close_price": 0.15,
+   "clv_cents": -68.0,
    "confirmed_after_min": 5,
    "date": "2026-11-28",
    "depth_by_book": {
@@ -2360,9 +2830,9 @@
     "volume_fp": 10560.61
    },
    "ex_stats_close": {
-    "open_interest_fp": 204839.56,
+    "open_interest_fp": 224749.06,
     "volume_24h_fp": 367507.21,
-    "volume_fp": 400374.22
+    "volume_fp": 449140.92000000004
    },
    "ex_stats_first": {
     "open_interest_fp": 160914.39,
@@ -2486,9 +2956,9 @@
     "volume_fp": 515.11
    },
    "ex_stats_close": {
-    "open_interest_fp": 82833.38,
+    "open_interest_fp": 82963.17,
     "volume_24h_fp": 26002.260000000002,
-    "volume_fp": 83555.04000000001
+    "volume_fp": 83684.83
    },
    "ex_stats_first": {
     "open_interest_fp": 81085.68,
@@ -2702,9 +3172,9 @@
     "volume_fp": 26717.68
    },
    "ex_stats_close": {
-    "open_interest_fp": 1929931.82,
+    "open_interest_fp": 1962455.88,
     "volume_24h_fp": 1202114.77,
-    "volume_fp": 2137287.4
+    "volume_fp": 2200148.41
    },
    "ex_stats_first": {
     "open_interest_fp": 1709192.54,
@@ -3108,9 +3578,9 @@
     "volume_fp": 455.43
    },
    "ex_stats_close": {
-    "open_interest_fp": 104898.31,
+    "open_interest_fp": 124919.93,
     "volume_24h_fp": 92598.42,
-    "volume_fp": 105485.5
+    "volume_fp": 126309.43
    },
    "ex_stats_first": {
     "open_interest_fp": 76794.77,
@@ -4093,8 +4563,8 @@
     "volume": 51552.0
    },
    "ex_stats_close": {
-    "openInterest": 9777083.0,
-    "volume": 12430393.0
+    "openInterest": 9777695.0,
+    "volume": 12431005.0
    },
    "ex_stats_first": {
     "openInterest": 9112267.0,
@@ -4282,9 +4752,9 @@
     "volume_fp": 301.27
    },
    "ex_stats_close": {
-    "open_interest_fp": 159469.97,
+    "open_interest_fp": 161655.37,
     "volume_24h_fp": 156552.04,
-    "volume_fp": 161818.44
+    "volume_fp": 164003.84
    },
    "ex_stats_first": {
     "open_interest_fp": 128869.97,
@@ -4402,9 +4872,9 @@
     "volume_fp": 81.68
    },
    "ex_stats_close": {
-    "open_interest_fp": 36718.02,
+    "open_interest_fp": 36868.25,
     "volume_24h_fp": 23868.13,
-    "volume_fp": 37748.95
+    "volume_fp": 37899.18
    },
    "ex_stats_first": {
     "open_interest_fp": 31687.28,
@@ -4591,8 +5061,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 5374219.0,
-    "volume": 6392869.0
+    "openInterest": 5391718.0,
+    "volume": 6410368.0
    },
    "ex_stats_first": {
     "openInterest": 1603184.0,
@@ -5320,7 +5790,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 1,
+   "settle_tries": 2,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "LSU",
@@ -5438,7 +5908,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Connecticut",
@@ -5565,7 +6035,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Connecticut",
@@ -5781,7 +6251,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 1,
+   "settle_tries": 2,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "LSU",
@@ -5968,7 +6438,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 4,
+   "settle_tries": 5,
    "sharp_agree": [
     "Under 50.5 (-110)"
    ],
@@ -6175,7 +6645,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Ohio State",
@@ -6789,7 +7259,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [
     "Louisiana Tech Bulldogs +2.5 (-109)"
    ],
@@ -7230,7 +7700,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "UNDER",
@@ -7297,9 +7767,9 @@
     "volume_fp": 588.31
    },
    "ex_stats_close": {
-    "open_interest_fp": 150113.58000000002,
+    "open_interest_fp": 150715.52000000002,
     "volume_24h_fp": 127955.89000000001,
-    "volume_fp": 157078.24
+    "volume_fp": 157722.95
    },
    "ex_stats_first": {
     "open_interest_fp": 36103.93,
@@ -7496,8 +7966,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 7543439.0,
-    "volume": 8158839.0
+    "openInterest": 7551101.0,
+    "volume": 8166501.0
    },
    "ex_stats_first": {
     "openInterest": 5018274.0,
@@ -7833,7 +8303,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Ohio State",
@@ -8024,7 +8494,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [
     "Boston College Eagles +24.5 (-104)"
@@ -8228,7 +8698,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [
     "Under 54.5 (-115)"
    ],
@@ -8497,9 +8967,9 @@
     "volume_fp": 1776.42
    },
    "ex_stats_close": {
-    "open_interest_fp": 369747.18000000005,
+    "open_interest_fp": 383682.01,
     "volume_24h_fp": 326899.03,
-    "volume_fp": 400555.1
+    "volume_fp": 414589.27
    },
    "ex_stats_first": {
     "open_interest_fp": 154697.74,
@@ -8881,8 +9351,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.42,
-   "clv_cents": -9.0,
+   "close_price": 0.41,
+   "clv_cents": -10.0,
    "confirmed_after_min": 5,
    "date": "2026-11-28",
    "depth_by_book": {
@@ -8909,7 +9379,7 @@
    "ex_stats_close": {
     "open_interest_fp": 529416.45,
     "volume_24h_fp": 614019.93,
-    "volume_fp": 615836.61
+    "volume_fp": 615837.61
    },
    "ex_stats_first": {
     "open_interest_fp": 5781.61,
@@ -9031,8 +9501,8 @@
     "volume": 1694.0
    },
    "ex_stats_close": {
-    "openInterest": 14618577.0,
-    "volume": 15878700.0
+    "openInterest": 14661706.0,
+    "volume": 15921829.0
    },
    "ex_stats_first": {
     "openInterest": 6890548.0,
@@ -9252,9 +9722,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 5646.69,
+    "open_interest_fp": 5670.389999999999,
     "volume_24h_fp": 4799.05,
-    "volume_fp": 7050.49
+    "volume_fp": 7074.1900000000005
    },
    "ex_stats_first": {
     "open_interest_fp": 3443.11,
@@ -9456,9 +9926,9 @@
     "volume_fp": 545.59
    },
    "ex_stats_close": {
-    "open_interest_fp": 250855.9,
+    "open_interest_fp": 257485.14,
     "volume_24h_fp": 239210.77,
-    "volume_fp": 266308.98
+    "volume_fp": 272938.22
    },
    "ex_stats_first": {
     "open_interest_fp": 75483.38,
@@ -9640,8 +10110,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 7625917.0,
-    "volume": 9125805.0
+    "openInterest": 7626684.0,
+    "volume": 9126572.0
    },
    "ex_stats_first": {
     "openInterest": 7313745.0,
@@ -9983,7 +10453,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Louisville",
@@ -10056,9 +10526,9 @@
     "volume_fp": 115.97
    },
    "ex_stats_close": {
-    "open_interest_fp": 50095.82,
+    "open_interest_fp": 50510.619999999995,
     "volume_24h_fp": 42117.66,
-    "volume_fp": 52502.9
+    "volume_fp": 52917.7
    },
    "ex_stats_first": {
     "open_interest_fp": 16186.18,
@@ -10271,9 +10741,9 @@
     "volume_fp": 63.94
    },
    "ex_stats_close": {
-    "open_interest_fp": 39015.71,
+    "open_interest_fp": 39401.59,
     "volume_24h_fp": 35170.08,
-    "volume_fp": 41332.78
+    "volume_fp": 41729.63
    },
    "ex_stats_first": {
     "open_interest_fp": 9629.17,
@@ -10565,7 +11035,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Harvard",
@@ -10955,7 +11425,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 1,
+   "settle_tries": 2,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "LSU",
@@ -10989,8 +11459,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.37,
-   "clv_cents": 0.0,
+   "close_price": 0.375,
+   "clv_cents": 0.5,
    "confirmed_after_min": 5,
    "date": "2026-11-28",
    "depth_by_book": {
@@ -11019,8 +11489,8 @@
     "volume": 285869.0
    },
    "ex_stats_close": {
-    "openInterest": 34094804.0,
-    "volume": 45065220.0
+    "openInterest": 34399743.0,
+    "volume": 46733445.0
    },
    "ex_stats_first": {
     "openInterest": 16885776.0,
@@ -11353,7 +11823,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 4,
+   "settle_tries": 5,
    "sharp_agree": [
     "Northwestern Wildcats -2.5 (-115)"
    ],
@@ -11426,9 +11896,9 @@
     "volume_fp": 47.46
    },
    "ex_stats_close": {
-    "open_interest_fp": 138353.98,
+    "open_interest_fp": 139410.48,
     "volume_24h_fp": 122649.01000000001,
-    "volume_fp": 144208.74
+    "volume_fp": 145531.5
    },
    "ex_stats_first": {
     "open_interest_fp": 49054.54,
@@ -11640,9 +12110,9 @@
     "volume_fp": 169.93
    },
    "ex_stats_close": {
-    "open_interest_fp": 86669.43,
+    "open_interest_fp": 86715.83,
     "volume_24h_fp": 39996.03,
-    "volume_fp": 117943.51000000001
+    "volume_fp": 117989.91
    },
    "ex_stats_first": {
     "open_interest_fp": 55089.130000000005,
@@ -11988,7 +12458,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 1,
+   "settle_tries": 2,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Arkansas",
@@ -12060,9 +12530,9 @@
     "volume_fp": 188.97
    },
    "ex_stats_close": {
-    "open_interest_fp": 393094.17000000004,
+    "open_interest_fp": 401237.60000000003,
     "volume_24h_fp": 324474.67,
-    "volume_fp": 408849.10000000003
+    "volume_fp": 417002.05
    },
    "ex_stats_first": {
     "open_interest_fp": 130041.47,
@@ -12408,7 +12878,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Louisville",
@@ -12624,7 +13094,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [
     "Louisiana Tech Bulldogs +2.5 (-109)"
    ],
@@ -12913,7 +13383,7 @@
    },
    "ex_stats_close": {
     "openInterest": 14389515.0,
-    "volume": 14849146.0
+    "volume": 14853628.0
    },
    "ex_stats_first": {
     "openInterest": 12948869.0,
@@ -13131,9 +13601,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 16424.82,
+    "open_interest_fp": 16441.82,
     "volume_24h_fp": 16076.82,
-    "volume_fp": 17383.010000000002
+    "volume_fp": 17467.31
    },
    "ex_stats_first": {
     "open_interest_fp": 1676.81,
@@ -13313,8 +13783,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.67,
-   "clv_cents": -2.0,
+   "close_price": 0.69,
+   "clv_cents": 0.0,
    "confirmed_after_min": 5,
    "date": "2026-11-28",
    "depth_by_book": {
@@ -13339,9 +13809,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 253097.84000000003,
+    "open_interest_fp": 253173.28,
     "volume_24h_fp": 220613.14,
-    "volume_fp": 334531.1
+    "volume_fp": 335559.42000000004
    },
    "ex_stats_first": {
     "open_interest_fp": 116607.22,
@@ -13605,9 +14075,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 5407.74,
+    "open_interest_fp": 5416.8099999999995,
     "volume_24h_fp": 4413.49,
-    "volume_fp": 5513.59
+    "volume_fp": 5522.66
    },
    "ex_stats_first": {
     "open_interest_fp": 2043.83,
@@ -14138,7 +14608,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Notre Dame",
@@ -14341,7 +14811,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 1,
+   "settle_tries": 2,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "LSU",
@@ -14521,7 +14991,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "UConn",
@@ -14723,7 +15193,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Louisville",
@@ -14939,7 +15409,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [
     "Louisiana Tech Bulldogs +2.5 (-109)"
    ],
@@ -15563,7 +16033,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Michigan",
@@ -15932,7 +16402,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Wyoming",
@@ -16788,7 +17258,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Central Michigan",
@@ -17003,7 +17473,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Navy",
@@ -17205,7 +17675,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "OVER",
@@ -17579,7 +18049,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Louisiana Tech",
@@ -18594,7 +19064,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 4,
+   "settle_tries": 5,
    "sharp_agree": [
     "Northwestern Wildcats -2.5 (-115)"
    ],
@@ -20929,7 +21399,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Ohio St.",
@@ -21112,7 +21582,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Syracuse",
@@ -21173,8 +21643,8 @@
     "volume": 13844.0
    },
    "ex_stats_close": {
-    "openInterest": 12236062.0,
-    "volume": 14873078.0
+    "openInterest": 12245728.0,
+    "volume": 14888299.0
    },
    "ex_stats_first": {
     "openInterest": 1890233.0,
@@ -21500,7 +21970,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Boston College",
@@ -22892,7 +23362,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Louisiana Tech",
@@ -25159,7 +25629,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Ohio St.",
@@ -25920,7 +26390,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "North Carolina",
@@ -25979,9 +26449,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 32495.019999999997,
+    "open_interest_fp": 32536.93,
     "volume_24h_fp": 32589.64,
-    "volume_fp": 34499.619999999995
+    "volume_fp": 34541.53
    },
    "ex_stats_first": {
     "open_interest_fp": 1756.3999999999999,
@@ -26994,7 +27464,7 @@
    },
    "ex_stats_close": {
     "openInterest": 3133550.0,
-    "volume": 3792542.0
+    "volume": 3807814.0
    },
    "ex_stats_first": {
     "openInterest": 902962.0,
@@ -28521,7 +28991,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Ohio State",
