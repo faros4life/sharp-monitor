@@ -99,7 +99,7 @@ def preflight(book, risk):
     """(ok, reason). Same fail-closed rules as ProphetX plus the non-ProphetX exposure in the daily stop."""
     if book == "kalshi" and not (os.environ.get("KALSHI_KEY_ID") and os.environ.get("KALSHI_PRIVATE_KEY")):
         return False, "no Kalshi trading key"
-    if book == "novig" and not (os.environ.get("NOVIG_SNAPSHOT_TOKEN") or "").strip():
+    if book == "novig" and not _read_token():
         return False, "no token to reach the home runner"
     if book == "polymarket_us" and not (os.environ.get("PMUS_KEY_ID") and os.environ.get("PMUS_SECRET_KEY")):
         return False, "no Polymarket US trading key"
@@ -597,7 +597,7 @@ def novig_results():
     """The home runner's order results (list of dicts, newest last); None if unreadable."""
     try:
         req = urllib.request.Request(NV_RESULTS, headers={
-            "Authorization": f"Bearer {(os.environ.get('NOVIG_SNAPSHOT_TOKEN') or '').strip()}",
+            "Authorization": f"Bearer {_read_token()}",
             "Accept": "application/vnd.github.raw+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "sharp-monitor"})
         with urllib.request.urlopen(req, timeout=15) as r:
             return (json.loads(r.read().decode()) or {}).get("orders") or []

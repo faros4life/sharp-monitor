@@ -7,8 +7,10 @@ WHAT IT CATCHES THAT THE WINDOWS SIDE CANNOT. The home PC's runner is now a Sche
 alive and silently not reporting - a wedged job, a revoked token, a network that is up but cannot
 reach GitHub. From the cloud the symptom is identical and visible: snapshot_utc stops advancing.
 
-WHAT IT READS. The same snapshot the executor reads, by the same route - SNAP_URL with
-NOVIG_SNAPSHOT_TOKEN - so a read that fails here is a read that would fail for the executor. No
+WHAT IT READS. The same snapshot the executor reads, by the same route - SNAP_URL with the same
+narrow read credential (book_live._read_token) - so a read that fails here is a read that would
+fail for the executor. That identity is the whole point of this file, so it must keep using the
+helper rather than naming a secret of its own. No
 Novig API call is made and no position data is printed.
 
 THE BAR. STALE_MIN defaults to 35 minutes: the executor's own SNAP_MAX_MIN is 15 and the runner
@@ -59,9 +61,10 @@ def push(title, body):
 def read_snapshot():
     """(age_minutes, error). age is None when the snapshot cannot be read - never 0, which would
     read as 'perfectly fresh' and silence the alarm exactly when it matters most."""
-    tok = (os.environ.get("NOVIG_SNAPSHOT_TOKEN") or "").strip()
+    import book_live
+    tok = book_live._read_token()
     if not tok:
-        return None, "NOVIG_SNAPSHOT_TOKEN not set"
+        return None, "no Novig read token set"
     try:
         req = urllib.request.Request(SNAP_URL, headers={
             "Authorization": f"Bearer {tok}", "Accept": "application/vnd.github.raw+json",

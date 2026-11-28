@@ -102,7 +102,7 @@ def pmus():
 
 def novig():
     """Main + auto-place lines from the home PC's snapshot (it reads Novig; the cloud is often blocked)."""
-    tok = (os.environ.get("NOVIG_SNAPSHOT_TOKEN") or "").strip()
+    tok = book_live._read_token()
     try:
         snap, age = ex._snap_read(tok)
     except Exception as e:
@@ -284,7 +284,7 @@ def new_positions():
             pass
         print(f"positions read {book}: {_t.time() - t0:.0f}s")   # timing only in the public log
     try:
-        snap, age = ex._snap_read((os.environ.get("NOVIG_SNAPSHOT_TOKEN") or "").strip())
+        snap, age = ex._snap_read(book_live._read_token())
         for p in snap.get("positions") or []:
             c = _num(p.get("cost"))
             cur.append((f"Novig|{p.get('marketId')}|{p.get('outcomeId')}",

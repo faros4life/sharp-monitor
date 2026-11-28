@@ -164,7 +164,7 @@ def held_sides(M):
     # Novig (Peter's main wallet + the bot's auto-place), from the home PC's snapshot + the public catalog
     try:
         import book_check as bc
-        snap, _age = ex._snap_read((os.environ.get("NOVIG_SNAPSHOT_TOKEN") or "").strip())
+        snap, _age = ex._snap_read(ex.book_live._read_token())
         pos = snap.get("positions") or []
         if pos:
             now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
