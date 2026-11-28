@@ -197,9 +197,82 @@ try:
 finally:
     ex.px_live.LIVE, ex.REST_BOOKS = _live, _rb
 
-# --- 6. NO PRICE TOLERANCE, AND THE LANE IS NAMED IN THE RESTING GATE MAP ----------------------
-ok("the resting price is the alert's after-fee number and nothing else",
-   'af = e.get("price_after_fee")' in RB and "p_star = american_to_prob(int(af))" in RB)
+# --- 6. THE PRICE ACTUALLY POSTED TO THE VENUE -------------------------------------------------
+# These two used to be source greps: `'p_star = american_to_prob(int(af))' in RB`. An independent
+# mutation review drove `p_star = american_to_prob(int(af)) + 0.02` through the whole 222-file
+# suite and it stayed GREEN - the grep is satisfied by the mutated line as a PREFIX, and the one
+# behavioural price check above reads `shown=int(af)`, the number handed to the ledger, not the
+# number handed to the venue. The mutant posted a resting bid at an implied -113 against a -108
+# alert: worse than the alert, which is the single thing this lane must never do. So the price is
+# now read where it is actually submitted - novig_place's and kalshi_place's own arguments.
+_live2, _rb2 = ex.px_live.LIVE, ex.REST_BOOKS
+_posted = {}
+_saved2 = (ex.registry, ex.committed_risk, ex.live_guards, ex.journal_latch_why, ex.rest_pre_alert,
+           ex.rest_revalidate, ex._unit_ledger_mode, ex._unit_ledger_guard, ex._unit_ledger_consume,
+           dict(ex.K12), ex.book_live.novig_place, ex.book_live.kalshi_place,
+           ex.tg, ex.push, ex.gmail)
+try:
+    ex.px_live.LIVE, ex.REST_BOOKS = True, ("novig", "kalshi")
+    ex.registry = type("R", (), {"enabled": staticmethod(lambda: True),
+                                 "submission_held": staticmethod(lambda k: None),
+                                 "claim_submission": staticmethod(lambda k, c: True),
+                                 "release_submission": staticmethod(lambda k, c: True)})
+    ex.committed_risk = lambda k: (0.0, None)
+    ex.live_guards = lambda: (True, "")
+    ex.journal_latch_why = lambda: None
+    ex.rest_pre_alert = lambda *a, **k: True
+    ex._unit_ledger_mode = lambda: "off"
+    ex._unit_ledger_guard = lambda *a, **k: None
+    ex._unit_ledger_consume = lambda *a, **k: None
+    ex.rest_revalidate = lambda r, b, ln: (True, "", (r.get("books") or {}).get(b) or {})
+    # A PLACED resting bid notifies, and executor.gmail() raises SystemExit without credentials -
+    # which killed this file silently (exit 1, no traceback, no summary line) until it was stubbed.
+    ex.tg = lambda *a, **k: None
+    ex.push = lambda *a, **k: None
+    ex.gmail = lambda *a, **k: None
+    ex.book_live.novig_place = lambda oid, c, q, note, ms, key: (
+        _posted.__setitem__("novig", c), {"status": "placed"})[1]
+    ex.book_live.kalshi_place = lambda tk, side, c, n, note, exp: (
+        _posted.__setitem__("kalshi", c), {"status": "placed"})[1]
+    ex.K12.clear()
+    ex.K12.update({"known": True, "keys": set(), "risk": 0.0})
+    _far2 = (datetime.now(timezone.utc) + timedelta(days=2)).isoformat().replace("+00:00", "Z")
+
+    for _am in (-108, -130, 120, 155):
+        _p_alert = ex.american_to_prob(_am)
+        for _bk, _extra in (("novig", {"outcome_id": "o1", "buy_levels": [{"price": 0.51},
+                                                                         {"price": 0.52}]}),
+                            ("kalshi", {"kalshi_buy": [{"ticker": "T1", "buy": "yes"}]})):
+            _posted.clear()
+            ex.REST_BOOKS = (_bk,)
+            _bks = {_bk: dict({"status": "ok", "exact_line": True, "line": 2.5,
+                               "alert_line": 2.5, "am": _am}, **_extra)}
+            _rr = _r({"go": False, "lane": "12k",
+                      "why": ["no live book has the alert number or better"]},
+                     entry={"price_after_fee": _am, "line": 2.5}, books=_bks)
+            _rr["play"]["start_utc"] = _far2
+            ex.rest_bid(_rr)
+            _c = _posted.get(_bk)
+            ok(f"{_bk} is posted a resting price at {_am:+d} or BETTER, never worse",
+               _c is not None and _c <= _p_alert + 1e-9, (_c, _p_alert))
+            # Not a tolerance band: Kalshi's cost sits a fee BELOW the implied price, so a
+            # band wide enough for Kalshi would let the +0.02 mutant through. Pin the posted
+            # number to the venue's own conversion OF THE ALERT PRICE. The mutation changes
+            # p_star, not the converter, so this fails under it at every venue and every price.
+            _want = (ex.novig_grid_floor(_p_alert, _extra.get("buy_levels") or [])
+                     if _bk == "novig" else
+                     ex.book_live.kalshi_cost_for(_p_alert, ex.bc.TAKER_COEF["kalshi"]))
+            ok(f"...and {_bk}'s price at {_am:+d} is the venue's conversion of the ALERT price",
+               _c is not None and abs(_c - _want) < 1e-9, (_c, _want, _p_alert))
+finally:
+    (ex.registry, ex.committed_risk, ex.live_guards, ex.journal_latch_why, ex.rest_pre_alert,
+     ex.rest_revalidate, ex._unit_ledger_mode, ex._unit_ledger_guard, ex._unit_ledger_consume,
+     _k2, ex.book_live.novig_place, ex.book_live.kalshi_place,
+     ex.tg, ex.push, ex.gmail) = _saved2
+    ex.K12.clear()
+    ex.K12.update(_k2)
+    ex.px_live.LIVE, ex.REST_BOOKS = _live2, _rb2
+
 ok("no price tolerance is applied on the resting path for any lane",
    "dogs_tol" not in RB and "TOL" not in RB)
 ok("an unproven lane still cannot reach a venue", "could not be proven" in RB)
