@@ -1348,6 +1348,92 @@
    "units_flat": null
   },
   {
+   "alert_utc": "2026-11-28T21:35:34Z",
+   "beat_close": true,
+   "beat_true_close": null,
+   "bet": "Calgary Flames ML +147",
+   "book": "Novig",
+   "book_key": "novig",
+   "book_quote_age_s": 13,
+   "close_fair_prob": null,
+   "close_read_mins_before": null,
+   "close_value_pct": null,
+   "clv": "+2.5%",
+   "clv_conv_pts": null,
+   "clv_pin_line": null,
+   "clv_read_utc": null,
+   "clv_skipped": null,
+   "clv_source": null,
+   "clv_verified": null,
+   "confirm": "yes",
+   "confirmed_by": [
+    "BetOnline",
+    "Matchbook",
+    "Smarkets"
+   ],
+   "edge_pct": 2.5,
+   "executable_book": true,
+   "fade_book": "novig",
+   "fade_point": null,
+   "fade_price": -150,
+   "fade_price_after_fee": -150,
+   "fade_units": null,
+   "final": null,
+   "floor_line": null,
+   "game": "Calgary Flames @ New York Rangers",
+   "grade": "B",
+   "hr1_eligible": false,
+   "hr1_pushed": false,
+   "hr1_verified": null,
+   "hr1_verify_status": null,
+   "hr1_verify_why": null,
+   "kind": "ml",
+   "late": false,
+   "minutes_before_start": 144,
+   "pin_quote_age_s": 15,
+   "point": null,
+   "price": 147,
+   "price_after_fee": 147,
+   "prices_at_alert": {
+    "hardrockbet": {
+     "after_fee": 135,
+     "point": null,
+     "price": 135
+    },
+    "kalshi": {
+     "after_fee": 134.3,
+     "point": null,
+     "price": 144
+    },
+    "novig": {
+     "after_fee": 147,
+     "point": null,
+     "price": 147
+    },
+    "polymarket_us": {
+     "after_fee": 131.0,
+     "point": null,
+     "price": 144
+    },
+    "prophetx": {
+     "after_fee": 137.1,
+     "point": null,
+     "price": 142
+    }
+   },
+   "pricing_bettable": true,
+   "quote_book_utc": "2026-11-28T21:35:22Z",
+   "quote_pin_utc": "2026-11-28T21:35:20Z",
+   "quote_recv_utc": "2026-11-28T21:35:34Z",
+   "result": null,
+   "score": 68,
+   "sent_to_phone": true,
+   "sport": "NHL",
+   "start_utc": "2026-11-29T00:00:00Z",
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alert_utc": "2026-11-28T13:20:27Z",
    "beat_close": true,
    "beat_true_close": null,
@@ -2057,7 +2143,7 @@
   },
   {
    "alert_utc": "2026-11-28T16:55:23Z",
-   "beat_close": true,
+   "beat_close": false,
    "beat_true_close": true,
    "bet": "Under 218.5 (-106)",
    "book": "Novig",
@@ -2066,7 +2152,7 @@
    "close_fair_prob": 0.5376,
    "close_read_mins_before": 30,
    "close_value_pct": 4.5,
-   "clv": "+1.5 pts",
+   "clv": "+0 pts",
    "clv_conv_pts": 1.5,
    "clv_pin_line": 217.0,
    "clv_read_utc": "2026-11-28T21:30:23Z",
@@ -129426,6 +129512,32 @@
  ],
  "all_alerts": [
   {
+   "alert_text": "Calgary Flames ML +147 at Novig",
+   "bet": "Calgary Flames ML +147",
+   "bet_result": null,
+   "book": "Novig",
+   "confirmed_by": [
+    "BetOnline",
+    "Matchbook",
+    "Smarkets"
+   ],
+   "edge_pct": 2.5,
+   "final": null,
+   "game": "Calgary Flames @ New York Rangers",
+   "grade": "B",
+   "late": false,
+   "minutes_before_start": 144,
+   "price": 147,
+   "price_after_fee": 147,
+   "pushed_to_phone": true,
+   "repeat": false,
+   "score": 68,
+   "sent_et": "2026-11-28 16:35",
+   "sport": "NHL",
+   "start_utc": "2026-11-29T00:00:00Z",
+   "why": "Pinnacle fair moved +164 -> +141; bet only at +146 or better (confirmed by BetOnline, Matchbook, Smarkets)"
+  },
+  {
    "alert_text": "Orlando Magic -5.5 (-108) at Kalshi [-116 after Kalshi fee]",
    "bet": "Orlando Magic -5.5 (-108)",
    "bet_result": null,
@@ -191637,17 +191749,17 @@
   }
  ],
  "feed_health": {
-  "alerts_sent": 0,
-  "credits_remaining": null,
-  "events_seen": 0,
-  "fetch_ok": false,
-  "last_fetch_ok_utc": "2026-11-28T21:20:24Z",
+  "alerts_sent": 1,
+  "credits_remaining": 4862289,
+  "events_seen": 85,
+  "fetch_ok": true,
+  "last_fetch_ok_utc": "2026-11-28T21:35:35Z",
   "quota_exhausted": false,
-  "reason": "no poll attempted this run",
-  "sports_due": 0,
-  "sports_polled": 0,
-  "state": "FAILED",
-  "written_utc": "2026-11-28T21:30:32Z"
+  "reason": "",
+  "sports_due": 5,
+  "sports_polled": 5,
+  "state": "HEALTHY",
+  "written_utc": "2026-11-28T21:35:35Z"
  },
  "note": "alerts = one entry per bet (game/market/side), used for the record; result W/L/P or null. all_alerts = every alert sent, newest first, repeats marked repeat=true (logged from Oct 21). units_flat = 1u risked at the first alert's price, after the book's fee on winnings (ProphetX 2%; price_after_fee). Edge, the -130 cap, best-book choice and CLV all use price_after_fee. fade_* (from Oct 26) = best retail price on the OTHER side at the mirrored number when the alert fired; fade_units = 1u on that side, after fees. close_value_pct = TRUE closing value (from Oct 25): expected profit per 1u of price_after_fee at Pinnacle's no-vig win chance from one final read just before start, at the play's own number; beat_true_close = close_value_pct > 0. close_value_pct is PROVISIONAL, not certified: it comes from a read 20-30 min before start (clv_source, clv_read_utc, close_read_mins_before), and against the certified historical Pinnacle close it runs about 0.61 pt optimistic on average, up to 6.4 pt on one play. clv_verified is True only for a certified historical close; it is False on every live read, including clv_conv_pts == 0, and None where no reading exists. clv_pin_line is Pinnacle's own number and clv_conv_pts the half-point conversion applied (0 = our line); both are null on rows written before Nov 10, where no conversion record was kept. clv_skipped says why a play has no reading. CERTIFIED, MODELED and PROVISIONAL CLV are never combined in one figure. The older beat_close/clv fields beat the close almost by construction (ignore). executable_book = the alert book or an 'also' book is Novig/Kalshi/ProphetX/Polymarket. pushed_to_phone/sent_to_phone = not muted (delivery to the phone is not confirmed)."
 }
