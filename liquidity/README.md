@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Nov 28, 12:20 PM ET. This run: 2 new, 0 not confirmed, 2 pending. Open alerts: 83.
+Updated Sat Nov 28, 12:25 PM ET. This run: 1 new, 1 not confirmed, 1 pending. Open alerts: 84.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Nov 28 12:25PM | NCAAF | Washington @ Oregon | spread: ORE -13.5 (-13.5) | novig | $25k | -106 |  |  | +0.0c |  | pending |
 | Nov 28 12:20PM | NCAAF | Virginia vs Virginia Tech | moneyline: NOT Virginia | kalshi | $160k | -127 |  |  | +0.0c |  | pending |
 | Nov 28 12:20PM | NCAAF | Kansas vs Oklahoma St. | moneyline: Oklahoma St. | kalshi | $193k | -203 | ✅ prophetx | ❌ | +0.0c |  | pending |
 | Nov 28 12:15PM | NCAAF | Duke @ Wake Forest | moneyline: WAKE (0) | novig | $28k | -567 |  |  | +0.0c |  | pending |
@@ -41,7 +42,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 28 10:06AM | NCAAF | Tennessee @ Vanderbilt | moneyline: TENN (0) | novig | $28k | -506 | ✅ prophetx |  | -0.5c |  | pending |
 | Nov 28 10:06AM | NCAAF | Louisville @ Kentucky | moneyline: LOU (0) | novig | $27k | -138 | ✅ kalshi,prophetx |  | -0.5c |  | pending |
 | Nov 28 10:00AM | NCAAF | SMU vs Stanford | moneyline: SMU | kalshi | $140k | -257 | ✅ novig,prophetx |  | +0.0c |  | pending |
-| Nov 28 10:00AM | NCAAF | Penn St. vs Maryland | moneyline: Penn St. | kalshi | $112k | -257 | ✅ novig,prophetx |  | +0.0c |  | pending |
+| Nov 28 10:00AM | NCAAF | Penn St. vs Maryland | moneyline: Penn St. | kalshi | $112k | -257 | ✅ novig,prophetx |  | +1.0c |  | pending |
 | Nov 28 10:00AM | NCAAF | Harvard vs Monmouth | moneyline: Harvard | kalshi | $25k | -163 |  |  | +0.0c | yes | pending |
 | Nov 28 9:40AM | NCAAF | UTEP @ Northern Illinois | moneyline: NIU (0) | novig | $45k | -194 | ✅ prophetx |  | +0.0c |  | pending |
 | Nov 28 9:40AM | NCAAF | LSU @ Arkansas | moneyline: LSU (0) | novig | $28k | -567 | ✅ kalshi |  | +0.0c |  | pending |
@@ -124,7 +125,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 27 1:20PM | NHL | Florida vs Washington | moneyline: Washington | kalshi | $40k | -100 |  |  | -2.0c |  | L |
 | Nov 27 1:10PM | NHL | Vancouver vs Philadelphia: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $38k | -117 | ✅ novig |  | +2.0c | yes | L |
 | Nov 27 1:10PM | NHL | Florida vs Washington | moneyline: Florida | kalshi | $29k | -104 | ✅ novig,prophetx |  | +2.0c | yes | W |
-| Nov 27 12:50PM | NCAAF | Penn State @ Maryland | moneyline: PSU (0) | novig | $39k | -270 |  |  | +0.0c | yes | pending |
+| Nov 27 12:50PM | NCAAF | Penn State @ Maryland | moneyline: PSU (0) | novig | $39k | -270 |  |  | +0.5c | yes | pending |
 | Nov 27 12:50PM | NBA | New Orleans vs Los Angeles C | moneyline: Los Angeles C | kalshi | $54k | -127 | ✅ novig |  | -3.0c | yes | L |
 | Nov 27 12:36PM | NFL | Denver Broncos @ Pittsburgh Steelers | spread: DEN -4.5 (4.5) | novig | $51k | -102 |  |  | +0.0c | yes | L |
 | Nov 27 12:36PM | NBA | Philadelphia vs Indiana | moneyline: Philadelphia | kalshi | $53k | -163 | ✅ novig,prophetx | ✅ | +1.0c | yes | W |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 26 6:50PM | NCAAF | Air Force @ New Mexico | moneyline: UNM (0) | novig | $30k | -245 | ✅ kalshi,prophetx |  | +0.5c | yes | W |
 | Nov 26 6:20PM | NFL | Kansas City Chiefs @ Buffalo Bills | spread: KC +2.5 (-2.5) | novig | $54k | +115 |  | ❌ | -0.5c | yes | L |
 | Nov 26 6:15PM | NFL | Kansas City Chiefs @ Buffalo Bills | moneyline: KC (0) | novig | $92k | +147 |  | ❌ | -0.5c | yes | L |
-| Nov 26 6:00PM | NCAAF | TCU @ Texas Tech | spread: TTU -13.5 (-13.5) | novig | $27k | -113 |  | ❌ | -1.5c | yes | W |
