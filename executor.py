@@ -5736,11 +5736,9 @@ def live_order(r):
         return refuse(r, "could not store the pre-order record - nothing was submitted (fail closed)")
     lv["client_id"] = cid
     if lv.get("book", "prophetx") != "prophetx":
-        try:
-            _lo = _unit_ledger_guard(r, "live_order_other")
-            _unit_ledger_consume(_lo, (r.get("live") or {}).get("risk"))
-        except Exception as _lex:
-            return ledger_refusal(r, _lex, lv.get("book", "prophetx"))
+        # Nov 28 (Peter): the reservation moved INSIDE live_order_other, where the ladder plan
+        # has already sized the order. See the note there. Reserving the whole unit here, before
+        # that sizing, is what refused a legitimate cross-venue remainder.
         return live_order_other(r)
     strike, limit, stake = px_limit(lv["px"], lv["risk"])
     if not strike or stake < MIN_TAKE - 0.01:
@@ -5947,6 +5945,44 @@ def live_order_other(r):
     stake = round(count * limit_cost, 2) if limit_cost else 0.0
     if not limit_cost or stake < MIN_TAKE - 0.01:
         return refuse_untransmitted(r, f"{name} ladder can't cover ${MIN_TAKE:.0f}+ at the alert number (have ${stake:.2f})", book=book)
+    # RESERVE WHAT THIS ORDER ACTUALLY ASKS, not the whole unit. Nov 28 (Peter), measured:
+    #
+    # NBA Oklahoma City Thunder @ Milwaukee Bucks, Under 224.5, alert -126, unit $360. The caller
+    # reserved the FULL $360 before the ladder had been consulted; book_live.plan() then found only
+    # $53.96 available at -120 and that is all that was sent. The remaining $306.04 was eligible on
+    # Kalshi at -126 - equal to the alert - and live_remainder was refused with
+    # "per-play unit budget: 0.0000u free, 0.8719u requested", because the first leg still held the
+    # whole unit against an order using 15% of it. $53.96 + $306.04 = $360.00 exactly.
+    #
+    # Shrinking the hold afterwards is NOT the fix and is not available: review_unit_reservation
+    # has no shrink path by design ("releasing capacity and cancelling an order are different
+    # actions and the second is not authorized"), and _remainder_settle_first is deliberately
+    # ProphetX-only because fillOrKill proves the unmatched part is not exposure - Novig proves no
+    # such thing. So the reservation simply moved to AFTER the size is known, which is exactly what
+    # the ProphetX path has always done (px_limit sizes, then the guard reserves).
+    #
+    # Nothing is released early and nothing is assumed: a leg still holds its full asked stake
+    # until the venue says otherwise, an unknown fill still reserves everything asked, and the
+    # combined cross-venue total still cannot exceed the unit - it is now the sum of what each leg
+    # actually asked rather than one leg holding the lot. A ladder too thin to reach MIN_TAKE
+    # returns above, so a refused order now reserves nothing at all.
+    try:
+        _lo = _unit_ledger_guard(r, "live_order_other", book)
+        lv["_ledger_grant"] = _lo        # lets _remainder_cap size the next venue's leg
+        _auth = _unit_ledger_consume(_lo, stake)
+    except Exception as _lex:
+        return ledger_refusal(r, _lex, book)
+    # The venue is sent `count` contracts, never `stake`, so an authorization smaller than the ask
+    # has to be converted back into contracts or it changes nothing at all. The OLD code discarded
+    # _unit_ledger_consume's return value entirely, which made the authorized amount cosmetic on
+    # this path. Round DOWN: authorizing 2.7 contracts may never send 3.
+    if _auth is not None and float(_auth) < stake - 0.01:
+        count = int(float(_auth) // limit_cost)
+        stake = round(count * limit_cost, 2)
+        if stake < MIN_TAKE - 0.01:
+            return refuse_untransmitted(
+                r, f"{name}: shared ledger authorized ${float(_auth):.2f}, under the ${MIN_TAKE:.0f} "
+                   f"minimum at this price", book=book)
     limit_am = lm.american(limit_cost)
     label = f"{p.get('sport')} {p.get('game')} | {bet_text(r, lv['line'], limit_am)}"
     # Nov 19 (Peter, item 3): a TAKE order had no ORDER stage at all - the thread jumped from the
