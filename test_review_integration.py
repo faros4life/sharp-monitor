@@ -146,10 +146,22 @@ for fn in ("live_order", "live_remainder", "rest_bid"):
        "neither")
     if direct:
         gi = body.find("_unit_ledger_guard(")
-        for send in ("px_live.place(", "live_order_other(", "book_live.",
-                     "kalshi_place(", "novig_place("):
+        # live_order_other() is a GUARDED CALLEE, not a venue send: Nov 28, the reservation moved
+        # inside it so that it reserves what book_live.plan() actually sized rather than the whole
+        # unit (reserving the unit up front refused a legitimate $306.04 cross-venue remainder on
+        # a $360 play). The invariant is unchanged and is still asserted - every VENUE call is
+        # preceded by a reservation in the function that makes it - so the callee is checked on
+        # its own pass through this same loop, where its guard must precede its own book_live.*
+        # calls. Treating it as an unguarded send here would assert a position, not the rule.
+        for send in ("px_live.place(", "book_live.", "kalshi_place(", "novig_place("):
             si = body.find(send)
             ok(f"executor.{fn}: guard precedes {send}", si == -1 or gi < si, f"{gi} vs {si}")
+        if "live_order_other(" in body and fn != "live_order_other":
+            _callee = re.search(r"\ndef live_order_other\(.*?(?=\ndef )", ex, re.S)
+            ok(f"executor.{fn}: live_order_other is itself guarded before its venue call",
+               _callee is not None and "_unit_ledger_guard(" in _callee.group(0)
+               and _callee.group(0).index("_unit_ledger_guard(")
+                   < _callee.group(0).index("book_live.kalshi_place("))
     else:
         ok(f"executor.{fn} sends ONLY through that guarded callee",
            not any(x in body for x in ("px_live.place(", "book_live.", "kalshi_place(",
