@@ -1473,12 +1473,23 @@ def k12_same_side(want, cand, others=()):
 
 
 def k12_spread_play(rows, trig):
-    """The spread play for a trigger: the EARLIEST spread entry for that game and side.
+    """The spread play for a trigger: the earliest DIRECT spread entry for that game and side, and
+    only if there is no direct entry at all, the earliest MIRRORED one.
 
     Peter's spec, 28 Nov: "the spread for that game and side from the same feed - the earliest
     spread entry; if the only spread entry is the mirrored 'NOT <team> wins by over <L>' form, the
     play is <team> -<L> at the complement price (1 minus that entry's best fraction, converted to
     American)."
+
+    TWO TIERS, not one ordering, and the distinction is material. "if the ONLY spread entry is the
+    mirrored form" makes direct entries preferred outright, so a direct row is taken even when a
+    mirrored row for the same game came in earlier - which happened in 24 of 46 plays on the
+    2026-10-25 replay, sometimes at a different line and price. An independent review read the old
+    first line of this docstring ("the EARLIEST spread entry") as a single time ordering across
+    both forms and correctly called the two readings undecided; Peter settled it on 28 Nov -
+    direct-first, earliest within each tier - and that is what the code below does. Both halves are
+    pinned behaviourally in test_12k_lane.py, because a mutation to either `[0]` survived the whole
+    suite until then, and this row sets the bet line AND evaluate()'s bet-only-at floor.
 
     So the MIRRORED case is not "bet the other team's row as listed" - which is what my first build
     did, and it would have bet the wrong side at the wrong price. It is the SAME team at -L, priced
@@ -1690,6 +1701,16 @@ def k12_gate(risk, key=None):
     figure. Written against lane_consume deliberately: an earlier draft of this gate called a
     lane_counts() helper that exists only on a DISCARDED branch of mine, which would have raised
     AttributeError on the first live 12K order. This lane's own test caught it."""
+    # Nov 28 (Peter): "add the mandatory shared-ledger precondition". Same rule DOGS has carried
+    # since 23 Nov, and for the same reason: the home Novig runner only CLAIMS a play's one unit
+    # from the shared ledger when EXEC_UNIT_LEDGER is on, and 12K routes to Novig - so a live 12K
+    # order requires the ledger ENFORCED, one budget and one play identity across the cloud and the
+    # runner. An independent review found 12K had no such check while DOGS did, so with the ledger
+    # off 12K would have placed with nothing reserved on either leg. Production runs it on today,
+    # so this changes no behaviour now; it removes the configuration in which it could.
+    if _unit_ledger_mode() != "on":
+        return False, (f"12K needs the shared unit ledger enforced (EXEC_UNIT_LEDGER is "
+                       f"'{_unit_ledger_mode()}', not 'on') - fail closed")
     if not K12["known"]:
         return False, "12K exposure unknown this run (ledger unreadable) - fail closed"
     n = len(K12["keys"]) + (0 if (key and key in K12["keys"]) else 1)
