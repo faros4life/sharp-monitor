@@ -188,6 +188,8 @@ ok("mirrored: the source is recorded, so a fill can be audited back to the mirro
 
 # --- 6. the lane's own cap, play maximum and fail-closed exposure -----------------------------
 _s = dict(ex.K12)
+_ulm = ex._unit_ledger_mode
+ex._unit_ledger_mode = lambda: "on"   # the gate now REQUIRES it enforced; pinned at the end of this block
 try:
     ex.K12.clear(); ex.K12.update({"known": False, "keys": set(), "risk": 0.0})
     ok("unknown exposure refuses (fail closed)", ex.k12_gate(200.0, "k")[0] is False)
@@ -217,8 +219,21 @@ try:
     ok("...so the gate now measures against it",
        "200.00 already at risk" in ex.k12_gate(ex.K12_DAILY_RISK, "other")[1],
        ex.k12_gate(ex.K12_DAILY_RISK, "other")[1])
+    # Nov 28 (Peter): "add the mandatory shared-ledger precondition". DOGS has carried this since
+    # 23 Nov; an independent review found 12K had none, so with the ledger off a live 12K order
+    # would have been placed with NOTHING reserved on either leg - while DOGS refused. 12K routes
+    # to Novig, and the home runner only claims a play's unit from the shared ledger when
+    # EXEC_UNIT_LEDGER is on, so the lane needs it enforced for one budget across both systems.
+    ex.K12.clear(); ex.K12.update({"known": True, "keys": set(), "risk": 0.0})
+    for _m in ("off", "record"):
+        ex._unit_ledger_mode = lambda _m=_m: _m
+        ok(f"shared unit ledger '{_m}' (not enforced): a live 12K order is refused",
+           ex.k12_gate(200.0, "z")[0] is False)
+    ex._unit_ledger_mode = lambda: "on"
+    ok("shared unit ledger enforced: the gate can pass", ex.k12_gate(200.0, "z")[0] is True)
 finally:
-    ex.K12.clear(); ex.K12.update(_s)
+    ex._unit_ledger_mode = _ulm
+
 
 # --- 7. registered everywhere a lane must be, and TAKE-ONLY -----------------------------------
 import registry as rg

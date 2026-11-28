@@ -1701,6 +1701,16 @@ def k12_gate(risk, key=None):
     figure. Written against lane_consume deliberately: an earlier draft of this gate called a
     lane_counts() helper that exists only on a DISCARDED branch of mine, which would have raised
     AttributeError on the first live 12K order. This lane's own test caught it."""
+    # Nov 28 (Peter): "add the mandatory shared-ledger precondition". Same rule DOGS has carried
+    # since 23 Nov, and for the same reason: the home Novig runner only CLAIMS a play's one unit
+    # from the shared ledger when EXEC_UNIT_LEDGER is on, and 12K routes to Novig - so a live 12K
+    # order requires the ledger ENFORCED, one budget and one play identity across the cloud and the
+    # runner. An independent review found 12K had no such check while DOGS did, so with the ledger
+    # off 12K would have placed with nothing reserved on either leg. Production runs it on today,
+    # so this changes no behaviour now; it removes the configuration in which it could.
+    if _unit_ledger_mode() != "on":
+        return False, (f"12K needs the shared unit ledger enforced (EXEC_UNIT_LEDGER is "
+                       f"'{_unit_ledger_mode()}', not 'on') - fail closed")
     if not K12["known"]:
         return False, "12K exposure unknown this run (ledger unreadable) - fail closed"
     n = len(K12["keys"]) + (0 if (key and key in K12["keys"]) else 1)

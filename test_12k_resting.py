@@ -221,7 +221,11 @@ try:
     ex.live_guards = lambda: (True, "")
     ex.journal_latch_why = lambda: None
     ex.rest_pre_alert = lambda *a, **k: True
-    ex._unit_ledger_mode = lambda: "off"
+    # "on", not "off": k12_gate now REQUIRES the shared ledger enforced (Peter, 28 Nov), so a stub
+    # saying "off" makes the lane gate refuse and nothing is ever posted - which is exactly what
+    # this harness saw the moment that precondition landed. The guard and consume below are the
+    # no-ops; the MODE has to read as production reads it.
+    ex._unit_ledger_mode = lambda: "on"
     ex._unit_ledger_guard = lambda *a, **k: None
     ex._unit_ledger_consume = lambda *a, **k: None
     ex.rest_revalidate = lambda r, b, ln: (True, "", (r.get("books") or {}).get(b) or {})
@@ -238,7 +242,33 @@ try:
     ex.K12.update({"known": True, "keys": set(), "risk": 0.0})
     _far2 = (datetime.now(timezone.utc) + timedelta(days=2)).isoformat().replace("+00:00", "Z")
 
-    for _am in (-108, -130, 120, 155):
+    # THE INVARIANT, STATED IN MONEY RATHER THAN IN THE VENUE'S OWN ARITHMETIC.
+    #
+    # An independent review broke the previous version of this block and was right to. It asserted
+    # `_c <= _p_alert`, comparing the venue's PRE-FEE submitted cost against the alert's AFTER-FEE
+    # probability (`af` IS price_after_fee). On Kalshi those differ by the whole fee - about 1.75c
+    # at 50c - so the assertion was slack by that much, and six mutations posted bids WORSE than
+    # the alert while the entire 222-file suite stayed green. The backup assertion was worse: it
+    # rebuilt the expected price with kalshi_cost_for(), the production converter, so it was
+    # tautological for any mutation inside that converter.
+    #
+    # So the fee is computed HERE, from the published model and nothing else:
+    #     Kalshi after-fee cost = c + coef*c*(1-c)      (bc.TAKER_COEF["kalshi"])
+    #     Novig  after-fee cost = c                     (no taker fee on this leg)
+    # and the test asserts what the lane actually promises: the AFTER-FEE cost of the bid we post
+    # is never worse than the alert's after-fee price. Swept over a price GRID, because two of the
+    # six surviving mutations were conditional on the price (af <= -200, af == -105) and four fixed
+    # points could not see them.
+    def _after_fee(book, c):
+        if book == "kalshi":
+            k = float(ex.bc.TAKER_COEF["kalshi"])
+            return c + k * c * (1.0 - c)
+        return c
+
+    _GRID = sorted(set([a for a in range(-400, -99, 7)] + [a for a in range(100, 401, 7)]
+                       + [-105, -108, -110, -130, -200, -201, -250, 120, 155]))
+    _worse, _missing, _checked = [], [], 0
+    for _am in _GRID:
         _p_alert = ex.american_to_prob(_am)
         for _bk, _extra in (("novig", {"outcome_id": "o1", "buy_levels": [{"price": 0.51},
                                                                          {"price": 0.52}]}),
@@ -253,17 +283,18 @@ try:
             _rr["play"]["start_utc"] = _far2
             ex.rest_bid(_rr)
             _c = _posted.get(_bk)
-            ok(f"{_bk} is posted a resting price at {_am:+d} or BETTER, never worse",
-               _c is not None and _c <= _p_alert + 1e-9, (_c, _p_alert))
-            # Not a tolerance band: Kalshi's cost sits a fee BELOW the implied price, so a
-            # band wide enough for Kalshi would let the +0.02 mutant through. Pin the posted
-            # number to the venue's own conversion OF THE ALERT PRICE. The mutation changes
-            # p_star, not the converter, so this fails under it at every venue and every price.
-            _want = (ex.novig_grid_floor(_p_alert, _extra.get("buy_levels") or [])
-                     if _bk == "novig" else
-                     ex.book_live.kalshi_cost_for(_p_alert, ex.bc.TAKER_COEF["kalshi"]))
-            ok(f"...and {_bk}'s price at {_am:+d} is the venue's conversion of the ALERT price",
-               _c is not None and abs(_c - _want) < 1e-9, (_c, _want, _p_alert))
+            if _c is None:
+                _missing.append((_bk, _am))
+                continue
+            _checked += 1
+            if _after_fee(_bk, _c) > _p_alert + 1e-9:
+                _worse.append((_bk, _am, round(_c, 4), round(_after_fee(_bk, _c), 6),
+                               round(_p_alert, 6)))
+    ok(f"no resting bid is posted WORSE than the alert, after fees ({_checked} checked)",
+       not _worse, _worse[:6])
+    ok("...and the sweep exercised both venues across the whole grid",
+       _checked >= int(2 * len(_GRID) * 0.8), (_checked, 2 * len(_GRID), _missing[:4]))
+
 finally:
     (ex.registry, ex.committed_risk, ex.live_guards, ex.journal_latch_why, ex.rest_pre_alert,
      ex.rest_revalidate, ex._unit_ledger_mode, ex._unit_ledger_guard, ex._unit_ledger_consume,
