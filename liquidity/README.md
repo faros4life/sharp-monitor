@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Nov 28, 10:57 AM ET. This run: 0 new, 0 not confirmed, 6 pending. Open alerts: 59.
+Updated Sat Nov 28, 11:01 AM ET. This run: 0 new, 0 not confirmed, 7 pending. Open alerts: 59.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -11,7 +11,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Nov 28 10:35AM | NCAAF | Marshall vs Louisiana-Monroe: Spread | spread: Marshall wins by over 6.5 points | kalshi | $45k | -104 |  |  | +2.0c |  | pending |
-| Nov 28 10:30AM | NCAAF | South Carolina @ Clemson | moneyline: SC (0) | novig | $50k | -245 | ✅ kalshi,prophetx | ✅ | +0.5c |  | pending |
+| Nov 28 10:30AM | NCAAF | South Carolina @ Clemson | moneyline: SC (0) | novig | $50k | -245 | ✅ kalshi,prophetx | ✅ | +0.0c |  | pending |
 | Nov 28 10:26AM | NCAAF | Pittsburgh vs California | moneyline: Pittsburgh | kalshi | $102k | -335 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Nov 28 10:20AM | NCAAF | Virginia vs Virginia Tech | moneyline: Virginia | kalshi | $89k | +122 |  |  | +0.0c |  | pending |
 | Nov 28 10:06AM | NCAAF | Tennessee @ Vanderbilt | moneyline: TENN (0) | novig | $28k | -506 | ✅ prophetx |  | -0.5c |  | pending |
@@ -58,7 +58,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 27 8:40PM | NBA | Denver vs Utah: Total Points | total: NOT Over 232.5 points | kalshi | $27k | -104 | ✅ novig | ❌ | +2.0c | yes | W |
 | Nov 27 8:25PM | NBA | Memphis vs Minnesota: Spread | spread: Minnesota wins by over 2.5 points | kalshi | $43k | -108 |  | ❌ | +0.0c | yes | L |
 | Nov 27 8:10PM | NBA | Golden State Warriors @ Portland Trail Blazers | spread: POR -8.5 (-8.5) | novig | $27k | +102 |  | ✅ | +0.5c |  | W |
-| Nov 27 8:10PM | NCAAF | Illinois vs Northwestern | moneyline: Northwestern | kalshi | $233k | -133 | ✅ novig | ✅ | +7.0c | yes | pending |
+| Nov 27 8:10PM | NCAAF | Illinois vs Northwestern | moneyline: Northwestern | kalshi | $233k | -133 | ✅ novig | ✅ | +8.0c | yes | pending |
 | Nov 27 7:45PM | NBA | Dallas vs Phoenix: Spread | spread: Phoenix wins by over 4.5 points | kalshi | $35k | -100 | ✅ novig | ✅ | +0.0c | yes | L |
 | Nov 27 7:35PM | NHL | Seattle vs Edmonton | moneyline: Edmonton | kalshi | $66k | -194 | ✅ novig,prophetx |  | +0.0c | yes | L |
 | Nov 27 7:20PM | NBA | Philadelphia vs Indiana: Spread | spread: Philadelphia wins by over 3.5 points | kalshi | $32k | -108 | ✅ novig | ✅ | +0.0c | yes | W |
