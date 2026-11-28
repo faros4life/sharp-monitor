@@ -5050,7 +5050,57 @@ def live_guards():
     except Exception as ex:
         why = f"live guard check failed ({str(ex)[:60]}) - fail closed"
     GUARD.update(ok=ok, why=why)
+    guard_block_alert(ok, why)
     return ok, why
+
+
+def guard_block_alert(ok, why):
+    """Tell Peter the MOMENT the guard stops all live execution, and again when it clears.
+
+    Nov 28 (Peter). THE DEFECT THIS CLOSES, measured: intent e0c756797cbe4d6d was written at
+    2026-11-27T15:21:39Z and blocked every live order and every resting bid in every lane for the
+    next 20 hours. Nothing said so. The refusal text existed only inside the per-run report email,
+    the Actions log prints counts only, and the run still ends `exit 0` and reports success - so a
+    dead bot and an idle market look identical from outside. Peter found it by noticing he had had
+    no bets all day.
+
+    Fires on the EDGE, not the state: the registry remembers which block he was told about, so a
+    5-minute schedule sends one alarm and one all-clear rather than 288 of each. A change of intent
+    id is a new block and alerts again.
+
+    Never gates anything. Every failure here is swallowed: a notifier that cannot send must not be
+    able to stop a run, and must not turn a refusal into a pass."""
+    try:
+        _key = None
+        if not ok:
+            _k = sorted(INTENT["open"]) if INTENT.get("open") else []
+            _key = ("intent:" + ",".join(_k)) if _k else ("guard:" + (why or "unknown")[:60])
+        try:
+            _prev = registry.guard_block_state()
+        except Exception:
+            _prev = None          # unknown: alert rather than stay silent (fail closed, loudly)
+        _prev_key = (_prev or {}).get("key")
+        if _key and _key != _prev_key:
+            _age = ""
+            if INTENT.get("open"):
+                _row = next(iter(INTENT["open"].values()))
+                _du = str(_row.get("decided_utc") or "")
+                _t = iso_t(_du)
+                if _t:
+                    _age = f" | age {int((datetime.now(timezone.utc) - _t).total_seconds() // 60)} min (since {_du})"
+            _m = ("BOT BLOCKED - NO LIVE EXECUTION IN ANY LANE\n" + (why or "unknown")[:500] + _age
+                  + "\nNo order and no resting bid can be placed until this is cleared.")
+            tg(_m)
+            push("BOT BLOCKED: no live execution", _m, mirror=False)
+            registry.put_guard_block(_key)
+        elif ok and _prev_key:
+            _m = ("BOT RECOVERED - live execution is available again.\n"
+                  f"The block that started {(_prev or {}).get('since') or 'earlier'} has cleared.")
+            tg(_m)
+            push("BOT RECOVERED: live execution available", _m, mirror=False)
+            registry.put_guard_block(None)
+    except Exception as _ex:
+        LOG.append(f"guard-block alert failed ({type(_ex).__name__}) - execution unaffected")
 
 
 def refuse(r, reason, book=None, **extra):
