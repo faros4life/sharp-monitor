@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Nov 28, 11:10 AM ET. This run: 1 new, 1 not confirmed, 2 pending. Open alerts: 67.
+Updated Sat Nov 28, 11:15 AM ET. This run: 1 new, 1 not confirmed, 2 pending. Open alerts: 68.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,9 +10,10 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Nov 28 11:15AM | NCAAF | Central Michigan vs Ball St.: Total Points | total: NOT Over 49.5 points | kalshi | $107k | -104 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Nov 28 11:10AM | NCAAF | UAB vs North Texas | moneyline: North Texas | kalshi | $55k | -122 | ✅ novig |  | +0.0c |  | pending |
 | Nov 28 11:05AM | NBA | Brooklyn Nets @ Charlotte Hornets | moneyline: CHA (0) | novig | $49k | -239 | ✅ prophetx |  | +0.0c |  | pending |
-| Nov 28 11:05AM | NCAAF | Michigan @ Ohio State | spread: OSU -10.5 (-10.5) | novig | $25k | +106 | ✅ kalshi |  | +0.0c |  | pending |
+| Nov 28 11:05AM | NCAAF | Michigan @ Ohio State | spread: OSU -10.5 (-10.5) | novig | $25k | +106 | ✅ kalshi |  | +0.5c |  | pending |
 | Nov 28 11:05AM | NCAAF | Boston College vs Miami (FL): Spread | spread: Miami (FL) wins by over 24.5 points | kalshi | $54k | -100 |  | ❌ | +0.0c |  | pending |
 | Nov 28 11:05AM | NCAAF | NC St. vs North Carolina: Total Points | total: NOT Over 52.5 points | kalshi | $57k | -100 | ✅ novig | ✅ | +0.0c |  | pending |
 | Nov 28 11:05AM | NCAAF | Troy vs Arkansas St.: Spread | spread: NOT Arkansas St. wins by over 3.5 points | kalshi | $34k | -104 |  |  | +0.0c |  | pending |
@@ -32,7 +33,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 28 8:55AM | NCAAF | USC @ UCLA | moneyline: UCLA (0) | novig | $39k | +170 |  |  | +0.0c |  | pending |
 | Nov 28 8:35AM | NCAAF | Illinois vs Northwestern: Spread | spread: Northwestern wins by over 4.5 points | kalshi | $55k | +104 |  | ✅ | +2.0c |  | pending |
 | Nov 28 8:15AM | NCAAF | Michigan St. vs Rutgers | moneyline: Rutgers | kalshi | $67k | +122 | ✅ novig |  | +0.0c | yes | pending |
-| Nov 28 8:15AM | NCAAF | Baylor vs Houston | moneyline: Houston | kalshi | $107k | -156 |  |  | +0.0c | yes | pending |
+| Nov 28 8:15AM | NCAAF | Baylor vs Houston | moneyline: Houston | kalshi | $107k | -156 |  |  | -1.0c | yes | pending |
 | Nov 28 8:00AM | NCAAF | LSU vs Arkansas: Spread | spread: NOT LSU wins by over 14.5 points | kalshi | $71k | -104 | ✅ novig |  | +0.0c |  | pending |
 | Nov 28 7:00AM | NCAAF | South Carolina vs Clemson | moneyline: South Carolina | kalshi | $114k | -213 | ✅ novig,prophetx |  | +3.0c |  | pending |
 | Nov 28 5:25AM | NCAAF | Louisville vs Kentucky: Spread | spread: Louisville wins by over 2.5 points | kalshi | $51k | -113 |  |  | +0.0c | yes | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 26 2:15PM | NCAAF | Buffalo @ Akron | moneyline: BUFF (0) | novig | $32k | -264 | ✅ kalshi,prophetx |  | +1.0c | yes | W |
 | Nov 26 1:10PM | NCAAF | Nebraska vs Iowa | moneyline: Iowa | kalshi | $200k | -186 | ✅ novig,prophetx |  | -1.0c | yes | W |
 | Nov 26 1:10PM | NCAAF | Appalachian St. vs South Alabama | moneyline: South Alabama | kalshi | $98k | -150 |  |  | +0.0c |  | W |
-| Nov 26 12:45PM | NFL | Chicago vs Detroit: Total Points | total: Over 56.5 points | kalshi | $144k | -100 | ✅ novig | ✅ | +1.0c | yes | W |
