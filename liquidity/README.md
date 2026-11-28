@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Nov 28, 2:00 PM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 91.
+Updated Sat Nov 28, 2:05 PM ET. This run: 1 new, 0 not confirmed, 3 pending. Open alerts: 92.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,15 +10,16 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Nov 28 2:05PM | NCAAF | UTEP vs Northern Illinois | moneyline: Northern Illinois | kalshi | $292k | -194 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Nov 28 2:00PM | NCAAF | USC vs UCLA | moneyline: USC | kalshi | $225k | -170 |  | ❌ | +0.0c |  | pending |
 | Nov 28 1:55PM | NCAAF | New Mexico St. vs Middle Tennessee | moneyline: Middle Tennessee | kalshi | $490k | -163 | ✅ novig,prophetx |  | +0.0c | yes | pending |
-| Nov 28 1:36PM | NCAAF | Virginia vs Virginia Tech: Spread | spread: NOT Virginia Tech wins by over 2.5 points | kalshi | $54k | -100 |  |  | +1.0c |  | pending |
+| Nov 28 1:36PM | NCAAF | Virginia vs Virginia Tech: Spread | spread: NOT Virginia Tech wins by over 2.5 points | kalshi | $54k | -100 |  |  | +2.0c |  | pending |
 | Nov 28 1:30PM | NCAAF | UCF @ Colorado | moneyline: COLO (0) | novig | $43k | -122 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
 | Nov 28 1:10PM | NCAAF | Liberty vs Missouri St.: Spread | spread: NOT Liberty wins by over 17.5 points | kalshi | $82k | +104 |  | ❌ | -4.0c | yes | pending |
 | Nov 28 1:10PM | NCAAF | Kansas St. vs Iowa St.: Spread | spread: NOT Iowa St. wins by over 6.5 points | kalshi | $90k | -108 |  | ❌ | +0.0c |  | pending |
 | Nov 28 12:30PM | NCAAF | Kennesaw St. vs Western Kentucky: Total Points | total: Over 54.5 points | kalshi | $83k | -104 | ✅ prophetx |  | +0.0c |  | pending |
 | Nov 28 12:25PM | NCAAF | Washington @ Oregon | spread: ORE -13.5 (-13.5) | novig | $25k | -106 |  |  | +0.0c |  | pending |
-| Nov 28 12:20PM | NCAAF | Virginia vs Virginia Tech | moneyline: NOT Virginia | kalshi | $160k | -127 |  |  | -1.0c | yes | pending |
+| Nov 28 12:20PM | NCAAF | Virginia vs Virginia Tech | moneyline: NOT Virginia | kalshi | $160k | -127 |  |  | -2.0c | yes | pending |
 | Nov 28 12:20PM | NCAAF | Kansas vs Oklahoma St. | moneyline: Oklahoma St. | kalshi | $193k | -203 | ✅ prophetx | ❌ | +0.0c |  | pending |
 | Nov 28 12:15PM | NCAAF | Duke @ Wake Forest | moneyline: WAKE (0) | novig | $28k | -567 |  |  | +0.0c |  | pending |
 | Nov 28 12:10PM | NCAAF | Kansas St. vs Iowa St. | moneyline: Iowa St. | kalshi | $246k | -213 | ✅ novig,prophetx | ✅ | +1.0c |  | pending |
@@ -34,7 +35,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 28 11:20AM | NCAAF | Louisiana Tech vs Georgia Southern: Spread | spread: NOT Georgia Southern wins by over 1.5 points | kalshi | $98k | -104 | ✅ novig | ✅ | +1.0c |  | pending |
 | Nov 28 11:20AM | NCAAF | Kansas St. vs Iowa St.: Spread | spread: NOT Iowa St. wins by over 5.5 points | kalshi | $28k | -104 |  | ❌ | -3.0c | yes | pending |
 | Nov 28 11:15AM | NCAAF | Central Michigan vs Ball St.: Total Points | total: NOT Over 49.5 points | kalshi | $107k | -104 | ✅ novig,prophetx |  | +1.0c | yes | pending |
-| Nov 28 11:10AM | NCAAF | UAB vs North Texas | moneyline: North Texas | kalshi | $55k | -122 | ✅ novig |  | +0.0c | yes | pending |
+| Nov 28 11:10AM | NCAAF | UAB vs North Texas | moneyline: North Texas | kalshi | $55k | -122 | ✅ novig |  | +1.0c | yes | pending |
 | Nov 28 11:05AM | NBA | Brooklyn Nets @ Charlotte Hornets | moneyline: CHA (0) | novig | $49k | -239 | ✅ prophetx |  | +1.0c | yes | pending |
 | Nov 28 11:05AM | NCAAF | Michigan @ Ohio State | spread: OSU -10.5 (-10.5) | novig | $25k | +106 | ✅ kalshi |  | +1.5c | yes | pending |
 | Nov 28 11:05AM | NCAAF | Boston College vs Miami (FL): Spread | spread: Miami (FL) wins by over 24.5 points | kalshi | $54k | -100 |  | ❌ | +0.0c | yes | pending |
@@ -42,7 +43,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 28 11:05AM | NCAAF | Troy vs Arkansas St.: Spread | spread: NOT Arkansas St. wins by over 3.5 points | kalshi | $34k | -104 |  |  | +0.0c | yes | pending |
 | Nov 28 11:05AM | NCAAF | Oklahoma vs Missouri | moneyline: Oklahoma | kalshi | $253k | +108 | ✅ novig,prophetx |  | +2.0c |  | pending |
 | Nov 28 11:05AM | NCAAF | Florida Atlantic vs East Carolina | moneyline: East Carolina | kalshi | $47k | -127 | ✅ novig,prophetx | ✅ | +1.0c |  | pending |
-| Nov 28 10:35AM | NCAAF | Marshall vs Louisiana-Monroe: Spread | spread: Marshall wins by over 6.5 points | kalshi | $45k | -104 |  |  | -7.0c | yes | pending |
+| Nov 28 10:35AM | NCAAF | Marshall vs Louisiana-Monroe: Spread | spread: Marshall wins by over 6.5 points | kalshi | $45k | -104 |  |  | -14.0c | yes | pending |
 | Nov 28 10:30AM | NCAAF | South Carolina @ Clemson | moneyline: SC (0) | novig | $50k | -245 | ✅ kalshi,prophetx | ✅ | +0.0c |  | pending |
 | Nov 28 10:26AM | NCAAF | Pittsburgh vs California | moneyline: Pittsburgh | kalshi | $102k | -335 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Nov 28 10:20AM | NCAAF | Virginia vs Virginia Tech | moneyline: Virginia | kalshi | $89k | +122 |  |  | +2.0c |  | pending |
@@ -64,7 +65,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 28 3:20AM | NCAAF | UCF vs Colorado | moneyline: Colorado | kalshi | $171k | -117 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Nov 28 3:10AM | NCAAF | Tulane @ South Florida | moneyline: USF (0) | novig | $29k | -264 | ✅ kalshi,prophetx |  | -1.0c | yes | pending |
 | Nov 28 2:30AM | NCAAF | Tulane vs South Florida | moneyline: South Florida | kalshi | $149k | -223 | ✅ novig,prophetx |  | +3.0c |  | pending |
-| Nov 28 2:30AM | NCAAF | Marshall vs Louisiana-Monroe | moneyline: Marshall | kalshi | $55k | -223 |  |  | -3.0c | yes | pending |
+| Nov 28 2:30AM | NCAAF | Marshall vs Louisiana-Monroe | moneyline: Marshall | kalshi | $55k | -223 |  |  | -10.0c | yes | pending |
 | Nov 28 2:30AM | NCAAF | Idaho St. vs North Dakota | moneyline: North Dakota | kalshi | $34k | -376 |  |  | +0.0c | yes | pending |
 | Nov 28 2:05AM | NCAAF | Troy vs Arkansas St. | moneyline: Arkansas St. | kalshi | $26k | -163 | ✅ prophetx |  | +0.0c |  | pending |
 | Nov 28 12:50AM | NCAAF | Army vs Rice | moneyline: Army | kalshi | $98k | -186 | ✅ novig |  | -2.0c |  | pending |
@@ -103,7 +104,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 27 6:00PM | NCAAF | Texas @ Texas A&M | spread: TA&M +11.5 (11.5) | novig | $29k | -106 |  |  | +0.0c |  | W |
 | Nov 27 5:25PM | NCAAF | Michigan vs Ohio St.: Spread | spread: Ohio St. wins by over 10.5 points | kalshi | $201k | -100 |  |  | +1.0c | yes | pending |
 | Nov 27 5:20PM | NCAAF | Notre Dame vs Syracuse: Spread | spread: NOT Notre Dame wins by over 24.5 points | kalshi | $122k | +104 |  |  | +0.0c | yes | pending |
-| Nov 27 4:45PM | NCAAF | Washington @ Oregon | moneyline: ORE (0) | novig | $26k | -506 | ✅ prophetx |  | -0.5c | yes | pending |
+| Nov 27 4:45PM | NCAAF | Washington @ Oregon | moneyline: ORE (0) | novig | $26k | -506 | ✅ prophetx |  | -1.0c | yes | pending |
 | Nov 27 4:40PM | NCAAF | Boston College vs Miami (FL): Spread | spread: NOT Miami (FL) wins by over 24.5 points | kalshi | $67k | -100 | ✅ novig |  | +1.0c | yes | pending |
 | Nov 27 4:10PM | NCAAF | Minnesota vs Wisconsin: Total Points | total: NOT Over 37.5 points | kalshi | $33k | -104 | ✅ novig,prophetx |  | +3.0c | yes | W |
 | Nov 27 4:05PM | NHL | New York R vs Chicago | moneyline: New York R | kalshi | $53k | -163 | ✅ novig,prophetx |  | +0.0c | yes | L |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 26 11:10PM | NHL | Los Angeles vs Anaheim | moneyline: Los Angeles | kalshi | $34k | -104 | ✅ novig |  | +2.0c | yes | W |
 | Nov 26 11:05PM | NHL | Vancouver vs Philadelphia | moneyline: Philadelphia | kalshi | $36k | -223 | ✅ novig |  | -1.0c | yes | W |
 | Nov 26 11:05PM | NHL | Toronto vs Boston | moneyline: Boston | kalshi | $26k | -156 | ✅ novig |  | -1.0c | yes | L |
-| Nov 26 8:46PM | NCAAF | Texas vs Texas A&M: Spread | spread: NOT Texas wins by over 11.5 points | kalshi | $42k | -108 |  |  | +4.0c | yes | W |
