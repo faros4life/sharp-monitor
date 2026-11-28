@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Sat Nov 28, 6:40 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 24.
+Updated Sat Nov 28, 6:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 23.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 574-335 (-21.69u flat) | rule met: 149-94
+**Record:** 575-335 (-21.33u flat) | rule met: 149-94
 
-**Fade (paper, betting against the print):** 310-539 (+5.14u flat, after fees)
+**Fade (paper, betting against the print):** 310-540 (+4.14u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -42,7 +42,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 28 8:40AM | NCAAB | Northern Arizona vs Cal State Bakersfield | moneyline: Cal State Bakersfield | kalshi | $29k | -233 |  |  | +2.0c |  | pending |
 | Nov 28 2:40AM | NCAAB | Robert Morris vs Northern Iowa | moneyline: Northern Iowa | kalshi | $26k | -233 |  |  | +0.0c |  | W |
 | Nov 28 2:40AM | NCAAB | Portland St. vs Southern Illinois | moneyline: Southern Illinois | kalshi | $27k | -285 |  |  | -2.0c |  | pending |
-| Nov 28 2:40AM | NCAAB | Austin Peay vs Furman | moneyline: Furman | kalshi | $27k | -285 |  |  | -1.0c |  | pending |
+| Nov 28 2:40AM | NCAAB | Austin Peay vs Furman | moneyline: Furman | kalshi | $27k | -285 |  |  | -1.0c |  | W |
 | Nov 28 2:40AM | NCAAB | Lehigh vs Pepperdine | moneyline: Pepperdine | kalshi | $31k | -426 |  |  | +3.0c |  | W |
 | Nov 28 2:40AM | NCAAB | East Texas A&M vs Marshall | moneyline: Marshall | kalshi | $32k | -335 |  |  | -2.0c |  | W |
 | Nov 28 2:40AM | NCAAB | Delaware vs Stony Brook | moneyline: Stony Brook | kalshi | $26k | -213 |  |  | +3.0c |  | W |
