@@ -764,11 +764,11 @@ def read_novig():
     import executor as ex
     import liquidity_monitor as lm
     import book_check as bc
-    tok = (os.environ.get("NOVIG_SNAPSHOT_TOKEN") or "").strip()
+    tok = ex.book_live._read_token()
     snap, age = ex._snap_read(tok)
     if age > 12:   # Nov 2: GitHub runs the home PC's 5-min schedule hours late -> ask for a fresh snapshot now (read-only)
         try:
-            ex._snap_refresh(tok)   # not waited on: the next board run (minutes away) reads the fresh one
+            ex._snap_refresh()   # no-op without the dispatch credential; the next board run reads the fresh one
         except Exception:
             pass
     op = []

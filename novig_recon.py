@@ -15,7 +15,8 @@ still resting, and the exposure in UNITS. An id that appears in the ledger but n
 UNRECONCILED - that is the state that matters, because it is exposure nobody can see.
 
 Statuses, contracts and UNITS go to the log; dollars go to the private inbox only when EMAIL=1.
-Env: NOVIG_SNAPSHOT_TOKEN (read-only, scoped to novig-runner), NOVIG_ORDER_IDS, UNIT (default 300), EMAIL.
+Env: NOVIG_READ_TOKEN (read-only, scoped to novig-runner; NOVIG_SNAPSHOT_TOKEN is the migration
+fallback only), NOVIG_ORDER_IDS, UNIT (default 300), EMAIL.
 """
 import json
 import os
