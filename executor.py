@@ -5050,7 +5050,57 @@ def live_guards():
     except Exception as ex:
         why = f"live guard check failed ({str(ex)[:60]}) - fail closed"
     GUARD.update(ok=ok, why=why)
+    guard_block_alert(ok, why)
     return ok, why
+
+
+def guard_block_alert(ok, why):
+    """Tell Peter the MOMENT the guard stops all live execution, and again when it clears.
+
+    Nov 28 (Peter). THE DEFECT THIS CLOSES, measured: intent e0c756797cbe4d6d was written at
+    2026-11-27T15:21:39Z and blocked every live order and every resting bid in every lane for the
+    next 20 hours. Nothing said so. The refusal text existed only inside the per-run report email,
+    the Actions log prints counts only, and the run still ends `exit 0` and reports success - so a
+    dead bot and an idle market look identical from outside. Peter found it by noticing he had had
+    no bets all day.
+
+    Fires on the EDGE, not the state: the registry remembers which block he was told about, so a
+    5-minute schedule sends one alarm and one all-clear rather than 288 of each. A change of intent
+    id is a new block and alerts again.
+
+    Never gates anything. Every failure here is swallowed: a notifier that cannot send must not be
+    able to stop a run, and must not turn a refusal into a pass."""
+    try:
+        _key = None
+        if not ok:
+            _k = sorted(INTENT["open"]) if INTENT.get("open") else []
+            _key = ("intent:" + ",".join(_k)) if _k else ("guard:" + (why or "unknown")[:60])
+        try:
+            _prev = registry.guard_block_state()
+        except Exception:
+            _prev = None          # unknown: alert rather than stay silent (fail closed, loudly)
+        _prev_key = (_prev or {}).get("key")
+        if _key and _key != _prev_key:
+            _age = ""
+            if INTENT.get("open"):
+                _row = next(iter(INTENT["open"].values()))
+                _du = str(_row.get("decided_utc") or "")
+                _t = iso_t(_du)
+                if _t:
+                    _age = f" | age {int((datetime.now(timezone.utc) - _t).total_seconds() // 60)} min (since {_du})"
+            _m = ("BOT BLOCKED - NO LIVE EXECUTION IN ANY LANE\n" + (why or "unknown")[:500] + _age
+                  + "\nNo order and no resting bid can be placed until this is cleared.")
+            tg(_m)
+            push("BOT BLOCKED: no live execution", _m, mirror=False)
+            registry.put_guard_block(_key)
+        elif ok and _prev_key:
+            _m = ("BOT RECOVERED - live execution is available again.\n"
+                  f"The block that started {(_prev or {}).get('since') or 'earlier'} has cleared.")
+            tg(_m)
+            push("BOT RECOVERED: live execution available", _m, mirror=False)
+            registry.put_guard_block(None)
+    except Exception as _ex:
+        LOG.append(f"guard-block alert failed ({type(_ex).__name__}) - execution unaffected")
 
 
 def refuse(r, reason, book=None, **extra):
@@ -5389,6 +5439,55 @@ def _unit_ledger_matcher(p, order_rows=None):
     return fn
 
 
+def ledger_refusal(r, ex, book):
+    """The shared ledger refused AFTER the write-ahead intent was journaled. Nov 28 (Peter).
+
+    THE OUTAGE THIS CLOSES. journal_intent() runs before the ledger is asked, so between it and the
+    venue call there is a window where an exception means: intent written, NOTHING SENT. Only one
+    exit from that window voided the intent - px_live.place()'s own refusal, 20 lines below. The
+    ledger's exit had no handler at all, so a ReservationRefused propagated out of live_order() with
+    the intent still open, and live_guards() then refused EVERY live order and EVERY resting bid in
+    EVERY lane until Peter cleared it by hand. Intent e0c756797cbe4d6d did exactly that on 27 Nov
+    and cost 20 hours of execution across Lane 1, Board V4 and Dogs.
+
+    VOIDING IS SAFE HERE, AND ONLY HERE, BECAUSE NON-SUBMISSION IS PROVEN BY POSITION. Every raise
+    this catches happens strictly BEFORE px_live.place() and before live_order_other(r) - the venue
+    has not been called, so there is nothing at the venue to reconcile. That is exactly the
+    condition void_intent's own docstring requires of its callers. An exception from the dispatch
+    itself, or from anywhere after it, is NOT caught here: the order may exist, and an unknown
+    outcome must keep blocking until it is reconciled. Ambiguity stays protected.
+
+    This does not weaken the refusal. The order is still refused and still not sent; what changes is
+    that one refused order no longer takes every lane down with it."""
+    p = r.get("play") or {}
+    _cid = (r.get("live") or {}).get("client_id")
+    _why = f"shared ledger refused before submission ({type(ex).__name__}: {str(ex)[:120]})"
+    _voided = False
+    if _cid:
+        try:
+            _voided = bool(void_intent(_cid, book, _why,
+                                       key=p.get("play_key") or derive_key(p) or ""))
+        except Exception as _vex:
+            _voided = False
+            LOG.append(f"intent void FAILED after a ledger refusal ({type(_vex).__name__}) - "
+                       f"the latch stays held and the next run will refuse")
+    if _cid and not _voided:
+        # The void is what stops this becoming a global block, so a FAILED void is itself worth
+        # saying out loud rather than leaving in a counts-only log line.
+        _m = (f"INTENT NOT VOIDED after a ledger refusal: {_cid} ({book}).\n{_why}\n"
+              f"Nothing was submitted, but the latch is still held - live execution will stay "
+              f"blocked until it is cleared.")
+        try:
+            tg(_m)
+            push("INTENT NOT VOIDED - execution will block", _m, mirror=False)
+        except Exception:
+            pass
+    # refuse(), NOT refuse_untransmitted(): that helper voids the intent itself, and the void is
+    # done above where its success or failure can be seen and reported. Voiding twice would be
+    # harmless but would hide a failed void behind a second best-effort attempt.
+    return refuse(r, _why)
+
+
 def _unit_ledger_consume(grant, stake):
     """REVIEW BRANCH ONLY. Consume the reservation immediately before the venue call.
 
@@ -5616,8 +5715,11 @@ def live_order(r):
         return refuse(r, "could not store the pre-order record - nothing was submitted (fail closed)")
     lv["client_id"] = cid
     if lv.get("book", "prophetx") != "prophetx":
-        _lo = _unit_ledger_guard(r, "live_order_other")
-        _unit_ledger_consume(_lo, (r.get("live") or {}).get("risk"))
+        try:
+            _lo = _unit_ledger_guard(r, "live_order_other")
+            _unit_ledger_consume(_lo, (r.get("live") or {}).get("risk"))
+        except Exception as _lex:
+            return ledger_refusal(r, _lex, lv.get("book", "prophetx"))
         return live_order_other(r)
     strike, limit, stake = px_limit(lv["px"], lv["risk"])
     if not strike or stake < MIN_TAKE - 0.01:
@@ -5626,9 +5728,12 @@ def live_order(r):
     # --- draft PR #10, flag-gated off. Finding 3: reserve LATE - every static, live and
     # revalidation gate above has already decided this order IS being sent, so a refusal path never
     # consumes capacity. Finding 1: the grant is CONSUMED here, which is what makes it single-use.
-    _led = _unit_ledger_guard(r, "live_order", "prophetx")
-    lv["_ledger_grant"] = _led       # Nov 25: live_remainder settles this leg to its actual fill
-    stake = _unit_ledger_consume(_led, stake)
+    try:
+        _led = _unit_ledger_guard(r, "live_order", "prophetx")
+        lv["_ledger_grant"] = _led   # Nov 25: live_remainder settles this leg to its actual fill
+        stake = _unit_ledger_consume(_led, stake)
+    except Exception as _lex:
+        return ledger_refusal(r, _lex, "prophetx")
     _sub_t = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")   # Nov 26 (Peter): submit time, logging only
     res = px_live.place(strike, limit, stake, label)
     res = dict(res, submitted_utc=_sub_t, answered_utc=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
