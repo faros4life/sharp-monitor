@@ -153,10 +153,19 @@ finally:
 
 # ---------------------------------------------------------------- the window is the right size
 SRC = __import__("inspect").getsource(ex.live_order)
-ok("the ledger call on the NON-ProphetX path is inside the handler",
-   "_unit_ledger_guard(r, \"live_order_other\")" in SRC and "ledger_refusal(r, _lex" in SRC)
+# Nov 28: the non-ProphetX reservation moved INTO live_order_other, where the ladder has already
+# sized the order - reserving the whole unit before that refused a legitimate $306.04 cross-venue
+# remainder on a $360 play. Its handler moved with it, so this now checks BOTH functions rather
+# than counting two handlers in one. The rule is unchanged: every ledger call sits inside a
+# handler that voids the write-ahead intent and refuses.
+SRC_OTHER = __import__("inspect").getsource(ex.live_order_other)
+ok("the ledger call on the NON-ProphetX path is inside a handler, in live_order_other",
+   '_unit_ledger_guard(r, "live_order_other", book)' in SRC_OTHER
+   and "ledger_refusal(r, _lex, book)" in SRC_OTHER)
 ok("the ledger call on the ProphetX path is inside the handler too",
-   SRC.count("ledger_refusal(r, _lex") == 2, SRC.count("ledger_refusal(r, _lex"))
+   SRC.count("ledger_refusal(r, _lex") == 1, SRC.count("ledger_refusal(r, _lex"))
+ok("...and live_order itself no longer reserves before handing off to the other venue",
+   "_unit_ledger_guard" not in SRC.split('!= "prophetx"', 1)[-1].split("return live_order_other", 1)[0])
 # AMBIGUITY MUST STAY PROTECTED: the dispatch itself is NOT inside the handler, so an exception
 # from px_live.place() - where an order may exist - keeps the latch held, as it must.
 _after = SRC.split("ledger_refusal(r, _lex", 2)[-1]
