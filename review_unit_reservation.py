@@ -82,6 +82,11 @@ from review_unit_exposure import ExposureUnknown, fraction, maximum_stake
 
 BUDGET = 1.0
 EPS = 1e-9
+# How many times authorize() re-reads the store looking for the reservation it was granted, before
+# it concludes the reservation is genuinely absent. Nov 28 (Peter): the store is read-after-write
+# eventually consistent, so ONE read is not evidence of absence. Bounded on purpose - an order that
+# cannot be verified is still refused, just a few seconds later.
+VERIFY_ATTEMPTS = 4
 
 # Mirrors review_unit_exposure.remaining()'s vocabulary deliberately - one vocabulary, not two.
 IGNORED = ("refused", "void", "dry")
@@ -351,12 +356,36 @@ def authorize(store, grant, stake):
     wiring that does not exist yet and is the main open item on this PR."""
     if not isinstance(grant, Grant):
         raise ReservationRefused("no reservation grant - submission is not authorized")
-    got = store.read()
-    if not got or got[0] is None or got[1] is None:
-        raise ExposureUnknown("reservation store unreadable - fail closed")
-    _require_seeded(got[0])
-    leg = next((l for l in _legs(got[0], grant.key)
-                if str(l.get("leg_id")) == str(grant.leg_id)), None)
+    # BOUNDED RE-VERIFICATION OF THE EXACT RESERVATION. Nov 28 (Peter), after a 20-hour outage.
+    #
+    # MEASURED: reserve() wrote leg
+    # `live_order_other|NBA|Milwaukee vs Detroit: Total Points|total|OVER|218.5|-106` at
+    # 2026-11-27T15:21:39Z - it is in the store today, status open, dispatched None, the only one
+    # of 47 legs never marked dispatched - and the read HERE, microseconds later, did not contain
+    # it. The store is the GitHub contents API (registry._fetch, a fresh GET with no in-process
+    # cache), and that API is read-after-write eventually consistent: a GET issued immediately
+    # after the conditional PUT can still serve the pre-PUT blob. So this refused a reservation it
+    # had just successfully written, the order was skipped, and - because nothing voided the
+    # write-ahead intent on that path - live_guards() then blocked every lane for 20 hours.
+    #
+    # The remedy is to RE-READ, never to assume. Each attempt is a fresh read and the leg must be
+    # found and must still match on actor, stake, odds, unit and an active status; a leg that is
+    # genuinely absent, or that another runner has claimed, still refuses after the last attempt.
+    # Waiting longer cannot authorize anything the first read would not have authorized - it only
+    # stops a stale replica from being read as proof of absence. Nothing is dispatched against an
+    # unverified reservation: the refusal is simply delayed by at most the pauses below.
+    leg, got = None, None
+    for _vattempt in range(VERIFY_ATTEMPTS):
+        got = store.read()
+        if not got or got[0] is None or got[1] is None:
+            raise ExposureUnknown("reservation store unreadable - fail closed")
+        _require_seeded(got[0])
+        leg = next((l for l in _legs(got[0], grant.key)
+                    if str(l.get("leg_id")) == str(grant.leg_id)), None)
+        if leg is not None:
+            break
+        if _vattempt < VERIFY_ATTEMPTS - 1:
+            _cas_pause(_vattempt)
     if leg is None:
         raise ReservationRefused("grant does not correspond to a reservation in the store")
     if not _same_request(leg, grant.max_stake, grant.american, grant.unit, grant.actor):

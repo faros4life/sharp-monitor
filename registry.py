@@ -1067,6 +1067,40 @@ def put_switch_cursor(ids):
     return _commit(merge)
 
 
+def guard_block_state():
+    """The last live-guard block Peter was told about, or None when he was last told it was clear.
+
+    Nov 28 (Peter: "Prepare an immediate Telegram notification whenever an unreconciled intent
+    blocks all live execution ... Send a recovery notification when the block clears"). The state
+    has to outlive the run or a 5-minute schedule would either re-send the same alarm 288 times a
+    day or, with an in-process flag, send nothing at all after the first run. Same shape as
+    switch_cursor above and for the same reason.
+
+    Returns the stored dict ({"key":..., "since":...}) or None. Raises when the registry cannot be
+    read: not knowing whether Peter has been told is not the same as knowing he has, and the caller
+    fails closed by alerting."""
+    d = load()
+    if d is None:
+        raise RuntimeError("registry unreadable - guard alert state unknown")
+    g = d.get("guard_block")
+    return dict(g) if isinstance(g, dict) and g.get("key") else None
+
+
+def put_guard_block(key, since=None):
+    """Record the block Peter has been alerted to, or clear it with key=None once it lifts."""
+    def merge(d):
+        cur = d.get("guard_block") if isinstance(d.get("guard_block"), dict) else None
+        if not key:
+            if not cur:
+                return False
+            d["guard_block"] = {}
+            return None
+        if cur and str(cur.get("key")) == str(key):
+            return False
+        d["guard_block"] = {"key": str(key), "since": since or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    return _commit(merge)
+
+
 def bump_streak(name):
     """Count consecutive occurrences of a recurring condition. Returns the new count.
 
