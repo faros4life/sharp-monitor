@@ -1473,12 +1473,23 @@ def k12_same_side(want, cand, others=()):
 
 
 def k12_spread_play(rows, trig):
-    """The spread play for a trigger: the EARLIEST spread entry for that game and side.
+    """The spread play for a trigger: the earliest DIRECT spread entry for that game and side, and
+    only if there is no direct entry at all, the earliest MIRRORED one.
 
     Peter's spec, 28 Nov: "the spread for that game and side from the same feed - the earliest
     spread entry; if the only spread entry is the mirrored 'NOT <team> wins by over <L>' form, the
     play is <team> -<L> at the complement price (1 minus that entry's best fraction, converted to
     American)."
+
+    TWO TIERS, not one ordering, and the distinction is material. "if the ONLY spread entry is the
+    mirrored form" makes direct entries preferred outright, so a direct row is taken even when a
+    mirrored row for the same game came in earlier - which happened in 24 of 46 plays on the
+    2026-10-25 replay, sometimes at a different line and price. An independent review read the old
+    first line of this docstring ("the EARLIEST spread entry") as a single time ordering across
+    both forms and correctly called the two readings undecided; Peter settled it on 28 Nov -
+    direct-first, earliest within each tier - and that is what the code below does. Both halves are
+    pinned behaviourally in test_12k_lane.py, because a mutation to either `[0]` survived the whole
+    suite until then, and this row sets the bet line AND evaluate()'s bet-only-at floor.
 
     So the MIRRORED case is not "bet the other team's row as listed" - which is what my first build
     did, and it would have bet the wrong side at the wrong price. It is the SAME team at -L, priced

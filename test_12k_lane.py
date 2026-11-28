@@ -402,5 +402,48 @@ _ps, _ = ex.k12_select([_trigS, _sprS], _t0)
 ok("a long-dialect trigger IS priced from the short-dialect spread row", len(_ps) == 1, _ps)
 ok("...on our own side", _ps and str(_ps[0].get("side")).lower().startswith("seattle"))
 
+# --- 12. THE ANCHOR ROW: DIRECT-FIRST, EARLIEST WITHIN EACH TIER -------------------------------
+# Peter settled this on 28 Nov after an independent review found `direct[0] -> direct[-1]`,
+# `mir[0] -> mir[-1]` and mirror-preference all surviving the ENTIRE 222-file suite. The anchor
+# sets the bet line and therefore evaluate()'s bet-only-at floor, so an unpinned anchor is a live
+# price risk, not a cosmetic one. Driven through k12_select, which is the production path.
+_AG, _AT = "Chicago @ Detroit", ["Detroit", "Chicago"]
+
+
+def _at(mins_after):
+    return (_t0 - timedelta(minutes=0)).isoformat()
+
+
+_trigD = _row(_AG, "Detroit", 1000, teams=_AT)
+_early = _row(_AG, "Detroit", 1000, teams=_AT, market="spread", line=2.5, label="Detroit +2.5")
+_late = _row(_AG, "Detroit", 1000, teams=_AT, market="spread", line=1.5, label="Detroit +1.5")
+_early["price_american"], _late["price_american"] = -108, -111
+# The feed is time-ordered before k12_spread_play sees it, so "earliest" is list order here.
+_sel, _ = ex.k12_select([_trigD, _early, _late], _t0)
+ok("the EARLIEST direct spread row anchors the play, not the latest",
+   len(_sel) == 1 and _sel[0].get("line") == 2.5 and _sel[0].get("price_american") == -108,
+   [(s.get("line"), s.get("price_american")) for s in _sel])
+
+# A mirrored row names the OTHER team in `side`; the NOT statement lives in side_label. Building
+# it with the label in `side` made k12_same_side match it DIRECTLY on the token "detroit" - the
+# test was wrong, not the code.
+_m1 = _row(_AG, "Chicago", 1000, teams=_AT, market="spread", line=3.5,
+           label="NOT Detroit wins by over 3.5")
+_m2 = _row(_AG, "Chicago", 1000, teams=_AT, market="spread", line=6.5,
+           label="NOT Detroit wins by over 6.5")
+_m1["best_price"], _m2["best_price"] = 0.40, 0.30
+_selm, _ = ex.k12_select([_trigD, _m1, _m2], _t0)
+ok("with no direct row, the EARLIEST mirrored row anchors it",
+   len(_selm) == 1 and _selm[0].get("line") == -3.5,
+   [(s.get("line"), s.get("k12_mirrored_from")) for s in _selm])
+
+# direct-first: a direct row wins even when a mirrored row for the same game came in EARLIER
+_selp, _ = ex.k12_select([_trigD, _m1, _late], _t0)
+ok("a DIRECT row is preferred over an earlier MIRRORED row (Peter, 28 Nov)",
+   len(_selp) == 1 and _selp[0].get("line") == 1.5 and _selp[0].get("k12_spread_source") == "direct",
+   [(s.get("line"), s.get("k12_spread_source")) for s in _selp])
+ok("...and the docstring states that two-tier rule rather than a single ordering",
+   "direct-first, earliest within each tier" in ex.k12_spread_play.__doc__)
+
 print(f"\n{len(RAN) - len(FAILED)} passed, {len(FAILED)} failed")
 sys.exit(1 if FAILED else 0)
