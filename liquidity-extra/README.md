@@ -1,19 +1,19 @@
 # Liquidity alerts (paper)
 
-Updated Sat Nov 28, 5:50 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 31.
+Updated Sat Nov 28, 5:57 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 30.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 568-333 (-22.17u flat) | rule met: 146-92
+**Record:** 569-333 (-21.63u flat) | rule met: 147-92
 
-**Fade (paper, betting against the print):** 308-533 (+7.44u flat, after fees)
+**Fade (paper, betting against the print):** 308-534 (+6.44u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Nov 28 5:50PM | NCAAB | Rider vs Army | moneyline: Army | kalshi | $37k | -300 | ✅ novig |  | +0.0c |  | pending |
 | Nov 28 4:40PM | NCAAB | California vs Minnesota | moneyline: Minnesota | kalshi | $30k | -257 | ✅ novig |  | +0.0c |  | pending |
 | Nov 28 2:20PM | NCAAB | San Jose St. vs Utah Valley | moneyline: Utah Valley | kalshi | $31k | -245 | ✅ novig | ✅ | +0.0c |  | pending |
-| Nov 28 2:20PM | NCAAB | North Dakota St. vs Drake | moneyline: Drake | kalshi | $25k | -194 |  |  | -1.0c |  | pending |
+| Nov 28 2:20PM | NCAAB | North Dakota St. vs Drake | moneyline: Drake | kalshi | $25k | -194 |  |  | -2.0c |  | pending |
 | Nov 28 2:20PM | NCAAB | Maine vs Lafayette | moneyline: Lafayette | kalshi | $29k | -257 |  |  | +1.0c |  | pending |
 | Nov 28 2:20PM | NCAAB | UMass Lowell vs American | moneyline: American | kalshi | $27k | -170 | ✅ novig | ❌ | +0.0c |  | pending |
 | Nov 28 1:20PM | NCAAB | Troy vs Chattanooga | moneyline: Chattanooga | kalshi | $144k | -203 | ✅ prophetx | ✅ | +1.0c | yes | W |
@@ -21,10 +21,10 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 28 12:20PM | NCAAB | Ball St. vs Southern Indiana | moneyline: Southern Indiana | kalshi | $61k | +138 | ✅ novig |  | +2.0c |  | L |
 | Nov 28 11:40AM | NCAAB | South Alabama vs South Dakota St. | moneyline: South Dakota St. | kalshi | $55k | -108 |  | ❌ | +2.0c |  | pending |
 | Nov 28 11:20AM | NCAAB | Toledo vs Valparaiso | moneyline: Valparaiso | kalshi | $26k | -178 | ✅ novig |  | +0.0c | yes | W |
-| Nov 28 11:10AM | NCAAB | North Texas vs Boise St. | moneyline: Boise St. | kalshi | $74k | -186 | ✅ novig |  | +4.0c |  | pending |
+| Nov 28 11:10AM | NCAAB | North Texas vs Boise St. | moneyline: Boise St. | kalshi | $74k | -186 | ✅ novig |  | +4.0c |  | W |
 | Nov 28 11:10AM | NCAAB | Sacramento St. vs Presbyterian | moneyline: Presbyterian | kalshi | $49k | -138 | ✅ novig | ✅ | +0.0c |  | W |
 | Nov 28 11:10AM | NCAAB | McNeese vs Louisiana | moneyline: McNeese | kalshi | $50k | -285 | ✅ novig | ❌ | +2.0c |  | pending |
-| Nov 28 11:10AM | NCAAB | Charleston Southern vs Morehead St. | moneyline: Charleston Southern | kalshi | $26k | -122 |  |  | +3.0c |  | pending |
+| Nov 28 11:10AM | NCAAB | Charleston Southern vs Morehead St. | moneyline: Charleston Southern | kalshi | $26k | -122 |  |  | +4.0c |  | pending |
 | Nov 28 11:10AM | NCAAB | Brown vs Air Force | moneyline: Air Force | kalshi | $56k | -138 |  |  | +1.0c | yes | W |
 | Nov 28 10:10AM | NCAAB | Weber St. vs Cal State Fullerton | moneyline: Cal State Fullerton | kalshi | $45k | -525 |  |  | +1.0c |  | pending |
 | Nov 28 10:00AM | NCAAB | Portland State @ Southern Illinois | moneyline: Southern Illinois (0) | novig | $28k | -264 | ✅ kalshi |  | +0.0c |  | pending |
