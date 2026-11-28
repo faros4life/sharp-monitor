@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Nov 28, 1:40 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 40.
+Updated Sat Nov 28, 1:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 40.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -12,7 +12,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Nov 28 1:20PM | NCAAB | Troy vs Chattanooga | moneyline: Chattanooga | kalshi | $144k | -203 | ✅ prophetx | ✅ | +1.0c | yes | pending |
 | Nov 28 12:20PM | NCAAB | Drexel vs Mount St. Mary's | moneyline: Drexel | kalshi | $29k | -194 |  |  | +0.0c |  | pending |
-| Nov 28 12:20PM | NCAAB | Ball St. vs Southern Indiana | moneyline: Southern Indiana | kalshi | $61k | +138 | ✅ novig |  | +1.0c |  | pending |
+| Nov 28 12:20PM | NCAAB | Ball St. vs Southern Indiana | moneyline: Southern Indiana | kalshi | $61k | +138 | ✅ novig |  | +2.0c |  | pending |
 | Nov 28 11:40AM | NCAAB | South Alabama vs South Dakota St. | moneyline: South Dakota St. | kalshi | $55k | -108 |  | ❌ | +0.0c |  | pending |
 | Nov 28 11:20AM | NCAAB | Toledo vs Valparaiso | moneyline: Valparaiso | kalshi | $26k | -178 | ✅ novig |  | +0.0c | yes | pending |
 | Nov 28 11:10AM | NCAAB | North Texas vs Boise St. | moneyline: Boise St. | kalshi | $74k | -186 | ✅ novig |  | +2.0c |  | pending |
@@ -37,7 +37,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 28 2:40AM | NCAAB | Portland St. vs Southern Illinois | moneyline: Southern Illinois | kalshi | $27k | -285 |  |  | -1.0c |  | pending |
 | Nov 28 2:40AM | NCAAB | Austin Peay vs Furman | moneyline: Furman | kalshi | $27k | -285 |  |  | +0.0c |  | pending |
 | Nov 28 2:40AM | NCAAB | Lehigh vs Pepperdine | moneyline: Pepperdine | kalshi | $31k | -426 |  |  | +3.0c |  | pending |
-| Nov 28 2:40AM | NCAAB | East Texas A&M vs Marshall | moneyline: Marshall | kalshi | $32k | -335 |  |  | -1.0c |  | pending |
+| Nov 28 2:40AM | NCAAB | East Texas A&M vs Marshall | moneyline: Marshall | kalshi | $32k | -335 |  |  | -2.0c |  | pending |
 | Nov 28 2:40AM | NCAAB | Delaware vs Stony Brook | moneyline: Stony Brook | kalshi | $26k | -213 |  |  | +2.0c |  | pending |
 | Nov 28 1:30AM | NCAAB | UT Rio Grande Valley vs UNLV | moneyline: UNLV | kalshi | $37k | -525 |  |  | +0.0c |  | pending |
 | Nov 28 1:30AM | NCAAB | Northern Illinois vs Eastern Illinois | moneyline: Northern Illinois | kalshi | $33k | -567 |  |  | +0.0c | yes | pending |
