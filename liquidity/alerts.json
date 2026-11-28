@@ -1,6 +1,587 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-11-28T22:10:19Z",
+   "base_depth": 79234,
+   "best_price": 0.53,
+   "best_price_american": -113,
+   "best_price_book": "novig",
+   "bid_improved": true,
+   "bid_improved_at_pending": false,
+   "book": "novig",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.53,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 4,
+   "date": "2026-11-28",
+   "depth_by_book": {
+    "kalshi": {
+     "heavier_side": true,
+     "label": "NOT Alabama wins by over 14.5 points",
+     "price": 0.53,
+     "this_side": 759266
+    },
+    "novig": {
+     "new_other_side": 1171,
+     "new_this_side": 35876,
+     "other_side": 67063,
+     "other_side_all_levels": 67525,
+     "ratio": 1.4,
+     "this_side": 95503,
+     "this_side_all_levels": 117977
+    }
+   },
+   "ex_stats_alert": {
+    "openInterest": 6408753.0,
+    "volume": 9868440.0
+   },
+   "ex_stats_change": {
+    "openInterest": 48518.0,
+    "volume": 51307.0
+   },
+   "ex_stats_first": {
+    "openInterest": 6360235.0,
+    "volume": 9817133.0
+   },
+   "fade_price": 0.475,
+   "first_seen_utc": "2026-11-28T22:05:51Z",
+   "game": "Auburn @ Alabama",
+   "game_surge_books": [],
+   "game_x": 1.57,
+   "key": "novig|{\"market_id\": \"01a1f9f5-5ac8-7032-b566-91085686faa3\", \"outcome_id\": \"01a1f9f5-5ac8-7032-b566-91245f4b8434\"}",
+   "lead_min": 140,
+   "league": "NCAAF",
+   "line": 14.5,
+   "market": "spread",
+   "new_money": 35876,
+   "new_x": 1.41,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 186243.83,
+      "volume_24h_fp": 171768.52,
+      "volume_fp": 217322.88
+     },
+     "game_normal": 708441,
+     "game_x": 1.26,
+     "normal": 199582,
+     "now": 890005,
+     "type": "SPREAD",
+     "x": 4.46
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 6408753.0,
+      "volume": 9868440.0
+     },
+     "game_normal": 75324,
+     "game_x": 1.57,
+     "normal": 25515,
+     "now": 117977,
+     "type": "SPREAD",
+     "x": 4.62
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.53,
+   "price_american": -113,
+   "price_rule": "ok",
+   "price_when_first_seen": 0.53,
+   "prices_by_book": {
+    "betmgm": {
+     "point": 14.0,
+     "price": -108
+    },
+    "betonlineag": {
+     "point": 14.0,
+     "price": -108
+    },
+    "betopenly": {
+     "point": 14.0,
+     "price": 104
+    },
+    "betrivers": {
+     "point": 14.5,
+     "price": -113
+    },
+    "betus": {
+     "point": 14.0,
+     "price": -110
+    },
+    "bovada": {
+     "point": 14.0,
+     "price": -105
+    },
+    "circasports": {
+     "point": 14.0,
+     "price": -105
+    },
+    "draftkings": {
+     "point": 14.0,
+     "price": -108
+    },
+    "fanatics": {
+     "point": 14.5,
+     "price": -115
+    },
+    "fanduel": {
+     "point": 14.5,
+     "price": -116
+    },
+    "kalshi": {
+     "point": 14.5,
+     "price": -113
+    },
+    "lowvig": {
+     "point": 14.0,
+     "price": -102
+    },
+    "mybookieag": {
+     "point": 14.0,
+     "price": -110
+    },
+    "novig": {
+     "point": 14.5,
+     "price": -113
+    },
+    "polymarket": {
+     "point": 14.5,
+     "price": -113
+    },
+    "prophetx": {
+     "point": 14.5,
+     "price": -115
+    },
+    "williamhill_us": {
+     "point": 14.0,
+     "price": -105
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "market_id": "01a1f9f5-5ac8-7032-b566-91085686faa3",
+    "outcome_id": "01a1f9f5-5ac8-7032-b566-91245f4b8434"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "kalshi"
+   ],
+   "second_book_fresh": true,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Auburn",
+   "side_label": "AUB +14.5 (-14.5)",
+   "size_x": 4.62,
+   "start_source": "odds",
+   "start_utc": "2026-11-29T00:30:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig"
+   ],
+   "teams": [
+    "Auburn",
+    "Alabama"
+   ],
+   "top25": true,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-11-28T22:10:19Z",
+   "base_depth": 92273,
+   "best_price": 0.675,
+   "best_price_american": -208,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": true,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.68,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 4,
+   "date": "2026-11-28",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": -42792,
+     "new_this_side": 46833,
+     "other_side": 31932,
+     "other_side_all_levels": 47948,
+     "ratio": 4.6,
+     "this_side": 146193,
+     "this_side_all_levels": 169551
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "STL +1.5 (1.5)",
+     "price": 0.675,
+     "this_side": 26482
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 579.63,
+    "volume_24h_fp": 433.3,
+    "volume_fp": 581.63
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 0.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 579.63,
+    "volume_24h_fp": 433.3,
+    "volume_fp": 581.63
+   },
+   "fade_price": 0.33,
+   "first_seen_utc": "2026-11-28T22:05:51Z",
+   "game": "Washington vs St. Louis: Spread",
+   "game_surge_books": [],
+   "game_x": 1.24,
+   "key": "kalshi|{\"kalshi_side\": \"no\", \"market_ticker\": \"KXNHLSPREAD-26NOV28WSHSTL-WSH2\"}",
+   "lead_min": 110,
+   "league": "NHL",
+   "line": 1.5,
+   "market": "spread",
+   "new_money": 46833,
+   "new_x": 0.34,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 579.63,
+      "volume_24h_fp": 433.3,
+      "volume_fp": 581.63
+     },
+     "game_normal": 136984,
+     "game_x": 1.24,
+     "normal": 138305,
+     "now": 169551,
+     "type": "SPREAD",
+     "x": 1.23
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 1865513.0,
+      "volume": 2213810.0
+     },
+     "game_normal": 32520,
+     "game_x": 0.96,
+     "normal": 13771,
+     "now": 31110,
+     "type": "SPREAD",
+     "x": 2.26
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.68,
+   "price_american": -213,
+   "price_rule": "fails_cap",
+   "price_when_first_seen": 0.68,
+   "prices_by_book": {
+    "betmgm": {
+     "point": 1.5,
+     "price": -235
+    },
+    "betonlineag": {
+     "point": 1.5,
+     "price": -245
+    },
+    "betopenly": {
+     "point": 1.5,
+     "price": -216
+    },
+    "betrivers": {
+     "point": 1.5,
+     "price": -245
+    },
+    "betus": {
+     "point": 1.5,
+     "price": -220
+    },
+    "bovada": {
+     "point": 1.5,
+     "price": -245
+    },
+    "circasports": {
+     "point": 1.5,
+     "price": -220
+    },
+    "draftkings": {
+     "point": 1.5,
+     "price": -238
+    },
+    "fanatics": {
+     "point": 1.5,
+     "price": -255
+    },
+    "fanduel": {
+     "point": 1.5,
+     "price": -260
+    },
+    "kalshi": {
+     "point": 1.5,
+     "price": -213
+    },
+    "lowvig": {
+     "point": 1.5,
+     "price": -245
+    },
+    "mybookieag": {
+     "point": 1.5,
+     "price": -238
+    },
+    "novig": {
+     "point": 1.5,
+     "price": -208
+    },
+    "polymarket": {
+     "point": 1.5,
+     "price": -213
+    },
+    "prophetx": {
+     "point": 1.5,
+     "price": -210
+    },
+    "williamhill_us": {
+     "point": 1.5,
+     "price": -235
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "no",
+    "market_ticker": "KXNHLSPREAD-26NOV28WSHSTL-WSH2"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "novig"
+   ],
+   "second_book_fresh": false,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "St. Louis",
+   "side_label": "NOT Washington wins by over 1.5 goals",
+   "size_x": 1.23,
+   "start_source": "odds",
+   "start_utc": "2026-11-29T00:00:00Z",
+   "surge_books": [
+    "novig"
+   ],
+   "teams": [
+    "Washington",
+    "St. Louis"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-11-28T22:10:19Z",
+   "base_depth": 674903,
+   "best_price": 0.53,
+   "best_price_american": -113,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.53,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 4,
+   "date": "2026-11-28",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": -5019,
+     "new_this_side": 136427,
+     "other_side": 446731,
+     "other_side_all_levels": 572556,
+     "ratio": 1.7,
+     "this_side": 759266,
+     "this_side_all_levels": 890005
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "AUB +14.5 (-14.5)",
+     "price": 0.53,
+     "this_side": 95503
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 186243.83,
+    "volume_24h_fp": 171768.52,
+    "volume_fp": 217322.88
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 1810.14,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 1901.54
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 184433.69,
+    "volume_24h_fp": 171768.52,
+    "volume_fp": 215421.34
+   },
+   "fade_price": 0.48,
+   "first_seen_utc": "2026-11-28T22:05:51Z",
+   "game": "Auburn vs Alabama: Spread",
+   "game_surge_books": [],
+   "game_x": 1.26,
+   "key": "kalshi|{\"kalshi_side\": \"no\", \"market_ticker\": \"KXNCAAFSPREAD-26NOV28AUBALA-ALA15\"}",
+   "lead_min": 140,
+   "league": "NCAAF",
+   "line": 14.5,
+   "market": "spread",
+   "new_money": 136427,
+   "new_x": 0.68,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 186243.83,
+      "volume_24h_fp": 171768.52,
+      "volume_fp": 217322.88
+     },
+     "game_normal": 708441,
+     "game_x": 1.26,
+     "normal": 199582,
+     "now": 890005,
+     "type": "SPREAD",
+     "x": 4.46
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 6408753.0,
+      "volume": 9868440.0
+     },
+     "game_normal": 75324,
+     "game_x": 1.57,
+     "normal": 25515,
+     "now": 117977,
+     "type": "SPREAD",
+     "x": 4.62
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.53,
+   "price_american": -113,
+   "price_rule": "ok",
+   "price_when_first_seen": 0.53,
+   "prices_by_book": {
+    "betmgm": {
+     "point": 14.0,
+     "price": -108
+    },
+    "betonlineag": {
+     "point": 14.0,
+     "price": -108
+    },
+    "betopenly": {
+     "point": 14.0,
+     "price": 104
+    },
+    "betrivers": {
+     "point": 14.5,
+     "price": -113
+    },
+    "betus": {
+     "point": 14.0,
+     "price": -110
+    },
+    "bovada": {
+     "point": 14.0,
+     "price": -105
+    },
+    "circasports": {
+     "point": 14.0,
+     "price": -105
+    },
+    "draftkings": {
+     "point": 14.0,
+     "price": -108
+    },
+    "fanatics": {
+     "point": 14.5,
+     "price": -115
+    },
+    "fanduel": {
+     "point": 14.5,
+     "price": -116
+    },
+    "kalshi": {
+     "point": 14.5,
+     "price": -113
+    },
+    "lowvig": {
+     "point": 14.0,
+     "price": -102
+    },
+    "mybookieag": {
+     "point": 14.0,
+     "price": -110
+    },
+    "novig": {
+     "point": 14.5,
+     "price": -113
+    },
+    "polymarket": {
+     "point": 14.5,
+     "price": -113
+    },
+    "prophetx": {
+     "point": 14.5,
+     "price": -115
+    },
+    "williamhill_us": {
+     "point": 14.0,
+     "price": -105
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "no",
+    "market_ticker": "KXNCAAFSPREAD-26NOV28AUBALA-ALA15"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "novig"
+   ],
+   "second_book_fresh": true,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Auburn",
+   "side_label": "NOT Alabama wins by over 14.5 points",
+   "size_x": 4.46,
+   "start_source": "odds",
+   "start_utc": "2026-11-29T00:30:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig"
+   ],
+   "teams": [
+    "Auburn",
+    "Alabama"
+   ],
+   "top25": true,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-11-28T22:05:51Z",
    "base_depth": 511291,
    "best_price": 0.41,
@@ -50,6 +631,11 @@
     "open_interest_fp": 831.81,
     "volume_24h_fp": 174.63,
     "volume_fp": 831.81
+   },
+   "ex_stats_close": {
+    "open_interest_fp": 24247.91,
+    "volume_24h_fp": 22975.34,
+    "volume_fp": 24354.559999999998
    },
    "ex_stats_first": {
     "open_interest_fp": 22976.66,
@@ -464,9 +1050,9 @@
     "volume_fp": 30.18
    },
    "ex_stats_close": {
-    "open_interest_fp": 16179.97,
+    "open_interest_fp": 16293.3,
     "volume_24h_fp": 16422.97,
-    "volume_fp": 17305.16
+    "volume_fp": 17418.49
    },
    "ex_stats_first": {
     "open_interest_fp": 15800.78,
@@ -648,8 +1234,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.485,
-   "clv_cents": 0.0,
+   "close_price": 0.48,
+   "clv_cents": -0.5,
    "confirmed_after_min": 6,
    "date": "2026-11-29",
    "depth_by_book": {
@@ -678,8 +1264,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 3774833.0,
-    "volume": 4275859.0
+    "openInterest": 4710132.0,
+    "volume": 5240575.0
    },
    "ex_stats_first": {
     "openInterest": 3738493.0,
@@ -882,9 +1468,9 @@
     "volume_fp": 167614.34
    },
    "ex_stats_close": {
-    "open_interest_fp": 688438.97,
+    "open_interest_fp": 689037.5,
     "volume_24h_fp": 712034.7,
-    "volume_fp": 713870.59
+    "volume_fp": 714469.1200000001
    },
    "ex_stats_first": {
     "open_interest_fp": 537578.52,
@@ -1306,8 +1892,8 @@
     "volume": 2020.0
    },
    "ex_stats_close": {
-    "openInterest": 9481275.0,
-    "volume": 11095770.0
+    "openInterest": 9546142.0,
+    "volume": 11167543.0
    },
    "ex_stats_first": {
     "openInterest": 9046101.0,
@@ -1441,7 +2027,8 @@
      "price": -107
     }
    },
-   "pulled": false,
+   "pulled": true,
+   "pulled_utc": "2026-11-28T22:10:19Z",
    "ref": {
     "market_id": "01a201bd-2659-7da3-aa45-f168c0b459b3",
     "outcome_id": "01a201bd-2659-7da3-aa45-f1708b93f0c5"
@@ -1524,8 +2111,8 @@
     "volume": 7010.0
    },
    "ex_stats_close": {
-    "openInterest": 8948647.0,
-    "volume": 10620414.0
+    "openInterest": 9009463.0,
+    "volume": 10681806.0
    },
    "ex_stats_first": {
     "openInterest": 7756723.0,
@@ -1728,8 +2315,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 3415591.0,
-    "volume": 4360209.0
+    "openInterest": 3420211.0,
+    "volume": 4364829.0
    },
    "ex_stats_first": {
     "openInterest": 1839624.0,
@@ -1841,7 +2428,8 @@
      "price": -113
     }
    },
-   "pulled": false,
+   "pulled": true,
+   "pulled_utc": "2026-11-28T22:10:19Z",
    "ref": {
     "market_id": "01a1edd4-e767-76f2-884f-6d603a66b65b",
     "outcome_id": "01a1edd4-e767-76f2-884f-6d7854706170"
@@ -1915,9 +2503,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 6319.66,
+    "open_interest_fp": 6325.66,
     "volume_24h_fp": 6284.4,
-    "volume_fp": 6323.93
+    "volume_fp": 6329.93
    },
    "ex_stats_first": {
     "open_interest_fp": 5865.86,
@@ -2721,7 +3309,7 @@
    },
    "ex_stats_close": {
     "openInterest": 18900827.0,
-    "volume": 25945930.0
+    "volume": 25946670.0
    },
    "ex_stats_first": {
     "openInterest": 18835567.0,
@@ -3133,9 +3721,9 @@
     "volume_fp": 103.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 26027.35,
+    "open_interest_fp": 26091.14,
     "volume_24h_fp": 25949.19,
-    "volume_fp": 33248.86
+    "volume_fp": 33660.47
    },
    "ex_stats_first": {
     "open_interest_fp": 21717.74,
@@ -4123,8 +4711,8 @@
     "volume": 8196.0
    },
    "ex_stats_close": {
-    "openInterest": 9643282.0,
-    "volume": 12371693.0
+    "openInterest": 9730249.0,
+    "volume": 12458660.0
    },
    "ex_stats_first": {
     "openInterest": 8797459.0,
@@ -5842,8 +6430,8 @@
     "volume": 4470.0
    },
    "ex_stats_close": {
-    "openInterest": 17409315.0,
-    "volume": 23322711.0
+    "openInterest": 17497362.0,
+    "volume": 23417654.0
    },
    "ex_stats_first": {
     "openInterest": 14043191.0,
@@ -6436,8 +7024,8 @@
     "volume": 26.0
    },
    "ex_stats_close": {
-    "openInterest": 10729858.0,
-    "volume": 18231947.0
+    "openInterest": 10735740.0,
+    "volume": 18237829.0
    },
    "ex_stats_first": {
     "openInterest": 10193910.0,
@@ -6760,8 +7348,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 6344354.0,
-    "volume": 7907601.0
+    "openInterest": 6400235.0,
+    "volume": 7963482.0
    },
    "ex_stats_first": {
     "openInterest": 3297289.0,
@@ -7906,7 +8494,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 2,
+   "settle_tries": 3,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Virginia",
@@ -8128,7 +8716,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 2,
+   "settle_tries": 3,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "OVER",
@@ -8315,7 +8903,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 2,
+   "settle_tries": 3,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Arkansas St.",
@@ -9070,7 +9658,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 11,
+   "settle_tries": 12,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Middle Tennessee",
@@ -9256,7 +9844,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 2,
+   "settle_tries": 3,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Virginia",
@@ -9472,7 +10060,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 11,
+   "settle_tries": 12,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Colorado",
@@ -9659,7 +10247,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 11,
+   "settle_tries": 12,
    "sharp_agree": [],
    "sharp_oppose": [
     "Liberty Flames -17.5 (-112)"
@@ -9840,7 +10428,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 11,
+   "settle_tries": 12,
    "sharp_agree": [],
    "sharp_oppose": [
     "Iowa State Cyclones -3.5 (-120)"
@@ -10125,8 +10713,8 @@
     "volume": 51552.0
    },
    "ex_stats_close": {
-    "openInterest": 18610355.0,
-    "volume": 21445200.0
+    "openInterest": 18611849.0,
+    "volume": 21446694.0
    },
    "ex_stats_first": {
     "openInterest": 9112267.0,
@@ -10371,7 +10959,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 2,
+   "settle_tries": 3,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "NOT Virginia",
@@ -10436,9 +11024,9 @@
     "volume_fp": 81.68
    },
    "ex_stats_close": {
-    "open_interest_fp": 70321.34,
+    "open_interest_fp": 72145.14,
     "volume_24h_fp": 51938.049999999996,
-    "volume_fp": 71384.58
+    "volume_fp": 73208.38
    },
    "ex_stats_first": {
     "open_interest_fp": 31687.28,
@@ -10962,7 +11550,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 11,
+   "settle_tries": 12,
    "sharp_agree": [
     "Iowa State Cyclones -3.5 (-120)"
    ],
@@ -12428,7 +13016,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 11,
+   "settle_tries": 12,
    "sharp_agree": [
     "Iowa State Cyclones -3.5 (-120)"
    ],
@@ -12642,7 +13230,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 11,
+   "settle_tries": 12,
    "sharp_agree": [
     "Iowa State Cyclones -3.5 (-120)"
    ],
@@ -13063,7 +13651,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 11,
+   "settle_tries": 12,
    "sharp_agree": [],
    "sharp_oppose": [
     "Iowa State Cyclones -3.5 (-120)"
@@ -13558,7 +14146,7 @@
    },
    "ex_stats_close": {
     "openInterest": 7887889.0,
-    "volume": 8985593.0
+    "volume": 8988982.0
    },
    "ex_stats_first": {
     "openInterest": 5018274.0,
@@ -14499,7 +15087,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 2,
+   "settle_tries": 3,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Troy",
@@ -15254,7 +15842,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 2,
+   "settle_tries": 3,
    "sharp_agree": [
     "South Carolina Gamecocks -6.5 (-117)"
    ],
@@ -15659,7 +16247,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 2,
+   "settle_tries": 3,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Virginia",
@@ -15720,8 +16308,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 10910477.0,
-    "volume": 12644905.0
+    "openInterest": 10922241.0,
+    "volume": 12656669.0
    },
    "ex_stats_first": {
     "openInterest": 7313745.0,
@@ -17731,9 +18319,9 @@
     "volume_fp": 169.93
    },
    "ex_stats_close": {
-    "open_interest_fp": 112554.18000000001,
+    "open_interest_fp": 113670.56999999999,
     "volume_24h_fp": 80158.12,
-    "volume_fp": 160800.81
+    "volume_fp": 161917.19999999998
    },
    "ex_stats_first": {
     "open_interest_fp": 55089.130000000005,
@@ -18299,7 +18887,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 2,
+   "settle_tries": 3,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "South Carolina",
@@ -18723,7 +19311,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 34,
+   "settle_tries": 35,
    "sharp_agree": [
     "Louisiana Tech Bulldogs +2.5 (-109)"
    ],
@@ -18941,7 +19529,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 11,
+   "settle_tries": 12,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Colorado",
@@ -19848,7 +20436,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 2,
+   "settle_tries": 3,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Arkansas St.",
@@ -21268,7 +21856,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 11,
+   "settle_tries": 12,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "UCF",
@@ -22503,7 +23091,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 11,
+   "settle_tries": 12,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Florida International",
@@ -27335,8 +27923,8 @@
     "volume": 13844.0
    },
    "ex_stats_close": {
-    "openInterest": 13653221.0,
-    "volume": 17778436.0
+    "openInterest": 13668978.0,
+    "volume": 17821969.0
    },
    "ex_stats_first": {
     "openInterest": 1890233.0,
