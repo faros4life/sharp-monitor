@@ -1,15 +1,19 @@
 # Liquidity alerts (paper)
 
-Updated Sat Nov 28, 2:10 PM ET. This run: 0 new, 0 not confirmed, 4 pending. Open alerts: 40.
+Updated Sat Nov 28, 2:20 PM ET. This run: 4 new, 0 not confirmed, 0 pending. Open alerts: 43.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 555-331 (-25.89u flat) | rule met: 142-91
+**Record:** 555-332 (-26.89u flat) | rule met: 142-91
 
-**Fade (paper, betting against the print):** 306-520 (+18.58u flat, after fees)
+**Fade (paper, betting against the print):** 307-520 (+19.77u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Nov 28 2:20PM | NCAAB | San Jose St. vs Utah Valley | moneyline: Utah Valley | kalshi | $31k | -245 | ✅ novig | ✅ | +0.0c |  | pending |
+| Nov 28 2:20PM | NCAAB | North Dakota St. vs Drake | moneyline: Drake | kalshi | $25k | -194 |  |  | +0.0c |  | pending |
+| Nov 28 2:20PM | NCAAB | Maine vs Lafayette | moneyline: Lafayette | kalshi | $29k | -257 |  |  | +0.0c |  | pending |
+| Nov 28 2:20PM | NCAAB | UMass Lowell vs American | moneyline: American | kalshi | $27k | -170 | ✅ novig | ❌ | +0.0c |  | pending |
 | Nov 28 1:20PM | NCAAB | Troy vs Chattanooga | moneyline: Chattanooga | kalshi | $144k | -203 | ✅ prophetx | ✅ | +1.0c | yes | pending |
 | Nov 28 12:20PM | NCAAB | Drexel vs Mount St. Mary's | moneyline: Drexel | kalshi | $29k | -194 |  |  | +0.0c |  | pending |
 | Nov 28 12:20PM | NCAAB | Ball St. vs Southern Indiana | moneyline: Southern Indiana | kalshi | $61k | +138 | ✅ novig |  | +2.0c |  | pending |
@@ -25,7 +29,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 28 10:00AM | NCAAB | Rider @ Army | moneyline: ARMY (0) | novig | $32k | -376 | ✅ kalshi |  | -4.0c |  | pending |
 | Nov 28 10:00AM | NCAAB | Delaware @ Stony Brook | moneyline: STBK (0) | novig | $25k | -245 |  | ❌ | +0.0c |  | pending |
 | Nov 28 10:00AM | NCAAB | UT Rio Grande Valley @ UNLV | moneyline: UNLV (0) | novig | $37k | -545 | ✅ kalshi |  | +0.0c |  | pending |
-| Nov 28 9:50AM | NCAAB | St. Thomas vs Princeton | moneyline: St. Thomas | kalshi | $35k | -127 |  |  | -1.0c |  | pending |
+| Nov 28 9:50AM | NCAAB | St. Thomas vs Princeton | moneyline: St. Thomas | kalshi | $35k | -127 |  |  | -1.0c |  | L |
 | Nov 28 9:50AM | NCAAB | UC Irvine vs Seattle | moneyline: Seattle | kalshi | $78k | -203 | ✅ novig |  | +1.0c |  | pending |
 | Nov 28 9:50AM | NCAAB | Tennessee Tech vs Eastern Kentucky | moneyline: Tennessee Tech | kalshi | $56k | -233 |  | ✅ | +0.0c |  | pending |
 | Nov 28 9:50AM | NCAAB | Southeast Missouri St. vs Kansas City | moneyline: Kansas City | kalshi | $26k | -133 |  |  | -2.0c |  | pending |
@@ -41,7 +45,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 28 2:40AM | NCAAB | Delaware vs Stony Brook | moneyline: Stony Brook | kalshi | $26k | -213 |  |  | +2.0c |  | pending |
 | Nov 28 1:30AM | NCAAB | UT Rio Grande Valley vs UNLV | moneyline: UNLV | kalshi | $37k | -525 |  |  | +0.0c |  | pending |
 | Nov 28 1:30AM | NCAAB | Northern Illinois vs Eastern Illinois | moneyline: Northern Illinois | kalshi | $33k | -567 |  |  | +0.0c | yes | pending |
-| Nov 28 1:30AM | NCAAB | Liberty vs UNC Wilmington | moneyline: UNC Wilmington | kalshi | $31k | -223 |  |  | -4.0c |  | pending |
+| Nov 28 1:30AM | NCAAB | Liberty vs UNC Wilmington | moneyline: UNC Wilmington | kalshi | $31k | -223 |  |  | -5.0c |  | pending |
 | Nov 28 1:30AM | NCAAB | Delaware St. vs North Carolina A&T | moneyline: North Carolina A&T | kalshi | $28k | -567 |  |  | +0.0c |  | pending |
 | Nov 27 8:40PM | NCAAB | Louisville @ Tennessee | moneyline: LOU (0) | novig | $38k | -156 | ✅ kalshi,prophetx | ✅ | +0.0c | yes | W |
 | Nov 27 8:00PM | NCAAB | Texas Tech @ San Diego State | moneyline: TTU (0) | novig | $26k | -335 | ✅ kalshi | ✅ | +1.0c | yes | W |
@@ -206,7 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 24 12:30AM | NCAAB | Binghamton vs Lehigh | moneyline: Lehigh | kalshi | $154k | -355 |  |  | +1.0c |  | L |
 | Nov 23 8:40PM | NCAAB | Seattle vs Loyola Chicago | moneyline: Loyola Chicago | kalshi | $28k | +108 | ✅ novig |  | +0.0c |  | L |
 | Nov 23 8:20PM | NCAAB | FDU vs Iona | moneyline: FDU | kalshi | $62k | -270 |  |  | +10.0c | yes | W |
-| Nov 23 7:20PM | NCAAB | Texas A&M-Corpus Christi vs Wichita St.: Point Total | total: NOT Over 141.5 points | kalshi | $28k | -108 |  |  | +0.0c |  | L |
-| Nov 23 6:00PM | NCAAB | UNC Greensboro @ Pepperdine | moneyline: Pepperdine (0) | novig | $33k | -525 | ✅ kalshi,prophetx |  | +0.0c | yes | W |
-| Nov 23 6:00PM | NCAAB | Central Arkansas @ North Florida | moneyline: CARK (0) | novig | $39k | -344 |  |  | -0.5c |  | W |
-| Nov 23 2:10PM | NCAAB | Middle Tennessee @ Southern Illinois | spread: Southern Illinois -3.5 (-3.5) | novig | $25k | -108 |  | ✅ | +0.0c |  | L |

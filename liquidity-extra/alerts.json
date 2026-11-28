@@ -1,6 +1,800 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-11-28T19:20:23Z",
+   "base_depth": 123279,
+   "best_price": 0.7,
+   "best_price_american": -233,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.71,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-11-28",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 5340,
+     "new_this_side": 31092,
+     "other_side": 35427,
+     "other_side_all_levels": 61891,
+     "ratio": 1.4,
+     "this_side": 51239,
+     "this_side_all_levels": 162580
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "Utah Valley (0)",
+     "price": 0.7,
+     "this_side": 21463
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Utah Valley",
+     "price": 0.7015,
+     "this_side": 5051
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 613.24,
+    "volume_24h_fp": 609.96,
+    "volume_fp": 613.24
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 31.76,
+    "volume_fp": 0.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 613.24,
+    "volume_24h_fp": 578.2,
+    "volume_fp": 613.24
+   },
+   "fade_price": 0.3,
+   "first_seen_utc": "2026-11-28T19:10:24Z",
+   "game": "San Jose St. vs Utah Valley",
+   "game_surge_books": [],
+   "game_x": 1.34,
+   "key": "kalshi|KXNCAAMBGAME-26NOV28SJSUUVU|ml|1",
+   "lead_min": 100,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 31092,
+   "new_x": 0.47,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 613.24,
+      "volume_24h_fp": 609.96,
+      "volume_fp": 613.24
+     },
+     "game_normal": 121154,
+     "game_x": 1.34,
+     "normal": 66204,
+     "now": 162580,
+     "type": "ML",
+     "x": 2.46
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 845644.0,
+      "volume": 1188316.0
+     },
+     "game_normal": 20805,
+     "game_x": 1.06,
+     "normal": 4309,
+     "now": 22082,
+     "type": "ML",
+     "x": 5.12
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 6198,
+     "game_x": 0.82,
+     "normal": 1147,
+     "now": 5086,
+     "type": "ML",
+     "x": 4.44
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.71,
+   "price_american": -245,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.71,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -250
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -250
+    },
+    "betopenly": {
+     "point": null,
+     "price": -230
+    },
+    "betrivers": {
+     "point": null,
+     "price": -245
+    },
+    "betus": {
+     "point": null,
+     "price": -250
+    },
+    "bovada": {
+     "point": null,
+     "price": -240
+    },
+    "circasports": {
+     "point": null,
+     "price": -240
+    },
+    "draftkings": {
+     "point": null,
+     "price": -250
+    },
+    "fanatics": {
+     "point": null,
+     "price": -260
+    },
+    "fanduel": {
+     "point": null,
+     "price": -245
+    },
+    "kalshi": {
+     "point": null,
+     "price": -245
+    },
+    "lowvig": {
+     "point": null,
+     "price": -250
+    },
+    "novig": {
+     "point": null,
+     "price": -233
+    },
+    "polymarket": {
+     "point": null,
+     "price": -233
+    },
+    "prophetx": {
+     "point": null,
+     "price": -235
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -250
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26NOV28SJSUUVU-UVU"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "novig"
+   ],
+   "second_book_fresh": false,
+   "second_book_status": "ok",
+   "sharp_agree": [
+    "Utah Valley Wolverines -5.5 (-111)"
+   ],
+   "sharp_oppose": [],
+   "side": "Utah Valley",
+   "side_label": "Utah Valley",
+   "size_x": 2.46,
+   "start_source": "odds",
+   "start_utc": "2026-11-28T21:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "San Jose St.",
+    "Utah Valley"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-11-28T19:20:23Z",
+   "base_depth": 138280,
+   "best_price": 0.6712,
+   "best_price_american": -204,
+   "best_price_book": "prophetx",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.66,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-11-28",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 7187,
+     "new_this_side": 25063,
+     "other_side": 45037,
+     "other_side_all_levels": 89489,
+     "ratio": 1.0,
+     "this_side": 44957,
+     "this_side_all_levels": 169479
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Drake",
+     "price": 0.6667,
+     "this_side": 4362
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 881.25,
+    "volume_24h_fp": 581.89,
+    "volume_fp": 896.16
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 314.27,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 314.27
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 566.98,
+    "volume_24h_fp": 581.89,
+    "volume_fp": 581.89
+   },
+   "fade_price": 0.34,
+   "first_seen_utc": "2026-11-28T19:10:24Z",
+   "game": "North Dakota St. vs Drake",
+   "game_surge_books": [],
+   "game_x": 1.34,
+   "key": "kalshi|KXNCAAMBGAME-26NOV28NDSUDRKE|ml|1",
+   "lead_min": 220,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 25063,
+   "new_x": 0.38,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 881.25,
+      "volume_24h_fp": 581.89,
+      "volume_fp": 896.16
+     },
+     "game_normal": 126926,
+     "game_x": 1.34,
+     "normal": 66204,
+     "now": 169479,
+     "type": "ML",
+     "x": 2.56
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 3328,
+     "game_x": 1.31,
+     "normal": 1147,
+     "now": 4363,
+     "type": "ML",
+     "x": 3.8
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.66,
+   "price_american": -194,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.66,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -220
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -220
+    },
+    "betopenly": {
+     "point": null,
+     "price": -214
+    },
+    "betrivers": {
+     "point": null,
+     "price": -240
+    },
+    "betus": {
+     "point": null,
+     "price": -215
+    },
+    "bovada": {
+     "point": null,
+     "price": -210
+    },
+    "circasports": {
+     "point": null,
+     "price": -215
+    },
+    "draftkings": {
+     "point": null,
+     "price": -225
+    },
+    "fanatics": {
+     "point": null,
+     "price": -220
+    },
+    "fanduel": {
+     "point": null,
+     "price": -210
+    },
+    "kalshi": {
+     "point": null,
+     "price": -203
+    },
+    "lowvig": {
+     "point": null,
+     "price": -220
+    },
+    "novig": {
+     "point": null,
+     "price": -199
+    },
+    "polymarket": {
+     "point": null,
+     "price": -194
+    },
+    "prophetx": {
+     "point": null,
+     "price": -200
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -225
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26NOV28NDSUDRKE-DRKE"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Drake",
+   "side_label": "Drake",
+   "size_x": 2.56,
+   "start_source": "odds",
+   "start_utc": "2026-11-28T23:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "prophetx"
+   ],
+   "teams": [
+    "North Dakota St.",
+    "Drake"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-11-28T19:20:23Z",
+   "base_depth": 95484,
+   "best_price": 0.72,
+   "best_price_american": -257,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.72,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-11-28",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 4000,
+     "new_this_side": 28823,
+     "other_side": 11630,
+     "other_side_all_levels": 34149,
+     "ratio": 3.0,
+     "this_side": 34657,
+     "this_side_all_levels": 124943
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "LAF (0)",
+     "price": 0.72,
+     "this_side": 8309
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Lafayette",
+     "price": 0.726,
+     "this_side": 1723
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 286.32,
+    "volume_24h_fp": 286.32,
+    "volume_fp": 286.32
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 0.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 286.32,
+    "volume_24h_fp": 286.32,
+    "volume_fp": 286.32
+   },
+   "fade_price": 0.29,
+   "first_seen_utc": "2026-11-28T19:10:24Z",
+   "game": "Maine vs Lafayette",
+   "game_surge_books": [],
+   "game_x": 1.37,
+   "key": "kalshi|KXNCAAMBGAME-26NOV28MELAF|ml|1",
+   "lead_min": 130,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 28823,
+   "new_x": 0.44,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 286.32,
+      "volume_24h_fp": 286.32,
+      "volume_fp": 286.32
+     },
+     "game_normal": 91260,
+     "game_x": 1.37,
+     "normal": 66204,
+     "now": 124943,
+     "type": "ML",
+     "x": 1.89
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 417697.0,
+      "volume": 419105.0
+     },
+     "game_normal": 7692,
+     "game_x": 1.18,
+     "normal": 4309,
+     "now": 9058,
+     "type": "ML",
+     "x": 2.1
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 1686,
+     "game_x": 1.02,
+     "normal": 1147,
+     "now": 1724,
+     "type": "ML",
+     "x": 1.5
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.72,
+   "price_american": -257,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.72,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -295
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -300
+    },
+    "betrivers": {
+     "point": null,
+     "price": -335
+    },
+    "bovada": {
+     "point": null,
+     "price": -285
+    },
+    "circasports": {
+     "point": null,
+     "price": -280
+    },
+    "draftkings": {
+     "point": null,
+     "price": -290
+    },
+    "fanatics": {
+     "point": null,
+     "price": -300
+    },
+    "fanduel": {
+     "point": null,
+     "price": -255
+    },
+    "kalshi": {
+     "point": null,
+     "price": -257
+    },
+    "lowvig": {
+     "point": null,
+     "price": -300
+    },
+    "novig": {
+     "point": null,
+     "price": -264
+    },
+    "polymarket": {
+     "point": null,
+     "price": -257
+    },
+    "prophetx": {
+     "point": null,
+     "price": -265
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -285
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26NOV28MELAF-LAF"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Lafayette",
+   "side_label": "Lafayette",
+   "size_x": 1.89,
+   "start_source": "odds",
+   "start_utc": "2026-11-28T21:30:00Z",
+   "surge_books": [
+    "novig"
+   ],
+   "teams": [
+    "Maine",
+    "Lafayette"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-11-28T19:20:23Z",
+   "base_depth": 149097,
+   "best_price": 0.63,
+   "best_price_american": -170,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.63,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-11-28",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 6524,
+     "new_this_side": 26828,
+     "other_side": 18834,
+     "other_side_all_levels": 81098,
+     "ratio": 3.4,
+     "this_side": 64010,
+     "this_side_all_levels": 175796
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "AMER (0)",
+     "price": 0.63,
+     "this_side": 14908
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "American University",
+     "price": 0.6324,
+     "this_side": 1454
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 9179.57,
+    "volume_24h_fp": 9768.85,
+    "volume_fp": 9807.85
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 0.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 9179.57,
+    "volume_24h_fp": 9768.85,
+    "volume_fp": 9807.85
+   },
+   "fade_price": 0.38,
+   "first_seen_utc": "2026-11-28T19:10:24Z",
+   "game": "UMass Lowell vs American",
+   "game_surge_books": [],
+   "game_x": 1.43,
+   "key": "kalshi|KXNCAAMBGAME-26NOV28MASSLAMER|ml|1",
+   "lead_min": 100,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 26828,
+   "new_x": 0.41,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 9179.57,
+      "volume_24h_fp": 9768.85,
+      "volume_fp": 9807.85
+     },
+     "game_normal": 123222,
+     "game_x": 1.43,
+     "normal": 66204,
+     "now": 175796,
+     "type": "ML",
+     "x": 2.66
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 3072260.0,
+      "volume": 3983316.0
+     },
+     "game_normal": 22806,
+     "game_x": 1.06,
+     "normal": 4309,
+     "now": 24226,
+     "type": "ML",
+     "x": 5.62
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 1659,
+     "game_x": 0.9,
+     "normal": 1147,
+     "now": 1490,
+     "type": "ML",
+     "x": 1.3
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.63,
+   "price_american": -170,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.63,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -185
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -175
+    },
+    "betopenly": {
+     "point": null,
+     "price": -188
+    },
+    "betrivers": {
+     "point": null,
+     "price": -190
+    },
+    "bovada": {
+     "point": null,
+     "price": -185
+    },
+    "circasports": {
+     "point": null,
+     "price": -180
+    },
+    "draftkings": {
+     "point": null,
+     "price": -180
+    },
+    "fanatics": {
+     "point": null,
+     "price": -180
+    },
+    "fanduel": {
+     "point": null,
+     "price": -178
+    },
+    "kalshi": {
+     "point": null,
+     "price": -170
+    },
+    "lowvig": {
+     "point": null,
+     "price": -175
+    },
+    "novig": {
+     "point": null,
+     "price": -170
+    },
+    "polymarket": {
+     "point": null,
+     "price": -170
+    },
+    "prophetx": {
+     "point": null,
+     "price": -172
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -180
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26NOV28MASSLAMER-AMER"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "novig"
+   ],
+   "second_book_fresh": false,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [
+    "UMass Lowell River Hawks +4.5 (-111)"
+   ],
+   "side": "American",
+   "side_label": "American",
+   "size_x": 2.66,
+   "start_source": "odds",
+   "start_utc": "2026-11-28T21:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig"
+   ],
+   "teams": [
+    "UMass Lowell",
+    "American"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-11-28T18:20:26Z",
    "base_depth": 260736,
    "best_price": 0.6818,
@@ -669,7 +1463,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 2867.05,
-    "volume_24h_fp": 2974.92,
+    "volume_24h_fp": 2976.73,
     "volume_fp": 2978.8199999999997
    },
    "ex_stats_first": {
@@ -1075,7 +1869,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 2427.42,
-    "volume_24h_fp": 2835.79,
+    "volume_24h_fp": 2855.46,
     "volume_fp": 2869.3599999999997
    },
    "ex_stats_first": {
@@ -1504,9 +2298,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 9540.01,
+    "open_interest_fp": 9559.01,
     "volume_24h_fp": 10265.53,
-    "volume_fp": 10270.28
+    "volume_fp": 10289.28
    },
    "ex_stats_first": {
     "open_interest_fp": 8978.63,
@@ -1714,7 +2508,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 1152.31,
-    "volume_24h_fp": 1148.8500000000001,
+    "volume_24h_fp": 1152.31,
     "volume_fp": 1162.31
    },
    "ex_stats_first": {
@@ -1901,9 +2695,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 1540.65,
-    "volume_24h_fp": 1724.1799999999998,
-    "volume_fp": 1724.78
+    "open_interest_fp": 1548.29,
+    "volume_24h_fp": 1724.78,
+    "volume_fp": 1732.42
    },
    "ex_stats_first": {
     "open_interest_fp": 582.63,
@@ -2102,7 +2896,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 1888.49,
-    "volume_24h_fp": 2071.32,
+    "volume_24h_fp": 2073.66,
     "volume_fp": 2081.49
    },
    "ex_stats_first": {
@@ -2308,8 +3102,8 @@
     "volume": 867499.0
    },
    "ex_stats_close": {
-    "openInterest": 3804515.0,
-    "volume": 3864470.0
+    "openInterest": 3812257.0,
+    "volume": 3872212.0
    },
    "ex_stats_first": {
     "openInterest": 467888.0,
@@ -2835,8 +3629,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 372946.0,
-    "volume": 373534.0
+    "openInterest": 373064.0,
+    "volume": 373652.0
    },
    "ex_stats_first": {
     "openInterest": 76931.0,
@@ -3051,6 +3845,7 @@
     "volume_fp": 15930.810000000001
    },
    "fade_price": 0.44,
+   "fade_units": 1.19,
    "first_seen_utc": "2026-11-28T14:45:10Z",
    "game": "St. Thomas vs Princeton",
    "game_surge_books": [
@@ -3167,12 +3962,13 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNCAAMBGAME-26NOV28USTPRIN-UST"
    },
-   "result": null,
+   "result": "L",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 2,
+   "settle_tries": 3,
+   "settled_utc": "2026-11-28T19:20:23Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "St. Thomas",
@@ -3190,7 +3986,7 @@
     "Princeton"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-11-28T14:50:19Z",
@@ -3245,7 +4041,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 3520.54,
-    "volume_24h_fp": 3493.07,
+    "volume_24h_fp": 3494.4900000000002,
     "volume_fp": 3532.15
    },
    "ex_stats_first": {
@@ -3651,9 +4447,9 @@
     "volume_fp": 3.4
    },
    "ex_stats_close": {
-    "open_interest_fp": 1494.28,
-    "volume_24h_fp": 1528.4599999999998,
-    "volume_fp": 1537.8700000000001
+    "open_interest_fp": 1734.46,
+    "volume_24h_fp": 1537.8700000000001,
+    "volume_fp": 1779.8100000000002
    },
    "ex_stats_first": {
     "open_interest_fp": 471.61,
@@ -3780,7 +4576,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 28419.75,
-    "volume_24h_fp": 29212.190000000002,
+    "volume_24h_fp": 29214.920000000002,
     "volume_fp": 29231.88
    },
    "ex_stats_first": {
@@ -3981,7 +4777,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 1223.1299999999999,
-    "volume_24h_fp": 1057.29,
+    "volume_24h_fp": 1062.23,
     "volume_fp": 1269.1299999999999
    },
    "ex_stats_first": {
@@ -4413,7 +5209,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 1320.1000000000001,
-    "volume_24h_fp": 1831.8500000000001,
+    "volume_24h_fp": 1833.21,
     "volume_fp": 1839.21
    },
    "ex_stats_first": {
@@ -4823,7 +5619,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 502.61,
-    "volume_24h_fp": 569.27,
+    "volume_24h_fp": 672.61,
     "volume_fp": 672.61
    },
    "ex_stats_first": {
@@ -5772,7 +6568,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 1255.3600000000001,
-    "volume_24h_fp": 1120.15,
+    "volume_24h_fp": 1121.3100000000002,
     "volume_fp": 1260.3600000000001
    },
    "ex_stats_first": {
@@ -5941,9 +6737,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 2036.79,
-    "volume_24h_fp": 1815.13,
-    "volume_fp": 2099.09
+    "open_interest_fp": 2067.66,
+    "volume_24h_fp": 1990.1100000000001,
+    "volume_fp": 2129.96
    },
    "ex_stats_first": {
     "open_interest_fp": 982.58,
@@ -6099,8 +6895,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.65,
-   "clv_cents": -4.0,
+   "close_price": 0.64,
+   "clv_cents": -5.0,
    "confirmed_after_min": 10,
    "date": "2026-11-28",
    "depth_by_book": {
@@ -6131,9 +6927,9 @@
     "volume_fp": 7.09
    },
    "ex_stats_close": {
-    "open_interest_fp": 3103.67,
-    "volume_24h_fp": 2982.73,
-    "volume_fp": 3232.6
+    "open_interest_fp": 3211.2799999999997,
+    "volume_24h_fp": 3232.6,
+    "volume_fp": 3340.21
    },
    "ex_stats_first": {
     "open_interest_fp": 195.88,
