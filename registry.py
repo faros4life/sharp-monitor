@@ -690,6 +690,31 @@ def put_tokens(toks, outcome="seen"):
     return _commit(merge)
 
 
+def reopen_tokens(drop, add, outcome="reopened"):
+    """Drop handled tokens and write retry tokens in ONE commit (Peter, Nov 29).
+
+    put_tokens is additive and mark_handled only overwrites, so neither can UN-handle a play. This
+    can, and it is the only function that may: a play is re-opened solely on the writeback's own
+    proven-refusal decision, which already demands positive proof that nothing reached the venue.
+
+    One commit on purpose. Dropping the xpid in one write and adding the xrty in another leaves a
+    window where a crash re-opens the play with no alert suppression, and the LIVE PLAY alert then
+    repeats every run - the exact failure retry_tok() exists to prevent."""
+    drop = sorted({str(t) for t in drop if t})
+    add = sorted({str(t) for t in add if t})
+    if not drop and not add:
+        return True
+    ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    def merge(d):
+        h = d.setdefault("handled", {})
+        for t in drop:
+            h.pop(t, None)
+        for t in add:
+            h[t] = {"outcome": outcome, "ts": ts}
+    return _commit(merge)
+
+
 NOTIFY_STALE_MIN = 15   # a 'pending' claim older than this is an interrupted send, not a live one
 
 
