@@ -119,6 +119,51 @@ ck("the executor's live_more re-find uses both identities too",
    'for k in ("client_id", "order_id")' in src[i:i + 1400], True)
 
 print()
+print("7. a refusal proven AFTER the run re-opens the play (Peter, 29 Nov)")
+print("=" * 78)
+# The 12K play on SF 49ers +1.5 -100 was dispatched 06:16:06Z and looked placed, so the run wrote a
+# real xpid. Novig's REJECTED with zero filled was only readable at 06:20:18Z. order_retryable()
+# correctly declined in-run on uncertainty, and nothing revisited it once the proof arrived - so the
+# play was lost for good, with no resting fallback either.
+import registry
+import executor as ex
+
+STORE = {"handled": {}}
+
+
+def fake_commit(merge):
+    merge(STORE)
+    return True
+
+
+registry._commit = fake_commit
+KEY = "nfl|seattle seahawks @ san francisco 49ers|side|san francisco 49ers"
+LANE = "12k|" + KEY
+STORE["handled"] = {ex.pid(KEY): {"outcome": "placed"}, ex.pid(LANE): {"outcome": "placed"}}
+ck("the play starts out handled under both keys",
+   all(ex.pid(k) in STORE["handled"] for k in (KEY, LANE)), True)
+registry.reopen_tokens({ex.pid(k) for k in (KEY, LANE)}, {ex.retry_tok(k) for k in (KEY, LANE)})
+ck("the xpid is gone, so already_handled() stops blocking the play",
+   any(ex.pid(k) in STORE["handled"] for k in (KEY, LANE)), False)
+ck("the xrty is written, so the phone alert does not repeat every run",
+   all(ex.retry_tok(k) in STORE["handled"] for k in (KEY, LANE)), True)
+ck("an xrty is NOT an xpid (already_handled must not read it as handled)",
+   ex.retry_tok(KEY).startswith("xpid"), False)
+# One commit, or a crash between two writes re-opens the play with no alert suppression.
+calls = []
+registry._commit = lambda merge: (calls.append(1), merge(STORE), True)[-1]
+registry.reopen_tokens({"xpidaaaaaaaaaaaa"}, {"xrtyaaaaaaaaaaaa"})
+ck("drop and add happen in ONE commit", len(calls), 1)
+ck("a no-op asks the store for nothing", (registry.reopen_tokens(set(), set()), len(calls))[1], 1)
+# It must re-open only on the writeback's own proven-refusal decision, never on a bare status.
+src = open("executor.py").read()
+j = src.find("if registry.release_submission(_rk, cid):")
+ck("re-open is wired INSIDE the proven-release branch, not beside it",
+   0 < j < src.find("registry.reopen_tokens(") < j + 2600, True)
+ck("and it re-opens rather than re-placing (no venue call introduced)",
+   "novig_place" in src[j:src.find("registry.reopen_tokens(") + 400], False)
+
+print()
 print("=" * 78)
 print(f"PASS {len(OK)}   FAIL {len(BAD)}")
 for x in BAD:
