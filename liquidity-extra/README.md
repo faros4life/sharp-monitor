@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Sun Nov 29, 4:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 24.
+Updated Sun Nov 29, 4:30 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 23.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 590-347 (-27.93u flat) | rule met: 153-97
+**Record:** 591-347 (-26.90u flat) | rule met: 154-97
 
-**Fade (paper, betting against the print):** 322-555 (+14.37u flat, after fees)
+**Fade (paper, betting against the print):** 322-556 (+13.37u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -15,7 +15,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 29 10:00AM | NCAAB | Quinnipiac @ Yale | moneyline: YALE (0) | novig | $31k | -471 |  |  | -2.5c |  | pending |
 | Nov 29 10:00AM | NCAAB | Dartmouth @ Appalachian State | moneyline: APP (0) | novig | $36k | -400 |  | ❌ | -3.0c | yes | W |
 | Nov 29 10:00AM | NCAAB | UTSA vs SIU Edwardsville | moneyline: UTSA | kalshi | $51k | -108 | ✅ novig |  | +1.0c |  | pending |
-| Nov 29 10:00AM | NCAAB | Utah St. vs New Mexico | moneyline: New Mexico | kalshi | $69k | +104 | ✅ novig |  | +6.0c |  | pending |
+| Nov 29 10:00AM | NCAAB | Utah St. vs New Mexico | moneyline: New Mexico | kalshi | $69k | +104 | ✅ novig |  | +6.0c |  | W |
 | Nov 29 10:00AM | NCAAB | Radford vs UMass Lowell | moneyline: UMass Lowell | kalshi | $71k | -113 |  |  | -1.0c |  | L |
 | Nov 29 10:00AM | NCAAB | Loyola Chicago vs UMass | moneyline: Loyola Chicago | kalshi | $42k | -113 |  |  | -45.0c | yes | pending |
 | Nov 29 10:00AM | NCAAB | Iona vs Bryant | moneyline: Iona | kalshi | $87k | +113 | ✅ novig |  | +2.0c |  | pending |
