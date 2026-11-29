@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Nov 29, 2:50 PM ET. This run: 0 new, 1 not confirmed, 1 pending. Open alerts: 100.
+Updated Sun Nov 29, 2:55 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 101.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Nov 29 2:55PM | NBA | Atlanta vs New York | moneyline: New York | kalshi | $65k | -186 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Nov 29 1:50PM | NHL | Minnesota vs Chicago: Total Goals | total: NOT Over 5.5 goals scored | kalshi | $37k | +113 | ✅ novig |  | +0.0c |  | pending |
 | Nov 29 1:45PM | NBA | Los Angeles L vs Memphis: Spread | spread: NOT Los Angeles L wins by over 4.5 points | kalshi | $56k | -104 |  |  | -2.0c |  | pending |
 | Nov 29 1:45PM | NBA | Boston vs San Antonio: Spread | spread: NOT San Antonio wins by over 4.5 points | kalshi | $47k | -100 |  | ✅ | +4.0c |  | pending |
@@ -82,7 +83,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 28 10:55PM | NBA | Minnesota vs Sacramento | moneyline: Minnesota | kalshi | $50k | -300 |  |  | +1.0c | yes | pending |
 | Nov 28 10:45PM | NBA | New Orleans vs Portland | moneyline: Portland | kalshi | $42k | -376 |  |  | +0.0c | yes | pending |
 | Nov 28 10:30PM | NFL | New Orleans vs Cincinnati | moneyline: Cincinnati | kalshi | $178k | -525 | ✅ novig,prophetx |  | -3.0c | yes | pending |
-| Nov 28 10:05PM | NFL | Seattle vs San Francisco | moneyline: San Francisco | kalshi | $126k | +108 |  |  | +0.0c | yes | pending |
+| Nov 28 10:05PM | NFL | Seattle vs San Francisco | moneyline: San Francisco | kalshi | $126k | +108 |  |  | +1.0c | yes | pending |
 | Nov 28 9:50PM | NHL | Edmonton vs Seattle: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $46k | -113 | ✅ novig,prophetx |  | +0.0c | yes | W |
 | Nov 28 9:45PM | NFL | New York G vs Indianapolis | moneyline: New York G | kalshi | $223k | -245 | ✅ novig,prophetx |  | -6.0c | yes | pending |
 | Nov 28 9:45PM | NBA | Phoenix vs Utah | moneyline: Phoenix | kalshi | $45k | -186 |  |  | -1.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 28 12:15PM | NCAAF | Duke @ Wake Forest | moneyline: WAKE (0) | novig | $28k | -567 |  |  | +0.5c | yes | W |
 | Nov 28 12:10PM | NCAAF | Kansas St. vs Iowa St. | moneyline: Iowa St. | kalshi | $246k | -213 | ✅ novig,prophetx | ✅ | +1.0c |  | W |
 | Nov 28 12:00PM | NCAAF | Washington at Oregon | moneyline: Oregon | prophetx | $41k | -510 | ✅ novig |  | -1.3c | yes | L |
-| Nov 28 11:55AM | NCAAF | LSU at Arkansas | moneyline: LSU | prophetx | $72k | -560 | ✅ kalshi,novig |  | +0.0c |  | W |
