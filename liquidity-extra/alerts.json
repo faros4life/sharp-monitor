@@ -1,6 +1,199 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-11-29T03:00:28Z",
+   "base_depth": 65529,
+   "best_price": 0.495,
+   "best_price_american": 102,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": true,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.5,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-11-28",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 10760,
+     "new_this_side": 37335,
+     "other_side": 23617,
+     "other_side_all_levels": 105141,
+     "ratio": 2.2,
+     "this_side": 51976,
+     "this_side_all_levels": 113656
+    },
+    "novig": {
+     "heavier_side": false,
+     "label": "Creighton +5.5 (-5.5)",
+     "price": 0.495,
+     "this_side": 8426
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 70105.39,
+    "volume_24h_fp": 80614.2,
+    "volume_fp": 89185.95
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 10826.42,
+    "volume_24h_fp": 7662.05,
+    "volume_fp": 14763.36
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 59278.97,
+    "volume_24h_fp": 72952.15,
+    "volume_fp": 74422.59
+   },
+   "fade_price": 0.52,
+   "first_seen_utc": "2026-11-29T02:50:19Z",
+   "game": "Louisville vs Creighton: Spread",
+   "game_surge_books": [
+    "novig"
+   ],
+   "game_x": 1.79,
+   "key": "kalshi|{\"kalshi_side\": \"no\", \"market_ticker\": \"KXNCAAMBSPREAD-26NOV28LOUCREI-LOU6\"}",
+   "lead_min": 30,
+   "league": "NCAAB",
+   "line": 5.5,
+   "market": "spread",
+   "new_money": 37335,
+   "new_x": 4.88,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 70105.39,
+      "volume_24h_fp": 80614.2,
+      "volume_fp": 89185.95
+     },
+     "game_normal": 63518,
+     "game_x": 1.79,
+     "normal": 7646,
+     "now": 113656,
+     "type": "SPREAD",
+     "x": 14.86
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 1638747.0,
+      "volume": 2353815.0
+     },
+     "game_normal": 7322,
+     "game_x": 2.25,
+     "normal": 1009,
+     "now": 16467,
+     "type": "SPREAD",
+     "x": 16.33
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.5,
+   "price_american": -100,
+   "price_rule": "ok",
+   "price_when_first_seen": 0.5,
+   "prices_by_book": {
+    "betmgm": {
+     "point": 5.5,
+     "price": -105
+    },
+    "betonlineag": {
+     "point": 5.5,
+     "price": -108
+    },
+    "betopenly": {
+     "point": 6.0,
+     "price": -106
+    },
+    "betrivers": {
+     "point": 5.5,
+     "price": -107
+    },
+    "betus": {
+     "point": 5.5,
+     "price": -110
+    },
+    "bovada": {
+     "point": 6.5,
+     "price": -110
+    },
+    "circasports": {
+     "point": 6.0,
+     "price": -110
+    },
+    "draftkings": {
+     "point": 6.5,
+     "price": -112
+    },
+    "fanatics": {
+     "point": 6.5,
+     "price": -115
+    },
+    "fanduel": {
+     "point": 5.5,
+     "price": -102
+    },
+    "kalshi": {
+     "point": 5.5,
+     "price": 100
+    },
+    "lowvig": {
+     "point": 5.5,
+     "price": -104
+    },
+    "novig": {
+     "point": 31.5,
+     "price": -100000
+    },
+    "polymarket": {
+     "point": 5.5,
+     "price": 104
+    },
+    "prophetx": {
+     "point": 5.5,
+     "price": 103
+    },
+    "williamhill_us": {
+     "point": 5.5,
+     "price": -110
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "no",
+    "market_ticker": "KXNCAAMBSPREAD-26NOV28LOUCREI-LOU6"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [
+    "Louisville Cardinals -4.5 (-110)"
+   ],
+   "side": "Creighton",
+   "side_label": "NOT Louisville wins by over 5.5 points",
+   "size_x": 14.86,
+   "start_source": "odds",
+   "start_utc": "2026-11-29T03:30:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig"
+   ],
+   "teams": [
+    "Louisville",
+    "Creighton"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-11-28T23:10:20Z",
    "base_depth": 121517,
    "best_price": 0.56,
@@ -627,6 +820,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Minnesota",
@@ -3837,12 +4031,14 @@
     "volume": 527706.0
    },
    "fade_price": 0.28,
+   "fade_units": 2.57,
    "first_seen_utc": "2026-11-28T14:50:19Z",
    "game": "Portland State @ Southern Illinois",
    "game_surge_books": [
     "novig"
    ],
    "game_x": 3.43,
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2153a-7c9e-7c00-b34a-6611c73943bb\", \"outcome_id\": \"01a2153a-7c9e-7c00-b34a-66210ceb485a\"}",
    "lead_min": 539,
    "league": "NCAAB",
@@ -3961,14 +4157,15 @@
     "market_id": "01a2153a-7c9e-7c00-b34a-6611c73943bb",
     "outcome_id": "01a2153a-7c9e-7c00-b34a-66210ceb485a"
    },
-   "result": null,
+   "result": "L",
    "rule_met": true,
    "second_book": [
     "kalshi"
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
+   "settled_utc": "2026-11-29T03:00:28Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Southern Illinois",
@@ -3987,7 +4184,7 @@
     "Southern Illinois"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-11-28T15:00:30Z",
@@ -4047,6 +4244,7 @@
     "volume": 42707.0
    },
    "fade_price": 0.215,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-11-28T14:50:19Z",
    "game": "Rider @ Army",
    "game_surge_books": [
@@ -4054,6 +4252,7 @@
     "prophetx"
    ],
    "game_x": 3.38,
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2153a-7c2b-7b40-ba4e-e20765e5a366\", \"outcome_id\": \"01a2153a-7c2b-7b40-ba4e-e21e5b714d5e\"}",
    "lead_min": 539,
    "league": "NCAAB",
@@ -4168,14 +4367,15 @@
     "market_id": "01a2153a-7c2b-7b40-ba4e-e20765e5a366",
     "outcome_id": "01a2153a-7c2b-7b40-ba4e-e21e5b714d5e"
    },
-   "result": null,
+   "result": "W",
    "rule_met": true,
    "second_book": [
     "kalshi"
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
+   "settled_utc": "2026-11-29T03:00:28Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Army",
@@ -4194,7 +4394,7 @@
     "Army"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.27
   },
   {
    "alerted_utc": "2026-11-28T15:00:30Z",
