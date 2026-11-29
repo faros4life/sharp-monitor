@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Nov 29, 3:45 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 100.
+Updated Sun Nov 29, 3:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 100.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -18,7 +18,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 29 1:20PM | NFL | New England Patriots @ Los Angeles Chargers | spread: NE -3.5 (3.5) | novig | $66k | +113 |  | ✅ | +0.0c |  | pending |
 | Nov 29 12:50PM | NFL | Baltimore vs Houston: Total Points | total: Over 47.5 points | kalshi | $169k | -113 |  |  | +0.0c | yes | pending |
 | Nov 29 12:45PM | NFL | New York Giants at Indianapolis Colts | moneyline: New York Giants | prophetx | $28k | -190 | ✅ kalshi | ❌ | -0.7c |  | pending |
-| Nov 29 12:45PM | NBA | Los Angeles C vs Golden State | moneyline: Golden State | kalshi | $60k | -138 | ✅ novig,prophetx |  | +1.0c | yes | pending |
+| Nov 29 12:45PM | NBA | Los Angeles C vs Golden State | moneyline: Golden State | kalshi | $60k | -138 | ✅ novig,prophetx |  | +0.0c | yes | pending |
 | Nov 29 12:40PM | NFL | New York Giants @ Indianapolis Colts | spread: IND +3.5 (3.5) | novig | $41k | -100 | ✅ kalshi | ✅ | +0.5c |  | pending |
 | Nov 29 12:35PM | NFL | New Orleans Saints @ Cincinnati Bengals | spread: CIN -8.5 (-8.5) | novig | $29k | -104 |  |  | +0.0c |  | pending |
 | Nov 29 12:35PM | NFL | Tennessee Titans @ Jacksonville Jaguars | spread: JAX -13.5 (-13.5) | novig | $55k | -104 | ✅ kalshi,prophetx | ❌ | +0.0c |  | pending |
