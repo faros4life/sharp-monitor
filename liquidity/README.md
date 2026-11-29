@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Nov 29, 12:20 AM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 59.
+Updated Sun Nov 29, 12:25 AM ET. This run: 2 new, 0 not confirmed, 1 pending. Open alerts: 61.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,14 +10,16 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Nov 29 12:25AM | NFL | Washington vs Arizona: Total Points | total: NOT Over 41.5 points | kalshi | $37k | +104 |  |  | +0.0c |  | pending |
+| Nov 29 12:25AM | NFL | Washington vs Arizona | moneyline: Washington | kalshi | $355k | -285 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Nov 29 12:15AM | NFL | Tennessee vs Jacksonville: Total Points | total: Over 48.5 points | kalshi | $30k | +104 | ✅ novig |  | +0.0c |  | pending |
-| Nov 28 11:20PM | NFL | Washington Commanders @ Arizona Cardinals | spread: ARI +6.5 (6.5) | novig | $28k | -102 | ✅ kalshi,prophetx |  | +0.5c |  | pending |
+| Nov 28 11:20PM | NFL | Washington Commanders @ Arizona Cardinals | spread: ARI +6.5 (6.5) | novig | $28k | -102 | ✅ kalshi,prophetx |  | +1.0c |  | pending |
 | Nov 28 11:15PM | NBA | Boston vs San Antonio | moneyline: Boston | kalshi | $30k | +178 |  |  | +0.0c |  | pending |
 | Nov 28 11:05PM | NFL | New York G vs Indianapolis: Spread | spread: NOT New York G wins by over 5.5 points | kalshi | $85k | -108 |  |  | +0.0c | yes | pending |
 | Nov 28 10:55PM | NHL | Vancouver vs Boston | moneyline: Boston | kalshi | $35k | -257 | ✅ novig |  | +0.0c |  | pending |
 | Nov 28 10:55PM | NFL | New England vs Los Angeles C | moneyline: New England | kalshi | $110k | -163 | ✅ novig,prophetx | ✅ | +0.0c | yes | pending |
 | Nov 28 10:55PM | NBA | Orlando vs Detroit | moneyline: Detroit | kalshi | $89k | -170 |  |  | +1.0c |  | pending |
-| Nov 28 10:55PM | NBA | Minnesota vs Sacramento | moneyline: Minnesota | kalshi | $50k | -300 |  |  | +0.0c |  | pending |
+| Nov 28 10:55PM | NBA | Minnesota vs Sacramento | moneyline: Minnesota | kalshi | $50k | -300 |  |  | -1.0c |  | pending |
 | Nov 28 10:45PM | NBA | New Orleans vs Portland | moneyline: Portland | kalshi | $42k | -376 |  |  | +0.0c |  | pending |
 | Nov 28 10:30PM | NFL | New Orleans vs Cincinnati | moneyline: Cincinnati | kalshi | $178k | -525 | ✅ novig,prophetx |  | -1.0c | yes | pending |
 | Nov 28 10:05PM | NFL | Seattle vs San Francisco | moneyline: San Francisco | kalshi | $126k | +108 |  |  | +0.0c | yes | pending |
@@ -40,7 +42,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 28 8:15PM | NHL | Edmonton vs Seattle | moneyline: Edmonton | kalshi | $54k | -150 | ✅ novig,prophetx |  | -1.0c | yes | pending |
 | Nov 28 8:10PM | NFL | Las Vegas Raiders @ Cleveland Browns | spread: CLE -5.5 (-5.5) | novig | $28k | -111 |  |  | +0.0c | yes | pending |
 | Nov 28 8:00PM | NFL | New England Patriots @ Los Angeles Chargers | spread: LAC +3.5 (3.5) | novig | $35k | -120 |  |  | -0.5c |  | pending |
-| Nov 28 7:55PM | NFL | New York J vs Miami | moneyline: New York J | kalshi | $111k | -223 | ✅ novig,prophetx |  | +1.0c |  | pending |
+| Nov 28 7:55PM | NFL | New York J vs Miami | moneyline: New York J | kalshi | $111k | -223 | ✅ novig,prophetx |  | +2.0c |  | pending |
 | Nov 28 7:46PM | NHL | Edmonton vs Seattle: Spread | spread: NOT Edmonton wins by over 1.5 goals | kalshi | $26k | -170 | ✅ novig |  | +0.0c | yes | pending |
 | Nov 28 7:46PM | NCAAF | Oregon St. vs Fresno St.: Total Points | total: NOT Over 59.5 points | kalshi | $35k | -100 |  |  | -1.0c | yes | pending |
 | Nov 28 7:40PM | NCAAF | Nevada vs UNLV: Spread | spread: NOT UNLV wins by over 3.5 points | kalshi | $72k | +104 | ✅ novig | ✅ | +4.0c | yes | L |
@@ -79,7 +81,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 28 5:40PM | NHL | New York I vs Philadelphia: Spread | spread: NOT New York I wins by over 1.5 goals | kalshi | $38k | -223 | ✅ novig |  | +0.0c | yes | W |
 | Nov 28 5:40PM | NCAAF | Auburn vs Alabama: Total Points | total: NOT Over 53.5 points | kalshi | $49k | -100 | ✅ novig,prophetx | ❌ | +0.0c | yes | W |
 | Nov 28 5:35PM | NBA | Indiana Pacers @ Chicago Bulls | moneyline: IND (0) | novig | $45k | -117 | ✅ kalshi,prophetx | ✅ | +2.5c |  | L |
-| Nov 28 5:35PM | NFL | New York Jets @ Miami Dolphins | moneyline: NYJ (0) | novig | $28k | -223 | ✅ prophetx |  | +1.5c | yes | pending |
+| Nov 28 5:35PM | NFL | New York Jets @ Miami Dolphins | moneyline: NYJ (0) | novig | $28k | -223 | ✅ prophetx |  | +2.0c | yes | pending |
 | Nov 28 5:35PM | NCAAF | Tennessee vs Vanderbilt | moneyline: Tennessee | kalshi | $341k | -525 | ✅ novig,prophetx |  | +1.0c | yes | W |
 | Nov 28 5:35PM | NBA | Indiana vs Chicago | moneyline: Indiana | kalshi | $76k | -117 | ✅ novig,prophetx | ✅ | +2.0c | yes | L |
 | Nov 28 5:30PM | NCAAF | Kansas @ Oklahoma State | spread: KU +5.5 (-5.5) | novig | $31k | -102 |  | ✅ | -1.5c |  | W |
@@ -208,5 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 27 9:55PM | NCAAF | Central Michigan vs Ball St. | moneyline: Central Michigan | kalshi | $104k | -163 | ✅ novig |  | -2.0c | yes | W |
 | Nov 27 9:40PM | NCAAF | Navy vs Charlotte: Spread | spread: Navy wins by over 16.5 points | kalshi | $26k | -104 | ✅ novig,prophetx |  | +2.0c | yes | L |
 | Nov 27 9:10PM | NCAAF | Michigan vs Ohio St.: Total Points | total: Over 37.5 points | kalshi | $29k | +104 |  |  | +4.0c |  | W |
-| Nov 27 8:56PM | NBA | Los Angeles L vs San Antonio: Total Points | total: Over 226.5 points | kalshi | $64k | -104 |  |  | +2.0c | yes | L |
-| Nov 27 8:40PM | NCAAF | Louisiana Tech @ Georgia Southern | moneyline: LT (0) | novig | $29k | +111 |  |  | +2.5c |  | L |
