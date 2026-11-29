@@ -3659,6 +3659,16 @@ def evaluate(p, now, evs_by, mks_by_event, pos, taken=None, held=None):
                 lvs_notes, cents_worse)
     except Exception as _lx:   # recorded, not hidden: the ledger row says capture failed and why (still never raises)
         out["lvs"] = {"error": f"{type(_lx).__name__}: {str(_lx)[:80]}"}
+    # Nov 29 (Peter, "again"). rest_revalidate() refuses a resting bid with no r["reval"], and reval
+    # was recorded ONLY on the WOULD PLACE return below. But a resting bid exists for exactly the
+    # plays that are NOT takeable now - the price-miss SKIPs - so every rest-only bid since the Nov 26
+    # maker re-read has failed closed: "no revalidation basis recorded". MEASURED: Board V4, NBA
+    # Boston vs San Antonio Over 214.5 (-104), refused on Novig AND Kalshi at 10:06 ET.
+    # One dict, built once, attached to the price misses and the take alike: same inputs, no drift.
+    _reval = {"al": al, "mtype": mtype, "side": side, "price": price, "teams": teams,
+              "line": line, "alert_af": alert_af, "alert_cost": alert_cost,
+              "px_tol": px_tol, "strict": strict, "hp": hp, "lv_mode": lv_mode(),
+              "lv_ref": (dict(lv_ref.__dict__) if lv_ref is not None else None)}   # plain dict: JSON-safe
     if not cands:
         if no_qual_basis:
             return dict(out, verdict="SKIP", reason=f"no frozen qualification price on "
@@ -3668,10 +3678,10 @@ def evaluate(p, now, evs_by, mks_by_event, pos, taken=None, held=None):
         if floor_blocked and floor_blocked == len(ladders):
             return dict(out, verdict="SKIP", reason=f"no fill - blocked by bet-only-at floor ({fmt_line(mtype, floor)})")
         if strict:
-            return dict(out, verdict="SKIP", reason=f"price: nothing at {cents_worse(alert_af, DOGS_TOL_CENTS):+d} or better "
+            return dict(out, reval=_reval, verdict="SKIP", reason=f"price: nothing at {cents_worse(alert_af, DOGS_TOL_CENTS):+d} or better "
                                                     f"after fees at the alert line {fmt_line(mtype, line)} (DOGS: alert "
                                                     f"{alert_af:+d}, {DOGS_TOL_CENTS}c tolerance, no other line)")
-        return dict(out, verdict="SKIP", reason=f"price: nothing at or better than {alert_af:+d} after fees "
+        return dict(out, reval=_reval, verdict="SKIP", reason=f"price: nothing at or better than {alert_af:+d} after fees "
                                                 f"({'/'.join(TOL_BOOKS)}: {cents_worse(alert_af, PX_TOL_CENTS):+d}) at {fmt_line(mtype, line)} "
                                                 f"(equivalent, after fees; half point = {hp * 100:.1f}c {hp_src})"
                                                 + (f"; {floor_blocked} line(s) blocked by bet-only-at floor "
@@ -3680,7 +3690,7 @@ def evaluate(p, now, evs_by, mks_by_event, pos, taken=None, held=None):
     capped = [c for c in cands if not (mtype in ("spread", "total") and c["am_q"] < CAP_LINE)]
     if not capped:
         best = min(cands, key=lambda c: c["c_eq"])
-        return dict(out, verdict="SKIP", reason=f"price cap: best take is {best['book']} {best['am']:+d} at "
+        return dict(out, reval=_reval, verdict="SKIP", reason=f"price cap: best take is {best['book']} {best['am']:+d} at "
                                                 f"{fmt_line(mtype, best['line'])}, worse than {CAP_LINE}")
     # best equivalent price; tie -> better line; still tied -> the fixed documented venue order
     capped.sort(key=lambda c: (round(c["c_eq"], 6), -c["hb"], venue_rank(c["book"])))
@@ -3712,10 +3722,7 @@ def evaluate(p, now, evs_by, mks_by_event, pos, taken=None, held=None):
                 # Nov 11 (Peter, check 8): what revalidate() needs to RE-READ the chosen venue at
                 # order time. probe() is a closure inside evaluate, so the inputs are stashed here
                 # rather than reconstructed at the order site - reparsing is where drift creeps in.
-                reval={"al": al, "mtype": mtype, "side": side, "price": price, "teams": teams,
-                       "line": line, "alert_af": alert_af, "alert_cost": alert_cost,
-                       "px_tol": px_tol, "strict": strict, "hp": hp, "lv_mode": lv_mode(),
-                       "lv_ref": (dict(lv_ref.__dict__) if lv_ref is not None else None)})   # plain dict: JSON-safe
+                reval=_reval)
 
 
 def fmt_line(mtype, ln):
