@@ -6651,6 +6651,17 @@ def rest_bid(r):
         return {"status": "refused", "reason": f"no durable resting claim ({str(_ex)[:60]}) - no submission"}
     # The claim is held from here, so this computation and the order that follows it are the only
     # pair in flight for this play: another run refuses above rather than racing this remainder.
+    # Nov 29 (Peter: "why didn't the rest of the Jets go to Novig?"). A ProphetX take that filled
+    # part of the unit kept its FULL asked stake in the shared ledger unless live_remainder ran -
+    # _remainder_settle_first was only ever called there. When the remainder goes to a resting bid
+    # instead, the ledger still showed 1.0u used and the rest was refused. Settle it here by the same
+    # function, on the same READ fill (fills_read True), so both remainder paths agree. Fails safe:
+    # if it cannot be recorded the leg keeps its full hold and the bid is refused, as before.
+    try:
+        _lv0 = r.get("live") or {}
+        _remainder_settle_first(_lv0, _lv0.get("order") or {})
+    except Exception:
+        pass
     _committed, _cwhy = committed_risk(_pkey)
     if _cwhy:
         registry.release_submission(_rkey, REST_CID)
