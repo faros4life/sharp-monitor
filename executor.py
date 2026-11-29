@@ -7106,6 +7106,29 @@ def novig_refusal_writeback():
         _rk = lane_strip(str(row.get("key") or "")) or str(row.get("key") or "")
         if registry.release_submission(_rk, cid):
             done += 1
+            # Nov 29 (Peter: "yes fix it"). A venue refusal read AFTER the run that placed it used
+            # to end the play for good. MEASURED: the 12K play on SF 49ers +1.5 -100 was dispatched
+            # 06:16:06Z and looked placed, so the run wrote a real xpid; Novig's REJECTED with zero
+            # filled only became readable at 06:20:18Z, four minutes later, through the runner's
+            # order-status job. order_retryable() had correctly refused to retry in-run - the alert
+            # even said "MATCHED QUANTITY NOT READ ... this is NOT a confirmed no-fill" - because
+            # wrongly retrying a PLACED order risks a double bet. But nothing ever revisited it once
+            # the proof DID arrive, and rest_bid() is on the take branch's call site, so there was
+            # no resting fallback either. A fill-or-kill killed after the run was a silently lost
+            # play, and 4 of our Novig orders have ended that way.
+            #
+            # This re-opens it on exactly the proof the release already required - the same
+            # classify() decision, every gate intact - rather than on a second, weaker rule. Dropping
+            # the xpid makes already_handled() answer "not handled" so the next run re-evaluates from
+            # scratch (and may rest it); writing the xrty keeps the phone alert from repeating. That
+            # is precisely the state an in-run refusal would have left behind, which is why this
+            # reuses retry_tok() instead of inventing a marker.
+            #
+            # It re-opens, it does not re-place: the next run applies every lane gate, the lead-time
+            # window, the daily caps and the duplicate claim before anything reaches a venue.
+            _keys = {_rk, str(row.get("key") or "")} - {""}
+            if not registry.reopen_tokens({pid(k) for k in _keys}, {retry_tok(k) for k in _keys}):
+                print(f"novig writeback: {cid} released but NOT re-opened - play stays handled")
         else:
             # Not fatal, and never silent. A false "released" is what made the original defect
             # invisible, so a release that does not take effect is counted and named.
