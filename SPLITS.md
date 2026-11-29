@@ -1,4 +1,4 @@
-# Paper splits (updated 2026-11-29T00:50:31Z)
+# Paper splits (updated 2026-11-29T01:00:41Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
@@ -9,14 +9,14 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 | Hard Rock-priced, routed | a-priori | 2026-10-26 | 116-101-0 | +2.36 | +0.011 | -1.18 | ELIGIBLE at next review |
 | Fade Hard Rock-priced | scan | 2026-10-26 | 116-101-0 | -13.84 | -0.064 | -1.18 | CLOSED |
 | PM-global-priced, routed | a-priori | 2026-10-26 | 0-0-0 | +0.00 |  |  | OPEN |
-| Unders only | scan | 2026-10-26 | 114-91-0 | +10.09 | +0.049 | -0.77 | OPEN |
-| Combined filter | scan | 2026-10-26 | 138-125-0 | -2.85 | -0.011 | -2.10 | OPEN |
+| Unders only | scan | 2026-10-26 | 115-91-0 | +11.03 | +0.054 | -0.74 | OPEN |
+| Combined filter | scan | 2026-10-26 | 140-125-0 | -1.05 | -0.004 | -2.08 | OPEN |
 | Priced -125 or worse | scan | 2026-10-26 | 20-22-0 | -6.15 | -0.146 | -2.87 | CLOSED |
-| College basketball | scan | 2026-10-26 | 533-448-0 | +20.20 | +0.021 | -1.20 | OPEN |
+| College basketball | scan | 2026-10-26 | 534-451-0 | +18.18 | +0.018 | -1.20 | OPEN |
 | Fade alerts sent 12-24h out | scan | 2026-10-26 | 95-81-0 | -10.81 | -0.061 | -1.27 | CLOSED |
 | Tier 2 core (paper) | tier | 2026-10-27 | 28-25-0 | -0.95 | -0.018 | -2.61 | CLOSED |
 | Evening sends, ex-Hard Rock | scan | 2026-10-26 | 29-24-0 | +1.29 | +0.024 | -1.98 | OPEN |
-| Muted midday (11 AM-2 PM ET) | scan | 2026-10-26 | 142-131-0 | -4.49 | -0.016 | -0.59 | OPEN |
+| Muted midday (11 AM-2 PM ET) | scan | 2026-10-26 | 142-132-0 | -5.49 | -0.020 | -0.59 | OPEN |
 | Liquidity totals, no sharp agree | scan | 2026-10-22 | 351-328-0 | +10.26 | +0.015 |  | OPEN |
 | Liquidity vs sharp (oppose) | scan | 2026-10-22 | 285-252-0 | -9.32 | -0.017 |  | CLOSED |
 | Liquidity spreads | scan | 2026-10-22 | 662-616-0 | -30.22 | -0.024 |  | CLOSED (by decision, 2026-10-27) |
@@ -30,18 +30,18 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 | NBA liquidity totals - evacuation | scan | 2026-10-28 | 41-45-0 | -5.39 | -0.063 |  | CLOSED |
 | NBA liquidity, price -129..-105 | scan | 2026-10-28 | 137-128-0 | -3.60 | -0.014 |  | OPEN |
 
-**All-history reference (every resulted play in the feed, not forward; read only):** Tier 2 core (paper) 35-28-0, +1.92u (+0.030/play); Evening sends, ex-Hard Rock 37-32-0, -0.03u (-0.000/play); Muted midday (11 AM-2 PM ET) 165-138-0, +8.27u (+0.027/play); Liquidity overnight (12-5 AM ET) 236-152-0, +6.44u (+0.017/play); Liquidity evening (5-8 PM ET) 403-355-0, -48.34u (-0.064/play)
+**All-history reference (every resulted play in the feed, not forward; read only):** Tier 2 core (paper) 35-28-0, +1.92u (+0.030/play); Evening sends, ex-Hard Rock 37-32-0, -0.03u (-0.000/play); Muted midday (11 AM-2 PM ET) 165-139-0, +7.27u (+0.024/play); Liquidity overnight (12-5 AM ET) 236-152-0, +6.44u (+0.017/play); Liquidity evening (5-8 PM ET) 403-355-0, -48.34u (-0.064/play)
 
 **Muted midday (11 AM-2 PM ET): breakdowns** (resulted plays only)
 
 | Cut | Group | Forward | All history |
 |---|---|---|---|
 | Book | prophetx | 25-23-0, -1.06u (-0.022/play), n=48 | 40-24-0, +10.77u (+0.168/play), n=64 |
-| Book | hardrockbet | 82-66-0, +7.01u (+0.047/play), n=148 | 82-68-0, +5.01u (+0.033/play), n=150 |
+| Book | hardrockbet | 82-67-0, +6.01u (+0.040/play), n=149 | 82-69-0, +4.01u (+0.027/play), n=151 |
 | Book | fanduel | - | 1-0-0, +0.87u (+0.870/play), n=1 |
 | Book | novig | 26-25-0, -0.72u (-0.014/play), n=51 | 27-26-0, -0.76u (-0.014/play), n=53 |
 | Book | kalshi | 9-17-0, -9.72u (-0.374/play), n=26 | 15-20-0, -7.62u (-0.218/play), n=35 |
-| Market | spread | 78-68-0, +1.36u (+0.009/play), n=146 | 93-73-0, +9.26u (+0.056/play), n=166 |
+| Market | spread | 78-69-0, +0.36u (+0.002/play), n=147 | 93-74-0, +8.26u (+0.049/play), n=167 |
 | Market | total over | 23-21-0, -0.50u (-0.011/play), n=44 | 29-23-0, +2.55u (+0.049/play), n=52 |
 | Market | total under | 41-42-0, -5.35u (-0.064/play), n=83 | 43-42-0, -3.54u (-0.042/play), n=85 |
 
