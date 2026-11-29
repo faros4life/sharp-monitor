@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Nov 29, 9:51 AM ET. This run: 0 new, 0 not confirmed, 12 pending. Open alerts: 24.
+Updated Sun Nov 29, 10:00 AM ET. This run: 10 new, 2 not confirmed, 0 pending. Open alerts: 34.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,16 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Nov 29 10:00AM | NCAAB | Central Connecticut @ Fairfield | moneyline: Fairfield (0) | novig | $28k | -355 | ✅ kalshi |  | +0.0c |  | pending |
+| Nov 29 10:00AM | NCAAB | North Dakota State @ Boise State | moneyline: BOIS (0) | novig | $33k | -567 | ✅ kalshi |  | +0.0c |  | pending |
+| Nov 29 10:00AM | NCAAB | Quinnipiac @ Yale | moneyline: YALE (0) | novig | $31k | -471 |  |  | +0.0c |  | pending |
+| Nov 29 10:00AM | NCAAB | Dartmouth @ Appalachian State | moneyline: APP (0) | novig | $36k | -400 |  | ❌ | +0.0c |  | pending |
+| Nov 29 10:00AM | NCAAB | UTSA vs SIU Edwardsville | moneyline: UTSA | kalshi | $51k | -108 | ✅ novig |  | +0.0c |  | pending |
+| Nov 29 10:00AM | NCAAB | Utah St. vs New Mexico | moneyline: New Mexico | kalshi | $69k | +104 | ✅ novig |  | +0.0c |  | pending |
+| Nov 29 10:00AM | NCAAB | Radford vs UMass Lowell | moneyline: UMass Lowell | kalshi | $71k | -113 |  |  | +0.0c |  | pending |
+| Nov 29 10:00AM | NCAAB | Loyola Chicago vs UMass | moneyline: Loyola Chicago | kalshi | $42k | -113 |  |  | +0.0c |  | pending |
+| Nov 29 10:00AM | NCAAB | Iona vs Bryant | moneyline: Iona | kalshi | $87k | +113 | ✅ novig |  | +0.0c |  | pending |
+| Nov 29 10:00AM | NCAAB | Florida Gulf Coast vs New Orleans | moneyline: Florida Gulf Coast | kalshi | $29k | -144 | ✅ novig |  | +0.0c |  | pending |
 | Nov 29 9:00AM | NCAAB | Memphis vs Dayton | moneyline: Memphis | kalshi | $67k | -270 |  |  | -3.0c |  | pending |
 | Nov 29 9:00AM | NCAAB | Dartmouth vs Appalachian St. | moneyline: Appalachian St. | kalshi | $45k | -426 |  | ❌ | +0.0c |  | pending |
 | Nov 29 2:30AM | NCAAB | North Dakota @ Green Bay | moneyline: GB (0) | novig | $29k | -400 | ✅ kalshi |  | +0.5c | yes | pending |
@@ -200,13 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 24 10:30AM | NCAAB | Rider vs Loyola Maryland | moneyline: Loyola Maryland | kalshi | $27k | -150 | ✅ novig |  | +1.0c |  | W |
 | Nov 24 10:10AM | NCAAB | Vermont vs Siena | moneyline: Siena | kalshi | $36k | -178 | ✅ novig |  | +0.0c |  | W |
 | Nov 24 10:10AM | NCAAB | Southern Indiana vs VMI | moneyline: VMI | kalshi | $34k | -203 | ✅ novig |  | -1.0c |  | W |
-| Nov 24 10:10AM | NCAAB | Boston University vs Harvard | moneyline: Harvard | kalshi | $26k | -203 | ✅ novig |  | +2.0c | yes | L |
-| Nov 24 10:10AM | NCAAB | Bryant vs Marist | moneyline: Marist | kalshi | $27k | -122 | ✅ novig |  | +4.0c |  | W |
-| Nov 24 10:10AM | NCAAB | Belmont vs Akron | moneyline: Akron | kalshi | $43k | -133 | ✅ novig |  | +0.0c | yes | W |
-| Nov 24 10:00AM | NCAAB | Tarleton St. vs Weber St. | moneyline: Weber St. | kalshi | $66k | -104 | ✅ novig |  | +3.0c |  | W |
-| Nov 24 10:00AM | NCAAB | Eastern Michigan vs Kennesaw St. | moneyline: Kennesaw St. | kalshi | $40k | -186 | ✅ novig |  | +1.0c |  | L |
-| Nov 24 9:30AM | NCAAB | St. John's @ Oregon | moneyline: SJU (0) | novig | $52k | -471 |  |  | +2.0c |  | L |
-| Nov 24 9:30AM | NCAAB | Drexel @ Pennsylvania | moneyline: PENN (0) | novig | $46k | -228 |  | ❌ | +1.5c |  | W |
-| Nov 24 9:30AM | NCAAB | Bucknell @ Cornell | moneyline: COR (0) | novig | $47k | -525 |  |  | +2.0c |  | W |
-| Nov 24 9:30AM | NCAAB | Duquesne @ High Point | moneyline: High Point (0) | novig | $35k | -456 | ✅ kalshi |  | +1.0c |  | W |
-| Nov 24 9:30AM | NCAAB | Hampton @ Old Dominion | moneyline: ODU (0) | novig | $41k | -335 | ✅ kalshi |  | +0.0c |  | W |
