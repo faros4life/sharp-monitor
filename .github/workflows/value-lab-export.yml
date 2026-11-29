@@ -1,0 +1,37 @@
+name: value-lab-export
+
+# Nov 29, 2026 (Peter approved the grading plan). Emails Muse's execution/risk-grade input as a CSV
+# ATTACHMENT, twice daily. Stakes stay blank unless Peter sets the repo variable EXPORT_STAKES=on
+# (his standing rule: exports carry no stakes - the exception is his to grant). Counts-only log.
+
+on:
+  schedule:
+    - cron: "1 21 * * *"    # ~4:01 PM ET
+    - cron: "46 4 * * *"    # ~11:46 PM ET
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: value-lab-export
+  cancel-in-progress: false
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Export bot order legs (counts only in this log)
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          EXPORT_STAKES: ${{ vars.EXPORT_STAKES }}
+          EXPORT_SLOT: ${{ github.event.schedule == '1 21 * * *' && '4pm' || (github.event.schedule == '46 4 * * *' && 'night' || 'manual') }}
+        run: python -u value_lab_export.py
