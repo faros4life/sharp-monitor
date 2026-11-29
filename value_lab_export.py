@@ -11,7 +11,7 @@ risk grade needs them, and that exception is his to grant. Until he does, the st
 Every tolerance is read from executor.py's own constants, so the grade measures the gate as built:
   LANE 1 / BOARD / R1 / NCS   PX_TOL_CENTS on TOL_BOOKS (ProphetX, Novig); 0 on every other venue
   DOGS                        DOGS_TOL_CENTS, at the alert line only
-  12K                         0 - the alert's after-fee price or better, never worse
+  12K                         standard: PX_TOL_CENTS on ProphetX and Novig, 0 elsewhere (Nov 29)
   spreads and totals          CAP_LINE (-130) reported for reference; it applies to the raw price, not graded here
 slippage_cents and tolerance_cents are cents of IMPLIED PROBABILITY (the gate's basis), positive = worse; a leg is a DEFECT only when that
 exceeds its lane's tolerance or breaks the cap. Permitted slippage is reported, never called a defect.
@@ -44,8 +44,7 @@ def lane_of(row):
 
 
 def tolerance(lane, venue, ex):
-    if lane == "12K":
-        return 0.0
+    # 12K takes use the standard tolerance (Peter, Nov 29: REGISTRY #33 amended to match the live gate).
     if lane == "DOGS":
         return float(ex.DOGS_TOL_CENTS)
     return float(ex.PX_TOL_CENTS) if venue in ex.TOL_BOOKS else 0.0

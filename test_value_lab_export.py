@@ -25,7 +25,7 @@ ck("fill at the alert after fee: at or better", out["TEN @ JAX"]["grade"], "at o
 ck("Lane 1, ProphetX 2c worse after fee: permitted", out["A @ B"]["grade"], "permitted")
 ck("Lane 1, 4c worse: DEFECT", out["C @ D"]["grade"], "DEFECT")
 ck("DOGS +101 alert, +101 raw (-101 after fee): permitted", out["E @ F"]["grade"], "permitted")
-ck("12K 1c worse with zero tolerance: DEFECT", out["G @ H"]["grade"], "DEFECT")
+ck("12K 1c worse on ProphetX: permitted under the standard 2c (Nov 29)", out["G @ H"]["grade"], "permitted")
 ck("Kalshi now graded: -111 taker, zero tolerance off TOL_BOOKS -> DEFECT", out["I @ J"]["grade"], "DEFECT")
 ck("lanes from the key prefix", (out["E @ F"]["lane"], out["G @ H"]["lane"], out["TEN @ JAX"]["lane"]), ("DOGS", "12K", "LANE 1"))
 alert_cost = ex.american_to_prob(-118)
