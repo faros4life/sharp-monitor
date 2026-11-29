@@ -5693,8 +5693,29 @@ def _unit_ledger_guard(r, path, book=None, stake=None, shown=None, unit=None):
                                    f"({_v!r}) - refusing")
         if _shown is None:
             raise RuntimeError(f"shared ledger: {path} has no limit price to reserve against - refusing")
+    # Nov 29 (Peter, "happening again"). The leg id is path|play|line|price, identical on every
+    # attempt, so that a TRUE retry of one attempt stays idempotent. But once an attempt is refused
+    # before submission its leg goes terminal (void / refused, released never_submitted) - and every
+    # later attempt at the same price then reserve()s straight back onto that DEAD leg: reserve()
+    # returns it as an idempotent grant and authorize() refuses it as "no longer active (status void)".
+    # MEASURED on Lane 1 Titans/Jaguars Under 48.5 -120: the 8:57 attempt was refused by the daily
+    # stop, voided, and the 8:58 retry hit exactly that. The play could never be retried at that price.
+    #
+    # So only when the deterministic id is held by a leg PROVEN terminal, this attempt gets its own id,
+    # suffixed with its write-ahead intent's client id. Void/refused legs hold no capacity, so the
+    # budget is unchanged. Any doubt - unreadable registry, no client id, a live or open prior - keeps
+    # the old id and the old refusal: this can only unblock a play, never double one.
+    _lid = f"{path}|{_id}"
     try:
-        return ri.guard_or_refuse(store, key, f"{path}|{_id}",
+        _dead = next((l for l in (((_reg or {}).get("unit_reservations") or {}).get("legs") or [])
+                      if str(l.get("leg_id")) == _lid
+                      and str(l.get("status") or "").lower() in ("void", "refused")), None)
+    except Exception:
+        _dead = None
+    if _dead is not None and lv.get("client_id"):
+        _lid = f"{_lid}|{lv.get('client_id')}"
+    try:
+        return ri.guard_or_refuse(store, key, _lid,
                                   _stake, _shown, _unit,
                                   actor=ri.actor_for("sharp-monitor", path, book or lv.get("book")),
                                   intent_cid=lv.get("client_id"))
