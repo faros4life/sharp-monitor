@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Nov 29, 3:30 PM ET. This run: 0 new, 1 not confirmed, 0 pending. Open alerts: 100.
+Updated Sun Nov 29, 3:35 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 100.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -76,7 +76,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 29 12:25AM | NFL | Washington vs Arizona | moneyline: Washington | kalshi | $355k | -285 | ✅ novig,prophetx |  | -1.0c |  | pending |
 | Nov 29 12:15AM | NFL | Tennessee vs Jacksonville: Total Points | total: Over 48.5 points | kalshi | $30k | +104 | ✅ novig |  | -4.0c | yes | W |
 | Nov 28 11:20PM | NFL | Washington Commanders @ Arizona Cardinals | spread: ARI +6.5 (6.5) | novig | $28k | -102 | ✅ kalshi,prophetx |  | +1.0c | yes | pending |
-| Nov 28 11:15PM | NBA | Boston vs San Antonio | moneyline: Boston | kalshi | $30k | +178 |  |  | +4.0c | yes | pending |
+| Nov 28 11:15PM | NBA | Boston vs San Antonio | moneyline: Boston | kalshi | $30k | +178 |  |  | +3.0c | yes | pending |
 | Nov 28 11:05PM | NFL | New York G vs Indianapolis: Spread | spread: NOT New York G wins by over 5.5 points | kalshi | $85k | -108 |  |  | +5.0c | yes | pending |
 | Nov 28 10:55PM | NHL | Vancouver vs Boston | moneyline: Boston | kalshi | $35k | -257 | ✅ novig |  | +2.0c |  | pending |
 | Nov 28 10:55PM | NFL | New England vs Los Angeles C | moneyline: New England | kalshi | $110k | -163 | ✅ novig,prophetx | ✅ | +1.0c | yes | pending |
