@@ -1,15 +1,16 @@
 # Liquidity alerts (paper)
 
-Updated Sun Nov 29, 4:30 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 23.
+Updated Sun Nov 29, 4:40 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 23.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 591-347 (-26.90u flat) | rule met: 154-97
+**Record:** 592-347 (-26.47u flat) | rule met: 154-97
 
-**Fade (paper, betting against the print):** 322-556 (+13.37u flat, after fees)
+**Fade (paper, betting against the print):** 322-557 (+12.37u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Nov 29 4:40PM | NCAAB | Nicholls St. vs Texas St.: Point Total | total: NOT Over 141.5 points | kalshi | $40k | -117 |  | ✅ | +0.0c |  | pending |
 | Nov 29 10:00AM | NCAAB | Central Connecticut @ Fairfield | moneyline: Fairfield (0) | novig | $28k | -355 | ✅ kalshi |  | +0.0c |  | pending |
 | Nov 29 10:00AM | NCAAB | North Dakota State @ Boise State | moneyline: BOIS (0) | novig | $33k | -567 | ✅ kalshi |  | +0.0c |  | pending |
 | Nov 29 10:00AM | NCAAB | Quinnipiac @ Yale | moneyline: YALE (0) | novig | $31k | -471 |  |  | -2.5c |  | pending |
@@ -19,7 +20,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 29 10:00AM | NCAAB | Radford vs UMass Lowell | moneyline: UMass Lowell | kalshi | $71k | -113 |  |  | -1.0c |  | L |
 | Nov 29 10:00AM | NCAAB | Loyola Chicago vs UMass | moneyline: Loyola Chicago | kalshi | $42k | -113 |  |  | -45.0c | yes | pending |
 | Nov 29 10:00AM | NCAAB | Iona vs Bryant | moneyline: Iona | kalshi | $87k | +113 | ✅ novig |  | +2.0c |  | pending |
-| Nov 29 10:00AM | NCAAB | Florida Gulf Coast vs New Orleans | moneyline: Florida Gulf Coast | kalshi | $29k | -144 | ✅ novig |  | +1.0c |  | pending |
+| Nov 29 10:00AM | NCAAB | Florida Gulf Coast vs New Orleans | moneyline: Florida Gulf Coast | kalshi | $29k | -144 | ✅ novig |  | +2.0c |  | pending |
 | Nov 29 9:00AM | NCAAB | Memphis vs Dayton | moneyline: Memphis | kalshi | $67k | -270 |  |  | -4.0c |  | L |
 | Nov 29 9:00AM | NCAAB | Dartmouth vs Appalachian St. | moneyline: Appalachian St. | kalshi | $45k | -426 |  | ❌ | -4.0c |  | W |
 | Nov 29 2:30AM | NCAAB | North Dakota @ Green Bay | moneyline: GB (0) | novig | $29k | -400 | ✅ kalshi |  | +0.5c | yes | pending |
@@ -34,7 +35,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 29 2:10AM | NCAAB | Rice vs Arkansas St. | moneyline: Arkansas St. | kalshi | $32k | -245 |  |  | -1.0c |  | pending |
 | Nov 29 2:10AM | NCAAB | Quinnipiac vs Yale | moneyline: Yale | kalshi | $32k | -456 |  |  | -1.0c |  | W |
 | Nov 29 2:10AM | NCAAB | NJIT vs Sacred Heart | moneyline: Sacred Heart | kalshi | $27k | -376 |  |  | -7.0c |  | W |
-| Nov 29 2:10AM | NCAAB | Le Moyne vs Lafayette | moneyline: Lafayette | kalshi | $26k | -233 |  |  | +2.0c |  | pending |
+| Nov 29 2:10AM | NCAAB | Le Moyne vs Lafayette | moneyline: Lafayette | kalshi | $26k | -233 |  |  | +2.0c |  | W |
 | Nov 29 2:10AM | NCAAB | Howard vs Charleston | moneyline: Charleston | kalshi | $30k | -317 |  |  | +1.0c |  | W |
 | Nov 29 2:10AM | NCAAB | Central Connecticut St. vs Fairfield | moneyline: Fairfield | kalshi | $28k | -355 |  |  | +0.0c |  | W |
 | Nov 28 10:00PM | NCAAB | Louisville vs Creighton: Spread | spread: NOT Louisville wins by over 5.5 points | kalshi | $37k | -100 |  | ❌ | +0.0c | yes | L |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 24 11:40AM | NCAAB | Belmont vs Akron: Point Total | total: NOT Over 141.5 points | kalshi | $28k | -117 |  |  | +2.0c | yes | L |
 | Nov 24 10:30AM | NCAAB | Rider vs Loyola Maryland | moneyline: Loyola Maryland | kalshi | $27k | -150 | ✅ novig |  | +1.0c |  | W |
 | Nov 24 10:10AM | NCAAB | Vermont vs Siena | moneyline: Siena | kalshi | $36k | -178 | ✅ novig |  | +0.0c |  | W |
-| Nov 24 10:10AM | NCAAB | Southern Indiana vs VMI | moneyline: VMI | kalshi | $34k | -203 | ✅ novig |  | -1.0c |  | W |
