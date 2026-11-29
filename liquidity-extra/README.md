@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Sun Nov 29, 4:10 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 25.
+Updated Sun Nov 29, 4:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 24.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 589-347 (-28.24u flat) | rule met: 153-97
+**Record:** 590-347 (-27.93u flat) | rule met: 153-97
 
-**Fade (paper, betting against the print):** 322-554 (+15.37u flat, after fees)
+**Fade (paper, betting against the print):** 322-555 (+14.37u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -35,7 +35,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 29 2:10AM | NCAAB | Quinnipiac vs Yale | moneyline: Yale | kalshi | $32k | -456 |  |  | -1.0c |  | W |
 | Nov 29 2:10AM | NCAAB | NJIT vs Sacred Heart | moneyline: Sacred Heart | kalshi | $27k | -376 |  |  | -7.0c |  | W |
 | Nov 29 2:10AM | NCAAB | Le Moyne vs Lafayette | moneyline: Lafayette | kalshi | $26k | -233 |  |  | +2.0c |  | pending |
-| Nov 29 2:10AM | NCAAB | Howard vs Charleston | moneyline: Charleston | kalshi | $30k | -317 |  |  | +1.0c |  | pending |
+| Nov 29 2:10AM | NCAAB | Howard vs Charleston | moneyline: Charleston | kalshi | $30k | -317 |  |  | +1.0c |  | W |
 | Nov 29 2:10AM | NCAAB | Central Connecticut St. vs Fairfield | moneyline: Fairfield | kalshi | $28k | -355 |  |  | +0.0c |  | W |
 | Nov 28 10:00PM | NCAAB | Louisville vs Creighton: Spread | spread: NOT Louisville wins by over 5.5 points | kalshi | $37k | -100 |  | ❌ | +0.0c | yes | L |
 | Nov 28 6:10PM | NCAAB | Loyola Marymount vs UC San Diego | moneyline: UC San Diego | kalshi | $29k | -127 | ✅ novig |  | +0.0c | yes | W |
