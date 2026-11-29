@@ -4305,10 +4305,26 @@ def _account_rows(rows, graded, ids, seen_oids, _intents, _confirmed):
             if str(cid or oid) in seen_oids:
                 continue
             seen_oids.add(str(cid or oid))
-            try:   # Oct 28: Kalshi / PM US / Novig dollars risked TODAY (ET) count as lost in the daily stop
-                d_et = datetime.fromisoformat(str(row.get("decided_utc")).replace("Z", "+00:00")).astimezone(lm.ET).date()
-            except Exception:
-                d_et = None
+            # Oct 28: Kalshi / PM US / Novig dollars risked TODAY (ET) count as lost in the daily stop.
+            #
+            # Nov 29 (Peter, "happening again"): known defect A, now blocking production. A row with
+            # no decided_utc fell into `d_et in (None, today)` and was charged to EVERY day. MEASURED:
+            # 16 of 99 rows had none, all from Nov 13-17, and they put $3,225.61 against the $3,000
+            # stop on Nov 29 - refusing Lane 1's Titans/Jaguars Under 48.5 - while the rows actually
+            # dated that day held about a third of it. All 16 carry run_start_utc and alert_utc, so
+            # the date was never unknown, only read from the one field that was empty.
+            #
+            # So the row is dated by the first timestamp it has. A row with NONE of them still counts
+            # as today, exactly as before: unknown exposure is charged, never waved through. This
+            # changes which day a dated row belongs to; it does not change the stop, a lane cap, or
+            # the fail-closed treatment of a genuinely undatable row.
+            d_et = None
+            for _f in ("decided_utc", "run_start_utc", "alert_utc"):
+                try:
+                    d_et = datetime.fromisoformat(str(row.get(_f)).replace("Z", "+00:00")).astimezone(lm.ET).date()
+                    break
+                except Exception:
+                    continue
             # BOARD v3 PILOT ACCOUNTING (Peter, 11 Nov). Same ledger pass, same ET day. The
             # ledger row already carries "source", so the board lane is separable without a
             # new registry. The PLAY COUNT is taken BEFORE the settled-win skip, because a
