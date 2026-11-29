@@ -29,6 +29,7 @@ import sys
 from collections import Counter
 
 import clv_scorecard as sc
+import verdict_core as VC
 
 N = 50
 SEED = 20261113
@@ -652,6 +653,65 @@ WHY_NOT = {
 }
 
 
+# ---------------------------------------------------------------------- VERDICTS (approved spec, Nov 29 2026)
+# Peter approved "Strategy Grading - Final Specification and Implementation Plan" on Nov 29. verdict_core
+# applies it; this only converts this report's own rows, so the verdicts and the last-50 tables can never
+# be built from different data. Units only. Daily runs print them UNOFFICIAL; the Monday 9 AM ET review
+# (VERDICT_REVIEW=1) writes VERDICTS.md, the one place labels change.
+VERDICTS = []
+# Bonferroni family size per trigger, from REGISTRY families. Absent = 1, printed beside every verdict so
+# an unregistered family is visible rather than silently assumed.
+FAMILY_M = {}
+
+
+def _day_et(ts):
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    try:
+        return datetime.fromisoformat(str(ts).replace("Z", "+00:00")).astimezone(ZoneInfo("America/New_York")).date().isoformat()
+    except Exception:
+        return str(ts)[:10]
+
+
+def to_plays(rows):
+    out = []
+    for r in rows or []:
+        if r.get("res") not in ("W", "L", "P"):
+            continue
+        u = unit_of(r.get("am"), r.get("res"))
+        out.append({"game": str(r.get("key") or r.get("game") or ""), "ts": str(r.get("ts") or ""),
+                    "day_et": _day_et(r.get("ts")), "units": 0.0 if u is None else float(u),
+                    "clv": r.get("clv"), "league": r.get("lg"), "market": r.get("kind"),
+                    "venue": r.get("book"), "lead_min": r.get("lead_min")})
+    return out
+
+
+def _f(x, d=3):
+    return "-" if x is None else f"{x:+.{d}f}"
+
+
+def verdict_lines(official):
+    head = ("VERDICTS - approved Nov 29 specification (" + ("OFFICIAL, Monday review" if official else
+            "UNOFFICIAL live numbers; labels change only at the Monday 9 AM ET review") + ")")
+    out = [head, "  label | basis | trigger | n games | units/play [95% CI] | Bonferroni CI (m) | CLV leg (n cert) | halves | flags"]
+    order = {"PROVEN": 0, "KILL": 1, "UNPROVEN": 2}
+    for name, basis, v in sorted(VERDICTS, key=lambda t: (order[t[2]["label"]], t[1], t[0])):
+        a, b = v["all"], v["bonf"]
+        out.append(f"  {v['label']:<8} | {basis:<5} | {name} | {v['n']} | {_f(a['units_per_play'])} [{_f(a['lo'])}, {_f(a['hi'])}]"
+                   f" | [{_f(b['lo'])}, {_f(b['hi'])}] (m={v['m']}) | {v['clv']['state']} ({v['clv']['n_cert']})"
+                   f" | {v['halves']['state']} | {','.join(v['flags']) or '-'}")
+    out.append("  Alert-basis labels are THEORETICAL; only a fill-basis PROVEN is a proven live edge.")
+    return out
+
+
+def write_verdicts_md(lines):
+    from datetime import datetime, timezone
+    body = ["# VERDICTS", "", f"Official weekly review, {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}. "
+            "Units only - no dollars in this repo. Rules: the approved Nov 29 specification (verdict_core.py).", "", "```"]
+    body += lines + ["```", ""]
+    open("VERDICTS.md", "w").write("\n".join(body))
+
+
 def main():
     import live_ledger as ll
     say("VALUE LAB - LAST-50 REPORT (deterministic; no model computed these numbers)")
@@ -670,6 +730,8 @@ def main():
         s, o = report(label, rows, note, frozen)
         status[label] = s
         csv_rows.extend(o)
+        basis = "fill" if "live fill" in label.lower() else "alert"
+        VERDICTS.append((label, basis, VC.verdict(to_plays(rows), m=FAMILY_M.get(label, 1))))
 
     # ------------------------------------------------------------------ LIVE
     say("")
@@ -819,6 +881,15 @@ def main():
     say("     order id. E1/E2 are exact order-id joins.")
     say("  3. #15 / #16 / #20 definitions and start dates; #17 / #19 documented rules (see above).")
     say("  4. Circa close not included; Pinnacle only.")
+    say("")
+    official = os.environ.get("VERDICT_REVIEW") == "1"
+    _vl = verdict_lines(official)
+    say("")
+    say("=" * 100)
+    for _ln in _vl:
+        say(_ln)
+    if official:
+        write_verdicts_md(_vl)
     say("")
     say("SUMMARY: " + ", ".join(f"{k}: {v}" for k, v in Counter(status.values()).items()))
     return 0 if send_report("\n".join(L), csv_rows) else 1
