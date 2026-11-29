@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Nov 29, 7:05 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 48.
+Updated Sun Nov 29, 7:10 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 48.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -89,7 +89,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 28 5:40PM | NHL | New York I vs Philadelphia: Spread | spread: NOT New York I wins by over 1.5 goals | kalshi | $38k | -223 | ✅ novig |  | +0.0c | yes | W |
 | Nov 28 5:40PM | NCAAF | Auburn vs Alabama: Total Points | total: NOT Over 53.5 points | kalshi | $49k | -100 | ✅ novig,prophetx | ❌ | +0.0c | yes | W |
 | Nov 28 5:35PM | NBA | Indiana Pacers @ Chicago Bulls | moneyline: IND (0) | novig | $45k | -117 | ✅ kalshi,prophetx | ✅ | +2.5c |  | L |
-| Nov 28 5:35PM | NFL | New York Jets @ Miami Dolphins | moneyline: NYJ (0) | novig | $28k | -223 | ✅ prophetx |  | +2.0c | yes | pending |
+| Nov 28 5:35PM | NFL | New York Jets @ Miami Dolphins | moneyline: NYJ (0) | novig | $28k | -223 | ✅ prophetx |  | +1.5c | yes | pending |
 | Nov 28 5:35PM | NCAAF | Tennessee vs Vanderbilt | moneyline: Tennessee | kalshi | $341k | -525 | ✅ novig,prophetx |  | +1.0c | yes | W |
 | Nov 28 5:35PM | NBA | Indiana vs Chicago | moneyline: Indiana | kalshi | $76k | -117 | ✅ novig,prophetx | ✅ | +2.0c | yes | L |
 | Nov 28 5:30PM | NCAAF | Kansas @ Oklahoma State | spread: KU +5.5 (-5.5) | novig | $31k | -102 |  | ✅ | -1.5c |  | W |
