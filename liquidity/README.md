@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Nov 29, 2:40 PM ET. This run: 0 new, 1 not confirmed, 0 pending. Open alerts: 100.
+Updated Sun Nov 29, 2:45 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 100.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -66,7 +66,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 29 6:25AM | NFL | Seattle vs San Francisco: Spread | spread: NOT Seattle wins by over 1.5 points | kalshi | $75k | -108 | ✅ novig |  | +0.0c |  | pending |
 | Nov 29 6:15AM | NFL | Carolina vs Tampa Bay | moneyline: Tampa Bay | kalshi | $207k | -156 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Nov 29 2:35AM | NFL | Baltimore Ravens @ Houston Texans | spread: BAL +6.5 (-6.5) | novig | $32k | -100 |  |  | +1.0c | yes | pending |
-| Nov 29 2:20AM | NBA | Minnesota Timberwolves @ Sacramento Kings | moneyline: MIN (0) | novig | $25k | -292 | ✅ kalshi |  | +1.0c |  | pending |
+| Nov 29 2:20AM | NBA | Minnesota Timberwolves @ Sacramento Kings | moneyline: MIN (0) | novig | $25k | -292 | ✅ kalshi |  | +1.5c |  | pending |
 | Nov 29 1:15AM | NBA | Boston vs San Antonio | moneyline: San Antonio | kalshi | $39k | -178 | ✅ novig |  | -3.0c | yes | pending |
 | Nov 29 12:50AM | NHL | Minnesota vs Chicago | moneyline: Minnesota | kalshi | $27k | -233 | ✅ novig |  | -1.0c | yes | pending |
 | Nov 29 12:30AM | NFL | Baltimore vs Houston: Spread | spread: Houston wins by over 6.5 points | kalshi | $69k | -100 | ✅ novig,prophetx |  | +0.0c | yes | pending |
@@ -74,7 +74,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 29 12:25AM | NFL | Washington vs Arizona | moneyline: Washington | kalshi | $355k | -285 | ✅ novig,prophetx |  | -1.0c |  | pending |
 | Nov 29 12:15AM | NFL | Tennessee vs Jacksonville: Total Points | total: Over 48.5 points | kalshi | $30k | +104 | ✅ novig |  | -4.0c | yes | pending |
 | Nov 28 11:20PM | NFL | Washington Commanders @ Arizona Cardinals | spread: ARI +6.5 (6.5) | novig | $28k | -102 | ✅ kalshi,prophetx |  | +1.0c | yes | pending |
-| Nov 28 11:15PM | NBA | Boston vs San Antonio | moneyline: Boston | kalshi | $30k | +178 |  |  | +4.0c | yes | pending |
+| Nov 28 11:15PM | NBA | Boston vs San Antonio | moneyline: Boston | kalshi | $30k | +178 |  |  | +3.0c | yes | pending |
 | Nov 28 11:05PM | NFL | New York G vs Indianapolis: Spread | spread: NOT New York G wins by over 5.5 points | kalshi | $85k | -108 |  |  | +5.0c | yes | pending |
 | Nov 28 10:55PM | NHL | Vancouver vs Boston | moneyline: Boston | kalshi | $35k | -257 | ✅ novig |  | +2.0c |  | pending |
 | Nov 28 10:55PM | NFL | New England vs Los Angeles C | moneyline: New England | kalshi | $110k | -163 | ✅ novig,prophetx | ✅ | +1.0c | yes | pending |
@@ -128,7 +128,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 28 6:40PM | NHL | Toronto vs Pittsburgh: Spread | spread: NOT Pittsburgh wins by over 1.5 goals | kalshi | $40k | -203 | ✅ novig |  | +0.0c | yes | W |
 | Nov 28 6:40PM | NCAAF | Auburn vs Alabama: Spread | spread: NOT Alabama wins by over 13.5 points | kalshi | $520k | -108 | ✅ novig,prophetx |  | +0.0c | yes | W |
 | Nov 28 6:40PM | NHL | Washington vs St. Louis | moneyline: Washington | kalshi | $97k | -127 | ✅ novig,prophetx |  | +0.0c |  | W |
-| Nov 28 6:10PM | NFL | Seattle Seahawks @ San Francisco 49ers | spread: SEA -1.5 (1.5) | novig | $36k | -102 |  |  | -1.0c | yes | pending |
+| Nov 28 6:10PM | NFL | Seattle Seahawks @ San Francisco 49ers | spread: SEA -1.5 (1.5) | novig | $36k | -102 |  |  | -1.5c | yes | pending |
 | Nov 28 6:10PM | NHL | Nashville vs Detroit | moneyline: Nashville | kalshi | $247k | -100 | ✅ prophetx |  | +3.0c |  | W |
 | Nov 28 6:10PM | NCAAF | Texas St. vs Utah St. | moneyline: Texas St. | kalshi | $218k | -270 | ✅ prophetx |  | -1.0c | yes | L |
 | Nov 28 6:06PM | NCAAF | Auburn vs Alabama | moneyline: Alabama | kalshi | $342k | -488 | ✅ novig,prophetx |  | -1.0c | yes | L |
