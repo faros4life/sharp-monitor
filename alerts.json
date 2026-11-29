@@ -315,6 +315,80 @@
    "units_flat": null
   },
   {
+   "alert_utc": "2026-11-29T02:15:33Z",
+   "beat_close": true,
+   "beat_true_close": null,
+   "bet": "Under 144.5 (-106)",
+   "book": "ProphetX",
+   "book_key": "prophetx",
+   "book_quote_age_s": 21,
+   "close_fair_prob": null,
+   "close_read_mins_before": null,
+   "close_value_pct": null,
+   "clv": "+1 pts",
+   "clv_conv_pts": null,
+   "clv_pin_line": null,
+   "clv_read_utc": null,
+   "clv_skipped": null,
+   "clv_source": null,
+   "clv_verified": null,
+   "confirm": "yes",
+   "confirmed_by": [
+    "BetOnline"
+   ],
+   "edge_pct": -0.8,
+   "executable_book": true,
+   "fade_book": "prophetx",
+   "fade_point": 144.5,
+   "fade_price": -101,
+   "fade_price_after_fee": -103,
+   "fade_units": null,
+   "final": null,
+   "floor_line": 144.0,
+   "game": "Loyola (Chi) Ramblers @ Massachusetts Minutemen",
+   "grade": "A",
+   "hr1_eligible": false,
+   "hr1_pushed": false,
+   "hr1_verified": null,
+   "hr1_verify_status": null,
+   "hr1_verify_why": null,
+   "kind": "tot",
+   "late": false,
+   "minutes_before_start": 944,
+   "pin_quote_age_s": 22,
+   "point": 144.5,
+   "price": -106,
+   "price_after_fee": -108,
+   "prices_at_alert": {
+    "kalshi": {
+     "after_fee": -111.5,
+     "point": 144.5,
+     "price": -104
+    },
+    "novig": {
+     "after_fee": -8991,
+     "point": 140.5,
+     "price": -8991
+    },
+    "prophetx": {
+     "after_fee": -108.2,
+     "point": 144.5,
+     "price": -106
+    }
+   },
+   "pricing_bettable": true,
+   "quote_book_utc": "2026-11-29T02:15:12Z",
+   "quote_pin_utc": "2026-11-29T02:15:11Z",
+   "quote_recv_utc": "2026-11-29T02:15:33Z",
+   "result": null,
+   "score": 75,
+   "sent_to_phone": false,
+   "sport": "NCAAB",
+   "start_utc": "2026-11-29T18:00:00Z",
+   "top25": false,
+   "units_flat": null
+  },
+  {
    "alert_utc": "2026-11-28T14:40:26Z",
    "beat_close": true,
    "beat_true_close": null,
@@ -130133,6 +130207,30 @@
  ],
  "all_alerts": [
   {
+   "alert_text": "Under 144.5 (-106) at ProphetX [-108 after ProphetX fee] (also: Kalshi)",
+   "bet": "Under 144.5 (-106)",
+   "bet_result": null,
+   "book": "ProphetX",
+   "confirmed_by": [
+    "BetOnline"
+   ],
+   "edge_pct": -0.8,
+   "final": null,
+   "game": "Loyola (Chi) Ramblers @ Massachusetts Minutemen",
+   "grade": "A",
+   "late": false,
+   "minutes_before_start": 944,
+   "price": -106,
+   "price_after_fee": -108,
+   "pushed_to_phone": false,
+   "repeat": false,
+   "score": 75,
+   "sent_et": "2026-11-28 21:15",
+   "sport": "NCAAB",
+   "start_utc": "2026-11-29T18:00:00Z",
+   "why": "Pinnacle total moved 145 -> 143.5; bet only at 144 or better (confirmed by BetOnline)"
+  },
+  {
    "alert_text": "Under 42.5 (-119) at ProphetX [-121 after ProphetX fee] (also: Hard Rock, Novig)",
    "bet": "Under 42.5 (-119)",
    "bet_result": null,
@@ -192739,16 +192837,16 @@
  ],
  "feed_health": {
   "alerts_sent": 0,
-  "credits_remaining": null,
-  "events_seen": 0,
-  "fetch_ok": false,
-  "last_fetch_ok_utc": "2026-11-29T02:05:38Z",
+  "credits_remaining": 4860738,
+  "events_seen": 73,
+  "fetch_ok": true,
+  "last_fetch_ok_utc": "2026-11-29T02:15:33Z",
   "quota_exhausted": false,
-  "reason": "no poll attempted this run",
-  "sports_due": 0,
-  "sports_polled": 0,
-  "state": "FAILED",
-  "written_utc": "2026-11-29T02:10:31Z"
+  "reason": "",
+  "sports_due": 5,
+  "sports_polled": 5,
+  "state": "HEALTHY",
+  "written_utc": "2026-11-29T02:15:33Z"
  },
  "note": "alerts = one entry per bet (game/market/side), used for the record; result W/L/P or null. all_alerts = every alert sent, newest first, repeats marked repeat=true (logged from Oct 21). units_flat = 1u risked at the first alert's price, after the book's fee on winnings (ProphetX 2%; price_after_fee). Edge, the -130 cap, best-book choice and CLV all use price_after_fee. fade_* (from Oct 26) = best retail price on the OTHER side at the mirrored number when the alert fired; fade_units = 1u on that side, after fees. close_value_pct = TRUE closing value (from Oct 25): expected profit per 1u of price_after_fee at Pinnacle's no-vig win chance from one final read just before start, at the play's own number; beat_true_close = close_value_pct > 0. close_value_pct is PROVISIONAL, not certified: it comes from a read 20-30 min before start (clv_source, clv_read_utc, close_read_mins_before), and against the certified historical Pinnacle close it runs about 0.61 pt optimistic on average, up to 6.4 pt on one play. clv_verified is True only for a certified historical close; it is False on every live read, including clv_conv_pts == 0, and None where no reading exists. clv_pin_line is Pinnacle's own number and clv_conv_pts the half-point conversion applied (0 = our line); both are null on rows written before Nov 10, where no conversion record was kept. clv_skipped says why a play has no reading. CERTIFIED, MODELED and PROVISIONAL CLV are never combined in one figure. The older beat_close/clv fields beat the close almost by construction (ignore). executable_book = the alert book or an 'also' book is Novig/Kalshi/ProphetX/Polymarket. pushed_to_phone/sent_to_phone = not muted (delivery to the phone is not confirmed)."
 }
