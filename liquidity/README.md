@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Nov 29, 1:20 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 55.
+Updated Sun Nov 29, 1:25 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 55.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -29,7 +29,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 28 9:50PM | NHL | Edmonton vs Seattle: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $46k | -113 | ✅ novig,prophetx |  | +0.0c | yes | W |
 | Nov 28 9:45PM | NFL | New York G vs Indianapolis | moneyline: New York G | kalshi | $223k | -245 | ✅ novig,prophetx |  | -1.0c | yes | pending |
 | Nov 28 9:45PM | NBA | Phoenix vs Utah | moneyline: Phoenix | kalshi | $45k | -186 |  |  | +1.0c |  | pending |
-| Nov 28 9:35PM | NFL | Baltimore vs Houston | moneyline: Houston | kalshi | $128k | -285 | ✅ novig,prophetx |  | +0.0c | yes | pending |
+| Nov 28 9:35PM | NFL | Baltimore vs Houston | moneyline: Houston | kalshi | $128k | -285 | ✅ novig,prophetx |  | -1.0c | yes | pending |
 | Nov 28 9:35PM | NCAAF | Oregon St. vs Fresno St. | moneyline: Fresno St. | kalshi | $137k | -108 | ✅ novig,prophetx | ❌ | +0.0c | yes | pending |
 | Nov 28 9:16PM | NFL | New York J vs Miami: Spread | spread: New York J wins by over 5.5 points | kalshi | $329k | -108 |  |  | +0.0c | yes | pending |
 | Nov 28 9:10PM | NFL | New Orleans vs Cincinnati: Spread | spread: NOT Cincinnati wins by over 9.5 points | kalshi | $84k | -100 | ✅ prophetx |  | +0.0c | yes | pending |
