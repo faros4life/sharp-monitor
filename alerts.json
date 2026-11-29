@@ -818,7 +818,7 @@
    "close_fair_prob": 0.5735,
    "close_read_mins_before": 30,
    "close_value_pct": 4.6,
-   "clv": "+1.5 pts",
+   "clv": "+2.5 pts",
    "clv_conv_pts": 1.5,
    "clv_pin_line": 41.0,
    "clv_read_utc": "2026-11-29T20:55:22Z",
@@ -3512,8 +3512,8 @@
    "fade_point": 41.5,
    "fade_price": -102,
    "fade_price_after_fee": -102,
-   "fade_units": null,
-   "final": null,
+   "fade_units": 0.98,
+   "final": "NYG 34, IND 30",
    "floor_line": 41.5,
    "game": "New York Giants @ Indianapolis Colts",
    "grade": "A",
@@ -3555,13 +3555,13 @@
    "quote_book_utc": "2026-11-29T17:54:50Z",
    "quote_pin_utc": "2026-11-29T17:54:46Z",
    "quote_recv_utc": "2026-11-29T17:55:22Z",
-   "result": null,
+   "result": "L",
    "score": 77,
    "sent_to_phone": true,
    "sport": "NFL",
    "start_utc": "2026-11-29T18:05:00Z",
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alert_utc": "2026-11-29T01:30:35Z",
@@ -3766,8 +3766,8 @@
    "fade_point": -14.5,
    "fade_price": 120,
    "fade_price_after_fee": 118,
-   "fade_units": null,
-   "final": null,
+   "fade_units": 1.18,
+   "final": "TEN 20, JAX 37",
    "floor_line": 14.0,
    "game": "Tennessee Titans @ Jacksonville Jaguars",
    "grade": "B",
@@ -3809,13 +3809,13 @@
    "quote_book_utc": "2026-11-29T12:39:56Z",
    "quote_pin_utc": "2026-11-29T12:39:58Z",
    "quote_recv_utc": "2026-11-29T12:40:26Z",
-   "result": null,
+   "result": "L",
    "score": 67,
    "sent_to_phone": true,
    "sport": "NFL",
    "start_utc": "2026-11-29T18:00:00Z",
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alert_utc": "2026-11-29T13:55:22Z",
@@ -3846,8 +3846,8 @@
    "fade_point": 48.5,
    "fade_price": 115,
    "fade_price_after_fee": 113,
-   "fade_units": null,
-   "final": null,
+   "fade_units": 1.13,
+   "final": "TEN 20, JAX 37",
    "floor_line": 48.0,
    "game": "Tennessee Titans @ Jacksonville Jaguars",
    "grade": "B",
@@ -3889,13 +3889,13 @@
    "quote_book_utc": "2026-11-29T13:55:01Z",
    "quote_pin_utc": "2026-11-29T13:55:00Z",
    "quote_recv_utc": "2026-11-29T13:55:22Z",
-   "result": null,
+   "result": "L",
    "score": 67,
    "sent_to_phone": true,
    "sport": "NFL",
    "start_utc": "2026-11-29T18:00:00Z",
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alert_utc": "2026-11-29T14:10:24Z",
@@ -4162,8 +4162,8 @@
    "fade_point": -4.5,
    "fade_price": 106,
    "fade_price_after_fee": 106,
-   "fade_units": null,
-   "final": null,
+   "fade_units": -1.0,
+   "final": "NYG 34, IND 30",
    "floor_line": 4.5,
    "game": "New York Giants @ Indianapolis Colts",
    "grade": "A",
@@ -4205,13 +4205,13 @@
    "quote_book_utc": "2026-11-29T17:10:27Z",
    "quote_pin_utc": "2026-11-29T17:10:22Z",
    "quote_recv_utc": "2026-11-29T17:10:29Z",
-   "result": null,
+   "result": "W",
    "score": 77,
    "sent_to_phone": true,
    "sport": "NFL",
    "start_utc": "2026-11-29T18:00:00Z",
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.93
   },
   {
    "alert_utc": "2026-11-29T17:55:22Z",
@@ -132075,6 +132075,31 @@
  ],
  "all_alerts": [
   {
+   "alert_text": "Under 40.5 (-104) at Novig (also: ProphetX, Kalshi)",
+   "bet": "Under 40.5 (-104)",
+   "bet_result": null,
+   "book": "Novig",
+   "confirmed_by": [
+    "BetOnline",
+    "Matchbook"
+   ],
+   "edge_pct": -0.7,
+   "final": null,
+   "game": "Seattle Seahawks @ San Francisco 49ers",
+   "grade": "A",
+   "late": true,
+   "minutes_before_start": 15,
+   "price": -104,
+   "price_after_fee": -104,
+   "pushed_to_phone": false,
+   "repeat": true,
+   "score": 77,
+   "sent_et": "2026-11-29 16:10",
+   "sport": "NFL",
+   "start_utc": "2026-11-29T21:25:00Z",
+   "why": "Pinnacle total moved 41 -> 40; bet only at 40.5 or better (confirmed by BetOnline, Matchbook)"
+  },
+  {
    "alert_text": "Grambling St Tigers +7.5 (-123) at ProphetX [-126 after ProphetX fee] (also: Kalshi)",
    "bet": "Grambling St Tigers +7.5 (-123)",
    "bet_result": null,
@@ -132293,13 +132318,13 @@
   {
    "alert_text": "Under 41.5 (+100) at Novig (also: Hard Rock, ProphetX, Kalshi)",
    "bet": "Under 41.5 (+100)",
-   "bet_result": null,
+   "bet_result": "L",
    "book": "Novig",
    "confirmed_by": [
     "BetOnline"
    ],
    "edge_pct": 4.0,
-   "final": null,
+   "final": "NYG 34, IND 30",
    "game": "New York Giants @ Indianapolis Colts",
    "grade": "A",
    "late": true,
@@ -132439,13 +132464,13 @@
   {
    "alert_text": "Indianapolis Colts +4.5 (-108) at Novig (also: Hard Rock, ProphetX, Kalshi)",
    "bet": "Indianapolis Colts +4.5 (-108)",
-   "bet_result": null,
+   "bet_result": "W",
    "book": "Novig",
    "confirmed_by": [
     "BetOnline"
    ],
    "edge_pct": 1.6,
-   "final": null,
+   "final": "NYG 34, IND 30",
    "game": "New York Giants @ Indianapolis Colts",
    "grade": "A",
    "late": true,
@@ -133237,14 +133262,14 @@
   {
    "alert_text": "Under 48.5 (-120) at ProphetX [-122 after ProphetX fee] (also: Hard Rock)",
    "bet": "Under 48.5 (-120)",
-   "bet_result": null,
+   "bet_result": "L",
    "book": "ProphetX",
    "confirmed_by": [
     "BetOnline",
     "Matchbook"
    ],
    "edge_pct": -5.5,
-   "final": null,
+   "final": "TEN 20, JAX 37",
    "game": "Tennessee Titans @ Jacksonville Jaguars",
    "grade": "B",
    "late": false,
@@ -133336,14 +133361,14 @@
   {
    "alert_text": "Tennessee Titans +14.5 (-123) at ProphetX [-126 after ProphetX fee] (also: Hard Rock)",
    "bet": "Tennessee Titans +14.5 (-123)",
-   "bet_result": null,
+   "bet_result": "L",
    "book": "ProphetX",
    "confirmed_by": [
     "BetOnline",
     "Matchbook"
    ],
    "edge_pct": -3.7,
-   "final": null,
+   "final": "TEN 20, JAX 37",
    "game": "Tennessee Titans @ Jacksonville Jaguars",
    "grade": "B",
    "late": false,
@@ -196184,16 +196209,16 @@
  ],
  "feed_health": {
   "alerts_sent": 0,
-  "credits_remaining": null,
-  "events_seen": 0,
-  "fetch_ok": false,
-  "last_fetch_ok_utc": "2026-11-29T21:00:37Z",
+  "credits_remaining": 4858131,
+  "events_seen": 19,
+  "fetch_ok": true,
+  "last_fetch_ok_utc": "2026-11-29T21:10:29Z",
   "quota_exhausted": false,
-  "reason": "no poll attempted this run",
-  "sports_due": 0,
-  "sports_polled": 0,
-  "state": "FAILED",
-  "written_utc": "2026-11-29T21:05:27Z"
+  "reason": "",
+  "sports_due": 4,
+  "sports_polled": 4,
+  "state": "HEALTHY",
+  "written_utc": "2026-11-29T21:10:29Z"
  },
  "note": "alerts = one entry per bet (game/market/side), used for the record; result W/L/P or null. all_alerts = every alert sent, newest first, repeats marked repeat=true (logged from Oct 21). units_flat = 1u risked at the first alert's price, after the book's fee on winnings (ProphetX 2%; price_after_fee). Edge, the -130 cap, best-book choice and CLV all use price_after_fee. fade_* (from Oct 26) = best retail price on the OTHER side at the mirrored number when the alert fired; fade_units = 1u on that side, after fees. close_value_pct = TRUE closing value (from Oct 25): expected profit per 1u of price_after_fee at Pinnacle's no-vig win chance from one final read just before start, at the play's own number; beat_true_close = close_value_pct > 0. close_value_pct is PROVISIONAL, not certified: it comes from a read 20-30 min before start (clv_source, clv_read_utc, close_read_mins_before), and against the certified historical Pinnacle close it runs about 0.61 pt optimistic on average, up to 6.4 pt on one play. clv_verified is True only for a certified historical close; it is False on every live read, including clv_conv_pts == 0, and None where no reading exists. clv_pin_line is Pinnacle's own number and clv_conv_pts the half-point conversion applied (0 = our line); both are null on rows written before Nov 10, where no conversion record was kept. clv_skipped says why a play has no reading. CERTIFIED, MODELED and PROVISIONAL CLV are never combined in one figure. The older beat_close/clv fields beat the close almost by construction (ignore). executable_book = the alert book or an 'also' book is Novig/Kalshi/ProphetX/Polymarket. pushed_to_phone/sent_to_phone = not muted (delivery to the phone is not confirmed)."
 }
