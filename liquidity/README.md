@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Nov 29, 5:10 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 58.
+Updated Sun Nov 29, 5:15 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 59.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Nov 29 5:15PM | NBA | Denver vs Toronto: Spread | spread: NOT Denver wins by over 2.5 points | kalshi | $27k | -104 |  | ✅ | +0.0c |  | pending |
 | Nov 29 4:40PM | NBA | Atlanta Hawks @ New York Knicks | moneyline: NYK (0) | novig | $48k | -199 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
 | Nov 29 4:40PM | NHL | Vancouver vs Boston: Spread | spread: NOT Boston wins by over 1.5 goals | kalshi | $112k | +108 |  |  | -1.0c | yes | pending |
 | Nov 29 4:30PM | NBA | Atlanta vs New York: Total Points | total: Over 217.5 points | kalshi | $43k | -113 |  |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 28 1:10PM | NCAAF | Liberty vs Missouri St.: Spread | spread: NOT Liberty wins by over 17.5 points | kalshi | $82k | +104 |  | ❌ | -4.0c | yes | L |
 | Nov 28 1:10PM | NCAAF | Kansas St. vs Iowa St.: Spread | spread: NOT Iowa St. wins by over 6.5 points | kalshi | $90k | -108 |  | ❌ | +0.0c |  | L |
 | Nov 28 12:30PM | NCAAF | Kennesaw St. vs Western Kentucky: Total Points | total: Over 54.5 points | kalshi | $83k | -104 | ✅ prophetx |  | +0.0c |  | W |
-| Nov 28 12:25PM | NCAAF | Washington @ Oregon | spread: ORE -13.5 (-13.5) | novig | $25k | -106 |  |  | -1.0c |  | L |

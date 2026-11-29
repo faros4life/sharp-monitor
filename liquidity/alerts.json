@@ -1,6 +1,198 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-11-29T22:15:56Z",
+   "base_depth": 203783,
+   "best_price": 0.51,
+   "best_price_american": -104,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": true,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.51,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 6,
+   "date": "2026-11-29",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 1172,
+     "new_this_side": 26617,
+     "other_side": 92314,
+     "other_side_all_levels": 196603,
+     "ratio": 1.4,
+     "this_side": 127359,
+     "this_side_all_levels": 229610
+    },
+    "novig": {
+     "heavier_side": false,
+     "label": "TOR +2.5 (2.5)",
+     "price": 0.51,
+     "this_side": 25770
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 20395.69,
+    "volume_24h_fp": 19250.7,
+    "volume_fp": 22925.36
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 3674.66,
+    "volume_24h_fp": 1939.3,
+    "volume_fp": 3674.66
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 16721.03,
+    "volume_24h_fp": 17311.4,
+    "volume_fp": 19250.7
+   },
+   "fade_price": 0.5,
+   "first_seen_utc": "2026-11-29T22:10:22Z",
+   "game": "Denver vs Toronto: Spread",
+   "game_surge_books": [],
+   "game_x": 1.42,
+   "key": "kalshi|{\"kalshi_side\": \"no\", \"market_ticker\": \"KXNBASPREAD-26NOV29DENTOR-DEN3\"}",
+   "lead_min": 44,
+   "league": "NBA",
+   "line": 2.5,
+   "market": "spread",
+   "new_money": 26617,
+   "new_x": 0.22,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 20395.69,
+      "volume_24h_fp": 19250.7,
+      "volume_fp": 22925.36
+     },
+     "game_normal": 161468,
+     "game_x": 1.42,
+     "normal": 119444,
+     "now": 229610,
+     "type": "SPREAD",
+     "x": 1.92
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 2033317.0,
+      "volume": 2584830.0
+     },
+     "game_normal": 28788,
+     "game_x": 1.07,
+     "normal": 19610,
+     "now": 30866,
+     "type": "SPREAD",
+     "x": 1.57
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.51,
+   "price_american": -104,
+   "price_rule": "ok",
+   "price_when_first_seen": 0.51,
+   "prices_by_book": {
+    "betmgm": {
+     "point": 2.5,
+     "price": -118
+    },
+    "betonlineag": {
+     "point": 2.5,
+     "price": -113
+    },
+    "betopenly": {
+     "point": 2.5,
+     "price": -104
+    },
+    "betrivers": {
+     "point": 2.5,
+     "price": -113
+    },
+    "betus": {
+     "point": 2.5,
+     "price": -110
+    },
+    "bovada": {
+     "point": 2.5,
+     "price": -110
+    },
+    "circasports": {
+     "point": 2.5,
+     "price": -115
+    },
+    "draftkings": {
+     "point": 2.5,
+     "price": -112
+    },
+    "fanatics": {
+     "point": 2.5,
+     "price": -115
+    },
+    "fanduel": {
+     "point": 2.5,
+     "price": -118
+    },
+    "kalshi": {
+     "point": 2.5,
+     "price": -104
+    },
+    "lowvig": {
+     "point": 2.5,
+     "price": -109
+    },
+    "mybookieag": {
+     "point": 2.5,
+     "price": -110
+    },
+    "novig": {
+     "point": 2.5,
+     "price": -104
+    },
+    "polymarket": {
+     "point": 2.5,
+     "price": -104
+    },
+    "prophetx": {
+     "point": 2.5,
+     "price": -107
+    },
+    "williamhill_us": {
+     "point": 2.5,
+     "price": -115
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "no",
+    "market_ticker": "KXNBASPREAD-26NOV29DENTOR-DEN3"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [
+    "Toronto Raptors +3.5 (-108)"
+   ],
+   "sharp_oppose": [],
+   "side": "Toronto",
+   "side_label": "NOT Denver wins by over 2.5 points",
+   "size_x": 1.92,
+   "start_source": "odds",
+   "start_utc": "2026-11-29T23:00:00Z",
+   "surge_books": [],
+   "teams": [
+    "Denver",
+    "Toronto"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-11-29T21:40:21Z",
    "base_depth": 41525,
    "best_price": 0.665,
@@ -50,8 +242,8 @@
     "volume": 135721.0
    },
    "ex_stats_close": {
-    "openInterest": 5014711.0,
-    "volume": 5655338.0
+    "openInterest": 5012248.0,
+    "volume": 5667575.0
    },
    "ex_stats_first": {
     "openInterest": 4648827.0,
@@ -468,8 +660,8 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 15606.87,
-    "volume_24h_fp": 18965.3,
-    "volume_fp": 19024.09
+    "volume_24h_fp": 19024.09,
+    "volume_fp": 19069.75
    },
    "ex_stats_first": {
     "open_interest_fp": 14386.74,
@@ -651,8 +843,8 @@
     "volume": 4347.0
    },
    "ex_stats_close": {
-    "openInterest": 480456.0,
-    "volume": 633338.0
+    "openInterest": 482679.0,
+    "volume": 635561.0
    },
    "ex_stats_first": {
     "openInterest": 306791.0,
@@ -1074,9 +1266,9 @@
     "volume_fp": 188.8
    },
    "ex_stats_close": {
-    "open_interest_fp": 128296.70999999999,
-    "volume_24h_fp": 113091.90000000001,
-    "volume_fp": 133612.51
+    "open_interest_fp": 132000.88,
+    "volume_24h_fp": 122254.59,
+    "volume_fp": 137327.92
    },
    "ex_stats_first": {
     "open_interest_fp": 66100.06999999999,
@@ -2532,9 +2724,9 @@
     "volume_fp": 41.9
    },
    "ex_stats_close": {
-    "open_interest_fp": 40276.64,
-    "volume_24h_fp": 38236.600000000006,
-    "volume_fp": 42411.740000000005
+    "open_interest_fp": 40477.41,
+    "volume_24h_fp": 38945.520000000004,
+    "volume_fp": 42622.509999999995
    },
    "ex_stats_first": {
     "open_interest_fp": 16652.14,
@@ -7917,9 +8109,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 11309.89,
+    "open_interest_fp": 11334.369999999999,
     "volume_24h_fp": 10762.580000000002,
-    "volume_fp": 12784.01
+    "volume_fp": 12808.49
    },
    "ex_stats_first": {
     "open_interest_fp": 8393.64,
@@ -8034,9 +8226,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 10602.72,
-    "volume_24h_fp": 8240.3,
-    "volume_fp": 13595.099999999999
+    "open_interest_fp": 11242.92,
+    "volume_24h_fp": 8117.2,
+    "volume_fp": 14235.3
    },
    "ex_stats_first": {
     "open_interest_fp": 7812.610000000001,
@@ -9716,7 +9908,7 @@
    },
    "ex_stats_close": {
     "openInterest": 18470731.0,
-    "volume": 24485269.0
+    "volume": 24504478.0
    },
    "ex_stats_first": {
     "openInterest": 1605750.0,
@@ -12052,9 +12244,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 68903.35,
-    "volume_24h_fp": 68516.34,
-    "volume_fp": 78201.05
+    "open_interest_fp": 70754.7,
+    "volume_24h_fp": 72771.48,
+    "volume_fp": 80052.4
    },
    "ex_stats_first": {
     "open_interest_fp": 10648.849999999999,
@@ -12475,9 +12667,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 159711.11,
-    "volume_24h_fp": 79654.0,
-    "volume_fp": 172525.90000000002
+    "open_interest_fp": 160005.41999999998,
+    "volume_24h_fp": 80628.17,
+    "volume_fp": 173522.31
    },
    "ex_stats_first": {
     "open_interest_fp": 105395.18000000001,
@@ -12913,8 +13105,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 10612422.0,
-    "volume": 12598529.0
+    "openInterest": 10614505.0,
+    "volume": 12600612.0
    },
    "ex_stats_first": {
     "openInterest": 567637.0,
@@ -15496,9 +15688,9 @@
     "volume_fp": 19.06
    },
    "ex_stats_close": {
-    "open_interest_fp": 74659.06,
-    "volume_24h_fp": 67683.22,
-    "volume_fp": 79480.0
+    "open_interest_fp": 76636.62,
+    "volume_24h_fp": 69168.32,
+    "volume_fp": 81579.73999999999
    },
    "ex_stats_first": {
     "open_interest_fp": 16785.02,
@@ -15702,9 +15894,9 @@
     "volume_fp": 43.2
    },
    "ex_stats_close": {
-    "open_interest_fp": 58144.72,
-    "volume_24h_fp": 52182.31,
-    "volume_fp": 68049.51
+    "open_interest_fp": 59506.729999999996,
+    "volume_24h_fp": 54151.86,
+    "volume_fp": 69411.52
    },
    "ex_stats_first": {
     "open_interest_fp": 14483.75,
@@ -15900,9 +16092,9 @@
     "volume_fp": 1530.35
    },
    "ex_stats_close": {
-    "open_interest_fp": 129829.83,
-    "volume_24h_fp": 117334.89000000001,
-    "volume_fp": 137064.28
+    "open_interest_fp": 131397.05,
+    "volume_24h_fp": 129308.82,
+    "volume_fp": 138751.21
    },
    "ex_stats_first": {
     "open_interest_fp": 17934.34,
