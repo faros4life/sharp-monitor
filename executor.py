@@ -3660,7 +3660,7 @@ def evaluate(p, now, evs_by, mks_by_event, pos, taken=None, held=None):
             continue
         _note(b, bl, r, "qualified", hb=hb, c_eq_q=round(c_eq_q, 6), thr=thr, avail=round(avail, 2))
         shown = r.get("best_price_american_displayed")
-        cands.append({"book": b, "line": bl, "am": am, "shown": int(shown) if shown is not None else am, "eq": lm.american(min(max(c_eq, 0.01), 0.99)), "c_eq": c_eq,
+        cands.append({"book": b, "line": bl, "am": am, "shown": int(shown) if shown is not None else am, "eq": lm.american(min(max(c_eq, 0.01), 0.99)), "c_eq": c_eq, "g_credit": credit, "g_tol": tol, "g_alert_cost": alert_cost,
                       "am_q": am_q,
                       "hb": hb, "avail": avail, "thr": thr, "buy": r.get("buy_levels") or [],
                       "ids": {k: r.get(k) for k in ("kalshi_buy", "market_slug", "long_side", "outcome_id") if r.get(k) is not None}})
@@ -3738,6 +3738,13 @@ def evaluate(p, now, evs_by, mks_by_event, pos, taken=None, held=None):
                 lcs=[{"book": c["book"], "am": c["am"], "shown": c["shown"], "line": c["line"], "avail": c["avail"],
                       "thr": c["thr"], "buy": c["buy"], "ids": c["ids"]} for c in lcs],
                 equiv=pick["eq"], hp=hp, hp_src=hp_src, risk=risk, to_win=win, nets=nets,
+                # Nov 29 (Peter, VALUE LAB execution grade): the gate's OWN numbers for every candidate it
+                # accepted - line credit, tolerance and alert cost, all as implied probability - keyed
+                # book|line. Reporting only; nothing reads it to decide. Without it a fill at a different line
+                # than the alert cannot be graded truthfully, because the credit the gate gave that line is
+                # not recoverable afterwards.
+                grade_basis={f"{c['book']}|{c['line']}": {"credit": round(c["g_credit"], 6), "tol": round(c["g_tol"], 6),
+                                                           "alert_cost": round(c["g_alert_cost"], 6)} for c in capped},
                 fillable=round(min(pick["avail"], risk), 2), partial=pick["avail"] < risk,
                 others=[c for c in capped if c is not pick][:5],
                 # Nov 11 (Peter, check 8): what revalidate() needs to RE-READ the chosen venue at
@@ -7906,6 +7913,7 @@ def ledger_row(r, run_start):
             "alert_book": e.get("book_key"), "alert_price_after_fee": e.get("price_after_fee"), "alert_line": e.get("point"),
             "fill_book": r.get("book"), "fill_price_after_fee": r.get("american"), "fill_screen": r.get("shown"),
             "fill_line": r.get("take_line"),
+            "grade_basis": r.get("grade_basis"),   # Nov 29: the gate's own credit/tolerance per book|line - reporting only
             "route": r.get("route"),   # Nov 17: trigger-venue-first routing actually applied (audit)
             "board_v4": p.get("board_v4"), "board_v4_gate": (BOARD_V4 if p.get("source") == "board" else None),   # Nov 17: accept/reject + evidence
             # Nov 17 (Peter, requirement 5): which price basis the board floor used on THIS row, and the raw alert
