@@ -26,7 +26,7 @@ ck("Lane 1, ProphetX 2c worse after fee: permitted", out["A @ B"]["grade"], "per
 ck("Lane 1, 4c worse: DEFECT", out["C @ D"]["grade"], "DEFECT")
 ck("DOGS +101 alert, +101 raw (-101 after fee): permitted", out["E @ F"]["grade"], "permitted")
 ck("12K 1c worse with zero tolerance: DEFECT", out["G @ H"]["grade"], "DEFECT")
-ck("non-ProphetX venue is ungraded, never guessed", out["I @ J"]["grade"], "ungraded (kalshi fee model not applied)")
+ck("Kalshi now graded: -111 taker, zero tolerance off TOL_BOOKS -> DEFECT", out["I @ J"]["grade"], "DEFECT")
 ck("lanes from the key prefix", (out["E @ F"]["lane"], out["G @ H"]["lane"], out["TEN @ JAX"]["lane"]), ("DOGS", "12K", "LANE 1"))
 alert_cost = ex.american_to_prob(-118)
 b = {"prophetx|232.5": {"credit": 0.03, "tol": 0.0045, "alert_cost": alert_cost}}
@@ -42,6 +42,32 @@ r0 = row("NFL|TEN @ JAX|total|UNDER", "rules", -122, -120)
 ck("the same order stored twice exports once", len(V.build([r0, dict(r0)], [], now=now)), 1)
 ck("an invalid American price is ungraded, not a number", V.slippage(101, 99, ex), None)
 ck("no account or key fields in the columns", [c for c in V.COLS if any(w in c for w in ("account", "token", "secret"))], [])
+
+print("\nA1 - venue fee models")
+P = lambda p: {"avg_price": p}
+def vrow(key, alert, book, lo, line=223.5):
+    r = row(key, "rules", alert, None, book=book, line=line)
+    r["live_order"].update(lo); r["live_order"]["avg_price"] = lo.get("avg_price")
+    return r
+k1 = V.build([vrow("NBA|K1 @ K2|total|UNDER", -110, "kalshi", {"avg_price": 0.50})], [], now=now)[0]
+ck("Kalshi 0.50 taker -> cost 0.5175, better than a -110 alert", (round(V.exec_cost(0.50, 0.07), 4), k1["grade"]), (0.5175, "at or better"))
+k2 = V.build([vrow("NBA|K3 @ K4|total|UNDER", -110, "kalshi", {"avg_price": 0.52})], [], now=now)[0]
+ck("Kalshi 0.52 taker vs -110 alert, 0 tolerance -> DEFECT", k2["grade"], "DEFECT")
+pm = V.build([vrow("NBA|P1 @ P2|total|UNDER", -110, "polymarket_us", {"avg_price": 0.52, "fee_maker": True})], [], now=now)[0]
+ck("Polymarket US maker rebate lowers the cost -> at or better", pm["grade"], "at or better")
+ck("a recorded execution-time fee wins over the venue model", V.fee_coef({"fee_coef": 0.095}, "polymarket_us"), 0.095)
+ck("no recorded fee falls back to the venue model, never to zero", V.fee_coef({}, "kalshi"), 0.07)
+ck("price formats: probability, cents, American", (V.to_prob(0.495), V.to_prob(49.5), round(V.to_prob(-110), 4)), (0.495, 0.495, 0.5238))
+cid = "0894fe86-35bc-4cc6-ad8b-d6196f15e410"
+nrow = vrow("NCAAF|TEN @ VAN|side|VAN", 102, "novig", {"order_id": cid, "filled_stake": None, "fee_coef": 0.0}, line=13.5)
+jr = {cid: {"client_id": cid, "status": "FILLED", "filled_qty": 60600, "avg_price": 0.495,
+            "ledger_leg": "live_order_other|NCAAF|Tennessee @ Vanderbilt|side|Vanderbilt|13.5|102"}}
+nv = V.build([nrow], [], now=now, runner=jr)[0]
+ck("Novig fill joined from the runner journal: filled, not unconfirmed", nv["status"], "filled")
+ck("Vanderbilt +13.5: 0.495 at a +102 alert, zero fee -> at or better", nv["grade"], "at or better")
+ck("Novig with no journal record is ungraded, never 'no fill'", V.build([nrow], [], now=now, runner={})[0]["grade"], "ungraded (novig: not in the runner journal)")
+jr2 = {cid: dict(jr[cid], ledger_leg="live_order_other|NCAAF|Tennessee @ Vanderbilt|side|Vanderbilt|14.5|102")}
+ck("Novig at another line with no stored basis is labelled, not guessed", V.build([nrow], [], now=now, runner=jr2)[0]["grade"].startswith("line differs"), True)
 src = open("executor.py").read()
 ck("evaluate() records the gate basis on the take", "grade_basis={f\"{c['book']}|{c['line']}\"" in src, True)
 ck("the ledger row stores it", '"grade_basis": r.get("grade_basis")' in src, True)
