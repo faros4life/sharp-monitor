@@ -1121,8 +1121,8 @@
    "fade_point": 55.5,
    "fade_price": 112,
    "fade_price_after_fee": 110,
-   "fade_units": null,
-   "final": null,
+   "fade_units": -1.0,
+   "final": "BAY 27, HOU 30",
    "floor_line": 56.0,
    "game": "Baylor Bears @ Houston Cougars",
    "grade": "B",
@@ -1164,13 +1164,13 @@
    "quote_book_utc": "2026-11-28T13:20:21Z",
    "quote_pin_utc": "2026-11-28T13:20:21Z",
    "quote_recv_utc": "2026-11-28T13:20:27Z",
-   "result": null,
+   "result": "W",
    "score": 62,
    "sent_to_phone": true,
    "sport": "NCAAF",
    "start_utc": "2026-11-29T02:30:00Z",
    "top25": true,
-   "units_flat": null
+   "units_flat": 0.83
   },
   {
    "alert_utc": "2026-11-28T14:00:30Z",
@@ -1201,8 +1201,8 @@
    "fade_point": -3.5,
    "fade_price": 111,
    "fade_price_after_fee": 111,
-   "fade_units": null,
-   "final": null,
+   "fade_units": -1.0,
+   "final": "BAY 27, HOU 30",
    "floor_line": 3.5,
    "game": "Baylor Bears @ Houston Cougars",
    "grade": "A",
@@ -1244,13 +1244,13 @@
    "quote_book_utc": "2026-11-28T13:59:50Z",
    "quote_pin_utc": "2026-11-28T14:00:15Z",
    "quote_recv_utc": "2026-11-28T14:00:30Z",
-   "result": null,
+   "result": "W",
    "score": 82,
    "sent_to_phone": false,
    "sport": "NCAAF",
    "start_utc": "2026-11-29T02:30:00Z",
    "top25": true,
-   "units_flat": null
+   "units_flat": 0.91
   },
   {
    "alert_utc": "2026-11-28T16:30:28Z",
@@ -133781,14 +133781,14 @@
   {
    "alert_text": "Baylor Bears +3.5 (-110) at Hard Rock (also: ProphetX, Novig, Kalshi)",
    "bet": "Baylor Bears +3.5 (-110)",
-   "bet_result": null,
+   "bet_result": "W",
    "book": "Hard Rock",
    "confirmed_by": [
     "BetOnline",
     "Matchbook"
    ],
    "edge_pct": 1.3,
-   "final": null,
+   "final": "BAY 27, HOU 30",
    "game": "Baylor Bears @ Houston Cougars",
    "grade": "A",
    "late": false,
@@ -133952,14 +133952,14 @@
   {
    "alert_text": "Over 55.5 (-118) at ProphetX [-120 after ProphetX fee]",
    "bet": "Over 55.5 (-118)",
-   "bet_result": null,
+   "bet_result": "W",
    "book": "ProphetX",
    "confirmed_by": [
     "BetOnline",
     "Matchbook"
    ],
    "edge_pct": -5.2,
-   "final": null,
+   "final": "BAY 27, HOU 30",
    "game": "Baylor Bears @ Houston Cougars",
    "grade": "B",
    "late": false,
@@ -193563,7 +193563,7 @@
   "sports_due": 0,
   "sports_polled": 0,
   "state": "FAILED",
-  "written_utc": "2026-11-29T05:50:27Z"
+  "written_utc": "2026-11-29T06:10:23Z"
  },
  "note": "alerts = one entry per bet (game/market/side), used for the record; result W/L/P or null. all_alerts = every alert sent, newest first, repeats marked repeat=true (logged from Oct 21). units_flat = 1u risked at the first alert's price, after the book's fee on winnings (ProphetX 2%; price_after_fee). Edge, the -130 cap, best-book choice and CLV all use price_after_fee. fade_* (from Oct 26) = best retail price on the OTHER side at the mirrored number when the alert fired; fade_units = 1u on that side, after fees. close_value_pct = TRUE closing value (from Oct 25): expected profit per 1u of price_after_fee at Pinnacle's no-vig win chance from one final read just before start, at the play's own number; beat_true_close = close_value_pct > 0. close_value_pct is PROVISIONAL, not certified: it comes from a read 20-30 min before start (clv_source, clv_read_utc, close_read_mins_before), and against the certified historical Pinnacle close it runs about 0.61 pt optimistic on average, up to 6.4 pt on one play. clv_verified is True only for a certified historical close; it is False on every live read, including clv_conv_pts == 0, and None where no reading exists. clv_pin_line is Pinnacle's own number and clv_conv_pts the half-point conversion applied (0 = our line); both are null on rows written before Nov 10, where no conversion record was kept. clv_skipped says why a play has no reading. CERTIFIED, MODELED and PROVISIONAL CLV are never combined in one figure. The older beat_close/clv fields beat the close almost by construction (ignore). executable_book = the alert book or an 'also' book is Novig/Kalshi/ProphetX/Polymarket. pushed_to_phone/sent_to_phone = not muted (delivery to the phone is not confirmed)."
 }
