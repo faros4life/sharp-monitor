@@ -120,25 +120,85 @@ def _pick_rows(rows):
     return keep
 
 
-def executed(row, lo, venue, ex):
-    """(line, after-fee price) the venue actually filled at, or (line, None) when it cannot be stated.
-    ProphetX only: its 2% fee on winnings is executor's WIN_FEE and book_check.after_fee is the gate's own
-    conversion. Other venues price in their own formats and fee models, so they are not converted here."""
+# Venue fee models (CLV venue registry, verified): coefficient on p x (1 - p) per contract of $1 payout.
+# The fee RECORDED on the order at execution time (executor.fee_meta -> fee_coef) wins when present: a bet
+# taken at one schedule is not re-graded at another. None there means "use the venue model", never "no fee".
+VENUE_FEE = {"kalshi": 0.07, "polymarket_us": 0.06, "novig": 0.0}
+PM_MAKER_REBATE = -0.0125
+
+
+def to_prob(v):
+    """A venue price as a probability: 0.495 (Novig, probability), 49.5 (cents), or an American -102."""
+    try:
+        x = float(v)
+    except (TypeError, ValueError):
+        return None
+    if 0 < x < 1:
+        return x
+    if 1 <= x < 100:
+        return x / 100.0
+    if abs(x) >= 100:
+        return _ex().american_to_prob(x)
+    return None
+
+
+def fee_coef(lo, venue):
+    c = lo.get("fee_coef")
+    if c is not None:
+        try:
+            return float(c)
+        except (TypeError, ValueError):
+            pass
+    if venue == "polymarket_us" and lo.get("fee_maker"):
+        return PM_MAKER_REBATE
+    return VENUE_FEE.get(venue)
+
+
+def exec_cost(p, coef):
+    """Effective cost of $1 of payout after the fee: the price plus coef x p x (1 - p)."""
+    return p + coef * p * (1 - p)
+
+
+def executed(row, lo, venue, ex, runner=None):
+    """(line, after-fee COST as implied probability, filled?) for the leg as it actually filled.
+
+    ProphetX: 2% of winnings (executor WIN_FEE) through book_check.after_fee, the gate's own conversion.
+    Novig: the fill is not on the bot's row; it is in the home runner's order journal, joined on the
+    client id (novig_place returns it as the order id). Its ledger_leg carries the line.
+    Kalshi / Polymarket US: the coefficient model above; the stored price format is unconfirmed until the
+    first live fill, so to_prob accepts probability, cents or American and anything else is ungraded."""
     import book_check as bc
     line = row.get("live_px_line") if venue == "prophetx" and row.get("live_px_line") is not None else row.get("fill_line")
-    avg = lo.get("avg_price")
-    if venue != "prophetx" or avg is None:
-        return line, None
-    try:
-        a = float(avg)
-    except (TypeError, ValueError):
-        return line, None
-    if abs(a) < 100:
-        return line, None
-    return line, bc.after_fee(int(round(a)), ex.WIN_FEE.get(venue, 0))
+    if venue == "prophetx":
+        try:
+            a = float(lo.get("avg_price"))
+        except (TypeError, ValueError):
+            return line, None, None
+        if abs(a) < 100:
+            return line, None, None
+        return line, ex.american_to_prob(bc.after_fee(int(round(a)), ex.WIN_FEE.get(venue, 0))), None
+    if venue == "novig":
+        rec = (runner or {}).get(str(lo.get("order_id") or lo.get("client_id") or ""))
+        if not rec:
+            return line, None, None
+        parts = str(rec.get("ledger_leg") or "").split("|")
+        try:
+            line = float(parts[-2]) if len(parts) >= 3 else line
+        except ValueError:
+            pass
+        p = to_prob(rec.get("avg_price"))
+        filled = str(rec.get("status") or "").upper() in ("FILLED", "PARTIAL") or bool(rec.get("filled_qty"))
+        if p is None:
+            return line, None, filled
+        return line, exec_cost(p, fee_coef(lo, venue) or 0.0), filled
+    coef = fee_coef(lo, venue)
+    p = to_prob(lo.get("avg_price"))
+    if p is None or coef is None:
+        return line, None, None
+    return line, exec_cost(p, coef), None
 
 
-def build(rows, legs, days=2, now=None, stakes=False):
+def build(rows, legs, days=2, now=None, stakes=False, runner=None):
     ex = _ex()
     now = now or datetime.now(ex.lm.ET)
     keep = {(now - timedelta(days=d)).date().isoformat() for d in range(days)}
@@ -173,24 +233,31 @@ def build(rows, legs, days=2, now=None, stakes=False):
             venue = str(lo.get("book") or row.get("live_book") or "")
             st = status_of(lo, is_rest)
             alert, aline = row.get("alert_price_after_fee"), row.get("alert_line")
-            eline, eaf = executed(row, lo, venue, ex)
+            eline, ecost, nfill = executed(row, lo, venue, ex, runner)
+            if nfill is not None and st in ("unconfirmed", "unfilled"):
+                st = "filled" if nfill else st          # Novig: the runner's journal is the fill record
             basis = (row.get("grade_basis") or {}).get(f"{venue}|{eline}")
-            if st not in ("filled", "partial"):
-                g, slip, tol = "no fill", None, None
-            elif venue != "prophetx":
-                g, slip, tol = f"ungraded ({venue} fee model not applied)", None, None
-            elif eaf is None or alert is None:
-                g, slip, tol = "ungraded (price missing)", None, None
+            slip = tol = None
+            if venue == "novig" and nfill is None and st == "unconfirmed":
+                g = "ungraded (novig: not in the runner journal)"   # unread is not unfilled
+            elif st not in ("filled", "partial"):
+                g = "no fill"
+            elif ecost is None or alert is None:
+                g = f"ungraded ({venue}: fill price not recorded)" if venue != "prophetx" else "ungraded (price missing)"
             elif basis:
-                # Exactly the gate's comparison, on the price that actually filled instead of the frozen one.
-                slip = round((ex.american_to_prob(eaf) - basis["credit"] - basis["alert_cost"]) * 100, 2)
+                # Exactly the gate's comparison, on the cost that actually filled.
+                slip = round((ecost - basis["credit"] - basis["alert_cost"]) * 100, 2)
                 tol = round(basis["tol"] * 100, 2)
                 g = "at or better" if slip <= 1e-6 else ("permitted" if slip <= tol + 1e-6 else "DEFECT")
             elif aline is not None and eline is not None and float(aline) != float(eline):
-                g, slip, tol = "line differs (not graded: row predates the stored gate basis)", None, None
+                g = "line differs (not graded: row predates the stored gate basis)"
             else:
-                slip, tol = prob_cents(alert, eaf, lane, venue, ex)
-                g = grade(slip, tol)
+                a_cost = ex.american_to_prob(float(alert))
+                slip = round((ecost - a_cost) * 100, 2)
+                t_am = int(tolerance(lane, venue, ex))
+                tol = round((ex.american_to_prob(ex.cents_worse(int(float(alert)), t_am)) - a_cost) * 100, 2)
+                g = "at or better" if slip <= 1e-6 else ("permitted" if slip <= tol + 1e-6 else "DEFECT")
+            eaf = ex.lm.american(min(max(ecost, 0.01), 0.99)) if ecost is not None else None
             cap = ex.CAP_LINE if (market == "total" or (market == "side" and aline is not None)) else None
             out.append({
                 "date_et": day, "lane": lane, "venue": venue, "leg": name, "game": game, "market": market,
@@ -250,7 +317,17 @@ def main():
         print("value lab export: registry unreadable - nothing sent")
         return 1
     stakes = (os.environ.get("EXPORT_STAKES") or "").lower() == "on"
-    rows = build(data.get("orders") or [], (data.get("unit_reservations") or {}).get("legs") or [], stakes=stakes)
+    runner = {}
+    try:
+        import book_live
+        for rec in book_live.novig_results() or []:
+            for k in (rec.get("client_id"), rec.get("order_id")):
+                if k:
+                    runner[str(k)] = rec
+    except Exception as e:                       # unreadable journal: Novig legs stay ungraded, never guessed
+        print(f"value lab export: Novig journal unreadable ({type(e).__name__}) - Novig fills ungraded")
+    rows = build(data.get("orders") or [], (data.get("unit_reservations") or {}).get("legs") or [],
+                 stakes=stakes, runner=runner)
     slot = os.environ.get("EXPORT_SLOT") or "manual"
     n_def = send(rows, slot)
     print(f"value lab export: {len(rows)} legs, {n_def} defect(s), stakes {'on' if stakes else 'off'} - emailed")
