@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Nov 29, 11:40 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 79.
+Updated Sun Nov 29, 11:45 AM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 79.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -14,9 +14,9 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 29 11:35AM | NFL | New Orleans Saints at Cincinnati Bengals | moneyline: Cincinnati Bengals | prophetx | $37k | -455 | ✅ kalshi,novig |  | +0.0c |  | pending |
 | Nov 29 11:35AM | NFL | New York Jets @ Miami Dolphins | spread: MIA +6.5 (6.5) | novig | $75k | -100 | ✅ kalshi |  | +0.0c |  | pending |
 | Nov 29 11:30AM | NFL | New York Giants at Indianapolis Colts | spread: New York Giants -5.5 (-5.5) | prophetx | $30k | +116 |  |  | +0.2c |  | pending |
-| Nov 29 11:23AM | NFL | Las Vegas Raiders at Cleveland Browns | spread: Cleveland Browns -6 (-6) | prophetx | $31k | -102 |  |  | +0.0c |  | pending |
+| Nov 29 11:23AM | NFL | Las Vegas Raiders at Cleveland Browns | spread: Cleveland Browns -6 (-6) | prophetx | $31k | -102 |  |  | -0.5c | yes | pending |
 | Nov 29 11:20AM | NFL | Las Vegas vs Cleveland: Total Points | total: NOT Over 37.5 points | kalshi | $51k | -100 | ✅ novig,prophetx | ✅ | +0.0c |  | pending |
-| Nov 29 11:15AM | NFL | Las Vegas Raiders at Cleveland Browns | spread: Las Vegas Raiders +6 (+6) | prophetx | $30k | -100 |  |  | +0.2c |  | pending |
+| Nov 29 11:15AM | NFL | Las Vegas Raiders at Cleveland Browns | spread: Las Vegas Raiders +6 (+6) | prophetx | $30k | -100 |  |  | +0.0c |  | pending |
 | Nov 29 11:00AM | NFL | Atlanta Falcons @ Minnesota Vikings | spread: MIN -6.5 (-6.5) | novig | $31k | -102 |  |  | +0.0c |  | pending |
 | Nov 29 10:55AM | NBA | Los Angeles Lakers @ Memphis Grizzlies | moneyline: LAL (0) | novig | $28k | -190 | ✅ kalshi,prophetx |  | -1.0c | yes | pending |
 | Nov 29 9:50AM | NFL | New York G vs Indianapolis: Spread | spread: New York G wins by over 4.5 points | kalshi | $139k | -100 |  |  | +0.0c | yes | pending |
@@ -30,7 +30,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 29 9:25AM | NFL | New York J vs Miami: Spread | spread: NOT New York J wins by over 6.5 points | kalshi | $115k | -108 | ✅ novig |  | -1.0c | yes | pending |
 | Nov 29 9:22AM | NFL | New York Giants @ Indianapolis Colts | total: Under 41.5 (41.5) | novig | $32k | +102 | ✅ kalshi |  | +0.0c |  | pending |
 | Nov 29 8:55AM | NFL | Las Vegas Raiders @ Cleveland Browns | moneyline: CLE (0) | novig | $65k | -228 | ✅ kalshi,prophetx |  | +0.5c |  | pending |
-| Nov 29 8:50AM | NBA | New Orleans Pelicans @ Portland Trail Blazers | moneyline: POR (0) | novig | $27k | -376 | ✅ kalshi,prophetx | ✅ | +0.5c |  | pending |
+| Nov 29 8:50AM | NBA | New Orleans Pelicans @ Portland Trail Blazers | moneyline: POR (0) | novig | $27k | -376 | ✅ kalshi,prophetx | ✅ | +0.0c |  | pending |
 | Nov 29 8:50AM | NFL | Washington Commanders @ Arizona Cardinals | spread: WSH -6.5 (6.5) | novig | $32k | -100 |  |  | -0.5c |  | pending |
 | Nov 29 8:50AM | NFL | New York Giants @ Indianapolis Colts | spread: NYG -4.5 (4.5) | novig | $85k | -100 | ✅ prophetx |  | +0.0c |  | pending |
 | Nov 29 8:46AM | NFL | Washington vs Arizona: Total Points | total: Over 41.5 points | kalshi | $97k | -108 |  |  | +0.0c |  | pending |
@@ -68,7 +68,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 28 9:35PM | NFL | Baltimore vs Houston | moneyline: Houston | kalshi | $128k | -285 | ✅ novig,prophetx |  | -1.0c | yes | pending |
 | Nov 28 9:35PM | NCAAF | Oregon St. vs Fresno St. | moneyline: Fresno St. | kalshi | $137k | -108 | ✅ novig,prophetx | ❌ | +0.0c | yes | L |
 | Nov 28 9:16PM | NFL | New York J vs Miami: Spread | spread: New York J wins by over 5.5 points | kalshi | $329k | -108 |  |  | +2.0c | yes | pending |
-| Nov 28 9:10PM | NFL | New Orleans vs Cincinnati: Spread | spread: NOT Cincinnati wins by over 9.5 points | kalshi | $84k | -100 | ✅ prophetx |  | +1.0c | yes | pending |
+| Nov 28 9:10PM | NFL | New Orleans vs Cincinnati: Spread | spread: NOT Cincinnati wins by over 9.5 points | kalshi | $84k | -100 | ✅ prophetx |  | +2.0c | yes | pending |
 | Nov 28 9:10PM | NBA | Los Angeles L vs Memphis | moneyline: Memphis | kalshi | $59k | +156 |  |  | -3.0c | yes | pending |
 | Nov 28 9:06PM | NCAAF | Oregon State @ Fresno State | moneyline: FRES (0) | novig | $26k | -108 | ✅ prophetx | ❌ | -0.5c |  | L |
 | Nov 28 9:00PM | NCAAF | Sacramento St. vs Hawai'i: Spread | spread: Hawai'i wins by over 13.5 points | kalshi | $50k | -100 |  |  | -23.0c | yes | L |
@@ -120,7 +120,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 28 5:40PM | NHL | New York I vs Philadelphia: Spread | spread: NOT New York I wins by over 1.5 goals | kalshi | $38k | -223 | ✅ novig |  | +0.0c | yes | W |
 | Nov 28 5:40PM | NCAAF | Auburn vs Alabama: Total Points | total: NOT Over 53.5 points | kalshi | $49k | -100 | ✅ novig,prophetx | ❌ | +0.0c | yes | W |
 | Nov 28 5:35PM | NBA | Indiana Pacers @ Chicago Bulls | moneyline: IND (0) | novig | $45k | -117 | ✅ kalshi,prophetx | ✅ | +2.5c |  | L |
-| Nov 28 5:35PM | NFL | New York Jets @ Miami Dolphins | moneyline: NYJ (0) | novig | $28k | -223 | ✅ prophetx |  | +3.0c | yes | pending |
+| Nov 28 5:35PM | NFL | New York Jets @ Miami Dolphins | moneyline: NYJ (0) | novig | $28k | -223 | ✅ prophetx |  | +3.5c | yes | pending |
 | Nov 28 5:35PM | NCAAF | Tennessee vs Vanderbilt | moneyline: Tennessee | kalshi | $341k | -525 | ✅ novig,prophetx |  | +1.0c | yes | W |
 | Nov 28 5:35PM | NBA | Indiana vs Chicago | moneyline: Indiana | kalshi | $76k | -117 | ✅ novig,prophetx | ✅ | +2.0c | yes | L |
 | Nov 28 5:30PM | NCAAF | Kansas @ Oklahoma State | spread: KU +5.5 (-5.5) | novig | $31k | -102 |  | ✅ | -1.5c |  | W |
