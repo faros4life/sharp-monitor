@@ -105,6 +105,19 @@ wn = V.verdict(late)["windows"]
 ck("window sizes ALL/L50/L20/H1/H2", tuple(wn[k]["n"] for k in ("ALL", "L50", "L20", "H1", "H2")), (60, 50, 20, 30, 30))
 ck("lead bands", (V.lead_band(120), V.lead_band(400), V.lead_band(900), V.lead_band(None)), ("<3h", "3-12h", ">12h", "unknown"))
 
+print("9. ten-day floor (Peter, Nov 29)")
+nine = plays([0.95 if i % 4 else -1.0 for i in range(60)], clv=1.5)
+for i, p in enumerate(nine):
+    p["day_et"] = f"2026-11-{1 + (i % 9):02d}"
+ck("a winning sample over 9 days stays UNPROVEN", V.verdict(nine)["label"], "UNPROVEN")
+for i, p in enumerate(nine):
+    p["day_et"] = f"2026-11-{1 + (i % 10):02d}"
+ck("the same sample over 10 days can be PROVEN", V.verdict(nine)["label"], "PROVEN")
+lose9 = plays([-1.0 if i % 5 else 0.9 for i in range(60)])
+for i, p in enumerate(lose9):
+    p["day_et"] = f"2026-11-{1 + (i % 3):02d}"
+ck("the floor never blocks a KILL (3 days)", V.verdict(lose9)["label"], "KILL")
+
 print("8. independent review regressions (Nov 29)")
 nots = [dict(p, ts=None) for p in plays([-1.0] * 60, start=0)]
 late2 = plays([0.95 if i % 4 else -1.0 for i in range(60)], clv=1.5, start=1000)

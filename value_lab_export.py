@@ -5,8 +5,9 @@ Peter, Nov 29 2026 (approved plan, blocks 5 and 6). Muse cannot read the private
 exports exactly what the two grades need and nothing else: no keys, no account information. Sent as an
 email ATTACHMENT, never in the body - bodies truncate silently (CLAUDE.md, clv_report).
 
-STAKES ARE OFF unless EXPORT_STAKES=on. Peter's standing rule is that exports carry no stakes; the
-risk grade needs them, and that exception is his to grant. Until he does, the stake columns are blank.
+STAKES ARE IN UNITS, never dollars (Peter, Nov 29: "units only"). asked_units / filled_units = the leg's
+stake divided by its lane's unit (executor.unit_for: Lane 1 and DOGS 300, Board V4 / R1 / NCS / 12K 200);
+lane_unit_basis names which unit. EXPORT_STAKES is retired - there is no dollar switch.
 
 Every tolerance is read from executor.py's own constants, so the grade measures the gate as built:
   LANE 1 / BOARD / R1 / NCS   PX_TOL_CENTS on TOL_BOOKS (ProphetX, Novig); 0 on every other venue
@@ -29,12 +30,23 @@ LANES = {"rules": "LANE 1", "rule": "LANE 1", "board": "BOARD V4", "r1": "R1", "
 COLS = ["date_et", "lane", "venue", "leg", "game", "market", "side", "line", "start_utc",
         "alert_price_after_fee", "fill_price_after_fee", "venue_avg_price", "slippage_cents",
         "tolerance_cents", "cap_line", "grade", "status", "reservation_status", "order_ref",
-        "asked_stake", "filled_stake"]
+        "asked_units", "filled_units", "lane_unit_basis"]
 
 
 def _ex():
     import executor as ex
     return ex
+
+
+_UNIT_KEY = {"LANE 1": "rules", "BOARD V4": "board", "R1": "r1", "NCS": "ncs", "DOGS": "dogs", "12K": "12k"}
+
+
+def _units(stake, lane, ex):
+    """A stake in its lane's units (executor.unit_for). Blank when unreadable - never a dollar figure."""
+    try:
+        return round(float(stake) / ex.unit_for(_UNIT_KEY.get(lane)), 4)
+    except (TypeError, ValueError, ZeroDivisionError):
+        return ""
 
 
 def lane_of(row):
@@ -197,7 +209,7 @@ def executed(row, lo, venue, ex, runner=None):
     return line, exec_cost(p, coef), None
 
 
-def build(rows, legs, days=2, now=None, stakes=False, runner=None):
+def build(rows, legs, days=2, now=None, runner=None):
     ex = _ex()
     now = now or datetime.now(ex.lm.ET)
     keep = {(now - timedelta(days=d)).date().isoformat() for d in range(days)}
@@ -266,8 +278,9 @@ def build(rows, legs, days=2, now=None, stakes=False, runner=None):
                 "reservation_status": ";".join(sorted(res.get(str(row.get("key") or "").lower(), set())
                                                       | res.get("|".join(parts).lower(), set()))),
                 "order_ref": oid[-12:],
-                "asked_stake": lo.get("asked_stake") if stakes else "",
-                "filled_stake": lo.get("filled_stake") if stakes else "",
+                "asked_units": _units(lo.get("asked_stake"), lane, ex),
+                "filled_units": _units(lo.get("filled_stake"), lane, ex),
+                "lane_unit_basis": _UNIT_KEY.get(lane, "rules"),
             })
     return out
 
@@ -292,8 +305,7 @@ def send(rows, slot):
     day = datetime.now(ex.lm.ET).date().isoformat()
     n_def = sum(1 for r in rows if str(r["grade"]).startswith("DEFECT"))
     body = (f"VALUE LAB EXPORT - bot order legs, {day} {slot}\n\n"
-            f"legs: {len(rows)} | execution DEFECTS: {n_def} | stakes included: "
-            f"{'yes' if (os.environ.get('EXPORT_STAKES') or '').lower() == 'on' else 'NO (exception not granted)'}\n"
+            f"legs: {len(rows)} | execution DEFECTS: {n_def} | stakes in UNITS (stake / lane unit), never dollars\n"
             f"Tolerances are executor.py's own constants; positive slippage = worse than the alert.\n")
     m = MIMEMultipart()
     m["Subject"], m["From"], m["To"] = f"VALUE LAB EXPORT {day} {slot}", user, to
@@ -315,7 +327,6 @@ def main():
     if data is None:
         print("value lab export: registry unreadable - nothing sent")
         return 1
-    stakes = (os.environ.get("EXPORT_STAKES") or "").lower() == "on"
     runner = {}
     try:
         import book_live
@@ -326,10 +337,10 @@ def main():
     except Exception as e:                       # unreadable journal: Novig legs stay ungraded, never guessed
         print(f"value lab export: Novig journal unreadable ({type(e).__name__}) - Novig fills ungraded")
     rows = build(data.get("orders") or [], (data.get("unit_reservations") or {}).get("legs") or [],
-                 stakes=stakes, runner=runner)
+                 runner=runner)
     slot = os.environ.get("EXPORT_SLOT") or "manual"
     n_def = send(rows, slot)
-    print(f"value lab export: {len(rows)} legs, {n_def} defect(s), stakes {'on' if stakes else 'off'} - emailed")
+    print(f"value lab export: {len(rows)} legs, {n_def} defect(s) - emailed")
     return 0
 
 

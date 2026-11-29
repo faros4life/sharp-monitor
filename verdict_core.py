@@ -6,7 +6,7 @@ Peter approved "Strategy Grading - Final Specification and Implementation Plan" 
   labels    PROVEN / KILL / UNPROVEN only (sec 1)
   sample    one observation per GAME per trigger; legs on the same game summed (sec 1, 3)
   interval  mean units/play, cluster-robust by ET day (CR1), normal critical value (sec 1, 3)
-  PROVEN    effective n >= 50, forward sample only, Bonferroni interval (1 - 0.05/m) lower bound > 0,
+  PROVEN    effective n >= 50 over >= 10 distinct ET days (Peter, Nov 29), forward sample only, Bonferroni interval (1 - 0.05/m) lower bound > 0,
             CLV leg CLEARED, and at n >= 100 both chronological halves profitable
   KILL      effective n >= 50 and the plain 95% interval upper bound < 0 (no Bonferroni: deliberately
             easier than PROVEN, erring toward protecting capital)
@@ -25,8 +25,10 @@ import math
 from statistics import NormalDist
 
 MIN_N = 50
+MIN_DAYS = 10               # Peter, Nov 29: PROVEN needs >= 10 distinct ET days (delays promotion; never blocks KILL)
 HALVES_BINDING_N = 100
 CLV_MIN_N = 50
+MIN_DAYS = 10               # Peter, Nov 29: PROVEN needs >= 10 distinct ET days (delays promotion; never blocks KILL)
 REP_GROUP_SHARE = 0.10      # a group "matters" when it holds >= 10% of the trigger's plays
 REP_MIN_CERT = 5            # ... and then needs >= 5 certified plays
 REP_MIN_SHARE_RATIO = 1 / 3  # ... and a certified share >= 1/3 of the trigger's overall certified share
@@ -243,7 +245,7 @@ def verdict(plays, m=1, forward_start=None):
     label = "UNPROVEN"
     if n >= MIN_N and all95["hi"] is not None and all95["hi"] < 0:
         label = "KILL"
-    elif (n >= MIN_N and bonf["lo"] is not None and bonf["lo"] > 0 and clv["state"] == "CLEARED"
+    elif (n >= MIN_N and len({o["day_et"] for o in obs}) >= MIN_DAYS and bonf["lo"] is not None and bonf["lo"] > 0 and clv["state"] == "CLEARED"
           and hv[0] in ("OK", "FLAG", "PASS") and not (n >= HALVES_BINDING_N and hv[0] != "PASS")):
         label = "PROVEN"
     return {"label": label, "flags": flags, "n": n, "excluded": excluded, "all": all95, "bonf": bonf, "m": m,
