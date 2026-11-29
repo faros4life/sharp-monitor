@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Nov 29, 11:30 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 34.
+Updated Sun Nov 29, 11:40 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 34.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -15,7 +15,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 29 10:00AM | NCAAB | Quinnipiac @ Yale | moneyline: YALE (0) | novig | $31k | -471 |  |  | -1.0c |  | pending |
 | Nov 29 10:00AM | NCAAB | Dartmouth @ Appalachian State | moneyline: APP (0) | novig | $36k | -400 |  | ❌ | -2.5c | yes | pending |
 | Nov 29 10:00AM | NCAAB | UTSA vs SIU Edwardsville | moneyline: UTSA | kalshi | $51k | -108 | ✅ novig |  | +0.0c |  | pending |
-| Nov 29 10:00AM | NCAAB | Utah St. vs New Mexico | moneyline: New Mexico | kalshi | $69k | +104 | ✅ novig |  | +3.0c |  | pending |
+| Nov 29 10:00AM | NCAAB | Utah St. vs New Mexico | moneyline: New Mexico | kalshi | $69k | +104 | ✅ novig |  | +5.0c |  | pending |
 | Nov 29 10:00AM | NCAAB | Radford vs UMass Lowell | moneyline: UMass Lowell | kalshi | $71k | -113 |  |  | +2.0c |  | pending |
 | Nov 29 10:00AM | NCAAB | Loyola Chicago vs UMass | moneyline: Loyola Chicago | kalshi | $42k | -113 |  |  | +2.0c |  | pending |
 | Nov 29 10:00AM | NCAAB | Iona vs Bryant | moneyline: Iona | kalshi | $87k | +113 | ✅ novig |  | +2.0c |  | pending |
