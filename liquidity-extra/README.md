@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Nov 29, 9:30 AM ET. This run: 0 new, 0 not confirmed, 10 pending. Open alerts: 24.
+Updated Sun Nov 29, 9:51 AM ET. This run: 0 new, 0 not confirmed, 12 pending. Open alerts: 24.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Nov 29 9:00AM | NCAAB | Memphis vs Dayton | moneyline: Memphis | kalshi | $67k | -270 |  |  | -2.0c |  | pending |
+| Nov 29 9:00AM | NCAAB | Memphis vs Dayton | moneyline: Memphis | kalshi | $67k | -270 |  |  | -3.0c |  | pending |
 | Nov 29 9:00AM | NCAAB | Dartmouth vs Appalachian St. | moneyline: Appalachian St. | kalshi | $45k | -426 |  | ❌ | +0.0c |  | pending |
 | Nov 29 2:30AM | NCAAB | North Dakota @ Green Bay | moneyline: GB (0) | novig | $29k | -400 | ✅ kalshi |  | +0.5c | yes | pending |
 | Nov 29 2:20AM | NCAAB | William & Mary vs James Madison | moneyline: James Madison | kalshi | $36k | -257 |  |  | +0.0c |  | pending |
