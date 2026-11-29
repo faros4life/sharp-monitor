@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Nov 29, 5:00 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 20.
+Updated Sun Nov 29, 5:10 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 21.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Nov 29 5:10PM | NCAAB | South Dakota St. vs Fresno St. | moneyline: South Dakota St. | kalshi | $40k | +113 |  |  | +0.0c |  | pending |
 | Nov 29 4:40PM | NCAAB | Nicholls St. vs Texas St.: Point Total | total: NOT Over 141.5 points | kalshi | $40k | -117 |  | ✅ | +0.0c |  | pending |
 | Nov 29 10:00AM | NCAAB | Central Connecticut @ Fairfield | moneyline: Fairfield (0) | novig | $28k | -355 | ✅ kalshi |  | +0.0c |  | W |
 | Nov 29 10:00AM | NCAAB | North Dakota State @ Boise State | moneyline: BOIS (0) | novig | $33k | -567 | ✅ kalshi |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 24 12:00PM | NCAAB | Appalachian St. vs Yale | moneyline: Appalachian St. | kalshi | $26k | -100 | ✅ novig |  | +1.0c | yes | L |
 | Nov 24 11:40AM | NCAAB | Belmont vs Akron: Point Total | total: NOT Over 141.5 points | kalshi | $28k | -117 |  |  | +2.0c | yes | L |
 | Nov 24 10:30AM | NCAAB | Rider vs Loyola Maryland | moneyline: Loyola Maryland | kalshi | $27k | -150 | ✅ novig |  | +1.0c |  | W |
-| Nov 24 10:10AM | NCAAB | Vermont vs Siena | moneyline: Siena | kalshi | $36k | -178 | ✅ novig |  | +0.0c |  | W |
