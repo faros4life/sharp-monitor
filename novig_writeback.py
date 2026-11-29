@@ -44,6 +44,23 @@ def legs_by_cid(rows):
     A list, not a single leg, deliberately: two legs sharing one client_id is an AMBIGUOUS identity and
     must be held, not resolved by arrival order. Collapsing it to the first match would let the order
     the rows happen to be stored in decide which exposure gets released.
+
+    Nov 29 (Peter). MEASURED in production: NO_MATCH 83 of 83 - every venue record missed, for weeks,
+    which is the "0 of 54" shape and so the READER was the suspect, not the data. It was: this indexed
+    the CLIENT id only, and executor's own daily-stop comment already spells out why that cannot work -
+    "the stored projection carries order_id and no client_id, while a Gmail-parsed row carries the
+    client id". The projection is what registry.rows() returns, so the lookup key was absent from
+    every row it was given. Nothing was ever released, which is why reservations for FILLED and even
+    REJECTED Novig orders sat open at a full unit.
+
+    So legs are indexed under EITHER identity, exactly as the daily stop groups them. That is safe
+    here because book_live.novig_place returns order_id and client_id as the SAME value for Novig, so
+    the two keys are one key for the rows this reads - the set below collapses them, and a leg is
+    never double-listed under one id (which would have read as ambiguous and held forever). order_id
+    is only indexed for Novig legs, so a ProphetX partner_ id can never collide with a Novig uuid.
+
+    The ambiguity rule is untouched: two DISTINCT legs sharing an identity still produce a list and
+    still HOLD. This supplies identity; it does not add a release path or weaken a single gate.
     """
     out = {}
     for row in rows or []:
@@ -54,11 +71,11 @@ def legs_by_cid(rows):
         for name, leg in fields:
             if not isinstance(leg, dict):
                 continue
-            cid = leg.get("client_id")
-            cid = str(cid).strip() if cid is not None else ""
-            if not cid:
-                continue
-            out.setdefault(cid, []).append((row, name, leg))
+            ids = {str(leg.get("client_id") or "").strip()}
+            if str(leg.get("book") or "").strip().lower() in ("", "novig"):
+                ids.add(str(leg.get("order_id") or "").strip())
+            for cid in sorted(i for i in ids if i):
+                out.setdefault(cid, []).append((row, name, leg))
     return out
 
 

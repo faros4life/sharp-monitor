@@ -7072,9 +7072,14 @@ def novig_refusal_writeback():
     releases, other = nw.plan(recs, rows)
     done, failed = 0, 0
     for cid, row, field, why, _persist in releases:
+        # Nov 29 (Peter): this re-found the leg by client_id ALONE while legs_by_cid now indexes by
+        # either identity, so a live_more leg carrying only an order_id matched in the planner and
+        # then came back None here - `continue` below, release silently dropped, reservation held.
+        # Same identity rule in both places or the two disagree, which is how a release gets lost.
         leg = (row.get(field) if field != "live_more" else
                next((x for x in (row.get("live_more") or [])
-                     if isinstance(x, dict) and str(x.get("client_id") or "").strip() == cid), None))
+                     if isinstance(x, dict)
+                     and cid in {str(x.get(k) or "").strip() for k in ("client_id", "order_id")}), None))
         if not isinstance(leg, dict):
             continue
         if _persist:
