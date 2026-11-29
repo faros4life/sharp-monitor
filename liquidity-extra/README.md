@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Nov 29, 2:00 AM ET. This run: 0 new, 0 not confirmed, 9 pending. Open alerts: 7.
+Updated Sun Nov 29, 2:10 AM ET. This run: 9 new, 0 not confirmed, 5 pending. Open alerts: 16.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,15 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Nov 29 2:10AM | NCAAB | North Dakota vs Green Bay | moneyline: Green Bay | kalshi | $36k | -426 |  |  | +0.0c |  | pending |
+| Nov 29 2:10AM | NCAAB | Louisiana-Monroe vs Tulane | moneyline: Tulane | kalshi | $33k | -525 |  |  | +0.0c |  | pending |
+| Nov 29 2:10AM | NCAAB | Saint Louis vs South Florida | moneyline: Saint Louis | kalshi | $27k | -194 |  |  | +0.0c |  | pending |
+| Nov 29 2:10AM | NCAAB | Rice vs Arkansas St. | moneyline: Arkansas St. | kalshi | $32k | -245 |  |  | +0.0c |  | pending |
+| Nov 29 2:10AM | NCAAB | Quinnipiac vs Yale | moneyline: Yale | kalshi | $32k | -456 |  |  | +0.0c |  | pending |
+| Nov 29 2:10AM | NCAAB | NJIT vs Sacred Heart | moneyline: Sacred Heart | kalshi | $27k | -376 |  |  | +0.0c |  | pending |
+| Nov 29 2:10AM | NCAAB | Le Moyne vs Lafayette | moneyline: Lafayette | kalshi | $26k | -233 |  |  | +0.0c |  | pending |
+| Nov 29 2:10AM | NCAAB | Howard vs Charleston | moneyline: Charleston | kalshi | $30k | -317 |  |  | +0.0c |  | pending |
+| Nov 29 2:10AM | NCAAB | Central Connecticut St. vs Fairfield | moneyline: Fairfield | kalshi | $28k | -355 |  |  | +0.0c |  | pending |
 | Nov 28 10:00PM | NCAAB | Louisville vs Creighton: Spread | spread: NOT Louisville wins by over 5.5 points | kalshi | $37k | -100 |  | ❌ | +0.0c | yes | L |
 | Nov 28 6:10PM | NCAAB | Loyola Marymount vs UC San Diego | moneyline: UC San Diego | kalshi | $29k | -127 | ✅ novig |  | +0.0c | yes | W |
 | Nov 28 5:50PM | NCAAB | Rider vs Army | moneyline: Army | kalshi | $37k | -300 | ✅ novig |  | +0.0c |  | W |
@@ -201,12 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 24 9:30AM | NCAAB | Oregon State @ San Francisco | moneyline: ORST (0) | novig | $41k | -388 |  | ❌ | -3.0c |  | L |
 | Nov 24 9:30AM | NCAAB | Southern Utah @ Florida International | moneyline: FIU (0) | novig | $57k | -344 | ✅ kalshi |  | -0.5c |  | W |
 | Nov 24 9:10AM | NCAAB | Providence vs Arizona | moneyline: Arizona | kalshi | $51k | -317 |  |  | +0.0c |  | W |
-| Nov 24 9:00AM | NCAAB | Michigan vs Creighton | moneyline: Michigan | kalshi | $45k | -233 |  |  | -2.0c | yes | L |
-| Nov 24 1:20AM | NCAAB | North Dakota vs Detroit Mercy | moneyline: North Dakota | kalshi | $28k | -170 |  |  | +1.0c |  | W |
-| Nov 24 12:30AM | NCAAB | Southern Utah vs Florida International | moneyline: Florida International | kalshi | $170k | -355 |  |  | -1.0c |  | W |
-| Nov 24 12:30AM | NCAAB | Samford vs Georgia Tech | moneyline: Georgia Tech | kalshi | $173k | -525 |  |  | +0.0c |  | L |
-| Nov 24 12:30AM | NCAAB | Oregon St. vs San Francisco | moneyline: Oregon St. | kalshi | $192k | -426 |  |  | -3.0c |  | W |
-| Nov 24 12:30AM | NCAAB | Mercer vs Florida Atlantic | moneyline: Florida Atlantic | kalshi | $140k | -270 |  |  | +1.0c |  | W |
-| Nov 24 12:30AM | NCAAB | Kent St. vs Wyoming | moneyline: Wyoming | kalshi | $173k | -355 |  |  | +1.0c |  | L |
-| Nov 24 12:30AM | NCAAB | High Point vs Duquesne | moneyline: High Point | kalshi | $161k | -456 |  |  | +1.0c |  | W |
-| Nov 24 12:30AM | NCAAB | Hampton vs Old Dominion | moneyline: Old Dominion | kalshi | $154k | -335 |  |  | +0.0c |  | W |
