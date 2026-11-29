@@ -1,16 +1,16 @@
 # Liquidity alerts (paper)
 
-Updated Sun Nov 29, 5:10 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 21.
+Updated Sun Nov 29, 5:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 20.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 594-348 (-26.98u flat) | rule met: 155-98
+**Record:** 595-348 (-26.60u flat) | rule met: 155-98
 
-**Fade (paper, betting against the print):** 323-559 (+14.13u flat, after fees)
+**Fade (paper, betting against the print):** 323-560 (+13.13u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Nov 29 5:10PM | NCAAB | South Dakota St. vs Fresno St. | moneyline: South Dakota St. | kalshi | $40k | +113 |  |  | +0.0c |  | pending |
+| Nov 29 5:10PM | NCAAB | South Dakota St. vs Fresno St. | moneyline: South Dakota St. | kalshi | $40k | +113 |  |  | +1.0c |  | pending |
 | Nov 29 4:40PM | NCAAB | Nicholls St. vs Texas St.: Point Total | total: NOT Over 141.5 points | kalshi | $40k | -117 |  | ✅ | +0.0c |  | pending |
 | Nov 29 10:00AM | NCAAB | Central Connecticut @ Fairfield | moneyline: Fairfield (0) | novig | $28k | -355 | ✅ kalshi |  | +0.0c |  | W |
 | Nov 29 10:00AM | NCAAB | North Dakota State @ Boise State | moneyline: BOIS (0) | novig | $33k | -567 | ✅ kalshi |  | +0.0c |  | pending |
@@ -33,7 +33,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 29 2:10AM | NCAAB | North Dakota vs Green Bay | moneyline: Green Bay | kalshi | $36k | -426 |  |  | -1.0c |  | L |
 | Nov 29 2:10AM | NCAAB | Louisiana-Monroe vs Tulane | moneyline: Tulane | kalshi | $33k | -525 |  |  | -2.0c |  | W |
 | Nov 29 2:10AM | NCAAB | Saint Louis vs South Florida | moneyline: Saint Louis | kalshi | $27k | -194 |  |  | +3.0c |  | pending |
-| Nov 29 2:10AM | NCAAB | Rice vs Arkansas St. | moneyline: Arkansas St. | kalshi | $32k | -245 |  |  | -1.0c |  | pending |
+| Nov 29 2:10AM | NCAAB | Rice vs Arkansas St. | moneyline: Arkansas St. | kalshi | $32k | -245 |  |  | -1.0c |  | W |
 | Nov 29 2:10AM | NCAAB | Quinnipiac vs Yale | moneyline: Yale | kalshi | $32k | -456 |  |  | -1.0c |  | W |
 | Nov 29 2:10AM | NCAAB | NJIT vs Sacred Heart | moneyline: Sacred Heart | kalshi | $27k | -376 |  |  | -7.0c |  | W |
 | Nov 29 2:10AM | NCAAB | Le Moyne vs Lafayette | moneyline: Lafayette | kalshi | $26k | -233 |  |  | +2.0c |  | W |
