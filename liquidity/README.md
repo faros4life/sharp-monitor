@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Nov 28, 8:20 PM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 90.
+Updated Sat Nov 28, 8:25 PM ET. This run: 0 new, 2 not confirmed, 2 pending. Open alerts: 90.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -76,7 +76,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 28 4:12PM | NFL | Washington Commanders @ Arizona Cardinals | moneyline: WSH (0) | novig | $29k | -292 | ✅ prophetx |  | -0.5c | yes | pending |
 | Nov 28 4:12PM | NFL | Baltimore Ravens @ Houston Texans | moneyline: HOU (0) | novig | $26k | -277 | ✅ prophetx |  | +0.0c |  | pending |
 | Nov 28 3:50PM | NCAAF | Boise State @ Colorado State | spread: BSU -21.5 (21.5) | novig | $28k | -100 | ✅ kalshi,prophetx |  | +1.0c |  | pending |
-| Nov 28 3:50PM | NFL | New England Patriots @ Los Angeles Chargers | moneyline: NE (0) | novig | $53k | -150 | ✅ prophetx |  | +2.5c | yes | pending |
+| Nov 28 3:50PM | NFL | New England Patriots @ Los Angeles Chargers | moneyline: NE (0) | novig | $53k | -150 | ✅ prophetx |  | +2.0c | yes | pending |
 | Nov 28 3:50PM | NFL | New Orleans Saints @ Cincinnati Bengals | moneyline: CIN (0) | novig | $48k | -506 | ✅ prophetx |  | +0.0c | yes | pending |
 | Nov 28 3:50PM | NCAAF | Boise St. vs Colorado St.: Spread | spread: Boise St. wins by over 21.5 points | kalshi | $52k | -104 | ✅ novig,prophetx |  | +1.0c | yes | pending |
 | Nov 28 3:45PM | NHL | Montreal vs Vegas: Spread | spread: NOT Vegas wins by over 1.5 goals | kalshi | $135k | -233 |  |  | +0.0c | yes | L |
@@ -91,10 +91,10 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 28 3:10PM | NCAAF | USC vs UCLA: Spread | spread: USC wins by over 4.5 points | kalshi | $120k | -100 |  | ❌ | -1.0c | yes | W |
 | Nov 28 3:00PM | NCAAF | Michigan State @ Rutgers | moneyline: MSU (0) | novig | $40k | -127 | ✅ kalshi,prophetx |  | -2.0c |  | W |
 | Nov 28 3:00PM | NCAAF | Penn St. vs Maryland: Spread | spread: NOT Penn St. wins by over 9.5 points | kalshi | $129k | -100 |  | ❌ | +1.0c |  | W |
-| Nov 28 2:50PM | NCAAF | Texas State @ Utah State | moneyline: TXST (0) | novig | $34k | -264 |  |  | -1.0c | yes | pending |
+| Nov 28 2:50PM | NCAAF | Texas State @ Utah State | moneyline: TXST (0) | novig | $34k | -264 |  |  | -1.5c | yes | pending |
 | Nov 28 2:50PM | NCAAF | Sacramento State @ Hawaii | moneyline: HAW (0) | novig | $54k | -506 | ✅ prophetx |  | -0.5c |  | pending |
 | Nov 28 2:50PM | NCAAF | Auburn @ Alabama | moneyline: ALA (0) | novig | $70k | -567 |  |  | -3.0c | yes | pending |
-| Nov 28 2:46PM | NBA | Philadelphia 76ers @ Houston Rockets | moneyline: HOU (0) | novig | $62k | -506 | ✅ prophetx |  | +0.0c |  | pending |
+| Nov 28 2:46PM | NBA | Philadelphia 76ers @ Houston Rockets | moneyline: HOU (0) | novig | $62k | -506 | ✅ prophetx |  | -0.5c |  | pending |
 | Nov 28 2:46PM | NCAAF | Pittsburgh @ California | moneyline: PITT (0) | novig | $28k | -326 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
 | Nov 28 2:46PM | NCAAF | Arizona State @ Arizona | moneyline: ARIZ (0) | novig | $69k | -300 |  |  | +0.0c |  | pending |
 | Nov 28 2:30PM | NCAAF | USC @ UCLA | moneyline: USC (0) | novig | $28k | -170 | ✅ prophetx | ❌ | +0.5c |  | W |
