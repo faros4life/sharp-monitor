@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Sun Nov 29, 3:00 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 34.
+Updated Sun Nov 29, 3:10 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 33.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 583-344 (-26.70u flat) | rule met: 153-97
+**Record:** 583-345 (-27.70u flat) | rule met: 153-97
 
-**Fade (paper, betting against the print):** 319-548 (+13.98u flat, after fees)
+**Fade (paper, betting against the print):** 320-548 (+14.99u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -16,7 +16,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 29 10:00AM | NCAAB | Dartmouth @ Appalachian State | moneyline: APP (0) | novig | $36k | -400 |  | ❌ | -3.0c | yes | pending |
 | Nov 29 10:00AM | NCAAB | UTSA vs SIU Edwardsville | moneyline: UTSA | kalshi | $51k | -108 | ✅ novig |  | +1.0c |  | pending |
 | Nov 29 10:00AM | NCAAB | Utah St. vs New Mexico | moneyline: New Mexico | kalshi | $69k | +104 | ✅ novig |  | +6.0c |  | pending |
-| Nov 29 10:00AM | NCAAB | Radford vs UMass Lowell | moneyline: UMass Lowell | kalshi | $71k | -113 |  |  | -1.0c |  | pending |
+| Nov 29 10:00AM | NCAAB | Radford vs UMass Lowell | moneyline: UMass Lowell | kalshi | $71k | -113 |  |  | -1.0c |  | L |
 | Nov 29 10:00AM | NCAAB | Loyola Chicago vs UMass | moneyline: Loyola Chicago | kalshi | $42k | -113 |  |  | -45.0c | yes | pending |
 | Nov 29 10:00AM | NCAAB | Iona vs Bryant | moneyline: Iona | kalshi | $87k | +113 | ✅ novig |  | +2.0c |  | pending |
 | Nov 29 10:00AM | NCAAB | Florida Gulf Coast vs New Orleans | moneyline: Florida Gulf Coast | kalshi | $29k | -144 | ✅ novig |  | +1.0c |  | pending |
@@ -30,7 +30,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 29 2:20AM | NCAAB | Grambling St. vs Southern Miss | moneyline: Southern Miss | kalshi | $38k | -376 |  |  | -3.0c |  | pending |
 | Nov 29 2:10AM | NCAAB | North Dakota vs Green Bay | moneyline: Green Bay | kalshi | $36k | -426 |  |  | -1.0c |  | pending |
 | Nov 29 2:10AM | NCAAB | Louisiana-Monroe vs Tulane | moneyline: Tulane | kalshi | $33k | -525 |  |  | -2.0c |  | pending |
-| Nov 29 2:10AM | NCAAB | Saint Louis vs South Florida | moneyline: Saint Louis | kalshi | $27k | -194 |  |  | +2.0c |  | pending |
+| Nov 29 2:10AM | NCAAB | Saint Louis vs South Florida | moneyline: Saint Louis | kalshi | $27k | -194 |  |  | +3.0c |  | pending |
 | Nov 29 2:10AM | NCAAB | Rice vs Arkansas St. | moneyline: Arkansas St. | kalshi | $32k | -245 |  |  | -1.0c |  | pending |
 | Nov 29 2:10AM | NCAAB | Quinnipiac vs Yale | moneyline: Yale | kalshi | $32k | -456 |  |  | -1.0c |  | pending |
 | Nov 29 2:10AM | NCAAB | NJIT vs Sacred Heart | moneyline: Sacred Heart | kalshi | $27k | -376 |  |  | -7.0c |  | pending |
