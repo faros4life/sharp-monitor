@@ -1,4 +1,4 @@
-# Paper splits (updated 2026-11-29T21:50:35Z)
+# Paper splits (updated 2026-11-29T22:00:37Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
@@ -12,11 +12,11 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 | Unders only | scan | 2026-10-26 | 117-96-0 | +7.81 | +0.037 | -0.72 | OPEN |
 | Combined filter | scan | 2026-10-26 | 142-133-0 | -7.28 | -0.026 | -2.04 | OPEN |
 | Priced -125 or worse | scan | 2026-10-26 | 20-24-0 | -8.15 | -0.185 | -2.85 | CLOSED |
-| College basketball | scan | 2026-10-26 | 546-455-0 | +24.74 | +0.025 | -1.21 | OPEN |
+| College basketball | scan | 2026-10-26 | 551-457-0 | +27.18 | +0.027 | -1.22 | OPEN |
 | Fade alerts sent 12-24h out | scan | 2026-10-26 | 97-81-0 | -12.81 | -0.072 | -1.26 | CLOSED |
 | Tier 2 core (paper) | tier | 2026-10-27 | 29-26-0 | -1.11 | -0.020 | -2.63 | CLOSED |
 | Evening sends, ex-Hard Rock | scan | 2026-10-26 | 30-24-0 | +2.23 | +0.041 | -1.88 | OPEN |
-| Muted midday (11 AM-2 PM ET) | scan | 2026-10-26 | 145-134-0 | -4.88 | -0.017 | -0.64 | OPEN |
+| Muted midday (11 AM-2 PM ET) | scan | 2026-10-26 | 148-134-0 | -2.17 | -0.008 | -0.64 | OPEN |
 | Liquidity totals, no sharp agree | scan | 2026-10-22 | 362-333-0 | +16.05 | +0.023 |  | OPEN |
 | Liquidity vs sharp (oppose) | scan | 2026-10-22 | 290-254-0 | -7.74 | -0.014 |  | CLOSED |
 | Liquidity spreads | scan | 2026-10-22 | 688-639-0 | -30.37 | -0.023 |  | CLOSED (by decision, 2026-10-27) |
@@ -30,20 +30,20 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 | NBA liquidity totals - evacuation | scan | 2026-10-28 | 41-45-0 | -5.39 | -0.063 |  | CLOSED |
 | NBA liquidity, price -129..-105 | scan | 2026-10-28 | 137-130-0 | -5.60 | -0.021 |  | OPEN |
 
-**All-history reference (every resulted play in the feed, not forward; read only):** Tier 2 core (paper) 36-29-0, +1.76u (+0.027/play); Evening sends, ex-Hard Rock 38-32-0, +0.91u (+0.013/play); Muted midday (11 AM-2 PM ET) 168-141-0, +7.88u (+0.026/play); Liquidity overnight (12-5 AM ET) 238-154-0, +6.50u (+0.017/play); Liquidity evening (5-8 PM ET) 433-373-0, -44.28u (-0.055/play)
+**All-history reference (every resulted play in the feed, not forward; read only):** Tier 2 core (paper) 36-29-0, +1.76u (+0.027/play); Evening sends, ex-Hard Rock 38-32-0, +0.91u (+0.013/play); Muted midday (11 AM-2 PM ET) 171-141-0, +10.59u (+0.034/play); Liquidity overnight (12-5 AM ET) 238-154-0, +6.50u (+0.017/play); Liquidity evening (5-8 PM ET) 433-373-0, -44.28u (-0.055/play)
 
 **Muted midday (11 AM-2 PM ET): breakdowns** (resulted plays only)
 
 | Cut | Group | Forward | All history |
 |---|---|---|---|
 | Book | prophetx | 25-25-0, -3.06u (-0.061/play), n=50 | 40-26-0, +8.77u (+0.133/play), n=66 |
-| Book | hardrockbet | 83-67-0, +6.84u (+0.046/play), n=150 | 83-69-0, +4.84u (+0.032/play), n=152 |
+| Book | hardrockbet | 85-67-0, +8.62u (+0.057/play), n=152 | 85-69-0, +6.62u (+0.043/play), n=154 |
+| Book | novig | 28-25-0, +1.17u (+0.022/play), n=53 | 29-26-0, +1.13u (+0.021/play), n=55 |
 | Book | fanduel | - | 1-0-0, +0.87u (+0.870/play), n=1 |
-| Book | novig | 27-25-0, +0.24u (+0.005/play), n=52 | 28-26-0, +0.20u (+0.004/play), n=54 |
 | Book | kalshi | 10-17-0, -8.90u (-0.330/play), n=27 | 16-20-0, -6.80u (-0.189/play), n=36 |
-| Market | spread | 80-71-0, +0.14u (+0.001/play), n=151 | 95-76-0, +8.04u (+0.047/play), n=171 |
-| Market | total over | 24-21-0, +0.33u (+0.007/play), n=45 | 30-23-0, +3.38u (+0.064/play), n=53 |
-| Market | total under | 41-42-0, -5.35u (-0.064/play), n=83 | 43-42-0, -3.54u (-0.042/play), n=85 |
+| Market | spread | 81-71-0, +1.07u (+0.007/play), n=152 | 96-76-0, +8.97u (+0.052/play), n=172 |
+| Market | total over | 25-21-0, +1.20u (+0.026/play), n=46 | 31-23-0, +4.25u (+0.079/play), n=54 |
+| Market | total under | 42-42-0, -4.44u (-0.053/play), n=84 | 44-42-0, -2.63u (-0.031/play), n=86 |
 
 **Closed by decision:** Liquidity spreads: Closed by Peter, Oct 27, on Muse's complete-log read: 191 resulted, -32.15u (-0.17/play), negative in every time block and every lead window.
 
