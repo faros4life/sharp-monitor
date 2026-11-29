@@ -132,11 +132,85 @@ def _row_day(r):
     """The day a stored row belongs to. Ledger rows carry decided_utc (an ISO timestamp); the
     narrower order and intent records carry et_day. Accepting both matters: pruning on et_day alone
     silently dropped every backfilled ledger row the moment it was written."""
-    for k in ("et_day", "decided_utc"):
+    # Nov 29 (Peter): run_start_utc and alert_utc added. 16 ledger rows had no decided_utc and were
+    # therefore KEPT forever as "undated" - and charged to every day by the daily stop. Every one of
+    # them carries both of these, so the row was never undated, only read from an empty field.
+    for k in ("et_day", "decided_utc", "run_start_utc", "alert_utc"):
         v = str((r or {}).get(k) or "")
         if v:
             return v[:10]
     return ""
+
+
+PAST_GRACE_H = 6   # a leg is cleared this long after its game starts - nothing pre-game can follow
+
+
+def _clear_past_legs(data, now=None):
+    """Drop unit-reservation legs for games that have STARTED (Peter, Nov 29: "all games that have
+    passed should be cleared daily"). Returns (dropped, stamped, kept). Mutates data; idempotent, so
+    _commit may re-apply it on a conflict.
+
+    Legs were never pruned at all, so every open leg lived forever - and because a play key carries no
+    date, a rematch (division games, a playoff series) would inherit the old game's open leg and find
+    its per-play budget already spent. Clearing after the start cannot release live exposure: the bot
+    only bets pre-game, resting bids expire at T-30, and P&L and the daily stop read order rows and
+    fills, never these legs.
+
+    The start comes from the stored order rows (start_utc), matched on the play key with or without a
+    lane prefix. A leg whose start cannot be found is KEPT and stamped seen_utc; it is cleared only once
+    it has been seen for KEEP_DAYS, longer than any lead time the lanes allow. Unknown is never dropped
+    on first sight."""
+    now = now or datetime.now(timezone.utc)
+    starts = {}
+    for o in data.get("orders") or []:
+        k, st = str((o or {}).get("key") or "").lower(), str((o or {}).get("start_utc") or "")
+        if not k or not st:
+            continue
+        for kk in {k, k.split("|", 1)[1] if k.count("|") >= 4 else k}:
+            starts[kk] = max(starts.get(kk, ""), st)
+    ur = data.get("unit_reservations")
+    if not isinstance(ur, dict):
+        return 0, 0, 0
+    keep, dropped, stamped = [], 0, 0
+    cut_start = now - timedelta(hours=PAST_GRACE_H)
+    cut_seen = now - timedelta(days=KEEP_DAYS)
+    for leg in ur.get("legs") or []:
+        st = starts.get(str((leg or {}).get("key") or "").lower(), "")
+        try:
+            past = bool(st) and datetime.fromisoformat(st.replace("Z", "+00:00")) < cut_start
+        except ValueError:
+            past = False
+        if past:
+            dropped += 1
+            continue
+        if not st:
+            seen = str(leg.get("seen_utc") or "")
+            if not seen:
+                leg["seen_utc"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+                stamped += 1
+            else:
+                try:
+                    if datetime.fromisoformat(seen.replace("Z", "+00:00")) < cut_seen:
+                        dropped += 1
+                        continue
+                except ValueError:
+                    pass
+        keep.append(leg)
+    ur["legs"] = keep
+    return dropped, stamped, len(keep)
+
+
+def clear_past_games():
+    """Persist the daily clear of past-game legs. CAS-safe through _commit. Returns counts or None.
+
+    Legs ONLY. The order/intent window is deliberately NOT written back: reporting_ledger.py reads the
+    raw file ("no prune") for reporting history, so persisting the 4-day window would delete rows a
+    report depends on. Orders stay hidden-on-read exactly as before."""
+    out = {}
+
+    def merge(d):
+        out["dropped"], out["stamped"], out["kept"] = _clear_past_legs(d)
+    return out if _commit(merge) else None
 
 
 def _prune(data):

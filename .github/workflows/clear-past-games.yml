@@ -1,0 +1,30 @@
+name: clear-past-games
+
+# Nov 29, 2026 (Peter: "all games that have passed should be cleared daily"). Drops unit-reservation
+# legs for games that started more than 6 hours ago. Order rows are untouched - reporting reads them raw. Counts only in the log; nothing financial.
+
+on:
+  schedule:
+    - cron: "13 9 * * *"   # ~4:13 AM ET, before the day's alerts
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: clear-past-games
+  cancel-in-progress: false
+
+jobs:
+  clear:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Clear past games (counts only)
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+        run: python -u clear_past_games.py
