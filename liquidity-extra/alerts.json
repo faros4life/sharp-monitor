@@ -1,6 +1,192 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-11-29T22:10:27Z",
+   "base_depth": 144515,
+   "best_price": 0.4812,
+   "best_price_american": 108,
+   "best_price_book": "prophetx",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.47,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-11-29",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": -10068,
+     "new_this_side": 40110,
+     "other_side": 33375,
+     "other_side_all_levels": 150436,
+     "ratio": 2.7,
+     "this_side": 89509,
+     "this_side_all_levels": 177922
+    },
+    "prophetx": {
+     "heavier_side": false,
+     "label": "South Dakota State",
+     "price": 0.4762,
+     "this_side": 6326
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 6175.21,
+    "volume_24h_fp": 6008.8,
+    "volume_fp": 6363.139999999999
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 149.24,
+    "volume_24h_fp": 362.72,
+    "volume_fp": 149.84
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 6025.97,
+    "volume_24h_fp": 5646.08,
+    "volume_fp": 6213.3
+   },
+   "fade_price": 0.53,
+   "first_seen_utc": "2026-11-29T22:00:29Z",
+   "game": "South Dakota St. vs Fresno St.",
+   "game_surge_books": [],
+   "game_x": 1.44,
+   "key": "kalshi|KXNCAAMBGAME-26NOV29SDSTFRES|ml|0",
+   "lead_min": 50,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 40110,
+   "new_x": 0.71,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 6175.21,
+      "volume_24h_fp": 6008.8,
+      "volume_fp": 6363.139999999999
+     },
+     "game_normal": 123543,
+     "game_x": 1.44,
+     "normal": 56481,
+     "now": 177922,
+     "type": "ML",
+     "x": 3.15
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 4186,
+     "game_x": 1.51,
+     "normal": 2056,
+     "now": 6326,
+     "type": "ML",
+     "x": 3.08
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.47,
+   "price_american": 113,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.47,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": 105
+    },
+    "betonlineag": {
+     "point": null,
+     "price": 107
+    },
+    "betopenly": {
+     "point": null,
+     "price": 115
+    },
+    "betrivers": {
+     "point": null,
+     "price": 108
+    },
+    "betus": {
+     "point": null,
+     "price": 105
+    },
+    "bovada": {
+     "point": null,
+     "price": 100
+    },
+    "circasports": {
+     "point": null,
+     "price": 110
+    },
+    "draftkings": {
+     "point": null,
+     "price": 110
+    },
+    "fanatics": {
+     "point": null,
+     "price": 105
+    },
+    "fanduel": {
+     "point": null,
+     "price": 110
+    },
+    "kalshi": {
+     "point": null,
+     "price": 108
+    },
+    "lowvig": {
+     "point": null,
+     "price": 107
+    },
+    "novig": {
+     "point": null,
+     "price": 106
+    },
+    "polymarket": {
+     "point": null,
+     "price": 108
+    },
+    "prophetx": {
+     "point": null,
+     "price": 110
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": 105
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26NOV29SDSTFRES-SDST"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "South Dakota St.",
+   "side_label": "South Dakota St.",
+   "size_x": 3.15,
+   "start_source": "odds",
+   "start_utc": "2026-11-29T23:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "prophetx"
+   ],
+   "teams": [
+    "South Dakota St.",
+    "Fresno St."
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-11-29T21:40:21Z",
    "base_depth": 35338,
    "best_price": 0.5463,
@@ -4567,7 +4753,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 7,
+   "settle_tries": 8,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Arkansas St.",
