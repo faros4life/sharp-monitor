@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Nov 29, 12:25 AM ET. This run: 2 new, 0 not confirmed, 1 pending. Open alerts: 61.
+Updated Sun Nov 29, 12:30 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 62.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Nov 29 12:30AM | NFL | Baltimore vs Houston: Spread | spread: Houston wins by over 6.5 points | kalshi | $69k | -100 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Nov 29 12:25AM | NFL | Washington vs Arizona: Total Points | total: NOT Over 41.5 points | kalshi | $37k | +104 |  |  | +0.0c |  | pending |
 | Nov 29 12:25AM | NFL | Washington vs Arizona | moneyline: Washington | kalshi | $355k | -285 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Nov 29 12:15AM | NFL | Tennessee vs Jacksonville: Total Points | total: Over 48.5 points | kalshi | $30k | +104 | ✅ novig |  | +0.0c |  | pending |
@@ -59,7 +60,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 28 7:11PM | NHL | Anaheim vs Los Angeles | moneyline: Los Angeles | kalshi | $72k | -138 | ✅ novig |  | +0.0c | yes | W |
 | Nov 28 7:05PM | NHL | Anaheim vs Los Angeles: Total Goals | total: Over 6.5 goals scored | kalshi | $35k | -100 | ✅ prophetx |  | +0.0c |  | W |
 | Nov 28 7:00PM | NFL | Atlanta Falcons @ Minnesota Vikings | moneyline: MIN (0) | novig | $62k | -292 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
-| Nov 28 6:55PM | NFL | New York Giants @ Indianapolis Colts | moneyline: NYG (0) | novig | $31k | -239 | ✅ kalshi,prophetx |  | -1.0c |  | pending |
+| Nov 28 6:55PM | NFL | New York Giants @ Indianapolis Colts | moneyline: NYG (0) | novig | $31k | -239 | ✅ kalshi,prophetx |  | -0.5c |  | pending |
 | Nov 28 6:55PM | NHL | New York I vs Philadelphia: Total Goals | total: NOT Over 5.5 goals scored | kalshi | $30k | +113 |  |  | +0.0c | yes | W |
 | Nov 28 6:55PM | NCAAF | Incarnate Word vs Montana | moneyline: Montana | kalshi | $25k | -245 | ✅ novig |  | +1.0c | yes | W |
 | Nov 28 6:50PM | NCAAF | Auburn at Alabama | moneyline: Alabama | prophetx | $72k | -465 | ✅ kalshi,novig |  | -0.2c |  | L |
@@ -94,7 +95,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 28 5:05PM | NHL | Calgary vs New York R | moneyline: Calgary | kalshi | $97k | +144 | ✅ prophetx | ✅ | +0.0c | yes | L |
 | Nov 28 5:00PM | NHL | Ottawa vs Carolina: Total Goals | total: Over 6.5 goals scored | kalshi | $27k | +113 |  |  | +0.0c | yes | L |
 | Nov 28 4:50PM | NHL | New York I vs Philadelphia | moneyline: New York I | kalshi | $71k | -117 | ✅ novig,prophetx |  | +0.0c | yes | W |
-| Nov 28 4:45PM | NFL | Atlanta Falcons @ Minnesota Vikings | spread: ATL +6.5 (-6.5) | novig | $27k | +106 | ✅ prophetx |  | +1.0c | yes | pending |
+| Nov 28 4:45PM | NFL | Atlanta Falcons @ Minnesota Vikings | spread: ATL +6.5 (-6.5) | novig | $27k | +106 | ✅ prophetx |  | +1.5c | yes | pending |
 | Nov 28 4:40PM | NHL | Tampa Bay vs Florida | moneyline: Florida | kalshi | $185k | -108 | ✅ novig,prophetx |  | +0.0c | yes | L |
 | Nov 28 4:36PM | NHL | Nashville vs Detroit: Total Goals | total: Over 5.5 goals scored | kalshi | $39k | -122 | ✅ novig |  | +1.0c |  | L |
 | Nov 28 4:20PM | NCAAF | Tennessee @ Vanderbilt | spread: VAN +13.5 (13.5) | novig | $32k | +102 | ✅ kalshi,prophetx |  | -2.0c | yes | L |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 27 9:55PM | NCAAF | Kennesaw St. vs Western Kentucky | moneyline: Kennesaw St. | kalshi | $25k | -150 | ✅ novig |  | +1.0c | yes | W |
 | Nov 27 9:55PM | NCAAF | Central Michigan vs Ball St. | moneyline: Central Michigan | kalshi | $104k | -163 | ✅ novig |  | -2.0c | yes | W |
 | Nov 27 9:40PM | NCAAF | Navy vs Charlotte: Spread | spread: Navy wins by over 16.5 points | kalshi | $26k | -104 | ✅ novig,prophetx |  | +2.0c | yes | L |
-| Nov 27 9:10PM | NCAAF | Michigan vs Ohio St.: Total Points | total: Over 37.5 points | kalshi | $29k | +104 |  |  | +4.0c |  | W |
