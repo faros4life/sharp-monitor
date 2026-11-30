@@ -2,36 +2,6 @@
  "note": "PAPER ONLY (Oct 25; persistence added Oct 26): opposite sides of the same game/market/line on two different exchanges whose combined cost after fees is under $1 (Kalshi/Novig/ProphetX; Polymarket here is the global book, excluded). edge_pct = locked profit per $ staked at first sight; max/last_edge_pct while open. size_est = smaller leg's near-price depth (UPPER BOUND). first/last_seen_utc, scans_seen, lifetime_min = how long the gap stayed open (scan-interval resolution; a 1-scan gap may be a feed artifact). scan_sec = seconds from run start to this save, the most the two legs' reads can be apart. Measurement only: never alerted, never bet.",
  "gaps": [
   {
-   "seen_utc": "2026-11-16T21:30:26Z",
-   "league": "NCAAB",
-   "game": "UNLV @ Kansas",
-   "market": "spread",
-   "line": 16.5,
-   "edge_pct": 0.62,
-   "total_cost": 0.9938,
-   "size_est": 77,
-   "legs": [
-    {
-     "book": "novig",
-     "side": "UNLV +16.5 (-16.5)",
-     "price": 0.465,
-     "cost_after_fee": 0.465
-    },
-    {
-     "book": "prophetx",
-     "side": "Kansas -16.5 (-16.5)",
-     "price": 0.5238,
-     "cost_after_fee": 0.5288
-    }
-   ],
-   "first_seen_utc": "2026-11-16T21:30:26Z",
-   "last_seen_utc": "2026-11-16T21:30:26Z",
-   "scans_seen": 1,
-   "max_edge_pct": 0.62,
-   "scan_sec": 296,
-   "lifetime_min": 0
-  },
-  {
    "seen_utc": "2026-11-17T13:20:19Z",
    "league": "NCAAB",
    "game": "SIU Edwardsville vs North Dakota: Point Total",
