@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Nov 30, 5:46 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 51.
+Updated Mon Nov 30, 5:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 51.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -34,7 +34,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 30 12:50PM | NHL | Ottawa vs Nashville: Spread | spread: Ottawa wins by over 1.5 goals | kalshi | $79k | +163 |  |  | +0.0c | yes | L |
 | Nov 30 12:46PM | NHL | Montreal vs Utah | moneyline: Montreal | kalshi | $176k | -104 | ✅ prophetx |  | +2.0c |  | pending |
 | Nov 30 11:36AM | NHL | Carolina vs New York R | moneyline: Carolina | kalshi | $26k | -194 | ✅ novig,prophetx |  | -1.0c |  | pending |
-| Nov 30 11:30AM | NHL | Montreal vs Utah | moneyline: Utah | kalshi | $40k | -104 | ✅ novig,prophetx |  | -4.0c |  | pending |
+| Nov 30 11:30AM | NHL | Montreal vs Utah | moneyline: Utah | kalshi | $40k | -104 | ✅ novig,prophetx |  | -3.0c |  | pending |
 | Nov 30 11:06AM | NBA | Los Angeles L vs Houston: Total Points | total: NOT Over 221.5 points | kalshi | $304k | -104 |  | ❌ | +0.0c | yes | pending |
 | Nov 30 10:16AM | NBA | Los Angeles L vs Houston: Total Points | total: Over 221.5 points | kalshi | $81k | -113 |  |  | -3.0c | yes | pending |
 | Nov 30 9:20AM | NBA | Los Angeles Lakers @ Houston Rockets | moneyline: HOU (0) | novig | $27k | -223 | ✅ kalshi,prophetx |  | -3.0c | yes | pending |
@@ -46,7 +46,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 30 5:10AM | NHL | Columbus vs Pittsburgh | moneyline: Columbus | kalshi | $86k | +108 |  |  | +0.0c |  | pending |
 | Nov 30 2:00AM | NBA | Boston vs Dallas | moneyline: Boston | kalshi | $32k | -133 |  |  | +0.0c |  | pending |
 | Nov 30 1:10AM | NBA | New Orleans vs Sacramento | moneyline: New Orleans | kalshi | $41k | -133 |  |  | -3.0c |  | pending |
-| Nov 29 11:25PM | NBA | Denver vs Detroit | moneyline: Denver | kalshi | $26k | -100 |  |  | -10.0c |  | pending |
+| Nov 29 11:25PM | NBA | Denver vs Detroit | moneyline: Denver | kalshi | $26k | -100 |  |  | -11.0c |  | pending |
 | Nov 29 10:40PM | NHL | Chicago vs Winnipeg | moneyline: Winnipeg | kalshi | $25k | -245 | ✅ novig |  | +2.0c | yes | pending |
 | Nov 29 8:50PM | NBA | Minnesota Timberwolves at Sacramento Kings | spread: Minnesota Timberwolves -9.5 (-9.5) | prophetx | $33k | -103 | ✅ kalshi |  | -0.5c |  | W |
 | Nov 29 8:46PM | NFL | Carolina vs Tampa Bay: Spread | spread: Tampa Bay wins by over 3.5 points | kalshi | $202k | +108 | ✅ novig |  | +1.0c |  | pending |
@@ -62,7 +62,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 29 4:40PM | NBA | Atlanta Hawks @ New York Knicks | moneyline: NYK (0) | novig | $48k | -199 | ✅ kalshi,prophetx |  | -2.0c |  | L |
 | Nov 29 4:40PM | NHL | Vancouver vs Boston: Spread | spread: NOT Boston wins by over 1.5 goals | kalshi | $112k | +108 |  |  | -1.0c | yes | W |
 | Nov 29 4:30PM | NBA | Atlanta vs New York: Total Points | total: Over 217.5 points | kalshi | $43k | -113 |  |  | -1.0c |  | W |
-| Nov 29 4:05PM | NFL | Carolina Panthers @ Tampa Bay Buccaneers | spread: TB -3.5 (-3.5) | novig | $27k | +117 |  |  | +2.5c | yes | pending |
+| Nov 29 4:05PM | NFL | Carolina Panthers @ Tampa Bay Buccaneers | spread: TB -3.5 (-3.5) | novig | $27k | +117 |  |  | +3.0c | yes | pending |
 | Nov 29 3:10PM | NFL | Seattle Seahawks @ San Francisco 49ers | moneyline: SF (0) | novig | $33k | +106 | ✅ kalshi,prophetx |  | +1.0c | yes | W |
 | Nov 29 2:55PM | NBA | Atlanta vs New York | moneyline: New York | kalshi | $65k | -186 | ✅ novig,prophetx |  | +0.0c |  | L |
 | Nov 29 1:50PM | NHL | Minnesota vs Chicago: Total Goals | total: NOT Over 5.5 goals scored | kalshi | $37k | +113 | ✅ novig |  | +0.0c |  | W |
