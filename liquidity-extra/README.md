@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Nov 30, 12:30 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 14.
+Updated Mon Nov 30, 12:40 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 14.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -14,7 +14,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 30 8:40AM | NCAAB | Washington State @ Murray State | moneyline: MUR (0) | novig | $49k | -488 | ✅ kalshi |  | +1.0c |  | pending |
 | Nov 30 8:40AM | NCAAB | Lindenwood @ Missouri State | moneyline: MOST (0) | novig | $38k | -300 |  |  | +1.5c |  | pending |
 | Nov 30 8:40AM | NCAAB | Montana St. vs South Dakota | moneyline: Montana St. | kalshi | $74k | -186 |  |  | +1.0c |  | pending |
-| Nov 30 1:30AM | NCAAB | Washington St. vs Murray St. | moneyline: Murray St. | kalshi | $168k | -525 |  |  | -1.0c |  | pending |
+| Nov 30 1:30AM | NCAAB | Washington St. vs Murray St. | moneyline: Murray St. | kalshi | $168k | -525 |  |  | +0.0c |  | pending |
 | Nov 30 1:30AM | NCAAB | Lindenwood vs Missouri St. | moneyline: Missouri St. | kalshi | $142k | -317 |  |  | +0.0c |  | pending |
 | Nov 30 1:30AM | NCAAB | Chicago St. vs Evansville | moneyline: Evansville | kalshi | $139k | -317 |  |  | +0.0c |  | pending |
 | Nov 29 5:10PM | NCAAB | South Dakota St. vs Fresno St. | moneyline: South Dakota St. | kalshi | $40k | +113 |  |  | +1.0c |  | L |
