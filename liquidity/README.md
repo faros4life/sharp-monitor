@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Nov 30, 4:55 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 47.
+Updated Mon Nov 30, 5:00 PM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 48.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Nov 30 5:00PM | NBA | Boston Celtics @ Dallas Mavericks | spread: BOS -2.5 (2.5) | novig | $63k | -102 | ✅ kalshi | ❌ | +0.0c |  | pending |
 | Nov 30 4:16PM | NBA | New Orleans Pelicans @ Sacramento Kings | moneyline: SAC (0) | novig | $29k | +115 |  |  | +0.0c |  | pending |
 | Nov 30 4:16PM | NFL | Carolina Panthers @ Tampa Bay Buccaneers | spread: CAR +3.5 (-3.5) | novig | $48k | -106 | ✅ kalshi | ❌ | +0.0c |  | pending |
 | Nov 30 3:55PM | NHL | Carolina vs New York R: Total Goals | total: Over 6.5 goals scored | kalshi | $27k | +113 |  |  | +0.0c |  | pending |
@@ -17,7 +18,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 30 3:20PM | NBA | Boston vs Dallas: Spread | spread: Boston wins by over 2.5 points | kalshi | $34k | +104 |  | ❌ | +2.0c |  | pending |
 | Nov 30 3:10PM | NHL | Columbus vs Pittsburgh: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $41k | -113 |  |  | +0.0c | yes | pending |
 | Nov 30 3:06PM | NBA | Oklahoma City vs Brooklyn: Spread | spread: NOT Oklahoma City wins by over 9.5 points | kalshi | $27k | -108 | ✅ novig |  | +0.0c |  | pending |
-| Nov 30 3:06PM | NBA | Los Angeles L vs Houston: Spread | spread: NOT Houston wins by over 6.5 points | kalshi | $46k | -108 | ✅ novig | ✅ | +1.0c |  | pending |
+| Nov 30 3:06PM | NBA | Los Angeles L vs Houston: Spread | spread: NOT Houston wins by over 6.5 points | kalshi | $46k | -108 | ✅ novig | ✅ | +2.0c |  | pending |
 | Nov 30 2:40PM | NFL | Carolina vs Tampa Bay: Spread | spread: NOT Tampa Bay wins by over 3.5 points | kalshi | $226k | -108 | ✅ novig | ❌ | +0.0c |  | pending |
 | Nov 30 2:00PM | NHL | Montreal vs Utah: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $28k | -100 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Nov 30 1:46PM | NHL | Philadelphia vs Toronto | moneyline: Toronto | kalshi | $31k | -122 | ✅ novig |  | +0.0c | yes | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 28 4:40PM | NHL | Tampa Bay vs Florida | moneyline: Florida | kalshi | $185k | -108 | ✅ novig,prophetx |  | +0.0c | yes | L |
 | Nov 28 4:36PM | NHL | Nashville vs Detroit: Total Goals | total: Over 5.5 goals scored | kalshi | $39k | -122 | ✅ novig |  | +1.0c |  | L |
 | Nov 28 4:20PM | NCAAF | Tennessee @ Vanderbilt | spread: VAN +13.5 (13.5) | novig | $32k | +102 | ✅ kalshi,prophetx |  | -2.0c | yes | L |
-| Nov 28 4:20PM | NCAAF | Purdue @ Indiana | spread: PUR +23.5 (-23.5) | novig | $27k | +102 | ✅ kalshi,prophetx |  | -1.0c | yes | L |
