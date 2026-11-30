@@ -92,3 +92,41 @@ Totals: 7 live/manual channels, 16 paper tests, 3 lenses, 6 research tracks.
 - **Circa / ps3838 close capture** is measurement serving the CLV basis, not a betting lane. It is
   not a registry entry; it is infrastructure under the CLV standard (see `CLV_STANDARD.md`). Noted
   here only so nobody later registers it as a lane.
+
+
+## Bonferroni families (machine-readable) - approved by Peter, Nov 29 2026
+
+Triggers built from the same signal source form ONE family, because picking the best of several cuts of
+the same data is a multiple test. A trigger is PROVEN only on the 1 - 0.05/m interval. `last50_report.py`
+reads this block (and nothing else) for m: each report row is matched to a family by the LONGEST
+`prefixes` entry its label starts with. A row matching nothing is graded at m = 1 and printed as
+"family unregistered" so a gap is visible; a row under `no_verdict` gets no label at all.
+
+HR1 is NOT #4 HR SCANNER FLAGS: HR1 is `agree_rules.hr1` applied to the sharp-alert feed (Hard Rock-priced,
+lead floor, totals band), so it sits in the sharp-alert family (Peter, Nov 29), making that family m = 6.
+
+<!-- FAMILIES:BEGIN -->
+```json
+{
+  "sharp_alert_feed":     {"m": 6, "members": "Lane 1 (1), R1, NCS, Lane 2 (8), Steam (6), HR1",
+                           "prefixes": ["LANE 1", "R1", "NCS", "LANE 2", "STEAM", "HR1", "SHARP ALERTS"]},
+  "board":                {"m": 3, "members": "Board V4 (7), Board v2 (14), Post & Wait (10)",
+                           "prefixes": ["BOARD V4", "BOARD V2", "POST & WAIT"]},
+  "nba_totals_liquidity": {"m": 3, "members": "as defined in SCORECARD B2b",
+                           "prefixes": ["LIQ-BOT", "LIQ-SMALL", "LIQ - NBA UNDER"]},
+  "money_flow_depth":     {"m": 6, "members": "DOGS, 12K (33), ML_STAY (24), PULL_FADE (25), SOLO (26), Small-book surge (29)",
+                           "prefixes": ["DOGS", "12K", "ML_STAY", "PULL_FADE", "SOLO", "SMALL-BOOK SURGE"]},
+  "hard_rock_ev":         {"m": 4, "members": "HR scanner (4), Slow-HR (11), Dog band (12), HR-A (17)",
+                           "prefixes": ["HR SCANNER", "SLOW-HR", "DOG BAND", "HR-A"]},
+  "exchange_vs_pinnacle": {"m": 5, "members": "Exchange mispricing (18), P-limit cut (19), EX-B (20), EV trigger B (21), Retail lag (22)",
+                           "prefixes": ["EXCHANGE MISPRICE", "PLIMIT-CUT", "EX-B", "EV TRIGGER B", "RETAIL LAG"]},
+  "models":               {"m": 3, "members": "NCAAB openers (23), Model lab (27), NBA totals model (28)",
+                           "prefixes": ["NCAAB OPENERS", "MODEL LAB", "NBA TOTALS MODEL"]},
+  "paper_sport_cuts":     {"m": 3, "members": "P-NHL dogs (15), P-CFB over / P-NFL over (16)",
+                           "prefixes": ["P-NHL-DOGS", "P-CFB-OVER", "P-NFL-OVER"]},
+  "street_value":         {"m": 1, "members": "Street Value (5)", "prefixes": ["STREET VALUE"]},
+  "no_verdict":           {"m": null, "members": "Resting bids (2): execution, not a trigger; CLV-works, totals study, close-vs-close (30-32): studies",
+                           "prefixes": ["RESTING BIDS", "CLV-WORKS", "TOTALS STUDY", "CLOSE-VS-CLOSE"]}
+}
+```
+<!-- FAMILIES:END -->

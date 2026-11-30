@@ -659,9 +659,29 @@ WHY_NOT = {
 # be built from different data. Units only. Daily runs print them UNOFFICIAL; the Monday 9 AM ET review
 # (VERDICT_REVIEW=1) writes VERDICTS.md, the one place labels change.
 VERDICTS = []
-# Bonferroni family size per trigger, from REGISTRY families. Absent = 1, printed beside every verdict so
-# an unregistered family is visible rather than silently assumed.
-FAMILY_M = {}
+# Bonferroni families come from REGISTRY.md's machine-readable block (approved by Peter, Nov 29) and
+# nowhere else. Longest matching prefix wins; no match -> m = 1, flagged "family unregistered".
+def load_families(path="REGISTRY.md"):
+    txt = open(path).read()
+    a, b = txt.find("<!-- FAMILIES:BEGIN -->"), txt.find("<!-- FAMILIES:END -->")
+    if a < 0 or b < 0:
+        return {}
+    body = txt[a:b]
+    body = body[body.index("{"):body.rindex("}") + 1]
+    return json.loads(body)
+
+
+def family_for(label, fams):
+    """(family name, m) for a report label; (None, 1) when no prefix matches."""
+    lab, best = str(label).upper(), (None, None, -1)
+    for name, f in (fams or {}).items():
+        for pre in f.get("prefixes") or []:
+            if lab.startswith(pre.upper()) and len(pre) > best[2]:
+                best = (name, f.get("m"), len(pre))
+    return (best[0], best[1]) if best[0] else (None, 1)
+
+
+FAMILIES = load_families() if os.path.exists("REGISTRY.md") else {}
 
 
 def _day_et(ts):
@@ -693,13 +713,13 @@ def _f(x, d=3):
 def verdict_lines(official):
     head = ("VERDICTS - approved Nov 29 specification (" + ("OFFICIAL, Monday review" if official else
             "UNOFFICIAL live numbers; labels change only at the Monday 9 AM ET review") + ")")
-    out = [head, "  label | basis | trigger | n games | units/play [95% CI] | Bonferroni CI (m) | CLV leg (n cert) | halves | flags"]
+    out = [head, "  label | basis | trigger | n games | units/play [95% CI] | Bonferroni CI (m) | CLV leg (n cert) | halves | flags | family"]
     order = {"PROVEN": 0, "KILL": 1, "UNPROVEN": 2}
     for name, basis, v in sorted(VERDICTS, key=lambda t: (order[t[2]["label"]], t[1], t[0])):
         a, b = v["all"], v["bonf"]
         out.append(f"  {v['label']:<8} | {basis:<5} | {name} | {v['n']} | {_f(a['units_per_play'])} [{_f(a['lo'])}, {_f(a['hi'])}]"
                    f" | [{_f(b['lo'])}, {_f(b['hi'])}] (m={v['m']}) | {v['clv']['state']} ({v['clv']['n_cert']})"
-                   f" | {v['halves']['state']} | {','.join(v['flags']) or '-'}")
+                   f" | {v['halves']['state']} | {','.join(v['flags']) or '-'} | {v.get('family', '-')}")
     out.append("  Alert-basis labels are THEORETICAL; only a fill-basis PROVEN is a proven live edge.")
     return out
 
@@ -731,7 +751,11 @@ def main():
         status[label] = s
         csv_rows.extend(o)
         basis = "fill" if "live fill" in label.lower() else "alert"
-        VERDICTS.append((label, basis, VC.verdict(to_plays(rows), m=FAMILY_M.get(label, 1))))
+        fam, m = family_for(label, FAMILIES)
+        if fam != "no_verdict":
+            v = VC.verdict(to_plays(rows), m=m or 1)
+            v["family"] = fam or "family unregistered"
+            VERDICTS.append((label, basis, v))
 
     # ------------------------------------------------------------------ LIVE
     say("")
