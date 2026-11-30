@@ -100,6 +100,9 @@ B = {
     # Street Value, documented tag
     "hr|sv": {"source": "Street Value", "book": "Hard Rock", "game": "Jets @ Chiefs", "bet": "Chiefs -9.5 (-110)",
               "price": -110, "result": "W", "first_seen": "2026-11-15T15:00:00Z"},
+    # Nov 30: HR1-tagged manual bet (any venue) is its own record
+    "fd|hr1": {"source": "HR1", "book": "FanDuel", "game": "Drexel @ Mount St. Mary's", "bet": "Under 137.5 (-104)",
+               "price": -104, "result": "W", "first_seen": "2026-11-15T16:00:00Z"},
     # manual with no alert anywhere
     "nv|lsu": {"source": "Peter", "book": "Novig", "game": "Texas @ LSU", "bet": "LSU -3.5", "price": -108,
                "result": "L", "first_seen": "2026-11-14T15:00:00Z"},
@@ -156,6 +159,7 @@ check("13 partial fills merge to one manual bet", len(tor) == 1 and tor[0]["merg
 check("feed origin found for Toronto", tor and tor[0]["src"] == "Peter feed")
 check("no bot fill counted as manual", not any(set(m["rows"]) & {"px|1", "nv|cha", "mn|cha", "pm|stan", "px|k0"} for m in M))
 check("Street Value kept separate", any(m["src"] == "Street Value" for m in M))
+check("HR1-tagged manual bet labelled HR1", any("Drexel" in m["game"] and m["src"] == "HR1" for m in M))
 check("manual without alert is not Peter feed", any("LSU" in m["game"] and m["src"] == "manual, no feed origin" for m in M))
 
 rest = ll.resting(L)

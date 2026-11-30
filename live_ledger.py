@@ -467,9 +467,11 @@ def account(L, bets, clv=None, alerts=None, start=START_UTC):
     for rows in merged.values():
         b0 = sorted(rows, key=lambda r: str(r[1].get("first_seen") or ""))[0][1]
         res = next((row_res(b) for _i, b in rows if row_res(b)), None)
-        src = "Street Value" if any(b.get("source") == "Street Value" for _i, b in rows) else "manual"
+        # Nov 30: HR1 is its own record (last50_report.hr1_live_rows selects src == "HR1"). No branch produced it,
+        # so the HR1 verdict read n=0 while his HR1 bets were counted inside "Peter feed".
+        src = next((t for t in ("Street Value", "HR1") if any(b.get("source") == t for _i, b in rows)), "manual")
         feed = feed_origin(b0, alerts or [])
-        manual.append({"src": src if src == "Street Value" else ("Peter feed" if feed else "manual, no feed origin"),
+        manual.append({"src": src if src != "manual" else ("Peter feed" if feed else "manual, no feed origin"),
                        "feed": feed, "game": b0.get("game"), "bet": b0.get("bet"), "book": b0.get("book"),
                        "t": str(b0.get("first_seen") or b0.get("game_start") or ""), "am": b0.get("price"), "res": res,
                        "rows": [i for i, _ in rows], "merged": len(rows),
