@@ -82,6 +82,16 @@ ok("pool lead floor is still 60", ar.HR1_MIN_LEAD == 60)
 ok("dead zone is 145-155", ar.HR1_FLAG_TOTAL_DEAD == (145.0, 155.0))
 ok("price band unchanged", ar.HR1_PRICE == (-119.0, -101.0))
 
+# --- Nov 30 (Peter): flag band -110..-101 after fee; the POOL band stays -119..-101 -------------
+ok("flag price band is -110..-101", ar.HR1_FLAG_PRICE == (-110.0, -101.0))
+for px, want in ((-101.0, True), (-105.0, True), (-110.0, True), (-111.0, False), (-115.0, False),
+                 (-119.0, False), (-100.0, False), (-120.0, False)):
+    ok(f"flag at {px:g}: {want}", ar.hr1_flag(play(price_after_fee=px))[0] is want)
+for px in (-111.0, -115.0, -119.0):
+    ok(f"{px:g} stays in the graded pool", ar.hr1(play(price_after_fee=px))[0] is True)
+ok("missing price fails closed", ar.hr1_flag(play(price_after_fee=None))[0] is False)
+ok("cut reason names the band", any("flag band" in w for w in ar.hr1_flag(play(price_after_fee=-115.0))[1]))
+
 # no band/grade filter was added: B is the strongest band in the pool and both bands stay
 for g in ("A", "B", "C", None):
     ok(f"grade {g}: flagging ignores the band", ar.hr1_flag(play(grade=g))[0] is True)
