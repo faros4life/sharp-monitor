@@ -324,6 +324,10 @@ def hr1(a):
 # ----------------------------------------------------------------- HR1 flag-only cuts (Peter, 24 Nov 2026)
 HR1_FLAG_MIN_LEAD = 180                 # no flag inside 3 hours of tip. HR1_MIN_LEAD (60) stays the POOL rule.
 HR1_FLAG_TOTAL_DEAD = (145.0, 155.0)    # inclusive: no flag on a total in this band
+# Nov 30 (Peter's ruling): flag only -110..-101 after fee. The pool band HR1_PRICE (-119..-101) is unchanged so the
+# cut -111..-119 cell keeps grading; review it pooled with the totals cell (~16 Jan 2027), bar on the restore side.
+# Basis: his placed HR1 fills, 35 games - -111..-119 went 4-10, -110 or better 13-9.
+HR1_FLAG_PRICE = (-110.0, -101.0)       # inclusive, after fee
 
 
 def hr1_flag(a):
@@ -353,6 +357,7 @@ def hr1_flag(a):
 
     REVIEW DATES, recorded here because a schedule lives outside the repo and this file does not:
       - totals 145-155 cell: Sat 16 Jan 2027 (~40 new graded plays at the Nov pace of ~28/4.5wk)
+      - price -111..-119 cell (Nov 30 cut): with the totals cell, Sat 16 Jan 2027, pooled, bar on restore
       - lead 60-180 cell:    Mon 15 Mar 2027 (~14/4.5wk, so ~13 weeks - past the regular season)
     Two dates, not one, because the cells accrue at different speeds; the lead cell is the one that
     quietly never gets reviewed if they are collapsed. Read CLV on both cut cells at each review - it
@@ -378,6 +383,13 @@ def hr1_flag(a):
     ld = lead_min(a)
     if ld is None or ld < HR1_FLAG_MIN_LEAD:
         why.append(f"under {HR1_FLAG_MIN_LEAD} min before tip (flag floor; pool floor is {HR1_MIN_LEAD})")
+    _p = a.get("price_after_fee")
+    try:
+        if _p is None or not (HR1_FLAG_PRICE[0] <= float(_p) <= HR1_FLAG_PRICE[1]):
+            why.append(f"after-fee price {_p} outside the {HR1_FLAG_PRICE[0]:g}..{HR1_FLAG_PRICE[1]:g} flag band "
+                       "(Nov 30) - not flagged")
+    except (TypeError, ValueError):
+        why.append(f"after-fee price {_p} unreadable - not flagged (fails closed)")
     if a.get("kind") == "tot":
         pt = a.get("point") if a.get("point") is not None else a.get("pt")
         lo, hi = HR1_FLAG_TOTAL_DEAD
