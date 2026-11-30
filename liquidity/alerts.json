@@ -1,6 +1,127 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-11-30T01:40:20Z",
+   "base_depth": 52667,
+   "best_price": 0.735,
+   "best_price_american": -277,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.73,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 5,
+   "date": "2026-11-30",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 66,
+     "new_this_side": 42448,
+     "other_side": 9775,
+     "other_side_all_levels": 31218,
+     "ratio": 2.6,
+     "this_side": 25620,
+     "this_side_all_levels": 95172
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "OKC (0)",
+     "price": 0.735,
+     "this_side": 9081
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 3389.9700000000003,
+    "volume_24h_fp": 3062.3,
+    "volume_fp": 3699.49
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 23.69,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 23.69
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 3366.2799999999997,
+    "volume_24h_fp": 3062.3,
+    "volume_fp": 3675.8
+   },
+   "fade_price": 0.27,
+   "first_seen_utc": "2026-11-30T01:35:48Z",
+   "game": "Oklahoma City vs Brooklyn",
+   "game_surge_books": [],
+   "game_x": 1.76,
+   "key": "kalshi|KXNBAGAME-26NOV30OKCBKN|ml|0",
+   "lead_min": 1375,
+   "league": "NBA",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 42448,
+   "new_x": 0.38,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 3389.9700000000003,
+      "volume_24h_fp": 3062.3,
+      "volume_fp": 3699.49
+     },
+     "game_normal": 54113,
+     "game_x": 1.76,
+     "normal": 112547,
+     "now": 95172,
+     "type": "ML",
+     "x": 0.85
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 34767.0,
+      "volume": 34767.0
+     },
+     "game_normal": 5905,
+     "game_x": 1.55,
+     "normal": 8296,
+     "now": 9133,
+     "type": "ML",
+     "x": 1.1
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.73,
+   "price_american": -270,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.73,
+   "prices_by_book": {},
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNBAGAME-26NOV30OKCBKN-OKC"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Oklahoma City",
+   "side_label": "Oklahoma City",
+   "size_x": 0.85,
+   "start_source": "novig",
+   "start_utc": "2026-12-01T00:35:00Z",
+   "surge_books": [],
+   "teams": [
+    "Oklahoma City",
+    "Brooklyn"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-11-30T00:30:22Z",
    "base_depth": 28553,
    "best_price": 0.4928,
@@ -210,8 +331,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.62,
-   "clv_cents": 0.5,
+   "close_price": 0.625,
+   "clv_cents": 1.0,
    "confirmed_after_min": 4,
    "date": "2026-11-30",
    "depth_by_book": {
@@ -246,8 +367,8 @@
     "volume": 1626.0
    },
    "ex_stats_close": {
-    "openInterest": 18191398.0,
-    "volume": 21031082.0
+    "openInterest": 18181398.0,
+    "volume": 21052948.0
    },
    "ex_stats_first": {
     "openInterest": 14079583.0,
@@ -463,9 +584,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 6484.370000000001,
+    "open_interest_fp": 6588.27,
     "volume_24h_fp": 6561.28,
-    "volume_fp": 8881.52
+    "volume_fp": 9040.09
    },
    "ex_stats_first": {
     "open_interest_fp": 4974.68,
@@ -938,7 +1059,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 5,
+   "settle_tries": 6,
    "sharp_agree": [
     "Under 229.5 (-117)"
    ],
@@ -1164,7 +1285,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 5,
+   "settle_tries": 6,
    "sharp_agree": [],
    "sharp_oppose": [
     "Portland Trail Blazers -12.5 (-104)",
@@ -1597,7 +1718,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 5,
+   "settle_tries": 6,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "New York Knicks",
@@ -9343,9 +9464,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 18071.73,
+    "open_interest_fp": 18353.44,
     "volume_24h_fp": 16130.63,
-    "volume_fp": 20836.78
+    "volume_fp": 21118.489999999998
    },
    "ex_stats_first": {
     "open_interest_fp": 8393.64,
@@ -9460,9 +9581,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 23544.28,
+    "open_interest_fp": 23969.550000000003,
     "volume_24h_fp": 19960.53,
-    "volume_fp": 26661.91
+    "volume_fp": 27114.5
    },
    "ex_stats_first": {
     "open_interest_fp": 7812.610000000001,
@@ -11295,7 +11416,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 5,
+   "settle_tries": 6,
    "sharp_agree": [
     "Portland Trail Blazers -10.5 (-105)"
    ],
@@ -13930,9 +14051,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 490036.22,
+    "open_interest_fp": 491941.64999999997,
     "volume_24h_fp": 418406.65,
-    "volume_fp": 517757.19
+    "volume_fp": 519837.33
    },
    "ex_stats_first": {
     "open_interest_fp": 105395.18000000001,
@@ -14332,8 +14453,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.78,
-   "clv_cents": 3.5,
+   "close_price": 0.775,
+   "clv_cents": 3.0,
    "confirmed_after_min": 5,
    "date": "2026-11-29",
    "depth_by_book": {
@@ -14368,8 +14489,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 20580897.0,
-    "volume": 26056696.0
+    "openInterest": 20985816.0,
+    "volume": 26562416.0
    },
    "ex_stats_first": {
     "openInterest": 567637.0,
@@ -16984,6 +17105,7 @@
     "volume_fp": 19056.28
    },
    "fade_price": 0.37,
+   "fade_units": 1.59,
    "first_seen_utc": "2026-11-29T03:50:26Z",
    "game": "Orlando vs Detroit",
    "game_surge_books": [
@@ -17105,12 +17227,13 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNBAGAME-26NOV29ORLDET-DET"
    },
-   "result": null,
+   "result": "L",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 5,
+   "settle_tries": 6,
+   "settled_utc": "2026-11-30T01:40:20Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Detroit",
@@ -17127,7 +17250,7 @@
     "Detroit"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-11-29T03:55:53Z",
@@ -17181,9 +17304,9 @@
     "volume_fp": 43.2
    },
    "ex_stats_close": {
-    "open_interest_fp": 320846.13,
+    "open_interest_fp": 336646.33999999997,
     "volume_24h_fp": 295990.94,
-    "volume_fp": 341943.54000000004
+    "volume_fp": 357978.94
    },
    "ex_stats_first": {
     "open_interest_fp": 14483.75,
@@ -17534,7 +17657,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 5,
+   "settle_tries": 6,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Portland",
