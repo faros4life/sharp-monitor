@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Nov 29, 10:35 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 28.
+Updated Sun Nov 29, 10:40 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 29.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Nov 29 10:40PM | NHL | Chicago vs Winnipeg | moneyline: Winnipeg | kalshi | $25k | -245 | ✅ novig |  | +0.0c |  | pending |
 | Nov 29 8:50PM | NBA | Minnesota Timberwolves at Sacramento Kings | spread: Minnesota Timberwolves -9.5 (-9.5) | prophetx | $33k | -103 | ✅ kalshi |  | -0.5c |  | pending |
 | Nov 29 8:46PM | NFL | Carolina vs Tampa Bay: Spread | spread: Tampa Bay wins by over 3.5 points | kalshi | $202k | +108 | ✅ novig |  | +1.0c |  | pending |
 | Nov 29 8:46PM | NBA | Washington vs Charlotte | moneyline: Charlotte | kalshi | $57k | -144 |  |  | +0.0c |  | pending |
@@ -60,7 +61,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 29 9:50AM | NFL | New York G vs Indianapolis: Spread | spread: New York G wins by over 4.5 points | kalshi | $139k | -100 |  |  | -4.0c | yes | L |
 | Nov 29 9:50AM | NBA | Boston vs San Antonio: Total Points | total: Over 214.5 points | kalshi | $39k | -104 | ✅ novig,prophetx |  | +3.0c | yes | W |
 | Nov 29 9:50AM | NBA | San Antonio vs Milwaukee | moneyline: San Antonio | kalshi | $29k | -567 |  |  | +0.0c |  | pending |
-| Nov 29 9:50AM | NBA | Los Angeles L vs Houston | moneyline: Houston | kalshi | $36k | -194 |  |  | +2.0c |  | pending |
+| Nov 29 9:50AM | NBA | Los Angeles L vs Houston | moneyline: Houston | kalshi | $36k | -194 |  |  | +1.0c |  | pending |
 | Nov 29 9:50AM | NBA | Miami vs Cleveland | moneyline: Cleveland | kalshi | $338k | -100 |  |  | +1.0c |  | L |
 | Nov 29 9:25AM | NFL | New Orleans Saints @ Cincinnati Bengals | spread: CIN -9.5 (-9.5) | novig | $58k | -100 | ✅ kalshi |  | -0.5c |  | W |
 | Nov 29 9:25AM | NFL | Atlanta vs Minnesota: Spread | spread: Minnesota wins by over 6.5 points | kalshi | $362k | -104 | ✅ novig |  | +0.0c | yes | W |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 28 2:20PM | NCAAF | UAB vs North Texas | moneyline: UAB | kalshi | $160k | +122 |  |  | -1.0c |  | L |
 | Nov 28 2:15PM | NCAAF | Cincinnati vs BYU: Spread | spread: BYU wins by over 17.5 points | kalshi | $123k | +104 |  | ✅ | +1.0c | yes | W |
 | Nov 28 2:15PM | NCAAF | Virginia vs Virginia Tech: Spread | spread: NOT Virginia Tech wins by over 1.5 points | kalshi | $57k | -100 |  |  | +0.0c | yes | W |
-| Nov 28 2:10PM | NCAAF | Troy vs Arkansas St.: Total Points | total: Over 47.5 points | kalshi | $43k | -100 | ✅ prophetx |  | +0.0c | yes | L |
