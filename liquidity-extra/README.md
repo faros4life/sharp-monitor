@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Nov 30, 8:40 AM ET. This run: 3 new, 0 not confirmed, 1 pending. Open alerts: 13.
+Updated Mon Nov 30, 8:50 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 14.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Nov 30 8:50AM | NCAAB | Binghamton vs FDU | moneyline: FDU | kalshi | $28k | -133 |  |  | +0.0c |  | pending |
 | Nov 30 8:40AM | NCAAB | Washington State @ Murray State | moneyline: MUR (0) | novig | $49k | -488 | ✅ kalshi |  | +0.0c |  | pending |
 | Nov 30 8:40AM | NCAAB | Lindenwood @ Missouri State | moneyline: MOST (0) | novig | $38k | -300 |  |  | +0.0c |  | pending |
 | Nov 30 8:40AM | NCAAB | Montana St. vs South Dakota | moneyline: Montana St. | kalshi | $74k | -186 |  |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 24 2:10PM | NCAAB | Mercer vs Florida Atlantic: Spread | spread: Florida Atlantic wins by over 6.5 points | kalshi | $36k | -113 |  |  | +1.0c |  | W |
 | Nov 24 2:00PM | NCAAB | Sacred Heart vs Rutgers: Spread | spread: NOT Rutgers wins by over 23.5 points | kalshi | $40k | -122 |  | ✅ | +1.0c |  | L |
 | Nov 24 2:00PM | NCAAB | DePaul vs Purdue | moneyline: Purdue | kalshi | $51k | -150 | ✅ novig | ❌ | +1.0c |  | L |
-| Nov 24 12:50PM | NCAAB | Tennessee vs Maryland | moneyline: Tennessee | kalshi | $86k | -122 | ✅ novig |  | +0.0c | yes | W |
