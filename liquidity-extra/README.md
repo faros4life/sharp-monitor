@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Nov 30, 1:20 AM ET. This run: 0 new, 0 not confirmed, 3 pending. Open alerts: 7.
+Updated Mon Nov 30, 1:30 AM ET. This run: 3 new, 0 not confirmed, 0 pending. Open alerts: 10.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,9 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Nov 30 1:30AM | NCAAB | Washington St. vs Murray St. | moneyline: Murray St. | kalshi | $168k | -525 |  |  | +0.0c |  | pending |
+| Nov 30 1:30AM | NCAAB | Lindenwood vs Missouri St. | moneyline: Missouri St. | kalshi | $142k | -317 |  |  | +0.0c |  | pending |
+| Nov 30 1:30AM | NCAAB | Chicago St. vs Evansville | moneyline: Evansville | kalshi | $139k | -317 |  |  | +0.0c |  | pending |
 | Nov 29 5:10PM | NCAAB | South Dakota St. vs Fresno St. | moneyline: South Dakota St. | kalshi | $40k | +113 |  |  | +1.0c |  | L |
 | Nov 29 4:40PM | NCAAB | Nicholls St. vs Texas St.: Point Total | total: NOT Over 141.5 points | kalshi | $40k | -117 |  | ✅ | +0.0c |  | L |
 | Nov 29 10:00AM | NCAAB | Central Connecticut @ Fairfield | moneyline: Fairfield (0) | novig | $28k | -355 | ✅ kalshi |  | +0.0c |  | W |
@@ -207,6 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 24 12:40PM | NCAAB | Ole Miss vs BYU | moneyline: Ole Miss | kalshi | $68k | -113 | ✅ prophetx |  | +2.0c | yes | W |
 | Nov 24 12:00PM | NCAAB | UIC vs Rice | moneyline: UIC | kalshi | $43k | -270 |  |  | +0.0c |  | L |
 | Nov 24 12:00PM | NCAAB | Nevada vs Santa Clara | moneyline: Nevada | kalshi | $30k | -100 | ✅ novig |  | +0.0c | yes | W |
-| Nov 24 12:00PM | NCAAB | Appalachian St. vs Yale | moneyline: Appalachian St. | kalshi | $26k | -100 | ✅ novig |  | +1.0c | yes | L |
-| Nov 24 11:40AM | NCAAB | Belmont vs Akron: Point Total | total: NOT Over 141.5 points | kalshi | $28k | -117 |  |  | +2.0c | yes | L |
-| Nov 24 10:30AM | NCAAB | Rider vs Loyola Maryland | moneyline: Loyola Maryland | kalshi | $27k | -150 | ✅ novig |  | +1.0c |  | W |

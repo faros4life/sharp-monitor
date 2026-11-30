@@ -1,6 +1,563 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-11-30T06:30:28Z",
+   "base_depth": 73173,
+   "best_price": 0.835,
+   "best_price_american": -506,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.84,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-11-30",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 22955,
+     "new_this_side": 168456,
+     "other_side": 3514,
+     "other_side_all_levels": 31032,
+     "ratio": 3.7,
+     "this_side": 13080,
+     "this_side_all_levels": 246276
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "MUR (0)",
+     "price": 0.835,
+     "this_side": 3918
+    },
+    "prophetx": {
+     "heavier_side": false,
+     "label": "Murray State",
+     "price": 0.8413,
+     "this_side": 281
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 14745.380000000001,
+    "volume_24h_fp": 15277.24,
+    "volume_fp": 15413.62
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 70.64,
+    "volume_24h_fp": 46.62,
+    "volume_fp": 70.64
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 14674.74,
+    "volume_24h_fp": 15230.619999999999,
+    "volume_fp": 15342.98
+   },
+   "fade_price": 0.17,
+   "first_seen_utc": "2026-11-30T06:20:21Z",
+   "game": "Washington St. vs Murray St.",
+   "game_surge_books": [
+    "kalshi"
+   ],
+   "game_x": 3.4,
+   "key": "kalshi|KXNCAAMBGAME-26NOV30WSUMURR|ml|1",
+   "lead_min": 1110,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 168456,
+   "new_x": 6.29,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 14745.380000000001,
+      "volume_24h_fp": 15277.24,
+      "volume_fp": 15413.62
+     },
+     "game_normal": 72504,
+     "game_x": 3.4,
+     "normal": 26770,
+     "now": 246276,
+     "type": "ML",
+     "x": 9.2
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 413340.0,
+      "volume": 506099.0
+     },
+     "game_normal": 4639,
+     "game_x": 1.15,
+     "normal": 4573,
+     "now": 5356,
+     "type": "ML",
+     "x": 1.17
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 542,
+     "game_x": 0.52,
+     "normal": 759,
+     "now": 281,
+     "type": "ML",
+     "x": 0.37
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.84,
+   "price_american": -525,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.84,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -600
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -670
+    },
+    "betrivers": {
+     "point": null,
+     "price": -625
+    },
+    "betus": {
+     "point": null,
+     "price": -670
+    },
+    "bovada": {
+     "point": null,
+     "price": -750
+    },
+    "circasports": {
+     "point": null,
+     "price": -700
+    },
+    "draftkings": {
+     "point": null,
+     "price": -700
+    },
+    "fanatics": {
+     "point": null,
+     "price": -650
+    },
+    "fanduel": {
+     "point": null,
+     "price": -550
+    },
+    "kalshi": {
+     "point": null,
+     "price": -525
+    },
+    "lowvig": {
+     "point": null,
+     "price": -670
+    },
+    "novig": {
+     "point": null,
+     "price": -506
+    },
+    "polymarket": {
+     "point": null,
+     "price": -567
+    },
+    "prophetx": {
+     "point": null,
+     "price": -530
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26NOV30WSUMURR-MURR"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Murray St.",
+   "side_label": "Murray St.",
+   "size_x": 9.2,
+   "start_source": "odds",
+   "start_utc": "2026-12-01T01:00:00Z",
+   "surge_books": [
+    "kalshi"
+   ],
+   "teams": [
+    "Washington St.",
+    "Murray St."
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-11-30T06:30:28Z",
+   "base_depth": 74003,
+   "best_price": 0.7655,
+   "best_price_american": -326,
+   "best_price_book": "prophetx",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.76,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-11-30",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 32909,
+     "new_this_side": 142097,
+     "other_side": 5334,
+     "other_side_all_levels": 48866,
+     "ratio": 3.6,
+     "this_side": 19357,
+     "this_side_all_levels": 220080
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Missouri State",
+     "price": 0.7619,
+     "this_side": 708
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 1365.63,
+    "volume_24h_fp": 1209.8000000000002,
+    "volume_fp": 1427.63
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 98.0,
+    "volume_fp": 0.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 1365.63,
+    "volume_24h_fp": 1111.8,
+    "volume_fp": 1427.63
+   },
+   "fade_price": 0.25,
+   "first_seen_utc": "2026-11-30T06:20:21Z",
+   "game": "Lindenwood vs Missouri St.",
+   "game_surge_books": [
+    "kalshi"
+   ],
+   "game_x": 3.06,
+   "key": "kalshi|KXNCAAMBGAME-26NOV30LINWMOSU|ml|1",
+   "lead_min": 1110,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 142097,
+   "new_x": 5.31,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 1365.63,
+      "volume_24h_fp": 1209.8000000000002,
+      "volume_fp": 1427.63
+     },
+     "game_normal": 71857,
+     "game_x": 3.06,
+     "normal": 26770,
+     "now": 220080,
+     "type": "ML",
+     "x": 8.22
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 870,
+     "game_x": 1.04,
+     "normal": 759,
+     "now": 908,
+     "type": "ML",
+     "x": 1.2
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.76,
+   "price_american": -317,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.76,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -350
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -350
+    },
+    "betrivers": {
+     "point": null,
+     "price": -385
+    },
+    "betus": {
+     "point": null,
+     "price": -350
+    },
+    "bovada": {
+     "point": null,
+     "price": -340
+    },
+    "circasports": {
+     "point": null,
+     "price": -380
+    },
+    "draftkings": {
+     "point": null,
+     "price": -355
+    },
+    "fanatics": {
+     "point": null,
+     "price": -350
+    },
+    "fanduel": {
+     "point": null,
+     "price": -330
+    },
+    "kalshi": {
+     "point": null,
+     "price": -317
+    },
+    "lowvig": {
+     "point": null,
+     "price": -350
+    },
+    "novig": {
+     "point": null,
+     "price": -317
+    },
+    "polymarket": {
+     "point": null,
+     "price": -317
+    },
+    "prophetx": {
+     "point": null,
+     "price": -320
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26NOV30LINWMOSU-MOSU"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Missouri St.",
+   "side_label": "Missouri St.",
+   "size_x": 8.22,
+   "start_source": "odds",
+   "start_utc": "2026-12-01T01:00:00Z",
+   "surge_books": [
+    "kalshi"
+   ],
+   "teams": [
+    "Lindenwood",
+    "Missouri St."
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-11-30T06:30:28Z",
+   "base_depth": 35209,
+   "best_price": 0.765,
+   "best_price_american": -326,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.76,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-11-30",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 31250,
+     "new_this_side": 139233,
+     "other_side": 1312,
+     "other_side_all_levels": 40095,
+     "ratio": 6.0,
+     "this_side": 7870,
+     "this_side_all_levels": 177576
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "Evansville (0)",
+     "price": 0.765,
+     "this_side": 2358
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Evansville",
+     "price": 0.7674,
+     "this_side": 586
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 2275.3900000000003,
+    "volume_24h_fp": 2033.6100000000001,
+    "volume_fp": 2275.56
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": -1.38,
+    "volume_fp": 0.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 2275.3900000000003,
+    "volume_24h_fp": 2034.99,
+    "volume_fp": 2275.56
+   },
+   "fade_price": 0.25,
+   "first_seen_utc": "2026-11-30T06:20:21Z",
+   "game": "Chicago St. vs Evansville",
+   "game_surge_books": [
+    "kalshi"
+   ],
+   "game_x": 4.19,
+   "key": "kalshi|KXNCAAMBGAME-26NOV30CHSEVAN|ml|1",
+   "lead_min": 1110,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 139233,
+   "new_x": 5.2,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 2275.3900000000003,
+      "volume_24h_fp": 2033.6100000000001,
+      "volume_fp": 2275.56
+     },
+     "game_normal": 42335,
+     "game_x": 4.19,
+     "normal": 26770,
+     "now": 177576,
+     "type": "ML",
+     "x": 6.63
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 68218.0,
+      "volume": 71079.0
+     },
+     "game_normal": 5084,
+     "game_x": 1.21,
+     "normal": 4573,
+     "now": 6163,
+     "type": "ML",
+     "x": 1.35
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 391,
+     "game_x": 1.76,
+     "normal": 759,
+     "now": 687,
+     "type": "ML",
+     "x": 0.9
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.76,
+   "price_american": -317,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.76,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -325
+    },
+    "betopenly": {
+     "point": null,
+     "price": -292
+    },
+    "betrivers": {
+     "point": null,
+     "price": -435
+    },
+    "draftkings": {
+     "point": null,
+     "price": -355
+    },
+    "fanatics": {
+     "point": null,
+     "price": -340
+    },
+    "fanduel": {
+     "point": null,
+     "price": -320
+    },
+    "kalshi": {
+     "point": null,
+     "price": -317
+    },
+    "novig": {
+     "point": null,
+     "price": -326
+    },
+    "polymarket": {
+     "point": null,
+     "price": -317
+    },
+    "prophetx": {
+     "point": null,
+     "price": -330
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26NOV30CHSEVAN-EVAN"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Evansville",
+   "side_label": "Evansville",
+   "size_x": 6.63,
+   "start_source": "odds",
+   "start_utc": "2026-12-01T01:00:00Z",
+   "surge_books": [
+    "kalshi"
+   ],
+   "teams": [
+    "Chicago St.",
+    "Evansville"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-11-29T22:10:27Z",
    "base_depth": 144515,
    "best_price": 0.4812,
