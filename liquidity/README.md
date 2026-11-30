@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Nov 30, 1:06 PM ET. This run: 0 new, 0 not confirmed, 3 pending. Open alerts: 32.
+Updated Mon Nov 30, 1:10 PM ET. This run: 3 new, 0 not confirmed, 0 pending. Open alerts: 35.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,10 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Nov 30 12:50PM | NHL | Ottawa vs Nashville: Spread | spread: Ottawa wins by over 1.5 goals | kalshi | $79k | +163 |  |  | +0.0c |  | pending |
+| Nov 30 1:10PM | NBA | Washington vs Charlotte: Total Points | total: NOT Over 212.5 points | kalshi | $145k | +104 |  |  | +0.0c |  | pending |
+| Nov 30 1:10PM | NBA | Oklahoma City vs Brooklyn: Total Points | total: NOT Over 224.5 points | kalshi | $106k | +108 |  |  | +0.0c |  | pending |
+| Nov 30 1:10PM | NBA | Boston vs Dallas | moneyline: Dallas | kalshi | $277k | +127 |  | ✅ | +0.0c |  | pending |
+| Nov 30 12:50PM | NHL | Ottawa vs Nashville: Spread | spread: Ottawa wins by over 1.5 goals | kalshi | $79k | +163 |  |  | +0.0c | yes | pending |
 | Nov 30 12:46PM | NHL | Montreal vs Utah | moneyline: Montreal | kalshi | $176k | -104 | ✅ prophetx |  | +0.0c |  | pending |
 | Nov 30 11:36AM | NHL | Carolina vs New York R | moneyline: Carolina | kalshi | $26k | -194 | ✅ novig,prophetx |  | -1.0c |  | pending |
 | Nov 30 11:30AM | NHL | Montreal vs Utah | moneyline: Utah | kalshi | $40k | -104 | ✅ novig,prophetx |  | -2.0c |  | pending |
@@ -207,6 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 28 3:30PM | NCAAF | UAB vs North Texas: Spread | spread: North Texas wins by over 2.5 points | kalshi | $81k | -100 |  |  | +2.0c |  | W |
 | Nov 28 3:25PM | NCAAF | San Diego State @ Washington State | moneyline: WSU (0) | novig | $26k | -156 | ✅ prophetx |  | +0.0c |  | W |
 | Nov 28 3:25PM | NCAAF | Penn State @ Maryland | spread: MD +9.5 (9.5) | novig | $27k | -104 |  | ❌ | +0.0c |  | W |
-| Nov 28 3:20PM | NCAAF | Oklahoma @ Missouri | moneyline: MIZ (0) | novig | $29k | -102 |  |  | -0.5c |  | W |
-| Nov 28 3:20PM | NCAAF | SMU vs Stanford: Spread | spread: NOT SMU wins by over 7.5 points | kalshi | $43k | -113 |  | ✅ | +0.0c |  | W |
-| Nov 28 3:10PM | NCAAF | Jacksonville State @ Delaware | moneyline: DEL (0) | novig | $27k | -138 | ✅ prophetx |  | +0.0c | yes | L |
