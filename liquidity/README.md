@@ -1,16 +1,16 @@
 # Liquidity alerts (paper)
 
-Updated Sun Nov 29, 7:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 48.
+Updated Sun Nov 29, 7:25 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 41.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 2254-1741 (-36.78u flat) | rule met: 1355-1043
+**Record:** 2258-1744 (-37.16u flat) | rule met: 1357-1044
 
-**Fade (paper, betting against the print):** 1475-1981 (-204.32u flat, after fees)
+**Fade (paper, betting against the print):** 1478-1985 (-204.80u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Nov 29 7:10PM | NFL | Carolina Panthers @ Tampa Bay Buccaneers | moneyline: TB (0) | novig | $68k | -160 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
+| Nov 29 7:10PM | NFL | Carolina Panthers @ Tampa Bay Buccaneers | moneyline: TB (0) | novig | $68k | -160 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
 | Nov 29 7:10PM | NBA | Denver vs Detroit | moneyline: Detroit | kalshi | $36k | -127 |  |  | +0.0c |  | pending |
 | Nov 29 6:20PM | NBA | Los Angeles Clippers @ Golden State Warriors | moneyline: GSW (0) | novig | $33k | -138 | ✅ kalshi |  | -0.5c | yes | pending |
 | Nov 29 5:45PM | NBA | New Orleans vs Portland: Total Points | total: NOT Over 229.5 points | kalshi | $26k | -117 |  | ✅ | +0.0c | yes | pending |
@@ -19,7 +19,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 29 4:40PM | NBA | Atlanta Hawks @ New York Knicks | moneyline: NYK (0) | novig | $48k | -199 | ✅ kalshi,prophetx |  | -2.0c |  | pending |
 | Nov 29 4:40PM | NHL | Vancouver vs Boston: Spread | spread: NOT Boston wins by over 1.5 goals | kalshi | $112k | +108 |  |  | -1.0c | yes | pending |
 | Nov 29 4:30PM | NBA | Atlanta vs New York: Total Points | total: Over 217.5 points | kalshi | $43k | -113 |  |  | -1.0c |  | pending |
-| Nov 29 4:05PM | NFL | Carolina Panthers @ Tampa Bay Buccaneers | spread: TB -3.5 (-3.5) | novig | $27k | +117 |  |  | +1.0c | yes | pending |
+| Nov 29 4:05PM | NFL | Carolina Panthers @ Tampa Bay Buccaneers | spread: TB -3.5 (-3.5) | novig | $27k | +117 |  |  | +1.5c | yes | pending |
 | Nov 29 3:10PM | NFL | Seattle Seahawks @ San Francisco 49ers | moneyline: SF (0) | novig | $33k | +106 | ✅ kalshi,prophetx |  | +1.0c | yes | pending |
 | Nov 29 2:55PM | NBA | Atlanta vs New York | moneyline: New York | kalshi | $65k | -186 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Nov 29 1:50PM | NHL | Minnesota vs Chicago: Total Goals | total: NOT Over 5.5 goals scored | kalshi | $37k | +113 | ✅ novig |  | +0.0c |  | W |
@@ -64,9 +64,9 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 29 9:22AM | NFL | New York Giants @ Indianapolis Colts | total: Under 41.5 (41.5) | novig | $32k | +102 | ✅ kalshi |  | +0.5c |  | L |
 | Nov 29 8:55AM | NFL | Las Vegas Raiders @ Cleveland Browns | moneyline: CLE (0) | novig | $65k | -228 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
 | Nov 29 8:50AM | NBA | New Orleans Pelicans @ Portland Trail Blazers | moneyline: POR (0) | novig | $27k | -376 | ✅ kalshi,prophetx | ✅ | +4.5c | yes | pending |
-| Nov 29 8:50AM | NFL | Washington Commanders @ Arizona Cardinals | spread: WSH -6.5 (6.5) | novig | $32k | -100 |  |  | -1.5c |  | pending |
+| Nov 29 8:50AM | NFL | Washington Commanders @ Arizona Cardinals | spread: WSH -6.5 (6.5) | novig | $32k | -100 |  |  | -1.5c |  | W |
 | Nov 29 8:50AM | NFL | New York Giants @ Indianapolis Colts | spread: NYG -4.5 (4.5) | novig | $85k | -100 | ✅ prophetx |  | -1.5c |  | L |
-| Nov 29 8:46AM | NFL | Washington vs Arizona: Total Points | total: Over 41.5 points | kalshi | $97k | -108 |  |  | +0.0c |  | pending |
+| Nov 29 8:46AM | NFL | Washington vs Arizona: Total Points | total: Over 41.5 points | kalshi | $97k | -108 |  |  | +0.0c |  | W |
 | Nov 29 8:46AM | NFL | Seattle vs San Francisco: Total Points | total: NOT Over 40.5 points | kalshi | $95k | +104 | ✅ novig | ✅ | +2.0c |  | pending |
 | Nov 29 7:50AM | NFL | Las Vegas Raiders @ Cleveland Browns | spread: LV +5.5 (-5.5) | novig | $28k | +106 |  |  | -0.5c | yes | pending |
 | Nov 29 7:50AM | NBA | Los Angeles L vs Memphis | moneyline: Los Angeles L | kalshi | $70k | -170 |  |  | +3.0c | yes | W |
@@ -78,14 +78,14 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 29 6:25AM | NFL | Seattle vs San Francisco: Spread | spread: NOT Seattle wins by over 1.5 points | kalshi | $75k | -108 | ✅ novig |  | +1.0c |  | pending |
 | Nov 29 6:15AM | NFL | Carolina vs Tampa Bay | moneyline: Tampa Bay | kalshi | $207k | -156 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Nov 29 2:35AM | NFL | Baltimore Ravens @ Houston Texans | spread: BAL +6.5 (-6.5) | novig | $32k | -100 |  |  | +1.0c | yes | W |
-| Nov 29 2:20AM | NBA | Minnesota Timberwolves @ Sacramento Kings | moneyline: MIN (0) | novig | $25k | -292 | ✅ kalshi |  | +3.0c |  | pending |
+| Nov 29 2:20AM | NBA | Minnesota Timberwolves @ Sacramento Kings | moneyline: MIN (0) | novig | $25k | -292 | ✅ kalshi |  | +2.5c |  | pending |
 | Nov 29 1:15AM | NBA | Boston vs San Antonio | moneyline: San Antonio | kalshi | $39k | -178 | ✅ novig |  | -2.0c | yes | W |
 | Nov 29 12:50AM | NHL | Minnesota vs Chicago | moneyline: Minnesota | kalshi | $27k | -233 | ✅ novig |  | -1.0c | yes | L |
 | Nov 29 12:30AM | NFL | Baltimore vs Houston: Spread | spread: Houston wins by over 6.5 points | kalshi | $69k | -100 | ✅ novig,prophetx |  | +0.0c | yes | L |
-| Nov 29 12:25AM | NFL | Washington vs Arizona: Total Points | total: NOT Over 41.5 points | kalshi | $37k | +104 |  |  | +0.0c |  | pending |
-| Nov 29 12:25AM | NFL | Washington vs Arizona | moneyline: Washington | kalshi | $355k | -285 | ✅ novig,prophetx |  | -1.0c |  | pending |
+| Nov 29 12:25AM | NFL | Washington vs Arizona: Total Points | total: NOT Over 41.5 points | kalshi | $37k | +104 |  |  | +0.0c |  | L |
+| Nov 29 12:25AM | NFL | Washington vs Arizona | moneyline: Washington | kalshi | $355k | -285 | ✅ novig,prophetx |  | -1.0c |  | W |
 | Nov 29 12:15AM | NFL | Tennessee vs Jacksonville: Total Points | total: Over 48.5 points | kalshi | $30k | +104 | ✅ novig |  | -4.0c | yes | W |
-| Nov 28 11:20PM | NFL | Washington Commanders @ Arizona Cardinals | spread: ARI +6.5 (6.5) | novig | $28k | -102 | ✅ kalshi,prophetx |  | +2.0c | yes | pending |
+| Nov 28 11:20PM | NFL | Washington Commanders @ Arizona Cardinals | spread: ARI +6.5 (6.5) | novig | $28k | -102 | ✅ kalshi,prophetx |  | +2.0c | yes | L |
 | Nov 28 11:15PM | NBA | Boston vs San Antonio | moneyline: Boston | kalshi | $30k | +178 |  |  | +3.0c | yes | L |
 | Nov 28 11:05PM | NFL | New York G vs Indianapolis: Spread | spread: NOT New York G wins by over 5.5 points | kalshi | $85k | -108 |  |  | +5.0c | yes | W |
 | Nov 28 10:55PM | NHL | Vancouver vs Boston | moneyline: Boston | kalshi | $35k | -257 | ✅ novig |  | +2.0c |  | pending |
@@ -97,7 +97,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 28 10:05PM | NFL | Seattle vs San Francisco | moneyline: San Francisco | kalshi | $126k | +108 |  |  | +1.0c | yes | pending |
 | Nov 28 9:50PM | NHL | Edmonton vs Seattle: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $46k | -113 | ✅ novig,prophetx |  | +0.0c | yes | W |
 | Nov 28 9:45PM | NFL | New York G vs Indianapolis | moneyline: New York G | kalshi | $223k | -245 | ✅ novig,prophetx |  | -6.0c | yes | W |
-| Nov 28 9:45PM | NBA | Phoenix vs Utah | moneyline: Phoenix | kalshi | $45k | -186 |  |  | -2.0c |  | pending |
+| Nov 28 9:45PM | NBA | Phoenix vs Utah | moneyline: Phoenix | kalshi | $45k | -186 |  |  | -2.0c |  | L |
 | Nov 28 9:35PM | NFL | Baltimore vs Houston | moneyline: Houston | kalshi | $128k | -285 | ✅ novig,prophetx |  | -1.0c | yes | W |
 | Nov 28 9:35PM | NCAAF | Oregon St. vs Fresno St. | moneyline: Fresno St. | kalshi | $137k | -108 | ✅ novig,prophetx | ❌ | +0.0c | yes | L |
 | Nov 28 9:16PM | NFL | New York J vs Miami: Spread | spread: New York J wins by over 5.5 points | kalshi | $329k | -108 |  |  | +4.0c | yes | W |
@@ -173,7 +173,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 28 4:20PM | NCAAF | Purdue @ Indiana | spread: PUR +23.5 (-23.5) | novig | $27k | +102 | ✅ kalshi,prophetx |  | -1.0c | yes | L |
 | Nov 28 4:20PM | NFL | Seattle Seahawks @ San Francisco 49ers | spread: SF +1.5 (1.5) | novig | $26k | -108 |  |  | +1.0c | yes | pending |
 | Nov 28 4:20PM | NHL | Tampa Bay vs Florida: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $36k | -127 |  |  | +6.0c | yes | W |
-| Nov 28 4:12PM | NFL | Washington Commanders @ Arizona Cardinals | moneyline: WSH (0) | novig | $29k | -292 | ✅ prophetx |  | -2.0c | yes | pending |
+| Nov 28 4:12PM | NFL | Washington Commanders @ Arizona Cardinals | moneyline: WSH (0) | novig | $29k | -292 | ✅ prophetx |  | -2.0c | yes | W |
 | Nov 28 4:12PM | NFL | Baltimore Ravens @ Houston Texans | moneyline: HOU (0) | novig | $26k | -277 | ✅ prophetx |  | -1.0c |  | W |
 | Nov 28 3:50PM | NCAAF | Boise State @ Colorado State | spread: BSU -21.5 (21.5) | novig | $28k | -100 | ✅ kalshi,prophetx |  | +1.0c |  | L |
 | Nov 28 3:50PM | NFL | New England Patriots @ Los Angeles Chargers | moneyline: NE (0) | novig | $53k | -150 | ✅ prophetx |  | +3.5c | yes | W |

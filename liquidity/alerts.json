@@ -51,7 +51,7 @@
    },
    "ex_stats_close": {
     "openInterest": 14089078.0,
-    "volume": 16563607.0
+    "volume": 16563863.0
    },
    "ex_stats_first": {
     "openInterest": 14079583.0,
@@ -108,6 +108,8 @@
    "norm_ready_books": 3,
    "paper_only": false,
    "price": 0.615,
+   "price_after_15m": 0.615,
+   "price_after_15m_book": "novig",
    "price_american": -160,
    "price_rule": "ml_edge_fail",
    "price_when_first_seen": 0.62,
@@ -189,7 +191,8 @@
      "price": -170
     }
    },
-   "pulled": false,
+   "pulled": true,
+   "pulled_utc": "2026-11-30T00:25:57Z",
    "ref": {
     "market_id": "01a1edd4-e853-72a3-8305-e191a016664a",
     "outcome_id": "01a1edd4-e853-72a3-8305-e1ade2c6a409"
@@ -209,6 +212,7 @@
    "size_x": 1.2,
    "start_source": "odds",
    "start_utc": "2026-12-01T01:15:00Z",
+   "still_actionable": true,
    "surge_books": [],
    "teams": [
     "Carolina Panthers",
@@ -264,7 +268,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 4980.68,
-    "volume_24h_fp": 4280.39,
+    "volume_24h_fp": 4286.39,
     "volume_fp": 6259.09
    },
    "ex_stats_first": {
@@ -314,6 +318,8 @@
    "norm_ready_books": 2,
    "paper_only": false,
    "price": 0.56,
+   "price_after_15m": 0.57,
+   "price_after_15m_book": "novig",
    "price_american": -127,
    "price_rule": "ml_edge_fail",
    "price_when_first_seen": 0.56,
@@ -335,6 +341,7 @@
    "size_x": 0.61,
    "start_source": "novig",
    "start_utc": "2026-12-01T00:05:00Z",
+   "still_actionable": true,
    "surge_books": [],
    "teams": [
     "Denver",
@@ -393,8 +400,8 @@
     "volume": 478272.0
    },
    "ex_stats_close": {
-    "openInterest": 8053739.0,
-    "volume": 10691728.0
+    "openInterest": 8056610.0,
+    "volume": 10696924.0
    },
    "ex_stats_first": {
     "openInterest": 6608292.0,
@@ -1592,7 +1599,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 5,
+   "settle_tries": 6,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Vancouver",
@@ -1806,8 +1813,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.47,
-   "clv_cents": 1.0,
+   "close_price": 0.475,
+   "clv_cents": 1.5,
    "confirmed_after_min": 5,
    "date": "2026-11-30",
    "depth_by_book": {
@@ -1836,8 +1843,8 @@
     "volume": 4347.0
    },
    "ex_stats_close": {
-    "openInterest": 9705803.0,
-    "volume": 10504401.0
+    "openInterest": 9752972.0,
+    "volume": 10571570.0
    },
    "ex_stats_first": {
     "openInterest": 306791.0,
@@ -2192,7 +2199,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 12,
+   "settle_tries": 13,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "San Francisco 49ers",
@@ -3729,9 +3736,9 @@
     "volume_fp": 41.9
    },
    "ex_stats_close": {
-    "open_interest_fp": 99310.79000000001,
-    "volume_24h_fp": 96363.6,
-    "volume_fp": 106710.91
+    "open_interest_fp": 104493.03,
+    "volume_24h_fp": 102976.86,
+    "volume_fp": 111915.51
    },
    "ex_stats_first": {
     "open_interest_fp": 16652.14,
@@ -9121,9 +9128,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 16334.41,
-    "volume_24h_fp": 16031.48,
-    "volume_fp": 18635.82
+    "open_interest_fp": 16365.080000000002,
+    "volume_24h_fp": 16108.029999999999,
+    "volume_fp": 18666.489999999998
    },
    "ex_stats_first": {
     "open_interest_fp": 8393.64,
@@ -9238,9 +9245,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 15164.9,
-    "volume_24h_fp": 12256.75,
-    "volume_fp": 18157.28
+    "open_interest_fp": 15487.95,
+    "volume_24h_fp": 12684.31,
+    "volume_fp": 18483.05
    },
    "ex_stats_first": {
     "open_interest_fp": 7812.610000000001,
@@ -11153,10 +11160,12 @@
     "volume": 6854634.0
    },
    "fade_price": 0.51,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-11-29T13:46:06Z",
    "game": "Washington Commanders @ Arizona Cardinals",
    "game_surge_books": [],
    "game_x": 1.34,
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a1edd4-e6a5-7602-a195-255c0e8ac183\", \"outcome_id\": \"01a1edd4-e6a5-7602-a195-2575cc96766b\"}",
    "lead_min": 455,
    "league": "NFL",
@@ -11283,12 +11292,13 @@
     "market_id": "01a1edd4-e6a5-7602-a195-255c0e8ac183",
     "outcome_id": "01a1edd4-e6a5-7602-a195-2575cc96766b"
    },
-   "result": null,
+   "result": "W",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 12,
+   "settle_tries": 13,
+   "settled_utc": "2026-11-30T00:25:57Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Washington Commanders",
@@ -11305,7 +11315,7 @@
     "Arizona Cardinals"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 1.0
   },
   {
    "alerted_utc": "2026-11-29T13:50:20Z",
@@ -11580,6 +11590,7 @@
     "volume_fp": 24746.41
    },
    "fade_price": 0.49,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-11-29T13:40:22Z",
    "game": "Washington vs Arizona: Total Points",
    "game_surge_books": [],
@@ -11701,12 +11712,13 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNFLTOTAL-26NOV29WASARI-42"
    },
-   "result": null,
+   "result": "W",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 12,
+   "settle_tries": 13,
+   "settled_utc": "2026-11-30T00:25:57Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "OVER",
@@ -11721,7 +11733,7 @@
     "Arizona"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.92
   },
   {
    "alerted_utc": "2026-11-29T13:46:06Z",
@@ -11907,7 +11919,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 12,
+   "settle_tries": 13,
    "sharp_agree": [
     "Under 42.5 (-119)"
    ],
@@ -13626,7 +13638,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 12,
+   "settle_tries": 13,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "San Francisco",
@@ -13695,9 +13707,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 177531.91999999998,
-    "volume_24h_fp": 96886.66,
-    "volume_fp": 194138.55
+    "open_interest_fp": 179131.49,
+    "volume_24h_fp": 98962.45999999999,
+    "volume_fp": 195860.96000000002
    },
    "ex_stats_first": {
     "open_interest_fp": 105395.18000000001,
@@ -14097,8 +14109,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.775,
-   "clv_cents": 3.0,
+   "close_price": 0.77,
+   "clv_cents": 2.5,
    "confirmed_after_min": 5,
    "date": "2026-11-29",
    "depth_by_book": {
@@ -14133,8 +14145,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 13703001.0,
-    "volume": 16282621.0
+    "openInterest": 13709383.0,
+    "volume": 16289003.0
    },
    "ex_stats_first": {
     "openInterest": 567637.0,
@@ -15035,6 +15047,7 @@
     "volume_fp": 22343.37
    },
    "fade_price": 0.52,
+   "fade_units": 0.86,
    "first_seen_utc": "2026-11-29T05:20:20Z",
    "game": "Washington vs Arizona: Total Points",
    "game_surge_books": [],
@@ -15156,12 +15169,13 @@
     "kalshi_side": "no",
     "market_ticker": "KXNFLTOTAL-26NOV29WASARI-42"
    },
-   "result": null,
+   "result": "L",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 12,
+   "settle_tries": 13,
+   "settled_utc": "2026-11-30T00:25:57Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "UNDER",
@@ -15176,7 +15190,7 @@
     "Arizona"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-11-29T05:25:50Z",
@@ -15240,6 +15254,7 @@
     "volume_fp": 333433.27
    },
    "fade_price": 0.27,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-11-29T05:20:20Z",
    "game": "Washington vs Arizona",
    "game_surge_books": [],
@@ -15378,7 +15393,7 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNFLGAME-26NOV29WASARI-WAS"
    },
-   "result": null,
+   "result": "W",
    "rule_met": true,
    "second_book": [
     "novig",
@@ -15386,7 +15401,8 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 12,
+   "settle_tries": 13,
+   "settled_utc": "2026-11-30T00:25:57Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Washington",
@@ -15401,7 +15417,7 @@
     "Arizona"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.36
   },
   {
    "alerted_utc": "2026-11-29T05:15:51Z",
@@ -15666,10 +15682,12 @@
     "volume": 2351759.0
    },
    "fade_price": 0.5,
+   "fade_units": 1.0,
    "first_seen_utc": "2026-11-29T04:15:48Z",
    "game": "Washington Commanders @ Arizona Cardinals",
    "game_surge_books": [],
    "game_x": 1.01,
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a1edd4-e6a5-7602-a195-255c0e8ac183\", \"outcome_id\": \"01a1edd4-e6a5-7602-a195-256b0b8780fe\"}",
    "lead_min": 1025,
    "league": "NFL",
@@ -15797,7 +15815,7 @@
     "market_id": "01a1edd4-e6a5-7602-a195-255c0e8ac183",
     "outcome_id": "01a1edd4-e6a5-7602-a195-256b0b8780fe"
    },
-   "result": null,
+   "result": "L",
    "rule_met": true,
    "second_book": [
     "kalshi",
@@ -15805,7 +15823,8 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 12,
+   "settle_tries": 13,
+   "settled_utc": "2026-11-30T00:25:57Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Arizona Cardinals",
@@ -15822,7 +15841,7 @@
     "Arizona Cardinals"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-11-29T04:15:48Z",
@@ -16436,7 +16455,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 5,
+   "settle_tries": 6,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Boston",
@@ -16936,9 +16955,9 @@
     "volume_fp": 43.2
    },
    "ex_stats_close": {
-    "open_interest_fp": 123066.52,
-    "volume_24h_fp": 114611.48999999999,
-    "volume_fp": 134708.83
+    "open_interest_fp": 139804.40000000002,
+    "volume_24h_fp": 120735.78,
+    "volume_fp": 151545.59
    },
    "ex_stats_first": {
     "open_interest_fp": 14483.75,
@@ -17736,7 +17755,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 12,
+   "settle_tries": 13,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "San Francisco",
@@ -18271,6 +18290,7 @@
     "volume_fp": 9822.09
    },
    "fade_price": 0.36,
+   "fade_units": 1.66,
    "first_seen_utc": "2026-11-29T02:40:21Z",
    "game": "Phoenix vs Utah",
    "game_surge_books": [
@@ -18391,12 +18411,13 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNBAGAME-26NOV29PHXUTA-PHX"
    },
-   "result": null,
+   "result": "L",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 5,
+   "settle_tries": 6,
+   "settled_utc": "2026-11-30T00:25:57Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Phoenix",
@@ -18413,7 +18434,7 @@
     "Utah"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-11-29T02:35:50Z",
@@ -26900,7 +26921,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 12,
+   "settle_tries": 13,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Seattle Seahawks",
@@ -33574,7 +33595,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 12,
+   "settle_tries": 13,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "San Francisco 49ers",
@@ -33850,10 +33871,12 @@
     "volume": 3984609.0
    },
    "fade_price": 0.26,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-11-28T20:50:25Z",
    "game": "Washington Commanders @ Arizona Cardinals",
    "game_surge_books": [],
    "game_x": 1.76,
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a1edd4-e6a5-7602-a195-25e606754543\", \"outcome_id\": \"01a1edd4-e6a5-7602-a195-2608198ec468\"}",
    "lead_min": 1452,
    "league": "NFL",
@@ -33972,14 +33995,15 @@
     "market_id": "01a1edd4-e6a5-7602-a195-25e606754543",
     "outcome_id": "01a1edd4-e6a5-7602-a195-2608198ec468"
    },
-   "result": null,
+   "result": "W",
    "rule_met": true,
    "second_book": [
     "prophetx"
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 12,
+   "settle_tries": 13,
+   "settled_utc": "2026-11-30T00:25:57Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Washington Commanders",
@@ -33996,7 +34020,7 @@
     "Arizona Cardinals"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.34
   },
   {
    "alerted_utc": "2026-11-28T21:12:32Z",
