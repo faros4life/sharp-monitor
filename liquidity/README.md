@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Nov 30, 12:50 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 32.
+Updated Mon Nov 30, 12:56 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 32.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -21,7 +21,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 30 9:10AM | NHL | Philadelphia vs Toronto: Total Goals | total: Over 5.5 goals scored | kalshi | $42k | -127 | ✅ novig |  | +0.0c |  | pending |
 | Nov 30 8:35AM | NBA | San Antonio Spurs @ Milwaukee Bucks | moneyline: SAS (0) | novig | $31k | -567 |  |  | -0.5c | yes | pending |
 | Nov 30 6:10AM | NHL | Chicago vs Winnipeg: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $27k | -122 |  |  | +1.0c |  | pending |
-| Nov 30 6:00AM | NHL | Ottawa vs Nashville | moneyline: Ottawa | kalshi | $51k | -133 | ✅ novig |  | +3.0c |  | pending |
+| Nov 30 6:00AM | NHL | Ottawa vs Nashville | moneyline: Ottawa | kalshi | $51k | -133 | ✅ novig |  | +4.0c |  | pending |
 | Nov 30 5:10AM | NHL | Columbus vs Pittsburgh | moneyline: Columbus | kalshi | $86k | +108 |  |  | +1.0c |  | pending |
 | Nov 30 2:00AM | NBA | Boston vs Dallas | moneyline: Boston | kalshi | $32k | -133 |  |  | +0.0c |  | pending |
 | Nov 30 1:10AM | NBA | New Orleans vs Sacramento | moneyline: New Orleans | kalshi | $41k | -133 |  |  | +1.0c |  | pending |
