@@ -1690,6 +1690,15 @@ def restore_state(st):
                 e["t25"] = a["top25"]
             if not a.get("sent_to_phone", True):
                 e["muted"] = True
+            # Nov 30: an evicted state cache is rebuilt from alerts.json here, and this projection did not carry
+            # the HR1 record, so every rebuild reset hr1_pushed to False (Nov 29 11:00 UTC erased the Stony Brook
+            # and Colgate pushes of Nov 28). Logging only; nothing reads these to bet.
+            if a.get("hr1_pushed"):
+                e.update(hr1=True)   # restored record, not a push (test_hr1 pins the live push's own line)
+            for _src, _k in (("hr1_verified", "hr1_verified"), ("hr1_verify_status", "hr1_verify_status"),
+                             ("hr1_verify_why", "hr1_verify_why")):
+                if a.get(_src) is not None:
+                    e[_k] = a[_src]
             if a.get("result"):
                 e["res"] = {"r": a["result"], "score": a.get("final")}
             if a.get("close_value_pct") is not None:
