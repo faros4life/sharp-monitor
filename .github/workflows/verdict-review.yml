@@ -25,6 +25,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      # Nov 30: the live ledger and slowhr state are encrypted; without cryptography they failed with
+      # ModuleNotFoundError and the first review printed no fill-basis verdicts and HR1 at n=0.
+      - run: pip install -q cryptography
       - name: Weekly verdict review (counts and units only in this log)
         env:
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
