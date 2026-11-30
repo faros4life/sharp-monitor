@@ -1,6 +1,6 @@
 # VERDICTS
 
-Official weekly review, 2026-11-30 14:11 UTC. Units only - no dollars in this repo. Rules: the approved Nov 29 specification (verdict_core.py).
+Official weekly review, 2026-11-30 14:19 UTC. Units only - no dollars in this repo. Rules: the approved Nov 29 specification (verdict_core.py).
 
 ```
 VERDICTS - approved Nov 29 specification (OFFICIAL, Monday review)
