@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Nov 30, 1:30 PM ET. This run: 3 new, 2 not confirmed, 0 pending. Open alerts: 38.
+Updated Mon Nov 30, 1:35 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 38.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -13,7 +13,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 30 1:30PM | NHL | Philadelphia vs Toronto: Spread | spread: NOT Toronto wins by over 1.5 goals | kalshi | $45k | -213 | ✅ novig |  | +0.0c |  | pending |
 | Nov 30 1:30PM | NHL | Carolina vs New York R: Spread | spread: NOT Carolina wins by over 1.5 goals | kalshi | $87k | -144 | ✅ novig |  | +0.0c |  | pending |
 | Nov 30 1:30PM | NFL | Carolina vs Tampa Bay: Total Points | total: NOT Over 43.5 points | kalshi | $129k | -100 | ✅ novig,prophetx |  | +0.0c |  | pending |
-| Nov 30 1:10PM | NBA | Washington vs Charlotte: Total Points | total: NOT Over 212.5 points | kalshi | $145k | +104 |  |  | +0.0c |  | pending |
+| Nov 30 1:10PM | NBA | Washington vs Charlotte: Total Points | total: NOT Over 212.5 points | kalshi | $145k | +104 |  |  | -1.0c |  | pending |
 | Nov 30 1:10PM | NBA | Oklahoma City vs Brooklyn: Total Points | total: NOT Over 224.5 points | kalshi | $106k | +108 |  |  | +0.0c |  | pending |
 | Nov 30 1:10PM | NBA | Boston vs Dallas | moneyline: Dallas | kalshi | $277k | +127 |  | ✅ | +0.0c |  | pending |
 | Nov 30 12:50PM | NHL | Ottawa vs Nashville: Spread | spread: Ottawa wins by over 1.5 goals | kalshi | $79k | +163 |  |  | +0.0c | yes | pending |
