@@ -12,7 +12,7 @@
    },
    "bet": "Tampa Bay Buccaneers -3 (-120)",
    "book": "novig",
-   "checked_utc": "2026-11-30T10:40:24Z",
+   "checked_utc": "2026-11-30T10:50:22Z",
    "first": {
     "alert_line": -3.0,
     "alert_price": -120,
@@ -231,7 +231,7 @@
       "american": -103,
       "american_after_fee_qual": -103,
       "american_displayed": 104,
-      "dollars": 5295,
+      "dollars": 5271,
       "price": 0.49,
       "price_after_fee": 0.5075,
       "price_after_fee_qual": 0.5075
@@ -249,7 +249,7 @@
       "american": -112,
       "american_after_fee_qual": -112,
       "american_displayed": -104,
-      "dollars": 178855,
+      "dollars": 179674,
       "price": 0.51,
       "price_after_fee": 0.5275,
       "price_after_fee_qual": 0.5275
@@ -267,7 +267,7 @@
       "american": -121,
       "american_after_fee_qual": -121,
       "american_displayed": -113,
-      "dollars": 1730,
+      "dollars": 1249,
       "price": 0.53,
       "price_after_fee": 0.5474,
       "price_after_fee_qual": 0.5474
@@ -285,7 +285,7 @@
       "american": -131,
       "american_after_fee_qual": -131,
       "american_displayed": -122,
-      "dollars": 1054,
+      "dollars": 1057,
       "price": 0.55,
       "price_after_fee": 0.5673,
       "price_after_fee_qual": 0.5673
@@ -318,8 +318,8 @@
       "price_after_fee_qual": 0.5971
      }
     ],
-    "dollars_at_alert_price_or_better": 423189,
-    "dollars_at_best": 5295,
+    "dollars_at_alert_price_or_better": 423984,
+    "dollars_at_best": 5271,
     "exact_line": false,
     "kalshi_buy": [
      {
@@ -356,8 +356,8 @@
      },
      {
       "american": -100,
-      "contracts": 2183375,
-      "dollars": 10917,
+      "contracts": 2182700,
+      "dollars": 10914,
       "price": 0.5
      },
      {
@@ -368,8 +368,8 @@
      },
      {
       "american": -104,
-      "contracts": 14500,
-      "dollars": 74,
+      "contracts": 18200,
+      "dollars": 93,
       "price": 0.51
      },
      {
@@ -403,17 +403,17 @@
       "price": 0.565
      }
     ],
-    "dollars_at_alert_price_or_better": 99143,
+    "dollars_at_alert_price_or_better": 99159,
     "dollars_at_best": 297,
     "exact_line": false,
     "market_id": "01a1edd4-e855-72d1-ae2d-2f0338067b15",
     "novig_label": "TB -3.5",
     "novig_line": -3.5,
     "outcome_id": "01a1edd4-e855-72d1-ae2d-2f1cb17dfbc0",
-    "resting_bids_on_this_side_dollars": 199232,
+    "resting_bids_on_this_side_dollars": 204211,
     "status": "ok"
    },
-   "lead_min_now": 875,
+   "lead_min_now": 865,
    "polymarket_first": {
     "checked_utc": "2026-11-30T02:20:20Z",
     "status": "game_not_on_polymarket"
@@ -19503,5 +19503,5 @@
   }
  ],
  "note": "Exchange book check (FLAG ONLY) for sharp-monitor phone alerts with 2h+ lead. latest/first = Novig (public order books, no key); prophetx_latest/prophetx_first = ProphetX (read-only key; prices are AFTER its 2%% fee on winnings, displayed price kept as best_price_american_displayed): best_price_american, dollars_at_best and dollars_at_alert_price_or_better = amount you could bet at the alert price or better, buy_levels = the ladder. kalshi_latest/_first and polymarket_latest/_first: same fields (public books, no key), prices AFTER taker fees (Kalshi 0.07, Polymarket global 0.03 x P x (1-P) per contract unless gamma marks the market zero-fee; displayed price kept as best_price_american_displayed). Novig pregame: no fee. hardrock_latest/_first: Hard Rock sportsbook price and line via The Odds API (no order book; refreshed every 30 min). best_now = best gettable price across the books, plus total dollars at the alert price or better on books with the exact line. Novig fields: best_price = cheapest cost to BUY the alert side now (0-1, with American); dollars_at_alert_price_or_better = dollars you could buy at the alert's price or better on the same line; exact_line=false means Novig had no market at the alert's line and the nearest line is shown. resting_bids_on_this_side_dollars = others bidding the same side. 'first' = first check after the alert, 'latest' = this run. Novig orders are bids (verified Oct 21).",
- "updated_utc": "2026-11-30T10:40:24Z"
+ "updated_utc": "2026-11-30T10:50:22Z"
 }
