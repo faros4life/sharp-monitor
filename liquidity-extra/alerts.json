@@ -1,6 +1,488 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-11-30T13:40:26Z",
+   "base_depth": 18934,
+   "best_price": 0.83,
+   "best_price_american": -488,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "novig",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.83,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-11-30",
+   "depth_by_book": {
+    "kalshi": {
+     "heavier_side": true,
+     "label": "Murray St.",
+     "price": 0.83,
+     "this_side": 84362
+    },
+    "novig": {
+     "new_other_side": 7334,
+     "new_this_side": 49229,
+     "other_side": 2215,
+     "other_side_all_levels": 10004,
+     "ratio": 19.0,
+     "this_side": 42020,
+     "this_side_all_levels": 67715
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Murray State",
+     "price": 0.8361,
+     "this_side": 4497
+    }
+   },
+   "ex_stats_alert": {
+    "openInterest": 1190098.0,
+    "volume": 1490382.0
+   },
+   "ex_stats_change": {
+    "openInterest": 300.0,
+    "volume": 9142.0
+   },
+   "ex_stats_first": {
+    "openInterest": 1189798.0,
+    "volume": 1481240.0
+   },
+   "fade_price": 0.175,
+   "first_seen_utc": "2026-11-30T13:30:31Z",
+   "game": "Washington State @ Murray State",
+   "game_surge_books": [
+    "novig",
+    "prophetx"
+   ],
+   "game_x": 2.49,
+   "key": "novig|{\"market_id\": \"01a21fb9-25aa-72a3-899f-be752b21e75a\", \"outcome_id\": \"01a21fb9-25aa-72a3-899f-be8d2ae5e6ff\"}",
+   "lead_min": 680,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 49229,
+   "new_x": 25.08,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 18384.989999999998,
+      "volume_24h_fp": 19331.300000000003,
+      "volume_fp": 19421.59
+     },
+     "game_normal": 298677,
+     "game_x": 1.25,
+     "normal": 11667,
+     "now": 372591,
+     "type": "ML",
+     "x": 31.93
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 1190098.0,
+      "volume": 1490382.0
+     },
+     "game_normal": 27222,
+     "game_x": 2.49,
+     "normal": 1963,
+     "now": 67715,
+     "type": "ML",
+     "x": 34.49
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 733,
+     "game_x": 6.14,
+     "normal": 666,
+     "now": 4498,
+     "type": "ML",
+     "x": 6.76
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.83,
+   "price_american": -488,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.83,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -600
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -650
+    },
+    "betrivers": {
+     "point": null,
+     "price": -590
+    },
+    "betus": {
+     "point": null,
+     "price": -650
+    },
+    "bovada": {
+     "point": null,
+     "price": -585
+    },
+    "circasports": {
+     "point": null,
+     "price": -630
+    },
+    "draftkings": {
+     "point": null,
+     "price": -550
+    },
+    "fanatics": {
+     "point": null,
+     "price": -575
+    },
+    "fanduel": {
+     "point": null,
+     "price": -520
+    },
+    "kalshi": {
+     "point": null,
+     "price": -488
+    },
+    "lowvig": {
+     "point": null,
+     "price": -650
+    },
+    "novig": {
+     "point": null,
+     "price": -488
+    },
+    "polymarket": {
+     "point": null,
+     "price": -488
+    },
+    "prophetx": {
+     "point": null,
+     "price": -510
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "market_id": "01a21fb9-25aa-72a3-899f-be752b21e75a",
+    "outcome_id": "01a21fb9-25aa-72a3-899f-be8d2ae5e6ff"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "kalshi"
+   ],
+   "second_book_fresh": true,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Murray State",
+   "side_label": "MUR (0)",
+   "size_x": 34.49,
+   "start_source": "odds",
+   "start_utc": "2026-12-01T01:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "Washington State",
+    "Murray State"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-11-30T13:40:26Z",
+   "base_depth": 2444,
+   "best_price": 0.75,
+   "best_price_american": -300,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "novig",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.75,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-11-30",
+   "depth_by_book": {
+    "novig": {
+     "new_other_side": 10073,
+     "new_this_side": 38414,
+     "other_side": 1258,
+     "other_side_all_levels": 11341,
+     "ratio": 29.3,
+     "this_side": 36877,
+     "this_side_all_levels": 41026
+    }
+   },
+   "ex_stats_alert": {
+    "openInterest": 281008.0,
+    "volume": 306916.0
+   },
+   "ex_stats_change": {
+    "openInterest": 0.0,
+    "volume": 0.0
+   },
+   "ex_stats_first": {
+    "openInterest": 281008.0,
+    "volume": 306916.0
+   },
+   "fade_price": 0.255,
+   "first_seen_utc": "2026-11-30T13:30:31Z",
+   "game": "Lindenwood @ Missouri State",
+   "game_surge_books": [
+    "novig"
+   ],
+   "game_x": 8.21,
+   "key": "novig|{\"market_id\": \"01a21fb9-2160-7090-bfc5-1f64a2c28cd9\", \"outcome_id\": \"01a21fb9-2160-7090-bfc5-1f7c6a05792a\"}",
+   "lead_min": 680,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 38414,
+   "new_x": 19.57,
+   "norm_by_book": {
+    "novig": {
+     "ex_stats": {
+      "openInterest": 281008.0,
+      "volume": 306916.0
+     },
+     "game_normal": 4994,
+     "game_x": 8.21,
+     "normal": 1963,
+     "now": 41026,
+     "type": "ML",
+     "x": 20.9
+    }
+   },
+   "norm_ready_books": 1,
+   "paper_only": false,
+   "price": 0.75,
+   "price_american": -300,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.75,
+   "prices_by_book": {},
+   "pulled": false,
+   "ref": {
+    "market_id": "01a21fb9-2160-7090-bfc5-1f64a2c28cd9",
+    "outcome_id": "01a21fb9-2160-7090-bfc5-1f7c6a05792a"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "no_match",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "MOST (0)",
+   "side_label": "MOST (0)",
+   "size_x": 20.9,
+   "start_source": "odds",
+   "start_utc": "2026-12-01T01:00:00Z",
+   "surge_books": [
+    "novig"
+   ],
+   "teams": [
+    "Lindenwood",
+    "Missouri State"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-11-30T13:40:26Z",
+   "base_depth": 216063,
+   "best_price": 0.6644,
+   "best_price_american": -198,
+   "best_price_book": "prophetx",
+   "bid_improved": true,
+   "bid_improved_at_pending": true,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.65,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-11-30",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 22451,
+     "new_this_side": 73931,
+     "other_side": 10683,
+     "other_side_all_levels": 140808,
+     "ratio": 5.1,
+     "this_side": 54045,
+     "this_side_all_levels": 291424
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Montana State",
+     "price": 0.6599,
+     "this_side": 4623
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 5739.01,
+    "volume_24h_fp": 6326.37,
+    "volume_fp": 6348.21
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 87.0,
+    "volume_24h_fp": 308.67,
+    "volume_fp": 105.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 5652.01,
+    "volume_24h_fp": 6017.700000000001,
+    "volume_fp": 6243.21
+   },
+   "fade_price": 0.35,
+   "first_seen_utc": "2026-11-30T13:30:31Z",
+   "game": "Montana St. vs South Dakota",
+   "game_surge_books": [
+    "prophetx"
+   ],
+   "game_x": 1.26,
+   "key": "kalshi|KXNCAAMBGAME-26NOV30MTSTSDAK|ml|0",
+   "lead_min": 680,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 73931,
+   "new_x": 6.34,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 5739.01,
+      "volume_24h_fp": 6326.37,
+      "volume_fp": 6348.21
+     },
+     "game_normal": 231759,
+     "game_x": 1.26,
+     "normal": 11667,
+     "now": 291424,
+     "type": "ML",
+     "x": 24.98
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 1232,
+     "game_x": 3.75,
+     "normal": 666,
+     "now": 4623,
+     "type": "ML",
+     "x": 6.94
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.65,
+   "price_american": -186,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.65,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -200
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -195
+    },
+    "betrivers": {
+     "point": null,
+     "price": -225
+    },
+    "betus": {
+     "point": null,
+     "price": -195
+    },
+    "bovada": {
+     "point": null,
+     "price": -195
+    },
+    "circasports": {
+     "point": null,
+     "price": -195
+    },
+    "draftkings": {
+     "point": null,
+     "price": -205
+    },
+    "fanatics": {
+     "point": null,
+     "price": -200
+    },
+    "fanduel": {
+     "point": null,
+     "price": -205
+    },
+    "kalshi": {
+     "point": null,
+     "price": -194
+    },
+    "lowvig": {
+     "point": null,
+     "price": -195
+    },
+    "novig": {
+     "point": null,
+     "price": -194
+    },
+    "polymarket": {
+     "point": null,
+     "price": -178
+    },
+    "prophetx": {
+     "point": null,
+     "price": -194
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26NOV30MTSTSDAK-MTST"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Montana St.",
+   "side_label": "Montana St.",
+   "size_x": 24.98,
+   "start_source": "odds",
+   "start_utc": "2026-12-01T01:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "prophetx"
+   ],
+   "teams": [
+    "Montana St.",
+    "South Dakota"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-11-30T06:30:28Z",
    "base_depth": 73173,
    "best_price": 0.835,
@@ -52,9 +534,9 @@
     "volume_fp": 70.64
    },
    "ex_stats_close": {
-    "open_interest_fp": 18165.129999999997,
-    "volume_24h_fp": 18954.83,
-    "volume_fp": 19201.73
+    "open_interest_fp": 18384.989999999998,
+    "volume_24h_fp": 19331.300000000003,
+    "volume_fp": 19421.59
    },
    "ex_stats_first": {
     "open_interest_fp": 14674.74,
@@ -252,7 +734,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 1599.23,
-    "volume_24h_fp": 1431.2,
+    "volume_24h_fp": 1458.04,
     "volume_fp": 1756.24
    },
    "ex_stats_first": {
@@ -444,9 +926,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 2523.01,
-    "volume_24h_fp": 2196.06,
-    "volume_fp": 2523.18
+    "open_interest_fp": 2530.38,
+    "volume_24h_fp": 2220.49,
+    "volume_fp": 2530.55
    },
    "ex_stats_first": {
     "open_interest_fp": 2275.3900000000003,
