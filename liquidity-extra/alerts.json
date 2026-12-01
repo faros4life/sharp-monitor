@@ -1,6 +1,203 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-01T07:30:27Z",
+   "base_depth": 84539,
+   "best_price": 0.445,
+   "best_price_american": 125,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "novig",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.445,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-01",
+   "depth_by_book": {
+    "kalshi": {
+     "heavier_side": true,
+     "label": "Southern Indiana",
+     "price": 0.44,
+     "this_side": 154303
+    },
+    "novig": {
+     "new_other_side": 3569,
+     "new_this_side": 49736,
+     "other_side": 3443,
+     "other_side_all_levels": 4042,
+     "ratio": 50.8,
+     "this_side": 174926,
+     "this_side_all_levels": 175486
+    },
+    "prophetx": {
+     "heavier_side": false,
+     "label": "Southern Indiana",
+     "price": 0.4505,
+     "this_side": 146
+    }
+   },
+   "ex_stats_alert": {
+    "openInterest": 766385.0,
+    "volume": 808707.0
+   },
+   "ex_stats_change": {
+    "openInterest": 0.0,
+    "volume": 0.0
+   },
+   "ex_stats_first": {
+    "openInterest": 766385.0,
+    "volume": 808707.0
+   },
+   "fade_price": 0.56,
+   "first_seen_utc": "2026-12-01T07:20:28Z",
+   "game": "Southern Indiana @ West Georgia",
+   "game_surge_books": [
+    "novig"
+   ],
+   "game_x": 7.37,
+   "key": "novig|{\"market_id\": \"01a222f1-00f9-7a41-b206-99567520674c\", \"outcome_id\": \"01a222f1-00f9-7a41-b206-997cce0a2431\"}",
+   "lead_min": 510,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 49736,
+   "new_x": 21.41,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 38032.51,
+      "volume_24h_fp": 41157.75,
+      "volume_fp": 41388.479999999996
+     },
+     "game_normal": 180614,
+     "game_x": 1.75,
+     "normal": 45664,
+     "now": 315468,
+     "type": "ML",
+     "x": 6.91
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 766385.0,
+      "volume": 808707.0
+     },
+     "game_normal": 23809,
+     "game_x": 7.37,
+     "normal": 2323,
+     "now": 175486,
+     "type": "ML",
+     "x": 75.55
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 823,
+     "game_x": 0.42,
+     "normal": 1007,
+     "now": 346,
+     "type": "ML",
+     "x": 0.34
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.445,
+   "price_american": 125,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.45,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": 120
+    },
+    "betonlineag": {
+     "point": null,
+     "price": 115
+    },
+    "betrivers": {
+     "point": null,
+     "price": 123
+    },
+    "betus": {
+     "point": null,
+     "price": 120
+    },
+    "bovada": {
+     "point": null,
+     "price": 120
+    },
+    "circasports": {
+     "point": null,
+     "price": 125
+    },
+    "draftkings": {
+     "point": null,
+     "price": 120
+    },
+    "fanatics": {
+     "point": null,
+     "price": 125
+    },
+    "fanduel": {
+     "point": null,
+     "price": 118
+    },
+    "kalshi": {
+     "point": null,
+     "price": 127
+    },
+    "lowvig": {
+     "point": null,
+     "price": 115
+    },
+    "novig": {
+     "point": null,
+     "price": 125
+    },
+    "polymarket": {
+     "point": null,
+     "price": 133
+    },
+    "prophetx": {
+     "point": null,
+     "price": 122
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "market_id": "01a222f1-00f9-7a41-b206-99567520674c",
+    "outcome_id": "01a222f1-00f9-7a41-b206-997cce0a2431"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "kalshi"
+   ],
+   "second_book_fresh": true,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Southern Indiana",
+   "side_label": "Southern Indiana (0)",
+   "size_x": 75.55,
+   "start_source": "odds",
+   "start_utc": "2026-12-01T16:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig"
+   ],
+   "teams": [
+    "Southern Indiana",
+    "West Georgia"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-01T05:20:23Z",
    "base_depth": 43234,
    "best_price": 0.54,
@@ -244,7 +441,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 1646.99,
-    "volume_24h_fp": 260.38,
+    "volume_24h_fp": 907.54,
     "volume_fp": 1655.82
    },
    "ex_stats_first": {
@@ -419,9 +616,9 @@
     "volume_fp": 172.04
    },
    "ex_stats_close": {
-    "open_interest_fp": 21809.17,
-    "volume_24h_fp": 20532.09,
-    "volume_fp": 22228.07
+    "open_interest_fp": 21823.1,
+    "volume_24h_fp": 19840.01,
+    "volume_fp": 22242.0
    },
    "ex_stats_first": {
     "open_interest_fp": 4742.58,
@@ -685,8 +882,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.7,
-   "clv_cents": -2.0,
+   "close_price": 0.71,
+   "clv_cents": -1.0,
    "confirmed_after_min": 10,
    "date": "2026-12-01",
    "depth_by_book": {
@@ -718,7 +915,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 407.99,
-    "volume_24h_fp": 357.29,
+    "volume_24h_fp": 360.42,
     "volume_fp": 416.99
    },
    "ex_stats_first": {
@@ -1061,9 +1258,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 1087.82,
-    "volume_24h_fp": 1193.43,
-    "volume_fp": 1338.6
+    "open_interest_fp": 1089.03,
+    "volume_24h_fp": 1194.64,
+    "volume_fp": 1339.81
    },
    "ex_stats_first": {
     "open_interest_fp": 232.2,
@@ -1612,9 +1809,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 5536.01,
-    "volume_24h_fp": 4538.47,
-    "volume_fp": 5666.0
+    "open_interest_fp": 5537.42,
+    "volume_24h_fp": 4542.59,
+    "volume_fp": 5667.41
    },
    "ex_stats_first": {
     "open_interest_fp": 2029.55,
@@ -2186,7 +2383,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 10185.710000000001,
-    "volume_24h_fp": 10210.98,
+    "volume_24h_fp": 10270.92,
     "volume_fp": 13095.24
    },
    "ex_stats_first": {
