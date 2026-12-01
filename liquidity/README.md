@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 1, 10:16 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 32.
+Updated Tue Dec 1, 10:20 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 33.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 1 10:20AM | NBA | Memphis vs Philadelphia | moneyline: Memphis | kalshi | $76k | +178 |  |  | +0.0c |  | pending |
 | Dec 1 9:46AM | NBA | Utah vs Golden State | moneyline: Golden State | kalshi | $87k | -178 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 1 9:40AM | NBA | Memphis vs Detroit | moneyline: Detroit | kalshi | $44k | -233 |  |  | +0.0c |  | pending |
 | Dec 1 9:40AM | NBA | Charlotte vs Boston | moneyline: Boston | kalshi | $37k | -488 |  |  | -1.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 28 7:40PM | NCAAF | Arizona St. vs Arizona: Spread | spread: NOT Arizona wins by over 9.5 points | kalshi | $70k | -100 |  |  | +0.0c | yes | L |
 | Nov 28 7:35PM | NFL | Las Vegas vs Cleveland | moneyline: Cleveland | kalshi | $108k | -233 | ✅ novig,prophetx |  | +0.0c |  | L |
 | Nov 28 7:30PM | NCAAF | Sacramento St. vs Hawai'i: Total Points | total: NOT Over 39.5 points | kalshi | $41k | -100 |  |  | -24.0c | yes | W |
-| Nov 28 7:30PM | NCAAF | Oregon St. vs Fresno St.: Spread | spread: NOT Fresno St. wins by over 1.5 points | kalshi | $62k | -104 |  | ✅ | +0.0c | yes | W |
