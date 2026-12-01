@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Nov 30, 8:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 24.
+Updated Mon Nov 30, 9:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 24.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -16,9 +16,9 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 30 7:50PM | NCAAB | Villanova vs Temple | moneyline: Villanova | kalshi | $162k | -426 |  |  | +0.0c |  | pending |
 | Nov 30 7:50PM | NCAAB | UTEP vs Colorado | moneyline: Colorado | kalshi | $154k | -376 |  |  | -1.0c |  | pending |
 | Nov 30 7:50PM | NCAAB | South Carolina vs NC St. | moneyline: NC St. | kalshi | $147k | -317 |  |  | +1.0c |  | pending |
-| Nov 30 7:50PM | NCAAB | Florida St. vs Tennessee | moneyline: Tennessee | kalshi | $138k | -233 |  |  | +0.0c |  | pending |
+| Nov 30 7:50PM | NCAAB | Florida St. vs Tennessee | moneyline: Tennessee | kalshi | $138k | -233 |  |  | -1.0c |  | pending |
 | Nov 30 7:50PM | NCAAB | Drexel vs Old Dominion | moneyline: Old Dominion | kalshi | $127k | -245 |  |  | +0.0c |  | pending |
-| Nov 30 7:50PM | NCAAB | Belmont vs Western Kentucky | moneyline: Western Kentucky | kalshi | $137k | -285 |  |  | +2.0c |  | pending |
+| Nov 30 7:50PM | NCAAB | Belmont vs Western Kentucky | moneyline: Western Kentucky | kalshi | $137k | -285 |  |  | +3.0c |  | pending |
 | Nov 30 7:50PM | NCAAB | Boston College vs Georgia | moneyline: Georgia | kalshi | $160k | -426 |  |  | +0.0c |  | pending |
 | Nov 30 8:50AM | NCAAB | Binghamton vs FDU | moneyline: FDU | kalshi | $28k | -133 |  |  | -24.0c | yes | pending |
 | Nov 30 8:40AM | NCAAB | Washington State @ Murray State | moneyline: MUR (0) | novig | $49k | -488 | ✅ kalshi |  | +1.5c | yes | pending |
