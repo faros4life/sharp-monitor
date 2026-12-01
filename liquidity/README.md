@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Nov 30, 8:00 PM ET. This run: 0 new, 1 not confirmed, 0 pending. Open alerts: 74.
+Updated Mon Nov 30, 8:06 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 74.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -31,7 +31,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 30 6:40PM | NBA | Washington vs Charlotte: Spread | spread: NOT Charlotte wins by over 3.5 points | kalshi | $209k | -104 | ✅ novig |  | +0.0c |  | pending |
 | Nov 30 6:35PM | NBA | Denver Nuggets @ Detroit Pistons | moneyline: DET (0) | novig | $35k | -182 | ✅ kalshi,prophetx | ✅ | +0.0c |  | pending |
 | Nov 30 6:35PM | NHL | Carolina vs New York R: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $31k | -122 | ✅ novig |  | -4.0c | yes | pending |
-| Nov 30 6:15PM | NBA | Indiana vs Cleveland | moneyline: Cleveland | kalshi | $31k | -133 |  |  | +0.0c |  | pending |
+| Nov 30 6:15PM | NBA | Indiana vs Cleveland | moneyline: Cleveland | kalshi | $31k | -133 |  |  | +1.0c |  | pending |
 | Nov 30 6:00PM | NBA | Los Angeles L vs Houston: Spread | spread: NOT Houston wins by over 5.5 points | kalshi | $49k | +104 | ✅ novig | ✅ | +2.0c |  | pending |
 | Nov 30 5:40PM | NBA | Washington vs Charlotte: Total Points | total: Over 212.5 points | kalshi | $52k | -113 |  |  | +0.0c |  | pending |
 | Nov 30 5:30PM | NBA | Denver Nuggets @ Detroit Pistons | spread: DEN +1.5 (-1.5) | novig | $69k | -102 | ✅ kalshi | ❌ | -1.5c | yes | pending |
