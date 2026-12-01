@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 1, 1:46 PM ET. This run: 0 new, 1 not confirmed, 0 pending. Open alerts: 43.
+Updated Tue Dec 1, 1:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 43.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -21,7 +21,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 1 10:40AM | NHL | Colorado vs Boston: Spread | spread: NOT Colorado wins by over 1.5 goals | kalshi | $66k | -223 | ✅ novig |  | +1.0c |  | pending |
 | Dec 1 10:40AM | NHL | Colorado vs Boston | moneyline: Boston | kalshi | $140k | +113 | ✅ novig |  | +2.0c |  | pending |
 | Dec 1 10:20AM | NBA | Memphis vs Philadelphia | moneyline: Memphis | kalshi | $76k | +178 |  |  | +3.0c |  | pending |
-| Dec 1 9:46AM | NBA | Utah vs Golden State | moneyline: Golden State | kalshi | $87k | -178 | ✅ novig,prophetx |  | +0.0c |  | pending |
+| Dec 1 9:46AM | NBA | Utah vs Golden State | moneyline: Golden State | kalshi | $87k | -178 | ✅ novig,prophetx |  | +1.0c |  | pending |
 | Dec 1 9:40AM | NBA | Memphis vs Detroit | moneyline: Detroit | kalshi | $44k | -233 |  |  | +0.0c |  | pending |
 | Dec 1 9:40AM | NBA | Charlotte vs Boston | moneyline: Boston | kalshi | $37k | -488 |  |  | -1.0c |  | pending |
 | Dec 1 9:06AM | NHL | Vegas vs Los Angeles | moneyline: Vegas | kalshi | $30k | -117 |  |  | +0.0c |  | pending |
