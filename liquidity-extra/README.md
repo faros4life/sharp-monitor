@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 1, 9:20 AM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 26.
+Updated Tue Dec 1, 9:30 AM ET. This run: 2 new, 0 not confirmed, 0 pending. Open alerts: 28.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,13 +10,15 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 1 9:30AM | NCAAB | Southern Indiana vs West Georgia | moneyline: West Georgia | kalshi | $43k | -156 |  |  | +0.0c |  | pending |
+| Dec 1 9:30AM | NCAAB | Pepperdine vs Abilene Christian | moneyline: Pepperdine | kalshi | $32k | -194 | ✅ novig |  | +0.0c |  | pending |
 | Dec 1 8:30AM | NCAAB | Texas vs Louisville | moneyline: Louisville | kalshi | $29k | -186 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 1 8:20AM | NCAAB | Boston University @ Fordham | moneyline: FOR (0) | novig | $29k | -376 | ✅ kalshi |  | +0.0c | yes | pending |
 | Dec 1 8:20AM | NCAAB | South Carolina @ North Carolina State | moneyline: NCSU (0) | novig | $28k | -335 | ✅ kalshi |  | +1.0c | yes | pending |
 | Dec 1 8:20AM | NCAAB | Boston College @ Georgia | moneyline: UGA (0) | novig | $32k | -388 |  |  | -0.5c | yes | pending |
 | Dec 1 8:20AM | NCAAB | Tennessee Tech vs Middle Tennessee | moneyline: Tennessee Tech | kalshi | $35k | -150 |  |  | +0.0c |  | pending |
-| Dec 1 3:40AM | NCAAB | Southern Indiana vs West Georgia | moneyline: Southern Indiana | kalshi | $78k | +127 | ✅ novig |  | -3.0c | yes | pending |
-| Dec 1 2:30AM | NCAAB | Southern Indiana @ West Georgia | moneyline: Southern Indiana (0) | novig | $50k | +125 | ✅ kalshi |  | -3.0c | yes | pending |
+| Dec 1 3:40AM | NCAAB | Southern Indiana vs West Georgia | moneyline: Southern Indiana | kalshi | $78k | +127 | ✅ novig |  | -4.0c | yes | pending |
+| Dec 1 2:30AM | NCAAB | Southern Indiana @ West Georgia | moneyline: Southern Indiana (0) | novig | $50k | +125 | ✅ kalshi |  | -4.5c | yes | pending |
 | Dec 1 12:20AM | NCAAB | Villanova @ Temple | spread: TEM +9.5 (9.5) | novig | $27k | -117 |  |  | -2.5c | yes | pending |
 | Dec 1 12:00AM | NCAAB | Boston University vs Fordham | moneyline: Fordham | kalshi | $148k | -376 |  |  | +0.0c |  | pending |
 | Nov 30 9:20PM | NCAAB | Pittsburgh vs Missouri | moneyline: Missouri | kalshi | $30k | -270 |  |  | +0.0c |  | pending |
@@ -208,5 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 25 1:20AM | NCAAB | Ole Miss vs Arizona | moneyline: Arizona | kalshi | $36k | -213 |  |  | +0.0c |  | W |
 | Nov 25 1:20AM | NCAAB | LSU vs Arizona St. | moneyline: LSU | kalshi | $27k | -178 |  |  | -4.0c |  | W |
 | Nov 25 1:20AM | NCAAB | Akron vs Appalachian St. | moneyline: Akron | kalshi | $27k | -233 |  |  | -3.0c |  | L |
-| Nov 25 1:20AM | NCAAB | Abilene Christian vs South Dakota St. | moneyline: South Dakota St. | kalshi | $35k | -300 |  |  | -1.0c |  | L |
-| Nov 25 1:10AM | NCAAB | Yale vs Wright St. | moneyline: Wright St. | kalshi | $29k | -233 |  |  | -6.0c |  | L |
