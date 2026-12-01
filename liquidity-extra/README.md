@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 1, 5:00 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 38.
+Updated Tue Dec 1, 5:10 PM ET. This run: 0 new, 1 not confirmed, 0 pending. Open alerts: 38.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -41,7 +41,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 30 7:50PM | NCAAB | Wake Forest vs LSU | moneyline: LSU | kalshi | $165k | -525 |  |  | +0.0c |  | pending |
 | Nov 30 7:50PM | NCAAB | Villanova vs Temple | moneyline: Villanova | kalshi | $162k | -426 |  |  | +1.0c |  | pending |
 | Nov 30 7:50PM | NCAAB | UTEP vs Colorado | moneyline: Colorado | kalshi | $154k | -376 |  |  | -1.0c |  | pending |
-| Nov 30 7:50PM | NCAAB | South Carolina vs NC St. | moneyline: NC St. | kalshi | $147k | -317 |  |  | +2.0c |  | pending |
+| Nov 30 7:50PM | NCAAB | South Carolina vs NC St. | moneyline: NC St. | kalshi | $147k | -317 |  |  | +1.0c |  | pending |
 | Nov 30 7:50PM | NCAAB | Florida St. vs Tennessee | moneyline: Tennessee | kalshi | $138k | -233 |  |  | -2.0c |  | pending |
 | Nov 30 7:50PM | NCAAB | Drexel vs Old Dominion | moneyline: Old Dominion | kalshi | $127k | -245 |  |  | -2.0c |  | pending |
 | Nov 30 7:50PM | NCAAB | Belmont vs Western Kentucky | moneyline: Western Kentucky | kalshi | $137k | -285 |  |  | +2.0c |  | pending |
