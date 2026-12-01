@@ -1,6 +1,199 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-01T01:35:50Z",
+   "base_depth": 111241,
+   "best_price": 0.315,
+   "best_price_american": 217,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.32,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 5,
+   "date": "2026-11-30",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": -997,
+     "new_this_side": 65334,
+     "other_side": 94506,
+     "other_side_all_levels": 150370,
+     "ratio": 1.6,
+     "this_side": 155383,
+     "this_side_all_levels": 176279
+    },
+    "novig": {
+     "heavier_side": false,
+     "label": "MTL -1.5 (1.5)",
+     "price": 0.315,
+     "this_side": 11165
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 2880.24,
+    "volume_24h_fp": 2880.24,
+    "volume_fp": 2880.24
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 0.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 2880.24,
+    "volume_24h_fp": 2880.24,
+    "volume_fp": 2880.24
+   },
+   "fade_price": 0.69,
+   "first_seen_utc": "2026-12-01T01:30:26Z",
+   "game": "Montreal vs Utah: Spread",
+   "game_surge_books": [],
+   "game_x": 1.56,
+   "key": "kalshi|{\"kalshi_side\": \"yes\", \"market_ticker\": \"KXNHLSPREAD-26NOV30MTLUTA-MTL2\"}",
+   "lead_min": 54,
+   "league": "NHL",
+   "line": -1.5,
+   "market": "spread",
+   "new_money": 65334,
+   "new_x": 7.33,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 2880.24,
+      "volume_24h_fp": 2880.24,
+      "volume_fp": 2880.24
+     },
+     "game_normal": 112796,
+     "game_x": 1.56,
+     "normal": 8910,
+     "now": 176279,
+     "type": "SPREAD",
+     "x": 19.78
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 370882.0,
+      "volume": 392145.0
+     },
+     "game_normal": 12688,
+     "game_x": 0.89,
+     "normal": 2996,
+     "now": 11274,
+     "type": "SPREAD",
+     "x": 3.76
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.32,
+   "price_american": 212,
+   "price_rule": "ok",
+   "price_when_first_seen": 0.32,
+   "prices_by_book": {
+    "betmgm": {
+     "point": -1.5,
+     "price": 200
+    },
+    "betonlineag": {
+     "point": -1.5,
+     "price": 200
+    },
+    "betopenly": {
+     "point": -1.5,
+     "price": 222
+    },
+    "betrivers": {
+     "point": -1.5,
+     "price": 205
+    },
+    "betus": {
+     "point": -1.5,
+     "price": 204
+    },
+    "bovada": {
+     "point": -1.5,
+     "price": 200
+    },
+    "circasports": {
+     "point": -1.5,
+     "price": 200
+    },
+    "draftkings": {
+     "point": -1.5,
+     "price": 210
+    },
+    "fanatics": {
+     "point": -1.5,
+     "price": 190
+    },
+    "fanduel": {
+     "point": -1.5,
+     "price": 198
+    },
+    "kalshi": {
+     "point": -1.5,
+     "price": 212
+    },
+    "lowvig": {
+     "point": -1.5,
+     "price": 200
+    },
+    "mybookieag": {
+     "point": -1.5,
+     "price": 192
+    },
+    "novig": {
+     "point": -1.5,
+     "price": 217
+    },
+    "polymarket": {
+     "point": -1.5,
+     "price": 223
+    },
+    "prophetx": {
+     "point": -1.5,
+     "price": 215
+    },
+    "williamhill_us": {
+     "point": -1.5,
+     "price": 200
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNHLSPREAD-26NOV30MTLUTA-MTL2"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Montreal",
+   "side_label": "Montreal wins by over 1.5 goals",
+   "size_x": 19.78,
+   "start_source": "odds",
+   "start_utc": "2026-12-01T02:30:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig"
+   ],
+   "teams": [
+    "Montreal",
+    "Utah"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-01T00:45:52Z",
    "base_depth": 325613,
    "best_price": 0.67,
@@ -46,9 +239,9 @@
     "volume_fp": 46.68
    },
    "ex_stats_close": {
-    "open_interest_fp": 21857.870000000003,
-    "volume_24h_fp": 23394.43,
-    "volume_fp": 25230.809999999998
+    "open_interest_fp": 21885.98,
+    "volume_24h_fp": 23457.16,
+    "volume_fp": 25272.58
    },
    "ex_stats_first": {
     "open_interest_fp": 21435.47,
@@ -424,9 +617,9 @@
     "volume_fp": 16.39
    },
    "ex_stats_close": {
-    "open_interest_fp": 13201.5,
-    "volume_24h_fp": 14433.56,
-    "volume_fp": 15689.17
+    "open_interest_fp": 13274.81,
+    "volume_24h_fp": 14409.849999999999,
+    "volume_fp": 15762.48
    },
    "ex_stats_first": {
     "open_interest_fp": 12743.66,
@@ -741,7 +934,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 30199.08,
-    "volume_24h_fp": 42431.1,
+    "volume_24h_fp": 42449.36,
     "volume_fp": 42449.36
    },
    "ex_stats_first": {
@@ -1369,7 +1562,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 3316.8599999999997,
-    "volume_24h_fp": 3212.44,
+    "volume_24h_fp": 3211.4300000000003,
     "volume_fp": 3436.92
    },
    "ex_stats_first": {
@@ -1502,7 +1695,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 11483.9,
-    "volume_24h_fp": 8054.53,
+    "volume_24h_fp": 8986.039999999999,
     "volume_fp": 13624.34
    },
    "ex_stats_first": {
@@ -1635,7 +1828,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 2851.35,
-    "volume_24h_fp": 2594.07,
+    "volume_24h_fp": 2592.1400000000003,
     "volume_fp": 2923.14
    },
    "ex_stats_first": {
@@ -4045,9 +4238,9 @@
     "volume_fp": 18.73
    },
    "ex_stats_close": {
-    "open_interest_fp": 25069.23,
-    "volume_24h_fp": 26597.229999999996,
-    "volume_fp": 26971.22
+    "open_interest_fp": 25111.41,
+    "volume_24h_fp": 26665.05,
+    "volume_fp": 27013.4
    },
    "ex_stats_first": {
     "open_interest_fp": 23749.5,
@@ -5174,8 +5367,8 @@
     "volume": 287655.0
    },
    "ex_stats_close": {
-    "openInterest": 14410212.0,
-    "volume": 23831983.0
+    "openInterest": 14468512.0,
+    "volume": 24020782.0
    },
    "ex_stats_first": {
     "openInterest": 12736183.0,
@@ -5799,9 +5992,9 @@
     "volume_fp": 697.53
    },
    "ex_stats_close": {
-    "open_interest_fp": 549180.6599999999,
-    "volume_24h_fp": 587068.23,
-    "volume_fp": 589836.51
+    "open_interest_fp": 550079.54,
+    "volume_24h_fp": 588247.21,
+    "volume_fp": 591467.51
    },
    "ex_stats_first": {
     "open_interest_fp": 84088.62,
@@ -7039,9 +7232,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 29953.32,
-    "volume_24h_fp": 31520.46,
-    "volume_fp": 32580.52
+    "open_interest_fp": 30165.86,
+    "volume_24h_fp": 31775.3,
+    "volume_fp": 32793.06
    },
    "ex_stats_first": {
     "open_interest_fp": 3909.43,
@@ -8895,9 +9088,9 @@
     "volume_fp": 12.26
    },
    "ex_stats_close": {
-    "open_interest_fp": 191088.68,
-    "volume_24h_fp": 185799.97,
-    "volume_fp": 194681.54
+    "open_interest_fp": 191384.87,
+    "volume_24h_fp": 186979.25,
+    "volume_fp": 194981.73
    },
    "ex_stats_first": {
     "open_interest_fp": 45090.58,
@@ -9341,9 +9534,9 @@
     "volume_fp": 407.58
    },
    "ex_stats_close": {
-    "open_interest_fp": 191088.68,
-    "volume_24h_fp": 185799.97,
-    "volume_fp": 194681.54
+    "open_interest_fp": 191384.87,
+    "volume_24h_fp": 186979.25,
+    "volume_fp": 194981.73
    },
    "ex_stats_first": {
     "open_interest_fp": 10455.94,
@@ -11663,9 +11856,9 @@
     "volume_fp": 28.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 549180.6599999999,
-    "volume_24h_fp": 587068.23,
-    "volume_fp": 589836.51
+    "open_interest_fp": 550079.54,
+    "volume_24h_fp": 588247.21,
+    "volume_fp": 591467.51
    },
    "ex_stats_first": {
     "open_interest_fp": 6015.5599999999995,
