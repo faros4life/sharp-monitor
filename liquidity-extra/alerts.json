@@ -1,6 +1,582 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-01T18:00:35Z",
+   "base_depth": 87454,
+   "best_price": 0.495,
+   "best_price_american": 102,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": true,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.5,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-01",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 7077,
+     "new_this_side": 25223,
+     "other_side": 9016,
+     "other_side_all_levels": 106117,
+     "ratio": 3.4,
+     "this_side": 30979,
+     "this_side_all_levels": 117701
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "UNI +28.5 (-28.5)",
+     "price": 0.495,
+     "this_side": 4162
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 1737.63,
+    "volume_24h_fp": 1763.17,
+    "volume_fp": 1763.17
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 1205.59,
+    "volume_24h_fp": 1231.13,
+    "volume_fp": 1223.41
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 532.04,
+    "volume_24h_fp": 532.04,
+    "volume_fp": 539.76
+   },
+   "fade_price": 0.51,
+   "first_seen_utc": "2026-12-01T17:50:29Z",
+   "game": "Northern Iowa vs Kansas: Spread",
+   "game_surge_books": [
+    "kalshi"
+   ],
+   "game_x": 2.53,
+   "key": "kalshi|{\"kalshi_side\": \"no\", \"market_ticker\": \"KXNCAAMBSPREAD-26DEC01UNIKU-KU29\"}",
+   "lead_min": 419,
+   "league": "NCAAB",
+   "line": 28.5,
+   "market": "spread",
+   "new_money": 25223,
+   "new_x": 0.36,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 1737.63,
+      "volume_24h_fp": 1763.17,
+      "volume_fp": 1763.17
+     },
+     "game_normal": 46446,
+     "game_x": 2.53,
+     "normal": 69799,
+     "now": 117701,
+     "type": "SPREAD",
+     "x": 1.69
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 257376.0,
+      "volume": 257376.0
+     },
+     "game_normal": null,
+     "game_x": null,
+     "normal": 2286,
+     "now": 8087,
+     "type": "SPREAD",
+     "x": 3.54
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.5,
+   "price_american": -100,
+   "price_rule": "ok",
+   "price_when_first_seen": 0.5,
+   "prices_by_book": {
+    "betmgm": {
+     "point": 28.5,
+     "price": -105
+    },
+    "betonlineag": {
+     "point": 28.5,
+     "price": -110
+    },
+    "betopenly": {
+     "point": 28.5,
+     "price": 100
+    },
+    "betrivers": {
+     "point": 28.5,
+     "price": -106
+    },
+    "betus": {
+     "point": 28.5,
+     "price": -110
+    },
+    "bovada": {
+     "point": 29.0,
+     "price": -105
+    },
+    "circasports": {
+     "point": 28.5,
+     "price": -110
+    },
+    "draftkings": {
+     "point": 28.5,
+     "price": -104
+    },
+    "fanatics": {
+     "point": 29.5,
+     "price": -110
+    },
+    "fanduel": {
+     "point": 28.5,
+     "price": -110
+    },
+    "lowvig": {
+     "point": 28.5,
+     "price": -104
+    },
+    "novig": {
+     "point": 28.5,
+     "price": 102
+    },
+    "polymarket": {
+     "point": 10.5,
+     "price": -4900
+    },
+    "prophetx": {
+     "point": 28.5,
+     "price": 101
+    },
+    "williamhill_us": {
+     "point": 29.0,
+     "price": -110
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "no",
+    "market_ticker": "KXNCAAMBSPREAD-26DEC01UNIKU-KU29"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [
+    "Northern Iowa Panthers +30.5 (-115)"
+   ],
+   "sharp_oppose": [],
+   "side": "Northern Iowa",
+   "side_label": "NOT Kansas wins by over 28.5 points",
+   "size_x": 1.69,
+   "start_source": "odds",
+   "start_utc": "2026-12-02T01:00:00Z",
+   "surge_books": [
+    "novig"
+   ],
+   "teams": [
+    "Northern Iowa",
+    "Kansas"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-12-01T18:00:35Z",
+   "base_depth": 101303,
+   "best_price": 0.5,
+   "best_price_american": -100,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.49,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-01",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 8396,
+     "new_this_side": 26929,
+     "other_side": 13864,
+     "other_side_all_levels": 105006,
+     "ratio": 2.4,
+     "this_side": 33457,
+     "this_side_all_levels": 129463
+    },
+    "novig": {
+     "heavier_side": false,
+     "label": "Belmont +7.5 (-7.5)",
+     "price": 0.5,
+     "this_side": 2286
+    },
+    "prophetx": {
+     "heavier_side": false,
+     "label": "Belmont +7.5 (+7.5)",
+     "price": 0.5025,
+     "this_side": 990
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 9257.74,
+    "volume_24h_fp": 9435.42,
+    "volume_fp": 9435.42
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 98.52,
+    "volume_fp": 0.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 9257.74,
+    "volume_24h_fp": 9336.9,
+    "volume_fp": 9435.42
+   },
+   "fade_price": 0.52,
+   "first_seen_utc": "2026-12-01T17:50:29Z",
+   "game": "Belmont vs Western Kentucky: Spread",
+   "game_surge_books": [],
+   "game_x": 1.28,
+   "key": "kalshi|{\"kalshi_side\": \"no\", \"market_ticker\": \"KXNCAAMBSPREAD-26DEC01BELWKU-WKU8\"}",
+   "lead_min": 389,
+   "league": "NCAAB",
+   "line": 7.5,
+   "market": "spread",
+   "new_money": 26929,
+   "new_x": 0.39,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 9257.74,
+      "volume_24h_fp": 9435.42,
+      "volume_fp": 9435.42
+     },
+     "game_normal": 100990,
+     "game_x": 1.28,
+     "normal": 69799,
+     "now": 129463,
+     "type": "SPREAD",
+     "x": 1.85
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 661262.0,
+      "volume": 732659.0
+     },
+     "game_normal": 6295,
+     "game_x": 1.17,
+     "normal": 2286,
+     "now": 7340,
+     "type": "SPREAD",
+     "x": 3.21
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 2128,
+     "game_x": 1.2,
+     "normal": 479,
+     "now": 2551,
+     "type": "SPREAD",
+     "x": 5.33
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.49,
+   "price_american": 104,
+   "price_rule": "ok",
+   "price_when_first_seen": 0.49,
+   "prices_by_book": {
+    "betmgm": {
+     "point": 7.5,
+     "price": -110
+    },
+    "betonlineag": {
+     "point": 8.0,
+     "price": -113
+    },
+    "betrivers": {
+     "point": 6.5,
+     "price": -106
+    },
+    "betus": {
+     "point": 7.5,
+     "price": -110
+    },
+    "bovada": {
+     "point": 7.0,
+     "price": -105
+    },
+    "circasports": {
+     "point": 7.0,
+     "price": -115
+    },
+    "draftkings": {
+     "point": 7.5,
+     "price": -115
+    },
+    "fanatics": {
+     "point": 7.5,
+     "price": -110
+    },
+    "fanduel": {
+     "point": 7.5,
+     "price": -110
+    },
+    "kalshi": {
+     "point": 7.5,
+     "price": 104
+    },
+    "lowvig": {
+     "point": 8.0,
+     "price": -109
+    },
+    "novig": {
+     "point": 7.5,
+     "price": 100
+    },
+    "polymarket": {
+     "point": 7.5,
+     "price": -104
+    },
+    "prophetx": {
+     "point": 7.5,
+     "price": -101
+    },
+    "williamhill_us": {
+     "point": 7.5,
+     "price": -110
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "no",
+    "market_ticker": "KXNCAAMBSPREAD-26DEC01BELWKU-WKU8"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Belmont",
+   "side_label": "NOT Western Kentucky wins by over 7.5 points",
+   "size_x": 1.85,
+   "start_source": "odds",
+   "start_utc": "2026-12-02T00:30:00Z",
+   "surge_books": [
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "Belmont",
+    "Western Kentucky"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-12-01T18:00:35Z",
+   "base_depth": 234969,
+   "best_price": 0.5265,
+   "best_price_american": -111,
+   "best_price_book": "prophetx",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.52,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-01",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 3805,
+     "new_this_side": 25855,
+     "other_side": 68625,
+     "other_side_all_levels": 239745,
+     "ratio": 0.7,
+     "this_side": 51099,
+     "this_side_all_levels": 259890
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Georgia State",
+     "price": 0.5215,
+     "this_side": 2823
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 16013.46,
+    "volume_24h_fp": 17028.73,
+    "volume_fp": 17054.0
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 215.64,
+    "volume_fp": 18.6
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 16013.46,
+    "volume_24h_fp": 16813.09,
+    "volume_fp": 17035.4
+   },
+   "fade_price": 0.49,
+   "first_seen_utc": "2026-12-01T17:50:29Z",
+   "game": "Mercer vs Georgia St.",
+   "game_surge_books": [],
+   "game_x": 1.16,
+   "key": "kalshi|KXNCAAMBGAME-26DEC01MERGAST|ml|1",
+   "lead_min": 359,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 25855,
+   "new_x": 0.2,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 16013.46,
+      "volume_24h_fp": 17028.73,
+      "volume_fp": 17054.0
+     },
+     "game_normal": 223851,
+     "game_x": 1.16,
+     "normal": 128623,
+     "now": 259890,
+     "type": "ML",
+     "x": 2.02
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 2584,
+     "game_x": 1.17,
+     "normal": 1456,
+     "now": 3023,
+     "type": "ML",
+     "x": 2.08
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.52,
+   "price_american": -108,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.52,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -115
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -115
+    },
+    "betopenly": {
+     "point": null,
+     "price": -107
+    },
+    "betrivers": {
+     "point": null,
+     "price": -115
+    },
+    "betus": {
+     "point": null,
+     "price": -115
+    },
+    "bovada": {
+     "point": null,
+     "price": -120
+    },
+    "circasports": {
+     "point": null,
+     "price": -115
+    },
+    "draftkings": {
+     "point": null,
+     "price": -115
+    },
+    "fanatics": {
+     "point": null,
+     "price": -115
+    },
+    "fanduel": {
+     "point": null,
+     "price": -113
+    },
+    "kalshi": {
+     "point": null,
+     "price": -108
+    },
+    "lowvig": {
+     "point": null,
+     "price": -115
+    },
+    "novig": {
+     "point": null,
+     "price": -108
+    },
+    "polymarket": {
+     "point": null,
+     "price": -113
+    },
+    "prophetx": {
+     "point": null,
+     "price": -109
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -115
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC01MERGAST-GAST"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [
+    "Mercer Bears +1.5 (-106)"
+   ],
+   "side": "Georgia St.",
+   "side_label": "Georgia St.",
+   "size_x": 2.02,
+   "start_source": "odds",
+   "start_utc": "2026-12-02T00:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "prophetx"
+   ],
+   "teams": [
+    "Mercer",
+    "Georgia St."
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-01T17:50:29Z",
    "base_depth": 67331,
    "best_price": 0.51,
@@ -42,6 +618,10 @@
    "ex_stats_change": {
     "openInterest": 386.0,
     "volume": 3538.0
+   },
+   "ex_stats_close": {
+    "openInterest": 1240021.0,
+    "volume": 1382372.0
    },
    "ex_stats_first": {
     "openInterest": 1240597.0,
@@ -228,6 +808,11 @@
     "volume_24h_fp": 0.0,
     "volume_fp": 1.59
    },
+   "ex_stats_close": {
+    "open_interest_fp": 2707.87,
+    "volume_24h_fp": 2710.0099999999998,
+    "volume_fp": 2711.0099999999998
+   },
    "ex_stats_first": {
     "open_interest_fp": 2698.31,
     "volume_24h_fp": 2700.45,
@@ -412,6 +997,11 @@
     "open_interest_fp": 291.36,
     "volume_24h_fp": 101.3,
     "volume_fp": 291.36
+   },
+   "ex_stats_close": {
+    "open_interest_fp": 6408.51,
+    "volume_24h_fp": 6022.39,
+    "volume_fp": 6796.09
    },
    "ex_stats_first": {
     "open_interest_fp": 6076.76,
@@ -610,6 +1200,11 @@
     "volume_24h_fp": 0.0,
     "volume_fp": 0.0
    },
+   "ex_stats_close": {
+    "open_interest_fp": 962.2,
+    "volume_24h_fp": 1051.94,
+    "volume_fp": 1068.3
+   },
    "ex_stats_first": {
     "open_interest_fp": 962.2,
     "volume_24h_fp": 1053.94,
@@ -787,6 +1382,11 @@
     "volume_24h_fp": 0.0,
     "volume_fp": 5.82
    },
+   "ex_stats_close": {
+    "open_interest_fp": 2263.48,
+    "volume_24h_fp": 2246.09,
+    "volume_fp": 2264.48
+   },
    "ex_stats_first": {
     "open_interest_fp": 2257.66,
     "volume_24h_fp": 2240.27,
@@ -945,8 +1545,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.63,
-   "clv_cents": 1.0,
+   "close_price": 0.62,
+   "clv_cents": 0.0,
    "confirmed_after_min": 10,
    "date": "2026-12-01",
    "depth_by_book": {
@@ -977,9 +1577,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 35288.05,
-    "volume_24h_fp": 39363.009999999995,
-    "volume_fp": 39396.520000000004
+    "open_interest_fp": 54407.54,
+    "volume_24h_fp": 59814.92999999999,
+    "volume_fp": 59848.44
    },
    "ex_stats_first": {
     "open_interest_fp": 7851.09,
@@ -1178,9 +1778,9 @@
     "volume_fp": 55.53
    },
    "ex_stats_close": {
-    "open_interest_fp": 3447.88,
-    "volume_24h_fp": 3512.76,
-    "volume_fp": 3591.8
+    "open_interest_fp": 3569.12,
+    "volume_24h_fp": 3693.6400000000003,
+    "volume_fp": 3713.04
    },
    "ex_stats_first": {
     "open_interest_fp": 2760.1,
@@ -1495,6 +2095,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Southern Indiana",
@@ -1685,6 +2286,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "West Georgia",
@@ -1756,9 +2358,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 1399.13,
-    "volume_24h_fp": 1381.13,
-    "volume_fp": 1399.13
+    "open_interest_fp": 1426.45,
+    "volume_24h_fp": 1415.45,
+    "volume_fp": 1426.45
    },
    "ex_stats_first": {
     "open_interest_fp": 975.4499999999999,
@@ -1932,8 +2534,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.66,
-   "clv_cents": 1.0,
+   "close_price": 0.67,
+   "clv_cents": 2.0,
    "confirmed_after_min": 10,
    "date": "2026-12-01",
    "depth_by_book": {
@@ -1970,9 +2572,9 @@
     "volume_fp": 398.71
    },
    "ex_stats_close": {
-    "open_interest_fp": 60351.689999999995,
-    "volume_24h_fp": 65114.92,
-    "volume_fp": 77928.74
+    "open_interest_fp": 61204.07,
+    "volume_24h_fp": 66543.63,
+    "volume_fp": 78967.12
    },
    "ex_stats_first": {
     "open_interest_fp": 42644.270000000004,
@@ -2359,8 +2961,8 @@
     "volume": 2079.0
    },
    "ex_stats_close": {
-    "openInterest": 2453124.0,
-    "volume": 2549349.0
+    "openInterest": 2454445.0,
+    "volume": 2550670.0
    },
    "ex_stats_first": {
     "openInterest": 92897.0,
@@ -2545,7 +3147,7 @@
    },
    "ex_stats_close": {
     "openInterest": 2030374.0,
-    "volume": 2245099.0
+    "volume": 2272000.0
    },
    "ex_stats_first": {
     "openInterest": 941970.0,
@@ -2988,6 +3590,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Southern Indiana",
@@ -3193,6 +3796,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Southern Indiana",
@@ -3257,7 +3861,7 @@
    },
    "ex_stats_close": {
     "openInterest": 1553544.0,
-    "volume": 1954971.0
+    "volume": 1964540.0
    },
    "ex_stats_first": {
     "openInterest": 636949.0,
@@ -3456,9 +4060,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 3224.28,
-    "volume_24h_fp": 2631.81,
-    "volume_fp": 3380.09
+    "open_interest_fp": 3245.83,
+    "volume_24h_fp": 2653.36,
+    "volume_fp": 3401.64
    },
    "ex_stats_first": {
     "open_interest_fp": 938.3800000000001,
@@ -3632,9 +4236,9 @@
     "volume_fp": 172.04
    },
    "ex_stats_close": {
-    "open_interest_fp": 56997.44,
-    "volume_24h_fp": 55003.37,
-    "volume_fp": 58021.0
+    "open_interest_fp": 57482.24,
+    "volume_24h_fp": 55658.619999999995,
+    "volume_fp": 58505.8
    },
    "ex_stats_first": {
     "open_interest_fp": 4742.58,
@@ -3930,9 +4534,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 2489.17,
-    "volume_24h_fp": 2464.3900000000003,
-    "volume_fp": 2558.1499999999996
+    "open_interest_fp": 2547.3,
+    "volume_24h_fp": 2557.46,
+    "volume_fp": 2616.2799999999997
    },
    "ex_stats_first": {
     "open_interest_fp": 248.71,
@@ -4105,9 +4709,9 @@
     "volume_fp": 5.88
    },
    "ex_stats_close": {
-    "open_interest_fp": 29492.559999999998,
-    "volume_24h_fp": 29466.079999999998,
-    "volume_fp": 30250.61
+    "open_interest_fp": 29558.03,
+    "volume_24h_fp": 29563.760000000002,
+    "volume_fp": 30316.08
    },
    "ex_stats_first": {
     "open_interest_fp": 744.98,
@@ -4274,9 +4878,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 3085.3599999999997,
-    "volume_24h_fp": 3265.14,
-    "volume_fp": 3435.4800000000005
+    "open_interest_fp": 3345.6099999999997,
+    "volume_24h_fp": 3528.84,
+    "volume_fp": 3696.95
    },
    "ex_stats_first": {
     "open_interest_fp": 232.2,
@@ -4458,9 +5062,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 3708.2200000000003,
-    "volume_24h_fp": 2516.38,
-    "volume_fp": 3712.2
+    "open_interest_fp": 3787.34,
+    "volume_24h_fp": 2694.6499999999996,
+    "volume_fp": 3791.3199999999997
    },
    "ex_stats_first": {
     "open_interest_fp": 1312.74,
@@ -4635,9 +5239,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 8003.59,
-    "volume_24h_fp": 7153.26,
-    "volume_fp": 8052.05
+    "open_interest_fp": 8077.87,
+    "volume_24h_fp": 7427.54,
+    "volume_fp": 8126.33
    },
    "ex_stats_first": {
     "open_interest_fp": 1266.06,
@@ -4825,9 +5429,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 21880.47,
-    "volume_24h_fp": 20300.71,
-    "volume_fp": 22547.08
+    "open_interest_fp": 22951.65,
+    "volume_24h_fp": 22528.940000000002,
+    "volume_fp": 24388.25
    },
    "ex_stats_first": {
     "open_interest_fp": 2029.55,
@@ -5398,9 +6002,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 30814.059999999998,
-    "volume_24h_fp": 26451.91,
-    "volume_fp": 34587.76
+    "open_interest_fp": 33041.56,
+    "volume_24h_fp": 32934.95,
+    "volume_fp": 36963.97
    },
    "ex_stats_first": {
     "open_interest_fp": 4913.320000000001,
