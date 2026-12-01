@@ -1,6 +1,178 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-01T02:20:30Z",
+   "base_depth": 211112,
+   "best_price": 0.7407,
+   "best_price_american": -286,
+   "best_price_book": "prophetx",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.73,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-01",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 9674,
+     "new_this_side": 29702,
+     "other_side": 11999,
+     "other_side_all_levels": 77311,
+     "ratio": 3.6,
+     "this_side": 42630,
+     "this_side_all_levels": 246363
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Missouri",
+     "price": 0.7368,
+     "this_side": 549
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 4914.62,
+    "volume_24h_fp": 4463.29,
+    "volume_fp": 5292.35
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 172.04,
+    "volume_24h_fp": 54.57,
+    "volume_fp": 172.04
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 4742.58,
+    "volume_24h_fp": 4408.719999999999,
+    "volume_fp": 5120.3099999999995
+   },
+   "fade_price": 0.28,
+   "first_seen_utc": "2026-12-01T02:10:24Z",
+   "game": "Pittsburgh vs Missouri",
+   "game_surge_books": [
+    "kalshi",
+    "prophetx"
+   ],
+   "game_x": 2.21,
+   "key": "kalshi|KXNCAAMBGAME-26DEC01PITTMIZZ|ml|1",
+   "lead_min": 1299,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 29702,
+   "new_x": 1.71,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 4914.62,
+      "volume_24h_fp": 4463.29,
+      "volume_fp": 5292.35
+     },
+     "game_normal": 111356,
+     "game_x": 2.21,
+     "normal": 17346,
+     "now": 246363,
+     "type": "ML",
+     "x": 14.2
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 235,
+     "game_x": 2.33,
+     "normal": 1281,
+     "now": 549,
+     "type": "ML",
+     "x": 0.43
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.73,
+   "price_american": -270,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.73,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -300
+    },
+    "betrivers": {
+     "point": null,
+     "price": -335
+    },
+    "betus": {
+     "point": null,
+     "price": -320
+    },
+    "bovada": {
+     "point": null,
+     "price": -300
+    },
+    "circasports": {
+     "point": null,
+     "price": -330
+    },
+    "draftkings": {
+     "point": null,
+     "price": -305
+    },
+    "fanatics": {
+     "point": null,
+     "price": -300
+    },
+    "fanduel": {
+     "point": null,
+     "price": -300
+    },
+    "kalshi": {
+     "point": null,
+     "price": -285
+    },
+    "novig": {
+     "point": null,
+     "price": -277
+    },
+    "polymarket": {
+     "point": null,
+     "price": -285
+    },
+    "prophetx": {
+     "point": null,
+     "price": -280
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC01PITTMIZZ-MIZZ"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Missouri",
+   "side_label": "Missouri",
+   "size_x": 14.2,
+   "start_source": "odds",
+   "start_utc": "2026-12-02T00:00:00Z",
+   "surge_books": [
+    "kalshi"
+   ],
+   "teams": [
+    "Pittsburgh",
+    "Missouri"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-01T01:00:29Z",
    "base_depth": 147086,
    "best_price": 0.6267,
@@ -161,9 +333,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 248.71,
+    "open_interest_fp": 254.71,
     "volume_24h_fp": 192.32,
-    "volume_fp": 248.71
+    "volume_fp": 254.71
    },
    "ex_stats_first": {
     "open_interest_fp": 248.71,
@@ -336,9 +508,9 @@
     "volume_fp": 5.88
    },
    "ex_stats_close": {
-    "open_interest_fp": 744.98,
+    "open_interest_fp": 839.55,
     "volume_24h_fp": 420.51,
-    "volume_fp": 1021.63
+    "volume_fp": 1116.2
    },
    "ex_stats_first": {
     "open_interest_fp": 744.98,
@@ -505,9 +677,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 255.87,
+    "open_interest_fp": 261.89,
     "volume_24h_fp": 133.32,
-    "volume_fp": 258.36
+    "volume_fp": 264.38
    },
    "ex_stats_first": {
     "open_interest_fp": 232.2,
@@ -657,8 +829,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.78,
-   "clv_cents": -1.0,
+   "close_price": 0.76,
+   "clv_cents": -3.0,
    "confirmed_after_min": 10,
    "date": "2026-12-01",
    "depth_by_book": {
@@ -866,9 +1038,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 1299.88,
-    "volume_24h_fp": 834.73,
-    "volume_fp": 1305.88
+    "open_interest_fp": 1312.25,
+    "volume_24h_fp": 842.64,
+    "volume_fp": 1318.25
    },
    "ex_stats_first": {
     "open_interest_fp": 1266.06,
@@ -1057,7 +1229,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 2088.37,
-    "volume_24h_fp": 1393.29,
+    "volume_24h_fp": 1383.03,
     "volume_fp": 2218.36
    },
    "ex_stats_first": {
@@ -1247,7 +1419,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 22.84,
-    "volume_24h_fp": 3.31,
+    "volume_24h_fp": 17.31,
     "volume_fp": 22.84
    },
    "ex_stats_first": {
@@ -1441,7 +1613,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 231.15,
-    "volume_24h_fp": 0.03,
+    "volume_24h_fp": 219.03,
     "volume_fp": 231.15
    },
    "ex_stats_first": {
@@ -1597,8 +1769,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.81,
-   "clv_cents": 0.0,
+   "close_price": 0.8,
+   "clv_cents": -1.0,
    "confirmed_after_min": 10,
    "date": "2026-12-01",
    "depth_by_book": {
