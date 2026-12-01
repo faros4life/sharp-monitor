@@ -1,16 +1,16 @@
 # Liquidity alerts (paper)
 
-Updated Mon Nov 30, 10:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 23.
+Updated Mon Nov 30, 10:30 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 21.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 602-356 (-32.00u flat) | rule met: 157-100
+**Record:** 604-356 (-31.49u flat) | rule met: 157-100
 
-**Fade (paper, betting against the print):** 331-567 (+18.69u flat, after fees)
+**Fade (paper, betting against the print):** 331-569 (+16.69u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Nov 30 9:20PM | NCAAB | Pittsburgh vs Missouri | moneyline: Missouri | kalshi | $30k | -270 |  |  | +1.0c |  | pending |
+| Nov 30 9:20PM | NCAAB | Pittsburgh vs Missouri | moneyline: Missouri | kalshi | $30k | -270 |  |  | +2.0c |  | pending |
 | Nov 30 8:00PM | NCAAB | Binghamton vs FDU | moneyline: Binghamton | kalshi | $57k | -156 |  |  | +6.0c | yes | pending |
 | Nov 30 7:50PM | NCAAB | Wisconsin vs Northwestern | moneyline: Wisconsin | kalshi | $139k | -257 |  |  | +0.0c |  | pending |
 | Nov 30 7:50PM | NCAAB | Wake Forest vs LSU | moneyline: LSU | kalshi | $165k | -525 |  |  | +0.0c |  | pending |
@@ -18,16 +18,16 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 30 7:50PM | NCAAB | UTEP vs Colorado | moneyline: Colorado | kalshi | $154k | -376 |  |  | -3.0c |  | pending |
 | Nov 30 7:50PM | NCAAB | South Carolina vs NC St. | moneyline: NC St. | kalshi | $147k | -317 |  |  | +2.0c |  | pending |
 | Nov 30 7:50PM | NCAAB | Florida St. vs Tennessee | moneyline: Tennessee | kalshi | $138k | -233 |  |  | -1.0c |  | pending |
-| Nov 30 7:50PM | NCAAB | Drexel vs Old Dominion | moneyline: Old Dominion | kalshi | $127k | -245 |  |  | -3.0c |  | pending |
+| Nov 30 7:50PM | NCAAB | Drexel vs Old Dominion | moneyline: Old Dominion | kalshi | $127k | -245 |  |  | -2.0c |  | pending |
 | Nov 30 7:50PM | NCAAB | Belmont vs Western Kentucky | moneyline: Western Kentucky | kalshi | $137k | -285 |  |  | +4.0c |  | pending |
 | Nov 30 7:50PM | NCAAB | Boston College vs Georgia | moneyline: Georgia | kalshi | $160k | -426 |  |  | -1.0c |  | pending |
 | Nov 30 8:50AM | NCAAB | Binghamton vs FDU | moneyline: FDU | kalshi | $28k | -133 |  |  | -24.0c | yes | pending |
 | Nov 30 8:40AM | NCAAB | Washington State @ Murray State | moneyline: MUR (0) | novig | $49k | -488 | ✅ kalshi |  | +1.5c | yes | pending |
 | Nov 30 8:40AM | NCAAB | Lindenwood @ Missouri State | moneyline: MOST (0) | novig | $38k | -300 |  |  | +3.0c |  | pending |
 | Nov 30 8:40AM | NCAAB | Montana St. vs South Dakota | moneyline: Montana St. | kalshi | $74k | -186 |  |  | +0.0c |  | W |
-| Nov 30 1:30AM | NCAAB | Washington St. vs Murray St. | moneyline: Murray St. | kalshi | $168k | -525 |  |  | +1.0c |  | pending |
+| Nov 30 1:30AM | NCAAB | Washington St. vs Murray St. | moneyline: Murray St. | kalshi | $168k | -525 |  |  | +1.0c |  | W |
 | Nov 30 1:30AM | NCAAB | Lindenwood vs Missouri St. | moneyline: Missouri St. | kalshi | $142k | -317 |  |  | +1.0c |  | L |
-| Nov 30 1:30AM | NCAAB | Chicago St. vs Evansville | moneyline: Evansville | kalshi | $139k | -317 |  |  | +0.0c |  | pending |
+| Nov 30 1:30AM | NCAAB | Chicago St. vs Evansville | moneyline: Evansville | kalshi | $139k | -317 |  |  | +0.0c |  | W |
 | Nov 29 5:10PM | NCAAB | South Dakota St. vs Fresno St. | moneyline: South Dakota St. | kalshi | $40k | +113 |  |  | +1.0c |  | L |
 | Nov 29 4:40PM | NCAAB | Nicholls St. vs Texas St.: Point Total | total: NOT Over 141.5 points | kalshi | $40k | -117 |  | ✅ | +0.0c |  | L |
 | Nov 29 10:00AM | NCAAB | Central Connecticut @ Fairfield | moneyline: Fairfield (0) | novig | $28k | -355 | ✅ kalshi |  | +0.0c |  | W |
