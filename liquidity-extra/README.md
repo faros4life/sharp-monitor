@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Mon Nov 30, 10:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 21.
+Updated Mon Nov 30, 11:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 19.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 604-356 (-31.49u flat) | rule met: 157-100
+**Record:** 606-356 (-30.96u flat) | rule met: 158-100
 
-**Fade (paper, betting against the print):** 331-569 (+16.69u flat, after fees)
+**Fade (paper, betting against the print):** 331-571 (+14.69u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -22,8 +22,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 30 7:50PM | NCAAB | Belmont vs Western Kentucky | moneyline: Western Kentucky | kalshi | $137k | -285 |  |  | +4.0c |  | pending |
 | Nov 30 7:50PM | NCAAB | Boston College vs Georgia | moneyline: Georgia | kalshi | $160k | -426 |  |  | -1.0c |  | pending |
 | Nov 30 8:50AM | NCAAB | Binghamton vs FDU | moneyline: FDU | kalshi | $28k | -133 |  |  | -24.0c | yes | pending |
-| Nov 30 8:40AM | NCAAB | Washington State @ Murray State | moneyline: MUR (0) | novig | $49k | -488 | ✅ kalshi |  | +1.5c | yes | pending |
-| Nov 30 8:40AM | NCAAB | Lindenwood @ Missouri State | moneyline: MOST (0) | novig | $38k | -300 |  |  | +3.0c |  | pending |
+| Nov 30 8:40AM | NCAAB | Washington State @ Murray State | moneyline: MUR (0) | novig | $49k | -488 | ✅ kalshi |  | +1.5c | yes | W |
+| Nov 30 8:40AM | NCAAB | Lindenwood @ Missouri State | moneyline: MOST (0) | novig | $38k | -300 |  |  | +3.0c |  | W |
 | Nov 30 8:40AM | NCAAB | Montana St. vs South Dakota | moneyline: Montana St. | kalshi | $74k | -186 |  |  | +0.0c |  | W |
 | Nov 30 1:30AM | NCAAB | Washington St. vs Murray St. | moneyline: Murray St. | kalshi | $168k | -525 |  |  | +1.0c |  | W |
 | Nov 30 1:30AM | NCAAB | Lindenwood vs Missouri St. | moneyline: Missouri St. | kalshi | $142k | -317 |  |  | +1.0c |  | L |
