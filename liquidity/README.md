@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 1, 5:55 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 55.
+Updated Tue Dec 1, 6:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 55.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -12,19 +12,19 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 1 5:40PM | NBA | Denver vs Philadelphia | moneyline: Denver | kalshi | $31k | -213 |  |  | +0.0c | yes | pending |
 | Dec 1 5:30PM | NBA | New York Knicks @ Chicago Bulls | spread: CHI +8.5 (8.5) | novig | $29k | -111 | ✅ kalshi |  | +0.0c |  | pending |
-| Dec 1 5:26PM | NBA | Indiana vs Cleveland: Spread | spread: NOT Cleveland wins by over 1.5 points | kalshi | $29k | +104 | ✅ novig | ✅ | +0.0c |  | pending |
+| Dec 1 5:26PM | NBA | Indiana vs Cleveland: Spread | spread: NOT Cleveland wins by over 1.5 points | kalshi | $29k | +104 | ✅ novig | ✅ | +2.0c |  | pending |
 | Dec 1 5:05PM | NHL | San Jose vs New Jersey: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $39k | -100 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 1 4:46PM | NHL | Minnesota vs Anaheim: Total Goals | total: Over 6.5 goals scored | kalshi | $40k | +104 |  |  | +0.0c |  | pending |
-| Dec 1 4:46PM | NBA | Indiana vs Cleveland: Spread | spread: NOT Cleveland wins by over 3.5 points | kalshi | $35k | -104 |  |  | +4.0c | yes | pending |
+| Dec 1 4:46PM | NBA | Indiana vs Cleveland: Spread | spread: NOT Cleveland wins by over 3.5 points | kalshi | $35k | -104 |  |  | +7.0c | yes | pending |
 | Dec 1 4:20PM | NBA | Minnesota vs Portland | moneyline: Minnesota | kalshi | $136k | +127 |  |  | +0.0c | yes | pending |
 | Dec 1 4:00PM | NHL | Calgary vs Detroit: Total Goals | total: Over 5.5 goals scored | kalshi | $34k | -113 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 1 3:46PM | NHL | Buffalo vs Edmonton: Spread | spread: Edmonton wins by over 1.5 goals | kalshi | $72k | +186 |  |  | +0.0c |  | pending |
 | Dec 1 3:30PM | NHL | Pittsburgh vs St. Louis | moneyline: St. Louis | kalshi | $27k | -133 |  |  | +0.0c |  | pending |
 | Dec 1 2:10PM | NBA | Toronto Raptors @ Houston Rockets | moneyline: HOU (0) | novig | $99k | -208 | ✅ kalshi,prophetx | ✅ | -0.5c | yes | pending |
-| Dec 1 2:00PM | NBA | Los Angeles Clippers @ Phoenix Suns | moneyline: PHX (0) | novig | $39k | -228 | ✅ kalshi,prophetx |  | -0.5c | yes | pending |
+| Dec 1 2:00PM | NBA | Los Angeles Clippers @ Phoenix Suns | moneyline: PHX (0) | novig | $39k | -228 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
 | Dec 1 1:36PM | NBA | New York vs Chicago: Spread | spread: NOT New York wins by over 8.5 points | kalshi | $36k | -108 | ✅ novig |  | +0.0c |  | pending |
 | Dec 1 1:30PM | NBA | Memphis Grizzlies @ Philadelphia 76ers | moneyline: PHI (0) | novig | $98k | -163 | ✅ prophetx | ❌ | +0.0c |  | pending |
-| Dec 1 12:50PM | NBA | Indiana vs Cleveland | moneyline: Indiana | kalshi | $163k | +138 |  |  | +4.0c |  | pending |
+| Dec 1 12:50PM | NBA | Indiana vs Cleveland | moneyline: Indiana | kalshi | $163k | +138 |  |  | +7.0c |  | pending |
 | Dec 1 12:46PM | NHL | Minnesota vs Anaheim: Spread | spread: NOT Minnesota wins by over 1.5 goals | kalshi | $35k | -170 |  |  | +0.0c |  | pending |
 | Dec 1 11:30AM | NHL | Florida vs New York I | moneyline: New York I | kalshi | $61k | +117 |  |  | +0.0c | yes | pending |
 | Dec 1 11:00AM | NHL | Buffalo vs Edmonton | moneyline: Buffalo | kalshi | $35k | +122 |  |  | -1.0c | yes | pending |
@@ -76,7 +76,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 30 6:40PM | NBA | Washington vs Charlotte: Spread | spread: NOT Charlotte wins by over 3.5 points | kalshi | $209k | -104 | ✅ novig |  | +0.0c |  | L |
 | Nov 30 6:35PM | NBA | Denver Nuggets @ Detroit Pistons | moneyline: DET (0) | novig | $35k | -182 | ✅ kalshi,prophetx | ✅ | +0.0c |  | W |
 | Nov 30 6:35PM | NHL | Carolina vs New York R: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $31k | -122 | ✅ novig |  | -4.0c | yes | W |
-| Nov 30 6:15PM | NBA | Indiana vs Cleveland | moneyline: Cleveland | kalshi | $31k | -133 |  |  | -3.0c |  | pending |
+| Nov 30 6:15PM | NBA | Indiana vs Cleveland | moneyline: Cleveland | kalshi | $31k | -133 |  |  | -5.0c |  | pending |
 | Nov 30 6:00PM | NBA | Los Angeles L vs Houston: Spread | spread: NOT Houston wins by over 5.5 points | kalshi | $49k | +104 | ✅ novig | ✅ | +2.0c |  | W |
 | Nov 30 5:40PM | NBA | Washington vs Charlotte: Total Points | total: Over 212.5 points | kalshi | $52k | -113 |  |  | +0.0c |  | W |
 | Nov 30 5:30PM | NBA | Denver Nuggets @ Detroit Pistons | spread: DEN +1.5 (-1.5) | novig | $69k | -102 | ✅ kalshi | ❌ | -1.5c | yes | L |
