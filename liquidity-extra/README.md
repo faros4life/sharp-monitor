@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 1, 12:40 PM ET. This run: 0 new, 0 not confirmed, 5 pending. Open alerts: 31.
+Updated Tue Dec 1, 12:50 PM ET. This run: 5 new, 0 not confirmed, 3 pending. Open alerts: 36.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,11 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 1 12:50PM | NCAAB | Furman @ Troy | spread: FUR -3.5 (3.5) | novig | $48k | -104 |  |  | +0.0c |  | pending |
+| Dec 1 12:50PM | NCAAB | Little Rock vs Jacksonville St. | moneyline: Jacksonville St. | kalshi | $40k | -156 |  |  | +0.0c |  | pending |
+| Dec 1 12:50PM | NCAAB | Syracuse vs Oklahoma | moneyline: Oklahoma | kalshi | $42k | -203 | ✅ novig |  | +0.0c |  | pending |
+| Dec 1 12:50PM | NCAAB | The Citadel vs Charleston Southern | moneyline: Charleston Southern | kalshi | $37k | -178 |  |  | +0.0c |  | pending |
+| Dec 1 12:50PM | NCAAB | Brown vs Rhode Island | moneyline: Rhode Island | kalshi | $62k | -567 | ✅ novig | ❌ | +0.0c |  | pending |
 | Dec 1 11:00AM | NCAAB | Denver vs Air Force | moneyline: Air Force | kalshi | $25k | -163 |  |  | +1.0c | yes | pending |
 | Dec 1 10:50AM | NCAAB | UNC Greensboro vs VMI | moneyline: VMI | kalshi | $33k | -138 | ✅ novig |  | +1.0c |  | pending |
 | Dec 1 10:40AM | NCAAB | Southern Indiana vs West Georgia: Spread | spread: NOT West Georgia wins by over 3.5 points | kalshi | $34k | -117 |  |  | -1.0c |  | pending |
@@ -205,8 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 25 11:40AM | NCAAB | Arkansas St. vs Florida International | moneyline: Florida International | kalshi | $30k | -122 | ✅ novig |  | +0.0c |  | L |
 | Nov 25 9:30AM | NCAAB | Texas A&M vs Xavier | moneyline: Texas A&M | kalshi | $28k | -186 |  |  | -3.0c | yes | L |
 | Nov 25 8:40AM | NCAAB | Tulane vs Davidson | moneyline: Davidson | kalshi | $38k | -317 | ✅ novig |  | +4.0c |  | W |
-| Nov 25 8:30AM | NCAAB | Portland St. vs UC Riverside | moneyline: UC Riverside | kalshi | $42k | -138 |  |  | +1.0c |  | L |
-| Nov 25 8:30AM | NCAAB | Cal State Bakersfield vs Pepperdine | moneyline: Pepperdine | kalshi | $31k | -456 | ✅ novig |  | +0.0c |  | W |
-| Nov 25 2:10AM | NCAAB | Eastern Washington vs Loyola Marymount | moneyline: Loyola Marymount | kalshi | $49k | -257 |  |  | +2.0c |  | W |
-| Nov 25 1:30AM | NCAAB | Bethune-Cookman vs Richmond | moneyline: Richmond | kalshi | $31k | -567 |  |  | +2.0c |  | W |
-| Nov 25 1:30AM | NCAAB | Bellarmine vs Northern Kentucky | moneyline: Northern Kentucky | kalshi | $26k | -257 |  |  | +1.0c |  | L |
