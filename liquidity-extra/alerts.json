@@ -1,6 +1,111 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-01T01:00:29Z",
+   "base_depth": 147086,
+   "best_price": 0.6267,
+   "best_price_american": -168,
+   "best_price_book": "kalshi",
+   "bid_improved": false,
+   "bid_improved_at_pending": true,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.61,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-11-30",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": -33313,
+     "new_this_side": 57418,
+     "other_side": 50232,
+     "other_side_all_levels": 131392,
+     "ratio": 1.8,
+     "this_side": 89619,
+     "this_side_all_levels": 230132
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 308262.56,
+    "volume_24h_fp": 433309.52,
+    "volume_fp": 460784.14
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 22057.75,
+    "volume_24h_fp": 42627.35,
+    "volume_fp": 26553.55
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 286204.81,
+    "volume_24h_fp": 390682.17,
+    "volume_fp": 434230.58999999997
+   },
+   "fade_price": 0.4,
+   "first_seen_utc": "2026-12-01T00:50:26Z",
+   "game": "Binghamton vs FDU",
+   "game_surge_books": [],
+   "game_x": 1.3,
+   "key": "kalshi|KXNCAAMBGAME-26NOV30BINGFDU|ml|0",
+   "lead_min": 120,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 57418,
+   "new_x": 4.52,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 308262.56,
+      "volume_24h_fp": 433309.52,
+      "volume_fp": 460784.14
+     },
+     "game_normal": 177261,
+     "game_x": 1.3,
+     "normal": 12696,
+     "now": 230132,
+     "type": "ML",
+     "x": 18.13
+    }
+   },
+   "norm_ready_books": 1,
+   "paper_only": false,
+   "price": 0.61,
+   "price_american": -156,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.61,
+   "prices_by_book": {},
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26NOV30BINGFDU-BING"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "no_match",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Binghamton",
+   "side_label": "Binghamton",
+   "size_x": 18.13,
+   "start_source": "kalshi",
+   "start_utc": "2026-12-01T03:00:00Z",
+   "surge_books": [
+    "kalshi"
+   ],
+   "teams": [
+    "Binghamton",
+    "FDU"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-01T00:50:26Z",
    "base_depth": 32452,
    "best_price": 0.7341,
@@ -44,6 +149,11 @@
     "open_interest_fp": 0.0,
     "volume_24h_fp": 0.0,
     "volume_fp": 0.0
+   },
+   "ex_stats_close": {
+    "open_interest_fp": 248.71,
+    "volume_24h_fp": 192.32,
+    "volume_fp": 248.71
    },
    "ex_stats_first": {
     "open_interest_fp": 248.71,
@@ -212,6 +322,11 @@
     "volume_24h_fp": 0.0,
     "volume_fp": 5.88
    },
+   "ex_stats_close": {
+    "open_interest_fp": 744.98,
+    "volume_24h_fp": 431.51,
+    "volume_fp": 1021.63
+   },
    "ex_stats_first": {
     "open_interest_fp": 744.98,
     "volume_24h_fp": 425.63,
@@ -373,6 +488,11 @@
     "volume_24h_fp": 0.0,
     "volume_fp": 0.0
    },
+   "ex_stats_close": {
+    "open_interest_fp": 232.2,
+    "volume_24h_fp": 109.65,
+    "volume_fp": 234.69
+   },
    "ex_stats_first": {
     "open_interest_fp": 232.2,
     "volume_24h_fp": 234.64999999999998,
@@ -518,8 +638,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.79,
-   "clv_cents": 0.0,
+   "close_price": 0.78,
+   "clv_cents": -1.0,
    "confirmed_after_min": 10,
    "date": "2026-12-01",
    "depth_by_book": {
@@ -548,6 +668,11 @@
     "open_interest_fp": 0.0,
     "volume_24h_fp": 0.0,
     "volume_fp": 0.0
+   },
+   "ex_stats_close": {
+    "open_interest_fp": 1352.9,
+    "volume_24h_fp": 246.33,
+    "volume_fp": 1356.88
    },
    "ex_stats_first": {
     "open_interest_fp": 1312.74,
@@ -717,6 +842,11 @@
     "open_interest_fp": 0.0,
     "volume_24h_fp": 96.32,
     "volume_fp": 0.0
+   },
+   "ex_stats_close": {
+    "open_interest_fp": 1266.06,
+    "volume_24h_fp": 851.39,
+    "volume_fp": 1272.06
    },
    "ex_stats_first": {
     "open_interest_fp": 1266.06,
@@ -900,6 +1030,11 @@
     "volume_24h_fp": 0.0,
     "volume_fp": 0.0
    },
+   "ex_stats_close": {
+    "open_interest_fp": 2029.55,
+    "volume_24h_fp": 1341.33,
+    "volume_fp": 2159.54
+   },
    "ex_stats_first": {
     "open_interest_fp": 2029.55,
     "volume_24h_fp": 1341.33,
@@ -1081,6 +1216,11 @@
     "open_interest_fp": 0.0,
     "volume_24h_fp": 0.0,
     "volume_fp": 0.0
+   },
+   "ex_stats_close": {
+    "open_interest_fp": 8.84,
+    "volume_24h_fp": 8.84,
+    "volume_fp": 8.84
    },
    "ex_stats_first": {
     "open_interest_fp": 8.84,
@@ -1268,6 +1408,11 @@
     "volume_24h_fp": 0.0,
     "volume_fp": 0.0
    },
+   "ex_stats_close": {
+    "open_interest_fp": 12.15,
+    "volume_24h_fp": 3.99,
+    "volume_fp": 12.15
+   },
    "ex_stats_first": {
     "open_interest_fp": 12.15,
     "volume_24h_fp": 3.99,
@@ -1449,6 +1594,11 @@
     "volume_24h_fp": -1.02,
     "volume_fp": 0.0
    },
+   "ex_stats_close": {
+    "open_interest_fp": 4913.320000000001,
+    "volume_24h_fp": 4750.21,
+    "volume_fp": 6027.75
+   },
    "ex_stats_first": {
     "open_interest_fp": 4913.320000000001,
     "volume_24h_fp": 4792.4800000000005,
@@ -1611,9 +1761,9 @@
     "volume_fp": 270.1
    },
    "ex_stats_close": {
-    "open_interest_fp": 286204.81,
-    "volume_24h_fp": 390682.17,
-    "volume_fp": 434230.58999999997
+    "open_interest_fp": 308262.56,
+    "volume_24h_fp": 433309.52,
+    "volume_fp": 460784.14
    },
    "ex_stats_first": {
     "open_interest_fp": 20934.15,
