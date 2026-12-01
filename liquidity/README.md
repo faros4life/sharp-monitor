@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 1, 1:10 PM ET. This run: 0 new, 1 not confirmed, 0 pending. Open alerts: 41.
+Updated Tue Dec 1, 1:16 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 41.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -33,8 +33,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 1 5:00AM | NHL | Vegas vs Los Angeles: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $32k | -122 |  |  | +1.0c |  | pending |
 | Dec 1 4:55AM | NHL | Vancouver vs Washington: Total Goals | total: Over 6.5 goals scored | kalshi | $29k | -122 |  |  | +3.0c | yes | pending |
 | Dec 1 4:55AM | NHL | Calgary vs Detroit | moneyline: Detroit | kalshi | $65k | -144 |  |  | -1.0c |  | pending |
-| Dec 1 2:30AM | NBA | New York Knicks @ Chicago Bulls | moneyline: NYK (0) | novig | $96k | -308 | ✅ kalshi |  | -1.0c | yes | pending |
-| Dec 1 1:00AM | NBA | New York vs Chicago: Total Points | total: Over 220.5 points | kalshi | $32k | -113 |  |  | -1.0c |  | pending |
+| Dec 1 2:30AM | NBA | New York Knicks @ Chicago Bulls | moneyline: NYK (0) | novig | $96k | -308 | ✅ kalshi |  | -1.5c | yes | pending |
+| Dec 1 1:00AM | NBA | New York vs Chicago: Total Points | total: Over 220.5 points | kalshi | $32k | -113 |  |  | -1.0c | yes | pending |
 | Dec 1 1:00AM | NBA | Los Angeles C vs Phoenix: Total Points | total: Over 221.5 points | kalshi | $32k | -113 |  |  | +0.0c |  | pending |
 | Dec 1 12:25AM | NHL | Vancouver vs Washington | moneyline: Washington | kalshi | $52k | -300 | ✅ novig |  | +2.0c | yes | pending |
 | Nov 30 10:10PM | NHL | Minnesota vs Anaheim | moneyline: Minnesota | kalshi | $28k | -156 | ✅ novig |  | +0.0c |  | pending |
