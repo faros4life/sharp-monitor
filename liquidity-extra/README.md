@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 1, 2:10 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 36.
+Updated Tue Dec 1, 2:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 36.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -14,7 +14,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 1 1:00PM | NCAAB | Northern Iowa vs Kansas: Spread | spread: NOT Kansas wins by over 28.5 points | kalshi | $25k | -100 |  | ✅ | +0.0c |  | pending |
 | Dec 1 1:00PM | NCAAB | Belmont vs Western Kentucky: Spread | spread: NOT Western Kentucky wins by over 7.5 points | kalshi | $27k | +104 |  |  | +0.0c |  | pending |
 | Dec 1 1:00PM | NCAAB | Mercer vs Georgia St. | moneyline: Georgia St. | kalshi | $26k | -108 |  | ❌ | +0.0c |  | pending |
-| Dec 1 12:50PM | NCAAB | Furman @ Troy | spread: FUR -3.5 (3.5) | novig | $48k | -104 |  |  | +0.0c |  | pending |
+| Dec 1 12:50PM | NCAAB | Furman @ Troy | spread: FUR -3.5 (3.5) | novig | $48k | -104 |  |  | +0.0c | yes | pending |
 | Dec 1 12:50PM | NCAAB | Little Rock vs Jacksonville St. | moneyline: Jacksonville St. | kalshi | $40k | -156 |  |  | +0.0c |  | pending |
 | Dec 1 12:50PM | NCAAB | Syracuse vs Oklahoma | moneyline: Oklahoma | kalshi | $42k | -203 | ✅ novig |  | -1.0c | yes | pending |
 | Dec 1 12:50PM | NCAAB | The Citadel vs Charleston Southern | moneyline: Charleston Southern | kalshi | $37k | -178 |  |  | +0.0c |  | pending |
@@ -26,7 +26,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 1 9:30AM | NCAAB | Pepperdine vs Abilene Christian | moneyline: Pepperdine | kalshi | $32k | -194 | ✅ novig |  | +0.0c |  | pending |
 | Dec 1 8:30AM | NCAAB | Texas vs Louisville | moneyline: Louisville | kalshi | $29k | -186 | ✅ novig |  | +2.0c | yes | pending |
 | Dec 1 8:20AM | NCAAB | Boston University @ Fordham | moneyline: FOR (0) | novig | $29k | -376 | ✅ kalshi |  | +0.0c | yes | pending |
-| Dec 1 8:20AM | NCAAB | South Carolina @ North Carolina State | moneyline: NCSU (0) | novig | $28k | -335 | ✅ kalshi |  | +1.0c | yes | pending |
+| Dec 1 8:20AM | NCAAB | South Carolina @ North Carolina State | moneyline: NCSU (0) | novig | $28k | -335 | ✅ kalshi |  | +0.5c | yes | pending |
 | Dec 1 8:20AM | NCAAB | Boston College @ Georgia | moneyline: UGA (0) | novig | $32k | -388 |  |  | +0.0c | yes | pending |
 | Dec 1 8:20AM | NCAAB | Tennessee Tech vs Middle Tennessee | moneyline: Tennessee Tech | kalshi | $35k | -150 |  |  | +1.0c |  | pending |
 | Dec 1 3:40AM | NCAAB | Southern Indiana vs West Georgia | moneyline: Southern Indiana | kalshi | $78k | +127 | ✅ novig |  | -2.0c | yes | L |
