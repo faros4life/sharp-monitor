@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 1, 5:30 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 38.
+Updated Tue Dec 1, 5:40 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 38.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,10 +10,10 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 1 4:10PM | NCAAB | Florida St. vs Tennessee: Spread | spread: Tennessee wins by over 5.5 points | kalshi | $27k | +104 |  |  | +2.0c |  | pending |
+| Dec 1 4:10PM | NCAAB | Florida St. vs Tennessee: Spread | spread: Tennessee wins by over 5.5 points | kalshi | $27k | +104 |  |  | +1.0c |  | pending |
 | Dec 1 2:40PM | NCAAB | Wake Forest @ LSU | moneyline: LSU (0) | novig | $27k | -506 | ✅ kalshi | ❌ | +0.5c | yes | pending |
 | Dec 1 2:10PM | NCAAB | Pittsburgh @ Missouri | moneyline: MIZ (0) | novig | $30k | -292 |  |  | +0.5c |  | pending |
-| Dec 1 1:00PM | NCAAB | Northern Iowa vs Kansas: Spread | spread: NOT Kansas wins by over 28.5 points | kalshi | $25k | -100 |  | ✅ | +0.0c |  | pending |
+| Dec 1 1:00PM | NCAAB | Northern Iowa vs Kansas: Spread | spread: NOT Kansas wins by over 28.5 points | kalshi | $25k | -100 |  | ✅ | +1.0c |  | pending |
 | Dec 1 1:00PM | NCAAB | Belmont vs Western Kentucky: Spread | spread: NOT Western Kentucky wins by over 7.5 points | kalshi | $27k | +104 |  |  | +2.0c |  | pending |
 | Dec 1 1:00PM | NCAAB | Mercer vs Georgia St. | moneyline: Georgia St. | kalshi | $26k | -108 |  | ❌ | +1.0c |  | pending |
 | Dec 1 12:50PM | NCAAB | Furman @ Troy | spread: FUR -3.5 (3.5) | novig | $48k | -104 |  |  | +0.0c | yes | pending |
@@ -41,7 +41,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 30 7:50PM | NCAAB | Wake Forest vs LSU | moneyline: LSU | kalshi | $165k | -525 |  |  | +0.0c |  | pending |
 | Nov 30 7:50PM | NCAAB | Villanova vs Temple | moneyline: Villanova | kalshi | $162k | -426 |  |  | +1.0c |  | pending |
 | Nov 30 7:50PM | NCAAB | UTEP vs Colorado | moneyline: Colorado | kalshi | $154k | -376 |  |  | -1.0c |  | pending |
-| Nov 30 7:50PM | NCAAB | South Carolina vs NC St. | moneyline: NC St. | kalshi | $147k | -317 |  |  | +1.0c |  | pending |
+| Nov 30 7:50PM | NCAAB | South Carolina vs NC St. | moneyline: NC St. | kalshi | $147k | -317 |  |  | +2.0c |  | pending |
 | Nov 30 7:50PM | NCAAB | Florida St. vs Tennessee | moneyline: Tennessee | kalshi | $138k | -233 |  |  | -1.0c |  | pending |
 | Nov 30 7:50PM | NCAAB | Drexel vs Old Dominion | moneyline: Old Dominion | kalshi | $127k | -245 |  |  | -2.0c |  | pending |
 | Nov 30 7:50PM | NCAAB | Belmont vs Western Kentucky | moneyline: Western Kentucky | kalshi | $137k | -285 |  |  | +2.0c |  | pending |
