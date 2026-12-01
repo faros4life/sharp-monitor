@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 1, 4:00 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 18.
+Updated Tue Dec 1, 4:05 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 18.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -25,7 +25,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 30 7:26PM | NBA | New Orleans vs Sacramento: Spread | spread: NOT New Orleans wins by over 1.5 points | kalshi | $35k | +108 |  |  | +1.0c | yes | L |
 | Nov 30 7:15PM | NBA | Boston Celtics at Dallas Mavericks | moneyline: Boston Celtics | prophetx | $55k | -136 | ✅ kalshi,novig | ❌ | +0.3c |  | W |
 | Nov 30 7:15PM | NBA | Boston Celtics @ Dallas Mavericks | moneyline: BOS (0) | novig | $220k | -135 | ✅ kalshi,prophetx | ❌ | +0.0c |  | W |
-| Nov 30 7:15PM | NBA | Toronto vs Houston | moneyline: Houston | kalshi | $156k | -203 |  |  | +0.0c |  | pending |
+| Nov 30 7:15PM | NBA | Toronto vs Houston | moneyline: Houston | kalshi | $156k | -203 |  |  | -1.0c |  | pending |
 | Nov 30 7:15PM | NBA | New York vs Chicago | moneyline: New York | kalshi | $176k | -270 |  |  | +2.0c |  | pending |
 | Nov 30 7:15PM | NBA | Los Angeles C vs Phoenix | moneyline: Phoenix | kalshi | $149k | -223 |  |  | +1.0c |  | pending |
 | Nov 30 7:10PM | NBA | San Antonio vs Milwaukee: Total Points | total: Over 228.5 points | kalshi | $140k | -108 |  | ✅ | +3.0c |  | W |
