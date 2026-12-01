@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 1, 3:36 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 46.
+Updated Tue Dec 1, 3:40 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 46.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -31,7 +31,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 1 9:00AM | NHL | Florida vs New York I: Spread | spread: NOT Florida wins by over 1.5 goals | kalshi | $25k | -223 |  |  | +0.0c |  | pending |
 | Dec 1 8:10AM | NHL | Vegas vs Los Angeles | moneyline: Los Angeles | kalshi | $26k | +113 |  |  | -1.0c |  | pending |
 | Dec 1 8:10AM | NHL | Florida vs New York I | moneyline: Florida | kalshi | $30k | -122 |  |  | +0.0c |  | pending |
-| Dec 1 8:10AM | NHL | Buffalo vs Edmonton | moneyline: Edmonton | kalshi | $29k | -133 | ✅ prophetx |  | -1.0c |  | pending |
+| Dec 1 8:10AM | NHL | Buffalo vs Edmonton | moneyline: Edmonton | kalshi | $29k | -133 | ✅ prophetx |  | +0.0c |  | pending |
 | Dec 1 7:30AM | NHL | San Jose vs New Jersey | moneyline: New Jersey | kalshi | $33k | -245 |  |  | +0.0c | yes | pending |
 | Dec 1 7:05AM | NHL | Buffalo vs Edmonton: Spread | spread: NOT Edmonton wins by over 1.5 goals | kalshi | $29k | -186 |  |  | +1.0c |  | pending |
 | Dec 1 7:00AM | NHL | Calgary vs Detroit: Spread | spread: NOT Detroit wins by over 1.5 goals | kalshi | $33k | -178 |  |  | +2.0c | yes | pending |
