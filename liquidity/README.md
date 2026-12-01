@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 1, 7:55 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 24.
+Updated Tue Dec 1, 8:00 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 24.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -11,7 +11,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 1 7:30AM | NHL | San Jose vs New Jersey | moneyline: New Jersey | kalshi | $33k | -245 |  |  | +0.0c | yes | pending |
-| Dec 1 7:05AM | NHL | Buffalo vs Edmonton: Spread | spread: NOT Edmonton wins by over 1.5 goals | kalshi | $29k | -186 |  |  | -1.0c |  | pending |
+| Dec 1 7:05AM | NHL | Buffalo vs Edmonton: Spread | spread: NOT Edmonton wins by over 1.5 goals | kalshi | $29k | -186 |  |  | +0.0c |  | pending |
 | Dec 1 7:00AM | NHL | Calgary vs Detroit: Spread | spread: NOT Detroit wins by over 1.5 goals | kalshi | $33k | -178 |  |  | +0.0c | yes | pending |
 | Dec 1 5:00AM | NHL | Vegas vs Los Angeles: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $32k | -122 |  |  | +0.0c |  | pending |
 | Dec 1 4:55AM | NHL | Vancouver vs Washington: Total Goals | total: Over 6.5 goals scored | kalshi | $29k | -122 |  |  | +0.0c | yes | pending |
