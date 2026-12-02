@@ -481,6 +481,30 @@ def main():
     fx = fixtures()
     todo = sorted((cl.tp(f["start"]), fid, f) for fid, f in fx.items()
                   if f.get("lg") in LEAGUES and cl.tp(f.get("start")) and FROM <= cl.tp(f["start"]) <= now - hc.FINAL_AFTER)
+    # Dec 2 (Peter: "there has to be a way to be more efficient"). The shared 7.6 GB cache held only 441 games, and the
+    # job that fills it has died for days (runner lost). So this replay keeps its OWN small cache (HCACHE_DIR, trimmed
+    # markets only) and works in two phases across chained runs: DOWNLOAD every missing game until the time budget
+    # (no computing - the API's per-call wait is the bottleneck), save, start the next run; once nothing is missing
+    # (or a run made no progress), COMPUTE and report on everything.
+    books = ["pinnacle"] + list(VENUES)
+    missing = [(s, fid, f) for s, fid, f in todo[:MAX_GAMES] if not all(hc.have(fid, b) for b in books)]
+    if missing and os.environ.get("REPLAY_PHASE", "auto") != "compute":
+        got = 0
+        for s, fid, f in missing:
+            if datetime.now(timezone.utc) > t_end:
+                break
+            h = hc.get_hist(fid, books, s)
+            if not (isinstance(h, dict) and h.get("_error")):
+                got += 1
+        left = sum(1 for s, fid, f in missing if not all(hc.have(fid, b) for b in books))
+        mins_left = (t_end - datetime.now(timezone.utc)).total_seconds() / 60
+        more = (left > 0 and got > 0) or (left == 0 and mins_left < 150)   # compute in a fresh run if time is short
+        print(f"download phase: missing {len(missing)}, fetched {got}, still missing {left}, next run {'download' if more else 'compute'}")
+        if os.environ.get("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+                fh.write(f"more={'1' if more else '0'}\n")
+        if more:
+            return
     # counts-only cache diagnosis (Dec 2: the first trial read 0 hits / 336 downloads from a 7.6 GB restored cache)
     try:
         names = os.listdir(hc.DIR)

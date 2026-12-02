@@ -1,17 +1,20 @@
 name: fair-replay
 
-# On demand: FAIR-VALUE STALENESS REPLAY (Dec 2, 2026; Peter "Go"; Muse registration + Amendments 1 and 2).
-# Every venue in the shared history cache vs Pinnacle no-vig fair at the venue's exact line, all cached leagues.
-# Free calls only (history cache / free /historical-odds; no /fixtures, no /markets). Private email with a CSV
-# attachment (units only); the log prints counts only. Measurement only - nothing here touches a bet.
+# On demand: FAIR-VALUE STALENESS REPLAY (Dec 2, 2026; Peter "Go"; Muse registration + Amendments 1-4).
+# Every venue in OddsPapi history vs Pinnacle no-vig fair at the venue's exact line, all leagues we track.
+# Dec 2 (Peter: "more efficient"): its OWN small cache (trimmed markets) instead of the 7.6 GB shared one, and chained
+# runs - download every missing game until the time budget, save, start the next run; once nothing is missing, compute
+# and email the report. Free calls only. Private email + CSV (units only); the log prints counts only.
 on:
   workflow_dispatch:
     inputs:
       replay_from: {required: false, type: string, default: "2026-10-20"}
       replay_max: {required: false, type: string, default: "100000"}
+      phase: {required: false, type: string, default: "auto"}   # auto | compute (report on what is cached now)
 
 permissions:
   contents: read
+  actions: write   # start the next run, prune older copies of this job's own cache
 
 concurrency:
   group: fair-replay
@@ -27,13 +30,14 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q cryptography
-      - name: Restore shared OddsPapi history cache (private Actions cache, never committed)
+      - name: Restore this replay's own history cache
         uses: actions/cache/restore@v4
         with:
-          path: hcache
-          key: hcache-${{ github.run_id }}
-          restore-keys: hcache-
+          path: frcache
+          key: fairrep-${{ github.run_id }}
+          restore-keys: fairrep-
       - name: Fair-value replay (private email)
+        id: rep
         env:
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
@@ -41,7 +45,31 @@ jobs:
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
           ODDSPAPI_FREE_KEY: ${{ secrets.ODDSPAPI_FREE_KEY }}
           TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+          HCACHE_DIR: frcache
           REPLAY_FROM: ${{ inputs.replay_from }}
           REPLAY_MAX: ${{ inputs.replay_max }}
+          REPLAY_PHASE: ${{ inputs.phase }}
           REPLAY_BUDGET_MIN: "320"
         run: python -u fair_replay.py
+      - name: Save this replay's cache even if the run is stopped
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: frcache
+          key: fairrep-${{ github.run_id }}
+      - name: Remove older copies of this replay's cache
+        if: success()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R: ${{ github.repository }}
+          ME: fairrep-${{ github.run_id }}
+        run: |
+          keys=$(gh cache list --repo "$R" --key fairrep- --limit 50 --json key -q '.[].key')
+          if ! echo "$keys" | grep -qx "$ME"; then echo "new copy not found - keeping older ones"; exit 0; fi
+          echo "$keys" | grep -vx "$ME" | while read -r k; do [ -n "$k" ] && gh cache delete "$k" --repo "$R"; done || true
+      - name: Start the next run (only if games remain to download)
+        if: success() && steps.rep.outputs.more == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run fair-replay.yml --repo "${{ github.repository }}" --ref main -f replay_from="${{ inputs.replay_from }}" -f replay_max="${{ inputs.replay_max }}" -f phase=auto
