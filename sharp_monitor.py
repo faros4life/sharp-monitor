@@ -1505,6 +1505,8 @@ def write_alerts_file(st, n):
                     # both means an HR1 alert he did NOT bet is still on the record, so "no alert" and "alert, no bet"
                     # can never collapse into one number. Logging only - nothing reads these to place a bet.
                     "hr1_pushed": bool(e.get("hr1")),
+                    # Dec 2: only first-trigger HR1 pushes are plays; None = not pushed or pushed before the rule
+                    "hr1_first_trigger": e.get("hr1_first_trigger"),
                     # Nov 18 (Peter): the quote-verification verdict and its reason. Without these the gate's
                     # decision lived only in the Actions log, so "blocked, and why" could not be counted from
                     # the record - which is what closing HR1 needs. None = verification never ran for this row
@@ -1711,7 +1713,9 @@ def restore_state(st):
             # the HR1 record, so every rebuild reset hr1_pushed to False (Nov 29 11:00 UTC erased the Stony Brook
             # and Colgate pushes of Nov 28). Logging only; nothing reads these to bet.
             if a.get("hr1_pushed"):
-                e.update(hr1=True)   # restored record, not a push (test_hr1 pins the live push's own line)
+                e.update(hr1=True)
+                if a.get("hr1_first_trigger") is not None:
+                    e["hr1_first_trigger"] = a["hr1_first_trigger"]   # restored record, not a push (test_hr1 pins the live push's own line)
             for _src, _k in (("hr1_verified", "hr1_verified"), ("hr1_verify_status", "hr1_verify_status"),
                              ("hr1_verify_why", "hr1_verify_why")):
                 if a.get(_src) is not None:
@@ -1935,6 +1939,14 @@ def run():
                             hr1_ok = False   # eligibility already recorded above; this blocks the push only
                         elif hr1_vst == "unverified":
                             print(f"HR1 PUSHED UNVERIFIED: {a['text']} | {a['game']} | {hr1_vwhy}")
+                    # Dec 2 (Peter, "I want HR1 to be the 1st trigger alert when its a play"): an HR1 flag is a PLAY only
+                    # when no earlier feed alert sits on the OPPOSITE side of the same game + market. `opp` is built
+                    # from st["log"], which holds every first alert - pushed or logged-only - so delivery status of
+                    # the earlier alert does not matter. A later trigger is still pushed and logged, labelled PASS,
+                    # so that cell keeps grading separately. Manual only; no executor path reads this.
+                    hr1_first = not opp
+                    if hr1_ok and not hr1_first:
+                        print(f"HR1 PASS (later trigger, opposite of an earlier alert): {a['text']} | {a['game']}")
                     prior_note = ""
                     if opp:
                         prior_note = f"\nOPPOSITE of earlier alert {describe(opp[0])} - first alert is the play, don't bet this"
@@ -2034,9 +2046,13 @@ def run():
                             #    process instead, and an alert is never itself a bet.
                             _conf = a.get("hr1_confirm_book")
                             _ctx = a.get("hr1_other_lines")
-                            label = (("[HR1 - MANUAL - UNVERIFIED] no other book sits on this number, so the price "
+                            label = ((f"HR1 PASS - NOT A PLAY: a later trigger, OPPOSITE of the earlier alert "
+                                      f"{describe(opp[0])}. First trigger governs (Peter, Dec 2) - DO NOT BET. "
+                                      "Logged for the record only. " if not hr1_first else "")
+                                     + ("[HR1 - MANUAL - UNVERIFIED] no other book sits on this number, so the price "
                                       "is NOT corroborated - check the board carefully. " if _unv else "")
-                                     + f"HR1 MANUAL BET at HARD ROCK: {a['text'].split(' at ')[0]}"
+                                     + (f"HR1 MANUAL BET at HARD ROCK: " if hr1_first else "HR1 (PASS) at HARD ROCK: ")
+                                     + f"{a['text'].split(' at ')[0]}"
                                      f" | TRIGGER SOURCE: Hard Rock"
                                      + (f" | CONFIRMING BOOK: {_conf}" if _conf and not _unv
                                         else " | CONFIRMING BOOK: none on this exact line - UNVERIFIED")
@@ -2052,7 +2068,7 @@ def run():
                         # goes live"): the phone gets the TRIGGER for every live (phase-1) play on ntfy AND Telegram, then
                         # the executor's LIVE PLAY and the fill. PAPER alerts stay muted (PUSH_SHARP_ALERTS=on unmutes them).
                         (notify if (PUSH_SHARP or p1_ok or hr_ev or hr1_ok) else (lambda *x, **y: print("push muted: paper alert logged only")))(
-                               ("LIVE " if p1_ok else "HR1 MANUAL " if hr1_ok else "HR MISPRICE " if hr_ev else "PAPER ") + f"Sharp alert {cfg['label']}" + (" LATE" if late else ""),
+                               ("LIVE " if p1_ok else ("HR1 MANUAL " if hr1_first else "HR1 PASS ") if hr1_ok else "HR MISPRICE " if hr_ev else "PAPER ") + f"Sharp alert {cfg['label']}" + (" LATE" if late else ""),
                                f"{label}\n{a['text']}\n{bet_size(a['price'], a['book'])}{prior_note}\n{a['game']}{tag}, {a['start']}\n{a['why']}\n"
                                f"Grade {grade} ({score}/100) | "
                                + (f"LATE: starts in {lead_text(lead)}" if late else f"starts in {lead_text(lead)}"),
@@ -2076,13 +2092,16 @@ def run():
                     # hr1_pushed from eligibility alone would claim a phone alert that was never sent.
                     if hr1_sent:
                         e["hr1"] = True
+                        e["hr1_first_trigger"] = hr1_first
                         _q = a.get("hr1_quote") or {}
                         record_hr1_push({"source": "push", "alert_utc": _q.get("alert_utc") or iso(now_utc()),
                                          "game": a["game"], "kind": a["kind"], "bet": a["text"].split(" at ")[0],
                                          "hr_line": a.get("pt"), "hr_price": a.get("price"),
                                          "pin_line": _q.get("sharp_line"), "start_utc": a["commence"],
                                          "mins_before_tip": round(lead),
-                                         "quote_check": a.get("hr1_verify_status")})
+                                         "quote_check": a.get("hr1_verify_status"),
+                                         "first_trigger": hr1_first,
+                                         "play": hr1_first})
                     if is_t25 is not None:
                         e["t25"] = is_t25
                         e["muted"] = bool(is_t25 is False and NCAAF_TOP25 == "filter")
