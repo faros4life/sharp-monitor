@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 2, 8:10 AM ET. This run: 0 new, 0 not confirmed, 5 pending. Open alerts: 16.
+Updated Wed Dec 2, 8:20 AM ET. This run: 5 new, 0 not confirmed, 0 pending. Open alerts: 21.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,11 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 2 8:20AM | NCAAB | UMBC vs Army | moneyline: UMBC | kalshi | $30k | +127 | ✅ novig |  | +0.0c |  | pending |
+| Dec 2 8:20AM | NCAAB | Tulane vs Southern Miss | moneyline: Tulane | kalshi | $30k | +127 |  |  | +0.0c |  | pending |
+| Dec 2 8:20AM | NCAAB | Harvard vs New Hampshire | moneyline: Harvard | kalshi | $41k | -170 | ✅ novig |  | +0.0c |  | pending |
+| Dec 2 8:20AM | NCAAB | Grand Canyon vs Oklahoma St. | moneyline: Oklahoma St. | kalshi | $37k | -213 |  |  | +0.0c |  | pending |
+| Dec 2 8:20AM | NCAAB | Coastal Carolina vs Queens University | moneyline: Queens University | kalshi | $26k | -170 |  |  | +0.0c |  | pending |
 | Dec 2 5:20AM | NCAAB | Buffalo vs Western Michigan | moneyline: Western Michigan | kalshi | $28k | -335 |  |  | -1.0c | yes | pending |
 | Dec 2 3:00AM | NCAAB | Ohio St. vs Nebraska | moneyline: Nebraska | kalshi | $29k | -335 |  | ✅ | -1.0c | yes | pending |
 | Dec 2 2:50AM | NCAAB | Charleston vs Charlotte | moneyline: Charlotte | kalshi | $29k | -186 |  |  | +0.0c | yes | pending |
@@ -205,8 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 25 9:20PM | NCAAB | Grand Canyon vs Colorado | moneyline: Grand Canyon | kalshi | $59k | -456 |  |  | -16.0c | yes | W |
 | Nov 25 7:50PM | NCAAB | Grand Canyon @ Colorado | moneyline: Grand Canyon (0) | novig | $30k | -456 |  |  | -0.5c | yes | W |
 | Nov 25 6:40PM | NCAAB | Wake Forest vs Mississippi St.: Spread | spread: Mississippi St. wins by over 3.5 points | kalshi | $26k | -108 |  |  | +0.0c | yes | L |
-| Nov 25 6:30PM | NCAAB | Duke @ Connecticut | spread: CONN -1.5 (-1.5) | novig | $40k | +108 |  |  | +0.0c |  | L |
-| Nov 25 6:30PM | NCAAB | UConn vs Duke: Spread | spread: UConn wins by over 1.5 points | kalshi | $34k | +108 |  |  | +1.0c | yes | L |
-| Nov 25 6:20PM | NCAAB | Duke @ Connecticut | moneyline: CONN (0) | novig | $31k | -106 |  |  | +0.0c |  | L |
-| Nov 25 6:10PM | NCAAB | St. Thomas-Minnesota @ UNC Wilmington | moneyline: UNCW (0) | novig | $27k | -217 |  |  | +0.0c |  | pending |
-| Nov 25 6:10PM | NCAAB | Northern Illinois vs SIU Edwardsville | moneyline: SIU Edwardsville | kalshi | $69k | +138 |  |  | +0.0c |  | L |
