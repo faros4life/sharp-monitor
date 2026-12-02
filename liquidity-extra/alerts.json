@@ -1,6 +1,386 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-02T07:20:31Z",
+   "base_depth": 78524,
+   "best_price": 0.715,
+   "best_price_american": -251,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.71,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-02",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 4537,
+     "new_this_side": 25010,
+     "other_side": 4831,
+     "other_side_all_levels": 27592,
+     "ratio": 3.8,
+     "this_side": 18368,
+     "this_side_all_levels": 115816
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "OAK (0)",
+     "price": 0.715,
+     "this_side": 5123
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Oakland",
+     "price": 0.726,
+     "this_side": 158
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 84.86,
+    "volume_24h_fp": 84.86,
+    "volume_fp": 84.86
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 3.17,
+    "volume_fp": 0.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 84.86,
+    "volume_24h_fp": 81.69,
+    "volume_fp": 84.86
+   },
+   "fade_price": 0.3,
+   "first_seen_utc": "2026-12-02T07:10:23Z",
+   "game": "Northern Kentucky vs Oakland",
+   "game_surge_books": [
+    "kalshi",
+    "novig"
+   ],
+   "game_x": 2.09,
+   "key": "kalshi|KXNCAAMBGAME-26DEC02NKUOAK|ml|1",
+   "lead_min": 999,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 25010,
+   "new_x": 0.38,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 84.86,
+      "volume_24h_fp": 84.86,
+      "volume_fp": 84.86
+     },
+     "game_normal": 55286,
+     "game_x": 2.09,
+     "normal": 65526,
+     "now": 115816,
+     "type": "ML",
+     "x": 1.77
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 65355.0,
+      "volume": 65355.0
+     },
+     "game_normal": 6265,
+     "game_x": 3.25,
+     "normal": 2689,
+     "now": 20334,
+     "type": "ML",
+     "x": 7.56
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 973,
+     "game_x": 0.57,
+     "normal": 944,
+     "now": 558,
+     "type": "ML",
+     "x": 0.59
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.71,
+   "price_american": -245,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.71,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -275
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -260
+    },
+    "betrivers": {
+     "point": null,
+     "price": -305
+    },
+    "betus": {
+     "point": null,
+     "price": -260
+    },
+    "bovada": {
+     "point": null,
+     "price": -260
+    },
+    "circasports": {
+     "point": null,
+     "price": -280
+    },
+    "draftkings": {
+     "point": null,
+     "price": -285
+    },
+    "fanatics": {
+     "point": null,
+     "price": -275
+    },
+    "fanduel": {
+     "point": null,
+     "price": -265
+    },
+    "kalshi": {
+     "point": null,
+     "price": -245
+    },
+    "lowvig": {
+     "point": null,
+     "price": -260
+    },
+    "novig": {
+     "point": null,
+     "price": -251
+    },
+    "polymarket": {
+     "point": null,
+     "price": -245
+    },
+    "prophetx": {
+     "point": null,
+     "price": -265
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC02NKUOAK-OAK"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Oakland",
+   "side_label": "Oakland",
+   "size_x": 1.77,
+   "start_source": "odds",
+   "start_utc": "2026-12-03T00:00:00Z",
+   "surge_books": [
+    "novig"
+   ],
+   "teams": [
+    "Northern Kentucky",
+    "Oakland"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-12-02T07:20:31Z",
+   "base_depth": 35426,
+   "best_price": 0.63,
+   "best_price_american": -170,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.63,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-02",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 12172,
+     "new_this_side": 36850,
+     "other_side": 2822,
+     "other_side_all_levels": 37924,
+     "ratio": 1.6,
+     "this_side": 4450,
+     "this_side_all_levels": 88911
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "High Point (0)",
+     "price": 0.63,
+     "this_side": 3641
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "High Point",
+     "price": 0.6479,
+     "this_side": 36
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 1127.0,
+    "volume_24h_fp": 1070.95,
+    "volume_fp": 1208.47
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 1.54,
+    "volume_fp": 0.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 1127.0,
+    "volume_24h_fp": 1069.4099999999999,
+    "volume_fp": 1208.47
+   },
+   "fade_price": 0.38,
+   "first_seen_utc": "2026-12-02T07:10:23Z",
+   "game": "George Mason vs High Point",
+   "game_surge_books": [
+    "kalshi",
+    "novig"
+   ],
+   "game_x": 2.19,
+   "key": "kalshi|KXNCAAMBGAME-26DEC02GMUHP|ml|1",
+   "lead_min": 999,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 36850,
+   "new_x": 0.56,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 1127.0,
+      "volume_24h_fp": 1070.95,
+      "volume_fp": 1208.47
+     },
+     "game_normal": 40508,
+     "game_x": 2.19,
+     "normal": 65526,
+     "now": 88911,
+     "type": "ML",
+     "x": 1.36
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 10211.0,
+      "volume": 12781.0
+     },
+     "game_normal": 3781,
+     "game_x": 4.45,
+     "normal": 2689,
+     "now": 16820,
+     "type": "ML",
+     "x": 6.26
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 596,
+     "game_x": 0.73,
+     "normal": 944,
+     "now": 436,
+     "type": "ML",
+     "x": 0.46
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.63,
+   "price_american": -170,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.63,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -190
+    },
+    "betrivers": {
+     "point": null,
+     "price": -215
+    },
+    "bovada": {
+     "point": null,
+     "price": -185
+    },
+    "draftkings": {
+     "point": null,
+     "price": -180
+    },
+    "fanatics": {
+     "point": null,
+     "price": -195
+    },
+    "fanduel": {
+     "point": null,
+     "price": -192
+    },
+    "kalshi": {
+     "point": null,
+     "price": -170
+    },
+    "novig": {
+     "point": null,
+     "price": -170
+    },
+    "polymarket": {
+     "point": null,
+     "price": -178
+    },
+    "prophetx": {
+     "point": null,
+     "price": -184
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC02GMUHP-HP"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "High Point",
+   "side_label": "High Point",
+   "size_x": 1.36,
+   "start_source": "odds",
+   "start_utc": "2026-12-03T00:00:00Z",
+   "surge_books": [
+    "novig"
+   ],
+   "teams": [
+    "George Mason",
+    "High Point"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-02T06:30:28Z",
    "base_depth": 84048,
    "best_price": 0.705,
@@ -52,9 +432,9 @@
     "volume_fp": 3.07
    },
    "ex_stats_close": {
-    "open_interest_fp": 10143.61,
-    "volume_24h_fp": 10350.8,
-    "volume_fp": 10775.51
+    "open_interest_fp": 10260.37,
+    "volume_24h_fp": 10352.18,
+    "volume_fp": 10892.27
    },
    "ex_stats_first": {
     "open_interest_fp": 5391.73,
@@ -455,9 +835,9 @@
     "volume_fp": 90.24
    },
    "ex_stats_close": {
-    "open_interest_fp": 15391.39,
+    "open_interest_fp": 15539.89,
     "volume_24h_fp": 12556.529999999999,
-    "volume_fp": 16304.189999999999
+    "volume_fp": 16452.69
    },
    "ex_stats_first": {
     "open_interest_fp": 7599.65,
