@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 1, 8:10 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 39.
+Updated Tue Dec 1, 8:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 39.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -14,7 +14,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 1 6:50PM | NCAAB | Arkansas vs North Carolina | moneyline: Arkansas | kalshi | $61k | -113 | ✅ novig,prophetx |  | +1.0c |  | pending |
 | Dec 1 6:30PM | NCAAB | Brown @ Rhode Island | moneyline: URI (0) | novig | $55k | -545 | ✅ kalshi | ❌ | +0.5c |  | pending |
 | Dec 1 4:10PM | NCAAB | Florida St. vs Tennessee: Spread | spread: Tennessee wins by over 5.5 points | kalshi | $27k | +104 |  |  | +1.0c | yes | pending |
-| Dec 1 2:40PM | NCAAB | Wake Forest @ LSU | moneyline: LSU (0) | novig | $27k | -506 | ✅ kalshi | ❌ | +0.5c | yes | pending |
+| Dec 1 2:40PM | NCAAB | Wake Forest @ LSU | moneyline: LSU (0) | novig | $27k | -506 | ✅ kalshi | ❌ | +0.0c | yes | pending |
 | Dec 1 2:10PM | NCAAB | Pittsburgh @ Missouri | moneyline: MIZ (0) | novig | $30k | -292 |  |  | +0.5c |  | pending |
 | Dec 1 1:00PM | NCAAB | Northern Iowa vs Kansas: Spread | spread: NOT Kansas wins by over 28.5 points | kalshi | $25k | -100 |  | ✅ | +1.0c |  | pending |
 | Dec 1 1:00PM | NCAAB | Belmont vs Western Kentucky: Spread | spread: NOT Western Kentucky wins by over 7.5 points | kalshi | $27k | +104 |  |  | +3.0c |  | pending |
