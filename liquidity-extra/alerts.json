@@ -1,6 +1,399 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-02T06:30:28Z",
+   "base_depth": 84048,
+   "best_price": 0.705,
+   "best_price_american": -239,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.71,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-02",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 3469,
+     "new_this_side": 27679,
+     "other_side": 14929,
+     "other_side_all_levels": 36654,
+     "ratio": 2.5,
+     "this_side": 36741,
+     "this_side_all_levels": 120860
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "VAN (0)",
+     "price": 0.705,
+     "this_side": 2671
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Vanderbilt",
+     "price": 0.7143,
+     "this_side": 1636
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 5394.8,
+    "volume_24h_fp": 5651.719999999999,
+    "volume_fp": 6026.700000000001
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 3.07,
+    "volume_24h_fp": 32.49,
+    "volume_fp": 3.07
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 5391.73,
+    "volume_24h_fp": 5619.23,
+    "volume_fp": 6023.629999999999
+   },
+   "fade_price": 0.31,
+   "first_seen_utc": "2026-12-02T06:20:24Z",
+   "game": "Vanderbilt vs Notre Dame",
+   "game_surge_books": [],
+   "game_x": 1.36,
+   "key": "kalshi|KXNCAAMBGAME-26DEC02VANND|ml|0",
+   "lead_min": 1065,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 27679,
+   "new_x": 0.4,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 5394.8,
+      "volume_24h_fp": 5651.719999999999,
+      "volume_fp": 6026.700000000001
+     },
+     "game_normal": 88841,
+     "game_x": 1.36,
+     "normal": 69267,
+     "now": 120860,
+     "type": "ML",
+     "x": 1.74
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 1833993.0,
+      "volume": 2057690.0
+     },
+     "game_normal": 5876,
+     "game_x": 0.94,
+     "normal": 2672,
+     "now": 5522,
+     "type": "ML",
+     "x": 2.07
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 1169,
+     "game_x": 1.74,
+     "normal": 972,
+     "now": 2036,
+     "type": "ML",
+     "x": 2.09
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.71,
+   "price_american": -245,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.71,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -250
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -260
+    },
+    "betrivers": {
+     "point": null,
+     "price": -295
+    },
+    "betus": {
+     "point": null,
+     "price": -260
+    },
+    "bovada": {
+     "point": null,
+     "price": -260
+    },
+    "circasports": {
+     "point": null,
+     "price": -270
+    },
+    "draftkings": {
+     "point": null,
+     "price": -290
+    },
+    "fanatics": {
+     "point": null,
+     "price": -280
+    },
+    "fanduel": {
+     "point": null,
+     "price": -245
+    },
+    "kalshi": {
+     "point": null,
+     "price": -245
+    },
+    "lowvig": {
+     "point": null,
+     "price": -260
+    },
+    "novig": {
+     "point": null,
+     "price": -239
+    },
+    "polymarket": {
+     "point": null,
+     "price": -245
+    },
+    "prophetx": {
+     "point": null,
+     "price": -250
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -267
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC02VANND-VAN"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Vanderbilt",
+   "side_label": "Vanderbilt",
+   "size_x": 1.74,
+   "start_source": "odds",
+   "start_utc": "2026-12-03T00:15:00Z",
+   "surge_books": [
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "Vanderbilt",
+    "Notre Dame"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-12-02T06:30:28Z",
+   "base_depth": 40682,
+   "best_price": 0.675,
+   "best_price_american": -208,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.68,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-02",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 4016,
+     "new_this_side": 26579,
+     "other_side": 5585,
+     "other_side_all_levels": 21407,
+     "ratio": 3.0,
+     "this_side": 17001,
+     "this_side_all_levels": 68005
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "UAB (0)",
+     "price": 0.675,
+     "this_side": 1990
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "UAB",
+     "price": 0.6825,
+     "this_side": 1144
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 184.14,
+    "volume_24h_fp": 181.58,
+    "volume_fp": 184.14
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 0.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 184.14,
+    "volume_24h_fp": 181.58,
+    "volume_fp": 184.14
+   },
+   "fade_price": 0.33,
+   "first_seen_utc": "2026-12-02T06:20:24Z",
+   "game": "Samford vs UAB",
+   "game_surge_books": [],
+   "game_x": 1.57,
+   "key": "kalshi|KXNCAAMBGAME-26DEC02SAMUAB|ml|1",
+   "lead_min": 1080,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 26579,
+   "new_x": 0.38,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 184.14,
+      "volume_24h_fp": 181.58,
+      "volume_fp": 184.14
+     },
+     "game_normal": 43359,
+     "game_x": 1.57,
+     "normal": 69267,
+     "now": 68005,
+     "type": "ML",
+     "x": 0.98
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 38924.0,
+      "volume": 38924.0
+     },
+     "game_normal": 4285,
+     "game_x": 1.06,
+     "normal": 2672,
+     "now": 4527,
+     "type": "ML",
+     "x": 1.69
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 948,
+     "game_x": 1.85,
+     "normal": 972,
+     "now": 1756,
+     "type": "ML",
+     "x": 1.81
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.68,
+   "price_american": -213,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.68,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -225
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -215
+    },
+    "betrivers": {
+     "point": null,
+     "price": -275
+    },
+    "betus": {
+     "point": null,
+     "price": -215
+    },
+    "bovada": {
+     "point": null,
+     "price": -230
+    },
+    "circasports": {
+     "point": null,
+     "price": -220
+    },
+    "draftkings": {
+     "point": null,
+     "price": -225
+    },
+    "fanatics": {
+     "point": null,
+     "price": -220
+    },
+    "fanduel": {
+     "point": null,
+     "price": -225
+    },
+    "kalshi": {
+     "point": null,
+     "price": -213
+    },
+    "lowvig": {
+     "point": null,
+     "price": -215
+    },
+    "novig": {
+     "point": null,
+     "price": -208
+    },
+    "polymarket": {
+     "point": null,
+     "price": -213
+    },
+    "prophetx": {
+     "point": null,
+     "price": -215
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC02SAMUAB-UAB"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "UAB",
+   "side_label": "UAB",
+   "size_x": 0.98,
+   "start_source": "odds",
+   "start_utc": "2026-12-03T00:30:00Z",
+   "surge_books": [],
+   "teams": [
+    "Samford",
+    "UAB"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-02T03:40:27Z",
    "base_depth": 66257,
    "best_price": 0.7971,
@@ -14,8 +407,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.79,
-   "clv_cents": 0.0,
+   "close_price": 0.78,
+   "clv_cents": -1.0,
    "confirmed_after_min": 10,
    "date": "2026-12-02",
    "depth_by_book": {
@@ -46,9 +439,9 @@
     "volume_fp": 90.24
    },
    "ex_stats_close": {
-    "open_interest_fp": 10378.19,
-    "volume_24h_fp": 7512.0,
-    "volume_fp": 11290.990000000002
+    "open_interest_fp": 14537.490000000002,
+    "volume_24h_fp": 7542.09,
+    "volume_fp": 15450.29
    },
    "ex_stats_first": {
     "open_interest_fp": 7599.65,
