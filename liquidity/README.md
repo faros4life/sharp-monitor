@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 1, 8:55 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 68.
+Updated Tue Dec 1, 9:00 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 69.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 1 9:00PM | NBA | Utah vs Golden State: Spread | spread: NOT Golden State wins by over 4.5 points | kalshi | $25k | -104 | ✅ novig |  | +0.0c |  | pending |
 | Dec 1 8:06PM | NBA | New York vs Milwaukee | moneyline: New York | kalshi | $38k | -285 |  |  | -1.0c |  | pending |
 | Dec 1 8:06PM | NBA | Los Angeles L vs New Orleans | moneyline: Los Angeles L | kalshi | $40k | -335 |  |  | +0.0c |  | pending |
 | Dec 1 8:06PM | NBA | Indiana vs Atlanta | moneyline: Atlanta | kalshi | $36k | -223 |  |  | +1.0c |  | pending |
@@ -23,7 +24,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 1 6:26PM | NHL | Buffalo Sabres @ Edmonton Oilers | moneyline: BUF (0) | novig | $33k | +133 |  |  | +1.5c | yes | pending |
 | Dec 1 6:20PM | NBA | Indiana vs Cleveland: Spread | spread: Cleveland wins by over 1.5 points | kalshi | $102k | -104 |  | ❌ | +0.0c | yes | pending |
 | Dec 1 6:10PM | NBA | Brooklyn vs Oklahoma City | moneyline: Oklahoma City | kalshi | $26k | -456 |  |  | +1.0c | yes | pending |
-| Dec 1 5:40PM | NBA | Denver vs Philadelphia | moneyline: Denver | kalshi | $31k | -213 |  |  | +0.0c | yes | pending |
+| Dec 1 5:40PM | NBA | Denver vs Philadelphia | moneyline: Denver | kalshi | $31k | -213 |  |  | -1.0c | yes | pending |
 | Dec 1 5:30PM | NBA | New York Knicks @ Chicago Bulls | spread: CHI +8.5 (8.5) | novig | $29k | -111 | ✅ kalshi |  | -2.0c | yes | pending |
 | Dec 1 5:26PM | NBA | Indiana vs Cleveland: Spread | spread: NOT Cleveland wins by over 1.5 points | kalshi | $29k | +104 | ✅ novig | ✅ | +1.0c |  | pending |
 | Dec 1 5:05PM | NHL | San Jose vs New Jersey: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $39k | -100 | ✅ novig,prophetx |  | +1.0c |  | pending |
@@ -66,7 +67,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 1 12:25AM | NHL | Vancouver vs Washington | moneyline: Washington | kalshi | $52k | -300 | ✅ novig |  | +3.0c | yes | pending |
 | Nov 30 10:10PM | NHL | Minnesota vs Anaheim | moneyline: Minnesota | kalshi | $28k | -156 | ✅ novig |  | -3.0c |  | pending |
 | Nov 30 9:50PM | NHL | Dallas vs Seattle | moneyline: Dallas | kalshi | $26k | -156 | ✅ novig |  | +4.0c |  | pending |
-| Nov 30 9:10PM | NBA | Minnesota vs Portland | moneyline: Portland | kalshi | $41k | -117 |  |  | +4.0c | yes | pending |
+| Nov 30 9:10PM | NBA | Minnesota vs Portland | moneyline: Portland | kalshi | $41k | -117 |  |  | +3.0c | yes | pending |
 | Nov 30 8:35PM | NHL | Montreal vs Utah: Spread | spread: Montreal wins by over 1.5 goals | kalshi | $65k | +212 |  |  | +0.0c |  | L |
 | Nov 30 7:45PM | NBA | Memphis vs Philadelphia | moneyline: Philadelphia | kalshi | $71k | -203 | ✅ novig |  | -6.0c | yes | pending |
 | Nov 30 7:40PM | NFL | Carolina Panthers at Tampa Bay Buccaneers | moneyline: Tampa Bay Buccaneers | prophetx | $72k | -172 | ✅ kalshi,novig | ✅ | +0.0c |  | L |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 29 12:25AM | NFL | Washington vs Arizona: Total Points | total: NOT Over 41.5 points | kalshi | $37k | +104 |  |  | +0.0c |  | L |
 | Nov 29 12:25AM | NFL | Washington vs Arizona | moneyline: Washington | kalshi | $355k | -285 | ✅ novig,prophetx |  | -1.0c |  | W |
 | Nov 29 12:15AM | NFL | Tennessee vs Jacksonville: Total Points | total: Over 48.5 points | kalshi | $30k | +104 | ✅ novig |  | -4.0c | yes | W |
-| Nov 28 11:20PM | NFL | Washington Commanders @ Arizona Cardinals | spread: ARI +6.5 (6.5) | novig | $28k | -102 | ✅ kalshi,prophetx |  | +2.0c | yes | L |
