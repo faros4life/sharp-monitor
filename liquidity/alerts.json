@@ -45,6 +45,11 @@
     "volume_24h_fp": 1.41,
     "volume_fp": 16.94
    },
+   "ex_stats_close": {
+    "open_interest_fp": 2223.65,
+    "volume_24h_fp": 1232.1999999999998,
+    "volume_fp": 2408.57
+   },
    "ex_stats_first": {
     "open_interest_fp": 2206.71,
     "volume_24h_fp": 1230.79,
@@ -1005,9 +1010,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 12600.31,
+    "open_interest_fp": 12660.31,
     "volume_24h_fp": 8855.72,
-    "volume_fp": 13212.060000000001
+    "volume_fp": 13272.06
    },
    "ex_stats_first": {
     "open_interest_fp": 10085.2,
@@ -1134,9 +1139,9 @@
     "volume_fp": 158.23
    },
    "ex_stats_close": {
-    "open_interest_fp": 10819.83,
+    "open_interest_fp": 10832.61,
     "volume_24h_fp": 10386.93,
-    "volume_fp": 11124.2
+    "volume_fp": 11136.98
    },
    "ex_stats_first": {
     "open_interest_fp": 7427.46,
@@ -2457,9 +2462,9 @@
     "volume_fp": 55.75
    },
    "ex_stats_close": {
-    "open_interest_fp": 26412.11,
+    "open_interest_fp": 26409.73,
     "volume_24h_fp": 26693.23,
-    "volume_fp": 29498.8
+    "volume_fp": 29503.519999999997
    },
    "ex_stats_first": {
     "open_interest_fp": 17997.11,
@@ -2826,10 +2831,12 @@
     "volume": 6667816.0
    },
    "fade_price": 0.575,
+   "fade_units": 0.74,
    "first_seen_utc": "2026-12-01T23:20:25Z",
    "game": "Buffalo Sabres @ Edmonton Oilers",
    "game_surge_books": [],
    "game_x": 1.77,
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a224df-aa3f-7cc0-afc0-17855f621e92\", \"outcome_id\": \"01a224df-aa3f-7cc0-afc0-17a9082b49e5\"}",
    "lead_min": 94,
    "league": "NHL",
@@ -2961,12 +2968,13 @@
     "market_id": "01a224df-aa3f-7cc0-afc0-17855f621e92",
     "outcome_id": "01a224df-aa3f-7cc0-afc0-17a9082b49e5"
    },
-   "result": null,
+   "result": "L",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 12,
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Buffalo Sabres",
@@ -2983,7 +2991,7 @@
     "Edmonton Oilers"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-01T23:20:25Z",
@@ -3242,9 +3250,9 @@
     "volume_fp": 527.51
    },
    "ex_stats_close": {
-    "open_interest_fp": 10881.119999999999,
+    "open_interest_fp": 11024.23,
     "volume_24h_fp": 12827.83,
-    "volume_fp": 14329.49
+    "volume_fp": 14472.599999999999
    },
    "ex_stats_first": {
     "open_interest_fp": 3508.92,
@@ -3340,8 +3348,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.69,
-   "clv_cents": 1.0,
+   "close_price": 0.68,
+   "clv_cents": 0.0,
    "confirmed_after_min": 5,
    "date": "2026-12-02",
    "depth_by_book": {
@@ -3372,9 +3380,9 @@
     "volume_fp": 495.5
    },
    "ex_stats_close": {
-    "open_interest_fp": 44008.5,
+    "open_interest_fp": 44175.96000000001,
     "volume_24h_fp": 38845.4,
-    "volume_fp": 46678.67
+    "volume_fp": 47425.03
    },
    "ex_stats_first": {
     "open_interest_fp": 17992.07,
@@ -3508,10 +3516,12 @@
     "volume": 2583549.0
    },
    "fade_price": 0.48,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-01T22:26:18Z",
    "game": "New York Knicks @ Chicago Bulls",
    "game_surge_books": [],
    "game_x": 1.71,
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a22f2a-2672-7333-8ba7-3e02d68768f0\", \"outcome_id\": \"01a22f2a-2672-7333-8ba7-3e10f404dedf\"}",
    "lead_min": 150,
    "league": "NBA",
@@ -3630,14 +3640,15 @@
     "market_id": "01a22f2a-2672-7333-8ba7-3e02d68768f0",
     "outcome_id": "01a22f2a-2672-7333-8ba7-3e10f404dedf"
    },
-   "result": null,
+   "result": "W",
    "rule_met": true,
    "second_book": [
     "kalshi"
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 12,
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Chicago Bulls",
@@ -3654,7 +3665,7 @@
     "Chicago Bulls"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.9
   },
   {
    "alerted_utc": "2026-12-01T22:26:18Z",
@@ -5203,9 +5214,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 3885.9300000000003,
+    "open_interest_fp": 3915.7299999999996,
     "volume_24h_fp": 3046.55,
-    "volume_fp": 4240.47
+    "volume_fp": 4302.98
    },
    "ex_stats_first": {
     "open_interest_fp": 2706.56,
@@ -5553,7 +5564,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [
     "Houston Rockets -5.5 (-115)"
    ],
@@ -5781,6 +5792,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Phoenix Suns",
@@ -8498,9 +8510,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 22907.96,
+    "open_interest_fp": 23731.690000000002,
     "volume_24h_fp": 17618.74,
-    "volume_fp": 25122.42
+    "volume_fp": 25947.36
    },
    "ex_stats_first": {
     "open_interest_fp": 10256.599999999999,
@@ -8628,9 +8640,9 @@
     "volume_fp": 59.53
    },
    "ex_stats_close": {
-    "open_interest_fp": 19167.71,
+    "open_interest_fp": 19183.07,
     "volume_24h_fp": 18185.77,
-    "volume_fp": 22711.46
+    "volume_fp": 22726.82
    },
    "ex_stats_first": {
     "open_interest_fp": 6163.1,
@@ -11076,12 +11088,14 @@
     "volume": 3495875.0
    },
    "fade_price": 0.25,
+   "fade_units": 3.0,
    "first_seen_utc": "2026-12-01T07:25:54Z",
    "game": "New York Knicks @ Chicago Bulls",
    "game_surge_books": [
     "novig"
    ],
    "game_x": 9.63,
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a224df-5928-7563-8513-55a1d93b5c5c\", \"outcome_id\": \"01a224df-5928-7563-8513-55cfe82f44c7\"}",
    "lead_min": 1050,
    "league": "NBA",
@@ -11209,14 +11223,15 @@
     "market_id": "01a224df-5928-7563-8513-55a1d93b5c5c",
     "outcome_id": "01a224df-5928-7563-8513-55cfe82f44c7"
    },
-   "result": null,
+   "result": "L",
    "rule_met": true,
    "second_book": [
     "kalshi"
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 12,
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "New York Knicks",
@@ -11234,7 +11249,7 @@
     "Chicago Bulls"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-01T06:00:31Z",
@@ -11586,6 +11601,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "OVER",
@@ -14130,7 +14146,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 5,
+   "settle_tries": 6,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Houston",

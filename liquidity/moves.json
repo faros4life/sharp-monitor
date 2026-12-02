@@ -102,8 +102,8 @@
    "best_price": 0.455,
    "best_price_book": "novig",
    "book": "kalshi",
-   "close_price": 0.45,
-   "clv_cents": 0.0,
+   "close_price": 0.46,
+   "clv_cents": 1.0,
    "date": "2026-12-02",
    "dir": "RAISE",
    "ex_stats": {
@@ -112,9 +112,9 @@
     "volume_fp": 409.01
    },
    "ex_stats_close": {
-    "open_interest_fp": 387.75,
+    "open_interest_fp": 451.62,
     "volume_24h_fp": 346.03,
-    "volume_fp": 411.14
+    "volume_fp": 475.01
    },
    "first_play": false,
    "game": "Winnipeg vs Utah",
@@ -165,9 +165,9 @@
     "volume_fp": 15286.49
    },
    "ex_stats_close": {
-    "open_interest_fp": 19167.71,
+    "open_interest_fp": 19183.07,
     "volume_24h_fp": 18185.77,
-    "volume_fp": 22711.46
+    "volume_fp": 22726.82
    },
    "first_play": false,
    "game": "Charlotte vs Boston",
@@ -671,8 +671,8 @@
    "best_price": 0.68,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.69,
-   "clv_cents": 1.0,
+   "close_price": 0.675,
+   "clv_cents": -0.5,
    "date": "2026-12-02",
    "dir": "RAISE",
    "ex_stats": {
@@ -801,7 +801,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Houston Rockets",
    "side_label": "Houston Rockets -6 (-6)",
    "side_raw": 1,
@@ -973,9 +973,9 @@
     "volume_fp": 2811.1
    },
    "ex_stats_close": {
-    "open_interest_fp": 3885.9300000000003,
+    "open_interest_fp": 3915.7299999999996,
     "volume_24h_fp": 3046.55,
-    "volume_fp": 4240.47
+    "volume_fp": 4302.98
    },
    "first_play": false,
    "game": "Pittsburgh vs St. Louis",
@@ -1090,7 +1090,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Toronto Raptors",
    "side_label": "Toronto Raptors +6 (+6)",
    "side_raw": 0,
@@ -1606,7 +1606,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Toronto Raptors",
    "side_label": "Toronto Raptors +6 (+6)",
    "side_raw": 0,
@@ -1653,7 +1653,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Houston Rockets",
    "side_label": "Houston Rockets -6 (-6)",
    "side_raw": 1,
@@ -1705,7 +1705,7 @@
     "outcome_id": "01a22fb1-048c-7d12-9705-58a177301c81"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Houston Rockets",
    "side_label": "HOU -5.5 (-5.5)",
    "side_raw": 1,
@@ -1886,6 +1886,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "New York Knicks at Chicago Bulls",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 8.0, \"px_event\": 1704784119, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 404,
    "league": "NBA",
@@ -1906,8 +1907,9 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "New York Knicks",
    "side_label": "New York Knicks -8 (-8)",
    "side_raw": 0,
@@ -1917,7 +1919,7 @@
     "New York Knicks",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.07
   },
   {
@@ -1933,6 +1935,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "New York Knicks at Chicago Bulls",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 8.0, \"px_event\": 1704784119, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 404,
    "league": "NBA",
@@ -1953,8 +1956,9 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "Chicago Bulls",
    "side_label": "Chicago Bulls +8 (+8)",
    "side_raw": 1,
@@ -1964,7 +1968,7 @@
     "New York Knicks",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": 0.97,
    "x": 0.08
   },
   {
@@ -1987,6 +1991,7 @@
    },
    "first_play": false,
    "game": "New York Knicks @ Chicago Bulls",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a22f2a-2672-7333-8ba7-3e02d68768f0\", \"outcome_id\": \"01a22f2a-2672-7333-8ba7-3e2ea2f428cd\"}",
    "lead_min": 404,
    "league": "NBA",
@@ -2005,8 +2010,9 @@
     "market_id": "01a22f2a-2672-7333-8ba7-3e02d68768f0",
     "outcome_id": "01a22f2a-2672-7333-8ba7-3e2ea2f428cd"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "New York Knicks",
    "side_label": "NYK -8.5 (8.5)",
    "side_raw": 0,
@@ -2016,7 +2022,7 @@
     "New York Knicks",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.34
   },
   {
@@ -2039,6 +2045,7 @@
    },
    "first_play": false,
    "game": "New York Knicks @ Chicago Bulls",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a22f2a-2672-7333-8ba7-3e02d68768f0\", \"outcome_id\": \"01a22f2a-2672-7333-8ba7-3e10f404dedf\"}",
    "lead_min": 404,
    "league": "NBA",
@@ -2057,8 +2064,9 @@
     "market_id": "01a22f2a-2672-7333-8ba7-3e02d68768f0",
     "outcome_id": "01a22f2a-2672-7333-8ba7-3e10f404dedf"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "Chicago Bulls",
    "side_label": "CHI +8.5 (8.5)",
    "side_raw": 1,
@@ -2068,7 +2076,7 @@
     "New York Knicks",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": 0.94,
    "x": 0.23
   },
   {
@@ -2084,6 +2092,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "New York Knicks at Chicago Bulls",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704784119, \"px_market\": 219, \"side\": \"0\"}",
    "lead_min": 404,
    "league": "NBA",
@@ -2104,8 +2113,9 @@
     "px_market": 219,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "New York Knicks",
    "side_label": "New York Knicks",
    "side_raw": 0,
@@ -2115,7 +2125,7 @@
     "New York Knicks",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.06
   },
   {
@@ -2131,6 +2141,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "New York Knicks at Chicago Bulls",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704784119, \"px_market\": 219, \"side\": \"1\"}",
    "lead_min": 404,
    "league": "NBA",
@@ -2151,8 +2162,9 @@
     "px_market": 219,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "Chicago Bulls",
    "side_label": "Chicago Bulls",
    "side_raw": 1,
@@ -2162,7 +2174,7 @@
     "New York Knicks",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": 2.79,
    "x": 0.18
   },
   {
@@ -2585,6 +2597,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "New York Knicks at Chicago Bulls",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 8.0, \"px_event\": 1704784119, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 440,
    "league": "NBA",
@@ -2605,8 +2618,9 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "New York Knicks",
    "side_label": "New York Knicks -8 (-8)",
    "side_raw": 0,
@@ -2616,7 +2630,7 @@
     "New York Knicks",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.11
   },
   {
@@ -2632,6 +2646,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "New York Knicks at Chicago Bulls",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 8.0, \"px_event\": 1704784119, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 440,
    "league": "NBA",
@@ -2652,8 +2667,9 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "Chicago Bulls",
    "side_label": "Chicago Bulls +8 (+8)",
    "side_raw": 1,
@@ -2663,7 +2679,7 @@
     "New York Knicks",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": 1.01,
    "x": 2.04
   },
   {
@@ -2700,6 +2716,7 @@
     "side": "OVER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "over 222.5 (222.5)",
    "side_raw": "OVER",
@@ -2925,8 +2942,8 @@
    "best_price": 0.365,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.32,
-   "clv_cents": -4.5,
+   "close_price": 0.33,
+   "clv_cents": -3.5,
    "date": "2026-12-02",
    "dir": "RAISE",
    "ex_stats": {
@@ -3364,6 +3381,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Buffalo Sabres at Edmonton Oilers",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 6.5, \"px_event\": 1704783660, \"px_market\": 412, \"side\": \"OVER\"}",
    "lead_min": 514,
    "league": "NHL",
@@ -3384,8 +3402,9 @@
     "px_market": 412,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "OVER",
    "side_label": "over 6.5 (6.5)",
    "side_raw": "OVER",
@@ -3395,7 +3414,7 @@
     "Buffalo Sabres",
     "Edmonton Oilers"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.45
   },
   {
@@ -3856,9 +3875,9 @@
     "volume_fp": 179.57
    },
    "ex_stats_close": {
-    "open_interest_fp": 387.75,
+    "open_interest_fp": 451.62,
     "volume_24h_fp": 346.03,
-    "volume_fp": 411.14
+    "volume_fp": 475.01
    },
    "first_play": false,
    "game": "Winnipeg vs Utah",
@@ -4373,6 +4392,7 @@
     "side": "UNDER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "under 222.5 (222.5)",
    "side_raw": "UNDER",
@@ -4573,7 +4593,7 @@
     "outcome_id": "01a22fb1-048c-7d12-9705-5874ad9b708c"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Houston Rockets",
    "side_label": "HOU -6.5 (-6.5)",
    "side_raw": 1,
@@ -5559,8 +5579,8 @@
    "best_price": 0.635,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.69,
-   "clv_cents": 5.5,
+   "close_price": 0.675,
+   "clv_cents": 4.0,
    "date": "2026-12-02",
    "dir": "DROP",
    "ex_stats": {
@@ -5689,6 +5709,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Los Angeles Clippers",
    "side_label": "Los Angeles Clippers +7 (+7)",
    "side_raw": 0,
@@ -5735,6 +5756,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Phoenix Suns",
    "side_label": "Phoenix Suns -7 (-7)",
    "side_raw": 1,
@@ -5884,6 +5906,7 @@
     "outcome_id": "01a22f30-6296-75e3-912f-aab10e5029ef"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 222.5 (222.5)",
    "side_raw": "UNDER",
@@ -5930,6 +5953,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Phoenix Suns",
    "side_label": "Phoenix Suns",
    "side_raw": 1,
@@ -5955,6 +5979,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "New York Knicks at Chicago Bulls",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704784119, \"px_market\": 219, \"side\": \"0\"}",
    "lead_min": 670,
    "league": "NBA",
@@ -5975,8 +6000,9 @@
     "px_market": 219,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "New York Knicks",
    "side_label": "New York Knicks",
    "side_raw": 0,
@@ -5986,7 +6012,7 @@
     "New York Knicks",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.03
   },
   {
@@ -6161,6 +6187,7 @@
     "side": "UNDER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "under 222 (222)",
    "side_raw": "UNDER",
@@ -6390,8 +6417,8 @@
     "volume": 7742.0
    },
    "ex_stats_close": {
-    "openInterest": 1543280.0,
-    "volume": 1722472.0
+    "openInterest": 1543480.0,
+    "volume": 1722672.0
    },
    "first_play": true,
    "game": "Tampa Bay Lightning @ Montreal Canadiens",
@@ -6519,7 +6546,7 @@
     "outcome_id": "01a22fb1-048c-7d12-9705-557f849abb25"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "OVER",
    "side_label": "Over 215.5 (215.5)",
    "side_raw": "OVER",
@@ -6663,7 +6690,7 @@
     "outcome_id": "01a22fb1-048c-7d12-9705-55869a5980da"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "UNDER",
    "side_label": "Under 215.5 (215.5)",
    "side_raw": "UNDER",
@@ -6696,6 +6723,7 @@
    },
    "first_play": false,
    "game": "New York Knicks @ Chicago Bulls",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a22f2a-2672-7333-8ba7-3e02d68768f0\", \"outcome_id\": \"01a22f2a-2672-7333-8ba7-3e2ea2f428cd\"}",
    "lead_min": 704,
    "league": "NBA",
@@ -6714,8 +6742,9 @@
     "market_id": "01a22f2a-2672-7333-8ba7-3e02d68768f0",
     "outcome_id": "01a22f2a-2672-7333-8ba7-3e2ea2f428cd"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "New York Knicks",
    "side_label": "NYK -8.5 (8.5)",
    "side_raw": 0,
@@ -6725,7 +6754,7 @@
     "New York Knicks",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.02
   },
   {
@@ -6915,6 +6944,7 @@
     "outcome_id": "01a22f30-6296-75e3-912f-ac9eb60a4b06"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Los Angeles Clippers",
    "side_label": "LAC +6.5 (-6.5)",
    "side_raw": 0,
@@ -6966,6 +6996,7 @@
     "outcome_id": "01a22f30-6296-75e3-912f-ac813e5b12a7"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Phoenix Suns",
    "side_label": "PHX -6.5 (-6.5)",
    "side_raw": 1,
@@ -7101,6 +7132,7 @@
    },
    "first_play": false,
    "game": "New York Knicks @ Chicago Bulls",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a22f27-3a66-7f13-8e77-fa2529731508\", \"outcome_id\": \"01a22f27-3a66-7f13-8e77-fa4d6c7f6acf\"}",
    "lead_min": 714,
    "league": "NBA",
@@ -7119,8 +7151,9 @@
     "market_id": "01a22f27-3a66-7f13-8e77-fa2529731508",
     "outcome_id": "01a22f27-3a66-7f13-8e77-fa4d6c7f6acf"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "UNDER",
    "side_label": "Under 221.5 (221.5)",
    "side_raw": "UNDER",
@@ -7130,7 +7163,7 @@
     "New York Knicks",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.22
   },
   {
@@ -7153,6 +7186,7 @@
    },
    "first_play": false,
    "game": "Colorado Avalanche @ Boston Bruins",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a22531-a28e-7602-9c1b-5c9bae246680\", \"outcome_id\": \"01a22531-a28e-7602-9c1b-5cafcbe1f8ae\"}",
    "lead_min": 714,
    "league": "NHL",
@@ -7171,8 +7205,9 @@
     "market_id": "01a22531-a28e-7602-9c1b-5c9bae246680",
     "outcome_id": "01a22531-a28e-7602-9c1b-5cafcbe1f8ae"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "Boston Bruins",
    "side_label": "BOS +1.5 (1.5)",
    "side_raw": 1,
@@ -7182,7 +7217,7 @@
     "Colorado Avalanche",
     "Boston Bruins"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.17
   },
   {
@@ -7198,6 +7233,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Buffalo Sabres at Edmonton Oilers",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704783660, \"px_market\": 406, \"side\": \"1\"}",
    "lead_min": 714,
    "league": "NHL",
@@ -7218,8 +7254,9 @@
     "px_market": 406,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "Edmonton Oilers",
    "side_label": "Edmonton Oilers",
    "side_raw": 1,
@@ -7229,7 +7266,7 @@
     "Buffalo Sabres",
     "Edmonton Oilers"
    ],
-   "units_flat": null,
+   "units_flat": 0.74,
    "x": 2.32
   },
   {
@@ -7345,8 +7382,8 @@
     "volume": 7742.0
    },
    "ex_stats_close": {
-    "openInterest": 1543280.0,
-    "volume": 1722472.0
+    "openInterest": 1543480.0,
+    "volume": 1722672.0
    },
    "first_play": true,
    "game": "Tampa Bay Lightning @ Montreal Canadiens",
@@ -7394,6 +7431,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Colorado Avalanche at Boston Bruins",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 6.0, \"px_event\": 1704783651, \"px_market\": 412, \"side\": \"OVER\"}",
    "lead_min": 719,
    "league": "NHL",
@@ -7414,8 +7452,9 @@
     "px_market": 412,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "OVER",
    "side_label": "over 6 (6)",
    "side_raw": "OVER",
@@ -7425,7 +7464,7 @@
     "Colorado Avalanche",
     "Boston Bruins"
    ],
-   "units_flat": null,
+   "units_flat": 0.95,
    "x": 2.06
   },
   {
@@ -7448,6 +7487,7 @@
    },
    "first_play": false,
    "game": "New York Knicks @ Chicago Bulls",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a22f2a-2672-7333-8ba7-3e02d68768f0\", \"outcome_id\": \"01a22f2a-2672-7333-8ba7-3e10f404dedf\"}",
    "lead_min": 719,
    "league": "NBA",
@@ -7466,8 +7506,9 @@
     "market_id": "01a22f2a-2672-7333-8ba7-3e02d68768f0",
     "outcome_id": "01a22f2a-2672-7333-8ba7-3e10f404dedf"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "Chicago Bulls",
    "side_label": "CHI +8.5 (8.5)",
    "side_raw": 1,
@@ -7477,7 +7518,7 @@
     "New York Knicks",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": 0.9,
    "x": 2.29
   },
   {
@@ -7941,6 +7982,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Colorado Avalanche at Boston Bruins",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 6.0, \"px_event\": 1704783651, \"px_market\": 412, \"side\": \"UNDER\"}",
    "lead_min": 780,
    "league": "NHL",
@@ -7961,8 +8003,9 @@
     "px_market": 412,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "UNDER",
    "side_label": "under 6 (6)",
    "side_raw": "UNDER",
@@ -7972,7 +8015,7 @@
     "Colorado Avalanche",
     "Boston Bruins"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.67
   },
   {
@@ -7988,6 +8031,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Buffalo Sabres at Edmonton Oilers",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 6.5, \"px_event\": 1704783660, \"px_market\": 412, \"side\": \"OVER\"}",
    "lead_min": 780,
    "league": "NHL",
@@ -8008,8 +8052,9 @@
     "px_market": 412,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "OVER",
    "side_label": "over 6.5 (6.5)",
    "side_raw": "OVER",
@@ -8019,7 +8064,7 @@
     "Buffalo Sabres",
     "Edmonton Oilers"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.47
   },
   {
@@ -8035,6 +8080,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Buffalo Sabres at Edmonton Oilers",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 6.5, \"px_event\": 1704783660, \"px_market\": 412, \"side\": \"UNDER\"}",
    "lead_min": 780,
    "league": "NHL",
@@ -8055,8 +8101,9 @@
     "px_market": 412,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "UNDER",
    "side_label": "under 6.5 (6.5)",
    "side_raw": "UNDER",
@@ -8066,7 +8113,7 @@
     "Buffalo Sabres",
     "Edmonton Oilers"
    ],
-   "units_flat": null,
+   "units_flat": 0.98,
    "x": 2.35
   },
   {
@@ -8508,6 +8555,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Colorado Avalanche at Boston Bruins",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704783651, \"px_market\": 406, \"side\": \"0\"}",
    "lead_min": 780,
    "league": "NHL",
@@ -8528,8 +8576,9 @@
     "px_market": 406,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "Colorado Avalanche",
    "side_label": "Colorado Avalanche",
    "side_raw": 0,
@@ -8539,7 +8588,7 @@
     "Colorado Avalanche",
     "Boston Bruins"
    ],
-   "units_flat": null,
+   "units_flat": 0.83,
    "x": 2.29
   },
   {
@@ -8555,6 +8604,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Colorado Avalanche at Boston Bruins",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704783651, \"px_market\": 406, \"side\": \"1\"}",
    "lead_min": 780,
    "league": "NHL",
@@ -8575,8 +8625,9 @@
     "px_market": 406,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "Boston Bruins",
    "side_label": "Boston Bruins",
    "side_raw": 1,
@@ -8586,7 +8637,7 @@
     "Colorado Avalanche",
     "Boston Bruins"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.48
   },
   {
@@ -8602,6 +8653,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Buffalo Sabres at Edmonton Oilers",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704783660, \"px_market\": 406, \"side\": \"0\"}",
    "lead_min": 780,
    "league": "NHL",
@@ -8622,8 +8674,9 @@
     "px_market": 406,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "Buffalo Sabres",
    "side_label": "Buffalo Sabres",
    "side_raw": 0,
@@ -8633,7 +8686,7 @@
     "Buffalo Sabres",
     "Edmonton Oilers"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.38
   },
   {
@@ -9018,6 +9071,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Los Angeles Clippers",
    "side_label": "Los Angeles Clippers +7 (+7)",
    "side_raw": 0,
@@ -9064,6 +9118,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Phoenix Suns",
    "side_label": "Phoenix Suns -7 (-7)",
    "side_raw": 1,
@@ -9156,6 +9211,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Los Angeles Clippers",
    "side_label": "Los Angeles Clippers",
    "side_raw": 0,
@@ -9230,6 +9286,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "New York Knicks at Chicago Bulls",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 8.5, \"px_event\": 1704784119, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 800,
    "league": "NBA",
@@ -9250,8 +9307,9 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "New York Knicks",
    "side_label": "New York Knicks -8.5 (-8.5)",
    "side_raw": 0,
@@ -9261,7 +9319,7 @@
     "New York Knicks",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 3.82
   },
   {
@@ -9277,6 +9335,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "New York Knicks at Chicago Bulls",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 8.5, \"px_event\": 1704784119, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 800,
    "league": "NBA",
@@ -9297,8 +9356,9 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "Chicago Bulls",
    "side_label": "Chicago Bulls +8.5 (+8.5)",
    "side_raw": 1,
@@ -9308,7 +9368,7 @@
     "New York Knicks",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": 0.92,
    "x": 4.56
   },
   {
@@ -9471,6 +9531,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "New York Knicks at Chicago Bulls",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704784119, \"px_market\": 219, \"side\": \"1\"}",
    "lead_min": 800,
    "league": "NBA",
@@ -9491,8 +9552,9 @@
     "px_market": 219,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "Chicago Bulls",
    "side_label": "Chicago Bulls",
    "side_raw": 1,
@@ -9502,7 +9564,7 @@
     "New York Knicks",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": 3.0,
    "x": 2.8
   },
   {
@@ -9742,7 +9804,7 @@
     "outcome_id": "01a22fb1-048c-7d12-9705-55bab3c0fa95"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "UNDER",
    "side_label": "Under 216.5 (216.5)",
    "side_raw": "UNDER",
@@ -9794,7 +9856,7 @@
     "outcome_id": "01a22fb1-048c-7d12-9705-55a71c4871e0"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "OVER",
    "side_label": "Over 216.5 (216.5)",
    "side_raw": "OVER",
@@ -9841,7 +9903,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Toronto Raptors",
    "side_label": "Toronto Raptors +7 (+7)",
    "side_raw": 0,
@@ -9888,7 +9950,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Houston Rockets",
    "side_label": "Houston Rockets -7 (-7)",
    "side_raw": 1,
@@ -10129,7 +10191,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Toronto Raptors",
    "side_label": "Toronto Raptors +6.5 (+6.5)",
    "side_raw": 0,
@@ -10176,7 +10238,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Houston Rockets",
    "side_label": "Houston Rockets -6.5 (-6.5)",
    "side_raw": 1,
@@ -10279,7 +10341,7 @@
     "outcome_id": "01a22fb1-048c-7d12-9705-5882b1b068cf"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Toronto Raptors",
    "side_label": "TOR +6.5 (-6.5)",
    "side_raw": 0,
@@ -10511,8 +10573,8 @@
     "volume": 3874.0
    },
    "ex_stats_close": {
-    "openInterest": 1543280.0,
-    "volume": 1722472.0
+    "openInterest": 1543480.0,
+    "volume": 1722672.0
    },
    "first_play": true,
    "game": "Tampa Bay Lightning @ Montreal Canadiens",
@@ -10562,8 +10624,8 @@
     "volume": 3874.0
    },
    "ex_stats_close": {
-    "openInterest": 1543280.0,
-    "volume": 1722472.0
+    "openInterest": 1543480.0,
+    "volume": 1722672.0
    },
    "first_play": true,
    "game": "Tampa Bay Lightning @ Montreal Canadiens",
@@ -10611,6 +10673,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "New York Knicks at Chicago Bulls",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 221.5, \"px_event\": 1704784119, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 860,
    "league": "NBA",
@@ -10631,8 +10694,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "OVER",
    "side_label": "over 221.5 (221.5)",
    "side_raw": "OVER",
@@ -10642,7 +10706,7 @@
     "New York Knicks",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": 0.94,
    "x": 0.4
   },
   {
@@ -10658,6 +10722,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "New York Knicks at Chicago Bulls",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 221.5, \"px_event\": 1704784119, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 860,
    "league": "NBA",
@@ -10678,8 +10743,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "UNDER",
    "side_label": "under 221.5 (221.5)",
    "side_raw": "UNDER",
@@ -10689,7 +10755,7 @@
     "New York Knicks",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.25
   },
   {
@@ -10973,6 +11039,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Phoenix Suns",
    "side_label": "Phoenix Suns -6.5 (-6.5)",
    "side_raw": 1,
@@ -11437,8 +11504,8 @@
    "best_price": 0.305,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.29,
-   "clv_cents": -1.5,
+   "close_price": 0.285,
+   "clv_cents": -2.0,
    "date": "2026-12-02",
    "dir": "RAISE",
    "ex_stats": {
@@ -11623,7 +11690,7 @@
     "outcome_id": "01a22fb1-048c-7d12-9705-55dbfaa0ff92"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "OVER",
    "side_label": "Over 217.5 (217.5)",
    "side_raw": "OVER",
@@ -11762,7 +11829,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Toronto Raptors",
    "side_label": "Toronto Raptors",
    "side_raw": 0,
@@ -11809,7 +11876,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Houston Rockets",
    "side_label": "Houston Rockets",
    "side_raw": 1,
@@ -11861,7 +11928,7 @@
     "outcome_id": "01a22fb1-048c-7d12-9705-55e8578f9191"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "UNDER",
    "side_label": "Under 217.5 (217.5)",
    "side_raw": "UNDER",
@@ -12338,8 +12405,8 @@
    "best_price": 0.375,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.32,
-   "clv_cents": -5.5,
+   "close_price": 0.33,
+   "clv_cents": -4.5,
    "date": "2026-12-02",
    "dir": "DROP",
    "ex_stats": {
@@ -12389,8 +12456,8 @@
    "best_price": 0.305,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.29,
-   "clv_cents": -1.5,
+   "close_price": 0.285,
+   "clv_cents": -2.0,
    "date": "2026-12-02",
    "dir": "DROP",
    "ex_stats": {
@@ -12675,7 +12742,7 @@
     "outcome_id": "01a22fb1-048c-7d12-9705-58b0dfd9210b"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Toronto Raptors",
    "side_label": "TOR +5.5 (-5.5)",
    "side_raw": 0,
@@ -12727,7 +12794,7 @@
     "outcome_id": "01a22fb1-048c-7d12-9705-58a177301c81"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Houston Rockets",
    "side_label": "HOU -5.5 (-5.5)",
    "side_raw": 1,
@@ -12779,7 +12846,7 @@
     "outcome_id": "01a22fb1-048c-7d12-9705-55dbfaa0ff92"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "OVER",
    "side_label": "Over 217.5 (217.5)",
    "side_raw": "OVER",
@@ -12812,6 +12879,7 @@
    },
    "first_play": false,
    "game": "New York Knicks @ Chicago Bulls",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a22f27-3a66-7f13-8e77-fa2529731508\", \"outcome_id\": \"01a22f27-3a66-7f13-8e77-fa34ec45c9af\"}",
    "lead_min": 1054,
    "league": "NBA",
@@ -12830,8 +12898,9 @@
     "market_id": "01a22f27-3a66-7f13-8e77-fa2529731508",
     "outcome_id": "01a22f27-3a66-7f13-8e77-fa34ec45c9af"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "OVER",
    "side_label": "Over 221.5 (221.5)",
    "side_raw": "OVER",
@@ -12841,7 +12910,7 @@
     "New York Knicks",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": 1.02,
    "x": 2.01
   },
   {
@@ -12983,7 +13052,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Houston Rockets",
    "side_label": "Houston Rockets",
    "side_raw": 1,
@@ -13030,7 +13099,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Toronto Raptors",
    "side_label": "Toronto Raptors",
    "side_raw": 0,
@@ -13256,6 +13325,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "New York Knicks at Chicago Bulls",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 221.5, \"px_event\": 1704784119, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 1120,
    "league": "NBA",
@@ -13276,8 +13346,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "OVER",
    "side_label": "over 221.5 (221.5)",
    "side_raw": "OVER",
@@ -13287,7 +13358,7 @@
     "New York Knicks",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": 1.0,
    "x": 2.08
   },
   {
@@ -13533,6 +13604,7 @@
     "outcome_id": "01a22f30-6296-75e3-912f-ac9eb60a4b06"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Los Angeles Clippers",
    "side_label": "LAC +6.5 (-6.5)",
    "side_raw": 0,
@@ -13584,6 +13656,7 @@
     "outcome_id": "01a22f30-6296-75e3-912f-ac813e5b12a7"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Phoenix Suns",
    "side_label": "PHX -6.5 (-6.5)",
    "side_raw": 1,
@@ -13616,6 +13689,7 @@
    },
    "first_play": false,
    "game": "New York Knicks @ Chicago Bulls",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a22f2a-2672-7333-8ba7-3ce197678c5b\", \"outcome_id\": \"01a22f2a-2672-7333-8ba7-3d0ae860438b\"}",
    "lead_min": 1130,
    "league": "NBA",
@@ -13634,8 +13708,9 @@
     "market_id": "01a22f2a-2672-7333-8ba7-3ce197678c5b",
     "outcome_id": "01a22f2a-2672-7333-8ba7-3d0ae860438b"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "New York Knicks",
    "side_label": "NYK -7.5 (7.5)",
    "side_raw": 0,
@@ -13645,7 +13720,7 @@
     "New York Knicks",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.31
   },
   {
@@ -13668,6 +13743,7 @@
    },
    "first_play": false,
    "game": "Colorado Avalanche @ Boston Bruins",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2251d-bd88-7210-a07f-e2924b75dbed\", \"outcome_id\": \"01a2251d-bd88-7210-a07f-e2a5ef6f50b1\"}",
    "lead_min": 1130,
    "league": "NHL",
@@ -13686,8 +13762,9 @@
     "market_id": "01a2251d-bd88-7210-a07f-e2924b75dbed",
     "outcome_id": "01a2251d-bd88-7210-a07f-e2a5ef6f50b1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "OVER",
    "side_label": "Over 6.5 (6.5)",
    "side_raw": "OVER",
@@ -13697,7 +13774,7 @@
     "Colorado Avalanche",
     "Boston Bruins"
    ],
-   "units_flat": null,
+   "units_flat": 1.15,
    "x": 0.16
   },
   {
@@ -14092,6 +14169,7 @@
    },
    "first_play": false,
    "game": "Colorado Avalanche @ Boston Bruins",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a224df-a98d-7ca2-a498-f1c63cfcb413\", \"outcome_id\": \"01a224df-a98d-7ca2-a498-f1df70990ea1\"}",
    "lead_min": 1130,
    "league": "NHL",
@@ -14110,8 +14188,9 @@
     "market_id": "01a224df-a98d-7ca2-a498-f1c63cfcb413",
     "outcome_id": "01a224df-a98d-7ca2-a498-f1df70990ea1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "Boston Bruins",
    "side_label": "BOS (0)",
    "side_raw": 1,
@@ -14121,7 +14200,7 @@
     "Colorado Avalanche",
     "Boston Bruins"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.39
   },
   {
@@ -14144,6 +14223,7 @@
    },
    "first_play": false,
    "game": "Buffalo Sabres @ Edmonton Oilers",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a224df-aa3f-7cc0-afc0-17855f621e92\", \"outcome_id\": \"01a224df-aa3f-7cc0-afc0-1795b0c15cf0\"}",
    "lead_min": 1130,
    "league": "NHL",
@@ -14162,8 +14242,9 @@
     "market_id": "01a224df-aa3f-7cc0-afc0-17855f621e92",
     "outcome_id": "01a224df-aa3f-7cc0-afc0-1795b0c15cf0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "Edmonton Oilers",
    "side_label": "EDM (0)",
    "side_raw": 1,
@@ -14173,7 +14254,7 @@
     "Buffalo Sabres",
     "Edmonton Oilers"
    ],
-   "units_flat": null,
+   "units_flat": 0.75,
    "x": 0.29
   },
   {
@@ -14502,6 +14583,7 @@
    },
    "first_play": true,
    "game": "New York Knicks @ Chicago Bulls",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a22f27-3a66-7f13-8e77-fa2529731508\", \"outcome_id\": \"01a22f27-3a66-7f13-8e77-fa4d6c7f6acf\"}",
    "lead_min": 1134,
    "league": "NBA",
@@ -14520,8 +14602,9 @@
     "market_id": "01a22f27-3a66-7f13-8e77-fa2529731508",
     "outcome_id": "01a22f27-3a66-7f13-8e77-fa4d6c7f6acf"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "UNDER",
    "side_label": "Under 221.5 (221.5)",
    "side_raw": "UNDER",
@@ -14531,7 +14614,7 @@
     "New York Knicks",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.28
   },
   {
@@ -14554,6 +14637,7 @@
    },
    "first_play": true,
    "game": "New York Knicks @ Chicago Bulls",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a22f27-3a66-7f13-8e77-fa2529731508\", \"outcome_id\": \"01a22f27-3a66-7f13-8e77-fa34ec45c9af\"}",
    "lead_min": 1134,
    "league": "NBA",
@@ -14572,8 +14656,9 @@
     "market_id": "01a22f27-3a66-7f13-8e77-fa2529731508",
     "outcome_id": "01a22f27-3a66-7f13-8e77-fa34ec45c9af"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "OVER",
    "side_label": "Over 221.5 (221.5)",
    "side_raw": "OVER",
@@ -14583,7 +14668,7 @@
     "New York Knicks",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": 1.07,
    "x": 0.28
   },
   {
@@ -14606,6 +14691,7 @@
    },
    "first_play": false,
    "game": "Buffalo Sabres @ Edmonton Oilers",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2251d-b5ea-7952-aad7-80834bdd9dcf\", \"outcome_id\": \"01a2251d-b5ea-7952-aad7-80a502cc43e4\"}",
    "lead_min": 1134,
    "league": "NHL",
@@ -14624,8 +14710,9 @@
     "market_id": "01a2251d-b5ea-7952-aad7-80834bdd9dcf",
     "outcome_id": "01a2251d-b5ea-7952-aad7-80a502cc43e4"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "UNDER",
    "side_label": "Under 6.5 (6.5)",
    "side_raw": "UNDER",
@@ -14635,7 +14722,7 @@
     "Buffalo Sabres",
     "Edmonton Oilers"
    ],
-   "units_flat": null,
+   "units_flat": 0.96,
    "x": 0.41
   },
   {
@@ -14658,6 +14745,7 @@
    },
    "first_play": false,
    "game": "Colorado Avalanche @ Boston Bruins",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a22531-a28e-7602-9c1b-5c9bae246680\", \"outcome_id\": \"01a22531-a28e-7602-9c1b-5cb8a0b9628c\"}",
    "lead_min": 1134,
    "league": "NHL",
@@ -14676,8 +14764,9 @@
     "market_id": "01a22531-a28e-7602-9c1b-5c9bae246680",
     "outcome_id": "01a22531-a28e-7602-9c1b-5cb8a0b9628c"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "Colorado Avalanche",
    "side_label": "COL -1.5 (1.5)",
    "side_raw": 0,
@@ -14687,7 +14776,7 @@
     "Colorado Avalanche",
     "Boston Bruins"
    ],
-   "units_flat": null,
+   "units_flat": 2.08,
    "x": 0.5
   },
   {
@@ -14764,6 +14853,7 @@
    },
    "first_play": false,
    "game": "Colorado Avalanche @ Boston Bruins",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a224df-a98d-7ca2-a498-f1c63cfcb413\", \"outcome_id\": \"01a224df-a98d-7ca2-a498-f1e6ab7c9976\"}",
    "lead_min": 1134,
    "league": "NHL",
@@ -14782,8 +14872,9 @@
     "market_id": "01a224df-a98d-7ca2-a498-f1c63cfcb413",
     "outcome_id": "01a224df-a98d-7ca2-a498-f1e6ab7c9976"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "Colorado Avalanche",
    "side_label": "COL (0)",
    "side_raw": 0,
@@ -14793,7 +14884,7 @@
     "Colorado Avalanche",
     "Boston Bruins"
    ],
-   "units_flat": null,
+   "units_flat": 0.85,
    "x": 0.5
   },
   {
@@ -14816,6 +14907,7 @@
    },
    "first_play": false,
    "game": "Buffalo Sabres @ Edmonton Oilers",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a224df-aa3f-7cc0-afc0-17855f621e92\", \"outcome_id\": \"01a224df-aa3f-7cc0-afc0-17a9082b49e5\"}",
    "lead_min": 1134,
    "league": "NHL",
@@ -14834,8 +14926,9 @@
     "market_id": "01a224df-aa3f-7cc0-afc0-17855f621e92",
     "outcome_id": "01a224df-aa3f-7cc0-afc0-17a9082b49e5"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "Buffalo Sabres",
    "side_label": "BUF (0)",
    "side_raw": 0,
@@ -14845,7 +14938,7 @@
     "Buffalo Sabres",
     "Edmonton Oilers"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.45
   },
   {
@@ -14936,6 +15029,7 @@
     "side": "OVER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "over 222 (222)",
    "side_raw": "OVER",
@@ -14987,6 +15081,7 @@
     "outcome_id": "01a22f30-6296-75e3-912f-aab10e5029ef"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 222.5 (222.5)",
    "side_raw": "UNDER",
@@ -15038,6 +15133,7 @@
     "outcome_id": "01a22f30-6296-75e3-912f-aaa4d3780037"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 222.5 (222.5)",
    "side_raw": "OVER",
@@ -15141,6 +15237,7 @@
     "market_ticker": "KXNBASPREAD-26DEC01LACPHX-PHX8"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Los Angeles C",
    "side_label": "NOT Phoenix wins by over 7.5 points",
    "side_raw": 0,
@@ -15195,6 +15292,7 @@
     "market_ticker": "KXNBASPREAD-26DEC01LACPHX-PHX8"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Phoenix",
    "side_label": "Phoenix wins by over 7.5 points",
    "side_raw": 1,
@@ -15375,6 +15473,7 @@
    },
    "first_play": false,
    "game": "Colorado Avalanche @ Boston Bruins",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a22531-a28e-7602-9c1b-5c9bae246680\", \"outcome_id\": \"01a22531-a28e-7602-9c1b-5cafcbe1f8ae\"}",
    "lead_min": 1160,
    "league": "NHL",
@@ -15393,8 +15492,9 @@
     "market_id": "01a22531-a28e-7602-9c1b-5c9bae246680",
     "outcome_id": "01a22531-a28e-7602-9c1b-5cafcbe1f8ae"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "Boston Bruins",
    "side_label": "BOS +1.5 (1.5)",
    "side_raw": 1,
@@ -15404,7 +15504,7 @@
     "Colorado Avalanche",
     "Boston Bruins"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.47
   },
   {
@@ -15420,6 +15520,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "New York Knicks at Chicago Bulls",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 220.5, \"px_event\": 1704784119, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 1164,
    "league": "NBA",
@@ -15440,8 +15541,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "OVER",
    "side_label": "over 220.5 (220.5)",
    "side_raw": "OVER",
@@ -15451,7 +15553,7 @@
     "New York Knicks",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": 0.98,
    "x": 29.48
   },
   {
@@ -15467,6 +15569,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "New York Knicks at Chicago Bulls",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 220.5, \"px_event\": 1704784119, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 1164,
    "league": "NBA",
@@ -15487,8 +15590,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "UNDER",
    "side_label": "under 220.5 (220.5)",
    "side_raw": "UNDER",
@@ -15498,7 +15602,7 @@
     "New York Knicks",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 3.28
   },
   {
@@ -15521,6 +15625,7 @@
    },
    "first_play": true,
    "game": "New York Knicks @ Chicago Bulls",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a22f27-3a66-7f13-8e77-f902c503e6c1\", \"outcome_id\": \"01a22f27-3a66-7f13-8e77-f92d0fc3ee44\"}",
    "lead_min": 1164,
    "league": "NBA",
@@ -15539,8 +15644,9 @@
     "market_id": "01a22f27-3a66-7f13-8e77-f902c503e6c1",
     "outcome_id": "01a22f27-3a66-7f13-8e77-f92d0fc3ee44"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "UNDER",
    "side_label": "Under 220.5 (220.5)",
    "side_raw": "UNDER",
@@ -15550,7 +15656,7 @@
     "New York Knicks",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 75.28
   },
   {
@@ -15573,6 +15679,7 @@
    },
    "first_play": true,
    "game": "New York Knicks @ Chicago Bulls",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a22f27-3a66-7f13-8e77-f902c503e6c1\", \"outcome_id\": \"01a22f27-3a66-7f13-8e77-f9153f666943\"}",
    "lead_min": 1164,
    "league": "NBA",
@@ -15591,8 +15698,9 @@
     "market_id": "01a22f27-3a66-7f13-8e77-f902c503e6c1",
     "outcome_id": "01a22f27-3a66-7f13-8e77-f9153f666943"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "OVER",
    "side_label": "Over 220.5 (220.5)",
    "side_raw": "OVER",
@@ -15602,7 +15710,7 @@
     "New York Knicks",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": 0.98,
    "x": 2.73
   },
   {
@@ -15801,6 +15909,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Los Angeles Clippers",
    "side_label": "Los Angeles Clippers",
    "side_raw": 0,
@@ -15826,6 +15935,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "New York Knicks at Chicago Bulls",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 7.5, \"px_event\": 1704784119, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 1220,
    "league": "NBA",
@@ -15846,8 +15956,9 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "New York Knicks",
    "side_label": "New York Knicks -7.5 (-7.5)",
    "side_raw": 0,
@@ -15857,7 +15968,7 @@
     "New York Knicks",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.49
   },
   {
@@ -16315,7 +16426,7 @@
     "outcome_id": "01a224fa-ce98-7d21-b1b3-40c17d196179"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Houston Rockets",
    "side_label": "HOU (0)",
    "side_raw": 1,
@@ -16367,7 +16478,7 @@
     "outcome_id": "01a224fa-ce98-7d21-b1b3-40d8751c299f"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Toronto Raptors",
    "side_label": "TOR (0)",
    "side_raw": 0,
@@ -17045,6 +17156,7 @@
     "outcome_id": "01a22516-7df6-76c1-9c5f-a85ab760c69b"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Los Angeles Clippers",
    "side_label": "LAC (0)",
    "side_raw": 0,
@@ -17096,6 +17208,7 @@
     "outcome_id": "01a22516-7df6-76c1-9c5f-a84bf17e5484"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Phoenix Suns",
    "side_label": "PHX (0)",
    "side_raw": 1,
@@ -17128,6 +17241,7 @@
    },
    "first_play": false,
    "game": "Colorado Avalanche @ Boston Bruins",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2251d-bd88-7210-a07f-e2924b75dbed\", \"outcome_id\": \"01a2251d-bd88-7210-a07f-e2b7a15491e1\"}",
    "lead_min": 1430,
    "league": "NHL",
@@ -17146,8 +17260,9 @@
     "market_id": "01a2251d-bd88-7210-a07f-e2924b75dbed",
     "outcome_id": "01a2251d-bd88-7210-a07f-e2b7a15491e1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "UNDER",
    "side_label": "Under 6.5 (6.5)",
    "side_raw": "UNDER",
@@ -17157,7 +17272,7 @@
     "Colorado Avalanche",
     "Boston Bruins"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 4.22
   },
   {
@@ -17180,6 +17295,7 @@
    },
    "first_play": false,
    "game": "Colorado Avalanche @ Boston Bruins",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2251d-bd88-7210-a07f-e2924b75dbed\", \"outcome_id\": \"01a2251d-bd88-7210-a07f-e2a5ef6f50b1\"}",
    "lead_min": 1430,
    "league": "NHL",
@@ -17198,8 +17314,9 @@
     "market_id": "01a2251d-bd88-7210-a07f-e2924b75dbed",
     "outcome_id": "01a2251d-bd88-7210-a07f-e2a5ef6f50b1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "OVER",
    "side_label": "Over 6.5 (6.5)",
    "side_raw": "OVER",
@@ -17209,7 +17326,7 @@
     "Colorado Avalanche",
     "Boston Bruins"
    ],
-   "units_flat": null,
+   "units_flat": 1.11,
    "x": 4.51
   },
   {
@@ -17344,6 +17461,7 @@
    },
    "first_play": false,
    "game": "New York Knicks @ Chicago Bulls",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a224df-5928-7563-8513-55a1d93b5c5c\", \"outcome_id\": \"01a224df-5928-7563-8513-55cfe82f44c7\"}",
    "lead_min": 1430,
    "league": "NBA",
@@ -17362,8 +17480,9 @@
     "market_id": "01a224df-5928-7563-8513-55a1d93b5c5c",
     "outcome_id": "01a224df-5928-7563-8513-55cfe82f44c7"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "New York Knicks",
    "side_label": "NYK (0)",
    "side_raw": 0,
@@ -17373,7 +17492,7 @@
     "New York Knicks",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 3.0
   },
   {
@@ -17613,6 +17732,7 @@
    },
    "first_play": false,
    "game": "Buffalo Sabres @ Edmonton Oilers",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2251d-b5ea-7952-aad7-80834bdd9dcf\", \"outcome_id\": \"01a2251d-b5ea-7952-aad7-809b9c441275\"}",
    "lead_min": 1464,
    "league": "NHL",
@@ -17631,8 +17751,9 @@
     "market_id": "01a2251d-b5ea-7952-aad7-80834bdd9dcf",
     "outcome_id": "01a2251d-b5ea-7952-aad7-809b9c441275"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "OVER",
    "side_label": "Over 6.5 (6.5)",
    "side_raw": "OVER",
@@ -17642,7 +17763,7 @@
     "Buffalo Sabres",
     "Edmonton Oilers"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.12
   },
   {
@@ -17889,6 +18010,7 @@
    },
    "first_play": false,
    "game": "Buffalo Sabres @ Edmonton Oilers",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2251d-b5ea-7952-aad7-80834bdd9dcf\", \"outcome_id\": \"01a2251d-b5ea-7952-aad7-80a502cc43e4\"}",
    "lead_min": 1474,
    "league": "NHL",
@@ -17907,8 +18029,9 @@
     "market_id": "01a2251d-b5ea-7952-aad7-80834bdd9dcf",
     "outcome_id": "01a2251d-b5ea-7952-aad7-80a502cc43e4"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "UNDER",
    "side_label": "Under 6.5 (6.5)",
    "side_raw": "UNDER",
@@ -17918,7 +18041,7 @@
     "Buffalo Sabres",
     "Edmonton Oilers"
    ],
-   "units_flat": null,
+   "units_flat": 0.94,
    "x": 2.71
   },
   {
@@ -18726,7 +18849,7 @@
     "market_ticker": "KXNBAGAME-26DEC01TORHOU-HOU"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Houston",
    "side_label": "Houston",
    "side_raw": 1,
@@ -18781,7 +18904,7 @@
     "market_ticker": "KXNBAGAME-26DEC01TORHOU-TOR"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Toronto",
    "side_label": "Toronto",
    "side_raw": 0,
@@ -19584,6 +19707,7 @@
    },
    "first_play": false,
    "game": "Buffalo Sabres @ Edmonton Oilers",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2251d-b5ea-7952-aad7-80834bdd9dcf\", \"outcome_id\": \"01a2251d-b5ea-7952-aad7-809b9c441275\"}",
    "lead_min": 1520,
    "league": "NHL",
@@ -19602,8 +19726,9 @@
     "market_id": "01a2251d-b5ea-7952-aad7-80834bdd9dcf",
     "outcome_id": "01a2251d-b5ea-7952-aad7-809b9c441275"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "OVER",
    "side_label": "Over 6.5 (6.5)",
    "side_raw": "OVER",
@@ -19613,7 +19738,7 @@
     "Buffalo Sabres",
     "Edmonton Oilers"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.37
   },
   {
@@ -19855,6 +19980,7 @@
    },
    "first_play": true,
    "game": "Buffalo Sabres @ Edmonton Oilers",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2251d-bb62-7682-97f5-0d310af12e89\", \"outcome_id\": \"01a2251d-bb62-7682-97f5-0d5bd908f1d8\"}",
    "lead_min": 1639,
    "league": "NHL",
@@ -19873,8 +19999,9 @@
     "market_id": "01a2251d-bb62-7682-97f5-0d310af12e89",
     "outcome_id": "01a2251d-bb62-7682-97f5-0d5bd908f1d8"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "Buffalo Sabres",
    "side_label": "BUF +1.5 (-1.5)",
    "side_raw": 0,
@@ -19884,7 +20011,7 @@
     "Buffalo Sabres",
     "Edmonton Oilers"
    ],
-   "units_flat": null,
+   "units_flat": 0.55,
    "x": 0.44
   },
   {
@@ -19907,6 +20034,7 @@
    },
    "first_play": false,
    "game": "Colorado Avalanche @ Boston Bruins",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2251d-bd88-7210-a07f-e2924b75dbed\", \"outcome_id\": \"01a2251d-bd88-7210-a07f-e2b7a15491e1\"}",
    "lead_min": 1639,
    "league": "NHL",
@@ -19925,8 +20053,9 @@
     "market_id": "01a2251d-bd88-7210-a07f-e2924b75dbed",
     "outcome_id": "01a2251d-bd88-7210-a07f-e2b7a15491e1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "UNDER",
    "side_label": "Under 6.5 (6.5)",
    "side_raw": "UNDER",
@@ -19936,7 +20065,7 @@
     "Colorado Avalanche",
     "Boston Bruins"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.41
   },
   {
@@ -21525,7 +21654,7 @@
     "outcome_id": "01a224fa-ce98-7d21-b1b3-40c17d196179"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Houston Rockets",
    "side_label": "HOU (0)",
    "side_raw": 1,
@@ -24431,6 +24560,7 @@
    },
    "first_play": false,
    "game": "Buffalo Sabres @ Edmonton Oilers",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2251d-b5ea-7952-aad7-8110b7e7f2ff\", \"outcome_id\": \"01a2251d-b5ea-7952-aad7-813a520071ca\"}",
    "lead_min": 1880,
    "league": "NHL",
@@ -24447,8 +24577,9 @@
     "market_id": "01a2251d-b5ea-7952-aad7-8110b7e7f2ff",
     "outcome_id": "01a2251d-b5ea-7952-aad7-813a520071ca"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "UNDER",
    "side_label": "Under 5.5 (5.5)",
    "side_raw": "UNDER",
@@ -24457,7 +24588,7 @@
     "Buffalo Sabres",
     "Edmonton Oilers"
    ],
-   "units_flat": null,
+   "units_flat": 1.19,
    "x": 4.23
   },
   {
@@ -25060,6 +25191,7 @@
    },
    "first_play": false,
    "game": "Colorado Avalanche @ Boston Bruins",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a22531-a28e-7602-9c1b-5c9bae246680\", \"outcome_id\": \"01a22531-a28e-7602-9c1b-5cb8a0b9628c\"}",
    "lead_min": 1919,
    "league": "NHL",
@@ -25078,8 +25210,9 @@
     "market_id": "01a22531-a28e-7602-9c1b-5c9bae246680",
     "outcome_id": "01a22531-a28e-7602-9c1b-5cb8a0b9628c"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "Colorado Avalanche",
    "side_label": "COL -1.5 (1.5)",
    "side_raw": 0,
@@ -25089,7 +25222,7 @@
     "Colorado Avalanche",
     "Boston Bruins"
    ],
-   "units_flat": null,
+   "units_flat": 1.86,
    "x": 3.04
   },
   {
@@ -25957,6 +26090,7 @@
    },
    "first_play": false,
    "game": "Buffalo Sabres @ Edmonton Oilers",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2251d-bb62-7682-97f5-0d310af12e89\", \"outcome_id\": \"01a2251d-bb62-7682-97f5-0d43b1e52e59\"}",
    "lead_min": 1954,
    "league": "NHL",
@@ -25975,8 +26109,9 @@
     "market_id": "01a2251d-bb62-7682-97f5-0d310af12e89",
     "outcome_id": "01a2251d-bb62-7682-97f5-0d43b1e52e59"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "Edmonton Oilers",
    "side_label": "EDM -1.5 (-1.5)",
    "side_raw": 1,
@@ -25986,7 +26121,7 @@
     "Buffalo Sabres",
     "Edmonton Oilers"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.31
   },
   {
@@ -26222,6 +26357,7 @@
    },
    "first_play": false,
    "game": "Buffalo Sabres @ Edmonton Oilers",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a224df-aa3f-7cc0-afc0-17855f621e92\", \"outcome_id\": \"01a224df-aa3f-7cc0-afc0-17a9082b49e5\"}",
    "lead_min": 1954,
    "league": "NHL",
@@ -26240,8 +26376,9 @@
     "market_id": "01a224df-aa3f-7cc0-afc0-17855f621e92",
     "outcome_id": "01a224df-aa3f-7cc0-afc0-17a9082b49e5"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "Buffalo Sabres",
    "side_label": "BUF (0)",
    "side_raw": 0,
@@ -26251,7 +26388,7 @@
     "Buffalo Sabres",
     "Edmonton Oilers"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.86
   },
   {
@@ -26785,6 +26922,7 @@
    },
    "first_play": false,
    "game": "Buffalo Sabres @ Edmonton Oilers",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a224df-aa3f-7cc0-afc0-17855f621e92\", \"outcome_id\": \"01a224df-aa3f-7cc0-afc0-1795b0c15cf0\"}",
    "lead_min": 1984,
    "league": "NHL",
@@ -26803,8 +26941,9 @@
     "market_id": "01a224df-aa3f-7cc0-afc0-17855f621e92",
     "outcome_id": "01a224df-aa3f-7cc0-afc0-1795b0c15cf0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "Edmonton Oilers",
    "side_label": "EDM (0)",
    "side_raw": 1,
@@ -26814,7 +26953,7 @@
     "Buffalo Sabres",
     "Edmonton Oilers"
    ],
-   "units_flat": null,
+   "units_flat": 0.73,
    "x": 4.08
   },
   {
@@ -26837,6 +26976,7 @@
    },
    "first_play": true,
    "game": "Colorado Avalanche @ Boston Bruins",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2251d-bd89-7083-b0fd-c456c853599e\", \"outcome_id\": \"01a2251d-bd89-7083-b0fd-c475fb931002\"}",
    "lead_min": 1990,
    "league": "NHL",
@@ -26855,8 +26995,9 @@
     "market_id": "01a2251d-bd89-7083-b0fd-c456c853599e",
     "outcome_id": "01a2251d-bd89-7083-b0fd-c475fb931002"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "UNDER",
    "side_label": "Under 5.5 (5.5)",
    "side_raw": "UNDER",
@@ -26866,7 +27007,7 @@
     "Colorado Avalanche",
     "Boston Bruins"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.3
   },
   {
@@ -30197,7 +30338,7 @@
     "outcome_id": "01a224fa-ce98-7d21-b1b3-40d8751c299f"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Toronto Raptors",
    "side_label": "TOR (0)",
    "side_raw": 0,
@@ -30249,7 +30390,7 @@
     "outcome_id": "01a224df-5928-7563-8513-55cfe82f44c7"
    },
    "result": null,
-   "settle_tries": 11,
+   "settle_tries": 12,
    "side": "New York Knicks",
    "side_label": "NYK (0)",
    "side_raw": 0,
@@ -30301,7 +30442,7 @@
     "outcome_id": "01a224df-5928-7563-8513-55b230a98bfd"
    },
    "result": null,
-   "settle_tries": 11,
+   "settle_tries": 12,
    "side": "Chicago Bulls",
    "side_label": "CHI (0)",
    "side_raw": 1,
@@ -31444,6 +31585,7 @@
    },
    "first_play": false,
    "game": "Colorado Avalanche @ Boston Bruins",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2251d-bd89-7083-b0fd-c456c853599e\", \"outcome_id\": \"01a2251d-bd89-7083-b0fd-c46a043ea9dd\"}",
    "lead_min": 2150,
    "league": "NHL",
@@ -31462,8 +31604,9 @@
     "market_id": "01a2251d-bd89-7083-b0fd-c456c853599e",
     "outcome_id": "01a2251d-bd89-7083-b0fd-c46a043ea9dd"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "OVER",
    "side_label": "Over 5.5 (5.5)",
    "side_raw": "OVER",
@@ -31473,7 +31616,7 @@
     "Colorado Avalanche",
     "Boston Bruins"
    ],
-   "units_flat": null,
+   "units_flat": 0.65,
    "x": 2.24
   },
   {
@@ -33381,6 +33524,7 @@
    },
    "first_play": true,
    "game": "Colorado Avalanche @ Boston Bruins",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2251d-bd89-7083-b0fd-c456c853599e\", \"outcome_id\": \"01a2251d-bd89-7083-b0fd-c475fb931002\"}",
    "lead_min": 2234,
    "league": "NHL",
@@ -33399,8 +33543,9 @@
     "market_id": "01a2251d-bd89-7083-b0fd-c456c853599e",
     "outcome_id": "01a2251d-bd89-7083-b0fd-c475fb931002"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "UNDER",
    "side_label": "Under 5.5 (5.5)",
    "side_raw": "UNDER",
@@ -33410,7 +33555,7 @@
     "Colorado Avalanche",
     "Boston Bruins"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.35
   },
   {
@@ -33433,6 +33578,7 @@
    },
    "first_play": true,
    "game": "Colorado Avalanche @ Boston Bruins",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2251d-bd89-7083-b0fd-c456c853599e\", \"outcome_id\": \"01a2251d-bd89-7083-b0fd-c46a043ea9dd\"}",
    "lead_min": 2234,
    "league": "NHL",
@@ -33451,8 +33597,9 @@
     "market_id": "01a2251d-bd89-7083-b0fd-c456c853599e",
     "outcome_id": "01a2251d-bd89-7083-b0fd-c46a043ea9dd"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "OVER",
    "side_label": "Over 5.5 (5.5)",
    "side_raw": "OVER",
@@ -33462,7 +33609,7 @@
     "Colorado Avalanche",
     "Boston Bruins"
    ],
-   "units_flat": null,
+   "units_flat": 0.62,
    "x": 0.38
   },
   {
@@ -34598,6 +34745,7 @@
    },
    "first_play": false,
    "game": "Buffalo Sabres @ Edmonton Oilers",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2251d-b5ea-7952-aad7-8110b7e7f2ff\", \"outcome_id\": \"01a2251d-b5ea-7952-aad7-81276c13c454\"}",
    "lead_min": 2284,
    "league": "NHL",
@@ -34616,8 +34764,9 @@
     "market_id": "01a2251d-b5ea-7952-aad7-8110b7e7f2ff",
     "outcome_id": "01a2251d-b5ea-7952-aad7-81276c13c454"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "OVER",
    "side_label": "Over 5.5 (5.5)",
    "side_raw": "OVER",
@@ -34627,7 +34776,7 @@
     "Buffalo Sabres",
     "Edmonton Oilers"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.41
   },
   {
@@ -35649,6 +35798,7 @@
    },
    "first_play": true,
    "game": "Buffalo Sabres @ Edmonton Oilers",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2251d-bb62-7682-97f5-0d310af12e89\", \"outcome_id\": \"01a2251d-bb62-7682-97f5-0d43b1e52e59\"}",
    "lead_min": 2394,
    "league": "NHL",
@@ -35667,8 +35817,9 @@
     "market_id": "01a2251d-bb62-7682-97f5-0d310af12e89",
     "outcome_id": "01a2251d-bb62-7682-97f5-0d43b1e52e59"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "Edmonton Oilers",
    "side_label": "EDM -1.5 (-1.5)",
    "side_raw": 1,
@@ -35678,7 +35829,7 @@
     "Buffalo Sabres",
     "Edmonton Oilers"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.15
   },
   {
@@ -36164,6 +36315,7 @@
    },
    "first_play": true,
    "game": "Colorado Avalanche @ Boston Bruins",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a224df-a98d-7ca2-a498-f1c63cfcb413\", \"outcome_id\": \"01a224df-a98d-7ca2-a498-f1e6ab7c9976\"}",
    "lead_min": 2434,
    "league": "NHL",
@@ -36182,8 +36334,9 @@
     "market_id": "01a224df-a98d-7ca2-a498-f1c63cfcb413",
     "outcome_id": "01a224df-a98d-7ca2-a498-f1e6ab7c9976"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "Colorado Avalanche",
    "side_label": "COL (0)",
    "side_raw": 0,
@@ -36193,7 +36346,7 @@
     "Colorado Avalanche",
     "Boston Bruins"
    ],
-   "units_flat": null,
+   "units_flat": 0.87,
    "x": 2.09
   },
   {
@@ -36417,6 +36570,7 @@
    },
    "first_play": true,
    "game": "Buffalo Sabres @ Edmonton Oilers",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2251d-bb62-7682-97f5-0d310af12e89\", \"outcome_id\": \"01a2251d-bb62-7682-97f5-0d5bd908f1d8\"}",
    "lead_min": 2450,
    "league": "NHL",
@@ -36435,8 +36589,9 @@
     "market_id": "01a2251d-bb62-7682-97f5-0d310af12e89",
     "outcome_id": "01a2251d-bb62-7682-97f5-0d5bd908f1d8"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "Buffalo Sabres",
    "side_label": "BUF +1.5 (-1.5)",
    "side_raw": 0,
@@ -36446,7 +36601,7 @@
     "Buffalo Sabres",
     "Edmonton Oilers"
    ],
-   "units_flat": null,
+   "units_flat": 0.46,
    "x": 7.47
   },
   {
@@ -36704,7 +36859,7 @@
     "outcome_id": "01a224df-5928-7563-8513-55b230a98bfd"
    },
    "result": null,
-   "settle_tries": 11,
+   "settle_tries": 12,
    "side": "Chicago Bulls",
    "side_label": "CHI (0)",
    "side_raw": 1,
@@ -36737,6 +36892,7 @@
    },
    "first_play": true,
    "game": "Colorado Avalanche @ Boston Bruins",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a224df-a98d-7ca2-a498-f1c63cfcb413\", \"outcome_id\": \"01a224df-a98d-7ca2-a498-f1df70990ea1\"}",
    "lead_min": 2454,
    "league": "NHL",
@@ -36755,8 +36911,9 @@
     "market_id": "01a224df-a98d-7ca2-a498-f1c63cfcb413",
     "outcome_id": "01a224df-a98d-7ca2-a498-f1df70990ea1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-02T04:00:29Z",
    "side": "Boston Bruins",
    "side_label": "BOS (0)",
    "side_raw": 1,
@@ -36766,7 +36923,7 @@
     "Colorado Avalanche",
     "Boston Bruins"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.63
   },
   {
