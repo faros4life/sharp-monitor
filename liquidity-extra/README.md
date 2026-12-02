@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 2, 8:00 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 16.
+Updated Wed Dec 2, 8:10 AM ET. This run: 0 new, 0 not confirmed, 5 pending. Open alerts: 16.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,11 +10,11 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 2 5:20AM | NCAAB | Buffalo vs Western Michigan | moneyline: Western Michigan | kalshi | $28k | -335 |  |  | +0.0c | yes | pending |
-| Dec 2 3:00AM | NCAAB | Ohio St. vs Nebraska | moneyline: Nebraska | kalshi | $29k | -335 |  | ✅ | +0.0c | yes | pending |
+| Dec 2 5:20AM | NCAAB | Buffalo vs Western Michigan | moneyline: Western Michigan | kalshi | $28k | -335 |  |  | -1.0c | yes | pending |
+| Dec 2 3:00AM | NCAAB | Ohio St. vs Nebraska | moneyline: Nebraska | kalshi | $29k | -335 |  | ✅ | -1.0c | yes | pending |
 | Dec 2 2:50AM | NCAAB | Charleston vs Charlotte | moneyline: Charlotte | kalshi | $29k | -186 |  |  | +0.0c | yes | pending |
 | Dec 2 2:40AM | NCAAB | Minnesota @ Michigan State | moneyline: MSU (0) | novig | $26k | -344 |  |  | +0.0c |  | pending |
-| Dec 2 2:20AM | NCAAB | Northern Kentucky vs Oakland | moneyline: Oakland | kalshi | $25k | -245 |  |  | +0.0c | yes | pending |
+| Dec 2 2:20AM | NCAAB | Northern Kentucky vs Oakland | moneyline: Oakland | kalshi | $25k | -245 |  |  | -1.0c | yes | pending |
 | Dec 2 2:20AM | NCAAB | George Mason vs High Point | moneyline: High Point | kalshi | $37k | -170 |  |  | -1.0c |  | pending |
 | Dec 2 1:30AM | NCAAB | Vanderbilt vs Notre Dame | moneyline: Vanderbilt | kalshi | $28k | -245 |  |  | -1.0c |  | pending |
 | Dec 2 1:30AM | NCAAB | Samford vs UAB | moneyline: UAB | kalshi | $27k | -213 |  |  | +0.0c |  | pending |
