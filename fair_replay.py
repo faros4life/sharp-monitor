@@ -483,6 +483,23 @@ def send(subject, body, csv_text, fname):
         s.sendmail(user, [to], msg.as_string())
 
 
+_MKMAP = None
+
+
+def _one(item):
+    s, fid, f = item
+    try:
+        if not all(hc.have(fid, b) for b in ["pinnacle"] + list(VENUES)):
+            return fid, None, None, False   # not downloaded: never call the API from a worker
+        h = hc.get_hist(fid, ["pinnacle"] + list(VENUES), s)
+        if isinstance(h, dict) and h.get("_error"):
+            return fid, None, None, True
+        r, p = game_rows(fid, f, f["lg"], h, _MKMAP, s)
+        return fid, r, p, False
+    except Exception:
+        return fid, None, None, True
+
+
 def main():
     now = datetime.now(timezone.utc)
     t_end = now + timedelta(minutes=BUDGET_MIN)
@@ -496,7 +513,7 @@ def main():
     # (no computing - the API's per-call wait is the bottleneck), save, start the next run; once nothing is missing
     # (or a run made no progress), COMPUTE and report on everything.
     books = ["pinnacle"] + list(VENUES)
-    missing = [(s, fid, f) for s, fid, f in todo[:MAX_GAMES] if not all(hc.have(fid, b) for b in books)]
+    missing = [(s, fid, f) for s, fid, f in todo[:MAX_GAMES] if not all(hc.have(fid, b) for b in books)][::-1]   # newest first
     if missing and os.environ.get("REPLAY_PHASE", "auto") != "compute":
         got = 0
         for s, fid, f in missing:
@@ -523,23 +540,27 @@ def main():
     except Exception as x:
         print(f"cache dir unreadable: {type(x).__name__}")
     rows, prints, games, nopin, errs, stopped = [], {}, 0, 0, 0, False
-    for s, fid, f in todo[:MAX_GAMES]:
-        if datetime.now(timezone.utc) > t_end:
-            stopped = True
-            break
-        h = hc.get_hist(fid, ["pinnacle"] + list(VENUES), s)
-        if isinstance(h, dict) and h.get("_error"):
-            errs += 1
-            continue
-        r, p = game_rows(fid, f, f["lg"], h, mkmap, s)
-        if not r:
-            nopin += 1
-            continue
-        games += 1
-        rows += r
-        prints[fid] = p
-        if games % 50 == 0:
-            print(f"progress: games {games}, cache {hc.STATS}, minutes {(datetime.now(timezone.utc) - now).total_seconds() / 60:.1f}")
+    # Dec 2 (Peter: "make it faster"): computing is CPU-bound once the history is on disk, so the games run on every core.
+    global _MKMAP
+    _MKMAP = mkmap
+    import multiprocessing as mp
+    with mp.get_context("fork").Pool(max(1, (os.cpu_count() or 2))) as pool:
+        for fid, r, p, err in pool.imap_unordered(_one, todo[:MAX_GAMES], chunksize=4):
+            if datetime.now(timezone.utc) > t_end:
+                stopped = True
+                pool.terminate()
+                break
+            if err:
+                errs += 1
+                continue
+            if not r:
+                nopin += 1
+                continue
+            games += 1
+            rows += r
+            prints[fid] = p
+            if games % 200 == 0:
+                print(f"progress: games {games}, minutes {(datetime.now(timezone.utc) - now).total_seconds() / 60:.1f}")
     # validation: map each alert to a fixture by team names and start
     try:
         A = json.load(open("alerts.json"))
