@@ -299,15 +299,18 @@ def units(r):
 
 
 def validate(prints, A):
-    """Known prints = the monitor's own alert quotes (alerts.json; an independent feed) for every venue we replay.
-    A print matches when the replay shows that venue, side and number within VALID_WIN of the alert at a price within
-    VALID_TOL_C cents (after the same fee). Returns {venue: (matched, checked)}."""
-    key = {"hardrockbet": "hardrockbet", "novig": "novig.us", "prophetx": "prophetx", "kalshi": "kalshi",
-           "polymarket_us": "polymarket.us"}
+    """Known prints = the monitor's own alert quotes (alerts.json; an independent feed). Only alerts on games this run
+    REPLAYED are checked (an unreplayed game is not a mismatch). The replay's price for that venue, side and number is
+    the last history tick at or before the alert time (+VALID_WIN for clock skew) - history ticks are price CHANGES, so
+    the quote standing at a moment is the latest earlier tick, not one stamped near it. Match = within VALID_TOL_C cents.
+    Returns {venue: {"matched", "checked", "no_line", "no_tick"}} - mismatch reasons kept apart, never one bucket."""
+    key = {"hardrockbet": "hardrockbet", "hardrockbet_fl": "hardrockbet", "novig": "novig.us", "prophetx": "prophetx",
+           "kalshi": "kalshi", "polymarket_us": "polymarket.us"}
     res = {}
     for a in A:
         v = key.get(a.get("book_key"))
-        if not v or a.get("kind") not in ("spr", "tot"):
+        fid = a.get("_fixture")
+        if not v or a.get("kind") not in ("spr", "tot") or fid not in prints:
             continue
         t = tb.tparse(a.get("alert_utc"))
         if not t:
@@ -315,22 +318,40 @@ def validate(prints, A):
         t = t if t.tzinfo else t.replace(tzinfo=timezone.utc)
         typ = "spreads" if a["kind"] == "spr" else "totals"
         bet = a.get("bet") or ""
-        if typ == "totals":
-            side = "Over" if bet.startswith("Over") else "Under" if bet.startswith("Under") else None
-        else:
-            side = None   # spreads: matched against both sides' numbers below
+        side = ("Over" if bet.startswith("Over") else "Under" if bet.startswith("Under") else None) if typ == "totals" else None
+        r = res.setdefault(v, {"matched": 0, "checked": 0, "no_line": 0, "no_tick": 0})
         cand = []
-        for (vv, ty, sd, ln), xs in prints.get(a.get("_fixture"), {}).items():
-            if vv == v and ty == typ and (side is None or sd == side) and ln is not None and abs(ln - (a.get("point") or 1e9)) < 1e-9:
-                cand += xs
-        if a.get("_fixture") is None:
+        for (vv, ty, sd, ln), xs in prints[fid].items():
+            if vv == v and ty == typ and (side is None or sd == side) and ln is not None \
+                    and abs(ln - (a.get("point") if a.get("point") is not None else 1e9)) < 1e-9:
+                cand.append(sorted(xs))
+        if not cand:
+            r["no_line"] += 1
             continue
-        m, c = res.get(v, (0, 0))
-        near = [x for x in cand if abs((x[0] - t).total_seconds()) <= VALID_WIN.total_seconds()]
-        ok = any(abs(cl.dec_to_am(x[1]) - (a.get("price") or 0)) <= VALID_TOL_C
-                 or abs(sm_c(cl.dec_to_am(x[1])) - sm_c(a.get("price") or 0)) <= VALID_TOL_C for x in near)
-        res[v] = (m + int(ok), c + 1)
+        ok, any_tick = False, False
+        for xs in cand:
+            before = [x for x in xs if x[0] <= t + VALID_WIN]
+            if not before:
+                continue
+            any_tick = True
+            q = before[-1]
+            if abs(sm_c(cl.dec_to_am(q[1])) - sm_c(a.get("price") or 0)) <= VALID_TOL_C:
+                ok = True
+        if not any_tick:
+            r["no_tick"] += 1
+            continue
+        r["checked"] += 1
+        r["matched"] += int(ok)
+        if len(SAMPLES.setdefault(v, [])) < 10:
+            best = min((xs for xs in cand if [x for x in xs if x[0] <= t + VALID_WIN]),
+                       key=lambda xs: abs(sm_c(cl.dec_to_am([x for x in xs if x[0] <= t + VALID_WIN][-1][1])) - sm_c(a.get("price") or 0)))
+            q = [x for x in best if x[0] <= t + VALID_WIN][-1]
+            SAMPLES[v].append(f"{a.get('game')} | {bet[:30]} | monitor {a.get('price')} at {cl.iso(t)} | replay "
+                              f"{round(cl.dec_to_am(q[1]))} ticked {cl.iso(q[0])} | {'MATCH' if ok else 'MISS'}")
     return res
+
+
+SAMPLES = {}
 
 
 def sm_c(am):
@@ -367,12 +388,18 @@ def report(rows, valid, meta):
          "VALIDATION GATE (replay price vs the monitor's own alert quotes, same venue/side/number, +-3 min, +-3 cents):"]
     bad = set()
     for v in VENUES:
-        m, c = valid.get(v, (0, 0))
+        d = valid.get(v) or {}
+        m, c = d.get("matched", 0), d.get("checked", 0)
         rate = (m / c) if c else None
-        flag = "no known prints - UNVALIDATED" if not c else ("PASS" if rate >= VALID_PASS else "FAIL - NOT GRADED")
+        flag = "no comparable prints - UNVALIDATED" if not c else ("PASS" if rate >= VALID_PASS else "FAIL - NOT GRADED")
         if c and rate < VALID_PASS:
             bad.add(v)
-        L.append(f"  {v:<14} {m}/{c} matched" + (f" ({100 * rate:.0f}%)" if c else "") + f" -> {flag}")
+        L.append(f"  {v:<14} {m}/{c} priced matches" + (f" ({100 * rate:.0f}%)" if c else "")
+                 + f" | alert line absent from history {d.get('no_line', 0)} | no tick before alert {d.get('no_tick', 0)} -> {flag}")
+    L.append("  Samples (first 10 checked per venue):")
+    for v, xs in SAMPLES.items():
+        for x in xs:
+            L.append(f"    {v}: {x}")
     L += ["", "Pass bar per cell: n>=50 graded, units/play > 0 with 95% CI lower bound > -0.02, mean CLV >= 0. n<30 = data only.",
           "Columns: graded/rows, units per play [95% CI], total, CLV mean (rows with a close / rows), size-thin count, verdict.", ""]
     for v in VENUES:
@@ -506,8 +533,10 @@ def main():
         w.writerows(keep)
     send(f"Bets VALUE LAB - FAIR-VALUE REPLAY {now.astimezone(ET).strftime('%Y-%m-%d %H:%M')}", body, buf.getvalue(),
          f"fair_replay_{now.strftime('%Y%m%d')}.csv.gz")
-    print(f"fair replay: games {games}/{len(todo)}, sides {sum(1 for r in rows if r['view'] == 'band1')}, graded {sum(1 for r in rows if r['view'] == 'band1' and r.get('result'))}, "
-          f"validation {{{', '.join(f'{k}: {v[0]}/{v[1]}' for k, v in valid.items())}}}" + (", partial" if stopped else ""))
+    vtxt = ", ".join(f"{k}: {v['matched']}/{v['checked']} (no line {v['no_line']}, no tick {v['no_tick']})" for k, v in valid.items())
+    print(f"fair replay: games {games}/{len(todo)}, sides {sum(1 for r in rows if r['view'] == 'band1')}, "
+          f"graded {sum(1 for r in rows if r['view'] == 'band1' and r.get('result'))}, validation {{{vtxt}}}"
+          + (", partial" if stopped else ""))
 
 
 if __name__ == "__main__":
