@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 2, 2:30 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 12.
+Updated Wed Dec 2, 2:40 AM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 13.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 2 2:40AM | NCAAB | Minnesota @ Michigan State | moneyline: MSU (0) | novig | $26k | -344 |  |  | +0.0c |  | pending |
 | Dec 2 2:20AM | NCAAB | Northern Kentucky vs Oakland | moneyline: Oakland | kalshi | $25k | -245 |  |  | +0.0c |  | pending |
 | Dec 2 2:20AM | NCAAB | George Mason vs High Point | moneyline: High Point | kalshi | $37k | -170 |  |  | +0.0c |  | pending |
 | Dec 2 1:30AM | NCAAB | Vanderbilt vs Notre Dame | moneyline: Vanderbilt | kalshi | $28k | -245 |  |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 25 5:30PM | NCAAB | Washington vs VCU | moneyline: VCU | kalshi | $26k | -178 |  |  | +0.0c |  | W |
 | Nov 25 5:30PM | NCAAB | Jacksonville St. vs Pacific | moneyline: Pacific | kalshi | $26k | -170 | ✅ novig |  | +0.0c | yes | L |
 | Nov 25 5:20PM | NCAAB | Providence @ BYU | moneyline: BYU (0) | novig | $41k | -130 | ✅ kalshi,prophetx |  | +0.0c |  | W |
-| Nov 25 4:50PM | NCAAB | Memphis vs Penn St. | moneyline: Memphis | kalshi | $43k | -163 | ✅ novig |  | +0.0c | yes | W |
