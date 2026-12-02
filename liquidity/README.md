@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 2, 2:36 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 39.
+Updated Wed Dec 2, 2:40 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 39.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -30,7 +30,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 2 6:50AM | NBA | Minnesota vs Los Angeles C: Total Points | total: NOT Over 216.5 points | kalshi | $50k | -104 |  |  | +7.0c | yes | pending |
 | Dec 2 4:25AM | NBA | Brooklyn Nets @ Oklahoma City Thunder | moneyline: OKC (0) | novig | $55k | -506 | ✅ kalshi |  | -0.5c | yes | pending |
 | Dec 2 2:30AM | NBA | Toronto Raptors @ San Antonio Spurs | moneyline: SAS (0) | novig | $26k | -506 | ✅ kalshi |  | +1.5c | yes | pending |
-| Dec 2 2:30AM | NBA | Charlotte Hornets @ Boston Celtics | moneyline: BOS (0) | novig | $32k | -545 | ✅ kalshi | ❌ | -1.0c | yes | pending |
+| Dec 2 2:30AM | NBA | Charlotte Hornets @ Boston Celtics | moneyline: BOS (0) | novig | $32k | -545 | ✅ kalshi | ❌ | -0.5c | yes | pending |
 | Dec 2 2:30AM | NBA | Denver Nuggets @ Philadelphia 76ers | moneyline: DEN (0) | novig | $32k | -217 | ✅ kalshi |  | +3.5c | yes | pending |
 | Dec 1 11:30PM | NBA | Sacramento vs Phoenix | moneyline: Phoenix | kalshi | $68k | -355 |  |  | -1.0c | yes | pending |
 | Dec 1 11:05PM | NBA | Orlando vs Dallas | moneyline: Dallas | kalshi | $43k | -108 |  |  | +1.0c | yes | pending |
@@ -47,7 +47,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 1 6:55PM | NBA | Indiana Pacers @ Cleveland Cavaliers | spread: IND +1.5 (-1.5) | novig | $34k | -100 | ✅ kalshi | ✅ | +0.0c |  | W |
 | Dec 1 6:55PM | NBA | Indiana Pacers @ Cleveland Cavaliers | moneyline: CLE (0) | novig | $42k | -111 | ✅ kalshi,prophetx | ❌ | +0.0c |  | L |
 | Dec 1 6:45PM | NBA | Atlanta Hawks @ Miami Heat | moneyline: MIA (0) | novig | $40k | -138 | ✅ kalshi,prophetx | ✅ | +0.5c |  | W |
-| Dec 1 6:40PM | NBA | Toronto vs San Antonio | moneyline: San Antonio | kalshi | $39k | -488 |  |  | +5.0c |  | pending |
+| Dec 1 6:40PM | NBA | Toronto vs San Antonio | moneyline: San Antonio | kalshi | $39k | -488 |  |  | +4.0c |  | pending |
 | Dec 1 6:30PM | NHL | Colorado vs Boston | moneyline: Colorado | kalshi | $89k | -108 | ✅ novig,prophetx |  | +1.0c | yes | W |
 | Dec 1 6:26PM | NHL | Buffalo Sabres @ Edmonton Oilers | moneyline: BUF (0) | novig | $33k | +133 |  |  | +1.5c | yes | L |
 | Dec 1 6:20PM | NBA | Indiana vs Cleveland: Spread | spread: Cleveland wins by over 1.5 points | kalshi | $102k | -104 |  | ❌ | +0.0c | yes | L |
