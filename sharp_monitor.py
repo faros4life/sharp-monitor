@@ -967,8 +967,15 @@ def espn_scoreboard(sport, day, extra=None):
     return games
 
 
+# Dec 2 (Muse's E2 audit): "Los Angeles C" / "Los Angeles Clippers" matched the LAKERS by the location prefix
+# ("los angeles ...") and never the Clippers, whose ESPN location is "LA". Utah @ Clippers U225.5 (Nov 17, final 239)
+# was graded W from the next day's Utah @ Lakers game. Grading only; no order path reads this.
+_LA_NAMES = {"los angeles c": "la clippers", "los angeles clippers": "la clippers", "los angeles l": "los angeles lakers"}
+
+
 def team_match(odds_name, side):
     full = _norm(odds_name)
+    full = _LA_NAMES.get(full, full)
     if full in side["names"]:
         return True
     for alias in [side["loc"]] + [a for k, v in ALIASES.items() if k == side["loc"] for a in v]:
