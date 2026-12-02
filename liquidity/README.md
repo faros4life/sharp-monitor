@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 2, 10:26 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 27.
+Updated Wed Dec 2, 10:30 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 28.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 2 10:30AM | NHL | Tampa Bay vs Montreal: Spread | spread: NOT Montreal wins by over 1.5 goals | kalshi | $26k | -223 | ✅ novig |  | +0.0c |  | pending |
 | Dec 2 9:46AM | NBA | Orlando vs Dallas | moneyline: Orlando | kalshi | $130k | +108 | ✅ prophetx |  | +0.0c |  | pending |
 | Dec 2 9:20AM | NBA | Sacramento Kings @ Phoenix Suns | moneyline: PHX (0) | novig | $28k | -335 | ✅ kalshi,prophetx |  | +0.5c |  | pending |
 | Dec 2 9:20AM | NBA | Los Angeles Lakers @ New Orleans Pelicans | moneyline: LAL (0) | novig | $26k | -344 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 29 8:50AM | NFL | New York Giants @ Indianapolis Colts | spread: NYG -4.5 (4.5) | novig | $85k | -100 | ✅ prophetx |  | -1.5c |  | L |
 | Nov 29 8:46AM | NFL | Washington vs Arizona: Total Points | total: Over 41.5 points | kalshi | $97k | -108 |  |  | +0.0c |  | W |
 | Nov 29 8:46AM | NFL | Seattle vs San Francisco: Total Points | total: NOT Over 40.5 points | kalshi | $95k | +104 | ✅ novig | ✅ | +2.0c |  | W |
-| Nov 29 7:50AM | NFL | Las Vegas Raiders @ Cleveland Browns | spread: LV +5.5 (-5.5) | novig | $28k | +106 |  |  | -0.5c | yes | W |
