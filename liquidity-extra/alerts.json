@@ -1,6 +1,183 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-02T03:40:27Z",
+   "base_depth": 66257,
+   "best_price": 0.7971,
+   "best_price_american": -393,
+   "best_price_book": "prophetx",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.79,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-02",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 10190,
+     "new_this_side": 37564,
+     "other_side": 10503,
+     "other_side_all_levels": 21167,
+     "ratio": 3.8,
+     "this_side": 39804,
+     "this_side_all_levels": 108497
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Michigan State",
+     "price": 0.7938,
+     "this_side": 1074
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 7689.889999999999,
+    "volume_24h_fp": 4367.9,
+    "volume_fp": 8209.73
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 90.24,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 90.24
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 7599.65,
+    "volume_24h_fp": 4367.9,
+    "volume_fp": 8119.49
+   },
+   "fade_price": 0.22,
+   "first_seen_utc": "2026-12-02T03:30:27Z",
+   "game": "Minnesota vs Michigan St.",
+   "game_surge_books": [
+    "prophetx"
+   ],
+   "game_x": 1.7,
+   "key": "kalshi|KXNCAAMBGAME-26DEC02MINNMSU|ml|1",
+   "lead_min": 1190,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 37564,
+   "new_x": 0.36,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 7689.889999999999,
+      "volume_24h_fp": 4367.9,
+      "volume_fp": 8209.73
+     },
+     "game_normal": 63918,
+     "game_x": 1.7,
+     "normal": 103047,
+     "now": 108497,
+     "type": "ML",
+     "x": 1.05
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 485,
+     "game_x": 2.43,
+     "normal": 1266,
+     "now": 1179,
+     "type": "ML",
+     "x": 0.93
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.79,
+   "price_american": -376,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.8,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -425
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -425
+    },
+    "betrivers": {
+     "point": null,
+     "price": -480
+    },
+    "betus": {
+     "point": null,
+     "price": -400
+    },
+    "bovada": {
+     "point": null,
+     "price": -415
+    },
+    "circasports": {
+     "point": null,
+     "price": -400
+    },
+    "draftkings": {
+     "point": null,
+     "price": -455
+    },
+    "fanatics": {
+     "point": null,
+     "price": -400
+    },
+    "fanduel": {
+     "point": null,
+     "price": -385
+    },
+    "kalshi": {
+     "point": null,
+     "price": -400
+    },
+    "lowvig": {
+     "point": null,
+     "price": -425
+    },
+    "novig": {
+     "point": null,
+     "price": -376
+    },
+    "polymarket": {
+     "point": null,
+     "price": -400
+    },
+    "prophetx": {
+     "point": null,
+     "price": -385
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC02MINNMSU-MSU"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Michigan St.",
+   "side_label": "Michigan St.",
+   "size_x": 1.05,
+   "start_source": "odds",
+   "start_utc": "2026-12-02T23:30:00Z",
+   "surge_books": [],
+   "teams": [
+    "Minnesota",
+    "Michigan St."
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-02T00:50:25Z",
    "base_depth": 51682,
    "best_price": 0.85,
@@ -145,7 +322,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 4,
+   "settle_tries": 5,
    "sharp_agree": [],
    "sharp_oppose": [
     "Stephen F. Austin Lumberjacks +12.5 (-113)"
