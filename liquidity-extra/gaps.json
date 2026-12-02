@@ -2,36 +2,6 @@
  "note": "PAPER ONLY (Oct 25; persistence added Oct 26): opposite sides of the same game/market/line on two different exchanges whose combined cost after fees is under $1 (Kalshi/Novig/ProphetX; Polymarket here is the global book, excluded). edge_pct = locked profit per $ staked at first sight; max/last_edge_pct while open. size_est = smaller leg's near-price depth (UPPER BOUND). first/last_seen_utc, scans_seen, lifetime_min = how long the gap stayed open (scan-interval resolution; a 1-scan gap may be a feed artifact). scan_sec = seconds from run start to this save, the most the two legs' reads can be apart. Measurement only: never alerted, never bet.",
  "gaps": [
   {
-   "seen_utc": "2026-11-18T21:40:16Z",
-   "league": "NCAAB",
-   "game": "New Orleans @ Texas Tech",
-   "market": "spread",
-   "line": -35.5,
-   "edge_pct": 0.73,
-   "total_cost": 0.9928,
-   "size_est": 1173,
-   "legs": [
-    {
-     "book": "novig",
-     "side": "TTU -35.5 (-35.5)",
-     "price": 0.5,
-     "cost_after_fee": 0.5
-    },
-    {
-     "book": "prophetx",
-     "side": "New Orleans +35.5 (+35.5)",
-     "price": 0.4878,
-     "cost_after_fee": 0.4928
-    }
-   ],
-   "first_seen_utc": "2026-11-18T21:40:16Z",
-   "last_seen_utc": "2026-11-18T21:40:16Z",
-   "scans_seen": 1,
-   "max_edge_pct": 0.73,
-   "scan_sec": 257,
-   "lifetime_min": 0
-  },
-  {
    "seen_utc": "2026-11-20T04:00:28Z",
    "league": "NCAAB",
    "game": "Utah @ Dayton",
@@ -1447,13 +1417,13 @@
     }
    ],
    "first_seen_utc": "2026-12-02T01:20:23Z",
-   "last_seen_utc": "2026-12-02T21:30:29Z",
-   "scans_seen": 120,
-   "max_edge_pct": 74.43,
+   "last_seen_utc": "2026-12-02T21:40:29Z",
+   "scans_seen": 121,
+   "max_edge_pct": 75.96,
    "scan_sec": 278,
-   "lifetime_min": 1210,
-   "last_edge_pct": 74.43,
-   "last_size_est": 24125
+   "lifetime_min": 1220,
+   "last_edge_pct": 75.96,
+   "last_size_est": 24108
   },
   {
    "seen_utc": "2026-12-02T01:20:23Z",
@@ -1479,13 +1449,13 @@
     }
    ],
    "first_seen_utc": "2026-12-02T01:20:23Z",
-   "last_seen_utc": "2026-12-02T21:30:29Z",
-   "scans_seen": 122,
+   "last_seen_utc": "2026-12-02T21:40:29Z",
+   "scans_seen": 123,
    "max_edge_pct": 72.47,
    "scan_sec": 278,
-   "lifetime_min": 1210,
+   "lifetime_min": 1220,
    "last_edge_pct": 72.47,
-   "last_size_est": 8648
+   "last_size_est": 10002
   },
   {
    "seen_utc": "2026-12-02T01:50:20Z",
@@ -1701,13 +1671,13 @@
     }
    ],
    "first_seen_utc": "2026-12-02T03:20:25Z",
-   "last_seen_utc": "2026-12-02T21:30:29Z",
-   "scans_seen": 108,
+   "last_seen_utc": "2026-12-02T21:40:29Z",
+   "scans_seen": 109,
    "max_edge_pct": 22.2,
    "scan_sec": 370,
-   "lifetime_min": 1090,
+   "lifetime_min": 1100,
    "last_edge_pct": 20.86,
-   "last_size_est": 2594
+   "last_size_est": 2621
   },
   {
    "seen_utc": "2026-12-02T03:30:27Z",
@@ -1765,13 +1735,13 @@
     }
    ],
    "first_seen_utc": "2026-12-02T03:40:27Z",
-   "last_seen_utc": "2026-12-02T21:30:29Z",
-   "scans_seen": 107,
+   "last_seen_utc": "2026-12-02T21:40:29Z",
+   "scans_seen": 108,
    "max_edge_pct": 22.35,
    "scan_sec": 340,
-   "lifetime_min": 1070,
+   "lifetime_min": 1080,
    "last_edge_pct": 19.08,
-   "last_size_est": 1228
+   "last_size_est": 1215
   },
   {
    "seen_utc": "2026-12-02T03:40:27Z",
@@ -1859,13 +1829,13 @@
     }
    ],
    "first_seen_utc": "2026-12-02T03:50:27Z",
-   "last_seen_utc": "2026-12-02T21:30:29Z",
-   "scans_seen": 104,
+   "last_seen_utc": "2026-12-02T21:40:29Z",
+   "scans_seen": 105,
    "max_edge_pct": 18.53,
    "scan_sec": 334,
-   "lifetime_min": 1060,
-   "last_edge_pct": 18.53,
-   "last_size_est": 11
+   "lifetime_min": 1070,
+   "last_edge_pct": 11.96,
+   "last_size_est": 23
   },
   {
    "seen_utc": "2026-12-02T04:10:22Z",
@@ -1891,13 +1861,13 @@
     }
    ],
    "first_seen_utc": "2026-12-02T04:10:22Z",
-   "last_seen_utc": "2026-12-02T21:30:29Z",
-   "scans_seen": 105,
+   "last_seen_utc": "2026-12-02T21:40:29Z",
+   "scans_seen": 106,
    "max_edge_pct": 23.09,
    "scan_sec": 332,
-   "lifetime_min": 1040,
+   "lifetime_min": 1050,
    "last_edge_pct": 22.73,
-   "last_size_est": 1558
+   "last_size_est": 1547
   },
   {
    "seen_utc": "2026-12-02T05:00:40Z",
@@ -2203,13 +2173,13 @@
     }
    ],
    "first_seen_utc": "2026-12-02T06:50:30Z",
-   "last_seen_utc": "2026-12-02T21:30:29Z",
-   "scans_seen": 88,
+   "last_seen_utc": "2026-12-02T21:40:29Z",
+   "scans_seen": 89,
    "max_edge_pct": 16.18,
    "scan_sec": 323,
-   "lifetime_min": 880,
+   "lifetime_min": 890,
    "last_edge_pct": 16.18,
-   "last_size_est": 103
+   "last_size_est": 91
   },
   {
    "seen_utc": "2026-12-02T06:50:30Z",
@@ -2267,13 +2237,13 @@
     }
    ],
    "first_seen_utc": "2026-12-02T07:10:23Z",
-   "last_seen_utc": "2026-12-02T21:30:29Z",
-   "scans_seen": 86,
+   "last_seen_utc": "2026-12-02T21:40:29Z",
+   "scans_seen": 87,
    "max_edge_pct": 18.37,
    "scan_sec": 294,
-   "lifetime_min": 860,
-   "last_edge_pct": 18.37,
-   "last_size_est": 720
+   "lifetime_min": 870,
+   "last_edge_pct": 17.04,
+   "last_size_est": 707
   },
   {
    "seen_utc": "2026-12-02T08:10:27Z",
@@ -2363,13 +2333,13 @@
     }
    ],
    "first_seen_utc": "2026-12-02T08:20:30Z",
-   "last_seen_utc": "2026-12-02T21:30:29Z",
-   "scans_seen": 79,
-   "max_edge_pct": 72.95,
+   "last_seen_utc": "2026-12-02T21:40:29Z",
+   "scans_seen": 80,
+   "max_edge_pct": 74.46,
    "scan_sec": 272,
-   "lifetime_min": 790,
-   "last_edge_pct": 72.95,
-   "last_size_est": 3550
+   "lifetime_min": 800,
+   "last_edge_pct": 74.46,
+   "last_size_est": 3479
   },
   {
    "seen_utc": "2026-12-02T08:20:30Z",
@@ -2395,13 +2365,13 @@
     }
    ],
    "first_seen_utc": "2026-12-02T08:20:30Z",
-   "last_seen_utc": "2026-12-02T21:30:29Z",
-   "scans_seen": 80,
-   "max_edge_pct": 67.87,
+   "last_seen_utc": "2026-12-02T21:40:29Z",
+   "scans_seen": 81,
+   "max_edge_pct": 70.74,
    "scan_sec": 272,
-   "lifetime_min": 790,
-   "last_edge_pct": 67.87,
-   "last_size_est": 3550
+   "lifetime_min": 800,
+   "last_edge_pct": 70.74,
+   "last_size_est": 3479
   },
   {
    "seen_utc": "2026-12-02T09:00:34Z",
@@ -2487,13 +2457,13 @@
     }
    ],
    "first_seen_utc": "2026-12-02T09:50:24Z",
-   "last_seen_utc": "2026-12-02T21:30:29Z",
-   "scans_seen": 71,
+   "last_seen_utc": "2026-12-02T21:40:29Z",
+   "scans_seen": 72,
    "max_edge_pct": 22.76,
    "scan_sec": 277,
-   "lifetime_min": 700,
-   "last_edge_pct": 21.24,
-   "last_size_est": 904
+   "lifetime_min": 710,
+   "last_edge_pct": 18.13,
+   "last_size_est": 894
   },
   {
    "seen_utc": "2026-12-02T09:50:24Z",
@@ -2615,13 +2585,13 @@
     }
    ],
    "first_seen_utc": "2026-12-02T10:00:32Z",
-   "last_seen_utc": "2026-12-02T21:30:29Z",
-   "scans_seen": 69,
+   "last_seen_utc": "2026-12-02T21:40:29Z",
+   "scans_seen": 70,
    "max_edge_pct": 17.03,
    "scan_sec": 300,
-   "lifetime_min": 690,
-   "last_edge_pct": 17.03,
-   "last_size_est": 1052
+   "lifetime_min": 700,
+   "last_edge_pct": 16.6,
+   "last_size_est": 1544
   },
   {
    "seen_utc": "2026-12-02T10:00:32Z",
@@ -2647,13 +2617,13 @@
     }
    ],
    "first_seen_utc": "2026-12-02T10:00:32Z",
-   "last_seen_utc": "2026-12-02T21:30:29Z",
-   "scans_seen": 70,
+   "last_seen_utc": "2026-12-02T21:40:29Z",
+   "scans_seen": 71,
    "max_edge_pct": 20.25,
    "scan_sec": 300,
-   "lifetime_min": 690,
+   "lifetime_min": 700,
    "last_edge_pct": 20.25,
-   "last_size_est": 1071
+   "last_size_est": 1060
   },
   {
    "seen_utc": "2026-12-02T10:00:32Z",
@@ -2711,13 +2681,13 @@
     }
    ],
    "first_seen_utc": "2026-12-02T10:20:25Z",
-   "last_seen_utc": "2026-12-02T21:30:29Z",
-   "scans_seen": 68,
+   "last_seen_utc": "2026-12-02T21:40:29Z",
+   "scans_seen": 69,
    "max_edge_pct": 105.59,
    "scan_sec": 269,
-   "lifetime_min": 670,
-   "last_edge_pct": 105.59,
-   "last_size_est": 16
+   "lifetime_min": 680,
+   "last_edge_pct": 72.41,
+   "last_size_est": 22
   },
   {
    "seen_utc": "2026-12-02T10:20:25Z",
@@ -2743,13 +2713,13 @@
     }
    ],
    "first_seen_utc": "2026-12-02T10:20:25Z",
-   "last_seen_utc": "2026-12-02T21:30:29Z",
-   "scans_seen": 68,
+   "last_seen_utc": "2026-12-02T21:40:29Z",
+   "scans_seen": 69,
    "max_edge_pct": 18.46,
    "scan_sec": 269,
-   "lifetime_min": 670,
-   "last_edge_pct": 18.46,
-   "last_size_est": 499
+   "lifetime_min": 680,
+   "last_edge_pct": 17.54,
+   "last_size_est": 488
   },
   {
    "seen_utc": "2026-12-02T10:20:25Z",
@@ -3091,13 +3061,13 @@
     }
    ],
    "first_seen_utc": "2026-12-02T15:40:30Z",
-   "last_seen_utc": "2026-12-02T21:30:29Z",
-   "scans_seen": 36,
+   "last_seen_utc": "2026-12-02T21:40:29Z",
+   "scans_seen": 37,
    "max_edge_pct": 21.67,
    "scan_sec": 314,
-   "lifetime_min": 350,
-   "last_edge_pct": 21.67,
-   "last_size_est": 33
+   "lifetime_min": 360,
+   "last_edge_pct": 18.02,
+   "last_size_est": 22
   },
   {
    "seen_utc": "2026-12-02T16:00:44Z",
@@ -3123,13 +3093,13 @@
     }
    ],
    "first_seen_utc": "2026-12-02T16:00:44Z",
-   "last_seen_utc": "2026-12-02T21:30:29Z",
-   "scans_seen": 34,
+   "last_seen_utc": "2026-12-02T21:40:29Z",
+   "scans_seen": 35,
    "max_edge_pct": 22.4,
    "scan_sec": 279,
-   "lifetime_min": 330,
-   "last_edge_pct": 22.35,
-   "last_size_est": 720
+   "lifetime_min": 340,
+   "last_edge_pct": 20.93,
+   "last_size_est": 707
   },
   {
    "seen_utc": "2026-12-02T17:20:24Z",
