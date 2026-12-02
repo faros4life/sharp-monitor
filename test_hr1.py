@@ -214,9 +214,38 @@ def t_push_record_is_append_only():
     assert len(rows) >= 53 and all(r.get("game") and r.get("bet") and r.get("alert_utc") for r in rows)
 
 
+def t_first_trigger_only():
+    """Dec 2 (Peter): an HR1 flag is a PLAY only when it is the first trigger on the game + market. An earlier
+    opposite-side alert - pushed OR logged only - makes it a PASS: still pushed and logged, never presented as a play."""
+    s = open("sharp_monitor.py").read()
+    # opp comes from st["log"], which takes every first alert whether pushed or muted
+    assert 'opp = [x for x in prior if mkt(x["kind"]) == mkt(a["kind"])]' in s
+    assert 'prior = sorted((x for x in st["log"] if x["ev"] == a["ev"]' in s
+    i = s.index("hr1_first = not opp"); j = s.index('label = ((f"HR1 PASS - NOT A PLAY')
+    assert i < j and i < s.index('("HR1 MANUAL " if hr1_first else "HR1 PASS ")')
+    assert '"HR1 MANUAL BET at HARD ROCK: " if hr1_first else "HR1 (PASS) at HARD ROCK: "' in s
+    assert "DO NOT BET" in s[j:j + 300]
+    k = s.index("if hr1_sent:\n                        e[\"hr1\"] = True")
+    assert 'e["hr1_first_trigger"] = hr1_first' in s[k:k + 200]
+    assert '"first_trigger": hr1_first' in s and '"play": hr1_first' in s
+    # the muted log entry is appended for every non-repeat alert, so a logged-only alert can make a later HR1 a PASS
+    m_ = s.index('e["mute_why"] = "hr_spread_dog"'); assert "if not repeat:\n                        st[\"log\"].append(e)" in s[m_:m_ + 400]
+    # export and state rebuild keep the flag
+    assert '"hr1_first_trigger": e.get("hr1_first_trigger")' in s
+    import json, os, tempfile
+    import sharp_monitor as sm
+    d = tempfile.mkdtemp(); p = os.path.join(d, "alerts.json")
+    row = {"start_utc": "2026-12-02T23:00:00Z", "game": "George Mason @ High Point", "sport": "NCAAB", "kind": "spr",
+           "bet": "High Point -3.5 (-110)", "book": "Hard Rock", "book_key": "hardrockbet", "alert_utc": "2026-12-02T16:00:00Z",
+           "price": -110, "point": -3.5, "sent_to_phone": True, "hr1_pushed": True, "hr1_first_trigger": False}
+    json.dump({"alerts": [row], "all_alerts": []}, open(p, "w")); os.environ["ALERTS_FILE"] = p
+    st = {"log": [], "sent": []}; sm.restore_state(st)
+    assert st["log"][0].get("hr1") is True and st["log"][0].get("hr1_first_trigger") is False
+
+
 for f in (t_rule, t_evaluated_before_the_mute_chain, t_manual_only, t_live_path_uses_the_ISO_game_start,
           t_never_sendable_is_not_in_the_population, t_record_is_live_plays_from_today,
           t_push_wiring, t_backtest_population,
-          t_record_kept, t_prices_at_alert, t_push_record_is_append_only):
+          t_record_kept, t_prices_at_alert, t_push_record_is_append_only, t_first_trigger_only):
     f()
 print("hr1 tests: OK")
