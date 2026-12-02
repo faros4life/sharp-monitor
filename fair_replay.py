@@ -196,8 +196,14 @@ def game_rows(fid, f, lg, h, mkmap, start):
     out, prints = [], {}
     for venue in VENUES:
         vb = cl.book_markets(h, venue)
+        vd = VDIAG.setdefault(venue, {"games": 0, "with_markets": 0, "mapped_markets": 0, "outcomes_with_ticks": 0})
+        vd["games"] += 1
         if not vb:
             continue
+        vd["with_markets"] += 1
+        vd["mapped_markets"] += sum(1 for mid, (s, *_r) in mkmap.items() if s == sid and mid in vb)
+        vd["outcomes_with_ticks"] += sum(1 for mid, (s, _t, _h, outs) in mkmap.items() if s == sid and mid in vb
+                                         for oid in outs if series(((vb.get(mid) or {}).get("outcomes") or {}).get(oid) or {}))
         sides = {}      # (market, side) -> {mid: [pts]} ; same game + market + side + venue counts once
         for mid, (s, typ, hcap, outs) in mkmap.items():
             if s != sid or mid not in vb:
@@ -352,6 +358,9 @@ def validate(prints, A):
 
 
 SAMPLES = {}
+# Dec 2 (Muse: ProphetX 0 rows in 21 replayed games while hcache-fill shows ProphetX history at the same rate as the
+# other exchanges): per venue, where do its rows stop - no book data, no market in the map, or no ticks? Counts only.
+VDIAG = {}
 
 
 def sm_c(am):
@@ -556,6 +565,9 @@ def main():
         r["result"] = settle(r)
     meta = (f"Games replayed {games} of {len(todo)} listed (no Pinnacle history: {nopin}, history errors: {errs}"
             + (", STOPPED AT TIME BUDGET - partial" if stopped else "") + f"). Sides: {sum(1 for r in rows if r["view"] == "band1")}. Cache hits {hc.STATS}.")
+    meta += ("\nVenue coverage (games with Pinnacle / with venue markets / mapped markets / outcomes with ticks): "
+             + ", ".join(f"{v} {d['games']}/{d['with_markets']}/{d['mapped_markets']}/{d['outcomes_with_ticks']}"
+                         for v, d in VDIAG.items()) + ".")
     body = report(rows, valid, meta)
     buf = io.StringIO()
     keep = [r for r in rows if r["view"] == "band1"]   # one row per side; cuts are in the report (size limit)
@@ -565,6 +577,8 @@ def main():
         w.writerows(keep)
     send(f"Bets VALUE LAB - FAIR-VALUE REPLAY {now.astimezone(ET).strftime('%Y-%m-%d %H:%M')}", body, buf.getvalue(),
          f"fair_replay_{now.strftime('%Y%m%d')}.csv.gz")
+    print("venue coverage (games with Pinnacle / with book markets / mapped markets / outcomes with ticks): " + ", ".join(
+        f"{v} {d['games']}/{d['with_markets']}/{d['mapped_markets']}/{d['outcomes_with_ticks']}" for v, d in VDIAG.items()))   # counts only
     vtxt = ", ".join(f"{k}: {v['matched']}/{v['checked']} (no line {v['no_line']}, no tick {v['no_tick']})" for k, v in valid.items())
     print(f"fair replay: games {games}/{len(todo)}, sides {sum(1 for r in rows if r['view'] == 'band1')}, "
           f"graded {sum(1 for r in rows if r['view'] == 'band1' and r.get('result'))}, validation {{{vtxt}}}"
