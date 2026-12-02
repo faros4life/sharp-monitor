@@ -1,0 +1,47 @@
+name: fair-replay
+
+# On demand: FAIR-VALUE STALENESS REPLAY (Dec 2, 2026; Peter "Go"; Muse registration + Amendments 1 and 2).
+# Every venue in the shared history cache vs Pinnacle no-vig fair at the venue's exact line, all cached leagues.
+# Free calls only (history cache / free /historical-odds; no /fixtures, no /markets). Private email with a CSV
+# attachment (units only); the log prints counts only. Measurement only - nothing here touches a bet.
+on:
+  workflow_dispatch:
+    inputs:
+      replay_from: {required: false, type: string, default: "2026-10-20"}
+      replay_max: {required: false, type: string, default: "100000"}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fair-replay
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q cryptography
+      - name: Restore shared OddsPapi history cache (private Actions cache, never committed)
+        uses: actions/cache/restore@v4
+        with:
+          path: hcache
+          key: hcache-${{ github.run_id }}
+          restore-keys: hcache-
+      - name: Fair-value replay (private email)
+        env:
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          ODDSPAPI_FREE_KEY: ${{ secrets.ODDSPAPI_FREE_KEY }}
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+          REPLAY_FROM: ${{ inputs.replay_from }}
+          REPLAY_MAX: ${{ inputs.replay_max }}
+          REPLAY_BUDGET_MIN: "320"
+        run: python -u fair_replay.py
