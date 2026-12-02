@@ -1,6 +1,203 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-02T10:20:25Z",
+   "base_depth": 110255,
+   "best_price": 0.765,
+   "best_price_american": -326,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.77,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-02",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 606,
+     "new_this_side": 27826,
+     "other_side": 8010,
+     "other_side_all_levels": 20567,
+     "ratio": 3.3,
+     "this_side": 26520,
+     "this_side_all_levels": 138227
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "WMU (0)",
+     "price": 0.765,
+     "this_side": 6531
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Western Michigan",
+     "price": 0.7674,
+     "this_side": 1719
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 1924.76,
+    "volume_24h_fp": 1924.76,
+    "volume_fp": 1924.76
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 0.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 1924.76,
+    "volume_24h_fp": 1924.76,
+    "volume_fp": 1924.76
+   },
+   "fade_price": 0.25,
+   "first_seen_utc": "2026-12-02T10:10:18Z",
+   "game": "Buffalo vs Western Michigan",
+   "game_surge_books": [],
+   "game_x": 1.29,
+   "key": "kalshi|KXNCAAMBGAME-26DEC02BUFFWMU|ml|1",
+   "lead_min": 820,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 27826,
+   "new_x": 0.42,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 1924.76,
+      "volume_24h_fp": 1924.76,
+      "volume_fp": 1924.76
+     },
+     "game_normal": 107004,
+     "game_x": 1.29,
+     "normal": 66192,
+     "now": 138227,
+     "type": "ML",
+     "x": 2.09
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 8845.0,
+      "volume": 8845.0
+     },
+     "game_normal": 19125,
+     "game_x": 1.49,
+     "normal": 3724,
+     "now": 28478,
+     "type": "ML",
+     "x": 7.65
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 1537,
+     "game_x": 1.25,
+     "normal": 868,
+     "now": 1919,
+     "type": "ML",
+     "x": 2.21
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.77,
+   "price_american": -335,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.77,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -350
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -410
+    },
+    "betrivers": {
+     "point": null,
+     "price": -385
+    },
+    "betus": {
+     "point": null,
+     "price": -350
+    },
+    "bovada": {
+     "point": null,
+     "price": -360
+    },
+    "circasports": {
+     "point": null,
+     "price": -350
+    },
+    "draftkings": {
+     "point": null,
+     "price": -380
+    },
+    "fanatics": {
+     "point": null,
+     "price": -350
+    },
+    "fanduel": {
+     "point": null,
+     "price": -330
+    },
+    "kalshi": {
+     "point": null,
+     "price": -335
+    },
+    "lowvig": {
+     "point": null,
+     "price": -410
+    },
+    "novig": {
+     "point": null,
+     "price": -326
+    },
+    "polymarket": {
+     "point": null,
+     "price": -335
+    },
+    "prophetx": {
+     "point": null,
+     "price": -330
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC02BUFFWMU-WMU"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Western Michigan",
+   "side_label": "Western Michigan",
+   "size_x": 2.09,
+   "start_source": "odds",
+   "start_utc": "2026-12-03T00:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "Buffalo",
+    "Western Michigan"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-02T08:00:34Z",
    "base_depth": 152095,
    "best_price": 0.765,
@@ -53,7 +250,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 3514.51,
-    "volume_24h_fp": 3143.63,
+    "volume_24h_fp": 3148.74,
     "volume_fp": 3543.29
    },
    "ex_stats_first": {
@@ -960,9 +1157,9 @@
     "volume_fp": 3.07
    },
    "ex_stats_close": {
-    "open_interest_fp": 10884.44,
-    "volume_24h_fp": 11090.01,
-    "volume_fp": 11516.34
+    "open_interest_fp": 16438.55,
+    "volume_24h_fp": 11093.01,
+    "volume_fp": 17070.45
    },
    "ex_stats_first": {
     "open_interest_fp": 5391.73,
@@ -1363,9 +1560,9 @@
     "volume_fp": 90.24
    },
    "ex_stats_close": {
-    "open_interest_fp": 16607.64,
+    "open_interest_fp": 16640.88,
     "volume_24h_fp": 13767.01,
-    "volume_fp": 17526.440000000002
+    "volume_fp": 17559.68
    },
    "ex_stats_first": {
     "open_interest_fp": 7599.65,
