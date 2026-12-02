@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 2, 5:50 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 16.
+Updated Wed Dec 2, 6:00 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 16.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -16,7 +16,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 2 2:40AM | NCAAB | Minnesota @ Michigan State | moneyline: MSU (0) | novig | $26k | -344 |  |  | +0.0c |  | pending |
 | Dec 2 2:20AM | NCAAB | Northern Kentucky vs Oakland | moneyline: Oakland | kalshi | $25k | -245 |  |  | +0.0c |  | pending |
 | Dec 2 2:20AM | NCAAB | George Mason vs High Point | moneyline: High Point | kalshi | $37k | -170 |  |  | +0.0c |  | pending |
-| Dec 2 1:30AM | NCAAB | Vanderbilt vs Notre Dame | moneyline: Vanderbilt | kalshi | $28k | -245 |  |  | +0.0c |  | pending |
+| Dec 2 1:30AM | NCAAB | Vanderbilt vs Notre Dame | moneyline: Vanderbilt | kalshi | $28k | -245 |  |  | -1.0c |  | pending |
 | Dec 2 1:30AM | NCAAB | Samford vs UAB | moneyline: UAB | kalshi | $27k | -213 |  |  | +0.0c |  | pending |
 | Dec 1 10:40PM | NCAAB | Minnesota vs Michigan St. | moneyline: Michigan St. | kalshi | $38k | -376 |  |  | -1.0c |  | pending |
 | Dec 1 7:50PM | NCAAB | Stephen F. Austin @ SMU | moneyline: SMU (0) | novig | $34k | -567 |  | ❌ | +0.0c |  | W |
