@@ -481,6 +481,14 @@ def main():
     fx = fixtures()
     todo = sorted((cl.tp(f["start"]), fid, f) for fid, f in fx.items()
                   if f.get("lg") in LEAGUES and cl.tp(f.get("start")) and FROM <= cl.tp(f["start"]) <= now - hc.FINAL_AFTER)
+    # counts-only cache diagnosis (Dec 2: the first trial read 0 hits / 336 downloads from a 7.6 GB restored cache)
+    try:
+        names = os.listdir(hc.DIR)
+        have_fid = {n.split("__")[0] for n in names}
+        print(f"cache dir {hc.DIR}: {len(names)} files, {len(have_fid)} games; listed games with any cached file: "
+              f"{sum(1 for _, fid, _ in todo if fid in have_fid)}/{len(todo)}; sample names {names[:3]}")
+    except Exception as x:
+        print(f"cache dir unreadable: {type(x).__name__}")
     rows, prints, games, nopin, errs, stopped = [], {}, 0, 0, 0, False
     for s, fid, f in todo[:MAX_GAMES]:
         if datetime.now(timezone.utc) > t_end:
