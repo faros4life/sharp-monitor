@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 1, 8:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 39.
+Updated Tue Dec 1, 8:30 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 38.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 609-361 (-34.44u flat) | rule met: 158-102
+**Record:** 610-361 (-33.76u flat) | rule met: 159-102
 
-**Fade (paper, betting against the print):** 336-574 (+19.28u flat, after fees)
+**Fade (paper, betting against the print):** 336-575 (+18.28u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -25,7 +25,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 1 12:50PM | NCAAB | The Citadel vs Charleston Southern | moneyline: Charleston Southern | kalshi | $37k | -178 |  |  | -1.0c | yes | pending |
 | Dec 1 12:50PM | NCAAB | Brown vs Rhode Island | moneyline: Rhode Island | kalshi | $62k | -567 | ✅ novig | ❌ | +0.0c |  | pending |
 | Dec 1 11:00AM | NCAAB | Denver vs Air Force | moneyline: Air Force | kalshi | $25k | -163 |  |  | -1.0c | yes | pending |
-| Dec 1 10:50AM | NCAAB | UNC Greensboro vs VMI | moneyline: VMI | kalshi | $33k | -138 | ✅ novig |  | +0.0c |  | pending |
+| Dec 1 10:50AM | NCAAB | UNC Greensboro vs VMI | moneyline: VMI | kalshi | $33k | -138 | ✅ novig |  | +0.0c |  | W |
 | Dec 1 10:40AM | NCAAB | Southern Indiana vs West Georgia: Spread | spread: NOT West Georgia wins by over 3.5 points | kalshi | $34k | -117 |  |  | -1.0c |  | L |
 | Dec 1 9:30AM | NCAAB | Southern Indiana vs West Georgia | moneyline: West Georgia | kalshi | $43k | -156 |  |  | -2.0c |  | W |
 | Dec 1 9:30AM | NCAAB | Pepperdine vs Abilene Christian | moneyline: Pepperdine | kalshi | $32k | -194 | ✅ novig |  | +0.0c |  | pending |
