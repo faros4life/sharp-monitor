@@ -6,9 +6,10 @@ Pinnacle's no-vig fair AT THE VENUE'S EXACT LINE (Pinnacle's own two-sided marke
 Pinnacle's main line walked with half_point_value = "walk"; neither = "none", not graded). No line-move condition.
 
 edge_fair = Pinnacle fair probability - venue's implied probability AFTER the venue's fee (the gettable price), in points.
-Buckets <0 / 0-1 / 1-2 / 2-3 / 3+. Same game + market + side + venue counts ONCE: the side is assigned the bucket of the
-largest edge it ever showed before start, entered at the FIRST print that reached that bucket's floor (the <0 bucket enters
-at the first print). Graded flat 1.00u at that after-fee price (ESPN final). CLV = Pinnacle no-vig close fair at the
+Amendments 3-4: whole-percent bands (<-3 ... >+3) and cumulative cuts (edge >= T, T = -3..+3) DECIDE; the half-percent
+ladder is tabulated for shape only, never with a verdict. Same game + market + side + venue counts ONCE (across all its
+lines): a BAND row puts the side in the band of the largest edge it showed before start, entered at the first print that
+reached the band's floor (the lowest band enters at the first print); a CUT row enters at the first print with edge >= T. Graded flat 1.00u at that after-fee price (ESPN final). CLV = Pinnacle no-vig close fair at the
 entry line x entry decimal - 1.
 
 Amendment 1: validation gate first (replay vs known prints), lead split, market and price-sign splits, staleness duration,
@@ -47,16 +48,19 @@ VENUES = {"hardrockbet": "hardrockbet", "novig.us": "novig", "prophetx": "prophe
 MAX_GAMES = int(os.environ.get("REPLAY_MAX", "") or "100000")
 BUDGET_MIN = float(os.environ.get("REPLAY_BUDGET_MIN", "") or "300")
 THIN = float(os.environ.get("REPLAY_THIN", "") or "100")
-BUCKETS = [(-1e9, 0, "<0%"), (0, 1, "0-1%"), (1, 2, "1-2%"), (2, 3, "2-3%"), (3, 1e9, "3%+")]
+# Amendment 4 (Peter): WHOLE percents decide (bands and cumulative cuts); the half-percent ladder of Amendment 3 is
+# computed and tabulated for shape only - no verdict is ever printed on a half-percent cell.
+def _bands(step):
+    edges = [-3 + step * i for i in range(int(6 / step) + 1)]
+    return ([(-1e9, -3, "<-3%")] + [(a, b, f"{a:+g} to {b:+g}%") for a, b in zip(edges, edges[1:])]
+            + [(3, 1e9, ">+3%")])
+BANDS1, BANDS05 = _bands(1.0), _bands(0.5)
+CUTS05 = [-3 + 0.5 * i for i in range(13)]
 LEADS = [(0, 60, "<1h"), (60, 240, "1-4h"), (240, 720, "4-12h"), (720, 1e9, "12h+")]
 LAG_WIN, LAG_MIN = timedelta(minutes=30), 1.0
 VALID_TOL_C = 3      # cents
 VALID_WIN = timedelta(minutes=3)
 VALID_PASS = 0.80
-
-
-def bucket(e):
-    return next(b for b in BUCKETS if b[0] <= e < b[1])
 
 
 def lead_band(m):
@@ -119,7 +123,11 @@ def game_rows(fid, f, lg, h, mkmap, start):
     for mid, (s, typ, hcap, outs) in mkmap.items():
         if s == sid:
             by_type.setdefault(typ, []).append((mid, hcap, outs))
-    memo = {}
+    memo, main_memo, own_memo = {}, {}, {}
+    pin_by = {}
+    for mid, (s_, typ_, hcap_, outs_) in mkmap.items():
+        if s_ == sid and mid in pin:
+            pin_by.setdefault((typ_, round(hcap_, 2)), (mid, outs_))
 
     def ser(book, mid, oid):
         k = (id(book), mid, oid)
@@ -143,21 +151,27 @@ def game_rows(fid, f, lg, h, mkmap, start):
 
     def fair(side, typ, line, when):
         """(probability, basis) for a side at a number: own Pinnacle market, else the main line walked."""
-        for mid, hcap, outs in by_type.get(typ, []):
-            if typ == "moneyline" or abs(hcap - line) < 1e-9:
-                t = two(mid, outs, typ, when)
-                if t:
-                    p = p1(*t)
-                    return (p if side in ("Over", "1") else 1 - p), "observed"
+        own = pin_by.get((typ, 0.0 if typ == "moneyline" else round(line, 2)))
+        if own:
+            t = two(own[0], own[1], typ, when)
+            if t:
+                p = p1(*t)
+                return (p if side in ("Over", "1") else 1 - p), "observed"
         if typ == "moneyline" or (typ == "spreads" and lg == "NHL"):
             return None, "none"
-        best = None
-        for mid, hcap, outs in by_type.get(typ, []):
-            t = two(mid, outs, typ, when)
-            if t:
-                key = (t[0][2] or 0, -abs(1 / t[0][1] - 1 / t[1][1]))
-                if best is None or key > best[0]:
-                    best = (key, hcap, t)
+        mk_ = (typ, when)
+        if mk_ not in main_memo:
+            best = None
+            for mid, hcap, outs in by_type.get(typ, []):
+                if mid not in pin:
+                    continue
+                t = two(mid, outs, typ, when)
+                if t:
+                    key = (t[0][2] or 0, -abs(1 / t[0][1] - 1 / t[1][1]))
+                    if best is None or key > best[0]:
+                        best = (key, hcap, t)
+            main_memo[mk_] = best
+        best = main_memo[mk_]
         if not best:
             return None, "none"
         _, ml, t = best
@@ -172,13 +186,19 @@ def game_rows(fid, f, lg, h, mkmap, start):
             better = want > mine
         return min(max(p + (v if better else -v), .01), .99), "walk"
 
-    pin_times = sorted({x[0] for m in pin.values() for o in (m.get("outcomes") or {}).values()
-                        for x in series(o) if x[0] < start})
+    _pt = sorted({x[0] for m in pin.values() for o in (m.get("outcomes") or {}).values()
+                  for x in series(o) if x[0] < start})
+    pin_times, _last = [], None
+    for _t in _pt:   # one evaluation per 2 minutes of Pinnacle movement is enough for a staleness read
+        if _last is None or _t - _last >= timedelta(minutes=2):
+            pin_times.append(_t)
+            _last = _t
     out, prints = [], {}
     for venue in VENUES:
         vb = cl.book_markets(h, venue)
         if not vb:
             continue
+        sides = {}      # (market, side) -> {mid: [pts]} ; same game + market + side + venue counts once
         for mid, (s, typ, hcap, outs) in mkmap.items():
             if s != sid or mid not in vb:
                 continue
@@ -188,13 +208,11 @@ def game_rows(fid, f, lg, h, mkmap, start):
                 vs = ser(vb, mid, oid)
                 if not vs.s:
                     continue
-                fline = None if typ == "moneyline" else (hcap if typ == "totals" else (hcap if side == "1" else -hcap))
-                # (for spreads the market's handicap is side 1's number; side 2 holds the negation)
+                # spreads: the market's handicap is side 1's number; side 2 holds the negation
+                fline = None if typ == "moneyline" else (hcap if (typ == "totals" or side == "1") else -hcap)
+                prints.setdefault((venue, typ, side, fline), []).extend((x[0], x[1]) for x in vs.s if x[0] < start)
                 lo = vs.s[0][0]
-                times = sorted({x[0] for x in vs.s if x[0] < start}
-                               | {t for t in pin_times[bisect.bisect_left(pin_times, lo):]})
-                prints.setdefault((venue, typ, side, fline), []).extend(
-                    (x[0], x[1]) for x in vs.s if x[0] < start)
+                times = sorted({x[0] for x in vs.s if x[0] < start} | set(pin_times[bisect.bisect_left(pin_times, lo):]))
                 pts = []
                 for t in times:
                     v = vs.at(t)
@@ -204,33 +222,61 @@ def game_rows(fid, f, lg, h, mkmap, start):
                     if fp is None:
                         continue
                     d = dec_after_fee(v[1], venue, lg)
-                    pts.append((t, 100 * (fp - 1 / d), d, v[2], basis, fp))
-                if not pts:
-                    continue
-                emax = max(p[1] for p in pts)
-                blo, bhi, bname = bucket(emax)
-                entry = pts[0] if bname == "<0%" else next(p for p in pts if p[1] >= blo)
-                t0, e0, d0, lim0, basis0, f0 = entry
+                    pts.append((t, 100 * (fp - 1 / d), d, v[2], basis, fp, hcap, fline))
+                if pts:
+                    sides.setdefault((typ, side), {})[mid] = pts
+        for (typ, side), by_mid in sides.items():
+            allp = sorted((p for ps in by_mid.values() for p in ps), key=lambda p: p[0])
+            emax = max(p[1] for p in allp)
+            mid_of = {id(p): m for m, ps in by_mid.items() for p in ps}
+
+            def entry_row(view, label, floor, first=False):
+                e = allp[0] if first else next((p for p in allp if p[1] >= floor), None)
+                if e is None:
+                    return None
+                t0, e0, d0, lim0, basis0, f0, hcap0, fline0 = e
+                own = by_mid[mid_of[id(e)]]
                 dur_end = start
-                for p in pts:
-                    if p[0] > t0 and p[1] < (blo if bname != "<0%" else -1e9):
+                for p in own:
+                    if p[0] > t0 and not first and p[1] < floor:
                         dur_end = p[0]
                         break
-                prev = fair(side, typ, hcap, t0 - LAG_WIN)[0]
-                lag = None if prev is None else (100 * (f0 - prev) >= LAG_MIN)
-                cf = fair(side, typ, hcap, start - timedelta(minutes=1))[0]
-                out.append({"fixture": fid, "league": lg, "venue": venue, "n1": f.get("n1"), "n2": f.get("n2"),
-                            "start_utc": cl.iso(start), "market": typ, "side": side, "line": fline,
-                            "entry_utc": cl.iso(t0), "entry_dec_after_fee": round(d0, 4),
-                            "entry_am_after_fee": round(cl.dec_to_am(d0)), "edge_entry_pts": round(e0, 2),
-                            "edge_max_pts": round(emax, 2), "bucket": bname, "fair_basis": basis0,
-                            "lead_min": round((start - t0).total_seconds() / 60), "dur_min": round((dur_end - t0).total_seconds() / 60),
-                            "lag_driven": lag, "limit": lim0, "close_fair": None if cf is None else round(cf, 4),
-                            "clv_pct": None if cf is None else round(100 * (cf * d0 - 1), 2)})
+                prev = fair(side, typ, hcap0, t0 - LAG_WIN)[0]
+                cf = fair(side, typ, hcap0, start - timedelta(minutes=1))[0]
+                return {"view": view, "cell": label, "fixture": fid, "league": lg, "venue": venue,
+                        "n1": f.get("n1"), "n2": f.get("n2"), "start_utc": cl.iso(start), "market": typ, "side": side,
+                        "line": fline0, "entry_utc": cl.iso(t0), "entry_dec_after_fee": round(d0, 4),
+                        "entry_am_after_fee": round(cl.dec_to_am(d0)), "edge_entry_pts": round(e0, 2),
+                        "edge_max_pts": round(emax, 2), "fair_basis": basis0,
+                        "lead_min": round((start - t0).total_seconds() / 60),
+                        "dur_min": round((dur_end - t0).total_seconds() / 60),
+                        "lag_driven": None if prev is None else (100 * (f0 - prev) >= LAG_MIN), "limit": lim0,
+                        "close_fair": None if cf is None else round(cf, 4),
+                        "clv_pct": None if cf is None else round(100 * (cf * d0 - 1), 2)}
+            for grid, bands in (("band1", BANDS1), ("band05", BANDS05)):
+                lo_, hi_, name = next(b for b in bands if b[0] <= emax < b[1])
+                r = entry_row(grid, name, lo_, first=(lo_ < -1e8))
+                if r:
+                    out.append(r)
+            for T in CUTS05:
+                if emax >= T:
+                    r = entry_row("cut1" if T == int(T) else "cut05", f">={T:+g}%", T)
+                    if r:
+                        out.append(r)
     return out, prints
 
 
+_SETTLED = {}
+
+
 def settle(r):
+    k = (r["fixture"], r["market"], r["side"], r["line"])
+    if k not in _SETTLED:
+        _SETTLED[k] = _settle(r)
+    return _SETTLED[k]
+
+
+def _settle(r):
     """W/L/P from ESPN at the entry line; tries both name orders (OddsPapi participant order is not away/home)."""
     side_team = {"1": r["n1"], "2": r["n2"]}.get(r["side"], r["side"])
     kind = {"spreads": "spr", "totals": "tot", "moneyline": "ml"}[r["market"]]
@@ -303,10 +349,10 @@ def stats(rows):
             "clv": S.mean(c) if c else None, "thin": sum(1 for r in rows if r.get("limit") is not None and r["limit"] < THIN)}
 
 
-def fmt(name, s):
+def fmt(name, s, decide=True):
     if not s:
         return f"  {name:<40} n 0"
-    v = ("CANDIDATE" if s["graded"] >= 50 and s["upp"] is not None and s["upp"] > 0 and s["lo"] is not None and s["lo"] > -0.02
+    v = "shape only (half-percent)" if not decide else ("CANDIDATE" if s["graded"] >= 50 and s["upp"] is not None and s["upp"] > 0 and s["lo"] is not None and s["lo"] > -0.02
          and s["clv"] is not None and s["clv"] >= 0 else "UNPROVEN") if s["graded"] >= 30 else "data only (n<30)"
     u = "-" if s["upp"] is None else f"{s['upp']:+.3f}"
     ci = "" if s["lo"] is None else f" [{s['lo']:+.2f},{s['hi']:+.2f}]"
@@ -331,37 +377,47 @@ def report(rows, valid, meta):
           "Columns: graded/rows, units per play [95% CI], total, CLV mean (rows with a close / rows), size-thin count, verdict.", ""]
     for v in VENUES:
         R = [r for r in rows if r["venue"] == v]
-        L.append(f"=== {v} {'(VALIDATION FAILED - shown for the record, not graded)' if v in bad else ''} - {len(R)} sides ===")
-        for b in BUCKETS:
-            B = [r for r in R if r["bucket"] == b[2]]
-            L.append(fmt(f"bucket {b[2]}", stats(B)))
-        for b in BUCKETS[1:]:
-            B = [r for r in R if r["bucket"] == b[2]]
-            if not B:
+        L.append(f"=== {v} {'(VALIDATION FAILED - for the record only, NOT GRADED)' if v in bad else ''} ===")
+        L.append(" DECISION GRID - whole-percent bands (side counted once, in the band of its largest edge):")
+        for b in BANDS1:
+            L.append(fmt(b[2], stats([r for r in R if r["view"] == "band1" and r["cell"] == b[2]])))
+        L.append(" DECISION GRID - cumulative cuts (every side whose edge ever reached T, entered at that first print):")
+        for T in CUTS05[::2]:
+            L.append(fmt(f"edge >= {T:+g}%", stats([r for r in R if r["view"] == "cut1" and r["cell"] == f">={T:+g}%"])))
+        for T in (0, 1, 2, 3):
+            C = [r for r in R if r["view"] == "cut1" and r["cell"] == f">={T:+g}%"]
+            if len(C) < 30:
                 continue
-            L.append(f"  -- {b[2]} splits --")
+            L.append(f"  -- splits for edge >= {T:+g}% --")
             for lg in LEAGUES:
-                L.append(fmt(f"   {lg}", stats([r for r in B if r["league"] == lg])))
+                L.append(fmt(f"   {lg}", stats([r for r in C if r["league"] == lg])))
             for ld in LEADS:
-                L.append(fmt(f"   lead {ld[2]}", stats([r for r in B if lead_band(r["lead_min"]) == ld[2]])))
+                L.append(fmt(f"   lead {ld[2]}", stats([r for r in C if lead_band(r["lead_min"]) == ld[2]])))
             for mk in ("spreads", "totals", "moneyline"):
-                L.append(fmt(f"   {mk}", stats([r for r in B if r["market"] == mk])))
-            L.append(fmt("   minus price", stats([r for r in B if r["entry_am_after_fee"] < 0])))
-            L.append(fmt("   plus price", stats([r for r in B if r["entry_am_after_fee"] > 0])))
+                L.append(fmt(f"   {mk}", stats([r for r in C if r["market"] == mk])))
+            L.append(fmt("   minus price", stats([r for r in C if r["entry_am_after_fee"] < 0])))
+            L.append(fmt("   plus price", stats([r for r in C if r["entry_am_after_fee"] > 0])))
             for lo, hi, nm in ((0, 5, "<5 min"), (5, 30, "5-30 min"), (30, 1e9, "30+ min")):
-                L.append(fmt(f"   stale {nm}", stats([r for r in B if lo <= r["dur_min"] < hi])))
-            L.append(fmt("   lag-driven", stats([r for r in B if r["lag_driven"] is True])))
-            L.append(fmt("   orphan", stats([r for r in B if r["lag_driven"] is False])))
-            L.append(fmt("   fair observed (same line)", stats([r for r in B if r["fair_basis"] == "observed"])))
-            L.append(fmt("   fair walked", stats([r for r in B if r["fair_basis"] == "walk"])))
+                L.append(fmt(f"   stayed {nm}", stats([r for r in C if lo <= r["dur_min"] < hi])))
+            L.append(fmt("   lag-driven", stats([r for r in C if r["lag_driven"] is True])))
+            L.append(fmt("   orphan", stats([r for r in C if r["lag_driven"] is False])))
+            L.append(fmt("   fair observed (same line)", stats([r for r in C if r["fair_basis"] == "observed"])))
+            L.append(fmt("   fair walked", stats([r for r in C if r["fair_basis"] == "walk"])))
+        L.append(" RAW - half-percent ladder (shape only, no verdicts):")
+        for b in BANDS05:
+            L.append(fmt(b[2], stats([r for r in R if r["view"] == "band05" and r["cell"] == b[2]]), False))
+        for T in CUTS05:
+            vw = "cut1" if T == int(T) else "cut05"
+            L.append(fmt(f"edge >= {T:+g}%", stats([r for r in R if r["view"] == vw and r["cell"] == f">={T:+g}%"]), False))
         L.append("")
-    L += ["CLV COVERAGE (rows with a Pinnacle close at the entry line / rows), by league and ET week:"]
+    L += ["CLV COVERAGE (sides with a Pinnacle close at the entry line / sides), by league and ET week:"]
+    one = [r for r in rows if r["view"] == "band1"]
     for lg in LEAGUES:
-        R = [r for r in rows if r["league"] == lg]
+        R = [r for r in one if r["league"] == lg]
         if R:
             L.append(f"  {lg:<6} {sum(1 for r in R if r['clv_pct'] is not None)}/{len(R)}")
     wk = {}
-    for r in rows:
+    for r in one:
         d = tb.tparse(r["start_utc"]).astimezone(ET)
         k = (d - timedelta(days=d.weekday())).strftime("%Y-%m-%d")
         a, b = wk.get(k, (0, 0))
@@ -380,8 +436,9 @@ def send(subject, body, csv_text, fname):
     msg = MIMEMultipart()
     msg["Subject"], msg["From"], msg["To"] = subject, user, to
     msg.attach(MIMEText(body, "plain", "utf-8"))
-    part = MIMEBase("text", "csv")
-    part.set_payload(csv_text.encode())
+    import gzip
+    part = MIMEBase("application", "gzip")
+    part.set_payload(gzip.compress(csv_text.encode()))
     encoders.encode_base64(part)
     part.add_header("Content-Disposition", f'attachment; filename="{fname}"')
     msg.attach(part)
@@ -413,6 +470,8 @@ def main():
         games += 1
         rows += r
         prints[fid] = p
+        if games % 50 == 0:
+            print(f"progress: games {games}, cache {hc.STATS}, minutes {(datetime.now(timezone.utc) - now).total_seconds() / 60:.1f}")
     # validation: map each alert to a fixture by team names and start
     try:
         A = json.load(open("alerts.json"))
@@ -435,19 +494,19 @@ def main():
         print(f"validation mapping skipped: {type(x).__name__}")
     valid = validate(prints, A["alerts"])
     for r in rows:
-        if r["bucket"] != "<0%" or os.environ.get("REPLAY_GRADE_NEG", "on") == "on":
-            r["result"] = settle(r)
+        r["result"] = settle(r)
     meta = (f"Games replayed {games} of {len(todo)} listed (no Pinnacle history: {nopin}, history errors: {errs}"
-            + (", STOPPED AT TIME BUDGET - partial" if stopped else "") + f"). Sides: {len(rows)}. Cache hits {hc.STATS}.")
+            + (", STOPPED AT TIME BUDGET - partial" if stopped else "") + f"). Sides: {sum(1 for r in rows if r["view"] == "band1")}. Cache hits {hc.STATS}.")
     body = report(rows, valid, meta)
     buf = io.StringIO()
-    if rows:
-        w = csv.DictWriter(buf, fieldnames=list(rows[0].keys()) + (["result"] if "result" not in rows[0] else []))
+    keep = [r for r in rows if r["view"] == "band1"]   # one row per side; cuts are in the report (size limit)
+    if keep:
+        w = csv.DictWriter(buf, fieldnames=list(keep[0].keys()))
         w.writeheader()
-        w.writerows(rows)
+        w.writerows(keep)
     send(f"Bets VALUE LAB - FAIR-VALUE REPLAY {now.astimezone(ET).strftime('%Y-%m-%d %H:%M')}", body, buf.getvalue(),
-         f"fair_replay_{now.strftime('%Y%m%d')}.csv")
-    print(f"fair replay: games {games}/{len(todo)}, sides {len(rows)}, graded {sum(1 for r in rows if r.get('result'))}, "
+         f"fair_replay_{now.strftime('%Y%m%d')}.csv.gz")
+    print(f"fair replay: games {games}/{len(todo)}, sides {sum(1 for r in rows if r['view'] == 'band1')}, graded {sum(1 for r in rows if r['view'] == 'band1' and r.get('result'))}, "
           f"validation {{{', '.join(f'{k}: {v[0]}/{v[1]}' for k, v in valid.items())}}}" + (", partial" if stopped else ""))
 
 
