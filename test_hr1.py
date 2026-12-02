@@ -196,9 +196,27 @@ def t_prices_at_alert():
     assert '"fade", "prices")' in s                           # carried onto the durable event
 
 
+def t_push_record_is_append_only():
+    """Dec 2: every HR1 push lands in hr1_pushes.jsonl at push time, appended, never rewritten (the Nov 28/29
+    rebuilds erased hr1_pushed from the feed). The workflow must publish the file or the record never leaves the run."""
+    import json, os, tempfile
+    import sharp_monitor as sm
+    d = tempfile.mkdtemp(); f = os.path.join(d, "x.jsonl")
+    assert sm.record_hr1_push({"game": "A @ B"}, f) and sm.record_hr1_push({"game": "C @ D"}, f)
+    assert [json.loads(l)["game"] for l in open(f)] == ["A @ B", "C @ D"]   # both kept, in order
+    assert sm.record_hr1_push({"t": object()}, f) is False                   # a bad row never raises into the run
+    s = open("sharp_monitor.py").read()
+    i = s.index("if hr1_sent:\n                        e[\"hr1\"] = True")
+    assert "record_hr1_push(" in s[i:i + 400]                                  # written where the push is recorded
+    assert 'open(path, "a")' in s
+    assert "hr1_pushes.jsonl" in open(".github/workflows/sharp-monitor.yml").read().split('FILES="')[1].split('"')[0]
+    rows = [json.loads(l) for l in open("hr1_pushes.jsonl")]
+    assert len(rows) >= 53 and all(r.get("game") and r.get("bet") and r.get("alert_utc") for r in rows)
+
+
 for f in (t_rule, t_evaluated_before_the_mute_chain, t_manual_only, t_live_path_uses_the_ISO_game_start,
           t_never_sendable_is_not_in_the_population, t_record_is_live_plays_from_today,
           t_push_wiring, t_backtest_population,
-          t_record_kept, t_prices_at_alert):
+          t_record_kept, t_prices_at_alert, t_push_record_is_append_only):
     f()
 print("hr1 tests: OK")
