@@ -1,6 +1,127 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-02T03:56:06Z",
+   "base_depth": 216368,
+   "best_price": 0.68,
+   "best_price_american": -213,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.69,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 6,
+   "date": "2026-12-02",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 239,
+     "new_this_side": 41454,
+     "other_side": 26100,
+     "other_side_all_levels": 102204,
+     "ratio": 0.9,
+     "this_side": 24142,
+     "this_side_all_levels": 257817
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "MIN (0)",
+     "price": 0.68,
+     "this_side": 8723
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 2223.65,
+    "volume_24h_fp": 1232.1999999999998,
+    "volume_fp": 2408.57
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 16.94,
+    "volume_24h_fp": 1.41,
+    "volume_fp": 16.94
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 2206.71,
+    "volume_24h_fp": 1230.79,
+    "volume_fp": 2391.63
+   },
+   "fade_price": 0.32,
+   "first_seen_utc": "2026-12-02T03:50:21Z",
+   "game": "Minnesota vs Los Angeles C",
+   "game_surge_books": [],
+   "game_x": 1.17,
+   "key": "kalshi|KXNBAGAME-26DEC02MINLAC|ml|0",
+   "lead_min": 1419,
+   "league": "NBA",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 41454,
+   "new_x": 0.16,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 2223.65,
+      "volume_24h_fp": 1232.1999999999998,
+      "volume_fp": 2408.57
+     },
+     "game_normal": 219475,
+     "game_x": 1.17,
+     "normal": 258944,
+     "now": 257817,
+     "type": "ML",
+     "x": 1.0
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 106208.0,
+      "volume": 106618.0
+     },
+     "game_normal": 5061,
+     "game_x": 1.75,
+     "normal": 4737,
+     "now": 8871,
+     "type": "ML",
+     "x": 1.87
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.69,
+   "price_american": -223,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.69,
+   "prices_by_book": {},
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNBAGAME-26DEC02MINLAC-MIN"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Minnesota",
+   "side_label": "Minnesota",
+   "size_x": 1.0,
+   "start_source": "novig",
+   "start_utc": "2026-12-03T03:35:00Z",
+   "surge_books": [],
+   "teams": [
+    "Minnesota",
+    "Los Angeles C"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-02T03:40:22Z",
    "base_depth": 146935,
    "best_price": 0.615,
@@ -50,8 +171,8 @@
     "volume": 191352.0
    },
    "ex_stats_close": {
-    "openInterest": 9499560.0,
-    "volume": 15210758.0
+    "openInterest": 10223548.0,
+    "volume": 16470363.0
    },
    "ex_stats_first": {
     "openInterest": 8107600.0,
@@ -108,6 +229,8 @@
    "norm_ready_books": 3,
    "paper_only": false,
    "price": 0.615,
+   "price_after_15m": 0.62,
+   "price_after_15m_book": "novig",
    "price_american": -160,
    "price_rule": "ml_edge_fail",
    "price_when_first_seen": 0.62,
@@ -211,6 +334,7 @@
    "size_x": 49.25,
    "start_source": "odds",
    "start_utc": "2026-12-02T04:00:00Z",
+   "still_actionable": false,
    "surge_books": [
     "kalshi",
     "novig",
@@ -269,9 +393,9 @@
     "volume_fp": 1486.24
    },
    "ex_stats_close": {
-    "open_interest_fp": 118496.97,
-    "volume_24h_fp": 124040.66,
-    "volume_fp": 138311.65
+    "open_interest_fp": 157589.71,
+    "volume_24h_fp": 138311.65,
+    "volume_fp": 198599.44
    },
    "ex_stats_first": {
     "open_interest_fp": 66197.47,
@@ -881,9 +1005,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 12564.18,
-    "volume_24h_fp": 8103.91,
-    "volume_fp": 13175.93
+    "open_interest_fp": 12600.31,
+    "volume_24h_fp": 8855.72,
+    "volume_fp": 13212.060000000001
    },
    "ex_stats_first": {
     "open_interest_fp": 10085.2,
@@ -1010,9 +1134,9 @@
     "volume_fp": 158.23
    },
    "ex_stats_close": {
-    "open_interest_fp": 10807.439999999999,
-    "volume_24h_fp": 10023.93,
-    "volume_fp": 11111.81
+    "open_interest_fp": 10819.83,
+    "volume_24h_fp": 10386.93,
+    "volume_fp": 11124.2
    },
    "ex_stats_first": {
     "open_interest_fp": 7427.46,
@@ -1139,9 +1263,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 7829.2300000000005,
-    "volume_24h_fp": 4484.16,
-    "volume_fp": 8515.76
+    "open_interest_fp": 7891.64,
+    "volume_24h_fp": 4515.08,
+    "volume_fp": 8578.17
    },
    "ex_stats_first": {
     "open_interest_fp": 6645.68,
@@ -2333,9 +2457,9 @@
     "volume_fp": 55.75
    },
    "ex_stats_close": {
-    "open_interest_fp": 26467.96,
-    "volume_24h_fp": 26692.449999999997,
-    "volume_fp": 29081.379999999997
+    "open_interest_fp": 26412.11,
+    "volume_24h_fp": 26693.23,
+    "volume_fp": 29498.8
    },
    "ex_stats_first": {
     "open_interest_fp": 17997.11,
@@ -2842,7 +2966,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 11,
+   "settle_tries": 12,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Buffalo Sabres",
@@ -3118,9 +3242,9 @@
     "volume_fp": 527.51
    },
    "ex_stats_close": {
-    "open_interest_fp": 10820.990000000002,
-    "volume_24h_fp": 12751.5,
-    "volume_fp": 14269.36
+    "open_interest_fp": 10881.119999999999,
+    "volume_24h_fp": 12827.83,
+    "volume_fp": 14329.49
    },
    "ex_stats_first": {
     "open_interest_fp": 3508.92,
@@ -3248,9 +3372,9 @@
     "volume_fp": 495.5
    },
    "ex_stats_close": {
-    "open_interest_fp": 42356.92,
-    "volume_24h_fp": 37744.759999999995,
-    "volume_fp": 45016.47
+    "open_interest_fp": 44008.5,
+    "volume_24h_fp": 38845.4,
+    "volume_fp": 46678.67
    },
    "ex_stats_first": {
     "open_interest_fp": 17992.07,
@@ -3513,7 +3637,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 11,
+   "settle_tries": 12,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Chicago Bulls",
@@ -4434,9 +4558,9 @@
     "volume_fp": 1389.37
    },
    "ex_stats_close": {
-    "open_interest_fp": 694774.23,
-    "volume_24h_fp": 676625.66,
-    "volume_fp": 782307.63
+    "open_interest_fp": 771849.1799999999,
+    "volume_24h_fp": 762616.3600000001,
+    "volume_fp": 862299.96
    },
    "ex_stats_first": {
     "open_interest_fp": 123256.70000000001,
@@ -4886,6 +5010,7 @@
     "volume_fp": 2847.14
    },
    "fade_price": 0.66,
+   "fade_units": 0.48,
    "first_seen_utc": "2026-12-01T20:40:23Z",
    "game": "Buffalo vs Edmonton: Spread",
    "game_surge_books": [],
@@ -5007,12 +5132,13 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNHLSPREAD-26DEC01BUFEDM-EDM2"
    },
-   "result": null,
+   "result": "L",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 11,
+   "settle_tries": 12,
+   "settled_utc": "2026-12-02T03:56:06Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Edmonton",
@@ -5029,7 +5155,7 @@
     "Edmonton"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-01T20:30:32Z",
@@ -5077,9 +5203,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 3843.3599999999997,
+    "open_interest_fp": 3885.9300000000003,
     "volume_24h_fp": 3046.55,
-    "volume_fp": 4197.9
+    "volume_fp": 4240.47
    },
    "ex_stats_first": {
     "open_interest_fp": 2706.56,
@@ -5427,7 +5553,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 5,
+   "settle_tries": 6,
    "sharp_agree": [
     "Houston Rockets -5.5 (-115)"
    ],
@@ -6825,6 +6951,7 @@
     "volume_fp": 18870.920000000002
    },
    "fade_price": 0.56,
+   "fade_units": 0.73,
    "first_seen_utc": "2026-12-01T15:55:53Z",
    "game": "Buffalo vs Edmonton",
    "game_surge_books": [],
@@ -6960,12 +7087,13 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNHLGAME-26DEC01BUFEDM-BUF"
    },
-   "result": null,
+   "result": "L",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 11,
+   "settle_tries": 12,
+   "settled_utc": "2026-12-02T03:56:06Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Buffalo",
@@ -6983,7 +7111,7 @@
     "Edmonton"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-01T15:55:53Z",
@@ -8370,9 +8498,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 22552.2,
-    "volume_24h_fp": 17098.67,
-    "volume_fp": 24753.199999999997
+    "open_interest_fp": 22907.96,
+    "volume_24h_fp": 17618.74,
+    "volume_fp": 25122.42
    },
    "ex_stats_first": {
     "open_interest_fp": 10256.599999999999,
@@ -8500,9 +8628,9 @@
     "volume_fp": 59.53
    },
    "ex_stats_close": {
-    "open_interest_fp": 19147.52,
-    "volume_24h_fp": 18078.05,
-    "volume_fp": 22691.27
+    "open_interest_fp": 19167.71,
+    "volume_24h_fp": 18185.77,
+    "volume_fp": 22711.46
    },
    "ex_stats_first": {
     "open_interest_fp": 6163.1,
@@ -9484,6 +9612,7 @@
     "volume_fp": 15417.31
    },
    "fade_price": 0.43,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-01T13:06:20Z",
    "game": "Buffalo vs Edmonton",
    "game_surge_books": [],
@@ -9610,14 +9739,15 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNHLGAME-26DEC01BUFEDM-EDM"
    },
-   "result": null,
+   "result": "W",
    "rule_met": true,
    "second_book": [
     "prophetx"
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 11,
+   "settle_tries": 12,
+   "settled_utc": "2026-12-02T03:56:06Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Edmonton",
@@ -9635,7 +9765,7 @@
     "Edmonton"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.74
   },
   {
    "alerted_utc": "2026-12-01T12:30:30Z",
@@ -9915,6 +10045,7 @@
     "volume_fp": 1016.8
    },
    "fade_price": 0.36,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-01T12:00:28Z",
    "game": "Buffalo vs Edmonton: Spread",
    "game_surge_books": [],
@@ -10028,12 +10159,13 @@
     "kalshi_side": "no",
     "market_ticker": "KXNHLSPREAD-26DEC01BUFEDM-EDM2"
    },
-   "result": null,
+   "result": "W",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 11,
+   "settle_tries": 12,
+   "settled_utc": "2026-12-02T03:56:06Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Buffalo",
@@ -10050,7 +10182,7 @@
     "Edmonton"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.54
   },
   {
    "alerted_utc": "2026-12-01T12:00:28Z",
@@ -11084,7 +11216,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 11,
+   "settle_tries": 12,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "New York Knicks",
@@ -12189,9 +12321,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 694774.23,
-    "volume_24h_fp": 676625.66,
-    "volume_fp": 782307.63
+    "open_interest_fp": 771849.1799999999,
+    "volume_24h_fp": 762616.3600000001,
+    "volume_fp": 862299.96
    },
    "ex_stats_first": {
     "open_interest_fp": 12758.92,
@@ -13998,7 +14130,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 4,
+   "settle_tries": 5,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Houston",
