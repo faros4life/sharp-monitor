@@ -1,17 +1,17 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 1, 10:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 16.
+Updated Tue Dec 1, 11:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 13.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 626-368 (-32.48u flat) | rule met: 163-104
+**Record:** 629-368 (-31.69u flat) | rule met: 163-104
 
-**Fade (paper, betting against the print):** 343-591 (+15.46u flat, after fees)
+**Fade (paper, betting against the print):** 343-594 (+12.46u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 1 10:40PM | NCAAB | Minnesota vs Michigan St. | moneyline: Michigan St. | kalshi | $38k | -376 |  |  | +0.0c |  | pending |
-| Dec 1 7:50PM | NCAAB | Stephen F. Austin @ SMU | moneyline: SMU (0) | novig | $34k | -567 |  | ❌ | +0.0c |  | pending |
+| Dec 1 7:50PM | NCAAB | Stephen F. Austin @ SMU | moneyline: SMU (0) | novig | $34k | -567 |  | ❌ | +0.0c |  | W |
 | Dec 1 6:50PM | NCAAB | Arkansas vs North Carolina | moneyline: Arkansas | kalshi | $61k | -113 | ✅ novig,prophetx |  | +1.0c |  | W |
 | Dec 1 6:30PM | NCAAB | Brown @ Rhode Island | moneyline: URI (0) | novig | $55k | -545 | ✅ kalshi | ❌ | +0.5c |  | W |
 | Dec 1 4:10PM | NCAAB | Florida St. vs Tennessee: Spread | spread: Tennessee wins by over 5.5 points | kalshi | $27k | +104 |  |  | +1.0c | yes | W |
@@ -41,10 +41,10 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 1 12:00AM | NCAAB | Boston University vs Fordham | moneyline: Fordham | kalshi | $148k | -376 |  |  | +0.0c |  | W |
 | Nov 30 9:20PM | NCAAB | Pittsburgh vs Missouri | moneyline: Missouri | kalshi | $30k | -270 |  |  | +2.0c |  | L |
 | Nov 30 8:00PM | NCAAB | Binghamton vs FDU | moneyline: Binghamton | kalshi | $57k | -156 |  |  | +6.0c | yes | L |
-| Nov 30 7:50PM | NCAAB | Wisconsin vs Northwestern | moneyline: Wisconsin | kalshi | $139k | -257 |  |  | -1.0c |  | pending |
+| Nov 30 7:50PM | NCAAB | Wisconsin vs Northwestern | moneyline: Wisconsin | kalshi | $139k | -257 |  |  | -1.0c |  | W |
 | Nov 30 7:50PM | NCAAB | Wake Forest vs LSU | moneyline: LSU | kalshi | $165k | -525 |  |  | +0.0c |  | pending |
 | Nov 30 7:50PM | NCAAB | Villanova vs Temple | moneyline: Villanova | kalshi | $162k | -426 |  |  | +2.0c |  | W |
-| Nov 30 7:50PM | NCAAB | UTEP vs Colorado | moneyline: Colorado | kalshi | $154k | -376 |  |  | -1.0c |  | pending |
+| Nov 30 7:50PM | NCAAB | UTEP vs Colorado | moneyline: Colorado | kalshi | $154k | -376 |  |  | -1.0c |  | W |
 | Nov 30 7:50PM | NCAAB | South Carolina vs NC St. | moneyline: NC St. | kalshi | $147k | -317 |  |  | +2.0c |  | L |
 | Nov 30 7:50PM | NCAAB | Florida St. vs Tennessee | moneyline: Tennessee | kalshi | $138k | -233 |  |  | -1.0c |  | W |
 | Nov 30 7:50PM | NCAAB | Drexel vs Old Dominion | moneyline: Old Dominion | kalshi | $127k | -245 |  |  | -2.0c |  | W |
