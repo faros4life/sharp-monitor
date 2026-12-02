@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 2, 2:30 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 39.
+Updated Wed Dec 2, 2:36 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 39.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -23,14 +23,14 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 2 11:10AM | NHL | Pittsburgh vs St. Louis: Spread | spread: NOT St. Louis wins by over 1.5 goals | kalshi | $37k | -203 | ✅ novig |  | -1.0c |  | pending |
 | Dec 2 10:30AM | NHL | Tampa Bay vs Montreal: Spread | spread: NOT Montreal wins by over 1.5 goals | kalshi | $26k | -223 | ✅ novig |  | -2.0c |  | pending |
 | Dec 2 9:46AM | NBA | Orlando vs Dallas | moneyline: Orlando | kalshi | $130k | +108 | ✅ prophetx |  | +0.0c |  | pending |
-| Dec 2 9:20AM | NBA | Sacramento Kings @ Phoenix Suns | moneyline: PHX (0) | novig | $28k | -335 | ✅ kalshi,prophetx |  | +0.5c |  | pending |
+| Dec 2 9:20AM | NBA | Sacramento Kings @ Phoenix Suns | moneyline: PHX (0) | novig | $28k | -335 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
 | Dec 2 9:20AM | NBA | Los Angeles Lakers @ New Orleans Pelicans | moneyline: LAL (0) | novig | $26k | -344 | ✅ kalshi,prophetx |  | -2.5c |  | pending |
 | Dec 2 9:20AM | NBA | New York Knicks @ Milwaukee Bucks | moneyline: NYK (0) | novig | $33k | -264 | ✅ kalshi,prophetx | ❌ | +1.0c |  | pending |
 | Dec 2 8:05AM | NHL | Winnipeg vs Utah | moneyline: Utah | kalshi | $29k | -117 | ✅ novig |  | +0.0c |  | pending |
 | Dec 2 6:50AM | NBA | Minnesota vs Los Angeles C: Total Points | total: NOT Over 216.5 points | kalshi | $50k | -104 |  |  | +7.0c | yes | pending |
 | Dec 2 4:25AM | NBA | Brooklyn Nets @ Oklahoma City Thunder | moneyline: OKC (0) | novig | $55k | -506 | ✅ kalshi |  | -0.5c | yes | pending |
 | Dec 2 2:30AM | NBA | Toronto Raptors @ San Antonio Spurs | moneyline: SAS (0) | novig | $26k | -506 | ✅ kalshi |  | +1.5c | yes | pending |
-| Dec 2 2:30AM | NBA | Charlotte Hornets @ Boston Celtics | moneyline: BOS (0) | novig | $32k | -545 | ✅ kalshi | ❌ | -0.5c | yes | pending |
+| Dec 2 2:30AM | NBA | Charlotte Hornets @ Boston Celtics | moneyline: BOS (0) | novig | $32k | -545 | ✅ kalshi | ❌ | -1.0c | yes | pending |
 | Dec 2 2:30AM | NBA | Denver Nuggets @ Philadelphia 76ers | moneyline: DEN (0) | novig | $32k | -217 | ✅ kalshi |  | +3.5c | yes | pending |
 | Dec 1 11:30PM | NBA | Sacramento vs Phoenix | moneyline: Phoenix | kalshi | $68k | -355 |  |  | -1.0c | yes | pending |
 | Dec 1 11:05PM | NBA | Orlando vs Dallas | moneyline: Dallas | kalshi | $43k | -108 |  |  | +1.0c | yes | pending |
