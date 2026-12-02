@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 1, 9:20 PM ET. This run: 0 new, 1 not confirmed, 0 pending. Open alerts: 30.
+Updated Tue Dec 1, 9:30 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 28.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 616-363 (-33.48u flat) | rule met: 160-102
+**Record:** 617-364 (-33.63u flat) | rule met: 160-102
 
-**Fade (paper, betting against the print):** 338-581 (+15.65u flat, after fees)
+**Fade (paper, betting against the print):** 339-582 (+17.61u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -36,7 +36,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 1 8:20AM | NCAAB | Tennessee Tech vs Middle Tennessee | moneyline: Tennessee Tech | kalshi | $35k | -150 |  |  | -1.0c |  | pending |
 | Dec 1 3:40AM | NCAAB | Southern Indiana vs West Georgia | moneyline: Southern Indiana | kalshi | $78k | +127 | ✅ novig |  | -2.0c | yes | L |
 | Dec 1 2:30AM | NCAAB | Southern Indiana @ West Georgia | moneyline: Southern Indiana (0) | novig | $50k | +125 | ✅ kalshi |  | -2.5c | yes | L |
-| Dec 1 12:20AM | NCAAB | Villanova @ Temple | spread: TEM +9.5 (9.5) | novig | $27k | -117 |  |  | -5.5c | yes | pending |
+| Dec 1 12:20AM | NCAAB | Villanova @ Temple | spread: TEM +9.5 (9.5) | novig | $27k | -117 |  |  | -5.5c | yes | W |
 | Dec 1 12:00AM | NCAAB | Boston University vs Fordham | moneyline: Fordham | kalshi | $148k | -376 |  |  | +0.0c |  | W |
 | Nov 30 9:20PM | NCAAB | Pittsburgh vs Missouri | moneyline: Missouri | kalshi | $30k | -270 |  |  | +2.0c |  | L |
 | Nov 30 8:00PM | NCAAB | Binghamton vs FDU | moneyline: Binghamton | kalshi | $57k | -156 |  |  | +6.0c | yes | L |
@@ -44,7 +44,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 30 7:50PM | NCAAB | Wake Forest vs LSU | moneyline: LSU | kalshi | $165k | -525 |  |  | +0.0c |  | pending |
 | Nov 30 7:50PM | NCAAB | Villanova vs Temple | moneyline: Villanova | kalshi | $162k | -426 |  |  | +2.0c |  | W |
 | Nov 30 7:50PM | NCAAB | UTEP vs Colorado | moneyline: Colorado | kalshi | $154k | -376 |  |  | -1.0c |  | pending |
-| Nov 30 7:50PM | NCAAB | South Carolina vs NC St. | moneyline: NC St. | kalshi | $147k | -317 |  |  | +2.0c |  | pending |
+| Nov 30 7:50PM | NCAAB | South Carolina vs NC St. | moneyline: NC St. | kalshi | $147k | -317 |  |  | +2.0c |  | L |
 | Nov 30 7:50PM | NCAAB | Florida St. vs Tennessee | moneyline: Tennessee | kalshi | $138k | -233 |  |  | -1.0c |  | pending |
 | Nov 30 7:50PM | NCAAB | Drexel vs Old Dominion | moneyline: Old Dominion | kalshi | $127k | -245 |  |  | -2.0c |  | W |
 | Nov 30 7:50PM | NCAAB | Belmont vs Western Kentucky | moneyline: Western Kentucky | kalshi | $137k | -285 |  |  | +2.0c |  | pending |
