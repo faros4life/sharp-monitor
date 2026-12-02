@@ -1,6 +1,815 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-02T16:20:31Z",
+   "base_depth": 152348,
+   "best_price": 0.63,
+   "best_price_american": -170,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.63,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 8,
+   "date": "2026-12-02",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 9905,
+     "new_this_side": 48964,
+     "other_side": 14251,
+     "other_side_all_levels": 82069,
+     "ratio": 5.8,
+     "this_side": 82189,
+     "this_side_all_levels": 197878
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "UIC (0)",
+     "price": 0.63,
+     "this_side": 29441
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "UIC",
+     "price": 0.635,
+     "this_side": 3810
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 1259.3,
+    "volume_24h_fp": 1118.81,
+    "volume_fp": 1274.61
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 2.01,
+    "volume_24h_fp": -2.25,
+    "volume_fp": 2.01
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 1257.29,
+    "volume_24h_fp": 1121.06,
+    "volume_fp": 1272.6
+   },
+   "fade_price": 0.38,
+   "first_seen_utc": "2026-12-02T16:12:13Z",
+   "game": "Valparaiso vs UIC",
+   "game_surge_books": [],
+   "game_x": 1.83,
+   "key": "kalshi|KXNCAAMBGAME-26DEC02VALPUIC|ml|1",
+   "lead_min": 459,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 48964,
+   "new_x": 0.73,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 1259.3,
+      "volume_24h_fp": 1118.81,
+      "volume_fp": 1274.61
+     },
+     "game_normal": 108058,
+     "game_x": 1.83,
+     "normal": 67252,
+     "now": 197878,
+     "type": "ML",
+     "x": 2.94
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 6509588.0,
+      "volume": 6570038.0
+     },
+     "game_normal": 41491,
+     "game_x": 1.2,
+     "normal": 7277,
+     "now": 49779,
+     "type": "ML",
+     "x": 6.84
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 3066,
+     "game_x": 1.4,
+     "normal": 1089,
+     "now": 4294,
+     "type": "ML",
+     "x": 3.94
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.63,
+   "price_american": -170,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.63,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -185
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -175
+    },
+    "betrivers": {
+     "point": null,
+     "price": -200
+    },
+    "betus": {
+     "point": null,
+     "price": -180
+    },
+    "bovada": {
+     "point": null,
+     "price": -175
+    },
+    "circasports": {
+     "point": null,
+     "price": -180
+    },
+    "draftkings": {
+     "point": null,
+     "price": -185
+    },
+    "fanatics": {
+     "point": null,
+     "price": -180
+    },
+    "fanduel": {
+     "point": null,
+     "price": -172
+    },
+    "kalshi": {
+     "point": null,
+     "price": -170
+    },
+    "lowvig": {
+     "point": null,
+     "price": -175
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -202
+    },
+    "novig": {
+     "point": null,
+     "price": -170
+    },
+    "polymarket": {
+     "point": null,
+     "price": -170
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -178
+    },
+    "prophetx": {
+     "point": null,
+     "price": -174
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC02VALPUIC-UIC"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "novig"
+   ],
+   "second_book_fresh": false,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "UIC",
+   "side_label": "UIC",
+   "size_x": 2.94,
+   "start_source": "odds",
+   "start_utc": "2026-12-03T00:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "Valparaiso",
+    "UIC"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-12-02T16:20:31Z",
+   "base_depth": 138263,
+   "best_price": 0.6449,
+   "best_price_american": -182,
+   "best_price_book": "prophetx",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.63,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 8,
+   "date": "2026-12-02",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 6986,
+     "new_this_side": 33647,
+     "other_side": 12262,
+     "other_side_all_levels": 78122,
+     "ratio": 5.3,
+     "this_side": 65233,
+     "this_side_all_levels": 177658
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "UT Martin",
+     "price": 0.6403,
+     "this_side": 3609
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 2110.34,
+    "volume_24h_fp": 2117.17,
+    "volume_fp": 2121.34
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 0.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 2110.34,
+    "volume_24h_fp": 2117.17,
+    "volume_fp": 2121.34
+   },
+   "fade_price": 0.38,
+   "first_seen_utc": "2026-12-02T16:12:13Z",
+   "game": "Tennessee-Martin vs Eastern Kentucky",
+   "game_surge_books": [],
+   "game_x": 1.47,
+   "key": "kalshi|KXNCAAMBGAME-26DEC02UTMEKY|ml|0",
+   "lead_min": 459,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 33647,
+   "new_x": 0.5,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 2110.34,
+      "volume_24h_fp": 2117.17,
+      "volume_fp": 2121.34
+     },
+     "game_normal": 120504,
+     "game_x": 1.47,
+     "normal": 67252,
+     "now": 177658,
+     "type": "ML",
+     "x": 2.64
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 2394,
+     "game_x": 1.59,
+     "normal": 1089,
+     "now": 3809,
+     "type": "ML",
+     "x": 3.5
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.63,
+   "price_american": -170,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.63,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -190
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -180
+    },
+    "betrivers": {
+     "point": null,
+     "price": -200
+    },
+    "betus": {
+     "point": null,
+     "price": -180
+    },
+    "bovada": {
+     "point": null,
+     "price": -175
+    },
+    "circasports": {
+     "point": null,
+     "price": -185
+    },
+    "draftkings": {
+     "point": null,
+     "price": -185
+    },
+    "fanatics": {
+     "point": null,
+     "price": -180
+    },
+    "fanduel": {
+     "point": null,
+     "price": -188
+    },
+    "kalshi": {
+     "point": null,
+     "price": -170
+    },
+    "lowvig": {
+     "point": null,
+     "price": -180
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -197
+    },
+    "novig": {
+     "point": null,
+     "price": -170
+    },
+    "polymarket": {
+     "point": null,
+     "price": -170
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -170
+    },
+    "prophetx": {
+     "point": null,
+     "price": -178
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -180
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC02UTMEKY-UTM"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Tennessee-Martin",
+   "side_label": "Tennessee-Martin",
+   "size_x": 2.64,
+   "start_source": "odds",
+   "start_utc": "2026-12-03T00:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "prophetx"
+   ],
+   "teams": [
+    "Tennessee-Martin",
+    "Eastern Kentucky"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-12-02T16:20:31Z",
+   "base_depth": 130324,
+   "best_price": 0.6659,
+   "best_price_american": -199,
+   "best_price_book": "kalshi",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.65,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 8,
+   "date": "2026-12-02",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 5240,
+     "new_this_side": 26348,
+     "other_side": 11550,
+     "other_side_all_levels": 63260,
+     "ratio": 6.1,
+     "this_side": 70992,
+     "this_side_all_levels": 175499
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Indiana State",
+     "price": 0.6644,
+     "this_side": 2920
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 604.21,
+    "volume_24h_fp": 604.21,
+    "volume_fp": 604.21
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 5.31,
+    "volume_fp": 0.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 604.21,
+    "volume_24h_fp": 598.9,
+    "volume_fp": 604.21
+   },
+   "fade_price": 0.35,
+   "first_seen_utc": "2026-12-02T16:12:13Z",
+   "game": "SIU Edwardsville vs Indiana St.",
+   "game_surge_books": [],
+   "game_x": 1.61,
+   "key": "kalshi|KXNCAAMBGAME-26DEC02SIUEINST|ml|1",
+   "lead_min": 459,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 26348,
+   "new_x": 0.39,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 604.21,
+      "volume_24h_fp": 604.21,
+      "volume_fp": 604.21
+     },
+     "game_normal": 109178,
+     "game_x": 1.61,
+     "normal": 67252,
+     "now": 175499,
+     "type": "ML",
+     "x": 2.61
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 2362,
+     "game_x": 1.32,
+     "normal": 1089,
+     "now": 3120,
+     "type": "ML",
+     "x": 2.87
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.65,
+   "price_american": -186,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.65,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -210
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -210
+    },
+    "betrivers": {
+     "point": null,
+     "price": -225
+    },
+    "betus": {
+     "point": null,
+     "price": -210
+    },
+    "bovada": {
+     "point": null,
+     "price": -220
+    },
+    "circasports": {
+     "point": null,
+     "price": -200
+    },
+    "draftkings": {
+     "point": null,
+     "price": -218
+    },
+    "fanatics": {
+     "point": null,
+     "price": -220
+    },
+    "fanduel": {
+     "point": null,
+     "price": -200
+    },
+    "kalshi": {
+     "point": null,
+     "price": -194
+    },
+    "lowvig": {
+     "point": null,
+     "price": -210
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -218
+    },
+    "novig": {
+     "point": null,
+     "price": -199
+    },
+    "polymarket": {
+     "point": null,
+     "price": -203
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -203
+    },
+    "prophetx": {
+     "point": null,
+     "price": -198
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC02SIUEINST-INST"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Indiana St.",
+   "side_label": "Indiana St.",
+   "size_x": 2.61,
+   "start_source": "odds",
+   "start_utc": "2026-12-03T00:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "prophetx"
+   ],
+   "teams": [
+    "SIU Edwardsville",
+    "Indiana St."
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-12-02T16:20:31Z",
+   "base_depth": 123961,
+   "best_price": 0.5812,
+   "best_price_american": -139,
+   "best_price_book": "prophetx",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.57,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 8,
+   "date": "2026-12-02",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 4225,
+     "new_this_side": 35340,
+     "other_side": 22649,
+     "other_side_all_levels": 92467,
+     "ratio": 2.5,
+     "this_side": 55995,
+     "this_side_all_levels": 158803
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "IU Indianapolis",
+     "price": 0.5763,
+     "this_side": 3182
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 1101.48,
+    "volume_24h_fp": 1097.9,
+    "volume_fp": 1101.48
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 4.37,
+    "volume_fp": 0.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 1101.48,
+    "volume_24h_fp": 1093.53,
+    "volume_fp": 1101.48
+   },
+   "fade_price": 0.44,
+   "first_seen_utc": "2026-12-02T16:12:13Z",
+   "game": "Robert Morris vs IU Indy",
+   "game_surge_books": [],
+   "game_x": 1.77,
+   "key": "kalshi|KXNCAAMBGAME-26DEC02RMUIUIN|ml|1",
+   "lead_min": 429,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 35340,
+   "new_x": 0.53,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 1101.48,
+      "volume_24h_fp": 1097.9,
+      "volume_fp": 1101.48
+     },
+     "game_normal": 89794,
+     "game_x": 1.77,
+     "normal": 67252,
+     "now": 158803,
+     "type": "ML",
+     "x": 2.36
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 1974,
+     "game_x": 1.71,
+     "normal": 1089,
+     "now": 3382,
+     "type": "ML",
+     "x": 3.11
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.57,
+   "price_american": -133,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.57,
+   "prices_by_book": {},
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC02RMUIUIN-IUIN"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "IU Indy",
+   "side_label": "IU Indy",
+   "size_x": 2.36,
+   "start_source": "prophetx",
+   "start_utc": "2026-12-02T23:30:00Z",
+   "surge_books": [
+    "kalshi",
+    "prophetx"
+   ],
+   "teams": [
+    "Robert Morris",
+    "IU Indy"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-12-02T16:20:31Z",
+   "base_depth": 119199,
+   "best_price": 0.5772,
+   "best_price_american": -137,
+   "best_price_book": "kalshi",
+   "bid_improved": false,
+   "bid_improved_at_pending": true,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.56,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 8,
+   "date": "2026-12-02",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 11009,
+     "new_this_side": 35108,
+     "other_side": 23052,
+     "other_side_all_levels": 95640,
+     "ratio": 2.4,
+     "this_side": 56128,
+     "this_side_all_levels": 153133
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 6715.16,
+    "volume_24h_fp": 6718.719999999999,
+    "volume_fp": 6777.95
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 504.27,
+    "volume_fp": 52.79
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 6715.16,
+    "volume_24h_fp": 6214.45,
+    "volume_fp": 6725.16
+   },
+   "fade_price": 0.44,
+   "first_seen_utc": "2026-12-02T16:12:13Z",
+   "game": "UMass vs Eastern Michigan",
+   "game_surge_books": [],
+   "game_x": 1.71,
+   "key": "kalshi|KXNCAAMBGAME-26DEC02MASSEMU|ml|1",
+   "lead_min": 609,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 35108,
+   "new_x": 0.52,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 6715.16,
+      "volume_24h_fp": 6718.719999999999,
+      "volume_fp": 6777.95
+     },
+     "game_normal": 89658,
+     "game_x": 1.71,
+     "normal": 67252,
+     "now": 153133,
+     "type": "ML",
+     "x": 2.28
+    }
+   },
+   "norm_ready_books": 1,
+   "paper_only": false,
+   "price": 0.56,
+   "price_american": -127,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.56,
+   "prices_by_book": {},
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC02MASSEMU-EMU"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "no_match",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Eastern Michigan",
+   "side_label": "Eastern Michigan",
+   "size_x": 2.28,
+   "start_source": "kalshi",
+   "start_utc": "2026-12-03T02:30:00Z",
+   "surge_books": [
+    "kalshi"
+   ],
+   "teams": [
+    "UMass",
+    "Eastern Michigan"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-02T15:20:39Z",
    "base_depth": 114688,
    "best_price": 0.56,
@@ -260,7 +1069,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 802.83,
-    "volume_24h_fp": 797.04,
+    "volume_24h_fp": 802.83,
     "volume_fp": 802.83
    },
    "ex_stats_first": {
@@ -670,7 +1479,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 1005.03,
-    "volume_24h_fp": 1002.94,
+    "volume_24h_fp": 1007.12,
     "volume_fp": 1007.12
    },
    "ex_stats_first": {
@@ -866,9 +1675,9 @@
     "volume_fp": 128.75
    },
    "ex_stats_close": {
-    "open_interest_fp": 26099.8,
-    "volume_24h_fp": 26549.88,
-    "volume_fp": 26596.44
+    "open_interest_fp": 26134.52,
+    "volume_24h_fp": 26588.69,
+    "volume_fp": 26638.48
    },
    "ex_stats_first": {
     "open_interest_fp": 4749.17,
@@ -1060,9 +1869,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 1950.4299999999998,
-    "volume_24h_fp": 1436.23,
-    "volume_fp": 2024.87
+    "open_interest_fp": 1964.9,
+    "volume_24h_fp": 1546.22,
+    "volume_fp": 2039.3400000000001
    },
    "ex_stats_first": {
     "open_interest_fp": 1275.51,
@@ -1440,9 +2249,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 2340.51,
+    "open_interest_fp": 2350.98,
     "volume_24h_fp": 2329.51,
-    "volume_fp": 2371.51
+    "volume_fp": 2381.98
    },
    "ex_stats_first": {
     "open_interest_fp": 1924.76,
@@ -1646,9 +2455,9 @@
     "volume_fp": 395.61
    },
    "ex_stats_close": {
-    "open_interest_fp": 7952.82,
-    "volume_24h_fp": 7515.049999999999,
-    "volume_fp": 7986.6
+    "open_interest_fp": 8093.37,
+    "volume_24h_fp": 7516.049999999999,
+    "volume_fp": 8127.15
    },
    "ex_stats_first": {
     "open_interest_fp": 2945.55,
@@ -1858,7 +2667,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 498.45000000000005,
-    "volume_24h_fp": 342.98,
+    "volume_24h_fp": 498.45000000000005,
     "volume_fp": 498.45000000000005
    },
    "ex_stats_first": {
@@ -2035,8 +2844,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 735259.0,
-    "volume": 793477.0
+    "openInterest": 737340.0,
+    "volume": 795558.0
    },
    "ex_stats_first": {
     "openInterest": 201488.0,
@@ -2159,9 +2968,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 576.0,
+    "open_interest_fp": 582.15,
     "volume_24h_fp": 576.0,
-    "volume_fp": 576.0
+    "volume_fp": 582.15
    },
    "ex_stats_first": {
     "open_interest_fp": 84.86,
@@ -2366,9 +3175,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 17883.57,
+    "open_interest_fp": 17890.94,
     "volume_24h_fp": 17817.75,
-    "volume_fp": 17965.04
+    "volume_fp": 17972.41
    },
    "ex_stats_first": {
     "open_interest_fp": 1127.0,
@@ -2556,9 +3365,9 @@
     "volume_fp": 3.07
    },
    "ex_stats_close": {
-    "open_interest_fp": 21923.609999999997,
-    "volume_24h_fp": 22058.73,
-    "volume_fp": 22562.17
+    "open_interest_fp": 22113.27,
+    "volume_24h_fp": 22069.98,
+    "volume_fp": 22756.33
    },
    "ex_stats_first": {
     "open_interest_fp": 5391.73,
@@ -2959,9 +3768,9 @@
     "volume_fp": 90.24
    },
    "ex_stats_close": {
-    "open_interest_fp": 32255.21,
-    "volume_24h_fp": 30853.57,
-    "volume_fp": 35363.85
+    "open_interest_fp": 32805.56,
+    "volume_24h_fp": 30921.97,
+    "volume_fp": 35914.2
    },
    "ex_stats_first": {
     "open_interest_fp": 7599.65,
