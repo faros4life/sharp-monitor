@@ -1,23 +1,24 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 2, 12:50 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 28.
+Updated Wed Dec 2, 1:00 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 27.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 631-371 (-34.31u flat) | rule met: 164-106
+**Record:** 632-372 (-34.04u flat) | rule met: 165-106
 
-**Fade (paper, betting against the print):** 346-596 (+15.39u flat, after fees)
+**Fade (paper, betting against the print):** 347-597 (+15.53u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 2 1:00PM | NCAAB | Louisiana Tech @ Texas State | moneyline: TXST (0) | novig | $26k | -525 |  | ❌ | +0.0c |  | pending |
 | Dec 2 11:20AM | NCAAB | Valparaiso vs UIC | moneyline: UIC | kalshi | $49k | -170 | ✅ novig |  | +0.0c |  | pending |
 | Dec 2 11:20AM | NCAAB | Tennessee-Martin vs Eastern Kentucky | moneyline: Tennessee-Martin | kalshi | $34k | -170 |  |  | +0.0c |  | pending |
 | Dec 2 11:20AM | NCAAB | SIU Edwardsville vs Indiana St. | moneyline: Indiana St. | kalshi | $26k | -186 |  |  | +1.0c |  | pending |
 | Dec 2 11:20AM | NCAAB | Robert Morris vs IU Indy | moneyline: IU Indy | kalshi | $35k | -133 |  |  | +0.0c |  | pending |
 | Dec 2 11:20AM | NCAAB | UMass vs Eastern Michigan | moneyline: Eastern Michigan | kalshi | $35k | -127 |  |  | +0.0c |  | pending |
-| Dec 2 10:20AM | NCAAB | UMBC vs Army | moneyline: Army | kalshi | $40k | -127 |  | ✅ | +0.0c |  | pending |
+| Dec 2 10:20AM | NCAAB | UMBC vs Army | moneyline: Army | kalshi | $40k | -127 |  | ✅ | +0.0c |  | L |
 | Dec 2 10:00AM | NCAAB | Bowling Green vs Kent St. | moneyline: Kent St. | kalshi | $28k | -156 |  |  | +0.0c |  | pending |
-| Dec 2 8:20AM | NCAAB | UMBC vs Army | moneyline: UMBC | kalshi | $30k | +127 | ✅ novig |  | +1.0c | yes | pending |
+| Dec 2 8:20AM | NCAAB | UMBC vs Army | moneyline: UMBC | kalshi | $30k | +127 | ✅ novig |  | +1.0c | yes | W |
 | Dec 2 8:20AM | NCAAB | Tulane vs Southern Miss | moneyline: Tulane | kalshi | $30k | +127 |  |  | +2.0c |  | pending |
 | Dec 2 8:20AM | NCAAB | Harvard vs New Hampshire | moneyline: Harvard | kalshi | $41k | -170 | ✅ novig |  | +5.0c |  | pending |
 | Dec 2 8:20AM | NCAAB | Grand Canyon vs Oklahoma St. | moneyline: Oklahoma St. | kalshi | $37k | -213 |  |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 26 1:20AM | NCAAB | SMU vs LSU | moneyline: LSU | kalshi | $26k | -213 |  |  | +5.0c | yes | W |
 | Nov 26 1:20AM | NCAAB | Arkansas vs Michigan St. | moneyline: Michigan St. | kalshi | $25k | -203 |  |  | +1.0c | yes | W |
 | Nov 26 12:25AM | NCAAB | Saint Louis vs Stanford | moneyline: Saint Louis | kalshi | $69k | -163 |  |  | +25.0c | yes | W |
-| Nov 25 10:50PM | NCAAB | Alabama vs Kansas St.: Point Total | total: Over 169.5 points | kalshi | $61k | -104 |  |  | +1.0c |  | W |
