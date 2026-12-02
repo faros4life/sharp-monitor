@@ -1945,8 +1945,13 @@ def run():
                     # the earlier alert does not matter. A later trigger is still pushed and logged, labelled PASS,
                     # so that cell keeps grading separately. Manual only; no executor path reads this.
                     hr1_first = not opp
-                    if hr1_ok and not hr1_first:
-                        print(f"HR1 PASS (later trigger, opposite of an earlier alert): {a['text']} | {a['game']}")
+                    # Dec 2, 12:30 (Peter): "i only want to see ones that i need to put in" - a PASS is NOT pushed at
+                    # all. It is still written to hr1_pushes.jsonl (sent false, play false) so the later-trigger cell
+                    # keeps grading separately.
+                    hr1_pass = bool(hr1_ok and not hr1_first)
+                    if hr1_pass:
+                        print(f"HR1 PASS, not pushed (later trigger, opposite of an earlier alert): {a['text']} | {a['game']}")
+                        hr1_ok = False
                     prior_note = ""
                     if opp:
                         prior_note = f"\nOPPOSITE of earlier alert {describe(opp[0])} - first alert is the play, don't bet this"
@@ -2090,6 +2095,14 @@ def run():
                     # Nov 17: record the push only where it HAPPENED. hr1_ok means eligible; an eligible Hard Rock
                     # spread dog still falls to the hr_dog skip (Peter, Nov 3) and reaches no push, so writing
                     # hr1_pushed from eligibility alone would claim a phone alert that was never sent.
+                    if hr1_pass:
+                        e["hr1_first_trigger"] = False
+                        record_hr1_push({"source": "pass_not_pushed", "alert_utc": iso(now_utc()),
+                                         "game": a["game"], "kind": a["kind"], "bet": a["text"].split(" at ")[0],
+                                         "hr_line": a.get("pt"), "hr_price": a.get("price"), "pin_line": a.get("pin_line"),
+                                         "start_utc": a["commence"], "mins_before_tip": round(lead),
+                                         "quote_check": a.get("hr1_verify_status"), "first_trigger": False,
+                                         "play": False, "sent": False, "earlier_alert": describe(opp[0])})
                     if hr1_sent:
                         e["hr1"] = True
                         e["hr1_first_trigger"] = hr1_first
