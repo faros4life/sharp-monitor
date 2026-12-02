@@ -92,7 +92,7 @@ jobs:
         if: always()
         run: |
           set -o pipefail
-          FILES="alerts.json splits.json SPLITS.md hrscan.json odds_screen.json"
+          FILES="alerts.json splits.json SPLITS.md hrscan.json odds_screen.json hr1_pushes.jsonl"
           if [ -z "$(git status --porcelain $FILES)" ]; then
             echo "publish: nothing changed"; exit 0
           fi

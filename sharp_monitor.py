@@ -113,6 +113,23 @@ def iso(dt):
     return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+# Dec 2 (Muse/Peter, "get the data right"): the HR1 push record lived only as hr1_pushed on rows of a 30-day,
+# rebuildable feed, and two state rebuilds (Nov 28 and Nov 29, 11:00 UTC) erased it. This file is written AT PUSH
+# TIME, one JSON line per HR1 flag, opened in append mode and never rewritten, so placed-vs-flag can be audited
+# exactly. Logging only: nothing reads it to bet. No stakes, no account data - the public feed's own fields.
+HR1_PUSH_LOG = "hr1_pushes.jsonl"
+
+
+def record_hr1_push(row, path=HR1_PUSH_LOG):
+    try:
+        with open(path, "a") as fh:
+            fh.write(json.dumps(row, sort_keys=True) + "\n")
+        return True
+    except Exception as x:
+        print(f"HR1 push record NOT written: {type(x).__name__}")
+        return False
+
+
 def parse_iso(s):
     return datetime.fromisoformat(s.replace("Z", "+00:00"))
 
@@ -2059,6 +2076,13 @@ def run():
                     # hr1_pushed from eligibility alone would claim a phone alert that was never sent.
                     if hr1_sent:
                         e["hr1"] = True
+                        _q = a.get("hr1_quote") or {}
+                        record_hr1_push({"source": "push", "alert_utc": _q.get("alert_utc") or iso(now_utc()),
+                                         "game": a["game"], "kind": a["kind"], "bet": a["text"].split(" at ")[0],
+                                         "hr_line": a.get("pt"), "hr_price": a.get("price"),
+                                         "pin_line": _q.get("sharp_line"), "start_utc": a["commence"],
+                                         "mins_before_tip": round(lead),
+                                         "quote_check": a.get("hr1_verify_status")})
                     if is_t25 is not None:
                         e["t25"] = is_t25
                         e["muted"] = bool(is_t25 is False and NCAAF_TOP25 == "filter")
