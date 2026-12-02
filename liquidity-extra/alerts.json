@@ -1,6 +1,170 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-02T00:50:25Z",
+   "base_depth": 51682,
+   "best_price": 0.85,
+   "best_price_american": -567,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "novig",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.85,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-01",
+   "depth_by_book": {
+    "novig": {
+     "new_other_side": -193,
+     "new_this_side": 34050,
+     "other_side": 5916,
+     "other_side_all_levels": 9458,
+     "ratio": 5.8,
+     "this_side": 34157,
+     "this_side_all_levels": 78809
+    }
+   },
+   "ex_stats_alert": {
+    "openInterest": 2901399.0,
+    "volume": 2921359.0
+   },
+   "ex_stats_change": {
+    "openInterest": 14991.0,
+    "volume": 14991.0
+   },
+   "ex_stats_first": {
+    "openInterest": 2886408.0,
+    "volume": 2906368.0
+   },
+   "fade_price": 0.155,
+   "first_seen_utc": "2026-12-02T00:40:25Z",
+   "game": "Stephen F. Austin @ SMU",
+   "game_surge_books": [],
+   "game_x": 0.9,
+   "key": "novig|{\"market_id\": \"01a224df-987d-7860-8c0c-cf8ee50e45ed\", \"outcome_id\": \"01a224df-987d-7860-8c0c-cf94f612b369\"}",
+   "lead_min": 10,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 34050,
+   "new_x": 13.08,
+   "norm_by_book": {
+    "novig": {
+     "ex_stats": {
+      "openInterest": 2901399.0,
+      "volume": 2921359.0
+     },
+     "game_normal": 87190,
+     "game_x": 0.9,
+     "normal": 2603,
+     "now": 78809,
+     "type": "ML",
+     "x": 30.27
+    }
+   },
+   "norm_ready_books": 1,
+   "paper_only": false,
+   "price": 0.85,
+   "price_american": -567,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.85,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -700
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -700
+    },
+    "betopenly": {
+     "point": null,
+     "price": -656
+    },
+    "betrivers": {
+     "point": null,
+     "price": -715
+    },
+    "bovada": {
+     "point": null,
+     "price": -800
+    },
+    "circasports": {
+     "point": null,
+     "price": -700
+    },
+    "draftkings": {
+     "point": null,
+     "price": -675
+    },
+    "fanatics": {
+     "point": null,
+     "price": -750
+    },
+    "fanduel": {
+     "point": null,
+     "price": -710
+    },
+    "kalshi": {
+     "point": null,
+     "price": -614
+    },
+    "lowvig": {
+     "point": null,
+     "price": -700
+    },
+    "novig": {
+     "point": null,
+     "price": -567
+    },
+    "polymarket": {
+     "point": null,
+     "price": -614
+    },
+    "prophetx": {
+     "point": null,
+     "price": -600
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -700
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "market_id": "01a224df-987d-7860-8c0c-cf8ee50e45ed",
+    "outcome_id": "01a224df-987d-7860-8c0c-cf94f612b369"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "no_match",
+   "sharp_agree": [],
+   "sharp_oppose": [
+    "Stephen F. Austin Lumberjacks +12.5 (-113)"
+   ],
+   "side": "SMU",
+   "side_label": "SMU (0)",
+   "size_x": 30.27,
+   "start_source": "odds",
+   "start_utc": "2026-12-02T01:00:00Z",
+   "surge_books": [
+    "novig"
+   ],
+   "teams": [
+    "Stephen F. Austin",
+    "SMU"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-01T23:50:24Z",
    "base_depth": 450733,
    "best_price": 0.535,
@@ -997,9 +1161,9 @@
     "volume_fp": 1223.41
    },
    "ex_stats_close": {
-    "open_interest_fp": 67569.69,
+    "open_interest_fp": 67697.15,
     "volume_24h_fp": 80655.93,
-    "volume_fp": 80708.09
+    "volume_fp": 81555.62
    },
    "ex_stats_first": {
     "open_interest_fp": 532.04,
@@ -1981,9 +2145,9 @@
     "volume_fp": 291.36
    },
    "ex_stats_close": {
-    "open_interest_fp": 15420.64,
+    "open_interest_fp": 15922.36,
     "volume_24h_fp": 14771.55,
-    "volume_fp": 15868.300000000001
+    "volume_fp": 16370.02
    },
    "ex_stats_first": {
     "open_interest_fp": 6076.76,
@@ -2572,7 +2736,7 @@
    "ex_stats_close": {
     "open_interest_fp": 78166.35,
     "volume_24h_fp": 85434.58,
-    "volume_fp": 85985.91
+    "volume_fp": 85987.48000000001
    },
    "ex_stats_first": {
     "open_interest_fp": 7851.09,
@@ -3355,9 +3519,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 16922.4,
+    "open_interest_fp": 17102.96,
     "volume_24h_fp": 16101.43,
-    "volume_fp": 16938.19
+    "volume_fp": 17118.75
    },
    "ex_stats_first": {
     "open_interest_fp": 975.4499999999999,
@@ -3531,8 +3695,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.68,
-   "clv_cents": 3.0,
+   "close_price": 0.69,
+   "clv_cents": 4.0,
    "confirmed_after_min": 10,
    "date": "2026-12-01",
    "depth_by_book": {
@@ -3569,9 +3733,9 @@
     "volume_fp": 398.71
    },
    "ex_stats_close": {
-    "open_interest_fp": 249723.01,
+    "open_interest_fp": 339744.38,
     "volume_24h_fp": 197213.32,
-    "volume_fp": 273092.85
+    "volume_fp": 364463.22
    },
    "ex_stats_first": {
     "open_interest_fp": 42644.270000000004,
@@ -4198,7 +4362,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 5,
+   "settle_tries": 6,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "UGA (0)",
@@ -5538,9 +5702,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 6618.92,
+    "open_interest_fp": 6891.77,
     "volume_24h_fp": 6491.88,
-    "volume_fp": 6740.59
+    "volume_fp": 7013.4400000000005
    },
    "ex_stats_first": {
     "open_interest_fp": 248.71,
@@ -5713,9 +5877,9 @@
     "volume_fp": 5.88
    },
    "ex_stats_close": {
-    "open_interest_fp": 38770.409999999996,
+    "open_interest_fp": 39158.47,
     "volume_24h_fp": 39580.78,
-    "volume_fp": 40596.53
+    "volume_fp": 40984.590000000004
    },
    "ex_stats_first": {
     "open_interest_fp": 744.98,
@@ -6066,9 +6230,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 19057.25,
+    "open_interest_fp": 19108.01,
     "volume_24h_fp": 17821.510000000002,
-    "volume_fp": 19138.23
+    "volume_fp": 19188.99
    },
    "ex_stats_first": {
     "open_interest_fp": 1312.74,
