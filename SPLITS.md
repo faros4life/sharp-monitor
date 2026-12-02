@@ -1,19 +1,19 @@
-# Paper splits (updated 2026-12-02T05:55:36Z)
+# Paper splits (updated 2026-12-02T06:00:43Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
 | Split | Type | Start | W-L-P | Units | u/play | True close % | Status |
 |---|---|---|---|---|---|---|---|
 | Phase-1 live filter (paper view) | a-priori | 2026-10-26 | 46-42-0 | -2.28 | -0.026 | -2.28 | CLOSED |
-| Phase-1 control group | control | 2026-10-26 | 94-68-2 | +12.78 | +0.078 | -1.62 | OPEN |
-| Hard Rock-priced, routed | a-priori | 2026-10-26 | 127-113-0 | +0.41 | +0.002 | -1.03 | ELIGIBLE at next review |
-| Fade Hard Rock-priced | scan | 2026-10-26 | 127-113-0 | -12.28 | -0.051 | -1.03 | CLOSED |
+| Phase-1 control group | control | 2026-10-26 | 95-68-2 | +13.66 | +0.083 | -1.62 | OPEN |
+| Hard Rock-priced, routed | a-priori | 2026-10-26 | 127-114-0 | -0.59 | -0.002 | -1.02 | OPEN |
+| Fade Hard Rock-priced | scan | 2026-10-26 | 127-114-0 | -11.23 | -0.047 | -1.02 | CLOSED |
 | PM-global-priced, routed | a-priori | 2026-10-26 | 0-0-0 | +0.00 |  |  | OPEN |
-| Unders only | scan | 2026-10-26 | 132-101-0 | +15.96 | +0.068 | -0.68 | OPEN |
-| Combined filter | scan | 2026-10-26 | 152-139-0 | -4.48 | -0.015 | -1.95 | OPEN |
+| Unders only | scan | 2026-10-26 | 132-103-0 | +13.96 | +0.059 | -0.71 | OPEN |
+| Combined filter | scan | 2026-10-26 | 152-140-0 | -5.48 | -0.019 | -1.97 | OPEN |
 | Priced -125 or worse | scan | 2026-10-26 | 21-27-0 | -10.37 | -0.216 | -2.59 | CLOSED |
-| College basketball | scan | 2026-10-26 | 601-493-0 | +35.54 | +0.032 | -1.18 | OPEN |
-| Fade alerts sent 12-24h out | scan | 2026-10-26 | 103-87-0 | -12.71 | -0.067 | -1.17 | CLOSED |
+| College basketball | scan | 2026-10-26 | 601-495-0 | +33.54 | +0.031 | -1.18 | OPEN |
+| Fade alerts sent 12-24h out | scan | 2026-10-26 | 104-88-0 | -12.71 | -0.066 | -1.17 | CLOSED |
 | Tier 2 core (paper) | tier | 2026-10-27 | 30-27-0 | -1.27 | -0.022 | -2.71 | CLOSED |
 | Evening sends, ex-Hard Rock | scan | 2026-10-26 | 33-26-0 | +2.74 | +0.046 | -2.05 | OPEN |
 | Muted midday (11 AM-2 PM ET) | scan | 2026-10-26 | 160-143-0 | -0.32 | -0.001 | -0.69 | OPEN |
