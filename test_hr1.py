@@ -230,6 +230,12 @@ def t_first_trigger_only():
     assert '"first_trigger": hr1_first' in s and '"play": hr1_first' in s
     # the muted log entry is appended for every non-repeat alert, so a logged-only alert can make a later HR1 a PASS
     m_ = s.index('e["mute_why"] = "hr_spread_dog"'); assert "if not repeat:\n                        st[\"log\"].append(e)" in s[m_:m_ + 400]
+    # 12:30 (Peter: "only ones i need to put in"): a PASS is never pushed, but is still recorded for grading
+    i2 = s.index("hr1_pass = bool(hr1_ok and not hr1_first)")
+    assert "hr1_ok = False" in s[i2:i2 + 300]
+    assert i2 < s.index("(notify if (PUSH_SHARP or p1_ok or hr_ev or hr1_ok)")
+    r = s.index("if hr1_pass:\n                        e[\"hr1_first_trigger\"] = False")
+    assert '"source": "pass_not_pushed"' in s[r:r + 300] and '"sent": False' in s[r:r + 900]
     # export and state rebuild keep the flag
     assert '"hr1_first_trigger": e.get("hr1_first_trigger")' in s
     import json, os, tempfile
