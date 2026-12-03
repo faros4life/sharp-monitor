@@ -125,6 +125,8 @@ def signals(now, st=None):
             side, pt = parse_bet(bet, kind)
             # manual rows carry no start time: the first Odds API read of the game stores it (st["starts"])
             sid = f"{m.get('sport')}|{m.get('game')}|{kind}|{side}|{pt}"
+            if ((st or {}).get("starts") or {}).get(sid) == "gone":
+                continue
             known = tp(((st or {}).get("starts") or {}).get(sid))
             if known and not (now - timedelta(minutes=1) <= known <= now + timedelta(minutes=WINDOW_MIN + RUN_MIN + 1)):
                 continue
@@ -233,6 +235,8 @@ def poll_once(sigs, st, credits, now):
         for s in ss:
             e = idx.get(norm_game(s["game"]))
             if not e:
+                if s["src"] == "manual":
+                    st.setdefault("starts", {})[s["id"]] = "gone"   # not on the board any more: stop polling for it
                 continue
             tip = tp(e.get("commence_time"))
             if tip:
@@ -306,7 +310,7 @@ def sweep_tips(st, now):
         else:
             keep.append(ag)
     st["against"] = keep
-    st["starts"] = {k: v for k, v in (st.get("starts") or {}).items() if tp(v) and tp(v) > now - timedelta(days=2)}
+    st["starts"] = {k: v for k, v in (st.get("starts") or {}).items() if v == "gone" or (tp(v) and tp(v) > now - timedelta(days=2))}
     st["last"] = {k: v for k, v in st["last"].items() if tp(v.get("tip")) and tp(v["tip"]) > now - timedelta(hours=2)}
 
 
