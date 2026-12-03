@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 3, 10:50 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 18.
+Updated Thu Dec 3, 11:00 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 18.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -11,7 +11,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 3 7:10AM | NCAAB | Princeton vs Vermont | moneyline: Princeton | kalshi | $29k | -122 | ✅ novig |  | +1.0c |  | pending |
-| Dec 3 5:20AM | NCAAB | Weber St. vs Utah Tech | moneyline: Utah Tech | kalshi | $44k | -213 |  |  | +0.0c |  | pending |
+| Dec 3 5:20AM | NCAAB | Weber St. vs Utah Tech | moneyline: Utah Tech | kalshi | $44k | -213 |  |  | +1.0c |  | pending |
 | Dec 3 5:10AM | NCAAB | Utah Valley vs Long Beach St. | moneyline: Utah Valley | kalshi | $38k | -245 |  |  | +0.0c |  | pending |
 | Dec 3 5:10AM | NCAAB | UC Riverside vs UC Irvine | moneyline: UC Irvine | kalshi | $66k | -525 |  |  | -2.0c |  | pending |
 | Dec 3 5:10AM | NCAAB | UC Davis vs North Dakota St. | moneyline: North Dakota St. | kalshi | $36k | -178 |  |  | +0.0c |  | pending |
