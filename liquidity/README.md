@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 3, 11:30 AM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 42.
+Updated Thu Dec 3, 11:36 AM ET. This run: 0 new, 1 not confirmed, 0 pending. Open alerts: 42.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -36,7 +36,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 3 5:20AM | NCAAF | Big 12 Championship: Utah vs Texas Tech | moneyline: Big 12 Championship: Utah | kalshi | $125k | -133 |  |  | +0.0c |  | pending |
 | Dec 3 5:05AM | NCAAF | Mountain West Championship: North Dakota St. vs New Mexico | moneyline: New Mexico | kalshi | $49k | -257 | ✅ novig |  | +0.0c |  | pending |
 | Dec 3 5:05AM | NBA | San Antonio vs Dallas | moneyline: San Antonio | kalshi | $25k | -285 |  |  | +0.0c |  | pending |
-| Dec 3 2:25AM | NBA | Utah Jazz @ Portland Trail Blazers | moneyline: POR (0) | novig | $27k | -365 | ✅ kalshi |  | +0.0c | yes | pending |
+| Dec 3 2:25AM | NBA | Utah Jazz @ Portland Trail Blazers | moneyline: POR (0) | novig | $27k | -365 | ✅ kalshi |  | -0.5c | yes | pending |
 | Dec 3 2:25AM | NBA | Washington Wizards @ Miami Heat | moneyline: MIA (0) | novig | $26k | -388 | ✅ kalshi |  | +0.5c | yes | pending |
 | Dec 3 1:16AM | NHL | Chicago vs Nashville | moneyline: Nashville | kalshi | $34k | -194 |  |  | +0.0c | yes | pending |
 | Dec 2 11:20PM | NHL | New Jersey vs Ottawa | moneyline: Ottawa | kalshi | $26k | -122 |  |  | +1.0c | yes | pending |
