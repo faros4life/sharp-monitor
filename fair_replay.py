@@ -486,6 +486,12 @@ def send(subject, body, csv_text, fname):
 _MKMAP = None
 
 
+def _dl(item):
+    s, fid, f = item
+    h = hc.get_hist(fid, ["pinnacle"] + list(VENUES), s)
+    return not (isinstance(h, dict) and h.get("_error"))
+
+
 def _one(item):
     s, fid, f = item
     try:
@@ -515,23 +521,26 @@ def main():
     books = ["pinnacle"] + list(VENUES)
     missing = [(s, fid, f) for s, fid, f in todo[:MAX_GAMES] if not all(hc.have(fid, b) for b in books)][::-1]   # newest first
     if missing and os.environ.get("REPLAY_PHASE", "auto") != "compute":
+        # Dec 3: one run peaked at 15 GB RSS (runner has 16) - exchange history responses are huge and the
+        # interpreter never hands the memory back. Downloads now run in a child process that is replaced every 15
+        # games, so memory is returned to the OS and a lost runner is no longer the likely end of a run.
         got = 0
-        for s, fid, f in missing:
-            if datetime.now(timezone.utc) > t_end:
-                break
-            h = hc.get_hist(fid, books, s)
-            if not (isinstance(h, dict) and h.get("_error")):
-                got += 1
-            del h
-            if got and got % 50 == 0:   # counts only: progress, memory and disk, so a lost runner leaves a trail
-                try:
-                    import resource, shutil
-                    rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024
-                    free = shutil.disk_usage(".").free // 2**30
-                except Exception:
-                    rss = free = None
-                print(f"download progress: {got} fetched, max RSS {rss} MB, disk free {free} GB, "
-                      f"minutes {(datetime.now(timezone.utc) - now).total_seconds() / 60:.0f}")
+        import multiprocessing as mp
+        with mp.get_context("fork").Pool(1, maxtasksperchild=15) as pool:
+            for ok in pool.imap(_dl, missing):
+                got += int(ok)
+                if got and got % 50 == 0:
+                    try:
+                        import resource, shutil
+                        rss = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss // 1024
+                        free = shutil.disk_usage(".").free // 2**30
+                    except Exception:
+                        rss = free = None
+                    print(f"download progress: {got} fetched, child max RSS {rss} MB, disk free {free} GB, "
+                          f"minutes {(datetime.now(timezone.utc) - now).total_seconds() / 60:.0f}")
+                if datetime.now(timezone.utc) > t_end:
+                    pool.terminate()
+                    break
         left = sum(1 for s, fid, f in missing if not all(hc.have(fid, b) for b in books))
         mins_left = (t_end - datetime.now(timezone.utc)).total_seconds() / 60
         more = (left > 0 and got > 0) or (left == 0 and mins_left < 150)   # compute in a fresh run if time is short
@@ -554,7 +563,7 @@ def main():
     global _MKMAP
     _MKMAP = mkmap
     import multiprocessing as mp
-    with mp.get_context("fork").Pool(max(1, (os.cpu_count() or 2))) as pool:
+    with mp.get_context("fork").Pool(max(1, (os.cpu_count() or 2)), maxtasksperchild=20) as pool:
         for fid, r, p, err in pool.imap_unordered(_one, todo[:MAX_GAMES], chunksize=4):
             if datetime.now(timezone.utc) > t_end:
                 stopped = True
