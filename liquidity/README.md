@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 3, 2:20 AM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 14.
+Updated Thu Dec 3, 2:25 AM ET. This run: 2 new, 0 not confirmed, 0 pending. Open alerts: 16.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 3 2:25AM | NBA | Utah Jazz @ Portland Trail Blazers | moneyline: POR (0) | novig | $27k | -365 | ✅ kalshi |  | +0.0c |  | pending |
+| Dec 3 2:25AM | NBA | Washington Wizards @ Miami Heat | moneyline: MIA (0) | novig | $26k | -388 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 3 1:16AM | NHL | Chicago vs Nashville | moneyline: Nashville | kalshi | $34k | -194 |  |  | +0.0c |  | pending |
 | Dec 2 11:20PM | NHL | New Jersey vs Ottawa | moneyline: Ottawa | kalshi | $26k | -122 |  |  | +0.0c | yes | pending |
 | Dec 2 9:50PM | NBA | Minnesota Timberwolves @ Los Angeles Clippers | moneyline: MIN (0) | novig | $36k | -150 | ✅ kalshi,prophetx |  | +1.0c |  | W |
@@ -208,5 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 29 12:35PM | NFL | Las Vegas vs Cleveland: Spread | spread: NOT Cleveland wins by over 6.5 points | kalshi | $157k | -113 |  |  | +0.0c |  | W |
 | Nov 29 12:35PM | NFL | Baltimore vs Houston: Spread | spread: NOT Houston wins by over 6.5 points | kalshi | $137k | -104 | ✅ novig |  | +0.0c | yes | W |
 | Nov 29 12:20PM | NFL | New York J vs Miami: Spread | spread: New York J wins by over 6.5 points | kalshi | $375k | -104 | ✅ novig,prophetx |  | +0.0c | yes | W |
-| Nov 29 12:15PM | NHL | Minnesota vs Chicago: Spread | spread: NOT Minnesota wins by over 1.5 goals | kalshi | $46k | -122 | ✅ novig |  | -1.0c | yes | W |
-| Nov 29 12:10PM | NFL | New York Giants @ Indianapolis Colts | moneyline: IND (0) | novig | $40k | +203 |  |  | +3.0c | yes | L |
