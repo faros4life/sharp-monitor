@@ -32,3 +32,10 @@ cw.sweep_tips(st, tip + timedelta(minutes=1))
 assert json.loads(open(cw.EVENTS).read().splitlines()[-1])["type"] == "against"
 assert cr["used"] == 12
 print("catch window: OK")
+# a manual bet whose game is no longer on the board is dropped, not polled all day
+st2 = {"open": {}, "against": [], "last": {}, "counts": {}, "credits_by_day": {}}
+man = dict(sig, id="NBA|C @ D|tot|Under|200.5", src="manual", game="C @ D", start=None)
+cw.sm.http_get = lambda path, params: ([], 4000000)
+cw.poll_once([man], st2, cr, now)
+assert st2["starts"][man["id"]] == "gone"
+print("catch window manual drop: OK")
