@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 3, 5:50 PM ET. This run: 0 new, 1 not confirmed, 2 pending. Open alerts: 18.
+Updated Thu Dec 3, 6:00 PM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 19.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 3 6:00PM | NCAAB | UC Santa Barbara @ Cal State Bakersfield | moneyline: UCSB (0) | novig | $27k | -413 |  |  | +0.0c |  | pending |
 | Dec 3 7:10AM | NCAAB | Princeton vs Vermont | moneyline: Princeton | kalshi | $29k | -122 | ✅ novig |  | +5.0c |  | pending |
 | Dec 3 5:20AM | NCAAB | Weber St. vs Utah Tech | moneyline: Utah Tech | kalshi | $44k | -213 |  |  | +2.0c |  | pending |
 | Dec 3 5:10AM | NCAAB | Utah Valley vs Long Beach St. | moneyline: Utah Valley | kalshi | $38k | -245 |  |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 27 1:30AM | NCAAB | Charleston Southern vs East Tennessee St. | moneyline: East Tennessee St. | kalshi | $34k | -488 |  |  | -1.0c |  | L |
 | Nov 27 1:20AM | NCAAB | Texas St. vs Louisiana Tech | moneyline: Texas St. | kalshi | $26k | -194 |  |  | -4.0c |  | W |
 | Nov 27 1:20AM | NCAAB | Radford vs American | moneyline: American | kalshi | $27k | -300 |  |  | -1.0c |  | W |
-| Nov 27 1:20AM | NCAAB | Georgetown vs UCLA | moneyline: UCLA | kalshi | $28k | -335 |  |  | +0.0c |  | W |
