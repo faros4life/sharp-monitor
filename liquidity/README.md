@@ -1,18 +1,18 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 3, 1:00 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 17.
+Updated Thu Dec 3, 1:06 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 14.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 2365-1833 (-45.11u flat) | rule met: 1419-1086
+**Record:** 2367-1834 (-44.64u flat) | rule met: 1419-1086
 
-**Fade (paper, betting against the print):** 1567-2092 (-187.44u flat, after fees)
+**Fade (paper, betting against the print):** 1568-2094 (-188.54u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 2 11:20PM | NHL | New Jersey vs Ottawa | moneyline: Ottawa | kalshi | $26k | -122 |  |  | +0.0c | yes | pending |
 | Dec 2 9:50PM | NBA | Minnesota Timberwolves @ Los Angeles Clippers | moneyline: MIN (0) | novig | $36k | -150 | ✅ kalshi,prophetx |  | +1.0c |  | pending |
-| Dec 2 9:36PM | NBA | Minnesota vs Los Angeles C: Total Points | total: Over 220.5 points | kalshi | $66k | -100 |  | ✅ | +1.0c | yes | pending |
+| Dec 2 9:36PM | NBA | Minnesota vs Los Angeles C: Total Points | total: Over 220.5 points | kalshi | $66k | -100 |  | ✅ | +1.0c | yes | W |
 | Dec 2 8:40PM | NBA | Utah vs Portland | moneyline: Portland | kalshi | $30k | -400 |  |  | -1.0c |  | pending |
 | Dec 2 7:56PM | NHL | Pittsburgh vs St. Louis | moneyline: Pittsburgh | kalshi | $284k | +117 | ✅ prophetx |  | +0.0c |  | W |
 | Dec 2 7:50PM | NHL | Winnipeg vs Utah: Spread | spread: NOT Utah wins by over 1.5 goals | kalshi | $32k | -213 | ✅ novig |  | +1.0c | yes | W |
@@ -46,14 +46,14 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 2 9:20AM | NBA | Los Angeles Lakers @ New Orleans Pelicans | moneyline: LAL (0) | novig | $26k | -344 | ✅ kalshi,prophetx |  | -2.0c |  | W |
 | Dec 2 9:20AM | NBA | New York Knicks @ Milwaukee Bucks | moneyline: NYK (0) | novig | $33k | -264 | ✅ kalshi,prophetx | ❌ | -7.0c | yes | L |
 | Dec 2 8:05AM | NHL | Winnipeg vs Utah | moneyline: Utah | kalshi | $29k | -117 | ✅ novig |  | -1.0c |  | W |
-| Dec 2 6:50AM | NBA | Minnesota vs Los Angeles C: Total Points | total: NOT Over 216.5 points | kalshi | $50k | -104 |  |  | -10.0c | yes | pending |
+| Dec 2 6:50AM | NBA | Minnesota vs Los Angeles C: Total Points | total: NOT Over 216.5 points | kalshi | $50k | -104 |  |  | -10.0c | yes | L |
 | Dec 2 4:25AM | NBA | Brooklyn Nets @ Oklahoma City Thunder | moneyline: OKC (0) | novig | $55k | -506 | ✅ kalshi |  | -2.0c | yes | L |
 | Dec 2 2:30AM | NBA | Toronto Raptors @ San Antonio Spurs | moneyline: SAS (0) | novig | $26k | -506 | ✅ kalshi |  | +1.5c | yes | W |
 | Dec 2 2:30AM | NBA | Charlotte Hornets @ Boston Celtics | moneyline: BOS (0) | novig | $32k | -545 | ✅ kalshi | ❌ | -1.0c | yes | W |
 | Dec 2 2:30AM | NBA | Denver Nuggets @ Philadelphia 76ers | moneyline: DEN (0) | novig | $32k | -217 | ✅ kalshi |  | +2.5c | yes | L |
 | Dec 1 11:30PM | NBA | Sacramento vs Phoenix | moneyline: Phoenix | kalshi | $68k | -355 |  |  | -2.0c | yes | W |
 | Dec 1 11:05PM | NBA | Orlando vs Dallas | moneyline: Dallas | kalshi | $43k | -108 |  |  | -1.0c | yes | L |
-| Dec 1 10:56PM | NBA | Minnesota vs Los Angeles C | moneyline: Minnesota | kalshi | $41k | -223 |  |  | -8.0c | yes | pending |
+| Dec 1 10:56PM | NBA | Minnesota vs Los Angeles C | moneyline: Minnesota | kalshi | $41k | -223 |  |  | -8.0c | yes | W |
 | Dec 1 10:40PM | NBA | Minnesota Timberwolves @ Portland Trail Blazers | moneyline: POR (0) | novig | $106k | -160 | ✅ kalshi,prophetx | ✅ | +0.5c |  | L |
 | Dec 1 10:20PM | NBA | Minnesota vs Portland: Spread | spread: NOT Portland wins by over 4.5 points | kalshi | $33k | -104 |  | ❌ | +0.0c | yes | W |
 | Dec 1 9:30PM | NHL | Dallas vs Seattle: Spread | spread: NOT Dallas wins by over 1.5 goals | kalshi | $34k | -144 | ✅ novig |  | +0.0c | yes | L |
