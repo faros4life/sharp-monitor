@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # Dec 3: each run starts the next (the schedule did not fire at all in its first 3 hours)
 
 concurrency:
   group: catch-window
@@ -46,3 +47,8 @@ jobs:
             sleep $((i * 5))
           done
           exit 1
+      - name: Start the next run (chain; the schedule is only the backstop)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run catch-window.yml --repo "${{ github.repository }}" --ref main
