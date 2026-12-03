@@ -522,6 +522,16 @@ def main():
             h = hc.get_hist(fid, books, s)
             if not (isinstance(h, dict) and h.get("_error")):
                 got += 1
+            del h
+            if got and got % 50 == 0:   # counts only: progress, memory and disk, so a lost runner leaves a trail
+                try:
+                    import resource, shutil
+                    rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024
+                    free = shutil.disk_usage(".").free // 2**30
+                except Exception:
+                    rss = free = None
+                print(f"download progress: {got} fetched, max RSS {rss} MB, disk free {free} GB, "
+                      f"minutes {(datetime.now(timezone.utc) - now).total_seconds() / 60:.0f}")
         left = sum(1 for s, fid, f in missing if not all(hc.have(fid, b) for b in books))
         mins_left = (t_end - datetime.now(timezone.utc)).total_seconds() / 60
         more = (left > 0 and got > 0) or (left == 0 and mins_left < 150)   # compute in a fresh run if time is short

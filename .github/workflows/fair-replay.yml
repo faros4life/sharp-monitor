@@ -23,7 +23,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 360
+    timeout-minutes: 140
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -50,7 +50,7 @@ jobs:
           REPLAY_FROM: ${{ inputs.replay_from }}
           REPLAY_MAX: ${{ inputs.replay_max }}
           REPLAY_PHASE: ${{ inputs.phase }}
-          REPLAY_BUDGET_MIN: "320"
+          REPLAY_BUDGET_MIN: "100"   # Dec 3: short chained runs - a lost runner (seen 3x) loses at most ~100 min of downloads
         run: python -u fair_replay.py
       - name: Save this replay's cache even if the run is stopped
         if: always()
