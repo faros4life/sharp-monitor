@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 2, 9:00 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 32.
+Updated Wed Dec 2, 9:10 PM ET. This run: 0 new, 1 not confirmed, 0 pending. Open alerts: 29.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 638-373 (-31.67u flat) | rule met: 165-107
+**Record:** 640-374 (-31.49u flat) | rule met: 166-107
 
-**Fade (paper, betting against the print):** 348-603 (+11.05u flat, after fees)
+**Fade (paper, betting against the print):** 349-605 (+11.23u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -23,7 +23,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 2 1:50PM | NCAAB | Kentucky vs Virginia: Spread | spread: NOT Virginia wins by over 13.5 points | kalshi | $40k | -108 |  |  | +0.0c |  | pending |
 | Dec 2 1:50PM | NCAAB | Florida Atlantic vs Florida International | moneyline: Florida Atlantic | kalshi | $27k | +117 |  | ✅ | +3.0c |  | pending |
 | Dec 2 1:00PM | NCAAB | Louisiana Tech @ Texas State | moneyline: TXST (0) | novig | $26k | -525 |  | ❌ | -1.5c | yes | pending |
-| Dec 2 11:20AM | NCAAB | Valparaiso vs UIC | moneyline: UIC | kalshi | $49k | -170 | ✅ novig |  | -1.0c | yes | pending |
+| Dec 2 11:20AM | NCAAB | Valparaiso vs UIC | moneyline: UIC | kalshi | $49k | -170 | ✅ novig |  | -1.0c | yes | W |
 | Dec 2 11:20AM | NCAAB | Tennessee-Martin vs Eastern Kentucky | moneyline: Tennessee-Martin | kalshi | $34k | -170 |  |  | +0.0c | yes | W |
 | Dec 2 11:20AM | NCAAB | SIU Edwardsville vs Indiana St. | moneyline: Indiana St. | kalshi | $26k | -186 |  |  | +0.0c |  | W |
 | Dec 2 11:20AM | NCAAB | Robert Morris vs IU Indy | moneyline: IU Indy | kalshi | $35k | -133 |  |  | +0.0c | yes | W |
@@ -39,8 +39,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 2 3:00AM | NCAAB | Ohio St. vs Nebraska | moneyline: Nebraska | kalshi | $29k | -335 |  | ✅ | -2.0c | yes | pending |
 | Dec 2 2:50AM | NCAAB | Charleston vs Charlotte | moneyline: Charlotte | kalshi | $29k | -186 |  |  | +0.0c | yes | pending |
 | Dec 2 2:40AM | NCAAB | Minnesota @ Michigan State | moneyline: MSU (0) | novig | $26k | -344 |  |  | +0.0c |  | pending |
-| Dec 2 2:20AM | NCAAB | Northern Kentucky vs Oakland | moneyline: Oakland | kalshi | $25k | -245 |  |  | -1.0c | yes | pending |
-| Dec 2 2:20AM | NCAAB | George Mason vs High Point | moneyline: High Point | kalshi | $37k | -170 |  |  | +0.0c |  | pending |
+| Dec 2 2:20AM | NCAAB | Northern Kentucky vs Oakland | moneyline: Oakland | kalshi | $25k | -245 |  |  | -1.0c | yes | L |
+| Dec 2 2:20AM | NCAAB | George Mason vs High Point | moneyline: High Point | kalshi | $37k | -170 |  |  | +0.0c |  | W |
 | Dec 2 1:30AM | NCAAB | Vanderbilt vs Notre Dame | moneyline: Vanderbilt | kalshi | $28k | -245 |  |  | -4.0c |  | pending |
 | Dec 2 1:30AM | NCAAB | Samford vs UAB | moneyline: UAB | kalshi | $27k | -213 |  |  | -1.0c |  | pending |
 | Dec 1 10:40PM | NCAAB | Minnesota vs Michigan St. | moneyline: Michigan St. | kalshi | $38k | -376 |  |  | -1.0c |  | W |
