@@ -1,6 +1,212 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-03T10:20:30Z",
+   "base_depth": 30751,
+   "best_price": 0.675,
+   "best_price_american": -208,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.68,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-03",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 12397,
+     "new_this_side": 44098,
+     "other_side": 3913,
+     "other_side_all_levels": 26161,
+     "ratio": 1.7,
+     "this_side": 6847,
+     "this_side_all_levels": 75859
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "UTU (0)",
+     "price": 0.675,
+     "this_side": 3745
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Utah Tech",
+     "price": 0.6774,
+     "this_side": 1633
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 246.1,
+    "volume_24h_fp": 241.7,
+    "volume_fp": 251.56
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 0.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 246.1,
+    "volume_24h_fp": 241.7,
+    "volume_fp": 251.56
+   },
+   "fade_price": 0.33,
+   "first_seen_utc": "2026-12-03T10:10:27Z",
+   "game": "Weber St. vs Utah Tech",
+   "game_surge_books": [
+    "kalshi"
+   ],
+   "game_x": 2.57,
+   "key": "kalshi|KXNCAAMBGAME-26DEC03WEBUTU|ml|1",
+   "lead_min": 939,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 44098,
+   "new_x": 1.51,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 246.1,
+      "volume_24h_fp": 241.7,
+      "volume_fp": 251.56
+     },
+     "game_normal": 29534,
+     "game_x": 2.57,
+     "normal": 29152,
+     "now": 75859,
+     "type": "ML",
+     "x": 2.6
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 16121.0,
+      "volume": 16121.0
+     },
+     "game_normal": 14762,
+     "game_x": 1.21,
+     "normal": 5013,
+     "now": 17805,
+     "type": "ML",
+     "x": 3.55
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 1588,
+     "game_x": 1.22,
+     "normal": 1199,
+     "now": 1933,
+     "type": "ML",
+     "x": 1.61
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.68,
+   "price_american": -213,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.68,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -220
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -220
+    },
+    "betrivers": {
+     "point": null,
+     "price": -230
+    },
+    "betus": {
+     "point": null,
+     "price": -220
+    },
+    "bovada": {
+     "point": null,
+     "price": -225
+    },
+    "circasports": {
+     "point": null,
+     "price": -210
+    },
+    "draftkings": {
+     "point": null,
+     "price": -230
+    },
+    "fanatics": {
+     "point": null,
+     "price": -225
+    },
+    "fanduel": {
+     "point": null,
+     "price": -215
+    },
+    "kalshi": {
+     "point": null,
+     "price": -213
+    },
+    "lowvig": {
+     "point": null,
+     "price": -220
+    },
+    "novig": {
+     "point": null,
+     "price": -208
+    },
+    "polymarket": {
+     "point": null,
+     "price": -213
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -213
+    },
+    "prophetx": {
+     "point": null,
+     "price": -210
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -225
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC03WEBUTU-UTU"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Utah Tech",
+   "side_label": "Utah Tech",
+   "size_x": 2.6,
+   "start_source": "odds",
+   "start_utc": "2026-12-04T02:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig"
+   ],
+   "teams": [
+    "Weber St.",
+    "Utah Tech"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-03T10:10:27Z",
    "base_depth": 20349,
    "best_price": 0.71,
@@ -50,6 +256,11 @@
     "open_interest_fp": 0.0,
     "volume_24h_fp": 0.0,
     "volume_fp": 0.0
+   },
+   "ex_stats_close": {
+    "open_interest_fp": 6499.46,
+    "volume_24h_fp": 6535.77,
+    "volume_fp": 6537.46
    },
    "ex_stats_first": {
     "open_interest_fp": 6498.77,
@@ -250,6 +461,11 @@
     "volume_24h_fp": 7.17,
     "volume_fp": 7.17
    },
+   "ex_stats_close": {
+    "open_interest_fp": 2241.48,
+    "volume_24h_fp": 2312.84,
+    "volume_fp": 2321.91
+   },
    "ex_stats_first": {
     "open_interest_fp": 2234.31,
     "volume_24h_fp": 2305.67,
@@ -443,6 +659,11 @@
     "open_interest_fp": 3.52,
     "volume_24h_fp": 3.52,
     "volume_fp": 3.52
+   },
+   "ex_stats_close": {
+    "open_interest_fp": 2814.28,
+    "volume_24h_fp": 2814.28,
+    "volume_fp": 2814.28
    },
    "ex_stats_first": {
     "open_interest_fp": 2809.4399999999996,
@@ -650,6 +871,11 @@
     "volume_24h_fp": 1.34,
     "volume_fp": 1.34
    },
+   "ex_stats_close": {
+    "open_interest_fp": 1051.82,
+    "volume_24h_fp": 150.5,
+    "volume_fp": 1059.82
+   },
    "ex_stats_first": {
     "open_interest_fp": 1050.48,
     "volume_24h_fp": 149.16,
@@ -850,6 +1076,11 @@
     "volume_24h_fp": 0.0,
     "volume_fp": 0.0
    },
+   "ex_stats_close": {
+    "open_interest_fp": 659.21,
+    "volume_24h_fp": 649.21,
+    "volume_fp": 659.21
+   },
    "ex_stats_first": {
     "open_interest_fp": 659.21,
     "volume_24h_fp": 649.21,
@@ -1038,9 +1269,9 @@
     "volume_fp": 8.25
    },
    "ex_stats_close": {
-    "open_interest_fp": 746.09,
+    "open_interest_fp": 746.6800000000001,
     "volume_24h_fp": 746.77,
-    "volume_fp": 746.77
+    "volume_fp": 747.36
    },
    "ex_stats_first": {
     "open_interest_fp": 729.28,
@@ -1232,9 +1463,9 @@
     "volume_fp": 37.71
    },
    "ex_stats_close": {
-    "open_interest_fp": 1170.1000000000001,
-    "volume_24h_fp": 1163.5700000000002,
-    "volume_fp": 1216.93
+    "open_interest_fp": 1170.69,
+    "volume_24h_fp": 1164.16,
+    "volume_fp": 1217.52
    },
    "ex_stats_first": {
     "open_interest_fp": 528.4300000000001,
