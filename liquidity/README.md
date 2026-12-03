@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 3, 1:30 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 14.
+Updated Thu Dec 3, 1:35 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 14.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -25,7 +25,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 2 5:56PM | NBA | Orlando Magic @ Dallas Mavericks | moneyline: DAL (0) | novig | $45k | -104 | ✅ kalshi |  | +0.5c |  | L |
 | Dec 2 5:56PM | NBA | Memphis vs Detroit: Spread | spread: Detroit wins by over 3.5 points | kalshi | $48k | -104 | ✅ novig | ❌ | +2.0c |  | W |
 | Dec 2 5:50PM | NBA | Memphis vs Detroit | moneyline: Memphis | kalshi | $334k | +138 |  | ✅ | -1.0c |  | L |
-| Dec 2 5:30PM | NFL | Kansas City Chiefs @ Los Angeles Rams | moneyline: LAR (0) | novig | $40k | +117 | ✅ kalshi,prophetx |  | +1.0c |  | pending |
+| Dec 2 5:30PM | NFL | Kansas City Chiefs @ Los Angeles Rams | moneyline: LAR (0) | novig | $40k | +117 | ✅ kalshi,prophetx |  | +1.5c |  | pending |
 | Dec 2 5:16PM | NBA | Denver Nuggets @ Philadelphia 76ers | spread: PHI +8.5 (8.5) | novig | $101k | -108 | ✅ kalshi | ❌ | +0.0c |  | W |
 | Dec 2 3:36PM | NBA | Memphis Grizzlies @ Detroit Pistons | moneyline: DET (0) | novig | $26k | -147 | ✅ kalshi | ❌ | +0.5c | yes | W |
 | Dec 2 3:16PM | NBA | Indiana vs Atlanta: Total Points | total: NOT Over 227.5 points | kalshi | $34k | -104 |  | ✅ | -2.0c | yes | L |
