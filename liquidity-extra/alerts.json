@@ -598,6 +598,7 @@
     "volume_fp": 8060.450000000001
    },
    "fade_price": 0.4,
+   "fade_units": 1.4,
    "first_seen_utc": "2026-12-02T23:00:39Z",
    "game": "Saint Peter's vs Manhattan",
    "game_surge_books": [],
@@ -732,7 +733,7 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNCAAMBGAME-26DEC02SPCMAN-MAN"
    },
-   "result": null,
+   "result": "L",
    "rule_met": true,
    "second_book": [
     "novig",
@@ -740,7 +741,8 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 3,
+   "settle_tries": 4,
+   "settled_utc": "2026-12-03T02:30:30Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Manhattan",
@@ -759,7 +761,7 @@
     "Manhattan"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-02T23:00:39Z",
@@ -1434,6 +1436,7 @@
     "volume_fp": 35238.08
    },
    "fade_price": 0.52,
+   "fade_units": 0.86,
    "first_seen_utc": "2026-12-02T22:10:25Z",
    "game": "Navy vs NJIT",
    "game_surge_books": [],
@@ -1557,12 +1560,13 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNCAAMBGAME-26DEC02NAVYNJIT-NAVY"
    },
-   "result": null,
+   "result": "L",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 3,
+   "settle_tries": 4,
+   "settled_utc": "2026-12-03T02:30:30Z",
    "sharp_agree": [],
    "sharp_oppose": [
     "NJIT Highlanders -1.5 (-106)",
@@ -1582,7 +1586,7 @@
     "NJIT"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-02T19:10:29Z",
@@ -2194,7 +2198,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 1,
+   "settle_tries": 2,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Kentucky",
@@ -3688,6 +3692,7 @@
     "volume_fp": 767.8
    },
    "fade_price": 0.4,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-02T14:50:25Z",
    "game": "Bowling Green vs Kent St.",
    "game_surge_books": [],
@@ -3806,12 +3811,13 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNCAAMBGAME-26DEC02BGSUKENT-KENT"
    },
-   "result": null,
+   "result": "W",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 3,
+   "settle_tries": 4,
+   "settled_utc": "2026-12-03T02:30:30Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Kent St.",
@@ -3829,7 +3835,7 @@
     "Kent St."
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.6
   },
   {
    "alerted_utc": "2026-12-02T13:20:27Z",
@@ -5476,12 +5482,14 @@
     "volume": 211111.0
    },
    "fade_price": 0.23,
+   "fade_units": 3.35,
    "first_seen_utc": "2026-12-02T07:20:31Z",
    "game": "Minnesota @ Michigan State",
    "game_surge_books": [
     "novig"
    ],
    "game_x": 4.53,
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a229b3-4e6a-7831-a6d5-fdefbf237efe\", \"outcome_id\": \"01a229b3-4e6a-7831-a6d5-fdfc5ddd43cd\"}",
    "lead_min": 950,
    "league": "NCAAB",
@@ -5517,12 +5525,13 @@
     "market_id": "01a229b3-4e6a-7831-a6d5-fdefbf237efe",
     "outcome_id": "01a229b3-4e6a-7831-a6d5-fdfc5ddd43cd"
    },
-   "result": null,
+   "result": "L",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 6,
+   "settle_tries": 7,
+   "settled_utc": "2026-12-03T02:30:30Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "MSU (0)",
@@ -5539,7 +5548,7 @@
     "Michigan State"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-02T07:20:31Z",
@@ -6217,6 +6226,7 @@
     "volume_fp": 184.14
    },
    "fade_price": 0.33,
+   "fade_units": 1.89,
    "first_seen_utc": "2026-12-02T06:20:24Z",
    "game": "Samford vs UAB",
    "game_surge_books": [],
@@ -6335,11 +6345,13 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNCAAMBGAME-26DEC02SAMUAB-UAB"
    },
-   "result": null,
+   "result": "L",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
+   "settle_tries": 1,
+   "settled_utc": "2026-12-03T02:30:30Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "UAB",
@@ -6354,7 +6366,7 @@
     "UAB"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-02T03:40:27Z",
