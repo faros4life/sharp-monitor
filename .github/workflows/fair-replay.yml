@@ -44,6 +44,7 @@ jobs:
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
           ODDSPAPI_FREE_KEY: ${{ secrets.ODDSPAPI_FREE_KEY }}
+          ODDSPAPI_FREE_KEY2: ${{ secrets.ODDSPAPI_FREE_KEY2 }}   # Dec 3: optional second free key (empty = not used)
           TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
           HCACHE_DIR: frcache
           REPLAY_FROM: ${{ inputs.replay_from }}
