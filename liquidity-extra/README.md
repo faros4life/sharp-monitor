@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 3, 1:10 AM ET. This run: 0 new, 0 not confirmed, 3 pending. Open alerts: 7.
+Updated Thu Dec 3, 1:20 AM ET. This run: 3 new, 0 not confirmed, 0 pending. Open alerts: 10.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,9 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 3 1:20AM | NCAAB | Missouri St. vs Arkansas St. | moneyline: Arkansas St. | kalshi | $32k | -488 |  |  | +0.0c |  | pending |
+| Dec 3 1:20AM | NCAAB | Grambling St. vs Howard | moneyline: Howard | kalshi | $28k | -426 |  |  | +0.0c |  | pending |
+| Dec 3 1:20AM | NCAAB | Cal Poly vs Cal State Northridge | moneyline: Cal State Northridge | kalshi | $32k | -186 |  |  | +0.0c |  | pending |
 | Dec 2 9:40PM | NCAAB | UNLV vs San Francisco | moneyline: UNLV | kalshi | $25k | -108 | ✅ prophetx |  | +1.0c |  | W |
 | Dec 2 8:40PM | NCAAB | California vs Utah | moneyline: California | kalshi | $35k | -108 | ✅ novig,prophetx | ✅ | +1.0c |  | W |
 | Dec 2 7:10PM | NCAAB | Robert Morris vs IU Indy | moneyline: Robert Morris | kalshi | $74k | -156 |  |  | -53.0c | yes | L |
@@ -207,6 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 26 5:50PM | NCAAB | Omaha @ Pacific | moneyline: Pacific (0) | novig | $28k | -300 | ✅ kalshi | ❌ | +0.0c |  | W |
 | Nov 26 5:00PM | NCAAB | TCU vs Creighton | moneyline: Creighton | kalshi | $84k | -108 | ✅ novig |  | +4.0c | yes | W |
 | Nov 26 3:00PM | NCAAB | Louisville vs St. John's | moneyline: St. John's | kalshi | $28k | -113 |  |  | +0.0c | yes | L |
-| Nov 26 2:20PM | NCAAB | Saint Mary's vs UCLA: Spread | spread: UCLA wins by over 7.5 points | kalshi | $28k | -104 |  |  | +2.0c |  | L |
-| Nov 26 12:00PM | NCAAB | TCU vs Creighton: Spread | spread: NOT Creighton wins by over 1.5 points | kalshi | $25k | -108 |  |  | -4.0c | yes | L |
-| Nov 26 12:00PM | NCAAB | Baylor vs Gonzaga | moneyline: Gonzaga | kalshi | $34k | -163 | ✅ novig |  | -4.0c | yes | W |
