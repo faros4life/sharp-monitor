@@ -25,6 +25,9 @@ STATS = {"hit": 0, "miss": 0}
 # 2) With ODDSPAPI_FREE_KEY set, exchange books are fetched with that key (its own rate limit), Pinnacle / Hard Rock with
 #    the paid key. BOOK_STATS counts, per book, answers with markets vs empty (counts only), so coverage is visible.
 FREE_KEY = (os.environ.get("ODDSPAPI_FREE_KEY") or "").strip()
+# Dec 3 (Peter: a second free key is coming): when ODDSPAPI_FREE_KEY2 is set, the exchange groups alternate between the
+# two free keys, each on its own thread and its own rate limit. Unset = exactly the old behaviour.
+FREE_KEY2 = (os.environ.get("ODDSPAPI_FREE_KEY2") or "").strip()
 EXCH_BOOKS = {"novig.us", "prophetx", "kalshi", "polymarket.us"}
 BOOK_STATS = {}
 # Nov 4 9:37 (Wenzel, OddsPapi): on v4 the paid plan's Pinnacle is "Pinnacle +30 sec", slug "pinnacle+30" - asking for
@@ -127,7 +130,8 @@ def get_hist(fid, books, start=None):
         paid, free = list(need), []
     pkey = cl.KEY if FREE_KEY else None   # explicit, or cl.api would route history to the free key
     groups = ([(paid[i:i + 3], pkey, True) for i in range(0, len(paid), 3)]
-              + [(free[i:i + 3], FREE_KEY, False) for i in range(0, len(free), 3)])
+              + [(free[i:i + 3], (FREE_KEY2 if FREE_KEY2 and (i // 3) % 2 else FREE_KEY), False)
+                 for i in range(0, len(free), 3)])
 
     def _fetch(grp, key, is_paid):
         names = [PAID_SLUG.get(b, b) if is_paid else b for b in grp]
@@ -144,10 +148,10 @@ def get_hist(fid, books, start=None):
     from concurrent.futures import ThreadPoolExecutor
     by_key = {}
     for g in groups:
-        by_key.setdefault(g[2], []).append(g)
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        futs = {k: pool.submit(lambda gs: [(g, _fetch(*g)) for g in gs], gs) for k, gs in by_key.items()}
-        results = [x for k in (True, False) if k in futs for x in futs[k].result()]
+        by_key.setdefault(g[1], []).append(g)   # one thread per KEY (each key stays serial)
+    with ThreadPoolExecutor(max_workers=max(1, len(by_key))) as pool:
+        futs = [pool.submit(lambda gs: [(g, _fetch(*g)) for g in gs], gs) for gs in by_key.values()]
+        results = [x for f_ in futs for x in f_.result()]
     for (grp, key, is_paid), h in results:   # OddsPapi takes up to 3 bookmakers per history call
         if isinstance(h, dict) and h.get("_error") == 404:
             # Nov 3 22:35 (probe run 41766896409): OddsPapi answers 404 when NONE of the requested books has history for the
