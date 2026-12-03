@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 3, 10:06 AM ET. This run: 4 new, 2 not confirmed, 1 pending. Open alerts: 35.
+Updated Thu Dec 3, 10:10 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 36.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 3 10:10AM | NHL | New Jersey vs Ottawa: Spread | spread: NOT Ottawa wins by over 1.5 goals | kalshi | $32k | -194 | ✅ novig |  | +0.0c |  | pending |
 | Dec 3 10:06AM | NHL | Washington vs Edmonton: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $38k | +104 | ✅ novig |  | +0.0c |  | pending |
 | Dec 3 10:06AM | NHL | Utah vs Vegas: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $30k | -104 | ✅ novig |  | +0.0c |  | pending |
 | Dec 3 10:06AM | NHL | Buffalo vs Calgary: Spread | spread: NOT Buffalo wins by over 1.5 goals | kalshi | $36k | -178 | ✅ novig |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 29 6:20PM | NBA | Los Angeles Clippers @ Golden State Warriors | moneyline: GSW (0) | novig | $33k | -138 | ✅ kalshi |  | -0.5c | yes | W |
 | Nov 29 5:45PM | NBA | New Orleans vs Portland: Total Points | total: NOT Over 229.5 points | kalshi | $26k | -117 |  | ✅ | +0.0c | yes | W |
 | Nov 29 5:25PM | NBA | New Orleans vs Portland: Spread | spread: NOT Portland wins by over 12.5 points | kalshi | $29k | -104 | ✅ novig,prophetx | ❌ | +1.0c |  | W |
-| Nov 29 5:15PM | NBA | Denver vs Toronto: Spread | spread: NOT Denver wins by over 2.5 points | kalshi | $27k | -104 |  | ✅ | +0.0c |  | W |
