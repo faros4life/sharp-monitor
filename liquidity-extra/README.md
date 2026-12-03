@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 3, 9:00 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 18.
+Updated Thu Dec 3, 9:10 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 18.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -17,7 +17,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 3 5:10AM | NCAAB | UC Davis vs North Dakota St. | moneyline: North Dakota St. | kalshi | $36k | -178 |  |  | +0.0c |  | pending |
 | Dec 3 5:10AM | NCAAB | Sacramento St. vs Cal State Fullerton | moneyline: Cal State Fullerton | kalshi | $44k | -270 |  |  | -1.0c |  | pending |
 | Dec 3 5:10AM | NCAAB | Eastern Washington vs Portland St. | moneyline: Portland St. | kalshi | $29k | -223 |  |  | +0.0c |  | pending |
-| Dec 3 2:30AM | NCAAB | UC Santa Barbara vs Cal State Bakersfield | moneyline: UC Santa Barbara | kalshi | $32k | -488 |  |  | -2.0c | yes | pending |
+| Dec 3 2:30AM | NCAAB | UC Santa Barbara vs Cal State Bakersfield | moneyline: UC Santa Barbara | kalshi | $32k | -488 |  |  | -3.0c | yes | pending |
 | Dec 3 1:20AM | NCAAB | Missouri St. vs Arkansas St. | moneyline: Arkansas St. | kalshi | $32k | -488 |  |  | +0.0c | yes | pending |
 | Dec 3 1:20AM | NCAAB | Grambling St. vs Howard | moneyline: Howard | kalshi | $28k | -426 |  |  | +0.0c | yes | pending |
 | Dec 3 1:20AM | NCAAB | Cal Poly vs Cal State Northridge | moneyline: Cal State Northridge | kalshi | $32k | -186 |  |  | +1.0c | yes | pending |
