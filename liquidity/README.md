@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 3, 7:46 AM ET. This run: 2 new, 0 not confirmed, 1 pending. Open alerts: 23.
+Updated Thu Dec 3, 7:50 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 24.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 3 7:50AM | NHL | Chicago vs Nashville: Spread | spread: NOT Nashville wins by over 1.5 goals | kalshi | $27k | -138 | ✅ novig |  | +0.0c |  | pending |
 | Dec 3 7:46AM | NHL | San Jose vs New York R: Spread | spread: NOT New York R wins by over 1.5 goals | kalshi | $41k | -163 |  |  | +0.0c |  | pending |
 | Dec 3 7:46AM | NHL | Colorado vs Detroit: Spread | spread: NOT Colorado wins by over 1.5 goals | kalshi | $44k | -194 | ✅ novig |  | +0.0c |  | pending |
 | Dec 3 7:10AM | NHL | Buffalo vs Calgary | moneyline: Buffalo | kalshi | $36k | -144 | ✅ novig |  | +0.0c |  | pending |
@@ -18,7 +19,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 3 5:05AM | NCAAF | Mountain West Championship: North Dakota St. vs New Mexico | moneyline: New Mexico | kalshi | $49k | -257 | ✅ novig |  | +0.0c |  | pending |
 | Dec 3 5:05AM | NBA | San Antonio vs Dallas | moneyline: San Antonio | kalshi | $25k | -285 |  |  | +0.0c |  | pending |
 | Dec 3 2:25AM | NBA | Utah Jazz @ Portland Trail Blazers | moneyline: POR (0) | novig | $27k | -365 | ✅ kalshi |  | -0.5c |  | pending |
-| Dec 3 2:25AM | NBA | Washington Wizards @ Miami Heat | moneyline: MIA (0) | novig | $26k | -388 | ✅ kalshi |  | +0.0c |  | pending |
+| Dec 3 2:25AM | NBA | Washington Wizards @ Miami Heat | moneyline: MIA (0) | novig | $26k | -388 | ✅ kalshi |  | -0.5c |  | pending |
 | Dec 3 1:16AM | NHL | Chicago vs Nashville | moneyline: Nashville | kalshi | $34k | -194 |  |  | +0.0c | yes | pending |
 | Dec 2 11:20PM | NHL | New Jersey vs Ottawa | moneyline: Ottawa | kalshi | $26k | -122 |  |  | +0.0c | yes | pending |
 | Dec 2 9:50PM | NBA | Minnesota Timberwolves @ Los Angeles Clippers | moneyline: MIN (0) | novig | $36k | -150 | ✅ kalshi,prophetx |  | +1.0c |  | W |
@@ -28,7 +29,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 2 7:50PM | NHL | Winnipeg vs Utah: Spread | spread: NOT Utah wins by over 1.5 goals | kalshi | $32k | -213 | ✅ novig |  | +1.0c | yes | W |
 | Dec 2 7:16PM | NHL | Florida vs Toronto | moneyline: Florida | kalshi | $31k | -150 | ✅ novig |  | -1.0c | yes | pending |
 | Dec 2 7:16PM | NHL | Columbus vs Carolina | moneyline: Carolina | kalshi | $32k | -285 | ✅ novig |  | +0.0c | yes | pending |
-| Dec 2 6:46PM | NBA | Washington vs Miami | moneyline: Miami | kalshi | $33k | -426 |  |  | -1.0c |  | pending |
+| Dec 2 6:46PM | NBA | Washington vs Miami | moneyline: Miami | kalshi | $33k | -426 |  |  | -2.0c |  | pending |
 | Dec 2 6:06PM | NBA | Los Angeles L vs New Orleans: Spread | spread: Los Angeles L wins by over 8.5 points | kalshi | $35k | -100 |  | ❌ | +0.0c |  | L |
 | Dec 2 6:06PM | NBA | Sacramento vs Phoenix: Spread | spread: NOT Phoenix wins by over 9.5 points | kalshi | $83k | -100 | ✅ novig |  | +2.0c | yes | L |
 | Dec 2 5:56PM | NBA | Orlando Magic @ Dallas Mavericks | moneyline: DAL (0) | novig | $45k | -104 | ✅ kalshi |  | +0.5c |  | L |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 29 1:45PM | NBA | Boston vs San Antonio: Spread | spread: NOT San Antonio wins by over 4.5 points | kalshi | $47k | -100 |  | ✅ | +4.0c | yes | L |
 | Nov 29 1:20PM | NFL | New England Patriots @ Los Angeles Chargers | spread: NE -3.5 (3.5) | novig | $66k | +113 |  | ✅ | +0.0c |  | W |
 | Nov 29 12:50PM | NFL | Baltimore vs Houston: Total Points | total: Over 47.5 points | kalshi | $169k | -113 |  |  | +0.0c | yes | W |
-| Nov 29 12:45PM | NFL | New York Giants at Indianapolis Colts | moneyline: New York Giants | prophetx | $28k | -190 | ✅ kalshi | ❌ | -0.7c |  | W |
