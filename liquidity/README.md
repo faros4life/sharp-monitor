@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 3, 11:10 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 39.
+Updated Thu Dec 3, 11:16 AM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 40.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 3 11:16AM | NFL | Kansas City Chiefs @ Los Angeles Rams | total: Under 43.5 (43.5) | novig | $25k | -104 | ✅ prophetx |  | +0.0c |  | pending |
 | Dec 3 10:40AM | NCAAF | North Dakota St. vs New Mexico: Spread | spread: New Mexico wins by over 7.5 points | kalshi | $25k | +104 |  |  | -1.0c | yes | pending |
 | Dec 3 10:40AM | NBA | Cleveland vs Chicago | moneyline: Cleveland | kalshi | $149k | -150 | ✅ prophetx |  | +0.0c | yes | pending |
 | Dec 3 10:36AM | NFL | Kansas City Chiefs @ Los Angeles Rams | spread: LAR +1.5 (1.5) | novig | $25k | -106 | ✅ kalshi | ✅ | +0.0c |  | pending |
@@ -34,7 +35,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 3 5:05AM | NCAAF | Mountain West Championship: North Dakota St. vs New Mexico | moneyline: New Mexico | kalshi | $49k | -257 | ✅ novig |  | +0.0c |  | pending |
 | Dec 3 5:05AM | NBA | San Antonio vs Dallas | moneyline: San Antonio | kalshi | $25k | -285 |  |  | +0.0c |  | pending |
 | Dec 3 2:25AM | NBA | Utah Jazz @ Portland Trail Blazers | moneyline: POR (0) | novig | $27k | -365 | ✅ kalshi |  | +0.0c | yes | pending |
-| Dec 3 2:25AM | NBA | Washington Wizards @ Miami Heat | moneyline: MIA (0) | novig | $26k | -388 | ✅ kalshi |  | +1.0c | yes | pending |
+| Dec 3 2:25AM | NBA | Washington Wizards @ Miami Heat | moneyline: MIA (0) | novig | $26k | -388 | ✅ kalshi |  | +0.5c | yes | pending |
 | Dec 3 1:16AM | NHL | Chicago vs Nashville | moneyline: Nashville | kalshi | $34k | -194 |  |  | +0.0c | yes | pending |
 | Dec 2 11:20PM | NHL | New Jersey vs Ottawa | moneyline: Ottawa | kalshi | $26k | -122 |  |  | +1.0c | yes | pending |
 | Dec 2 9:50PM | NBA | Minnesota Timberwolves @ Los Angeles Clippers | moneyline: MIN (0) | novig | $36k | -150 | ✅ kalshi,prophetx |  | +1.0c |  | W |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 29 8:40PM | NBA | Oklahoma City vs Brooklyn | moneyline: Oklahoma City | kalshi | $42k | -270 |  |  | +2.0c |  | W |
 | Nov 29 7:30PM | NFL | Carolina Panthers @ Tampa Bay Buccaneers | total: Under 43.5 (43.5) | novig | $34k | +102 | ✅ kalshi |  | +0.0c |  | L |
 | Nov 29 7:10PM | NFL | Carolina Panthers @ Tampa Bay Buccaneers | moneyline: TB (0) | novig | $68k | -160 | ✅ kalshi,prophetx |  | +1.5c | yes | L |
-| Nov 29 7:10PM | NBA | Denver vs Detroit | moneyline: Detroit | kalshi | $36k | -127 |  |  | +8.0c | yes | W |
