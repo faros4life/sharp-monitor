@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 2, 11:30 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 23.
+Updated Wed Dec 2, 11:36 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 22.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 2362-1830 (-43.71u flat) | rule met: 1416-1084
+**Record:** 2362-1831 (-44.71u flat) | rule met: 1416-1085
 
-**Fade (paper, betting against the print):** 1564-2089 (-187.18u flat, after fees)
+**Fade (paper, betting against the print):** 1565-2089 (-186.28u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -20,7 +20,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 2 7:16PM | NHL | Columbus vs Carolina | moneyline: Carolina | kalshi | $32k | -285 | ✅ novig |  | +0.0c |  | pending |
 | Dec 2 6:46PM | NBA | Washington vs Miami | moneyline: Miami | kalshi | $33k | -426 |  |  | -1.0c |  | pending |
 | Dec 2 6:06PM | NBA | Los Angeles L vs New Orleans: Spread | spread: Los Angeles L wins by over 8.5 points | kalshi | $35k | -100 |  | ❌ | +0.0c |  | L |
-| Dec 2 6:06PM | NBA | Sacramento vs Phoenix: Spread | spread: NOT Phoenix wins by over 9.5 points | kalshi | $83k | -100 | ✅ novig |  | +2.0c | yes | pending |
+| Dec 2 6:06PM | NBA | Sacramento vs Phoenix: Spread | spread: NOT Phoenix wins by over 9.5 points | kalshi | $83k | -100 | ✅ novig |  | +2.0c | yes | L |
 | Dec 2 5:56PM | NBA | Orlando Magic @ Dallas Mavericks | moneyline: DAL (0) | novig | $45k | -104 | ✅ kalshi |  | +0.5c |  | L |
 | Dec 2 5:56PM | NBA | Memphis vs Detroit: Spread | spread: Detroit wins by over 3.5 points | kalshi | $48k | -104 | ✅ novig | ❌ | +2.0c |  | W |
 | Dec 2 5:50PM | NBA | Memphis vs Detroit | moneyline: Memphis | kalshi | $334k | +138 |  | ✅ | -1.0c |  | L |
