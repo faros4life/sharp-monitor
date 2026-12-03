@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 3, 4:10 PM ET. This run: 1 new, 0 not confirmed, 2 pending. Open alerts: 58.
+Updated Thu Dec 3, 4:16 PM ET. This run: 2 new, 0 not confirmed, 0 pending. Open alerts: 60.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 3 4:16PM | NBA | Utah vs Portland: Spread | spread: Portland wins by over 10.5 points | kalshi | $61k | -104 |  |  | +0.0c |  | pending |
+| Dec 3 4:16PM | NHL | Utah vs Vegas | moneyline: Utah | kalshi | $53k | +163 | ✅ prophetx |  | +0.0c |  | pending |
 | Dec 3 4:10PM | NFL | Kansas City vs Los Angeles R | moneyline: Kansas City | kalshi | $348k | -104 |  | ❌ | +0.0c |  | pending |
 | Dec 3 4:06PM | NCAAF | Big 12 Championship: Utah vs Texas Tech | moneyline: Texas Tech | kalshi | $221k | +127 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 3 3:50PM | NCAAF | Texas Tech vs Utah: Spread | spread: NOT Utah wins by over 2.5 points | kalshi | $36k | +104 |  |  | +0.0c | yes | pending |
@@ -52,7 +54,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 3 5:20AM | NCAAF | Big 12 Championship: Utah vs Texas Tech | moneyline: Big 12 Championship: Utah | kalshi | $125k | -133 |  |  | -1.0c |  | pending |
 | Dec 3 5:05AM | NCAAF | Mountain West Championship: North Dakota St. vs New Mexico | moneyline: New Mexico | kalshi | $49k | -257 | ✅ novig |  | +4.0c |  | pending |
 | Dec 3 5:05AM | NBA | San Antonio vs Dallas | moneyline: San Antonio | kalshi | $25k | -285 |  |  | +2.0c |  | pending |
-| Dec 3 2:25AM | NBA | Utah Jazz @ Portland Trail Blazers | moneyline: POR (0) | novig | $27k | -365 | ✅ kalshi |  | +0.5c | yes | pending |
+| Dec 3 2:25AM | NBA | Utah Jazz @ Portland Trail Blazers | moneyline: POR (0) | novig | $27k | -365 | ✅ kalshi |  | +1.0c | yes | pending |
 | Dec 3 2:25AM | NBA | Washington Wizards @ Miami Heat | moneyline: MIA (0) | novig | $26k | -388 | ✅ kalshi |  | +0.5c | yes | pending |
 | Dec 3 1:16AM | NHL | Chicago vs Nashville | moneyline: Nashville | kalshi | $34k | -194 |  |  | -2.0c | yes | pending |
 | Dec 2 11:20PM | NHL | New Jersey vs Ottawa | moneyline: Ottawa | kalshi | $26k | -122 |  |  | +3.0c | yes | pending |
@@ -208,5 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 30 12:50PM | NHL | Ottawa vs Nashville: Spread | spread: Ottawa wins by over 1.5 goals | kalshi | $79k | +163 |  |  | +0.0c | yes | L |
 | Nov 30 12:46PM | NHL | Montreal vs Utah | moneyline: Montreal | kalshi | $176k | -104 | ✅ prophetx |  | +3.0c |  | L |
 | Nov 30 11:36AM | NHL | Carolina vs New York R | moneyline: Carolina | kalshi | $26k | -194 | ✅ novig,prophetx |  | -2.0c |  | W |
-| Nov 30 11:30AM | NHL | Montreal vs Utah | moneyline: Utah | kalshi | $40k | -104 | ✅ novig,prophetx |  | -4.0c |  | W |
-| Nov 30 11:06AM | NBA | Los Angeles L vs Houston: Total Points | total: NOT Over 221.5 points | kalshi | $304k | -104 |  | ❌ | +1.0c | yes | W |
