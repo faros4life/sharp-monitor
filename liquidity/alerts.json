@@ -14,8 +14,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.56,
-   "clv_cents": 1.0,
+   "close_price": 0.55,
+   "clv_cents": 0.0,
    "confirmed_after_min": 4,
    "date": "2026-12-03",
    "depth_by_book": {
@@ -52,9 +52,9 @@
     "volume_fp": 445.12
    },
    "ex_stats_close": {
-    "open_interest_fp": 3585.2200000000003,
+    "open_interest_fp": 3637.29,
     "volume_24h_fp": 2295.02,
-    "volume_fp": 4136.2699999999995
+    "volume_fp": 4188.34
    },
    "ex_stats_first": {
     "open_interest_fp": 3088.77,
@@ -422,6 +422,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Minnesota Timberwolves",
@@ -628,6 +629,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
+   "settle_tries": 1,
    "sharp_agree": [
     "Over 218.5 (-115)",
     "Over 217.5 (-115)",
@@ -698,9 +700,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 21031.239999999998,
+    "open_interest_fp": 27028.22,
     "volume_24h_fp": 24745.690000000002,
-    "volume_fp": 25678.41
+    "volume_fp": 31675.39
    },
    "ex_stats_first": {
     "open_interest_fp": 7108.96,
@@ -1055,6 +1057,7 @@
     "volume_fp": 2809.33
    },
    "fade_price": 0.33,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-03T00:45:53Z",
    "game": "Winnipeg vs Utah: Spread",
    "game_surge_books": [],
@@ -1177,14 +1180,15 @@
     "kalshi_side": "no",
     "market_ticker": "KXNHLSPREAD-26DEC02WPGUTA-UTA2"
    },
-   "result": null,
+   "result": "W",
    "rule_met": true,
    "second_book": [
     "novig"
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 12,
+   "settle_tries": 13,
+   "settled_utc": "2026-12-03T05:30:31Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Winnipeg",
@@ -1202,7 +1206,7 @@
     "Utah"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.47
   },
   {
    "alerted_utc": "2026-12-03T00:16:02Z",
@@ -1256,9 +1260,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 4652.32,
+    "open_interest_fp": 4684.82,
     "volume_24h_fp": 3487.27,
-    "volume_fp": 5710.37
+    "volume_fp": 5742.87
    },
    "ex_stats_first": {
     "open_interest_fp": 3713.9399999999996,
@@ -1474,7 +1478,7 @@
    "ex_stats_close": {
     "open_interest_fp": 14203.550000000001,
     "volume_24h_fp": 14697.550000000001,
-    "volume_fp": 19392.18
+    "volume_fp": 19533.61
    },
    "ex_stats_first": {
     "open_interest_fp": 9488.28,
@@ -1680,9 +1684,9 @@
     "volume_fp": 13.53
    },
    "ex_stats_close": {
-    "open_interest_fp": 36981.51,
+    "open_interest_fp": 37205.24,
     "volume_24h_fp": 39437.14,
-    "volume_fp": 41011.78
+    "volume_fp": 41235.509999999995
    },
    "ex_stats_first": {
     "open_interest_fp": 5488.959999999999,
@@ -2949,8 +2953,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 21591270.0,
-    "volume": 32735577.0
+    "openInterest": 21593297.0,
+    "volume": 32761854.0
    },
    "ex_stats_first": {
     "openInterest": 19294176.0,
@@ -4019,9 +4023,9 @@
     "volume_fp": 1940.26
    },
    "ex_stats_close": {
-    "open_interest_fp": 1405841.16,
+    "open_interest_fp": 1420574.56,
     "volume_24h_fp": 738270.47,
-    "volume_fp": 1751442.67
+    "volume_fp": 1766589.72
    },
    "ex_stats_first": {
     "open_interest_fp": 1031720.58,
@@ -4471,6 +4475,7 @@
     "volume_fp": 25064.059999999998
    },
    "fade_price": 0.54,
+   "fade_units": 0.79,
    "first_seen_utc": "2026-12-02T18:46:13Z",
    "game": "Winnipeg vs Utah",
    "game_surge_books": [],
@@ -4605,12 +4610,13 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNHLGAME-26DEC02WPGUTA-WPG"
    },
-   "result": null,
+   "result": "L",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 12,
+   "settle_tries": 13,
+   "settled_utc": "2026-12-03T05:30:31Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Winnipeg",
@@ -4628,7 +4634,7 @@
     "Utah"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-02T18:30:38Z",
@@ -5770,6 +5776,7 @@
     "volume_fp": 53.62
    },
    "fade_price": 0.47,
+   "fade_units": 1.05,
    "first_seen_utc": "2026-12-02T18:00:36Z",
    "game": "Winnipeg vs Utah: Total Goals",
    "game_surge_books": [],
@@ -5887,14 +5894,15 @@
     "kalshi_side": "no",
     "market_ticker": "KXNHLTOTAL-26DEC02WPGUTA-7"
    },
-   "result": null,
+   "result": "L",
    "rule_met": true,
    "second_book": [
     "novig"
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 12,
+   "settle_tries": 13,
+   "settled_utc": "2026-12-03T05:30:31Z",
    "sharp_agree": [
     "Under 6.5 (-113)"
    ],
@@ -5916,7 +5924,7 @@
     "Utah"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-02T17:15:58Z",
@@ -5970,9 +5978,9 @@
     "volume_fp": 66.21
    },
    "ex_stats_close": {
-    "open_interest_fp": 58742.73,
+    "open_interest_fp": 59129.25,
     "volume_24h_fp": 31618.95,
-    "volume_fp": 59958.67
+    "volume_fp": 60345.19
    },
    "ex_stats_first": {
     "open_interest_fp": 36663.18,
@@ -7510,6 +7518,7 @@
     "volume_fp": 10536.29
    },
    "fade_price": 0.46,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-02T13:00:32Z",
    "game": "Winnipeg vs Utah",
    "game_surge_books": [],
@@ -7640,14 +7649,15 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNHLGAME-26DEC02WPGUTA-UTA"
    },
-   "result": null,
+   "result": "W",
    "rule_met": true,
    "second_book": [
     "novig"
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 12,
+   "settle_tries": 13,
+   "settled_utc": "2026-12-03T05:30:31Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Utah",
@@ -7666,7 +7676,7 @@
     "Utah"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.83
   },
   {
    "alerted_utc": "2026-12-02T11:50:21Z",
@@ -7847,6 +7857,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "UNDER",
