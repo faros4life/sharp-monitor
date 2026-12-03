@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 3, 11:56 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 43.
+Updated Thu Dec 3, 12:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 43.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 3 11:46AM | NHL | New Jersey vs Ottawa: Total Goals | total: NOT Over 5.5 goals scored | kalshi | $26k | +108 | ✅ novig |  | +0.0c |  | pending |
+| Dec 3 11:46AM | NHL | New Jersey vs Ottawa: Total Goals | total: NOT Over 5.5 goals scored | kalshi | $26k | +108 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 3 11:30AM | NFL | Kansas City vs Los Angeles R: Total Points | total: NOT Over 43.5 points | kalshi | $310k | -104 | ✅ novig |  | +0.0c |  | pending |
 | Dec 3 11:20AM | NCAAF | Texas Tech vs Utah: Total Points | total: NOT Over 60.5 points | kalshi | $53k | +104 |  |  | +0.0c |  | pending |
 | Dec 3 11:16AM | NFL | Kansas City Chiefs @ Los Angeles Rams | total: Under 43.5 (43.5) | novig | $25k | -104 | ✅ prophetx |  | -0.5c |  | pending |
