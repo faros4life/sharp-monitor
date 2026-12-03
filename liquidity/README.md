@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 3, 2:56 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 52.
+Updated Thu Dec 3, 3:00 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 53.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 3 3:00PM | NCAAF | North Dakota St. vs New Mexico: Spread | spread: New Mexico wins by over 9.5 points | kalshi | $79k | -104 |  |  | +0.0c |  | pending |
 | Dec 3 2:10PM | NHL | San Jose vs New York R | moneyline: San Jose | kalshi | $64k | +150 | ✅ prophetx |  | +0.0c |  | pending |
 | Dec 3 2:00PM | NHL | New Jersey vs Ottawa: Total Goals | total: Over 5.5 goals scored | kalshi | $29k | -108 |  |  | +0.0c |  | pending |
 | Dec 3 1:56PM | NHL | Columbus vs Carolina: Spread | spread: NOT Carolina wins by over 1.5 goals | kalshi | $28k | -100 |  |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 30 9:20AM | NBA | Oklahoma City Thunder @ Brooklyn Nets | moneyline: OKC (0) | novig | $26k | -292 | ✅ kalshi,prophetx |  | +0.5c | yes | W |
 | Nov 30 9:10AM | NHL | Philadelphia vs Toronto: Total Goals | total: Over 5.5 goals scored | kalshi | $42k | -127 | ✅ novig |  | +2.0c |  | L |
 | Nov 30 8:35AM | NBA | San Antonio Spurs @ Milwaukee Bucks | moneyline: SAS (0) | novig | $31k | -567 |  |  | -9.5c | yes | L |
-| Nov 30 6:10AM | NHL | Chicago vs Winnipeg: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $27k | -122 |  |  | +1.0c | yes | W |
