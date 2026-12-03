@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 2, 8:46 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 55.
+Updated Wed Dec 2, 8:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 55.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -48,7 +48,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 2 2:30AM | NBA | Toronto Raptors @ San Antonio Spurs | moneyline: SAS (0) | novig | $26k | -506 | ✅ kalshi |  | +1.5c | yes | pending |
 | Dec 2 2:30AM | NBA | Charlotte Hornets @ Boston Celtics | moneyline: BOS (0) | novig | $32k | -545 | ✅ kalshi | ❌ | -1.0c | yes | pending |
 | Dec 2 2:30AM | NBA | Denver Nuggets @ Philadelphia 76ers | moneyline: DEN (0) | novig | $32k | -217 | ✅ kalshi |  | +2.5c | yes | pending |
-| Dec 1 11:30PM | NBA | Sacramento vs Phoenix | moneyline: Phoenix | kalshi | $68k | -355 |  |  | -3.0c | yes | pending |
+| Dec 1 11:30PM | NBA | Sacramento vs Phoenix | moneyline: Phoenix | kalshi | $68k | -355 |  |  | -2.0c | yes | pending |
 | Dec 1 11:05PM | NBA | Orlando vs Dallas | moneyline: Dallas | kalshi | $43k | -108 |  |  | -1.0c | yes | pending |
 | Dec 1 10:56PM | NBA | Minnesota vs Los Angeles C | moneyline: Minnesota | kalshi | $41k | -223 |  |  | -4.0c | yes | pending |
 | Dec 1 10:40PM | NBA | Minnesota Timberwolves @ Portland Trail Blazers | moneyline: POR (0) | novig | $106k | -160 | ✅ kalshi,prophetx | ✅ | +0.5c |  | L |
