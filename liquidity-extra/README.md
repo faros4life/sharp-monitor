@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 2, 9:50 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 19.
+Updated Wed Dec 2, 10:00 PM ET. This run: 0 new, 1 not confirmed, 0 pending. Open alerts: 18.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 646-379 (-15.74u flat) | rule met: 166-108
+**Record:** 646-380 (-16.74u flat) | rule met: 166-109
 
-**Fade (paper, betting against the print):** 354-611 (+14.25u flat, after fees)
+**Fade (paper, betting against the print):** 355-611 (+17.38u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -16,7 +16,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 2 6:50PM | NCAAB | UNC Wilmington vs Marshall | moneyline: UNC Wilmington | kalshi | $39k | -138 |  |  | +0.0c |  | W |
 | Dec 2 6:10PM | NCAAB | Saint Peter's vs Manhattan | moneyline: Manhattan | kalshi | $25k | -156 | ✅ novig,prophetx |  | -1.0c |  | L |
 | Dec 2 6:00PM | NCAAB | Georgia Southern vs USC Upstate | moneyline: Georgia Southern | kalshi | $37k | -170 |  |  | +0.0c |  | L |
-| Dec 2 5:50PM | NCAAB | UNC Asheville vs Lipscomb | moneyline: Lipscomb | kalshi | $26k | -335 | ✅ novig | ✅ | +1.0c |  | pending |
+| Dec 2 5:50PM | NCAAB | UNC Asheville vs Lipscomb | moneyline: Lipscomb | kalshi | $26k | -335 | ✅ novig | ✅ | +1.0c |  | L |
 | Dec 2 5:50PM | NCAAB | Louisiana Tech vs Texas St. | moneyline: Texas St. | kalshi | $45k | -525 |  | ❌ | +0.0c |  | pending |
 | Dec 2 5:20PM | NCAAB | Navy vs NJIT | moneyline: Navy | kalshi | $41k | +104 |  | ❌ | -2.0c | yes | L |
 | Dec 2 2:10PM | NCAAB | Ohio State @ Nebraska | moneyline: NEB (0) | novig | $45k | -335 | ✅ kalshi | ✅ | -2.5c | yes | pending |
