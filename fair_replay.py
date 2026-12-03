@@ -513,6 +513,16 @@ def main():
     fx = fixtures()
     todo = sorted((cl.tp(f["start"]), fid, f) for fid, f in fx.items()
                   if f.get("lg") in LEAGUES and cl.tp(f.get("start")) and FROM <= cl.tp(f["start"]) <= now - hc.FINAL_AFTER)
+    # Dec 3 (Peter: "a certain number of games per league"): the most recent N finished games in each league, so every
+    # league gets a full-size sample without waiting on the whole era. Unset = every game since REPLAY_FROM.
+    per = int(os.environ.get("REPLAY_PER_LEAGUE", "") or "0")
+    if per > 0:
+        keep = []
+        for lg in LEAGUES:
+            keep += sorted((x for x in todo if x[2].get("lg") == lg), key=lambda x: x[0], reverse=True)[:per]
+        todo = sorted(keep, key=lambda x: x[0])
+        print(f"sample: newest {per} finished games per league -> {len(todo)} games "
+              f"({', '.join(f'{lg} {sum(1 for x in todo if x[2].get(chr(108)+chr(103)) == lg)}' for lg in LEAGUES)})")
     # Dec 2 (Peter: "there has to be a way to be more efficient"). The shared 7.6 GB cache held only 441 games, and the
     # job that fills it has died for days (runner lost). So this replay keeps its OWN small cache (HCACHE_DIR, trimmed
     # markets only) and works in two phases across chained runs: DOWNLOAD every missing game until the time budget
