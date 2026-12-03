@@ -1,17 +1,17 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 2, 11:10 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 12.
+Updated Wed Dec 2, 11:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 11.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 650-382 (-16.37u flat) | rule met: 166-109
+**Record:** 651-382 (-15.45u flat) | rule met: 167-109
 
-**Fade (paper, betting against the print):** 357-615 (+21.22u flat, after fees)
+**Fade (paper, betting against the print):** 357-616 (+20.22u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 2 9:40PM | NCAAB | UNLV vs San Francisco | moneyline: UNLV | kalshi | $25k | -108 | ✅ prophetx |  | +1.0c |  | pending |
-| Dec 2 8:40PM | NCAAB | California vs Utah | moneyline: California | kalshi | $35k | -108 | ✅ novig,prophetx | ✅ | +1.0c |  | pending |
+| Dec 2 8:40PM | NCAAB | California vs Utah | moneyline: California | kalshi | $35k | -108 | ✅ novig,prophetx | ✅ | +1.0c |  | W |
 | Dec 2 7:10PM | NCAAB | Robert Morris vs IU Indy | moneyline: Robert Morris | kalshi | $74k | -156 |  |  | -53.0c | yes | pending |
 | Dec 2 6:50PM | NCAAB | UNC Wilmington vs Marshall | moneyline: UNC Wilmington | kalshi | $39k | -138 |  |  | +0.0c |  | W |
 | Dec 2 6:10PM | NCAAB | Saint Peter's vs Manhattan | moneyline: Manhattan | kalshi | $25k | -156 | ✅ novig,prophetx |  | -1.0c |  | L |
