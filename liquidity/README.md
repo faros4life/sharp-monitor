@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 3, 4:16 PM ET. This run: 2 new, 0 not confirmed, 0 pending. Open alerts: 60.
+Updated Thu Dec 3, 4:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 60.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -11,7 +11,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 3 4:16PM | NBA | Utah vs Portland: Spread | spread: Portland wins by over 10.5 points | kalshi | $61k | -104 |  |  | +0.0c |  | pending |
-| Dec 3 4:16PM | NHL | Utah vs Vegas | moneyline: Utah | kalshi | $53k | +163 | ✅ prophetx |  | +0.0c |  | pending |
+| Dec 3 4:16PM | NHL | Utah vs Vegas | moneyline: Utah | kalshi | $53k | +163 | ✅ prophetx |  | +1.0c |  | pending |
 | Dec 3 4:10PM | NFL | Kansas City vs Los Angeles R | moneyline: Kansas City | kalshi | $348k | -104 |  | ❌ | +0.0c |  | pending |
 | Dec 3 4:06PM | NCAAF | Big 12 Championship: Utah vs Texas Tech | moneyline: Texas Tech | kalshi | $221k | +127 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 3 3:50PM | NCAAF | Texas Tech vs Utah: Spread | spread: NOT Utah wins by over 2.5 points | kalshi | $36k | +104 |  |  | +0.0c | yes | pending |
@@ -22,7 +22,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 3 2:00PM | NHL | New Jersey vs Ottawa: Total Goals | total: Over 5.5 goals scored | kalshi | $29k | -108 |  |  | +0.0c | yes | pending |
 | Dec 3 1:56PM | NHL | Columbus vs Carolina: Spread | spread: NOT Carolina wins by over 1.5 goals | kalshi | $28k | -100 |  |  | +0.0c |  | pending |
 | Dec 3 1:56PM | NHL | Washington vs Edmonton | moneyline: Washington | kalshi | $71k | +113 |  |  | +0.0c |  | pending |
-| Dec 3 1:50PM | NBA | Cleveland Cavaliers @ Chicago Bulls | moneyline: CLE (0) | novig | $93k | -170 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
+| Dec 3 1:50PM | NBA | Cleveland Cavaliers @ Chicago Bulls | moneyline: CLE (0) | novig | $93k | -170 | ✅ kalshi,prophetx |  | -0.5c | yes | pending |
 | Dec 3 1:16PM | NBA | Philadelphia vs Atlanta | moneyline: Atlanta | kalshi | $38k | +113 |  |  | +0.0c |  | pending |
 | Dec 3 12:20PM | NHL | Florida vs Toronto: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $43k | -108 | ✅ novig,prophetx |  | +0.0c | yes | pending |
 | Dec 3 12:20PM | NHL | Colorado vs Detroit: Total Goals | total: NOT Over 5.5 goals scored | kalshi | $28k | +117 |  |  | +1.0c | yes | pending |
@@ -32,7 +32,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 3 11:20AM | NCAAF | Texas Tech vs Utah: Total Points | total: NOT Over 60.5 points | kalshi | $53k | +104 |  |  | +0.0c |  | pending |
 | Dec 3 11:16AM | NFL | Kansas City Chiefs @ Los Angeles Rams | total: Under 43.5 (43.5) | novig | $25k | -104 | ✅ prophetx |  | +0.0c | yes | pending |
 | Dec 3 10:40AM | NCAAF | North Dakota St. vs New Mexico: Spread | spread: New Mexico wins by over 7.5 points | kalshi | $25k | +104 |  |  | +7.0c | yes | pending |
-| Dec 3 10:40AM | NBA | Cleveland vs Chicago | moneyline: Cleveland | kalshi | $149k | -150 | ✅ prophetx |  | +3.0c | yes | pending |
+| Dec 3 10:40AM | NBA | Cleveland vs Chicago | moneyline: Cleveland | kalshi | $149k | -150 | ✅ prophetx |  | +2.0c | yes | pending |
 | Dec 3 10:36AM | NFL | Kansas City Chiefs @ Los Angeles Rams | spread: LAR +1.5 (1.5) | novig | $25k | -106 | ✅ kalshi | ✅ | +1.0c |  | pending |
 | Dec 3 10:10AM | NHL | New Jersey vs Ottawa: Spread | spread: NOT Ottawa wins by over 1.5 goals | kalshi | $32k | -194 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 3 10:06AM | NHL | Washington vs Edmonton: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $38k | +104 | ✅ novig |  | +0.0c | yes | pending |
