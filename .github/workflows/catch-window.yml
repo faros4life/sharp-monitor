@@ -1,0 +1,48 @@
+name: catch-window
+
+# Dec 3, 2026 (Peter yes, FAST): PAPER-ONLY catch-window logger. Our games only (pushed signals, bot orders, Peter's
+# manual bets), last 60 minutes before tip, Pinnacle + venues re-read every 45 s. Logs fair-or-better events and
+# Pinnacle-against moves to catchwin/ - no alerts, no orders, no cancels. Daily readout by private email; the log prints
+# counts only. Credit burn is counted per ET day; polling stops below CW_CREDIT_FLOOR credits.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catch-window
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Catch-window logger (paper only)
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+        run: python -u catch_window.py
+      - name: Commit the catch-window log
+        if: always()
+        run: |
+          git config user.name "catch-window"
+          git config user.email "actions@users.noreply.github.com"
+          git add catchwin
+          git diff --cached --quiet && exit 0
+          git commit -q -m "catch-window log $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
