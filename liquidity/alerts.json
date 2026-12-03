@@ -1,6 +1,379 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-03T12:46:14Z",
+   "base_depth": 44859,
+   "best_price": 0.6365,
+   "best_price_american": -175,
+   "best_price_book": "kalshi",
+   "bid_improved": false,
+   "bid_improved_at_pending": true,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.62,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 6,
+   "date": "2026-12-03",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 4222,
+     "new_this_side": 41068,
+     "other_side": 24481,
+     "other_side_all_levels": 34582,
+     "ratio": 2.6,
+     "this_side": 63779,
+     "this_side_all_levels": 90305
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 206.32,
+    "volume_24h_fp": 137.1,
+    "volume_fp": 206.71
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 125.0,
+    "volume_fp": 0.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 206.32,
+    "volume_24h_fp": 12.1,
+    "volume_fp": 206.71
+   },
+   "fade_price": 0.39,
+   "first_seen_utc": "2026-12-03T12:40:27Z",
+   "game": "San Jose vs New York R: Spread",
+   "game_surge_books": [
+    "kalshi"
+   ],
+   "game_x": 2.12,
+   "key": "kalshi|{\"kalshi_side\": \"no\", \"market_ticker\": \"KXNHLSPREAD-26DEC03SJNYR-NYR2\"}",
+   "lead_min": 674,
+   "league": "NHL",
+   "line": 1.5,
+   "market": "spread",
+   "new_money": 41068,
+   "new_x": 2.66,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 206.32,
+      "volume_24h_fp": 137.1,
+      "volume_fp": 206.71
+     },
+     "game_normal": 42650,
+     "game_x": 2.12,
+     "normal": 15466,
+     "now": 90305,
+     "type": "SPREAD",
+     "x": 5.84
+    }
+   },
+   "norm_ready_books": 1,
+   "paper_only": false,
+   "price": 0.62,
+   "price_american": -163,
+   "price_rule": "fails_cap",
+   "price_when_first_seen": 0.62,
+   "prices_by_book": {
+    "betmgm": {
+     "point": 1.5,
+     "price": -170
+    },
+    "betonlineag": {
+     "point": 1.5,
+     "price": -165
+    },
+    "betopenly": {
+     "point": 1.5,
+     "price": -154
+    },
+    "betrivers": {
+     "point": 1.5,
+     "price": -175
+    },
+    "betus": {
+     "point": 1.5,
+     "price": -165
+    },
+    "bovada": {
+     "point": 1.5,
+     "price": -165
+    },
+    "circasports": {
+     "point": 1.5,
+     "price": -180
+    },
+    "draftkings": {
+     "point": 1.5,
+     "price": -170
+    },
+    "fanatics": {
+     "point": 1.5,
+     "price": -170
+    },
+    "fanduel": {
+     "point": 1.5,
+     "price": -172
+    },
+    "kalshi": {
+     "point": 1.5,
+     "price": -163
+    },
+    "lowvig": {
+     "point": 1.5,
+     "price": -165
+    },
+    "mybookieag": {
+     "point": 1.5,
+     "price": -174
+    },
+    "novig": {
+     "point": 4.5,
+     "price": -99900
+    },
+    "polymarket": {
+     "point": 1.5,
+     "price": -163
+    },
+    "prophetx": {
+     "point": 1.5,
+     "price": -160
+    },
+    "williamhill_us": {
+     "point": 1.5,
+     "price": -170
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "no",
+    "market_ticker": "KXNHLSPREAD-26DEC03SJNYR-NYR2"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "no_match",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "San Jose",
+   "side_label": "NOT New York R wins by over 1.5 goals",
+   "size_x": 5.84,
+   "start_source": "odds",
+   "start_utc": "2026-12-04T00:00:00Z",
+   "surge_books": [
+    "kalshi"
+   ],
+   "teams": [
+    "San Jose",
+    "New York R"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-12-03T12:46:14Z",
+   "base_depth": 62652,
+   "best_price": 0.655,
+   "best_price_american": -190,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": true,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.66,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 6,
+   "date": "2026-12-03",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 3770,
+     "new_this_side": 43644,
+     "other_side": 25101,
+     "other_side_all_levels": 31700,
+     "ratio": 2.8,
+     "this_side": 69353,
+     "this_side_all_levels": 105994
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "DET +1.5 (1.5)",
+     "price": 0.655,
+     "this_side": 12870
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 1268.94,
+    "volume_24h_fp": 1219.01,
+    "volume_fp": 1268.94
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 171.02,
+    "volume_fp": 0.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 1268.94,
+    "volume_24h_fp": 1047.99,
+    "volume_fp": 1268.94
+   },
+   "fade_price": 0.35,
+   "first_seen_utc": "2026-12-03T12:40:27Z",
+   "game": "Colorado vs Detroit: Spread",
+   "game_surge_books": [
+    "novig"
+   ],
+   "game_x": 1.96,
+   "key": "kalshi|{\"kalshi_side\": \"no\", \"market_ticker\": \"KXNHLSPREAD-26DEC03COLDET-COL2\"}",
+   "lead_min": 674,
+   "league": "NHL",
+   "line": 1.5,
+   "market": "spread",
+   "new_money": 43644,
+   "new_x": 2.82,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 1268.94,
+      "volume_24h_fp": 1219.01,
+      "volume_fp": 1268.94
+     },
+     "game_normal": 54103,
+     "game_x": 1.96,
+     "normal": 15466,
+     "now": 105994,
+     "type": "SPREAD",
+     "x": 6.85
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 9280.0,
+      "volume": 9280.0
+     },
+     "game_normal": 7555,
+     "game_x": 2.47,
+     "normal": 4714,
+     "now": 18624,
+     "type": "SPREAD",
+     "x": 3.95
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.66,
+   "price_american": -194,
+   "price_rule": "fails_cap",
+   "price_when_first_seen": 0.66,
+   "prices_by_book": {
+    "betmgm": {
+     "point": 1.5,
+     "price": -190
+    },
+    "betonlineag": {
+     "point": 1.5,
+     "price": -205
+    },
+    "betopenly": {
+     "point": 1.5,
+     "price": -186
+    },
+    "betrivers": {
+     "point": 1.5,
+     "price": -186
+    },
+    "betus": {
+     "point": 1.5,
+     "price": -205
+    },
+    "bovada": {
+     "point": 1.5,
+     "price": -200
+    },
+    "circasports": {
+     "point": 1.5,
+     "price": -200
+    },
+    "draftkings": {
+     "point": 1.5,
+     "price": -205
+    },
+    "fanatics": {
+     "point": 1.5,
+     "price": -205
+    },
+    "fanduel": {
+     "point": 1.5,
+     "price": -210
+    },
+    "kalshi": {
+     "point": 1.5,
+     "price": -194
+    },
+    "lowvig": {
+     "point": 1.5,
+     "price": -205
+    },
+    "mybookieag": {
+     "point": 1.5,
+     "price": -199
+    },
+    "novig": {
+     "point": 1.5,
+     "price": -194
+    },
+    "polymarket": {
+     "point": 1.5,
+     "price": -194
+    },
+    "prophetx": {
+     "point": 1.5,
+     "price": -186
+    },
+    "williamhill_us": {
+     "point": 1.5,
+     "price": -197
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "no",
+    "market_ticker": "KXNHLSPREAD-26DEC03COLDET-COL2"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "novig"
+   ],
+   "second_book_fresh": true,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Detroit",
+   "side_label": "NOT Colorado wins by over 1.5 goals",
+   "size_x": 6.85,
+   "start_source": "odds",
+   "start_utc": "2026-12-04T00:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig"
+   ],
+   "teams": [
+    "Colorado",
+    "Detroit"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-03T12:10:26Z",
    "base_depth": 129407,
    "best_price": 0.595,
@@ -52,9 +425,9 @@
     "volume_fp": 72.95
    },
    "ex_stats_close": {
-    "open_interest_fp": 2224.35,
-    "volume_24h_fp": 2269.9700000000003,
-    "volume_fp": 2928.13
+    "open_interest_fp": 2270.11,
+    "volume_24h_fp": 2297.88,
+    "volume_fp": 2973.8900000000003
    },
    "ex_stats_first": {
     "open_interest_fp": 1963.01,
@@ -271,9 +644,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 3473.33,
-    "volume_24h_fp": 2863.25,
-    "volume_fp": 3705.39
+    "open_interest_fp": 3526.5,
+    "volume_24h_fp": 2877.2,
+    "volume_fp": 3758.56
    },
    "ex_stats_first": {
     "open_interest_fp": 3164.61,
@@ -489,9 +862,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 327713.29000000004,
-    "volume_24h_fp": 88291.42000000001,
-    "volume_fp": 409608.74
+    "open_interest_fp": 327783.38,
+    "volume_24h_fp": 85369.35,
+    "volume_fp": 409720.06999999995
    },
    "ex_stats_first": {
     "open_interest_fp": 324956.66000000003,
@@ -700,9 +1073,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 36076.33,
+    "open_interest_fp": 36103.26,
     "volume_24h_fp": 7534.0,
-    "volume_fp": 38382.07
+    "volume_fp": 38409.0
    },
    "ex_stats_first": {
     "open_interest_fp": 35767.48,
@@ -905,9 +1278,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 22794.760000000002,
-    "volume_24h_fp": 24397.68,
-    "volume_fp": 29095.3
+    "open_interest_fp": 22761.87,
+    "volume_24h_fp": 24459.420000000002,
+    "volume_fp": 29128.19
    },
    "ex_stats_first": {
     "open_interest_fp": 17402.36,
@@ -1307,8 +1680,8 @@
     "volume": 5812.0
    },
    "ex_stats_close": {
-    "openInterest": 3402553.0,
-    "volume": 4257278.0
+    "openInterest": 3408600.0,
+    "volume": 4263325.0
    },
    "ex_stats_first": {
     "openInterest": 3207467.0,
@@ -1533,9 +1906,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 7088.71,
-    "volume_24h_fp": 3919.39,
-    "volume_fp": 7387.9800000000005
+    "open_interest_fp": 7140.63,
+    "volume_24h_fp": 3922.19,
+    "volume_fp": 7439.900000000001
    },
    "ex_stats_first": {
     "open_interest_fp": 5624.54,
@@ -1750,9 +2123,9 @@
     "volume_fp": 445.12
    },
    "ex_stats_close": {
-    "open_interest_fp": 9246.01,
-    "volume_24h_fp": 7831.9,
-    "volume_fp": 9870.51
+    "open_interest_fp": 9465.05,
+    "volume_24h_fp": 7858.33,
+    "volume_fp": 10089.550000000001
    },
    "ex_stats_first": {
     "open_interest_fp": 3088.77,
@@ -2403,9 +2776,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 95992.88,
-    "volume_24h_fp": 97266.28,
-    "volume_fp": 101964.54
+    "open_interest_fp": 96074.01000000001,
+    "volume_24h_fp": 98295.75,
+    "volume_fp": 102089.43000000001
    },
    "ex_stats_first": {
     "open_interest_fp": 7108.96,
@@ -2963,9 +3336,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 5842.96,
-    "volume_24h_fp": 4335.41,
-    "volume_fp": 6901.01
+    "open_interest_fp": 6050.84,
+    "volume_24h_fp": 4357.57,
+    "volume_fp": 7108.89
    },
    "ex_stats_first": {
     "open_interest_fp": 3713.9399999999996,
@@ -3180,9 +3553,9 @@
     "volume_fp": 192.75
    },
    "ex_stats_close": {
-    "open_interest_fp": 23991.56,
-    "volume_24h_fp": 23487.79,
-    "volume_fp": 29608.449999999997
+    "open_interest_fp": 24043.81,
+    "volume_24h_fp": 24112.04,
+    "volume_fp": 29660.7
    },
    "ex_stats_first": {
     "open_interest_fp": 9488.28,
@@ -3389,9 +3762,9 @@
     "volume_fp": 13.53
    },
    "ex_stats_close": {
-    "open_interest_fp": 116565.07,
-    "volume_24h_fp": 121579.53,
-    "volume_fp": 126172.54000000001
+    "open_interest_fp": 117557.7,
+    "volume_24h_fp": 124252.38,
+    "volume_fp": 128095.76000000001
    },
    "ex_stats_first": {
     "open_interest_fp": 5488.959999999999,
@@ -4658,8 +5031,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 27257011.0,
-    "volume": 41247760.0
+    "openInterest": 27298347.0,
+    "volume": 41562118.0
    },
    "ex_stats_first": {
     "openInterest": 19294176.0,
@@ -5728,9 +6101,9 @@
     "volume_fp": 1940.26
    },
    "ex_stats_close": {
-    "open_interest_fp": 1946146.02,
-    "volume_24h_fp": 1195808.12,
-    "volume_fp": 2314942.7800000003
+    "open_interest_fp": 1949671.0,
+    "volume_24h_fp": 1206888.31,
+    "volume_fp": 2318654.64
    },
    "ex_stats_first": {
     "open_interest_fp": 1031720.58,
@@ -7684,9 +8057,9 @@
     "volume_fp": 66.21
    },
    "ex_stats_close": {
-    "open_interest_fp": 75476.9,
-    "volume_24h_fp": 45729.08,
-    "volume_fp": 76965.41
+    "open_interest_fp": 76381.71,
+    "volume_24h_fp": 45867.08,
+    "volume_fp": 77870.22
    },
    "ex_stats_first": {
     "open_interest_fp": 36663.18,

@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 3, 7:40 AM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 21.
+Updated Thu Dec 3, 7:46 AM ET. This run: 2 new, 0 not confirmed, 1 pending. Open alerts: 23.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 3 7:46AM | NHL | San Jose vs New York R: Spread | spread: NOT New York R wins by over 1.5 goals | kalshi | $41k | -163 |  |  | +0.0c |  | pending |
+| Dec 3 7:46AM | NHL | Colorado vs Detroit: Spread | spread: NOT Colorado wins by over 1.5 goals | kalshi | $44k | -194 | ✅ novig |  | +0.0c |  | pending |
 | Dec 3 7:10AM | NHL | Buffalo vs Calgary | moneyline: Buffalo | kalshi | $36k | -144 | ✅ novig |  | +0.0c |  | pending |
 | Dec 3 5:55AM | NHL | Dallas vs Seattle | moneyline: Dallas | kalshi | $33k | -186 | ✅ novig |  | +0.0c |  | pending |
 | Dec 3 5:20AM | NCAAF | Big 12 Championship: Utah vs Texas Tech | moneyline: Big 12 Championship: Utah | kalshi | $125k | -133 |  |  | +0.0c |  | pending |
@@ -208,5 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 29 1:20PM | NFL | New England Patriots @ Los Angeles Chargers | spread: NE -3.5 (3.5) | novig | $66k | +113 |  | ✅ | +0.0c |  | W |
 | Nov 29 12:50PM | NFL | Baltimore vs Houston: Total Points | total: Over 47.5 points | kalshi | $169k | -113 |  |  | +0.0c | yes | W |
 | Nov 29 12:45PM | NFL | New York Giants at Indianapolis Colts | moneyline: New York Giants | prophetx | $28k | -190 | ✅ kalshi | ❌ | -0.7c |  | W |
-| Nov 29 12:45PM | NBA | Los Angeles C vs Golden State | moneyline: Golden State | kalshi | $60k | -138 | ✅ novig,prophetx |  | -1.0c | yes | W |
-| Nov 29 12:40PM | NFL | New York Giants @ Indianapolis Colts | spread: IND +3.5 (3.5) | novig | $41k | -100 | ✅ kalshi | ✅ | +0.5c |  | L |
