@@ -112,6 +112,8 @@
    "norm_ready_books": 3,
    "paper_only": false,
    "price": 0.55,
+   "price_after_15m": 0.5484,
+   "price_after_15m_book": "prophetx",
    "price_american": -122,
    "price_rule": "ml_edge_fail",
    "price_when_first_seen": 0.55,
@@ -202,6 +204,7 @@
    "size_x": 2.62,
    "start_source": "odds",
    "start_utc": "2026-12-04T00:00:00Z",
+   "still_actionable": true,
    "surge_books": [
     "kalshi"
    ],
@@ -694,9 +697,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 17117.600000000002,
+    "open_interest_fp": 17370.18,
     "volume_24h_fp": 20563.03,
-    "volume_fp": 21196.19
+    "volume_fp": 21479.95
    },
    "ex_stats_first": {
     "open_interest_fp": 7108.96,
@@ -1180,7 +1183,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 1,
+   "settle_tries": 2,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Winnipeg",
@@ -1676,9 +1679,9 @@
     "volume_fp": 13.53
    },
    "ex_stats_close": {
-    "open_interest_fp": 26493.21,
+    "open_interest_fp": 26582.61,
     "volume_24h_fp": 27993.33,
-    "volume_fp": 28724.629999999997
+    "volume_fp": 28814.03
    },
    "ex_stats_first": {
     "open_interest_fp": 5488.959999999999,
@@ -2074,6 +2077,7 @@
     "volume_fp": 5949.82
    },
    "fade_price": 0.51,
+   "fade_units": 0.9,
    "first_seen_utc": "2026-12-02T23:00:41Z",
    "game": "Sacramento vs Phoenix: Spread",
    "game_surge_books": [
@@ -2198,14 +2202,15 @@
     "kalshi_side": "no",
     "market_ticker": "KXNBASPREAD-26DEC02SACPHX-PHX10"
    },
-   "result": null,
+   "result": "L",
    "rule_met": true,
    "second_book": [
     "novig"
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 7,
+   "settle_tries": 8,
+   "settled_utc": "2026-12-03T04:36:02Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Sacramento",
@@ -2223,7 +2228,7 @@
     "Phoenix"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-02T22:56:04Z",
@@ -2944,7 +2949,7 @@
    },
    "ex_stats_close": {
     "openInterest": 21262157.0,
-    "volume": 32014724.0
+    "volume": 32020377.0
    },
    "ex_stats_first": {
     "openInterest": 19294176.0,
@@ -4013,9 +4018,9 @@
     "volume_fp": 1940.26
    },
    "ex_stats_close": {
-    "open_interest_fp": 1345501.3,
+    "open_interest_fp": 1350607.38,
     "volume_24h_fp": 689581.4199999999,
-    "volume_fp": 1683817.1099999999
+    "volume_fp": 1689150.81
    },
    "ex_stats_first": {
     "open_interest_fp": 1031720.58,
@@ -4604,7 +4609,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 1,
+   "settle_tries": 2,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Winnipeg",
@@ -5888,7 +5893,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 1,
+   "settle_tries": 2,
    "sharp_agree": [
     "Under 6.5 (-113)"
    ],
@@ -5964,9 +5969,9 @@
     "volume_fp": 66.21
    },
    "ex_stats_close": {
-    "open_interest_fp": 56327.22,
+    "open_interest_fp": 56439.92,
     "volume_24h_fp": 29784.59,
-    "volume_fp": 57513.61
+    "volume_fp": 57626.31
    },
    "ex_stats_first": {
     "open_interest_fp": 36663.18,
@@ -6967,7 +6972,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 7,
+   "settle_tries": 8,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Phoenix Suns",
@@ -7637,7 +7642,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 1,
+   "settle_tries": 2,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Utah",
