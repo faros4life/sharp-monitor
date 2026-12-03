@@ -6,7 +6,7 @@ name: catch-window
 # counts only. Credit burn is counted per ET day; polling stops below CW_CREDIT_FLOOR credits.
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "7,22,37,52 * * * *"   # off the :00/:15 rush - the */15 schedule did not fire once in its first 2 hours
   workflow_dispatch:
 
 permissions:
