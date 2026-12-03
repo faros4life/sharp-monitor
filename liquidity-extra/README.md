@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 3, 6:30 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 19.
+Updated Thu Dec 3, 6:40 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 19.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -21,7 +21,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 3 2:30AM | NCAAB | UC Santa Barbara vs Cal State Bakersfield | moneyline: UC Santa Barbara | kalshi | $32k | -488 |  |  | -3.0c | yes | pending |
 | Dec 3 1:20AM | NCAAB | Missouri St. vs Arkansas St. | moneyline: Arkansas St. | kalshi | $32k | -488 |  |  | +0.0c | yes | pending |
 | Dec 3 1:20AM | NCAAB | Grambling St. vs Howard | moneyline: Howard | kalshi | $28k | -426 |  |  | -1.0c | yes | pending |
-| Dec 3 1:20AM | NCAAB | Cal Poly vs Cal State Northridge | moneyline: Cal State Northridge | kalshi | $32k | -186 |  |  | -2.0c | yes | pending |
+| Dec 3 1:20AM | NCAAB | Cal Poly vs Cal State Northridge | moneyline: Cal State Northridge | kalshi | $32k | -186 |  |  | -3.0c | yes | pending |
 | Dec 2 9:40PM | NCAAB | UNLV vs San Francisco | moneyline: UNLV | kalshi | $25k | -108 | ✅ prophetx |  | +1.0c |  | W |
 | Dec 2 8:40PM | NCAAB | California vs Utah | moneyline: California | kalshi | $35k | -108 | ✅ novig,prophetx | ✅ | +1.0c |  | W |
 | Dec 2 7:10PM | NCAAB | Robert Morris vs IU Indy | moneyline: Robert Morris | kalshi | $74k | -156 |  |  | -53.0c | yes | L |
