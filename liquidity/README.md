@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 3, 7:05 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 20.
+Updated Thu Dec 3, 7:10 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 21.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 3 7:10AM | NHL | Buffalo vs Calgary | moneyline: Buffalo | kalshi | $36k | -144 | ✅ novig |  | +0.0c |  | pending |
 | Dec 3 5:55AM | NHL | Dallas vs Seattle | moneyline: Dallas | kalshi | $33k | -186 | ✅ novig |  | +0.0c |  | pending |
 | Dec 3 5:20AM | NCAAF | Big 12 Championship: Utah vs Texas Tech | moneyline: Big 12 Championship: Utah | kalshi | $125k | -133 |  |  | +0.0c |  | pending |
 | Dec 3 5:05AM | NCAAF | Mountain West Championship: North Dakota St. vs New Mexico | moneyline: New Mexico | kalshi | $49k | -257 | ✅ novig |  | +0.0c |  | pending |
@@ -25,7 +26,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 2 7:50PM | NHL | Winnipeg vs Utah: Spread | spread: NOT Utah wins by over 1.5 goals | kalshi | $32k | -213 | ✅ novig |  | +1.0c | yes | W |
 | Dec 2 7:16PM | NHL | Florida vs Toronto | moneyline: Florida | kalshi | $31k | -150 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 2 7:16PM | NHL | Columbus vs Carolina | moneyline: Carolina | kalshi | $32k | -285 | ✅ novig |  | +0.0c | yes | pending |
-| Dec 2 6:46PM | NBA | Washington vs Miami | moneyline: Miami | kalshi | $33k | -426 |  |  | +0.0c |  | pending |
+| Dec 2 6:46PM | NBA | Washington vs Miami | moneyline: Miami | kalshi | $33k | -426 |  |  | -1.0c |  | pending |
 | Dec 2 6:06PM | NBA | Los Angeles L vs New Orleans: Spread | spread: Los Angeles L wins by over 8.5 points | kalshi | $35k | -100 |  | ❌ | +0.0c |  | L |
 | Dec 2 6:06PM | NBA | Sacramento vs Phoenix: Spread | spread: NOT Phoenix wins by over 9.5 points | kalshi | $83k | -100 | ✅ novig |  | +2.0c | yes | L |
 | Dec 2 5:56PM | NBA | Orlando Magic @ Dallas Mavericks | moneyline: DAL (0) | novig | $45k | -104 | ✅ kalshi |  | +0.5c |  | L |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 29 12:45PM | NFL | New York Giants at Indianapolis Colts | moneyline: New York Giants | prophetx | $28k | -190 | ✅ kalshi | ❌ | -0.7c |  | W |
 | Nov 29 12:45PM | NBA | Los Angeles C vs Golden State | moneyline: Golden State | kalshi | $60k | -138 | ✅ novig,prophetx |  | -1.0c | yes | W |
 | Nov 29 12:40PM | NFL | New York Giants @ Indianapolis Colts | spread: IND +3.5 (3.5) | novig | $41k | -100 | ✅ kalshi | ✅ | +0.5c |  | L |
-| Nov 29 12:35PM | NFL | New Orleans Saints @ Cincinnati Bengals | spread: CIN -8.5 (-8.5) | novig | $29k | -104 |  |  | +0.0c |  | W |
