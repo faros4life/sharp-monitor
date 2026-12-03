@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 3, 5:50 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 19.
+Updated Thu Dec 3, 5:55 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 20.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 3 5:55AM | NHL | Dallas vs Seattle | moneyline: Dallas | kalshi | $33k | -186 | ✅ novig |  | +0.0c |  | pending |
 | Dec 3 5:20AM | NCAAF | Big 12 Championship: Utah vs Texas Tech | moneyline: Big 12 Championship: Utah | kalshi | $125k | -133 |  |  | +0.0c |  | pending |
 | Dec 3 5:05AM | NCAAF | Mountain West Championship: North Dakota St. vs New Mexico | moneyline: New Mexico | kalshi | $49k | -257 | ✅ novig |  | +0.0c |  | pending |
 | Dec 3 5:05AM | NBA | San Antonio vs Dallas | moneyline: San Antonio | kalshi | $25k | -285 |  |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 29 12:45PM | NBA | Los Angeles C vs Golden State | moneyline: Golden State | kalshi | $60k | -138 | ✅ novig,prophetx |  | -1.0c | yes | W |
 | Nov 29 12:40PM | NFL | New York Giants @ Indianapolis Colts | spread: IND +3.5 (3.5) | novig | $41k | -100 | ✅ kalshi | ✅ | +0.5c |  | L |
 | Nov 29 12:35PM | NFL | New Orleans Saints @ Cincinnati Bengals | spread: CIN -8.5 (-8.5) | novig | $29k | -104 |  |  | +0.0c |  | W |
-| Nov 29 12:35PM | NFL | Tennessee Titans @ Jacksonville Jaguars | spread: JAX -13.5 (-13.5) | novig | $55k | -104 | ✅ kalshi,prophetx | ❌ | +0.0c |  | W |
