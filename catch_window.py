@@ -377,8 +377,8 @@ def main():
         if live and (credits["remaining"] is None or credits["remaining"] > CREDIT_FLOOR):
             poll_once(live, st, credits, now)
             polls += 1
-        if now - t0 >= timedelta(minutes=RUN_MIN) or not sigs:
-            break
+        if now - t0 >= timedelta(minutes=RUN_MIN):
+            break   # each run covers RUN_MIN minutes, then the workflow starts the next one (a chain, not a cron)
         time.sleep(POLL_S)
     day = now_utc().astimezone(ET).date().isoformat()
     st["credits_by_day"][day] = st["credits_by_day"].get(day, 0) + credits["used"]
