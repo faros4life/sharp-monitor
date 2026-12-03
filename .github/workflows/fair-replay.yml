@@ -10,7 +10,8 @@ on:
     inputs:
       replay_from: {required: false, type: string, default: "2026-10-20"}
       replay_max: {required: false, type: string, default: "100000"}
-      phase: {required: false, type: string, default: "auto"}   # auto | compute (report on what is cached now)
+      phase: {required: false, type: string, default: "auto"}
+      per_league: {required: false, type: string, default: ""}   # Dec 3: newest N finished games per league   # auto | compute (report on what is cached now)
 
 permissions:
   contents: read
@@ -50,6 +51,7 @@ jobs:
           REPLAY_FROM: ${{ inputs.replay_from }}
           REPLAY_MAX: ${{ inputs.replay_max }}
           REPLAY_PHASE: ${{ inputs.phase }}
+          REPLAY_PER_LEAGUE: ${{ inputs.per_league }}
           REPLAY_BUDGET_MIN: "100"   # Dec 3: short chained runs - a lost runner (seen 3x) loses at most ~100 min of downloads
         run: python -u fair_replay.py
       - name: Save this replay's cache even if the run is stopped
@@ -73,4 +75,4 @@ jobs:
         if: success() && steps.rep.outputs.more == '1'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run fair-replay.yml --repo "${{ github.repository }}" --ref main -f replay_from="${{ inputs.replay_from }}" -f replay_max="${{ inputs.replay_max }}" -f phase=auto
+        run: gh workflow run fair-replay.yml --repo "${{ github.repository }}" --ref main -f replay_from="${{ inputs.replay_from }}" -f replay_max="${{ inputs.replay_max }}" -f phase=auto -f per_league="${{ inputs.per_league }}"
