@@ -1,6 +1,217 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-03T02:40:29Z",
+   "base_depth": 184759,
+   "best_price": 0.53,
+   "best_price_american": -113,
+   "best_price_book": "novig",
+   "bid_improved": true,
+   "bid_improved_at_pending": true,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.52,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-02",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 6731,
+     "new_this_side": 25255,
+     "other_side": 30157,
+     "other_side_all_levels": 154620,
+     "ratio": 2.1,
+     "this_side": 62995,
+     "this_side_all_levels": 221373
+    },
+    "novig": {
+     "heavier_side": false,
+     "label": "UNLV (0)",
+     "price": 0.53,
+     "this_side": 12836
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "UNLV",
+     "price": 0.5305,
+     "this_side": 18445
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 76710.34,
+    "volume_24h_fp": 65692.76000000001,
+    "volume_fp": 81245.68
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 15160.87,
+    "volume_24h_fp": 11444.89,
+    "volume_fp": 15231.99
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 61549.47,
+    "volume_24h_fp": 54247.869999999995,
+    "volume_fp": 66013.69
+   },
+   "fade_price": 0.48,
+   "first_seen_utc": "2026-12-03T02:30:30Z",
+   "game": "UNLV vs San Francisco",
+   "game_surge_books": [],
+   "game_x": 1.22,
+   "key": "kalshi|KXNCAAMBGAME-26DEC02UNLVSF|ml|0",
+   "lead_min": 20,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 25255,
+   "new_x": 0.33,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 76710.34,
+      "volume_24h_fp": 65692.76000000001,
+      "volume_fp": 81245.68
+     },
+     "game_normal": 181549,
+     "game_x": 1.22,
+     "normal": 77254,
+     "now": 221373,
+     "type": "ML",
+     "x": 2.87
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 4456038.0,
+      "volume": 5808010.0
+     },
+     "game_normal": 29354,
+     "game_x": 1.04,
+     "normal": 8853,
+     "now": 30460,
+     "type": "ML",
+     "x": 3.44
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 10344,
+     "game_x": 1.78,
+     "normal": 1967,
+     "now": 18445,
+     "type": "ML",
+     "x": 9.38
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.52,
+   "price_american": -108,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.52,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -118
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -125
+    },
+    "betopenly": {
+     "point": null,
+     "price": -112
+    },
+    "betrivers": {
+     "point": null,
+     "price": -137
+    },
+    "bovada": {
+     "point": null,
+     "price": -120
+    },
+    "circasports": {
+     "point": null,
+     "price": -115
+    },
+    "draftkings": {
+     "point": null,
+     "price": -122
+    },
+    "fanatics": {
+     "point": null,
+     "price": -110
+    },
+    "fanduel": {
+     "point": null,
+     "price": -110
+    },
+    "kalshi": {
+     "point": null,
+     "price": -113
+    },
+    "lowvig": {
+     "point": null,
+     "price": -125
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -106
+    },
+    "novig": {
+     "point": null,
+     "price": -113
+    },
+    "polymarket": {
+     "point": null,
+     "price": -108
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -113
+    },
+    "prophetx": {
+     "point": null,
+     "price": -113
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -120
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC02UNLVSF-UNLV"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "prophetx"
+   ],
+   "second_book_fresh": false,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "UNLV",
+   "side_label": "UNLV",
+   "size_x": 2.87,
+   "start_source": "odds",
+   "start_utc": "2026-12-03T03:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "UNLV",
+    "San Francisco"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-03T01:40:28Z",
    "base_depth": 287302,
    "best_price": 0.52,
@@ -2061,6 +2272,7 @@
     "volume_fp": 30063.21
    },
    "fade_price": 0.49,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-02T18:40:32Z",
    "game": "Kentucky vs Virginia: Spread",
    "game_surge_books": [
@@ -2193,12 +2405,13 @@
     "kalshi_side": "no",
     "market_ticker": "KXNCAAMBSPREAD-26DEC02UKUVA-UVA14"
    },
-   "result": null,
+   "result": "W",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 2,
+   "settle_tries": 3,
+   "settled_utc": "2026-12-03T02:40:29Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Kentucky",
@@ -2216,7 +2429,7 @@
     "Virginia"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.96
   },
   {
    "alerted_utc": "2026-12-02T18:50:25Z",
