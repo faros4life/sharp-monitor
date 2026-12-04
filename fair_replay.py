@@ -542,8 +542,22 @@ def _one(item):
             return fid, None, None, True, {}
         r, p = game_rows(fid, f, f["lg"], h, _MKMAP, s)
         return fid, r, p, False, {v: dict(d) for v, d in VDIAG.items()}
+    except MemoryError:
+        return fid, None, None, "mem", {}
     except Exception:
         return fid, None, None, True, {}
+
+
+def _cap_worker(gb):
+    # Dec 4: the compute pool was uncapped - 4 forked workers on one 16 GB runner took the whole run down at game ~600
+    # ("The operation was canceled", nothing emailed). A capped worker raises MemoryError for that one game instead;
+    # those games are retried afterwards one at a time with a large cap, so none is dropped for size.
+    try:
+        import resource
+        cap = int(gb * 2**30)
+        resource.setrlimit(resource.RLIMIT_AS, (cap, cap))
+    except Exception:
+        pass
 
 
 def main():
@@ -644,8 +658,25 @@ def main():
     global _MKMAP
     _MKMAP = mkmap
     import multiprocessing as mp
-    with mp.get_context("fork").Pool(max(1, (os.cpu_count() or 2)), maxtasksperchild=20) as pool:
-        for fid, r, p, err, vdg in pool.imap_unordered(_one, todo[:MAX_GAMES], chunksize=4):
+    nw = max(1, min(4, os.cpu_count() or 2))
+    wgb = float(os.environ.get("REPLAY_WORKER_MEM_GB", "") or "3.0")
+    big = []   # games that hit the worker cap; retried one at a time below
+
+    def _passes():
+        with mp.get_context("fork").Pool(nw, maxtasksperchild=20, initializer=_cap_worker, initargs=(wgb,)) as pool:
+            for x in pool.imap_unordered(_one, todo[:MAX_GAMES], chunksize=4):
+                if x[3] == "mem":
+                    big.append(x[0])
+                    continue
+                yield x, pool
+        if big:
+            print(f"retrying {len(big)} large games one at a time")
+            byid = {t[1]: t for t in todo[:MAX_GAMES]}
+            with mp.get_context("fork").Pool(1, maxtasksperchild=1, initializer=_cap_worker, initargs=(12.0,)) as pool:
+                for x in pool.imap_unordered(_one, [byid[f] for f in big]):
+                    yield x, pool
+    for (fid, r, p, err, vdg), pool in _passes():
+        if True:
             for v, d in vdg.items():
                 tot = VDIAG.setdefault(v, {"games": 0, "with_markets": 0, "mapped_markets": 0, "outcomes_with_ticks": 0})
                 for k in tot:
