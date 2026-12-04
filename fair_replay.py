@@ -514,7 +514,7 @@ def _one(item):
     s, fid, f = item
     try:
         if not all(hc.have(fid, b) for b in ["pinnacle"] + list(VENUES)):
-            return fid, None, None, False   # not downloaded: never call the API from a worker
+            return fid, None, "not_downloaded", False   # never call the API from a worker; counted apart from no-Pinnacle
         h = hc.get_hist(fid, ["pinnacle"] + list(VENUES), s)
         if isinstance(h, dict) and h.get("_error"):
             return fid, None, None, True
@@ -617,6 +617,7 @@ def main():
     except Exception as x:
         print(f"cache dir unreadable: {type(x).__name__}")
     rows, prints, games, nopin, errs, stopped = [], {}, 0, 0, 0, False
+    nodl = 0   # Dec 4: not-yet-downloaded was counted as "no Pinnacle history" (889 = ~763 not downloaded + the rest)
     # Dec 2 (Peter: "make it faster"): computing is CPU-bound once the history is on disk, so the games run on every core.
     global _MKMAP
     _MKMAP = mkmap
@@ -631,7 +632,10 @@ def main():
                 errs += 1
                 continue
             if not r:
-                nopin += 1
+                if p == "not_downloaded":
+                    nodl += 1
+                else:
+                    nopin += 1
                 continue
             games += 1
             rows += r
@@ -661,7 +665,8 @@ def main():
     valid = validate(prints, A["alerts"])
     for r in rows:
         r["result"] = settle(r)
-    meta = (f"Games replayed {games} of {len(todo)} listed (no Pinnacle history: {nopin}, history errors: {errs}"
+    meta = (f"Games replayed {games} of {len(todo)} listed (no Pinnacle history: {nopin}, history errors: {errs}, not yet downloaded: {nodl}"
+            + (" - INTERIM: sample incomplete, the download chain is still running" if nodl else "")
             + (", STOPPED AT TIME BUDGET - partial" if stopped else "") + f"). Sides: {sum(1 for r in rows if r["view"] == "band1")}. Cache hits {hc.STATS}.")
     meta += ("\nVenue coverage (games with Pinnacle / with venue markets / mapped markets / outcomes with ticks): "
              + ", ".join(f"{v} {d['games']}/{d['with_markets']}/{d['mapped_markets']}/{d['outcomes_with_ticks']}"
