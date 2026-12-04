@@ -5741,8 +5741,13 @@ def _unit_ledger_guard(r, path, book=None, stake=None, shown=None, unit=None):
     # budget is unchanged. Any doubt - unreadable registry, no client id, a live or open prior - keeps
     # the old id and the old refusal: this can only unblock a play, never double one.
     _lid = f"{path}|{_id}"
+    # Dec 4 (Lane 1 Spurs/Mavericks U223.5 refused twice): this used to read `_reg.get(...)` - `_reg` is the
+    # registry MODULE, not its data, so the lookup always raised, `_dead` was always None, and a retry after a
+    # voided leg landed on the dead leg ("reservation is no longer active (status void)"). The Nov 29 test only
+    # checked the source text. It now reads the ledger through the same store the reservation uses.
     try:
-        _dead = next((l for l in (((_reg or {}).get("unit_reservations") or {}).get("legs") or [])
+        _st, _ver = store.read()
+        _dead = next((l for l in ((_st or {}).get("legs") or [])
                       if str(l.get("leg_id")) == _lid
                       and str(l.get("status") or "").lower() in ("void", "refused")), None)
     except Exception:

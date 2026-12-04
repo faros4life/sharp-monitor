@@ -51,6 +51,28 @@ except R.ReservationRefused:
     blocked = True
 ck("a second leg is refused while the first is live", blocked, True)
 
+print("4b. BEHAVIOUR: the executor guard finds the dead leg through the store and suffixes the id (Dec 4)")
+import types, executor as ex
+calls = {}
+class RStore(Store):
+    pass
+legs = [dict(dead, leg_id="live_order|K|U|223.5|103", key="nba|k|total|under")]
+rs = RStore(legs)
+fake_ri = types.SimpleNamespace(enabled=lambda: True, key_from_registry=lambda k: "nba|k|total|under",
+    actor_for=lambda *a: "sharp-monitor:live_order:prophetx",
+    guard_or_refuse=lambda store, key, lid, *a, **k: calls.setdefault("lid", lid))
+fake_rs = types.SimpleNamespace(RegistryStore=lambda reg: rs)
+sys.modules["review_integration"] = fake_ri; sys.modules["review_store_registry"] = fake_rs
+sys.modules.setdefault("registry", types.SimpleNamespace())
+ex._unit_ledger_mode = lambda: "on"
+ex.derive_key = lambda p: "K|U"
+ex._unit_ledger_sweep = lambda *a, **k: None
+import review_intents as _rint; _rint.read_rows = lambda reg: []
+ex._unit_ledger_matcher = lambda p, rows: None
+r = {"live": {"line": 223.5, "shown": 103, "client_id": "cid9", "risk": 300, "unit": 300}, "play": {}}
+ex._unit_ledger_guard(r, "live_order", "prophetx")
+ck("retry after a void leg gets a fresh id", calls.get("lid"), "live_order|K|U|223.5|103|cid9")
+
 print("4. the executor suffixes ONLY for a terminal prior")
 src = open("executor.py").read()
 i = src.find('_lid = f"{path}|{_id}"')
