@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 3, 11:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 15.
+Updated Fri Dec 4, 12:00 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 14.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 658-386 (-15.48u flat) | rule met: 169-110
+**Record:** 658-387 (-16.48u flat) | rule met: 169-110
 
-**Fade (paper, betting against the print):** 361-623 (+20.40u flat, after fees)
+**Fade (paper, betting against the print):** 362-623 (+24.96u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -21,7 +21,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 3 5:10AM | NCAAB | UC Davis vs North Dakota St. | moneyline: North Dakota St. | kalshi | $36k | -178 |  |  | +2.0c |  | L |
 | Dec 3 5:10AM | NCAAB | Sacramento St. vs Cal State Fullerton | moneyline: Cal State Fullerton | kalshi | $44k | -270 |  |  | -1.0c |  | pending |
 | Dec 3 5:10AM | NCAAB | Eastern Washington vs Portland St. | moneyline: Portland St. | kalshi | $29k | -223 |  |  | -3.0c |  | pending |
-| Dec 3 2:30AM | NCAAB | UC Santa Barbara vs Cal State Bakersfield | moneyline: UC Santa Barbara | kalshi | $32k | -488 |  |  | -2.0c | yes | pending |
+| Dec 3 2:30AM | NCAAB | UC Santa Barbara vs Cal State Bakersfield | moneyline: UC Santa Barbara | kalshi | $32k | -488 |  |  | -2.0c | yes | L |
 | Dec 3 1:20AM | NCAAB | Missouri St. vs Arkansas St. | moneyline: Arkansas St. | kalshi | $32k | -488 |  |  | +0.0c | yes | W |
 | Dec 3 1:20AM | NCAAB | Grambling St. vs Howard | moneyline: Howard | kalshi | $28k | -426 |  |  | -2.0c | yes | W |
 | Dec 3 1:20AM | NCAAB | Cal Poly vs Cal State Northridge | moneyline: Cal State Northridge | kalshi | $32k | -186 |  |  | -3.0c | yes | pending |
