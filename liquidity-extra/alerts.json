@@ -1,6 +1,602 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-04T06:20:26Z",
+   "base_depth": 36146,
+   "best_price": 0.65,
+   "best_price_american": -186,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.65,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-04",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 5656,
+     "new_this_side": 25315,
+     "other_side": 4701,
+     "other_side_all_levels": 33229,
+     "ratio": 2.2,
+     "this_side": 10222,
+     "this_side_all_levels": 78904
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "Siena (0)",
+     "price": 0.65,
+     "this_side": 4281
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Siena",
+     "price": 0.6644,
+     "this_side": 772
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 96.44,
+    "volume_24h_fp": 89.33,
+    "volume_fp": 96.44
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 0.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 96.44,
+    "volume_24h_fp": 89.33,
+    "volume_fp": 96.44
+   },
+   "fade_price": 0.36,
+   "first_seen_utc": "2026-12-04T06:10:24Z",
+   "game": "Merrimack vs Siena",
+   "game_surge_books": [
+    "kalshi"
+   ],
+   "game_x": 2.23,
+   "key": "kalshi|KXNCAAMBGAME-26DEC04MRMKSIE|ml|1",
+   "lead_min": 1060,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 25315,
+   "new_x": 1.04,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 96.44,
+      "volume_24h_fp": 89.33,
+      "volume_fp": 96.44
+     },
+     "game_normal": 35395,
+     "game_x": 2.23,
+     "normal": 24314,
+     "now": 78904,
+     "type": "ML",
+     "x": 3.25
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 1091859.0,
+      "volume": 1180548.0
+     },
+     "game_normal": 5684,
+     "game_x": 1.56,
+     "normal": 5498,
+     "now": 8865,
+     "type": "ML",
+     "x": 1.61
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 751,
+     "game_x": 1.36,
+     "normal": 1217,
+     "now": 1023,
+     "type": "ML",
+     "x": 0.84
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.65,
+   "price_american": -186,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.64,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -190
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -182
+    },
+    "betrivers": {
+     "point": null,
+     "price": -220
+    },
+    "betus": {
+     "point": null,
+     "price": -180
+    },
+    "bovada": {
+     "point": null,
+     "price": -195
+    },
+    "circasports": {
+     "point": null,
+     "price": -190
+    },
+    "draftkings": {
+     "point": null,
+     "price": -192
+    },
+    "fanatics": {
+     "point": null,
+     "price": -195
+    },
+    "fanduel": {
+     "point": null,
+     "price": -200
+    },
+    "kalshi": {
+     "point": null,
+     "price": -186
+    },
+    "lowvig": {
+     "point": null,
+     "price": -182
+    },
+    "novig": {
+     "point": null,
+     "price": -186
+    },
+    "polymarket": {
+     "point": null,
+     "price": -178
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -186
+    },
+    "prophetx": {
+     "point": null,
+     "price": -198
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -195
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC04MRMKSIE-SIE"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Siena",
+   "side_label": "Siena",
+   "size_x": 3.25,
+   "start_source": "odds",
+   "start_utc": "2026-12-05T00:00:00Z",
+   "surge_books": [
+    "kalshi"
+   ],
+   "teams": [
+    "Merrimack",
+    "Siena"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-12-04T06:20:26Z",
+   "base_depth": 43062,
+   "best_price": 0.765,
+   "best_price_american": -326,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.77,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-04",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 321,
+     "new_this_side": 25503,
+     "other_side": 5111,
+     "other_side_all_levels": 14689,
+     "ratio": 3.2,
+     "this_side": 16512,
+     "this_side_all_levels": 93425
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "Fairfield (0)",
+     "price": 0.765,
+     "this_side": 4082
+    },
+    "prophetx": {
+     "heavier_side": false,
+     "label": "Fairfield",
+     "price": 0.7727,
+     "this_side": 409
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 128.16,
+    "volume_24h_fp": 128.16,
+    "volume_fp": 128.16
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 0.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 128.16,
+    "volume_24h_fp": 128.16,
+    "volume_fp": 128.16
+   },
+   "fade_price": 0.24,
+   "first_seen_utc": "2026-12-04T06:10:24Z",
+   "game": "Manhattan vs Fairfield",
+   "game_surge_books": [
+    "kalshi"
+   ],
+   "game_x": 2.5,
+   "key": "kalshi|KXNCAAMBGAME-26DEC04MANFAIR|ml|1",
+   "lead_min": 1060,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 25503,
+   "new_x": 1.05,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 128.16,
+      "volume_24h_fp": 128.16,
+      "volume_fp": 128.16
+     },
+     "game_normal": 37417,
+     "game_x": 2.5,
+     "normal": 24314,
+     "now": 93425,
+     "type": "ML",
+     "x": 3.84
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 115884.0,
+      "volume": 133207.0
+     },
+     "game_normal": 5550,
+     "game_x": 1.48,
+     "normal": 5498,
+     "now": 8232,
+     "type": "ML",
+     "x": 1.5
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 750,
+     "game_x": 0.88,
+     "normal": 1217,
+     "now": 659,
+     "type": "ML",
+     "x": 0.54
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.77,
+   "price_american": -335,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.77,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -350
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -380
+    },
+    "betrivers": {
+     "point": null,
+     "price": -400
+    },
+    "betus": {
+     "point": null,
+     "price": -380
+    },
+    "bovada": {
+     "point": null,
+     "price": -380
+    },
+    "circasports": {
+     "point": null,
+     "price": -350
+    },
+    "draftkings": {
+     "point": null,
+     "price": -360
+    },
+    "fanatics": {
+     "point": null,
+     "price": -375
+    },
+    "fanduel": {
+     "point": null,
+     "price": -350
+    },
+    "kalshi": {
+     "point": null,
+     "price": -335
+    },
+    "lowvig": {
+     "point": null,
+     "price": -380
+    },
+    "novig": {
+     "point": null,
+     "price": -326
+    },
+    "polymarket": {
+     "point": null,
+     "price": -335
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -335
+    },
+    "prophetx": {
+     "point": null,
+     "price": -340
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -355
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC04MANFAIR-FAIR"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Fairfield",
+   "side_label": "Fairfield",
+   "size_x": 3.84,
+   "start_source": "odds",
+   "start_utc": "2026-12-05T00:00:00Z",
+   "surge_books": [
+    "kalshi"
+   ],
+   "teams": [
+    "Manhattan",
+    "Fairfield"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-12-04T06:20:26Z",
+   "base_depth": 34329,
+   "best_price": 0.795,
+   "best_price_american": -388,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.8,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-04",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": -275,
+     "new_this_side": 27576,
+     "other_side": 1383,
+     "other_side_all_levels": 8448,
+     "ratio": 6.0,
+     "this_side": 8233,
+     "this_side_all_levels": 81696
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "COLU (0)",
+     "price": 0.795,
+     "this_side": 4685
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Columbia",
+     "price": 0.8131,
+     "this_side": 719
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 2205.1,
+    "volume_24h_fp": 3017.9700000000003,
+    "volume_fp": 3021.35
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 4.31,
+    "volume_24h_fp": 4.31,
+    "volume_fp": 4.31
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 2200.79,
+    "volume_24h_fp": 3013.66,
+    "volume_fp": 3017.04
+   },
+   "fade_price": 0.22,
+   "first_seen_utc": "2026-12-04T06:10:24Z",
+   "game": "Columbia vs New Haven",
+   "game_surge_books": [
+    "kalshi",
+    "prophetx"
+   ],
+   "game_x": 2.58,
+   "key": "kalshi|KXNCAAMBGAME-26DEC04CLMBNHC|ml|0",
+   "lead_min": 1000,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 27576,
+   "new_x": 1.13,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 2205.1,
+      "volume_24h_fp": 3017.9700000000003,
+      "volume_fp": 3021.35
+     },
+     "game_normal": 31650,
+     "game_x": 2.58,
+     "normal": 24314,
+     "now": 81696,
+     "type": "ML",
+     "x": 3.36
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 195492.0,
+      "volume": 270375.0
+     },
+     "game_normal": 4830,
+     "game_x": 1.64,
+     "normal": 5498,
+     "now": 7923,
+     "type": "ML",
+     "x": 1.44
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 580,
+     "game_x": 2.49,
+     "normal": 1217,
+     "now": 1442,
+     "type": "ML",
+     "x": 1.18
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.8,
+   "price_american": -400,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.8,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -450
+    },
+    "betrivers": {
+     "point": null,
+     "price": -480
+    },
+    "bovada": {
+     "point": null,
+     "price": -420
+    },
+    "draftkings": {
+     "point": null,
+     "price": -410
+    },
+    "fanatics": {
+     "point": null,
+     "price": -425
+    },
+    "fanduel": {
+     "point": null,
+     "price": -465
+    },
+    "kalshi": {
+     "point": null,
+     "price": -400
+    },
+    "novig": {
+     "point": null,
+     "price": -400
+    },
+    "polymarket": {
+     "point": null,
+     "price": -355
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -400
+    },
+    "prophetx": {
+     "point": null,
+     "price": -435
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC04CLMBNHC-CLMB"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Columbia",
+   "side_label": "Columbia",
+   "size_x": 3.36,
+   "start_source": "odds",
+   "start_utc": "2026-12-04T23:00:00Z",
+   "surge_books": [
+    "kalshi"
+   ],
+   "teams": [
+    "Columbia",
+    "New Haven"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-04T06:00:36Z",
    "base_depth": 20638,
    "best_price": 0.76,
@@ -99,6 +695,8 @@
    "norm_ready_books": 2,
    "paper_only": false,
    "price": 0.76,
+   "price_after_15m": 0.76,
+   "price_after_15m_book": "novig",
    "price_american": -317,
    "price_rule": "ml_edge_fail",
    "price_when_first_seen": 0.76,
@@ -153,6 +751,7 @@
    "size_x": 6.92,
    "start_source": "odds",
    "start_utc": "2026-12-06T01:00:00Z",
+   "still_actionable": true,
    "surge_books": [
     "kalshi"
    ],
@@ -216,7 +815,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 1966.21,
-    "volume_24h_fp": 1966.5,
+    "volume_24h_fp": 1936.3999999999999,
     "volume_fp": 2136.33
    },
    "ex_stats_first": {
