@@ -659,22 +659,44 @@ def main():
     _MKMAP = mkmap
     import multiprocessing as mp
     nw = max(1, min(4, os.cpu_count() or 2))
-    wgb = float(os.environ.get("REPLAY_WORKER_MEM_GB", "") or "3.0")
-    big = []   # games that hit the worker cap; retried one at a time below
+
+    def _avail_mb():
+        try:
+            for ln in open("/proc/meminfo"):
+                if ln.startswith("MemAvailable"):
+                    return int(ln.split()[1]) // 1024
+        except Exception:
+            return -1
 
     def _passes():
-        with mp.get_context("fork").Pool(nw, maxtasksperchild=20, initializer=_cap_worker, initargs=(wgb,)) as pool:
-            for x in pool.imap_unordered(_one, todo[:MAX_GAMES], chunksize=4):
-                if x[3] == "mem":
-                    big.append(x[0])
+        # Dec 4: multiprocessing.Pool HANGS forever when a worker dies (the task is lost, imap never returns) - two
+        # compute runs died that way (one "canceled", one 118-min timeout after workers hit a memory cap). A
+        # ProcessPoolExecutor raises BrokenProcessPool instead; the unfinished games are re-run with fewer workers,
+        # and on the last width one at a time, so a single heavy game cannot take the report down.
+        from concurrent.futures import ProcessPoolExecutor, as_completed
+        pending, width, tries = list(todo[:MAX_GAMES]), nw, {}
+        while pending:
+            exe = ProcessPoolExecutor(width, mp_context=mp.get_context("fork"))
+            futs = {exe.submit(_one, it): it for it in (pending if width > 1 else pending[:1])}
+            left = [] if width > 1 else pending[1:]
+            for fu in as_completed(futs):
+                it = futs[fu]
+                try:
+                    x = fu.result()
+                except Exception:
+                    tries[it[1]] = tries.get(it[1], 0) + 1
+                    if width == 1 and tries[it[1]] >= 2:
+                        yield (it[1], None, None, True, {}), exe   # failed alone twice: counted as an error
+                    else:
+                        left.append(it)
                     continue
-                yield x, pool
-        if big:
-            print(f"retrying {len(big)} large games one at a time")
-            byid = {t[1]: t for t in todo[:MAX_GAMES]}
-            with mp.get_context("fork").Pool(1, maxtasksperchild=1, initializer=_cap_worker, initargs=(12.0,)) as pool:
-                for x in pool.imap_unordered(_one, [byid[f] for f in big]):
-                    yield x, pool
+                yield x, exe
+            exe.shutdown(wait=False, cancel_futures=True)
+            if left and width > 1 and len(left) != 0:
+                print(f"worker pool broke (memory available {_avail_mb()} MB); {len(left)} games re-run with "
+                      f"{max(1, width // 2)} worker(s)")
+                width = max(1, width // 2)
+            pending = left
     for (fid, r, p, err, vdg), pool in _passes():
         if True:
             for v, d in vdg.items():
@@ -683,7 +705,7 @@ def main():
                     tot[k] += d.get(k, 0)
             if datetime.now(timezone.utc) > t_end:
                 stopped = True
-                pool.terminate()
+                pool.shutdown(wait=False, cancel_futures=True)
                 break
             if err:
                 errs += 1
@@ -698,7 +720,8 @@ def main():
             rows += r
             prints[fid] = p
             if games % 200 == 0:
-                print(f"progress: games {games}, minutes {(datetime.now(timezone.utc) - now).total_seconds() / 60:.1f}")
+                print(f"progress: games {games}, minutes {(datetime.now(timezone.utc) - now).total_seconds() / 60:.1f}, "
+                      f"memory available {_avail_mb()} MB")
     # validation: map each alert to a fixture by team names and start
     try:
         A = json.load(open("alerts.json"))
