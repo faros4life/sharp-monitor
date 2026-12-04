@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 3, 9:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 73.
+Updated Thu Dec 3, 9:06 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 73.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -73,7 +73,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 2 11:20PM | NHL | New Jersey vs Ottawa | moneyline: Ottawa | kalshi | $26k | -122 |  |  | +3.0c | yes | pending |
 | Dec 2 9:50PM | NBA | Minnesota Timberwolves @ Los Angeles Clippers | moneyline: MIN (0) | novig | $36k | -150 | ✅ kalshi,prophetx |  | +1.0c |  | W |
 | Dec 2 9:36PM | NBA | Minnesota vs Los Angeles C: Total Points | total: Over 220.5 points | kalshi | $66k | -100 |  | ✅ | +1.0c | yes | W |
-| Dec 2 8:40PM | NBA | Utah vs Portland | moneyline: Portland | kalshi | $30k | -400 |  |  | -2.0c |  | pending |
+| Dec 2 8:40PM | NBA | Utah vs Portland | moneyline: Portland | kalshi | $30k | -400 |  |  | -1.0c |  | pending |
 | Dec 2 7:56PM | NHL | Pittsburgh vs St. Louis | moneyline: Pittsburgh | kalshi | $284k | +117 | ✅ prophetx |  | +0.0c |  | W |
 | Dec 2 7:50PM | NHL | Winnipeg vs Utah: Spread | spread: NOT Utah wins by over 1.5 goals | kalshi | $32k | -213 | ✅ novig |  | +1.0c | yes | W |
 | Dec 2 7:16PM | NHL | Florida vs Toronto | moneyline: Florida | kalshi | $31k | -150 | ✅ novig |  | -1.0c | yes | pending |
