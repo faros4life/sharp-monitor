@@ -1,18 +1,18 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 4, 12:30 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 35.
+Updated Fri Dec 4, 12:35 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 33.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 2390-1854 (-46.35u flat) | rule met: 1433-1099
+**Record:** 2391-1855 (-47.10u flat) | rule met: 1433-1099
 
-**Fade (paper, betting against the print):** 1588-2117 (-188.60u flat, after fees)
+**Fade (paper, betting against the print):** 1589-2118 (-188.67u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 4 12:20AM | NCAAF | Texas Tech @ Utah | moneyline: TTU (0) | novig | $44k | +122 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 4 12:10AM | NBA | Memphis vs Portland | moneyline: Portland | kalshi | $41k | -186 |  |  | +0.0c |  | pending |
-| Dec 3 11:20PM | NHL | Buffalo vs Vancouver | moneyline: Buffalo | kalshi | $31k | -186 | ✅ novig |  | +0.0c |  | pending |
+| Dec 3 11:20PM | NHL | Buffalo vs Vancouver | moneyline: Buffalo | kalshi | $31k | -186 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 3 9:56PM | NHL | Minnesota vs Los Angeles: Total Goals | total: Over 5.5 goals scored | kalshi | $26k | -117 | ✅ novig |  | +0.0c |  | pending |
 | Dec 3 7:53PM | NHL | Minnesota vs Los Angeles: Spread | spread: NOT Minnesota wins by over 1.5 goals | kalshi | $26k | -186 | ✅ novig |  | +0.0c |  | pending |
 | Dec 3 7:35PM | NFL | Kansas City Chiefs at Los Angeles Rams | moneyline: Los Angeles Rams | prophetx | $25k | -102 | ✅ kalshi,novig | ✅ | +1.4c |  | L |
@@ -27,7 +27,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 3 5:20PM | NHL | Washington Capitals @ Edmonton Oilers | moneyline: EDM (0) | novig | $28k | -113 |  |  | -0.5c |  | W |
 | Dec 3 4:40PM | NFL | Kansas City Chiefs @ Los Angeles Rams | moneyline: KC (0) | novig | $36k | -104 | ✅ kalshi | ❌ | -2.0c | yes | W |
 | Dec 3 4:30PM | NHL | Utah vs Vegas | moneyline: Vegas | kalshi | $26k | -163 | ✅ novig |  | +1.0c |  | pending |
-| Dec 3 4:16PM | NBA | Utah vs Portland: Spread | spread: Portland wins by over 10.5 points | kalshi | $61k | -104 |  |  | +0.0c | yes | pending |
+| Dec 3 4:16PM | NBA | Utah vs Portland: Spread | spread: Portland wins by over 10.5 points | kalshi | $61k | -104 |  |  | +0.0c | yes | L |
 | Dec 3 4:16PM | NHL | Utah vs Vegas | moneyline: Utah | kalshi | $53k | +163 | ✅ prophetx |  | +0.0c |  | pending |
 | Dec 3 4:10PM | NFL | Kansas City vs Los Angeles R | moneyline: Kansas City | kalshi | $348k | -104 |  | ❌ | -3.0c | yes | W |
 | Dec 3 4:06PM | NCAAF | Big 12 Championship: Utah vs Texas Tech | moneyline: Texas Tech | kalshi | $221k | +127 | ✅ novig,prophetx |  | +1.0c | yes | pending |
@@ -77,7 +77,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 2 11:20PM | NHL | New Jersey vs Ottawa | moneyline: Ottawa | kalshi | $26k | -122 |  |  | +3.0c | yes | L |
 | Dec 2 9:50PM | NBA | Minnesota Timberwolves @ Los Angeles Clippers | moneyline: MIN (0) | novig | $36k | -150 | ✅ kalshi,prophetx |  | +1.0c |  | W |
 | Dec 2 9:36PM | NBA | Minnesota vs Los Angeles C: Total Points | total: Over 220.5 points | kalshi | $66k | -100 |  | ✅ | +1.0c | yes | W |
-| Dec 2 8:40PM | NBA | Utah vs Portland | moneyline: Portland | kalshi | $30k | -400 |  |  | -1.0c |  | pending |
+| Dec 2 8:40PM | NBA | Utah vs Portland | moneyline: Portland | kalshi | $30k | -400 |  |  | -1.0c |  | W |
 | Dec 2 7:56PM | NHL | Pittsburgh vs St. Louis | moneyline: Pittsburgh | kalshi | $284k | +117 | ✅ prophetx |  | +0.0c |  | W |
 | Dec 2 7:50PM | NHL | Winnipeg vs Utah: Spread | spread: NOT Utah wins by over 1.5 goals | kalshi | $32k | -213 | ✅ novig |  | +1.0c | yes | W |
 | Dec 2 7:16PM | NHL | Florida vs Toronto | moneyline: Florida | kalshi | $31k | -150 | ✅ novig |  | -1.0c | yes | W |
