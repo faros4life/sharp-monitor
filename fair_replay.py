@@ -511,17 +511,20 @@ def _dl(item):
 
 
 def _one(item):
+    # Dec 4: VDIAG lives in this forked worker, so the parent's copy stayed empty ("Venue coverage: ." in the report).
+    # Each game now returns its own VDIAG counts and the parent sums them.
     s, fid, f = item
+    VDIAG.clear()
     try:
         if not all(hc.have(fid, b) for b in ["pinnacle"] + list(VENUES)):
-            return fid, None, "not_downloaded", False   # never call the API from a worker; counted apart from no-Pinnacle
+            return fid, None, "not_downloaded", False, {}   # never call the API from a worker; counted apart from no-Pinnacle
         h = hc.get_hist(fid, ["pinnacle"] + list(VENUES), s)
         if isinstance(h, dict) and h.get("_error"):
-            return fid, None, None, True
+            return fid, None, None, True, {}
         r, p = game_rows(fid, f, f["lg"], h, _MKMAP, s)
-        return fid, r, p, False
+        return fid, r, p, False, {v: dict(d) for v, d in VDIAG.items()}
     except Exception:
-        return fid, None, None, True
+        return fid, None, None, True, {}
 
 
 def main():
@@ -623,7 +626,11 @@ def main():
     _MKMAP = mkmap
     import multiprocessing as mp
     with mp.get_context("fork").Pool(max(1, (os.cpu_count() or 2)), maxtasksperchild=20) as pool:
-        for fid, r, p, err in pool.imap_unordered(_one, todo[:MAX_GAMES], chunksize=4):
+        for fid, r, p, err, vdg in pool.imap_unordered(_one, todo[:MAX_GAMES], chunksize=4):
+            for v, d in vdg.items():
+                tot = VDIAG.setdefault(v, {"games": 0, "with_markets": 0, "mapped_markets": 0, "outcomes_with_ticks": 0})
+                for k in tot:
+                    tot[k] += d.get(k, 0)
             if datetime.now(timezone.utc) > t_end:
                 stopped = True
                 pool.terminate()
