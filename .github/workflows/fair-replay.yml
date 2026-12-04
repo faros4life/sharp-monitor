@@ -39,6 +39,7 @@ jobs:
           restore-keys: fairrep-
       - name: Fair-value replay (private email)
         id: rep
+        timeout-minutes: 118   # Dec 4: a step timeout (not the job's) so the cache-save step below still runs
         env:
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}

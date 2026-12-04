@@ -570,8 +570,19 @@ def main():
         # games, so memory is returned to the OS and a lost runner is no longer the likely end of a run.
         got = 0
         import multiprocessing as mp
+        # Dec 4: two runs hung past the job timeout (a stuck download), were killed, and lost their downloads. Each
+        # game now gets at most 240 s; a stuck one ends the download phase cleanly so the cache still saves.
         with mp.get_context("fork").Pool(1, maxtasksperchild=15) as pool:
-            for ok in pool.imap(_dl, missing):
+            it = pool.imap(_dl, missing)
+            while True:
+                try:
+                    ok = it.next(timeout=240)
+                except StopIteration:
+                    break
+                except mp.TimeoutError:
+                    print("download phase: one game exceeded 240 s - stopping this run's downloads so the cache saves")
+                    pool.terminate()
+                    break
                 got += int(ok)
                 if got and got % 50 == 0:
                     try:
