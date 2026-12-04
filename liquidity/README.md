@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 4, 8:40 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 37.
+Updated Fri Dec 4, 8:46 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 37.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -21,7 +21,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 4 3:20AM | NCAAF | American Conference Championship: North Texas vs UTSA | moneyline: UTSA | kalshi | $103k | -194 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 4 2:20AM | NBA | San Antonio Spurs @ Dallas Mavericks | moneyline: SAS (0) | novig | $26k | -317 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 4 2:20AM | NCAAF | Jacksonville State @ Liberty | moneyline: LIB (0) | novig | $34k | -456 | ✅ kalshi,prophetx |  | -0.5c |  | pending |
-| Dec 4 2:20AM | NCAAF | Louisiana Tech @ Georgia Southern | moneyline: GASO (0) | novig | $36k | -147 |  |  | +2.5c |  | pending |
+| Dec 4 2:20AM | NCAAF | Louisiana Tech @ Georgia Southern | moneyline: GASO (0) | novig | $36k | -147 |  |  | +2.0c |  | pending |
 | Dec 4 1:20AM | NCAAF | ACC Championship: Wake Forest vs Miami (FL) | moneyline: Miami | kalshi | $147k | -144 |  |  | +0.0c |  | pending |
 | Dec 4 1:15AM | NCAAF | SEC Championship: Texas vs Georgia | moneyline: Georgia | kalshi | $237k | -300 |  |  | +0.0c |  | pending |
 | Dec 4 12:20AM | NCAAF | Texas Tech @ Utah | moneyline: TTU (0) | novig | $44k | +122 | ✅ kalshi |  | +0.0c |  | pending |
