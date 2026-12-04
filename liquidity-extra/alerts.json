@@ -1,6 +1,190 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-04T15:00:33Z",
+   "base_depth": 57583,
+   "best_price": 0.73,
+   "best_price_american": -270,
+   "best_price_book": "prophetx",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.73,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-04",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 5196,
+     "new_this_side": 112775,
+     "other_side": 2692,
+     "other_side_all_levels": 19947,
+     "ratio": 50.7,
+     "this_side": 136376,
+     "this_side_all_levels": 175881
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Tennessee State",
+     "price": 0.726,
+     "this_side": 2445
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 2767.61,
+    "volume_24h_fp": 2755.25,
+    "volume_fp": 2772.97
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 33.79,
+    "volume_24h_fp": 35.15,
+    "volume_fp": 35.15
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 2733.8199999999997,
+    "volume_24h_fp": 2720.1,
+    "volume_fp": 2737.8199999999997
+   },
+   "fade_price": 0.28,
+   "first_seen_utc": "2026-12-04T14:50:33Z",
+   "game": "Tennessee St. vs Grambling St.",
+   "game_surge_books": [
+    "kalshi"
+   ],
+   "game_x": 3.03,
+   "key": "kalshi|KXNCAAMBGAME-26DEC04TNSTGRAM|ml|0",
+   "lead_min": 479,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 112775,
+   "new_x": 9.01,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 2767.61,
+      "volume_24h_fp": 2755.25,
+      "volume_fp": 2772.97
+     },
+     "game_normal": 58051,
+     "game_x": 3.03,
+     "normal": 12523,
+     "now": 175881,
+     "type": "ML",
+     "x": 14.04
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 1686,
+     "game_x": 1.66,
+     "normal": 1138,
+     "now": 2792,
+     "type": "ML",
+     "x": 2.45
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.73,
+   "price_american": -270,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.73,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -295
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -280
+    },
+    "betrivers": {
+     "point": null,
+     "price": -305
+    },
+    "bovada": {
+     "point": null,
+     "price": -280
+    },
+    "circasports": {
+     "point": null,
+     "price": -285
+    },
+    "draftkings": {
+     "point": null,
+     "price": -278
+    },
+    "fanatics": {
+     "point": null,
+     "price": -300
+    },
+    "fanduel": {
+     "point": null,
+     "price": -295
+    },
+    "kalshi": {
+     "point": null,
+     "price": -270
+    },
+    "lowvig": {
+     "point": null,
+     "price": -280
+    },
+    "novig": {
+     "point": null,
+     "price": -285
+    },
+    "polymarket": {
+     "point": null,
+     "price": -300
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -285
+    },
+    "prophetx": {
+     "point": null,
+     "price": -265
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -305
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC04TNSTGRAM-TNST"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Tennessee St.",
+   "side_label": "Tennessee St.",
+   "size_x": 14.04,
+   "start_source": "odds",
+   "start_utc": "2026-12-04T23:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "prophetx"
+   ],
+   "teams": [
+    "Tennessee St.",
+    "Grambling St."
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-04T06:30:29Z",
    "base_depth": 46904,
    "best_price": 0.73,
@@ -221,9 +405,9 @@
     "volume_fp": 12.77
    },
    "ex_stats_close": {
-    "open_interest_fp": 9240.550000000001,
-    "volume_24h_fp": 9218.25,
-    "volume_fp": 9696.07
+    "open_interest_fp": 9287.800000000001,
+    "volume_24h_fp": 9265.5,
+    "volume_fp": 9743.32
    },
    "ex_stats_first": {
     "open_interest_fp": 842.26,
@@ -845,7 +1029,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 4326.200000000001,
-    "volume_24h_fp": 5105.7,
+    "volume_24h_fp": 5153.04,
     "volume_fp": 5218.07
    },
    "ex_stats_first": {
@@ -1166,8 +1350,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.77,
-   "clv_cents": -2.0,
+   "close_price": 0.76,
+   "clv_cents": -3.0,
    "confirmed_after_min": 10,
    "date": "2026-12-04",
    "depth_by_book": {
@@ -1204,9 +1388,9 @@
     "volume_fp": 2.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 3926.2999999999997,
-    "volume_24h_fp": 3813.09,
-    "volume_fp": 4097.45
+    "open_interest_fp": 5989.65,
+    "volume_24h_fp": 5876.44,
+    "volume_fp": 6160.8
    },
    "ex_stats_first": {
     "open_interest_fp": 1171.1599999999999,
