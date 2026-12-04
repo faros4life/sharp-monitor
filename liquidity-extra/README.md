@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 4, 6:30 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 22.
+Updated Fri Dec 4, 6:40 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 22.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 4 6:00PM | NCAAB | Florida A&M @ Norfolk State | moneyline: Norfolk State (0) | novig | $28k | -270 | ✅ kalshi |  | +0.0c |  | pending |
+| Dec 4 6:00PM | NCAAB | Florida A&M @ Norfolk State | moneyline: Norfolk State (0) | novig | $28k | -270 | ✅ kalshi |  | +0.5c |  | pending |
 | Dec 4 6:00PM | NCAAB | Bradley @ North Texas | moneyline: UNT (0) | novig | $26k | -355 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
 | Dec 4 12:50PM | NCAAB | Sam Houston vs Rice | moneyline: Sam Houston | kalshi | $31k | -104 |  |  | +0.0c |  | pending |
 | Dec 4 12:50PM | NCAAB | Mount St. Mary's vs Niagara | moneyline: Mount St. Mary's | kalshi | $47k | +117 |  |  | +1.0c |  | pending |
