@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 3, 11:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 16.
+Updated Thu Dec 3, 11:10 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 15.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 657-386 (-15.96u flat) | rule met: 169-110
+**Record:** 658-386 (-15.48u flat) | rule met: 169-110
 
-**Fade (paper, betting against the print):** 361-622 (+21.40u flat, after fees)
+**Fade (paper, betting against the print):** 361-623 (+20.40u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -15,7 +15,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 3 7:10PM | NCAAB | Wright St. vs Milwaukee | moneyline: Wright St. | kalshi | $62k | -163 |  | ❌ | +0.0c |  | W |
 | Dec 3 6:00PM | NCAAB | UC Santa Barbara @ Cal State Bakersfield | moneyline: UCSB (0) | novig | $27k | -413 |  |  | +0.5c | yes | pending |
 | Dec 3 7:10AM | NCAAB | Princeton vs Vermont | moneyline: Princeton | kalshi | $29k | -122 | ✅ novig |  | +5.0c |  | W |
-| Dec 3 5:20AM | NCAAB | Weber St. vs Utah Tech | moneyline: Utah Tech | kalshi | $44k | -213 |  |  | +2.0c |  | pending |
+| Dec 3 5:20AM | NCAAB | Weber St. vs Utah Tech | moneyline: Utah Tech | kalshi | $44k | -213 |  |  | +2.0c |  | W |
 | Dec 3 5:10AM | NCAAB | Utah Valley vs Long Beach St. | moneyline: Utah Valley | kalshi | $38k | -245 |  |  | +1.0c |  | pending |
 | Dec 3 5:10AM | NCAAB | UC Riverside vs UC Irvine | moneyline: UC Irvine | kalshi | $66k | -525 |  |  | -4.0c |  | pending |
 | Dec 3 5:10AM | NCAAB | UC Davis vs North Dakota St. | moneyline: North Dakota St. | kalshi | $36k | -178 |  |  | +2.0c |  | L |
