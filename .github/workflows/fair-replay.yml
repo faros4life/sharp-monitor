@@ -18,7 +18,7 @@ permissions:
   actions: write   # start the next run, prune older copies of this job's own cache
 
 concurrency:
-  group: fair-replay
+  group: fair-replay-${{ inputs.phase || 'auto' }}   # Dec 4: an interim compute run can go beside the download chain
   cancel-in-progress: false
 
 jobs:
@@ -57,13 +57,13 @@ jobs:
           REPLAY_BUDGET_MIN: "100"   # Dec 3: short chained runs - a lost runner (seen 3x) loses at most ~100 min of downloads
         run: python -u fair_replay.py
       - name: Save this replay's cache even if the run is stopped
-        if: always()
+        if: always() && inputs.phase != 'compute'
         uses: actions/cache/save@v4
         with:
           path: frcache
           key: fairrep-${{ github.run_id }}
       - name: Remove older copies of this replay's cache
-        if: success()
+        if: success() && inputs.phase != 'compute'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
@@ -74,7 +74,7 @@ jobs:
           if ! echo "$keys" | grep -qx "$ME"; then echo "new copy not found - keeping older ones"; exit 0; fi
           echo "$keys" | grep -vx "$ME" | while read -r k; do [ -n "$k" ] && gh cache delete "$k" --repo "$R"; done || true
       - name: Start the next run (only if games remain to download)
-        if: success() && steps.rep.outputs.more == '1'
+        if: success() && steps.rep.outputs.more == '1' && inputs.phase != 'compute'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run fair-replay.yml --repo "${{ github.repository }}" --ref main -f replay_from="${{ inputs.replay_from }}" -f replay_max="${{ inputs.replay_max }}" -f phase=auto -f per_league="${{ inputs.per_league }}"
