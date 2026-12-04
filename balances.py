@@ -300,6 +300,14 @@ def new_positions():
             tok = "xmf" + hashlib.sha1(k.encode()).hexdigest()[:12]
             if not ex.gsearch(M, tok):
                 fresh.append((tok, line))
+        # Dec 4: the "Bets new positions" record emails get moved to Trash, and All Mail excludes Trash, so
+        # the same ProphetX bet was re-reported every hour (diag: token 0/1 in All Mail, 1/1 in Trash).
+        if fresh:
+            try:
+                M.select('"[Gmail]/Trash"', readonly=True)
+                fresh = [(t, l) for t, l in fresh if not ex.gsearch(M, t)]
+            except Exception:
+                pass
     finally:
         ex.imap_close(M)
     fresh = [(t, l() if callable(l) else l) for t, l in fresh]
