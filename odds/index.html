@@ -29,6 +29,8 @@ th{font-weight:600;font-size:12.5px;text-align:center;padding:6px 4px;color:var(
 th:first-child,td:first-child{text-align:left;padding-left:10px;width:34%;color:var(--dim);font-size:12.5px}
 td{text-align:center;padding:5px 4px;border-top:1px solid var(--line)}
 td.b{background:var(--best);color:var(--bestink);font-weight:700}
+.take{color:var(--ev);margin-left:3px;font-size:11px}
+td.tk{outline:2px solid var(--ev);outline-offset:-2px}
 tr.hr td:first-child{color:var(--hr);font-weight:600}
 tr.fair td{color:var(--dim);font-size:12.5px;background:transparent}
 .ev{display:block;font-size:11px;font-weight:600}
@@ -75,6 +77,34 @@ function score(q,mk,side){ // higher = better
   const ptv=mk==="t"?(side==="Over"?-p:p):p; // more points = better
   return ptv*1000-prob(px);
 }
+// Dec 4 (Peter, via Muse): value vs fair decides, not raw price. Fair at a number Pinnacle does not hang is
+// CONVERTED from Pinnacle's line with the same half-point table the monitor uses (sharp_monitor.number_mass);
+// Pinnacle's own number is OBSERVED. Display only.
+const NFL_M={1:.035,2:.035,3:.15,4:.05,5:.035,6:.055,7:.09,8:.03,9:.02,10:.055,11:.025,12:.02,13:.025,14:.045,16:.02,17:.035,21:.03};
+const CFB_M={1:.03,2:.03,3:.08,4:.035,6:.035,7:.06,10:.045,14:.045,17:.03,21:.03};
+const NFL_T={37:.04,40:.035,41:.045,43:.035,44:.04,47:.04,51:.035,54:.03};
+function fact(n){let r=1;for(let i=2;i<=n;i++)r*=i;return r}
+function nmass(lg,kind,k,line){
+  if(kind==="spr"){k=Math.round(Math.abs(k));if(lg==="NFL")return NFL_M[k]??.015;if(lg==="NCAAF")return CFB_M[k]??.025;return k<=12?.03:.025}
+  k=Math.round(k);
+  if(lg==="NHL"||lg==="MLB"){const lam=Math.max(+line,.5);const pm=k>=0?Math.exp(-lam)*Math.pow(lam,k)/fact(k):0;return pm*(lg==="MLB"?.8:1)}
+  if(lg==="NFL")return NFL_T[k]??.025;if(lg==="NCAAF")return .02;return .022}
+function hpv(lg,kind,a,b,line){const lo=Math.min(a,b),hi=Math.max(a,b);let v=0,x=lo;while(x<hi-1e-9){const nx=x+.5;const k=Math.abs(nx-Math.round(nx))<1e-9?nx:x;v+=nmass(lg,kind,k,line)/2;x=nx}return v}
+// {p, basis} = Pinnacle no-vig probability for `side` at number `pt` (moneyline: pt ignored)
+function fairAt(g,mk,side,pt){
+  const f=g.fair&&g.fair[mk]&&g.fair[mk][side];if(f==null)return null;
+  if(mk==="m")return{p:prob(f),basis:"OBSERVED"};
+  const [fpt,fam]=f,p=prob(fam);
+  if(fpt===pt)return{p,basis:"OBSERVED"};
+  if(mk==="s"&&g.lg==="NHL")return null;      // puck line: no conversion table
+  let better,v;
+  if(mk==="t"){better=side==="Over"?pt<fpt:pt>fpt;v=hpv(g.lg,"tot",fpt,pt,fpt)}
+  else{better=pt>fpt;v=hpv(g.lg,"spr",fpt,pt,fpt)}
+  return{p:Math.min(Math.max(p+(better?v:-v),.01),.99),basis:"CONVERTED"};
+}
+function edgeOf(g,mk,side,v){const px=mk==="m"?v:v[1],pt=mk==="m"?null:v[0];const F=fairAt(g,mk,side,pt);if(!F)return null;return{e:(F.p/prob(px)-1)*100,basis:F.basis}}
+const TAKE=2;   // % through fair that marks a price as actionable
+
 function render(){
   if(!D)return;
   const out=document.getElementById("out");
@@ -87,8 +117,8 @@ function render(){
     const has=books.some(b=>g.books[b]&&g.books[b][MK]);
     if(!has)continue;
     const d=etDay(g.start); if(d!==day){html+=`<div class="day">${d}</div>`;day=d}
-    // best per side
-    const best=sd.map(s=>{let bb=null,bs=-1e18;for(const b of books){const v=g.books[b]&&g.books[b][MK]&&g.books[b][MK][s];if(v==null)continue;const sc=score(v,MK,s);if(sc>bs){bs=sc;bb=b}}return bb});
+    // best VALUE per side (edge vs fair, converted where needed) - not best raw price
+    const best=sd.map(s=>{let bb=null,bs=-1e18;for(const b of books){if(b===sharp)continue;const v=g.books[b]&&g.books[b][MK]&&g.books[b][MK][s];if(v==null)continue;const E=edgeOf(g,MK,s,v);if(!E)continue;if(E.e>bs){bs=E.e;bb=b}}return bb});
     const fair=g.fair&&g.fair[MK];
     const rk=g.t25.map(([t,r])=>`#${r} ${short(t)}`).join(", ");
     const stale=(Date.now()/1000-(g.upd||0))>1800;
@@ -101,12 +131,9 @@ function render(){
         const v=m&&m[s];
         if(v==null){html+=`<td class="na">—</td>`;return}
         let txt=MK==="m"?fmt(v):`${pt(v[0],MK)} <small>${fmt(v[1])}</small>`;
-        let ev="";
-        const f=fair&&fair[s];
-        if(f!=null){
-          const fp=MK==="m"?f:f[1], fpt=MK==="m"?null:f[0], px=MK==="m"?v:v[1];
-          if(MK==="m"||fpt===v[0]){const e=(prob(fp)/prob(px)-1)*100;if(Math.abs(e)>=0.05)ev=`<span class="ev ${e>0?"p":"n"}">${e>0?"+":""}${e.toFixed(1)}%</span>`}
-        }
+        let ev="",take=false;
+        if(b!==sharp){const E=edgeOf(g,MK,s,v);if(E){const e=E.e;take=e>=TAKE;
+          ev=`<span class="ev ${e>0?"p":"n"}" title="${E.basis} vs ${N[sharp]||"Pinnacle"} fair">${E.basis==="CONVERTED"?"≈":""}${e>0?"+":""}${e.toFixed(1)}%</span>${take?'<span class="take" title="2%+ through fair">●</span>':""}`}}
         const L0=g.links&&g.links[b],l1=L0&&L0[MK]&&L0[MK][s];let lk=L0&&((l1&&!/[{}]/.test(l1)&&l1)||L0.e);   // Nov 5: Novig side links carry a {wager} placeholder -> use its event link
         // Nov 9 (Peter): all books open in the same tab so phone app links (universal links) open the app.
         // Nov 6 (Peter): Hard Rock must open the APP on the phone. Use Hard Rock's own share-link format (opens the app with the bet on the slip).
@@ -116,7 +143,7 @@ function render(){
         if(b==="novig"&&lk){const nm=lk.match(/novig\.com\/(?:events|event-markets)\/([0-9a-f-]{20,})/i);if(nm)lk="https://novig.onelink.me/JHQQ/?deep_link_value="+encodeURIComponent("event-markets/"+nm[1])}
         if(b==="prophetx"&&lk){const pm=lk.match(/lineID=([0-9a-f]+)/i);if(pm)lk="https://app.prophetx.co/E5Yi/?deep_link_value=addtobetslip&action=addtobetslip&lineID="+pm[1]+"&deep_link_sub2="+pm[1]+"&partner_id=theoddsapi&deep_link_sub1=theoddsapi&currency=cash"}
         const safe=lk&&/^https:\/\//.test(lk)?lk.replace(/"/g,"%22"):null;
-        html+=`<td class="${best[i]===b?"b":""}">${safe?`<a href="${safe}">${txt}</a>`:txt}${ev}</td>`;
+        html+=`<td class="${[best[i]===b?"b":"",take?"tk":""].join(" ").trim()}">${safe?`<a href="${safe}">${txt}</a>`:txt}${ev}</td>`;
       });
       html+=`</tr>`;
     }
@@ -124,7 +151,7 @@ function render(){
     html+=`</table></div>`;
   }
   out.innerHTML=html||`<div class="empty">No games${q?` matching “${Q.replace(/[<>&]/g,"")}”`:""} in view.</div>`;
-  out.innerHTML+=`<div class="note">Prices are after each book's fee. Green = best price on that side across your books. Underlined prices open that game on the book. % = edge vs ${N[sharp]||"Pinnacle"} no-vig (same number only). NFL and college football: next 7 days; other sports: next 24 hours; each sport refreshes on the monitor's poll.</div>`;
+  out.innerHTML+=`<div class="note">Prices are after each book's fee. Green = best VALUE on that side (edge vs ${N[sharp]||"Pinnacle"} no-vig fair), not best raw price. % = edge vs fair on every price: plain = OBSERVED (Pinnacle's own number), ≈ = CONVERTED (Pinnacle's line moved to that number with the half-point table). ● = ${TAKE}%+ through fair. Underlined prices open that game on the book. NFL and college football: next 7 days; other sports: next 24 hours; each sport refreshes on the monitor's poll.</div>`;
 }
 function chips(){
   const lgs=["All",...[...new Set(D.games.map(g=>g.lg))]];
