@@ -11,6 +11,7 @@ on:
       replay_from: {required: false, type: string, default: "2026-10-20"}
       replay_max: {required: false, type: string, default: "100000"}
       phase: {required: false, type: string, default: "auto"}
+      shard: {required: false, type: string, default: ""}   # Dec 4: "i/N" = compute every Nth game and email it; phase merge reads them
       per_league: {required: false, type: string, default: ""}   # Dec 3: newest N finished games per league   # auto | compute (report on what is cached now)
 
 permissions:
@@ -18,7 +19,7 @@ permissions:
   actions: write   # start the next run, prune older copies of this job's own cache
 
 concurrency:
-  group: fair-replay-${{ inputs.phase || 'auto' }}   # Dec 4: an interim compute run can go beside the download chain
+  group: fair-replay-${{ inputs.phase || 'auto' }}-${{ inputs.shard }}   # Dec 4: an interim compute run can go beside the download chain
   cancel-in-progress: false
 
 jobs:
@@ -54,17 +55,20 @@ jobs:
           REPLAY_MAX: ${{ inputs.replay_max }}
           REPLAY_PHASE: ${{ inputs.phase }}
           REPLAY_PER_LEAGUE: ${{ inputs.per_league }}
+          REPLAY_SHARD: ${{ inputs.shard }}
+          REPLAY_SHARDS: "6"
+          GH_TOKEN: ${{ github.token }}   # the last shard starts the merge run
           REPLAY_BUDGET_MIN: ${{ inputs.phase == 'compute' && '150' || '60' }}   # Dec 4: a full compute of 1,288 games needs ~90 min
           #   # Dec 3: short chained runs - a lost runner (seen 3x) loses at most ~100 min of downloads
         run: python -u fair_replay.py
       - name: Save this replay's cache even if the run is stopped
-        if: always() && inputs.phase != 'compute'
+        if: always() && inputs.phase != 'compute' && inputs.phase != 'merge'
         uses: actions/cache/save@v4
         with:
           path: frcache
           key: fairrep-${{ github.run_id }}
       - name: Remove older copies of this replay's cache
-        if: success() && inputs.phase != 'compute'
+        if: success() && inputs.phase != 'compute' && inputs.phase != 'merge'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
@@ -75,7 +79,7 @@ jobs:
           if ! echo "$keys" | grep -qx "$ME"; then echo "new copy not found - keeping older ones"; exit 0; fi
           echo "$keys" | grep -vx "$ME" | while read -r k; do [ -n "$k" ] && gh cache delete "$k" --repo "$R"; done || true
       - name: Start the next run (only if games remain to download)
-        if: success() && steps.rep.outputs.more == '1' && inputs.phase != 'compute'
+        if: success() && steps.rep.outputs.more == '1' && inputs.phase != 'compute' && inputs.phase != 'merge'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run fair-replay.yml --repo "${{ github.repository }}" --ref main -f replay_from="${{ inputs.replay_from }}" -f replay_max="${{ inputs.replay_max }}" -f phase=auto -f per_league="${{ inputs.per_league }}"

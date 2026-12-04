@@ -560,6 +560,105 @@ def _cap_worker(gb):
         pass
 
 
+def _shard_tag(sn):
+    return f"{FROM:%Y%m%d}-{os.environ.get('REPLAY_PER_LEAGUE', '') or 'all'}-{sn}"
+
+
+CHUNK = 15 * 2**20   # Gmail's 25 MB limit after base64
+
+
+def _shard_send(si, sn, blob):
+    import gzip, pickle
+    user, pw = os.environ["GMAIL_ADDRESS"], os.environ["GMAIL_APP_PASSWORD"]
+    data = gzip.compress(pickle.dumps(blob))
+    parts = [data[i:i + CHUNK] for i in range(0, len(data), CHUNK)] or [b""]
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
+    print(f"shard {si}: {len(data) // 2**20} MB in {len(parts)} email(s)")
+    for k, chunk in enumerate(parts):
+        msg = MIMEMultipart()
+        msg["Subject"] = f"Bets fair-replay shard {_shard_tag(sn)} {si} {stamp} {k} {len(parts)}"
+        msg["From"] = msg["To"] = user
+        msg.attach(MIMEText(f"Fair-value replay shard {si} of {sn}, part {k + 1} of {len(parts)} (machine data for the merge run).", "plain"))
+        part = MIMEBase("application", "octet-stream")
+        part.set_payload(chunk)
+        encoders.encode_base64(part)
+        part.add_header("Content-Disposition", 'attachment; filename="shard.bin"')
+        msg.attach(part)
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=180) as s_:
+            s_.login(user, pw)
+            s_.sendmail(user, [user], msg.as_string())
+
+
+def _shard_load(sn, want_blobs=True):
+    """{shard index: blob}, from the newest COMPLETE upload per shard. Only this job's own self-sent emails."""
+    import email, gzip, imaplib, pickle
+    user, pw = os.environ["GMAIL_ADDRESS"], os.environ["GMAIL_APP_PASSWORD"]
+    M = imaplib.IMAP4_SSL("imap.gmail.com")
+    M.login(user, pw)
+    M.select('"[Gmail]/All Mail"', readonly=True)
+    pre = f"Bets fair-replay shard {_shard_tag(sn)} "
+    ups = {}   # (si, stamp) -> {k: uid}, n
+    try:
+        typ, data = M.uid("SEARCH", "X-GM-RAW", f'"subject:(fair-replay shard {_shard_tag(sn)})"')
+        uids = data[0].split() if typ == "OK" and data and data[0] else []
+        for uid in uids:
+            typ, d = M.uid("FETCH", uid, "(BODY.PEEK[HEADER.FIELDS (SUBJECT FROM)])")
+            h = email.message_from_bytes(d[0][1])
+            subj = str(h.get("Subject") or "")
+            if not subj.startswith(pre) or user.lower() not in str(h.get("From") or "").lower():
+                continue
+            try:
+                si, stamp, k, n = subj[len(pre):].split()
+                si, k, n = int(si), int(k), int(n)
+            except ValueError:
+                continue
+            u = ups.setdefault((si, stamp), {"n": n, "parts": {}})
+            u["parts"][k] = uid
+        best = {}
+        for (si, stamp), u in ups.items():
+            if 0 <= si < sn and len(u["parts"]) == u["n"] and (si not in best or stamp > best[si][0]):
+                best[si] = (stamp, u)
+        if not want_blobs:
+            return {si: None for si in best}
+        out = {}
+        for si, (stamp, u) in best.items():
+            buf = b""
+            for k in range(u["n"]):
+                typ, d = M.uid("FETCH", u["parts"][k], "(RFC822)")
+                m = email.message_from_bytes(d[0][1])
+                for part in m.walk():
+                    if part.get_filename() == "shard.bin":
+                        buf += part.get_payload(decode=True)
+            out[si] = pickle.loads(gzip.decompress(buf))
+        return out
+    finally:
+        try:
+            M.logout()
+        except Exception:
+            pass
+
+
+def _maybe_merge(sn):
+    """The last shard to finish starts the merge run (an extra merge is harmless: same report)."""
+    import time
+    have = {}
+    for _ in range(6):   # Gmail can take a moment to index the email this run just sent
+        try:
+            have = _shard_load(sn, want_blobs=False)
+        except Exception as x:
+            print(f"merge check failed: {type(x).__name__}")
+        if len(have) == sn:
+            break
+        time.sleep(30)
+    print(f"shards emailed: {len(have)}/{sn}")
+    if len(have) == sn and os.environ.get("GH_TOKEN"):
+        import subprocess
+        r = subprocess.run(["gh", "workflow", "run", "fair-replay.yml", "--repo", os.environ.get("GITHUB_REPOSITORY", ""),
+                            "--ref", "main", "-f", f"replay_from={FROM:%Y-%m-%d}", "-f", "phase=merge",
+                            "-f", f"per_league={os.environ.get('REPLAY_PER_LEAGUE', '')}", "-f", f"shard=0/{sn}"])
+        print(f"merge run started: {r.returncode == 0}")
+
+
 def _winit(gb, mkmap):
     """Dec 4: spawned (not forked) compute worker - a forked worker inherits the parent's address space, so a memory cap
     on it failed at random, and an uncapped one let 4 workers take the whole runner down (no log at all). A spawned
@@ -612,7 +711,7 @@ def main():
     print("per league (downloaded / in sample): " + ", ".join(
         f"{lg} {sum(1 for x in todo if x[2].get('lg') == lg) - sum(1 for x in missing if x[2].get('lg') == lg)}"
         f"/{sum(1 for x in todo if x[2].get('lg') == lg)}" for lg in LEAGUES))
-    if missing and os.environ.get("REPLAY_PHASE", "auto") != "compute":
+    if missing and os.environ.get("REPLAY_PHASE", "auto") not in ("compute", "merge"):
         # Dec 3: one run peaked at 15 GB RSS (runner has 16) - exchange history responses are huge and the
         # interpreter never hands the memory back. Downloads now run in a child process that is replaced every 15
         # games, so memory is returned to the OS and a lost runner is no longer the likely end of a run.
@@ -715,8 +814,21 @@ def main():
             print(f"re-running {len(big)} large games alone")
             yield from _run(big, 1, 13.0)
 
+    # Dec 4 (Peter: "make them shorter ... this way you save it"): the compute is split into SHARDS - each run does every
+    # Nth game, emails its rows to the private mailbox, and is done in ~20 min; a MERGE run reads all shard emails and
+    # sends the one report. A lost runner now costs one shard, not the whole report.
+    phase = os.environ.get("REPLAY_PHASE", "auto")
+    shard = os.environ.get("REPLAY_SHARD", "").strip()
+    work = todo[:MAX_GAMES]
+    if phase == "merge":
+        work = []
+    elif shard:
+        si, sn = (int(x) for x in shard.split("/"))
+        work = work[si::sn]
+        print(f"shard {si}/{sn}: {len(work)} games")
+
     def _passes():
-        yield from _run(todo[:MAX_GAMES], nw, wgb)
+        yield from _run(work, nw, wgb)
     for (fid, r, p, err, vdg), pool in _passes():
         if True:
             for v, d in vdg.items():
@@ -742,6 +854,29 @@ def main():
             if games % 200 == 0:
                 print(f"progress: games {games}, minutes {(datetime.now(timezone.utc) - now).total_seconds() / 60:.1f}, "
                       f"memory available {_avail_mb()} MB, parent RSS {__import__("resource").getrusage(0).ru_maxrss // 1024} MB")
+    if shard and phase != "merge":
+        si, sn = (int(x) for x in shard.split("/"))
+        blob = {"rows": rows, "prints": prints, "games": games, "nopin": nopin, "errs": errs, "nodl": nodl,
+                "stopped": stopped, "vdiag": VDIAG, "n": len(work)}
+        _shard_send(si, sn, blob)
+        print(f"shard {si}/{sn} done: games {games}/{len(work)}, errors {errs}" + (", partial" if stopped else ""))
+        _maybe_merge(sn)
+        return
+    if phase == "merge":
+        got = _shard_load(int(os.environ.get("REPLAY_SHARDS", "6")))
+        for b in got.values():
+            rows += b["rows"]
+            prints.update(b["prints"])
+            games += b["games"]; nopin += b["nopin"]; errs += b["errs"]; nodl += b["nodl"]
+            stopped = stopped or b["stopped"]
+            for v, d in b["vdiag"].items():
+                tot = VDIAG.setdefault(v, {"games": 0, "with_markets": 0, "mapped_markets": 0, "outcomes_with_ticks": 0})
+                for k in tot:
+                    tot[k] += d.get(k, 0)
+        print(f"merge: {len(got)} shards, games {games}")
+        if len(got) < int(os.environ.get("REPLAY_SHARDS", "6")):
+            stopped = True   # report says partial; the missing shards are named in the log
+            print(f"missing shards: {sorted(set(range(int(os.environ.get('REPLAY_SHARDS', '6')))) - set(got))}")
     # validation: map each alert to a fixture by team names and start
     try:
         A = json.load(open("alerts.json"))
