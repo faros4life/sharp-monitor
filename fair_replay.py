@@ -96,7 +96,8 @@ def dec_after_fee(dec, venue, lg):
 
 def fixtures():
     fx = {}
-    for path in ("oddspapi/fixtures.json", "oddspapi/fixtures_ncaab.json", "oddspapi/fixtures_recovered.json"):
+    for path in ("oddspapi/fixtures.json", "oddspapi/fixtures_ncaab.json", "oddspapi/fixtures_recovered.json",
+                 "oddspapi/fixtures_nfl_backfill.json"):
         try:
             d = json.load(open(path))
             fx.update({k: v for k, v in (d.get("fixtures") or d).items() if isinstance(v, dict)})
