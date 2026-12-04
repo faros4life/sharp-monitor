@@ -504,10 +504,28 @@ def _thin_file(p_):
     return False
 
 
+def _cap_memory():
+    """Dec 4: runs kept dying with the runner ('cancelled', save skipped) - one game's exchange history can push the
+    download process past the 16 GB machine. Capping the child's address space turns that into a MemoryError for that
+    one game (skipped, counted) instead of taking the whole run and its unsaved downloads down."""
+    try:
+        import resource
+        cap = int(float(os.environ.get("REPLAY_CHILD_MEM_GB", "") or "9") * 2**30)
+        resource.setrlimit(resource.RLIMIT_AS, (cap, cap))
+    except Exception:
+        pass
+
+
 def _dl(item):
     s, fid, f = item
-    h = hc.get_hist(fid, ["pinnacle"] + list(VENUES), s)
-    return not (isinstance(h, dict) and h.get("_error"))
+    try:
+        h = hc.get_hist(fid, ["pinnacle"] + list(VENUES), s)
+        return not (isinstance(h, dict) and h.get("_error"))
+    except MemoryError:
+        print(f"download: one game too large for the memory cap - skipped ({fid[-6:]})")
+        return False
+    except Exception:
+        return False
 
 
 def _one(item):
@@ -578,7 +596,7 @@ def main():
         import multiprocessing as mp
         # Dec 4: two runs hung past the job timeout (a stuck download), were killed, and lost their downloads. Each
         # game now gets at most 240 s; a stuck one ends the download phase cleanly so the cache still saves.
-        with mp.get_context("fork").Pool(1, maxtasksperchild=15) as pool:
+        with mp.get_context("fork").Pool(1, initializer=_cap_memory, maxtasksperchild=15) as pool:
             it = pool.imap(_dl, missing)
             while True:
                 try:
