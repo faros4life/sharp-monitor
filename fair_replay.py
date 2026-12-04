@@ -529,6 +529,25 @@ def main():
     # (no computing - the API's per-call wait is the bottleneck), save, start the next run; once nothing is missing
     # (or a run made no progress), COMPUTE and report on everything.
     books = ["pinnacle"] + list(VENUES)
+    if hc.THIN_S:   # Dec 4: shrink files downloaded before thinning existed, so the saved cache stays well under 10 GB
+        import gzip
+        n_thin = 0
+        for name in os.listdir(hc.DIR) if os.path.isdir(hc.DIR) else []:
+            p_ = os.path.join(hc.DIR, name)
+            try:
+                with gzip.open(p_, "rt") as fh:
+                    d_ = json.load(fh)
+                if isinstance(d_, dict) and isinstance(d_.get("markets"), dict) and not d_.get("_thin"):
+                    hc._thin_markets(d_["markets"])
+                    d_["_thin"] = hc.THIN_S
+                    with gzip.open(p_ + ".tmp", "wt") as fh:
+                        json.dump(d_, fh, separators=(",", ":"))
+                    os.replace(p_ + ".tmp", p_)
+                    n_thin += 1
+            except Exception:
+                pass
+        sz = sum(os.path.getsize(os.path.join(hc.DIR, n)) for n in os.listdir(hc.DIR)) // 2**20 if os.path.isdir(hc.DIR) else 0
+        print(f"cache thinning: {n_thin} older files thinned to {hc.THIN_S}s ticks; cache now {sz} MB")
     missing = [(s, fid, f) for s, fid, f in todo[:MAX_GAMES] if not all(hc.have(fid, b) for b in books)][::-1]   # newest first
     if missing and os.environ.get("REPLAY_PHASE", "auto") != "compute":
         # Dec 3: one run peaked at 15 GB RSS (runner has 16) - exchange history responses are huge and the

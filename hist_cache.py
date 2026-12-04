@@ -54,12 +54,50 @@ def _keep_ids():
 KEEP = _keep_ids()
 
 
+# Dec 4: the fair-value replay's own cache reached 9.2 GB for ~1,300 games and GitHub's 10 GB repo limit evicted it,
+# losing every download. With HCACHE_THIN_S set (the replay only), each price series keeps one tick per THIN_S seconds
+# (the LAST tick in each bucket, so the price standing at any moment is unchanged at that resolution) plus the final
+# tick. Unset = exactly the old behaviour for every other job sharing this module.
+THIN_S = int(os.environ.get("HCACHE_THIN_S", "") or "0")
+
+
+def _thin_ticks(ticks):
+    if not THIN_S or not isinstance(ticks, list) or len(ticks) < 3:
+        return ticks
+    out, last_b = [], None
+    for t in ticks:
+        ts = str((t or {}).get("createdAt") or "")[:19]
+        try:
+            b = int(datetime.fromisoformat(ts).timestamp()) // THIN_S
+        except Exception:
+            out.append(t)
+            continue
+        if out and b == last_b:
+            out[-1] = t          # keep the LAST tick in the bucket
+        else:
+            out.append(t)
+        last_b = b
+    return out
+
+
+def _thin_markets(markets):
+    for m in (markets or {}).values():
+        for o in ((m or {}).get("outcomes") or {}).values():
+            pl = (o or {}).get("players") or {}
+            for k in list(pl):
+                pl[k] = _thin_ticks(pl[k])
+    return markets
+
+
 def trim(bm):
     """A book's history with only the tested markets kept; marked _trim so a shrink pass skips it."""
     if not KEEP or not isinstance(bm, dict) or not isinstance(bm.get("markets"), dict):
         return bm
     out = dict(bm)
     out["markets"] = {k: v for k, v in bm["markets"].items() if str(k) in KEEP}
+    if THIN_S:
+        _thin_markets(out["markets"])
+        out["_thin"] = THIN_S
     out["_trim"] = 1
     return out
 
