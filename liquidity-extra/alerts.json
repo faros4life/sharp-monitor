@@ -1,6 +1,212 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-04T16:20:25Z",
+   "base_depth": 103847,
+   "best_price": 0.495,
+   "best_price_american": 102,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.5,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-04",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 2439,
+     "new_this_side": 27197,
+     "other_side": 20758,
+     "other_side_all_levels": 90726,
+     "ratio": 3.3,
+     "this_side": 67664,
+     "this_side_all_levels": 130957
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "RICE (0)",
+     "price": 0.495,
+     "this_side": 20565
+    },
+    "prophetx": {
+     "heavier_side": false,
+     "label": "Rice",
+     "price": 0.5074,
+     "this_side": 1646
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 4387.1900000000005,
+    "volume_24h_fp": 5169.5599999999995,
+    "volume_fp": 5257.1900000000005
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 64.0,
+    "volume_24h_fp": 170.61,
+    "volume_fp": 64.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 4323.1900000000005,
+    "volume_24h_fp": 4998.95,
+    "volume_fp": 5193.1900000000005
+   },
+   "fade_price": 0.51,
+   "first_seen_utc": "2026-12-04T16:10:31Z",
+   "game": "Sam Houston vs Rice",
+   "game_surge_books": [],
+   "game_x": 1.45,
+   "key": "kalshi|KXNCAAMBGAME-26DEC04SHSURICE|ml|1",
+   "lead_min": 520,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 27197,
+   "new_x": 2.27,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 4387.1900000000005,
+      "volume_24h_fp": 5169.5599999999995,
+      "volume_fp": 5257.1900000000005
+     },
+     "game_normal": 90380,
+     "game_x": 1.45,
+     "normal": 11960,
+     "now": 130957,
+     "type": "ML",
+     "x": 10.95
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 171380.0,
+      "volume": 188862.0
+     },
+     "game_normal": 18415,
+     "game_x": 1.95,
+     "normal": 2147,
+     "now": 35832,
+     "type": "ML",
+     "x": 16.69
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 1279,
+     "game_x": 1.48,
+     "normal": 1269,
+     "now": 1896,
+     "type": "ML",
+     "x": 1.49
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.5,
+   "price_american": -100,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.5,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -105
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -103
+    },
+    "betrivers": {
+     "point": null,
+     "price": -114
+    },
+    "bovada": {
+     "point": null,
+     "price": -110
+    },
+    "circasports": {
+     "point": null,
+     "price": -105
+    },
+    "draftkings": {
+     "point": null,
+     "price": -105
+    },
+    "fanatics": {
+     "point": null,
+     "price": -110
+    },
+    "fanduel": {
+     "point": null,
+     "price": -102
+    },
+    "kalshi": {
+     "point": null,
+     "price": 100
+    },
+    "lowvig": {
+     "point": null,
+     "price": -103
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -107
+    },
+    "novig": {
+     "point": null,
+     "price": 102
+    },
+    "polymarket": {
+     "point": null,
+     "price": 100
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": 100
+    },
+    "prophetx": {
+     "point": null,
+     "price": -103
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -110
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC04SHSURICE-RICE"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "novig"
+   ],
+   "second_book_fresh": false,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Rice",
+   "side_label": "Rice",
+   "size_x": 10.95,
+   "start_source": "odds",
+   "start_utc": "2026-12-05T01:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig"
+   ],
+   "teams": [
+    "Sam Houston",
+    "Rice"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-04T16:00:39Z",
    "base_depth": 39559,
    "best_price": 0.765,
@@ -111,6 +317,8 @@
    "norm_ready_books": 3,
    "paper_only": false,
    "price": 0.765,
+   "price_after_15m": 0.765,
+   "price_after_15m_book": "novig",
    "price_american": -326,
    "price_rule": "ml_edge_fail",
    "price_when_first_seen": 0.765,
@@ -203,6 +411,7 @@
    "size_x": 30.46,
    "start_source": "odds",
    "start_utc": "2026-12-05T00:00:00Z",
+   "still_actionable": true,
    "surge_books": [
     "kalshi",
     "novig",
@@ -229,8 +438,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.805,
-   "clv_cents": 0.0,
+   "close_price": 0.8,
+   "clv_cents": -0.5,
    "confirmed_after_min": 10,
    "date": "2026-12-04",
    "depth_by_book": {
@@ -265,8 +474,8 @@
     "volume": 750.0
    },
    "ex_stats_close": {
-    "openInterest": 282357.0,
-    "volume": 438737.0
+    "openInterest": 291534.0,
+    "volume": 462644.0
    },
    "ex_stats_first": {
     "openInterest": 271366.0,
@@ -325,6 +534,8 @@
    "norm_ready_books": 3,
    "paper_only": false,
    "price": 0.805,
+   "price_after_15m": 0.8,
+   "price_after_15m_book": "novig",
    "price_american": -413,
    "price_rule": "ml_edge_fail",
    "price_when_first_seen": 0.805,
@@ -409,6 +620,7 @@
    "size_x": 27.18,
    "start_source": "odds",
    "start_utc": "2026-12-04T23:00:00Z",
+   "still_actionable": true,
    "surge_books": [
     "kalshi",
     "novig"
@@ -466,9 +678,9 @@
     "volume_fp": 35.15
    },
    "ex_stats_close": {
-    "open_interest_fp": 3011.87,
-    "volume_24h_fp": 2948.96,
-    "volume_fp": 3017.23
+    "open_interest_fp": 3286.34,
+    "volume_24h_fp": 3241.6000000000004,
+    "volume_fp": 3291.7000000000003
    },
    "ex_stats_first": {
     "open_interest_fp": 2733.8199999999997,
@@ -658,9 +870,9 @@
     "volume_fp": 6.92
    },
    "ex_stats_close": {
-    "open_interest_fp": 462.89,
-    "volume_24h_fp": 492.31,
-    "volume_fp": 551.31
+    "open_interest_fp": 488.53,
+    "volume_24h_fp": 517.95,
+    "volume_fp": 576.95
    },
    "ex_stats_first": {
     "open_interest_fp": 90.74,
@@ -834,7 +1046,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 9736.21,
-    "volume_24h_fp": 9661.79,
+    "volume_24h_fp": 9686.79,
     "volume_fp": 10191.73
    },
    "ex_stats_first": {
@@ -1030,9 +1242,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 1125.98,
-    "volume_24h_fp": 1069.8700000000001,
-    "volume_fp": 1140.98
+    "open_interest_fp": 1171.98,
+    "volume_24h_fp": 1179.8700000000001,
+    "volume_fp": 1186.98
    },
    "ex_stats_first": {
     "open_interest_fp": 96.44,
@@ -1243,9 +1455,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 486.27,
-    "volume_24h_fp": 446.27,
-    "volume_fp": 486.27
+    "open_interest_fp": 489.27,
+    "volume_24h_fp": 489.27,
+    "volume_fp": 489.27
    },
    "ex_stats_first": {
     "open_interest_fp": 128.16,
@@ -1456,9 +1668,9 @@
     "volume_fp": 4.31
    },
    "ex_stats_close": {
-    "open_interest_fp": 7193.16,
-    "volume_24h_fp": 8056.52,
-    "volume_fp": 8299.05
+    "open_interest_fp": 7258.16,
+    "volume_24h_fp": 8294.02,
+    "volume_fp": 8364.05
    },
    "ex_stats_first": {
     "open_interest_fp": 2200.79,
@@ -1816,9 +2028,9 @@
     "volume_fp": 2.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 7321.780000000001,
-    "volume_24h_fp": 7125.1,
-    "volume_fp": 7492.93
+    "open_interest_fp": 8123.879999999999,
+    "volume_24h_fp": 7621.34,
+    "volume_fp": 8295.03
    },
    "ex_stats_first": {
     "open_interest_fp": 1171.1599999999999,
