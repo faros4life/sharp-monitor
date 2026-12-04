@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 3, 9:50 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 58.
+Updated Thu Dec 3, 9:56 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 59.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 3 7:53PM | NHL | Minnesota vs Los Angeles: Spread | spread: NOT Minnesota wins by over 1.5 goals | kalshi | $26k | -186 | ✅ novig |  | +1.0c |  | pending |
+| Dec 3 9:56PM | NHL | Minnesota vs Los Angeles: Total Goals | total: Over 5.5 goals scored | kalshi | $26k | -117 | ✅ novig |  | +0.0c |  | pending |
+| Dec 3 7:53PM | NHL | Minnesota vs Los Angeles: Spread | spread: NOT Minnesota wins by over 1.5 goals | kalshi | $26k | -186 | ✅ novig |  | +0.0c |  | pending |
 | Dec 3 7:35PM | NFL | Kansas City Chiefs at Los Angeles Rams | moneyline: Los Angeles Rams | prophetx | $25k | -102 | ✅ kalshi,novig | ✅ | +1.4c |  | pending |
 | Dec 3 7:10PM | NHL | Chicago vs Nashville: Spread | spread: Nashville wins by over 1.5 goals | kalshi | $78k | +138 |  |  | +0.0c |  | pending |
 | Dec 3 6:45PM | NHL | Chicago vs St. Louis | moneyline: St. Louis | kalshi | $76k | -257 |  |  | +0.0c |  | pending |
@@ -23,7 +24,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 3 5:20PM | NHL | Washington Capitals @ Edmonton Oilers | moneyline: EDM (0) | novig | $28k | -113 |  |  | -0.5c |  | pending |
 | Dec 3 4:40PM | NFL | Kansas City Chiefs @ Los Angeles Rams | moneyline: KC (0) | novig | $36k | -104 | ✅ kalshi | ❌ | -2.0c | yes | pending |
 | Dec 3 4:30PM | NHL | Utah vs Vegas | moneyline: Vegas | kalshi | $26k | -163 | ✅ novig |  | +1.0c |  | pending |
-| Dec 3 4:16PM | NBA | Utah vs Portland: Spread | spread: Portland wins by over 10.5 points | kalshi | $61k | -104 |  |  | -1.0c | yes | pending |
+| Dec 3 4:16PM | NBA | Utah vs Portland: Spread | spread: Portland wins by over 10.5 points | kalshi | $61k | -104 |  |  | +0.0c | yes | pending |
 | Dec 3 4:16PM | NHL | Utah vs Vegas | moneyline: Utah | kalshi | $53k | +163 | ✅ prophetx |  | +0.0c |  | pending |
 | Dec 3 4:10PM | NFL | Kansas City vs Los Angeles R | moneyline: Kansas City | kalshi | $348k | -104 |  | ❌ | -3.0c | yes | pending |
 | Dec 3 4:06PM | NCAAF | Big 12 Championship: Utah vs Texas Tech | moneyline: Texas Tech | kalshi | $221k | +127 | ✅ novig,prophetx |  | +1.0c | yes | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 30 3:46PM | NBA | New Orleans vs Sacramento | moneyline: Sacramento | kalshi | $107k | +113 | ✅ novig,prophetx |  | +0.0c | yes | L |
 | Nov 30 3:20PM | NBA | Boston vs Dallas: Spread | spread: Boston wins by over 2.5 points | kalshi | $34k | +104 |  | ❌ | +3.0c | yes | W |
 | Nov 30 3:10PM | NHL | Columbus vs Pittsburgh: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $41k | -113 |  |  | -1.0c | yes | L |
-| Nov 30 3:06PM | NBA | Oklahoma City vs Brooklyn: Spread | spread: NOT Oklahoma City wins by over 9.5 points | kalshi | $27k | -108 | ✅ novig |  | +1.0c |  | W |
