@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 4, 6:05 PM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 64.
+Updated Fri Dec 4, 6:10 PM ET. This run: 0 new, 0 not confirmed, 3 pending. Open alerts: 64.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -59,7 +59,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 3 7:35PM | NFL | Kansas City Chiefs at Los Angeles Rams | moneyline: Los Angeles Rams | prophetx | $25k | -102 | ✅ kalshi,novig | ✅ | +1.4c |  | L |
 | Dec 3 7:10PM | NHL | Chicago vs Nashville: Spread | spread: Nashville wins by over 1.5 goals | kalshi | $78k | +138 |  |  | +0.0c |  | W |
 | Dec 3 6:45PM | NHL | Chicago vs St. Louis | moneyline: St. Louis | kalshi | $76k | -257 |  |  | +0.0c |  | pending |
-| Dec 3 6:40PM | NCAAF | North Dakota State @ New Mexico | moneyline: UNM (0) | novig | $37k | -326 | ✅ kalshi |  | -0.5c | yes | pending |
+| Dec 3 6:40PM | NCAAF | North Dakota State @ New Mexico | moneyline: UNM (0) | novig | $37k | -326 | ✅ kalshi |  | +0.0c | yes | pending |
 | Dec 3 6:30PM | NCAAF | Louisiana Tech vs Georgia Southern: Total Points | total: NOT Over 51.5 points | kalshi | $91k | -104 | ✅ novig,prophetx |  | +2.0c |  | pending |
 | Dec 3 6:26PM | NHL | San Jose vs New York R: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $39k | -113 | ✅ novig,prophetx | ❌ | -1.0c | yes | L |
 | Dec 3 6:10PM | NHL | Columbus vs Carolina: Spread | spread: Carolina wins by over 1.5 goals | kalshi | $104k | -104 | ✅ novig |  | -1.0c |  | L |
