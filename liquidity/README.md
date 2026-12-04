@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 4, 12:16 PM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 46.
+Updated Fri Dec 4, 12:20 PM ET. This run: 2 new, 0 not confirmed, 0 pending. Open alerts: 48.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 4 12:20PM | NCAAF | San Diego St. vs Boise St.: Total Points | total: NOT Over 57.5 points | kalshi | $45k | -100 | ✅ novig |  | +0.0c |  | pending |
+| Dec 4 12:20PM | NCAAF | Jacksonville St. vs Liberty: Spread | spread: NOT Liberty wins by over 11.5 points | kalshi | $28k | -100 |  |  | +0.0c |  | pending |
 | Dec 4 12:06PM | NBA | San Antonio vs Dallas: Spread | spread: San Antonio wins by over 8.5 points | kalshi | $83k | -108 | ✅ novig |  | -1.0c |  | pending |
 | Dec 4 11:50AM | NBA | Philadelphia 76ers @ Atlanta Hawks | moneyline: ATL (0) | novig | $27k | +106 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
 | Dec 4 11:50AM | NHL | Seattle vs Anaheim: Spread | spread: NOT Anaheim wins by over 1.5 goals | kalshi | $30k | -138 | ✅ novig |  | +0.0c |  | pending |
@@ -208,5 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 30 7:40PM | NBA | Atlanta vs Miami | moneyline: Miami | kalshi | $44k | -127 |  |  | +2.0c |  | W |
 | Nov 30 7:26PM | NBA | Oklahoma City vs Brooklyn: Spread | spread: Oklahoma City wins by over 8.5 points | kalshi | $49k | -108 |  |  | +0.0c |  | L |
 | Nov 30 7:26PM | NBA | New Orleans vs Sacramento: Spread | spread: NOT New Orleans wins by over 1.5 points | kalshi | $35k | +108 |  |  | +1.0c | yes | L |
-| Nov 30 7:15PM | NBA | Boston Celtics at Dallas Mavericks | moneyline: Boston Celtics | prophetx | $55k | -136 | ✅ kalshi,novig | ❌ | +0.3c |  | W |
-| Nov 30 7:15PM | NBA | Boston Celtics @ Dallas Mavericks | moneyline: BOS (0) | novig | $220k | -135 | ✅ kalshi,prophetx | ❌ | +0.0c |  | W |
