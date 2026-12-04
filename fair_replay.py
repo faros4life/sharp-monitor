@@ -486,6 +486,24 @@ def send(subject, body, csv_text, fname):
 _MKMAP = None
 
 
+def _thin_file(p_):
+    """Thin one pre-thinning cache file in place; True if rewritten. Runs in a recycled child (see main)."""
+    import gzip
+    try:
+        with gzip.open(p_, "rt") as fh:
+            d_ = json.load(fh)
+        if isinstance(d_, dict) and isinstance(d_.get("markets"), dict) and not d_.get("_thin"):
+            hc._thin_markets(d_["markets"])
+            d_["_thin"] = hc.THIN_S
+            with gzip.open(p_ + ".tmp", "wt") as fh:
+                json.dump(d_, fh, separators=(",", ":"))
+            os.replace(p_ + ".tmp", p_)
+            return True
+    except Exception:
+        pass
+    return False
+
+
 def _dl(item):
     s, fid, f = item
     h = hc.get_hist(fid, ["pinnacle"] + list(VENUES), s)
@@ -530,22 +548,19 @@ def main():
     # (or a run made no progress), COMPUTE and report on everything.
     books = ["pinnacle"] + list(VENUES)
     if hc.THIN_S:   # Dec 4: shrink files downloaded before thinning existed, so the saved cache stays well under 10 GB
-        import gzip
-        n_thin = 0
-        for name in os.listdir(hc.DIR) if os.path.isdir(hc.DIR) else []:
-            p_ = os.path.join(hc.DIR, name)
-            try:
-                with gzip.open(p_, "rt") as fh:
-                    d_ = json.load(fh)
-                if isinstance(d_, dict) and isinstance(d_.get("markets"), dict) and not d_.get("_thin"):
-                    hc._thin_markets(d_["markets"])
-                    d_["_thin"] = hc.THIN_S
-                    with gzip.open(p_ + ".tmp", "wt") as fh:
-                        json.dump(d_, fh, separators=(",", ":"))
-                    os.replace(p_ + ".tmp", p_)
-                    n_thin += 1
-            except Exception:
-                pass
+        # Dec 4: run 47283075850 lost its runner 3 minutes after thinning in-process, with download children already
+        # peaking at 15 GB of 16. Decoding every old file here left that heap in the parent, which each forked download
+        # child then starts from. Thin in a recycled child instead so the parent stays small.
+        import multiprocessing as mp
+        names_ = [os.path.join(hc.DIR, n) for n in os.listdir(hc.DIR)] if os.path.isdir(hc.DIR) else []
+        with mp.get_context("fork").Pool(1, maxtasksperchild=25) as pool:
+            n_thin = sum(1 for ok in pool.imap(_thin_file, names_) if ok)
+        try:
+            import resource
+            prss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024
+        except Exception:
+            prss = None
+        print(f"parent max RSS after thinning {prss} MB")
         sz = sum(os.path.getsize(os.path.join(hc.DIR, n)) for n in os.listdir(hc.DIR)) // 2**20 if os.path.isdir(hc.DIR) else 0
         print(f"cache thinning: {n_thin} older files thinned to {hc.THIN_S}s ticks; cache now {sz} MB")
     missing = [(s, fid, f) for s, fid, f in todo[:MAX_GAMES] if not all(hc.have(fid, b) for b in books)][::-1]   # newest first
