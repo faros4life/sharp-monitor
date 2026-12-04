@@ -54,7 +54,7 @@ jobs:
           REPLAY_MAX: ${{ inputs.replay_max }}
           REPLAY_PHASE: ${{ inputs.phase }}
           REPLAY_PER_LEAGUE: ${{ inputs.per_league }}
-          REPLAY_BUDGET_MIN: "100"   # Dec 3: short chained runs - a lost runner (seen 3x) loses at most ~100 min of downloads
+          REPLAY_BUDGET_MIN: "60"   # Dec 3: short chained runs - a lost runner (seen 3x) loses at most ~100 min of downloads
         run: python -u fair_replay.py
       - name: Save this replay's cache even if the run is stopped
         if: always() && inputs.phase != 'compute'
