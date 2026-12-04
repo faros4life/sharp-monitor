@@ -564,6 +564,9 @@ def main():
         sz = sum(os.path.getsize(os.path.join(hc.DIR, n)) for n in os.listdir(hc.DIR)) // 2**20 if os.path.isdir(hc.DIR) else 0
         print(f"cache thinning: {n_thin} older files thinned to {hc.THIN_S}s ticks; cache now {sz} MB")
     missing = [(s, fid, f) for s, fid, f in todo[:MAX_GAMES] if not all(hc.have(fid, b) for b in books)][::-1]   # newest first
+    print("per league (downloaded / in sample): " + ", ".join(
+        f"{lg} {sum(1 for x in todo if x[2].get('lg') == lg) - sum(1 for x in missing if x[2].get('lg') == lg)}"
+        f"/{sum(1 for x in todo if x[2].get('lg') == lg)}" for lg in LEAGUES))
     if missing and os.environ.get("REPLAY_PHASE", "auto") != "compute":
         # Dec 3: one run peaked at 15 GB RSS (runner has 16) - exchange history responses are huge and the
         # interpreter never hands the memory back. Downloads now run in a child process that is replaced every 15
