@@ -1,6 +1,217 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-04T08:20:21Z",
+   "base_depth": 584480,
+   "best_price": 0.655,
+   "best_price_american": -190,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.66,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 5,
+   "date": "2026-12-05",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 2972,
+     "new_this_side": 102716,
+     "other_side": 77725,
+     "other_side_all_levels": 260054,
+     "ratio": 1.7,
+     "this_side": 134626,
+     "this_side_all_levels": 686896
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "UTSA (0)",
+     "price": 0.655,
+     "this_side": 14024
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "UTSA",
+     "price": 0.6599,
+     "this_side": 4517
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 19390.03,
+    "volume_24h_fp": 7385.3,
+    "volume_fp": 21332.5
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 0.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 19390.03,
+    "volume_24h_fp": 7385.3,
+    "volume_fp": 21332.5
+   },
+   "fade_price": 0.35,
+   "first_seen_utc": "2026-12-04T08:15:12Z",
+   "game": "American Conference Championship: North Texas vs UTSA",
+   "game_surge_books": [],
+   "game_x": 1.15,
+   "key": "kalshi|KXNCAAFGAME-26DEC05UNTUTSA|ml|1",
+   "lead_min": 2440,
+   "league": "NCAAF",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 102716,
+   "new_x": 0.16,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 19390.03,
+      "volume_24h_fp": 7385.3,
+      "volume_fp": 21332.5
+     },
+     "game_normal": 595076,
+     "game_x": 1.15,
+     "normal": 630497,
+     "now": 686896,
+     "type": "ML",
+     "x": 1.09
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 2587834.0,
+      "volume": 2727472.0
+     },
+     "game_normal": 13796,
+     "game_x": 1.2,
+     "normal": 20623,
+     "now": 16533,
+     "type": "ML",
+     "x": 0.8
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 5576,
+     "game_x": 1.02,
+     "normal": 9206,
+     "now": 5671,
+     "type": "ML",
+     "x": 0.62
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.66,
+   "price_american": -194,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.66,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -210
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -195
+    },
+    "betopenly": {
+     "point": null,
+     "price": -191
+    },
+    "betrivers": {
+     "point": null,
+     "price": -235
+    },
+    "betus": {
+     "point": null,
+     "price": -195
+    },
+    "bovada": {
+     "point": null,
+     "price": -220
+    },
+    "circasports": {
+     "point": null,
+     "price": -200
+    },
+    "draftkings": {
+     "point": null,
+     "price": -205
+    },
+    "fanatics": {
+     "point": null,
+     "price": -215
+    },
+    "fanduel": {
+     "point": null,
+     "price": -210
+    },
+    "kalshi": {
+     "point": null,
+     "price": -194
+    },
+    "lowvig": {
+     "point": null,
+     "price": -195
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -210
+    },
+    "novig": {
+     "point": null,
+     "price": -190
+    },
+    "polymarket": {
+     "point": null,
+     "price": -194
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -194
+    },
+    "prophetx": {
+     "point": null,
+     "price": -194
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -209
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAFGAME-26DEC05UNTUTSA-UTSA"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "novig"
+   ],
+   "second_book_fresh": false,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "UTSA",
+   "side_label": "UTSA",
+   "size_x": 1.09,
+   "start_source": "odds",
+   "start_utc": "2026-12-06T01:00:00Z",
+   "surge_books": [],
+   "teams": [
+    "American Conference Championship: North Texas",
+    "UTSA"
+   ],
+   "top25": false,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-04T07:20:22Z",
    "base_depth": 25275,
    "best_price": 0.76,
@@ -273,8 +484,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 963168.0,
-    "volume": 1335890.0
+    "openInterest": 964380.0,
+    "volume": 1337102.0
    },
    "ex_stats_first": {
     "openInterest": 938909.0,
@@ -481,8 +692,8 @@
     "volume": 4151.0
    },
    "ex_stats_close": {
-    "openInterest": 1488268.0,
-    "volume": 1810288.0
+    "openInterest": 1489928.0,
+    "volume": 1811948.0
    },
    "ex_stats_first": {
     "openInterest": 1480797.0,
@@ -810,9 +1021,9 @@
     "volume_fp": 1274.94
    },
    "ex_stats_close": {
-    "open_interest_fp": 1556244.5,
+    "open_interest_fp": 1558299.5699999998,
     "volume_24h_fp": 704652.1100000001,
-    "volume_fp": 1761401.88
+    "volume_fp": 1763456.95
    },
    "ex_stats_first": {
     "open_interest_fp": 1535045.85,
@@ -2642,8 +2853,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 6526388.0,
-    "volume": 7572194.0
+    "openInterest": 6527694.0,
+    "volume": 7573500.0
    },
    "ex_stats_first": {
     "openInterest": 2206906.0,
@@ -5231,9 +5442,9 @@
     "volume_fp": 242.32
    },
    "ex_stats_close": {
-    "open_interest_fp": 618418.75,
+    "open_interest_fp": 618607.97,
     "volume_24h_fp": 308236.31,
-    "volume_fp": 715020.45
+    "volume_fp": 715209.6699999999
    },
    "ex_stats_first": {
     "open_interest_fp": 361279.01,
@@ -5444,9 +5655,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 138725.82,
+    "open_interest_fp": 139103.5,
     "volume_24h_fp": 88251.01,
-    "volume_fp": 153457.49
+    "volume_fp": 154423.14
    },
    "ex_stats_first": {
     "open_interest_fp": 72679.68,
@@ -7330,9 +7541,9 @@
     "volume_fp": 34.91
    },
    "ex_stats_close": {
-    "open_interest_fp": 326885.43,
+    "open_interest_fp": 326931.60000000003,
     "volume_24h_fp": 315939.55,
-    "volume_fp": 349041.48
+    "volume_fp": 349330.38999999996
    },
    "ex_stats_first": {
     "open_interest_fp": 40824.63,
@@ -8612,9 +8823,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 7171.76,
+    "open_interest_fp": 7190.36,
     "volume_24h_fp": 3430.86,
-    "volume_fp": 7349.43
+    "volume_fp": 7368.03
    },
    "ex_stats_first": {
     "open_interest_fp": 5226.63,
@@ -10722,9 +10933,9 @@
     "volume_fp": 47.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 90622.29,
+    "open_interest_fp": 90623.83,
     "volume_24h_fp": 48275.83,
-    "volume_fp": 118910.31
+    "volume_fp": 118911.85
    },
    "ex_stats_first": {
     "open_interest_fp": 58089.240000000005,
@@ -11107,9 +11318,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 59827.59,
+    "open_interest_fp": 59988.86,
     "volume_24h_fp": 22159.57,
-    "volume_fp": 66913.33
+    "volume_fp": 67074.6
    },
    "ex_stats_first": {
     "open_interest_fp": 39873.0,
@@ -13199,9 +13410,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 618418.75,
+    "open_interest_fp": 618607.97,
     "volume_24h_fp": 308236.31,
-    "volume_fp": 715020.45
+    "volume_fp": 715209.6699999999
    },
    "ex_stats_first": {
     "open_interest_fp": 324956.66000000003,
@@ -13410,9 +13621,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 145170.66,
+    "open_interest_fp": 145207.66,
     "volume_24h_fp": 111162.77,
-    "volume_fp": 149315.71000000002
+    "volume_fp": 149352.71000000002
    },
    "ex_stats_first": {
     "open_interest_fp": 35767.48,
@@ -13615,9 +13826,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 183843.98,
+    "open_interest_fp": 184473.69,
     "volume_24h_fp": 183314.32,
-    "volume_fp": 206877.18
+    "volume_fp": 207506.89
    },
    "ex_stats_first": {
     "open_interest_fp": 17402.36,
