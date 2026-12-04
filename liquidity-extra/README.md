@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 4, 12:50 PM ET. This run: 2 new, 0 not confirmed, 0 pending. Open alerts: 20.
+Updated Fri Dec 4, 1:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 20.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -21,7 +21,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 4 1:20AM | NCAAB | Merrimack vs Siena | moneyline: Siena | kalshi | $25k | -186 |  |  | +0.0c |  | pending |
 | Dec 4 1:20AM | NCAAB | Manhattan vs Fairfield | moneyline: Fairfield | kalshi | $26k | -335 |  |  | +0.0c |  | pending |
 | Dec 4 1:20AM | NCAAB | Columbia vs New Haven | moneyline: Columbia | kalshi | $28k | -400 |  |  | -1.0c |  | pending |
-| Dec 4 1:00AM | NCAAB | Purdue vs Iowa St. | moneyline: Iowa St. | kalshi | $144k | -317 |  |  | -1.0c |  | pending |
+| Dec 4 1:00AM | NCAAB | Purdue vs Iowa St. | moneyline: Iowa St. | kalshi | $144k | -317 |  |  | -2.0c |  | pending |
 | Dec 3 10:40PM | NCAAB | Kansas St. vs Seton Hall | moneyline: Seton Hall | kalshi | $48k | -376 |  |  | -4.0c |  | pending |
 | Dec 3 7:10PM | NCAAB | Missouri St. vs Arkansas St.: Spread | spread: NOT Arkansas St. wins by over 9.5 points | kalshi | $28k | +104 |  |  | -1.0c |  | L |
 | Dec 3 7:10PM | NCAAB | Wright St. vs Milwaukee | moneyline: Wright St. | kalshi | $62k | -163 |  | ❌ | +0.0c |  | W |
