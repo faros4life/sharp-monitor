@@ -1,4 +1,4 @@
-# Paper splits (updated 2026-12-04T03:50:35Z)
+# Paper splits (updated 2026-12-04T04:00:52Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
@@ -10,13 +10,13 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 | Fade Hard Rock-priced | scan | 2026-10-26 | 130-119-0 | -9.35 | -0.038 | -1.01 | CLOSED |
 | PM-global-priced, routed | a-priori | 2026-10-26 | 0-0-0 | +0.00 |  |  | OPEN |
 | Unders only | scan | 2026-10-26 | 139-108-0 | +14.94 | +0.060 | -0.90 | OPEN |
-| Combined filter | scan | 2026-10-26 | 157-147-0 | -8.33 | -0.027 | -1.98 | OPEN |
+| Combined filter | scan | 2026-10-26 | 158-147-0 | -7.39 | -0.024 | -1.98 | OPEN |
 | Priced -125 or worse | scan | 2026-10-26 | 22-28-0 | -10.57 | -0.211 | -2.59 | CLOSED |
-| College basketball | scan | 2026-10-26 | 626-523-0 | +27.57 | +0.024 | -1.19 | OPEN |
+| College basketball | scan | 2026-10-26 | 631-527-0 | +27.87 | +0.024 | -1.19 | OPEN |
 | Fade alerts sent 12-24h out | scan | 2026-10-26 | 111-90-0 | -17.75 | -0.088 | -1.12 | CLOSED |
 | Tier 2 core (paper) | tier | 2026-10-27 | 31-31-0 | -4.43 | -0.071 | -2.46 | CLOSED |
 | Evening sends, ex-Hard Rock | scan | 2026-10-26 | 35-27-0 | +3.47 | +0.056 | -2.00 | OPEN |
-| Muted midday (11 AM-2 PM ET) | scan | 2026-10-26 | 169-149-0 | +1.97 | +0.006 | -0.69 | OPEN |
+| Muted midday (11 AM-2 PM ET) | scan | 2026-10-26 | 169-150-0 | +0.97 | +0.003 | -0.71 | OPEN |
 | Liquidity totals, no sharp agree | scan | 2026-10-22 | 379-352-0 | +13.41 | +0.018 |  | OPEN |
 | Liquidity vs sharp (oppose) | scan | 2026-10-22 | 310-267-0 | -3.59 | -0.006 |  | CLOSED |
 | Liquidity spreads | scan | 2026-10-22 | 731-673-0 | -26.43 | -0.019 |  | CLOSED (by decision, 2026-10-27) |
@@ -30,18 +30,18 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 | NBA liquidity totals - evacuation | scan | 2026-10-28 | 45-48-0 | -4.44 | -0.048 |  | CLOSED |
 | NBA liquidity, price -129..-105 | scan | 2026-10-28 | 152-140-0 | -2.20 | -0.008 |  | OPEN |
 
-**All-history reference (every resulted play in the feed, not forward; read only):** Tier 2 core (paper) 38-34-0, -1.56u (-0.022/play); Evening sends, ex-Hard Rock 41-31-0, +4.61u (+0.064/play); Muted midday (11 AM-2 PM ET) 177-154-0, +3.67u (+0.011/play); Liquidity overnight (12-5 AM ET) 249-161-0, +4.63u (+0.011/play); Liquidity evening (5-8 PM ET) 470-402-0, -43.84u (-0.050/play)
+**All-history reference (every resulted play in the feed, not forward; read only):** Tier 2 core (paper) 38-34-0, -1.56u (-0.022/play); Evening sends, ex-Hard Rock 41-31-0, +4.61u (+0.064/play); Muted midday (11 AM-2 PM ET) 177-155-0, +2.67u (+0.008/play); Liquidity overnight (12-5 AM ET) 249-161-0, +4.63u (+0.011/play); Liquidity evening (5-8 PM ET) 470-402-0, -43.84u (-0.050/play)
 
 **Muted midday (11 AM-2 PM ET): breakdowns** (resulted plays only)
 
 | Cut | Group | Forward | All history |
 |---|---|---|---|
-| Book | hardrockbet | 93-73-0, +9.82u (+0.059/play), n=166 | 93-74-0, +8.82u (+0.053/play), n=167 |
+| Book | hardrockbet | 93-74-0, +8.82u (+0.053/play), n=167 | 93-75-0, +7.82u (+0.047/play), n=168 |
 | Book | novig | 36-27-0, +6.90u (+0.110/play), n=63 | 36-27-0, +6.90u (+0.110/play), n=63 |
 | Book | prophetx | 28-32-0, -7.49u (-0.125/play), n=60 | 33-33-0, -4.35u (-0.066/play), n=66 |
 | Book | kalshi | 12-17-0, -7.26u (-0.250/play), n=29 | 15-20-0, -7.70u (-0.220/play), n=35 |
 | Market | total over | 30-24-0, +2.71u (+0.050/play), n=54 | 34-25-0, +5.12u (+0.087/play), n=59 |
-| Market | spread | 92-77-0, +4.91u (+0.029/play), n=169 | 96-81-0, +4.20u (+0.024/play), n=177 |
+| Market | spread | 92-78-0, +3.91u (+0.023/play), n=170 | 96-82-0, +3.20u (+0.018/play), n=178 |
 | Market | total under | 47-48-0, -5.65u (-0.059/play), n=95 | 47-48-0, -5.65u (-0.059/play), n=95 |
 
 **Closed by decision:** Liquidity spreads: Closed by Peter, Oct 27, on Muse's complete-log read: 191 resulted, -32.15u (-0.17/play), negative in every time block and every lead window.
