@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 3, 7:00 PM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 19.
+Updated Thu Dec 3, 7:10 PM ET. This run: 2 new, 0 not confirmed, 0 pending. Open alerts: 21.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 3 7:10PM | NCAAB | Missouri St. vs Arkansas St.: Spread | spread: NOT Arkansas St. wins by over 9.5 points | kalshi | $28k | +104 |  |  | +0.0c |  | pending |
+| Dec 3 7:10PM | NCAAB | Wright St. vs Milwaukee | moneyline: Wright St. | kalshi | $62k | -163 |  | ❌ | +0.0c |  | pending |
 | Dec 3 6:00PM | NCAAB | UC Santa Barbara @ Cal State Bakersfield | moneyline: UCSB (0) | novig | $27k | -413 |  |  | +0.0c |  | pending |
 | Dec 3 7:10AM | NCAAB | Princeton vs Vermont | moneyline: Princeton | kalshi | $29k | -122 | ✅ novig |  | +5.0c |  | pending |
 | Dec 3 5:20AM | NCAAB | Weber St. vs Utah Tech | moneyline: Utah Tech | kalshi | $44k | -213 |  |  | +2.0c |  | pending |
@@ -208,5 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 27 2:40AM | NCAAB | Michigan vs Kansas St. | moneyline: Michigan | kalshi | $146k | -300 |  |  | +5.0c |  | W |
 | Nov 27 1:30AM | NCAAB | Texas vs Saint Mary's | moneyline: Texas | kalshi | $25k | -317 |  |  | -1.0c |  | W |
 | Nov 27 1:30AM | NCAAB | Charleston Southern vs East Tennessee St. | moneyline: East Tennessee St. | kalshi | $34k | -488 |  |  | -1.0c |  | L |
-| Nov 27 1:20AM | NCAAB | Texas St. vs Louisiana Tech | moneyline: Texas St. | kalshi | $26k | -194 |  |  | -4.0c |  | W |
-| Nov 27 1:20AM | NCAAB | Radford vs American | moneyline: American | kalshi | $27k | -300 |  |  | -1.0c |  | W |
