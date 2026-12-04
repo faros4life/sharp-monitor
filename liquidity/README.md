@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 3, 11:05 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 43.
+Updated Thu Dec 3, 11:10 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 38.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 2385-1848 (-45.27u flat) | rule met: 1430-1095
+**Record:** 2387-1851 (-46.35u flat) | rule met: 1431-1096
 
-**Fade (paper, betting against the print):** 1582-2112 (-189.11u flat, after fees)
+**Fade (paper, betting against the print):** 1585-2114 (-188.45u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -26,7 +26,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 3 4:30PM | NHL | Utah vs Vegas | moneyline: Vegas | kalshi | $26k | -163 | ✅ novig |  | +1.0c |  | pending |
 | Dec 3 4:16PM | NBA | Utah vs Portland: Spread | spread: Portland wins by over 10.5 points | kalshi | $61k | -104 |  |  | +0.0c | yes | pending |
 | Dec 3 4:16PM | NHL | Utah vs Vegas | moneyline: Utah | kalshi | $53k | +163 | ✅ prophetx |  | +0.0c |  | pending |
-| Dec 3 4:10PM | NFL | Kansas City vs Los Angeles R | moneyline: Kansas City | kalshi | $348k | -104 |  | ❌ | -3.0c | yes | pending |
+| Dec 3 4:10PM | NFL | Kansas City vs Los Angeles R | moneyline: Kansas City | kalshi | $348k | -104 |  | ❌ | -3.0c | yes | W |
 | Dec 3 4:06PM | NCAAF | Big 12 Championship: Utah vs Texas Tech | moneyline: Texas Tech | kalshi | $221k | +127 | ✅ novig,prophetx |  | +1.0c | yes | pending |
 | Dec 3 3:50PM | NCAAF | Texas Tech vs Utah: Spread | spread: NOT Utah wins by over 2.5 points | kalshi | $36k | +104 |  |  | +1.0c | yes | pending |
 | Dec 3 3:36PM | NHL | Washington vs Edmonton: Spread | spread: NOT Edmonton wins by over 1.5 goals | kalshi | $26k | -223 | ✅ novig |  | +1.0c |  | L |
@@ -42,7 +42,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 3 12:20PM | NHL | Colorado vs Detroit: Total Goals | total: NOT Over 5.5 goals scored | kalshi | $28k | +117 |  |  | +1.0c | yes | W |
 | Dec 3 12:20PM | NHL | New York I vs Philadelphia | moneyline: New York I | kalshi | $48k | -100 | ✅ novig,prophetx |  | +0.0c |  | W |
 | Dec 3 11:46AM | NHL | New Jersey vs Ottawa: Total Goals | total: NOT Over 5.5 goals scored | kalshi | $26k | +108 | ✅ novig |  | +1.0c | yes | L |
-| Dec 3 11:30AM | NFL | Kansas City vs Los Angeles R: Total Points | total: NOT Over 43.5 points | kalshi | $310k | -104 | ✅ novig |  | +1.0c |  | pending |
+| Dec 3 11:30AM | NFL | Kansas City vs Los Angeles R: Total Points | total: NOT Over 43.5 points | kalshi | $310k | -104 | ✅ novig |  | +1.0c |  | W |
 | Dec 3 11:20AM | NCAAF | Texas Tech vs Utah: Total Points | total: NOT Over 60.5 points | kalshi | $53k | +104 |  |  | +0.0c |  | pending |
 | Dec 3 11:16AM | NFL | Kansas City Chiefs @ Los Angeles Rams | total: Under 43.5 (43.5) | novig | $25k | -104 | ✅ prophetx |  | +1.0c | yes | pending |
 | Dec 3 10:40AM | NCAAF | North Dakota St. vs New Mexico: Spread | spread: New Mexico wins by over 7.5 points | kalshi | $25k | +104 |  |  | +4.0c | yes | pending |
@@ -55,11 +55,11 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 3 10:06AM | NHL | Colorado vs Detroit | moneyline: Detroit | kalshi | $61k | +133 |  |  | +1.0c |  | L |
 | Dec 3 9:40AM | NCAAF | Conference USA Championship: Jacksonville St. vs Liberty | moneyline: Liberty | kalshi | $98k | -488 | ✅ novig |  | -1.0c |  | pending |
 | Dec 3 9:25AM | NCAAF | Louisiana Tech vs Georgia Southern: Spread | spread: Georgia Southern wins by over 3.5 points | kalshi | $74k | +113 |  |  | +1.0c |  | pending |
-| Dec 3 9:25AM | NCAAF | Sun Belt Championship: Louisiana Tech vs Georgia Southern | moneyline: Georgia Southern | kalshi | $72k | -150 | ✅ prophetx |  | -1.0c |  | pending |
+| Dec 3 9:25AM | NCAAF | Sun Belt Championship: Louisiana Tech vs Georgia Southern | moneyline: Georgia Southern | kalshi | $72k | -150 | ✅ prophetx |  | +0.0c |  | pending |
 | Dec 3 9:16AM | NBA | Washington vs Miami: Total Points | total: NOT Over 231.5 points | kalshi | $29k | -108 |  |  | +0.0c |  | L |
 | Dec 3 9:16AM | NHL | Minnesota vs Los Angeles | moneyline: Minnesota | kalshi | $27k | -133 | ✅ novig |  | +2.0c |  | pending |
 | Dec 3 8:36AM | NHL | Utah vs Vegas: Spread | spread: NOT Vegas wins by over 1.5 goals | kalshi | $29k | -163 |  |  | -1.0c |  | pending |
-| Dec 3 8:26AM | NFL | Kansas City vs Los Angeles R: Spread | spread: NOT Kansas City wins by over 1.5 points | kalshi | $273k | -104 |  | ✅ | +4.0c |  | pending |
+| Dec 3 8:26AM | NFL | Kansas City vs Los Angeles R: Spread | spread: NOT Kansas City wins by over 1.5 points | kalshi | $273k | -104 |  | ✅ | +4.0c |  | L |
 | Dec 3 7:50AM | NHL | Chicago vs Nashville: Spread | spread: NOT Nashville wins by over 1.5 goals | kalshi | $27k | -138 | ✅ novig |  | +1.0c |  | L |
 | Dec 3 7:46AM | NHL | San Jose vs New York R: Spread | spread: NOT New York R wins by over 1.5 goals | kalshi | $41k | -163 |  |  | +0.0c |  | L |
 | Dec 3 7:46AM | NHL | Colorado vs Detroit: Spread | spread: NOT Colorado wins by over 1.5 goals | kalshi | $44k | -194 | ✅ novig |  | +1.0c |  | L |
@@ -90,7 +90,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 2 3:36PM | NBA | Memphis Grizzlies @ Detroit Pistons | moneyline: DET (0) | novig | $26k | -147 | ✅ kalshi | ❌ | +0.5c | yes | W |
 | Dec 2 3:16PM | NBA | Indiana vs Atlanta: Total Points | total: NOT Over 227.5 points | kalshi | $34k | -104 |  | ✅ | -2.0c | yes | L |
 | Dec 2 2:56PM | NBA | New York vs Milwaukee: Spread | spread: New York wins by over 7.5 points | kalshi | $43k | -108 | ✅ novig,prophetx | ❌ | -10.0c | yes | L |
-| Dec 2 2:16PM | NFL | Kansas City vs Los Angeles R | moneyline: Los Angeles R | kalshi | $214k | +117 | ✅ novig |  | +6.0c | yes | pending |
+| Dec 2 2:16PM | NFL | Kansas City vs Los Angeles R | moneyline: Los Angeles R | kalshi | $214k | +117 | ✅ novig |  | +6.0c | yes | L |
 | Dec 2 2:06PM | NBA | New York Knicks @ Milwaukee Bucks | spread: NYK -7.5 (7.5) | novig | $58k | -106 | ✅ kalshi | ❌ | +0.5c | yes | L |
 | Dec 2 1:50PM | NHL | Winnipeg vs Utah | moneyline: Winnipeg | kalshi | $29k | +117 |  |  | +2.0c |  | L |
 | Dec 2 1:30PM | NBA | Charlotte vs Boston: Spread | spread: NOT Boston wins by over 12.5 points | kalshi | $57k | -113 |  | ✅ | +0.0c |  | W |
@@ -99,7 +99,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 2 1:20PM | NBA | Indiana Pacers @ Atlanta Hawks | moneyline: ATL (0) | novig | $69k | -228 | ✅ kalshi,prophetx |  | -1.5c | yes | L |
 | Dec 2 1:10PM | NBA | Denver vs Philadelphia: Total Points | total: Over 228.5 points | kalshi | $28k | -100 |  | ✅ | +0.0c | yes | L |
 | Dec 2 1:05PM | NHL | Winnipeg vs Utah: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $30k | -117 | ✅ novig | ✅ | +2.0c |  | L |
-| Dec 2 12:15PM | NFL | Kansas City vs Los Angeles R: Total Points | total: Over 42.5 points | kalshi | $74k | -108 |  |  | +1.0c | yes | pending |
+| Dec 2 12:15PM | NFL | Kansas City vs Los Angeles R: Total Points | total: Over 42.5 points | kalshi | $74k | -108 |  |  | +1.0c | yes | L |
 | Dec 2 11:10AM | NHL | Pittsburgh vs St. Louis: Spread | spread: NOT St. Louis wins by over 1.5 goals | kalshi | $37k | -203 | ✅ novig |  | -1.0c |  | W |
 | Dec 2 10:30AM | NHL | Tampa Bay vs Montreal: Spread | spread: NOT Montreal wins by over 1.5 goals | kalshi | $26k | -223 | ✅ novig |  | -2.0c | yes | W |
 | Dec 2 9:46AM | NBA | Orlando vs Dallas | moneyline: Orlando | kalshi | $130k | +108 | ✅ prophetx |  | +1.0c |  | W |
