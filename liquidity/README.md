@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 4, 11:50 AM ET. This run: 2 new, 0 not confirmed, 0 pending. Open alerts: 45.
+Updated Fri Dec 4, 11:55 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 45.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -17,7 +17,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 4 10:50AM | NCAAF | Texas Tech vs Utah: Total Points | total: Over 61.5 points | kalshi | $38k | -104 | ✅ novig |  | +0.0c |  | pending |
 | Dec 4 10:35AM | NBA | Philadelphia vs Atlanta: Spread | spread: NOT Philadelphia wins by over 1.5 points | kalshi | $29k | -100 |  |  | +2.0c |  | pending |
 | Dec 4 10:15AM | NBA | San Antonio vs Dallas: Total Points | total: Over 224.5 points | kalshi | $28k | -100 | ✅ novig,prophetx | ✅ | +0.0c | yes | pending |
-| Dec 4 9:30AM | NCAAF | MAC Championship: Toledo vs Buffalo | moneyline: MAC Championship: Toledo | kalshi | $118k | -270 | ✅ novig |  | +1.0c | yes | pending |
+| Dec 4 9:30AM | NCAAF | MAC Championship: Toledo vs Buffalo | moneyline: MAC Championship: Toledo | kalshi | $118k | -270 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 4 7:50AM | NCAAF | Louisiana Tech @ Georgia Southern | spread: GASO -3.5 (-3.5) | novig | $39k | +108 |  |  | +1.0c | yes | pending |
 | Dec 4 7:36AM | NCAAF | Big Ten Championship: Indiana vs UCLA | moneyline: Big Ten Championship: Indiana | kalshi | $173k | -567 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 4 7:16AM | NHL | Buffalo vs Vancouver: Spread | spread: NOT Buffalo wins by over 1.5 goals | kalshi | $45k | -138 | ✅ novig |  | +0.0c |  | pending |
@@ -26,7 +26,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 4 6:05AM | NCAAF | Toledo vs Buffalo: Spread | spread: NOT Toledo wins by over 7.5 points | kalshi | $37k | -100 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 4 6:05AM | NCAAF | San Diego St. vs Boise St.: Spread | spread: NOT Boise St. wins by over 17.5 points | kalshi | $90k | -104 | ✅ prophetx |  | +0.0c |  | pending |
 | Dec 4 5:35AM | NHL | San Jose vs New York I | moneyline: New York I | kalshi | $25k | -163 | ✅ novig |  | -1.0c |  | pending |
-| Dec 4 3:20AM | NCAAF | American Conference Championship: North Texas vs UTSA | moneyline: UTSA | kalshi | $103k | -194 | ✅ novig |  | +0.0c | yes | pending |
+| Dec 4 3:20AM | NCAAF | American Conference Championship: North Texas vs UTSA | moneyline: UTSA | kalshi | $103k | -194 | ✅ novig |  | -2.0c | yes | pending |
 | Dec 4 2:20AM | NBA | San Antonio Spurs @ Dallas Mavericks | moneyline: SAS (0) | novig | $26k | -317 | ✅ kalshi |  | -1.0c | yes | pending |
 | Dec 4 2:20AM | NCAAF | Jacksonville State @ Liberty | moneyline: LIB (0) | novig | $34k | -456 | ✅ kalshi,prophetx |  | -0.5c | yes | pending |
 | Dec 4 2:20AM | NCAAF | Louisiana Tech @ Georgia Southern | moneyline: GASO (0) | novig | $36k | -147 |  |  | +2.0c |  | pending |
