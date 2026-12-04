@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 4, 10:50 AM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 15.
+Updated Fri Dec 4, 11:00 AM ET. This run: 2 new, 0 not confirmed, 0 pending. Open alerts: 17.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 4 11:00AM | NCAAB | Manhattan @ Fairfield | moneyline: Fairfield (0) | novig | $26k | -326 | ✅ kalshi |  | +0.0c |  | pending |
+| Dec 4 11:00AM | NCAAB | Columbia @ New Haven | moneyline: COLU (0) | novig | $26k | -413 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 4 10:00AM | NCAAB | Tennessee St. vs Grambling St. | moneyline: Tennessee St. | kalshi | $113k | -270 |  |  | +2.0c |  | pending |
 | Dec 4 1:30AM | NCAAB | Florida A&M vs Norfolk St. | moneyline: Norfolk St. | kalshi | $30k | -257 |  |  | +2.0c |  | pending |
 | Dec 4 1:30AM | NCAAB | Bradley vs North Texas | moneyline: North Texas | kalshi | $33k | -400 |  |  | -2.0c |  | pending |
@@ -208,5 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 27 9:30AM | NCAAB | Georgetown @ UCLA | moneyline: UCLA (0) | novig | $38k | -317 | ✅ kalshi |  | +0.5c |  | W |
 | Nov 27 9:30AM | NCAAB | Oregon vs Maryland | moneyline: Maryland | kalshi | $39k | -138 |  |  | +3.0c |  | L |
 | Nov 27 9:20AM | NCAAB | Texas @ Saint Mary's | moneyline: TEX (0) | novig | $27k | -300 | ✅ kalshi |  | +0.0c |  | W |
-| Nov 27 9:20AM | NCAAB | Charleston Southern @ East Tennessee State | moneyline: ETSU (0) | novig | $26k | -545 | ✅ kalshi |  | -3.0c |  | L |
-| Nov 27 9:20AM | NCAAB | Cincinnati @ Boston College | moneyline: CIN (0) | novig | $27k | -355 | ✅ kalshi | ❌ | +0.0c |  | W |
