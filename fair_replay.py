@@ -623,9 +623,10 @@ def _shard_load(sn, want_blobs=True):
             if 0 <= si < sn and len(u["parts"]) == u["n"] and (si not in best or stamp > best[si][0]):
                 best[si] = (stamp, u)
         if not want_blobs:
-            return {si: None for si in best}
+            yield from ((si, None) for si in best)
+            return
         out = {}
-        for si, (stamp, u) in best.items():
+        for si, (stamp, u) in sorted(best.items()):
             buf = b""
             for k in range(u["n"]):
                 box, uid = u["parts"][k]
@@ -635,8 +636,10 @@ def _shard_load(sn, want_blobs=True):
                 for part in m.walk():
                     if part.get_filename() == "shard.bin":
                         buf += part.get_payload(decode=True)
-            out[si] = pickle.loads(gzip.decompress(buf))
-        return out
+            blob = pickle.loads(gzip.decompress(buf))
+            del buf
+            yield si, blob   # one shard in memory at a time (all six at once killed the merge runner)
+        return
     finally:
         try:
             M.logout()
@@ -650,7 +653,7 @@ def _maybe_merge(sn):
     have = {}
     for _ in range(6):   # Gmail can take a moment to index the email this run just sent
         try:
-            have = _shard_load(sn, want_blobs=False)
+            have = dict(_shard_load(sn, want_blobs=False))
         except Exception as x:
             print(f"merge check failed: {type(x).__name__}")
         if len(have) == sn:
@@ -663,6 +666,33 @@ def _maybe_merge(sn):
                             "--ref", "main", "-f", f"replay_from={FROM:%Y-%m-%d}", "-f", "phase=merge",
                             "-f", f"per_league={os.environ.get('REPLAY_PER_LEAGUE', '')}", "-f", f"shard=0/{sn}"])
         print(f"merge run started: {r.returncode == 0}")
+
+
+def _map_alerts(todo):
+    # validation: map each alert to a fixture by team names and start
+    try:
+        A = json.load(open("alerts.json"))
+        idx = {}
+        for s, fid, f in todo:
+            idx.setdefault(s.strftime("%Y-%m-%dT%H"), []).append((fid, f))
+        for a in A["alerts"]:
+            st_ = tb.tparse(a.get("start_utc"))
+            if not st_:
+                continue
+            st_ = st_ if st_.tzinfo else st_.replace(tzinfo=timezone.utc)
+            g = sm._norm(a.get("game") or "")
+            for fid, f in idx.get(st_.strftime("%Y-%m-%dT%H"), []):
+                n1, n2 = sm._norm(f.get("n1") or ""), sm._norm(f.get("n2") or "")
+                if n1 and n2 and n1.split(" ")[0] in g and n2.split(" ")[0] in g:
+                    a["_fixture"] = fid
+                    break
+    except Exception as x:
+        A = {"alerts": []}
+        print(f"validation mapping skipped: {type(x).__name__}")
+    return A
+
+
+MERGED_VALID = {}
 
 
 def _winit(gb, mkmap):
@@ -869,44 +899,33 @@ def main():
         _maybe_merge(sn)
         return
     if phase == "merge":
-        got = _shard_load(int(os.environ.get("REPLAY_SHARDS", "6")))
-        for b in got.values():
+        sn_ = int(os.environ.get("REPLAY_SHARDS", "6"))
+        Am = _map_alerts(todo)
+        got = []
+        for si, b in _shard_load(sn_):
+            got.append(si)
+            for v, d in validate(b.pop("prints"), Am["alerts"]).items():
+                t_ = MERGED_VALID.setdefault(v, {"matched": 0, "checked": 0, "no_line": 0, "no_tick": 0})
+                for k in t_:
+                    t_[k] += d.get(k, 0)
             rows += b["rows"]
-            prints.update(b["prints"])
             games += b["games"]; nopin += b["nopin"]; errs += b["errs"]; nodl += b["nodl"]
             stopped = stopped or b["stopped"]
             for v, d in b["vdiag"].items():
                 tot = VDIAG.setdefault(v, {"games": 0, "with_markets": 0, "mapped_markets": 0, "outcomes_with_ticks": 0})
                 for k in tot:
                     tot[k] += d.get(k, 0)
+            del b
+            print(f"merge: shard {si} loaded, games so far {games}, memory available {_avail_mb()} MB")
         print(f"merge: {len(got)} shards, games {games}")
         if not got:
             print("merge: no shard found - no report sent")
             return
-        if len(got) < int(os.environ.get("REPLAY_SHARDS", "6")):
-            stopped = True   # report says partial; the missing shards are named in the log
-            print(f"missing shards: {sorted(set(range(int(os.environ.get('REPLAY_SHARDS', '6')))) - set(got))}")
-    # validation: map each alert to a fixture by team names and start
-    try:
-        A = json.load(open("alerts.json"))
-        idx = {}
-        for s, fid, f in todo:
-            idx.setdefault(s.strftime("%Y-%m-%dT%H"), []).append((fid, f))
-        for a in A["alerts"]:
-            st_ = tb.tparse(a.get("start_utc"))
-            if not st_:
-                continue
-            st_ = st_ if st_.tzinfo else st_.replace(tzinfo=timezone.utc)
-            g = sm._norm(a.get("game") or "")
-            for fid, f in idx.get(st_.strftime("%Y-%m-%dT%H"), []):
-                n1, n2 = sm._norm(f.get("n1") or ""), sm._norm(f.get("n2") or "")
-                if n1 and n2 and n1.split(" ")[0] in g and n2.split(" ")[0] in g:
-                    a["_fixture"] = fid
-                    break
-    except Exception as x:
-        A = {"alerts": []}
-        print(f"validation mapping skipped: {type(x).__name__}")
-    valid = validate(prints, A["alerts"])
+        if len(got) < sn_:
+            stopped = True
+            print(f"missing shards: {sorted(set(range(sn_)) - set(got))}")
+    A = _map_alerts(todo)
+    valid = MERGED_VALID if phase == "merge" else validate(prints, A["alerts"])
     for r in rows:
         r["result"] = settle(r)
     meta = (f"Games replayed {games} of {len(todo)} listed (no Pinnacle history: {nopin}, history errors: {errs}, not yet downloaded: {nodl}"
