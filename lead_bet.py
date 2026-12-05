@@ -372,6 +372,30 @@ def main():
             line(same, f"{lab_}: board money SAME side")
             line(opp, f"{lab_}: board money OTHER side")
             line(none_, f"{lab_}: no board money")
+            if lab_ != "all bets":
+                continue
+            # Dec 5: the SAME-side bucket broken down, to write the rule (task #35)
+            print("  board SAME side - breakdown")
+            for lg in fr.LEAGUES:
+                line([x for x in same if x["league"] == lg], f"   {lg}")
+            for m_ in ("spreads", "totals", "moneyline"):
+                line([x for x in same if x["market"] == m_], f"   {m_}")
+            if TARGET != "hr":
+                for v in VEN:
+                    line([x for x in same if x["venue"] == v], f"   bet {v}")
+
+            def gap(x):
+                t1 = cl.tp(x.get("move_utc"))
+                sd = str(x["side"]).upper()
+                ts = [t for t in bidx.get((x["fixture"], x["market"], sd)) or [] if t <= t1]
+                return (t1 - max(ts)).total_seconds() / 60 if ts and t1 else None
+            for lo, hi in ((0, 30), (30, 120), (120, 360), (360, 1440)):
+                line([x for x in same if gap(x) is not None and lo <= gap(x) < hi], f"   board {lo}-{hi} min before move")
+            for lo, hi in ((-99, 0), (0, 3), (3, 1e9)):
+                line([x for x in same if x.get("edge_at_bet") is not None and lo <= x["edge_at_bet"] < hi],
+                     f"   edge {lo if lo > -99 else '<'}..{hi if hi < 1e9 else '+'}%")
+            for lo, hi in ((1.5, 3), (3, 5), (5, 1e9)):
+                line([x for x in same if lo <= x["behind_pts"] < hi], f"   behind {lo}-{hi if hi < 1e9 else '+'} pts")
     except Exception as e:
         print(f"\nBETS BOARD BEFORE THE MOVE: failed ({type(e).__name__}: {str(e)[:120]})")
     print("\nBY HOW BIG THE LEAD WAS")
