@@ -56,6 +56,9 @@ SNAP_S = float(os.environ.get("LB_SNAP_S", "") or "0")
 # bet was placed 60 s after that tick, often minutes before the window closed. LB_CAUSAL=1 declares the move at the
 # FIRST tick where it reaches PIN_MIN, which is all a live system can know. Snapshot mode was always causal.
 CAUSAL = bool(os.environ.get("LB_CAUSAL"))
+# Dec 5: SNAP_PATH = in snapshot mode, measure the move from its starting point (the 30-minute low or high), as the
+# causal tick test does, instead of "now vs exactly 30 minutes ago" (which loses at every cadence).
+SNAP_PATH = bool(os.environ.get("LB_SNAP_PATH"))
 # Dec 5 (VALUE LAB package): SNAP_LEAD = also require the exchange lead at snapshot resolution (some exchange already
 # >= LEAD_MIN_PTS ahead of Pinnacle at the snapshot that opens the 30-minute window). SNAP_GAPS = real production
 # cadence: minutes between the live monitor's successful odds polls (measured from its own feed_health history),
@@ -171,12 +174,22 @@ def game(fid, f, lg, h, mkmap, start):
             stimes = [x[0] for x in snaps]
             for k in range(1, len(snaps)):
                 t, p = snaps[k]
-                j0 = bisect.bisect_right(stimes, t - WIN) - 1      # the latest snapshot at least 30 minutes back
-                if j0 < 0:
-                    continue
-                t_open, p0 = snaps[j0]
-                if p is None or p0 is None or abs(p - p0) < PIN_MIN or (t - t_open) > WIN * 2:
-                    continue
+                if SNAP_PATH:
+                    # the move measured from where it STARTED: the lowest (or highest) snapshot in the last 30 minutes
+                    win_ = [z for z in snaps[bisect.bisect_left(stimes, t - WIN):k] if z[1] is not None]
+                    if p is None or not win_:
+                        continue
+                    lo_, hi_ = min(win_, key=lambda z: z[1]), max(win_, key=lambda z: z[1])
+                    if max(p - lo_[1], hi_[1] - p) < PIN_MIN:
+                        continue
+                    t_open, p0 = lo_ if (p - lo_[1]) >= (hi_[1] - p) else hi_
+                else:
+                    j0 = bisect.bisect_right(stimes, t - WIN) - 1      # the latest snapshot at least 30 minutes back
+                    if j0 < 0:
+                        continue
+                    t_open, p0 = snaps[j0]
+                    if p is None or p0 is None or abs(p - p0) < PIN_MIN or (t - t_open) > WIN * 2:
+                        continue
                 d = p - p0
                 ldr, lead_v = "snapshot", 0.0
                 if SNAP_LEAD:

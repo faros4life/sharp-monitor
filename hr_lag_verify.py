@@ -46,9 +46,17 @@ def variants():
     if PART == "fast":
         # Dec 5 (Peter: "I think we have something"): the Board is what carries it, not the lead. Can a targeted poller
         # that watches only Board games catch it? Snapshots every 60 / 120 s, no lead, price 60 s after the snapshot.
-        return [("fast60", dict(SNAP_S=60, FOLLOW_S=60, SNAP_LEAD=False, SNAP_GAPS=[])),
-                ("fast120", dict(SNAP_S=120, FOLLOW_S=60, SNAP_LEAD=False, SNAP_GAPS=[])),
-                ("fast60lead", dict(SNAP_S=60, FOLLOW_S=60, SNAP_LEAD=True, SNAP_GAPS=[]))]
+        return [("fast60", dict(SNAP_S=60, FOLLOW_S=60, SNAP_LEAD=False, SNAP_GAPS=[], SNAP_PATH=False)),
+                ("fast120", dict(SNAP_S=120, FOLLOW_S=60, SNAP_LEAD=False, SNAP_GAPS=[], SNAP_PATH=False)),
+                ("fast60lead", dict(SNAP_S=60, FOLLOW_S=60, SNAP_LEAD=True, SNAP_GAPS=[], SNAP_PATH=False))]
+    if PART == "path":
+        # Dec 5: snapshots with the move measured from its start (what a 60-s watcher, or the fixed 5-min monitor, can do)
+        P = dict(SNAP_GAPS=[], SNAP_PATH=True)
+        return [("path60", dict(SNAP_S=60, FOLLOW_S=60, SNAP_LEAD=False, **P)),
+                ("path60lead", dict(SNAP_S=60, FOLLOW_S=60, SNAP_LEAD=True, **P)),
+                ("path60lead180", dict(SNAP_S=60, FOLLOW_S=180, SNAP_LEAD=True, **P)),
+                ("path300", dict(SNAP_S=300, FOLLOW_S=180, SNAP_LEAD=False, **P)),
+                ("path300lead", dict(SNAP_S=300, FOLLOW_S=180, SNAP_LEAD=True, **P))]
     if PART == "causal":
         # Dec 5: the look-ahead check - same tick definitions, move declared at the first tick that reaches 1.5 pts
         return [("base60", dict(LEAD_MIN_PTS=-1e9, FOLLOW_S=60, SNAP_S=0, CAUSAL=False)),
@@ -60,11 +68,11 @@ def variants():
         out = [("base60", dict(LEAD_MIN_PTS=-1e9, FOLLOW_S=60, SNAP_S=0, CAUSAL=False))]
         out += [(f"lead{d}", dict(LEAD_MIN_PTS=0.5, FOLLOW_S=d, SNAP_S=0, CAUSAL=False)) for d in DELAYS]
         return out
-    out = [(f"snap{d}", dict(SNAP_S=300, FOLLOW_S=d, SNAP_LEAD=False, SNAP_GAPS=[])) for d in DELAYS]
-    out += [("snaplead180", dict(SNAP_S=300, FOLLOW_S=180, SNAP_LEAD=True, SNAP_GAPS=[]))]
+    out = [(f"snap{d}", dict(SNAP_S=300, FOLLOW_S=d, SNAP_LEAD=False, SNAP_GAPS=[], SNAP_PATH=False)) for d in DELAYS]
+    out += [("snaplead180", dict(SNAP_S=300, FOLLOW_S=180, SNAP_LEAD=True, SNAP_GAPS=[], SNAP_PATH=False))]
     gaps = [float(x) for x in PROD_GAPS.split(",")]
-    out += [(f"prod{d}", dict(SNAP_S=300, FOLLOW_S=d, SNAP_LEAD=False, SNAP_GAPS=gaps)) for d in (60, 180, 300)]
-    out += [("prodlead180", dict(SNAP_S=300, FOLLOW_S=180, SNAP_LEAD=True, SNAP_GAPS=gaps))]
+    out += [(f"prod{d}", dict(SNAP_S=300, FOLLOW_S=d, SNAP_LEAD=False, SNAP_GAPS=gaps, SNAP_PATH=False)) for d in (60, 180, 300)]
+    out += [("prodlead180", dict(SNAP_S=300, FOLLOW_S=180, SNAP_LEAD=True, SNAP_GAPS=gaps, SNAP_PATH=False))]
     return out
 
 
@@ -190,7 +198,7 @@ def main():
     if not g:
         return
     cut = sorted(x["start_utc"] for x in g)[len(g) // 2]
-    base_clv = [x["clv_pct"] for x in g if x["variant"] in ("base60", "snap180", "fast60") and x.get("clv_pct") is not None]
+    base_clv = [x["clv_pct"] for x in g if x["variant"] in ("base60", "snap180", "fast60", "path60") and x.get("clv_pct") is not None]
     off = st.mean(base_clv) if base_clv else 0.0
     print(f"chronological split at game start {cut[:16]}Z (median of graded rows); venue-adjusted CLV = raw CLV minus "
           f"Hard Rock's mean raw CLV in this population's baseline ({off:+.2f}%)")
