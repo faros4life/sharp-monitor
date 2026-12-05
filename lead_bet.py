@@ -353,7 +353,22 @@ def main():
             ua, ub = st.mean(U(A)), st.mean(U(B))
             tag = f"  halves {ua:+.3f} / {ub:+.3f}" + ("   <= POSITIVE IN BOTH" if ua > 0 and ub > 0 else "")
         print(f"  {label:26s} n {len(xs):5d}  u/play {m:+.3f} [{m - 1.96 * se:+.3f},{m + 1.96 * se:+.3f}]  "
-              f"total {sum(u):+.1f}u  CLV {st.mean(cv) if cv else float('nan'):+.2f}%{tag}")
+              f"total {sum(u):+.1f}u  CLV {st.mean(cv) if cv else float('nan'):+.2f}%{tag}{games_tag(xs, u)}")
+
+    def games_tag(xs, u):
+        # Dec 5 (Muse's verification item 1): one game can carry several bets (spread, total, ML, alt lines, both
+        # move directions), and those results are correlated, so the per-bet CI above is too narrow. Print the
+        # distinct-game count and a game-clustered CI beside it - the per-bet figures are left exactly as they were.
+        tot, cnt = {}, {}
+        for x, ui in zip(xs, u):
+            k = x.get("fixture")
+            tot[k], cnt[k] = tot.get(k, 0.0) + ui, cnt.get(k, 0) + 1
+        G, n = len(tot), len(u)
+        if G < 2:
+            return f"  games {G}"
+        m = sum(u) / n
+        se = (sum((tot[k] - m * cnt[k]) ** 2 for k in tot) * G / (G - 1)) ** .5 / n
+        return f"  games {G} (clustered [{m - 1.96 * se:+.3f},{m + 1.96 * se:+.3f}])"
 
     print("\nBETTING " + ("HARD ROCK" if TARGET == "hr" else "THE BEST LAGGING EXCHANGE") + " BEHIND THE MOVE")
     line(g, "all")
