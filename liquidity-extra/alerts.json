@@ -1,6 +1,111 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-05T00:20:23Z",
+   "base_depth": 88311,
+   "best_price": 0.6267,
+   "best_price_american": -168,
+   "best_price_book": "kalshi",
+   "bid_improved": true,
+   "bid_improved_at_pending": true,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.61,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-04",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 10602,
+     "new_this_side": 37333,
+     "other_side": 3720,
+     "other_side_all_levels": 73541,
+     "ratio": 2.2,
+     "this_side": 8216,
+     "this_side_all_levels": 133275
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 71215.27,
+    "volume_24h_fp": 70080.25,
+    "volume_fp": 78701.0
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 2167.61,
+    "volume_24h_fp": 12860.88,
+    "volume_fp": 6682.81
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 69047.66,
+    "volume_24h_fp": 57219.37,
+    "volume_fp": 72018.19
+   },
+   "fade_price": 0.41,
+   "first_seen_utc": "2026-12-05T00:10:26Z",
+   "game": "Lafayette vs FDU",
+   "game_surge_books": [],
+   "game_x": 1.07,
+   "key": "kalshi|KXNCAAMBGAME-26DEC04LAFFDU|ml|1",
+   "lead_min": 160,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 37333,
+   "new_x": 2.48,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 71215.27,
+      "volume_24h_fp": 70080.25,
+      "volume_fp": 78701.0
+     },
+     "game_normal": 124127,
+     "game_x": 1.07,
+     "normal": 15054,
+     "now": 133275,
+     "type": "ML",
+     "x": 8.85
+    }
+   },
+   "norm_ready_books": 1,
+   "paper_only": false,
+   "price": 0.61,
+   "price_american": -156,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.54,
+   "prices_by_book": {},
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC04LAFFDU-FDU"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "no_match",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "FDU",
+   "side_label": "FDU",
+   "size_x": 8.85,
+   "start_source": "kalshi",
+   "start_utc": "2026-12-05T03:00:00Z",
+   "surge_books": [
+    "kalshi"
+   ],
+   "teams": [
+    "Lafayette",
+    "FDU"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-04T23:00:39Z",
    "base_depth": 15392,
    "best_price": 0.73,
@@ -50,8 +155,8 @@
     "volume": 347519.0
    },
    "ex_stats_close": {
-    "openInterest": 2734786.0,
-    "volume": 2998064.0
+    "openInterest": 3000080.0,
+    "volume": 3263358.0
    },
    "ex_stats_first": {
     "openInterest": 1342860.0,
@@ -264,7 +369,7 @@
    },
    "ex_stats_close": {
     "openInterest": 808253.0,
-    "volume": 898393.0
+    "volume": 907079.0
    },
    "ex_stats_first": {
     "openInterest": 784620.0,
@@ -481,9 +586,9 @@
     "volume_fp": 173.52
    },
    "ex_stats_close": {
-    "open_interest_fp": 63758.08,
-    "volume_24h_fp": 63215.299999999996,
-    "volume_fp": 67786.98
+    "open_interest_fp": 63955.04,
+    "volume_24h_fp": 67429.78,
+    "volume_fp": 67983.94
    },
    "ex_stats_first": {
     "open_interest_fp": 6126.04,
@@ -896,9 +1001,9 @@
     "volume_fp": 64.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 63758.08,
-    "volume_24h_fp": 63215.299999999996,
-    "volume_fp": 67786.98
+    "open_interest_fp": 63955.04,
+    "volume_24h_fp": 67429.78,
+    "volume_fp": 67983.94
    },
    "ex_stats_first": {
     "open_interest_fp": 4323.1900000000005,
@@ -1722,9 +1827,9 @@
     "volume_fp": 6.92
    },
    "ex_stats_close": {
-    "open_interest_fp": 8852.779999999999,
-    "volume_24h_fp": 8439.44,
-    "volume_fp": 9010.84
+    "open_interest_fp": 12053.41,
+    "volume_24h_fp": 8951.84,
+    "volume_fp": 12218.189999999999
    },
    "ex_stats_first": {
     "open_interest_fp": 90.74,
@@ -1897,9 +2002,9 @@
     "volume_fp": 12.77
    },
    "ex_stats_close": {
-    "open_interest_fp": 16503.34,
-    "volume_24h_fp": 16852.170000000002,
-    "volume_fp": 17547.92
+    "open_interest_fp": 16725.61,
+    "volume_24h_fp": 16877.05,
+    "volume_fp": 17770.190000000002
    },
    "ex_stats_first": {
     "open_interest_fp": 842.26,
