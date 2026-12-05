@@ -51,6 +51,12 @@ WIN = timedelta(minutes=30)
 # Pinnacle's fair % now vs 30 minutes ago, NO exchange-lead condition (invisible at that resolution), the venue
 # behind AT the snapshot, and the price taken LB_FOLLOW_S later (push, read, place by hand).
 SNAP_S = float(os.environ.get("LB_SNAP_S", "") or "0")
+# Dec 5 (VALUE LAB package): SNAP_LEAD = also require the exchange lead at snapshot resolution (some exchange already
+# >= LEAD_MIN_PTS ahead of Pinnacle at the snapshot that opens the 30-minute window). SNAP_GAPS = real production
+# cadence: minutes between the live monitor's successful odds polls (measured from its own feed_health history),
+# drawn in order per game from a seeded generator; polls only 9:00-24:00 ET as the monitor does.
+SNAP_LEAD = bool(os.environ.get("LB_SNAP_LEAD"))
+SNAP_GAPS = [float(x) for x in (os.environ.get("LB_SNAP_GAPS", "") or "").split(",") if x.strip()]
 VEN = [v for v in fr.VENUES if v != "hardrockbet"]
 HR = "hardrockbet"
 _MK = None
@@ -113,7 +119,7 @@ def game(fid, f, lg, h, mkmap, start):
                      "clv_pct": None if cf is None else round(100 * (cf * net - 1), 2),
                      "edge_at_bet": edge_now,
                      "n1": f.get("n1"), "n2": f.get("n2"), "start_utc": cl.iso(start),
-                     "move_utc": cl.iso(later[0])})
+                     "move_utc": cl.iso(later[0]), "trig_utc": cl.iso(ctx.get("t0") or later[0])})
 
     for mid, (s, typ, hcap, outs) in mkmap.items():
         # Dec 5 (Peter: "Is it open to all leagues we pay for"): moneylines were skipped, and in college basketball
@@ -140,18 +146,48 @@ def game(fid, f, lg, h, mkmap, start):
         ctx.update(mid=mid, a=a, b=b, typ=typ, hcap=hcap, done=done)
         if SNAP_S > 0:
             t0 = max(pp[0][0], start - timedelta(hours=24))
-            ts_, snaps = (int(t0.timestamp() // SNAP_S) + 1) * SNAP_S, []
-            while ts_ < start.timestamp():
-                tt = datetime.fromtimestamp(ts_, timezone.utc)
-                snaps.append((tt, ps.at(tt)))
-                ts_ += SNAP_S
-            back = max(1, int(round(WIN.total_seconds() / SNAP_S)))
-            for k in range(back, len(snaps)):
+            snaps = []
+            if SNAP_GAPS:
+                import random
+                import zoneinfo
+                et = zoneinfo.ZoneInfo("America/New_York")
+                rg = random.Random(f"{fid}|{mid}")
+                tt = t0 + timedelta(minutes=rg.uniform(0, max(SNAP_GAPS)))
+                while tt < start:
+                    if 9 <= tt.astimezone(et).hour:            # the monitor polls 9:00-24:00 ET only
+                        snaps.append((tt, ps.at(tt)))
+                    tt += timedelta(minutes=rg.choice(SNAP_GAPS))
+            else:
+                ts_ = (int(t0.timestamp() // SNAP_S) + 1) * SNAP_S
+                while ts_ < start.timestamp():
+                    tt = datetime.fromtimestamp(ts_, timezone.utc)
+                    snaps.append((tt, ps.at(tt)))
+                    ts_ += SNAP_S
+            stimes = [x[0] for x in snaps]
+            for k in range(1, len(snaps)):
                 t, p = snaps[k]
-                p0 = snaps[k - back][1]
-                if p is None or p0 is None or abs(p - p0) < PIN_MIN:
+                j0 = bisect.bisect_right(stimes, t - WIN) - 1      # the latest snapshot at least 30 minutes back
+                if j0 < 0:
+                    continue
+                t_open, p0 = snaps[j0]
+                if p is None or p0 is None or abs(p - p0) < PIN_MIN or (t - t_open) > WIN * 2:
                     continue
                 d = p - p0
+                ldr, lead_v = "snapshot", 0.0
+                if SNAP_LEAD:
+                    best = None
+                    for v_, s_ in vs.items():
+                        if v_ == HR:
+                            continue
+                        q_ = s_.at(t_open)
+                        if q_ is not None and (q_ - p0) * (1 if d > 0 else -1) >= LEAD_MIN_PTS:
+                            lv = (q_ - p0) * (1 if d > 0 else -1)
+                            if best is None or lv > best[1]:
+                                best = (v_, lv)
+                    if best is None:
+                        continue
+                    ldr, lead_v = best
+                ctx["t0"] = t_open
                 side = ("Over" if typ == "totals" else "1") if d > 0 else ("Under" if typ == "totals" else "2")
                 oid = (a if d > 0 else b)
                 key = (mid, side)
@@ -175,7 +211,7 @@ def game(fid, f, lg, h, mkmap, start):
                         pick = (nt, tv, bh)
                 if pick is None:
                     continue
-                emit(pick, (t, p), d, side, oid, key, "snapshot", 0.0)
+                emit(pick, (t, p), d, side, oid, key, ldr, lead_v)
             continue
         for i, (t, p) in enumerate(pp):
             if t >= start:
@@ -231,6 +267,7 @@ def game(fid, f, lg, h, mkmap, start):
                         pick = (nt, tv, bh)
                 if pick is None:
                     continue
+                ctx["t0"] = t
                 emit(pick, later, d, side, oid, key, v, lead)
     return bets, rev
 

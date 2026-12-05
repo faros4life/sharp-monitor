@@ -1,0 +1,297 @@
+#!/usr/bin/env python3
+"""VALUE LAB VERIFICATION PACKAGE - the Hard Rock lag test  (Dec 5, 2026)
+
+Muse's package (relayed by Peter, outside review concurring): research approved, live NOT approved; verify before any
+live step. This file answers items 1-7 on ONE game population: the cached games (newest 300 per league, as every
+lead_bet run today) that the Bets Board covered (any board alert on the game), SPREADS only - the market of the
++0.204 / n481 headline. Free: history cache and ESPN results only. No OddsPapi billable call.
+
+PART=tick  (second-level ticks, as the headline)
+  base60       Pinnacle move + Hard Rock still behind 60 s later. NO exchange-lead condition (needs only some exchange
+               quoting 15 s before, so the population matches).
+  lead{D}      + exchange >= 0.5 pts ahead 15 s before the move; Hard Rock read and priced D s after (15..300).
+               lead60 = the headline definition.
+  Board split ("+Board" = Bets Board money on the same side within the 24 h before the move) is applied to every
+  variant, so baseline / +lead / +Board / all three come from the same games.
+  Diagnostics on lead60: lead age (how long before the move the leading exchange's quote had last changed), Hard Rock
+  quote age at the bet, duplicate exposure (alt lines on the same game and direction), timestamps used.
+PART=snap  (what a polling monitor sees)
+  snap{D}      5-minute grid, no lead, price D s after the snapshot
+  snaplead180  5-minute grid WITH the lead seen at snapshot resolution, price 180 s later
+  prod{D}      the REAL production cadence (gaps between the monitor's successful polls, measured from its own
+               feed_health history), 9:00-24:00 ET only, no lead, price D s later; prodlead180 with the lead.
+Counts and units only.
+"""
+import json
+import os
+import statistics as st
+from collections import Counter, defaultdict
+from datetime import timedelta
+
+import clv_ledger as cl
+import fair_replay as fr
+import hist_cache as hc
+import lead_bet as lb
+
+PART = (os.environ.get("VER_PART", "") or "tick").strip().lower()
+DELAYS = (15, 30, 60, 120, 180, 300)
+# Real production cadence, measured Dec 5 from 123 successful odds polls in the monitor's feed_health history
+# (Dec 4 17:20 - Dec 5 16:30 UTC): median 9.8 min, p25 5.2, p75 10.0, max 10.3. Runs fire every ~5 minutes, but a sport
+# is skipped when its last poll is a few seconds under 5 minutes old, so about half the runs poll nothing.
+PROD_GAPS = os.environ.get("VER_PROD_GAPS", "") or "5.1,5.2,5.2,5.2,5.3,9.8,9.9,10.0,10.0,10.1"
+_MK = None
+
+
+def variants():
+    if PART == "tick":
+        out = [("base60", dict(LEAD_MIN_PTS=-1e9, FOLLOW_S=60, SNAP_S=0))]
+        out += [(f"lead{d}", dict(LEAD_MIN_PTS=0.5, FOLLOW_S=d, SNAP_S=0)) for d in DELAYS]
+        return out
+    out = [(f"snap{d}", dict(SNAP_S=300, FOLLOW_S=d, SNAP_LEAD=False, SNAP_GAPS=[])) for d in DELAYS]
+    out += [("snaplead180", dict(SNAP_S=300, FOLLOW_S=180, SNAP_LEAD=True, SNAP_GAPS=[]))]
+    gaps = [float(x) for x in PROD_GAPS.split(",")]
+    out += [(f"prod{d}", dict(SNAP_S=300, FOLLOW_S=d, SNAP_LEAD=False, SNAP_GAPS=gaps)) for d in (60, 180, 300)]
+    out += [("prodlead180", dict(SNAP_S=300, FOLLOW_S=180, SNAP_LEAD=True, SNAP_GAPS=gaps))]
+    return out
+
+
+def _winit(mk):
+    global _MK
+    _MK = mk
+    lb._winit(mk)
+
+
+def _last_change(series, when):
+    """Time of the last recorded change at or before `when` (the history keeps a price only when it CHANGES)."""
+    t = [x[0] for x in series]
+    import bisect
+    i = bisect.bisect_right(t, when) - 1
+    return t[i] if i >= 0 else None
+
+
+def _one(item):
+    s, fid, f = item
+    try:
+        h = hc.get_hist(fid, ["pinnacle"] + lb.VEN + [lb.HR], s)
+        if isinstance(h, dict) and h.get("_error"):
+            return []
+        out = []
+        lb.TARGET = "hr"
+        for name, cfg in variants():
+            for k, v in cfg.items():
+                setattr(lb, k, v)
+            b, _ = lb.game(fid, f, f["lg"], h, _MK, s)
+            for r in b:
+                r["variant"] = name
+                if name == "lead60":
+                    # item 5 / item 6 diagnostics, read from the same history
+                    mk = _MK[r["mid"]]
+                    ser = {}
+
+                    def S(book, oid, _mid=r["mid"]):
+                        k = (id(book), oid)
+                        if k not in ser:
+                            ser[k] = fr.series(((book.get(_mid) or {}).get("outcomes") or {}).get(oid) or {})
+                        return ser[k]
+                    trig = cl.tp(r["trig_utc"])
+                    bet_t = cl.tp(r["move_utc"]) + timedelta(seconds=60)
+                    lbk = cl.book_markets(h, r["leader"]) or {}
+                    lc = [_last_change(S(lbk, o), trig - timedelta(seconds=15)) for o in mk[3]]
+                    lc = [x for x in lc if x]
+                    r["lead_age_s"] = (trig - timedelta(seconds=15) - max(lc)).total_seconds() if lc else None
+                    hbk = cl.book_markets(h, lb.HR) or {}
+                    hc_ = [_last_change(S(hbk, o), bet_t) for o in mk[3]]
+                    hc_ = [x for x in hc_ if x]
+                    r["hr_age_s"] = (bet_t - max(hc_)).total_seconds() if hc_ else None
+                    pbk = cl.book_markets(h, "pinnacle") or {}
+                    pc = [_last_change(S(pbk, o), trig) for o in mk[3]]
+                    pc = [x for x in pc if x]
+                    r["pin_age_s"] = (trig - max(pc)).total_seconds() if pc else None
+            out += b
+        return out
+    except Exception as e:
+        return [{"variant": "_error", "err": type(e).__name__}]
+
+
+def main():
+    mk_all = json.load(open(cl.MKFILE))["m"]
+    mk = {k: v for k, v in mk_all.items() if v[1] == "spreads"}
+    import respected as rm
+    bidx, bst = rm.board_index()
+    covered = {k[0] for k in bidx}
+    fx = fr.fixtures()
+    from datetime import datetime, timezone
+    now = datetime.now(timezone.utc)
+    todo = sorted((cl.tp(f["start"]), fid, f) for fid, f in fx.items()
+                  if f.get("lg") in fr.LEAGUES and cl.tp(f.get("start"))
+                  and fr.FROM <= cl.tp(f["start"]) <= now - hc.FINAL_AFTER and hc.have(fid, "pinnacle"))
+    keep = []
+    for lg in fr.LEAGUES:
+        keep += sorted((x for x in todo if x[2].get("lg") == lg), key=lambda x: x[0], reverse=True)[:300]
+    pop = sorted((x for x in keep if x[1] in covered), key=lambda x: x[0])
+    per = int(os.environ.get("REPLAY_PER_LEAGUE", "") or "0")
+    if 0 < per < 300:
+        pop = [x for lg in fr.LEAGUES for x in [y for y in pop if y[2]["lg"] == lg][:per]]
+    print(f"VERIFY part={PART}: population = cached games (newest 300/league) that the Bets Board covered, SPREADS only")
+    print(f"  games: {len(pop)} (" + ", ".join(f"{lg} {sum(1 for x in pop if x[2]['lg'] == lg)}" for lg in fr.LEAGUES)
+          + f"); board alerts indexed {bst.get('indexed', 0)}")
+    print(f"  variants: {[n for n, _ in variants()]}", flush=True)
+
+    import multiprocessing as mp
+    from concurrent.futures import ProcessPoolExecutor, as_completed
+    rows, done, pending, width = [], 0, list(pop), max(1, min(3, os.cpu_count() or 2))
+    while pending:
+        exe = ProcessPoolExecutor(width, mp_context=mp.get_context("spawn"), initializer=_winit, initargs=(mk,))
+        futs = {exe.submit(_one, it): it for it in (pending if width > 1 else pending[:1])}
+        left = [] if width > 1 else pending[1:]
+        for fu in as_completed(futs):
+            try:
+                rows += fu.result()
+            except Exception:
+                if width > 1:
+                    left.append(futs[fu])
+                continue
+            done += 1
+            if done % 200 == 0:
+                print(f"  {done} games, {len(rows)} rows", flush=True)
+        exe.shutdown(wait=False, cancel_futures=True)
+        if left and width > 1:
+            width = max(1, width // 2)
+        pending = left
+    errs = Counter(r["err"] for r in rows if r.get("variant") == "_error")
+    rows = [r for r in rows if r.get("variant") != "_error"]
+    if errs:
+        print(f"  game errors: {dict(errs)}")
+
+    for r in rows:
+        r["result"] = fr.settle(r)
+        sd = str(r["side"]).upper()
+        t1 = cl.tp(r["move_utc"])
+        ts = bidx.get((r["fixture"], r["market"], sd)) or []
+        osd = {"1": "2", "2": "1"}.get(sd)
+        to = bidx.get((r["fixture"], r["market"], osd)) or []
+        r["board"] = ("same" if any(t1 - timedelta(hours=24) <= t <= t1 for t in ts)
+                      else "other" if any(t1 - timedelta(hours=24) <= t <= t1 for t in to) else "none")
+    g = [r for r in rows if r.get("result") in ("W", "L", "P")]
+    print(f"rows {len(rows)}, graded {len(g)}, ungraded {len(rows) - len(g)}")
+    if not g:
+        return
+    cut = sorted(x["start_utc"] for x in g)[len(g) // 2]
+    base_clv = [x["clv_pct"] for x in g if x["variant"] in ("base60", "snap180") and x.get("clv_pct") is not None]
+    off = st.mean(base_clv) if base_clv else 0.0
+    print(f"chronological split at game start {cut[:16]}Z (median of graded rows); venue-adjusted CLV = raw CLV minus "
+          f"Hard Rock's mean raw CLV in this population's baseline ({off:+.2f}%)")
+
+    def U(x):
+        return (x["entry_dec_after_fee"] - 1) if x["result"] == "W" else (0.0 if x["result"] == "P" else -1.0)
+
+    def line(xs, label, full=False):
+        if len(xs) < 20:
+            print(f"  {label:34s} n {len(xs):4d} - too few")
+            return
+        u = [U(x) for x in xs]
+        m, se = st.mean(u), (st.stdev(u) / len(u) ** .5 if len(u) > 1 else 0)
+        cv = [x["clv_pct"] for x in xs if x.get("clv_pct") is not None]
+        A = [x for x in xs if x["start_utc"] < cut]
+        B = [x for x in xs if x["start_utc"] >= cut]
+
+        def half(z):
+            if not z:
+                return "   -   "
+            c = [x["clv_pct"] for x in z if x.get("clv_pct") is not None]
+            return f"{st.mean([U(x) for x in z]):+.3f}/{(st.mean(c) - off) if c else float('nan'):+.2f}% n{len(z)}"
+        games = len({x["fixture"] for x in xs})
+        wins = sum(1 for x in xs if x["result"] == "W")
+        dec = sum(1 for x in xs if x["result"] in ("W", "L"))
+        print(f"  {label:34s} n {len(xs):4d} games {games:4d}  win {100 * wins / dec if dec else 0:4.1f}%  "
+              f"ROI {100 * m:+5.1f}% [{100 * (m - 1.96 * se):+.1f},{100 * (m + 1.96 * se):+.1f}]  {sum(u):+6.1f}u  "
+              f"CLV raw {st.mean(cv) if cv else float('nan'):+.2f}% adj {(st.mean(cv) - off) if cv else float('nan'):+.2f}%  "
+              f"beat close {100 * sum(1 for c in cv if c > 0) / len(cv) if cv else 0:4.1f}%")
+        if full:
+            print(f"  {'':34s} halves (ROI u/play / adj CLV): 1st {half(A)} | 2nd {half(B)}")
+
+    def dedupe(xs):
+        """One bet per game and direction (alt spreads on the same game and side are the same exposure)."""
+        seen, out = set(), []
+        for x in sorted(xs, key=lambda z: z["move_utc"]):
+            k = (x["fixture"], x["side"])
+            if k not in seen:
+                seen.add(k)
+                out.append(x)
+        return out
+
+    V = defaultdict(list)
+    for x in g:
+        V[x["variant"]].append(x)
+
+    if PART == "tick":
+        hd = [x for x in V["lead60"] if x["board"] == "same"]
+        print("\n" + "=" * 110 + "\nITEM 1 - THE HEADLINE (lead60 + Board same side, spreads): every bet")
+        line(hd, "all", full=True)
+        for lg in fr.LEAGUES:
+            line([x for x in hd if x["league"] == lg], f"  {lg}", full=True)
+        print("  duplicate exposure: one bet per game and direction")
+        line(dedupe(hd), "deduped", full=True)
+        per_game = Counter((x["fixture"], x["side"]) for x in hd)
+        print(f"  bets per game-direction: {dict(sorted(Counter(per_game.values()).items()))}")
+
+        print("\nITEMS 2-3 - SIGNAL ISOLATION, same games, spreads, Hard Rock read and priced 60 s after the move")
+        print("  (both halves shown: ROI per play / venue-adjusted CLV)")
+        for lab, xs in (("1 baseline: move + stale HR", V["base60"]),
+                        ("2 baseline + exchange lead", V["lead60"]),
+                        ("3 baseline + Board", [x for x in V["base60"] if x["board"] == "same"]),
+                        ("4 all three (headline)", [x for x in V["lead60"] if x["board"] == "same"]),
+                        ("  baseline, Board OTHER side", [x for x in V["base60"] if x["board"] == "other"]),
+                        ("  baseline, no Board", [x for x in V["base60"] if x["board"] == "none"])):
+            line(xs, lab, full=True)
+            line(dedupe(xs), "    deduped", full=True)
+
+        print("\nITEM 4 - EXECUTION DELAY (exchange lead + Board, spreads): Hard Rock read and priced D seconds after")
+        for d in DELAYS:
+            line([x for x in V[f"lead{d}"] if x["board"] == "same"], f"delay {d:3d}s", full=True)
+        print("  same, without the Board condition")
+        for d in DELAYS:
+            line(V[f"lead{d}"], f"delay {d:3d}s, no Board filter")
+
+        print("\nITEM 5 - IS THE EXCHANGE LEAD REAL? lead age = how long before the move the leading exchange's quote "
+              "had last CHANGED")
+        la = [x for x in hd if x.get("lead_age_s") is not None]
+        if la:
+            qs = sorted(x["lead_age_s"] for x in la)
+            print(f"  lead age seconds: median {qs[len(qs) // 2]:.0f}, p10 {qs[len(qs) // 10]:.0f}, "
+                  f"p90 {qs[9 * len(qs) // 10]:.0f}  (n {len(qs)})")
+        for lo, hi, lab in ((0, 15, "changed < 15 s before (latency-risk zone)"), (15, 60, "15-60 s"),
+                            (60, 600, "1-10 min"), (600, 1e12, "> 10 min (stale exchange quote)")):
+            line([x for x in la if lo <= x["lead_age_s"] < hi], f"  {lab}")
+        pa = sorted(x["pin_age_s"] for x in hd if x.get("pin_age_s") is not None)
+        if pa:
+            print(f"  Pinnacle's previous recorded change before the move: median {pa[len(pa) // 2]:.0f} s before")
+        print("  by leading exchange")
+        for v in lb.VEN:
+            line([x for x in hd if x["leader"] == v], f"  led by {v}")
+
+        print("\nITEM 6 - STALE / UNAVAILABLE HARD ROCK PRICES: Hard Rock quote age at the bet (last recorded change)")
+        ha = [x for x in hd if x.get("hr_age_s") is not None]
+        if ha:
+            qs = sorted(x["hr_age_s"] for x in ha)
+            print(f"  HR quote age at bet: median {qs[len(qs) // 2] / 60:.1f} min, p90 {qs[9 * len(qs) // 10] / 60:.1f} min")
+        for lo, hi, lab in ((0, 300, "HR changed < 5 min before bet"), (300, 3600, "5-60 min"),
+                            (3600, 6 * 3600, "1-6 h"), (6 * 3600, 1e12, "> 6 h (possibly stale/unavailable)")):
+            line([x for x in ha if lo <= x["hr_age_s"] < hi], f"  {lab}")
+        print("  timestamps used (code audit): trigger, move end and Hard Rock price all at or before the bet time; Board "
+              "alert at or before the move; fair at bet = Pinnacle at the bet time; close = Pinnacle 1 min before start "
+              "(CLV only); grading = final score only.")
+    else:
+        print("\n" + "=" * 110 + "\nITEMS 3-4 - SNAPSHOT VERSIONS (spreads, same games); Board split on each")
+        for name in [n for n, _ in variants()]:
+            xs = V[name]
+            print(f"  -- {name}")
+            line(xs, "all", full=True)
+            line([x for x in xs if x["board"] == "same"], "Board SAME side", full=True)
+            line(dedupe([x for x in xs if x["board"] == "same"]), "Board SAME side, deduped", full=True)
+            line([x for x in xs if x["board"] == "other"], "Board OTHER side")
+        print("  ITEM 7 = prod* rows: real poll gaps " + PROD_GAPS + " min, 9:00-24:00 ET, price D s after the poll")
+
+
+if __name__ == "__main__":
+    main()
