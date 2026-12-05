@@ -99,27 +99,40 @@ def setup():
             print(f"   dropped {n:5d}  {k[1]} | {k[2]}")
     json.dump({"fixtures": out, "note": "tennis/soccer/MMA fixtures for the big-gap research test (Dec 5)"},
               open(FXFILE, "w"), separators=(",", ":"))
+    calls += markets(now)
+    print(f"\nbillable OddsPapi requests this run: {calls}")
+
+
+def markets(now):
+    """One billable /markets call. Every period is stored with its label, and the period the test uses is picked per sport
+    and printed. Dec 5 smoke: soccer's "result" period is NOT the 90-minute market (Pinnacle came back empty on every
+    soccer game once the cache kept only those ids) - soccer's full-time markets carry their own period label."""
     d = cl.api("/markets", True)
-    calls += 1
-    m, shape = {}, {}
+    m, per, shape = {}, {}, {}
     for x in d if isinstance(d, list) else []:
-        if x.get("sportId") in SPORTS.values() and str(x.get("period")) == "result" \
-                and x.get("marketType") in ("moneyline", "spreads", "totals") and not x.get("playerProp"):
+        if x.get("sportId") in SPORTS.values() and x.get("marketType") in ("moneyline", "spreads", "totals") \
+                and not x.get("playerProp"):
             outs = {str(o["outcomeId"]): o.get("outcomeName") for o in x.get("outcomes") or []}
             m[str(x["marketId"])] = [x["sportId"], x["marketType"], float(x.get("handicap") or 0), outs]
-            k = (x["sportId"], x["marketType"], len(outs))
+            per[str(x["marketId"])] = str(x.get("period"))
+            k = (x["sportId"], str(x.get("period")), x["marketType"], len(outs))
             shape[k] = shape.get(k, 0) + 1
+    pick = {str(sid): "result" for sid in SPORTS.values()}
+    if "101" in per:                      # OddsPapi soccer full-time 1X2 (their settlements example) sets soccer's period
+        pick["10"] = per["101"]
     os.makedirs("clv", exist_ok=True)
-    json.dump({"fetched": cl.iso(now), "note": "OddsPapi market ids, tennis/soccer/MMA full-match: public reference data",
-               "m": m}, open(MKFILE, "w"), separators=(",", ":"))
-    print("\nmarkets kept (sportId, type, outcomes): count")
+    json.dump({"fetched": cl.iso(now), "note": "OddsPapi market ids, tennis/soccer/MMA: public reference data",
+               "m": m, "period": per, "pick": pick}, open(MKFILE, "w"), separators=(",", ":"))
+    print("\nmarkets (sportId, period, type, outcomes): count   [* = period the test uses]")
     for k in sorted(shape):
-        print(f"   {k}: {shape[k]}")
-    print(f"\nbillable OddsPapi requests this run: {calls}")
+        print(f"   {'*' if pick.get(str(k[0])) == k[1] else ' '} {k}: {shape[k]}")
+    print(f"period picked per sport: {pick}")
+    return 1
 
 
 # ------------------------------------------------------------------ grading (billable, cached, capped)
 _SPENT = [0]
+_ERRS = []
 
 
 def settlement(fid):
@@ -138,6 +151,14 @@ def settlement(fid):
         return None
     _SPENT[0] += 1
     if not isinstance(d, dict) or d.get("_error"):
+        if len(_ERRS) < 3:   # say WHY (error code and the API's own error label only - never a key or a URL)
+            b = d.get("_body", "") if isinstance(d, dict) else ""
+            try:
+                b = json.loads(b).get("error", {}) if b else {}
+                b = b.get("code") if isinstance(b, dict) else b
+            except Exception:
+                b = "unparsed"
+            _ERRS.append((d.get("_error") if isinstance(d, dict) else type(d).__name__, b))
         return None
     os.makedirs(hc.DIR, exist_ok=True)
     json.dump(d, open(p, "w"), separators=(",", ":"))
@@ -209,7 +230,10 @@ def report(g, tgt):
 def run():
     t0 = time.time()
     fx = json.load(open(FXFILE))["fixtures"]
-    m_all = json.load(open(MKFILE))["m"]
+    mf = json.load(open(MKFILE))
+    pick = mf.get("pick")
+    m_all = {k: v for k, v in mf["m"].items() if not pick or mf["period"].get(k) == pick.get(str(v[0]))}
+    print(f"markets used: {len(m_all)} (period per sport {pick})")
     if hc.KEEP is not None:
         hc.KEEP = set(hc.KEEP) | set(m_all)    # keep these sports' markets in the cache (incl. 3-way, for coverage)
     mk2 = {k: v for k, v in m_all.items() if len(v[3]) == 2}   # the test itself is two-way only
@@ -266,6 +290,9 @@ def run():
         print(f"  {lg:7s} fixtures {c['fixtures']:5d}  Pinnacle {c['pinnacle']:5d}   " +
               "  ".join(f"{v} {c[v][0]}|{c[v][1]}|{c[v][2]}" for v in [HR] + VEN))
 
+    print("history answers per book, BEFORE trimming (markets | empty):",
+          {b: f"{v['markets']}|{v['empty']}" for b, v in hc.BOOK_STATS.items()})
+
     fids = sorted({r["fixture"] for r in bets})
     print(f"\ntriggers: {len(bets)} on {len(fids)} fixtures; grading by OddsPapi settlements (cap {SETTLE_MAX} paid calls)",
           flush=True)
@@ -282,10 +309,15 @@ def run():
             continue
         r["u"] = u
         graded.append(r)
-    print(f"graded {len(graded)} of {len(bets)} ({why}); paid settlement calls this run: {_SPENT[0]}")
+    print(f"graded {len(graded)} of {len(bets)} ({why}); paid settlement calls this run: {_SPENT[0]}"
+          + (f"; settlement errors (first {len(_ERRS)}): {_ERRS}" if _ERRS else ""))
     for tgt in ("hr", "exchange"):
         report([x for x in graded if x["target"] == tgt], tgt)
 
 
 if __name__ == "__main__":
-    (setup if (os.environ.get("OS_PHASE") or "run").strip().lower() == "setup" else run)()
+    ph = (os.environ.get("OS_PHASE") or "run").strip().lower()
+    if ph == "markets":
+        print(f"billable OddsPapi requests this run: {markets(datetime.now(timezone.utc))}")
+    else:
+        (setup if ph == "setup" else run)()

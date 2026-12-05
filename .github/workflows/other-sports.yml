@@ -2,6 +2,7 @@ name: other-sports
 # Dec 5, 2026 (Peter: "Add tennis soccer and mma. For these since we pay"). The big-gap test on tennis, soccer and UFC.
 # RESEARCH ONLY - executor.py's sport ban is unchanged. Counts and units in the log; nothing financial.
 #   phase=setup  billable, about 41 OddsPapi requests: fixtures + market ids, committed as public reference data
+#   phase=markets  billable, 1 request: market ids only (with their period labels)
 #   phase=run    free history, then OddsPapi settlements to grade (billable, cached, capped by settle_max)
 # contents: write because billable OddsPapi calls reserve credits through the credit gate (a git push).
 on:
@@ -30,12 +31,12 @@ jobs:
           python-version: "3.12"
       - run: pip install -q cryptography
       - name: Restore this test's own history cache
-        if: inputs.phase != 'setup'
+        if: inputs.phase == 'run'
         uses: actions/cache/restore@v4
         with:
           path: oscache
-          key: othsp-none
-          restore-keys: othsp-
+          key: othsp2-none
+          restore-keys: othsp2-
       - name: Run
         timeout-minutes: 150
         env:
@@ -53,13 +54,13 @@ jobs:
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python -u other_sports.py
       - name: Save the history cache (also after a timeout, so downloads are never lost)
-        if: always() && inputs.phase != 'setup'
+        if: always() && inputs.phase == 'run'
         uses: actions/cache/save@v4
         with:
           path: oscache
-          key: othsp-${{ github.run_id }}
+          key: othsp2-${{ github.run_id }}
       - name: Commit reference data
-        if: inputs.phase == 'setup'
+        if: inputs.phase == 'setup' || inputs.phase == 'markets'
         run: |
           git add oddspapi/fixtures_other.json clv/markets_other.json
           git commit -m "tennis/soccer/MMA fixtures and market ids for the big-gap test" || exit 0
