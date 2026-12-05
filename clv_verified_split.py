@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""CLV MEASUREMENT FIX - part 1: WHICH REPORTED CLV FIGURES ARE INFLATED, AND BY HOW MUCH.
+(Dec 4, 2026; Peter: "CLV fix first in queue", after the fair-value replay found the converted basis biased high.)
+
+THE FINDING THIS ANSWERS. In the Dec 4 replay, rows whose Pinnacle "fair" was WALKED from a different line (the
+half-point table) were biased: the fair said 75% where those bets won 69%, and 97% where they won 90% - 52% of rows.
+Observed rows (Pinnacle quoting our exact number) were honest: 45.5% stated, 44.9% won. So any CLV average that mixes
+walked rows in reads HIGH, and the size of that bias per lane is what this prints.
+
+WHAT IT DOES. The CLV ledger already records, per row, HOW the close was read: "own line" / "moneyline" (verified same
+number) or "main X moved to Y" (a walk). clv_std.close_verified() is the existing registered test. Nothing is
+recomputed here and no file is written: every scored row is read once and reported two ways -
+    VERIFIED  : own-line and moneyline rows only  <- the honest figure
+    ALL       : what a report that does not filter would print
+per lane / source, with the gap between them named as the inflation.
+
+It also prints the two splits owed:
+  * LANE 1 on verified rows only - the evidence for Monday's $450 ruling (Peter, Dec 4).
+  * BOT FILLS BY MONITOR GRADE (A / B / C) - Muse's Monday ask, so the "should the bot stop placing B?" question is
+    ruled on numbers rather than on the alert record.
+
+Counts, percentages and units only - no stakes, no balances, no keys. Read-only.
+"""
+import collections
+import json
+import os
+import statistics as st
+import sys
+
+import clv_ledger as cl
+import clv_std as cs
+import tracker_build as tb
+
+OUT = []
+
+
+def say(s=""):
+    OUT.append(s)
+    print(s, flush=True)
+
+
+def ci(xs):
+    if len(xs) < 2:
+        return None
+    m = st.mean(xs)
+    se = st.stdev(xs) / len(xs) ** .5
+    return m, m - 1.96 * se, m + 1.96 * se
+
+
+def row_lane(s):
+    """The lane / source label as the ledger row carries it."""
+    for k in ("lane", "src", "source"):
+        v = s.get(k)
+        if v:
+            return str(v)
+    return "unlabelled"
+
+
+def main():
+    st_ = tb.dec(json.load(open(cl.STATE)))
+    recs = st_.get("rows") or st_.get("recs") or st_.get("ledger") or {}
+    if isinstance(recs, list):
+        recs = {str(i): r for i, r in enumerate(recs)}
+    say("CLV VERIFIED-ONLY SPLIT - how much of each reported figure is the walked-fair mirage")
+    say(cs.stamp())
+    say(f"rows in the ledger: {len(recs)}")
+
+    scored = []
+    for k, r in recs.items():
+        if not isinstance(r, dict) or r.get("clv") is None:
+            continue
+        snap = r.get("snap") or r.get("bet") or {}
+        if not isinstance(snap, dict):
+            snap = {}
+        scored.append({"key": k, "clv": float(r["clv"]), "how": r.get("how"),
+                       "verified": cs.close_verified(r.get("how")),
+                       "lane": row_lane({**snap, **r}), "res": r.get("result") or snap.get("result"),
+                       "grade": snap.get("grade") or r.get("grade"),
+                       "bot": bool(snap.get("bot") or r.get("bot") or str(row_lane({**snap, **r})).lower().startswith("lane")),
+                       "day": str(r.get("scored") or snap.get("placed") or "")[:10]})
+    say(f"rows with a CLV: {len(scored)}")
+    if not scored:
+        say("nothing scored - cannot report")
+        return
+    hows = collections.Counter((x["how"] or "none").split(" moved to")[0] for x in scored)
+    say("close read as: " + ", ".join(f"{k} {v}" for k, v in hows.most_common(8)))
+    v = [x for x in scored if x["verified"]]
+    say(f"VERIFIED same-line / moneyline: {len(v)} of {len(scored)} ({100 * len(v) / len(scored):.0f}%)")
+
+    def block(title, rows):
+        say("")
+        say(title)
+        allx = [100 * x["clv"] for x in rows]
+        vx = [100 * x["clv"] for x in rows if x["verified"]]
+        wx = [100 * x["clv"] for x in rows if not x["verified"]]
+        for lbl, xs in (("ALL rows (what an unfiltered report prints)", allx),
+                        ("VERIFIED only (the honest figure)", vx),
+                        ("walked rows alone", wx)):
+            c = ci(xs)
+            say(f"  {lbl:46s} n {len(xs):5d}" + (f"  CLV {c[0]:+.2f}% [{c[1]:+.2f},{c[2]:+.2f}]" if c else "  -"))
+        if vx and wx:
+            say(f"  INFLATION from mixing walked rows in: {st.mean(allx) - st.mean(vx):+.2f} points")
+
+    block("ALL SCORED ROWS", scored)
+    by = collections.defaultdict(list)
+    for x in scored:
+        by[x["lane"]].append(x)
+    for lane, rows in sorted(by.items(), key=lambda kv: -len(kv[1]))[:12]:
+        if len(rows) >= 20:
+            block(f"LANE / SOURCE: {lane}", rows)
+
+    say("")
+    say("=" * 96)
+    say("LANE 1 - VERIFIED ROWS ONLY (evidence for Monday's $450 ruling)")
+    l1 = [x for x in scored if "lane 1" in x["lane"].lower() or x["lane"].lower() in ("lane1", "phase1", "p1")]
+    if l1:
+        block("Lane 1", l1)
+    else:
+        say(f"  no row carries a Lane 1 label; labels present: {sorted(by)[:12]}")
+
+    say("")
+    say("=" * 96)
+    say("BOT FILLS BY MONITOR GRADE (Muse's Monday ask: should the bot stop placing B?)")
+    bot = [x for x in scored if x["bot"] and x["grade"]]
+    if not bot:
+        say("  no scored bot row carries a monitor grade - the grade is on the ALERT, not on the fill.")
+        say("  To answer this the fill must be joined back to its alert by play key; that join is the next step.")
+    else:
+        for g in "ABC":
+            rows = [x for x in bot if x["grade"] == g]
+            if rows:
+                block(f"grade {g}", rows)
+
+
+if __name__ == "__main__":
+    main()
