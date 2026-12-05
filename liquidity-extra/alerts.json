@@ -1,6 +1,215 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-05T13:10:26Z",
+   "base_depth": 109312,
+   "best_price": 0.545,
+   "best_price_american": -120,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": true,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.54,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-05",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 10529,
+     "new_this_side": 33152,
+     "other_side": 21381,
+     "other_side_all_levels": 100979,
+     "ratio": 2.4,
+     "this_side": 51157,
+     "this_side_all_levels": 140223
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "OHIO (0)",
+     "price": 0.545,
+     "this_side": 10503
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Ohio",
+     "price": 0.5614,
+     "this_side": 1977
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 2169.75,
+    "volume_24h_fp": 2178.75,
+    "volume_fp": 2178.75
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 8.8,
+    "volume_24h_fp": 8.8,
+    "volume_fp": 8.8
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 2160.9500000000003,
+    "volume_24h_fp": 2169.9500000000003,
+    "volume_fp": 2169.9500000000003
+   },
+   "fade_price": 0.46,
+   "first_seen_utc": "2026-12-05T13:00:35Z",
+   "game": "Ohio vs Central Michigan",
+   "game_surge_books": [
+    "novig"
+   ],
+   "game_x": 1.42,
+   "key": "kalshi|KXNCAAMBGAME-26DEC05OHIOCMU|ml|0",
+   "lead_min": 410,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 33152,
+   "new_x": 0.7,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 2169.75,
+      "volume_24h_fp": 2178.75,
+      "volume_fp": 2178.75
+     },
+     "game_normal": 98769,
+     "game_x": 1.42,
+     "normal": 47643,
+     "now": 140223,
+     "type": "ML",
+     "x": 2.94
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 1058045.0,
+      "volume": 1058103.0
+     },
+     "game_normal": 5902,
+     "game_x": 2.58,
+     "normal": 5909,
+     "now": 15254,
+     "type": "ML",
+     "x": 2.58
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 1514,
+     "game_x": 1.37,
+     "normal": 987,
+     "now": 2067,
+     "type": "ML",
+     "x": 2.09
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.54,
+   "price_american": -117,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.54,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -135
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -135
+    },
+    "betrivers": {
+     "point": null,
+     "price": -127
+    },
+    "betus": {
+     "point": null,
+     "price": -135
+    },
+    "bovada": {
+     "point": null,
+     "price": -130
+    },
+    "circasports": {
+     "point": null,
+     "price": -130
+    },
+    "draftkings": {
+     "point": null,
+     "price": -130
+    },
+    "fanatics": {
+     "point": null,
+     "price": -130
+    },
+    "fanduel": {
+     "point": null,
+     "price": -122
+    },
+    "kalshi": {
+     "point": null,
+     "price": -122
+    },
+    "lowvig": {
+     "point": null,
+     "price": -135
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -130
+    },
+    "novig": {
+     "point": null,
+     "price": -120
+    },
+    "polymarket": {
+     "point": null,
+     "price": -122
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -122
+    },
+    "prophetx": {
+     "point": null,
+     "price": -128
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC05OHIOCMU-OHIO"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "novig"
+   ],
+   "second_book_fresh": false,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Ohio",
+   "side_label": "Ohio",
+   "size_x": 2.94,
+   "start_source": "odds",
+   "start_utc": "2026-12-05T20:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "Ohio",
+    "Central Michigan"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-05T07:40:31Z",
    "base_depth": 8281,
    "best_price": 0.76,
@@ -637,9 +846,9 @@
     "volume_fp": 191.9
    },
    "ex_stats_close": {
-    "open_interest_fp": 10369.07,
-    "volume_24h_fp": 8464.41,
-    "volume_fp": 10674.05
+    "open_interest_fp": 10552.61,
+    "volume_24h_fp": 8747.93,
+    "volume_fp": 10857.59
    },
    "ex_stats_first": {
     "open_interest_fp": 7948.96,
@@ -1212,7 +1421,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 84.82,
-    "volume_24h_fp": 85.51,
+    "volume_24h_fp": 88.02000000000001,
     "volume_fp": 88.02000000000001
    },
    "ex_stats_first": {
@@ -1512,7 +1721,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 285.84999999999997,
-    "volume_24h_fp": 287.2,
+    "volume_24h_fp": 287.84999999999997,
     "volume_fp": 287.84999999999997
    },
    "ex_stats_first": {
@@ -2704,9 +2913,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 29285.530000000002,
-    "volume_24h_fp": 26902.61,
-    "volume_fp": 30153.92
+    "open_interest_fp": 29409.72,
+    "volume_24h_fp": 27181.86,
+    "volume_fp": 30309.63
    },
    "ex_stats_first": {
     "open_interest_fp": 9947.4,
@@ -2912,7 +3121,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 4888.98,
-    "volume_24h_fp": 4133.39,
+    "volume_24h_fp": 4183.21,
     "volume_fp": 5472.12
    },
    "ex_stats_first": {
