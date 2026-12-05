@@ -1,6 +1,222 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-05T05:15:54Z",
+   "base_depth": 2252814,
+   "best_price": 0.7992,
+   "best_price_american": -398,
+   "best_price_book": "prophetx",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.8,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 6,
+   "date": "2026-12-06",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": -227064,
+     "new_this_side": 107953,
+     "other_side": 868844,
+     "other_side_all_levels": 994301,
+     "ratio": 1.6,
+     "this_side": 1360825,
+     "this_side_all_levels": 2334051
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "BUF (0)",
+     "price": 0.805,
+     "this_side": 59039
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Buffalo Bills",
+     "price": 0.7959,
+     "this_side": 35258
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 223106.90000000002,
+    "volume_24h_fp": 51657.130000000005,
+    "volume_fp": 294348.88
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 8347.25,
+    "volume_24h_fp": -35.83,
+    "volume_fp": 8437.64
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 214759.65000000002,
+    "volume_24h_fp": 51692.96,
+    "volume_fp": 285911.24
+   },
+   "fade_price": 0.21,
+   "first_seen_utc": "2026-12-05T05:10:20Z",
+   "game": "Buffalo vs New England",
+   "game_surge_books": [],
+   "game_x": 1.08,
+   "key": "kalshi|KXNFLGAME-26DEC06BUFNE|ml|0",
+   "lead_min": 2409,
+   "league": "NFL",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 107953,
+   "new_x": 0.01,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 223106.90000000002,
+      "volume_24h_fp": 51657.130000000005,
+      "volume_fp": 294348.88
+     },
+     "game_normal": 2155646,
+     "game_x": 1.08,
+     "normal": 7720220,
+     "now": 2334051,
+     "type": "ML",
+     "x": 0.3
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 7404932.0,
+      "volume": 8498279.0
+     },
+     "game_normal": 67423,
+     "game_x": 0.88,
+     "normal": 376492,
+     "now": 59320,
+     "type": "ML",
+     "x": 0.16
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 40660,
+     "game_x": 0.87,
+     "normal": 129991,
+     "now": 35337,
+     "type": "ML",
+     "x": 0.27
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.8,
+   "price_american": -400,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.8,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -475
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -470
+    },
+    "betopenly": {
+     "point": null,
+     "price": -459
+    },
+    "betrivers": {
+     "point": null,
+     "price": -560
+    },
+    "betus": {
+     "point": null,
+     "price": -470
+    },
+    "bovada": {
+     "point": null,
+     "price": -470
+    },
+    "circasports": {
+     "point": null,
+     "price": -485
+    },
+    "draftkings": {
+     "point": null,
+     "price": -522
+    },
+    "fanatics": {
+     "point": null,
+     "price": -475
+    },
+    "fanduel": {
+     "point": null,
+     "price": -480
+    },
+    "kalshi": {
+     "point": null,
+     "price": -400
+    },
+    "limitless": {
+     "point": null,
+     "price": -438
+    },
+    "lowvig": {
+     "point": null,
+     "price": -470
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -510
+    },
+    "novig": {
+     "point": null,
+     "price": -413
+    },
+    "polymarket": {
+     "point": null,
+     "price": -400
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -400
+    },
+    "prophetx": {
+     "point": null,
+     "price": -390
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -480
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNFLGAME-26DEC06BUFNE-BUF"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "novig",
+    "prophetx"
+   ],
+   "second_book_fresh": false,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Buffalo",
+   "side_label": "Buffalo",
+   "size_x": 0.3,
+   "start_source": "odds",
+   "start_utc": "2026-12-06T21:25:00Z",
+   "surge_books": [],
+   "teams": [
+    "Buffalo",
+    "New England"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-05T04:30:23Z",
    "base_depth": 302294,
    "best_price": 0.51,
@@ -46,9 +262,9 @@
     "volume_fp": 8.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 12646.47,
-    "volume_24h_fp": 8263.36,
-    "volume_fp": 12990.19
+    "open_interest_fp": 12833.17,
+    "volume_24h_fp": 8701.58,
+    "volume_fp": 13176.89
    },
    "ex_stats_first": {
     "open_interest_fp": 12130.74,
@@ -389,7 +605,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 3,
+   "settle_tries": 4,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Anaheim",
@@ -573,7 +789,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 9,
+   "settle_tries": 10,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Dallas",
@@ -786,7 +1002,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 15,
+   "settle_tries": 16,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "North Dakota St.",
@@ -1839,7 +2055,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 3,
+   "settle_tries": 4,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "OVER",
@@ -1912,9 +2128,9 @@
     "volume_fp": 513.49
    },
    "ex_stats_close": {
-    "open_interest_fp": 166348.69,
-    "volume_24h_fp": 178537.44,
-    "volume_fp": 200654.2
+    "open_interest_fp": 170169.76,
+    "volume_24h_fp": 182795.72,
+    "volume_fp": 204528.40999999997
    },
    "ex_stats_first": {
     "open_interest_fp": 128920.62,
@@ -2253,7 +2469,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 15,
+   "settle_tries": 16,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "New Mexico",
@@ -2661,7 +2877,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 9,
+   "settle_tries": 10,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "San Antonio Spurs",
@@ -4198,8 +4414,8 @@
     "volume": 45750.0
    },
    "ex_stats_close": {
-    "openInterest": 12407659.0,
-    "volume": 13682789.0
+    "openInterest": 12535978.0,
+    "volume": 13811108.0
    },
    "ex_stats_first": {
     "openInterest": 10747658.0,
@@ -4745,9 +4961,9 @@
     "volume_fp": 13.27
    },
    "ex_stats_close": {
-    "open_interest_fp": 4550.26,
-    "volume_24h_fp": 3819.66,
-    "volume_fp": 4734.3099999999995
+    "open_interest_fp": 4682.97,
+    "volume_24h_fp": 3952.37,
+    "volume_fp": 4867.0199999999995
    },
    "ex_stats_first": {
     "open_interest_fp": 2223.2000000000003,
@@ -5471,7 +5687,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 9,
+   "settle_tries": 10,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "San Antonio",
@@ -5904,7 +6120,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 3,
+   "settle_tries": 4,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Seattle",
@@ -6977,7 +7193,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 9,
+   "settle_tries": 10,
    "sharp_agree": [
     "Over 224.5 (-110)"
    ],
@@ -7050,9 +7266,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 37612.81,
-    "volume_24h_fp": 19184.329999999998,
-    "volume_fp": 39687.44
+    "open_interest_fp": 37950.48,
+    "volume_24h_fp": 20474.739999999998,
+    "volume_fp": 40025.11
    },
    "ex_stats_first": {
     "open_interest_fp": 19424.92,
@@ -7379,9 +7595,9 @@
     "volume_fp": 8.46
    },
    "ex_stats_close": {
-    "open_interest_fp": 609737.65,
-    "volume_24h_fp": 186521.41,
-    "volume_fp": 687872.4299999999
+    "open_interest_fp": 613886.28,
+    "volume_24h_fp": 193311.57,
+    "volume_fp": 692037.29
    },
    "ex_stats_first": {
     "open_interest_fp": 459154.02,
@@ -8133,7 +8349,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 3,
+   "settle_tries": 4,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Anaheim",
@@ -8205,9 +8421,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 86666.52,
-    "volume_24h_fp": 75546.84,
-    "volume_fp": 89948.82
+    "open_interest_fp": 86685.84,
+    "volume_24h_fp": 76384.69,
+    "volume_fp": 89968.14
    },
    "ex_stats_first": {
     "open_interest_fp": 14955.16,
@@ -8865,9 +9081,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 40479.47,
-    "volume_24h_fp": 25729.35,
-    "volume_fp": 47088.09
+    "open_interest_fp": 40554.55,
+    "volume_24h_fp": 25985.370000000003,
+    "volume_fp": 47163.17
    },
    "ex_stats_first": {
     "open_interest_fp": 19390.03,
@@ -9239,7 +9455,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 9,
+   "settle_tries": 10,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "San Antonio Spurs",
@@ -9647,9 +9863,9 @@
     "volume_fp": 238.68
    },
    "ex_stats_close": {
-    "open_interest_fp": 558791.39,
-    "volume_24h_fp": 305325.6,
-    "volume_fp": 626985.27
+    "open_interest_fp": 567628.95,
+    "volume_24h_fp": 349445.76,
+    "volume_fp": 635952.65
    },
    "ex_stats_first": {
     "open_interest_fp": 230514.03,
@@ -9855,9 +10071,9 @@
     "volume_fp": 1274.94
    },
    "ex_stats_close": {
-    "open_interest_fp": 2336445.91,
-    "volume_24h_fp": 816933.8899999999,
-    "volume_fp": 2580469.7199999997
+    "open_interest_fp": 2350157.36,
+    "volume_24h_fp": 866006.0499999999,
+    "volume_fp": 2594461.1399999997
    },
    "ex_stats_first": {
     "open_interest_fp": 1535045.85,
@@ -10281,9 +10497,9 @@
     "volume_fp": 222.74
    },
    "ex_stats_close": {
-    "open_interest_fp": 46682.95,
-    "volume_24h_fp": 42914.23,
-    "volume_fp": 58354.259999999995
+    "open_interest_fp": 47693.37,
+    "volume_24h_fp": 43212.24,
+    "volume_fp": 59408.42
    },
    "ex_stats_first": {
     "open_interest_fp": 12030.07,
@@ -11849,7 +12065,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 15,
+   "settle_tries": 16,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "New Mexico",
@@ -14305,6 +14521,7 @@
     "volume_fp": 449615.52
    },
    "fade_price": 0.56,
+   "fade_units": 0.73,
    "first_seen_utc": "2026-12-03T21:00:31Z",
    "game": "Big 12 Championship: Utah vs Texas Tech",
    "game_surge_books": [],
@@ -14436,7 +14653,7 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNCAAFGAME-26DEC04UTAHTTU-TTU"
    },
-   "result": null,
+   "result": "L",
    "rule_met": true,
    "second_book": [
     "novig",
@@ -14444,7 +14661,8 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 27,
+   "settle_tries": 28,
+   "settled_utc": "2026-12-05T05:15:54Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Texas Tech",
@@ -14461,7 +14679,7 @@
     "Texas Tech"
    ],
    "top25": true,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-03T20:50:24Z",
@@ -15251,7 +15469,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 15,
+   "settle_tries": 16,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "New Mexico",
@@ -18217,7 +18435,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 15,
+   "settle_tries": 16,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "New Mexico",
@@ -22303,6 +22521,7 @@
     "volume_fp": 406838.72
    },
    "fade_price": 0.44,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-03T10:16:05Z",
    "game": "Big 12 Championship: Utah vs Texas Tech",
    "game_surge_books": [],
@@ -22429,12 +22648,13 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNCAAFGAME-26DEC04UTAHTTU-UTAH"
    },
-   "result": null,
+   "result": "W",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 27,
+   "settle_tries": 28,
+   "settled_utc": "2026-12-05T05:15:54Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Big 12 Championship: Utah",
@@ -22451,7 +22671,7 @@
     "Texas Tech"
    ],
    "top25": true,
-   "units_flat": null
+   "units_flat": 0.79
   },
   {
    "alerted_utc": "2026-12-03T10:05:55Z",
@@ -22649,7 +22869,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 15,
+   "settle_tries": 16,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "New Mexico",
@@ -22825,7 +23045,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 9,
+   "settle_tries": 10,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "San Antonio",
