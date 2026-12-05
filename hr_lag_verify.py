@@ -49,7 +49,7 @@ def variants():
         return [("fast60", dict(SNAP_S=60, FOLLOW_S=60, SNAP_LEAD=False, SNAP_GAPS=[], SNAP_PATH=False)),
                 ("fast120", dict(SNAP_S=120, FOLLOW_S=60, SNAP_LEAD=False, SNAP_GAPS=[], SNAP_PATH=False)),
                 ("fast60lead", dict(SNAP_S=60, FOLLOW_S=60, SNAP_LEAD=True, SNAP_GAPS=[], SNAP_PATH=False))]
-    if PART in ("pathbreak", "mlspread"):
+    if PART in ("pathbreak", "mlspread", "nhlpl"):
         # Dec 5 (Peter: "show me broken down the numbers"): the 1-minute watcher only, by league x market
         return [("path60", dict(SNAP_S=60, FOLLOW_S=60, SNAP_LEAD=False, SNAP_GAPS=[], SNAP_PATH=True))]
     if PART in ("path", "pathall"):
@@ -222,7 +222,7 @@ def cs_net(dec, lg):
 def main():
     mk_all = json.load(open(cl.MKFILE))["m"]
     # Dec 5 (Peter: "We just care roi"): pathall = the watcher versions on ALL markets - spreads were the only market tested
-    mk = mk_all if PART in ("pathall", "pathbreak", "mlspread") else {k: v for k, v in mk_all.items() if v[1] == "spreads"}
+    mk = mk_all if PART in ("pathall", "pathbreak", "mlspread", "nhlpl") else {k: v for k, v in mk_all.items() if v[1] == "spreads"}
     import respected as rm
     bidx, bst = rm.board_index()
     covered = {k[0] for k in bidx}
