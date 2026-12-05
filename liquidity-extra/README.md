@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 5, 5:30 PM ET. This run: 2 new, 1 not confirmed, 0 pending. Open alerts: 38.
+Updated Sat Dec 5, 5:40 PM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 38.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -13,7 +13,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 5 5:30PM | NCAAB | Kansas City vs Duquesne | moneyline: Duquesne | kalshi | $36k | -488 | ✅ novig |  | +0.0c |  | pending |
 | Dec 5 5:30PM | NCAAB | Santa Clara vs Grand Canyon | moneyline: Grand Canyon | kalshi | $29k | -300 | ✅ novig |  | +0.0c |  | pending |
 | Dec 5 5:20PM | NCAAB | Hampton vs Howard | moneyline: Howard | kalshi | $83k | -335 | ✅ novig |  | +0.0c |  | pending |
-| Dec 5 5:10PM | NCAAB | Temple vs Penn | moneyline: Penn | kalshi | $31k | -144 |  |  | -17.0c |  | pending |
+| Dec 5 5:10PM | NCAAB | Temple vs Penn | moneyline: Penn | kalshi | $31k | -144 |  |  | -24.0c |  | pending |
 | Dec 5 5:00PM | NCAAB | Florida Gulf Coast vs Pepperdine | moneyline: Pepperdine | kalshi | $30k | -400 |  |  | +0.0c |  | pending |
 | Dec 5 5:00PM | NCAAB | Boise St. vs Wichita St. | moneyline: Wichita St. | kalshi | $52k | -186 | ✅ novig | ❌ | +0.0c |  | pending |
 | Dec 5 4:10PM | NCAAB | UT Rio Grande Valley vs New Orleans | moneyline: UT Rio Grande Valley | kalshi | $32k | -144 |  |  | +0.0c |  | pending |
