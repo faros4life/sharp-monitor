@@ -46,9 +46,9 @@
     "volume_fp": 8.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 12169.29,
-    "volume_24h_fp": 8495.07,
-    "volume_fp": 12513.01
+    "open_interest_fp": 12207.29,
+    "volume_24h_fp": 8294.02,
+    "volume_fp": 12551.01
    },
    "ex_stats_first": {
     "open_interest_fp": 12130.74,
@@ -97,6 +97,8 @@
    "norm_ready_books": 2,
    "paper_only": false,
    "price": 0.5,
+   "price_after_15m": 0.51,
+   "price_after_15m_book": "novig",
    "price_american": -100,
    "price_rule": "ok",
    "price_when_first_seen": 0.5,
@@ -189,6 +191,7 @@
    "size_x": 3.76,
    "start_source": "odds",
    "start_utc": "2026-12-05T21:00:00Z",
+   "still_actionable": true,
    "surge_books": [
     "kalshi",
     "novig"
@@ -569,7 +572,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 3,
+   "settle_tries": 4,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Dallas",
@@ -782,7 +785,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 9,
+   "settle_tries": 10,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "North Dakota St.",
@@ -980,7 +983,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 21,
+   "settle_tries": 22,
    "sharp_agree": [
     "Texas Tech Red Raiders +2.5 (-110)"
    ],
@@ -1904,9 +1907,9 @@
     "volume_fp": 513.49
    },
    "ex_stats_close": {
-    "open_interest_fp": 164814.24,
-    "volume_24h_fp": 175530.12,
-    "volume_fp": 195242.14
+    "open_interest_fp": 165070.16,
+    "volume_24h_fp": 176106.78,
+    "volume_fp": 195845.16999999998
    },
    "ex_stats_first": {
     "open_interest_fp": 128920.62,
@@ -2245,7 +2248,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 9,
+   "settle_tries": 10,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "New Mexico",
@@ -2446,7 +2449,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 21,
+   "settle_tries": 22,
    "sharp_agree": [],
    "sharp_oppose": [
     "Texas Tech Red Raiders +2.5 (-110)"
@@ -2650,7 +2653,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 3,
+   "settle_tries": 4,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "San Antonio Spurs",
@@ -3259,7 +3262,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 21,
+   "settle_tries": 22,
    "sharp_agree": [],
    "sharp_oppose": [
     "Texas Tech Red Raiders +2.5 (-110)"
@@ -4184,8 +4187,8 @@
     "volume": 45750.0
    },
    "ex_stats_close": {
-    "openInterest": 11679082.0,
-    "volume": 12884212.0
+    "openInterest": 12076814.0,
+    "volume": 13281944.0
    },
    "ex_stats_first": {
     "openInterest": 10747658.0,
@@ -4524,6 +4527,7 @@
     "volume_fp": 25997.42
    },
    "fade_price": 0.64,
+   "fade_units": 0.52,
    "first_seen_utc": "2026-12-04T20:10:31Z",
    "game": "Buffalo vs Vancouver",
    "game_surge_books": [],
@@ -4658,12 +4662,13 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNHLGAME-26DEC04BUFVAN-VAN"
    },
-   "result": null,
+   "result": "L",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 9,
+   "settle_tries": 10,
+   "settled_utc": "2026-12-05T04:46:04Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Vancouver",
@@ -4681,7 +4686,7 @@
     "Vancouver"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-04T19:10:27Z",
@@ -5455,7 +5460,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 3,
+   "settle_tries": 4,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "San Antonio",
@@ -6189,6 +6194,7 @@
     "volume_fp": 1577.42
    },
    "fade_price": 0.48,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-04T16:10:22Z",
    "game": "Buffalo vs Vancouver: Total Goals",
    "game_surge_books": [
@@ -6318,7 +6324,7 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNHLTOTAL-26DEC04BUFVAN-7"
    },
-   "result": null,
+   "result": "W",
    "rule_met": true,
    "second_book": [
     "novig",
@@ -6326,7 +6332,8 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 9,
+   "settle_tries": 10,
+   "settled_utc": "2026-12-05T04:46:04Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "OVER",
@@ -6344,7 +6351,7 @@
     "Vancouver"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.9
   },
   {
    "alerted_utc": "2026-12-04T15:50:36Z",
@@ -6528,7 +6535,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 21,
+   "settle_tries": 22,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "OVER",
@@ -6955,7 +6962,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 3,
+   "settle_tries": 4,
    "sharp_agree": [
     "Over 224.5 (-110)"
    ],
@@ -7028,9 +7035,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 34294.21,
-    "volume_24h_fp": 17409.43,
-    "volume_fp": 36343.17
+    "open_interest_fp": 34323.48,
+    "volume_24h_fp": 17522.97,
+    "volume_fp": 36372.44
    },
    "ex_stats_first": {
     "open_interest_fp": 19424.92,
@@ -7357,9 +7364,9 @@
     "volume_fp": 8.46
    },
    "ex_stats_close": {
-    "open_interest_fp": 597379.66,
-    "volume_24h_fp": 183114.2,
-    "volume_fp": 674802.8300000001
+    "open_interest_fp": 599072.53,
+    "volume_24h_fp": 182790.96,
+    "volume_fp": 676495.7
    },
    "ex_stats_first": {
     "open_interest_fp": 459154.02,
@@ -7574,6 +7581,7 @@
     "volume_fp": 480.62
    },
    "fade_price": 0.43,
+   "fade_units": 1.24,
    "first_seen_utc": "2026-12-04T12:10:24Z",
    "game": "Buffalo vs Vancouver: Spread",
    "game_surge_books": [
@@ -7697,14 +7705,15 @@
     "kalshi_side": "no",
     "market_ticker": "KXNHLSPREAD-26DEC04BUFVAN-BUF2"
    },
-   "result": null,
+   "result": "L",
    "rule_met": true,
    "second_book": [
     "novig"
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 9,
+   "settle_tries": 10,
+   "settled_utc": "2026-12-05T04:46:04Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Vancouver",
@@ -7722,7 +7731,7 @@
     "Vancouver"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-04T12:10:24Z",
@@ -8180,9 +8189,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 85694.15,
-    "volume_24h_fp": 75261.58,
-    "volume_fp": 88976.45
+    "open_interest_fp": 85790.76,
+    "volume_24h_fp": 75431.64,
+    "volume_fp": 89073.06
    },
    "ex_stats_first": {
     "open_interest_fp": 14955.16,
@@ -8840,9 +8849,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 40125.2,
-    "volume_24h_fp": 25584.78,
-    "volume_fp": 46530.82
+    "open_interest_fp": 40302.229999999996,
+    "volume_24h_fp": 25430.93,
+    "volume_fp": 46707.850000000006
    },
    "ex_stats_first": {
     "open_interest_fp": 19390.03,
@@ -9214,7 +9223,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 3,
+   "settle_tries": 4,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "San Antonio Spurs",
@@ -9622,9 +9631,9 @@
     "volume_fp": 238.68
    },
    "ex_stats_close": {
-    "open_interest_fp": 506376.94999999995,
-    "volume_24h_fp": 296734.59,
-    "volume_fp": 572788.83
+    "open_interest_fp": 507702.95999999996,
+    "volume_24h_fp": 296180.66,
+    "volume_fp": 574285.66
    },
    "ex_stats_first": {
     "open_interest_fp": 230514.03,
@@ -9830,9 +9839,9 @@
     "volume_fp": 1274.94
    },
    "ex_stats_close": {
-    "open_interest_fp": 2258556.6399999997,
-    "volume_24h_fp": 784176.27,
-    "volume_fp": 2500750.7800000003
+    "open_interest_fp": 2262953.96,
+    "volume_24h_fp": 792515.34,
+    "volume_fp": 2505420.35
    },
    "ex_stats_first": {
     "open_interest_fp": 1535045.85,
@@ -10182,7 +10191,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 21,
+   "settle_tries": 22,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Texas Tech",
@@ -10253,9 +10262,9 @@
     "volume_fp": 222.74
    },
    "ex_stats_close": {
-    "open_interest_fp": 45242.36,
-    "volume_24h_fp": 42363.83,
-    "volume_fp": 56788.979999999996
+    "open_interest_fp": 45583.479999999996,
+    "volume_24h_fp": 41921.64,
+    "volume_fp": 57130.100000000006
    },
    "ex_stats_first": {
     "open_interest_fp": 12030.07,
@@ -10461,6 +10470,7 @@
     "volume_fp": 883.28
    },
    "fade_price": 0.35,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-04T04:15:52Z",
    "game": "Buffalo vs Vancouver",
    "game_surge_books": [],
@@ -10584,14 +10594,15 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNHLGAME-26DEC04BUFVAN-BUF"
    },
-   "result": null,
+   "result": "W",
    "rule_met": true,
    "second_book": [
     "novig"
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 9,
+   "settle_tries": 10,
+   "settled_utc": "2026-12-05T04:46:04Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Buffalo",
@@ -10606,7 +10617,7 @@
     "Vancouver"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.54
   },
   {
    "alerted_utc": "2026-12-04T02:56:00Z",
@@ -11819,7 +11830,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 9,
+   "settle_tries": 10,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "New Mexico",
@@ -14414,7 +14425,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 21,
+   "settle_tries": 22,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Texas Tech",
@@ -14613,7 +14624,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 21,
+   "settle_tries": 22,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Texas Tech",
@@ -15218,7 +15229,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 9,
+   "settle_tries": 10,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "New Mexico",
@@ -17773,7 +17784,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 21,
+   "settle_tries": 22,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "UNDER",
@@ -18181,7 +18192,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 9,
+   "settle_tries": 10,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "New Mexico",
@@ -22398,7 +22409,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 21,
+   "settle_tries": 22,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Big 12 Championship: Utah",
@@ -22613,7 +22624,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 9,
+   "settle_tries": 10,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "New Mexico",
@@ -22789,7 +22800,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 3,
+   "settle_tries": 4,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "San Antonio",
