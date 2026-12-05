@@ -55,7 +55,7 @@ SNAP_S = float(os.environ.get("LB_SNAP_S", "") or "0")
 # only fired on moves that had NOT reverted by the end of the window - knowledge not available at the bet time. The
 # bet was placed 60 s after that tick, often minutes before the window closed. LB_CAUSAL=1 declares the move at the
 # FIRST tick where it reaches PIN_MIN, which is all a live system can know. Snapshot mode was always causal.
-CAUSAL = bool(os.environ.get("LB_CAUSAL"))
+CAUSAL = not os.environ.get("LB_LOOKAHEAD")      # causal by default since Dec 5; LB_LOOKAHEAD=1 reproduces the old runs
 # Dec 5: SNAP_PATH = in snapshot mode, measure the move from its starting point (the 30-minute low or high), as the
 # causal tick test does, instead of "now vs exactly 30 minutes ago" (which loses at every cadence).
 SNAP_PATH = bool(os.environ.get("LB_SNAP_PATH"))
