@@ -10,6 +10,7 @@ def test_keep_tennis():
     assert os_.keep("TENNIS", {"categoryName": "ATP", "tournamentName": "Shanghai, China"})
     assert os_.keep("TENNIS", {"categoryName": "WTA", "tournamentName": "Wuhan, China"})
     assert not os_.keep("TENNIS", {"categoryName": "Challenger", "tournamentName": "Orleans, France"})
+    assert not os_.keep("TENNIS", {"categoryName": "WTA 125K", "tournamentName": "Angers, France"})
     assert not os_.keep("TENNIS", {"categoryName": "ITF Men", "tournamentName": "M15"})
     assert not os_.keep("TENNIS", {"categoryName": "ATP", "tournamentName": "Shanghai, China, Doubles"})
 
