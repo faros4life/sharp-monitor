@@ -56,6 +56,26 @@ def row_lane(s):
     return "unlabelled"
 
 
+def norm(x):
+    return " ".join(str(x or "").lower().replace("@", " ").split())
+
+
+def alert_grades():
+    """{(game, bet): grade} from the monitor's own alert export - the grade lives on the ALERT, not on the fill,
+    so a bot fill is joined back by game + bet text (Dec 4: Muse's A-vs-B ask)."""
+    try:
+        a = json.load(open("alerts.json"))["alerts"]
+    except Exception as x:
+        say(f"alerts.json unreadable ({type(x).__name__}) - no grade join")
+        return {}
+    out = {}
+    for x in a:
+        if x.get("grade"):
+            out.setdefault((norm(x.get("game")), norm(x.get("bet"))), x["grade"])
+            out.setdefault((norm(x.get("game")), norm(str(x.get("bet") or "").split(" at ")[0])), x["grade"])
+    return out
+
+
 def main():
     st_ = tb.dec(json.load(open(cl.STATE)))
     recs = st_.get("bets") or {}   # the ledger's own key (clv_ledger: st["bets"][key] = {"snap": ..., "clv": ...})
@@ -76,7 +96,9 @@ def main():
                        "verified": cs.close_verified(r.get("how")),
                        "lane": row_lane({**snap, **r}), "res": r.get("result") or snap.get("result"),
                        "grade": snap.get("grade") or r.get("grade"),
-                       "bot": bool(snap.get("bot") or r.get("bot") or str(row_lane({**snap, **r})).lower().startswith("lane")),
+                       "bot": str((snap.get("source") or r.get("source") or "")).lower().startswith("bot"),
+                       "lane": snap.get("lane") or r.get("lane"), "lane_src": snap.get("lane_src"),
+                       "game": snap.get("game"), "bet": snap.get("bet"),
                        "day": str(r.get("scored") or snap.get("placed") or "")[:10]})
     say(f"rows with a CLV: {len(scored)}")
     if not scored:
@@ -121,7 +143,13 @@ def main():
     say("")
     say("=" * 96)
     say("BOT FILLS BY MONITOR GRADE (Muse's Monday ask: should the bot stop placing B?)")
+    G = alert_grades()
+    say(f"  alert grades available for joining: {len(G)} (game + bet)")
+    for x in scored:
+        if not x.get("grade"):
+            x["grade"] = G.get((norm(x.get("game")), norm(x.get("bet"))))
     bot = [x for x in scored if x["bot"] and x["grade"]]
+    say(f"  bot rows joined to a grade: {len(bot)} of {sum(1 for x in scored if x['bot'])}")
     if not bot:
         say("  no scored bot row carries a monitor grade - the grade is on the ALERT, not on the fill.")
         say("  To answer this the fill must be joined back to its alert by play key; that join is the next step.")
