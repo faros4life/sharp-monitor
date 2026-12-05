@@ -7901,6 +7901,36 @@ def pin_note(pc):
     return "  [Pinnacle " + ", ".join(bits) + "]"
 
 
+def fair_stamp(lv):
+    """Dec 4 (Peter: "Yes time stamp"; Muse's fill-stamp spec). RECORD ONLY - never read by any decision.
+    Pinnacle's no-vig fair at the order/fill moment and our price's distance from it, with the BASIS stated:
+      observed  - Pinnacle quoted the SAME line we bet: verdicts may read this.
+      none      - Pinnacle was on another line (or unreadable): no figure. Converted (half-point walked) figures are
+                  NOT produced - the Dec 4 replay showed them biased high (75% stated vs 69% won).
+    Read from pin_check, which runs right before the order (taker orders fill at once; a resting bid's later fill
+    keeps the order-time stamp, marked by stamp_at="order")."""
+    try:
+        pc, lv = (lv or {}).get("pin") or {}, lv or {}
+        o = lv.get("order") or {}
+        am = o.get("avg_price") if o.get("avg_price") is not None else lv.get("am")
+        line = lv.get("line")
+        out = {"stamp_at": "order", "fair_price_at_fill": None, "fair_basis": "none", "pct_vs_fair": None,
+               "pin_line": pc.get("pin_line"), "fill_line": line, "fill_price": am, "pin_age_s": pc.get("age_s")}
+        if pc.get("fair_am") is None or am is None:
+            out["why"] = pc.get("why") or "no Pinnacle fair or no price"
+            return out
+        if line is None or pc.get("pin_line") is None or abs(float(line) - float(pc["pin_line"])) > 1e-9:
+            out["why"] = "Pinnacle on a different line"
+            return out
+        f = american_to_prob(pc["fair_am"])
+        am = float(am)
+        dec = 1 + (am / 100 if am > 0 else 100 / abs(am))
+        out.update(fair_price_at_fill=pc["fair_am"], fair_basis="observed", pct_vs_fair=round((f * dec - 1) * 100, 2))
+        return out
+    except Exception as ex:
+        return {"stamp_at": "order", "fair_basis": "none", "why": f"stamp error {type(ex).__name__}"}
+
+
 def ledger_row(r, run_start):
     p, e = r["play"], r.get("entry") or {}
     at = iso_t(e.get("alert_utc") or p.get("alert_utc"))
@@ -7934,6 +7964,7 @@ def ledger_row(r, run_start):
             "dogs_tol_cents": (DOGS_TOL_CENTS if dogs_strict(p) else None),
             "dogs_giveback_cents": (dogs_giveback_cents(e.get("price_after_fee"), lv.get("am"))
                                     if dogs_strict(p) and lv.get("am") is not None else None),
+            "fair_stamp": (fair_stamp(lv) if lv.get("pin") else None),   # Dec 4: record only (see fair_stamp)
             "pin_check": lv.get("pin"),   # Nov 3: Pinnacle age / fair / our gap at the order (gap logged, never a gate)
             # Oct 27 gettable-price counter (Muse): phase-1 qualifying (coded view, ignoring Muse AGREE), ProphetX at the
             # alert price or better at check (equivalent price, same rule as live), best ProphetX price seen at the alert line
