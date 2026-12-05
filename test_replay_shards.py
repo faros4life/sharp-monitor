@@ -30,10 +30,10 @@ big["rows"] += [{"r": random.random()} for _ in range(300)]     # incompressible
 fr._shard_send(0, 2, {**big, "games": 1})
 import time; time.sleep(1.1)
 fr._shard_send(0, 2, big)            # newer upload of shard 0 wins
-assert fr._shard_load(2, want_blobs=False) == {0: None}
+assert dict(fr._shard_load(2, want_blobs=False)) == {0: None}
 fr._shard_send(1, 2, {**big, "games": 5})
 BOX.append(b"Subject: Bets fair-replay shard 20261020-300-2 1 99999999999999 0 1\r\nFrom: evil@y.com\r\n\r\nx")
-got = fr._shard_load(2)
+got = dict(fr._shard_load(2))
 assert sorted(got) == [0, 1] and got[0]["games"] == 3 and got[1]["games"] == 5, {k: v["games"] for k, v in got.items()}
 assert ("v", "t", "s", 1.5) in got[0]["prints"]["f"]
 print("ok", len(BOX), "emails")
