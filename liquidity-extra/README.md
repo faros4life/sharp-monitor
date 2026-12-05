@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 5, 7:50 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 24.
+Updated Sat Dec 5, 8:00 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 24.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -11,7 +11,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 5 2:40AM | NCAAB | Virginia Tech @ West Virginia | moneyline: WVU (0) | novig | $28k | -317 |  |  | +0.5c |  | pending |
-| Dec 5 1:40AM | NCAAB | Wright St. vs Green Bay | moneyline: Wright St. | kalshi | $31k | -213 |  |  | +1.0c |  | pending |
+| Dec 5 1:40AM | NCAAB | Wright St. vs Green Bay | moneyline: Wright St. | kalshi | $31k | -213 |  |  | +0.0c |  | pending |
 | Dec 5 1:40AM | NCAAB | Western Kentucky vs Evansville | moneyline: Western Kentucky | kalshi | $32k | -426 |  |  | +0.0c |  | pending |
 | Dec 5 1:40AM | NCAAB | Wisconsin vs Marquette | moneyline: Marquette | kalshi | $32k | -245 |  |  | +1.0c |  | pending |
 | Dec 5 1:40AM | NCAAB | St. Thomas vs Bucknell | moneyline: St. Thomas | kalshi | $32k | -376 |  |  | +2.0c |  | pending |
@@ -21,7 +21,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 5 1:40AM | NCAAB | Furman vs UNC Greensboro | moneyline: Furman | kalshi | $30k | -300 |  |  | +0.0c |  | pending |
 | Dec 5 1:40AM | NCAAB | Eastern Illinois vs Bellarmine | moneyline: Bellarmine | kalshi | $32k | -525 |  |  | -1.0c |  | pending |
 | Dec 5 1:40AM | NCAAB | Cornell vs Colgate | moneyline: Colgate | kalshi | $31k | -186 |  |  | +0.0c |  | pending |
-| Dec 5 1:40AM | NCAAB | Cleveland St. vs Purdue Fort Wayne | moneyline: Purdue Fort Wayne | kalshi | $31k | -203 |  |  | +1.0c |  | pending |
+| Dec 5 1:40AM | NCAAB | Cleveland St. vs Purdue Fort Wayne | moneyline: Purdue Fort Wayne | kalshi | $31k | -203 |  |  | +0.0c |  | pending |
 | Dec 5 1:30AM | NCAAB | Holy Cross vs Stonehill | moneyline: Stonehill | kalshi | $26k | -270 |  |  | +1.0c |  | pending |
 | Dec 5 1:30AM | NCAAB | The Citadel vs Western Carolina | moneyline: Western Carolina | kalshi | $29k | -376 |  |  | +0.0c |  | pending |
 | Dec 4 8:40PM | NCAAB | Memphis vs Baylor | moneyline: Baylor | kalshi | $35k | -456 |  |  | +1.0c | yes | pending |
