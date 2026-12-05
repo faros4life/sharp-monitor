@@ -271,7 +271,7 @@ def main():
         print(f"  {label:26s} n {len(xs):5d}  u/play {m:+.3f} [{m - 1.96 * se:+.3f},{m + 1.96 * se:+.3f}]  "
               f"total {sum(u):+.1f}u  CLV {st.mean(cv) if cv else float('nan'):+.2f}%{tag}")
 
-    print("\nBETTING HARD ROCK BEHIND THE MOVE")
+    print("\nBETTING " + ("HARD ROCK" if TARGET == "hr" else "THE BEST LAGGING EXCHANGE") + " BEHIND THE MOVE")
     line(g, "all")
     if TARGET != "hr":
         print("\nBY THE EXCHANGE WE BET")
@@ -286,7 +286,16 @@ def main():
     print("\nBY MARKET")
     for m_ in ("spreads", "totals"):
         line([x for x in g if x["market"] == m_], m_)
-    print("\nBY HOW FAR HARD ROCK WAS BEHIND")
+    # Dec 5: the 5+ bucket is the finding in both target modes, so show WHERE it comes from. Polymarket US rows are
+    # suspect (the arb scan found its outcome mapping or staleness manufacturing gaps), so it is also shown without it.
+    big = [x for x in g if x["behind_pts"] >= 5]
+    print("\n5+ POINTS BEHIND - by venue bet, and with Polymarket US excluded")
+    for tv in sorted({x["venue"] for x in big}):
+        line([x for x in big if x["venue"] == tv], f"5+ behind, bet {tv}")
+    line([x for x in big if x["venue"] != "polymarket.us"], "5+ behind, NO Polymarket US")
+    for lg_ in fr.LEAGUES:
+        line([x for x in big if x["league"] == lg_ and x["venue"] != "polymarket.us"], f"5+ no PMUS, {lg_}")
+    print("\nBY HOW FAR HARD ROCK WAS BEHIND" if TARGET == "hr" else "\nBY HOW FAR THE EXCHANGE WAS BEHIND")
     for lo, hi in ((1.5, 3), (3, 5), (5, 1e9)):
         line([x for x in g if lo <= x["behind_pts"] < hi], f"{lo}-{hi if hi < 1e9 else '+'} pts")
     print("\nBY HARD ROCK'S EDGE vs PINNACLE FAIR AT THE MOMENT WE BET  (the stale-value question)")
