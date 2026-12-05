@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 5, 12:10 PM ET. This run: 0 new, 0 not confirmed, 4 pending. Open alerts: 42.
+Updated Sat Dec 5, 12:20 PM ET. This run: 2 new, 2 not confirmed, 4 pending. Open alerts: 44.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 5 12:20PM | NCAAB | Stony Brook vs Maine: Point Total | total: Over 133.5 points | kalshi | $25k | -113 |  |  | +0.0c |  | pending |
+| Dec 5 12:20PM | NCAAB | Presbyterian vs Morehead St. | moneyline: Presbyterian | kalshi | $26k | -203 |  | ✅ | +0.0c |  | pending |
 | Dec 5 12:00PM | NCAAB | Stony Brook vs Maine: Spread | spread: Stony Brook wins by over 5.5 points | kalshi | $25k | -127 |  |  | +0.0c |  | pending |
 | Dec 5 11:40AM | NCAAB | Queens University vs Gardner-Webb: Point Total | total: NOT Over 157.5 points | kalshi | $40k | +108 |  |  | -1.0c |  | pending |
 | Dec 5 11:30AM | NCAAB | East Tennessee St. vs VMI | moneyline: East Tennessee St. | kalshi | $32k | -150 |  |  | +1.0c |  | pending |
@@ -28,8 +30,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 5 9:40AM | NCAAB | Radford vs East Carolina | moneyline: East Carolina | kalshi | $34k | -138 |  |  | -1.0c | yes | pending |
 | Dec 5 8:20AM | NCAAB | Florida Atlantic vs St. Bonaventure | moneyline: St. Bonaventure | kalshi | $40k | -270 |  |  | -2.0c | yes | pending |
 | Dec 5 8:10AM | NCAAB | Ohio vs Central Michigan | moneyline: Ohio | kalshi | $33k | -117 | ✅ novig |  | +6.0c |  | pending |
-| Dec 5 2:40AM | NCAAB | Virginia Tech @ West Virginia | moneyline: WVU (0) | novig | $28k | -317 |  |  | -0.5c | yes | pending |
-| Dec 5 1:40AM | NCAAB | Wright St. vs Green Bay | moneyline: Wright St. | kalshi | $31k | -213 |  |  | +0.0c |  | pending |
+| Dec 5 2:40AM | NCAAB | Virginia Tech @ West Virginia | moneyline: WVU (0) | novig | $28k | -317 |  |  | +0.0c | yes | pending |
+| Dec 5 1:40AM | NCAAB | Wright St. vs Green Bay | moneyline: Wright St. | kalshi | $31k | -213 |  |  | -1.0c |  | pending |
 | Dec 5 1:40AM | NCAAB | Western Kentucky vs Evansville | moneyline: Western Kentucky | kalshi | $32k | -426 |  |  | +1.0c |  | pending |
 | Dec 5 1:40AM | NCAAB | Wisconsin vs Marquette | moneyline: Marquette | kalshi | $32k | -245 |  |  | +1.0c |  | pending |
 | Dec 5 1:40AM | NCAAB | St. Thomas vs Bucknell | moneyline: St. Thomas | kalshi | $32k | -376 |  |  | +2.0c |  | pending |
@@ -208,5 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 28 10:00AM | NCAAB | Delaware @ Stony Brook | moneyline: STBK (0) | novig | $25k | -245 |  | ❌ | +1.0c |  | L |
 | Nov 28 10:00AM | NCAAB | UT Rio Grande Valley @ UNLV | moneyline: UNLV (0) | novig | $37k | -545 | ✅ kalshi |  | +0.0c |  | W |
 | Nov 28 9:50AM | NCAAB | St. Thomas vs Princeton | moneyline: St. Thomas | kalshi | $35k | -127 |  |  | -1.0c |  | L |
-| Nov 28 9:50AM | NCAAB | UC Irvine vs Seattle | moneyline: Seattle | kalshi | $78k | -203 | ✅ novig |  | +2.0c |  | L |
-| Nov 28 9:50AM | NCAAB | Tennessee Tech vs Eastern Kentucky | moneyline: Tennessee Tech | kalshi | $56k | -233 |  | ✅ | +0.0c |  | W |
