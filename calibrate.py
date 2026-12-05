@@ -36,6 +36,7 @@ import hist_cache as hc
 
 BOOKS = list(fr.VENUES)
 _MK = None
+_SHOUT = 3
 
 
 def _winit(mk):
@@ -66,13 +67,17 @@ def game(fid, f, lg, h, mkmap, start):
             memo[k] = fr.Ser(fr.series(((book.get(mid) or {}).get("outcomes") or {}).get(oid) or {}))
         return memo[k]
 
+    seen = {"markets": 0, "right_sport": 0, "two_sided": 0, "priced": 0, "settled": 0}
     for mid, (s, typ, hcap, outs) in mkmap.items():
+        seen["markets"] += 1
         if s != sid or typ == "moneyline":
             continue
+        seen["right_sport"] += 1
         names = {v: k for k, v in outs.items()}
         a, b = (names.get("Over"), names.get("Under")) if typ == "totals" else (names.get("1"), names.get("2"))
         if not a or not b:
             continue
+        seen["two_sided"] += 1
         ps = {}
         for v, bk in books.items():
             if mid not in bk:
@@ -84,6 +89,7 @@ def game(fid, f, lg, h, mkmap, start):
             ps[v] = ia / (ia + ib)
         if "pinnacle" not in ps or len(ps) < 2:
             continue
+        seen["priced"] += 1
         side = "Over" if typ == "totals" else "1"
         line = hcap
         # settle() keys its memo on r["fixture"] - the first version of this file left that out, so every call
@@ -93,6 +99,7 @@ def game(fid, f, lg, h, mkmap, start):
         res = fr.settle(row)
         if res not in ("W", "L"):
             continue
+        seen["settled"] += 1
         out.append((lg, typ, ps, 1 if res == "W" else 0, cl.iso(start)))
     return out
 
@@ -106,7 +113,14 @@ def _one(item):
         if isinstance(h, dict) and h.get("_error"):
             return []
         return game(fid, f, f["lg"], h, _MK, s)
-    except Exception:
+    except Exception as x:
+        # Dec 5: this except swallowed every failure and the run reported "0 scored markets" twice. Say what broke.
+        global _SHOUT
+        if _SHOUT > 0:
+            _SHOUT -= 1
+            import traceback
+            print(f"worker error on {fid}: {type(x).__name__}: {x}", flush=True)
+            traceback.print_exc()
         return []
 
 
