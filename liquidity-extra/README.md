@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 5, 8:10 AM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 25.
+Updated Sat Dec 5, 8:20 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 26.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 5 8:20AM | NCAAB | Florida Atlantic vs St. Bonaventure | moneyline: St. Bonaventure | kalshi | $40k | -270 |  |  | +0.0c |  | pending |
 | Dec 5 8:10AM | NCAAB | Ohio vs Central Michigan | moneyline: Ohio | kalshi | $33k | -117 | ✅ novig |  | +0.0c |  | pending |
 | Dec 5 2:40AM | NCAAB | Virginia Tech @ West Virginia | moneyline: WVU (0) | novig | $28k | -317 |  |  | +0.5c |  | pending |
 | Dec 5 1:40AM | NCAAB | Wright St. vs Green Bay | moneyline: Wright St. | kalshi | $31k | -213 |  |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 28 1:30AM | NCAAB | Liberty vs UNC Wilmington | moneyline: UNC Wilmington | kalshi | $31k | -223 |  |  | -4.0c |  | W |
 | Nov 28 1:30AM | NCAAB | Delaware St. vs North Carolina A&T | moneyline: North Carolina A&T | kalshi | $28k | -567 |  |  | +0.0c |  | W |
 | Nov 27 8:40PM | NCAAB | Louisville @ Tennessee | moneyline: LOU (0) | novig | $38k | -156 | ✅ kalshi,prophetx | ✅ | +0.0c | yes | W |
-| Nov 27 8:00PM | NCAAB | Texas Tech @ San Diego State | moneyline: TTU (0) | novig | $26k | -335 | ✅ kalshi | ✅ | +1.0c | yes | W |
