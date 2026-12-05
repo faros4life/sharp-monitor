@@ -49,6 +49,9 @@ def variants():
         return [("fast60", dict(SNAP_S=60, FOLLOW_S=60, SNAP_LEAD=False, SNAP_GAPS=[], SNAP_PATH=False)),
                 ("fast120", dict(SNAP_S=120, FOLLOW_S=60, SNAP_LEAD=False, SNAP_GAPS=[], SNAP_PATH=False)),
                 ("fast60lead", dict(SNAP_S=60, FOLLOW_S=60, SNAP_LEAD=True, SNAP_GAPS=[], SNAP_PATH=False))]
+    if PART == "pathbreak":
+        # Dec 5 (Peter: "show me broken down the numbers"): the 1-minute watcher only, by league x market
+        return [("path60", dict(SNAP_S=60, FOLLOW_S=60, SNAP_LEAD=False, SNAP_GAPS=[], SNAP_PATH=True))]
     if PART in ("path", "pathall"):
         # Dec 5: snapshots with the move measured from its start (what a 60-s watcher, or the fixed 5-min monitor, can do)
         P = dict(SNAP_GAPS=[], SNAP_PATH=True)
@@ -137,7 +140,7 @@ def _one(item):
 def main():
     mk_all = json.load(open(cl.MKFILE))["m"]
     # Dec 5 (Peter: "We just care roi"): pathall = the watcher versions on ALL markets - spreads were the only market tested
-    mk = mk_all if PART == "pathall" else {k: v for k, v in mk_all.items() if v[1] == "spreads"}
+    mk = mk_all if PART in ("pathall", "pathbreak") else {k: v for k, v in mk_all.items() if v[1] == "spreads"}
     import respected as rm
     bidx, bst = rm.board_index()
     covered = {k[0] for k in bidx}
@@ -305,6 +308,27 @@ def main():
         print("  timestamps used (code audit): trigger, move end and Hard Rock price all at or before the bet time; Board "
               "alert at or before the move; fair at bet = Pinnacle at the bet time; close = Pinnacle 1 min before start "
               "(CLV only); grading = final score only.")
+    elif PART == "pathbreak":
+        bs = [x for x in V["path60"] if x["board"] == "same"]
+        print("\n" + "=" * 110 + "\n1-MINUTE WATCHER, Board money SAME side, pre-game, Hard Rock - by league and market")
+        print("each cut twice: every bet, then ONE bet per game-direction (alt lines and repeat triggers removed)")
+        for m_ in (None, "spreads", "totals", "moneyline"):
+            for lg in (None,) + tuple(fr.LEAGUES):
+                xs = [x for x in bs if (m_ is None or x["market"] == m_) and (lg is None or x["league"] == lg)]
+                if not xs:
+                    continue
+                lab = f"{lg or 'ALL'} {m_ or 'all markets'}"
+                line(xs, lab, full=True)
+                line(dedupe(xs), f"  {lab}, one per game-dir", full=True)
+        print("\nTOTALS by side")
+        for sd in ("Over", "Under"):
+            xs = [x for x in bs if x["market"] == "totals" and x["side"] == sd]
+            line(xs, f"totals {sd}", full=True)
+            line(dedupe(xs), f"  totals {sd}, one per game-dir", full=True)
+        print("\nBoard OTHER side and no Board, for contrast (one per game-dir)")
+        for lab, b_ in (("OTHER", "other"), ("none", "none")):
+            for m_ in ("spreads", "totals", "moneyline"):
+                line(dedupe([x for x in V["path60"] if x["board"] == b_ and x["market"] == m_]), f"Board {lab}, {m_}")
     else:
         print("\n" + "=" * 110 + "\nITEMS 3-4 - SNAPSHOT VERSIONS (spreads, same games); Board split on each")
         for name in [n for n, _ in variants()]:
