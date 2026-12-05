@@ -5,8 +5,7 @@ name: catch-window
 # Pinnacle-against moves to catchwin/ - no alerts, no orders, no cancels. Daily readout by private email; the log prints
 # counts only. Credit burn is counted per ET day; polling stops below CW_CREDIT_FLOOR credits.
 on:
-  schedule:
-    - cron: "7,22,37,52 * * * *"   # off the :00/:15 rush - the */15 schedule did not fire once in its first 2 hours
+  # Dec 4: KILLED (Peter yes) - the stale-price premise is dead (fair-value replay); manual runs only, no chain.
   workflow_dispatch:
 
 permissions:
@@ -48,7 +47,7 @@ jobs:
           done
           exit 1
       - name: Start the next run (chain; the schedule is only the backstop)
-        if: always()
+        if: false   # Dec 4: logger killed
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run catch-window.yml --repo "${{ github.repository }}" --ref main

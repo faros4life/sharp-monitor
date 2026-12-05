@@ -103,7 +103,7 @@ function fairAt(g,mk,side,pt){
   return{p:Math.min(Math.max(p+(better?v:-v),.01),.99),basis:"CONVERTED"};
 }
 function edgeOf(g,mk,side,v){const px=mk==="m"?v:v[1],pt=mk==="m"?null:v[0];const F=fairAt(g,mk,side,pt);if(!F)return null;return{e:(F.p/prob(px)-1)*100,basis:F.basis}}
-const TAKE=2;   // % through fair that marks a price as actionable
+// Dec 4: the 2%+ "take" marker is OFF - the fair-value replay showed beating Pinnacle fair by 2%+ does not win (Peter yes).
 
 function render(){
   if(!D)return;
@@ -132,8 +132,8 @@ function render(){
         if(v==null){html+=`<td class="na">—</td>`;return}
         let txt=MK==="m"?fmt(v):`${pt(v[0],MK)} <small>${fmt(v[1])}</small>`;
         let ev="",take=false;
-        if(b!==sharp){const E=edgeOf(g,MK,s,v);if(E){const e=E.e;take=e>=TAKE;
-          ev=`<span class="ev ${e>0?"p":"n"}" title="${E.basis} vs ${N[sharp]||"Pinnacle"} fair">${E.basis==="CONVERTED"?"≈":""}${e>0?"+":""}${e.toFixed(1)}%</span>${take?'<span class="take" title="2%+ through fair">●</span>':""}`}}
+        if(b!==sharp){const E=edgeOf(g,MK,s,v);if(E){const e=E.e;
+          ev=`<span class="ev ${e>0?"p":"n"}" title="${E.basis} vs ${N[sharp]||"Pinnacle"} fair">${E.basis==="CONVERTED"?"≈":""}${e>0?"+":""}${e.toFixed(1)}%</span>`}}
         const L0=g.links&&g.links[b],l1=L0&&L0[MK]&&L0[MK][s];let lk=L0&&((l1&&!/[{}]/.test(l1)&&l1)||L0.e);   // Nov 5: Novig side links carry a {wager} placeholder -> use its event link
         // Nov 9 (Peter): all books open in the same tab so phone app links (universal links) open the app.
         // Nov 6 (Peter): Hard Rock must open the APP on the phone. Use Hard Rock's own share-link format (opens the app with the bet on the slip).
@@ -151,7 +151,7 @@ function render(){
     html+=`</table></div>`;
   }
   out.innerHTML=html||`<div class="empty">No games${q?` matching “${Q.replace(/[<>&]/g,"")}”`:""} in view.</div>`;
-  out.innerHTML+=`<div class="note">Prices are after each book's fee. Green = best VALUE on that side (edge vs ${N[sharp]||"Pinnacle"} no-vig fair), not best raw price. % = edge vs fair on every price: plain = OBSERVED (Pinnacle's own number), ≈ = CONVERTED (Pinnacle's line moved to that number with the half-point table). ● = ${TAKE}%+ through fair. Underlined prices open that game on the book. NFL and college football: next 7 days; other sports: next 24 hours; each sport refreshes on the monitor's poll.</div>`;
+  out.innerHTML+=`<div class="note">Prices are after each book's fee. Green = best VALUE on that side (edge vs ${N[sharp]||"Pinnacle"} no-vig fair), not best raw price. % = edge vs fair on every price: plain = OBSERVED (Pinnacle's own number), ≈ = CONVERTED (Pinnacle's line moved to that number with the half-point table). Reference only, not a signal: on our replay, beating fair did not win, and ≈ figures read high. Underlined prices open that game on the book. NFL and college football: next 7 days; other sports: next 24 hours; each sport refreshes on the monitor's poll.</div>`;
 }
 function chips(){
   const lgs=["All",...[...new Set(D.games.map(g=>g.lg))]];
