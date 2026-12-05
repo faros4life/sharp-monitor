@@ -105,6 +105,32 @@ def _one(item):
             for k, v in cfg.items():
                 setattr(lb, k, v)
             b, _ = lb.game(fid, f, f["lg"], h, _MK, s)
+            if PART == "nhlpl":
+                # Dec 5 (Peter: "NHL money lines if we take the spread for the play?"): the same team's Hard Rock puck
+                # line (-1.5 / +1.5) at the same moment the moneyline play fired
+                hrb = cl.book_markets(h, lb.HR) or {}
+                alts = []
+                for r in b:
+                    if r["league"] != "NHL" or r["market"] != "moneyline":
+                        continue
+                    bet_t = cl.tp(r["move_utc"]) + timedelta(seconds=cfg["FOLLOW_S"])
+                    for mid2, (s2, typ2, hc2, outs2) in _MK.items():
+                        if typ2 != "spreads" or abs(abs(hc2) - 1.5) > 1e-9 or mid2 not in hrb:
+                            continue
+                        oid2 = next((o for o, nm in outs2.items() if str(nm) == str(r["side"])), None)
+                        if oid2 is None:
+                            continue
+                        q = fr.series(((hrb.get(mid2) or {}).get("outcomes") or {}).get(oid2) or {})
+                        t_ = [x[0] for x in q]
+                        import bisect as _b
+                        i_ = _b.bisect_right(t_, bet_t) - 1
+                        if i_ < 0:
+                            continue
+                        ln = hc2 if str(r["side"]) == "1" else -hc2
+                        a = dict(r, market="spreads", line=ln, entry_dec_after_fee=q[i_][1], mid=mid2, oid=oid2,
+                                 variant=f"nhl_pl{ln:+.1f}", clv_pct=None)
+                        alts.append(a)
+                out += alts
             for r in b:
                 r["variant"] = name
                 if name == "lead60":
@@ -365,6 +391,19 @@ def main():
         print("  timestamps used (code audit): trigger, move end and Hard Rock price all at or before the bet time; Board "
               "alert at or before the move; fair at bet = Pinnacle at the bet time; close = Pinnacle 1 min before start "
               "(CLV only); grading = final score only.")
+    elif PART == "nhlpl":
+        print("\n" + "=" * 110 + "\nNHL: Board money + Pinnacle move plays on the MONEYLINE vs the SAME team's Hard Rock PUCK LINE")
+        ml = [x for x in V["path60"] if x["league"] == "NHL" and x["market"] == "moneyline" and x["board"] == "same"]
+        line(ml, "moneyline (the play as tested)", full=True)
+        keys = {(x["fixture"], x["side"]) for x in ml}
+        for ln in ("-1.5", "+1.5"):
+            xs = [x for x in V.get(f"nhl_pl{ln}", []) if (x["fixture"], x["side"]) in keys]   # board tag is the ML play's
+            line(xs, f"same team, puck line {ln}", full=True)
+        fav = [x for x in ml if x["entry_dec_after_fee"] < 2.0]
+        dog = [x for x in ml if x["entry_dec_after_fee"] >= 2.0]
+        line(fav, "  moneyline plays on the favorite")
+        line(dog, "  moneyline plays on the underdog")
+        print("  (puck line rows exist only where Hard Rock posted that line at the bet moment)")
     elif PART == "pathbreak":
         bs = [x for x in V["path60"] if x["board"] == "same"]
         print("\n" + "=" * 110 + "\n1-MINUTE WATCHER, Board money SAME side, pre-game, Hard Rock - by league and market")
