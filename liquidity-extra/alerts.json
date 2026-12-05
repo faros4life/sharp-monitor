@@ -51,6 +51,11 @@
     "volume_24h_fp": 58.86,
     "volume_fp": 94.37
    },
+   "ex_stats_close": {
+    "open_interest_fp": 5391.93,
+    "volume_24h_fp": 4899.93,
+    "volume_fp": 5393.93
+   },
    "ex_stats_first": {
     "open_interest_fp": 4673.2,
     "volume_24h_fp": 4159.2,
@@ -269,6 +274,11 @@
     "open_interest_fp": 60.34,
     "volume_24h_fp": 81.89,
     "volume_fp": 60.34
+   },
+   "ex_stats_close": {
+    "open_interest_fp": 1840.81,
+    "volume_24h_fp": 1798.0900000000001,
+    "volume_fp": 1840.81
    },
    "ex_stats_first": {
     "open_interest_fp": 1705.6299999999999,
@@ -489,6 +499,11 @@
     "volume_24h_fp": 0.43,
     "volume_fp": 0.0
    },
+   "ex_stats_close": {
+    "open_interest_fp": 483.81999999999994,
+    "volume_24h_fp": 464.0,
+    "volume_fp": 483.81999999999994
+   },
    "ex_stats_first": {
     "open_interest_fp": 483.81999999999994,
     "volume_24h_fp": 463.57000000000005,
@@ -696,9 +711,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 1691.72,
-    "volume_24h_fp": 1775.34,
-    "volume_fp": 1806.99
+    "open_interest_fp": 1710.25,
+    "volume_24h_fp": 1780.79,
+    "volume_fp": 1825.52
    },
    "ex_stats_first": {
     "open_interest_fp": 1366.63,
@@ -919,9 +934,9 @@
     "volume_fp": 645.22
    },
    "ex_stats_close": {
-    "open_interest_fp": 11612.02,
-    "volume_24h_fp": 11986.91,
-    "volume_fp": 12330.89
+    "open_interest_fp": 12688.15,
+    "volume_24h_fp": 12986.330000000002,
+    "volume_fp": 13407.02
    },
    "ex_stats_first": {
     "open_interest_fp": 8315.050000000001,
@@ -1144,9 +1159,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 1313.6100000000001,
-    "volume_24h_fp": 1317.43,
-    "volume_fp": 1330.3600000000001
+    "open_interest_fp": 1326.6100000000001,
+    "volume_24h_fp": 1343.3600000000001,
+    "volume_fp": 1343.3600000000001
    },
    "ex_stats_first": {
     "open_interest_fp": 1235.68,
@@ -3325,6 +3340,7 @@
     "volume_fp": 2818.07
    },
    "fade_price": 0.51,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-05T17:20:24Z",
    "game": "East Tennessee St. vs VMI: Spread",
    "game_surge_books": [
@@ -3444,12 +3460,13 @@
     "kalshi_side": "no",
     "market_ticker": "KXNCAAMBSPREAD-26DEC05ETSUVMI-ETSU4"
    },
-   "result": null,
+   "result": "W",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 2,
+   "settle_tries": 3,
+   "settled_utc": "2026-12-05T20:20:24Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "VMI",
@@ -3467,7 +3484,7 @@
     "VMI"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 1.0
   },
   {
    "alerted_utc": "2026-12-05T17:30:25Z",
@@ -4281,6 +4298,7 @@
     "volume_fp": 6636.32
    },
    "fade_price": 0.53,
+   "fade_units": 0.83,
    "first_seen_utc": "2026-12-05T16:30:28Z",
    "game": "Queens University vs Gardner-Webb: Point Total",
    "game_surge_books": [
@@ -4393,12 +4411,13 @@
     "kalshi_side": "no",
     "market_ticker": "KXNCAAMBTOTAL-26DEC05QUCWEBB-158"
    },
-   "result": null,
+   "result": "L",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 2,
+   "settle_tries": 3,
+   "settled_utc": "2026-12-05T20:20:24Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "UNDER",
@@ -4415,7 +4434,7 @@
     "Gardner"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-05T16:30:28Z",
@@ -4479,6 +4498,7 @@
     "volume_fp": 3088.51
    },
    "fade_price": 0.4,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-05T16:20:25Z",
    "game": "East Tennessee St. vs VMI",
    "game_surge_books": [],
@@ -4613,12 +4633,13 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNCAAMBGAME-26DEC05ETSUVMI-ETSU"
    },
-   "result": null,
+   "result": "W",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 2,
+   "settle_tries": 3,
+   "settled_utc": "2026-12-05T20:20:24Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "East Tennessee St.",
@@ -4637,7 +4658,7 @@
     "VMI"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.64
   },
   {
    "alerted_utc": "2026-12-05T15:50:23Z",
@@ -6365,7 +6386,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 5,
+   "settle_tries": 6,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "SBON (0)",
@@ -8830,8 +8851,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.69,
-   "clv_cents": -1.0,
+   "close_price": 0.57,
+   "clv_cents": -13.0,
    "confirmed_after_min": 10,
    "date": "2026-12-05",
    "depth_by_book": {
@@ -8856,9 +8877,9 @@
     "volume_fp": 61.54
    },
    "ex_stats_close": {
-    "open_interest_fp": 6126.780000000001,
-    "volume_24h_fp": 5835.32,
-    "volume_fp": 7775.53
+    "open_interest_fp": 7865.0599999999995,
+    "volume_24h_fp": 9272.619999999999,
+    "volume_fp": 9689.869999999999
    },
    "ex_stats_first": {
     "open_interest_fp": 4.29,
@@ -9781,6 +9802,7 @@
     "volume_fp": 163.97
    },
    "fade_price": 0.28,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-05T06:20:24Z",
    "game": "Holy Cross vs Stonehill",
    "game_surge_books": [
@@ -9889,12 +9911,13 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNCAAMBGAME-26DEC05HCSTNH-STNH"
    },
-   "result": null,
+   "result": "W",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 2,
+   "settle_tries": 3,
+   "settled_utc": "2026-12-05T20:20:24Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Stonehill",
@@ -9912,7 +9935,7 @@
     "Stonehill"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.37
   },
   {
    "alerted_utc": "2026-12-05T06:30:29Z",
@@ -9976,6 +9999,7 @@
     "volume_fp": 457.40999999999997
    },
    "fade_price": 0.22,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-05T06:20:24Z",
    "game": "The Citadel vs Western Carolina",
    "game_surge_books": [],
@@ -10102,12 +10126,13 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNCAAMBGAME-26DEC05CITWCU-WCU"
    },
-   "result": null,
+   "result": "W",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 2,
+   "settle_tries": 3,
+   "settled_utc": "2026-12-05T20:20:24Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Western Carolina",
@@ -10124,7 +10149,7 @@
     "Western Carolina"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.27
   },
   {
    "alerted_utc": "2026-12-05T01:40:23Z",
