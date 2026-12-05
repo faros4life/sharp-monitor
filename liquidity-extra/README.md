@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 5, 5:40 PM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 38.
+Updated Sat Dec 5, 5:50 PM ET. This run: 2 new, 0 not confirmed, 0 pending. Open alerts: 40.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,10 +10,12 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 5 5:50PM | NCAAB | Temple vs Penn | moneyline: Temple | kalshi | $53k | -170 |  |  | +0.0c |  | pending |
+| Dec 5 5:50PM | NCAAB | Saint Joseph's vs Villanova | moneyline: Villanova | kalshi | $35k | -426 | ✅ novig |  | +0.0c |  | pending |
 | Dec 5 5:30PM | NCAAB | Kansas City vs Duquesne | moneyline: Duquesne | kalshi | $36k | -488 | ✅ novig |  | +0.0c |  | pending |
 | Dec 5 5:30PM | NCAAB | Santa Clara vs Grand Canyon | moneyline: Grand Canyon | kalshi | $29k | -300 | ✅ novig |  | +0.0c |  | pending |
 | Dec 5 5:20PM | NCAAB | Hampton vs Howard | moneyline: Howard | kalshi | $83k | -335 | ✅ novig |  | +0.0c |  | pending |
-| Dec 5 5:10PM | NCAAB | Temple vs Penn | moneyline: Penn | kalshi | $31k | -144 |  |  | -24.0c |  | pending |
+| Dec 5 5:10PM | NCAAB | Temple vs Penn | moneyline: Penn | kalshi | $31k | -144 |  |  | -21.0c |  | pending |
 | Dec 5 5:00PM | NCAAB | Florida Gulf Coast vs Pepperdine | moneyline: Pepperdine | kalshi | $30k | -400 |  |  | +0.0c |  | pending |
 | Dec 5 5:00PM | NCAAB | Boise St. vs Wichita St. | moneyline: Wichita St. | kalshi | $52k | -186 | ✅ novig | ❌ | +0.0c |  | pending |
 | Dec 5 4:10PM | NCAAB | UT Rio Grande Valley vs New Orleans | moneyline: UT Rio Grande Valley | kalshi | $32k | -144 |  |  | +0.0c |  | pending |
@@ -208,5 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 29 2:30AM | NCAAB | North Dakota @ Green Bay | moneyline: GB (0) | novig | $29k | -400 | ✅ kalshi |  | +0.5c | yes | L |
 | Nov 29 2:20AM | NCAAB | William & Mary vs James Madison | moneyline: James Madison | kalshi | $36k | -257 |  |  | -4.0c |  | W |
 | Nov 29 2:20AM | NCAAB | Tarleton St. vs Texas Southern | moneyline: Tarleton St. | kalshi | $38k | -245 |  |  | -9.0c |  | W |
-| Nov 29 2:20AM | NCAAB | North Dakota St. vs Boise St. | moneyline: Boise St. | kalshi | $42k | -567 |  |  | +3.0c | yes | W |
-| Nov 29 2:20AM | NCAAB | Hampton vs American | moneyline: American | kalshi | $43k | -376 |  |  | -3.0c |  | W |
