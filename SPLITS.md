@@ -1,4 +1,4 @@
-# Paper splits (updated 2026-12-05T22:05:27Z)
+# Paper splits (updated 2026-12-05T22:15:30Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
@@ -12,7 +12,7 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 | Unders only | scan | 2026-10-26 | 140-111-1 | +12.85 | +0.051 | -0.91 | OPEN |
 | Combined filter | scan | 2026-10-26 | 158-149-1 | -9.39 | -0.030 | -1.99 | OPEN |
 | Priced -125 or worse | scan | 2026-10-26 | 22-28-0 | -10.57 | -0.211 | -2.59 | CLOSED |
-| College basketball | scan | 2026-10-26 | 664-552-0 | +31.60 | +0.026 | -1.17 | OPEN |
+| College basketball | scan | 2026-10-26 | 664-554-0 | +29.60 | +0.024 | -1.17 | OPEN |
 | Fade alerts sent 12-24h out | scan | 2026-10-26 | 112-90-0 | -18.75 | -0.093 | -1.13 | CLOSED |
 | Tier 2 core (paper) | tier | 2026-10-27 | 31-31-0 | -4.43 | -0.071 | -2.46 | CLOSED |
 | Evening sends, ex-Hard Rock | scan | 2026-10-26 | 35-27-0 | +3.47 | +0.056 | -2.00 | OPEN |
@@ -48,7 +48,7 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 
 **ProphetX tripwire:** 30/30 resulted, -0.106u/play - PAUSE LIVE.
 
-**Price gaps (measurement only):** {"gaps": 118, "per_day": 10.7, "edge_pct_median": 2.045, "edge_pct_p90": 8.86, "size_est_median_upper_bound": 2003.0, "seen_once_share": 0.31, "lifetime_min_median": 45.5, "lived_10min_plus": 77, "with_200_both_legs_upper_bound": 81, "scan_sec_median": 201.0}
+**Price gaps (measurement only):** {"gaps": 119, "per_day": 9.9, "edge_pct_median": 1.93, "edge_pct_p90": 8.86, "size_est_median_upper_bound": 2003, "seen_once_share": 0.31, "lifetime_min_median": 45, "lived_10min_plus": 77, "with_200_both_legs_upper_bound": 82, "scan_sec_median": 201}
 
 **Counting rules:** resulted = W, L or P with a unit value (pushes count, at 0u); liquidity artifacts excluded; pending/ungraded plays don't count. Times are America/New_York (DST-aware). Lead = start minus alert time. Streams: SENT (pushed), MUTED (logged, never pushed), LIVE (phase-1 subset of SENT), LIQ-MAIN, LIQ-EXTRA; paper = never bet. ALL PLAYS = every resulted play in a stream; GRADED ERA = Oct 20+ only.
 
