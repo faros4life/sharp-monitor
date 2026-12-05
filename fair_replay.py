@@ -595,27 +595,29 @@ def _shard_load(sn, want_blobs=True):
     user, pw = os.environ["GMAIL_ADDRESS"], os.environ["GMAIL_APP_PASSWORD"]
     M = imaplib.IMAP4_SSL("imap.gmail.com")
     M.login(user, pw)
-    M.select('"[Gmail]/All Mail"', readonly=True)
     pre = f"Bets fair-replay shard {_shard_tag(sn)} "
-    ups = {}   # (si, stamp) -> {k: uid}, n
+    ups = {}   # (si, stamp) -> {k: (box, uid)}, n
     try:
-        # Dec 4: the X-GM-RAW subject query found 0 of 6 shards (Gmail tokenizes the hyphens); IMAP SUBJECT is a plain
-        # substring match, and the exact prefix is re-checked below.
-        typ, data = M.uid("SEARCH", None, "SUBJECT", f'"{pre.strip()}"')
-        uids = data[0].split() if typ == "OK" and data and data[0] else []
-        for uid in uids:
-            typ, d = M.uid("FETCH", uid, "(BODY.PEEK[HEADER.FIELDS (SUBJECT FROM)])")
-            h = email.message_from_bytes(d[0][1])
-            subj = str(h.get("Subject") or "")
-            if not subj.startswith(pre) or user.lower() not in str(h.get("From") or "").lower():
-                continue
-            try:
-                si, stamp, k, n = subj[len(pre):].split()
-                si, k, n = int(si), int(k), int(n)
-            except ValueError:
-                continue
-            u = ups.setdefault((si, stamp), {"n": n, "parts": {}})
-            u["parts"][k] = uid
+        # Dec 4: something in the mailbox moves these self-sent emails to Trash (probe: 70 of 70 in Trash, 0 in All
+        # Mail - same as the NEW POSITIONS record emails), and All Mail excludes Trash. Read both.
+        for box in ('"[Gmail]/All Mail"', '"[Gmail]/Trash"'):
+            M.select(box, readonly=True)
+            # IMAP SUBJECT is a plain substring match (an X-GM-RAW subject query found 0); the prefix is re-checked.
+            typ, data = M.uid("SEARCH", None, "SUBJECT", f'"{pre.strip()}"')
+            uids = data[0].split() if typ == "OK" and data and data[0] else []
+            for uid in uids:
+                typ, d = M.uid("FETCH", uid, "(BODY.PEEK[HEADER.FIELDS (SUBJECT FROM)])")
+                h = email.message_from_bytes(d[0][1])
+                subj = str(h.get("Subject") or "")
+                if not subj.startswith(pre) or user.lower() not in str(h.get("From") or "").lower():
+                    continue
+                try:
+                    si, stamp, k, n = subj[len(pre):].split()
+                    si, k, n = int(si), int(k), int(n)
+                except ValueError:
+                    continue
+                u = ups.setdefault((si, stamp), {"n": n, "parts": {}})
+                u["parts"].setdefault(k, (box, uid))
         best = {}
         for (si, stamp), u in ups.items():
             if 0 <= si < sn and len(u["parts"]) == u["n"] and (si not in best or stamp > best[si][0]):
@@ -626,7 +628,9 @@ def _shard_load(sn, want_blobs=True):
         for si, (stamp, u) in best.items():
             buf = b""
             for k in range(u["n"]):
-                typ, d = M.uid("FETCH", u["parts"][k], "(RFC822)")
+                box, uid = u["parts"][k]
+                M.select(box, readonly=True)
+                typ, d = M.uid("FETCH", uid, "(RFC822)")
                 m = email.message_from_bytes(d[0][1])
                 for part in m.walk():
                     if part.get_filename() == "shard.bin":
@@ -876,6 +880,9 @@ def main():
                 for k in tot:
                     tot[k] += d.get(k, 0)
         print(f"merge: {len(got)} shards, games {games}")
+        if not got:
+            print("merge: no shard found - no report sent")
+            return
         if len(got) < int(os.environ.get("REPLAY_SHARDS", "6")):
             stopped = True   # report says partial; the missing shards are named in the log
             print(f"missing shards: {sorted(set(range(int(os.environ.get('REPLAY_SHARDS', '6')))) - set(got))}")
