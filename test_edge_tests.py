@@ -17,3 +17,9 @@ assert "maker=False" in od and "half_point_value(" not in od and "POSITIVE IN BO
 import open_drift as odm
 assert odm.MIN_LEAD_H >= 6
 print("ok open_drift")
+# Dec 5: the tradeable lead test - reverse control present, first-trigger-only, taker fees, observed close only
+lb = open("lead_bet.py").read()
+assert "REVERSE CONTROL" in lb and "first trigger only" in lb and "maker=False" in lb and "half_point_value(" not in lb
+import lead_bet as lbm
+assert lbm.HR == "hardrockbet" and lbm.HR not in lbm.VEN
+print("ok lead_bet")
