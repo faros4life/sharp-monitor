@@ -1,0 +1,13 @@
+"""Dec 4: the two edge tests read observed Pinnacle only, no fees in the lead test, maker fees in the post test,
+and the post test is restricted to the venues Peter can post on."""
+import post_sim as ps, lead_lag as ll
+assert ps.POST == ["novig.us", "kalshi"], ps.POST          # Peter, Dec 4: Novig and Kalshi only
+for src in (open("lead_lag.py").read(), open("post_sim.py").read()):
+    assert "half_point_value(" not in src and "fr.fair(" not in src   # observed Pinnacle only, no conversion
+assert "maker=True" in open("post_sim.py").read()
+assert "hardrockbet" not in ll.VENUES and ll.HR == "hardrockbet"
+# a fill is only counted when the venue's own quote reaches our bid
+class Q:
+    def __init__(s, pts): s.s = pts
+assert "if vs.s[i][1] >= bid" in open("post_sim.py").read()
+print("ok")
