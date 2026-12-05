@@ -16,6 +16,7 @@ Phases (OS_PHASE):
          that produced a bet, cached, capped at OS_SETTLE_MAX.
 Counts and units only. No stakes, no balances.
 """
+import itertools
 import json
 import os
 import statistics as st
@@ -286,7 +287,9 @@ def run():
         xs = sorted(((cl.tp(f["start"]), fid, f) for fid, f in fx.items() if f["lg"] == lg and cl.tp(f.get("start"))
                      and keep(lg, {"categoryName": f.get("cat"), "tournamentName": f.get("tourn")})
                      and fr.FROM <= cl.tp(f["start"]) <= now - hc.FINAL_AFTER), key=lambda x: x[0], reverse=True)
-        todo += xs[:PER]
+        todo.append(xs[:PER])
+    # Dec 5: soccer first used the whole 120-minute budget (242 games) and tennis never started. Alternate the sports.
+    todo = [x for grp in itertools.zip_longest(*todo) for x in grp if x]
     print(f"other-sports: {len(todo)} fixtures (" + ", ".join(f"{lg} {sum(1 for x in todo if x[2]['lg'] == lg)}"
                                                          for lg in SPORTS) + f"), budget {BUDGET_MIN:g} min", flush=True)
     cov = {lg: {"fixtures": 0, "pinnacle": 0, **{v: [0, 0, 0] for v in VEN + [HR]}} for lg in SPORTS}
