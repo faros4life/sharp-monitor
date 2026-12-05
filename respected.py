@@ -78,8 +78,14 @@ def fixture_for(alert, fx_by_lg):
     """Match a board alert to a replay fixture by league, start time and team words."""
     lg = alert.get("league")
     want = set(w for w in norm_team(alert.get("game")).split() if len(w) > 2)
+    st_ = cl.tp(alert.get("start_utc"))
     best, score = None, 0
     for fid, f in fx_by_lg.get(lg, []):
+        # Dec 5: the same two teams meet more than once and one team appears in dozens of fixtures, so a match on
+        # names alone can land on the wrong game. The start time must agree within 12 hours.
+        fs = cl.tp(f.get("start"))
+        if not st_ or not fs or abs((fs - st_).total_seconds()) > 12 * 3600:
+            continue
         hay = set(w for w in norm_team(f"{f.get('n1')} {f.get('n2')}").split() if len(w) > 2)
         ov = len(want & hay)
         if ov > score:
@@ -146,7 +152,7 @@ def _one(item):
             mv = pin_move(h, _MK, LG_SID[f["lg"]], a.get("market"), a.get("line"), a.get("side"), t0)
             if mv is None:
                 continue
-            out.append((a.get("key") or a.get("ref") or id(a), mv))
+            out.append((a["_i"], mv))
         return out
     except Exception:
         return []
@@ -163,16 +169,18 @@ def main():
     for fid, f in fx.items():
         if f.get("lg"):
             by_lg[f["lg"]].append((fid, f))
-    groups = defaultdict(list)
+    groups, fxof = defaultdict(list), {}
     miss = 0
-    for a in g:
+    for i, a in enumerate(g):
+        a["_i"] = i                      # a stable id that survives the trip to a worker process
         m = fixture_for(a, by_lg)
         if not m:
             miss += 1
             continue
-        groups[m].append(a)
+        fxof[m[0]] = m[1]
+        groups[m[0]].append(a)           # Dec 5: keyed by fixture id - the (id, dict) tuple was unhashable
     print(f"alerts matched to a fixture: {len(g) - miss}, unmatched: {miss}, games: {len(groups)}")
-    todo = [(fid, f, al) for (fid, f), al in groups.items()]
+    todo = [(fid, fxof[fid], al) for fid, al in groups.items()]
     import multiprocessing as mp
     from concurrent.futures import ProcessPoolExecutor, as_completed
     moves, done, pending, width = {}, 0, list(todo), max(1, min(3, os.cpu_count() or 2))
@@ -198,7 +206,7 @@ def main():
     print(f"alerts with a Pinnacle read: {len(moves)}")
     lab = []
     for a in g:
-        k = a.get("key") or a.get("ref") or id(a)
+        k = a.get("_i")
         if k not in moves:
             continue
         mv = moves[k]
