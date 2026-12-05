@@ -1,6 +1,109 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-05T22:10:24Z",
+   "base_depth": 46363,
+   "best_price": 0.6069,
+   "best_price_american": -154,
+   "best_price_book": "kalshi",
+   "bid_improved": true,
+   "bid_improved_at_pending": true,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.59,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-05",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": -18587,
+     "new_this_side": 31200,
+     "other_side": 4910,
+     "other_side_all_levels": 58364,
+     "ratio": 5.9,
+     "this_side": 28932,
+     "this_side_all_levels": 90283
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 68773.31999999999,
+    "volume_24h_fp": 76252.62,
+    "volume_fp": 79287.9
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 8675.56,
+    "volume_24h_fp": 20169.38,
+    "volume_fp": 11063.99
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 60097.759999999995,
+    "volume_24h_fp": 56083.240000000005,
+    "volume_fp": 68223.91
+   },
+   "fade_price": 0.42,
+   "first_seen_utc": "2026-12-05T22:00:26Z",
+   "game": "Temple vs Penn",
+   "game_surge_books": [],
+   "game_x": 1.21,
+   "key": "kalshi|KXNCAAMBGAME-26DEC05TEMPENN|ml|1",
+   "lead_min": 155,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 31200,
+   "new_x": 0.32,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 68773.31999999999,
+      "volume_24h_fp": 76252.62,
+      "volume_fp": 79287.9
+     },
+     "game_normal": 74384,
+     "game_x": 1.21,
+     "normal": 96353,
+     "now": 90283,
+     "type": "ML",
+     "x": 0.94
+    }
+   },
+   "norm_ready_books": 1,
+   "paper_only": false,
+   "price": 0.59,
+   "price_american": -144,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.58,
+   "prices_by_book": {},
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC05TEMPENN-PENN"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "no_match",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Penn",
+   "side_label": "Penn",
+   "size_x": 0.94,
+   "start_source": "kalshi",
+   "start_utc": "2026-12-06T00:45:00Z",
+   "surge_books": [],
+   "teams": [
+    "Temple",
+    "Penn"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-05T22:00:26Z",
    "base_depth": 241581,
    "best_price": 0.8,
@@ -50,6 +153,11 @@
     "open_interest_fp": 0.0,
     "volume_24h_fp": 0.0,
     "volume_fp": 0.0
+   },
+   "ex_stats_close": {
+    "open_interest_fp": 3083.69,
+    "volume_24h_fp": 3077.69,
+    "volume_fp": 3089.69
    },
    "ex_stats_first": {
     "open_interest_fp": 2083.69,
@@ -257,6 +365,11 @@
     "open_interest_fp": 1214.43,
     "volume_24h_fp": 561.27,
     "volume_fp": 1214.43
+   },
+   "ex_stats_close": {
+    "open_interest_fp": 10395.35,
+    "volume_24h_fp": 10486.48,
+    "volume_fp": 10563.939999999999
    },
    "ex_stats_first": {
     "open_interest_fp": 8105.92,
@@ -472,9 +585,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 1020.64,
-    "volume_24h_fp": 1144.02,
-    "volume_fp": 1144.02
+    "open_interest_fp": 1098.43,
+    "volume_24h_fp": 1221.81,
+    "volume_fp": 1221.81
    },
    "ex_stats_first": {
     "open_interest_fp": 354.67999999999995,
@@ -671,9 +784,9 @@
     "volume_fp": 6238.03
    },
    "ex_stats_close": {
-    "open_interest_fp": 9377.57,
-    "volume_24h_fp": 9115.59,
-    "volume_fp": 9414.57
+    "open_interest_fp": 30553.39,
+    "volume_24h_fp": 30478.68,
+    "volume_fp": 30691.780000000002
    },
    "ex_stats_first": {
     "open_interest_fp": 2335.8199999999997,
@@ -889,9 +1002,9 @@
     "volume_fp": 31.56
    },
    "ex_stats_close": {
-    "open_interest_fp": 1398.8700000000001,
-    "volume_24h_fp": 1395.7,
-    "volume_fp": 1398.8700000000001
+    "open_interest_fp": 2609.3,
+    "volume_24h_fp": 2645.69,
+    "volume_fp": 2688.42
    },
    "ex_stats_first": {
     "open_interest_fp": 1324.0,
@@ -7257,8 +7370,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 178725.0,
-    "volume": 183875.0
+    "openInterest": 178875.0,
+    "volume": 186444.0
    },
    "ex_stats_first": {
     "openInterest": 1276.0,
@@ -7418,8 +7531,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.825,
-   "clv_cents": 0.0,
+   "close_price": 0.82,
+   "clv_cents": -0.5,
    "confirmed_after_min": 10,
    "date": "2026-12-05",
    "depth_by_book": {
@@ -7448,8 +7561,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 110587.0,
-    "volume": 113293.0
+    "openInterest": 457403.0,
+    "volume": 467403.0
    },
    "ex_stats_first": {
     "openInterest": 100689.0,
@@ -9825,7 +9938,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 1,
+   "settle_tries": 2,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Ohio",
@@ -15808,9 +15921,9 @@
     "volume_fp": 3.65
    },
    "ex_stats_close": {
-    "open_interest_fp": 4543.1900000000005,
-    "volume_24h_fp": 4244.2,
-    "volume_fp": 4630.51
+    "open_interest_fp": 4554.98,
+    "volume_24h_fp": 4418.89,
+    "volume_fp": 4642.3
    },
    "ex_stats_first": {
     "open_interest_fp": 93.14,
