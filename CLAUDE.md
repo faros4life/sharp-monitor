@@ -197,3 +197,16 @@ twice, run `git status -b` and `git branch -vv` before theorising about the remo
 - Email bodies truncate silently. `clv_report` was sending per-row detail as
   `json.dumps(head, indent=1)[:900000]`, which cut ~1.1MB of JSON mid-object and delivered
   unparseable output for months. Attach a CSV instead: it cannot be half-valid.
+
+## A trigger defined by a window's LAST value is look-ahead
+
+Dec 5, 2026. `lead_bet.py` declared "Pinnacle moved 1.5 pts" using Pinnacle's LAST tick inside a 30-minute window,
+then bet 60 seconds after that tick. That only fires on moves that did not revert before the window closed - which
+is unknown at the bet. The +20.4% headline shrank to +14.3% with the move declared at the FIRST tick that reaches
+the threshold (`LB_CAUSAL=1`). The audit line I wrote for the verification package ("every input at or before the
+bet") missed it, because each timestamp WAS before the bet; the leak was in which ticks were allowed to define the
+event. When auditing a backtest, ask of every trigger: could this have been computed at the bet time, using only
+data that existed then - not just "is each price dated before the bet".
+
+Also: count distinct games. 481 bets were 166 games and 200 game-directions (alternate spreads); one game-direction
+carried up to 10 bets. Report the one-bet-per-game-direction figure beside every headline.
