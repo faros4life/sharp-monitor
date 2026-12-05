@@ -186,16 +186,26 @@ def game(fid, f, lg, h, mkmap, start):
 
 
 def _one(item):
+    """(bets, reverse rows, tag). Dec 5: NCAAB gave ZERO rows in every test although the replay downloaded 291 of its
+    300 games - the tag says at which step each game drops out, per league, instead of guessing."""
     s, fid, f = item
     try:
         if not hc.have(fid, "pinnacle"):
-            return [], []
+            return [], [], "no Pinnacle file in cache"
         h = hc.get_hist(fid, ["pinnacle"] + VEN + [HR], s)
         if isinstance(h, dict) and h.get("_error"):
-            return [], []
-        return game(fid, f, f["lg"], h, _MK, s)
-    except Exception:
-        return [], []
+            return [], [], "history error"
+        pin = cl.book_markets(h, "pinnacle") or {}
+        sid = fr.SID[f["lg"]]
+        mine = [m for m, v in _MK.items() if v[0] == sid and m in pin]
+        if not mine:
+            return [], [], "Pinnacle has no market from the map"
+        if not any(m in (cl.book_markets(h, v) or {}) for v in VEN + [HR] for m in mine):
+            return [], [], "no venue shares a market with Pinnacle"
+        b, r = game(fid, f, f["lg"], h, _MK, s)
+        return b, r, ("trigger" if b else "shared market, no trigger")
+    except Exception as e:
+        return [], [], f"error {type(e).__name__}"
 
 
 def main():
@@ -217,13 +227,16 @@ def main():
     import multiprocessing as mp
     from concurrent.futures import ProcessPoolExecutor, as_completed
     bets, rev, done, pending, width = [], [], 0, list(todo), max(1, min(3, os.cpu_count() or 2))
+    tags = {}
     while pending:
         exe = ProcessPoolExecutor(width, mp_context=mp.get_context("spawn"), initializer=_winit, initargs=(mk,))
         futs = {exe.submit(_one, it): it for it in (pending if width > 1 else pending[:1])}
         left = [] if width > 1 else pending[1:]
         for fu in as_completed(futs):
             try:
-                bb, rr = fu.result()
+                bb, rr, tg = fu.result()
+                k = (futs[fu][2].get("lg"), tg)
+                tags[k] = tags.get(k, 0) + 1
             except Exception:
                 if width > 1:
                     left.append(futs[fu])
@@ -239,6 +252,9 @@ def main():
             width = max(1, width // 2)
         pending = left
 
+    print("\nWHERE EACH GAME STOPS, per league (counts)")
+    for lg in fr.LEAGUES:
+        print(f"  {lg:6s} " + ", ".join(f"{t}: {n}" for (l_, t), n in sorted(tags.items()) if l_ == lg))
     print("\nREVERSE CONTROL - did Pinnacle sit on the side the VENUE was about to move to?")
     print("  (if this is as high as the forward lead, the 60% was shared noise, not information)")
     for v in VEN:
