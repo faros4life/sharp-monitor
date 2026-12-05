@@ -1,6 +1,178 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-05T06:10:22Z",
+   "base_depth": 309463,
+   "best_price": 0.4858,
+   "best_price_american": 106,
+   "best_price_book": "prophetx",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.48,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 5,
+   "date": "2026-12-06",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 5173,
+     "new_this_side": 38465,
+     "other_side": 230966,
+     "other_side_all_levels": 320339,
+     "ratio": 1.1,
+     "this_side": 248937,
+     "this_side_all_levels": 347923
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 63906.8,
+    "volume_24h_fp": 7784.47,
+    "volume_fp": 65710.92
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 0.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 63906.8,
+    "volume_24h_fp": 7784.47,
+    "volume_fp": 65710.92
+   },
+   "fade_price": 0.53,
+   "first_seen_utc": "2026-12-05T06:05:48Z",
+   "game": "Miami vs Denver: Spread",
+   "game_surge_books": [],
+   "game_x": 1.12,
+   "key": "kalshi|{\"kalshi_side\": \"no\", \"market_ticker\": \"KXNFLSPREAD-26DEC06MIADEN-DEN17\"}",
+   "lead_min": 2335,
+   "league": "NFL",
+   "line": 16.5,
+   "market": "spread",
+   "new_money": 38465,
+   "new_x": 0.03,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 63906.8,
+      "volume_24h_fp": 7784.47,
+      "volume_fp": 65710.92
+     },
+     "game_normal": 309553,
+     "game_x": 1.12,
+     "normal": 1371428,
+     "now": 347923,
+     "type": "SPREAD",
+     "x": 0.25
+    }
+   },
+   "norm_ready_books": 1,
+   "paper_only": false,
+   "price": 0.48,
+   "price_american": 108,
+   "price_rule": "ok",
+   "price_when_first_seen": 0.48,
+   "prices_by_book": {
+    "betmgm": {
+     "point": 17.0,
+     "price": -108
+    },
+    "betonlineag": {
+     "point": 17.0,
+     "price": -110
+    },
+    "betopenly": {
+     "point": 17.0,
+     "price": 100
+    },
+    "betrivers": {
+     "point": 17.0,
+     "price": -109
+    },
+    "betus": {
+     "point": 17.0,
+     "price": -110
+    },
+    "bovada": {
+     "point": 17.0,
+     "price": -110
+    },
+    "circasports": {
+     "point": 17.0,
+     "price": -110
+    },
+    "draftkings": {
+     "point": 16.5,
+     "price": 102
+    },
+    "fanatics": {
+     "point": 17.0,
+     "price": -110
+    },
+    "fanduel": {
+     "point": 16.5,
+     "price": 100
+    },
+    "kalshi": {
+     "point": 16.5,
+     "price": 108
+    },
+    "lowvig": {
+     "point": 17.0,
+     "price": -105
+    },
+    "mybookieag": {
+     "point": 17.0,
+     "price": -110
+    },
+    "novig": {
+     "point": 17.5,
+     "price": -115
+    },
+    "polymarket": {
+     "point": 16.5,
+     "price": 108
+    },
+    "prophetx": {
+     "point": 16.5,
+     "price": 108
+    },
+    "williamhill_us": {
+     "point": 17.0,
+     "price": -110
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "no",
+    "market_ticker": "KXNFLSPREAD-26DEC06MIADEN-DEN17"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "no_match",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Miami",
+   "side_label": "NOT Denver wins by over 16.5 points",
+   "size_x": 0.25,
+   "start_source": "odds",
+   "start_utc": "2026-12-06T21:05:00Z",
+   "surge_books": [],
+   "teams": [
+    "Miami",
+    "Denver"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-05T05:40:21Z",
    "base_depth": 1512730,
    "best_price": 0.74,
@@ -52,9 +224,9 @@
     "volume_fp": 70.47
    },
    "ex_stats_close": {
-    "open_interest_fp": 191702.08000000002,
+    "open_interest_fp": 191796.43,
     "volume_24h_fp": 54047.0,
-    "volume_fp": 223750.17
+    "volume_fp": 223844.52000000002
    },
    "ex_stats_first": {
     "open_interest_fp": 191175.68,
@@ -270,9 +442,9 @@
     "volume_fp": 2553.44
    },
    "ex_stats_close": {
-    "open_interest_fp": 42372.04,
+    "open_interest_fp": 42462.97,
     "volume_24h_fp": 40691.08,
-    "volume_fp": 52696.92
+    "volume_fp": 52787.850000000006
    },
    "ex_stats_first": {
     "open_interest_fp": 32457.95,
@@ -456,9 +628,9 @@
     "volume_fp": 67.11
    },
    "ex_stats_close": {
-    "open_interest_fp": 22625.11,
+    "open_interest_fp": 22626.38,
     "volume_24h_fp": 17425.32,
-    "volume_fp": 30334.96
+    "volume_fp": 30336.23
    },
    "ex_stats_first": {
     "open_interest_fp": 22166.02,
@@ -645,9 +817,9 @@
     "volume_fp": 93.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 260739.3,
+    "open_interest_fp": 261027.68,
     "volume_24h_fp": 165472.45,
-    "volume_fp": 282333.69
+    "volume_fp": 282671.33
    },
    "ex_stats_first": {
     "open_interest_fp": 252687.15,
@@ -856,9 +1028,9 @@
     "volume_fp": 8437.64
    },
    "ex_stats_close": {
-    "open_interest_fp": 224382.86,
+    "open_interest_fp": 224464.15,
     "volume_24h_fp": 58600.600000000006,
-    "volume_fp": 295624.84
+    "volume_fp": 295706.13
    },
    "ex_stats_first": {
     "open_interest_fp": 214759.65000000002,
@@ -1074,9 +1246,9 @@
     "volume_fp": 8.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 16668.11,
+    "open_interest_fp": 16717.58,
     "volume_24h_fp": 11645.44,
-    "volume_fp": 17011.83
+    "volume_fp": 17061.3
    },
    "ex_stats_first": {
     "open_interest_fp": 12130.74,
@@ -1818,7 +1990,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 26,
+   "settle_tries": 27,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "North Dakota St.",
@@ -2946,9 +3118,9 @@
     "volume_fp": 513.49
    },
    "ex_stats_close": {
-    "open_interest_fp": 197972.74,
+    "open_interest_fp": 198635.52000000002,
     "volume_24h_fp": 206342.0,
-    "volume_fp": 236502.05
+    "volume_fp": 237164.83000000002
    },
    "ex_stats_first": {
     "open_interest_fp": 128920.62,
@@ -3287,7 +3459,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 26,
+   "settle_tries": 27,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "New Mexico",
@@ -5235,8 +5407,8 @@
     "volume": 45750.0
    },
    "ex_stats_close": {
-    "openInterest": 13303095.0,
-    "volume": 14578601.0
+    "openInterest": 13313343.0,
+    "volume": 14588849.0
    },
    "ex_stats_first": {
     "openInterest": 10747658.0,
@@ -5782,9 +5954,9 @@
     "volume_fp": 13.27
    },
    "ex_stats_close": {
-    "open_interest_fp": 5610.65,
+    "open_interest_fp": 5614.049999999999,
     "volume_24h_fp": 4654.639999999999,
-    "volume_fp": 5794.700000000001
+    "volume_fp": 5798.1
    },
    "ex_stats_first": {
     "open_interest_fp": 2223.2000000000003,
@@ -8093,9 +8265,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 44766.82,
+    "open_interest_fp": 44880.979999999996,
     "volume_24h_fp": 26511.949999999997,
-    "volume_fp": 46870.06
+    "volume_fp": 46984.22
    },
    "ex_stats_first": {
     "open_interest_fp": 19424.92,
@@ -8422,9 +8594,9 @@
     "volume_fp": 8.46
    },
    "ex_stats_close": {
-    "open_interest_fp": 655916.5900000001,
+    "open_interest_fp": 657420.79,
     "volume_24h_fp": 228940.9,
-    "volume_fp": 736632.15
+    "volume_fp": 738142.25
    },
    "ex_stats_first": {
     "open_interest_fp": 459154.02,
@@ -9250,9 +9422,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 88973.15,
+    "open_interest_fp": 89501.58,
     "volume_24h_fp": 78145.52,
-    "volume_fp": 92255.45
+    "volume_fp": 92783.88
    },
    "ex_stats_first": {
     "open_interest_fp": 14955.16,
@@ -9910,9 +10082,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 42595.61,
+    "open_interest_fp": 42596.93,
     "volume_24h_fp": 27472.04,
-    "volume_fp": 49207.229999999996
+    "volume_fp": 49208.55
    },
    "ex_stats_first": {
     "open_interest_fp": 19390.03,
@@ -10695,9 +10867,9 @@
     "volume_fp": 238.68
    },
    "ex_stats_close": {
-    "open_interest_fp": 661662.22,
+    "open_interest_fp": 665859.75,
     "volume_24h_fp": 446248.61,
-    "volume_fp": 733208.5800000001
+    "volume_fp": 737608.1799999999
    },
    "ex_stats_first": {
     "open_interest_fp": 230514.03,
@@ -10903,9 +11075,9 @@
     "volume_fp": 1274.94
    },
    "ex_stats_close": {
-    "open_interest_fp": 2449610.33,
+    "open_interest_fp": 2461874.41,
     "volume_24h_fp": 955054.74,
-    "volume_fp": 2695012.75
+    "volume_fp": 2707283.73
    },
    "ex_stats_first": {
     "open_interest_fp": 1535045.85,
@@ -11329,9 +11501,9 @@
     "volume_fp": 222.74
    },
    "ex_stats_close": {
-    "open_interest_fp": 54692.46000000001,
+    "open_interest_fp": 55002.19,
     "volume_24h_fp": 49658.96,
-    "volume_fp": 66522.2
+    "volume_fp": 66839.78
    },
    "ex_stats_first": {
     "open_interest_fp": 12030.07,
@@ -12897,7 +13069,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 26,
+   "settle_tries": 27,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "New Mexico",
@@ -16301,7 +16473,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 26,
+   "settle_tries": 27,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "New Mexico",
@@ -19267,7 +19439,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 26,
+   "settle_tries": 27,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "New Mexico",
@@ -23701,7 +23873,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 26,
+   "settle_tries": 27,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "New Mexico",
