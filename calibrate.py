@@ -53,10 +53,7 @@ def game(fid, f, lg, h, mkmap, start):
     """[(league, market, line, {venue: p_side1}, side1_won)] at the closing minute."""
     sid = fr.SID[lg]
     memo, out = {}, []
-    books = {v: cl.book_markets(h, v) for v in BOOKS}
-    books = {v: b for v, b in books.items() if b}
-    if "pinnacle" not in (bk := {v: b for v, b in books.items()}):
-        pass
+    books = {v: b for v, b in ((v, cl.book_markets(h, v)) for v in BOOKS) if b}
     pin = cl.book_markets(h, "pinnacle")
     if not pin:
         return []
@@ -89,8 +86,10 @@ def game(fid, f, lg, h, mkmap, start):
             continue
         side = "Over" if typ == "totals" else "1"
         line = hcap
-        row = {"league": lg, "market": typ, "line": line, "side": side, "n1": f.get("n1"), "n2": f.get("n2"),
-               "start_utc": cl.iso(start), "entry_dec_after_fee": 2.0}
+        # settle() keys its memo on r["fixture"] - the first version of this file left that out, so every call
+        # raised KeyError inside the worker's try and the run reported 0 scored markets. Suspect the reader first.
+        row = {"fixture": fid, "league": lg, "market": typ, "line": line, "side": side,
+               "n1": f.get("n1"), "n2": f.get("n2"), "start_utc": cl.iso(start), "entry_dec_after_fee": 2.0}
         res = fr.settle(row)
         if res not in ("W", "L"):
             continue
