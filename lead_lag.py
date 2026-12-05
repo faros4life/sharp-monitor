@@ -38,8 +38,8 @@ import tracker_build as tb
 PIN_MIN = float(os.environ.get("LL_PIN_MIN", "") or "1.5")      # points of no-vig probability = a Pinnacle "move"
 # Dec 4 (Peter: "10 min too long"): the lead is swept at SHORT offsets - a lead only matters if it is still there
 # when a bot could act on it, and Hard Rock's own lag is measured in minutes.
-LEADS_S = [float(x) for x in (os.environ.get("LL_LEADS") or "0.5,1,2,3,5").split(",")]
-FOLLOWS_S = [float(x) for x in (os.environ.get("LL_FOLLOWS") or "0.5,1,2,5").split(",")]
+LEADS_S = [float(x) for x in (os.environ.get("LL_LEADS") or "0.25,0.5,1,2,5").split(",")]
+FOLLOWS_S = [float(x) for x in (os.environ.get("LL_FOLLOWS") or "0.25,0.5,1,2,5").split(",")]
 WIN = timedelta(minutes=30)
 MAX_GAMES = int(os.environ.get("LL_MAX", "") or "100000")
 VENUES = [v for v in fr.VENUES if v != "hardrockbet"]
