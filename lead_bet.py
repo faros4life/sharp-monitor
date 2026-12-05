@@ -51,6 +51,11 @@ WIN = timedelta(minutes=30)
 # Pinnacle's fair % now vs 30 minutes ago, NO exchange-lead condition (invisible at that resolution), the venue
 # behind AT the snapshot, and the price taken LB_FOLLOW_S later (push, read, place by hand).
 SNAP_S = float(os.environ.get("LB_SNAP_S", "") or "0")
+# Dec 5 (found while verifying): tick mode declared a move at the LAST Pinnacle tick inside the 30-minute window, so it
+# only fired on moves that had NOT reverted by the end of the window - knowledge not available at the bet time. The
+# bet was placed 60 s after that tick, often minutes before the window closed. LB_CAUSAL=1 declares the move at the
+# FIRST tick where it reaches PIN_MIN, which is all a live system can know. Snapshot mode was always causal.
+CAUSAL = bool(os.environ.get("LB_CAUSAL"))
 # Dec 5 (VALUE LAB package): SNAP_LEAD = also require the exchange lead at snapshot resolution (some exchange already
 # >= LEAD_MIN_PTS ahead of Pinnacle at the snapshot that opens the 30-minute window). SNAP_GAPS = real production
 # cadence: minutes between the live monitor's successful odds polls (measured from its own feed_health history),
@@ -217,7 +222,13 @@ def game(fid, f, lg, h, mkmap, start):
             if t >= start:
                 break
             j = bisect.bisect_left(pt, t + WIN)
-            later = pp[j - 1] if j and pp[j - 1][0] > t else None
+            if CAUSAL:
+                # the FIRST tick inside the window where the move reaches PIN_MIN - known at that moment
+                later = next((pp[k] for k in range(i + 1, j) if abs(pp[k][1] - p) >= PIN_MIN), None)
+            else:
+                # ORIGINAL (look-ahead): the LAST tick in the 30-minute window. Declaring the move at that tick
+                # uses the knowledge that Pinnacle did not tick again (or revert) before the window closed.
+                later = pp[j - 1] if j and pp[j - 1][0] > t else None
             if not later:
                 continue
             d = later[1] - p
