@@ -1,0 +1,24 @@
+name: bestprice-audit
+# Dec 5, 2026 (Peter): verify every live fill took the best available equivalent after-fee price.
+# Read-only. Counts, cents and venue names; no stakes, no balances.
+on:
+  workflow_dispatch:
+    inputs:
+      days: {required: false, type: string, default: "3"}
+permissions: {contents: read}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q cryptography
+      - name: Best-price audit
+        env:
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+          BP_DAYS: ${{ inputs.days }}
+        run: python -u bestprice_audit.py
