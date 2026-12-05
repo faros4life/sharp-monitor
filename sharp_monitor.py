@@ -67,6 +67,17 @@ ACTIVE_START_ET = int(os.environ.get("ACTIVE_START_ET", "") or "9")  # only poll
 ACTIVE_END_ET = int(os.environ.get("ACTIVE_END_ET", "") or "24")
 RESERVE = int(os.environ.get("CREDIT_RESERVE", "") or "15")          # never spend below this
 MIN_INTERVAL = float(os.environ.get("MIN_INTERVAL_MIN", "") or "5")  # fastest polling per sport
+# Dec 5 (Peter: "Fix"): runs are dispatched every 5 minutes, but last_poll is stamped AFTER each sport's fetch and the
+# next run checks a few seconds earlier in its own cycle, so "5 minutes since the last poll" was usually 4m50s and the
+# sport was skipped: the measured gap between odds pulls was a median 9.8 minutes (123 polls, Dec 4-5), half the runs
+# pulling nothing. A sport is now due when it is within POLL_SLACK_S of its interval. Credit budget unchanged: the
+# interval itself still comes from poll_interval_min().
+POLL_SLACK_S = float(os.environ.get("POLL_SLACK_S", "") or "60")
+
+
+def poll_due(last, interval_min, now=None):
+    """True when a sport should be polled this run."""
+    return (time.time() if now is None else now) - (last or 0) >= interval_min * 60 - POLL_SLACK_S
 ONLY = [s.strip() for s in os.environ.get("SPORTS", "").split(",") if s.strip()]
 # College football: "filter" = only push alerts for games with an AP Top 25 team (others are still
 # scored silently for comparison), "tag" = push everything but label Top 25 / non-Top 25, "off" = no change.
@@ -1834,7 +1845,7 @@ def run():
             FEED["reason"] = f"credit reserve reached ({st['remaining']} left)"
             break
         last = st["last_poll"].get(key, 0)
-        if time.time() - last < interval * 60:
+        if not poll_due(last, interval):
             continue
         FEED["sports_due"] += 1   # due to poll NOW; a sport skipped on its interval is not a miss
         cfg = SPORTS[key]
