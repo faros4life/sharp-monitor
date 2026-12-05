@@ -60,6 +60,10 @@ def norm(x):
     return " ".join(str(x or "").lower().replace("@", " ").split())
 
 
+def _tok(x):
+    return frozenset(w for w in norm(x).replace("-", " ").split() if len(w) > 2)
+
+
 def alert_grades():
     """{(game, bet): grade} from the monitor's own alert export - the grade lives on the ALERT, not on the fill,
     so a bot fill is joined back by game + bet text (Dec 4: Muse's A-vs-B ask)."""
@@ -112,6 +116,15 @@ def main():
             srcs[str(sn.get("source") or sn.get("src") or "none")] += 1
     say("snap keys: " + ", ".join(f"{k}({v})" for k, v in ks.most_common(28)))
     say("snap source values: " + ", ".join(f"{k} {v}" for k, v in srcs.most_common(10)))
+    have = collections.Counter()
+    for r in recs.values():
+        sn = (r or {}).get("snap") or {}
+        if isinstance(sn, dict):
+            src = str(sn.get("source") or "none")
+            have[src + " rows"] += 1
+            have[src + " with game+bet"] += 1 if (sn.get("game") and sn.get("bet")) else 0
+            have[src + " with lane"] += 1 if sn.get("lane") else 0
+    say("per source: " + ", ".join(f"{k} {v}" for k, v in sorted(have.items())))
     if not scored:
         say("nothing scored - cannot report")
         return
@@ -158,9 +171,25 @@ def main():
     say("BOT FILLS BY MONITOR GRADE (Muse's Monday ask: should the bot stop placing B?)")
     G = alert_grades()
     say(f"  alert grades available for joining: {len(G)} (game + bet)")
+    loose = {}
+    try:
+        for a_ in json.load(open("alerts.json"))["alerts"]:
+            if a_.get("grade"):
+                loose.setdefault((_tok(a_.get("game")), str(a_.get("point") if a_.get("point") is not None else "")), a_["grade"])
+    except Exception:
+        pass
+    hit = collections.Counter()
     for x in scored:
         if not x.get("grade"):
             x["grade"] = G.get((norm(x.get("game")), norm(x.get("bet"))))
+            hit["exact"] += 1 if x["grade"] else 0
+        if not x.get("grade") and x.get("game"):
+            gt = _tok(x.get("game"))
+            for (ag, pt), gr in loose.items():
+                if gt and ag and len(gt & ag) >= 2 and pt and pt in str(x.get("bet") or ""):
+                    x["grade"], _ = gr, hit.update(["loose"])
+                    break
+    say("  grade joins: " + ", ".join(f"{k} {v}" for k, v in hit.items()) if hit else "  grade joins: none")
     bot = [x for x in scored if x["bot"] and x["grade"]]
     say(f"  bot rows joined to a grade: {len(bot)} of {sum(1 for x in scored if x['bot'])}")
     if not bot:
