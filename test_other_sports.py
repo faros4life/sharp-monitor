@@ -26,25 +26,32 @@ def test_keep_soccer_and_mma():
     assert not os_.keep("MMA", {"categoryName": "PFL", "tournamentName": "PFL Europe"})
 
 
-def test_settlement_units():
-    sd = {"markets": {"101": {"outcomes": {"101": {"players": {"0": {"result": "WIN"}}},
-                                           "102": {"players": {"0": {"result": "LOSE"}}}}},
-                      "1056": {"outcomes": {"1056": {"players": {"0": {"result": "HALFWIN"}}}}}}}
-    assert os_.result_of(sd, 101, 101) == "WIN"
-    assert os_.result_of(sd, "101", "102") == "LOSE"
-    assert os_.result_of(sd, 999, 1) is None
-    assert abs(os_.units("WIN", 2.1) - 1.1) < 1e-9
-    assert abs(os_.units("HALFWIN", 1.9) - 0.45) < 1e-9
-    assert os_.units("HALFLOSS", 1.9) == -0.5
-    assert os_.units("LOSE", 1.9) == -1.0
-    assert os_.units("PUSH", 1.9) == 0.0
-    assert os_.units("UNDECIDED", 1.9) is None
-    assert os_.units(None, 1.9) is None
-
+def test_grade_from_scores():
+    soc = {"scores": {"periods": {"result": {"participant1Score": 4, "participant2Score": 1},
+                                  "fulltime": {"participant1Score": 3, "participant2Score": 1}}}}
+    ten = {"scores": {"periods": {"result": {"participant1Score": 2, "participant2Score": 1}}}}
+    S = lambda **k: dict({"league": "SOCCER", "entry_dec_after_fee": 2.0}, **k)
+    # soccer uses the 90-minute score (3-1), never the extra-time "result" (4-1)
+    assert os_.grade(S(market="totals", side="Over", line=3.5), soc) == 1.0
+    assert os_.grade(S(market="totals", side="Under", line=3.5), soc) == -1.0
+    assert os_.grade(S(market="totals", side="Over", line=4.0), soc) == 0.0
+    assert os_.grade(S(market="spreads", side="1", line=-2.0), soc) == 0.0
+    assert os_.grade(S(market="spreads", side="2", line=1.5), soc) == -1.0
+    # quarter lines: -1.75 on a 2-goal win = half win at -1.5, half push at -2.0 -> +0.5
+    assert abs(os_.grade(S(market="spreads", side="1", line=-2.25), soc) - (-0.5)) < 1e-9
+    assert abs(os_.grade(S(market="spreads", side="1", line=-1.75), soc) - 0.5) < 1e-9
+    assert abs(os_.grade(S(market="totals", side="Over", line=3.75), soc) - 0.5) < 1e-9     # 4 goals: half win
+    assert abs(os_.grade(S(market="totals", side="Under", line=3.75), soc) - (-0.5)) < 1e-9  # ...half loss
+    T = lambda **k: dict({"league": "TENNIS", "entry_dec_after_fee": 1.8, "line": None}, **k)
+    assert abs(os_.grade(T(market="moneyline", side="1"), ten) - 0.8) < 1e-9
+    assert os_.grade(T(market="moneyline", side="2"), ten) == -1.0
+    assert os_.grade(T(market="totals", side="Over", line=2.5), ten) > 0
+    assert os_.grade(T(market="moneyline", side="1"), {"scores": {"periods": {}}}) is None
+    assert os_.grade(T(market="moneyline", side="1"), None) is None
 
 if __name__ == "__main__":
     n = 0
-    for f in (test_keep_tennis, test_keep_soccer_and_mma, test_settlement_units):
+    for f in (test_keep_tennis, test_keep_soccer_and_mma, test_grade_from_scores):
         f()
         n += 1
         print(f"  PASS  {f.__name__}")

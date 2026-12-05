@@ -12,8 +12,8 @@ Phases (OS_PHASE):
          one /markets call. Writes oddspapi/fixtures_other.json and clv/markets_other.json (public reference data only).
   run    History is free. For the OS_PER most recent fixtures per sport: Pinnacle + Hard Rock first, the exchanges only
          if Pinnacle has the game. Prints VENUE COVERAGE per sport, then the big-gap test for BOTH targets (Hard Rock,
-         best lagging exchange after its fee), graded by OddsPapi /settlements - BILLABLE, one per fixture that produced a
-         bet, cached, capped at OS_SETTLE_MAX.
+         best lagging exchange after its fee), graded by OddsPapi /scores (final score; /settlements answers 500) - BILLABLE, one per fixture
+         that produced a bet, cached, capped at OS_SETTLE_MAX.
 Counts and units only. No stakes, no balances.
 """
 import json
@@ -138,48 +138,56 @@ def pick_periods(m, per):
 
 
 # ------------------------------------------------------------------ grading (billable, cached, capped)
+# Dec 5: /settlements answered 500 INTERNAL_ERROR on all 14 calls (smokes + probe run 47527349209). /scores works and is
+# graded here: soccer on the "fulltime" (90-minute) score - the period of the markets tested - tennis on sets ("result").
 _SPENT = [0]
 _ERRS = []
 
 
-def settlement(fid):
-    p = os.path.join(hc.DIR, f"{fid}__settle.json")
+def scores(fid):
+    p = os.path.join(hc.DIR, f"{fid}__scores.json")
     try:
         return json.load(open(p))
     except Exception:
         pass
     if _SPENT[0] >= SETTLE_MAX:
         return None
-    time.sleep(1.0)   # /settlements cooldown is 2 s per key; cl.api already waits 1.1 s
     try:
-        d = cl.api("/settlements", True, fixtureId=fid)
+        d = cl.api("/scores", True, fixtureId=fid)
     except cl.GateRefused:
         _SPENT[0] = SETTLE_MAX
         return None
     _SPENT[0] += 1
     if not isinstance(d, dict) or d.get("_error"):
-        if len(_ERRS) < 3:   # say WHY (error code and the API's own error label only - never a key or a URL)
-            b = d.get("_body", "") if isinstance(d, dict) else ""
-            try:
-                b = json.loads(b).get("error", {}) if b else {}
-                b = b.get("code") if isinstance(b, dict) else b
-            except Exception:
-                b = "unparsed"
-            _ERRS.append((d.get("_error") if isinstance(d, dict) else type(d).__name__, b))
+        if len(_ERRS) < 3:
+            _ERRS.append(d.get("_error") if isinstance(d, dict) else type(d).__name__)
         return None
     os.makedirs(hc.DIR, exist_ok=True)
     json.dump(d, open(p, "w"), separators=(",", ":"))
     return d
 
 
-def result_of(sett, mid, oid):
-    o = ((((sett or {}).get("markets") or {}).get(str(mid)) or {}).get("outcomes") or {}).get(str(oid)) or {}
-    return ((o.get("players") or {}).get("0") or {}).get("result")
+def grade(r, sc):
+    """Units for one bet from the final score, or None. Quarter lines (soccer Asian handicap/totals such as 2.25 or -0.75)
+    are two half stakes on the neighbouring lines, as books settle them."""
+    per = (((sc or {}).get("scores") or {}).get("periods") or {})
+    p = per.get("fulltime" if r["league"] == "SOCCER" else "result") or {}
+    a, b = p.get("participant1Score"), p.get("participant2Score")
+    if a is None or b is None:
+        return None
+    net, L = r["entry_dec_after_fee"], r.get("line") or 0.0
+    if r["market"] == "totals":
+        def diff(x):
+            return (a + b - x) * (1 if r["side"] == "Over" else -1)
+    else:
+        my, op = (a, b) if r["side"] == "1" else (b, a)
 
-
-def units(res, net):
-    return {"WIN": net - 1, "HALFWIN": (net - 1) / 2, "LOSE": -1.0, "HALFLOSS": -0.5,
-            "PUSH": 0.0, "CANCELLED": 0.0}.get(res)
+        def diff(x):
+            return my - op + (x if r["market"] == "spreads" else 0)
+    q = round(L * 4)
+    lines = [L - .25, L + .25] if abs(L * 4 - q) < 1e-9 and q % 2 else [L]
+    u = [(net - 1) if diff(x) > 1e-9 else (-1.0 if diff(x) < -1e-9 else 0.0) for x in lines]
+    return sum(u) / len(u)
 
 
 def _skel(x, depth=0):
@@ -328,23 +336,22 @@ def run():
           {b: f"{v['markets']}|{v['empty']}" for b, v in hc.BOOK_STATS.items()})
 
     fids = sorted({r["fixture"] for r in bets})
-    print(f"\ntriggers: {len(bets)} on {len(fids)} fixtures; grading by OddsPapi settlements (cap {SETTLE_MAX} paid calls)",
+    print(f"\ntriggers: {len(bets)} on {len(fids)} fixtures; grading by OddsPapi final scores (cap {SETTLE_MAX} paid calls)",
           flush=True)
-    sett = {fid: settlement(fid) for fid in fids}
-    graded, why = [], {"no_settlement": 0, "undecided": 0}
+    sc = {fid: scores(fid) for fid in fids}
+    graded, why = [], {"no_score": 0, "no_final_in_score": 0}
     for r in bets:
-        sd = sett.get(r["fixture"])
-        if not sd:
-            why["no_settlement"] += 1
+        if not sc.get(r["fixture"]):
+            why["no_score"] += 1
             continue
-        u = units(result_of(sd, r.get("mid"), r.get("oid")), r["entry_dec_after_fee"])
+        u = grade(r, sc[r["fixture"]])
         if u is None:
-            why["undecided"] += 1
+            why["no_final_in_score"] += 1
             continue
         r["u"] = u
         graded.append(r)
-    print(f"graded {len(graded)} of {len(bets)} ({why}); paid settlement calls this run: {_SPENT[0]}"
-          + (f"; settlement errors (first {len(_ERRS)}): {_ERRS}" if _ERRS else ""))
+    print(f"graded {len(graded)} of {len(bets)} ({why}); paid score calls this run: {_SPENT[0]}"
+          + (f"; score errors (first {len(_ERRS)}): {_ERRS}" if _ERRS else ""))
     for tgt in ("hr", "exchange"):
         report([x for x in graded if x["target"] == tgt], tgt)
 
