@@ -40,6 +40,11 @@ PIN_MIN = float(os.environ.get("LB_PIN_MIN", "") or "1.5")
 LEAD_S = float(os.environ.get("LB_LEAD_S", "") or "15")
 FOLLOW_S = float(os.environ.get("LB_FOLLOW_S", "") or "60")
 LEAD_MIN_PTS = float(os.environ.get("LB_LEAD_PTS", "") or "0.5")
+# Dec 5 (Peter: "Can you do multiple test at a time"): TARGET picks WHERE we bet once an exchange has led a
+# Pinnacle move. "hr" = Hard Rock behind the move (the original test, flat: -0.002 on 4,939). "exchange" = the
+# best-priced OTHER exchange still behind the move, after its own taker fee - the follow-up the lead-lag control
+# pointed at: a peer-set price can sit above fair where a book's posted price almost never does.
+TARGET = (os.environ.get("LB_TARGET", "") or "hr").strip().lower()
 WIN = timedelta(minutes=30)
 VEN = [v for v in fr.VENUES if v != "hardrockbet"]
 HR = "hardrockbet"
@@ -121,25 +126,31 @@ def game(fid, f, lg, h, mkmap, start):
                 if lead < LEAD_MIN_PTS:
                     continue
                 # Hard Rock, after the move: still behind, on the side Pinnacle moved to?
-                if HR not in vs or not hrb:
-                    continue
-                hq = vs[HR].at(later[0] + timedelta(seconds=FOLLOW_S))
-                if hq is None:
-                    continue
-                behind = (later[1] - hq) * (1 if d > 0 else -1)
-                if behind < PIN_MIN:
-                    continue
                 side = ("Over" if typ == "totals" else "1") if d > 0 else ("Under" if typ == "totals" else "2")
                 oid = (a if d > 0 else b)
                 key = (mid, side)
                 if key in done:            # first trigger only, as HR1 does
                     continue
-                hs = ser(hrb, mid, oid)
-                hp = hs.at(later[0] + timedelta(seconds=FOLLOW_S))
-                if not hp:
+                tgts = [HR] if TARGET == "hr" else [x for x in VEN if x != v]
+                pick = None                # (net, venue, behind)
+                for tv in tgts:
+                    if tv not in vs or not books.get(tv):
+                        continue
+                    tq = vs[tv].at(later[0] + timedelta(seconds=FOLLOW_S))
+                    if tq is None:
+                        continue
+                    bh = (later[1] - tq) * (1 if d > 0 else -1)
+                    if bh < PIN_MIN:
+                        continue
+                    tp_ = ser(books[tv], mid, oid).at(later[0] + timedelta(seconds=FOLLOW_S))
+                    if not tp_:
+                        continue
+                    nt = cs.net_dec(fr.VENUES[tv], tp_[1], maker=False, league=lg)
+                    if pick is None or nt > pick[0]:
+                        pick = (nt, tv, bh)
+                if pick is None:
                     continue
-                dec = hp[1]
-                net = cs.net_dec(fr.VENUES[HR], dec, maker=False, league=lg)
+                net, tvenue, behind = pick
                 qa2, qb2 = ser(pin, mid, a).at(start - timedelta(minutes=1)), ser(pin, mid, b).at(start - timedelta(minutes=1))
                 cf = None
                 if qa2 and qb2:
@@ -158,7 +169,7 @@ def game(fid, f, lg, h, mkmap, start):
                     edge_now = round(100 * (fp * net - 1), 2)
                 done.add(key)
                 fline = hcap if (typ == "totals" or side == "1") else -hcap
-                bets.append({"fixture": fid, "league": lg, "venue": HR, "leader": v, "market": typ, "side": side,
+                bets.append({"fixture": fid, "league": lg, "venue": tvenue, "leader": v, "market": typ, "side": side,
                              "line": fline, "lead_pts": round(lead, 2), "behind_pts": round(behind, 2),
                              "entry_dec_after_fee": round(net, 4), "entry_am_after_fee": round(cl.dec_to_am(net)),
                              "close_fair": None if cf is None else round(cf, 4),
@@ -194,6 +205,7 @@ def main():
         for lg in fr.LEAGUES:
             keep += sorted((x for x in todo if x[2].get("lg") == lg), key=lambda x: x[0], reverse=True)[:per]
         todo = sorted(keep, key=lambda x: x[0])
+    print(f"TARGET = {TARGET} ({'Hard Rock' if TARGET == 'hr' else 'best lagging exchange, after its fee'})")
     print(f"lead-bet: {len(todo)} games | trigger: venue >= {LEAD_MIN_PTS} pts ahead {LEAD_S:g}s before a "
           f">= {PIN_MIN} pt Pinnacle move | bet Hard Rock {FOLLOW_S:g}s after, still >= {PIN_MIN} pts behind",
           flush=True)
@@ -261,6 +273,10 @@ def main():
 
     print("\nBETTING HARD ROCK BEHIND THE MOVE")
     line(g, "all")
+    if TARGET != "hr":
+        print("\nBY THE EXCHANGE WE BET")
+        for tv in VEN:
+            line([x for x in g if x["venue"] == tv], f"bet {tv}")
     print("\nBY LEADING VENUE")
     for v in VEN:
         line([x for x in g if x["leader"] == v], v)
