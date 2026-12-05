@@ -6,7 +6,7 @@ name: edge-tests
 on:
   workflow_dispatch:
     inputs:
-      which: {required: false, type: string, default: "lead"}   # lead | post | open | leadbet | arb | respected | calib
+      which: {required: false, type: string, default: "lead"}   # lead | post | open | leadbet | arb | respected | calib | leadx | pinmoves
       replay_from: {required: false, type: string, default: "2026-09-08"}
       per_league: {required: false, type: string, default: "300"}
 
@@ -43,4 +43,5 @@ jobs:
           HCACHE_DIR: frcache
           REPLAY_FROM: ${{ inputs.replay_from }}
           REPLAY_PER_LEAGUE: ${{ inputs.per_league }}
-        run: python -u ${{ inputs.which == 'post' && 'post_sim.py' || (inputs.which == 'open' && 'open_drift.py' || (inputs.which == 'leadbet' && 'lead_bet.py' || (inputs.which == 'arb' && 'arb_scan.py' || (inputs.which == 'respected' && 'respected.py' || (inputs.which == 'calib' && 'calibrate.py' || 'lead_lag.py'))))) }}
+          LB_TARGET: ${{ inputs.which == 'leadx' && 'exchange' || 'hr' }}
+        run: python -u ${{ inputs.which == 'post' && 'post_sim.py' || (inputs.which == 'open' && 'open_drift.py' || (inputs.which == 'leadbet' && 'lead_bet.py' || (inputs.which == 'arb' && 'arb_scan.py' || (inputs.which == 'respected' && 'respected.py' || (inputs.which == 'calib' && 'calibrate.py' || (inputs.which == 'leadx' && 'lead_bet.py' || (inputs.which == 'pinmoves' && 'pin_moves.py' || 'lead_lag.py'))))))) }}
