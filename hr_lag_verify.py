@@ -49,7 +49,7 @@ def variants():
         return [("fast60", dict(SNAP_S=60, FOLLOW_S=60, SNAP_LEAD=False, SNAP_GAPS=[], SNAP_PATH=False)),
                 ("fast120", dict(SNAP_S=120, FOLLOW_S=60, SNAP_LEAD=False, SNAP_GAPS=[], SNAP_PATH=False)),
                 ("fast60lead", dict(SNAP_S=60, FOLLOW_S=60, SNAP_LEAD=True, SNAP_GAPS=[], SNAP_PATH=False))]
-    if PART == "pathbreak":
+    if PART in ("pathbreak", "mlspread"):
         # Dec 5 (Peter: "show me broken down the numbers"): the 1-minute watcher only, by league x market
         return [("path60", dict(SNAP_S=60, FOLLOW_S=60, SNAP_LEAD=False, SNAP_GAPS=[], SNAP_PATH=True))]
     if PART in ("path", "pathall"):
@@ -131,16 +131,72 @@ def _one(item):
                     pc = [_last_change(S(pbk, o), trig) for o in mk[3]]
                     pc = [x for x in pc if x]
                     r["pin_age_s"] = (trig - max(pc)).total_seconds() if pc else None
+            if PART == "mlspread":
+                b += [y for y in (_ml_to_spread(r, h, f) for r in b if r["market"] == "moneyline") if y]
             out += b
         return out
     except Exception as e:
         return [{"variant": "_error", "err": type(e).__name__}]
 
 
+def _ml_to_spread(r, h, f):
+    """Dec 5 (Peter, via Muse): the SAME moneyline-triggered play, bet instead at Hard Rock's spread on the same team at
+    the same moment (move + FOLLOW_S). Hard Rock's spread = its MAIN line at that moment: the number whose two prices are
+    closest to even (what the 12K lane bets: the main spread, not an alt). Same team = same side id ("1"/"2").
+    CLV vs Pinnacle's no-vig close on that exact number when Pinnacle has it, else None. Inherits the ML row's Board flag
+    via trig_market, so the population is identical."""
+    sid = fr.SID[r["league"]]
+    bt = cl.tp(r["move_utc"]) + timedelta(seconds=lb.FOLLOW_S)
+    hbk = cl.book_markets(h, lb.HR) or {}
+    best = None
+    for mid, (s_, typ, hcap, outs) in _MK.items():
+        if s_ != sid or typ != "spreads" or hcap is None or mid not in hbk:
+            continue
+        names = {v: k for k, v in outs.items()}
+        a, b = names.get("1"), names.get("2")
+        if not a or not b:
+            continue
+        oc = (hbk.get(mid) or {}).get("outcomes") or {}
+        qa, qb = fr.Ser(fr.series(oc.get(a) or {})).at(bt), fr.Ser(fr.series(oc.get(b) or {})).at(bt)
+        if not qa or not qb:
+            continue
+        gap = abs(1 / qa[1] - 1 / qb[1])
+        if best is None or gap < best[0]:
+            best = (gap, mid, hcap, a, b, qa, qb)
+    if best is None:
+        return None
+    _, mid, hcap, a, b, qa, qb = best
+    side = r["side"]
+    oid, q = (a, qa) if side == "1" else (b, qb)
+    net = cs_net(q[1], r["league"])
+    cf = None
+    pin = cl.book_markets(h, "pinnacle") or {}
+    if mid in pin:
+        oc = (pin.get(mid) or {}).get("outcomes") or {}
+        start = cl.tp(r["start_utc"])
+        pa = fr.Ser(fr.series(oc.get(a) or {})).at(start - timedelta(minutes=1))
+        pb = fr.Ser(fr.series(oc.get(b) or {})).at(start - timedelta(minutes=1))
+        if pa and pb:
+            i2, j2 = 1 / pa[1], 1 / pb[1]
+            cf = i2 / (i2 + j2) if side == "1" else j2 / (i2 + j2)
+    y = dict(r)
+    y.update(market="spreads", trig_market="moneyline", mid=mid, oid=oid,
+             line=hcap if side == "1" else -hcap, entry_dec_after_fee=round(net, 4),
+             entry_am_after_fee=round(cl.dec_to_am(net)), close_fair=None if cf is None else round(cf, 4),
+             clv_pct=None if cf is None else round(100 * (cf * net - 1), 2), edge_at_bet=None,
+             variant=r["variant"] + "_ml2spr", pair=(r["fixture"], r["mid"], side))
+    return y
+
+
+def cs_net(dec, lg):
+    import clv_std as cs
+    return cs.net_dec(fr.VENUES[lb.HR], dec, maker=False, league=lg)
+
+
 def main():
     mk_all = json.load(open(cl.MKFILE))["m"]
     # Dec 5 (Peter: "We just care roi"): pathall = the watcher versions on ALL markets - spreads were the only market tested
-    mk = mk_all if PART in ("pathall", "pathbreak") else {k: v for k, v in mk_all.items() if v[1] == "spreads"}
+    mk = mk_all if PART in ("pathall", "pathbreak", "mlspread") else {k: v for k, v in mk_all.items() if v[1] == "spreads"}
     import respected as rm
     bidx, bst = rm.board_index()
     covered = {k[0] for k in bidx}
@@ -193,9 +249,10 @@ def main():
         r["result"] = fr.settle(r)
         sd = str(r["side"]).upper()
         t1 = cl.tp(r["move_utc"])
-        ts = bidx.get((r["fixture"], r["market"], sd)) or []
+        tm = r.get("trig_market") or r["market"]    # mlspread: the Board flag of the ML trigger, not of the spread
+        ts = bidx.get((r["fixture"], tm, sd)) or []
         osd = {"1": "2", "2": "1"}.get(sd)
-        to = bidx.get((r["fixture"], r["market"], osd)) or []
+        to = bidx.get((r["fixture"], tm, osd)) or []
         r["board"] = ("same" if any(t1 - timedelta(hours=24) <= t <= t1 for t in ts)
                       else "other" if any(t1 - timedelta(hours=24) <= t <= t1 for t in to) else "none")
     g = [r for r in rows if r.get("result") in ("W", "L", "P")]
@@ -329,6 +386,27 @@ def main():
         for lab, b_ in (("OTHER", "other"), ("none", "none")):
             for m_ in ("spreads", "totals", "moneyline"):
                 line(dedupe([x for x in V["path60"] if x["board"] == b_ and x["market"] == m_]), f"Board {lab}, {m_}")
+    elif PART == "mlspread":
+        ml = [x for x in V["path60"] if x["board"] == "same" and x["market"] == "moneyline"]
+        sp = [x for x in V["path60_ml2spr"] if x["board"] == "same"]
+        have = {x["pair"] for x in sp}
+        mlp = [x for x in ml if (x["fixture"], x["mid"], x["side"]) in have]
+        print("\n" + "=" * 110 + "\nML-TRIGGERED PLAYS taken at Hard Rock's MAIN SPREAD (same team, same moment) vs taken as ML")
+        print(f"  ML-triggered Board-same plays graded {len(ml)}; with a graded HR main spread at the bet time {len(sp)}")
+        print(f"  HR spread line taken: {dict(sorted(Counter(x['line'] for x in sp).items()))}")
+        for lg in (None,) + tuple(fr.LEAGUES):
+            a_ = [x for x in mlp if lg is None or x["league"] == lg]
+            b_ = [x for x in sp if lg is None or x["league"] == lg]
+            if not a_ and not b_:
+                continue
+            lab = lg or "ALL"
+            line(dedupe(a_), f"{lab} as MONEYLINE (identical plays), one per game-dir", full=True)
+            line(dedupe(b_), f"{lab} as HR SPREAD, one per game-dir", full=True)
+        line(dedupe(ml), "ALL as MONEYLINE, full ML population (reference)", full=True)
+        fav = [x for x in sp if x["line"] is not None and x["line"] < 0]
+        dog = [x for x in sp if x["line"] is not None and x["line"] > 0]
+        line(dedupe(fav), "HR SPREAD, trigger on the favourite (laying)", full=True)
+        line(dedupe(dog), "HR SPREAD, trigger on the underdog (getting)", full=True)
     else:
         print("\n" + "=" * 110 + "\nITEMS 3-4 - SNAPSHOT VERSIONS (spreads, same games); Board split on each")
         for name in [n for n, _ in variants()]:
