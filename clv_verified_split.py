@@ -98,6 +98,7 @@ def main():
                        "grade": snap.get("grade") or r.get("grade"),
                        "bot": str((snap.get("source") or r.get("source") or "")).lower().startswith("bot"),
                        "lane": snap.get("lane") or r.get("lane"), "lane_src": snap.get("lane_src"),
+                       "lane_label": row_lane({**snap, **r}),
                        "game": snap.get("game"), "bet": snap.get("bet"),
                        "day": str(r.get("scored") or snap.get("placed") or "")[:10]})
     say(f"rows with a CLV: {len(scored)}")
@@ -134,7 +135,9 @@ def main():
     say("")
     say("=" * 96)
     say("LANE 1 - VERIFIED ROWS ONLY (evidence for Monday's $450 ruling)")
-    l1 = [x for x in scored if "lane 1" in x["lane"].lower() or x["lane"].lower() in ("lane1", "phase1", "p1")]
+    def _l(x):
+        return " ".join(str(x.get("lane") or x.get("lane_label") or "").lower().split())
+    l1 = [x for x in scored if _l(x) and ("lane 1" in _l(x) or _l(x) in ("lane1", "phase1", "p1", "1"))]
     if l1:
         block("Lane 1", l1)
     else:
