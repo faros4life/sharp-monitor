@@ -103,7 +103,7 @@ ok("PARTIAL outranks HEALTHY in the state ladder",
 ok("quota exhaustion forces a non-HEALTHY state", 'FEED["quota_exhausted"])' in src_sm)
 ok("the feed counts sports DUE as well as polled", '"sports_due"' in src_sm)
 ok("a sport skipped on its own interval is not counted as due",
-   src_sm.index("if time.time() - last < interval * 60:") < src_sm.index('FEED["sports_due"] += 1'))
+   src_sm.index("if not poll_due(last, interval):") < src_sm.index('FEED["sports_due"] += 1'))   # Dec 5: slack helper
 
 # the ping gates on HEALTHY only, so PARTIAL cannot conceal a short poll
 wf_src = open(os.path.join(".github", "workflows", "sharp-monitor.yml"), encoding="utf-8").read()
