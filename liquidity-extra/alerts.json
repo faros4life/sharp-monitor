@@ -1,6 +1,650 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-05T20:10:24Z",
+   "base_depth": 293775,
+   "best_price": 0.765,
+   "best_price_american": -326,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.77,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-05",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 26948,
+     "new_this_side": 95860,
+     "other_side": 55282,
+     "other_side_all_levels": 100907,
+     "ratio": 3.1,
+     "this_side": 169931,
+     "this_side_all_levels": 390918
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "WVU (0)",
+     "price": 0.765,
+     "this_side": 15804
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "West Virginia",
+     "price": 0.7674,
+     "this_side": 15262
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 4767.57,
+    "volume_24h_fp": 4218.06,
+    "volume_fp": 4769.57
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 94.37,
+    "volume_24h_fp": 58.86,
+    "volume_fp": 94.37
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 4673.2,
+    "volume_24h_fp": 4159.2,
+    "volume_fp": 4675.2
+   },
+   "fade_price": 0.24,
+   "first_seen_utc": "2026-12-05T20:00:31Z",
+   "game": "Virginia Tech vs West Virginia",
+   "game_surge_books": [
+    "kalshi",
+    "prophetx"
+   ],
+   "game_x": 8.18,
+   "key": "kalshi|KXNCAAMBGAME-26DEC05VTWVU|ml|1",
+   "lead_min": 80,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 95860,
+   "new_x": 1.11,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 4767.57,
+      "volume_24h_fp": 4218.06,
+      "volume_fp": 4769.57
+     },
+     "game_normal": 47765,
+     "game_x": 8.18,
+     "normal": 86184,
+     "now": 390918,
+     "type": "ML",
+     "x": 4.54
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 149808.0,
+      "volume": 165052.0
+     },
+     "game_normal": 45595,
+     "game_x": 1.07,
+     "normal": 9753,
+     "now": 48846,
+     "type": "ML",
+     "x": 5.01
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 6237,
+     "game_x": 2.45,
+     "normal": 1581,
+     "now": 15272,
+     "type": "ML",
+     "x": 9.66
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.77,
+   "price_american": -335,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.77,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -350
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -365
+    },
+    "betopenly": {
+     "point": null,
+     "price": -332
+    },
+    "betrivers": {
+     "point": null,
+     "price": -385
+    },
+    "betus": {
+     "point": null,
+     "price": -365
+    },
+    "bovada": {
+     "point": null,
+     "price": -380
+    },
+    "circasports": {
+     "point": null,
+     "price": -365
+    },
+    "draftkings": {
+     "point": null,
+     "price": -355
+    },
+    "fanatics": {
+     "point": null,
+     "price": -375
+    },
+    "fanduel": {
+     "point": null,
+     "price": -320
+    },
+    "kalshi": {
+     "point": null,
+     "price": -335
+    },
+    "lowvig": {
+     "point": null,
+     "price": -365
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -400
+    },
+    "novig": {
+     "point": null,
+     "price": -326
+    },
+    "polymarket": {
+     "point": null,
+     "price": -335
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -335
+    },
+    "prophetx": {
+     "point": null,
+     "price": -330
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -355
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC05VTWVU-WVU"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "novig",
+    "prophetx"
+   ],
+   "second_book_fresh": true,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "West Virginia",
+   "side_label": "West Virginia",
+   "size_x": 4.54,
+   "start_source": "odds",
+   "start_utc": "2026-12-05T21:30:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "Virginia Tech",
+    "West Virginia"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-12-05T20:10:24Z",
+   "base_depth": 277049,
+   "best_price": 0.785,
+   "best_price_american": -365,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.79,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-05",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 21359,
+     "new_this_side": 97595,
+     "other_side": 45005,
+     "other_side_all_levels": 77225,
+     "ratio": 4.3,
+     "this_side": 192617,
+     "this_side_all_levels": 371271
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "SDSU (0)",
+     "price": 0.785,
+     "this_side": 13260
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "San Diego State",
+     "price": 0.7895,
+     "this_side": 13141
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 1765.97,
+    "volume_24h_fp": 1735.72,
+    "volume_fp": 1765.97
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 60.34,
+    "volume_24h_fp": 81.89,
+    "volume_fp": 60.34
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 1705.6299999999999,
+    "volume_24h_fp": 1653.83,
+    "volume_fp": 1705.6299999999999
+   },
+   "fade_price": 0.22,
+   "first_seen_utc": "2026-12-05T20:00:31Z",
+   "game": "UNLV vs San Diego St.",
+   "game_surge_books": [
+    "kalshi",
+    "prophetx"
+   ],
+   "game_x": 8.04,
+   "key": "kalshi|KXNCAAMBGAME-26DEC05UNLVSDSU|ml|1",
+   "lead_min": 80,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 97595,
+   "new_x": 1.13,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 1765.97,
+      "volume_24h_fp": 1735.72,
+      "volume_fp": 1765.97
+     },
+     "game_normal": 46191,
+     "game_x": 8.04,
+     "normal": 86184,
+     "now": 371271,
+     "type": "ML",
+     "x": 4.31
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 40384.0,
+      "volume": 53090.0
+     },
+     "game_normal": 41584,
+     "game_x": 0.78,
+     "normal": 9753,
+     "now": 32496,
+     "type": "ML",
+     "x": 3.33
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 4711,
+     "game_x": 2.79,
+     "normal": 1581,
+     "now": 13145,
+     "type": "ML",
+     "x": 8.32
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.79,
+   "price_american": -376,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.79,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -425
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -425
+    },
+    "betopenly": {
+     "point": null,
+     "price": -355
+    },
+    "betrivers": {
+     "point": null,
+     "price": -435
+    },
+    "betus": {
+     "point": null,
+     "price": -425
+    },
+    "bovada": {
+     "point": null,
+     "price": -420
+    },
+    "circasports": {
+     "point": null,
+     "price": -395
+    },
+    "draftkings": {
+     "point": null,
+     "price": -395
+    },
+    "fanatics": {
+     "point": null,
+     "price": -400
+    },
+    "fanduel": {
+     "point": null,
+     "price": -385
+    },
+    "kalshi": {
+     "point": null,
+     "price": -376
+    },
+    "lowvig": {
+     "point": null,
+     "price": -425
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -410
+    },
+    "novig": {
+     "point": null,
+     "price": -365
+    },
+    "polymarket": {
+     "point": null,
+     "price": -376
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -376
+    },
+    "prophetx": {
+     "point": null,
+     "price": -375
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -420
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC05UNLVSDSU-SDSU"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "novig",
+    "prophetx"
+   ],
+   "second_book_fresh": false,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "San Diego St.",
+   "side_label": "San Diego St.",
+   "size_x": 4.31,
+   "start_source": "odds",
+   "start_utc": "2026-12-05T21:30:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "UNLV",
+    "San Diego St."
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-12-05T20:10:24Z",
+   "base_depth": 253266,
+   "best_price": 0.785,
+   "best_price_american": -365,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.79,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-05",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 23678,
+     "new_this_side": 82152,
+     "other_side": 28501,
+     "other_side_all_levels": 55202,
+     "ratio": 4.8,
+     "this_side": 135456,
+     "this_side_all_levels": 325172
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "BU (0)",
+     "price": 0.785,
+     "this_side": 13847
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Boston University",
+     "price": 0.7895,
+     "this_side": 8278
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 483.81999999999994,
+    "volume_24h_fp": 464.0,
+    "volume_fp": 483.81999999999994
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 0.43,
+    "volume_fp": 0.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 483.81999999999994,
+    "volume_24h_fp": 463.57000000000005,
+    "volume_fp": 483.81999999999994
+   },
+   "fade_price": 0.22,
+   "first_seen_utc": "2026-12-05T20:00:31Z",
+   "game": "New Hampshire vs Boston University",
+   "game_surge_books": [
+    "kalshi",
+    "prophetx"
+   ],
+   "game_x": 6.33,
+   "key": "kalshi|KXNCAAMBGAME-26DEC05UNHBU|ml|1",
+   "lead_min": 80,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 82152,
+   "new_x": 0.95,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 483.81999999999994,
+      "volume_24h_fp": 464.0,
+      "volume_fp": 483.81999999999994
+     },
+     "game_normal": 51334,
+     "game_x": 6.33,
+     "normal": 86184,
+     "now": 325172,
+     "type": "ML",
+     "x": 3.77
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 128304.0,
+      "volume": 141031.0
+     },
+     "game_normal": 32056,
+     "game_x": 1.26,
+     "normal": 9753,
+     "now": 40251,
+     "type": "ML",
+     "x": 4.13
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 3077,
+     "game_x": 3.1,
+     "normal": 1581,
+     "now": 9534,
+     "type": "ML",
+     "x": 6.03
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.79,
+   "price_american": -376,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.79,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -425
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -400
+    },
+    "betopenly": {
+     "point": null,
+     "price": -386
+    },
+    "betrivers": {
+     "point": null,
+     "price": -455
+    },
+    "bovada": {
+     "point": null,
+     "price": -450
+    },
+    "draftkings": {
+     "point": null,
+     "price": -410
+    },
+    "fanatics": {
+     "point": null,
+     "price": -425
+    },
+    "fanduel": {
+     "point": null,
+     "price": -385
+    },
+    "kalshi": {
+     "point": null,
+     "price": -376
+    },
+    "lowvig": {
+     "point": null,
+     "price": -400
+    },
+    "novig": {
+     "point": null,
+     "price": -365
+    },
+    "polymarket": {
+     "point": null,
+     "price": -376
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -376
+    },
+    "prophetx": {
+     "point": null,
+     "price": -375
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -420
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC05UNHBU-BU"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "novig"
+   ],
+   "second_book_fresh": false,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Boston University",
+   "side_label": "Boston University",
+   "size_x": 3.77,
+   "start_source": "odds",
+   "start_utc": "2026-12-05T21:30:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "New Hampshire",
+    "Boston University"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-05T19:20:25Z",
    "base_depth": 186857,
    "best_price": 0.79,
@@ -52,9 +696,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 1636.69,
-    "volume_24h_fp": 1695.76,
-    "volume_fp": 1751.96
+    "open_interest_fp": 1691.72,
+    "volume_24h_fp": 1775.34,
+    "volume_fp": 1806.99
    },
    "ex_stats_first": {
     "open_interest_fp": 1366.63,
@@ -275,9 +919,9 @@
     "volume_fp": 645.22
    },
    "ex_stats_close": {
-    "open_interest_fp": 11388.41,
-    "volume_24h_fp": 11799.25,
-    "volume_fp": 12107.28
+    "open_interest_fp": 11612.02,
+    "volume_24h_fp": 11986.91,
+    "volume_fp": 12330.89
    },
    "ex_stats_first": {
     "open_interest_fp": 8315.050000000001,
@@ -500,9 +1144,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 1243.68,
-    "volume_24h_fp": 1252.43,
-    "volume_fp": 1260.43
+    "open_interest_fp": 1313.6100000000001,
+    "volume_24h_fp": 1317.43,
+    "volume_fp": 1330.3600000000001
    },
    "ex_stats_first": {
     "open_interest_fp": 1235.68,
@@ -1040,9 +1684,9 @@
     "volume_fp": 201.18
    },
    "ex_stats_close": {
-    "open_interest_fp": 28211.829999999998,
-    "volume_24h_fp": 27701.710000000003,
-    "volume_fp": 28607.37
+    "open_interest_fp": 30412.92,
+    "volume_24h_fp": 30061.29,
+    "volume_fp": 30833.68
    },
    "ex_stats_first": {
     "open_interest_fp": 7215.42,
@@ -2805,7 +3449,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 1,
+   "settle_tries": 2,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "VMI",
@@ -3754,7 +4398,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 1,
+   "settle_tries": 2,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "UNDER",
@@ -3974,7 +4618,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 1,
+   "settle_tries": 2,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "East Tennessee St.",
@@ -4223,8 +4867,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.815,
-   "clv_cents": -1.0,
+   "close_price": 0.81,
+   "clv_cents": -1.5,
    "confirmed_after_min": 10,
    "date": "2026-12-05",
    "depth_by_book": {
@@ -4253,8 +4897,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 55737.0,
-    "volume": 55737.0
+    "openInterest": 73877.0,
+    "volume": 78877.0
    },
    "ex_stats_first": {
     "openInterest": 1276.0,
@@ -4571,7 +5215,7 @@
    },
    "ex_stats_close": {
     "openInterest": 2392818.0,
-    "volume": 2696315.0
+    "volume": 2700602.0
    },
    "ex_stats_first": {
     "openInterest": 619295.0,
@@ -4722,8 +5366,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.79,
-   "clv_cents": 0.5,
+   "close_price": 0.785,
+   "clv_cents": 0.0,
    "confirmed_after_min": 10,
    "date": "2026-12-05",
    "depth_by_book": {
@@ -4752,8 +5396,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 38284.0,
-    "volume": 50990.0
+    "openInterest": 40384.0,
+    "volume": 53090.0
    },
    "ex_stats_first": {
     "openInterest": 16920.0,
@@ -5134,8 +5778,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 425697.0,
-    "volume": 493887.0
+    "openInterest": 476997.0,
+    "volume": 546187.0
    },
    "ex_stats_first": {
     "openInterest": 171569.0,
@@ -5721,7 +6365,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 4,
+   "settle_tries": 5,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "SBON (0)",
@@ -6460,6 +7104,7 @@
     "volume_fp": 1121.3899999999999
    },
    "fade_price": 0.28,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-05T13:10:26Z",
    "game": "Florida Atlantic vs St. Bonaventure",
    "game_surge_books": [],
@@ -6583,12 +7228,13 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNCAAMBGAME-26DEC05FAUSBON-SBON"
    },
-   "result": null,
+   "result": "W",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 4,
+   "settle_tries": 5,
+   "settled_utc": "2026-12-05T20:10:24Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "St. Bonaventure",
@@ -6606,7 +7252,7 @@
     "St. Bonaventure"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.36
   },
   {
    "alerted_utc": "2026-12-05T13:10:26Z",
@@ -6869,8 +7515,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 85449.0,
-    "volume": 95886.0
+    "openInterest": 149808.0,
+    "volume": 165052.0
    },
    "ex_stats_first": {
     "openInterest": 32276.0,
@@ -8184,8 +8830,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.77,
-   "clv_cents": 7.0,
+   "close_price": 0.69,
+   "clv_cents": -1.0,
    "confirmed_after_min": 10,
    "date": "2026-12-05",
    "depth_by_book": {
@@ -8210,9 +8856,9 @@
     "volume_fp": 61.54
    },
    "ex_stats_close": {
-    "open_interest_fp": 4081.81,
-    "volume_24h_fp": 5596.04,
-    "volume_fp": 5691.91
+    "open_interest_fp": 6126.780000000001,
+    "volume_24h_fp": 5835.32,
+    "volume_fp": 7775.53
    },
    "ex_stats_first": {
     "open_interest_fp": 4.29,
@@ -9248,7 +9894,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 1,
+   "settle_tries": 2,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Stonehill",
@@ -9461,7 +10107,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 1,
+   "settle_tries": 2,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Western Carolina",
