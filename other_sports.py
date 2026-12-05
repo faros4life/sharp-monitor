@@ -117,9 +117,7 @@ def markets(now):
             per[str(x["marketId"])] = str(x.get("period"))
             k = (x["sportId"], str(x.get("period")), x["marketType"], len(outs))
             shape[k] = shape.get(k, 0) + 1
-    pick = {str(sid): "result" for sid in SPORTS.values()}
-    if "101" in per:                      # OddsPapi soccer full-time 1X2 (their settlements example) sets soccer's period
-        pick["10"] = per["101"]
+    pick = pick_periods(m, per)
     os.makedirs("clv", exist_ok=True)
     json.dump({"fetched": cl.iso(now), "note": "OddsPapi market ids, tennis/soccer/MMA: public reference data",
                "m": m, "period": per, "pick": pick}, open(MKFILE, "w"), separators=(",", ":"))
@@ -128,6 +126,15 @@ def markets(now):
         print(f"   {'*' if pick.get(str(k[0])) == k[1] else ' '} {k}: {shape[k]}")
     print(f"period picked per sport: {pick}")
     return 1
+
+
+def pick_periods(m, per):
+    """Soccer: the 90-minute "fulltime" markets when they exist (markets run 47526569363: fulltime spreads 49, totals 68;
+    "result" is extra-time-inclusive). Tennis and MMA: "result" (no regulation/overtime split)."""
+    pick = {str(sid): "result" for sid in SPORTS.values()}
+    if any(v[0] == 10 and per.get(k) == "fulltime" for k, v in m.items()):
+        pick["10"] = "fulltime"
+    return pick
 
 
 # ------------------------------------------------------------------ grading (billable, cached, capped)
@@ -231,7 +238,7 @@ def run():
     t0 = time.time()
     fx = json.load(open(FXFILE))["fixtures"]
     mf = json.load(open(MKFILE))
-    pick = mf.get("pick")
+    pick = pick_periods(mf["m"], mf["period"]) if mf.get("period") else None
     m_all = {k: v for k, v in mf["m"].items() if not pick or mf["period"].get(k) == pick.get(str(v[0]))}
     print(f"markets used: {len(m_all)} (period per sport {pick})")
     if hc.KEEP is not None:
