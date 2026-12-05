@@ -6,7 +6,7 @@ name: edge-tests
 on:
   workflow_dispatch:
     inputs:
-      which: {required: false, type: string, default: "lead"}   # lead | post | open | leadbet | arb | respected | calib | leadx | pinmoves | snaphr | snapx | verifytick | verifysnap | verifyfast | verifycausal | verifypath | verifypathall | verifybreak | verifymlspr
+      which: {required: false, type: string, default: "lead"}   # lead | post | open | leadbet | arb | respected | calib | leadx | pinmoves | snaphr | snapx | verifytick | verifysnap | verifyfast | verifycausal | verifypath | verifypathall | verifybreak | verifynhlpl | verifymlspr
       replay_from: {required: false, type: string, default: "2026-09-08"}
       per_league: {required: false, type: string, default: "300"}
 
