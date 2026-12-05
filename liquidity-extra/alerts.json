@@ -1,6 +1,200 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-05T13:20:25Z",
+   "base_depth": 171605,
+   "best_price": 0.7372,
+   "best_price_american": -281,
+   "best_price_book": "prophetx",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.73,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-05",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 12136,
+     "new_this_side": 39735,
+     "other_side": 16961,
+     "other_side_all_levels": 49084,
+     "ratio": 3.1,
+     "this_side": 52453,
+     "this_side_all_levels": 210344
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "St. Bonaventure",
+     "price": 0.7333,
+     "this_side": 3713
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 1095.0,
+    "volume_24h_fp": 1027.95,
+    "volume_fp": 1155.0
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 33.61,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 33.61
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 1061.3899999999999,
+    "volume_24h_fp": 1027.95,
+    "volume_fp": 1121.3899999999999
+   },
+   "fade_price": 0.28,
+   "first_seen_utc": "2026-12-05T13:10:26Z",
+   "game": "Florida Atlantic vs St. Bonaventure",
+   "game_surge_books": [],
+   "game_x": 1.28,
+   "key": "kalshi|KXNCAAMBGAME-26DEC05FAUSBON|ml|1",
+   "lead_min": 250,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 39735,
+   "new_x": 0.82,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 1095.0,
+      "volume_24h_fp": 1027.95,
+      "volume_fp": 1155.0
+     },
+     "game_normal": 164378,
+     "game_x": 1.28,
+     "normal": 48387,
+     "now": 210344,
+     "type": "ML",
+     "x": 4.35
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 2536,
+     "game_x": 1.74,
+     "normal": 996,
+     "now": 4413,
+     "type": "ML",
+     "x": 4.43
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.73,
+   "price_american": -270,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.73,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -285
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -275
+    },
+    "betopenly": {
+     "point": null,
+     "price": -270
+    },
+    "betrivers": {
+     "point": null,
+     "price": -335
+    },
+    "betus": {
+     "point": null,
+     "price": -275
+    },
+    "bovada": {
+     "point": null,
+     "price": -300
+    },
+    "circasports": {
+     "point": null,
+     "price": -300
+    },
+    "draftkings": {
+     "point": null,
+     "price": -285
+    },
+    "fanatics": {
+     "point": null,
+     "price": -285
+    },
+    "fanduel": {
+     "point": null,
+     "price": -275
+    },
+    "kalshi": {
+     "point": null,
+     "price": -270
+    },
+    "lowvig": {
+     "point": null,
+     "price": -275
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -310
+    },
+    "novig": {
+     "point": null,
+     "price": -257
+    },
+    "polymarket": {
+     "point": null,
+     "price": -270
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -270
+    },
+    "prophetx": {
+     "point": null,
+     "price": -275
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -285
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC05FAUSBON-SBON"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "St. Bonaventure",
+   "side_label": "St. Bonaventure",
+   "size_x": 4.35,
+   "start_source": "odds",
+   "start_utc": "2026-12-05T17:30:00Z",
+   "surge_books": [
+    "kalshi",
+    "prophetx"
+   ],
+   "teams": [
+    "Florida Atlantic",
+    "St. Bonaventure"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-05T13:10:26Z",
    "base_depth": 109312,
    "best_price": 0.545,
@@ -50,6 +244,11 @@
     "open_interest_fp": 8.8,
     "volume_24h_fp": 8.8,
     "volume_fp": 8.8
+   },
+   "ex_stats_close": {
+    "open_interest_fp": 2169.75,
+    "volume_24h_fp": 2178.75,
+    "volume_fp": 2178.75
    },
    "ex_stats_first": {
     "open_interest_fp": 2160.9500000000003,
@@ -846,9 +1045,9 @@
     "volume_fp": 191.9
    },
    "ex_stats_close": {
-    "open_interest_fp": 10552.61,
+    "open_interest_fp": 10569.03,
     "volume_24h_fp": 8747.93,
-    "volume_fp": 10857.59
+    "volume_fp": 10874.009999999998
    },
    "ex_stats_first": {
     "open_interest_fp": 7948.96,
@@ -1049,9 +1248,9 @@
     "volume_fp": 86.2
    },
    "ex_stats_close": {
-    "open_interest_fp": 710.79,
+    "open_interest_fp": 741.24,
     "volume_24h_fp": 470.91,
-    "volume_fp": 723.19
+    "volume_fp": 753.64
    },
    "ex_stats_first": {
     "open_interest_fp": 570.53,
@@ -2913,9 +3112,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 29409.72,
+    "open_interest_fp": 29520.79,
     "volume_24h_fp": 27181.86,
-    "volume_fp": 30309.63
+    "volume_fp": 30420.7
    },
    "ex_stats_first": {
     "open_interest_fp": 9947.4,
