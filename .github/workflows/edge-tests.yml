@@ -6,7 +6,7 @@ name: edge-tests
 on:
   workflow_dispatch:
     inputs:
-      which: {required: false, type: string, default: "lead"}   # lead | post
+      which: {required: false, type: string, default: "lead"}   # lead | post | open
       replay_from: {required: false, type: string, default: "2026-09-08"}
       per_league: {required: false, type: string, default: "300"}
 
@@ -43,4 +43,4 @@ jobs:
           HCACHE_DIR: frcache
           REPLAY_FROM: ${{ inputs.replay_from }}
           REPLAY_PER_LEAGUE: ${{ inputs.per_league }}
-        run: python -u ${{ inputs.which == 'post' && 'post_sim.py' || 'lead_lag.py' }}
+        run: python -u ${{ inputs.which == 'post' && 'post_sim.py' || (inputs.which == 'open' && 'open_drift.py' || 'lead_lag.py') }}
