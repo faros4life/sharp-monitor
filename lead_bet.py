@@ -46,6 +46,11 @@ LEAD_MIN_PTS = float(os.environ.get("LB_LEAD_PTS", "") or "0.5")
 # pointed at: a peer-set price can sit above fair where a book's posted price almost never does.
 TARGET = (os.environ.get("LB_TARGET", "") or "hr").strip().lower()
 WIN = timedelta(minutes=30)
+# Dec 5 (Peter: "we need to make it live if its working"): the live monitor sees Pinnacle and Hard Rock every 5
+# minutes, not every second. LB_SNAP_S > 0 replays ONLY what it can see: snapshots every LB_SNAP_S seconds, a move =
+# Pinnacle's fair % now vs 30 minutes ago, NO exchange-lead condition (invisible at that resolution), the venue
+# behind AT the snapshot, and the price taken LB_FOLLOW_S later (push, read, place by hand).
+SNAP_S = float(os.environ.get("LB_SNAP_S", "") or "0")
 VEN = [v for v in fr.VENUES if v != "hardrockbet"]
 HR = "hardrockbet"
 _MK = None
@@ -77,6 +82,39 @@ def game(fid, f, lg, h, mkmap, start):
 
     bets, rev = [], []
     books = {v: cl.book_markets(h, v) for v in VEN + [HR]}
+    ctx = {}
+
+    def emit(pick, later, d, side, oid, key, v, lead):
+        net, tvenue, behind = pick
+        qa2, qb2 = ser(pin, ctx['mid'], ctx['a']).at(start - timedelta(minutes=1)), ser(pin, ctx['mid'], ctx['b']).at(start - timedelta(minutes=1))
+        cf = None
+        if qa2 and qb2:
+            i2, j2 = 1 / qa2[1], 1 / qb2[1]
+            cf = i2 / (i2 + j2)
+            if side in ("Under", "2"):
+                cf = 1 - cf
+        # Dec 5 (Peter: "We need to find hr stale fair value"): "behind the move" is NOT the same as "better
+        # than fair". Hard Rock charges no commission - its vig is inside the price - so a lagging Hard Rock
+        # number can still sit BELOW fair. Measure the edge against Pinnacle's own no-vig fair AT THE MOMENT
+        # WE BET, at Hard Rock's exact number, observed only, and split the result by it.
+        fair_now = ps.at(later[0] + timedelta(seconds=FOLLOW_S))
+        edge_now = None
+        if fair_now is not None:
+            fp = fair_now / 100 if d > 0 else 1 - fair_now / 100
+            edge_now = round(100 * (fp * net - 1), 2)
+        ctx['done'].add(key)
+        fline = (None if ctx['typ'] == "moneyline" or ctx['hcap'] is None
+                 else (ctx['hcap'] if (ctx['typ'] == "totals" or side == "1") else -ctx['hcap']))
+        bets.append({"fixture": fid, "mid": ctx["mid"], "oid": oid,   # ids: other_sports grades by settlement
+                     "league": lg, "venue": tvenue, "leader": v, "market": ctx["typ"], "side": side,
+                     "line": fline, "lead_pts": round(lead, 2), "behind_pts": round(behind, 2),
+                     "entry_dec_after_fee": round(net, 4), "entry_am_after_fee": round(cl.dec_to_am(net)),
+                     "close_fair": None if cf is None else round(cf, 4),
+                     "clv_pct": None if cf is None else round(100 * (cf * net - 1), 2),
+                     "edge_at_bet": edge_now,
+                     "n1": f.get("n1"), "n2": f.get("n2"), "start_utc": cl.iso(start),
+                     "move_utc": cl.iso(later[0])})
+
     for mid, (s, typ, hcap, outs) in mkmap.items():
         # Dec 5 (Peter: "Is it open to all leagues we pay for"): moneylines were skipped, and in college basketball
         # Pinnacle and the exchanges rarely share a spread or total number - so NCAAB produced ZERO rows in every timing
@@ -99,6 +137,46 @@ def game(fid, f, lg, h, mkmap, start):
                     vs[v] = ll.S(sr)
         hrb = books.get(HR)
         done = set()
+        ctx.update(mid=mid, a=a, b=b, typ=typ, hcap=hcap, done=done)
+        if SNAP_S > 0:
+            t0 = max(pp[0][0], start - timedelta(hours=24))
+            ts_, snaps = (int(t0.timestamp() // SNAP_S) + 1) * SNAP_S, []
+            while ts_ < start.timestamp():
+                tt = datetime.fromtimestamp(ts_, timezone.utc)
+                snaps.append((tt, ps.at(tt)))
+                ts_ += SNAP_S
+            back = max(1, int(round(WIN.total_seconds() / SNAP_S)))
+            for k in range(back, len(snaps)):
+                t, p = snaps[k]
+                p0 = snaps[k - back][1]
+                if p is None or p0 is None or abs(p - p0) < PIN_MIN:
+                    continue
+                d = p - p0
+                side = ("Over" if typ == "totals" else "1") if d > 0 else ("Under" if typ == "totals" else "2")
+                oid = (a if d > 0 else b)
+                key = (mid, side)
+                if key in done:
+                    continue
+                pick = None
+                for tv in ([HR] if TARGET == "hr" else list(VEN)):
+                    if tv not in vs or not books.get(tv):
+                        continue
+                    tq = vs[tv].at(t)                       # what the monitor sees at the snapshot
+                    if tq is None:
+                        continue
+                    bh = (p - tq) * (1 if d > 0 else -1)
+                    if bh < PIN_MIN:
+                        continue
+                    tp_ = ser(books[tv], mid, oid).at(t + timedelta(seconds=FOLLOW_S))   # the price we actually get
+                    if not tp_:
+                        continue
+                    nt = cs.net_dec(fr.VENUES[tv], tp_[1], maker=False, league=lg)
+                    if pick is None or nt > pick[0]:
+                        pick = (nt, tv, bh)
+                if pick is None:
+                    continue
+                emit(pick, (t, p), d, side, oid, key, "snapshot", 0.0)
+            continue
         for i, (t, p) in enumerate(pp):
             if t >= start:
                 break
@@ -153,35 +231,7 @@ def game(fid, f, lg, h, mkmap, start):
                         pick = (nt, tv, bh)
                 if pick is None:
                     continue
-                net, tvenue, behind = pick
-                qa2, qb2 = ser(pin, mid, a).at(start - timedelta(minutes=1)), ser(pin, mid, b).at(start - timedelta(minutes=1))
-                cf = None
-                if qa2 and qb2:
-                    i2, j2 = 1 / qa2[1], 1 / qb2[1]
-                    cf = i2 / (i2 + j2)
-                    if side in ("Under", "2"):
-                        cf = 1 - cf
-                # Dec 5 (Peter: "We need to find hr stale fair value"): "behind the move" is NOT the same as "better
-                # than fair". Hard Rock charges no commission - its vig is inside the price - so a lagging Hard Rock
-                # number can still sit BELOW fair. Measure the edge against Pinnacle's own no-vig fair AT THE MOMENT
-                # WE BET, at Hard Rock's exact number, observed only, and split the result by it.
-                fair_now = ps.at(later[0] + timedelta(seconds=FOLLOW_S))
-                edge_now = None
-                if fair_now is not None:
-                    fp = fair_now / 100 if d > 0 else 1 - fair_now / 100
-                    edge_now = round(100 * (fp * net - 1), 2)
-                done.add(key)
-                fline = (None if typ == "moneyline" or hcap is None
-                         else (hcap if (typ == "totals" or side == "1") else -hcap))
-                bets.append({"fixture": fid, "mid": mid, "oid": oid,   # ids: other_sports grades by settlement
-                             "league": lg, "venue": tvenue, "leader": v, "market": typ, "side": side,
-                             "line": fline, "lead_pts": round(lead, 2), "behind_pts": round(behind, 2),
-                             "entry_dec_after_fee": round(net, 4), "entry_am_after_fee": round(cl.dec_to_am(net)),
-                             "close_fair": None if cf is None else round(cf, 4),
-                             "clv_pct": None if cf is None else round(100 * (cf * net - 1), 2),
-                             "edge_at_bet": edge_now,
-                             "n1": f.get("n1"), "n2": f.get("n2"), "start_utc": cl.iso(start),
-                             "move_utc": cl.iso(later[0])})
+                emit(pick, later, d, side, oid, key, v, lead)
     return bets, rev
 
 
@@ -231,6 +281,9 @@ def main():
             keep += sorted((x for x in todo if x[2].get("lg") == lg), key=lambda x: x[0], reverse=True)[:per]
         todo = sorted(keep, key=lambda x: x[0])
     print(f"TARGET = {TARGET} ({'Hard Rock' if TARGET == 'hr' else 'best lagging exchange, after its fee'})")
+    if SNAP_S > 0:
+        print(f"SNAPSHOT MODE (what the live monitor can see): every {SNAP_S:g}s, move = Pinnacle fair now vs 30 min ago "
+              f">= {PIN_MIN} pts, venue >= {PIN_MIN} pts behind at the snapshot, price taken {FOLLOW_S:g}s later, no lead rule")
     print(f"lead-bet: {len(todo)} games | trigger: venue >= {LEAD_MIN_PTS} pts ahead {LEAD_S:g}s before a "
           f">= {PIN_MIN} pt Pinnacle move | bet Hard Rock {FOLLOW_S:g}s after, still >= {PIN_MIN} pts behind",
           flush=True)

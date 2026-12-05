@@ -6,7 +6,7 @@ name: edge-tests
 on:
   workflow_dispatch:
     inputs:
-      which: {required: false, type: string, default: "lead"}   # lead | post | open | leadbet | arb | respected | calib | leadx | pinmoves
+      which: {required: false, type: string, default: "lead"}   # lead | post | open | leadbet | arb | respected | calib | leadx | pinmoves | snaphr | snapx
       replay_from: {required: false, type: string, default: "2026-09-08"}
       per_league: {required: false, type: string, default: "300"}
 
@@ -43,5 +43,8 @@ jobs:
           HCACHE_DIR: frcache
           REPLAY_FROM: ${{ inputs.replay_from }}
           REPLAY_PER_LEAGUE: ${{ inputs.per_league }}
-          LB_TARGET: ${{ inputs.which == 'leadx' && 'exchange' || 'hr' }}
-        run: python -u ${{ inputs.which == 'post' && 'post_sim.py' || (inputs.which == 'open' && 'open_drift.py' || (inputs.which == 'leadbet' && 'lead_bet.py' || (inputs.which == 'arb' && 'arb_scan.py' || (inputs.which == 'respected' && 'respected.py' || (inputs.which == 'calib' && 'calibrate.py' || (inputs.which == 'leadx' && 'lead_bet.py' || (inputs.which == 'pinmoves' && 'pin_moves.py' || 'lead_lag.py'))))))) }}
+          LB_TARGET: ${{ (inputs.which == 'leadx' || inputs.which == 'snapx') && 'exchange' || 'hr' }}
+          # Dec 5: snaphr / snapx = what the 5-minute live monitor can see (5-min snapshots, price taken 3 min later)
+          LB_SNAP_S: ${{ startsWith(inputs.which, 'snap') && '300' || '' }}
+          LB_FOLLOW_S: ${{ startsWith(inputs.which, 'snap') && '180' || '' }}
+        run: python -u ${{ inputs.which == 'post' && 'post_sim.py' || (inputs.which == 'open' && 'open_drift.py' || (inputs.which == 'leadbet' && 'lead_bet.py' || (inputs.which == 'arb' && 'arb_scan.py' || (inputs.which == 'respected' && 'respected.py' || (inputs.which == 'calib' && 'calibrate.py' || ((inputs.which == 'leadx' || startsWith(inputs.which, 'snap')) && 'lead_bet.py' || (inputs.which == 'pinmoves' && 'pin_moves.py' || 'lead_lag.py'))))))) }}
