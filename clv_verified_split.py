@@ -58,7 +58,7 @@ def row_lane(s):
 
 def main():
     st_ = tb.dec(json.load(open(cl.STATE)))
-    recs = st_.get("rows") or st_.get("recs") or st_.get("ledger") or {}
+    recs = st_.get("bets") or {}   # the ledger's own key (clv_ledger: st["bets"][key] = {"snap": ..., "clv": ...})
     if isinstance(recs, list):
         recs = {str(i): r for i, r in enumerate(recs)}
     say("CLV VERIFIED-ONLY SPLIT - how much of each reported figure is the walked-fair mirage")
