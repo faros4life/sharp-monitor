@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 5, 1:20 PM ET. This run: 1 new, 0 not confirmed, 3 pending. Open alerts: 92.
+Updated Sat Dec 5, 1:26 PM ET. This run: 2 new, 0 not confirmed, 1 pending. Open alerts: 94.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,9 +10,11 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 5 1:26PM | NHL | Columbus vs Nashville: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $32k | -122 | ✅ novig |  | +0.0c |  | pending |
+| Dec 5 1:26PM | NFL | Jacksonville vs Chicago | moneyline: Chicago | kalshi | $339k | -156 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 5 1:20PM | NBA | Boston Celtics @ Detroit Pistons | spread: DET +5.5 (5.5) | novig | $43k | -100 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 5 1:05PM | NFL | Jacksonville Jaguars @ Chicago Bears | moneyline: CHI (0) | novig | $28k | -156 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
-| Dec 5 12:50PM | NCAAF | North Dakota vs Mercer | moneyline: Mercer | kalshi | $179k | -355 |  |  | -6.0c |  | pending |
+| Dec 5 12:50PM | NCAAF | North Dakota vs Mercer | moneyline: Mercer | kalshi | $179k | -355 |  |  | +2.0c |  | pending |
 | Dec 5 12:40PM | NCAAF | Indiana @ UCLA | spread: IND -14.5 (14.5) | novig | $36k | +106 | ✅ kalshi |  | -0.5c |  | pending |
 | Dec 5 12:40PM | NHL | Detroit vs Boston: Total Goals | total: Over 5.5 goals scored | kalshi | $26k | -122 | ✅ novig |  | -1.0c |  | pending |
 | Dec 5 12:20PM | NHL | Detroit Red Wings @ Boston Bruins | moneyline: BOS (0) | novig | $32k | -156 | ✅ kalshi,prophetx |  | -0.5c | yes | pending |
@@ -208,5 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 2 7:16PM | NHL | Florida vs Toronto | moneyline: Florida | kalshi | $31k | -150 | ✅ novig |  | -1.0c | yes | W |
 | Dec 2 7:16PM | NHL | Columbus vs Carolina | moneyline: Carolina | kalshi | $32k | -285 | ✅ novig |  | -2.0c | yes | L |
 | Dec 2 6:46PM | NBA | Washington vs Miami | moneyline: Miami | kalshi | $33k | -426 |  |  | -2.0c |  | W |
-| Dec 2 6:06PM | NBA | Los Angeles L vs New Orleans: Spread | spread: Los Angeles L wins by over 8.5 points | kalshi | $35k | -100 |  | ❌ | +0.0c |  | L |
-| Dec 2 6:06PM | NBA | Sacramento vs Phoenix: Spread | spread: NOT Phoenix wins by over 9.5 points | kalshi | $83k | -100 | ✅ novig |  | +2.0c | yes | L |
