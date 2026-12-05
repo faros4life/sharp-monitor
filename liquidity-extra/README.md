@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 5, 1:20 AM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 10.
+Updated Sat Dec 5, 1:30 AM ET. This run: 2 new, 0 not confirmed, 11 pending. Open alerts: 12.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 5 1:30AM | NCAAB | Holy Cross vs Stonehill | moneyline: Stonehill | kalshi | $26k | -270 |  |  | +0.0c |  | pending |
+| Dec 5 1:30AM | NCAAB | The Citadel vs Western Carolina | moneyline: Western Carolina | kalshi | $29k | -376 |  |  | +0.0c |  | pending |
 | Dec 4 8:40PM | NCAAB | Memphis vs Baylor | moneyline: Baylor | kalshi | $35k | -456 |  |  | +1.0c | yes | pending |
 | Dec 4 8:22PM | NCAAB | Dayton vs Florida St. | moneyline: Florida St. | kalshi | $26k | -488 |  |  | +0.0c |  | pending |
 | Dec 4 7:20PM | NCAAB | Lafayette vs FDU | moneyline: FDU | kalshi | $37k | -156 |  |  | +31.0c | yes | W |
@@ -208,5 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 27 2:50PM | NCAAB | TCU vs Baylor | moneyline: Baylor | kalshi | $26k | -186 |  |  | +0.0c |  | L |
 | Nov 27 1:50PM | NCAAB | Missouri St. vs Oral Roberts | moneyline: Oral Roberts | kalshi | $32k | -186 | ✅ novig |  | -1.0c | yes | W |
 | Nov 27 1:30PM | NCAAB | Villanova vs Kansas | moneyline: Kansas | kalshi | $70k | -567 | ✅ novig | ❌ | +1.0c | yes | W |
-| Nov 27 12:40PM | NCAAB | Memphis vs Wake Forest: Point Total | total: NOT Over 153.5 points | kalshi | $31k | -108 |  |  | +0.0c |  | L |
-| Nov 27 12:30PM | NCAAB | Iowa St. vs St. John's | moneyline: Iowa St. | kalshi | $69k | +104 |  | ✅ | +1.0c | yes | L |
