@@ -49,9 +49,16 @@ def variants():
         return [("fast60", dict(SNAP_S=60, FOLLOW_S=60, SNAP_LEAD=False, SNAP_GAPS=[])),
                 ("fast120", dict(SNAP_S=120, FOLLOW_S=60, SNAP_LEAD=False, SNAP_GAPS=[])),
                 ("fast60lead", dict(SNAP_S=60, FOLLOW_S=60, SNAP_LEAD=True, SNAP_GAPS=[]))]
+    if PART == "causal":
+        # Dec 5: the look-ahead check - same tick definitions, move declared at the first tick that reaches 1.5 pts
+        return [("base60", dict(LEAD_MIN_PTS=-1e9, FOLLOW_S=60, SNAP_S=0, CAUSAL=False)),
+                ("lead60", dict(LEAD_MIN_PTS=0.5, FOLLOW_S=60, SNAP_S=0, CAUSAL=False)),
+                ("base60c", dict(LEAD_MIN_PTS=-1e9, FOLLOW_S=60, SNAP_S=0, CAUSAL=True)),
+                ("lead60c", dict(LEAD_MIN_PTS=0.5, FOLLOW_S=60, SNAP_S=0, CAUSAL=True)),
+                ("lead180c", dict(LEAD_MIN_PTS=0.5, FOLLOW_S=180, SNAP_S=0, CAUSAL=True))]
     if PART == "tick":
-        out = [("base60", dict(LEAD_MIN_PTS=-1e9, FOLLOW_S=60, SNAP_S=0))]
-        out += [(f"lead{d}", dict(LEAD_MIN_PTS=0.5, FOLLOW_S=d, SNAP_S=0)) for d in DELAYS]
+        out = [("base60", dict(LEAD_MIN_PTS=-1e9, FOLLOW_S=60, SNAP_S=0, CAUSAL=False))]
+        out += [(f"lead{d}", dict(LEAD_MIN_PTS=0.5, FOLLOW_S=d, SNAP_S=0, CAUSAL=False)) for d in DELAYS]
         return out
     out = [(f"snap{d}", dict(SNAP_S=300, FOLLOW_S=d, SNAP_LEAD=False, SNAP_GAPS=[])) for d in DELAYS]
     out += [("snaplead180", dict(SNAP_S=300, FOLLOW_S=180, SNAP_LEAD=True, SNAP_GAPS=[]))]
@@ -232,6 +239,7 @@ def main():
 
     if PART == "tick":
         hd = [x for x in V["lead60"] if x["board"] == "same"]
+        _ = hd
         print("\n" + "=" * 110 + "\nITEM 1 - THE HEADLINE (lead60 + Board same side, spreads): every bet")
         line(hd, "all", full=True)
         for lg in fr.LEAGUES:
