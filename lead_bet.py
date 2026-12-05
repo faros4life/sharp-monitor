@@ -147,6 +147,15 @@ def game(fid, f, lg, h, mkmap, start):
                     cf = i2 / (i2 + j2)
                     if side in ("Under", "2"):
                         cf = 1 - cf
+                # Dec 5 (Peter: "We need to find hr stale fair value"): "behind the move" is NOT the same as "better
+                # than fair". Hard Rock charges no commission - its vig is inside the price - so a lagging Hard Rock
+                # number can still sit BELOW fair. Measure the edge against Pinnacle's own no-vig fair AT THE MOMENT
+                # WE BET, at Hard Rock's exact number, observed only, and split the result by it.
+                fair_now = ps.at(later[0] + timedelta(seconds=FOLLOW_S))
+                edge_now = None
+                if fair_now is not None:
+                    fp = fair_now / 100 if d > 0 else 1 - fair_now / 100
+                    edge_now = round(100 * (fp * net - 1), 2)
                 done.add(key)
                 fline = hcap if (typ == "totals" or side == "1") else -hcap
                 bets.append({"fixture": fid, "league": lg, "venue": HR, "leader": v, "market": typ, "side": side,
@@ -154,6 +163,7 @@ def game(fid, f, lg, h, mkmap, start):
                              "entry_dec_after_fee": round(net, 4), "entry_am_after_fee": round(cl.dec_to_am(net)),
                              "close_fair": None if cf is None else round(cf, 4),
                              "clv_pct": None if cf is None else round(100 * (cf * net - 1), 2),
+                             "edge_at_bet": edge_now,
                              "n1": f.get("n1"), "n2": f.get("n2"), "start_utc": cl.iso(start),
                              "move_utc": cl.iso(later[0])})
     return bets, rev
@@ -263,6 +273,12 @@ def main():
     print("\nBY HOW FAR HARD ROCK WAS BEHIND")
     for lo, hi in ((1.5, 3), (3, 5), (5, 1e9)):
         line([x for x in g if lo <= x["behind_pts"] < hi], f"{lo}-{hi if hi < 1e9 else '+'} pts")
+    print("\nBY HARD ROCK'S EDGE vs PINNACLE FAIR AT THE MOMENT WE BET  (the stale-value question)")
+    have = [x for x in g if x.get("edge_at_bet") is not None]
+    print(f"  rows with a fair at bet time: {len(have)} of {len(g)}")
+    for lo, hi in ((-99, -2), (-2, -1), (-1, 0), (0, 1), (1, 2), (2, 3), (3, 1e9)):
+        line([x for x in have if lo <= x["edge_at_bet"] < hi],
+             f"{lo if lo > -99 else '<'}{'' if lo > -99 else '-2'}..{hi if hi < 1e9 else '+'}%")
     print("\nBY HOW BIG THE LEAD WAS")
     for lo, hi in ((0.5, 1), (1, 2), (2, 1e9)):
         line([x for x in g if lo <= x["lead_pts"] < hi], f"lead {lo}-{hi if hi < 1e9 else '+'} pts")
