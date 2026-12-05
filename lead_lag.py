@@ -147,6 +147,18 @@ def _one(item):
 _MK = None
 
 
+def _winit(mk):
+    """Spawned worker: take the market map and a hard memory cap, so one heavy game cannot take the runner down."""
+    global _MK
+    _MK = mk
+    try:
+        import resource
+        cap = int(float(os.environ.get("LL_WORKER_MEM_GB", "") or "4.0") * 2**30)
+        resource.setrlimit(resource.RLIMIT_AS, (cap, cap))
+    except Exception:
+        pass
+
+
 def main():
     global _MK
     _MK = json.load(open(cl.MKFILE))["m"]
@@ -163,15 +175,32 @@ def main():
     todo = todo[:MAX_GAMES]
     print(f"lead-lag: {len(todo)} games, Pinnacle move >= {PIN_MIN} pts in {WIN.seconds // 60} min, "
           f"venue read {LEADS_S} min before", flush=True)
+    # Dec 5: the first run died with NO LOG - the runner was lost, the same memory kill that took the replay's
+    # compute down twice. Same remedy: spawned workers (they start small, so the cap means what it says), capped,
+    # and a dead worker costs its games a retry instead of the whole run.
     import multiprocessing as mp
-    rows = []
-    done = 0
-    with mp.get_context("fork").Pool(max(1, (os.cpu_count() or 2)), maxtasksperchild=20) as pool:
-        for rs in pool.imap_unordered(_one, todo, chunksize=4):
-            rows += rs
+    from concurrent.futures import ProcessPoolExecutor, as_completed
+    rows, done = [], 0
+    pending, width = list(todo), max(1, min(3, os.cpu_count() or 2))
+    while pending:
+        exe = ProcessPoolExecutor(width, mp_context=mp.get_context("spawn"), initializer=_winit, initargs=(_MK,))
+        futs = {exe.submit(_one, it): it for it in (pending if width > 1 else pending[:1])}
+        left = [] if width > 1 else pending[1:]
+        for fu in as_completed(futs):
+            try:
+                rows += fu.result()
+            except Exception:
+                if width > 1:
+                    left.append(futs[fu])
+                continue
             done += 1
             if done % 300 == 0:
                 print(f"  {done} games, {len(rows)} Pinnacle moves", flush=True)
+        exe.shutdown(wait=False, cancel_futures=True)
+        if left and width > 1:
+            print(f"  worker pool broke; {len(left)} games re-run with {max(1, width // 2)} worker(s)", flush=True)
+            width = max(1, width // 2)
+        pending = left
     print(f"Pinnacle moves found: {len(rows)}")
     if not rows:
         return
