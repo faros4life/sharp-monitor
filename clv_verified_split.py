@@ -102,6 +102,16 @@ def main():
                        "game": snap.get("game"), "bet": snap.get("bet"),
                        "day": str(r.get("scored") or snap.get("placed") or "")[:10]})
     say(f"rows with a CLV: {len(scored)}")
+    # Diagnostic: the snap's OWN key names, so the joins below are built on what is there, not on a guess.
+    ks = collections.Counter()
+    srcs = collections.Counter()
+    for r in list(recs.values())[:4000]:
+        sn = (r or {}).get("snap") or {}
+        if isinstance(sn, dict):
+            ks.update(sn.keys())
+            srcs[str(sn.get("source") or sn.get("src") or "none")] += 1
+    say("snap keys: " + ", ".join(f"{k}({v})" for k, v in ks.most_common(28)))
+    say("snap source values: " + ", ".join(f"{k} {v}" for k, v in srcs.most_common(10)))
     if not scored:
         say("nothing scored - cannot report")
         return
