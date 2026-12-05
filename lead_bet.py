@@ -329,12 +329,22 @@ def main():
     print("\nBY HOW FAR HARD ROCK WAS BEHIND" if TARGET == "hr" else "\nBY HOW FAR THE EXCHANGE WAS BEHIND")
     for lo, hi in ((1.5, 3), (3, 5), (5, 1e9)):
         line([x for x in g if lo <= x["behind_pts"] < hi], f"{lo}-{hi if hi < 1e9 else '+'} pts")
-    print("\nBY HARD ROCK'S EDGE vs PINNACLE FAIR AT THE MOMENT WE BET  (the stale-value question)")
+    print("\nBY " + ("HARD ROCK'S" if TARGET == "hr" else "THE BET VENUE'S") + " EDGE vs PINNACLE FAIR AT THE MOMENT WE BET  (the stale-value question)")
     have = [x for x in g if x.get("edge_at_bet") is not None]
     print(f"  rows with a fair at bet time: {len(have)} of {len(g)}")
     for lo, hi in ((-99, -2), (-2, -1), (-1, 0), (0, 1), (1, 2), (2, 3), (3, 1e9)):
         line([x for x in have if lo <= x["edge_at_bet"] < hi],
              f"{lo if lo > -99 else '<'}{'' if lo > -99 else '-2'}..{hi if hi < 1e9 else '+'}%")
+    # Dec 5: the exchange run showed 3%+ at +0.136 (n1113) with Polymarket US inside it - the venue whose 5+ bucket was
+    # an artifact (+0.342, CLV +22.8%). Split it out before anyone trusts the 3%+ line.
+    e3 = [x for x in have if x["edge_at_bet"] >= 3]
+    for v in sorted({x["venue"] for x in e3}):
+        line([x for x in e3 if x["venue"] == v], f"3%+ bet {v}")
+    line([x for x in e3 if x["venue"] != "polymarket.us"], "3%+ NO Polymarket US")
+    for lg in fr.LEAGUES:
+        line([x for x in e3 if x["venue"] != "polymarket.us" and x["league"] == lg], f"3%+ no PMUS, {lg}")
+    for m_ in ("spreads", "totals", "moneyline"):
+        line([x for x in e3 if x["venue"] != "polymarket.us" and x["market"] == m_], f"3%+ no PMUS, {m_}")
     print("\nBY HOW BIG THE LEAD WAS")
     for lo, hi in ((0.5, 1), (1, 2), (2, 1e9)):
         line([x for x in g if lo <= x["lead_pts"] < hi], f"lead {lo}-{hi if hi < 1e9 else '+'} pts")
