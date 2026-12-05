@@ -1,6 +1,186 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-05T07:40:31Z",
+   "base_depth": 8281,
+   "best_price": 0.76,
+   "best_price_american": -317,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "novig",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.76,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-05",
+   "depth_by_book": {
+    "novig": {
+     "new_other_side": 5692,
+     "new_this_side": 28111,
+     "other_side": 2009,
+     "other_side_all_levels": 7689,
+     "ratio": 4.2,
+     "this_side": 8403,
+     "this_side_all_levels": 37859
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "West Virginia",
+     "price": 0.7647,
+     "this_side": 2903
+    }
+   },
+   "ex_stats_alert": {
+    "openInterest": 32276.0,
+    "volume": 32561.0
+   },
+   "ex_stats_change": {
+    "openInterest": 0.0,
+    "volume": 0.0
+   },
+   "ex_stats_first": {
+    "openInterest": 32276.0,
+    "volume": 32561.0
+   },
+   "fade_price": 0.25,
+   "first_seen_utc": "2026-12-05T07:30:27Z",
+   "game": "Virginia Tech @ West Virginia",
+   "game_surge_books": [
+    "novig"
+   ],
+   "game_x": 2.87,
+   "key": "novig|{\"market_id\": \"01a238bf-432c-7183-8eae-28c3dceb2974\", \"outcome_id\": \"01a238bf-432c-7183-8eae-28d6c471748a\"}",
+   "lead_min": 829,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 28111,
+   "new_x": 8.69,
+   "norm_by_book": {
+    "novig": {
+     "ex_stats": {
+      "openInterest": 32276.0,
+      "volume": 32561.0
+     },
+     "game_normal": 13202,
+     "game_x": 2.87,
+     "normal": 3235,
+     "now": 37859,
+     "type": "ML",
+     "x": 11.7
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 1782,
+     "game_x": 1.8,
+     "normal": 881,
+     "now": 3203,
+     "type": "ML",
+     "x": 3.64
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.76,
+   "price_american": -317,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.76,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -350
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -340
+    },
+    "betopenly": {
+     "point": null,
+     "price": -318
+    },
+    "betrivers": {
+     "point": null,
+     "price": -400
+    },
+    "bovada": {
+     "point": null,
+     "price": -370
+    },
+    "circasports": {
+     "point": null,
+     "price": -360
+    },
+    "draftkings": {
+     "point": null,
+     "price": -355
+    },
+    "fanatics": {
+     "point": null,
+     "price": -350
+    },
+    "fanduel": {
+     "point": null,
+     "price": -335
+    },
+    "kalshi": {
+     "point": null,
+     "price": -317
+    },
+    "lowvig": {
+     "point": null,
+     "price": -340
+    },
+    "novig": {
+     "point": null,
+     "price": -317
+    },
+    "polymarket": {
+     "point": null,
+     "price": -317
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -335
+    },
+    "prophetx": {
+     "point": null,
+     "price": -325
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "market_id": "01a238bf-432c-7183-8eae-28c3dceb2974",
+    "outcome_id": "01a238bf-432c-7183-8eae-28d6c471748a"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "West Virginia",
+   "side_label": "WVU (0)",
+   "size_x": 11.7,
+   "start_source": "odds",
+   "start_utc": "2026-12-05T21:30:00Z",
+   "surge_books": [
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "Virginia Tech",
+    "West Virginia"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-05T06:40:31Z",
    "base_depth": 59217,
    "best_price": 0.6869,
@@ -450,9 +630,9 @@
     "volume_fp": 191.9
    },
    "ex_stats_close": {
-    "open_interest_fp": 8334.8,
-    "volume_24h_fp": 6653.11,
-    "volume_fp": 8559.349999999999
+    "open_interest_fp": 8394.8,
+    "volume_24h_fp": 6713.11,
+    "volume_fp": 8619.349999999999
    },
    "ex_stats_first": {
     "open_interest_fp": 7948.96,
@@ -798,8 +978,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.61,
-   "clv_cents": 0.0,
+   "close_price": 0.62,
+   "clv_cents": 1.0,
    "confirmed_after_min": 10,
    "date": "2026-12-05",
    "depth_by_book": {
@@ -837,7 +1017,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 578.26,
-    "volume_24h_fp": 576.26,
+    "volume_24h_fp": 562.26,
     "volume_fp": 578.26
    },
    "ex_stats_first": {
@@ -1527,7 +1707,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 319.34000000000003,
-    "volume_24h_fp": 313.45000000000005,
+    "volume_24h_fp": 319.33000000000004,
     "volume_fp": 319.34000000000003
    },
    "ex_stats_first": {
@@ -2517,9 +2697,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 21526.6,
-    "volume_24h_fp": 19603.94,
-    "volume_fp": 22297.460000000003
+    "open_interest_fp": 21567.559999999998,
+    "volume_24h_fp": 19656.11,
+    "volume_fp": 22338.420000000002
    },
    "ex_stats_first": {
     "open_interest_fp": 9947.4,
@@ -2725,7 +2905,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 4381.71,
-    "volume_24h_fp": 4179.77,
+    "volume_24h_fp": 4204.72,
     "volume_fp": 4964.85
    },
    "ex_stats_first": {

@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 5, 2:30 AM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 23.
+Updated Sat Dec 5, 2:40 AM ET. This run: 1 new, 1 not confirmed, 0 pending. Open alerts: 24.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,11 +10,12 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 5 2:40AM | NCAAB | Virginia Tech @ West Virginia | moneyline: WVU (0) | novig | $28k | -317 |  |  | +0.0c |  | pending |
 | Dec 5 1:40AM | NCAAB | Wright St. vs Green Bay | moneyline: Wright St. | kalshi | $31k | -213 |  |  | +0.0c |  | pending |
 | Dec 5 1:40AM | NCAAB | Western Kentucky vs Evansville | moneyline: Western Kentucky | kalshi | $32k | -426 |  |  | +0.0c |  | pending |
 | Dec 5 1:40AM | NCAAB | Wisconsin vs Marquette | moneyline: Marquette | kalshi | $32k | -245 |  |  | +0.0c |  | pending |
 | Dec 5 1:40AM | NCAAB | St. Thomas vs Bucknell | moneyline: St. Thomas | kalshi | $32k | -376 |  |  | +1.0c |  | pending |
-| Dec 5 1:40AM | NCAAB | UMBC vs Delaware St. | moneyline: UMBC | kalshi | $31k | -156 |  |  | +0.0c |  | pending |
+| Dec 5 1:40AM | NCAAB | UMBC vs Delaware St. | moneyline: UMBC | kalshi | $31k | -156 |  |  | +1.0c |  | pending |
 | Dec 5 1:40AM | NCAAB | Mercyhurst vs Morgan St. | moneyline: Mercyhurst | kalshi | $29k | -144 |  |  | -1.0c |  | pending |
 | Dec 5 1:40AM | NCAAB | Georgia St. vs Louisiana-Monroe | moneyline: Georgia St. | kalshi | $31k | -233 |  |  | +1.0c |  | pending |
 | Dec 5 1:40AM | NCAAB | Furman vs UNC Greensboro | moneyline: Furman | kalshi | $30k | -300 |  |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 27 8:40PM | NCAAB | Louisville @ Tennessee | moneyline: LOU (0) | novig | $38k | -156 | ✅ kalshi,prophetx | ✅ | +0.0c | yes | W |
 | Nov 27 8:00PM | NCAAB | Texas Tech @ San Diego State | moneyline: TTU (0) | novig | $26k | -335 | ✅ kalshi | ✅ | +1.0c | yes | W |
 | Nov 27 7:40PM | NCAAB | Miami (FL) vs Alabama: Point Total | total: NOT Over 170.5 points | kalshi | $49k | -122 |  |  | +0.0c | yes | W |
-| Nov 27 7:00PM | NCAAB | Towson vs Penn | moneyline: Penn | kalshi | $31k | -300 |  |  | -52.0c | yes | L |
