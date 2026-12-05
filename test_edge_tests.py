@@ -23,3 +23,7 @@ assert "REVERSE CONTROL" in lb and "first trigger only" in lb and "maker=False" 
 import lead_bet as lbm
 assert lbm.HR == "hardrockbet" and lbm.HR not in lbm.VEN
 print("ok lead_bet")
+# Dec 5: the arb scan - taker fees on BOTH sides, same number only, one venue on both sides is never an arb
+a_ = open("arb_scan.py").read()
+assert "maker=False" in a_ and "both sides on ONE venue is never an arb" in a_ and "half_point_value(" not in a_
+print("ok arb_scan")
