@@ -11,3 +11,9 @@ class Q:
     def __init__(s, pts): s.s = pts
 assert "if vs.s[i][1] >= bid" in open("post_sim.py").read()
 print("ok")
+# Dec 5: the openers test - observed Pinnacle close only, taker fees, both-halves bar, real opener lead required
+od = open("open_drift.py").read()
+assert "maker=False" in od and "half_point_value(" not in od and "POSITIVE IN BOTH" in od
+import open_drift as odm
+assert odm.MIN_LEAD_H >= 6
+print("ok open_drift")
