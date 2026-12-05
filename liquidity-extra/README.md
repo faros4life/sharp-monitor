@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 5, 12:40 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 46.
+Updated Sat Dec 5, 12:50 PM ET. This run: 1 new, 0 not confirmed, 3 pending. Open alerts: 47.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,11 +10,12 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 5 12:50PM | NCAAB | Cornell vs Colgate: Point Total | total: Over 157.5 points | kalshi | $62k | -108 |  |  | +0.0c |  | pending |
 | Dec 5 12:30PM | NCAAB | East Tennessee St. vs VMI: Spread | spread: NOT East Tennessee St. wins by over 3.5 points | kalshi | $28k | -100 |  |  | +0.0c |  | pending |
 | Dec 5 12:30PM | NCAAB | Stony Brook vs Maine | moneyline: Stony Brook | kalshi | $41k | -245 |  |  | +0.0c |  | pending |
-| Dec 5 12:20PM | NCAAB | Stony Brook vs Maine: Point Total | total: Over 133.5 points | kalshi | $25k | -113 |  |  | -1.0c |  | pending |
+| Dec 5 12:20PM | NCAAB | Stony Brook vs Maine: Point Total | total: Over 133.5 points | kalshi | $25k | -113 |  |  | -2.0c |  | pending |
 | Dec 5 12:20PM | NCAAB | Presbyterian vs Morehead St. | moneyline: Presbyterian | kalshi | $26k | -203 |  | ✅ | +0.0c |  | pending |
-| Dec 5 12:00PM | NCAAB | Stony Brook vs Maine: Spread | spread: Stony Brook wins by over 5.5 points | kalshi | $25k | -127 |  |  | -1.0c |  | pending |
+| Dec 5 12:00PM | NCAAB | Stony Brook vs Maine: Spread | spread: Stony Brook wins by over 5.5 points | kalshi | $25k | -127 |  |  | +0.0c |  | pending |
 | Dec 5 11:40AM | NCAAB | Queens University vs Gardner-Webb: Point Total | total: NOT Over 157.5 points | kalshi | $40k | +108 |  |  | -2.0c |  | pending |
 | Dec 5 11:30AM | NCAAB | East Tennessee St. vs VMI | moneyline: East Tennessee St. | kalshi | $32k | -150 |  |  | +2.0c |  | pending |
 | Dec 5 10:50AM | NCAAB | Milwaukee vs Northern Illinois | moneyline: Northern Illinois | kalshi | $29k | -186 |  |  | +0.0c | yes | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 28 10:10AM | NCAAB | Weber St. vs Cal State Fullerton | moneyline: Cal State Fullerton | kalshi | $45k | -525 |  |  | +1.0c |  | W |
 | Nov 28 10:00AM | NCAAB | Portland State @ Southern Illinois | moneyline: Southern Illinois (0) | novig | $28k | -264 | ✅ kalshi |  | +0.0c |  | L |
 | Nov 28 10:00AM | NCAAB | Rider @ Army | moneyline: ARMY (0) | novig | $32k | -376 | ✅ kalshi |  | -4.5c |  | W |
-| Nov 28 10:00AM | NCAAB | Delaware @ Stony Brook | moneyline: STBK (0) | novig | $25k | -245 |  | ❌ | +1.0c |  | L |
