@@ -48,7 +48,8 @@ def keep(lg, f):
     checked before any run uses them."""
     cat, tn = str(f.get("categoryName") or "").lower(), str(f.get("tournamentName") or "").lower()
     if lg == "TENNIS":
-        return (("atp" in cat or "wta" in cat) and "challenger" not in cat and "itf" not in cat
+        # main tours only: WTA 125K is a lower tier (Dec 5 setup: 1,009 of the 2,282 kept rows were 125K)
+        return (("atp" in cat or "wta" in cat) and "challenger" not in cat and "itf" not in cat and "125" not in cat
                 and "doubles" not in tn and "doubles" not in cat)
     if lg == "MMA":
         return "ufc" in cat or "ufc" in tn
@@ -217,6 +218,7 @@ def run():
     todo = []
     for lg in SPORTS:
         xs = sorted(((cl.tp(f["start"]), fid, f) for fid, f in fx.items() if f["lg"] == lg and cl.tp(f.get("start"))
+                     and keep(lg, {"categoryName": f.get("cat"), "tournamentName": f.get("tourn")})
                      and fr.FROM <= cl.tp(f["start"]) <= now - hc.FINAL_AFTER), key=lambda x: x[0], reverse=True)
         todo += xs[:PER]
     print(f"other-sports: {len(todo)} fixtures (" + ", ".join(f"{lg} {sum(1 for x in todo if x[2]['lg'] == lg)}"
