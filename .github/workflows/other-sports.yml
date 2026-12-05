@@ -1,0 +1,66 @@
+name: other-sports
+# Dec 5, 2026 (Peter: "Add tennis soccer and mma. For these since we pay"). The big-gap test on tennis, soccer and UFC.
+# RESEARCH ONLY - executor.py's sport ban is unchanged. Counts and units in the log; nothing financial.
+#   phase=setup  billable, about 41 OddsPapi requests: fixtures + market ids, committed as public reference data
+#   phase=run    free history, then OddsPapi settlements to grade (billable, cached, capped by settle_max)
+# contents: write because billable OddsPapi calls reserve credits through the credit gate (a git push).
+on:
+  workflow_dispatch:
+    inputs:
+      phase: {required: false, type: string, default: "run"}
+      per_sport: {required: false, type: string, default: "300"}
+      settle_max: {required: false, type: string, default: "600"}
+      replay_from: {required: false, type: string, default: "2026-09-08"}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: other-sports
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q cryptography
+      - name: Restore this test's own history cache
+        if: inputs.phase != 'setup'
+        uses: actions/cache/restore@v4
+        with:
+          path: oscache
+          key: othsp-none
+          restore-keys: othsp-
+      - name: Run
+        timeout-minutes: 150
+        env:
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          ODDSPAPI_FREE_KEY: ${{ secrets.ODDSPAPI_FREE_KEY }}
+          ODDSPAPI_FREE_KEY2: ${{ secrets.ODDSPAPI_FREE_KEY2 }}
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+          HCACHE_DIR: oscache
+          OS_PHASE: ${{ inputs.phase }}
+          OS_PER: ${{ inputs.per_sport }}
+          OS_SETTLE_MAX: ${{ inputs.settle_max }}
+          OS_BUDGET_MIN: "120"
+          REPLAY_FROM: ${{ inputs.replay_from }}
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python -u other_sports.py
+      - name: Save the history cache (also after a timeout, so downloads are never lost)
+        if: always() && inputs.phase != 'setup'
+        uses: actions/cache/save@v4
+        with:
+          path: oscache
+          key: othsp-${{ github.run_id }}
+      - name: Commit reference data
+        if: inputs.phase == 'setup'
+        run: |
+          git add oddspapi/fixtures_other.json clv/markets_other.json
+          git commit -m "tennis/soccer/MMA fixtures and market ids for the big-gap test" || exit 0
+          for i in 1 2 3; do git pull --rebase --autostash -q origin main && git push origin HEAD:main && break; sleep 5; done

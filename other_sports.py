@@ -1,0 +1,289 @@
+#!/usr/bin/env python3
+"""TENNIS, SOCCER, MMA - the big-gap test on the sports we pay for and never used  (Dec 5, 2026)
+
+Peter: "Add tennis soccer and mma. For these since we pay". The only consistent positive so far is the big gap after a
+Pinnacle move (lead_bet.py: the slow venue still 5+ points behind wins). This file runs that SAME test, unchanged
+(lead_bet.game), on tennis (ATP/WTA singles), soccer (the big European leagues, the two UEFA club cups, MLS) and UFC.
+
+RESEARCH ONLY. executor.py bans these sports for live play; nothing here touches that.
+
+Phases (OS_PHASE):
+  setup  BILLABLE, capped (about 41 OddsPapi requests): /sports to confirm ids, weekly /fixtures per sport from REPLAY_FROM,
+         one /markets call. Writes oddspapi/fixtures_other.json and clv/markets_other.json (public reference data only).
+  run    History is free. For the OS_PER most recent fixtures per sport: Pinnacle + Hard Rock first, the exchanges only
+         if Pinnacle has the game. Prints VENUE COVERAGE per sport, then the big-gap test for BOTH targets (Hard Rock,
+         best lagging exchange after its fee), graded by OddsPapi /settlements - BILLABLE, one per fixture that produced a
+         bet, cached, capped at OS_SETTLE_MAX.
+Counts and units only. No stakes, no balances.
+"""
+import json
+import os
+import statistics as st
+import time
+from datetime import datetime, timedelta, timezone
+
+import clv_ledger as cl
+import fair_replay as fr
+import hist_cache as hc
+import lead_bet as lb
+
+SPORTS = {"SOCCER": 10, "TENNIS": 12, "MMA": 20}
+FXFILE = "oddspapi/fixtures_other.json"
+MKFILE = "clv/markets_other.json"
+PER = int(os.environ.get("OS_PER", "") or "300")
+SETTLE_MAX = int(os.environ.get("OS_SETTLE_MAX", "") or "600")
+BUDGET_MIN = float(os.environ.get("OS_BUDGET_MIN", "") or "120")
+HR = "hardrockbet"
+VEN = [v for v in fr.VENUES if v != HR]
+
+
+# ------------------------------------------------------------------ which competitions count
+SOCCER_KEEP = (("england", "premier league"), ("spain", "laliga"), ("spain", "la liga"), ("italy", "serie a"),
+               ("germany", "bundesliga"), ("france", "ligue 1"), ("", "uefa champions league"),
+               ("", "uefa europa league"), ("usa", "mls"), ("usa", "major league soccer"))
+
+
+def keep(lg, f):
+    """True for the competitions the venues actually list. Name rules, printed with counts in setup so they can be
+    checked before any run uses them."""
+    cat, tn = str(f.get("categoryName") or "").lower(), str(f.get("tournamentName") or "").lower()
+    if lg == "TENNIS":
+        return (("atp" in cat or "wta" in cat) and "challenger" not in cat and "itf" not in cat
+                and "doubles" not in tn and "doubles" not in cat)
+    if lg == "MMA":
+        return "ufc" in cat or "ufc" in tn
+    if lg == "SOCCER":
+        if "women" in tn or "u19" in tn or "u21" in tn or "youth" in tn:
+            return False
+        for c, t in SOCCER_KEEP:
+            if (not c or c in cat) and (tn == t or tn.startswith(t + ",")):
+                return True
+    return False
+
+
+# ------------------------------------------------------------------ setup (billable, capped)
+def setup():
+    now = datetime.now(timezone.utc)
+    sp = cl.api("/sports", True)
+    if isinstance(sp, list):
+        got = {str(x.get("sportName") or x.get("slug")).lower(): x.get("sportId") for x in sp}
+        print("sports check:", {k: got.get(k) for k in ("soccer", "football", "tennis", "mma", "mixed martial arts")})
+    out, cats, calls = {}, {}, 1
+    for lg, sid in SPORTS.items():
+        d0 = fr.FROM.date()
+        while d0 < now.date():
+            d1 = min(d0 + timedelta(days=7), now.date())
+            d = cl.api("/fixtures", True, sportId=sid, **{"from": d0.isoformat(), "to": d1.isoformat()})
+            calls += 1
+            rows = d if isinstance(d, list) else []
+            if isinstance(d, dict) and d.get("_error"):
+                print(f"  {lg} {d0}: error {d['_error']}")
+            for f in rows:
+                k = (lg, f.get("categoryName"), f.get("tournamentName") if lg != "TENNIS" else "")
+                ok = keep(lg, f)
+                cats.setdefault(k, [0, 0])[0 if ok else 1] += 1
+                if not ok or not f.get("fixtureId") or f.get("statusId") == 3:
+                    continue
+                out[f["fixtureId"]] = {"lg": lg, "start": f.get("startTime"), "status": f.get("statusId"),
+                                       "cat": f.get("categoryName"), "tourn": f.get("tournamentName"),
+                                       "n1": f.get("participant1Name"), "n2": f.get("participant2Name")}
+            d0 = d1
+    for lg in SPORTS:
+        kept = sorted(((v[0], k) for k, v in cats.items() if k[0] == lg and v[0]), reverse=True)
+        dropped = sorted(((v[1], k) for k, v in cats.items() if k[0] == lg and v[1]), reverse=True)
+        print(f"\n{lg}: kept {sum(1 for f in out.values() if f['lg'] == lg)} fixtures")
+        for n, k in kept[:12]:
+            print(f"   kept    {n:5d}  {k[1]} | {k[2]}")
+        for n, k in dropped[:10]:
+            print(f"   dropped {n:5d}  {k[1]} | {k[2]}")
+    json.dump({"fixtures": out, "note": "tennis/soccer/MMA fixtures for the big-gap research test (Dec 5)"},
+              open(FXFILE, "w"), separators=(",", ":"))
+    d = cl.api("/markets", True)
+    calls += 1
+    m, shape = {}, {}
+    for x in d if isinstance(d, list) else []:
+        if x.get("sportId") in SPORTS.values() and str(x.get("period")) == "result" \
+                and x.get("marketType") in ("moneyline", "spreads", "totals") and not x.get("playerProp"):
+            outs = {str(o["outcomeId"]): o.get("outcomeName") for o in x.get("outcomes") or []}
+            m[str(x["marketId"])] = [x["sportId"], x["marketType"], float(x.get("handicap") or 0), outs]
+            k = (x["sportId"], x["marketType"], len(outs))
+            shape[k] = shape.get(k, 0) + 1
+    os.makedirs("clv", exist_ok=True)
+    json.dump({"fetched": cl.iso(now), "note": "OddsPapi market ids, tennis/soccer/MMA full-match: public reference data",
+               "m": m}, open(MKFILE, "w"), separators=(",", ":"))
+    print("\nmarkets kept (sportId, type, outcomes): count")
+    for k in sorted(shape):
+        print(f"   {k}: {shape[k]}")
+    print(f"\nbillable OddsPapi requests this run: {calls}")
+
+
+# ------------------------------------------------------------------ grading (billable, cached, capped)
+_SPENT = [0]
+
+
+def settlement(fid):
+    p = os.path.join(hc.DIR, f"{fid}__settle.json")
+    try:
+        return json.load(open(p))
+    except Exception:
+        pass
+    if _SPENT[0] >= SETTLE_MAX:
+        return None
+    time.sleep(1.0)   # /settlements cooldown is 2 s per key; cl.api already waits 1.1 s
+    try:
+        d = cl.api("/settlements", True, fixtureId=fid)
+    except cl.GateRefused:
+        _SPENT[0] = SETTLE_MAX
+        return None
+    _SPENT[0] += 1
+    if not isinstance(d, dict) or d.get("_error"):
+        return None
+    os.makedirs(hc.DIR, exist_ok=True)
+    json.dump(d, open(p, "w"), separators=(",", ":"))
+    return d
+
+
+def result_of(sett, mid, oid):
+    o = ((((sett or {}).get("markets") or {}).get(str(mid)) or {}).get("outcomes") or {}).get(str(oid)) or {}
+    return ((o.get("players") or {}).get("0") or {}).get("result")
+
+
+def units(res, net):
+    return {"WIN": net - 1, "HALFWIN": (net - 1) / 2, "LOSE": -1.0, "HALFLOSS": -0.5,
+            "PUSH": 0.0, "CANCELLED": 0.0}.get(res)
+
+
+# ------------------------------------------------------------------ run
+def line(xs, label):
+    if len(xs) < 30:
+        print(f"  {label:30s} n {len(xs):5d} - too few")
+        return
+    u = [x["u"] for x in xs]
+    m, se = st.mean(u), st.stdev(u) / len(u) ** .5
+    cv = [x["clv_pct"] for x in xs if x.get("clv_pct") is not None]
+    mid = sorted(x["start_utc"] for x in xs)[len(xs) // 2]
+    A, B = [x["u"] for x in xs if x["start_utc"] < mid], [x["u"] for x in xs if x["start_utc"] >= mid]
+    tag = ""
+    if len(A) >= 100 and len(B) >= 100:
+        tag = f"  halves {st.mean(A):+.3f} / {st.mean(B):+.3f}" + ("   <= POSITIVE IN BOTH" if st.mean(A) > 0 and st.mean(B) > 0 else "")
+    print(f"  {label:30s} n {len(xs):5d}  u/play {m:+.3f} [{m - 1.96 * se:+.3f},{m + 1.96 * se:+.3f}]  "
+          f"total {sum(u):+.1f}u  CLV {st.mean(cv) if cv else float('nan'):+.2f}%{tag}")
+
+
+def report(g, tgt):
+    print("\n" + "=" * 100)
+    print("BIG-GAP TEST - bet " + ("HARD ROCK" if tgt == "hr" else "THE BEST LAGGING EXCHANGE (after its fee)")
+          + " behind a Pinnacle move")
+    line(g, "all")
+    print("BY SPORT")
+    for lg in SPORTS:
+        line([x for x in g if x["league"] == lg], lg)
+    print("BY MARKET")
+    for lg in SPORTS:
+        for m_ in ("moneyline", "spreads", "totals"):
+            xs = [x for x in g if x["league"] == lg and x["market"] == m_]
+            if xs:
+                line(xs, f"{lg} {m_}")
+    if tgt != "hr":
+        print("BY THE EXCHANGE WE BET")
+        for v in VEN:
+            line([x for x in g if x["venue"] == v], f"bet {v}")
+    print("BY HOW FAR BEHIND")
+    for lo, hi in ((1.5, 3), (3, 5), (5, 1e9)):
+        line([x for x in g if lo <= x["behind_pts"] < hi], f"{lo}-{hi if hi < 1e9 else '+'} pts")
+    big = [x for x in g if x["behind_pts"] >= 5]
+    print("5+ POINTS BEHIND - by venue, by sport, Polymarket US excluded")
+    for v in sorted({x["venue"] for x in big}):
+        line([x for x in big if x["venue"] == v], f"5+ bet {v}")
+    nop = [x for x in big if x["venue"] != "polymarket.us"]
+    line(nop, "5+ NO Polymarket US")
+    for lg in SPORTS:
+        line([x for x in nop if x["league"] == lg], f"5+ no PMUS, {lg}")
+    print("BY EDGE vs PINNACLE FAIR AT THE MOMENT WE BET")
+    have = [x for x in g if x.get("edge_at_bet") is not None]
+    for lo, hi in ((-99, 0), (0, 1), (1, 2), (2, 3), (3, 1e9)):
+        line([x for x in have if lo <= x["edge_at_bet"] < hi], f"edge {lo if lo > -99 else '<'}..{hi if hi < 1e9 else '+'}%")
+
+
+def run():
+    t0 = time.time()
+    fx = json.load(open(FXFILE))["fixtures"]
+    m_all = json.load(open(MKFILE))["m"]
+    if hc.KEEP is not None:
+        hc.KEEP = set(hc.KEEP) | set(m_all)    # keep these sports' markets in the cache (incl. 3-way, for coverage)
+    mk2 = {k: v for k, v in m_all.items() if len(v[3]) == 2}   # the test itself is two-way only
+    fr.SID.update(SPORTS)
+    now = datetime.now(timezone.utc)
+    todo = []
+    for lg in SPORTS:
+        xs = sorted(((cl.tp(f["start"]), fid, f) for fid, f in fx.items() if f["lg"] == lg and cl.tp(f.get("start"))
+                     and fr.FROM <= cl.tp(f["start"]) <= now - hc.FINAL_AFTER), key=lambda x: x[0], reverse=True)
+        todo += xs[:PER]
+    print(f"other-sports: {len(todo)} fixtures (" + ", ".join(f"{lg} {sum(1 for x in todo if x[2]['lg'] == lg)}"
+                                                         for lg in SPORTS) + f"), budget {BUDGET_MIN:g} min", flush=True)
+    cov = {lg: {"fixtures": 0, "pinnacle": 0, **{v: [0, 0, 0] for v in VEN + [HR]}} for lg in SPORTS}
+    bets, done = [], 0
+    for s, fid, f in todo:
+        if (time.time() - t0) / 60 > BUDGET_MIN:
+            print(f"  budget reached after {done} fixtures - grading what we have", flush=True)
+            break
+        lg, c = f["lg"], cov[f["lg"]]
+        c["fixtures"] += 1
+        done += 1
+        try:
+            h0 = hc.get_hist(fid, ["pinnacle", HR], s)
+            pin = cl.book_markets(h0, "pinnacle") if not (isinstance(h0, dict) and h0.get("_error")) else None
+            if not pin:
+                continue
+            c["pinnacle"] += 1
+            h = hc.get_hist(fid, ["pinnacle"] + VEN + [HR], s)
+            if isinstance(h, dict) and h.get("_error"):
+                continue
+            for v in VEN + [HR]:
+                bk = cl.book_markets(h, v) or {}
+                if bk:
+                    c[v][0] += 1                                          # any market at all
+                    if any(k in mk2 and k in pin for k in bk):
+                        c[v][1] += 1                                      # a two-way market Pinnacle also has
+                    if any(k in m_all and len(m_all[k][3]) == 3 for k in bk):
+                        c[v][2] += 1                                      # a three-way (soccer 1X2) market
+            for tgt in ("hr", "exchange"):
+                lb.TARGET = tgt
+                b, _ = lb.game(fid, f, lg, h, mk2, s)
+                for r in b:
+                    r["target"] = tgt
+                bets += b
+        except Exception as e:
+            print(f"  fixture error ({type(e).__name__})", flush=True)
+        if done % 50 == 0:
+            print(f"  {done} fixtures, {len(bets)} triggers, {(time.time() - t0) / 60:.0f} min", flush=True)
+
+    print("\nVENUE COVERAGE - fixtures with any market | a two-way market Pinnacle also has | a 3-way market")
+    for lg in SPORTS:
+        c = cov[lg]
+        print(f"  {lg:7s} fixtures {c['fixtures']:5d}  Pinnacle {c['pinnacle']:5d}   " +
+              "  ".join(f"{v} {c[v][0]}|{c[v][1]}|{c[v][2]}" for v in [HR] + VEN))
+
+    fids = sorted({r["fixture"] for r in bets})
+    print(f"\ntriggers: {len(bets)} on {len(fids)} fixtures; grading by OddsPapi settlements (cap {SETTLE_MAX} paid calls)",
+          flush=True)
+    sett = {fid: settlement(fid) for fid in fids}
+    graded, why = [], {"no_settlement": 0, "undecided": 0}
+    for r in bets:
+        sd = sett.get(r["fixture"])
+        if not sd:
+            why["no_settlement"] += 1
+            continue
+        u = units(result_of(sd, r.get("mid"), r.get("oid")), r["entry_dec_after_fee"])
+        if u is None:
+            why["undecided"] += 1
+            continue
+        r["u"] = u
+        graded.append(r)
+    print(f"graded {len(graded)} of {len(bets)} ({why}); paid settlement calls this run: {_SPENT[0]}")
+    for tgt in ("hr", "exchange"):
+        report([x for x in graded if x["target"] == tgt], tgt)
+
+
+if __name__ == "__main__":
+    (setup if (os.environ.get("OS_PHASE") or "run").strip().lower() == "setup" else run)()
