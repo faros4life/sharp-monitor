@@ -1,0 +1,272 @@
+#!/usr/bin/env python3
+"""TEST 1b - IS THE LEAD TRADEABLE?  (Dec 5, 2026; Peter: "Do it.")
+
+lead_lag.py found the exchanges sitting on the side Pinnacle was about to move to 56-61% of the time, 15 seconds
+before the move, in both halves of the era. That is a MEASUREMENT, not a bet. Two things have to be true before it is
+an edge, and this file tests both:
+
+  1. CAUSATION, not shared noise. A venue that simply sits near the true price will look like it "led" every time
+     Pinnacle's own quote wobbles back toward truth. The REVERSE test below is the control: the same statistic with
+     the roles swapped (did Pinnacle sit on the side the VENUE was about to move to?). If the reverse score is as
+     high as the forward score, the 60% is mechanical and there is nothing here.
+  2. MONEY. When an exchange leads and Hard Rock is still behind, bet Hard Rock at its stale number, at its real
+     after-fee price, and grade it. Units/play is the answer; CLV against Pinnacle's own close is the cross-check.
+
+THE RULES, fixed before looking (same bar as everything since Dec 4):
+  * Trigger: at a Pinnacle move of >= PIN_MIN probability points inside 30 minutes, the venue was already on the
+    move's side by >= LEAD_MIN_PTS points, read LEAD_S seconds before the move began.
+  * Bet: Hard Rock, same market and number, taken FOLLOW_S seconds AFTER the move, and only if Hard Rock is still
+    >= PIN_MIN points behind. Price is Hard Rock's own quote at that moment, after fees, taker.
+  * One bet per game+market+side: the FIRST trigger only, as HR1 does. Without that one game contributes dozens of
+    correlated rows and the sample lies.
+  * Verdict: positive units in BOTH halves (pre/post Nov 12) at n >= 100 each, or it is noise.
+
+Observed Pinnacle only - no half-point walking anywhere in this file.
+Reads the replay's own history cache (free). Counts and units only.
+"""
+import bisect
+import json
+import os
+import statistics as st
+from datetime import datetime, timedelta, timezone
+
+import clv_ledger as cl
+import clv_std as cs
+import fair_replay as fr
+import hist_cache as hc
+import lead_lag as ll
+
+PIN_MIN = float(os.environ.get("LB_PIN_MIN", "") or "1.5")
+LEAD_S = float(os.environ.get("LB_LEAD_S", "") or "15")
+FOLLOW_S = float(os.environ.get("LB_FOLLOW_S", "") or "60")
+LEAD_MIN_PTS = float(os.environ.get("LB_LEAD_PTS", "") or "0.5")
+WIN = timedelta(minutes=30)
+VEN = [v for v in fr.VENUES if v != "hardrockbet"]
+HR = "hardrockbet"
+_MK = None
+
+
+def _winit(mk):
+    global _MK
+    _MK = mk
+    try:
+        import resource
+        cap = int(float(os.environ.get("LB_WORKER_MEM_GB", "") or "4.0") * 2**30)
+        resource.setrlimit(resource.RLIMIT_AS, (cap, cap))
+    except Exception:
+        pass
+
+
+def game(fid, f, lg, h, mkmap, start):
+    sid = fr.SID[lg]
+    pin = cl.book_markets(h, "pinnacle")
+    if not pin:
+        return [], []
+    memo = {}
+
+    def ser(book, mid, oid):
+        k = (id(book), mid, oid)
+        if k not in memo:
+            memo[k] = fr.Ser(fr.series(((book.get(mid) or {}).get("outcomes") or {}).get(oid) or {}))
+        return memo[k]
+
+    bets, rev = [], []
+    books = {v: cl.book_markets(h, v) for v in VEN + [HR]}
+    for mid, (s, typ, hcap, outs) in mkmap.items():
+        if s != sid or typ == "moneyline" or mid not in pin:
+            continue
+        names = {v: k for k, v in outs.items()}
+        a, b = (names.get("Over"), names.get("Under")) if typ == "totals" else (names.get("1"), names.get("2"))
+        if not a or not b:
+            continue
+        pp = ll.nv_series(pin, mid, outs, typ, ser)
+        if len(pp) < 2:
+            continue
+        ps, pt = ll.S(pp), [x[0] for x in pp]
+        vs = {}
+        for v, bk in books.items():
+            if bk and mid in bk:
+                sr = ll.nv_series(bk, mid, outs, typ, ser)
+                if sr:
+                    vs[v] = ll.S(sr)
+        hrb = books.get(HR)
+        done = set()
+        for i, (t, p) in enumerate(pp):
+            if t >= start:
+                break
+            j = bisect.bisect_left(pt, t + WIN)
+            later = pp[j - 1] if j and pp[j - 1][0] > t else None
+            if not later:
+                continue
+            d = later[1] - p
+            if abs(d) < PIN_MIN:
+                continue
+            # REVERSE CONTROL: was Pinnacle itself already on the side the venue moved to? Same shape, roles swapped.
+            for v, s_ in vs.items():
+                if v == HR:
+                    continue
+                v0, v1 = s_.at(t), s_.at(later[0])
+                if v0 is None or v1 is None or abs(v1 - v0) < PIN_MIN:
+                    continue
+                pq = ps.at(t - timedelta(seconds=LEAD_S))
+                if pq is not None:
+                    rev.append((v, (pq - v0) * (1 if (v1 - v0) > 0 else -1)))
+            for v, s_ in vs.items():
+                if v == HR:
+                    continue
+                q = s_.at(t - timedelta(seconds=LEAD_S))
+                if q is None:
+                    continue
+                lead = (q - p) * (1 if d > 0 else -1)
+                if lead < LEAD_MIN_PTS:
+                    continue
+                # Hard Rock, after the move: still behind, on the side Pinnacle moved to?
+                if HR not in vs or not hrb:
+                    continue
+                hq = vs[HR].at(later[0] + timedelta(seconds=FOLLOW_S))
+                if hq is None:
+                    continue
+                behind = (later[1] - hq) * (1 if d > 0 else -1)
+                if behind < PIN_MIN:
+                    continue
+                side = ("Over" if typ == "totals" else "1") if d > 0 else ("Under" if typ == "totals" else "2")
+                oid = (a if d > 0 else b)
+                key = (mid, side)
+                if key in done:            # first trigger only, as HR1 does
+                    continue
+                hs = ser(hrb, mid, oid)
+                hp = hs.at(later[0] + timedelta(seconds=FOLLOW_S))
+                if not hp:
+                    continue
+                dec = hp[1]
+                net = cs.net_dec(fr.VENUES[HR], dec, maker=False, league=lg)
+                qa2, qb2 = ser(pin, mid, a).at(start - timedelta(minutes=1)), ser(pin, mid, b).at(start - timedelta(minutes=1))
+                cf = None
+                if qa2 and qb2:
+                    i2, j2 = 1 / qa2[1], 1 / qb2[1]
+                    cf = i2 / (i2 + j2)
+                    if side in ("Under", "2"):
+                        cf = 1 - cf
+                done.add(key)
+                fline = hcap if (typ == "totals" or side == "1") else -hcap
+                bets.append({"fixture": fid, "league": lg, "venue": HR, "leader": v, "market": typ, "side": side,
+                             "line": fline, "lead_pts": round(lead, 2), "behind_pts": round(behind, 2),
+                             "entry_dec_after_fee": round(net, 4), "entry_am_after_fee": round(cl.dec_to_am(net)),
+                             "close_fair": None if cf is None else round(cf, 4),
+                             "clv_pct": None if cf is None else round(100 * (cf * net - 1), 2),
+                             "n1": f.get("n1"), "n2": f.get("n2"), "start_utc": cl.iso(start),
+                             "move_utc": cl.iso(later[0])})
+    return bets, rev
+
+
+def _one(item):
+    s, fid, f = item
+    try:
+        if not hc.have(fid, "pinnacle"):
+            return [], []
+        h = hc.get_hist(fid, ["pinnacle"] + VEN + [HR], s)
+        if isinstance(h, dict) and h.get("_error"):
+            return [], []
+        return game(fid, f, f["lg"], h, _MK, s)
+    except Exception:
+        return [], []
+
+
+def main():
+    mk = json.load(open(cl.MKFILE))["m"]
+    fx = fr.fixtures()
+    now = datetime.now(timezone.utc)
+    todo = sorted((cl.tp(f["start"]), fid, f) for fid, f in fx.items()
+                  if f.get("lg") in fr.LEAGUES and cl.tp(f.get("start")) and fr.FROM <= cl.tp(f["start"]) <= now - hc.FINAL_AFTER)
+    per = int(os.environ.get("REPLAY_PER_LEAGUE", "") or "0")
+    if per > 0:
+        keep = []
+        for lg in fr.LEAGUES:
+            keep += sorted((x for x in todo if x[2].get("lg") == lg), key=lambda x: x[0], reverse=True)[:per]
+        todo = sorted(keep, key=lambda x: x[0])
+    print(f"lead-bet: {len(todo)} games | trigger: venue >= {LEAD_MIN_PTS} pts ahead {LEAD_S:g}s before a "
+          f">= {PIN_MIN} pt Pinnacle move | bet Hard Rock {FOLLOW_S:g}s after, still >= {PIN_MIN} pts behind",
+          flush=True)
+    import multiprocessing as mp
+    from concurrent.futures import ProcessPoolExecutor, as_completed
+    bets, rev, done, pending, width = [], [], 0, list(todo), max(1, min(3, os.cpu_count() or 2))
+    while pending:
+        exe = ProcessPoolExecutor(width, mp_context=mp.get_context("spawn"), initializer=_winit, initargs=(mk,))
+        futs = {exe.submit(_one, it): it for it in (pending if width > 1 else pending[:1])}
+        left = [] if width > 1 else pending[1:]
+        for fu in as_completed(futs):
+            try:
+                bb, rr = fu.result()
+            except Exception:
+                if width > 1:
+                    left.append(futs[fu])
+                continue
+            bets += bb
+            rev += rr
+            done += 1
+            if done % 300 == 0:
+                print(f"  {done} games, {len(bets)} triggers", flush=True)
+        exe.shutdown(wait=False, cancel_futures=True)
+        if left and width > 1:
+            print(f"  worker pool broke; {len(left)} games re-run with {max(1, width // 2)} worker(s)", flush=True)
+            width = max(1, width // 2)
+        pending = left
+
+    print("\nREVERSE CONTROL - did Pinnacle sit on the side the VENUE was about to move to?")
+    print("  (if this is as high as the forward lead, the 60% was shared noise, not information)")
+    for v in VEN:
+        xs = [x for _v, x in rev if _v == v]
+        if len(xs) >= 100:
+            m, se = st.mean(xs), st.stdev(xs) / len(xs) ** .5
+            print(f"  {v:14s} n {len(xs):6d}  Pinnacle ahead by {m:+.2f} pts [{m - 1.96 * se:+.2f},{m + 1.96 * se:+.2f}]  "
+                  f"right side {100 * sum(1 for x in xs if x > 0) / len(xs):.1f}%")
+        else:
+            print(f"  {v:14s} n {len(xs):6d} - too few")
+
+    for r in bets:
+        r["result"] = fr.settle(r)
+    g = [r for r in bets if r.get("result") in ("W", "L", "P")]
+    print(f"\ntriggers: {len(bets)}, graded: {len(g)}")
+    if not g:
+        return
+    mid = sorted(x["start_utc"] for x in g)[len(g) // 2]
+
+    def U(xs):
+        return [(x["entry_dec_after_fee"] - 1) if x["result"] == "W" else (0.0 if x["result"] == "P" else -1.0) for x in xs]
+
+    def line(xs, label):
+        if len(xs) < 30:
+            print(f"  {label:26s} n {len(xs):5d} - too few")
+            return
+        u = U(xs)
+        m, se = st.mean(u), st.stdev(u) / len(u) ** .5
+        cv = [x["clv_pct"] for x in xs if x.get("clv_pct") is not None]
+        A, B = [x for x in xs if x["start_utc"] < mid], [x for x in xs if x["start_utc"] >= mid]
+        tag = ""
+        if len(A) >= 100 and len(B) >= 100:
+            ua, ub = st.mean(U(A)), st.mean(U(B))
+            tag = f"  halves {ua:+.3f} / {ub:+.3f}" + ("   <= POSITIVE IN BOTH" if ua > 0 and ub > 0 else "")
+        print(f"  {label:26s} n {len(xs):5d}  u/play {m:+.3f} [{m - 1.96 * se:+.3f},{m + 1.96 * se:+.3f}]  "
+              f"total {sum(u):+.1f}u  CLV {st.mean(cv) if cv else float('nan'):+.2f}%{tag}")
+
+    print("\nBETTING HARD ROCK BEHIND THE MOVE")
+    line(g, "all")
+    print("\nBY LEADING VENUE")
+    for v in VEN:
+        line([x for x in g if x["leader"] == v], v)
+    print("\nBY LEAGUE")
+    for lg in fr.LEAGUES:
+        line([x for x in g if x["league"] == lg], lg)
+    print("\nBY MARKET")
+    for m_ in ("spreads", "totals"):
+        line([x for x in g if x["market"] == m_], m_)
+    print("\nBY HOW FAR HARD ROCK WAS BEHIND")
+    for lo, hi in ((1.5, 3), (3, 5), (5, 1e9)):
+        line([x for x in g if lo <= x["behind_pts"] < hi], f"{lo}-{hi if hi < 1e9 else '+'} pts")
+    print("\nBY HOW BIG THE LEAD WAS")
+    for lo, hi in ((0.5, 1), (1, 2), (2, 1e9)):
+        line([x for x in g if lo <= x["lead_pts"] < hi], f"lead {lo}-{hi if hi < 1e9 else '+'} pts")
+
+
+if __name__ == "__main__":
+    main()
