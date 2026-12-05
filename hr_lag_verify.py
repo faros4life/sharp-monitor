@@ -312,6 +312,12 @@ def main():
             line([x for x in xs if x["board"] == "same"], "Board SAME side", full=True)
             line(dedupe([x for x in xs if x["board"] == "same"]), "Board SAME side, deduped", full=True)
             line([x for x in xs if x["board"] == "other"], "Board OTHER side")
+            # Dec 5: snapshot mode is pre-game only; tick mode can trigger on a move that completes AFTER the start.
+            # In-play, Hard Rock suspends markets on scoring plays, so a "stale" in-play Hard Rock price may not exist.
+            bs = [x for x in xs if x["board"] == "same"]
+            line([x for x in bs if x["move_utc"] < x["start_utc"]], "Board SAME, move done BEFORE start", full=True)
+            line([x for x in bs if x["move_utc"] >= x["start_utc"]], "Board SAME, move done AFTER start (in-play)", full=True)
+            line([x for x in xs if x["move_utc"] < x["start_utc"]], "all, pre-game only", full=True)
         print("  ITEM 7 = prod* rows: real poll gaps " + PROD_GAPS + " min, 9:00-24:00 ET, price D s after the poll")
 
 
