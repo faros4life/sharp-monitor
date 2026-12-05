@@ -47,6 +47,20 @@ def ci(xs):
     return m, m - 1.96 * se, m + 1.96 * se
 
 
+def _units(r, snap):
+    """Units for this row: profit / stake as the ledger holds them (a push is 0). None when either is missing."""
+    try:
+        res = (r.get("result") or snap.get("result") or "").upper()[:1]
+        pr, stk = snap.get("profit", r.get("profit")), snap.get("stake", r.get("stake"))
+        if res == "P":
+            return 0.0
+        if pr is None or not stk:
+            return None
+        return float(pr) / float(stk)
+    except Exception:
+        return None
+
+
 def row_lane(s):
     """The lane / source label as the ledger row carries it."""
     for k in ("lane", "src", "source"):
@@ -104,7 +118,8 @@ def main():
                        "lane": snap.get("lane") or r.get("lane"), "lane_src": snap.get("lane_src"),
                        "lane_label": row_lane({**snap, **r}),
                        "game": snap.get("game"), "bet": snap.get("bet"),
-                       "day": str(r.get("scored") or snap.get("placed") or "")[:10]})
+                       "day": str(r.get("scored") or snap.get("placed") or "")[:10],
+                       "u": _units(r, snap)})
     say(f"rows with a CLV: {len(scored)}")
     # Diagnostic: the snap's OWN key names, so the joins below are built on what is there, not on a guess.
     ks = collections.Counter()
@@ -144,6 +159,13 @@ def main():
                         ("walked rows alone", wx)):
             c = ci(xs)
             say(f"  {lbl:46s} n {len(xs):5d}" + (f"  CLV {c[0]:+.2f}% [{c[1]:+.2f},{c[2]:+.2f}]" if c else "  -"))
+        # Dec 5 (Peter: "double check your work"): CLV is not the decision - units are. A cell can sit below the close
+        # and still have made money, and cutting it would then cost real dollars for a measurement improvement.
+        uu = [x["u"] for x in rows if x.get("u") is not None]
+        if uu:
+            c = ci(uu)
+            say(f"  {'UNITS on the same rows':46s} n {len(uu):5d}" +
+                (f"  u/play {c[0]:+.3f} [{c[1]:+.3f},{c[2]:+.3f}]  total {sum(uu):+.1f}u" if c else ""))
         if vx and wx:
             say(f"  INFLATION from mixing walked rows in: {st.mean(allx) - st.mean(vx):+.2f} points")
 
