@@ -222,6 +222,9 @@ def main():
               + (f", dates {min(hit):%b %d} - {max(hit):%b %d}" if hit else "")
               + (f"; newest game {max(t for t, _ in xs):%b %d}" if xs else ""))
     per = int(os.environ.get("REPLAY_PER_LEAGUE", "") or "0")
+    # Dec 5: this file reads the cache only, so "newest N" must mean the newest N games the cache HOLDS. Picking the
+    # newest N finished games picked NCAAB's Dec 3-5 games while its 300 cached games were Nov 30 - Dec 3: 0 rows.
+    todo = [x for x in todo if hc.have(x[1], "pinnacle")]
     if per > 0:
         keep = []
         for lg in fr.LEAGUES:
