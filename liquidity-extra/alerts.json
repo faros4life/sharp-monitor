@@ -1,6 +1,648 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-05T19:20:25Z",
+   "base_depth": 186857,
+   "best_price": 0.79,
+   "best_price_american": -376,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.8,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-05",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 8907,
+     "new_this_side": 43392,
+     "other_side": 30034,
+     "other_side_all_levels": 48442,
+     "ratio": 2.5,
+     "this_side": 76273,
+     "this_side_all_levels": 243380
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "WYO (0)",
+     "price": 0.79,
+     "this_side": 15670
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Wyoming",
+     "price": 0.7959,
+     "this_side": 5966
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 1366.63,
+    "volume_24h_fp": 1450.7,
+    "volume_fp": 1481.9
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 0.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 1366.63,
+    "volume_24h_fp": 1450.7,
+    "volume_fp": 1481.9
+   },
+   "fade_price": 0.2,
+   "first_seen_utc": "2026-12-05T19:10:34Z",
+   "game": "San Diego vs Wyoming",
+   "game_surge_books": [
+    "kalshi"
+   ],
+   "game_x": 5.76,
+   "key": "kalshi|KXNCAAMBGAME-26DEC05USDWYO|ml|1",
+   "lead_min": 100,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 43392,
+   "new_x": 0.54,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 1366.63,
+      "volume_24h_fp": 1450.7,
+      "volume_fp": 1481.9
+     },
+     "game_normal": 42267,
+     "game_x": 5.76,
+     "normal": 80781,
+     "now": 243380,
+     "type": "ML",
+     "x": 3.01
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 196801.0,
+      "volume": 199901.0
+     },
+     "game_normal": 40623,
+     "game_x": 1.06,
+     "normal": 9556,
+     "now": 42998,
+     "type": "ML",
+     "x": 4.5
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 4007,
+     "game_x": 1.81,
+     "normal": 1433,
+     "now": 7250,
+     "type": "ML",
+     "x": 5.06
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.8,
+   "price_american": -400,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.8,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -375
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -425
+    },
+    "betrivers": {
+     "point": null,
+     "price": -420
+    },
+    "betus": {
+     "point": null,
+     "price": -425
+    },
+    "bovada": {
+     "point": null,
+     "price": -450
+    },
+    "circasports": {
+     "point": null,
+     "price": -400
+    },
+    "draftkings": {
+     "point": null,
+     "price": -425
+    },
+    "fanatics": {
+     "point": null,
+     "price": -425
+    },
+    "fanduel": {
+     "point": null,
+     "price": -385
+    },
+    "kalshi": {
+     "point": null,
+     "price": -426
+    },
+    "lowvig": {
+     "point": null,
+     "price": -425
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -441
+    },
+    "novig": {
+     "point": null,
+     "price": -376
+    },
+    "polymarket": {
+     "point": null,
+     "price": -400
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -400
+    },
+    "prophetx": {
+     "point": null,
+     "price": -390
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -420
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC05USDWYO-WYO"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "novig"
+   ],
+   "second_book_fresh": false,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [
+    "San Diego Toreros +8.5 (-108)"
+   ],
+   "side": "Wyoming",
+   "side_label": "Wyoming",
+   "size_x": 3.01,
+   "start_source": "odds",
+   "start_utc": "2026-12-05T21:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "San Diego",
+    "Wyoming"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-12-05T19:20:25Z",
+   "base_depth": 234299,
+   "best_price": 0.675,
+   "best_price_american": -208,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.68,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-05",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 10078,
+     "new_this_side": 35240,
+     "other_side": 52484,
+     "other_side_all_levels": 103108,
+     "ratio": 2.4,
+     "this_side": 125387,
+     "this_side_all_levels": 277337
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "USC (0)",
+     "price": 0.675,
+     "this_side": 19378
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "USC",
+     "price": 0.6774,
+     "this_side": 6608
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 8529.66,
+    "volume_24h_fp": 8826.29,
+    "volume_fp": 9128.01
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 214.61,
+    "volume_24h_fp": 643.8,
+    "volume_fp": 645.22
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 8315.050000000001,
+    "volume_24h_fp": 8182.49,
+    "volume_fp": 8482.79
+   },
+   "fade_price": 0.33,
+   "first_seen_utc": "2026-12-05T19:10:34Z",
+   "game": "USC vs Oregon",
+   "game_surge_books": [
+    "kalshi"
+   ],
+   "game_x": 7.32,
+   "key": "kalshi|KXNCAAMBGAME-26DEC05USCORE|ml|0",
+   "lead_min": 100,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 35240,
+   "new_x": 0.44,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 8529.66,
+      "volume_24h_fp": 8826.29,
+      "volume_fp": 9128.01
+     },
+     "game_normal": 37898,
+     "game_x": 7.32,
+     "normal": 80781,
+     "now": 277337,
+     "type": "ML",
+     "x": 3.43
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 964631.0,
+      "volume": 1026321.0
+     },
+     "game_normal": 40525,
+     "game_x": 1.04,
+     "normal": 9556,
+     "now": 42306,
+     "type": "ML",
+     "x": 4.43
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 3595,
+     "game_x": 1.84,
+     "normal": 1433,
+     "now": 6608,
+     "type": "ML",
+     "x": 4.61
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.68,
+   "price_american": -213,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.68,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -225
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -220
+    },
+    "betopenly": {
+     "point": null,
+     "price": -205
+    },
+    "betrivers": {
+     "point": null,
+     "price": -240
+    },
+    "betus": {
+     "point": null,
+     "price": -220
+    },
+    "bovada": {
+     "point": null,
+     "price": -235
+    },
+    "circasports": {
+     "point": null,
+     "price": -240
+    },
+    "draftkings": {
+     "point": null,
+     "price": -225
+    },
+    "fanatics": {
+     "point": null,
+     "price": -235
+    },
+    "fanduel": {
+     "point": null,
+     "price": -230
+    },
+    "kalshi": {
+     "point": null,
+     "price": -213
+    },
+    "lowvig": {
+     "point": null,
+     "price": -220
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -244
+    },
+    "novig": {
+     "point": null,
+     "price": -208
+    },
+    "polymarket": {
+     "point": null,
+     "price": -213
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -213
+    },
+    "prophetx": {
+     "point": null,
+     "price": -210
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -225
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC05USCORE-USC"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "novig"
+   ],
+   "second_book_fresh": false,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "USC",
+   "side_label": "USC",
+   "size_x": 3.43,
+   "start_source": "odds",
+   "start_utc": "2026-12-05T21:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "USC",
+    "Oregon"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-12-05T19:20:25Z",
+   "base_depth": 134091,
+   "best_price": 0.755,
+   "best_price_american": -308,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.76,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-05",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 3029,
+     "new_this_side": 42693,
+     "other_side": 13603,
+     "other_side_all_levels": 36427,
+     "ratio": 3.3,
+     "this_side": 44286,
+     "this_side_all_levels": 183570
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "Utah Valley (0)",
+     "price": 0.755,
+     "this_side": 8125
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Utah Valley",
+     "price": 0.759,
+     "this_side": 5631
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 1235.68,
+    "volume_24h_fp": 1252.43,
+    "volume_fp": 1252.43
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 0.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 1235.68,
+    "volume_24h_fp": 1252.43,
+    "volume_fp": 1252.43
+   },
+   "fade_price": 0.25,
+   "first_seen_utc": "2026-12-05T19:10:34Z",
+   "game": "Sacramento St. vs Utah Valley",
+   "game_surge_books": [
+    "kalshi"
+   ],
+   "game_x": 6.03,
+   "key": "kalshi|KXNCAAMBGAME-26DEC05SACUVU|ml|1",
+   "lead_min": 100,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 42693,
+   "new_x": 0.53,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 1235.68,
+      "volume_24h_fp": 1252.43,
+      "volume_fp": 1252.43
+     },
+     "game_normal": 30442,
+     "game_x": 6.03,
+     "normal": 80781,
+     "now": 183570,
+     "type": "ML",
+     "x": 2.27
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 134460.0,
+      "volume": 145145.0
+     },
+     "game_normal": 14731,
+     "game_x": 0.7,
+     "normal": 9556,
+     "now": 10349,
+     "type": "ML",
+     "x": 1.08
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 4132,
+     "game_x": 1.44,
+     "normal": 1433,
+     "now": 5935,
+     "type": "ML",
+     "x": 4.14
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.76,
+   "price_american": -317,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.76,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -350
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -340
+    },
+    "betrivers": {
+     "point": null,
+     "price": -360
+    },
+    "betus": {
+     "point": null,
+     "price": -330
+    },
+    "bovada": {
+     "point": null,
+     "price": -350
+    },
+    "circasports": {
+     "point": null,
+     "price": -330
+    },
+    "draftkings": {
+     "point": null,
+     "price": -340
+    },
+    "fanatics": {
+     "point": null,
+     "price": -350
+    },
+    "fanduel": {
+     "point": null,
+     "price": -385
+    },
+    "kalshi": {
+     "point": null,
+     "price": -317
+    },
+    "lowvig": {
+     "point": null,
+     "price": -340
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -340
+    },
+    "novig": {
+     "point": null,
+     "price": -308
+    },
+    "polymarket": {
+     "point": null,
+     "price": -317
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -317
+    },
+    "prophetx": {
+     "point": null,
+     "price": -315
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -350
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC05SACUVU-UVU"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Utah Valley",
+   "side_label": "Utah Valley",
+   "size_x": 2.27,
+   "start_source": "odds",
+   "start_utc": "2026-12-05T21:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "prophetx"
+   ],
+   "teams": [
+    "Sacramento St.",
+    "Utah Valley"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-05T18:50:25Z",
    "base_depth": 76419,
    "best_price": 0.5375,
@@ -14,8 +656,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.76,
-   "clv_cents": 24.0,
+   "close_price": 0.8,
+   "clv_cents": 28.0,
    "confirmed_after_min": 10,
    "date": "2026-12-05",
    "depth_by_book": {
@@ -41,7 +683,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 14329.88,
-    "volume_24h_fp": 12453.26,
+    "volume_24h_fp": 14509.88,
     "volume_fp": 14509.88
    },
    "ex_stats_first": {
@@ -374,9 +1016,9 @@
     "volume_fp": 201.18
    },
    "ex_stats_close": {
-    "open_interest_fp": 9366.939999999999,
-    "volume_24h_fp": 9019.6,
-    "volume_fp": 9761.460000000001
+    "open_interest_fp": 9544.8,
+    "volume_24h_fp": 9186.89,
+    "volume_fp": 9939.32
    },
    "ex_stats_first": {
     "open_interest_fp": 7215.42,
@@ -3369,9 +4011,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 5511.35,
-    "volume_24h_fp": 5529.35,
-    "volume_fp": 5529.35
+    "open_interest_fp": 5589.0199999999995,
+    "volume_24h_fp": 5554.09,
+    "volume_fp": 5607.0199999999995
    },
    "ex_stats_first": {
     "open_interest_fp": 4657.71,
@@ -3892,8 +4534,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 2202259.0,
-    "volume": 2407756.0
+    "openInterest": 2363611.0,
+    "volume": 2667108.0
    },
    "ex_stats_first": {
     "openInterest": 619295.0,
@@ -4269,8 +4911,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 158176.0,
-    "volume": 161276.0
+    "openInterest": 196801.0,
+    "volume": 199901.0
    },
    "ex_stats_first": {
     "openInterest": 153149.0,
@@ -5262,7 +5904,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 2,
+   "settle_tries": 3,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Baylor",
@@ -5484,7 +6126,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 2,
+   "settle_tries": 3,
    "sharp_agree": [
     "Florida St Seminoles -10.5 (-108)"
    ],
@@ -5974,9 +6616,9 @@
     "volume_fp": 8.8
    },
    "ex_stats_close": {
-    "open_interest_fp": 5140.17,
-    "volume_24h_fp": 5214.99,
-    "volume_fp": 5219.22
+    "open_interest_fp": 5511.87,
+    "volume_24h_fp": 5590.92,
+    "volume_fp": 5590.92
    },
    "ex_stats_first": {
     "open_interest_fp": 2160.9500000000003,
@@ -7498,8 +8140,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.75,
-   "clv_cents": 5.0,
+   "close_price": 0.84,
+   "clv_cents": 14.0,
    "confirmed_after_min": 10,
    "date": "2026-12-05",
    "depth_by_book": {
@@ -7524,9 +8166,9 @@
     "volume_fp": 61.54
    },
    "ex_stats_close": {
-    "open_interest_fp": 2849.54,
-    "volume_24h_fp": 3113.25,
-    "volume_fp": 3113.26
+    "open_interest_fp": 3472.35,
+    "volume_24h_fp": 3779.5299999999997,
+    "volume_fp": 3779.63
    },
    "ex_stats_first": {
     "open_interest_fp": 4.29,
@@ -8980,7 +9622,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 2,
+   "settle_tries": 3,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Baylor",
@@ -9062,6 +9704,7 @@
     "volume_fp": 3653.7799999999997
    },
    "fade_price": 0.18,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-05T01:10:25Z",
    "game": "Dayton vs Florida St.",
    "game_surge_books": [
@@ -9166,12 +9809,13 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNCAAMBGAME-26DEC05DAYFSU-FSU"
    },
-   "result": null,
+   "result": "W",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 2,
+   "settle_tries": 3,
+   "settled_utc": "2026-12-05T19:20:25Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Florida St.",
@@ -9189,7 +9833,7 @@
     "Florida St."
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.2
   },
   {
    "alerted_utc": "2026-12-05T00:20:23Z",
