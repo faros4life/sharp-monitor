@@ -244,6 +244,23 @@ PUSH_ALERT_RECAP = (os.environ.get("PUSH_ALERT_RECAP") or "off").strip().lower()
 # Nov 11 (Peter): Telegram carries BOT PLAYS ONLY. Signal alerts stay on ntfy. TG_SHARP_ALERTS=on
 # puts them back on Telegram as well.
 TG_SHARP = (os.environ.get("TG_SHARP_ALERTS") or "off").strip().lower() == "on"
+# Dec 4, 2026 (Peter: "do it now", on Muse's B-grade recommendation). The monitor's CONFIDENCE GRADE decides whether a
+# sharp alert reaches the phone at all. Grade B earned exactly zero over the Oct 20 - Dec 2 graded era (A +0.033/play
+# n1027, B 0.000/play n1062, C -0.104/play n80), so B is paper from here: logged, exported and graded exactly as now,
+# but SILENT on every channel - no ntfy push and no Telegram mirror. A is the only grade that reaches the phone.
+#
+# SCOPE, stated narrowly. This gates the MONITOR's own alert push only.
+#   * Bot lanes are untouched: the executor reads alerts.json, not the push, and sends its own LIVE PLAY / FILLED /
+#     REFUSED messages. A B-grade play the bot places is still announced by the executor.
+#   * HR1 and the Hard Rock mispricing ping are their own registered manual lanes with their own backtests, not
+#     monitor-grade pushes, so they are NOT muted here (Muse: "this governs the monitor grades only").
+#   * Nothing about eligibility, stake, export or grading changes - this is a notification gate.
+PUSH_GRADES = {g for g in (os.environ.get("PUSH_GRADES") or "A").upper().replace(",", "") if g.isalpha()}
+
+
+def grade_pushes(g):
+    """True when a monitor alert of this confidence grade may reach the phone (Peter, Dec 4)."""
+    return (g or "") in PUSH_GRADES
 
 
 def notify(title, body, red=False, yellow=False, extra_tags=(), headline=None, live=False):
@@ -2079,7 +2096,12 @@ def run():
                         # Nov 12 (Peter: "only actionable and live notifications", then "triggers ... on anything that
                         # goes live"): the phone gets the TRIGGER for every live (phase-1) play on ntfy AND Telegram, then
                         # the executor's LIVE PLAY and the fill. PAPER alerts stay muted (PUSH_SHARP_ALERTS=on unmutes them).
-                        (notify if (PUSH_SHARP or p1_ok or hr_ev or hr1_ok) else (lambda *x, **y: print("push muted: paper alert logged only")))(
+                        # Dec 4 (Peter): a monitor-grade push (phase-1 trigger or PUSH_SHARP) only goes out at a
+                        # pushing grade; HR1 and the HR mispricing ping are their own lanes and are never muted here.
+                        _push = ((PUSH_SHARP or p1_ok) and grade_pushes(grade)) or hr_ev or hr1_ok
+                        if (PUSH_SHARP or p1_ok) and not grade_pushes(grade) and not (hr_ev or hr1_ok):
+                            print(f"push muted (grade {grade}, paper-only from Dec 4): {a['text']} | {a['game']}")
+                        (notify if _push else (lambda *x, **y: print("push muted: paper alert logged only")))(
                                ("LIVE " if p1_ok else ("HR1 MANUAL " if hr1_first else "HR1 PASS ") if hr1_ok else "HR MISPRICE " if hr_ev else "PAPER ") + f"Sharp alert {cfg['label']}" + (" LATE" if late else ""),
                                f"{label}\n{a['text']}\n{bet_size(a['price'], a['book'])}{prior_note}\n{a['game']}{tag}, {a['start']}\n{a['why']}\n"
                                f"Grade {grade} ({score}/100) | "

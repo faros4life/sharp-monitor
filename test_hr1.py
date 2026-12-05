@@ -33,7 +33,8 @@ def t_evaluated_before_the_mute_chain():
     s = open("sharp_monitor.py").read()
     i_eval = s.index("hr1_ok = hr1_sent = False")
     i_skip = s.index('if is_t25 is False and NCAAF_TOP25 == "filter" and not hr1_ok:')
-    i_push = s.index("PUSH_SHARP or p1_ok or hr_ev or hr1_ok")
+    # Dec 4: the push gate became grade-aware (Grade B is paper-only). HR1 still sits in it, unmuted by grade.
+    i_push = s.index("_push = ((PUSH_SHARP or p1_ok) and grade_pushes(grade)) or hr_ev or hr1_ok")
     assert i_eval < i_skip < i_push                       # decided BEFORE the chain that used to bypass it
     assert 'if is_t25 is False and NCAAF_TOP25 == "filter" and not hr1_ok:' in s
     # every other mute route is untouched
@@ -128,7 +129,10 @@ def t_push_wiring():
     init = [l for l in s.split("\n") if l.strip().startswith("hr1_ok = hr1_sent = False")]
     assert len(init) == 1 and len(init[0]) - len(init[0].lstrip()) == 20
     assert s.index("hr1_ok = hr1_sent = False") < min(s.index(x) for x in ("if hr1_ok:", "or hr1_ok)", "if hr1_ok else"))
-    assert "PUSH_SHARP or p1_ok or hr_ev or hr1_ok" in s            # HR1 is pushed even while paper alerts are muted
+    # Dec 4: Grade B became paper-only, so the gate is grade-aware - but HR1 sits OUTSIDE that condition and is
+    # pushed at any grade, as are the Hard Rock mispricing pings.
+    assert "_push = ((PUSH_SHARP or p1_ok) and grade_pushes(grade)) or hr_ev or hr1_ok" in s
+    assert "notify if _push else" in s
     assert "live=p1_ok or hr1_ok" in s                              # ... and mirrored to Telegram
     assert "HR1 MANUAL " in s and "HR1 MANUAL BET at HARD ROCK" in s
     # HR1 must not reach any betting decision: no executor or gate reads it
@@ -233,7 +237,7 @@ def t_first_trigger_only():
     # 12:30 (Peter: "only ones i need to put in"): a PASS is never pushed, but is still recorded for grading
     i2 = s.index("hr1_pass = bool(hr1_ok and not hr1_first)")
     assert "hr1_ok = False" in s[i2:i2 + 300]
-    assert i2 < s.index("(notify if (PUSH_SHARP or p1_ok or hr_ev or hr1_ok)")
+    assert i2 < s.index("(notify if _push else")
     r = s.index("if hr1_pass:\n                        e[\"hr1_first_trigger\"] = False")
     assert '"source": "pass_not_pushed"' in s[r:r + 300] and '"sent": False' in s[r:r + 900]
     # export and state rebuild keep the flag
