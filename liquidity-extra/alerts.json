@@ -1,6 +1,792 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-05T20:40:24Z",
+   "base_depth": 208946,
+   "best_price": 0.786,
+   "best_price_american": -367,
+   "best_price_book": "prophetx",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.78,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-05",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 24171,
+     "new_this_side": 107870,
+     "other_side": 26708,
+     "other_side_all_levels": 67615,
+     "ratio": 5.2,
+     "this_side": 139733,
+     "this_side_all_levels": 316283
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Tennessee Tech",
+     "price": 0.7826,
+     "this_side": 11716
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 3201.41,
+    "volume_24h_fp": 3084.48,
+    "volume_fp": 3262.12
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 20.62,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 20.62
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 3180.79,
+    "volume_24h_fp": 3084.48,
+    "volume_fp": 3241.5
+   },
+   "fade_price": 0.23,
+   "first_seen_utc": "2026-12-05T20:30:27Z",
+   "game": "Samford vs Tennessee Tech",
+   "game_surge_books": [
+    "kalshi",
+    "prophetx"
+   ],
+   "game_x": 6.31,
+   "key": "kalshi|KXNCAAMBGAME-26DEC05SAMTNTC|ml|1",
+   "lead_min": 80,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 107870,
+   "new_x": 1.21,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 3201.41,
+      "volume_24h_fp": 3084.48,
+      "volume_fp": 3262.12
+     },
+     "game_normal": 50089,
+     "game_x": 6.31,
+     "normal": 89096,
+     "now": 316283,
+     "type": "ML",
+     "x": 3.55
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 5822,
+     "game_x": 2.01,
+     "normal": 1679,
+     "now": 11716,
+     "type": "ML",
+     "x": 6.98
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.78,
+   "price_american": -355,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.78,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -375
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -375
+    },
+    "betrivers": {
+     "point": null,
+     "price": -385
+    },
+    "betus": {
+     "point": null,
+     "price": -365
+    },
+    "bovada": {
+     "point": null,
+     "price": -400
+    },
+    "circasports": {
+     "point": null,
+     "price": -365
+    },
+    "draftkings": {
+     "point": null,
+     "price": -395
+    },
+    "fanatics": {
+     "point": null,
+     "price": -420
+    },
+    "fanduel": {
+     "point": null,
+     "price": -375
+    },
+    "kalshi": {
+     "point": null,
+     "price": -355
+    },
+    "lowvig": {
+     "point": null,
+     "price": -375
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -380
+    },
+    "novig": {
+     "point": null,
+     "price": -355
+    },
+    "polymarket": {
+     "point": null,
+     "price": -355
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -355
+    },
+    "prophetx": {
+     "point": null,
+     "price": -360
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -400
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC05SAMTNTC-TNTC"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "prophetx"
+   ],
+   "second_book_fresh": false,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Tennessee Tech",
+   "side_label": "Tennessee Tech",
+   "size_x": 3.55,
+   "start_source": "odds",
+   "start_utc": "2026-12-05T22:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "prophetx"
+   ],
+   "teams": [
+    "Samford",
+    "Tennessee Tech"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-12-05T20:40:24Z",
+   "base_depth": 160811,
+   "best_price": 0.7184,
+   "best_price_american": -255,
+   "best_price_book": "prophetx",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.71,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-05",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 32939,
+     "new_this_side": 101881,
+     "other_side": 36705,
+     "other_side_all_levels": 95848,
+     "ratio": 3.7,
+     "this_side": 135310,
+     "this_side_all_levels": 265590
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Miami Ohio",
+     "price": 0.7143,
+     "this_side": 8967
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 913.05,
+    "volume_24h_fp": 815.41,
+    "volume_fp": 913.05
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 20.0,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 20.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 893.05,
+    "volume_24h_fp": 815.41,
+    "volume_fp": 893.05
+   },
+   "fade_price": 0.3,
+   "first_seen_utc": "2026-12-05T20:30:27Z",
+   "game": "Miami (OH) vs Buffalo",
+   "game_surge_books": [
+    "kalshi"
+   ],
+   "game_x": 5.81,
+   "key": "kalshi|KXNCAAMBGAME-26DEC05MOHBUFF|ml|0",
+   "lead_min": 80,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 101881,
+   "new_x": 1.14,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 913.05,
+      "volume_24h_fp": 815.41,
+      "volume_fp": 913.05
+     },
+     "game_normal": 45751,
+     "game_x": 5.81,
+     "normal": 89096,
+     "now": 265590,
+     "type": "ML",
+     "x": 2.98
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 5589,
+     "game_x": 1.98,
+     "normal": 1679,
+     "now": 11069,
+     "type": "ML",
+     "x": 6.59
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.71,
+   "price_american": -245,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.71,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -275
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -255
+    },
+    "betrivers": {
+     "point": null,
+     "price": -295
+    },
+    "betus": {
+     "point": null,
+     "price": -255
+    },
+    "bovada": {
+     "point": null,
+     "price": -245
+    },
+    "circasports": {
+     "point": null,
+     "price": -270
+    },
+    "draftkings": {
+     "point": null,
+     "price": -278
+    },
+    "fanatics": {
+     "point": null,
+     "price": -260
+    },
+    "fanduel": {
+     "point": null,
+     "price": -265
+    },
+    "kalshi": {
+     "point": null,
+     "price": -245
+    },
+    "lowvig": {
+     "point": null,
+     "price": -255
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -280
+    },
+    "novig": {
+     "point": null,
+     "price": -251
+    },
+    "polymarket": {
+     "point": null,
+     "price": -245
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -257
+    },
+    "prophetx": {
+     "point": null,
+     "price": -250
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -267
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC05MOHBUFF-MOH"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Miami (OH)",
+   "side_label": "Miami (OH)",
+   "size_x": 2.98,
+   "start_source": "odds",
+   "start_utc": "2026-12-05T22:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "prophetx"
+   ],
+   "teams": [
+    "Miami (OH)",
+    "Buffalo"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-12-05T20:40:24Z",
+   "base_depth": 200245,
+   "best_price": 0.7438,
+   "best_price_american": -290,
+   "best_price_book": "kalshi",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.73,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-05",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 29549,
+     "new_this_side": 104220,
+     "other_side": 39729,
+     "other_side_all_levels": 83910,
+     "ratio": 4.4,
+     "this_side": 174307,
+     "this_side_all_levels": 296247
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Portland State",
+     "price": 0.7403,
+     "this_side": 9628
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 517.69,
+    "volume_24h_fp": 405.02,
+    "volume_fp": 577.69
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 5.0,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 63.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 512.69,
+    "volume_24h_fp": 405.02,
+    "volume_fp": 514.69
+   },
+   "fade_price": 0.27,
+   "first_seen_utc": "2026-12-05T20:30:27Z",
+   "game": "Idaho vs Portland St.",
+   "game_surge_books": [
+    "kalshi",
+    "prophetx"
+   ],
+   "game_x": 5.37,
+   "key": "kalshi|KXNCAAMBGAME-26DEC05IDHOPRST|ml|1",
+   "lead_min": 80,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 104220,
+   "new_x": 1.17,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 517.69,
+      "volume_24h_fp": 405.02,
+      "volume_fp": 577.69
+     },
+     "game_normal": 55147,
+     "game_x": 5.37,
+     "normal": 89096,
+     "now": 296247,
+     "type": "ML",
+     "x": 3.33
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 5159,
+     "game_x": 2.09,
+     "normal": 1679,
+     "now": 10771,
+     "type": "ML",
+     "x": 6.41
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.73,
+   "price_american": -270,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.73,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -325
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -305
+    },
+    "betrivers": {
+     "point": null,
+     "price": -315
+    },
+    "betus": {
+     "point": null,
+     "price": -305
+    },
+    "bovada": {
+     "point": null,
+     "price": -320
+    },
+    "circasports": {
+     "point": null,
+     "price": -310
+    },
+    "draftkings": {
+     "point": null,
+     "price": -305
+    },
+    "fanatics": {
+     "point": null,
+     "price": -320
+    },
+    "fanduel": {
+     "point": null,
+     "price": -320
+    },
+    "kalshi": {
+     "point": null,
+     "price": -285
+    },
+    "lowvig": {
+     "point": null,
+     "price": -305
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -319
+    },
+    "novig": {
+     "point": null,
+     "price": -285
+    },
+    "polymarket": {
+     "point": null,
+     "price": -270
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -285
+    },
+    "prophetx": {
+     "point": null,
+     "price": -285
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -320
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC05IDHOPRST-PRST"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [
+    "Portland St Vikings -6.5 (-115)"
+   ],
+   "sharp_oppose": [],
+   "side": "Portland St.",
+   "side_label": "Portland St.",
+   "size_x": 3.33,
+   "start_source": "odds",
+   "start_utc": "2026-12-05T22:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "prophetx"
+   ],
+   "teams": [
+    "Idaho",
+    "Portland St."
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-12-05T20:40:24Z",
+   "base_depth": 185799,
+   "best_price": 0.8,
+   "best_price_american": -400,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.8,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-05",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 25476,
+     "new_this_side": 116689,
+     "other_side": 28498,
+     "other_side_all_levels": 53836,
+     "ratio": 4.3,
+     "this_side": 122069,
+     "this_side_all_levels": 305356
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "MCN (0)",
+     "price": 0.8,
+     "this_side": 8594
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "McNeese",
+     "price": 0.8,
+     "this_side": 6176
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 3543.3900000000003,
+    "volume_24h_fp": 2967.84,
+    "volume_fp": 3553.3900000000003
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 567.68,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 567.68
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 2975.71,
+    "volume_24h_fp": 2967.84,
+    "volume_fp": 2985.71
+   },
+   "fade_price": 0.21,
+   "first_seen_utc": "2026-12-05T20:30:27Z",
+   "game": "Houston Christian vs McNeese",
+   "game_surge_books": [
+    "kalshi",
+    "prophetx"
+   ],
+   "game_x": 5.47,
+   "key": "kalshi|KXNCAAMBGAME-26DEC05HCUMCNS|ml|1",
+   "lead_min": 80,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 116689,
+   "new_x": 1.31,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 3543.3900000000003,
+      "volume_24h_fp": 2967.84,
+      "volume_fp": 3553.3900000000003
+     },
+     "game_normal": 55828,
+     "game_x": 5.47,
+     "normal": 89096,
+     "now": 305356,
+     "type": "ML",
+     "x": 3.43
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 2392818.0,
+      "volume": 2700602.0
+     },
+     "game_normal": 36987,
+     "game_x": 0.98,
+     "normal": 9757,
+     "now": 36386,
+     "type": "ML",
+     "x": 3.73
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 1418,
+     "game_x": 5.24,
+     "normal": 1679,
+     "now": 7429,
+     "type": "ML",
+     "x": 4.42
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.8,
+   "price_american": -400,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.8,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -450
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -430
+    },
+    "betrivers": {
+     "point": null,
+     "price": -400
+    },
+    "bovada": {
+     "point": null,
+     "price": -435
+    },
+    "circasports": {
+     "point": null,
+     "price": -435
+    },
+    "draftkings": {
+     "point": null,
+     "price": -455
+    },
+    "fanatics": {
+     "point": null,
+     "price": -450
+    },
+    "fanduel": {
+     "point": null,
+     "price": -385
+    },
+    "kalshi": {
+     "point": null,
+     "price": -400
+    },
+    "lowvig": {
+     "point": null,
+     "price": -430
+    },
+    "novig": {
+     "point": null,
+     "price": -400
+    },
+    "polymarket": {
+     "point": null,
+     "price": -400
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -400
+    },
+    "prophetx": {
+     "point": null,
+     "price": -400
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -455
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC05HCUMCNS-MCNS"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "McNeese",
+   "side_label": "McNeese",
+   "size_x": 3.43,
+   "start_source": "odds",
+   "start_utc": "2026-12-05T22:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "Houston Christian",
+    "McNeese"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-05T20:10:24Z",
    "base_depth": 293775,
    "best_price": 0.765,
@@ -52,9 +838,9 @@
     "volume_fp": 94.37
    },
    "ex_stats_close": {
-    "open_interest_fp": 5657.4400000000005,
+    "open_interest_fp": 5716.78,
     "volume_24h_fp": 5153.49,
-    "volume_fp": 5659.4400000000005
+    "volume_fp": 5718.78
    },
    "ex_stats_first": {
     "open_interest_fp": 4673.2,
@@ -279,9 +1065,9 @@
     "volume_fp": 60.34
    },
    "ex_stats_close": {
-    "open_interest_fp": 2098.07,
-    "volume_24h_fp": 1798.0900000000001,
-    "volume_fp": 2098.07
+    "open_interest_fp": 2270.2200000000003,
+    "volume_24h_fp": 1951.0700000000002,
+    "volume_fp": 2270.2200000000003
    },
    "ex_stats_first": {
     "open_interest_fp": 1705.6299999999999,
@@ -507,7 +1293,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 527.3,
-    "volume_24h_fp": 464.0,
+    "volume_24h_fp": 498.48,
     "volume_fp": 527.3
    },
    "ex_stats_first": {
@@ -720,9 +1506,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 1948.6499999999999,
+    "open_interest_fp": 3361.5,
     "volume_24h_fp": 2028.21,
-    "volume_fp": 2063.92
+    "volume_fp": 3476.77
    },
    "ex_stats_first": {
     "open_interest_fp": 1366.63,
@@ -943,9 +1729,9 @@
     "volume_fp": 645.22
    },
    "ex_stats_close": {
-    "open_interest_fp": 13292.49,
+    "open_interest_fp": 13764.119999999999,
     "volume_24h_fp": 13651.33,
-    "volume_fp": 14011.36
+    "volume_fp": 14491.240000000002
    },
    "ex_stats_first": {
     "open_interest_fp": 8315.050000000001,
@@ -1168,9 +1954,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 1355.4499999999998,
+    "open_interest_fp": 1716.3600000000001,
     "volume_24h_fp": 1372.1999999999998,
-    "volume_fp": 1372.1999999999998
+    "volume_fp": 1831.3600000000001
    },
    "ex_stats_first": {
     "open_interest_fp": 1235.68,
@@ -5621,8 +6407,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 291109.0,
-    "volume": 334019.0
+    "openInterest": 291730.0,
+    "volume": 334640.0
    },
    "ex_stats_first": {
     "openInterest": 153149.0,
@@ -8863,8 +9649,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.57,
-   "clv_cents": -13.0,
+   "close_price": 0.82,
+   "clv_cents": 12.0,
    "confirmed_after_min": 10,
    "date": "2026-12-05",
    "depth_by_book": {
@@ -8889,9 +9675,9 @@
     "volume_fp": 61.54
    },
    "ex_stats_close": {
-    "open_interest_fp": 17115.42,
+    "open_interest_fp": 25567.879999999997,
     "volume_24h_fp": 11862.0,
-    "volume_fp": 23084.350000000002
+    "volume_fp": 37633.98
    },
    "ex_stats_first": {
     "open_interest_fp": 4.29,
