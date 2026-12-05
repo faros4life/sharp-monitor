@@ -599,7 +599,9 @@ def _shard_load(sn, want_blobs=True):
     pre = f"Bets fair-replay shard {_shard_tag(sn)} "
     ups = {}   # (si, stamp) -> {k: uid}, n
     try:
-        typ, data = M.uid("SEARCH", "X-GM-RAW", f'"subject:(fair-replay shard {_shard_tag(sn)})"')
+        # Dec 4: the X-GM-RAW subject query found 0 of 6 shards (Gmail tokenizes the hyphens); IMAP SUBJECT is a plain
+        # substring match, and the exact prefix is re-checked below.
+        typ, data = M.uid("SEARCH", None, "SUBJECT", f'"{pre.strip()}"')
         uids = data[0].split() if typ == "OK" and data and data[0] else []
         for uid in uids:
             typ, d = M.uid("FETCH", uid, "(BODY.PEEK[HEADER.FIELDS (SUBJECT FROM)])")
