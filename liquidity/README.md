@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 5, 5:25 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 35.
+Updated Sat Dec 5, 5:30 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 35.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 5 4:50AM | NBA | Boston Celtics @ Detroit Pistons | moneyline: BOS (0) | novig | $227k | -199 | ✅ kalshi |  | +0.0c |  | pending |
+| Dec 5 4:50AM | NBA | Boston Celtics @ Detroit Pistons | moneyline: BOS (0) | novig | $227k | -199 | ✅ kalshi |  | +0.5c |  | pending |
 | Dec 5 4:50AM | NFL | Green Bay vs New Orleans: Total Points | total: Over 43.5 points | kalshi | $35k | -108 |  |  | +0.0c |  | pending |
 | Dec 5 3:15AM | NFL | Washington vs Tennessee: Total Points | total: Over 42.5 points | kalshi | $37k | -108 |  |  | +0.0c |  | pending |
 | Dec 5 3:10AM | NFL | San Francisco vs New York G | moneyline: San Francisco | kalshi | $227k | -270 | ✅ novig,prophetx |  | +0.0c |  | pending |
