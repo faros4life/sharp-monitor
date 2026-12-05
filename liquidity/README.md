@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 5, 1:50 PM ET. This run: 0 new, 1 not confirmed, 0 pending. Open alerts: 98.
+Updated Sat Dec 5, 1:55 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 98.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -11,7 +11,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 5 1:45PM | NHL | Columbus vs Nashville | moneyline: Columbus | kalshi | $91k | +108 | ✅ prophetx |  | +0.0c |  | pending |
-| Dec 5 1:40PM | NCAAF | North Dakota vs Mercer: Spread | spread: Mercer wins by over 20.5 points | kalshi | $46k | +104 |  |  | +0.0c |  | pending |
+| Dec 5 1:40PM | NCAAF | North Dakota vs Mercer: Spread | spread: Mercer wins by over 20.5 points | kalshi | $46k | +104 |  |  | +2.0c | yes | pending |
 | Dec 5 1:36PM | NCAAF | Texas at Georgia | moneyline: Georgia | prophetx | $76k | -305 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 5 1:36PM | NCAAF | Texas vs Georgia: Total Points | total: Over 43.5 points | kalshi | $221k | -104 | ✅ novig,prophetx | ❌ | +0.0c |  | pending |
 | Dec 5 1:26PM | NHL | Columbus vs Nashville: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $32k | -122 | ✅ novig |  | +0.0c |  | pending |
@@ -28,7 +28,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 5 11:55AM | NCAAF | Toledo at Buffalo | moneyline: Toledo | prophetx | $32k | -285 | ✅ kalshi,novig |  | +0.0c |  | pending |
 | Dec 5 11:55AM | NHL | Winnipeg vs Vegas | moneyline: Winnipeg | kalshi | $79k | +138 | ✅ prophetx |  | +0.0c |  | pending |
 | Dec 5 11:35AM | NHL | New Jersey vs Pittsburgh | moneyline: Pittsburgh | kalshi | $56k | +133 | ✅ novig |  | +4.0c |  | pending |
-| Dec 5 11:30AM | NFL | Washington Commanders @ Tennessee Titans | moneyline: WSH (0) | novig | $26k | -199 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
+| Dec 5 11:30AM | NFL | Washington Commanders @ Tennessee Titans | moneyline: WSH (0) | novig | $26k | -199 | ✅ kalshi,prophetx |  | -0.5c | yes | pending |
 | Dec 5 11:25AM | NHL | Tampa Bay vs Ottawa: Spread | spread: NOT Ottawa wins by over 1.5 goals | kalshi | $38k | -203 | ✅ novig |  | -2.0c | yes | pending |
 | Dec 5 11:20AM | NHL | Winnipeg vs Vegas: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $25k | -108 | ✅ novig |  | +0.0c |  | pending |
 | Dec 5 11:20AM | NFL | Los Angeles C vs Tampa Bay: Spread | spread: NOT Tampa Bay wins by over 6.5 points | kalshi | $79k | -113 |  |  | +0.0c |  | pending |
@@ -43,7 +43,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 5 10:30AM | NCAAF | Wake Forest @ Miami Florida | moneyline: MIA (0) | novig | $28k | -138 | ✅ kalshi |  | +2.0c |  | pending |
 | Dec 5 10:30AM | NCAAF | Wake Forest vs Miami (FL): Spread | spread: Miami (FL) wins by over 2.5 points | kalshi | $223k | -117 | ✅ novig |  | +2.0c | yes | pending |
 | Dec 5 10:30AM | NHL | Florida vs Montreal: Total Goals | total: NOT Over 5.5 goals scored | kalshi | $29k | +117 | ✅ novig |  | +5.0c | yes | pending |
-| Dec 5 10:20AM | NHL | Columbus vs Nashville: Spread | spread: NOT Nashville wins by over 1.5 goals | kalshi | $27k | -213 | ✅ novig |  | +0.0c | yes | pending |
+| Dec 5 10:20AM | NHL | Columbus vs Nashville: Spread | spread: NOT Nashville wins by over 1.5 goals | kalshi | $27k | -213 | ✅ novig |  | +1.0c | yes | pending |
 | Dec 5 10:16AM | NFL | Carolina Panthers @ Minnesota Vikings | moneyline: CAR (0) | novig | $45k | +270 |  |  | +0.0c |  | pending |
 | Dec 5 10:10AM | NCAAF | Toledo @ Buffalo | spread: BUFF +7.5 (7.5) | novig | $65k | +104 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 5 10:10AM | NHL | Utah vs Los Angeles | moneyline: Utah | kalshi | $54k | -100 |  |  | +0.0c |  | pending |
