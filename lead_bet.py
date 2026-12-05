@@ -173,7 +173,8 @@ def game(fid, f, lg, h, mkmap, start):
                 done.add(key)
                 fline = (None if typ == "moneyline" or hcap is None
                          else (hcap if (typ == "totals" or side == "1") else -hcap))
-                bets.append({"fixture": fid, "league": lg, "venue": tvenue, "leader": v, "market": typ, "side": side,
+                bets.append({"fixture": fid, "mid": mid, "oid": oid,   # ids: other_sports grades by settlement
+                             "league": lg, "venue": tvenue, "leader": v, "market": typ, "side": side,
                              "line": fline, "lead_pts": round(lead, 2), "behind_pts": round(behind, 2),
                              "entry_dec_after_fee": round(net, 4), "entry_am_after_fee": round(cl.dec_to_am(net)),
                              "close_fair": None if cf is None else round(cf, 4),
