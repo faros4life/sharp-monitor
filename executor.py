@@ -7964,6 +7964,11 @@ def ledger_row(r, run_start):
             "dogs_tol_cents": (DOGS_TOL_CENTS if dogs_strict(p) else None),
             "dogs_giveback_cents": (dogs_giveback_cents(e.get("price_after_fee"), lv.get("am"))
                                     if dogs_strict(p) and lv.get("am") is not None else None),
+            # Dec 5 (Peter: per-lane CLV): the LANE on every ledger row. Only 54 of 446 scored CLV rows carry one today,
+            # because the lane lived in r["live"] and was never written down, so no per-lane CLV exists for the past.
+            # From here every fill names its own lane, and the join stops being guesswork.
+            "lane": lv.get("lane") or ("lane1" if lv.get("go") and not lv.get("lane") else None),
+            "lane_unit": lv.get("unit"),
             "fair_stamp": (fair_stamp(lv) if lv.get("pin") else None),   # Dec 4: record only (see fair_stamp)
             "pin_check": lv.get("pin"),   # Nov 3: Pinnacle age / fair / our gap at the order (gap logged, never a gate)
             # Oct 27 gettable-price counter (Muse): phase-1 qualifying (coded view, ignoring Muse AGREE), ProphetX at the
