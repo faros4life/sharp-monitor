@@ -49,6 +49,10 @@
     "openInterest": 0.0,
     "volume": 0.0
    },
+   "ex_stats_close": {
+    "openInterest": 7672054.0,
+    "volume": 8574128.0
+   },
    "ex_stats_first": {
     "openInterest": 7672054.0,
     "volume": 8574128.0
@@ -261,6 +265,10 @@
    "ex_stats_change": {
     "openInterest": 0.0,
     "volume": 0.0
+   },
+   "ex_stats_close": {
+    "openInterest": 3287331.0,
+    "volume": 5326426.0
    },
    "ex_stats_first": {
     "openInterest": 3287331.0,
@@ -476,6 +484,11 @@
     "open_interest_fp": 18.29,
     "volume_24h_fp": 0.0,
     "volume_fp": 18.29
+   },
+   "ex_stats_close": {
+    "open_interest_fp": 89236.97,
+    "volume_24h_fp": 31732.59,
+    "volume_fp": 105785.43
    },
    "ex_stats_first": {
     "open_interest_fp": 89169.58,
@@ -693,6 +706,11 @@
     "volume_24h_fp": 0.0,
     "volume_fp": 5638.24
    },
+   "ex_stats_close": {
+    "open_interest_fp": 292221.95,
+    "volume_24h_fp": 79419.17,
+    "volume_fp": 337529.44
+   },
    "ex_stats_first": {
     "open_interest_fp": 286215.08,
     "volume_24h_fp": 71910.45999999999,
@@ -898,9 +916,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 63908.81,
-    "volume_24h_fp": 7784.47,
-    "volume_fp": 65712.93
+    "open_interest_fp": 63924.89,
+    "volume_24h_fp": 7786.48,
+    "volume_fp": 65729.01
    },
    "ex_stats_first": {
     "open_interest_fp": 63906.8,
@@ -937,6 +955,8 @@
    "norm_ready_books": 1,
    "paper_only": false,
    "price": 0.48,
+   "price_after_15m": 0.4858,
+   "price_after_15m_book": "prophetx",
    "price_american": 108,
    "price_rule": "ok",
    "price_when_first_seen": 0.48,
@@ -1027,6 +1047,7 @@
    "size_x": 0.25,
    "start_source": "odds",
    "start_utc": "2026-12-06T21:05:00Z",
+   "still_actionable": true,
    "surge_books": [],
    "teams": [
     "Miami",
@@ -1087,9 +1108,9 @@
     "volume_fp": 70.47
    },
    "ex_stats_close": {
-    "open_interest_fp": 192546.86,
-    "volume_24h_fp": 54000.229999999996,
-    "volume_fp": 224594.94999999998
+    "open_interest_fp": 192726.44,
+    "volume_24h_fp": 54496.84,
+    "volume_fp": 224774.53
    },
    "ex_stats_first": {
     "open_interest_fp": 191175.68,
@@ -1305,9 +1326,9 @@
     "volume_fp": 2553.44
    },
    "ex_stats_close": {
-    "open_interest_fp": 44441.2,
-    "volume_24h_fp": 41077.92,
-    "volume_fp": 54766.08
+    "open_interest_fp": 45928.86,
+    "volume_24h_fp": 42993.91,
+    "volume_fp": 56360.3
    },
    "ex_stats_first": {
     "open_interest_fp": 32457.95,
@@ -1492,7 +1513,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 22769.08,
-    "volume_24h_fp": 17382.54,
+    "volume_24h_fp": 17431.79,
     "volume_fp": 30478.93
    },
    "ex_stats_first": {
@@ -1680,9 +1701,9 @@
     "volume_fp": 93.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 261231.06,
-    "volume_24h_fp": 165860.44,
-    "volume_fp": 283033.56
+    "open_interest_fp": 261253.38,
+    "volume_24h_fp": 165791.06,
+    "volume_fp": 283055.88
    },
    "ex_stats_first": {
     "open_interest_fp": 252687.15,
@@ -1891,9 +1912,9 @@
     "volume_fp": 8437.64
    },
    "ex_stats_close": {
-    "open_interest_fp": 224605.86,
-    "volume_24h_fp": 56424.619999999995,
-    "volume_fp": 295847.83999999997
+    "open_interest_fp": 224762.19,
+    "volume_24h_fp": 56511.149999999994,
+    "volume_fp": 296004.17
    },
    "ex_stats_first": {
     "open_interest_fp": 214759.65000000002,
@@ -2109,9 +2130,9 @@
     "volume_fp": 8.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 18121.1,
-    "volume_24h_fp": 11747.49,
-    "volume_fp": 18464.82
+    "open_interest_fp": 18158.1,
+    "volume_24h_fp": 13151.01,
+    "volume_fp": 18501.82
    },
    "ex_stats_first": {
     "open_interest_fp": 12130.74,
@@ -2722,6 +2743,7 @@
     "volume_fp": 314832.58
    },
    "fade_price": 0.5,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-05T00:20:26Z",
    "game": "North Dakota St. vs New Mexico: Spread",
    "game_surge_books": [],
@@ -2845,7 +2867,7 @@
     "kalshi_side": "no",
     "market_ticker": "KXNCAAFSPREAD-26DEC04NDSUUNM-UNM10"
    },
-   "result": null,
+   "result": "W",
    "rule_met": true,
    "second_book": [
     "novig",
@@ -2853,7 +2875,8 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 29,
+   "settle_tries": 30,
+   "settled_utc": "2026-12-05T06:25:49Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "North Dakota St.",
@@ -2872,7 +2895,7 @@
     "New Mexico"
    ],
    "top25": false,
-   "units_flat": null
+   "units_flat": 1.0
   },
   {
    "alerted_utc": "2026-12-04T23:40:23Z",
@@ -3981,9 +4004,9 @@
     "volume_fp": 513.49
    },
    "ex_stats_close": {
-    "open_interest_fp": 201270.56,
-    "volume_24h_fp": 207467.66,
-    "volume_fp": 239922.87
+    "open_interest_fp": 202446.74,
+    "volume_24h_fp": 210292.34,
+    "volume_fp": 241180.78999999998
    },
    "ex_stats_first": {
     "open_interest_fp": 128920.62,
@@ -6273,8 +6296,8 @@
     "volume": 45750.0
    },
    "ex_stats_close": {
-    "openInterest": 13542054.0,
-    "volume": 14820040.0
+    "openInterest": 13624633.0,
+    "volume": 14902619.0
    },
    "ex_stats_first": {
     "openInterest": 10747658.0,
@@ -6820,9 +6843,9 @@
     "volume_fp": 13.27
    },
    "ex_stats_close": {
-    "open_interest_fp": 5640.46,
-    "volume_24h_fp": 4660.69,
-    "volume_fp": 5824.51
+    "open_interest_fp": 5660.860000000001,
+    "volume_24h_fp": 4542.099999999999,
+    "volume_fp": 5844.91
    },
    "ex_stats_first": {
     "open_interest_fp": 2223.2000000000003,
@@ -9131,9 +9154,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 45902.97,
-    "volume_24h_fp": 27444.47,
-    "volume_fp": 48007.55
+    "open_interest_fp": 48003.06,
+    "volume_24h_fp": 28347.53,
+    "volume_fp": 50110.810000000005
    },
    "ex_stats_first": {
     "open_interest_fp": 19424.92,
@@ -9460,9 +9483,9 @@
     "volume_fp": 8.46
    },
    "ex_stats_close": {
-    "open_interest_fp": 663577.8999999999,
-    "volume_24h_fp": 232217.98,
-    "volume_fp": 744375.92
+    "open_interest_fp": 671944.88,
+    "volume_24h_fp": 238065.71,
+    "volume_fp": 752887.6299999999
    },
    "ex_stats_first": {
     "open_interest_fp": 459154.02,
@@ -10288,9 +10311,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 90483.98,
-    "volume_24h_fp": 79115.41,
-    "volume_fp": 93766.28
+    "open_interest_fp": 90830.46,
+    "volume_24h_fp": 80060.26,
+    "volume_fp": 94112.76
    },
    "ex_stats_first": {
     "open_interest_fp": 14955.16,
@@ -10948,9 +10971,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 42739.46,
-    "volume_24h_fp": 28040.38,
-    "volume_fp": 49351.08
+    "open_interest_fp": 42862.75,
+    "volume_24h_fp": 28175.93,
+    "volume_fp": 49474.369999999995
    },
    "ex_stats_first": {
     "open_interest_fp": 19390.03,
@@ -11733,9 +11756,9 @@
     "volume_fp": 238.68
    },
    "ex_stats_close": {
-    "open_interest_fp": 716539.8500000001,
-    "volume_24h_fp": 456999.57999999996,
-    "volume_fp": 788413.26
+    "open_interest_fp": 762910.56,
+    "volume_24h_fp": 509726.49,
+    "volume_fp": 835202.49
    },
    "ex_stats_first": {
     "open_interest_fp": 230514.03,
@@ -11941,9 +11964,9 @@
     "volume_fp": 1274.94
    },
    "ex_stats_close": {
-    "open_interest_fp": 2495602.9899999998,
-    "volume_24h_fp": 969113.72,
-    "volume_fp": 2742840.25
+    "open_interest_fp": 2517158.87,
+    "volume_24h_fp": 1000298.43,
+    "volume_fp": 2765166.6
    },
    "ex_stats_first": {
     "open_interest_fp": 1535045.85,
@@ -12367,9 +12390,9 @@
     "volume_fp": 222.74
    },
    "ex_stats_close": {
-    "open_interest_fp": 55792.45,
-    "volume_24h_fp": 49875.0,
-    "volume_fp": 67699.78
+    "open_interest_fp": 56305.979999999996,
+    "volume_24h_fp": 50530.490000000005,
+    "volume_fp": 68296.48000000001
    },
    "ex_stats_first": {
     "open_interest_fp": 12030.07,
@@ -17218,6 +17241,7 @@
     "volume_fp": 7504.55
    },
    "fade_price": 0.5,
+   "fade_units": 0.93,
    "first_seen_utc": "2026-12-03T19:56:02Z",
    "game": "North Dakota St. vs New Mexico: Spread",
    "game_surge_books": [
@@ -17337,12 +17361,13 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNCAAFSPREAD-26DEC04NDSUUNM-UNM10"
    },
-   "result": null,
+   "result": "L",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 29,
+   "settle_tries": 30,
+   "settled_utc": "2026-12-05T06:25:49Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "New Mexico",
@@ -17357,7 +17382,7 @@
     "New Mexico"
    ],
    "top25": false,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-03T19:10:37Z",
@@ -20177,6 +20202,7 @@
     "volume_fp": 7609.66
    },
    "fade_price": 0.53,
+   "fade_units": 0.83,
    "first_seen_utc": "2026-12-03T15:36:12Z",
    "game": "North Dakota St. vs New Mexico: Spread",
    "game_surge_books": [
@@ -20303,12 +20329,13 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNCAAFSPREAD-26DEC04NDSUUNM-UNM8"
    },
-   "result": null,
+   "result": "L",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 29,
+   "settle_tries": 30,
+   "settled_utc": "2026-12-05T06:25:49Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "New Mexico",
@@ -20325,7 +20352,7 @@
     "New Mexico"
    ],
    "top25": false,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-03T15:40:27Z",
@@ -24609,6 +24636,7 @@
     "volume_fp": 38069.939999999995
    },
    "fade_price": 0.29,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-03T10:00:35Z",
    "game": "Mountain West Championship: North Dakota St. vs New Mexico",
    "game_surge_books": [],
@@ -24735,14 +24763,15 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNCAAFGAME-26DEC04NDSUUNM-UNM"
    },
-   "result": null,
+   "result": "W",
    "rule_met": true,
    "second_book": [
     "novig"
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 29,
+   "settle_tries": 30,
+   "settled_utc": "2026-12-05T06:25:49Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "New Mexico",
@@ -24757,7 +24786,7 @@
     "New Mexico"
    ],
    "top25": false,
-   "units_flat": null
+   "units_flat": 0.39
   },
   {
    "alerted_utc": "2026-12-03T10:05:55Z",
