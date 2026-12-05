@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 5, 4:21 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 24.
+Updated Sat Dec 5, 4:30 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 24.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -19,10 +19,10 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 5 1:40AM | NCAAB | Mercyhurst vs Morgan St. | moneyline: Mercyhurst | kalshi | $29k | -144 |  |  | -1.0c |  | pending |
 | Dec 5 1:40AM | NCAAB | Georgia St. vs Louisiana-Monroe | moneyline: Georgia St. | kalshi | $31k | -233 |  |  | +1.0c |  | pending |
 | Dec 5 1:40AM | NCAAB | Furman vs UNC Greensboro | moneyline: Furman | kalshi | $30k | -300 |  |  | +0.0c |  | pending |
-| Dec 5 1:40AM | NCAAB | Eastern Illinois vs Bellarmine | moneyline: Bellarmine | kalshi | $32k | -525 |  |  | +0.0c |  | pending |
+| Dec 5 1:40AM | NCAAB | Eastern Illinois vs Bellarmine | moneyline: Bellarmine | kalshi | $32k | -525 |  |  | -1.0c |  | pending |
 | Dec 5 1:40AM | NCAAB | Cornell vs Colgate | moneyline: Colgate | kalshi | $31k | -186 |  |  | +0.0c |  | pending |
 | Dec 5 1:40AM | NCAAB | Cleveland St. vs Purdue Fort Wayne | moneyline: Purdue Fort Wayne | kalshi | $31k | -203 |  |  | +0.0c |  | pending |
-| Dec 5 1:30AM | NCAAB | Holy Cross vs Stonehill | moneyline: Stonehill | kalshi | $26k | -270 |  |  | +0.0c |  | pending |
+| Dec 5 1:30AM | NCAAB | Holy Cross vs Stonehill | moneyline: Stonehill | kalshi | $26k | -270 |  |  | +1.0c |  | pending |
 | Dec 5 1:30AM | NCAAB | The Citadel vs Western Carolina | moneyline: Western Carolina | kalshi | $29k | -376 |  |  | +0.0c |  | pending |
 | Dec 4 8:40PM | NCAAB | Memphis vs Baylor | moneyline: Baylor | kalshi | $35k | -456 |  |  | +1.0c | yes | pending |
 | Dec 4 8:22PM | NCAAB | Dayton vs Florida St. | moneyline: Florida St. | kalshi | $26k | -488 |  |  | +0.0c |  | pending |
