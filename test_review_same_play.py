@@ -81,25 +81,33 @@ for (lg, _day), games in byday.items():
         pairs += 1
         false_match += ex._ledger_same_play(K(lg, g1, "total", "OVER"), K(lg, g2, "total", "OVER"))
 ok(f"no two DIFFERENT games on one day are ever joined ({pairs} real pairs)", pairs > 5000 and false_match == 0, false_match)
-n = hit = other = 0
+n = hit = other = ambiguous = 0
 for x in LIQ:
     if not (ex.dogs_qualifies(x) and ex.dogs_bet(x)):
         continue
     lg, g, day = str(x.get("league")).upper(), str(x["game"]), str(x.get("start_utc"))[:10]
     ta = lm.split_teams(g)
-    for gg in byday.get((lg, day), ()):
+    # The twin-finder here is a loose token overlap, so on a busy day it can admit two games
+    # ("Louisiana Tech @ Georgia Southern" also overlaps "Louisiana @ Georgia State"). Taking the
+    # first one out of a set made this assertion depend on PYTHONHASHSEED. A row with more than one
+    # candidate is ambiguous to THIS reader and is skipped, never judged against an arbitrary pick.
+    cands = []
+    for gg in sorted(byday.get((lg, day), ())):
         tb = lm.split_teams(gg)
         if not tb or not all(any(lm.toks(p, lg) & lm.toks(q, lg) for q in tb) for p in ta):
             continue
         i = [j for j in (0, 1) if lm.toks(str(x["side"]), lg) & lm.toks(tb[j], lg)]
-        if len(i) != 1:
-            continue
-        n += 1
-        kd = K(lg, g, "side", str(x["side"]))
-        hit += ex._ledger_same_play(kd, K(lg, gg, "side", tb[i[0]]))
-        other += ex._ledger_same_play(kd, K(lg, gg, "side", tb[1 - i[0]]))
-        break
-ok(f"every DOGS row with a main-feed twin that day is matched to it ({n} rows)", n >= 60 and hit == n, f"{hit}/{n}")
+        if len(i) == 1:
+            cands.append((gg, tb, i[0]))
+    if len(cands) != 1:
+        ambiguous += len(cands) > 1
+        continue
+    gg, tb, i0 = cands[0]
+    n += 1
+    kd = K(lg, g, "side", str(x["side"]))
+    hit += ex._ledger_same_play(kd, K(lg, gg, "side", tb[i0]))
+    other += ex._ledger_same_play(kd, K(lg, gg, "side", tb[1 - i0]))
+ok(f"every DOGS row with a main-feed twin that day is matched to it ({n} rows, {ambiguous} ambiguous to the twin-finder skipped)", n >= 60 and hit == n, f"{hit}/{n}")
 ok("...and never to the other side of that game", other == 0, other)
 
 
