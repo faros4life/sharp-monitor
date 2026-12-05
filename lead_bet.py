@@ -59,6 +59,11 @@ CAUSAL = bool(os.environ.get("LB_CAUSAL"))
 # Dec 5: SNAP_PATH = in snapshot mode, measure the move from its starting point (the 30-minute low or high), as the
 # causal tick test does, instead of "now vs exactly 30 minutes ago" (which loses at every cadence).
 SNAP_PATH = bool(os.environ.get("LB_SNAP_PATH"))
+# Dec 5: tick mode let a move that STARTED before kickoff complete - and be bet - AFTER it. 70% of the +20.4% headline
+# bets were in-play (+26.8%, n336) vs pre-game +5.6% (n145). In-play, Hard Rock suspends on scoring plays and the
+# change-only history keeps the last pre-suspension price, so those "stale" prices were very likely not bettable;
+# CLV against the pre-game close means nothing for them either. Default now: the bet must be placed before the start.
+INPLAY = bool(os.environ.get("LB_INPLAY"))
 # Dec 5 (VALUE LAB package): SNAP_LEAD = also require the exchange lead at snapshot resolution (some exchange already
 # >= LEAD_MIN_PTS ahead of Pinnacle at the snapshot that opens the 30-minute window). SNAP_GAPS = real production
 # cadence: minutes between the live monitor's successful odds polls (measured from its own feed_health history),
@@ -243,6 +248,8 @@ def game(fid, f, lg, h, mkmap, start):
                 # uses the knowledge that Pinnacle did not tick again (or revert) before the window closed.
                 later = pp[j - 1] if j and pp[j - 1][0] > t else None
             if not later:
+                continue
+            if not INPLAY and later[0] + timedelta(seconds=FOLLOW_S) >= start:
                 continue
             d = later[1] - p
             if abs(d) < PIN_MIN:
