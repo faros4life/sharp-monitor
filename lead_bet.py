@@ -214,6 +214,13 @@ def main():
     now = datetime.now(timezone.utc)
     todo = sorted((cl.tp(f["start"]), fid, f) for fid, f in fx.items()
                   if f.get("lg") in fr.LEAGUES and cl.tp(f.get("start")) and fr.FROM <= cl.tp(f["start"]) <= now - hc.FINAL_AFTER)
+    # Dec 5: what the restored cache actually holds, per league (file checks only, no download)
+    for lg in fr.LEAGUES:
+        xs = [(cl.tp(f["start"]), fid) for _s, fid, f in todo if f.get("lg") == lg]
+        hit = [t for t, fid in xs if hc.have(fid, "pinnacle")]
+        print(f"cache: {lg:6s} Pinnacle files for {len(hit)} of {len(xs)} finished games"
+              + (f", dates {min(hit):%b %d} - {max(hit):%b %d}" if hit else "")
+              + (f"; newest game {max(t for t, _ in xs):%b %d}" if xs else ""))
     per = int(os.environ.get("REPLAY_PER_LEAGUE", "") or "0")
     if per > 0:
         keep = []
