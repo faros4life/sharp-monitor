@@ -1,18 +1,18 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 4, 11:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 11.
+Updated Sat Dec 5, 12:00 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 10.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 675-390 (-9.32u flat) | rule met: 174-110
+**Record:** 676-390 (-8.72u flat) | rule met: 174-110
 
-**Fade (paper, betting against the print):** 365-640 (+11.83u flat, after fees)
+**Fade (paper, betting against the print):** 365-641 (+10.83u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 4 8:40PM | NCAAB | Memphis vs Baylor | moneyline: Baylor | kalshi | $35k | -456 |  |  | +1.0c | yes | pending |
 | Dec 4 8:22PM | NCAAB | Dayton vs Florida St. | moneyline: Florida St. | kalshi | $26k | -488 |  |  | +0.0c |  | pending |
-| Dec 4 7:20PM | NCAAB | Lafayette vs FDU | moneyline: FDU | kalshi | $37k | -156 |  |  | +31.0c | yes | pending |
+| Dec 4 7:20PM | NCAAB | Lafayette vs FDU | moneyline: FDU | kalshi | $37k | -156 |  |  | +31.0c | yes | W |
 | Dec 4 6:00PM | NCAAB | Florida A&M @ Norfolk State | moneyline: Norfolk State (0) | novig | $28k | -270 | ✅ kalshi |  | +1.5c |  | W |
 | Dec 4 6:00PM | NCAAB | Bradley @ North Texas | moneyline: UNT (0) | novig | $26k | -355 | ✅ kalshi,prophetx |  | +0.0c |  | W |
 | Dec 4 12:50PM | NCAAB | Sam Houston vs Rice | moneyline: Sam Houston | kalshi | $31k | -104 |  |  | +0.0c |  | L |
