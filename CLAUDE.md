@@ -210,3 +210,9 @@ data that existed then - not just "is each price dated before the bet".
 
 Also: count distinct games. 481 bets were 166 games and 200 game-directions (alternate spreads); one game-direction
 carried up to 10 bets. Report the one-bet-per-game-direction figure beside every headline.
+
+And check WHEN the bet happens relative to the start. The same test let a move that began pre-game complete, and be
+bet, in-play: 70% of the headline bets were in-play (+26.8%) against +5.6% pre-game. Hard Rock suspends in-play on
+scoring plays and the change-only history keeps the last price, so an in-play "stale" Hard Rock price is presumed
+unbettable unless a live feed shows the market open. `lead_bet.py` is now causal and pre-game by default.
+
