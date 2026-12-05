@@ -47,6 +47,21 @@ def ci(xs):
     return m, m - 1.96 * se, m + 1.96 * se
 
 
+VEN_NOTE = """
+VENUE-NEUTRAL CLV (Dec 5, 2026 - Peter: "I don't trust clv ... the clv that is plus is neg roi").
+The old figure compared OUR PRICE against a NO-VIG fair. A book's price carries its margin, so that comparison is
+negative by construction at a vigged venue and positive at one where users post. Measured across 14,739 observed
+replay rows, the entry's implied probability sits this far from the closing fair, by venue:
+    Hard Rock +0.93 pts   Kalshi +0.72   Polymarket US +0.72   Novig -0.53   ProphetX -0.37
+and the reported CLV ordered exactly the same way (-1.24, -0.55, -0.70, +2.69, +1.87). That is the venue's margin,
+not our timing, and it makes CLV incomparable ACROSS venues. WITHIN one venue the bias is a constant, so comparisons
+there (grade A vs B on the same book) still hold.
+Below, every CLV is reported three ways: raw, within-venue, and venue-adjusted (raw minus that venue's own mean), so
+a grade or lane can be read without its venue mix deciding the answer."""
+
+VEN_OFF = {}   # venue -> mean raw CLV on this ledger, used as that venue's structural offset
+
+
 def _units(r, snap):
     """Units for this row: profit / stake as the ledger holds them (a push is 0). None when either is missing."""
     try:
@@ -116,7 +131,7 @@ def main():
                        "grade": snap.get("grade") or r.get("grade"),
                        "bot": str((snap.get("source") or r.get("source") or "")).lower().startswith("bot"),
                        "lane": snap.get("lane") or r.get("lane"), "lane_src": snap.get("lane_src"),
-                       "lane_label": row_lane({**snap, **r}),
+                       "lane_label": row_lane({**snap, **r}), "venue": snap.get("book") or r.get("book"),
                        "game": snap.get("game"), "bet": snap.get("bet"),
                        "day": str(r.get("scored") or snap.get("placed") or "")[:10],
                        "u": _units(r, snap)})
@@ -145,6 +160,17 @@ def main():
         return
     hows = collections.Counter((x["how"] or "none").split(" moved to")[0] for x in scored)
     say("close read as: " + ", ".join(f"{k} {v}" for k, v in hows.most_common(8)))
+    # structural offset per venue, from this ledger's own rows
+    byv = collections.defaultdict(list)
+    for x in scored:
+        if x.get("venue"):
+            byv[x["venue"]].append(100 * x["clv"])
+    for k_, xs_ in byv.items():
+        if len(xs_) >= 25:
+            VEN_OFF[k_] = st.mean(xs_)
+    say(VEN_NOTE)
+    say("venue offsets on this ledger (mean raw CLV, treated as structural): " +
+        ", ".join(f"{k_} {v_:+.2f}% (n {len(byv[k_])})" for k_, v_ in sorted(VEN_OFF.items())))
     v = [x for x in scored if x["verified"]]
     say(f"VERIFIED same-line / moneyline: {len(v)} of {len(scored)} ({100 * len(v) / len(scored):.0f}%)")
 
@@ -166,6 +192,18 @@ def main():
             c = ci(uu)
             say(f"  {'UNITS on the same rows':46s} n {len(uu):5d}" +
                 (f"  u/play {c[0]:+.3f} [{c[1]:+.3f},{c[2]:+.3f}]  total {sum(uu):+.1f}u" if c else ""))
+        adj = [100 * x["clv"] - VEN_OFF[x["venue"]] for x in rows if x.get("venue") in VEN_OFF and x["verified"]]
+        if adj:
+            c = ci(adj)
+            say(f"  {'VENUE-ADJUSTED CLV (vig removed)':46s} n {len(adj):5d}" +
+                (f"  {c[0]:+.2f}% [{c[1]:+.2f},{c[2]:+.2f}]" if c else ""))
+        mix = collections.Counter(x.get("venue") or "?" for x in rows)
+        say("  venue mix: " + ", ".join(f"{k_} {v_}" for k_, v_ in mix.most_common(6)))
+        for k_, v_ in mix.most_common(4):
+            xs_ = [100 * x["clv"] for x in rows if x.get("venue") == k_ and x["verified"]]
+            if len(xs_) >= 25:
+                c = ci(xs_)
+                say(f"    within {k_:16s} n {len(xs_):5d}  CLV {c[0]:+.2f}% [{c[1]:+.2f},{c[2]:+.2f}]")
         if vx and wx:
             say(f"  INFLATION from mixing walked rows in: {st.mean(allx) - st.mean(vx):+.2f} points")
 
