@@ -36,8 +36,10 @@ import hist_cache as hc
 import tracker_build as tb
 
 PIN_MIN = float(os.environ.get("LL_PIN_MIN", "") or "1.5")      # points of no-vig probability = a Pinnacle "move"
-LEAD_MIN = float(os.environ.get("LL_LEAD_MIN", "") or "10")     # how far before the move the venue is read
-FOLLOW_MIN = float(os.environ.get("LL_FOLLOW_MIN", "") or "10")  # how long after, for Hard Rock's follow-through
+# Dec 4 (Peter: "10 min too long"): the lead is swept at SHORT offsets - a lead only matters if it is still there
+# when a bot could act on it, and Hard Rock's own lag is measured in minutes.
+LEADS_S = [float(x) for x in (os.environ.get("LL_LEADS") or "0.5,1,2,3,5").split(",")]
+FOLLOWS_S = [float(x) for x in (os.environ.get("LL_FOLLOWS") or "0.5,1,2,5").split(",")]
 WIN = timedelta(minutes=30)
 MAX_GAMES = int(os.environ.get("LL_MAX", "") or "100000")
 VENUES = [v for v in fr.VENUES if v != "hardrockbet"]
@@ -115,16 +117,16 @@ def game(fid, f, lg, h, mkmap, start):
             for v, s_ in vs.items():
                 if v == HR:
                     continue
-                q = s_.at(t - timedelta(minutes=LEAD_MIN))
-                if q is None:
-                    continue
-                row[v] = q - p                     # where the venue already was, vs Pinnacle then
+                for L in LEADS_S:
+                    q = s_.at(t - timedelta(seconds=round(60 * L)))
+                    if q is not None:
+                        row[f"{v}@{L:g}"] = q - p   # where the venue already was, vs Pinnacle then
             hrq = vs.get(HR)
             if hrq is not None:
-                a = hrq.at(t - timedelta(minutes=LEAD_MIN))
-                b = hrq.at(later[0] + timedelta(minutes=FOLLOW_MIN))
-                if a is not None and b is not None:
-                    row["hr_before"], row["hr_after"] = a - p, b - later[1]
+                for F in FOLLOWS_S:
+                    b = hrq.at(later[0] + timedelta(seconds=round(60 * F)))
+                    if b is not None:
+                        row[f"hr_after@{F:g}"] = b - later[1]
             rows.append(row)
     return rows
 
@@ -160,7 +162,7 @@ def main():
         todo = sorted(keep, key=lambda x: x[0])
     todo = todo[:MAX_GAMES]
     print(f"lead-lag: {len(todo)} games, Pinnacle move >= {PIN_MIN} pts in {WIN.seconds // 60} min, "
-          f"venue read {LEAD_MIN:g} min before", flush=True)
+          f"venue read {LEADS_S} min before", flush=True)
     import multiprocessing as mp
     rows = []
     done = 0
@@ -175,35 +177,41 @@ def main():
         return
     import statistics as st
 
-    def report(sel, title):
+    def report(sel, title, leads=None):
         print(f"\n{title}")
         for v in VENUES:
-            xs = [(r[v], r["pin_move"]) for r in rows if v in r and sel(r)]
+          for L in (leads or LEADS_S):
+            k = f"{v}@{L:g}"
+            xs = [(r[k], r["pin_move"]) for r in rows if k in r and sel(r)]
+            v_ = f"{v} -{L:g}m"
             if len(xs) < 50:
-                print(f"  {v:14s} n {len(xs):5d} - too few")
+                print(f"  {v_:20s} n {len(xs):5d} - too few")
                 continue
             # LEAD SCORE: did the venue already sit on the side Pinnacle moved to? +1 right side, -1 wrong side.
             right = sum(1 for a, d in xs if (a > 0) == (d > 0))
             mean = st.mean(a * (1 if d > 0 else -1) for a, d in xs)
             se = st.stdev([a * (1 if d > 0 else -1) for a, d in xs]) / len(xs) ** .5
-            print(f"  {v:14s} n {len(xs):5d}  right side {100 * right / len(xs):5.1f}%  "
+            print(f"  {v_:20s} n {len(xs):5d}  right side {100 * right / len(xs):5.1f}%  "
                   f"lead {mean:+.2f} pts [{mean - 1.96 * se:+.2f},{mean + 1.96 * se:+.2f}]")
 
-    report(lambda r: True, "LEAD (venue's own price, 10 min before Pinnacle moved; 50% = no lead):")
+    report(lambda r: True, "LEAD (venue's own price, N min before Pinnacle moved; 50% right side = no lead):")
+    best = min(LEADS_S)
     for lg in fr.LEAGUES:
-        report(lambda r, lg=lg: r["lg"] == lg, f"LEAD - {lg}:")
+        report(lambda r, lg=lg: r["lg"] == lg, f"LEAD - {lg}:", leads=[best])
     mid = sorted(r["t"] for r in rows)[len(rows) // 2]
     report(lambda r: r["t"] < mid, "LEAD - first half of the era:")
     report(lambda r: r["t"] >= mid, "LEAD - second half:")
 
-    hr = [r for r in rows if "hr_before" in r]
-    print(f"\nHARD ROCK FOLLOW-THROUGH (n {len(hr)}): after Pinnacle moved, was Hard Rock still behind "
-          f"{FOLLOW_MIN:g} min later?")
-    if hr:
-        still = [r for r in hr if abs(r["hr_after"]) >= PIN_MIN and (r["hr_after"] > 0) == (r["pin_move"] < 0)]
-        print(f"  still behind by >= {PIN_MIN} pts: {len(still)} ({100 * len(still) / len(hr):.1f}%)")
+    print("\nHARD ROCK FOLLOW-THROUGH: after Pinnacle moved, was Hard Rock still behind N min later?")
+    for F in FOLLOWS_S:
+        k = f"hr_after@{F:g}"
+        hr = [r for r in rows if k in r]
+        if not hr:
+            continue
+        still = [r for r in hr if abs(r[k]) >= PIN_MIN and (r[k] > 0) == (r["pin_move"] < 0)]
         c = collections.Counter(r["lg"] for r in still)
-        print("  by league: " + ", ".join(f"{k} {v}" for k, v in sorted(c.items())))
+        print(f"  +{F:g}m  n {len(hr):5d}  still behind >= {PIN_MIN} pts: {len(still)} "
+              f"({100 * len(still) / len(hr):.1f}%)  [" + ", ".join(f"{a} {b}" for a, b in sorted(c.items())) + "]")
 
 
 if __name__ == "__main__":
