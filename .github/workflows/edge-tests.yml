@@ -1,0 +1,46 @@
+name: edge-tests
+# Dec 4, 2026 (Peter: "can you test 1 and 2"). Two read-onlyjobs on the replay's own history cache:
+#   lead  - does any venue move before Pinnacle (and is Hard Rock still behind afterwards)?
+#   post  - does a resting bid at fair beat taking the price, on Novig and Kalshi only (Peter's limit)?
+# Free calls only. Counts and units; no stakes, no balances, nothing live.
+on:
+  workflow_dispatch:
+    inputs:
+      which: {required: false, type: string, default: "lead"}   # lead | post
+      replay_from: {required: false, type: string, default: "2026-09-08"}
+      per_league: {required: false, type: string, default: "300"}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: edge-tests-${{ inputs.which }}
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q cryptography
+      - name: Restore the replay's history cache
+        uses: actions/cache/restore@v4
+        with:
+          path: frcache
+          key: fairrep-none
+          restore-keys: fairrep-
+      - name: Run
+        timeout-minutes: 110
+        env:
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          ODDSPAPI_FREE_KEY: ${{ secrets.ODDSPAPI_FREE_KEY }}
+          ODDSPAPI_FREE_KEY2: ${{ secrets.ODDSPAPI_FREE_KEY2 }}
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+          HCACHE_DIR: frcache
+          REPLAY_FROM: ${{ inputs.replay_from }}
+          REPLAY_PER_LEAGUE: ${{ inputs.per_league }}
+        run: python -u ${{ inputs.which == 'post' && 'post_sim.py' || 'lead_lag.py' }}
