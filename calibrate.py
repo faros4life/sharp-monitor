@@ -109,7 +109,7 @@ def _one(item):
     try:
         if not hc.have(fid, "pinnacle"):
             return []
-        h = hc.get_hist(fid, BOOKS, s)
+        h = hc.get_hist(fid, ["pinnacle"] + BOOKS, s)   # Dec 5: Pinnacle was never fetched - every game returned [] at "if not pin"
         if isinstance(h, dict) and h.get("_error"):
             return []
         return game(fid, f, f["lg"], h, _MK, s)
