@@ -45,6 +45,11 @@
     "volume_24h_fp": 0.0,
     "volume_fp": 0.0
    },
+   "ex_stats_close": {
+    "open_interest_fp": 354.67999999999995,
+    "volume_24h_fp": 478.05999999999995,
+    "volume_fp": 478.05999999999995
+   },
    "ex_stats_first": {
     "open_interest_fp": 354.67999999999995,
     "volume_24h_fp": 478.05999999999995,
@@ -235,6 +240,11 @@
     "open_interest_fp": 6238.03,
     "volume_24h_fp": 6238.94,
     "volume_fp": 6238.03
+   },
+   "ex_stats_close": {
+    "open_interest_fp": 8599.439999999999,
+    "volume_24h_fp": 8534.75,
+    "volume_fp": 8636.439999999999
    },
    "ex_stats_first": {
     "open_interest_fp": 2335.8199999999997,
@@ -445,6 +455,11 @@
     "open_interest_fp": 31.56,
     "volume_24h_fp": 31.56,
     "volume_fp": 31.56
+   },
+   "ex_stats_close": {
+    "open_interest_fp": 1355.56,
+    "volume_24h_fp": 1352.39,
+    "volume_fp": 1355.56
    },
    "ex_stats_first": {
     "open_interest_fp": 1324.0,
@@ -659,6 +674,11 @@
     "volume_24h_fp": 10.14,
     "volume_fp": 10.14
    },
+   "ex_stats_close": {
+    "open_interest_fp": 580.22,
+    "volume_24h_fp": 581.22,
+    "volume_fp": 581.22
+   },
    "ex_stats_first": {
     "open_interest_fp": 570.0799999999999,
     "volume_24h_fp": 571.0799999999999,
@@ -870,6 +890,11 @@
     "volume_24h_fp": 0.0,
     "volume_fp": 0.0
    },
+   "ex_stats_close": {
+    "open_interest_fp": 202.26999999999998,
+    "volume_24h_fp": 170.26999999999998,
+    "volume_fp": 202.26999999999998
+   },
    "ex_stats_first": {
     "open_interest_fp": 161.41,
     "volume_24h_fp": 129.41,
@@ -1056,9 +1081,9 @@
     "volume_fp": 20.62
    },
    "ex_stats_close": {
-    "open_interest_fp": 3319.4199999999996,
-    "volume_24h_fp": 3220.59,
-    "volume_fp": 3380.1299999999997
+    "open_interest_fp": 3422.5499999999997,
+    "volume_24h_fp": 3326.2400000000002,
+    "volume_fp": 3483.2599999999998
    },
    "ex_stats_first": {
     "open_interest_fp": 3180.79,
@@ -1260,7 +1285,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 1134.74,
-    "volume_24h_fp": 1059.53,
+    "volume_24h_fp": 1063.67,
     "volume_fp": 1141.31
    },
    "ex_stats_first": {
@@ -1459,9 +1484,9 @@
     "volume_fp": 63.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 631.61,
-    "volume_24h_fp": 581.94,
-    "volume_fp": 691.61
+    "open_interest_fp": 649.22,
+    "volume_24h_fp": 599.55,
+    "volume_fp": 709.22
    },
    "ex_stats_first": {
     "open_interest_fp": 512.69,
@@ -1668,9 +1693,9 @@
     "volume_fp": 567.68
    },
    "ex_stats_close": {
-    "open_interest_fp": 3711.1800000000003,
-    "volume_24h_fp": 3665.29,
-    "volume_fp": 3733.1800000000003
+    "open_interest_fp": 4189.08,
+    "volume_24h_fp": 3715.31,
+    "volume_fp": 4211.08
    },
    "ex_stats_first": {
     "open_interest_fp": 2975.71,
@@ -1880,9 +1905,9 @@
     "volume_fp": 94.37
    },
    "ex_stats_close": {
-    "open_interest_fp": 6203.68,
-    "volume_24h_fp": 6521.83,
-    "volume_fp": 7116.5
+    "open_interest_fp": 6777.06,
+    "volume_24h_fp": 6954.35,
+    "volume_fp": 7689.88
    },
    "ex_stats_first": {
     "open_interest_fp": 4673.2,
@@ -2107,9 +2132,9 @@
     "volume_fp": 60.34
    },
    "ex_stats_close": {
-    "open_interest_fp": 35246.77,
-    "volume_24h_fp": 8593.36,
-    "volume_fp": 35979.23
+    "open_interest_fp": 35366.19,
+    "volume_24h_fp": 36036.93,
+    "volume_fp": 36098.65
    },
    "ex_stats_first": {
     "open_interest_fp": 1705.6299999999999,
@@ -2335,7 +2360,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 604.26,
-    "volume_24h_fp": 581.95,
+    "volume_24h_fp": 584.44,
     "volume_fp": 604.26
    },
    "ex_stats_first": {
@@ -3341,6 +3366,7 @@
     "volume_fp": 20362.29
    },
    "fade_price": 0.52,
+   "fade_units": 0.86,
    "first_seen_utc": "2026-12-05T18:30:27Z",
    "game": "Wisconsin vs Marquette: Spread",
    "game_surge_books": [
@@ -3467,12 +3493,13 @@
     "kalshi_side": "no",
     "market_ticker": "KXNCAAMBSPREAD-26DEC05WISMARQ-MARQ7"
    },
-   "result": null,
+   "result": "L",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 2,
+   "settle_tries": 3,
+   "settled_utc": "2026-12-05T21:20:25Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Wisconsin",
@@ -3490,7 +3517,7 @@
     "Marquette"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-05T18:30:27Z",
@@ -3875,7 +3902,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 2,
+   "settle_tries": 3,
    "sharp_agree": [
     "Omaha Mavericks +1.5 (-115)"
    ],
@@ -3962,6 +3989,7 @@
     "volume_fp": 1607.24
    },
    "fade_price": 0.31,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-05T18:10:24Z",
    "game": "North Carolina A&T vs Maryland-Eastern Shore",
    "game_surge_books": [],
@@ -4085,12 +4113,13 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNCAAMBGAME-26DEC05NCATUMES-NCAT"
    },
-   "result": null,
+   "result": "W",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 2,
+   "settle_tries": 3,
+   "settled_utc": "2026-12-05T21:20:25Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "North Carolina A&T",
@@ -4109,7 +4138,7 @@
     "Maryland"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.43
   },
   {
    "alerted_utc": "2026-12-05T18:10:24Z",
@@ -4301,7 +4330,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 2,
+   "settle_tries": 3,
    "sharp_agree": [
     "Over 142.5 (-120)"
    ],
@@ -4633,7 +4662,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 2,
+   "settle_tries": 3,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Oakland",
@@ -4753,7 +4782,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 2,
+   "settle_tries": 3,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "OVER",
@@ -4923,7 +4952,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 2,
+   "settle_tries": 3,
    "sharp_agree": [],
    "sharp_oppose": [
     "Illinois St Redbirds -13.5 (-130)",
@@ -5772,6 +5801,7 @@
     "volume_fp": 6063.1
    },
    "fade_price": 0.34,
+   "fade_units": 1.81,
    "first_seen_utc": "2026-12-05T17:10:28Z",
    "game": "Presbyterian vs Morehead St.",
    "game_surge_books": [],
@@ -5895,12 +5925,13 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNCAAMBGAME-26DEC05PREMORE-PRE"
    },
-   "result": null,
+   "result": "L",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 2,
+   "settle_tries": 3,
+   "settled_utc": "2026-12-05T21:20:25Z",
    "sharp_agree": [
     "Presbyterian Blue Hose -3.5 (-110)"
    ],
@@ -5919,7 +5950,7 @@
     "Morehead St."
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-05T17:00:33Z",
@@ -7090,7 +7121,7 @@
    },
    "ex_stats_close": {
     "openInterest": 2392818.0,
-    "volume": 2717277.0
+    "volume": 2717753.0
    },
    "ex_stats_first": {
     "openInterest": 619295.0,
@@ -7241,8 +7272,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.78,
-   "clv_cents": -0.5,
+   "close_price": 0.785,
+   "clv_cents": 0.0,
    "confirmed_after_min": 10,
    "date": "2026-12-05",
    "depth_by_book": {
@@ -7926,7 +7957,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 2,
+   "settle_tries": 3,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Marquette",
@@ -8132,7 +8163,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 2,
+   "settle_tries": 3,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Bellarmine",
@@ -8910,7 +8941,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 2,
+   "settle_tries": 3,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "East Carolina",
@@ -9396,8 +9427,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 212948.0,
-    "volume": 228192.0
+    "openInterest": 231278.0,
+    "volume": 246522.0
    },
    "ex_stats_first": {
     "openInterest": 32276.0,
@@ -9596,6 +9627,7 @@
     "volume_fp": 81.32000000000001
    },
    "fade_price": 0.32,
+   "fade_units": 1.98,
    "first_seen_utc": "2026-12-05T06:30:29Z",
    "game": "Wright St. vs Green Bay",
    "game_surge_books": [],
@@ -9706,12 +9738,13 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNCAAMBGAME-26DEC05WRSTGB-WRST"
    },
-   "result": null,
+   "result": "L",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 2,
+   "settle_tries": 3,
+   "settled_utc": "2026-12-05T21:20:25Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Wright St.",
@@ -9728,7 +9761,7 @@
     "Green Bay"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-05T06:40:31Z",
@@ -10004,6 +10037,7 @@
     "volume_fp": 8133.51
    },
    "fade_price": 0.3,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-05T06:30:29Z",
    "game": "Wisconsin vs Marquette",
    "game_surge_books": [],
@@ -10126,12 +10160,13 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNCAAMBGAME-26DEC05WISMARQ-MARQ"
    },
-   "result": null,
+   "result": "W",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 2,
+   "settle_tries": 3,
+   "settled_utc": "2026-12-05T21:20:25Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Marquette",
@@ -10150,7 +10185,7 @@
     "Marquette"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.41
   },
   {
    "alerted_utc": "2026-12-05T06:40:31Z",
@@ -10586,6 +10621,7 @@
     "volume_fp": 23.91
    },
    "fade_price": 0.41,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-05T06:30:29Z",
    "game": "Mercyhurst vs Morgan St.",
    "game_surge_books": [
@@ -10686,12 +10722,13 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNCAAMBGAME-26DEC05MHUMORG-MHU"
    },
-   "result": null,
+   "result": "W",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 2,
+   "settle_tries": 3,
+   "settled_utc": "2026-12-05T21:20:25Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Mercyhurst",
@@ -10708,7 +10745,7 @@
     "Morgan St."
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.65
   },
   {
    "alerted_utc": "2026-12-05T06:40:31Z",
@@ -10887,6 +10924,7 @@
     "volume_fp": 150.25
    },
    "fade_price": 0.26,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-05T06:30:29Z",
    "game": "Furman vs UNC Greensboro",
    "game_surge_books": [],
@@ -11009,12 +11047,13 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNCAAMBGAME-26DEC05FURUNCG-FUR"
    },
-   "result": null,
+   "result": "W",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 2,
+   "settle_tries": 3,
+   "settled_utc": "2026-12-05T21:20:25Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Furman",
@@ -11032,7 +11071,7 @@
     "UNC Greensboro"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.33
   },
   {
    "alerted_utc": "2026-12-05T06:40:31Z",
@@ -11474,6 +11513,7 @@
     "volume_fp": 375.28
    },
    "fade_price": 0.34,
+   "fade_units": 1.81,
    "first_seen_utc": "2026-12-05T06:30:29Z",
    "game": "Cleveland St. vs Purdue Fort Wayne",
    "game_surge_books": [],
@@ -11596,12 +11636,13 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNCAAMBGAME-26DEC05CLEVPFW-PFW"
    },
-   "result": null,
+   "result": "L",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 2,
+   "settle_tries": 3,
+   "settled_utc": "2026-12-05T21:20:25Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Purdue Fort Wayne",
@@ -11619,7 +11660,7 @@
     "Purdue Fort Wayne"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-05T06:30:29Z",
@@ -15304,9 +15345,9 @@
     "volume_fp": 3.65
    },
    "ex_stats_close": {
-    "open_interest_fp": 3595.53,
-    "volume_24h_fp": 3471.23,
-    "volume_fp": 3682.85
+    "open_interest_fp": 3602.92,
+    "volume_24h_fp": 3478.62,
+    "volume_fp": 3690.2400000000002
    },
    "ex_stats_first": {
     "open_interest_fp": 93.14,
