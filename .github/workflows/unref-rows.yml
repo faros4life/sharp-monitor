@@ -1,0 +1,22 @@
+name: unref-rows
+on:
+  workflow_dispatch:
+    inputs:
+      days: {required: false, type: string, default: "45"}
+permissions: {contents: read}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q cryptography
+      - name: Unreferenced ledger rows (identity only)
+        env:
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+          UR_DAYS: ${{ inputs.days }}
+        run: python -u unref_rows.py
