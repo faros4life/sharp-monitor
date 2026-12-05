@@ -78,7 +78,10 @@ def game(fid, f, lg, h, mkmap, start):
     bets, rev = [], []
     books = {v: cl.book_markets(h, v) for v in VEN + [HR]}
     for mid, (s, typ, hcap, outs) in mkmap.items():
-        if s != sid or typ == "moneyline" or mid not in pin:
+        # Dec 5 (Peter: "Is it open to all leagues we pay for"): moneylines were skipped, and in college basketball
+        # Pinnacle and the exchanges rarely share a spread or total number - so NCAAB produced ZERO rows in every timing
+        # test today. Moneylines have no number to disagree on. Included unless LB_NO_ML is set.
+        if s != sid or (typ == "moneyline" and os.environ.get("LB_NO_ML")) or mid not in pin:
             continue
         names = {v: k for k, v in outs.items()}
         a, b = (names.get("Over"), names.get("Under")) if typ == "totals" else (names.get("1"), names.get("2"))
@@ -168,7 +171,8 @@ def game(fid, f, lg, h, mkmap, start):
                     fp = fair_now / 100 if d > 0 else 1 - fair_now / 100
                     edge_now = round(100 * (fp * net - 1), 2)
                 done.add(key)
-                fline = hcap if (typ == "totals" or side == "1") else -hcap
+                fline = (None if typ == "moneyline" or hcap is None
+                         else (hcap if (typ == "totals" or side == "1") else -hcap))
                 bets.append({"fixture": fid, "league": lg, "venue": tvenue, "leader": v, "market": typ, "side": side,
                              "line": fline, "lead_pts": round(lead, 2), "behind_pts": round(behind, 2),
                              "entry_dec_after_fee": round(net, 4), "entry_am_after_fee": round(cl.dec_to_am(net)),
@@ -284,7 +288,7 @@ def main():
     for lg in fr.LEAGUES:
         line([x for x in g if x["league"] == lg], lg)
     print("\nBY MARKET")
-    for m_ in ("spreads", "totals"):
+    for m_ in ("spreads", "totals", "moneyline"):
         line([x for x in g if x["market"] == m_], m_)
     # Dec 5: the 5+ bucket is the finding in both target modes, so show WHERE it comes from. Polymarket US rows are
     # suspect (the arb scan found its outcome mapping or staleness manufacturing gaps), so it is also shown without it.
