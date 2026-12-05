@@ -345,6 +345,35 @@ def main():
         line([x for x in e3 if x["venue"] != "polymarket.us" and x["league"] == lg], f"3%+ no PMUS, {lg}")
     for m_ in ("spreads", "totals", "moneyline"):
         line([x for x in e3 if x["venue"] != "polymarket.us" and x["market"] == m_], f"3%+ no PMUS, {m_}")
+    # Dec 5 (Peter: "We need to find something with Bets board"): did board money hit the SAME side before the Pinnacle
+    # move that triggered the bet? Board alerts up to 24 h before the move, matched to the fixture and mapped to team 1/2.
+    try:
+        import respected as rm
+        bidx, bst = rm.board_index()
+        print(f"\nBETS BOARD BEFORE THE MOVE (board alerts: {dict(bst)})")
+
+        def board(x, same):
+            sd = str(x["side"]).upper()
+            if not same:
+                sd = {"1": "2", "2": "1", "OVER": "UNDER", "UNDER": "OVER"}.get(sd)
+            t1 = cl.tp(x.get("move_utc"))
+            ts = bidx.get((x["fixture"], x["market"], sd)) or []
+            return bool(t1) and any(t1 - timedelta(hours=24) <= t <= t1 for t in ts)
+
+        covered = {k[0] for k in bidx}
+        inb = [x for x in g if x["fixture"] in covered]
+        print(f"  bets on games the board covered: {len(inb)} of {len(g)}")
+        for lab_, xs in (("all bets", inb), ("3%+ edge", [x for x in inb if (x.get("edge_at_bet") or -99) >= 3])):
+            if TARGET != "hr":
+                xs = [x for x in xs if x["venue"] != "polymarket.us"]
+            same = [x for x in xs if board(x, True)]
+            opp = [x for x in xs if board(x, False) and not board(x, True)]
+            none_ = [x for x in xs if not board(x, True) and not board(x, False)]
+            line(same, f"{lab_}: board money SAME side")
+            line(opp, f"{lab_}: board money OTHER side")
+            line(none_, f"{lab_}: no board money")
+    except Exception as e:
+        print(f"\nBETS BOARD BEFORE THE MOVE: failed ({type(e).__name__}: {str(e)[:120]})")
     print("\nBY HOW BIG THE LEAD WAS")
     for lo, hi in ((0.5, 1), (1, 2), (2, 1e9)):
         line([x for x in g if lo <= x["lead_pts"] < hi], f"lead {lo}-{hi if hi < 1e9 else '+'} pts")

@@ -93,6 +93,47 @@ def fixture_for(alert, fx_by_lg):
     return best if score >= 2 else None
 
 
+def side_of(a, f):
+    """The board names a TEAM for moneyline and spread alerts. Map it to OddsPapi's outcome "1" (participant1) or "2".
+    Dec 5 bug: pin_move read every team name as "2" (only OVER/"1" counted as up), so for every alert on participant1
+    Pinnacle's move was measured BACKWARDS. Totals were right; sides were not. None when the name matches neither."""
+    sd = str(a.get("side") or "")
+    if str(a.get("market")) == "total":
+        return sd.upper() if sd.upper() in ("OVER", "UNDER") else None
+    w = set(x for x in norm_team(sd).split() if len(x) > 2)
+    o1 = len(w & set(x for x in norm_team(f.get("n1")).split() if len(x) > 2))
+    o2 = len(w & set(x for x in norm_team(f.get("n2")).split() if len(x) > 2))
+    return "1" if o1 > o2 else ("2" if o2 > o1 else None)
+
+
+def board_index(feed=None):
+    """(fixture id, market type, side "1"/"2"/"OVER"/"UNDER") -> sorted alert times, for every board alert that matches a
+    replay fixture. Used by lead_bet to ask whether board money hit the same side before a Pinnacle move."""
+    raw = json.load(open(feed or FEED))
+    rows = raw if isinstance(raw, list) else (raw.get("alerts") or [])
+    by_lg = defaultdict(list)
+    for fid, f in fr.fixtures().items():
+        if f.get("lg"):
+            by_lg[f["lg"]].append((fid, f))
+    idx, stats = defaultdict(list), Counter()
+    for a in rows:
+        t = cl.tp(a.get("alerted_utc"))
+        m = fixture_for(a, by_lg) if t else None
+        if not m:
+            stats["no fixture"] += 1
+            continue
+        sd = side_of(a, m[1])
+        if not sd:
+            stats["side not matched"] += 1
+            continue
+        typ = {"total": "totals", "spread": "spreads"}.get(str(a.get("market")), str(a.get("market")))
+        idx[(m[0], typ, sd)].append(t)
+        stats["indexed"] += 1
+    for k in idx:
+        idx[k].sort()
+    return idx, stats
+
+
 def pin_move(h, mkmap, sid, market, line, side, t0):
     """Pinnacle's no-vig move on the alert's own number, in probability points, toward `side`."""
     pin = cl.book_markets(h, "pinnacle")
@@ -110,8 +151,12 @@ def pin_move(h, mkmap, sid, market, line, side, t0):
     for mid, (s, t_, hcap, outs) in mkmap.items():
         if s != sid or t_ != typ or mid not in pin:
             continue
-        if line is not None and hcap is not None and abs(float(hcap) - abs(float(line))) > 1e-9:
-            continue
+        if typ != "moneyline" and line is not None and hcap is not None:
+            want = float(line) if (typ == "totals" or str(side) == "1") else -float(line)   # market handicap = side 1's
+            if typ == "totals":
+                want = abs(want)
+            if abs(float(hcap) - want) > 1e-9:
+                continue
         names = {v: k for k, v in outs.items()}
         a, b = (names.get("Over"), names.get("Under")) if typ == "totals" else (names.get("1"), names.get("2"))
         if not a or not b:
@@ -131,8 +176,7 @@ def pin_move(h, mkmap, sid, market, line, side, t0):
         if p0 is None or p1 is None:
             return None
         d = p1 - p0
-        up = str(side).upper() in ("OVER", "1") or str(side).upper().startswith("OVER")
-        return d if up else -d
+        return d if str(side).upper() in ("OVER", "1") else -d
     return None
 
 
@@ -149,7 +193,10 @@ def _one(item):
             t0 = cl.tp(a.get("alerted_utc"))
             if not t0:
                 continue
-            mv = pin_move(h, _MK, LG_SID[f["lg"]], a.get("market"), a.get("line"), a.get("side"), t0)
+            sd = side_of(a, f)
+            if not sd:
+                continue
+            mv = pin_move(h, _MK, LG_SID[f["lg"]], a.get("market"), a.get("line"), sd, t0)
             if mv is None:
                 continue
             out.append((a["_i"], mv))
@@ -203,7 +250,7 @@ def main():
         if left and width > 1:
             width = max(1, width // 2)
         pending = left
-    print(f"alerts with a Pinnacle read: {len(moves)}")
+    print(f"alerts with a Pinnacle read: {len(moves)}  (sides now mapped to the fixture's team 1/2 - Dec 5 fix)")
     lab = []
     for a in g:
         k = a.get("_i")
@@ -272,6 +319,23 @@ def main():
             print(f"  {name}={v:16s} n {len(xs):5d}  respected {share:5.1f}%  (holdout {hshare:5.1f}%, n {len(hx)})")
     base = 100 * sum(1 for a in D if a["_lab"] == "respected") / len(D)
     print(f"  baseline respected rate, first half: {base:.1f}%")
+
+    # Dec 5 (Peter: "We need to find something with Bets board"): money in the last hour was the one thing that
+    # predicted Pinnacle following. Bet it AT THE ALERT, before the move - graded at the board's own alert price.
+    print("\nSTEP 3 - BET AT THE ALERT, BEFORE PINNACLE MOVES (board's own grading at the alert price)")
+    allg = [a for a in g if units(a) is not None]
+    lastH = [a for a in allg if isinstance(a.get("lead_min"), (int, float)) and 0 <= a["lead_min"] < 60]
+    rep(allg, "all graded board alerts")
+    rep(lastH, "last hour before the game")
+    for lg in ("NBA", "NFL", "NCAAF", "NHL"):
+        rep([a for a in lastH if a.get("league") == lg], f"last hour, {lg}")
+    for m_ in ("total", "spread", "moneyline"):
+        rep([a for a in lastH if a.get("market") == m_], f"last hour, {m_}")
+    rep([a for a in lastH if str(a.get("side")).upper() == "OVER"], "last hour, OVER")
+    rep([a for a in lastH if str(a.get("side")).upper() == "UNDER"], "last hour, UNDER")
+    rep([a for a in lastH if a.get("league") == "NBA" and str(a.get("side")).upper() == "OVER"], "last hour, NBA OVER")
+    rep([a for a in allg if str(a.get("side")).upper() == "OVER"], "any time, OVER")
+    rep([a for a in allg if a.get("league") == "NBA" and str(a.get("side")).upper() == "OVER"], "any time, NBA OVER")
 
 
 if __name__ == "__main__":
