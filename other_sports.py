@@ -182,6 +182,33 @@ def units(res, net):
             "PUSH": 0.0, "CANCELLED": 0.0}.get(res)
 
 
+def _skel(x, depth=0):
+    """Shape of an API answer: keys, and numbers/short labels (public scores and results only)."""
+    if isinstance(x, dict):
+        return {k: _skel(v, depth + 1) for k, v in list(x.items())[:6]} if depth < 5 else "{...}"
+    if isinstance(x, list):
+        return [_skel(x[0], depth + 1), f"...{len(x)}"] if x else []
+    return x if isinstance(x, (int, float)) or (isinstance(x, str) and len(x) < 30) else type(x).__name__
+
+
+def probe():
+    """Dec 5 smoke: /settlements answered 500 INTERNAL_ERROR on all 10 calls. Billable, 4 requests: settlements and scores
+    for one soccer and one tennis fixture about two weeks old, printed as shapes."""
+    fx = json.load(open(FXFILE))["fixtures"]
+    now = datetime.now(timezone.utc)
+    for lg in ("SOCCER", "TENNIS"):
+        xs = sorted((cl.tp(f["start"]), fid) for fid, f in fx.items() if f["lg"] == lg and cl.tp(f.get("start"))
+                    and cl.tp(f["start"]) < now - timedelta(days=14))
+        fid = xs[-1][1]
+        for path in ("/settlements", "/scores"):
+            time.sleep(2.0)
+            d = cl.api(path, True, fixtureId=fid)
+            if isinstance(d, dict) and d.get("_error"):
+                print(f"{lg} {path}: error {d['_error']}")
+            else:
+                print(f"{lg} {path}: {json.dumps(_skel(d))[:1500]}")
+
+
 # ------------------------------------------------------------------ run
 def line(xs, label):
     if len(xs) < 30:
@@ -324,7 +351,9 @@ def run():
 
 if __name__ == "__main__":
     ph = (os.environ.get("OS_PHASE") or "run").strip().lower()
-    if ph == "markets":
+    if ph == "probe":
+        probe()
+    elif ph == "markets":
         print(f"billable OddsPapi requests this run: {markets(datetime.now(timezone.utc))}")
     else:
         (setup if ph == "setup" else run)()
