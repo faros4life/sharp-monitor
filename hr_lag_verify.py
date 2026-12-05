@@ -43,6 +43,12 @@ _MK = None
 
 
 def variants():
+    if PART == "fast":
+        # Dec 5 (Peter: "I think we have something"): the Board is what carries it, not the lead. Can a targeted poller
+        # that watches only Board games catch it? Snapshots every 60 / 120 s, no lead, price 60 s after the snapshot.
+        return [("fast60", dict(SNAP_S=60, FOLLOW_S=60, SNAP_LEAD=False, SNAP_GAPS=[])),
+                ("fast120", dict(SNAP_S=120, FOLLOW_S=60, SNAP_LEAD=False, SNAP_GAPS=[])),
+                ("fast60lead", dict(SNAP_S=60, FOLLOW_S=60, SNAP_LEAD=True, SNAP_GAPS=[]))]
     if PART == "tick":
         out = [("base60", dict(LEAD_MIN_PTS=-1e9, FOLLOW_S=60, SNAP_S=0))]
         out += [(f"lead{d}", dict(LEAD_MIN_PTS=0.5, FOLLOW_S=d, SNAP_S=0)) for d in DELAYS]
@@ -177,7 +183,7 @@ def main():
     if not g:
         return
     cut = sorted(x["start_utc"] for x in g)[len(g) // 2]
-    base_clv = [x["clv_pct"] for x in g if x["variant"] in ("base60", "snap180") and x.get("clv_pct") is not None]
+    base_clv = [x["clv_pct"] for x in g if x["variant"] in ("base60", "snap180", "fast60") and x.get("clv_pct") is not None]
     off = st.mean(base_clv) if base_clv else 0.0
     print(f"chronological split at game start {cut[:16]}Z (median of graded rows); venue-adjusted CLV = raw CLV minus "
           f"Hard Rock's mean raw CLV in this population's baseline ({off:+.2f}%)")
