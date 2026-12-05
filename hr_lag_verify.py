@@ -49,7 +49,7 @@ def variants():
         return [("fast60", dict(SNAP_S=60, FOLLOW_S=60, SNAP_LEAD=False, SNAP_GAPS=[], SNAP_PATH=False)),
                 ("fast120", dict(SNAP_S=120, FOLLOW_S=60, SNAP_LEAD=False, SNAP_GAPS=[], SNAP_PATH=False)),
                 ("fast60lead", dict(SNAP_S=60, FOLLOW_S=60, SNAP_LEAD=True, SNAP_GAPS=[], SNAP_PATH=False))]
-    if PART == "path":
+    if PART in ("path", "pathall"):
         # Dec 5: snapshots with the move measured from its start (what a 60-s watcher, or the fixed 5-min monitor, can do)
         P = dict(SNAP_GAPS=[], SNAP_PATH=True)
         return [("path60", dict(SNAP_S=60, FOLLOW_S=60, SNAP_LEAD=False, **P)),
@@ -136,7 +136,8 @@ def _one(item):
 
 def main():
     mk_all = json.load(open(cl.MKFILE))["m"]
-    mk = {k: v for k, v in mk_all.items() if v[1] == "spreads"}
+    # Dec 5 (Peter: "We just care roi"): pathall = the watcher versions on ALL markets - spreads were the only market tested
+    mk = mk_all if PART == "pathall" else {k: v for k, v in mk_all.items() if v[1] == "spreads"}
     import respected as rm
     bidx, bst = rm.board_index()
     covered = {k[0] for k in bidx}
@@ -153,7 +154,8 @@ def main():
     per = int(os.environ.get("REPLAY_PER_LEAGUE", "") or "0")
     if 0 < per < 300:
         pop = [x for lg in fr.LEAGUES for x in [y for y in pop if y[2]["lg"] == lg][:per]]
-    print(f"VERIFY part={PART}: population = cached games (newest 300/league) that the Bets Board covered, SPREADS only")
+    print(f"VERIFY part={PART}: population = cached games (newest 300/league) that the Bets Board covered, "
+          f"{'ALL markets' if PART == 'pathall' else 'SPREADS only'}")
     print(f"  games: {len(pop)} (" + ", ".join(f"{lg} {sum(1 for x in pop if x[2]['lg'] == lg)}" for lg in fr.LEAGUES)
           + f"); board alerts indexed {bst.get('indexed', 0)}")
     print(f"  variants: {[n for n, _ in variants()]}", flush=True)
@@ -318,6 +320,9 @@ def main():
             line([x for x in bs if x["move_utc"] < x["start_utc"]], "Board SAME, move done BEFORE start", full=True)
             line([x for x in bs if x["move_utc"] >= x["start_utc"]], "Board SAME, move done AFTER start (in-play)", full=True)
             line([x for x in xs if x["move_utc"] < x["start_utc"]], "all, pre-game only", full=True)
+            if PART == "pathall":
+                for m_ in ("spreads", "totals", "moneyline"):
+                    line([x for x in bs if x["market"] == m_], f"Board SAME, {m_}", full=True)
         print("  ITEM 7 = prod* rows: real poll gaps " + PROD_GAPS + " min, 9:00-24:00 ET, price D s after the poll")
 
 
