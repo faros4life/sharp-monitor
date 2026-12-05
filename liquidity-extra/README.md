@@ -1,16 +1,16 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 4, 8:10 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 22.
+Updated Fri Dec 4, 8:16 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 21.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 664-388 (-11.66u flat) | rule met: 169-110
+**Record:** 665-388 (-11.29u flat) | rule met: 169-110
 
-**Fade (paper, betting against the print):** 363-629 (+21.14u flat, after fees)
+**Fade (paper, betting against the print):** 363-630 (+20.14u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 4 7:20PM | NCAAB | Lafayette vs FDU | moneyline: FDU | kalshi | $37k | -156 |  |  | -2.0c | yes | pending |
+| Dec 4 7:20PM | NCAAB | Lafayette vs FDU | moneyline: FDU | kalshi | $37k | -156 |  |  | +13.0c | yes | pending |
 | Dec 4 6:00PM | NCAAB | Florida A&M @ Norfolk State | moneyline: Norfolk State (0) | novig | $28k | -270 | ✅ kalshi |  | +1.0c |  | pending |
 | Dec 4 6:00PM | NCAAB | Bradley @ North Texas | moneyline: UNT (0) | novig | $26k | -355 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
 | Dec 4 12:50PM | NCAAB | Sam Houston vs Rice | moneyline: Sam Houston | kalshi | $31k | -104 |  |  | +0.0c |  | pending |
@@ -18,7 +18,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 4 11:20AM | NCAAB | Sam Houston vs Rice | moneyline: Rice | kalshi | $27k | -100 | ✅ novig |  | -1.0c |  | pending |
 | Dec 4 11:00AM | NCAAB | Manhattan @ Fairfield | moneyline: Fairfield (0) | novig | $26k | -326 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 4 11:00AM | NCAAB | Columbia @ New Haven | moneyline: COLU (0) | novig | $26k | -413 | ✅ kalshi |  | -2.0c |  | pending |
-| Dec 4 10:00AM | NCAAB | Tennessee St. vs Grambling St. | moneyline: Tennessee St. | kalshi | $113k | -270 |  |  | +3.0c |  | pending |
+| Dec 4 10:00AM | NCAAB | Tennessee St. vs Grambling St. | moneyline: Tennessee St. | kalshi | $113k | -270 |  |  | +3.0c |  | W |
 | Dec 4 1:30AM | NCAAB | Florida A&M vs Norfolk St. | moneyline: Norfolk St. | kalshi | $30k | -257 |  |  | +2.0c |  | pending |
 | Dec 4 1:30AM | NCAAB | Bradley vs North Texas | moneyline: North Texas | kalshi | $33k | -400 |  |  | -2.0c |  | pending |
 | Dec 4 1:20AM | NCAAB | Merrimack vs Siena | moneyline: Siena | kalshi | $25k | -186 |  |  | +0.0c |  | pending |
