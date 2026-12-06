@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 6, 4:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 27.
+Updated Sun Dec 6, 4:10 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 26.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 737-414 (-5.80u flat) | rule met: 192-116
+**Record:** 738-414 (-5.15u flat) | rule met: 192-116
 
-**Fade (paper, betting against the print):** 389-702 (+4.28u flat, after fees)
+**Fade (paper, betting against the print):** 389-703 (+3.28u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -36,7 +36,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 5 11:40PM | NCAAB | Wake Forest vs UMass | moneyline: Wake Forest | kalshi | $41k | -567 |  |  | +7.0c |  | pending |
 | Dec 5 11:40PM | NCAAB | Vanderbilt vs California | moneyline: Vanderbilt | kalshi | $36k | -426 |  |  | -1.0c |  | pending |
 | Dec 5 11:40PM | NCAAB | Little Rock vs Arkansas St. | moneyline: Arkansas St. | kalshi | $25k | -567 |  |  | -1.0c |  | pending |
-| Dec 5 11:30PM | NCAAB | Siena vs Quinnipiac | moneyline: Siena | kalshi | $37k | -150 |  |  | +6.0c |  | pending |
+| Dec 5 11:30PM | NCAAB | Siena vs Quinnipiac | moneyline: Siena | kalshi | $37k | -150 |  |  | +6.0c |  | W |
 | Dec 5 11:10PM | NCAAB | Gonzaga @ UCLA | moneyline: Gonzaga (0) | novig | $33k | +115 | ✅ kalshi |  | +0.0c |  | L |
 | Dec 5 8:40PM | NCAAB | UC San Diego vs UC Irvine | moneyline: UC Irvine | kalshi | $90k | -285 | ✅ prophetx | ❌ | +0.0c |  | W |
 | Dec 5 8:40PM | NCAAB | Colorado St. vs Colorado | moneyline: NOT Colorado St. | kalshi | $73k | -156 |  |  | +0.0c |  | W |
