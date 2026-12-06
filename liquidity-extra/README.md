@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 6, 11:29 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 31.
+Updated Sun Dec 6, 11:33 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 31.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -15,9 +15,9 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 6 11:10AM | NCAAB | Fairfield vs Merrimack | moneyline: Merrimack | kalshi | $28k | -257 | ✅ novig |  | +0.0c |  | pending |
 | Dec 6 11:00AM | NCAAB | Eastern Kentucky vs Auburn: Spread | spread: Auburn wins by over 30.5 points | kalshi | $28k | -113 |  |  | +1.0c |  | pending |
 | Dec 6 10:30AM | NCAAB | Louisiana vs Tulane | moneyline: Tulane | kalshi | $32k | -194 |  |  | +0.0c |  | pending |
-| Dec 6 10:20AM | NCAAB | Vanderbilt @ California | moneyline: VAN (0) | novig | $32k | -426 | ✅ kalshi |  | -1.5c |  | pending |
+| Dec 6 10:20AM | NCAAB | Vanderbilt @ California | moneyline: VAN (0) | novig | $32k | -426 | ✅ kalshi |  | -1.0c |  | pending |
 | Dec 6 10:20AM | NCAAB | Kansas @ Missouri | moneyline: KU (0) | novig | $27k | -223 | ✅ kalshi |  | +0.5c |  | pending |
-| Dec 6 10:20AM | NCAAB | Longwood @ James Madison | moneyline: JMU (0) | novig | $33k | -413 | ✅ kalshi |  | +1.0c |  | pending |
+| Dec 6 10:20AM | NCAAB | Longwood @ James Madison | moneyline: JMU (0) | novig | $33k | -413 | ✅ kalshi |  | +1.5c |  | pending |
 | Dec 6 10:20AM | NCAAB | Pacific @ Stanford | moneyline: STAN (0) | novig | $42k | -545 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 6 10:20AM | NCAAB | Wake Forest @ Massachusetts | moneyline: WAKE (0) | novig | $33k | -567 |  |  | -0.5c |  | pending |
 | Dec 6 10:00AM | NCAAB | Marist vs Iona | moneyline: Iona | kalshi | $40k | -203 |  |  | +0.0c |  | pending |
