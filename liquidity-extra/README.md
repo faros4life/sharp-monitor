@@ -1,18 +1,18 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 6, 4:10 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 26.
+Updated Sun Dec 6, 4:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 25.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 738-414 (-5.15u flat) | rule met: 192-116
+**Record:** 739-414 (-4.85u flat) | rule met: 192-116
 
-**Fade (paper, betting against the print):** 389-703 (+3.28u flat, after fees)
+**Fade (paper, betting against the print):** 389-704 (+2.28u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 6 1:30PM | NCAAB | NC St. vs Tennessee | moneyline: Tennessee | kalshi | $27k | -194 |  |  | +0.0c |  | pending |
 | Dec 6 12:40PM | NCAAB | Rider vs Niagara | moneyline: Niagara | kalshi | $107k | -233 | ✅ novig |  | +0.0c |  | pending |
-| Dec 6 12:40PM | NCAAB | Navy vs Air Force | moneyline: Air Force | kalshi | $94k | -317 |  | ✅ | +0.0c |  | pending |
+| Dec 6 12:40PM | NCAAB | Navy vs Air Force | moneyline: Air Force | kalshi | $94k | -317 |  | ✅ | +0.0c |  | W |
 | Dec 6 11:20AM | NCAAB | Tennessee-Martin vs South Carolina: Spread | spread: NOT South Carolina wins by over 12.5 points | kalshi | $53k | +108 |  |  | +2.0c |  | W |
 | Dec 6 11:20AM | NCAAB | Central Connecticut St. vs Brown | moneyline: Brown | kalshi | $30k | -178 |  |  | +0.0c |  | pending |
 | Dec 6 11:10AM | NCAAB | Fairfield vs Merrimack | moneyline: Merrimack | kalshi | $28k | -257 | ✅ novig |  | -2.0c |  | W |
