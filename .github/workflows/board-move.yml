@@ -39,7 +39,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
           BM_LIVE: ${{ vars.BM_LIVE }}
-          EXEC_BM1_LIVE: ${{ vars.EXEC_BM1_LIVE }}   # Dec 6: on -> the bot lane bets triggers, no manual alert
+          EXEC_BM1_LIVE: ${{ vars.EXEC_BM1_LIVE || 'on' }}   # Dec 6 11:50 (Peter: "leave it all on"): the bot lane bets triggers
           BM_MINUTES: ${{ inputs.minutes || '330' }}
           BM_PHASE: ${{ inputs.phase || 'watch' }}
           BM_ANY_HOUR: ${{ inputs.any_hour }}

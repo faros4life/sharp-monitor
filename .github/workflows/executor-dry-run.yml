@@ -161,8 +161,9 @@ jobs:
           # repo variable says. Ships off; Peter flips EXEC_12K_LIVE.
           EXEC_12K_LIVE: ${{ vars.EXEC_12K_LIVE || 'off' }}
           # Dec 6 (Peter): BM1 bot lane - Board + Move at Pinnacle fair or better, remainder rests on Novig.
-          # Ships off; Peter flips EXEC_BM1_LIVE. $100 to win, 10 a day (shared with BM1's manual alerts).
-          EXEC_BM1_LIVE: ${{ vars.EXEC_BM1_LIVE || 'off' }}
+          # ON by default from Dec 6 11:50 ET (Peter: "Just run it leave it all on"). Repo variable
+          # EXEC_BM1_LIVE=off turns it off. $100 to win, 10 a day (shared with BM1's manual alerts).
+          EXEC_BM1_LIVE: ${{ vars.EXEC_BM1_LIVE || 'on' }}
           EXEC_BM1_DAILY_RISK: ${{ vars.EXEC_BM1_DAILY_RISK || '1300' }}
           EXEC_BM1_MAX_PLAYS: ${{ vars.EXEC_BM1_MAX_PLAYS || '10' }}
           # Nov 25: EXEC_DOGS_DAILY_RISK and EXEC_NCS_DAILY_RISK were NOT passed here, so both ran on
