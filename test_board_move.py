@@ -143,5 +143,17 @@ ck("score: to-win units, W at 2.0 and L at 2.0 = 0 net", bm.score([(2.0, "W"), (
 ck("score: a loss at -200 risks 2u", bm.score([(1.5, "L")]).split(" ROI")[0], "graded 1 0-1-0 net -2.00u on 2.00u risked")
 ck("score: ungraded plays left out", bm.score([(1.9, None)]), "graded 0")
 
+# 9 Peter's gate (Dec 6 11:26): push only when Hard Rock is at fair or better
+ck("gate: Hard Rock -115 vs fair -111 is NOT pushed", bm.playable({"hr_dec": 1.8696, "fair_dec": 1.9019}), False)
+ck("gate: Hard Rock +100 vs fair -103 is pushed", bm.playable({"hr_dec": 2.0, "fair_dec": 1.9747}), True)
+ck("gate: exactly fair is pushed", bm.playable({"hr_dec": 1.95, "fair_dec": 1.95}), True)
+ck("gate: no fair on the row is not pushed", bm.playable({"hr_dec": 2.0}), False)
+src = open("board_move.py").read()
+ck("gate: run() records below_fair before the cap and the push",
+   src.index('row["status"] = "below_fair"') < src.index('row["status"] = "cap"') < src.index("push(row)\n"), True)
+u = {"market": "total", "side": "UNDER", "game": "A @ B"}
+ck("an Under shows the Under's own % (100 - P(Over))", round(bm.side_pct(u, 47.42), 2), 52.58)
+ck("an away ML shows the away team's %", bm.side_pct({"market": "moneyline", "side": "A", "game": "A @ B"}, 60.0), 40.0)
+
 print(f"{len(OK)} passed, {len(BAD)} failed")
 sys.exit(1 if BAD else 0)
