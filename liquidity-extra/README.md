@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 6, 9:50 AM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 20.
+Updated Sun Dec 6, 10:00 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 21.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,11 +10,12 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 6 9:50AM | NCAAB | Longwood vs James Madison | moneyline: James Madison | kalshi | $25k | -426 |  |  | +0.0c |  | pending |
+| Dec 6 10:00AM | NCAAB | Marist vs Iona | moneyline: Iona | kalshi | $40k | -203 |  |  | +0.0c |  | pending |
+| Dec 6 9:50AM | NCAAB | Longwood vs James Madison | moneyline: James Madison | kalshi | $25k | -426 |  |  | +1.0c |  | pending |
 | Dec 6 8:40AM | NCAAB | Southern Indiana vs Indiana St. | moneyline: Indiana St. | kalshi | $45k | -567 |  |  | +0.0c | yes | pending |
 | Dec 6 8:40AM | NCAAB | Tulsa vs Missouri St. | moneyline: Tulsa | kalshi | $29k | -567 |  |  | +0.0c |  | pending |
 | Dec 6 8:40AM | NCAAB | Pacific vs Stanford | moneyline: Stanford | kalshi | $34k | -525 | ✅ novig |  | +0.0c | yes | pending |
-| Dec 6 8:40AM | NCAAB | North Dakota St. vs Washington St. | moneyline: Washington St. | kalshi | $30k | -525 |  |  | +0.0c | yes | pending |
+| Dec 6 8:40AM | NCAAB | North Dakota St. vs Washington St. | moneyline: Washington St. | kalshi | $30k | -525 |  |  | -1.0c | yes | pending |
 | Dec 6 8:40AM | NCAAB | Murray St. vs Georgia Tech | moneyline: Murray St. | kalshi | $35k | -355 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 6 2:40AM | NCAAB | Little Rock @ Arkansas State | moneyline: ARST (0) | novig | $27k | -506 |  |  | +1.0c |  | pending |
 | Dec 6 2:40AM | NCAAB | Southern Indiana @ Indiana State | moneyline: INST (0) | novig | $31k | -525 |  |  | +0.5c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 30 8:40AM | NCAAB | Lindenwood @ Missouri State | moneyline: MOST (0) | novig | $38k | -300 |  |  | +3.0c |  | W |
 | Nov 30 8:40AM | NCAAB | Montana St. vs South Dakota | moneyline: Montana St. | kalshi | $74k | -186 |  |  | +0.0c |  | W |
 | Nov 30 1:30AM | NCAAB | Washington St. vs Murray St. | moneyline: Murray St. | kalshi | $168k | -525 |  |  | +1.0c |  | W |
-| Nov 30 1:30AM | NCAAB | Lindenwood vs Missouri St. | moneyline: Missouri St. | kalshi | $142k | -317 |  |  | +1.0c |  | L |

@@ -1,6 +1,214 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-06T15:00:36Z",
+   "base_depth": 67020,
+   "best_price": 0.665,
+   "best_price_american": -199,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.67,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-06",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 12231,
+     "new_this_side": 39950,
+     "other_side": 19489,
+     "other_side_all_levels": 47949,
+     "ratio": 1.3,
+     "this_side": 26284,
+     "this_side_all_levels": 108602
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "IONA (0)",
+     "price": 0.665,
+     "this_side": 7754
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Iona",
+     "price": 0.6667,
+     "this_side": 3410
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 290.69,
+    "volume_24h_fp": 290.47,
+    "volume_fp": 290.69
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 0.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 290.69,
+    "volume_24h_fp": 290.47,
+    "volume_fp": 290.69
+   },
+   "fade_price": 0.34,
+   "first_seen_utc": "2026-12-06T14:50:24Z",
+   "game": "Marist vs Iona",
+   "game_surge_books": [],
+   "game_x": 1.3,
+   "key": "kalshi|KXNCAAMBGAME-26DEC06MRSTIONA|ml|1",
+   "lead_min": 179,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 39950,
+   "new_x": 0.89,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 290.69,
+      "volume_24h_fp": 290.47,
+      "volume_fp": 290.69
+     },
+     "game_normal": 83737,
+     "game_x": 1.3,
+     "normal": 45122,
+     "now": 108602,
+     "type": "ML",
+     "x": 2.41
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 102724.0,
+      "volume": 102724.0
+     },
+     "game_normal": 21744,
+     "game_x": 0.62,
+     "normal": 7279,
+     "now": 13388,
+     "type": "ML",
+     "x": 1.84
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 2219,
+     "game_x": 1.67,
+     "normal": 1177,
+     "now": 3710,
+     "type": "ML",
+     "x": 3.15
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.67,
+   "price_american": -203,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.67,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -210
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -210
+    },
+    "betrivers": {
+     "point": null,
+     "price": -235
+    },
+    "betus": {
+     "point": null,
+     "price": -210
+    },
+    "bovada": {
+     "point": null,
+     "price": -220
+    },
+    "circasports": {
+     "point": null,
+     "price": -220
+    },
+    "draftkings": {
+     "point": null,
+     "price": -218
+    },
+    "fanatics": {
+     "point": null,
+     "price": -215
+    },
+    "fanduel": {
+     "point": null,
+     "price": -200
+    },
+    "kalshi": {
+     "point": null,
+     "price": -203
+    },
+    "lowvig": {
+     "point": null,
+     "price": -210
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -228
+    },
+    "novig": {
+     "point": null,
+     "price": -199
+    },
+    "polymarket": {
+     "point": null,
+     "price": -203
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -203
+    },
+    "prophetx": {
+     "point": null,
+     "price": -200
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -220
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC06MRSTIONA-IONA"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Iona",
+   "side_label": "Iona",
+   "size_x": 2.41,
+   "start_source": "odds",
+   "start_utc": "2026-12-06T18:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "prophetx"
+   ],
+   "teams": [
+    "Marist",
+    "Iona"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-06T14:50:24Z",
    "base_depth": 105497,
    "best_price": 0.805,
@@ -14,8 +222,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.81,
-   "clv_cents": 0.0,
+   "close_price": 0.82,
+   "clv_cents": 1.0,
    "confirmed_after_min": 10,
    "date": "2026-12-06",
    "depth_by_book": {
@@ -50,6 +258,11 @@
     "open_interest_fp": 1400.0,
     "volume_24h_fp": 1400.0,
     "volume_fp": 1400.0
+   },
+   "ex_stats_close": {
+    "open_interest_fp": 1832.05,
+    "volume_24h_fp": 1824.51,
+    "volume_fp": 1832.05
    },
    "ex_stats_first": {
     "open_interest_fp": 204.05,
@@ -423,9 +636,9 @@
     "volume_fp": 29.1
    },
    "ex_stats_close": {
-    "open_interest_fp": 237.37,
-    "volume_24h_fp": 259.48,
-    "volume_fp": 263.99
+    "open_interest_fp": 237.95999999999998,
+    "volume_24h_fp": 289.07,
+    "volume_fp": 293.58
    },
    "ex_stats_first": {
     "open_interest_fp": 130.76,
@@ -613,9 +826,9 @@
     "volume_fp": 1.17
    },
    "ex_stats_close": {
-    "open_interest_fp": 8417.609999999999,
-    "volume_24h_fp": 8386.65,
-    "volume_fp": 8417.609999999999
+    "open_interest_fp": 8418.199999999999,
+    "volume_24h_fp": 8387.24,
+    "volume_fp": 8418.199999999999
    },
    "ex_stats_first": {
     "open_interest_fp": 8099.589999999999,
@@ -795,8 +1008,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.84,
-   "clv_cents": 0.0,
+   "close_price": 0.83,
+   "clv_cents": -1.0,
    "confirmed_after_min": 10,
    "date": "2026-12-06",
    "depth_by_book": {
@@ -1047,9 +1260,9 @@
     "volume_fp": 2.52
    },
    "ex_stats_close": {
-    "open_interest_fp": 1122.34,
-    "volume_24h_fp": 1006.01,
-    "volume_fp": 1174.7099999999998
+    "open_interest_fp": 1122.75,
+    "volume_24h_fp": 1006.42,
+    "volume_fp": 1175.12
    },
    "ex_stats_first": {
     "open_interest_fp": 1029.73,
@@ -1359,8 +1572,8 @@
     "volume": 29.0
    },
    "ex_stats_close": {
-    "openInterest": 69500.0,
-    "volume": 72461.0
+    "openInterest": 72545.0,
+    "volume": 75506.0
    },
    "ex_stats_first": {
     "openInterest": 13940.0,
@@ -1483,9 +1696,9 @@
     "volume_fp": 2.05
    },
    "ex_stats_close": {
-    "open_interest_fp": 8567.65,
-    "volume_24h_fp": 25440.879999999997,
-    "volume_fp": 25660.550000000003
+    "open_interest_fp": 9773.58,
+    "volume_24h_fp": 26646.809999999998,
+    "volume_fp": 26866.48
    },
    "ex_stats_first": {
     "open_interest_fp": 717.0,
@@ -1682,9 +1895,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 1273.0500000000002,
-    "volume_24h_fp": 1288.55,
-    "volume_fp": 1302.8200000000002
+    "open_interest_fp": 1331.21,
+    "volume_24h_fp": 1289.1399999999999,
+    "volume_fp": 1360.98
    },
    "ex_stats_first": {
     "open_interest_fp": 223.95,
@@ -1799,9 +2012,9 @@
     "volume_fp": 4.73
    },
    "ex_stats_close": {
-    "open_interest_fp": 2428.8199999999997,
-    "volume_24h_fp": 2120.59,
-    "volume_fp": 2548.96
+    "open_interest_fp": 2429.77,
+    "volume_24h_fp": 2121.54,
+    "volume_fp": 2549.91
    },
    "ex_stats_first": {
     "open_interest_fp": 1052.76,
@@ -1990,8 +2203,8 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 1413.61,
-    "volume_24h_fp": 1402.61,
-    "volume_fp": 1414.61
+    "volume_24h_fp": 1458.61,
+    "volume_fp": 1470.61
    },
    "ex_stats_first": {
     "open_interest_fp": 283.65,
@@ -2178,9 +2391,9 @@
     "volume_fp": 50.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 14869.470000000001,
-    "volume_24h_fp": 15427.35,
-    "volume_fp": 15564.19
+    "open_interest_fp": 14882.74,
+    "volume_24h_fp": 15440.62,
+    "volume_fp": 15577.460000000001
    },
    "ex_stats_first": {
     "open_interest_fp": 4600.14,
