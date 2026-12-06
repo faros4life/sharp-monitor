@@ -378,6 +378,46 @@ def _same_game(h, teams, sport, start_utc):
     return True
 
 
+# ---------------------------------------------------------------- Muse's tracker (Peter, Dec 6: "I want you to check tracker")
+# Peter's open bets from Muse's Live Bet Tracker - every status PENDING row, whatever the book - so a bet the bot cannot
+# read (Hard Rock) blocks the other side until it settles, not just for the 3-day manual-note window. The bot reads no
+# Gmail: Claude copies the nightly export's PENDING rows (games and sides only, no stakes) to the private runner repo
+# (holds/tracker_pending.json) and this reads that file through the registry credential. Matched by TEAM and date via
+# conflict() below, like the venue positions, so "Jaguars @ Bears" and "Jacksonville vs Chicago: Spread" are one game.
+# Unreadable -> None -> the run is blind and places nothing, exactly like an unreadable venue.
+TRACKER_PATH = os.environ.get("TRACKER_HOLDS_PATH", "") or "holds/tracker_pending.json"
+
+
+def tracker_rows_to_positions(rows):
+    out = []
+    for r in rows or []:
+        bet, game = str(r.get("bet") or "").strip(), str(r.get("game") or "").strip()
+        if not bet or not game:
+            continue
+        out.append({"book": "tracker", "game": game, "date": str(r.get("event_et") or "")[:10] or None,
+                    "mtype": _mtype_from_text(bet), "label": bet, "flip": False, "venue": r.get("book") or ""})
+    return out
+
+
+def tracker_positions():
+    try:
+        import registry
+        d, why = registry.read_json(TRACKER_PATH)
+        if d is None or not isinstance(d.get("rows"), list):
+            WHY["tracker"] = f"holds file unreadable ({why or 'no rows list'})"
+            return None
+        try:
+            sent = datetime.fromisoformat(str(d.get("export_sent_utc")).replace("Z", "+00:00"))
+            age = (datetime.now(sent.tzinfo) - sent).total_seconds() / 3600
+            WHY["tracker_partial"] = f"{len(d['rows'])} open, export {age:.0f}h old" + (" - STALE" if age > 30 else "")
+        except Exception:
+            WHY["tracker_partial"] = f"{len(d['rows'])} open, export age unknown"
+        return tracker_rows_to_positions(d["rows"])
+    except Exception as ex:
+        WHY["tracker"] = f"{type(ex).__name__}: {str(ex)[:60]}"
+        return None
+
+
 def conflict(al, mtype, side, teams, held_by_book):
     """('duplicate'|'conflict', book) from open positions on Kalshi/ProphetX/Polymarket US, else None.
     Spread and moneyline on the same team count as the same play; opposite team = conflict. Totals only vs totals."""
@@ -405,7 +445,7 @@ def conflict(al, mtype, side, teams, held_by_book):
 
 
 def status_line(held_by_book):
-    names = {"kalshi": "Kalshi", "prophetx": "ProphetX", "polymarket_us": "Polymarket US"}
+    names = {"kalshi": "Kalshi", "prophetx": "ProphetX", "polymarket_us": "Polymarket US", "tracker": "Muse tracker"}
     return ", ".join(f"{names[b]} " + (("checked" + (f" ({WHY[b + '_partial']})" if WHY.get(b + "_partial") else ""))
                                         if v is not None else f"unavailable ({WHY.get(b, '?')})")
                      for b, v in held_by_book.items())
