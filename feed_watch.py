@@ -68,7 +68,12 @@ def evaluate(now, feed, liq, exe, credits_left, quota=QUOTA, quota_cause=None, h
     bad = {}
     if health is not None:
         last = tp(health["last_fetch_ok_utc"]) if health.get("last_fetch_ok_utc") else None
-        if last is None:
+        # Dec 6: the monitor stops polling at midnight ET by design (its runs then record "no poll attempted"), so
+        # an ungated FEED_STALE fired every night at ~12:12 AM and "recovered" when polling resumed. Gated to active
+        # hours like FEED_GAP; a feed that fails to resume is caught at the start of the window.
+        if not active(now):
+            pass
+        elif last is None:
             bad["FEED_STALE"] = "the feed has never recorded a successful upstream fetch"
         elif (now - last) > timedelta(minutes=GAP_FEED_MIN):
             bad["FEED_STALE"] = (f"last SUCCESSFUL upstream fetch was "
