@@ -12,7 +12,7 @@
 # five-fold (Nov 13 / Nov 11 lessons in the workflow comments). Exit status = the LAST pass's, as the step had.
 set -o pipefail
 PASSES="${MONITOR_PASSES:-5}"
-BUDGET_S="${MONITOR_LOOP_S:-235}"
+BUDGET_S="${MONITOR_LOOP_S:-300}"   # 5 passes: the last starts at +240 s
 GAP_S="${MONITOR_GAP_S:-60}"
 FILES="alerts.json splits.json SPLITS.md hrscan.json odds_screen.json hr1_pushes.jsonl"
 t0=$(date +%s)

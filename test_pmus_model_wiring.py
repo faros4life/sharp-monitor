@@ -21,6 +21,7 @@ It also pins the FORWARD / HISTORICAL split, which is deliberate:
 A workflow moving between those lists should fail here and be an explicit decision, not a side effect.
 """
 import os
+import re
 
 import yaml
 
@@ -55,6 +56,11 @@ def runs_with_env(path, script):
         jenv = "PMUS_FEE_MODEL" in (j.get("env") or {})
         for st in (j.get("steps") or []):
             run = st.get("run") or ""
+            # Dec 6: a step may run a repo shell wrapper (sharp-monitor's monitor_loop.sh, one pass a minute); the env
+            # of the step that runs the wrapper is the env the script gets, so follow the wrapper one level down.
+            for w in re.findall(r"bash\s+(\S+\.sh)", run):
+                if os.path.exists(w):
+                    run += "\n" + open(w).read()
             if f"python -u {script}" in run or f"python {script}" in run:
                 found = True
                 if jenv or "PMUS_FEE_MODEL" in (st.get("env") or {}):
