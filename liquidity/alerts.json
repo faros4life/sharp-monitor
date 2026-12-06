@@ -1,6 +1,176 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-06T20:30:02Z",
+   "base_depth": 147327,
+   "best_price": 0.515,
+   "best_price_american": -106,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "novig",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.515,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 5,
+   "date": "2026-12-06",
+   "depth_by_book": {
+    "novig": {
+     "new_other_side": 8200,
+     "new_this_side": 47901,
+     "other_side": 93268,
+     "other_side_all_levels": 188467,
+     "ratio": 1.9,
+     "this_side": 173220,
+     "this_side_all_levels": 197222
+    }
+   },
+   "ex_stats_alert": {
+    "openInterest": 4623941.0,
+    "volume": 5268022.0
+   },
+   "ex_stats_change": {
+    "openInterest": 5991.0,
+    "volume": 5991.0
+   },
+   "ex_stats_first": {
+    "openInterest": 4617950.0,
+    "volume": 5262031.0
+   },
+   "fade_price": 0.49,
+   "first_seen_utc": "2026-12-06T20:25:13Z",
+   "game": "Buffalo Bills @ New England Patriots",
+   "game_surge_books": [],
+   "game_x": 1.47,
+   "key": "novig|{\"market_id\": \"01a20f53-5635-7e21-92f1-37b93d3e270c\", \"outcome_id\": \"01a20f53-5635-7e21-92f1-37c5b08f3588\"}",
+   "lead_min": 55,
+   "league": "NFL",
+   "line": 8.5,
+   "market": "spread",
+   "new_money": 47901,
+   "new_x": 0.37,
+   "norm_by_book": {
+    "novig": {
+     "ex_stats": {
+      "openInterest": 4623941.0,
+      "volume": 5268022.0
+     },
+     "game_normal": 133978,
+     "game_x": 1.47,
+     "normal": 130720,
+     "now": 197222,
+     "type": "SPREAD",
+     "x": 1.51
+    }
+   },
+   "norm_ready_books": 1,
+   "paper_only": false,
+   "price": 0.515,
+   "price_american": -106,
+   "price_rule": "ok",
+   "price_when_first_seen": 0.515,
+   "prices_by_book": {
+    "betmgm": {
+     "point": 8.5,
+     "price": -108
+    },
+    "betonlineag": {
+     "point": 8.5,
+     "price": -115
+    },
+    "betopenly": {
+     "point": 8.5,
+     "price": -104
+    },
+    "betrivers": {
+     "point": 8.5,
+     "price": -112
+    },
+    "betus": {
+     "point": 9.0,
+     "price": -120
+    },
+    "bovada": {
+     "point": 8.0,
+     "price": -112
+    },
+    "circasports": {
+     "point": 8.0,
+     "price": -110
+    },
+    "draftkings": {
+     "point": 8.5,
+     "price": -115
+    },
+    "fanatics": {
+     "point": 8.0,
+     "price": -110
+    },
+    "fanduel": {
+     "point": 8.5,
+     "price": -110
+    },
+    "kalshi": {
+     "point": 7.5,
+     "price": 108
+    },
+    "lowvig": {
+     "point": 8.5,
+     "price": -112
+    },
+    "mybookieag": {
+     "point": 9.0,
+     "price": -115
+    },
+    "novig": {
+     "point": 8.5,
+     "price": -106
+    },
+    "polymarket": {
+     "point": 8.5,
+     "price": -104
+    },
+    "prophetx": {
+     "point": 8.5,
+     "price": -107
+    },
+    "williamhill_us": {
+     "point": 8.5,
+     "price": -112
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "market_id": "01a20f53-5635-7e21-92f1-37b93d3e270c",
+    "outcome_id": "01a20f53-5635-7e21-92f1-37c5b08f3588"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "no_match",
+   "sharp_agree": [
+    "New England Patriots +9.5 (-110)"
+   ],
+   "sharp_oppose": [],
+   "side": "New England Patriots",
+   "side_label": "NE +8.5 (8.5)",
+   "size_x": 1.51,
+   "start_source": "odds",
+   "start_utc": "2026-12-06T21:25:00Z",
+   "surge_books": [],
+   "teams": [
+    "Buffalo Bills",
+    "New England Patriots"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-06T20:25:13Z",
    "base_depth": 10855,
    "best_price": 0.5076,
@@ -377,9 +547,9 @@
     "volume_fp": 254.31
    },
    "ex_stats_close": {
-    "open_interest_fp": 15900.57,
+    "open_interest_fp": 16255.35,
     "volume_24h_fp": 16586.620000000003,
-    "volume_fp": 17504.59
+    "volume_fp": 17872.809999999998
    },
    "ex_stats_first": {
     "open_interest_fp": 15523.99,
@@ -974,9 +1144,9 @@
     "volume_fp": 104.55
    },
    "ex_stats_close": {
-    "open_interest_fp": 18277.58,
+    "open_interest_fp": 18509.14,
     "volume_24h_fp": 17321.050000000003,
-    "volume_fp": 18533.190000000002
+    "volume_fp": 18793.92
    },
    "ex_stats_first": {
     "open_interest_fp": 16674.16,
@@ -1192,8 +1362,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 11577733.0,
-    "volume": 12629720.0
+    "openInterest": 11591940.0,
+    "volume": 12649110.0
    },
    "ex_stats_first": {
     "openInterest": 11355840.0,
@@ -1410,8 +1580,8 @@
     "volume": 420174.0
    },
    "ex_stats_close": {
-    "openInterest": 8257773.0,
-    "volume": 9429598.0
+    "openInterest": 8269281.0,
+    "volume": 9441106.0
    },
    "ex_stats_first": {
     "openInterest": 7125228.0,
@@ -2201,8 +2371,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.5,
-   "clv_cents": 0.5,
+   "close_price": 0.495,
+   "clv_cents": 0.0,
    "confirmed_after_min": 3,
    "date": "2026-12-06",
    "depth_by_book": {
@@ -2237,8 +2407,8 @@
     "volume": 22801.0
    },
    "ex_stats_close": {
-    "openInterest": 14500909.0,
-    "volume": 16135245.0
+    "openInterest": 14724580.0,
+    "volume": 16358916.0
    },
    "ex_stats_first": {
     "openInterest": 13195110.0,
@@ -2440,8 +2610,8 @@
     "volume": 7794.0
    },
    "ex_stats_close": {
-    "openInterest": 7310677.0,
-    "volume": 8511557.0
+    "openInterest": 7351881.0,
+    "volume": 8557456.0
    },
    "ex_stats_first": {
     "openInterest": 5716673.0,
@@ -2621,8 +2791,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 4149624.0,
-    "volume": 4789474.0
+    "openInterest": 4154374.0,
+    "volume": 4794224.0
    },
    "ex_stats_first": {
     "openInterest": 3504460.0,
@@ -2786,8 +2956,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.52,
-   "clv_cents": -0.5,
+   "close_price": 0.525,
+   "clv_cents": 0.0,
    "confirmed_after_min": 3,
    "date": "2026-12-06",
    "depth_by_book": {
@@ -2810,8 +2980,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 2828808.0,
-    "volume": 2941177.0
+    "openInterest": 2869770.0,
+    "volume": 2983139.0
    },
    "ex_stats_first": {
     "openInterest": 1991724.0,
@@ -2985,8 +3155,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 4617950.0,
-    "volume": 5262031.0
+    "openInterest": 4623941.0,
+    "volume": 5268022.0
    },
    "ex_stats_first": {
     "openInterest": 3384658.0,
@@ -3138,8 +3308,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.5,
-   "clv_cents": 0.0,
+   "close_price": 0.495,
+   "clv_cents": -0.5,
    "confirmed_after_min": 7,
    "date": "2026-12-07",
    "depth_by_book": {
@@ -3383,8 +3553,8 @@
     "volume": 4656.0
    },
    "ex_stats_close": {
-    "openInterest": 11577733.0,
-    "volume": 12629720.0
+    "openInterest": 11591940.0,
+    "volume": 12649110.0
    },
    "ex_stats_first": {
     "openInterest": 11188095.0,
@@ -3597,8 +3767,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 4149624.0,
-    "volume": 4789474.0
+    "openInterest": 4154374.0,
+    "volume": 4794224.0
    },
    "ex_stats_first": {
     "openInterest": 3459764.0,
@@ -3940,7 +4110,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 5,
+   "settle_tries": 6,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Washington Commanders",
@@ -4132,7 +4302,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 5,
+   "settle_tries": 6,
    "sharp_agree": [
     "Under 42.5 (-104)"
    ],
@@ -4202,9 +4372,9 @@
     "volume_fp": 39.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 15900.57,
+    "open_interest_fp": 16255.35,
     "volume_24h_fp": 16586.620000000003,
-    "volume_fp": 17504.59
+    "volume_fp": 17872.809999999998
    },
    "ex_stats_first": {
     "open_interest_fp": 9549.810000000001,
@@ -4423,9 +4593,9 @@
     "volume_fp": 2898.56
    },
    "ex_stats_close": {
-    "open_interest_fp": 259831.28,
+    "open_interest_fp": 266256.62,
     "volume_24h_fp": 257611.6,
-    "volume_fp": 312795.78
+    "volume_fp": 319227.88
    },
    "ex_stats_first": {
     "open_interest_fp": 214700.66,
@@ -4736,7 +4906,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [
     "Cleveland Browns +7.5 (-115)"
    ],
@@ -4951,7 +5121,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Detroit Lions",
@@ -5155,7 +5325,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [
     "Over 46.5 (-117)"
@@ -5369,7 +5539,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Chicago Bears",
@@ -5582,7 +5752,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "San Francisco 49ers",
@@ -5804,7 +5974,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Atlanta",
@@ -5969,7 +6139,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "New York Giants",
@@ -6034,9 +6204,9 @@
     "volume_fp": 1089.84
    },
    "ex_stats_close": {
-    "open_interest_fp": 397882.42,
+    "open_interest_fp": 399700.42,
     "volume_24h_fp": 137781.77,
-    "volume_fp": 451619.88
+    "volume_fp": 454279.47
    },
    "ex_stats_first": {
     "open_interest_fp": 315695.17,
@@ -6677,8 +6847,8 @@
     "volume": 1087.0
    },
    "ex_stats_close": {
-    "openInterest": 7881290.0,
-    "volume": 9158704.0
+    "openInterest": 7886726.0,
+    "volume": 9164140.0
    },
    "ex_stats_first": {
     "openInterest": 7743014.0,
@@ -6894,9 +7064,9 @@
     "volume_fp": 126.86
    },
    "ex_stats_close": {
-    "open_interest_fp": 235134.62,
+    "open_interest_fp": 235840.54,
     "volume_24h_fp": 259372.95,
-    "volume_fp": 319845.02
+    "volume_fp": 323637.42
    },
    "ex_stats_first": {
     "open_interest_fp": 189045.02,
@@ -7212,7 +7382,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "UNDER",
@@ -7404,7 +7574,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Tampa Bay Buccaneers",
@@ -7609,7 +7779,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "New York G",
@@ -7815,7 +7985,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Atlanta Falcons",
@@ -8861,7 +9031,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Cincinnati Bengals",
@@ -9076,7 +9246,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Atlanta Falcons",
@@ -9273,7 +9443,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Chicago Bears",
@@ -9344,9 +9514,9 @@
     "volume_fp": 417.97
    },
    "ex_stats_close": {
-    "open_interest_fp": 516622.32,
+    "open_interest_fp": 529170.79,
     "volume_24h_fp": 233665.88,
-    "volume_fp": 598284.71
+    "volume_fp": 610853.0
    },
    "ex_stats_first": {
     "open_interest_fp": 423663.69,
@@ -9663,7 +9833,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Green Bay Packers",
@@ -9881,7 +10051,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [
     "Over 43.5 (-115)"
    ],
@@ -10086,7 +10256,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "San Francisco",
@@ -10155,9 +10325,9 @@
     "volume_fp": 24.09
    },
    "ex_stats_close": {
-    "open_interest_fp": 328136.77,
+    "open_interest_fp": 330503.46,
     "volume_24h_fp": 310195.55,
-    "volume_fp": 353337.5
+    "volume_fp": 355842.6
    },
    "ex_stats_first": {
     "open_interest_fp": 117543.8,
@@ -10534,7 +10704,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "UNDER",
@@ -10717,7 +10887,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "OVER",
@@ -10931,7 +11101,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Detroit Lions",
@@ -11000,9 +11170,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 42765.68,
+    "open_interest_fp": 42888.630000000005,
     "volume_24h_fp": 42406.630000000005,
-    "volume_fp": 43289.82
+    "volume_fp": 43412.77
    },
    "ex_stats_first": {
     "open_interest_fp": 2166.1800000000003,
@@ -11343,7 +11513,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Los Angeles Chargers",
@@ -11502,7 +11672,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Los Angeles Chargers",
@@ -11705,7 +11875,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Cleveland",
@@ -12345,7 +12515,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Jacksonville Jaguars",
@@ -12550,7 +12720,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "OVER",
@@ -12607,9 +12777,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 103903.3,
+    "open_interest_fp": 103913.77,
     "volume_24h_fp": 100396.18,
-    "volume_fp": 107957.26
+    "volume_fp": 108232.34
    },
    "ex_stats_first": {
     "open_interest_fp": 17704.91,
@@ -12932,7 +13102,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Washington",
@@ -13001,9 +13171,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 193328.04,
+    "open_interest_fp": 193374.07,
     "volume_24h_fp": 24003.88,
-    "volume_fp": 198848.35
+    "volume_fp": 198894.38
    },
    "ex_stats_first": {
     "open_interest_fp": 176091.72,
@@ -13216,9 +13386,9 @@
     "volume_fp": 1052.6
    },
    "ex_stats_close": {
-    "open_interest_fp": 50551.92,
+    "open_interest_fp": 51218.59,
     "volume_24h_fp": 44795.520000000004,
-    "volume_fp": 56436.740000000005
+    "volume_fp": 57103.41
    },
    "ex_stats_first": {
     "open_interest_fp": 15356.18,
@@ -13430,9 +13600,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 536796.36,
+    "open_interest_fp": 537589.6,
     "volume_24h_fp": 335333.53,
-    "volume_fp": 538680.43
+    "volume_fp": 539473.67
    },
    "ex_stats_first": {
     "open_interest_fp": 203234.52,
@@ -13637,9 +13807,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 19019.160000000003,
+    "open_interest_fp": 19091.32,
     "volume_24h_fp": 18272.32,
-    "volume_fp": 19503.97
+    "volume_fp": 19576.13
    },
    "ex_stats_first": {
     "open_interest_fp": 1249.6,
@@ -14112,7 +14282,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "San Francisco 49ers",
@@ -14298,9 +14468,9 @@
     "volume_fp": 271.79
    },
    "ex_stats_close": {
-    "open_interest_fp": 50551.92,
+    "open_interest_fp": 51218.59,
     "volume_24h_fp": 44795.520000000004,
-    "volume_fp": 56436.740000000005
+    "volume_fp": 57103.41
    },
    "ex_stats_first": {
     "open_interest_fp": 11652.82,
@@ -14513,9 +14683,9 @@
     "volume_fp": 462.44
    },
    "ex_stats_close": {
-    "open_interest_fp": 997022.8999999999,
+    "open_interest_fp": 1002569.06,
     "volume_24h_fp": 461511.13,
-    "volume_fp": 1054475.05
+    "volume_fp": 1060260.76
    },
    "ex_stats_first": {
     "open_interest_fp": 580676.74,
@@ -14725,9 +14895,9 @@
     "volume_fp": 35999.25
    },
    "ex_stats_close": {
-    "open_interest_fp": 137569.51,
+    "open_interest_fp": 140618.78,
     "volume_24h_fp": 116590.18,
-    "volume_fp": 164138.08
+    "volume_fp": 168505.62
    },
    "ex_stats_first": {
     "open_interest_fp": 41485.95,
@@ -14918,9 +15088,9 @@
     "volume_fp": 16.98
    },
    "ex_stats_close": {
-    "open_interest_fp": 121647.40000000001,
+    "open_interest_fp": 123112.48999999999,
     "volume_24h_fp": 125043.76000000001,
-    "volume_fp": 159161.37
+    "volume_fp": 160626.46000000002
    },
    "ex_stats_first": {
     "open_interest_fp": 47417.799999999996,
@@ -15255,7 +15425,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "San Francisco 49ers",
@@ -15326,9 +15496,9 @@
     "volume_fp": 84.62
    },
    "ex_stats_close": {
-    "open_interest_fp": 328136.77,
+    "open_interest_fp": 330503.46,
     "volume_24h_fp": 310195.55,
-    "volume_fp": 353337.5
+    "volume_fp": 355842.6
    },
    "ex_stats_first": {
     "open_interest_fp": 45819.6,
@@ -15663,7 +15833,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "New York Giants",
@@ -15934,9 +16104,9 @@
     "volume_fp": 26.88
    },
    "ex_stats_close": {
-    "open_interest_fp": 91927.29999999999,
+    "open_interest_fp": 92027.62999999999,
     "volume_24h_fp": 90298.63,
-    "volume_fp": 140392.44
+    "volume_fp": 140825.43
    },
    "ex_stats_first": {
     "open_interest_fp": 31521.11,
@@ -16478,7 +16648,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Cleveland Browns",
@@ -17989,7 +18159,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "UNDER",
@@ -18052,9 +18222,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 93183.31,
+    "open_interest_fp": 93961.68,
     "volume_24h_fp": 76175.58,
-    "volume_fp": 123105.23
+    "volume_fp": 123883.6
    },
    "ex_stats_first": {
     "open_interest_fp": 35939.47,
@@ -18453,9 +18623,9 @@
     "volume_fp": 45.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 192310.34,
+    "open_interest_fp": 192559.58,
     "volume_24h_fp": 140150.4,
-    "volume_fp": 207267.54
+    "volume_fp": 207516.78
    },
    "ex_stats_first": {
     "open_interest_fp": 57482.72,
@@ -18646,9 +18816,9 @@
     "volume_fp": 656.53
    },
    "ex_stats_close": {
-    "open_interest_fp": 997022.8999999999,
+    "open_interest_fp": 1002569.06,
     "volume_24h_fp": 461511.13,
-    "volume_fp": 1054475.05
+    "volume_fp": 1060260.76
    },
    "ex_stats_first": {
     "open_interest_fp": 558280.67,
@@ -18869,7 +19039,7 @@
    },
    "ex_stats_close": {
     "openInterest": 9297953.0,
-    "volume": 10096976.0
+    "volume": 10101187.0
    },
    "ex_stats_first": {
     "openInterest": 791262.0,
@@ -19730,8 +19900,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 36789546.0,
-    "volume": 39672660.0
+    "openInterest": 36819207.0,
+    "volume": 39702321.0
    },
    "ex_stats_first": {
     "openInterest": 8513438.0,
@@ -20158,9 +20328,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 194569.79,
+    "open_interest_fp": 194605.79,
     "volume_24h_fp": 190702.75,
-    "volume_fp": 198840.12
+    "volume_fp": 199003.81
    },
    "ex_stats_first": {
     "open_interest_fp": 6779.47,
@@ -21046,7 +21216,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "New York Giants",
@@ -21113,8 +21283,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 10714080.0,
-    "volume": 12012998.0
+    "openInterest": 10718421.0,
+    "volume": 12017339.0
    },
    "ex_stats_first": {
     "openInterest": 1980961.0,
@@ -21564,7 +21734,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "San Francisco",
@@ -22883,7 +23053,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "San Francisco 49ers",
@@ -24078,7 +24248,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Chicago",
@@ -24515,7 +24685,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Chicago Bears",
@@ -26783,7 +26953,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Washington Commanders",
@@ -27385,7 +27555,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Los Angeles C",
@@ -29994,7 +30164,7 @@
    },
    "ex_stats_close": {
     "openInterest": 9297953.0,
-    "volume": 10096976.0
+    "volume": 10101187.0
    },
    "ex_stats_first": {
     "openInterest": 734917.0,
@@ -32886,7 +33056,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Tampa Bay Buccaneers",
@@ -34533,7 +34703,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Green Bay",
@@ -34744,7 +34914,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Detroit",
@@ -36039,7 +36209,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Tampa Bay",
@@ -36469,7 +36639,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "OVER",
@@ -36670,7 +36840,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "OVER",
@@ -36892,7 +37062,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "San Francisco",
@@ -37315,9 +37485,9 @@
     "volume_fp": 2.65
    },
    "ex_stats_close": {
-    "open_interest_fp": 413958.83999999997,
+    "open_interest_fp": 423530.28,
     "volume_24h_fp": 291159.88,
-    "volume_fp": 455631.28
+    "volume_fp": 465630.42000000004
    },
    "ex_stats_first": {
     "open_interest_fp": 120590.15,
@@ -37692,7 +37862,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Green Bay Packers",
@@ -38139,7 +38309,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Cincinnati Bengals",
@@ -38361,7 +38531,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Detroit Lions",
@@ -38587,7 +38757,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Washington",
@@ -38814,7 +38984,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Cincinnati",
@@ -38871,9 +39041,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 147244.27,
+    "open_interest_fp": 150842.75,
     "volume_24h_fp": 72554.5,
-    "volume_fp": 149898.65
+    "volume_fp": 153497.13
    },
    "ex_stats_first": {
     "open_interest_fp": 63906.8,
@@ -39063,9 +39233,9 @@
     "volume_fp": 70.47
    },
    "ex_stats_close": {
-    "open_interest_fp": 688350.0,
+    "open_interest_fp": 708985.45,
     "volume_24h_fp": 472884.56,
-    "volume_fp": 735261.68
+    "volume_fp": 756048.52
    },
    "ex_stats_first": {
     "open_interest_fp": 191175.68,
@@ -39281,9 +39451,9 @@
     "volume_fp": 2553.44
    },
    "ex_stats_close": {
-    "open_interest_fp": 324928.44999999995,
+    "open_interest_fp": 325950.94,
     "volume_24h_fp": 281830.59,
-    "volume_fp": 377049.56
+    "volume_fp": 378085.18
    },
    "ex_stats_first": {
     "open_interest_fp": 32457.95,
@@ -39802,7 +39972,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "New York G",
@@ -39871,9 +40041,9 @@
     "volume_fp": 8437.64
    },
    "ex_stats_close": {
-    "open_interest_fp": 880931.67,
+    "open_interest_fp": 892971.83,
     "volume_24h_fp": 603379.96,
-    "volume_fp": 970879.26
+    "volume_fp": 986248.5800000001
    },
    "ex_stats_first": {
     "open_interest_fp": 214759.65000000002,
