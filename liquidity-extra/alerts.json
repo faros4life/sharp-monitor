@@ -1,6 +1,408 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-06T17:40:27Z",
+   "base_depth": 141118,
+   "best_price": 0.7,
+   "best_price_american": -233,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.7,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-06",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 32836,
+     "new_this_side": 106642,
+     "other_side": 46468,
+     "other_side_all_levels": 101254,
+     "ratio": 2.4,
+     "this_side": 113640,
+     "this_side_all_levels": 250846
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "NIAG (0)",
+     "price": 0.7,
+     "this_side": 15495
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Niagara",
+     "price": 0.7059,
+     "this_side": 7577
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 1381.6399999999999,
+    "volume_24h_fp": 1348.3899999999999,
+    "volume_fp": 1381.6399999999999
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 11.0,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 11.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 1370.6399999999999,
+    "volume_24h_fp": 1348.3899999999999,
+    "volume_fp": 1370.6399999999999
+   },
+   "fade_price": 0.31,
+   "first_seen_utc": "2026-12-06T17:30:43Z",
+   "game": "Rider vs Niagara",
+   "game_surge_books": [],
+   "game_x": 1.87,
+   "key": "kalshi|KXNCAAMBGAME-26DEC06RIDNIAG|ml|1",
+   "lead_min": 80,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 106642,
+   "new_x": 1.98,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 1381.6399999999999,
+      "volume_24h_fp": 1348.3899999999999,
+      "volume_fp": 1381.6399999999999
+     },
+     "game_normal": 134057,
+     "game_x": 1.87,
+     "normal": 53911,
+     "now": 250846,
+     "type": "ML",
+     "x": 4.65
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 42331.0,
+      "volume": 43886.0
+     },
+     "game_normal": 32112,
+     "game_x": 1.18,
+     "normal": 8963,
+     "now": 38016,
+     "type": "ML",
+     "x": 4.24
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 5223,
+     "game_x": 1.52,
+     "normal": 1627,
+     "now": 7924,
+     "type": "ML",
+     "x": 4.87
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.7,
+   "price_american": -233,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.7,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -250
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -250
+    },
+    "betopenly": {
+     "point": null,
+     "price": -246
+    },
+    "betrivers": {
+     "point": null,
+     "price": -275
+    },
+    "betus": {
+     "point": null,
+     "price": -250
+    },
+    "bovada": {
+     "point": null,
+     "price": -250
+    },
+    "circasports": {
+     "point": null,
+     "price": -250
+    },
+    "draftkings": {
+     "point": null,
+     "price": -250
+    },
+    "fanatics": {
+     "point": null,
+     "price": -245
+    },
+    "fanduel": {
+     "point": null,
+     "price": -245
+    },
+    "kalshi": {
+     "point": null,
+     "price": -233
+    },
+    "lowvig": {
+     "point": null,
+     "price": -250
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -255
+    },
+    "novig": {
+     "point": null,
+     "price": -233
+    },
+    "polymarket": {
+     "point": null,
+     "price": -245
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -233
+    },
+    "prophetx": {
+     "point": null,
+     "price": -240
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -250
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC06RIDNIAG-NIAG"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "novig"
+   ],
+   "second_book_fresh": false,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Niagara",
+   "side_label": "Niagara",
+   "size_x": 4.65,
+   "start_source": "odds",
+   "start_utc": "2026-12-06T19:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "Rider",
+    "Niagara"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-12-06T17:40:27Z",
+   "base_depth": 191618,
+   "best_price": 0.771,
+   "best_price_american": -337,
+   "best_price_book": "prophetx",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.76,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-06",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 22368,
+     "new_this_side": 94021,
+     "other_side": 26836,
+     "other_side_all_levels": 69462,
+     "ratio": 4.9,
+     "this_side": 132041,
+     "this_side_all_levels": 285736
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Air Force",
+     "price": 0.7674,
+     "this_side": 3183
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 5238.87,
+    "volume_24h_fp": 4397.32,
+    "volume_fp": 5250.6
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 809.87,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 809.87
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 4429.0,
+    "volume_24h_fp": 4397.32,
+    "volume_fp": 4440.73
+   },
+   "fade_price": 0.25,
+   "first_seen_utc": "2026-12-06T17:30:43Z",
+   "game": "Navy vs Air Force",
+   "game_surge_books": [],
+   "game_x": 1.82,
+   "key": "kalshi|KXNCAAMBGAME-26DEC06NAVYAFA|ml|1",
+   "lead_min": 80,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 94021,
+   "new_x": 1.74,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 5238.87,
+      "volume_24h_fp": 4397.32,
+      "volume_fp": 5250.6
+     },
+     "game_normal": 156850,
+     "game_x": 1.82,
+     "normal": 53911,
+     "now": 285736,
+     "type": "ML",
+     "x": 5.3
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 2938,
+     "game_x": 1.09,
+     "normal": 1627,
+     "now": 3193,
+     "type": "ML",
+     "x": 1.96
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.76,
+   "price_american": -317,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.76,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -350
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -350
+    },
+    "betopenly": {
+     "point": null,
+     "price": -315
+    },
+    "betrivers": {
+     "point": null,
+     "price": -500
+    },
+    "bovada": {
+     "point": null,
+     "price": -360
+    },
+    "circasports": {
+     "point": null,
+     "price": -365
+    },
+    "draftkings": {
+     "point": null,
+     "price": -355
+    },
+    "fanatics": {
+     "point": null,
+     "price": -350
+    },
+    "fanduel": {
+     "point": null,
+     "price": -400
+    },
+    "kalshi": {
+     "point": null,
+     "price": -317
+    },
+    "lowvig": {
+     "point": null,
+     "price": -350
+    },
+    "novig": {
+     "point": null,
+     "price": -326
+    },
+    "polymarket": {
+     "point": null,
+     "price": -335
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -335
+    },
+    "prophetx": {
+     "point": null,
+     "price": -330
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -355
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC06NAVYAFA-AFA"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [
+    "Air Force Falcons -7.5 (-120)"
+   ],
+   "sharp_oppose": [],
+   "side": "Air Force",
+   "side_label": "Air Force",
+   "size_x": 5.3,
+   "start_source": "odds",
+   "start_utc": "2026-12-06T19:00:00Z",
+   "surge_books": [
+    "kalshi"
+   ],
+   "teams": [
+    "Navy",
+    "Air Force"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-06T16:20:22Z",
    "base_depth": 99587,
    "best_price": 0.4835,
@@ -230,9 +632,9 @@
     "volume_fp": 38.82
    },
    "ex_stats_close": {
-    "open_interest_fp": 2636.66,
+    "open_interest_fp": 3481.55,
     "volume_24h_fp": 2621.66,
-    "volume_fp": 2639.66
+    "volume_fp": 3484.55
    },
    "ex_stats_first": {
     "open_interest_fp": 1693.0100000000002,
@@ -429,9 +831,9 @@
     "volume_fp": 32.5
    },
    "ex_stats_close": {
-    "open_interest_fp": 5173.360000000001,
+    "open_interest_fp": 5219.51,
     "volume_24h_fp": 5315.15,
-    "volume_fp": 5315.15
+    "volume_fp": 5361.3
    },
    "ex_stats_first": {
     "open_interest_fp": 4679.2699999999995,
@@ -640,9 +1042,9 @@
     "volume_fp": 3979.98
    },
    "ex_stats_close": {
-    "open_interest_fp": 56538.9,
+    "open_interest_fp": 56549.58,
     "volume_24h_fp": 57743.32,
-    "volume_fp": 57743.32
+    "volume_fp": 57754.0
    },
    "ex_stats_first": {
     "open_interest_fp": 28839.87,
@@ -822,9 +1224,9 @@
     "volume_fp": 31.39
    },
    "ex_stats_close": {
-    "open_interest_fp": 1826.06,
+    "open_interest_fp": 1826.7,
     "volume_24h_fp": 1805.33,
-    "volume_fp": 1828.79
+    "volume_fp": 1829.43
    },
    "ex_stats_first": {
     "open_interest_fp": 1460.57,
@@ -1418,8 +1820,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.82,
-   "clv_cents": 1.5,
+   "close_price": 0.815,
+   "clv_cents": 1.0,
    "confirmed_after_min": 10,
    "date": "2026-12-06",
    "depth_by_book": {
@@ -1628,8 +2030,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.845,
-   "clv_cents": 0.0,
+   "close_price": 0.85,
+   "clv_cents": 0.5,
    "confirmed_after_min": 10,
    "date": "2026-12-06",
    "depth_by_book": {
@@ -1664,8 +2066,8 @@
     "volume": 25190.0
    },
    "ex_stats_close": {
-    "openInterest": 822338.0,
-    "volume": 873935.0
+    "openInterest": 891437.0,
+    "volume": 1006967.0
    },
    "ex_stats_first": {
     "openInterest": 710581.0,
@@ -1871,8 +2273,8 @@
     "volume": 6292.0
    },
    "ex_stats_close": {
-    "openInterest": 367960.0,
-    "volume": 420179.0
+    "openInterest": 460748.0,
+    "volume": 512967.0
    },
    "ex_stats_first": {
     "openInterest": 188660.0,
@@ -2026,8 +2428,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.67,
-   "clv_cents": 0.0,
+   "close_price": 0.66,
+   "clv_cents": -1.0,
    "confirmed_after_min": 10,
    "date": "2026-12-06",
    "depth_by_book": {
@@ -2280,9 +2682,9 @@
     "volume_fp": 1400.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 2115.04,
+    "open_interest_fp": 2144.71,
     "volume_24h_fp": 2101.5,
-    "volume_fp": 2115.04
+    "volume_fp": 2144.71
    },
    "ex_stats_first": {
     "open_interest_fp": 204.05,
@@ -2476,9 +2878,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 1242.17,
+    "open_interest_fp": 1271.68,
     "volume_24h_fp": 1244.79,
-    "volume_fp": 1244.79
+    "volume_fp": 1274.3
    },
    "ex_stats_first": {
     "open_interest_fp": 289.26,
@@ -2849,9 +3251,9 @@
     "volume_fp": 1.17
    },
    "ex_stats_close": {
-    "open_interest_fp": 11347.95,
+    "open_interest_fp": 11401.16,
     "volume_24h_fp": 11316.99,
-    "volume_fp": 11347.95
+    "volume_fp": 11401.16
    },
    "ex_stats_first": {
     "open_interest_fp": 8099.589999999999,
@@ -3069,9 +3471,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 3083.63,
+    "open_interest_fp": 3136.15,
     "volume_24h_fp": 3078.38,
-    "volume_fp": 3609.0099999999998
+    "volume_fp": 3661.5299999999997
    },
    "ex_stats_first": {
     "open_interest_fp": 1989.85,
@@ -3283,9 +3685,9 @@
     "volume_fp": 2.52
    },
    "ex_stats_close": {
-    "open_interest_fp": 2869.51,
+    "open_interest_fp": 3006.71,
     "volume_24h_fp": 2777.74,
-    "volume_fp": 2956.51
+    "volume_fp": 3229.0699999999997
    },
    "ex_stats_first": {
     "open_interest_fp": 1029.73,
@@ -3595,8 +3997,8 @@
     "volume": 29.0
    },
    "ex_stats_close": {
-    "openInterest": 115472.0,
-    "volume": 118433.0
+    "openInterest": 118222.0,
+    "volume": 121183.0
    },
    "ex_stats_first": {
     "openInterest": 13940.0,
@@ -4035,9 +4437,9 @@
     "volume_fp": 4.73
    },
    "ex_stats_close": {
-    "open_interest_fp": 9015.93,
+    "open_interest_fp": 9101.88,
     "volume_24h_fp": 8673.17,
-    "volume_fp": 9136.07
+    "volume_fp": 9244.66
    },
    "ex_stats_first": {
     "open_interest_fp": 1052.76,
@@ -4225,9 +4627,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 1828.1499999999999,
+    "open_interest_fp": 1861.94,
     "volume_24h_fp": 1917.1499999999999,
-    "volume_fp": 1929.1499999999999
+    "volume_fp": 1962.94
    },
    "ex_stats_first": {
     "open_interest_fp": 283.65,
@@ -4414,9 +4816,9 @@
     "volume_fp": 50.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 15061.140000000001,
+    "open_interest_fp": 15159.44,
     "volume_24h_fp": 15584.47,
-    "volume_fp": 15757.33
+    "volume_fp": 15855.63
    },
    "ex_stats_first": {
     "open_interest_fp": 4600.14,
