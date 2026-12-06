@@ -1,6 +1,1009 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-06T15:20:23Z",
+   "base_depth": 20102,
+   "best_price": 0.81,
+   "best_price_american": -426,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "novig",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.81,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-06",
+   "depth_by_book": {
+    "kalshi": {
+     "heavier_side": true,
+     "label": "Vanderbilt",
+     "price": 0.81,
+     "this_side": 122333
+    },
+    "novig": {
+     "new_other_side": 3611,
+     "new_this_side": 32241,
+     "other_side": 3732,
+     "other_side_all_levels": 8653,
+     "ratio": 4.6,
+     "this_side": 17263,
+     "this_side_all_levels": 52540
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Vanderbilt",
+     "price": 0.8095,
+     "this_side": 4696
+    }
+   },
+   "ex_stats_alert": {
+    "openInterest": 131554.0,
+    "volume": 131754.0
+   },
+   "ex_stats_change": {
+    "openInterest": 0.0,
+    "volume": 0.0
+   },
+   "ex_stats_first": {
+    "openInterest": 131554.0,
+    "volume": 131754.0
+   },
+   "fade_price": 0.2,
+   "first_seen_utc": "2026-12-06T15:10:32Z",
+   "game": "Vanderbilt @ California",
+   "game_surge_books": [],
+   "game_x": 1.68,
+   "key": "novig|{\"market_id\": \"01a23e91-d277-7980-97f7-b6ed58f8047d\", \"outcome_id\": \"01a23e91-d277-7980-97f7-b70840713d46\"}",
+   "lead_min": 580,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 32241,
+   "new_x": 4.39,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 2554.46,
+      "volume_24h_fp": 2240.1400000000003,
+      "volume_fp": 2674.6
+     },
+     "game_normal": 180932,
+     "game_x": 1.42,
+     "normal": 45739,
+     "now": 256921,
+     "type": "ML",
+     "x": 5.62
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 131554.0,
+      "volume": 131754.0
+     },
+     "game_normal": 31352,
+     "game_x": 1.68,
+     "normal": 7342,
+     "now": 52540,
+     "type": "ML",
+     "x": 7.16
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 4512,
+     "game_x": 1.05,
+     "normal": 1208,
+     "now": 4716,
+     "type": "ML",
+     "x": 3.9
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.81,
+   "price_american": -426,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.81,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -475
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -425
+    },
+    "betopenly": {
+     "point": null,
+     "price": -454
+    },
+    "betrivers": {
+     "point": null,
+     "price": -560
+    },
+    "betus": {
+     "point": null,
+     "price": -425
+    },
+    "bovada": {
+     "point": null,
+     "price": -510
+    },
+    "circasports": {
+     "point": null,
+     "price": -500
+    },
+    "draftkings": {
+     "point": null,
+     "price": -500
+    },
+    "fanatics": {
+     "point": null,
+     "price": -475
+    },
+    "fanduel": {
+     "point": null,
+     "price": -465
+    },
+    "kalshi": {
+     "point": null,
+     "price": -426
+    },
+    "lowvig": {
+     "point": null,
+     "price": -425
+    },
+    "novig": {
+     "point": null,
+     "price": -426
+    },
+    "polymarket": {
+     "point": null,
+     "price": -426
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -426
+    },
+    "prophetx": {
+     "point": null,
+     "price": -425
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -480
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "market_id": "01a23e91-d277-7980-97f7-b6ed58f8047d",
+    "outcome_id": "01a23e91-d277-7980-97f7-b70840713d46"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "kalshi"
+   ],
+   "second_book_fresh": true,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Vanderbilt",
+   "side_label": "VAN (0)",
+   "size_x": 7.16,
+   "start_source": "odds",
+   "start_utc": "2026-12-07T01:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "Vanderbilt",
+    "California"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-12-06T15:20:23Z",
+   "base_depth": 9253,
+   "best_price": 0.69,
+   "best_price_american": -223,
+   "best_price_book": "novig",
+   "bid_improved": true,
+   "bid_improved_at_pending": false,
+   "book": "novig",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.69,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-06",
+   "depth_by_book": {
+    "kalshi": {
+     "heavier_side": true,
+     "label": "Kansas",
+     "price": 0.69,
+     "this_side": 61905
+    },
+    "novig": {
+     "new_other_side": 8657,
+     "new_this_side": 26810,
+     "other_side": 4300,
+     "other_side_all_levels": 12766,
+     "ratio": 1.9,
+     "this_side": 7994,
+     "this_side_all_levels": 34110
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Kansas",
+     "price": 0.6875,
+     "this_side": 3227
+    }
+   },
+   "ex_stats_alert": {
+    "openInterest": 482541.0,
+    "volume": 508090.0
+   },
+   "ex_stats_change": {
+    "openInterest": 13066.0,
+    "volume": 13066.0
+   },
+   "ex_stats_first": {
+    "openInterest": 469475.0,
+    "volume": 495024.0
+   },
+   "fade_price": 0.315,
+   "first_seen_utc": "2026-12-06T15:10:32Z",
+   "game": "Kansas @ Missouri",
+   "game_surge_books": [],
+   "game_x": 1.47,
+   "key": "novig|{\"market_id\": \"01a23ded-254c-7ad2-aaf9-4543ff4601af\", \"outcome_id\": \"01a23ded-254c-7ad2-aaf9-456e86bb9b38\"}",
+   "lead_min": 400,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 26810,
+   "new_x": 3.65,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 6723.57,
+      "volume_24h_fp": 5927.63,
+      "volume_fp": 7432.05
+     },
+     "game_normal": 140900,
+     "game_x": 1.27,
+     "normal": 45739,
+     "now": 178452,
+     "type": "ML",
+     "x": 3.9
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 482541.0,
+      "volume": 508090.0
+     },
+     "game_normal": 23134,
+     "game_x": 1.47,
+     "normal": 7342,
+     "now": 34110,
+     "type": "ML",
+     "x": 4.65
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 2549,
+     "game_x": 1.27,
+     "normal": 1208,
+     "now": 3227,
+     "type": "ML",
+     "x": 2.67
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.69,
+   "price_american": -223,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.69,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -250
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -240
+    },
+    "betopenly": {
+     "point": null,
+     "price": -236
+    },
+    "betrivers": {
+     "point": null,
+     "price": -295
+    },
+    "betus": {
+     "point": null,
+     "price": -240
+    },
+    "bovada": {
+     "point": null,
+     "price": -260
+    },
+    "circasports": {
+     "point": null,
+     "price": -260
+    },
+    "draftkings": {
+     "point": null,
+     "price": -250
+    },
+    "fanatics": {
+     "point": null,
+     "price": -245
+    },
+    "fanduel": {
+     "point": null,
+     "price": -245
+    },
+    "kalshi": {
+     "point": null,
+     "price": -233
+    },
+    "lowvig": {
+     "point": null,
+     "price": -240
+    },
+    "novig": {
+     "point": null,
+     "price": -223
+    },
+    "polymarket": {
+     "point": null,
+     "price": -233
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -233
+    },
+    "prophetx": {
+     "point": null,
+     "price": -220
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -260
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "market_id": "01a23ded-254c-7ad2-aaf9-4543ff4601af",
+    "outcome_id": "01a23ded-254c-7ad2-aaf9-456e86bb9b38"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "kalshi"
+   ],
+   "second_book_fresh": false,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Kansas",
+   "side_label": "KU (0)",
+   "size_x": 4.65,
+   "start_source": "odds",
+   "start_utc": "2026-12-06T22:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "Kansas",
+    "Missouri"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-12-06T15:20:23Z",
+   "base_depth": 8614,
+   "best_price": 0.805,
+   "best_price_american": -413,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "novig",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.805,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-06",
+   "depth_by_book": {
+    "kalshi": {
+     "heavier_side": true,
+     "label": "James Madison",
+     "price": 0.82,
+     "this_side": 53473
+    },
+    "novig": {
+     "new_other_side": 2421,
+     "new_this_side": 33472,
+     "other_side": 2605,
+     "other_side_all_levels": 6270,
+     "ratio": 4.1,
+     "this_side": 10570,
+     "this_side_all_levels": 42099
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "James Madison",
+     "price": 0.8182,
+     "this_side": 2198
+    }
+   },
+   "ex_stats_alert": {
+    "openInterest": 10066.0,
+    "volume": 10066.0
+   },
+   "ex_stats_change": {
+    "openInterest": 9509.0,
+    "volume": 9509.0
+   },
+   "ex_stats_first": {
+    "openInterest": 557.0,
+    "volume": 557.0
+   },
+   "fade_price": 0.2,
+   "first_seen_utc": "2026-12-06T15:10:32Z",
+   "game": "Longwood @ James Madison",
+   "game_surge_books": [],
+   "game_x": 1.94,
+   "key": "novig|{\"market_id\": \"01a23db6-409f-7041-b4b3-d148ef4276b7\", \"outcome_id\": \"01a23db6-409f-7041-b4b3-d15a54cbff8e\"}",
+   "lead_min": 340,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 33472,
+   "new_x": 4.56,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 1861.27,
+      "volume_24h_fp": 1850.51,
+      "volume_fp": 1861.27
+     },
+     "game_normal": 110333,
+     "game_x": 1.45,
+     "normal": 45739,
+     "now": 159627,
+     "type": "ML",
+     "x": 3.49
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 10066.0,
+      "volume": 10066.0
+     },
+     "game_normal": 21725,
+     "game_x": 1.94,
+     "normal": 7342,
+     "now": 42099,
+     "type": "ML",
+     "x": 5.73
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 1284,
+     "game_x": 1.71,
+     "normal": 1208,
+     "now": 2198,
+     "type": "ML",
+     "x": 1.82
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.805,
+   "price_american": -413,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.805,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -475
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -500
+    },
+    "betopenly": {
+     "point": null,
+     "price": -451
+    },
+    "betrivers": {
+     "point": null,
+     "price": -500
+    },
+    "bovada": {
+     "point": null,
+     "price": -525
+    },
+    "circasports": {
+     "point": null,
+     "price": -500
+    },
+    "draftkings": {
+     "point": null,
+     "price": -500
+    },
+    "fanatics": {
+     "point": null,
+     "price": -500
+    },
+    "fanduel": {
+     "point": null,
+     "price": -500
+    },
+    "kalshi": {
+     "point": null,
+     "price": -456
+    },
+    "lowvig": {
+     "point": null,
+     "price": -500
+    },
+    "novig": {
+     "point": null,
+     "price": -413
+    },
+    "polymarket": {
+     "point": null,
+     "price": -456
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -456
+    },
+    "prophetx": {
+     "point": null,
+     "price": -450
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -480
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "market_id": "01a23db6-409f-7041-b4b3-d148ef4276b7",
+    "outcome_id": "01a23db6-409f-7041-b4b3-d15a54cbff8e"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "kalshi"
+   ],
+   "second_book_fresh": true,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "James Madison",
+   "side_label": "JMU (0)",
+   "size_x": 5.73,
+   "start_source": "odds",
+   "start_utc": "2026-12-06T21:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig"
+   ],
+   "teams": [
+    "Longwood",
+    "James Madison"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-12-06T15:20:23Z",
+   "base_depth": 17989,
+   "best_price": 0.844,
+   "best_price_american": -541,
+   "best_price_book": "prophetx",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "novig",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.845,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-06",
+   "depth_by_book": {
+    "kalshi": {
+     "heavier_side": true,
+     "label": "Stanford",
+     "price": 0.84,
+     "this_side": 104597
+    },
+    "novig": {
+     "new_other_side": 2841,
+     "new_this_side": 41655,
+     "other_side": 2128,
+     "other_side_all_levels": 6395,
+     "ratio": 9.1,
+     "this_side": 19452,
+     "this_side_all_levels": 59556
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Stanford",
+     "price": 0.8413,
+     "this_side": 6003
+    }
+   },
+   "ex_stats_alert": {
+    "openInterest": 732519.0,
+    "volume": 766226.0
+   },
+   "ex_stats_change": {
+    "openInterest": 21938.0,
+    "volume": 25190.0
+   },
+   "ex_stats_first": {
+    "openInterest": 710581.0,
+    "volume": 741036.0
+   },
+   "fade_price": 0.16,
+   "first_seen_utc": "2026-12-06T15:10:32Z",
+   "game": "Pacific @ Stanford",
+   "game_surge_books": [],
+   "game_x": 1.73,
+   "key": "novig|{\"market_id\": \"01a23db6-3f41-7952-af20-4ce709f55aa9\", \"outcome_id\": \"01a23db6-3f41-7952-af20-4cf650a45d9d\"}",
+   "lead_min": 340,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 41655,
+   "new_x": 5.67,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 8450.199999999999,
+      "volume_24h_fp": 8387.24,
+      "volume_fp": 8450.199999999999
+     },
+     "game_normal": 178342,
+     "game_x": 1.28,
+     "normal": 45739,
+     "now": 228054,
+     "type": "ML",
+     "x": 4.99
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 732519.0,
+      "volume": 766226.0
+     },
+     "game_normal": 34466,
+     "game_x": 1.73,
+     "normal": 7342,
+     "now": 59556,
+     "type": "ML",
+     "x": 8.11
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 4382,
+     "game_x": 1.37,
+     "normal": 1208,
+     "now": 6003,
+     "type": "ML",
+     "x": 4.97
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.845,
+   "price_american": -545,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.845,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -650
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -700
+    },
+    "betopenly": {
+     "point": null,
+     "price": -575
+    },
+    "betrivers": {
+     "point": null,
+     "price": -715
+    },
+    "betus": {
+     "point": null,
+     "price": -700
+    },
+    "bovada": {
+     "point": null,
+     "price": -675
+    },
+    "circasports": {
+     "point": null,
+     "price": -680
+    },
+    "draftkings": {
+     "point": null,
+     "price": -650
+    },
+    "fanatics": {
+     "point": null,
+     "price": -700
+    },
+    "fanduel": {
+     "point": null,
+     "price": -670
+    },
+    "kalshi": {
+     "point": null,
+     "price": -525
+    },
+    "lowvig": {
+     "point": null,
+     "price": -700
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -725
+    },
+    "novig": {
+     "point": null,
+     "price": -545
+    },
+    "polymarket": {
+     "point": null,
+     "price": -567
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -567
+    },
+    "prophetx": {
+     "point": null,
+     "price": -530
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -600
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "market_id": "01a23db6-3f41-7952-af20-4ce709f55aa9",
+    "outcome_id": "01a23db6-3f41-7952-af20-4cf650a45d9d"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "kalshi"
+   ],
+   "second_book_fresh": true,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Stanford",
+   "side_label": "STAN (0)",
+   "size_x": 8.11,
+   "start_source": "odds",
+   "start_utc": "2026-12-06T21:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "Pacific",
+    "Stanford"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-12-06T15:20:23Z",
+   "base_depth": 16020,
+   "best_price": 0.85,
+   "best_price_american": -567,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "novig",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.85,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-06",
+   "depth_by_book": {
+    "novig": {
+     "new_other_side": 2190,
+     "new_this_side": 32659,
+     "other_side": 4261,
+     "other_side_all_levels": 7936,
+     "ratio": 5.0,
+     "this_side": 21177,
+     "this_side_all_levels": 54587
+    }
+   },
+   "ex_stats_alert": {
+    "openInterest": 194952.0,
+    "volume": 209871.0
+   },
+   "ex_stats_change": {
+    "openInterest": 6292.0,
+    "volume": 6292.0
+   },
+   "ex_stats_first": {
+    "openInterest": 188660.0,
+    "volume": 203579.0
+   },
+   "fade_price": 0.16,
+   "first_seen_utc": "2026-12-06T15:10:32Z",
+   "game": "Wake Forest @ Massachusetts",
+   "game_surge_books": [
+    "novig"
+   ],
+   "game_x": 5.21,
+   "key": "novig|{\"market_id\": \"01a23d11-3b72-7c50-92bd-d35c24305f4b\", \"outcome_id\": \"01a23d11-3b72-7c50-92bd-d37a2e248dc9\"}",
+   "lead_min": 160,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 32659,
+   "new_x": 4.45,
+   "norm_by_book": {
+    "novig": {
+     "ex_stats": {
+      "openInterest": 194952.0,
+      "volume": 209871.0
+     },
+     "game_normal": 10475,
+     "game_x": 5.21,
+     "normal": 7342,
+     "now": 54587,
+     "type": "ML",
+     "x": 7.43
+    }
+   },
+   "norm_ready_books": 1,
+   "paper_only": false,
+   "price": 0.85,
+   "price_american": -567,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.85,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -625
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -695
+    },
+    "betrivers": {
+     "point": null,
+     "price": -625
+    },
+    "betus": {
+     "point": null,
+     "price": -695
+    },
+    "bovada": {
+     "point": null,
+     "price": -700
+    },
+    "circasports": {
+     "point": null,
+     "price": -650
+    },
+    "draftkings": {
+     "point": null,
+     "price": -700
+    },
+    "fanatics": {
+     "point": null,
+     "price": -700
+    },
+    "fanduel": {
+     "point": null,
+     "price": -670
+    },
+    "kalshi": {
+     "point": null,
+     "price": -614
+    },
+    "lowvig": {
+     "point": null,
+     "price": -695
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -752
+    },
+    "novig": {
+     "point": null,
+     "price": -567
+    },
+    "polymarket": {
+     "point": null,
+     "price": -614
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -614
+    },
+    "prophetx": {
+     "point": null,
+     "price": -590
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -650
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "market_id": "01a23d11-3b72-7c50-92bd-d35c24305f4b",
+    "outcome_id": "01a23d11-3b72-7c50-92bd-d37a2e248dc9"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "no_match",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Wake Forest",
+   "side_label": "WAKE (0)",
+   "size_x": 7.43,
+   "start_source": "odds",
+   "start_utc": "2026-12-06T18:00:00Z",
+   "surge_books": [
+    "novig"
+   ],
+   "teams": [
+    "Wake Forest",
+    "Massachusetts"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-06T15:00:36Z",
    "base_depth": 67020,
    "best_price": 0.665,
@@ -52,9 +1055,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 292.69,
-    "volume_24h_fp": 290.47,
-    "volume_fp": 292.69
+    "open_interest_fp": 295.5,
+    "volume_24h_fp": 292.47,
+    "volume_fp": 295.5
    },
    "ex_stats_first": {
     "open_interest_fp": 290.69,
@@ -112,6 +1115,8 @@
    "norm_ready_books": 3,
    "paper_only": false,
    "price": 0.67,
+   "price_after_15m": 0.665,
+   "price_after_15m_book": "novig",
    "price_american": -203,
    "price_rule": "ml_edge_fail",
    "price_when_first_seen": 0.67,
@@ -202,6 +1207,7 @@
    "size_x": 2.41,
    "start_source": "odds",
    "start_utc": "2026-12-06T18:00:00Z",
+   "still_actionable": true,
    "surge_books": [
     "kalshi",
     "prophetx"
@@ -265,9 +1271,9 @@
     "volume_fp": 1400.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 1858.05,
-    "volume_24h_fp": 1824.51,
-    "volume_fp": 1858.05
+    "open_interest_fp": 1861.27,
+    "volume_24h_fp": 1850.51,
+    "volume_fp": 1861.27
    },
    "ex_stats_first": {
     "open_interest_fp": 204.05,
@@ -461,9 +1467,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 294.26,
+    "open_interest_fp": 356.26,
     "volume_24h_fp": 296.88,
-    "volume_fp": 296.88
+    "volume_fp": 358.88
    },
    "ex_stats_first": {
     "open_interest_fp": 289.26,
@@ -644,9 +1650,9 @@
     "volume_fp": 29.1
    },
    "ex_stats_close": {
-    "open_interest_fp": 240.25,
-    "volume_24h_fp": 289.07,
-    "volume_fp": 295.87
+    "open_interest_fp": 272.25,
+    "volume_24h_fp": 291.36,
+    "volume_fp": 327.87
    },
    "ex_stats_first": {
     "open_interest_fp": 130.76,
@@ -834,9 +1840,9 @@
     "volume_fp": 1.17
    },
    "ex_stats_close": {
-    "open_interest_fp": 8418.199999999999,
+    "open_interest_fp": 8450.199999999999,
     "volume_24h_fp": 8387.24,
-    "volume_fp": 8418.199999999999
+    "volume_fp": 8450.199999999999
    },
    "ex_stats_first": {
     "open_interest_fp": 8099.589999999999,
@@ -1055,7 +2061,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 2864.52,
-    "volume_24h_fp": 2830.27,
+    "volume_24h_fp": 2859.27,
     "volume_fp": 3389.9
    },
    "ex_stats_first": {
@@ -1230,8 +2236,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.78,
-   "clv_cents": 0.0,
+   "close_price": 0.79,
+   "clv_cents": 1.0,
    "confirmed_after_min": 10,
    "date": "2026-12-06",
    "depth_by_book": {
@@ -1268,9 +2274,9 @@
     "volume_fp": 2.52
    },
    "ex_stats_close": {
-    "open_interest_fp": 1122.9499999999998,
-    "volume_24h_fp": 1006.42,
-    "volume_fp": 1175.32
+    "open_interest_fp": 1822.9499999999998,
+    "volume_24h_fp": 1006.62,
+    "volume_fp": 1875.3200000000002
    },
    "ex_stats_first": {
     "open_interest_fp": 1029.73,
@@ -1704,9 +2710,9 @@
     "volume_fp": 2.05
    },
    "ex_stats_close": {
-    "open_interest_fp": 10298.82,
-    "volume_24h_fp": 26646.809999999998,
-    "volume_fp": 27391.72
+    "open_interest_fp": 10845.19,
+    "volume_24h_fp": 27166.420000000002,
+    "volume_fp": 27938.09
    },
    "ex_stats_first": {
     "open_interest_fp": 717.0,
@@ -1903,9 +2909,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 1434.42,
-    "volume_24h_fp": 1289.1399999999999,
-    "volume_fp": 1464.19
+    "open_interest_fp": 1480.07,
+    "volume_24h_fp": 1449.92,
+    "volume_fp": 1509.84
    },
    "ex_stats_first": {
     "open_interest_fp": 223.95,
@@ -2020,9 +3026,9 @@
     "volume_fp": 4.73
    },
    "ex_stats_close": {
-    "open_interest_fp": 2548.37,
-    "volume_24h_fp": 2121.54,
-    "volume_fp": 2668.51
+    "open_interest_fp": 2554.46,
+    "volume_24h_fp": 2240.1400000000003,
+    "volume_fp": 2674.6
    },
    "ex_stats_first": {
     "open_interest_fp": 1052.76,
@@ -2210,9 +3216,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 1453.19,
-    "volume_24h_fp": 1458.61,
-    "volume_fp": 1510.19
+    "open_interest_fp": 1477.8200000000002,
+    "volume_24h_fp": 1498.19,
+    "volume_fp": 1534.8200000000002
    },
    "ex_stats_first": {
     "open_interest_fp": 283.65,
@@ -2399,9 +3405,9 @@
     "volume_fp": 50.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 14884.74,
-    "volume_24h_fp": 15440.62,
-    "volume_fp": 15579.460000000001
+    "open_interest_fp": 14898.74,
+    "volume_24h_fp": 15442.62,
+    "volume_fp": 15593.460000000001
    },
    "ex_stats_first": {
     "open_interest_fp": 4600.14,
