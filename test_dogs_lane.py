@@ -201,7 +201,7 @@ ok("own live-decision branch", 'elif p.get("source") == "dogs":' in SRC and "dog
 # Nov 28: the tuple gained "12k". Asserted as membership rather than as an exact literal, so adding
 # the NEXT lane does not fail this while still failing if "dogs" is ever dropped from the floor.
 ok("alert-line floor applies to the lane",
-   any(f'p.get("source") in ("board", "r1", "ncs", "dogs"{t})' in SRC for t in ("", ', "12k"')))
+   any(f'p.get("source") in ("board", "r1", "ncs", "dogs"{t})' in SRC for t in ("", ', "12k"', ', "12k", "bm1"')))
 ok("exposure is read from the ledger for the lane", 'row.get("source") == "dogs"' in SRC and 'DOGS["known"] = True' in SRC)
 # Nov 28: the exclusion list gained "12k". Matched as a PREFIX so appending the next lane does not
 # fail this, while dropping "dogs" from the exclusion still does.

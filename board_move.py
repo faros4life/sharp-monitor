@@ -29,6 +29,10 @@ ADDS ADOPTED Dec 6, 2026 ~09:00 ET (Muse's three, as refined by Peter; play #1 k
             CLV. A pushed play not taken is logged with ONE reason: price_moved / below_fair_after_fees / discretionary.
   gate      Dec 6 11:26 ET (Peter: "Why am I getting an alert if it's not something I should play"): a trigger is PUSHED
             only when Hard Rock's own price is at fair or better. Otherwise it is recorded as below_fair and not sent.
+  bot       Dec 6 11:33 ET (Peter: "If novig at fair or better the bot should play"): with the repo variable
+            EXEC_BM1_LIVE=on, a guard-passed trigger is handed to the executor's BM1 lane (status to_bot) and NOT pushed:
+            the bot bets the best of its books at fair or better and rests the rest on Novig. "Bot bets it, no alert."
+            The 10 a day covers alerts and bot hand-offs together. Off -> the alerts above, unchanged.
   units     1u = the target net profit (to-win sizing), so risk per play = 1/(decimal-1) u and ROI = net / risked.
             Dollars never go in the repo (Peter's rule); actual dollars stay in his own records.
 
@@ -56,6 +60,7 @@ TRIP = os.environ.get("BM_TRIP", "") or "board_move_trip.json"         # the CLV
 TRIP_N, TRIP_CLV = 15, -3.0
 FEED = os.environ.get("BM_FEED", "") or "liquidity/alerts.json"
 LIVE = (os.environ.get("BM_LIVE") or "off").strip().lower() in ("on", "true", "1", "yes")
+BOT = (os.environ.get("EXEC_BM1_LIVE") or "off").strip().lower() == "on"   # Dec 6: the executor's BM1 lane bets it
 STATUS = os.environ.get("BM_STATUS", "") or "board_move_status.json"   # Dec 6: shows switch/guard/watch state on main
 MIN_PTS = 1.5
 WIN = timedelta(minutes=30)
@@ -283,7 +288,7 @@ def et_day(s):
 
 def pushes_today(rows, now):
     d = now.astimezone(ET).strftime("%Y-%m-%d")
-    return sum(1 for r in rows if r.get("status") == "pushed" and et_day(r["utc"]) == d)
+    return sum(1 for r in rows if r.get("status") in ("pushed", "to_bot") and et_day(r["utc"]) == d)   # shared 10 a day
 
 
 def hold_status(row, held):
@@ -448,7 +453,9 @@ def run(minutes):
     h0 = manual_holds()           # the guard fails closed, so an unreadable store must be LOUD at start, not discovered later
     print(f"{LANE}: manual-hold guard " + (f"readable ({len(h0)} held keys)" if h0 is not None else
                                            "UNREADABLE - every flag would be withheld"), flush=True)
-    status = {"run_started_utc": iso(datetime.now(timezone.utc)), "switch": "ON - pushing" if LIVE else "OFF - record only",
+    status = {"run_started_utc": iso(datetime.now(timezone.utc)),
+              "switch": ("BOT - handed to the executor's BM1 lane, no alert" if BOT else
+                         "ON - pushing" if LIVE else "OFF - record only"),
               "guard": "readable" if h0 is not None else "UNREADABLE (pushes withheld)", "cap_per_day": CAP}
 
     def write_status(extra):
@@ -560,6 +567,9 @@ def run(minutes):
                     row["status"] = "held_same_side"
                 elif hs == "other":
                     row["status"] = "held_other_side"
+                elif BOT:
+                    # Dec 6 (Peter): the bot bets it - no alert. Same shared cap; the executor prices it at fair.
+                    row["status"] = "cap" if pushes_today(load_rows(), now) >= CAP else "to_bot"
                 elif not LIVE:
                     row["status"] = "switch_off"
                 elif not playable(row):
@@ -575,6 +585,8 @@ def run(minutes):
                 append_row(row)
                 print(f"  {LANE} flag: {lg} {row['market']} -> {row['status']}", flush=True)
                 git_sync(f"{LANE}: flag recorded ({lg} {row['market']}, {row['status']})")
+                if row["status"] == "to_bot":
+                    wake_executor()
         still = {gkey(r) for r in rows if tp(r.get("start_utc")) and now < tp(r["start_utc"])}
         if open_close - still:
             git_sync(f"{LANE}: close captured")
@@ -667,6 +679,12 @@ def grade():
             print(f"{LANE}: tripwire push failed ({type(e).__name__})")
     print(f"  CLV tripwire: {'FIRED' if fire else 'not fired'} (needs {TRIP_N} priced placed plays, avg < {TRIP_CLV:+.0f}%)")
     return res
+
+
+def wake_executor():
+    """Run the executor now rather than at its next scheduled pass: the fair price is minutes old at best."""
+    r = subprocess.run(["gh", "workflow", "run", "executor-dry-run.yml", "--ref", "main"], capture_output=True, text=True)
+    print(f"{LANE}: executor {'woken' if r.returncode == 0 else 'NOT woken (its schedule will pick it up)'}", flush=True)
 
 
 def dispatch_next():

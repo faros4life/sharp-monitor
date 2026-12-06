@@ -1378,7 +1378,7 @@ def selftest():
 # cap never binds. That is exactly the NCS hole ("ncs" is still absent, deliberately, while that
 # lane is off). CLAUDE.md: a name with no branch is silently dropped, so check the caller.
 LANE_PREFIX = {"rule": "rules", "rules": "rules", "board": "board", "r1": "r1", "lane2": "lane2",
-               "dogs": "dogs", "12k": "12k"}
+               "dogs": "dogs", "12k": "12k", "bm1": "bm1"}
 
 
 def _venue(x):

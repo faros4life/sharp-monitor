@@ -1730,6 +1730,126 @@ def k12_gate(risk, key=None):
                   f"${K12['risk']:,.2f}/${K12_DAILY_RISK:,.0f} at risk)")
 
 
+# ---------------------------------------------------------------- BM1 (Board + Move, bot lane)
+# Peter, Dec 6 2026 (11:33 ET): "If novig at fair or better the bot should play." His answers to the build questions:
+#   books   the best of the bot's books (LIVE_BOOKS) at Pinnacle's no-vig fair or better after fees, ONE bet; whatever
+#           does not fill rests as a NOVIG bid at fair or better ("I want Novig to bid on the rest at fair or better
+#           if not filled").
+#   overlap when the bot bets it, no alert to Peter.
+#   size    "$100 to win", 10 a day - the 10 is SHARED with BM1's manual alerts (the watcher counts both).
+# The trigger is board_move.py's (Bets Board money + Pinnacle 1.5-pt move in 30 min + Hard Rock 1.5 behind,
+# pre-game, one per game-direction, Peter's manual holds and tracker checked). The watcher records the flag; this lane
+# prices it. The ALERT NUMBER is Pinnacle's no-vig fair at the flag, so the shared price gate takes nothing worse.
+# Ships OFF: EXEC_BM1_LIVE is a repo variable only Peter flips. Off, the lane logs WOULD PLACE and places nothing.
+BM1_LIVE = (os.environ.get("EXEC_BM1_LIVE") or "off").strip().lower() == "on"   # money switch (repo variable; Peter flips it)
+BM1_UNIT = 100.0          # "$100 to win": to win $100 at minus, risk $100 at plus (live_stake, as every lane)
+BM1_DAILY_RISK = float(os.environ.get("EXEC_BM1_DAILY_RISK", "") or "1300")   # 10 plays at the -130 price cap
+BM1_MAX_PLAYS = int(os.environ.get("EXEC_BM1_MAX_PLAYS", "") or "10")         # Peter: 10 a day
+BM1_FRESH_MIN = 15.0      # a flag's fair price is minutes old at best; older flags are not priced
+BM1_FEED = os.environ.get("BM_PLAYS", "") or "board_move_plays.jsonl"
+BM1_LIVE_STATUS = ("to_bot",)                          # switch on: the watcher handed these to the bot
+BM1_DRY_STATUS = ("to_bot", "pushed", "below_fair")    # switch off: price every guard-passed flag, place nothing
+BM1 = {"risk": 0.0, "keys": set(), "known": False}
+
+
+def bm1_bet(x):
+    """The bet at the FAIR price, e.g. 'Under 40 (-111)' or 'New York Rangers ML (+105)'. None if unreadable."""
+    try:
+        fp = int(x["fair_price"])
+        if x.get("market") == "total":
+            if x.get("side") not in ("OVER", "UNDER") or x.get("line") is None:
+                return None
+            return f"{'Over' if x['side'] == 'OVER' else 'Under'} {float(x['line']):g} ({fp:+d})"
+        if x.get("market") == "moneyline" and x.get("side") and " @ " in str(x.get("game") or ""):
+            if x["side"] not in str(x["game"]).split(" @ ", 1):
+                return None
+            return f"{x['side']} ML ({fp:+d})"
+    except (KeyError, TypeError, ValueError):
+        return None
+    return None
+
+
+def bm1_select(rows, now, live=None):
+    """(rows to price, skipped). Fresh (flagged within BM1_FRESH_MIN), pre-game, guard-passed, with a fair price."""
+    live = BM1_LIVE if live is None else live
+    ok_status = BM1_LIVE_STATUS if live else BM1_DRY_STATUS
+    out, skipped = [], 0
+    for x in rows or []:
+        if not isinstance(x, dict) or x.get("status") not in ok_status:
+            continue
+        t, st = iso_t(x.get("utc")), iso_t(x.get("start_utc"))
+        if not t or not st or st <= now or (now - t).total_seconds() / 60.0 > BM1_FRESH_MIN or t > now + timedelta(minutes=2):
+            skipped += 1
+            continue
+        if x.get("fair_price") is None:
+            skipped += 1
+            continue
+        out.append(x)
+    return out, skipped
+
+
+def bm1_plays(now):
+    """BM1's candidates, as PLAY DICTS for the shared downstream path (the same shape as k12_plays)."""
+    try:
+        rows = [json.loads(l) for l in open(BM1_FEED) if l.strip()]
+    except FileNotFoundError:
+        return []
+    except Exception as ex:
+        LOG.append(f"BM1 feed unreadable: {type(ex).__name__}")
+        return []
+    sel, skipped = bm1_select(rows, now)
+    out, seen = [], set()
+    for x in sel:
+        bet = bm1_bet(x)
+        if not bet:
+            skipped += 1
+            continue
+        p = {"sport": x.get("league") or "", "game": x.get("game") or "", "bet": bet,
+             "start_utc": x.get("start_utc"), "late": False, "source": "bm1", "alert_utc": x.get("utc"),
+             "rules": {"verdict": "AGREE", "gate": None,
+                       "reason": "BM1 (Bets Board money + Pinnacle 1.5-pt move in 30 min + Hard Rock 1.5 behind; "
+                                 "bet at Pinnacle no-vig fair or better)"},
+             "bm1_entry": {"alert_utc": x.get("utc"), "book_key": "pinnacle",
+                           "price_after_fee": int(x["fair_price"]), "alert_price_raw": int(x["fair_price"]),
+                           "point": x.get("line"), "line": x.get("line"), "sport": x.get("league"), "bet": None}}
+        k = derive_key(p)
+        if not k:
+            skipped += 1
+            continue
+        if k in seen:
+            continue
+        seen.add(k)
+        out.append(dict(p, play_key="bm1|" + k))
+    if skipped:
+        LOG.append(f"BM1: {skipped} flag(s) not priced (stale, started, or unreadable - never guessed)")
+    return out
+
+
+def bm1_gate(risk, key=None):
+    """(ok, why) for ONE BM1 order of `risk` dollars. Same shape and the same fail-closed rules as k12_gate,
+    including the shared-ledger precondition: BM1 rests on Novig, which claims from that ledger."""
+    if _unit_ledger_mode() != "on":
+        return False, (f"BM1 needs the shared unit ledger enforced (EXEC_UNIT_LEDGER is "
+                       f"'{_unit_ledger_mode()}', not 'on') - fail closed")
+    if not BM1["known"]:
+        return False, "BM1 exposure unknown this run (ledger unreadable) - fail closed"
+    n = len(BM1["keys"]) + (0 if (key and key in BM1["keys"]) else 1)
+    if n > BM1_MAX_PLAYS:
+        return False, (f"BM1 play cap: {len(BM1['keys'])} already submitted or resting today "
+                       f"(ET), cap {BM1_MAX_PLAYS}")
+    try:
+        risk = float(risk or 0)
+    except Exception:
+        return False, "BM1 order risk unreadable - fail closed"
+    if risk <= 0:
+        return False, "BM1 order risk is zero - fail closed"
+    if BM1["risk"] + risk > BM1_DAILY_RISK + 1e-9:
+        return False, (f"BM1 daily risk limit: ${BM1['risk']:,.2f} already at risk today (ET) + "
+                       f"${risk:,.2f} would exceed ${BM1_DAILY_RISK:,.0f}")
+    return True, (f"ok (BM1 today: {len(BM1['keys'])}/{BM1_MAX_PLAYS} plays, "
+                  f"${BM1['risk']:,.2f}/${BM1_DAILY_RISK:,.0f} at risk)")
+
+
 def ncs_teams(x):
     """The two teams, taken from the GAME STRING, not from the row's own `teams` field.
 
@@ -1980,7 +2100,7 @@ def dogs_plays(now):
 # opp_bet split a "12k|..." key into 5 fields, fail the len != 4 check and return False on every
 # comparison - both duplicate guards blind, which lane_strip's own note below calls "two vigs for a
 # guaranteed loss". A review proved exactly that before this entry existed.
-LANE_PREFIXES = ("rule|", "board|", "r1|", "lane2|", "ncs|", "dogs|", "12k|")   # every lane that stamps its own play_key
+LANE_PREFIXES = ("rule|", "board|", "r1|", "lane2|", "ncs|", "dogs|", "12k|", "bm1|")   # every lane that stamps its own play_key
 
 
 def lane_strip(k):
@@ -2140,10 +2260,10 @@ def unit_for(lane):
     else is Lane 1's unit."""
     l = str(lane or "")
     return (BOARD_UNIT if l == "board" else R1_UNIT if l == "r1" else NCS_UNIT if l == "ncs"
-            else DOGS_UNIT if l == "dogs" else K12_UNIT if l == "12k" else LIVE_UNIT)
+            else DOGS_UNIT if l == "dogs" else K12_UNIT if l == "12k" else BM1_UNIT if l == "bm1" else LIVE_UNIT)
 
 
-LANE_NAME = {"board": "BOARD V4", "r1": "R1", "lane2": "LANE 2", "rules": "LANE 1", "ncs": "NCS", "dogs": "DOGS", "12k": "12K"}
+LANE_NAME = {"board": "BOARD V4", "r1": "R1", "lane2": "LANE 2", "rules": "LANE 1", "ncs": "NCS", "dogs": "DOGS", "12k": "12K", "bm1": "BM1"}
 
 # Nov 12 (Peter): "Remove suggestions to place held bot orders manually unless there is an explicit
 # safe handoff that prevents automated retries." The handoff EXISTS - a "Bets manual" note, which
@@ -2304,7 +2424,8 @@ def lane_report(results):
             ("dogs", "DOGS (liquidity dogs)", DOGS_UNIT, DOGS_MAX_PLAYS, DOGS_DAILY_RISK, DOGS, DOGS_LIVE),
             # Nov 28: 12K. Absent, this lane placed and rested with NO LINE in the per-lane report -
             # live and unwatched, which is the condition strategy_registry's own note warns about.
-            ("12k", "12K (NFL three-book ML depth)", K12_UNIT, K12_MAX_PLAYS, K12_DAILY_RISK, K12, K12_LIVE)):
+            ("12k", "12K (NFL three-book ML depth)", K12_UNIT, K12_MAX_PLAYS, K12_DAILY_RISK, K12, K12_LIVE),
+            ("bm1", "BM1 (Board + Move, fair or better)", BM1_UNIT, BM1_MAX_PLAYS, BM1_DAILY_RISK, BM1, BM1_LIVE)):
         rs = [r for r in results if (r.get("play") or {}).get("source") == lane
               or (lane == "rules" and (r.get("play") or {}).get("source") in (None, "muse", "rules"))]
         placed = [r for r in rs if ((r.get("live") or {}).get("order") or {}).get("status") == "placed"]
@@ -3548,7 +3669,7 @@ def evaluate(p, now, evs_by, mks_by_event, pos, taken=None, held=None):
     # lane's own spec is "the alert line's after-fee price or better, never worse": true of rest_bid,
     # which anchors on price_after_fee, and NOT of the take path until this line changed - and the
     # take path is where the order goes first. CLAUDE.md: a name with no branch is silently dropped.
-    if floor is None and mtype in ("spread", "total") and p.get("source") in ("board", "r1", "ncs", "dogs", "12k"):   # R1, NCS, DOGS and 12K too: their own alert line or strictly better
+    if floor is None and mtype in ("spread", "total") and p.get("source") in ("board", "r1", "ncs", "dogs", "12k", "bm1"):   # R1, NCS, DOGS, 12K and BM1 too: their own alert line or strictly better
         floor = line
     cands, floor_blocked, no_qual_basis = [], 0, 0
     lvs_notes = []   # Nov 12: SHADOW capture of EVERY candidate and why it was rejected. Records only; no decision reads it.
@@ -3727,7 +3848,7 @@ def evaluate(p, now, evs_by, mks_by_event, pos, taken=None, held=None):
     # Same dropped name, same tuple: without "12k" this asked unit_for(None) = Lane 1's $300 for a
     # 12K play instead of K12_UNIT $200, overstating the availability a candidate needs to count as
     # full. Conservative in direction, wrong in fact, and fixed in the same edit as the floor.
-    _u = unit_for(p.get("source") if p.get("source") in ("board", "r1", "ncs", "dogs", "12k") else None)
+    _u = unit_for(p.get("source") if p.get("source") in ("board", "r1", "ncs", "dogs", "12k", "bm1") else None)
     lfull = [c for c in lcs if c["avail"] >= live_stake(c["shown"], _u)[0]]
     lc = (lfull or lcs)[0] if lcs else None
     return dict(out, verdict="WOULD PLACE", book=pick["book"], american=pick["am"], shown=pick["shown"], take_line=pick["line"],
@@ -3860,6 +3981,7 @@ def src_tag(p):
             else "[NCS] " if p.get("source") == "ncs"
             else "[DOGS] " if p.get("source") == "dogs"
             else "[12K] " if p.get("source") == "12k"   # Nov 28: absent, a 12K push carried NO lane tag
+            else "[BM1] " if p.get("source") == "bm1"
             else "[Lane 2 dry run] " if p.get("source") == "lane2"
             else ("[Muse] " if SOURCE == "both" else ""))
 
@@ -4375,6 +4497,14 @@ def _account_rows(rows, graded, ids, seen_oids, _intents, _confirmed):
                     fs_a = _acct_fill(lo)
                     K12["risk"] += (max(float(fs_a or 0), float(lo.get("asked_stake") or 0))
                                      if (is_rest or fs_a is None) else float(fs_a))
+            if row.get("source") == "bm1" and d_et in (None, datetime.now(lm.ET).date()):   # same rules again
+                if row.get("key"):
+                    BM1["keys"].add(row["key"])
+                    BM1["keys"].add(lane_strip(row["key"]))
+                if graded.get(row.get("key")) not in ("W", "P"):
+                    fs_b = _acct_fill(lo)
+                    BM1["risk"] += (max(float(fs_b or 0), float(lo.get("asked_stake") or 0))
+                                    if (is_rest or fs_b is None) else float(fs_b))
             if row.get("source") == "dogs" and d_et in (None, datetime.now(lm.ET).date()):   # same rules again
                 if row.get("key"):
                     DOGS["keys"].add(row["key"])
@@ -4397,7 +4527,7 @@ def _account_rows(rows, graded, ids, seen_oids, _intents, _confirmed):
                     VENUE["adjusted"] += 1
 
 
-LANE_STATE = {"board": "BOARD", "r1": "R1", "dogs": "DOGS", "ncs": "NCS", "12k": "K12"}   # "rules" has no lane cap
+LANE_STATE = {"board": "BOARD", "r1": "R1", "dogs": "DOGS", "ncs": "NCS", "12k": "K12", "bm1": "BM1"}   # "rules" has no lane cap
 
 
 def _acct_fill(lo):
@@ -4652,6 +4782,7 @@ def _bot_orders_finish(M, ids, _intents, _confirmed, from_store=False):
     NCS["known"] = True     # ...and today's NCS exposure
     DOGS["known"] = True    # ...and today's DOGS exposure
     K12["known"] = True    # ...and today's 12K exposure
+    BM1["known"] = True    # ...and today's BM1 exposure
     return ids
 
 
@@ -6779,7 +6910,7 @@ def rest_bid(r):
     # Store operations below still go through `registry` so tests keep their control of them.
     from registry import row_lane as _row_lane
     _REST_LANE_GATES = {"rules": None, "board": board_gate, "r1": r1_gate, "dogs": dogs_gate,
-                        "12k": k12_gate}
+                        "12k": k12_gate, "bm1": bm1_gate}
     _lane = _row_lane({"key": (p or {}).get("play_key") or _pkey,
                        "source": (p or {}).get("source")})
     if _lane not in _REST_LANE_GATES:
@@ -6796,7 +6927,14 @@ def rest_bid(r):
     rest_pre_alert(r, risk, expire, REST_BOOKS)
     why_not = []
     _rb_grant = None
+    _novig_only = (r.get("live") or {}).get("lane") == "bm1"   # Dec 6 (Peter): BM1 rests on Novig only
     for b in REST_BOOKS:
+        if _novig_only and b != "novig":
+            # "I want Novig to bid on the rest at fair or better if not filled." Skipped inside the loop, not by a
+            # new exit, so every claim/release site stays exactly where the rest tests pin it; if Novig is not in
+            # EXEC_REST_BOOKS the loop ends in the existing all-refused exit, which releases the claim.
+            why_not.append(f"{BOOK_NAME.get(b, b)}: BM1 rests on Novig only")
+            continue
         x = books.get(b) or {}
         # Nov 26 (Task 2): re-read THIS venue before posting. Maker-safe - no depth test - so a
         # legitimate resting bid is never refused for lack of executable liquidity.
@@ -8506,7 +8644,13 @@ def main():
     except Exception as ex:
         LOG.append(f"12k unavailable: {str(ex)[:60]}")
         k12plays = []
-    _cand = plays + rplays + bplays + r1plays + ncsplays + dogsplays + k12plays + l2plays
+    try:   # Dec 6 (Peter): BM1 - Board + Move, at Pinnacle fair or better. Ships OFF.
+        with perf("bm1_plays"):
+            bm1plays = bm1_plays(now)
+    except Exception as ex:
+        LOG.append(f"bm1 unavailable: {str(ex)[:60]}")
+        bm1plays = []
+    _cand = plays + rplays + bplays + r1plays + ncsplays + dogsplays + k12plays + bm1plays + l2plays
     with perf("handled_pids (one Gmail search)", n=len(_cand)):
         _seen = handled_pids(M, _cand)
         _phase("dedupe resolved")
@@ -8886,6 +9030,35 @@ def main():
                                                                       if r["verdict"] == "WOULD PLACE" else (r.get("reason") or "skipped")]}
                 else:
                     r["live"] = {"go": False, "lane": "12k", "why": why}
+            elif p.get("source") == "bm1":   # BM1 lane (Dec 6): own live decision, own $100 unit, own daily limit
+                # Peter, Dec 6. Mirrors the 12K branch line for line so the lane branches cannot drift. The
+                # alert number in bm1_entry is Pinnacle's no-vig FAIR at the flag, so "WOULD PLACE" means a
+                # live book is at fair or better after fees; nothing filled -> rest_bid rests it on Novig.
+                r["entry"] = ent = p.get("bm1_entry") or {}
+                trigger_first(r, ent)
+                lk = derive_key(p) or p["play_key"]
+                why = [] if BM1_LIVE else ["BM1 lane not switched on (EXEC_BM1_LIVE)"]
+                if lk in MANUAL_HELD:
+                    why.append(f"{MANUAL_HELD[lk]} with Peter's manual bet (Bets manual note)")
+                if lk in LIVEKEYS or any(same_bet(lk, k) for k in LIVEKEYS):
+                    why.append("a live order or resting bid was already sent for this bet (another lane)")
+                if any(opp_bet(lk, k) for k in LIVEKEYS):
+                    why.append("CONFLICT: the other side of this game was already bet (first side stays)")
+                if not why and r["verdict"] == "WOULD PLACE" and r.get("lc"):
+                    lc = r["lc"]
+                    lr, lw = live_stake(lc["shown"], BM1_UNIT)   # to win $100; $100 risked at plus
+                    g_ok, g_why = bm1_gate(lr, lk)
+                    if not g_ok:
+                        why.append(g_why)
+                if not why and r["verdict"] == "WOULD PLACE" and r.get("lc"):
+                    r["live"] = {"go": True, "book": lc["book"], "risk": lr, "to_win": lw, "am": lc["am"], "shown": lc["shown"],
+                                 "line": lc["line"], "partial": lc["avail"] < lr, "px": lc, "ids": lc.get("ids") or {},
+                                 "nfl": p.get("sport") == "NFL", "lane": "bm1", "unit": BM1_UNIT}
+                elif not why:
+                    r["live"] = {"go": False, "lane": "bm1", "why": ["no live book has the alert number or better"
+                                                                      if r["verdict"] == "WOULD PLACE" else (r.get("reason") or "skipped")]}
+                else:
+                    r["live"] = {"go": False, "lane": "bm1", "why": why}
             elif p.get("source") == "dogs":   # DOGS lane: own live decision, own $100 unit, own daily limit
                 r["entry"] = ent = p.get("dogs_entry") or {}
                 trigger_first(r, ent)
@@ -9005,7 +9178,7 @@ def main():
                            f"pass is gated on the run-start figure only")
             results.append(r)
             if (r["verdict"] == "WOULD PLACE" or ((r.get("live") or {}).get("rest") or {}).get("status") == "placed") \
-                    and derive_key(p) and p.get("source") not in ("rules", "board", "r1", "lane2", "ncs", "dogs", "12k"):
+                    and derive_key(p) and p.get("source") not in ("rules", "board", "r1", "lane2", "ncs", "dogs", "12k", "bm1"):
                 taken_now.add(derive_key(p))
         except Exception as ex:
             results.append({"play": p, "pid": pid(p["play_key"]), "verdict": "SKIP", "reason": f"error: {str(ex)[:100]}"})
@@ -9040,12 +9213,16 @@ def main():
                                          (("Board v4" if BOARD_V4 else "Board v3"), BOARD_LIVE, BOARD_UNIT),
                                          ("R1", R1_LIVE, R1_UNIT),
                                          ("NCS", NCS_LIVE, NCS_UNIT),
-                                         ("DOGS", DOGS_LIVE, DOGS_UNIT)) if on]
+                                         ("DOGS", DOGS_LIVE, DOGS_UNIT),
+                                         ("12K", K12_LIVE, K12_UNIT),
+                                         ("BM1", BM1_LIVE, BM1_UNIT)) if on]
     _lanes_off = [nm for nm, on, _u in (("Phase 1", px_live.LIVE, 0),
                                         (("Board v4" if BOARD_V4 else "Board v3"), BOARD_LIVE, 0),
                                         ("R1", R1_LIVE, 0),
                                         ("NCS", NCS_LIVE, 0),
-                                        ("DOGS", DOGS_LIVE, 0)) if not on]
+                                        ("DOGS", DOGS_LIVE, 0),
+                                        ("12K", K12_LIVE, 0),
+                                        ("BM1", BM1_LIVE, 0)) if not on]
     body = [(f"LIVE: {', '.join(_lanes_on)} (phase 1 ${LIVE_UNIT:.0f} to win, board ${BOARD_UNIT:.0f}, "
              f"R1 ${R1_UNIT:.0f}, NCS ${NCS_UNIT:.0f}, DOGS ${DOGS_UNIT:.0f}; best price on {', '.join(BOOK_NAME.get(b, b) for b in LIVE_BOOKS)})"
              + (f"; DRY RUN: {', '.join(_lanes_off)}" if _lanes_off else "")

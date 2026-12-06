@@ -42,6 +42,8 @@ LIVE_LANES = {
     # a live lane missing from this registry is absent from the scorecard and the unit schedule,
     # which is how a lane goes live unwatched.
     "12k": ("K12_UNIT", "EXEC_12K_LIVE"),
+    # Dec 6: BM1 (Board + Move at Pinnacle fair or better; remainder rests on Novig). Ships OFF.
+    "bm1": ("BM1_UNIT", "EXEC_BM1_LIVE"),
 }
 # Dry-run only, deliberately not live: it must NOT appear in the live scorecard or the unit schedule.
 PAPER_LANES = ("lane2",)
