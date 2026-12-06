@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 5, 11:20 PM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 10.
+Updated Sat Dec 5, 11:30 PM ET. This run: 1 new, 0 not confirmed, 4 pending. Open alerts: 11.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 5 11:30PM | NCAAB | Siena vs Quinnipiac | moneyline: Siena | kalshi | $37k | -150 |  |  | +0.0c |  | pending |
 | Dec 5 11:10PM | NCAAB | Gonzaga @ UCLA | moneyline: Gonzaga (0) | novig | $33k | +115 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 5 8:40PM | NCAAB | UC San Diego vs UC Irvine | moneyline: UC Irvine | kalshi | $90k | -285 | ✅ prophetx | ❌ | +0.0c |  | pending |
 | Dec 5 8:40PM | NCAAB | Colorado St. vs Colorado | moneyline: NOT Colorado St. | kalshi | $73k | -156 |  |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 29 10:00AM | NCAAB | Radford vs UMass Lowell | moneyline: UMass Lowell | kalshi | $71k | -113 |  |  | -1.0c |  | L |
 | Nov 29 10:00AM | NCAAB | Loyola Chicago vs UMass | moneyline: Loyola Chicago | kalshi | $42k | -113 |  |  | -45.0c | yes | L |
 | Nov 29 10:00AM | NCAAB | Iona vs Bryant | moneyline: Iona | kalshi | $87k | +113 | ✅ novig |  | +2.0c |  | L |
-| Nov 29 10:00AM | NCAAB | Florida Gulf Coast vs New Orleans | moneyline: Florida Gulf Coast | kalshi | $29k | -144 | ✅ novig |  | +2.0c |  | W |
