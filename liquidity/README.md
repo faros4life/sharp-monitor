@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 6, 1:21 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 104.
+Updated Sun Dec 6, 1:25 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 105.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 6 1:25PM | NFL | Miami Dolphins @ Denver Broncos | total: Under 37.5 (37.5) | novig | $40k | -111 |  |  | +0.0c |  | pending |
 | Dec 6 1:15PM | NFL | Buffalo Bills @ New England Patriots | spread: BUF -8.5 (8.5) | novig | $48k | +104 |  | ❌ | +0.0c |  | pending |
 | Dec 6 1:12PM | NFL | Dallas Cowboys @ Seattle Seahawks | total: Over 51.5 (51.5) | novig | $27k | -100 |  |  | +0.0c |  | pending |
 | Dec 6 1:12PM | NFL | Houston Texans @ Pittsburgh Steelers | moneyline: PIT (0) | novig | $82k | +117 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 4 5:26PM | NCAAF | Texas Tech @ Utah | moneyline: UTAH (0) | novig | $60k | -111 |  | ❌ | -0.5c |  | W |
 | Dec 4 5:20PM | NHL | San Jose vs New York I: Total Goals | total: Over 6.5 goals scored | kalshi | $30k | -104 | ✅ prophetx |  | -1.0c |  | L |
 | Dec 4 5:05PM | NCAAF | Louisiana Tech vs Georgia Southern: Total Points | total: NOT Over 50.5 points | kalshi | $29k | -100 | ✅ novig | ✅ | +0.0c |  | L |
-| Dec 4 4:35PM | NCAAF | San Diego State @ Boise State | spread: BSU -17.5 (-17.5) | novig | $43k | -100 | ✅ kalshi |  | -2.0c |  | L |
