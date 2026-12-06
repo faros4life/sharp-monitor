@@ -99,12 +99,21 @@ print("\nIt is tested against MANUAL_DAYS, not KEEP_DAYS")
 # past the manual window is still inside the 4-day order window. The same stored value must be
 # trusted by one claim and refused by the other, which is the whole point of a separate domain.
 check("the two windows really differ, so the distinction is live", R.MANUAL_DAYS != R.KEEP_DAYS)
-between = (NOW - timedelta(days=R.MANUAL_DAYS + 1)).strftime("%Y-%m-%d")
+# Dec 6: MANUAL_DAYS went 3 -> 5, so it is now the WIDER window. The value sits one day past the
+# narrower one, whichever that is, and must be trusted by the wider claim and refused by the other.
+between = (NOW - timedelta(days=min(R.MANUAL_DAYS, R.KEEP_DAYS) + 1)).strftime("%Y-%m-%d")
 s.data["meta"] = {"man_complete_through": between, "man_complete_at": FRESH,
                   "complete_through": between, "complete_at": FRESH}
-check("a claim inside KEEP_DAYS but outside MANUAL_DAYS is NOT trusted by manual_complete",
-      not R.manual_complete(now=NOW))
-check("...while the SAME value is still inside the orders window", R.is_complete(between, now=NOW))
+if R.MANUAL_DAYS < R.KEEP_DAYS:
+    check("a claim inside KEEP_DAYS but outside MANUAL_DAYS is NOT trusted by manual_complete",
+          not R.manual_complete(now=NOW))
+    check("...while the SAME value is still inside the orders window", R.is_complete(between, now=NOW))
+else:
+    check("a claim inside MANUAL_DAYS but outside KEEP_DAYS IS trusted by manual_complete",
+          R.manual_complete(now=NOW))
+    _orders_cut = (NOW - timedelta(days=R.KEEP_DAYS)).strftime("%Y-%m-%d")
+    check("...while the SAME value does NOT satisfy the orders window's cut",
+          not R.is_complete(_orders_cut, now=NOW))
 
 print("\nAn unreadable store asserts nothing, and never reads as 'no manual positions'")
 s = Store({"manual": [N1], "meta": {"man_complete_through": TODAY, "man_complete_at": FRESH}},

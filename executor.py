@@ -836,7 +836,7 @@ def _mirror_manual(notes, partial):
 
 def read_manual(M):
     """Peter's manual bets on books with no read path (Hard Rock), logged as private 'Bets manual:' notes in the Bets
-    inbox (last 3 days). Body lines: MANUAL: {"sport": "NBA", "game": "Away @ Home", "bet": "Under 225.5 (-110)", "book": "Hard Rock"}
+    inbox (last registry.MANUAL_DAYS days, 5 since Dec 6). Body lines: MANUAL: {"sport": "NBA", "game": "Away @ Home", "bet": "Under 225.5 (-110)", "book": "Hard Rock"}
     (bet text in the feed's format WITH the price: "Team +3.5 (-110)", "Team ML (+130)", "Under 225.5 (-110)")
     Same side -> duplicate, other side -> conflict: no live order or resting bid on either."""
     # Nov 11: this was gsearch(M, 'subject:"Bets manual" newer_than:3d') and it cost 202.0s - 50.7%

@@ -611,7 +611,9 @@ def invalidate_tokens():
 # the only thing standing between a manual position and a duplicate or opposite bot bet. Mirrored
 # here so the Gmail read can eventually move off the pre-order path - but Gmail stays AUTHORITATIVE
 # until the two are independently proven to agree. Nothing in this section gates a bet yet.
-MANUAL_DAYS = 3   # read_manual()'s own Gmail window. NOT KEEP_DAYS, and the claim is tested against this.
+MANUAL_DAYS = 5   # read_manual()'s own Gmail window. NOT KEEP_DAYS, and the claim is tested against this.
+# Dec 6 (Peter ruling, via Muse): 3 -> 5. The bot forgot Dec 1 manual notes after three days, could not
+# see Peter's Jacksonville +3.5 hold and auto-placed the opposite side. Wider = more holds gate bets.
 
 
 def manual_notes():
