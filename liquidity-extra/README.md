@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 5, 7:10 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 29.
+Updated Sat Dec 5, 7:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 27.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 714-403 (-3.55u flat) | rule met: 184-111
+**Record:** 715-404 (-4.30u flat) | rule met: 184-111
 
-**Fade (paper, betting against the print):** 378-679 (-3.52u flat, after fees)
+**Fade (paper, betting against the print):** 379-680 (-2.34u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -24,9 +24,9 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 5 4:10PM | NCAAB | Long Beach St. vs Cal State Fullerton | moneyline: Cal State Fullerton | kalshi | $54k | -335 | ✅ novig |  | +0.0c |  | pending |
 | Dec 5 4:10PM | NCAAB | Bethune-Cookman vs Marshall | moneyline: Marshall | kalshi | $31k | -257 |  |  | +1.0c |  | pending |
 | Dec 5 3:40PM | NCAAB | Samford vs Tennessee Tech | moneyline: Tennessee Tech | kalshi | $108k | -355 | ✅ prophetx |  | +0.0c |  | pending |
-| Dec 5 3:40PM | NCAAB | Miami (OH) vs Buffalo | moneyline: Miami (OH) | kalshi | $102k | -245 |  |  | +0.0c |  | pending |
+| Dec 5 3:40PM | NCAAB | Miami (OH) vs Buffalo | moneyline: Miami (OH) | kalshi | $102k | -245 |  |  | +0.0c |  | L |
 | Dec 5 3:40PM | NCAAB | Idaho vs Portland St. | moneyline: Portland St. | kalshi | $104k | -270 |  | ✅ | +1.0c |  | W |
-| Dec 5 3:40PM | NCAAB | Houston Christian vs McNeese | moneyline: McNeese | kalshi | $117k | -400 |  |  | +0.0c |  | pending |
+| Dec 5 3:40PM | NCAAB | Houston Christian vs McNeese | moneyline: McNeese | kalshi | $117k | -400 |  |  | +0.0c |  | W |
 | Dec 5 3:10PM | NCAAB | Virginia Tech vs West Virginia | moneyline: West Virginia | kalshi | $96k | -335 | ✅ novig,prophetx |  | +0.0c |  | W |
 | Dec 5 3:10PM | NCAAB | UNLV vs San Diego St. | moneyline: San Diego St. | kalshi | $98k | -376 | ✅ novig,prophetx |  | -1.0c |  | W |
 | Dec 5 3:10PM | NCAAB | New Hampshire vs Boston University | moneyline: Boston University | kalshi | $82k | -376 | ✅ novig |  | +0.0c |  | W |
