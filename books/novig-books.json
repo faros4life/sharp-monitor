@@ -12,7 +12,7 @@
    },
    "bet": "Under 42.5 (-104)",
    "book": "novig",
-   "checked_utc": "2026-12-06T10:40:21Z",
+   "checked_utc": "2026-12-06T10:50:22Z",
    "first": {
     "alert_line": 42.5,
     "alert_price": -104,
@@ -99,7 +99,7 @@
     "status": "no_odds_key"
    },
    "hardrock_latest": {
-    "checked_utc": "2026-12-06T10:10:22Z",
+    "checked_utc": "2026-12-06T10:50:22Z",
     "status": "no_odds_key"
    },
    "kalshi_first": {
@@ -231,7 +231,7 @@
       "american": -116,
       "american_after_fee_qual": -116,
       "american_displayed": -108,
-      "dollars": 73058,
+      "dollars": 72574,
       "price": 0.52,
       "price_after_fee": 0.5375,
       "price_after_fee_qual": 0.5375
@@ -240,7 +240,7 @@
       "american": -121,
       "american_after_fee_qual": -121,
       "american_displayed": -113,
-      "dollars": 79895,
+      "dollars": 79595,
       "price": 0.53,
       "price_after_fee": 0.5474,
       "price_after_fee_qual": 0.5474
@@ -249,7 +249,7 @@
       "american": -126,
       "american_after_fee_qual": -126,
       "american_displayed": -117,
-      "dollars": 57700,
+      "dollars": 57746,
       "price": 0.54,
       "price_after_fee": 0.5574,
       "price_after_fee_qual": 0.5574
@@ -319,7 +319,7 @@
      }
     ],
     "dollars_at_alert_price_or_better": 0,
-    "dollars_at_best": 73058,
+    "dollars_at_best": 72574,
     "exact_line": true,
     "kalshi_buy": [
      {
@@ -356,8 +356,8 @@
      },
      {
       "american": -113,
-      "contracts": 1009463,
-      "dollars": 5350,
+      "contracts": 1025263,
+      "dollars": 5434,
       "price": 0.53
      },
      {
@@ -380,8 +380,8 @@
      },
      {
       "american": -122,
-      "contracts": 1138500,
-      "dollars": 6262,
+      "contracts": 1139000,
+      "dollars": 6264,
       "price": 0.55
      },
      {
@@ -392,8 +392,8 @@
      },
      {
       "american": -138,
-      "contracts": 1275800,
-      "dollars": 7400,
+      "contracts": 1122500,
+      "dollars": 6510,
       "price": 0.58
      },
      {
@@ -410,10 +410,10 @@
     "novig_label": "Under 42.5",
     "novig_line": 42.5,
     "outcome_id": "01a20f53-53f6-78c3-8898-68db02f03df5",
-    "resting_bids_on_this_side_dollars": 62865,
+    "resting_bids_on_this_side_dollars": 62863,
     "status": "ok"
    },
-   "lead_min_now": 440,
+   "lead_min_now": 430,
    "polymarket_first": {
     "checked_utc": "2026-12-06T02:10:21Z",
     "status": "game_not_on_polymarket"
@@ -523,9 +523,9 @@
      {
       "american": -108,
       "american_after_fee": -110,
-      "dollars": 17,
+      "dollars": 169,
       "strike_id": "0e2a90938f3f6605df7b0d23726e12ec",
-      "to_win": 16
+      "to_win": 157
      },
      {
       "american": -109,
@@ -544,9 +544,9 @@
      {
       "american": -111,
       "american_after_fee": -113,
-      "dollars": 4316,
+      "dollars": 4177,
       "strike_id": "0e2a90938f3f6605df7b0d23726e12ec",
-      "to_win": 3888
+      "to_win": 3763
      },
      {
       "american": -112,
@@ -9051,5 +9051,5 @@
   }
  ],
  "note": "Exchange book check (FLAG ONLY) for sharp-monitor phone alerts with 2h+ lead. latest/first = Novig (public order books, no key); prophetx_latest/prophetx_first = ProphetX (read-only key; prices are AFTER its 2%% fee on winnings, displayed price kept as best_price_american_displayed): best_price_american, dollars_at_best and dollars_at_alert_price_or_better = amount you could bet at the alert price or better, buy_levels = the ladder. kalshi_latest/_first and polymarket_latest/_first: same fields (public books, no key), prices AFTER taker fees (Kalshi 0.07, Polymarket global 0.03 x P x (1-P) per contract unless gamma marks the market zero-fee; displayed price kept as best_price_american_displayed). Novig pregame: no fee. hardrock_latest/_first: Hard Rock sportsbook price and line via The Odds API (no order book; refreshed every 30 min). best_now = best gettable price across the books, plus total dollars at the alert price or better on books with the exact line. Novig fields: best_price = cheapest cost to BUY the alert side now (0-1, with American); dollars_at_alert_price_or_better = dollars you could buy at the alert's price or better on the same line; exact_line=false means Novig had no market at the alert's line and the nearest line is shown. resting_bids_on_this_side_dollars = others bidding the same side. 'first' = first check after the alert, 'latest' = this run. Novig orders are bids (verified Oct 21).",
- "updated_utc": "2026-12-06T10:40:21Z"
+ "updated_utc": "2026-12-06T10:50:22Z"
 }
