@@ -36,7 +36,8 @@ LANE = "BM1"
 PLAYS = os.environ.get("BM_PLAYS", "") or "board_move_plays.jsonl"
 RESULTS = os.environ.get("BM_RESULTS", "") or "board_move_results.json"
 FEED = os.environ.get("BM_FEED", "") or "liquidity/alerts.json"
-LIVE = (os.environ.get("BM_LIVE") or "off").strip().lower() == "on"
+LIVE = (os.environ.get("BM_LIVE") or "off").strip().lower() in ("on", "true", "1", "yes")
+STATUS = os.environ.get("BM_STATUS", "") or "board_move_status.json"   # Dec 6: shows switch/guard/watch state on main
 MIN_PTS = 1.5
 WIN = timedelta(minutes=30)
 BOARD_BACK = timedelta(hours=24)
@@ -246,7 +247,7 @@ def git_sync(msg):
     commit contention (sharp-monitor.yml's publish step): fetch, reset hard to origin, lay our files back, commit, push,
     retry. Save-over-upstream is correct: only BM1 writes these two files and its runs are serial."""
     keep = {}
-    for f in (PLAYS, RESULTS):
+    for f in (PLAYS, RESULTS, STATUS):
         try:
             keep[f] = open(f).read()
         except FileNotFoundError:
@@ -339,12 +340,27 @@ def run(minutes):
     h0 = manual_holds()           # the guard fails closed, so an unreadable store must be LOUD at start, not discovered later
     print(f"{LANE}: manual-hold guard " + (f"readable ({len(h0)} held keys)" if h0 is not None else
                                            "UNREADABLE - every flag would be withheld"), flush=True)
+    status = {"run_started_utc": iso(datetime.now(timezone.utc)), "switch": "ON - pushing" if LIVE else "OFF - record only",
+              "guard": "readable" if h0 is not None else "UNREADABLE (pushes withheld)", "cap_per_day": CAP}
+
+    def write_status(extra):
+        status.update(extra, updated_utc=iso(datetime.now(timezone.utc)))
+        json.dump(status, open(STATUS, "w"), indent=1, sort_keys=True)
+    write_status({"watching": 0})
+    git_sync(f"{LANE}: watcher started (switch {'ON' if LIVE else 'OFF'})")
+    last_status = time.time()
     while time.time() < t_end:
         tick = time.time()
         now = datetime.now(timezone.utc)
-        if not 7 <= now.astimezone(ET).hour <= 23 and not os.environ.get("BM_ANY_HOUR"):
-            print(f"{LANE}: outside 7:00-24:00 ET - stopping", flush=True)
-            return False
+        if now.astimezone(ET).hour < 7 and not os.environ.get("BM_ANY_HOUR"):
+            seven = now.astimezone(ET).replace(hour=7, minute=0, second=0, microsecond=0)
+            wait = (seven - now.astimezone(ET)).total_seconds()
+            if time.time() + wait >= t_end:
+                print(f"{LANE}: before 7:00 ET and this run ends first - stopping", flush=True)
+                return True
+            print(f"{LANE}: before 7:00 ET - waiting {wait / 60:.0f} min", flush=True)
+            time.sleep(wait)
+            continue
         if tick - last_ref > 300:                                  # every 5 minutes: events + board
             last_ref = tick
             a = board_alerts()
@@ -371,6 +387,11 @@ def run(minutes):
                   f"last 5 min: snapshots {seen['snaps']}, games with Pinnacle AND Hard Rock {len(seen['games_with_both'])}, "
                   f"Pinnacle lines {seen['pin_lines']}, lines both books quote {seen['shared_lines']}", flush=True)
             seen = {"games_with_both": set(), "pin_lines": 0, "shared_lines": 0, "snaps": 0}
+            if time.time() - last_status > 1800:                      # status on main every 30 minutes
+                write_status({"watching": len(events), "flags_this_run": new, "calls_this_run": calls,
+                              "credits_this_run": credits})
+                git_sync(f"{LANE}: status")
+                last_status = time.time()
         for eid, (lg, ev) in list(events.items()):
             mk = "totals,alternate_totals" + (",h2h" if "moneyline" in MARKETS[lg] else "")
             try:
