@@ -96,6 +96,8 @@
    "norm_ready_books": 2,
    "paper_only": false,
    "price": 0.75,
+   "price_after_15m": 0.7568,
+   "price_after_15m_book": "prophetx",
    "price_american": -300,
    "price_rule": "ml_edge_fail",
    "price_when_first_seen": 0.75,
@@ -192,6 +194,7 @@
    "size_x": 3.99,
    "start_source": "odds",
    "start_utc": "2026-12-06T02:00:00Z",
+   "still_actionable": true,
    "surge_books": [
     "kalshi",
     "prophetx"
@@ -963,9 +966,9 @@
     "volume_fp": 2968.97
    },
    "ex_stats_close": {
-    "open_interest_fp": 12142.04,
-    "volume_24h_fp": 12595.119999999999,
-    "volume_fp": 12853.04
+    "open_interest_fp": 12615.689999999999,
+    "volume_24h_fp": 13170.78,
+    "volume_fp": 13326.69
    },
    "ex_stats_first": {
     "open_interest_fp": 8690.4,
@@ -1860,6 +1863,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "UT Rio Grande Valley",
@@ -8879,12 +8883,14 @@
     "volume": 629544.0
    },
    "fade_price": 0.185,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-05T14:50:24Z",
    "game": "Houston Christian @ McNeese",
    "game_surge_books": [
     "novig"
    ],
    "game_x": 2.37,
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a238da-7a4c-75b2-baaa-66df9bb2670d\", \"outcome_id\": \"01a238da-7a4c-75b2-baaa-66e52a9fc190\"}",
    "lead_min": 419,
    "league": "NCAAB",
@@ -8986,12 +8992,13 @@
     "market_id": "01a238da-7a4c-75b2-baaa-66df9bb2670d",
     "outcome_id": "01a238da-7a4c-75b2-baaa-66e52a9fc190"
    },
-   "result": null,
+   "result": "W",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 6,
+   "settle_tries": 7,
+   "settled_utc": "2026-12-06T01:00:27Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "McNeese",
@@ -9008,7 +9015,7 @@
     "McNeese"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.22
   },
   {
    "alerted_utc": "2026-12-05T15:00:30Z",
@@ -17095,6 +17102,7 @@
     "novig",
     "prophetx"
    ],
+   "close_frozen": true,
    "close_price": 0.8,
    "clv_cents": 4.0,
    "confirmed_after_min": 10,
