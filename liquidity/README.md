@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 6, 3:25 PM ET. This run: 1 new, 1 not confirmed, 2 pending. Open alerts: 119.
+Updated Sun Dec 6, 3:30 PM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 120.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 6 3:30PM | NFL | Buffalo Bills @ New England Patriots | spread: NE +8.5 (8.5) | novig | $48k | -106 |  | ✅ | +0.0c |  | pending |
 | Dec 6 3:25PM | NFL | Buffalo Bills at New England Patriots | spread: New England Patriots +8 (+8) | prophetx | $60k | -101 |  | ✅ | +0.0c |  | pending |
 | Dec 6 3:15PM | NFL | Dallas Cowboys at Seattle Seahawks | spread: Seattle Seahawks -7 (-7) | prophetx | $36k | +105 |  |  | +0.0c | yes | pending |
 | Dec 6 3:15PM | NHL | Ottawa vs Montreal | moneyline: Ottawa | kalshi | $67k | +113 |  |  | +0.0c |  | pending |
@@ -21,12 +22,12 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 6 2:05PM | NHL | San Jose vs Pittsburgh: Spread | spread: Pittsburgh wins by over 1.5 goals | kalshi | $65k | +186 |  |  | +1.0c |  | pending |
 | Dec 6 2:05PM | NHL | Edmonton vs Chicago: Spread | spread: NOT Edmonton wins by over 1.5 goals | kalshi | $60k | -138 | ✅ novig |  | +0.0c |  | pending |
 | Dec 6 2:05PM | NHL | San Jose vs Pittsburgh | moneyline: San Jose | kalshi | $77k | +127 |  |  | +0.0c |  | pending |
-| Dec 6 1:45PM | NFL | Carolina Panthers @ Minnesota Vikings | spread: CAR +6.5 (-6.5) | novig | $26k | +102 | ✅ kalshi,prophetx |  | +0.5c | yes | pending |
+| Dec 6 1:45PM | NFL | Carolina Panthers @ Minnesota Vikings | spread: CAR +6.5 (-6.5) | novig | $26k | +102 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
 | Dec 6 1:42PM | NFL | Miami Dolphins @ Denver Broncos | spread: DEN -16.5 (-16.5) | novig | $26k | -111 |  |  | +0.0c |  | pending |
 | Dec 6 1:35PM | NFL | Philadelphia Eagles @ Arizona Cardinals | spread: ARI +4.5 (4.5) | novig | $44k | -111 |  |  | +0.0c | yes | pending |
-| Dec 6 1:25PM | NFL | Miami Dolphins @ Denver Broncos | total: Under 37.5 (37.5) | novig | $40k | -111 |  |  | -0.5c |  | pending |
+| Dec 6 1:25PM | NFL | Miami Dolphins @ Denver Broncos | total: Under 37.5 (37.5) | novig | $40k | -111 |  |  | +0.0c |  | pending |
 | Dec 6 1:15PM | NFL | Buffalo Bills @ New England Patriots | spread: BUF -8.5 (8.5) | novig | $48k | +104 |  | ❌ | +0.0c |  | pending |
-| Dec 6 1:12PM | NFL | Dallas Cowboys @ Seattle Seahawks | total: Over 51.5 (51.5) | novig | $27k | -100 |  |  | +0.0c |  | pending |
+| Dec 6 1:12PM | NFL | Dallas Cowboys @ Seattle Seahawks | total: Over 51.5 (51.5) | novig | $27k | -100 |  |  | -0.5c |  | pending |
 | Dec 6 1:12PM | NFL | Houston Texans @ Pittsburgh Steelers | moneyline: PIT (0) | novig | $82k | +117 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
 | Dec 6 1:12PM | NFL | Philadelphia Eagles @ Arizona Cardinals | spread: PHI -4.5 (4.5) | novig | $60k | +108 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 6 12:52PM | NFL | Washington Commanders at Tennessee Titans | moneyline: Washington Commanders | prophetx | $25k | -196 | ✅ kalshi,novig |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 4 11:30PM | NCAAF | Texas vs Georgia: Total Points | total: NOT Over 43.5 points | kalshi | $38k | -100 | ✅ novig |  | -1.0c |  | L |
 | Dec 4 9:05PM | NHL | Seattle vs Anaheim: Spread | spread: Anaheim wins by over 1.5 goals | kalshi | $92k | +122 | ✅ novig |  | +1.0c | yes | W |
 | Dec 4 9:01PM | NBA | San Antonio vs Dallas: Spread | spread: NOT San Antonio wins by over 9.5 points | kalshi | $42k | -113 |  |  | +0.0c | yes | W |
-| Dec 4 7:25PM | NCAAF | North Dakota St. vs New Mexico: Spread | spread: NOT New Mexico wins by over 9.5 points | kalshi | $163k | -104 | ✅ novig,prophetx |  | -1.0c | yes | W |
