@@ -27,6 +27,8 @@ ADDS ADOPTED Dec 6, 2026 ~09:00 ET (Muse's three, as refined by Peter; play #1 k
   tripwire  after 15 PRICED placed plays, average CLV below -3% -> one push: review early. The 30-play ROI stop is unchanged.
   split     NBA totals / NFL totals / NHL totals / NHL moneylines, each: flags -> pushes -> placed (passed), net units, ROI,
             CLV. A pushed play not taken is logged with ONE reason: price_moved / below_fair_after_fees / discretionary.
+  gate      Dec 6 11:26 ET (Peter: "Why am I getting an alert if it's not something I should play"): a trigger is PUSHED
+            only when Hard Rock's own price is at fair or better. Otherwise it is recorded as below_fair and not sent.
   units     1u = the target net profit (to-win sizing), so risk per play = 1/(decimal-1) u and ROI = net / risked.
             Dollars never go in the repo (Peter's rule); actual dollars stay in his own records.
 
@@ -199,6 +201,17 @@ def score(xs):
     else:
         rng = ""
     return f"graded {n} {W}-{L}-{P} net {net:+.2f}u on {risk:.2f}u risked ROI {100 * m:+.1f}%{rng}"
+
+
+def playable(row):
+    """Peter's gate: push only when Hard Rock's posted price is at Pinnacle's no-vig fair or better."""
+    return row.get("fair_dec") is not None and row["hr_dec"] >= row["fair_dec"]
+
+
+def side_pct(row, p):
+    """A stored P(Over) / P(home) shown for the side bet, so an Under reads as the Under's own %."""
+    return p if (row["side"] == "OVER" if row["market"] == "total" else row["side"] == row["game"].split(" @ ", 1)[1]) \
+        else 100 - p
 
 
 def fair_line(row):
@@ -393,15 +406,15 @@ def push(row):
     fair, worse = fair_line(row)
     at = tp(row["utc"]).astimezone(ET)
     ln = f"line {row['line']:g}" if row["market"] == "total" else "moneyline"
-    rule = (f"MINIMUM PRICE = FAIR {fair} (Pinnacle no-vig, {at:%-I:%M %p} ET), {ln}. Hard Rock {row['hr_price']:+d}. "
-            f"Worse than fair - walk away. Other venue: same line only, fair or better after fees. "
-            f"If the line or price moved, re-check fair first."
-            + (" Hard Rock is ALREADY worse than fair." if worse else ""))
-    body = (f"{rule}\n{row['league']} {'total' if row['market'] == 'total' else 'moneyline'} - Bets Board money on this side, "
-            f"then Pinnacle {row['pin_p_open']:.1f}% -> {row['pin_p']:.1f}% (30 min); Hard Rock {row['hr_p']:.1f}% "
-            f"({row['behind_pts']:.1f} pts behind).\nSize: {UNIT_TEXT}. Starts {s:%-I:%M %p} ET.\n"
+    nm = row["bet"].split(" (")[0]
+    rule = (f"BET at Hard Rock {row['hr_price']:+d} - MINIMUM {fair} (Pinnacle fair, {at:%-I:%M %p} ET), {ln}. "
+            f"If Hard Rock has moved worse than {fair}: walk away. Other venue: same line only, {fair} or better after fees.")
+    body = (f"{rule}\n{row['league']} {'total' if row['market'] == 'total' else 'moneyline'} - Bets Board money on {nm}, "
+            f"then Pinnacle {nm} {side_pct(row, row['pin_p_open']):.1f}% -> {side_pct(row, row['pin_p']):.1f}% (30 min); "
+            f"Hard Rock {side_pct(row, row['hr_p']):.1f}% ({row['behind_pts']:.1f} pts behind).\n"
+            f"Size: {UNIT_TEXT}. Starts {s:%-I:%M %p} ET.\n"
             f"PILOT - you place it by hand; tell Claude placed (venue, price) or passed (reason).")
-    sm.notify(f"{LANE} MANUAL Board+Move", body, headline=f"{row['game']} - {row['bet']} @ Hard Rock | fair {fair}",
+    sm.notify(f"{LANE} MANUAL Board+Move", body, headline=f"{row['game']} - {row['bet']} @ Hard Rock | min {fair}",
               extra_tags=("mag",), live=True)
 
 
@@ -549,6 +562,8 @@ def run(minutes):
                     row["status"] = "held_other_side"
                 elif not LIVE:
                     row["status"] = "switch_off"
+                elif not playable(row):
+                    row["status"] = "below_fair"           # Peter's gate: not playable at Hard Rock, so no alert
                 elif pushes_today(load_rows(), now) >= CAP:
                     row["status"] = "cap"
                 else:
