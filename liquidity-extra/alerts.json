@@ -1,6 +1,174 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-06T16:00:29Z",
+   "base_depth": 31806,
+   "best_price": 0.5333,
+   "best_price_american": -114,
+   "best_price_book": "prophetx",
+   "bid_improved": true,
+   "bid_improved_at_pending": true,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.53,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-06",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 4818,
+     "new_this_side": 28342,
+     "other_side": 12502,
+     "other_side_all_levels": 38335,
+     "ratio": 2.1,
+     "this_side": 26474,
+     "this_side_all_levels": 55811
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 32719.85,
+    "volume_24h_fp": 33437.49,
+    "volume_fp": 33437.49
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 3879.98,
+    "volume_24h_fp": 29364.27,
+    "volume_fp": 3979.98
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 28839.87,
+    "volume_24h_fp": 4073.22,
+    "volume_fp": 29457.51
+   },
+   "fade_price": 0.48,
+   "first_seen_utc": "2026-12-06T15:50:26Z",
+   "game": "Eastern Kentucky vs Auburn: Spread",
+   "game_surge_books": [
+    "kalshi"
+   ],
+   "game_x": 2.22,
+   "key": "kalshi|{\"kalshi_side\": \"yes\", \"market_ticker\": \"KXNCAAMBSPREAD-26DEC06EKYAUB-AUB31\"}",
+   "lead_min": 300,
+   "league": "NCAAB",
+   "line": -30.5,
+   "market": "spread",
+   "new_money": 28342,
+   "new_x": 1.86,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 32719.85,
+      "volume_24h_fp": 33437.49,
+      "volume_fp": 33437.49
+     },
+     "game_normal": 25160,
+     "game_x": 2.22,
+     "normal": 15243,
+     "now": 55811,
+     "type": "SPREAD",
+     "x": 3.66
+    }
+   },
+   "norm_ready_books": 1,
+   "paper_only": false,
+   "price": 0.53,
+   "price_american": -113,
+   "price_rule": "ok",
+   "price_when_first_seen": 0.52,
+   "prices_by_book": {
+    "betmgm": {
+     "point": -30.5,
+     "price": -110
+    },
+    "betonlineag": {
+     "point": -30.5,
+     "price": -110
+    },
+    "betopenly": {
+     "point": -30.5,
+     "price": 100
+    },
+    "betrivers": {
+     "point": -30.5,
+     "price": -109
+    },
+    "betus": {
+     "point": -31.0,
+     "price": -110
+    },
+    "bovada": {
+     "point": -31.0,
+     "price": -105
+    },
+    "circasports": {
+     "point": -31.0,
+     "price": -110
+    },
+    "draftkings": {
+     "point": -30.5,
+     "price": -110
+    },
+    "fanatics": {
+     "point": -30.5,
+     "price": -110
+    },
+    "fanduel": {
+     "point": -30.5,
+     "price": -110
+    },
+    "lowvig": {
+     "point": -30.5,
+     "price": -106
+    },
+    "novig": {
+     "point": -31.5,
+     "price": 102
+    },
+    "polymarket": {
+     "point": -14.5,
+     "price": -4900
+    },
+    "prophetx": {
+     "point": -30.5,
+     "price": -112
+    },
+    "williamhill_us": {
+     "point": -30.5,
+     "price": -110
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBSPREAD-26DEC06EKYAUB-AUB31"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "no_match",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Auburn",
+   "side_label": "Auburn wins by over 30.5 points",
+   "size_x": 3.66,
+   "start_source": "odds",
+   "start_utc": "2026-12-06T21:00:00Z",
+   "surge_books": [
+    "kalshi"
+   ],
+   "teams": [
+    "Eastern Kentucky",
+    "Auburn"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-06T15:30:29Z",
    "base_depth": 124954,
    "best_price": 0.662,
@@ -46,9 +214,9 @@
     "volume_fp": 31.39
    },
    "ex_stats_close": {
-    "open_interest_fp": 1503.79,
-    "volume_24h_fp": 1488.16,
-    "volume_fp": 1506.52
+    "open_interest_fp": 1629.14,
+    "volume_24h_fp": 1488.52,
+    "volume_fp": 1631.8700000000001
    },
    "ex_stats_first": {
     "open_interest_fp": 1460.57,
@@ -212,8 +380,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.8,
-   "clv_cents": -1.0,
+   "close_price": 0.795,
+   "clv_cents": -1.5,
    "confirmed_after_min": 10,
    "date": "2026-12-06",
    "depth_by_book": {
@@ -248,8 +416,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 947026.0,
-    "volume": 972626.0
+    "openInterest": 957027.0,
+    "volume": 982627.0
    },
    "ex_stats_first": {
     "openInterest": 131554.0,
@@ -427,8 +595,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.69,
-   "clv_cents": 0.0,
+   "close_price": 0.695,
+   "clv_cents": 0.5,
    "confirmed_after_min": 10,
    "date": "2026-12-06",
    "depth_by_book": {
@@ -463,8 +631,8 @@
     "volume": 13066.0
    },
    "ex_stats_close": {
-    "openInterest": 482541.0,
-    "volume": 517110.0
+    "openInterest": 520173.0,
+    "volume": 554742.0
    },
    "ex_stats_first": {
     "openInterest": 469475.0,
@@ -678,8 +846,8 @@
     "volume": 9509.0
    },
    "ex_stats_close": {
-    "openInterest": 56434.0,
-    "volume": 56434.0
+    "openInterest": 58937.0,
+    "volume": 58937.0
    },
    "ex_stats_first": {
     "openInterest": 557.0,
@@ -888,8 +1056,8 @@
     "volume": 25190.0
    },
    "ex_stats_close": {
-    "openInterest": 759379.0,
-    "volume": 793086.0
+    "openInterest": 762427.0,
+    "volume": 796134.0
    },
    "ex_stats_first": {
     "openInterest": 710581.0,
@@ -1288,9 +1456,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 312.11,
-    "volume_24h_fp": 311.53,
-    "volume_fp": 312.11
+    "open_interest_fp": 312.39,
+    "volume_24h_fp": 311.89,
+    "volume_fp": 312.39
    },
    "ex_stats_first": {
     "open_interest_fp": 290.69,
@@ -1505,7 +1673,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 1862.77,
-    "volume_24h_fp": 1848.9299999999998,
+    "volume_24h_fp": 1849.23,
     "volume_fp": 1862.77
    },
    "ex_stats_first": {
@@ -1884,7 +2052,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 279.6,
-    "volume_24h_fp": 330.42,
+    "volume_24h_fp": 330.71000000000004,
     "volume_fp": 335.22
    },
    "ex_stats_first": {
@@ -2073,9 +2241,9 @@
     "volume_fp": 1.17
    },
    "ex_stats_close": {
-    "open_interest_fp": 8684.92,
-    "volume_24h_fp": 8426.31,
-    "volume_fp": 8684.92
+    "open_interest_fp": 9082.53,
+    "volume_24h_fp": 8653.960000000001,
+    "volume_fp": 9082.53
    },
    "ex_stats_first": {
     "open_interest_fp": 8099.589999999999,
@@ -2294,7 +2462,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 2865.98,
-    "volume_24h_fp": 2860.44,
+    "volume_24h_fp": 2860.73,
     "volume_fp": 3391.36
    },
    "ex_stats_first": {
@@ -2469,8 +2637,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.79,
-   "clv_cents": 1.0,
+   "close_price": 0.8,
+   "clv_cents": 2.0,
    "confirmed_after_min": 10,
    "date": "2026-12-06",
    "depth_by_book": {
@@ -2507,9 +2675,9 @@
     "volume_fp": 2.52
    },
    "ex_stats_close": {
-    "open_interest_fp": 1894.3999999999999,
-    "volume_24h_fp": 1777.76,
-    "volume_fp": 1946.77
+    "open_interest_fp": 1976.22,
+    "volume_24h_fp": 1778.07,
+    "volume_fp": 2063.2200000000003
    },
    "ex_stats_first": {
     "open_interest_fp": 1029.73,
@@ -2685,8 +2853,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.845,
-   "clv_cents": 1.0,
+   "close_price": 0.84,
+   "clv_cents": 0.5,
    "confirmed_after_min": 10,
    "date": "2026-12-06",
    "depth_by_book": {
@@ -2709,8 +2877,8 @@
     "volume": 29.0
    },
    "ex_stats_close": {
-    "openInterest": 347672.0,
-    "volume": 395438.0
+    "openInterest": 355772.0,
+    "volume": 403538.0
    },
    "ex_stats_first": {
     "openInterest": 243182.0,
@@ -2943,9 +3111,9 @@
     "volume_fp": 2.05
    },
    "ex_stats_close": {
-    "open_interest_fp": 12155.4,
-    "volume_24h_fp": 28942.11,
-    "volume_fp": 29248.3
+    "open_interest_fp": 12619.22,
+    "volume_24h_fp": 28983.47,
+    "volume_fp": 29712.120000000003
    },
    "ex_stats_first": {
     "open_interest_fp": 717.0,
@@ -3143,7 +3311,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 1631.06,
-    "volume_24h_fp": 1645.13,
+    "volume_24h_fp": 1646.56,
     "volume_fp": 1660.83
    },
    "ex_stats_first": {
@@ -3259,9 +3427,9 @@
     "volume_fp": 4.73
    },
    "ex_stats_close": {
-    "open_interest_fp": 7581.15,
-    "volume_24h_fp": 7272.62,
-    "volume_fp": 7701.29
+    "open_interest_fp": 7614.42,
+    "volume_24h_fp": 7272.92,
+    "volume_fp": 7734.56
    },
    "ex_stats_first": {
     "open_interest_fp": 1052.76,
@@ -3450,7 +3618,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 1537.48,
-    "volume_24h_fp": 1582.19,
+    "volume_24h_fp": 1622.48,
     "volume_fp": 1634.48
    },
    "ex_stats_first": {
@@ -3600,8 +3768,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.65,
-   "clv_cents": 5.0,
+   "close_price": 0.66,
+   "clv_cents": 6.0,
    "confirmed_after_min": 10,
    "date": "2026-12-06",
    "depth_by_book": {
@@ -3638,9 +3806,9 @@
     "volume_fp": 50.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 14974.189999999999,
-    "volume_24h_fp": 15495.68,
-    "volume_fp": 15668.91
+    "open_interest_fp": 14974.49,
+    "volume_24h_fp": 15496.050000000001,
+    "volume_fp": 15669.210000000001
    },
    "ex_stats_first": {
     "open_interest_fp": 4600.14,
