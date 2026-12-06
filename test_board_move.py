@@ -1,0 +1,127 @@
+"""BM1 board+move pilot (Dec 6): trigger, guards and keys. OFFLINE - no network, no pushes."""
+import os
+import sys
+from datetime import datetime, timedelta, timezone
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import board_move as bm
+
+OK, BAD = [], []
+
+
+def ck(name, got, want):
+    (OK if got == want else BAD).append(name)
+    print(("  PASS " if got == want else "  FAIL ") + f"{name}: got {got!r} want {want!r}")
+
+
+T = datetime(2026, 12, 6, 18, 0, tzinfo=timezone.utc)
+EV = {"id": "e1", "home_team": "Detroit Pistons", "away_team": "Boston Celtics",
+      "commence_time": "2026-12-07T00:30:00Z"}
+NHL = {"id": "h1", "home_team": "New York Rangers", "away_team": "Colorado Avalanche",
+       "commence_time": "2026-12-07T00:00:00Z"}
+
+
+def dec_for(p):          # a two-way price pair with no vig that gives p% to side A
+    return 100 / p, 100 / (100 - p)
+
+
+def tot(book_p, line=221.5):
+    o, u = dec_for(book_p)
+    return {("total", line): {"p": book_p, "Over": o, "Under": u}}
+
+
+def board(side="OVER", ago_h=3, market="total", game="Boston vs Detroit: Total Points", lg="NBA"):
+    return {"league": lg, "market": market, "side": side, "game": game, "start_utc": "2026-12-07T00:30:00Z",
+            "alerted_utc": bm.iso(T - timedelta(hours=ago_h)), "book": "kalshi"}
+
+
+HIST = {("total", 221.5): [(T - timedelta(minutes=m), 50.0) for m in (25, 15, 5)]}
+
+# 1 no-vig and odds
+ck("novig even", round(bm.novig(1.909, 1.909), 2), 50.0)
+ck("novig refuses a one-sided quote", bm.novig(1.9, None), None)
+ck("american -110", bm.am(1.909), -110)
+ck("american +130", bm.am(2.30), 130)
+
+# 2 parsing: featured + alternate totals, h2h
+ev = dict(EV, bookmakers=[{"key": "pinnacle", "markets": [
+    {"key": "totals", "outcomes": [{"name": "Over", "price": 1.95, "point": 221.5},
+                                   {"name": "Under", "price": 1.95, "point": 221.5}]},
+    {"key": "alternate_totals", "outcomes": [{"name": "Over", "price": 2.2, "point": 223.5},
+                                             {"name": "Under", "price": 1.7, "point": 223.5}]}]}])
+pe = bm.parse_event(ev)
+ck("parse: featured and alternate lines", sorted(k[1] for k in pe["pinnacle"]), [221.5, 223.5])
+evh = dict(NHL, bookmakers=[{"key": "hardrockbet", "markets": [{"key": "h2h", "outcomes": [
+    {"name": "New York Rangers", "price": 1.8}, {"name": "Colorado Avalanche", "price": 2.05}]}]}])
+ck("parse: moneyline keyed to home", round(bm.parse_event(evh)["hardrockbet"][("moneyline",)]["p"], 1), 53.2)
+
+# 3 the move: from the 30-minute low/high, the current snapshot excluded from the window
+ck("move up 2 pts", bm.detect(HIST[("total", 221.5)], T, 52.0)[:2], (1, 50.0))
+ck("move down 2 pts", bm.detect(HIST[("total", 221.5)], T, 48.0)[:2], (-1, 50.0))
+ck("1.4 pts is no move", bm.detect(HIST[("total", 221.5)], T, 51.4), None)
+ck("older than 30 minutes is outside the window",
+   bm.detect([(T - timedelta(minutes=31), 50.0)], T, 52.0), None)
+
+# 4 the full trigger
+snap = {"pinnacle": tot(52.0), "hardrockbet": tot(49.0)}
+got = bm.check(EV, "NBA", snap, HIST, [board()], T, set())
+ck("Board OVER + Pinnacle up 2 + HR 3 behind -> one OVER play", [(g[1], g[2]["bet"]) for g in got],
+   [("OVER", "Over 221.5 (+104)")])
+ck("row carries game-direction and behind", (got[0][2]["gd"], got[0][2]["behind_pts"]), (["e1", "total", "OVER"], 3.0))
+ck("Board on the OTHER side -> nothing", bm.check(EV, "NBA", snap, HIST, [board("UNDER")], T, set()), [])
+ck("Board older than 24 h -> nothing", bm.check(EV, "NBA", snap, HIST, [board(ago_h=25)], T, set()), [])
+ck("Board alert AFTER now -> nothing", bm.check(EV, "NBA", snap, HIST, [board(ago_h=-1)], T, set()), [])
+ck("Hard Rock only 1 pt behind -> nothing",
+   bm.check(EV, "NBA", {"pinnacle": tot(52.0), "hardrockbet": tot(51.0)}, HIST, [board()], T, set()), [])
+ck("Hard Rock not on that line -> nothing",
+   bm.check(EV, "NBA", {"pinnacle": tot(52.0), "hardrockbet": tot(49.0, 222.5)}, HIST, [board()], T, set()), [])
+ck("already played this game-direction -> nothing",
+   bm.check(EV, "NBA", snap, HIST, [board()], T, {("e1", "total", "OVER")}), [])
+late = dict(EV, commence_time=bm.iso(T - timedelta(minutes=1)))
+ck("after the start -> nothing (pre-game only)", bm.check(late, "NBA", snap, HIST, [board()], T, set()), [])
+ck("a different game's board alert does not count",
+   bm.check(EV, "NBA", snap, HIST, [board(game="Lakers vs Suns: Total Points")], T, set()), [])
+
+# 5 NHL moneyline yes, NBA moneyline no (frozen markets)
+o1, o2 = dec_for(56.0)
+hist_ml = {("moneyline",): [(T - timedelta(minutes=10), 54.0)]}
+snap_ml = {"pinnacle": {("moneyline",): {"p": 56.0, "home": o1, "away": o2}},
+           "hardrockbet": {("moneyline",): {"p": 53.0, "home": 100 / 53, "away": 100 / 47}}}
+b_ml = board("Rangers", market="moneyline", game="Colorado Avalanche @ New York Rangers", lg="NHL")
+b_ml["start_utc"] = NHL["commence_time"]
+g_ml = bm.check(NHL, "NHL", snap_ml, hist_ml, [b_ml], T, set())
+ck("NHL moneyline: Board on the home team + Pinnacle up + HR behind", [g[2]["bet"] for g in g_ml],
+   ["New York Rangers ML (-113)"])
+nba_ev = dict(EV, id="e2")
+ck("NBA moneyline is not a BM1 market",
+   bm.check(nba_ev, "NBA", snap_ml, hist_ml, [dict(b_ml, league="NBA", game="Boston @ Detroit", side="Detroit")], T,
+            set()), [])
+
+# 6 duplicate-exposure guard keyed like executor.derive_key
+row = got[0][2]
+ck("guard: same side held", bm.hold_status(row, {"NBA|Boston Celtics @ Detroit Pistons|total|OVER": "duplicate"}),
+   "same")
+ck("guard: other side held", bm.hold_status(row, {"NBA|Boston Celtics @ Detroit Pistons|total|UNDER": "duplicate",
+                                                  "NBA|Boston Celtics @ Detroit Pistons|total|OVER": "conflict"}),
+   "other")
+ck("guard: nothing held", bm.hold_status(row, {}), None)
+try:
+    import executor as ex
+    held = {}
+    ex._apply_manual({"sport": "NBA", "game": "Boston Celtics @ Detroit Pistons", "bet": "Over 220.5 (-110)",
+                      "book": "Hard Rock"}, held)
+    ck("guard keys match the executor's own manual-hold keys", bm.hold_status(row, held), "same")
+    held = {}
+    ex._apply_manual({"sport": "NHL", "game": "Colorado Avalanche @ New York Rangers",
+                      "bet": "Colorado Avalanche ML (+120)", "book": "Hard Rock"}, held)
+    ck("guard: NHL moneyline on the other team is 'other'", bm.hold_status(g_ml[0][2], held), "other")
+except ImportError as e:
+    ck(f"executor importable for the key check ({e})", False, True)
+
+# 7 daily cap counts pushed rows on the ET day only
+rows = [{"status": "pushed", "utc": bm.iso(T)}] * 10 + [{"status": "switch_off", "utc": bm.iso(T)}]
+ck("cap: 10 pushed today", bm.pushes_today(rows, T), 10)
+ck("cap: yesterday's pushes do not count", bm.pushes_today([{"status": "pushed", "utc": bm.iso(T - timedelta(days=1))}], T), 0)
+
+print(f"{len(OK)} passed, {len(BAD)} failed")
+sys.exit(1 if BAD else 0)

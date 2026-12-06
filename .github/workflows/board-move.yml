@@ -1,0 +1,49 @@
+name: board-move
+# BM1 - Board + Move, Hard Rock MANUAL-PUSH PILOT (Peter, Dec 6, 2026: "Ok go"). Frozen terms in board_move.py.
+# A 1-minute watcher: one long run (up to 5.5 h) that starts the next run before it ends, during 7:00-24:00 ET.
+# The schedule is only the restarter if a hand-off is lost. Pushes go out only when the repo variable BM_LIVE is "on"
+# (Peter flips it); otherwise every flag is recorded and nothing is sent. Nothing here bets.
+on:
+  schedule:
+    - cron: "11,41 12-23 * * *"
+    - cron: "11,41 0-4 * * *"
+  workflow_dispatch:
+    inputs:
+      minutes: {required: false, type: string, default: "330"}
+      phase: {required: false, type: string, default: "watch"}   # watch | grade
+      any_hour: {required: false, type: string, default: ""}      # "1" = ignore the 7-24 ET window (test runs only)
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: board-move
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q cryptography
+      - name: Watch
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          BM_LIVE: ${{ vars.BM_LIVE }}
+          BM_MINUTES: ${{ inputs.minutes || '330' }}
+          BM_PHASE: ${{ inputs.phase || 'watch' }}
+          BM_ANY_HOUR: ${{ inputs.any_hour }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "board-move"
+          git config user.email "board-move@users.noreply.github.com"
+          python -u board_move.py
