@@ -334,6 +334,7 @@ def run(minutes):
     hist = {}                      # (event_id, key) -> [(t, p)] Pinnacle, last 35 minutes
     events, alerts, last_ref = {}, [], 0
     calls = credits = new = 0
+    seen = {"games_with_both": set(), "pin_lines": 0, "shared_lines": 0, "snaps": 0}   # proof the data is flowing
     print(f"{LANE}: watcher start, switch {'ON' if LIVE else 'OFF (record only)'}, {len(rows)} rows on file", flush=True)
     while time.time() < t_end:
         tick = time.time()
@@ -363,7 +364,10 @@ def run(minutes):
             events = dict(sorted(events.items(), key=lambda kv: kv[1][1]["commence_time"])[:WATCH_MAX])
             print(f"  watching {len(events)} games with Board money "
                   f"({', '.join(f'{lg} {sum(1 for v in events.values() if v[0] == lg)}' for lg in SPORT)}); "
-                  f"board alerts {len(alerts)}; calls {calls}, credits used {credits}, flags {new}", flush=True)
+                  f"board alerts {len(alerts)}; calls {calls}, credits used {credits}, flags {new}; "
+                  f"last 5 min: snapshots {seen['snaps']}, games with Pinnacle AND Hard Rock {len(seen['games_with_both'])}, "
+                  f"Pinnacle lines {seen['pin_lines']}, lines both books quote {seen['shared_lines']}", flush=True)
+            seen = {"games_with_both": set(), "pin_lines": 0, "shared_lines": 0, "snaps": 0}
         for eid, (lg, ev) in list(events.items()):
             mk = "totals,alternate_totals" + (",h2h" if "moneyline" in MARKETS[lg] else "")
             try:
@@ -375,6 +379,12 @@ def run(minutes):
             calls += 1
             credits += cost or 0
             snap = parse_event(d or {})
+            pk, hk_ = set(snap.get("pinnacle") or {}), set(snap.get(HR) or snap.get("hardrockbet") or {})
+            seen["snaps"] += 1
+            seen["pin_lines"] += len(pk)
+            seen["shared_lines"] += len(pk & hk_)
+            if pk and hk_:
+                seen["games_with_both"].add(eid)
             ev = dict(ev, **{k: d.get(k) for k in ("home_team", "away_team", "commence_time") if d and d.get(k)})
             h = {k[1:]: v for k, v in hist.items() if k[0] == eid}
             found = check(ev, lg, snap, h, alerts, now, played)
@@ -407,7 +417,9 @@ def run(minutes):
                 print(f"  {LANE} flag: {lg} {row['market']} -> {row['status']}", flush=True)
                 git_sync(f"{LANE}: flag recorded ({lg} {row['market']}, {row['status']})")
         time.sleep(max(1.0, 60 - (time.time() - tick)))
-    print(f"{LANE}: run done - calls {calls}, credits used {credits}, flags {new}", flush=True)
+    print(f"{LANE}: run done - calls {calls}, credits used {credits}, flags {new}; final window: snapshots "
+          f"{seen['snaps']}, games with both books {len(seen['games_with_both'])}, shared lines {seen['shared_lines']}",
+          flush=True)
     return True
 
 
