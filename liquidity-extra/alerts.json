@@ -1,6 +1,209 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-06T04:50:27Z",
+   "base_depth": 71680,
+   "best_price": 0.75,
+   "best_price_american": -300,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.75,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-06",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 7817,
+     "new_this_side": 36481,
+     "other_side": 13701,
+     "other_side_all_levels": 27761,
+     "ratio": 3.4,
+     "this_side": 45969,
+     "this_side_all_levels": 110305
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "OSU (0)",
+     "price": 0.75,
+     "this_side": 3473
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Ohio State",
+     "price": 0.7619,
+     "this_side": 1983
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 719.05,
+    "volume_24h_fp": 550.45,
+    "volume_fp": 766.1700000000001
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 2.05,
+    "volume_24h_fp": 37.0,
+    "volume_fp": 2.05
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 717.0,
+    "volume_24h_fp": 513.45,
+    "volume_fp": 764.12
+   },
+   "fade_price": 0.26,
+   "first_seen_utc": "2026-12-06T04:40:22Z",
+   "game": "Maryland vs Ohio St.",
+   "game_surge_books": [
+    "prophetx"
+   ],
+   "game_x": 1.92,
+   "key": "kalshi|KXNCAAMBGAME-26DEC06MDOSU|ml|1",
+   "lead_min": 730,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 36481,
+   "new_x": 0.63,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 719.05,
+      "volume_24h_fp": 550.45,
+      "volume_fp": 766.1700000000001
+     },
+     "game_normal": 57393,
+     "game_x": 1.92,
+     "normal": 57929,
+     "now": 110305,
+     "type": "ML",
+     "x": 1.9
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 369472.0,
+      "volume": 374922.0
+     },
+     "game_normal": 5585,
+     "game_x": 1.33,
+     "normal": 6571,
+     "now": 7455,
+     "type": "ML",
+     "x": 1.13
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 642,
+     "game_x": 3.09,
+     "normal": 1046,
+     "now": 1983,
+     "type": "ML",
+     "x": 1.9
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.75,
+   "price_american": -300,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.75,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -325
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -325
+    },
+    "betopenly": {
+     "point": null,
+     "price": -312
+    },
+    "betrivers": {
+     "point": null,
+     "price": -385
+    },
+    "betus": {
+     "point": null,
+     "price": -325
+    },
+    "bovada": {
+     "point": null,
+     "price": -340
+    },
+    "draftkings": {
+     "point": null,
+     "price": -340
+    },
+    "fanatics": {
+     "point": null,
+     "price": -340
+    },
+    "fanduel": {
+     "point": null,
+     "price": -345
+    },
+    "kalshi": {
+     "point": null,
+     "price": -300
+    },
+    "lowvig": {
+     "point": null,
+     "price": -325
+    },
+    "novig": {
+     "point": null,
+     "price": -308
+    },
+    "polymarket": {
+     "point": null,
+     "price": -317
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -300
+    },
+    "prophetx": {
+     "point": null,
+     "price": -320
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -335
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC06MDOSU-OSU"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Ohio St.",
+   "side_label": "Ohio St.",
+   "size_x": 1.9,
+   "start_source": "odds",
+   "start_utc": "2026-12-06T17:00:00Z",
+   "surge_books": [],
+   "teams": [
+    "Maryland",
+    "Ohio St."
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-06T04:40:22Z",
    "base_depth": 46686,
    "best_price": 0.8589,
@@ -38,6 +241,11 @@
     "open_interest_fp": 0.0,
     "volume_24h_fp": 0.0,
     "volume_fp": 0.0
+   },
+   "ex_stats_close": {
+    "open_interest_fp": 225.7,
+    "volume_24h_fp": 242.68,
+    "volume_fp": 252.7
    },
    "ex_stats_first": {
     "open_interest_fp": 223.95,
@@ -147,6 +355,11 @@
     "open_interest_fp": 4.73,
     "volume_24h_fp": 0.0,
     "volume_fp": 4.73
+   },
+   "ex_stats_close": {
+    "open_interest_fp": 1533.5500000000002,
+    "volume_24h_fp": 833.64,
+    "volume_fp": 1632.98
    },
    "ex_stats_first": {
     "open_interest_fp": 1052.76,
@@ -330,6 +543,11 @@
     "volume_24h_fp": 0.0,
     "volume_fp": 0.0
    },
+   "ex_stats_close": {
+    "open_interest_fp": 283.65999999999997,
+    "volume_24h_fp": 272.65,
+    "volume_fp": 284.65999999999997
+   },
    "ex_stats_first": {
     "open_interest_fp": 283.65,
     "volume_24h_fp": 272.65,
@@ -512,9 +730,9 @@
     "volume_fp": 50.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 4650.14,
+    "open_interest_fp": 4674.68,
     "volume_24h_fp": 5083.22,
-    "volume_fp": 5220.06
+    "volume_fp": 5244.6
    },
    "ex_stats_first": {
     "open_interest_fp": 4600.14,
@@ -576,6 +794,8 @@
    "norm_ready_books": 3,
    "paper_only": false,
    "price": 0.6,
+   "price_after_15m": 0.605,
+   "price_after_15m_book": "novig",
    "price_american": -150,
    "price_rule": "ml_edge_fail",
    "price_when_first_seen": 0.6,
@@ -650,6 +870,7 @@
    "size_x": 1.36,
    "start_source": "odds",
    "start_utc": "2026-12-06T19:00:00Z",
+   "still_actionable": true,
    "surge_books": [
     "novig",
     "prophetx"
