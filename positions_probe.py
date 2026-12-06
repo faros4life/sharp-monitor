@@ -31,7 +31,8 @@ def main():
     readers = (("novig", ex.novig_positions),
                ("kalshi", positions.kalshi_positions),
                ("prophetx", positions.px_positions),
-               ("polymarket_us", positions.pmus_positions))
+               ("polymarket_us", positions.pmus_positions),
+               ("tracker", positions.tracker_positions))     # Dec 6: Peter's open bets from Muse's tracker
 
     print("READ-ONLY position probe. No order is placed, cancelled, modified or priced.")
     print("Running the four readers SEQUENTIALLY, so each duration is its own and not masked by")
