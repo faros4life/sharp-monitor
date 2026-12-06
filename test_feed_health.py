@@ -113,6 +113,12 @@ ok("PARTIAL cannot ping Healthchecks", '"$STATE" != "HEALTHY"' in wf_src)
 ok("a feed that never fetched is caught", "FEED_STALE" in ev({"last_fetch_ok_utc": None, "state": "FAILED"}))
 
 # --- recovery clears it -------------------------------------------------------------------------
+# Dec 6: overnight the monitor does not poll by design - no FEED_STALE at 12:12 AM ET, but caught once active again
+_night = datetime.datetime(2026, 12, 6, 5, 12, tzinfo=UTC)
+_hn = {"last_fetch_ok_utc": "2026-12-06T04:55:25Z", "state": "FAILED", "reason": "no poll attempted this run"}
+ok("overnight quiet hours are not FEED_STALE", "FEED_STALE" not in fw.evaluate(_night, [], [], [], None, health=_hn))
+_morn = datetime.datetime(2026, 12, 6, 14, 30, tzinfo=UTC)
+ok("a feed that did not resume IS FEED_STALE once active", "FEED_STALE" in fw.evaluate(_morn, [], [], [], None, health=_hn))
 started, cleared = fw.transitions({"FEED_STALE": "...", "QUOTA_OUT": "..."}, ev(quiet))
 ok("recovery clears FEED_STALE", "FEED_STALE" in cleared, cleared)
 ok("recovery clears QUOTA_OUT", "QUOTA_OUT" in cleared, cleared)
