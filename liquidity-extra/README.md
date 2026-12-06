@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 6, 6:10 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 18.
+Updated Sun Dec 6, 6:20 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 17.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 743-417 (-6.89u flat) | rule met: 194-116
+**Record:** 743-418 (-7.89u flat) | rule met: 194-116
 
-**Fade (paper, betting against the print):** 392-708 (+6.48u flat, after fees)
+**Fade (paper, betting against the print):** 393-708 (+10.21u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -24,7 +24,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 6 10:20AM | NCAAB | Pacific @ Stanford | moneyline: STAN (0) | novig | $42k | -545 | ✅ kalshi |  | +1.0c |  | pending |
 | Dec 6 10:20AM | NCAAB | Wake Forest @ Massachusetts | moneyline: WAKE (0) | novig | $33k | -567 |  |  | -0.5c |  | W |
 | Dec 6 10:00AM | NCAAB | Marist vs Iona | moneyline: Iona | kalshi | $40k | -203 |  |  | -1.0c |  | W |
-| Dec 6 9:50AM | NCAAB | Longwood vs James Madison | moneyline: James Madison | kalshi | $25k | -426 |  |  | +1.0c |  | pending |
+| Dec 6 9:50AM | NCAAB | Longwood vs James Madison | moneyline: James Madison | kalshi | $25k | -426 |  |  | +1.0c |  | L |
 | Dec 6 8:40AM | NCAAB | Southern Indiana vs Indiana St. | moneyline: Indiana St. | kalshi | $45k | -567 |  |  | +0.0c | yes | L |
 | Dec 6 8:40AM | NCAAB | Tulsa vs Missouri St. | moneyline: Tulsa | kalshi | $29k | -567 |  |  | -1.0c |  | pending |
 | Dec 6 8:40AM | NCAAB | Pacific vs Stanford | moneyline: Stanford | kalshi | $34k | -525 | ✅ novig |  | +1.0c | yes | W |
