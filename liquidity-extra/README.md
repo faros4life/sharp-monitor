@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 6, 6:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 19.
+Updated Sun Dec 6, 6:10 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 18.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 742-417 (-7.08u flat) | rule met: 193-116
+**Record:** 743-417 (-6.89u flat) | rule met: 194-116
 
-**Fade (paper, betting against the print):** 392-707 (+7.48u flat, after fees)
+**Fade (paper, betting against the print):** 392-708 (+6.48u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -27,7 +27,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 6 9:50AM | NCAAB | Longwood vs James Madison | moneyline: James Madison | kalshi | $25k | -426 |  |  | +1.0c |  | pending |
 | Dec 6 8:40AM | NCAAB | Southern Indiana vs Indiana St. | moneyline: Indiana St. | kalshi | $45k | -567 |  |  | +0.0c | yes | L |
 | Dec 6 8:40AM | NCAAB | Tulsa vs Missouri St. | moneyline: Tulsa | kalshi | $29k | -567 |  |  | -1.0c |  | pending |
-| Dec 6 8:40AM | NCAAB | Pacific vs Stanford | moneyline: Stanford | kalshi | $34k | -525 | ✅ novig |  | +1.0c | yes | pending |
+| Dec 6 8:40AM | NCAAB | Pacific vs Stanford | moneyline: Stanford | kalshi | $34k | -525 | ✅ novig |  | +1.0c | yes | W |
 | Dec 6 8:40AM | NCAAB | North Dakota St. vs Washington St. | moneyline: Washington St. | kalshi | $30k | -525 |  |  | +0.0c | yes | pending |
 | Dec 6 8:40AM | NCAAB | Murray St. vs Georgia Tech | moneyline: Murray St. | kalshi | $35k | -355 | ✅ novig |  | +3.0c | yes | pending |
 | Dec 6 2:40AM | NCAAB | Little Rock @ Arkansas State | moneyline: ARST (0) | novig | $27k | -506 |  |  | +0.0c |  | L |
