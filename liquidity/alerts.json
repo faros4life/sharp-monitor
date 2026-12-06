@@ -1,6 +1,204 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-06T23:05:16Z",
+   "base_depth": 222891,
+   "best_price": 0.505,
+   "best_price_american": -102,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": true,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.5,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 4,
+   "date": "2026-12-06",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": -12118,
+     "new_this_side": 42205,
+     "other_side": 80733,
+     "other_side_all_levels": 212701,
+     "ratio": 1.4,
+     "this_side": 116797,
+     "this_side_all_levels": 262928
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "LAL +1.5 (-1.5)",
+     "price": 0.505,
+     "this_side": 56520
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 35140.33,
+    "volume_24h_fp": 38201.61,
+    "volume_fp": 41131.55
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 273.98,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 514.8
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 34866.35,
+    "volume_24h_fp": 38201.61,
+    "volume_fp": 40616.75
+   },
+   "fade_price": 0.51,
+   "first_seen_utc": "2026-12-06T23:01:25Z",
+   "game": "Los Angeles L vs Oklahoma City: Spread",
+   "game_surge_books": [
+    "novig"
+   ],
+   "game_x": 1.31,
+   "key": "kalshi|{\"kalshi_side\": \"no\", \"market_ticker\": \"KXNBASPREAD-26DEC06LALOKC-OKC2\"}",
+   "lead_min": 55,
+   "league": "NBA",
+   "line": 1.5,
+   "market": "spread",
+   "new_money": 42205,
+   "new_x": 0.31,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 35140.33,
+      "volume_24h_fp": 38201.61,
+      "volume_fp": 41131.55
+     },
+     "game_normal": 201156,
+     "game_x": 1.31,
+     "normal": 137154,
+     "now": 262928,
+     "type": "SPREAD",
+     "x": 1.92
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 1184792.0,
+      "volume": 1391500.0
+     },
+     "game_normal": 37940,
+     "game_x": 2.31,
+     "normal": 19710,
+     "now": 87721,
+     "type": "SPREAD",
+     "x": 4.45
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.5,
+   "price_american": -100,
+   "price_rule": "ok",
+   "price_when_first_seen": 0.51,
+   "prices_by_book": {
+    "betmgm": {
+     "point": 1.5,
+     "price": -110
+    },
+    "betonlineag": {
+     "point": 1.5,
+     "price": -104
+    },
+    "betopenly": {
+     "point": 1.5,
+     "price": 100
+    },
+    "betrivers": {
+     "point": 1.5,
+     "price": -118
+    },
+    "betus": {
+     "point": 1.5,
+     "price": -110
+    },
+    "bovada": {
+     "point": 1.5,
+     "price": -115
+    },
+    "circasports": {
+     "point": 1.5,
+     "price": -110
+    },
+    "draftkings": {
+     "point": 1.5,
+     "price": -108
+    },
+    "fanatics": {
+     "point": 1.5,
+     "price": -110
+    },
+    "fanduel": {
+     "point": 1.5,
+     "price": -112
+    },
+    "kalshi": {
+     "point": 1.5,
+     "price": 100
+    },
+    "lowvig": {
+     "point": 1.5,
+     "price": 100
+    },
+    "mybookieag": {
+     "point": 1.5,
+     "price": -110
+    },
+    "novig": {
+     "point": 1.5,
+     "price": -102
+    },
+    "polymarket": {
+     "point": 1.5,
+     "price": -104
+    },
+    "prophetx": {
+     "point": 1.5,
+     "price": 101
+    },
+    "williamhill_us": {
+     "point": 1.5,
+     "price": -110
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "no",
+    "market_ticker": "KXNBASPREAD-26DEC06LALOKC-OKC2"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "novig"
+   ],
+   "second_book_fresh": true,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [
+    "Oklahoma City Thunder +1.5 (-115)"
+   ],
+   "side": "Los Angeles L",
+   "side_label": "NOT Oklahoma City wins by over 1.5 points",
+   "size_x": 1.92,
+   "start_source": "odds",
+   "start_utc": "2026-12-07T00:00:00Z",
+   "surge_books": [
+    "novig"
+   ],
+   "teams": [
+    "Los Angeles L",
+    "Oklahoma City"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-06T22:15:07Z",
    "base_depth": 160610,
    "best_price": 0.495,
@@ -14,8 +212,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.5,
-   "clv_cents": 0.0,
+   "close_price": 0.51,
+   "clv_cents": 1.0,
    "confirmed_after_min": 3,
    "date": "2026-12-06",
    "depth_by_book": {
@@ -52,9 +250,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 7406.65,
-    "volume_24h_fp": 7158.76,
-    "volume_fp": 7487.29
+    "open_interest_fp": 7916.65,
+    "volume_24h_fp": 7196.19,
+    "volume_fp": 7997.29
    },
    "ex_stats_first": {
     "open_interest_fp": 7065.15,
@@ -1809,9 +2007,9 @@
     "volume_fp": 254.31
    },
    "ex_stats_close": {
-    "open_interest_fp": 26398.93,
+    "open_interest_fp": 26502.54,
     "volume_24h_fp": 28090.9,
-    "volume_fp": 29097.36
+    "volume_fp": 29200.97
    },
    "ex_stats_first": {
     "open_interest_fp": 15523.99,
@@ -2170,7 +2368,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 7,
+   "settle_tries": 8,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Houston Rockets",
@@ -2410,9 +2608,9 @@
     "volume_fp": 104.55
    },
    "ex_stats_close": {
-    "open_interest_fp": 61590.36,
+    "open_interest_fp": 61709.76,
     "volume_24h_fp": 60684.25,
-    "volume_fp": 61969.14
+    "volume_fp": 62088.53999999999
    },
    "ex_stats_first": {
     "open_interest_fp": 16674.16,
@@ -2628,8 +2826,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 16486615.0,
-    "volume": 18297543.0
+    "openInterest": 16889753.0,
+    "volume": 18700862.0
    },
    "ex_stats_first": {
     "openInterest": 11355840.0,
@@ -2810,8 +3008,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.485,
-   "clv_cents": 0.0,
+   "close_price": 0.48,
+   "clv_cents": -0.5,
    "confirmed_after_min": 3,
    "date": "2026-12-06",
    "depth_by_book": {
@@ -2846,8 +3044,8 @@
     "volume": 420174.0
    },
    "ex_stats_close": {
-    "openInterest": 14518785.0,
-    "volume": 17188724.0
+    "openInterest": 14584682.0,
+    "volume": 17301547.0
    },
    "ex_stats_first": {
     "openInterest": 7125228.0,
@@ -3268,9 +3466,9 @@
     "volume_fp": 113.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 18975.52,
-    "volume_24h_fp": 19634.02,
-    "volume_fp": 20573.49
+    "open_interest_fp": 19007.52,
+    "volume_24h_fp": 20525.49,
+    "volume_fp": 20605.49
    },
    "ex_stats_first": {
     "open_interest_fp": 10082.87,
@@ -4003,6 +4201,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Denver Broncos",
@@ -4198,6 +4397,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Arizona Cardinals",
@@ -4374,6 +4574,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "UNDER",
@@ -4826,8 +5027,8 @@
     "volume": 4656.0
    },
    "ex_stats_close": {
-    "openInterest": 16486615.0,
-    "volume": 18297543.0
+    "openInterest": 16889753.0,
+    "volume": 18700862.0
    },
    "ex_stats_first": {
     "openInterest": 11188095.0,
@@ -5178,6 +5379,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Philadelphia Eagles",
@@ -5653,9 +5855,9 @@
     "volume_fp": 39.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 26398.93,
+    "open_interest_fp": 26502.54,
     "volume_24h_fp": 28090.9,
-    "volume_fp": 29097.36
+    "volume_fp": 29200.97
    },
    "ex_stats_first": {
     "open_interest_fp": 9549.810000000001,
@@ -7517,6 +7719,7 @@
     "volume_fp": 318337.24
    },
    "fade_price": 0.49,
+   "fade_units": 0.97,
    "first_seen_utc": "2026-12-06T16:15:05Z",
    "game": "Philadelphia vs Arizona: Total Points",
    "game_surge_books": [],
@@ -7639,13 +7842,15 @@
     "kalshi_side": "no",
     "market_ticker": "KXNFLTOTAL-26DEC06PHIARI-39"
    },
-   "result": null,
+   "result": "L",
    "rule_met": true,
    "second_book": [
     "novig"
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
+   "settle_tries": 1,
+   "settled_utc": "2026-12-06T23:05:16Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "UNDER",
@@ -7662,7 +7867,7 @@
     "Arizona"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-06T16:15:05Z",
@@ -8081,7 +8286,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 7,
+   "settle_tries": 8,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Houston Rockets",
@@ -8152,8 +8357,8 @@
     "volume": 1087.0
    },
    "ex_stats_close": {
-    "openInterest": 8808365.0,
-    "volume": 10374871.0
+    "openInterest": 8808489.0,
+    "volume": 10374995.0
    },
    "ex_stats_first": {
     "openInterest": 7743014.0,
@@ -8507,6 +8712,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Philadelphia",
@@ -9812,9 +10018,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 22266.38,
+    "open_interest_fp": 22271.76,
     "volume_24h_fp": 23716.38,
-    "volume_fp": 23716.38
+    "volume_fp": 23721.76
    },
    "ex_stats_first": {
     "open_interest_fp": 0.0,
@@ -10844,9 +11050,9 @@
     "volume_fp": 417.97
    },
    "ex_stats_close": {
-    "open_interest_fp": 645822.3400000001,
+    "open_interest_fp": 648597.37,
     "volume_24h_fp": 373126.22,
-    "volume_fp": 750809.48
+    "volume_fp": 754244.9400000001
    },
    "ex_stats_first": {
     "open_interest_fp": 423663.69,
@@ -11662,9 +11868,9 @@
     "volume_fp": 24.09
    },
    "ex_stats_close": {
-    "open_interest_fp": 753292.52,
+    "open_interest_fp": 765602.89,
     "volume_24h_fp": 752471.4,
-    "volume_fp": 802448.1900000001
+    "volume_fp": 814922.69
    },
    "ex_stats_first": {
     "open_interest_fp": 117543.8,
@@ -12516,9 +12722,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 49502.25,
+    "open_interest_fp": 49741.7,
     "volume_24h_fp": 49117.380000000005,
-    "volume_fp": 50044.28
+    "volume_fp": 50283.73
    },
    "ex_stats_first": {
     "open_interest_fp": 2166.1800000000003,
@@ -14264,6 +14470,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Miami",
@@ -14535,9 +14742,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 208799.55,
+    "open_interest_fp": 208953.48,
     "volume_24h_fp": 38173.51,
-    "volume_fp": 214409.86
+    "volume_fp": 214563.79
    },
    "ex_stats_first": {
     "open_interest_fp": 176091.72,
@@ -16051,9 +16258,9 @@
     "volume_fp": 462.44
    },
    "ex_stats_close": {
-    "open_interest_fp": 1757276.94,
-    "volume_24h_fp": 1184466.88,
-    "volume_fp": 1833839.69
+    "open_interest_fp": 1799801.04,
+    "volume_24h_fp": 1233333.65,
+    "volume_fp": 1877144.38
    },
    "ex_stats_first": {
     "open_interest_fp": 580676.74,
@@ -16869,9 +17076,9 @@
     "volume_fp": 84.62
    },
    "ex_stats_close": {
-    "open_interest_fp": 753292.52,
+    "open_interest_fp": 765602.89,
     "volume_24h_fp": 752471.4,
-    "volume_fp": 802448.1900000001
+    "volume_fp": 814922.69
    },
    "ex_stats_first": {
     "open_interest_fp": 45819.6,
@@ -17480,9 +17687,9 @@
     "volume_fp": 26.88
    },
    "ex_stats_close": {
-    "open_interest_fp": 213490.09,
+    "open_interest_fp": 217549.93000000002,
     "volume_24h_fp": 265129.23,
-    "volume_fp": 315759.69
+    "volume_fp": 319819.53
    },
    "ex_stats_first": {
     "open_interest_fp": 31521.11,
@@ -19743,6 +19950,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Arizona",
@@ -20005,9 +20213,9 @@
     "volume_fp": 45.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 330768.1,
+    "open_interest_fp": 331450.86,
     "volume_24h_fp": 335935.54,
-    "volume_fp": 403867.79
+    "volume_fp": 412685.57
    },
    "ex_stats_first": {
     "open_interest_fp": 57482.72,
@@ -20198,9 +20406,9 @@
     "volume_fp": 656.53
    },
    "ex_stats_close": {
-    "open_interest_fp": 1757276.94,
-    "volume_24h_fp": 1184466.88,
-    "volume_fp": 1833839.69
+    "open_interest_fp": 1799801.04,
+    "volume_24h_fp": 1233333.65,
+    "volume_fp": 1877144.38
    },
    "ex_stats_first": {
     "open_interest_fp": 558280.67,
@@ -21860,6 +22068,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "OVER",
@@ -22180,6 +22389,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "OVER",
@@ -22823,6 +23033,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Philadelphia Eagles",
@@ -39060,6 +39271,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Philadelphia",
@@ -40600,6 +40812,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Miami",
