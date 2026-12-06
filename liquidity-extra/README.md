@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 5, 11:40 PM ET. This run: 3 new, 0 not confirmed, 2 pending. Open alerts: 14.
+Updated Sat Dec 5, 11:50 PM ET. This run: 1 new, 1 not confirmed, 0 pending. Open alerts: 15.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 5 11:50PM | NCAAB | Maryland vs Ohio St. | moneyline: Ohio St. | kalshi | $36k | -300 |  |  | +0.0c |  | pending |
 | Dec 5 11:40PM | NCAAB | Wake Forest vs UMass | moneyline: Wake Forest | kalshi | $41k | -567 |  |  | +0.0c |  | pending |
 | Dec 5 11:40PM | NCAAB | Vanderbilt vs California | moneyline: Vanderbilt | kalshi | $36k | -426 |  |  | +0.0c |  | pending |
 | Dec 5 11:40PM | NCAAB | Little Rock vs Arkansas St. | moneyline: Arkansas St. | kalshi | $25k | -567 |  |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 29 10:00AM | NCAAB | Quinnipiac @ Yale | moneyline: YALE (0) | novig | $31k | -471 |  |  | -2.5c |  | W |
 | Nov 29 10:00AM | NCAAB | Dartmouth @ Appalachian State | moneyline: APP (0) | novig | $36k | -400 |  | ❌ | -3.0c | yes | W |
 | Nov 29 10:00AM | NCAAB | UTSA vs SIU Edwardsville | moneyline: UTSA | kalshi | $51k | -108 | ✅ novig |  | +1.0c |  | L |
-| Nov 29 10:00AM | NCAAB | Utah St. vs New Mexico | moneyline: New Mexico | kalshi | $69k | +104 | ✅ novig |  | +6.0c |  | W |
