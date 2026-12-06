@@ -9,13 +9,25 @@ FROZEN TERMS (Peter, Dec 6 00:53 ET - no re-choosing after forward results start
             2  Pinnacle's no-vig % at a line moves >= 1.5 pts that way from its 30-minute low/high (1-minute snapshots)
             3  Hard Rock's no-vig % at the SAME line is still >= 1.5 pts behind Pinnacle's current
             pre-game only; one play per game-direction (the first trigger; any later line on that side is the same play)
-  size      $100 to win (in the push only - never in the repo or the log)
+  size      $100 to win = target $100 net profit after fees (in the push only - never in the repo or the log)
   cap       10 pushes per ET day; after the cap a flag is recorded, not sent
   guard     Peter's manual-bet notes (private registry mirror, as the bot reads them): same side held -> no push;
             other side held -> recorded, not pushed. Unreadable holdings -> no push (fail closed).
   switch    repo variable BM_LIVE=on (Peter flips it). Off -> every flag recorded, nothing sent.
   scorecard every flag logged to board_move_plays.jsonl (append-only); graded separately, never merged into a lane
   review    at 30 placed plays: stop if ROI is worse than -10%. No size change or bot version before ~100 games.
+ADDS ADOPTED Dec 6, 2026 ~09:00 ET (Muse's three, as refined by Peter; play #1 kept exactly as executed):
+  fair      every push shows the exact line, Hard Rock's price, Pinnacle's no-vig fair price and its time = the MINIMUM
+            acceptable price. Never take worse than fair. Another venue only at the SAME line and at fair or better
+            after fees. If the line or price moved, re-check fair before betting.
+  close     Pinnacle's last pre-game no-vig at the exact line, kept for every flag (board_move_close.json).
+            Economic CLV = actual after-fee decimal x closing no-vig probability - 1. A missing close is unknown, never 0;
+            coverage is shown as a count ("priced 15 of 18").
+  tripwire  after 15 PRICED placed plays, average CLV below -3% -> one push: review early. The 30-play ROI stop is unchanged.
+  split     NBA totals / NFL totals / NHL totals / NHL moneylines, each: flags -> pushes -> placed (passed), net units, ROI,
+            CLV. A pushed play not taken is logged with ONE reason: price_moved / below_fair_after_fees / discretionary.
+  units     1u = the target net profit (to-win sizing), so risk per play = 1/(decimal-1) u and ROI = net / risked.
+            Dollars never go in the repo (Peter's rule); actual dollars stay in his own records.
 
 Research basis (hr_lag_verify.py verifybreak, Dec 5): the 1-minute causal pre-game watcher, one bet per game-direction,
 totals +24.5% on 114, NHL moneylines +20.6% on 54. Unproven by the Nov 27 standard (ranges wide, CLV ~0, markets chosen
@@ -36,6 +48,9 @@ LANE = "BM1"
 PLAYS = os.environ.get("BM_PLAYS", "") or "board_move_plays.jsonl"
 RESULTS = os.environ.get("BM_RESULTS", "") or "board_move_results.json"
 PLACED = os.environ.get("BM_PLACED", "") or "board_move_placed.jsonl"   # Peter's actual placements (venue, net price)
+CLOSE = os.environ.get("BM_CLOSE", "") or "board_move_close.json"      # Pinnacle's last pre-game fair, per flag
+TRIP = os.environ.get("BM_TRIP", "") or "board_move_trip.json"         # the CLV tripwire fires once
+TRIP_N, TRIP_CLV = 15, -3.0
 FEED = os.environ.get("BM_FEED", "") or "liquidity/alerts.json"
 LIVE = (os.environ.get("BM_LIVE") or "off").strip().lower() in ("on", "true", "1", "yes")
 STATUS = os.environ.get("BM_STATUS", "") or "board_move_status.json"   # Dec 6: shows switch/guard/watch state on main
@@ -43,7 +58,7 @@ MIN_PTS = 1.5
 WIN = timedelta(minutes=30)
 BOARD_BACK = timedelta(hours=24)
 CAP = 10
-UNIT_TEXT = "$100 to win"
+UNIT_TEXT = "target $100 net profit after fees"
 WATCH_MAX = int(os.environ.get("BM_WATCH_MAX", "") or "20")
 HR = os.environ.get("BM_HR_BOOK", "") or "hardrockbet_fl"      # the monitor's own Hard Rock key (Florida)
 SPORT = {"NBA": "basketball_nba", "NFL": "americanfootball_nfl", "NHL": "icehockey_nhl"}
@@ -145,6 +160,59 @@ def board_ok(alerts, ev, lg, market, side, now):
     return best
 
 
+def side_p(p, key, side, home):
+    """No-vig % for the side bet, from the stored P(Over) / P(home)."""
+    if p is None:
+        return None
+    return p if (side == "OVER" if key[0] == "total" else side == home) else 100 - p
+
+
+def clv(dec, p_close):
+    """% value of the price taken against the close's fair probability (for the side)."""
+    return None if not dec or p_close is None else 100 * (dec * p_close / 100 - 1)
+
+
+def tripwire(clvs):
+    """(fire, mean): fire once TRIP_N placed plays have a close and their average CLV is worse than TRIP_CLV."""
+    xs = [c for c in clvs if c is not None]
+    if len(xs) < TRIP_N:
+        return False, (sum(xs) / len(xs) if xs else None)
+    m = sum(xs) / len(xs)
+    return m < TRIP_CLV, m
+
+
+def score(xs):
+    """[(decimal, 'W'/'L'/'P'/None)] -> text. To-win sizing: 1u = target net profit, risk = 1/(dec-1) u.
+    ROI = net / risked, with a 95% range (ratio estimator). Ungraded plays are left out."""
+    g = [(1 / (d - 1), w) for d, w in xs if d and d > 1 and w in ("W", "L", "P")]
+    if not g:
+        return "graded 0"
+    pr = [(1.0 if w == "W" else (-r if w == "L" else 0.0), r) for r, w in g]
+    net, risk = sum(p for p, _ in pr), sum(r for _, r in pr)
+    m = net / risk
+    n = len(pr)
+    W, L, P = (sum(1 for _, w in g if w == c) for c in "WLP")
+    if n > 1:
+        se = (sum((p - m * r) ** 2 for p, r in pr) / (n - 1) / n) ** .5 / (risk / n)
+        rng = f" [{100 * (m - 1.96 * se):+.1f},{100 * (m + 1.96 * se):+.1f}]"
+    else:
+        rng = ""
+    return f"graded {n} {W}-{L}-{P} net {net:+.2f}u on {risk:.2f}u risked ROI {100 * m:+.1f}%{rng}"
+
+
+def fair_line(row):
+    """The push's price rule: 'fair -103 (1.97x)'; and whether Hard Rock is already worse than fair."""
+    return f"{row['fair_price']:+d} ({row['fair_dec']:.2f}x)", row["hr_dec"] < row["fair_dec"]
+
+
+def gkey(r):
+    return "|".join(map(str, r["gd"]))
+
+
+def rkey(r):
+    return ("total", float(r["line"])) if r["market"] == "total" else ("moneyline",)
+
+
 def bet_text(key, side, dec):
     if key[0] == "total":
         ln = key[1]
@@ -182,6 +250,7 @@ def check(ev, lg, snap, hist, alerts, now, played):
             continue
         dec = h["Over" if side == "OVER" else "Under"] if market == "total" else \
             h["home" if side == ev["home_team"] else "away"]
+        fp = side_p(e["p"], key, side, ev["home_team"])
         out.append((key, side, {
             "utc": iso(now), "lane": LANE, "league": lg, "event_id": ev["id"], "gd": list(gd),
             "game": f"{ev['away_team']} @ {ev['home_team']}", "start_utc": ev["commence_time"],
@@ -189,6 +258,7 @@ def check(ev, lg, snap, hist, alerts, now, played):
             "bet": bet_text(key, side, dec), "hr_dec": round(dec, 4), "hr_price": am(dec),
             "pin_p": round(e["p"], 2), "pin_p_open": round(p0, 2), "pin_open_utc": iso(t0),
             "hr_p": round(h["p"], 2), "behind_pts": round(behind, 2),
+            "fair_dec": round(100 / fp, 4), "fair_price": am(100 / fp),
             "board_utc": b.get("alerted_utc"), "board_book": b.get("book")}))
     return out
 
@@ -248,7 +318,7 @@ def git_sync(msg):
     commit contention (sharp-monitor.yml's publish step): fetch, reset hard to origin, lay our files back, commit, push,
     retry. Save-over-upstream is correct: only BM1 writes these two files and its runs are serial."""
     keep = {}
-    for f in (PLAYS, RESULTS, STATUS, PLACED):
+    for f in (PLAYS, RESULTS, STATUS, PLACED, CLOSE, TRIP):
         try:
             keep[f] = open(f).read()
         except FileNotFoundError:
@@ -308,11 +378,18 @@ def manual_holds():
 def push(row):
     import sharp_monitor as sm
     s = tp(row["start_utc"]).astimezone(ET)
-    body = (f"{row['league']} {'total' if row['market'] == 'total' else 'moneyline'} - Bets Board money on this side, "
+    fair, worse = fair_line(row)
+    at = tp(row["utc"]).astimezone(ET)
+    ln = f"line {row['line']:g}" if row["market"] == "total" else "moneyline"
+    rule = (f"MINIMUM PRICE = FAIR {fair} (Pinnacle no-vig, {at:%-I:%M %p} ET), {ln}. Hard Rock {row['hr_price']:+d}. "
+            f"Worse than fair - walk away. Other venue: same line only, fair or better after fees. "
+            f"If the line or price moved, re-check fair first."
+            + (" Hard Rock is ALREADY worse than fair." if worse else ""))
+    body = (f"{rule}\n{row['league']} {'total' if row['market'] == 'total' else 'moneyline'} - Bets Board money on this side, "
             f"then Pinnacle {row['pin_p_open']:.1f}% -> {row['pin_p']:.1f}% (30 min); Hard Rock {row['hr_p']:.1f}% "
             f"({row['behind_pts']:.1f} pts behind).\nSize: {UNIT_TEXT}. Starts {s:%-I:%M %p} ET.\n"
-            f"PILOT - you place it at Hard Rock; review at 30 placed plays.")
-    sm.notify(f"{LANE} MANUAL Board+Move", body, headline=f"{row['game']} - {row['bet']} @ Hard Rock",
+            f"PILOT - you place it by hand; tell Claude placed (venue, price) or passed (reason).")
+    sm.notify(f"{LANE} MANUAL Board+Move", body, headline=f"{row['game']} - {row['bet']} @ Hard Rock | fair {fair}",
               extra_tags=("mag",), live=True)
 
 
@@ -333,6 +410,11 @@ def run(minutes):
     t_end = time.time() + minutes * 60
     rows = load_rows()
     played = {tuple(r["gd"]) for r in rows}
+    try:
+        close = json.load(open(CLOSE))
+    except Exception:
+        close = {}
+    open_close = set()            # flags still pre-game; a kickoff finalizes the close and publishes it
     hist = {}                      # (event_id, key) -> [(t, p)] Pinnacle, last 35 minutes
     events, alerts, last_ref = {}, [], 0
     calls = credits = new = 0
@@ -382,6 +464,12 @@ def run(minutes):
                                tp(x.get("alerted_utc")) and tp(x["alerted_utc"]) >= now - BOARD_BACK for x in alerts):
                             events[ev["id"]] = (lg, ev)
             events = dict(sorted(events.items(), key=lambda kv: kv[1][1]["commence_time"])[:WATCH_MAX])
+            for r in rows:                     # a flagged game is watched to kickoff for its close, past the 20 cap
+                st = tp(r.get("start_utc"))
+                if st and now < st and r.get("event_id") and r["event_id"] not in events and " @ " in r["game"]:
+                    a_, h_ = r["game"].split(" @ ", 1)
+                    events[r["event_id"]] = (r["league"], {"id": r["event_id"], "home_team": h_, "away_team": a_,
+                                                           "commence_time": r["start_utc"]})
             print(f"  watching {len(events)} games with Board money "
                   f"({', '.join(f'{lg} {sum(1 for v in events.values() if v[0] == lg)}' for lg in SPORT)}); "
                   f"board alerts {len(alerts)}; calls {calls}, credits used {credits}, flags {new}; "
@@ -422,7 +510,16 @@ def run(minutes):
                 hk = (eid,) + k
                 hist.setdefault(hk, []).append((now, e["p"]))
                 hist[hk] = [x for x in hist[hk] if x[0] >= now - WIN - timedelta(minutes=5)]
+            pin = snap.get("pinnacle") or {}
+            for r in rows:                                          # close: last pre-game Pinnacle fair at the line
+                if r.get("event_id") == eid and tp(r.get("start_utc")) and now < tp(r["start_utc"]):
+                    e = pin.get(rkey(r))
+                    if e and e.get("p") is not None:
+                        a_, h_ = r["game"].split(" @ ", 1)
+                        close[gkey(r)] = {"utc": iso(now), "p_side": round(side_p(e["p"], rkey(r), r["side"], h_), 2)}
+                        json.dump(close, open(CLOSE, "w"), indent=1, sort_keys=True)
             for key, side, row in found:
+                rows.append(row)
                 played.add(tuple(row["gd"]))
                 new += 1
                 held = manual_holds()
@@ -446,7 +543,12 @@ def run(minutes):
                 append_row(row)
                 print(f"  {LANE} flag: {lg} {row['market']} -> {row['status']}", flush=True)
                 git_sync(f"{LANE}: flag recorded ({lg} {row['market']}, {row['status']})")
+        still = {gkey(r) for r in rows if tp(r.get("start_utc")) and now < tp(r["start_utc"])}
+        if open_close - still:
+            git_sync(f"{LANE}: close captured")
+        open_close = still
         time.sleep(max(1.0, 60 - (time.time() - tick)))
+    git_sync(f"{LANE}: run end (closes)")
     print(f"{LANE}: run done - calls {calls}, credits used {credits}, flags {new}; final window: snapshots "
           f"{seen['snaps']}, games with both books {len(seen['games_with_both'])}, shared lines {seen['shared_lines']}",
           flush=True)
@@ -479,31 +581,59 @@ def grade():
             res[k] = s[0]
     json.dump(res, open(RESULTS, "w"), indent=1, sort_keys=True)
 
-    def card(xs, label):
-        g_ = [(x, res.get("|".join(map(str, x["gd"])))) for x in xs]
-        g_ = [(x, w) for x, w in g_ if w in ("W", "L", "P")]
-        if not g_:
-            print(f"  {label:34s} flags {len(xs):3d}, graded 0")
-            return
-        u = [(x["hr_dec"] - 1) if w == "W" else (0.0 if w == "P" else -1.0) for x, w in g_]
-        m = sum(u) / len(u)
-        sd = (sum((v - m) ** 2 for v in u) / (len(u) - 1)) ** .5 if len(u) > 1 else 0
-        W, L, P = (sum(1 for _, w in g_ if w == c) for c in "WLP")
-        print(f"  {label:34s} flags {len(xs):3d}, graded {len(g_):3d}  {W}-{L}-{P}  {sum(u):+.2f}u  "
-              f"ROI {100 * m:+.1f}% [{100 * (m - 1.96 * sd / len(u) ** .5):+.1f},{100 * (m + 1.96 * sd / len(u) ** .5):+.1f}]")
-    print(f"{LANE} SCORECARD (separate; flat 1u risked; flags at the pushed Hard Rock price, placed plays at the price taken)")
-    card(rows, "every flag")
-    card([r for r in rows if r.get("status") == "pushed"], "pushed")
     try:
-        placed = {"|".join(map(str, p["gd"])): p for p in (json.loads(x) for x in open(PLACED) if x.strip())}
+        close = json.load(open(CLOSE))
+    except Exception:
+        close = {}
+    try:
+        acts = {gkey(p): p for p in (json.loads(x) for x in open(PLACED) if x.strip())}
     except FileNotFoundError:
-        placed = {}
-    pl = [dict(r, hr_dec=placed["|".join(map(str, r["gd"]))]["net_dec"]) for r in rows
-          if "|".join(map(str, r["gd"])) in placed]
-    card(pl, "PLACED (kill read at 30)")
+        acts = {}
+    placed = {k: a for k, a in acts.items() if a.get("action", "placed") == "placed"}
+    passed = {k: a for k, a in acts.items() if a.get("action") == "passed"}
+
+    def cl(x, dec):
+        c = close.get(gkey(x))
+        return clv(dec, c["p_side"]) if c else None
+
+    def line(xs, label):
+        """flags -> pushes -> placed (passed); placed plays: net units at the after-fee price, ROI, CLV + coverage."""
+        pu = [x for x in xs if x.get("status") == "pushed"]
+        pl = [x for x in xs if gkey(x) in placed]
+        np_ = sum(1 for x in pu if gkey(x) in passed)
+        st = score([(placed[gkey(x)]["net_dec"], res.get(gkey(x))) for x in pl])
+        cs = [c for c in (cl(x, placed[gkey(x)]["net_dec"]) for x in pl) if c is not None]
+        print(f"  {label:16s} flags {len(xs):3d} -> pushed {len(pu):3d} -> placed {len(pl):3d} (passed {np_})  {st}  "
+              f"CLV {(f'{sum(cs) / len(cs):+.1f}%' if cs else '-')} (priced {len(cs)} of {len(pl)})")
+        return pl
+
+    print(f"{LANE} SCORECARD (separate; 1u = target net profit; placed plays at the actual after-fee price)")
+    pl = line(rows, "ALL")
     for lg in SPORT:
-        for m in MARKETS[lg]:
-            card([r for r in rows if r["league"] == lg and r["market"] == m], f"  {lg} {m}")
+        for mk in MARKETS[lg]:
+            line([r for r in rows if r["league"] == lg and r["market"] == mk], f"{lg} {'totals' if mk == 'total' else 'ML'}")
+    fl = score([(r["hr_dec"], res.get(gkey(r))) for r in rows])
+    print(f"  every flag at its pushed Hard Rock price (signal check): {fl}")
+    why = {}
+    for a in passed.values():
+        why[a.get("reason", "unlogged")] = why.get(a.get("reason", "unlogged"), 0) + 1
+    unlog = sum(1 for r in rows if r.get("status") == "pushed" and gkey(r) not in acts)
+    print(f"  passes by reason: {why or '-'}; pushes with no placed/passed entry yet: {unlog}")
+    fire, mcl = tripwire([cl(x, placed[gkey(x)]["net_dec"]) for x in pl])
+    try:
+        trip = json.load(open(TRIP))
+    except Exception:
+        trip = {}
+    if fire and not trip.get("sent_utc"):
+        n = sum(1 for x in pl if gkey(x) in close)
+        try:
+            sm.notify(f"{LANE} TRIPWIRE - review early",
+                      f"Average CLV on {n} priced placed plays is {mcl:+.1f}% (below {TRIP_CLV:+.0f}%). "
+                      f"Per the pilot terms: review now. The 30-play ROI stop is unchanged.", red=True)
+            json.dump({"sent_utc": iso(now), "priced_placed": n, "avg_clv": round(mcl, 2)}, open(TRIP, "w"))
+        except Exception as e:
+            print(f"{LANE}: tripwire push failed ({type(e).__name__})")
+    print(f"  CLV tripwire: {'FIRED' if fire else 'not fired'} (needs {TRIP_N} priced placed plays, avg < {TRIP_CLV:+.0f}%)")
     return res
 
 
