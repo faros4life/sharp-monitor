@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 5, 11:10 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 11.
+Updated Sat Dec 5, 11:20 PM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 10.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 730-410 (-5.08u flat) | rule met: 190-115
+**Record:** 730-411 (-6.08u flat) | rule met: 190-115
 
-**Fade (paper, betting against the print):** 385-695 (+0.07u flat, after fees)
+**Fade (paper, betting against the print):** 386-695 (+2.87u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -14,7 +14,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 5 8:40PM | NCAAB | UC San Diego vs UC Irvine | moneyline: UC Irvine | kalshi | $90k | -285 | ✅ prophetx | ❌ | +0.0c |  | pending |
 | Dec 5 8:40PM | NCAAB | Colorado St. vs Colorado | moneyline: NOT Colorado St. | kalshi | $73k | -156 |  |  | +0.0c |  | pending |
 | Dec 5 8:10PM | NCAAB | Weber St. vs Southern Utah | moneyline: Southern Utah | kalshi | $54k | -156 | ✅ novig,prophetx | ✅ | +0.0c |  | L |
-| Dec 5 7:40PM | NCAAB | California Baptist vs UC Riverside | moneyline: UC Riverside | kalshi | $93k | -300 |  | ✅ | +0.0c |  | pending |
+| Dec 5 7:40PM | NCAAB | California Baptist vs UC Riverside | moneyline: UC Riverside | kalshi | $93k | -300 |  | ✅ | +0.0c |  | L |
 | Dec 5 5:50PM | NCAAB | Temple vs Penn | moneyline: Temple | kalshi | $53k | -170 |  |  | -5.0c | yes | L |
 | Dec 5 5:50PM | NCAAB | Saint Joseph's vs Villanova | moneyline: Villanova | kalshi | $35k | -426 | ✅ novig |  | -1.0c |  | W |
 | Dec 5 5:30PM | NCAAB | Kansas City vs Duquesne | moneyline: Duquesne | kalshi | $36k | -488 | ✅ novig |  | +0.0c | yes | L |
