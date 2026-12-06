@@ -36,6 +36,14 @@ SETTLE_MAX = int(os.environ.get("OS_SETTLE_MAX", "") or "600")
 BUDGET_MIN = float(os.environ.get("OS_BUDGET_MIN", "") or "120")
 HR = "hardrockbet"
 VEN = [v for v in fr.VENUES if v != HR]
+# Dec 6 (Peter: "Can we find a place for tennis and mma?" -> "Go"): OS_SPORTS limits a run to named sports, and OS_LB
+# picks the trigger. "path60" = BM1's research trigger exactly as hr_lag_verify's pathbreak ran it: 1-minute snapshots,
+# a Pinnacle move of >= 1.5 pts measured from its 30-minute low/high, causal, the venue still >= 1.5 behind, the price
+# taken 60 s later, pre-match only. Unset = the original big-gap tick test, unchanged.
+ONLY = [x.strip().upper() for x in (os.environ.get("OS_SPORTS") or "").split(",") if x.strip()]
+LB_MODE = (os.environ.get("OS_LB") or "").strip().lower()
+if LB_MODE == "path60":
+    lb.SNAP_S, lb.FOLLOW_S, lb.SNAP_PATH, lb.SNAP_LEAD, lb.SNAP_GAPS = 60.0, 60.0, True, False, []
 
 
 # ------------------------------------------------------------------ which competitions count
@@ -237,9 +245,23 @@ def line(xs, label):
 
 def report(g, tgt):
     print("\n" + "=" * 100)
-    print("BIG-GAP TEST - bet " + ("HARD ROCK" if tgt == "hr" else "THE BEST LAGGING EXCHANGE (after its fee)")
-          + " behind a Pinnacle move")
+    print(("BM1-STYLE TEST (path60: 1-min causal, pre-match) - bet " if LB_MODE == "path60" else "BIG-GAP TEST - bet ")
+          + ("HARD ROCK" if tgt == "hr" else "THE BEST LAGGING EXCHANGE (after its fee)") + " behind a Pinnacle move")
     line(g, "all")
+    # CLAUDE.md: count distinct games. One bet per match-direction (the first by time), as BM1 plays it.
+    seen, one = set(), []
+    for x in sorted(g, key=lambda x: str(x.get("trig_utc") or x.get("start_utc"))):
+        k = (x["fixture"], x["market"], x["side"])
+        if k not in seen:
+            seen.add(k)
+            one.append(x)
+    line(one, "ONE per match-direction")
+    print(f"  distinct matches: {len({x['fixture'] for x in g})}")
+    for lg in SPORTS:
+        for m_ in ("moneyline", "spreads", "totals"):
+            xs = [x for x in one if x["league"] == lg and x["market"] == m_]
+            if xs:
+                line(xs, f"one/dir {lg} {m_}")
     print("BY SPORT")
     for lg in SPORTS:
         line([x for x in g if x["league"] == lg], lg)
@@ -284,6 +306,8 @@ def run():
     now = datetime.now(timezone.utc)
     todo = []
     for lg in SPORTS:
+        if ONLY and lg not in ONLY:
+            continue
         xs = sorted(((cl.tp(f["start"]), fid, f) for fid, f in fx.items() if f["lg"] == lg and cl.tp(f.get("start"))
                      and keep(lg, {"categoryName": f.get("cat"), "tournamentName": f.get("tourn")})
                      and fr.FROM <= cl.tp(f["start"]) <= now - hc.FINAL_AFTER), key=lambda x: x[0], reverse=True)

@@ -12,6 +12,8 @@ on:
       per_sport: {required: false, type: string, default: "300"}
       settle_max: {required: false, type: string, default: "600"}
       replay_from: {required: false, type: string, default: "2026-09-08"}
+      sports: {required: false, type: string, default: ""}   # Dec 6: e.g. TENNIS (empty = all)
+      lb: {required: false, type: string, default: ""}       # Dec 6: path60 = BM1's research trigger
 
 permissions:
   contents: write
@@ -50,6 +52,8 @@ jobs:
           OS_SETTLE_MAX: ${{ inputs.settle_max }}
           OS_BUDGET_MIN: "120"
           REPLAY_FROM: ${{ inputs.replay_from }}
+          OS_SPORTS: ${{ inputs.sports }}
+          OS_LB: ${{ inputs.lb }}
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python -u other_sports.py
