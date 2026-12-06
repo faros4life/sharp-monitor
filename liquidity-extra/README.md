@@ -1,21 +1,21 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 6, 2:20 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 13.
+Updated Sun Dec 6, 2:30 AM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 12.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 732-411 (-5.14u flat) | rule met: 191-115
+**Record:** 732-412 (-6.14u flat) | rule met: 191-116
 
-**Fade (paper, betting against the print):** 386-697 (+0.87u flat, after fees)
+**Fade (paper, betting against the print):** 387-697 (+1.72u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 5 11:50PM | NCAAB | Maryland vs Ohio St. | moneyline: Ohio St. | kalshi | $36k | -300 |  |  | +1.0c |  | pending |
 | Dec 5 11:40PM | NCAAB | Wake Forest vs UMass | moneyline: Wake Forest | kalshi | $41k | -567 |  |  | +1.0c |  | pending |
 | Dec 5 11:40PM | NCAAB | Vanderbilt vs California | moneyline: Vanderbilt | kalshi | $36k | -426 |  |  | +0.0c |  | pending |
-| Dec 5 11:40PM | NCAAB | Little Rock vs Arkansas St. | moneyline: Arkansas St. | kalshi | $25k | -567 |  |  | -1.0c |  | pending |
-| Dec 5 11:30PM | NCAAB | Siena vs Quinnipiac | moneyline: Siena | kalshi | $37k | -150 |  |  | +0.0c |  | pending |
-| Dec 5 11:10PM | NCAAB | Gonzaga @ UCLA | moneyline: Gonzaga (0) | novig | $33k | +115 | ✅ kalshi |  | +0.0c |  | pending |
+| Dec 5 11:40PM | NCAAB | Little Rock vs Arkansas St. | moneyline: Arkansas St. | kalshi | $25k | -567 |  |  | +0.0c |  | pending |
+| Dec 5 11:30PM | NCAAB | Siena vs Quinnipiac | moneyline: Siena | kalshi | $37k | -150 |  |  | +1.0c |  | pending |
+| Dec 5 11:10PM | NCAAB | Gonzaga @ UCLA | moneyline: Gonzaga (0) | novig | $33k | +115 | ✅ kalshi |  | +0.0c |  | L |
 | Dec 5 8:40PM | NCAAB | UC San Diego vs UC Irvine | moneyline: UC Irvine | kalshi | $90k | -285 | ✅ prophetx | ❌ | +0.0c |  | W |
 | Dec 5 8:40PM | NCAAB | Colorado St. vs Colorado | moneyline: NOT Colorado St. | kalshi | $73k | -156 |  |  | +0.0c |  | W |
 | Dec 5 8:10PM | NCAAB | Weber St. vs Southern Utah | moneyline: Southern Utah | kalshi | $54k | -156 | ✅ novig,prophetx | ✅ | +0.0c |  | L |
