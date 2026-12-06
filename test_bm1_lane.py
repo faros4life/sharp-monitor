@@ -83,8 +83,11 @@ ex.BM1.update(risk=0.0, keys=set(), known=False)
 
 # 5 wiring in the executor
 ok("unit $100 to win", ex.BM1_UNIT == 100.0 and ex.unit_for("bm1") == 100.0)
-ok("ships OFF (no repo variable -> off)", "EXEC_BM1_LIVE: ${{ vars.EXEC_BM1_LIVE || 'off' }}"
-   in open(".github/workflows/executor-dry-run.yml").read())
+ok("ON by Peter's ruling (Dec 6 11:50), and the repo variable can still turn it off",
+   "EXEC_BM1_LIVE: ${{ vars.EXEC_BM1_LIVE || 'on' }}" in open(".github/workflows/executor-dry-run.yml").read()
+   and "EXEC_BM1_LIVE: ${{ vars.EXEC_BM1_LIVE || 'on' }}" in open(".github/workflows/board-move.yml").read())
+ok("the code default is still OFF (a run without the workflow places nothing)",
+   'BM1_LIVE = (os.environ.get("EXEC_BM1_LIVE") or "off")' in SRC)
 ok("cap 10 and risk 1300 by default", ex.BM1_MAX_PLAYS == 10 and ex.BM1_DAILY_RISK == 1300.0)
 ok("exactly ONE dispatch branch", SRC.count('elif p.get("source") == "bm1":') == 1)
 i = SRC.index('elif p.get("source") == "bm1":')
@@ -107,13 +110,41 @@ ok("rest: BM1 skips every book but Novig inside the venue loop",
 
 # 6 the watcher hand-off
 ok("watcher reads the bot switch", 'BOT = (os.environ.get("EXEC_BM1_LIVE")' in BSRC
-   and "EXEC_BM1_LIVE: ${{ vars.EXEC_BM1_LIVE }}" in open(".github/workflows/board-move.yml").read())
+   and "EXEC_BM1_LIVE: ${{ vars.EXEC_BM1_LIVE || 'on' }}" in open(".github/workflows/board-move.yml").read())
 k = BSRC.index("elif BOT:")
 ok("bot hand-off comes after the holds and before the manual alert path",
    BSRC.index('row["status"] = "held_other_side"') < k < BSRC.index("elif not LIVE:") < BSRC.index("push(row)\n"))
 ok("hand-off status is to_bot and wakes the executor", 'else "to_bot"' in BSRC and "wake_executor()" in BSRC)
 rows = [{"status": "pushed", "utc": "2026-12-06T15:00:00Z"}] * 6 + [{"status": "to_bot", "utc": "2026-12-06T15:00:00Z"}] * 4
 ok("the 10 a day counts alerts AND bot hand-offs", bm.pushes_today(rows, NOW) == 10)
+
+# 7 Peter, Dec 6 11:56: "alert me no matter what but make it clear when I need to manual play"
+sent = []
+_push = ex.push
+ex.push = lambda title, body, mirror=True: sent.append((title, body)) or True
+pm = dict(p, bm1_hr_price=-110, bm1_fair=-111, bm1_hr_playable=True)
+ex.bm1_alert(pm, "manual")
+ok("MANUAL alert says plainly he must place it", sent and sent[-1][0].startswith("[BM1] MANUAL PLAY - YOU BET IT:")
+   and "YOU NEED TO PLACE THIS. The bot is NOT betting it." in sent[-1][1] and "Hard Rock -110" in sent[-1][0], sent[-1:])
+ok("...with the minimum and the walk-away rule", "minimum -111 (Pinnacle fair)" in sent[-1][1]
+   and "walk away" in sent[-1][1])
+ex.bm1_alert(dict(pm, bm1_hr_price=-115), "none", "Novig does not list line 40")
+ok("NO PLAY alert says nothing to do, and why", sent[-1][0].startswith("[BM1] NO PLAY - nothing for you to do:")
+   and "Novig does not list line 40" in sent[-1][1], sent[-1:])
+ex.push = _push
+ok("the bot's own LIVE PLAY alert says nothing to do", '"BOT IS BETTING THIS - nothing for you to do."' in SRC)
+ok("the bot's resting alert says nothing to do and names Novig only",
+   '"BOT IS BIDDING ON NOVIG AT FAIR - nothing for you to do."' in SRC
+   and 'books = tuple(b for b in (books or ()) if b == "novig")' in SRC)
+br2 = SRC[SRC.index('elif p.get("source") == "bm1":'):SRC.index('elif p.get("source") == "dogs":')]
+ok("manual hand-off: no bot book at fair AND Hard Rock at fair -> no Novig bid, alert once",
+   'p.get("bm1_hr_playable")' in br2 and '"bm1_manual": True' in br2 and 'bm1_once("m", p)' in br2)
+ok("a play handed to Peter is never bet by the bot later", "bm1_manual_sent(p)" in br2)
+ok("a manual hand-off cannot rest (rest_wanted needs the exact no-book reason)",
+   '"why": ["BM1: no bot book at fair, Hard Rock is - MANUAL PLAY sent to Peter"]' in br2)
+ok("NO PLAY is sent once, only on a price-only miss with nothing placed or bid",
+   'bm1_once("n", p)' in SRC and "_price_only" in SRC)
+ok("tokens are per play and per kind", ex.bm1_tok("m", p) != ex.bm1_tok("n", p) and ex.bm1_tok("m", p).startswith("xbm1m"))
 
 print(f"\n{len(OK)} passed, {len(BAD)} failed")
 sys.exit(1 if BAD else 0)

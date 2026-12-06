@@ -1740,7 +1740,8 @@ def k12_gate(risk, key=None):
 # The trigger is board_move.py's (Bets Board money + Pinnacle 1.5-pt move in 30 min + Hard Rock 1.5 behind,
 # pre-game, one per game-direction, Peter's manual holds and tracker checked). The watcher records the flag; this lane
 # prices it. The ALERT NUMBER is Pinnacle's no-vig fair at the flag, so the shared price gate takes nothing worse.
-# Ships OFF: EXEC_BM1_LIVE is a repo variable only Peter flips. Off, the lane logs WOULD PLACE and places nothing.
+# ON from Dec 6 11:50 ET (Peter: "Just run it leave it all on") through the workflow default; the repo variable
+# EXEC_BM1_LIVE=off turns it off. Off, the lane logs WOULD PLACE and places nothing.
 BM1_LIVE = (os.environ.get("EXEC_BM1_LIVE") or "off").strip().lower() == "on"   # money switch (repo variable; Peter flips it)
 BM1_UNIT = 100.0          # "$100 to win": to win $100 at minus, risk $100 at plus (live_stake, as every lane)
 BM1_DAILY_RISK = float(os.environ.get("EXEC_BM1_DAILY_RISK", "") or "1300")   # 10 plays at the -130 price cap
@@ -1809,6 +1810,8 @@ def bm1_plays(now):
              "rules": {"verdict": "AGREE", "gate": None,
                        "reason": "BM1 (Bets Board money + Pinnacle 1.5-pt move in 30 min + Hard Rock 1.5 behind; "
                                  "bet at Pinnacle no-vig fair or better)"},
+             "bm1_hr_price": x.get("hr_price"), "bm1_fair": int(x["fair_price"]),
+             "bm1_hr_playable": bool(x.get("hr_dec") and x.get("fair_dec") and float(x["hr_dec"]) >= float(x["fair_dec"])),
              "bm1_entry": {"alert_utc": x.get("utc"), "book_key": "pinnacle",
                            "price_after_fee": int(x["fair_price"]), "alert_price_raw": int(x["fair_price"]),
                            "point": x.get("line"), "line": x.get("line"), "sport": x.get("league"), "bet": None}}
@@ -1848,6 +1851,53 @@ def bm1_gate(risk, key=None):
                        f"${risk:,.2f} would exceed ${BM1_DAILY_RISK:,.0f}")
     return True, (f"ok (BM1 today: {len(BM1['keys'])}/{BM1_MAX_PLAYS} plays, "
                   f"${BM1['risk']:,.2f}/${BM1_DAILY_RISK:,.0f} at risk)")
+
+
+def bm1_tok(kind, p):
+    return "xbm1" + kind + hashlib.sha1((derive_key(p) or p.get("play_key") or "").encode()).hexdigest()[:12]
+
+
+def bm1_once(kind, p):
+    """True the first time this BM1 play gets this kind of alert (store claim, as refusal_first). A store failure
+    sends: told twice beats told nothing."""
+    try:
+        tok = bm1_tok(kind, p)
+        if registry.enabled() and registry.claim_token(tok):
+            registry.mark_handled([tok], "reported")
+            return True
+        return not registry.enabled()
+    except Exception:
+        return True
+
+
+def bm1_manual_sent(p):
+    """Was this play already handed to Peter as a MANUAL PLAY? Then the bot never bets it (no double exposure)."""
+    try:
+        return registry.enabled() and bm1_tok("m", p) in registry.token_set()
+    except Exception:
+        return False
+
+
+def bm1_alert(p, kind, why=""):
+    """Peter, Dec 6 11:56: "alert me no matter what but make it clear when I need to manual play"."""
+    s_ = iso_t(p.get("start_utc"))
+    when = f"Starts {s_.astimezone(lm.ET).strftime('%-I:%M %p')} ET." if s_ else ""
+    hr, fair = p.get("bm1_hr_price"), p.get("bm1_fair")
+    nm = str(p.get("bet") or "").split(" (")[0]
+    if kind == "manual":
+        title = f"[BM1] MANUAL PLAY - YOU BET IT: {nm} @ Hard Rock {int(hr):+d}"
+        body = [f"YOU NEED TO PLACE THIS. The bot is NOT betting it.",
+                f"{p.get('sport') or ''} {p.get('game') or ''}".strip(),
+                f"{nm} at Hard Rock {int(hr):+d} - minimum {int(fair):+d} (Pinnacle fair). Same line only.",
+                "None of the bot's books has fair, so it will not bid. Worse than the minimum: walk away.",
+                when, "Tell Claude placed (price) or passed."]
+    else:
+        title = f"[BM1] NO PLAY - nothing for you to do: {nm}"
+        body = [f"{p.get('sport') or ''} {p.get('game') or ''}".strip(),
+                f"{nm}: no book at Pinnacle fair {int(fair):+d}"
+                + (f" (Hard Rock {int(hr):+d})" if hr is not None else "") + ".",
+                (f"The bot could not rest a Novig bid: {why}." if why else ""), when]
+    push(title, "\n".join(x for x in body if x))
 
 
 def ncs_teams(x):
@@ -2602,6 +2652,7 @@ def live_play_alert(r):
     af = e.get("price_after_fee")
     bk = lv.get("book") or "?"
     body = "\n".join(x for x in [
+        ("BOT IS BETTING THIS - nothing for you to do." if p.get("source") == "bm1" else ""),
         (f"SAME PLAY \u2014 attempt {attempt}, previous attempt did not fill." if again else ""),
         f"{p.get('sport') or ''} {p.get('game') or ''}".strip(),
         p.get("bet") or "",
@@ -6386,7 +6437,10 @@ def rest_pre_alert(r, risk, expire, books):
     e, lv = r.get("entry") or {}, r.get("live") or {}
     af = e.get("price_after_fee")
     mtype = "total" if (" Over " in f" {p.get('bet') or ''} " or " Under " in f" {p.get('bet') or ''} ") else "spread"
+    if p.get("source") == "bm1":
+        books = tuple(b for b in (books or ()) if b == "novig")   # Dec 6: BM1 bids on Novig only
     body = "\n".join(x for x in [
+        ("BOT IS BIDDING ON NOVIG AT FAIR - nothing for you to do." if p.get("source") == "bm1" else ""),
         "RESTING BID - about to be submitted (not yet placed).",
         f"{p.get('sport') or ''} {p.get('game') or ''}".strip(),
         p.get("bet") or "",
@@ -9038,6 +9092,8 @@ def main():
                 trigger_first(r, ent)
                 lk = derive_key(p) or p["play_key"]
                 why = [] if BM1_LIVE else ["BM1 lane not switched on (EXEC_BM1_LIVE)"]
+                if BM1_LIVE and bm1_manual_sent(p):
+                    why.append("BM1: already sent to Peter as a MANUAL PLAY at Hard Rock - the bot does not bet it")
                 if lk in MANUAL_HELD:
                     why.append(f"{MANUAL_HELD[lk]} with Peter's manual bet (Bets manual note)")
                 if lk in LIVEKEYS or any(same_bet(lk, k) for k in LIVEKEYS):
@@ -9059,6 +9115,17 @@ def main():
                                                                       if r["verdict"] == "WOULD PLACE" else (r.get("reason") or "skipped")]}
                 else:
                     r["live"] = {"go": False, "lane": "bm1", "why": why}
+                # Dec 6 (Peter): no bot book at fair, but Hard Rock is -> HIS play. The bot does not rest a Novig bid
+                # (that could double him), and the alert says plainly that he must place it.
+                _lw = r["live"].get("why") or []
+                if (BM1_LIVE and not r["live"].get("go") and p.get("bm1_hr_playable") and r.get("books") is not None
+                        and (_lw == ["no live book has the alert number or better"]
+                             or (r.get("verdict") == "SKIP" and str(r.get("reason") or "").startswith("price:")
+                                 and _lw == [r.get("reason")]))):
+                    r["live"] = {"go": False, "lane": "bm1", "bm1_manual": True,
+                                 "why": ["BM1: no bot book at fair, Hard Rock is - MANUAL PLAY sent to Peter"]}
+                    if bm1_once("m", p):
+                        bm1_alert(p, "manual")
             elif p.get("source") == "dogs":   # DOGS lane: own live decision, own $100 unit, own daily limit
                 r["entry"] = ent = p.get("dogs_entry") or {}
                 trigger_first(r, ent)
@@ -9163,6 +9230,18 @@ def main():
                 with perf("rest_bid"):
                     r["live"]["rest"] = rest_bid(r)
                 LIVEKEYS.add(derive_key(p) or p["play_key"])
+            if p.get("source") == "bm1" and BM1_LIVE:   # Dec 6 (Peter): every BM1 trigger is told, plainly
+                try:
+                    _blv = r.get("live") or {}
+                    _placed = (_blv.get("order") or {}).get("status") == "placed"
+                    _rest = _blv.get("rest") or {}
+                    _price_only = (_blv.get("why") == ["no live book has the alert number or better"]
+                                   or (r.get("verdict") == "SKIP" and str(r.get("reason") or "").startswith("price:")))
+                    if (not _placed and _rest.get("status") != "placed" and not _blv.get("bm1_manual")
+                            and _price_only and bm1_once("n", p)):
+                        bm1_alert(p, "none", _rest.get("reason") or "")
+                except Exception as _bex:
+                    LOG.append(f"BM1 outcome alert failed: {type(_bex).__name__}")
             # Nov 27 (Peter): charge this play to its lane NOW, so the next play in THIS pass is gated
             # against the real figure. One call, placed after all three paths (take, remainder, rest)
             # have run, so a take plus a remainder leg plus a resting bid is ONE unique play with its
