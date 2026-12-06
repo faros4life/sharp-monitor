@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 5, 10:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 17.
+Updated Sat Dec 5, 10:10 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 15.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 724-409 (-5.73u flat) | rule met: 187-114
+**Record:** 726-409 (-5.18u flat) | rule met: 188-114
 
-**Fade (paper, betting against the print):** 384-689 (+4.61u flat, after fees)
+**Fade (paper, betting against the print):** 384-691 (+2.61u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -15,7 +15,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 5 8:10PM | NCAAB | Weber St. vs Southern Utah | moneyline: Southern Utah | kalshi | $54k | -156 | ✅ novig,prophetx | ✅ | +0.0c |  | pending |
 | Dec 5 7:40PM | NCAAB | California Baptist vs UC Riverside | moneyline: UC Riverside | kalshi | $93k | -300 |  | ✅ | +0.0c |  | pending |
 | Dec 5 5:50PM | NCAAB | Temple vs Penn | moneyline: Temple | kalshi | $53k | -170 |  |  | -5.0c | yes | L |
-| Dec 5 5:50PM | NCAAB | Saint Joseph's vs Villanova | moneyline: Villanova | kalshi | $35k | -426 | ✅ novig |  | -1.0c |  | pending |
+| Dec 5 5:50PM | NCAAB | Saint Joseph's vs Villanova | moneyline: Villanova | kalshi | $35k | -426 | ✅ novig |  | -1.0c |  | W |
 | Dec 5 5:30PM | NCAAB | Kansas City vs Duquesne | moneyline: Duquesne | kalshi | $36k | -488 | ✅ novig |  | +0.0c | yes | L |
 | Dec 5 5:30PM | NCAAB | Santa Clara vs Grand Canyon | moneyline: Grand Canyon | kalshi | $29k | -300 | ✅ novig |  | +1.0c |  | pending |
 | Dec 5 5:20PM | NCAAB | Hampton vs Howard | moneyline: Howard | kalshi | $83k | -335 | ✅ novig |  | -2.0c |  | pending |
@@ -100,7 +100,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 4 1:20AM | NCAAB | Merrimack vs Siena | moneyline: Siena | kalshi | $25k | -186 |  |  | +0.0c |  | W |
 | Dec 4 1:20AM | NCAAB | Manhattan vs Fairfield | moneyline: Fairfield | kalshi | $26k | -335 |  |  | +0.0c |  | W |
 | Dec 4 1:20AM | NCAAB | Columbia vs New Haven | moneyline: Columbia | kalshi | $28k | -400 |  |  | -1.0c |  | W |
-| Dec 4 1:00AM | NCAAB | Purdue vs Iowa St. | moneyline: Iowa St. | kalshi | $144k | -317 |  |  | +4.0c |  | pending |
+| Dec 4 1:00AM | NCAAB | Purdue vs Iowa St. | moneyline: Iowa St. | kalshi | $144k | -317 |  |  | +4.0c |  | W |
 | Dec 3 10:40PM | NCAAB | Kansas St. vs Seton Hall | moneyline: Seton Hall | kalshi | $48k | -376 |  |  | -4.0c |  | W |
 | Dec 3 7:10PM | NCAAB | Missouri St. vs Arkansas St.: Spread | spread: NOT Arkansas St. wins by over 9.5 points | kalshi | $28k | +104 |  |  | -1.0c |  | L |
 | Dec 3 7:10PM | NCAAB | Wright St. vs Milwaukee | moneyline: Wright St. | kalshi | $62k | -163 |  | ❌ | +0.0c |  | W |
