@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 5, 7:30 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 25.
+Updated Sat Dec 5, 7:40 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 26.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 5 7:40PM | NCAAB | California Baptist vs UC Riverside | moneyline: UC Riverside | kalshi | $93k | -300 |  | ✅ | +0.0c |  | pending |
 | Dec 5 5:50PM | NCAAB | Temple vs Penn | moneyline: Temple | kalshi | $53k | -170 |  |  | -5.0c | yes | pending |
 | Dec 5 5:50PM | NCAAB | Saint Joseph's vs Villanova | moneyline: Villanova | kalshi | $35k | -426 | ✅ novig |  | -1.0c |  | pending |
 | Dec 5 5:30PM | NCAAB | Kansas City vs Duquesne | moneyline: Duquesne | kalshi | $36k | -488 | ✅ novig |  | +0.0c | yes | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 29 9:00AM | NCAAB | Dartmouth vs Appalachian St. | moneyline: Appalachian St. | kalshi | $45k | -426 |  | ❌ | -4.0c |  | W |
 | Nov 29 2:30AM | NCAAB | North Dakota @ Green Bay | moneyline: GB (0) | novig | $29k | -400 | ✅ kalshi |  | +0.5c | yes | L |
 | Nov 29 2:20AM | NCAAB | William & Mary vs James Madison | moneyline: James Madison | kalshi | $36k | -257 |  |  | -4.0c |  | W |
-| Nov 29 2:20AM | NCAAB | Tarleton St. vs Texas Southern | moneyline: Tarleton St. | kalshi | $38k | -245 |  |  | -9.0c |  | W |
