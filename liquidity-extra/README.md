@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 6, 10:20 AM ET. This run: 5 new, 0 not confirmed, 1 pending. Open alerts: 26.
+Updated Sun Dec 6, 10:30 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 27.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,8 +10,9 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 6 10:20AM | NCAAB | Vanderbilt @ California | moneyline: VAN (0) | novig | $32k | -426 | ✅ kalshi |  | +0.0c |  | pending |
-| Dec 6 10:20AM | NCAAB | Kansas @ Missouri | moneyline: KU (0) | novig | $27k | -223 | ✅ kalshi |  | +0.0c |  | pending |
+| Dec 6 10:30AM | NCAAB | Louisiana vs Tulane | moneyline: Tulane | kalshi | $32k | -194 |  |  | +0.0c |  | pending |
+| Dec 6 10:20AM | NCAAB | Vanderbilt @ California | moneyline: VAN (0) | novig | $32k | -426 | ✅ kalshi |  | -0.5c |  | pending |
+| Dec 6 10:20AM | NCAAB | Kansas @ Missouri | moneyline: KU (0) | novig | $27k | -223 | ✅ kalshi |  | +0.5c |  | pending |
 | Dec 6 10:20AM | NCAAB | Longwood @ James Madison | moneyline: JMU (0) | novig | $33k | -413 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 6 10:20AM | NCAAB | Pacific @ Stanford | moneyline: STAN (0) | novig | $42k | -545 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 6 10:20AM | NCAAB | Wake Forest @ Massachusetts | moneyline: WAKE (0) | novig | $33k | -567 |  |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 30 7:50PM | NCAAB | Florida St. vs Tennessee | moneyline: Tennessee | kalshi | $138k | -233 |  |  | -1.0c |  | W |
 | Nov 30 7:50PM | NCAAB | Drexel vs Old Dominion | moneyline: Old Dominion | kalshi | $127k | -245 |  |  | -2.0c |  | W |
 | Nov 30 7:50PM | NCAAB | Belmont vs Western Kentucky | moneyline: Western Kentucky | kalshi | $137k | -285 |  |  | +2.0c |  | W |
-| Nov 30 7:50PM | NCAAB | Boston College vs Georgia | moneyline: Georgia | kalshi | $160k | -426 |  |  | -2.0c |  | W |
