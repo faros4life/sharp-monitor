@@ -1,6 +1,202 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-06T04:30:28Z",
+   "base_depth": 47468,
+   "best_price": 0.605,
+   "best_price_american": -153,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": true,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.6,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-06",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 4933,
+     "new_this_side": 37183,
+     "other_side": 8997,
+     "other_side_all_levels": 37760,
+     "ratio": 2.9,
+     "this_side": 26244,
+     "this_side_all_levels": 80608
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "Siena (0)",
+     "price": 0.605,
+     "this_side": 9375
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Siena",
+     "price": 0.6094,
+     "this_side": 2456
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 4650.14,
+    "volume_24h_fp": 5083.22,
+    "volume_fp": 5220.06
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 50.0,
+    "volume_24h_fp": 78.35,
+    "volume_fp": 50.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 4600.14,
+    "volume_24h_fp": 5004.87,
+    "volume_fp": 5170.06
+   },
+   "fade_price": 0.41,
+   "first_seen_utc": "2026-12-06T04:20:26Z",
+   "game": "Siena vs Quinnipiac",
+   "game_surge_books": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "game_x": 2.21,
+   "key": "kalshi|KXNCAAMBGAME-26DEC06SIEQUIN|ml|0",
+   "lead_min": 870,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 37183,
+   "new_x": 0.63,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 4650.14,
+      "volume_24h_fp": 5083.22,
+      "volume_fp": 5220.06
+     },
+     "game_normal": 36525,
+     "game_x": 2.21,
+     "normal": 59217,
+     "now": 80608,
+     "type": "ML",
+     "x": 1.36
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 979172.0,
+      "volume": 984281.0
+     },
+     "game_normal": 5987,
+     "game_x": 2.72,
+     "normal": 6633,
+     "now": 16286,
+     "type": "ML",
+     "x": 2.46
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 592,
+     "game_x": 4.65,
+     "normal": 1056,
+     "now": 2756,
+     "type": "ML",
+     "x": 2.61
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.6,
+   "price_american": -150,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.6,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -160
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -162
+    },
+    "betus": {
+     "point": null,
+     "price": -160
+    },
+    "bovada": {
+     "point": null,
+     "price": -165
+    },
+    "draftkings": {
+     "point": null,
+     "price": -166
+    },
+    "fanatics": {
+     "point": null,
+     "price": -165
+    },
+    "fanduel": {
+     "point": null,
+     "price": -156
+    },
+    "kalshi": {
+     "point": null,
+     "price": -150
+    },
+    "lowvig": {
+     "point": null,
+     "price": -162
+    },
+    "novig": {
+     "point": null,
+     "price": -153
+    },
+    "polymarket": {
+     "point": null,
+     "price": -156
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -156
+    },
+    "prophetx": {
+     "point": null,
+     "price": -156
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC06SIEQUIN-SIE"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Siena",
+   "side_label": "Siena",
+   "size_x": 1.36,
+   "start_source": "odds",
+   "start_utc": "2026-12-06T19:00:00Z",
+   "surge_books": [
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "Siena",
+    "Quinnipiac"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-06T04:10:34Z",
    "base_depth": 55340,
    "best_price": 0.465,
