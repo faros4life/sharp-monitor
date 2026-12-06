@@ -402,6 +402,11 @@ def run(minutes):
                 continue
             calls += 1
             credits += cost or 0
+            try:                                   # Dec 6: keep it - Pinnacle + Hard Rock alternate lines, minute by minute
+                import sharp_monitor as _sm
+                _sm.archive_snapshot(f"bm1_{SPORT[lg]}_{eid}", iso(now), [d] if d else [])
+            except Exception:
+                pass
             snap = parse_event(d or {})
             pk, hk_ = set(snap.get("pinnacle") or {}), set(snap.get(HR) or snap.get("hardrockbet") or {})
             seen["snaps"] += 1
