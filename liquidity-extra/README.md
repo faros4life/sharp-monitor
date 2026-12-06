@@ -1,18 +1,18 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 5, 10:40 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 12.
+Updated Sat Dec 5, 10:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 11.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 729-409 (-4.39u flat) | rule met: 189-114
+**Record:** 729-410 (-5.39u flat) | rule met: 189-115
 
-**Fade (paper, betting against the print):** 384-694 (-0.39u flat, after fees)
+**Fade (paper, betting against the print):** 385-694 (+1.07u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 5 8:40PM | NCAAB | UC San Diego vs UC Irvine | moneyline: UC Irvine | kalshi | $90k | -285 | ✅ prophetx | ❌ | +0.0c |  | pending |
 | Dec 5 8:40PM | NCAAB | Colorado St. vs Colorado | moneyline: NOT Colorado St. | kalshi | $73k | -156 |  |  | +0.0c |  | pending |
-| Dec 5 8:10PM | NCAAB | Weber St. vs Southern Utah | moneyline: Southern Utah | kalshi | $54k | -156 | ✅ novig,prophetx | ✅ | +0.0c |  | pending |
+| Dec 5 8:10PM | NCAAB | Weber St. vs Southern Utah | moneyline: Southern Utah | kalshi | $54k | -156 | ✅ novig,prophetx | ✅ | +0.0c |  | L |
 | Dec 5 7:40PM | NCAAB | California Baptist vs UC Riverside | moneyline: UC Riverside | kalshi | $93k | -300 |  | ✅ | +0.0c |  | pending |
 | Dec 5 5:50PM | NCAAB | Temple vs Penn | moneyline: Temple | kalshi | $53k | -170 |  |  | -5.0c | yes | L |
 | Dec 5 5:50PM | NCAAB | Saint Joseph's vs Villanova | moneyline: Villanova | kalshi | $35k | -426 | ✅ novig |  | -1.0c |  | W |
