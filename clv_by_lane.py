@@ -7,7 +7,9 @@ rows also by league x market. Same CLV the ledger reports (close win chance x af
 fixture-doubt rows. Counts and percentages only - no stakes, no dollars.
 """
 import json
+import os
 import statistics as st
+from datetime import datetime
 
 import tracker_build as tb
 
@@ -61,5 +63,61 @@ def main():
         line(s, [r for r in man if str((r.get("snap") or {}).get("source") or "?") == s])
 
 
+def tp(x):
+    try:
+        return datetime.fromisoformat(str(x).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+
+
+def deep(rows, lg, mt):
+    """Dec 6 (Peter: "can we work on something now" -> Lane 1's NBA totals leak): split ONE bot slice every way the
+    rows allow, to find where its negative CLV comes from. Same rows and same CLV as above."""
+    xs = [r for r in rows if (r.get("snap") or {}).get("source") == "bot"
+          and str(r["snap"].get("league") or "") == lg and mtype(r["snap"].get("bet")) == mt]
+    print(f"\nDEEP SPLIT - bot {lg} {mt}: {len(xs)} scored")
+    line("all", xs)
+
+    def lead(r):
+        a, b = tp(r["snap"].get("placed")), tp(r["snap"].get("game_start"))
+        return None if not a or not b else (b - a).total_seconds() / 60
+    print("by minutes before tip at placement")
+    for lo, hi, lab in ((-1e9, 30, "<30 min"), (30, 90, "30-90 min"), (90, 240, "1.5-4 h"), (240, 1e9, "4h+")):
+        line(lab, [r for r in xs if lead(r) is not None and lo <= lead(r) < hi])
+    line("placed time unknown", [r for r in xs if lead(r) is None])
+    print("by side")
+    for sd in ("over", "under"):
+        line(sd, [r for r in xs if f" {sd} " in f" {str(r['snap'].get('bet') or '').lower()} "])
+    print("by book")
+    for bk in sorted({str(r["snap"].get("book") or "?") for r in xs}):
+        line(bk, [r for r in xs if str(r["snap"].get("book") or "?") == bk])
+    print("by Pinnacle limit at placement (Item 56 cut)")
+    for g in ("LOW", "HIGH"):
+        line(g, [r for r in xs if (r.get("plimit") or {}).get("grp") == g])
+    line("no limit read", [r for r in xs if not (r.get("plimit") or {}).get("grp")])
+
+    def am(r):
+        try:
+            return float(r.get("eff_am"))
+        except (TypeError, ValueError):
+            return None
+    print("by price paid (after fee, American)")
+    for lo, hi, lab in ((-1e9, -125, "worse than -125"), (-125, -115, "-125..-116"), (-115, -105, "-115..-106"),
+                        (-105, 1e9, "-105 or better")):
+        line(lab, [r for r in xs if am(r) is not None and lo < am(r) <= hi] if lo > -1e9 else
+             [r for r in xs if am(r) is not None and am(r) <= hi])
+    print("by lane label")
+    for ln in sorted({str(r["snap"].get("lane") or "unlabelled") for r in xs}):
+        line(ln, [r for r in xs if str(r["snap"].get("lane") or "unlabelled") == ln])
+    print("by month")
+    for mo in sorted({str(r["snap"].get("game_start") or r.get("scored") or "")[:7] for r in xs}):
+        line(mo or "?", [r for r in xs if str(r["snap"].get("game_start") or r.get("scored") or "")[:7] == mo])
+
+
 if __name__ == "__main__":
     main()
+    if os.environ.get("CLV_DEEP"):
+        _lg, _mt = os.environ["CLV_DEEP"].split()
+        d = tb.dec(json.load(open(STATE)))
+        deep([r for r in (d.get("bets") or {}).values() if r.get("clv") is not None and not r.get("fixture_doubt")],
+             _lg, _mt)
