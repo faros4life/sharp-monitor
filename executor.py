@@ -1896,7 +1896,7 @@ def bm1_alert(p, kind, why=""):
         body = [f"{p.get('sport') or ''} {p.get('game') or ''}".strip(),
                 f"{nm}: no book at Pinnacle fair {int(fair):+d}"
                 + (f" (Hard Rock {int(hr):+d})" if hr is not None else "") + ".",
-                (f"The bot could not rest a Novig bid: {why}." if why else ""), when]
+                (f"Why: {why}." if why else ""), when]
     push(title, "\n".join(x for x in body if x))
 
 
@@ -3001,7 +3001,11 @@ def handled_keys(p):
 
     source rules/lane2 get their own namespace, so Muse's verdict on the same play is still
     evaluated (Lane 2 too: it never blocks or is blocked by another lane's record)."""
-    if p.get("source") in ("rules", "lane2"):
+    if p.get("source") in ("rules", "lane2", "bm1"):
+        # Dec 6 (Peter: "I didn't get a telegram"): BM1 too. Its Packers/Saints Over 44.5 hand-off was never
+        # priced because Lane 1 had alerted the same game+side at 8:37, so the game+side token read it as handled.
+        # The exposure guards still stop a double bet - LIVEKEYS (an order or resting bid any lane sent), the
+        # Novig/Kalshi/ProphetX/PM positions and Peter's holds and tracker - this only stops a SKIP being inherited.
         return {p["play_key"]}
     return {p["play_key"], derive_key(p) or p["play_key"]}
 
@@ -9235,11 +9239,15 @@ def main():
                     _blv = r.get("live") or {}
                     _placed = (_blv.get("order") or {}).get("status") == "placed"
                     _rest = _blv.get("rest") or {}
-                    _price_only = (_blv.get("why") == ["no live book has the alert number or better"]
-                                   or (r.get("verdict") == "SKIP" and str(r.get("reason") or "").startswith("price:")))
-                    if (not _placed and _rest.get("status") != "placed" and not _blv.get("bm1_manual")
-                            and _price_only and bm1_once("n", p)):
-                        bm1_alert(p, "none", _rest.get("reason") or "")
+                    if not _placed and _rest.get("status") != "placed" and not _blv.get("bm1_manual"):
+                        _why = (_rest.get("reason") or "; ".join(str(w) for w in (_blv.get("why") or []))
+                                or str(r.get("reason") or ""))
+                        # A transient refusal (blind run, unreadable exposure, STOP) is retried next pass while the
+                        # flag is fresh, so it is not announced as NO PLAY. Everything else is told, once.
+                        _transient = any(t in _why.lower() for t in ("unknown", "unreadable", "blind", "held:",
+                                                                      "fail closed", "stop", "paused"))
+                        if _why and not _transient and bm1_once("n", p):
+                            bm1_alert(p, "none", _why[:160])
                 except Exception as _bex:
                     LOG.append(f"BM1 outcome alert failed: {type(_bex).__name__}")
             # Nov 27 (Peter): charge this play to its lane NOW, so the next play in THIS pass is gated
