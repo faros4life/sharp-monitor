@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 6, 9:42 AM ET. This run: 0 new, 0 not confirmed, 4 pending. Open alerts: 72.
+Updated Sun Dec 6, 9:45 AM ET. This run: 4 new, 0 not confirmed, 0 pending. Open alerts: 76.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,10 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 6 9:45AM | NFL | Cincinnati Bengals @ Cleveland Browns | spread: CIN -7.5 (7.5) | novig | $26k | +108 | ✅ kalshi |  | +0.0c |  | pending |
+| Dec 6 9:45AM | NFL | Detroit Lions @ Atlanta Falcons | spread: ATL +6.5 (6.5) | novig | $29k | -100 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
+| Dec 6 9:45AM | NFL | Jacksonville Jaguars @ Chicago Bears | spread: CHI -3.5 (-3.5) | novig | $91k | +120 |  |  | +0.0c |  | pending |
+| Dec 6 9:45AM | NFL | Dallas vs Seattle | moneyline: Seattle | kalshi | $411k | -270 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 6 9:31AM | NFL | Green Bay Packers at New Orleans Saints | spread: Green Bay Packers -6 (-6) | prophetx | $33k | -100 |  |  | +0.0c |  | pending |
 | Dec 6 9:05AM | NFL | Green Bay vs New Orleans: Total Points | total: Over 44.5 points | kalshi | $65k | -100 | ✅ prophetx | ✅ | +2.0c | yes | pending |
 | Dec 6 9:05AM | NFL | San Francisco vs New York G: Spread | spread: San Francisco wins by over 7.5 points | kalshi | $177k | +108 | ✅ novig |  | +0.0c | yes | pending |
@@ -39,7 +43,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 5 8:45PM | NFL | Buffalo vs New England: Spread | spread: NOT Buffalo wins by over 9.5 points | kalshi | $126k | -113 |  |  | +0.0c | yes | pending |
 | Dec 5 8:45PM | NBA | Milwaukee vs Utah | moneyline: Utah | kalshi | $63k | -144 |  |  | -3.0c |  | pending |
 | Dec 5 8:40PM | NFL | San Francisco 49ers at New York Giants | spread: San Francisco 49ers -7.5 (-7.5) | prophetx | $37k | +104 | ✅ kalshi,novig |  | -1.4c | yes | pending |
-| Dec 5 8:20PM | NBA | Los Angeles L vs Oklahoma City | moneyline: Los Angeles L | kalshi | $36k | -127 |  |  | -5.0c | yes | pending |
+| Dec 5 8:20PM | NBA | Los Angeles L vs Oklahoma City | moneyline: Los Angeles L | kalshi | $36k | -127 |  |  | -6.0c | yes | pending |
 | Dec 5 7:40PM | NFL | San Francisco 49ers at New York Giants | spread: New York Giants +7.5 (+7.5) | prophetx | $35k | -106 | ✅ novig |  | +1.4c | yes | pending |
 | Dec 5 7:36PM | NCAAF | Indiana @ UCLA | spread: UCLA +14.5 (14.5) | novig | $39k | -113 | ✅ kalshi |  | +0.0c |  | W |
 | Dec 5 7:16PM | NBA | Los Angeles C vs Minnesota | moneyline: Minnesota | kalshi | $57k | -270 |  |  | +3.0c |  | pending |
@@ -206,7 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 4 2:20AM | NBA | San Antonio Spurs @ Dallas Mavericks | moneyline: SAS (0) | novig | $26k | -317 | ✅ kalshi |  | -1.0c | yes | W |
 | Dec 4 2:20AM | NCAAF | Jacksonville State @ Liberty | moneyline: LIB (0) | novig | $34k | -456 | ✅ kalshi,prophetx |  | +0.0c | yes | L |
 | Dec 4 2:20AM | NCAAF | Louisiana Tech @ Georgia Southern | moneyline: GASO (0) | novig | $36k | -147 |  |  | +2.5c |  | L |
-| Dec 4 1:20AM | NCAAF | ACC Championship: Wake Forest vs Miami (FL) | moneyline: Miami | kalshi | $147k | -144 |  |  | +1.0c | yes | L |
-| Dec 4 1:15AM | NCAAF | SEC Championship: Texas vs Georgia | moneyline: Georgia | kalshi | $237k | -300 |  |  | -2.0c | yes | W |
-| Dec 4 12:20AM | NCAAF | Texas Tech @ Utah | moneyline: TTU (0) | novig | $44k | +122 | ✅ kalshi |  | +3.5c | yes | L |
-| Dec 4 12:10AM | NBA | Memphis vs Portland | moneyline: Portland | kalshi | $41k | -186 |  |  | -5.0c | yes | L |
