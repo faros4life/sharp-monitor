@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 6, 1:10 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 58.
+Updated Sun Dec 6, 1:15 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 58.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -21,7 +21,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 5 10:05PM | NBA | Orlando vs Cleveland | moneyline: Cleveland | kalshi | $36k | -122 |  |  | -1.0c | yes | pending |
 | Dec 5 10:00PM | NFL | Houston vs Pittsburgh | moneyline: Pittsburgh | kalshi | $187k | +117 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 5 8:45PM | NFL | Buffalo vs New England: Spread | spread: NOT Buffalo wins by over 9.5 points | kalshi | $126k | -113 |  |  | +0.0c | yes | pending |
-| Dec 5 8:45PM | NBA | Milwaukee vs Utah | moneyline: Utah | kalshi | $63k | -144 |  |  | -1.0c |  | pending |
+| Dec 5 8:45PM | NBA | Milwaukee vs Utah | moneyline: Utah | kalshi | $63k | -144 |  |  | -2.0c |  | pending |
 | Dec 5 8:40PM | NFL | San Francisco 49ers at New York Giants | spread: San Francisco 49ers -7.5 (-7.5) | prophetx | $37k | +104 | ✅ kalshi,novig |  | +0.5c | yes | pending |
 | Dec 5 8:20PM | NBA | Los Angeles L vs Oklahoma City | moneyline: Los Angeles L | kalshi | $36k | -127 |  |  | -1.0c | yes | pending |
 | Dec 5 7:40PM | NFL | San Francisco 49ers at New York Giants | spread: New York Giants +7.5 (+7.5) | prophetx | $35k | -106 | ✅ novig |  | -0.2c |  | pending |
