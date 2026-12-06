@@ -75,6 +75,27 @@ MIN_INTERVAL = float(os.environ.get("MIN_INTERVAL_MIN", "") or "5")  # fastest p
 POLL_SLACK_S = float(os.environ.get("POLL_SLACK_S", "") or "60")
 
 
+def archive_snapshot(key, recv, events, folder="odds_minutes"):
+    """Dec 6 (Peter: "If you can use the data for other tests or anything else make sure to take advantage"): the
+    minute-by-minute odds this monitor already pays for are written as one gz file per sport per pass, and the
+    workflow uploads them as a run artifact (90 days). Prices, lines and update times only - no links. Never fatal."""
+    try:
+        import gzip
+        os.makedirs(folder, exist_ok=True)
+        slim = [{"id": e.get("id"), "commence_time": e.get("commence_time"), "home_team": e.get("home_team"),
+                 "away_team": e.get("away_team"),
+                 "bookmakers": [{"key": b.get("key"), "last_update": b.get("last_update"),
+                                 "markets": [{"key": m.get("key"), "last_update": m.get("last_update"),
+                                              "outcomes": [{k: o.get(k) for k in ("name", "price", "point") if k in o}
+                                                           for o in m.get("outcomes") or []]}
+                                             for m in b.get("markets") or []]}
+                                for b in e.get("bookmakers") or []]} for e in events or []]
+        with gzip.open(os.path.join(folder, f"{key}-{recv.replace(':', '')}.json.gz"), "wt") as fh:
+            json.dump({"sport": key, "recv_utc": recv, "events": slim}, fh, separators=(",", ":"))
+    except Exception as e:
+        print(f"snapshot archive skipped ({type(e).__name__})")
+
+
 def poll_due(last, interval_min, now=None):
     """True when a sport should be polled this run."""
     return (time.time() if now is None else now) - (last or 0) >= interval_min * 60 - POLL_SLACK_S
@@ -1864,6 +1885,7 @@ def run():
             FEED["credits_remaining"] = rem
         st["last_poll"][key] = time.time()
         _recv = now_utc().strftime("%Y-%m-%dT%H:%M:%SZ")   # Nov 26 (Peter): receipt time of this odds response
+        archive_snapshot(key, _recv, events)       # Dec 6: every minute's odds kept for forward research
         for ev in events:
             ev["_recv"] = _recv
             ev["commence_time"] = listed_start(cfg["label"], ev["commence_time"])

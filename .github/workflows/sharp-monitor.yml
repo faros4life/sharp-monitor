@@ -49,6 +49,16 @@ jobs:
           MIN_INTERVAL_MIN: "1"
           GH_TOKEN: ${{ github.token }}
         run: bash monitor_loop.sh
+      - name: Keep this run's minute-by-minute odds (Dec 6; 90-day artifact for forward research)
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: odds-${{ github.run_id }}
+          path: odds_minutes/
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: ignore
       - name: Odds screen fast refresh (Nov 5; screen only, no alerts)
         if: always()
         continue-on-error: true
