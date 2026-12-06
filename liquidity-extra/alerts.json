@@ -1,6 +1,220 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-06T04:10:34Z",
+   "base_depth": 55340,
+   "best_price": 0.465,
+   "best_price_american": 115,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": true,
+   "book": "novig",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.465,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-05",
+   "depth_by_book": {
+    "kalshi": {
+     "heavier_side": true,
+     "label": "Gonzaga",
+     "price": 0.46,
+     "this_side": 393624
+    },
+    "novig": {
+     "new_other_side": 1860,
+     "new_this_side": 33413,
+     "other_side": 22334,
+     "other_side_all_levels": 57028,
+     "ratio": 1.9,
+     "this_side": 43383,
+     "this_side_all_levels": 90125
+    },
+    "prophetx": {
+     "heavier_side": false,
+     "label": "Gonzaga",
+     "price": 0.4695,
+     "this_side": 13622
+    }
+   },
+   "ex_stats_alert": {
+    "openInterest": 10674596.0,
+    "volume": 13957277.0
+   },
+   "ex_stats_change": {
+    "openInterest": 489029.0,
+    "volume": 493595.0
+   },
+   "ex_stats_first": {
+    "openInterest": 10185567.0,
+    "volume": 13463682.0
+   },
+   "fade_price": 0.54,
+   "first_seen_utc": "2026-12-06T04:00:30Z",
+   "game": "Gonzaga @ UCLA",
+   "game_surge_books": [
+    "novig"
+   ],
+   "game_x": 2.29,
+   "key": "novig|{\"market_id\": \"01a23a3f-85ed-7562-b68d-ab2f80b17bbf\", \"outcome_id\": \"01a23a3f-85ed-7562-b68d-ab4e3b6a8bfc\"}",
+   "lead_min": 19,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 33413,
+   "new_x": 4.95,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 408834.53,
+      "volume_24h_fp": 392285.13,
+      "volume_fp": 428484.36
+     },
+     "game_normal": 354485,
+     "game_x": 1.9,
+     "normal": 61150,
+     "now": 671890,
+     "type": "ML",
+     "x": 10.99
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 10674596.0,
+      "volume": 13957277.0
+     },
+     "game_normal": 39418,
+     "game_x": 2.29,
+     "normal": 6755,
+     "now": 90125,
+     "type": "ML",
+     "x": 13.34
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 9587,
+     "game_x": 1.49,
+     "normal": 1090,
+     "now": 14330,
+     "type": "ML",
+     "x": 13.15
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.465,
+   "price_american": 115,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.465,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": 110
+    },
+    "betonlineag": {
+     "point": null,
+     "price": 110
+    },
+    "betopenly": {
+     "point": null,
+     "price": 120
+    },
+    "betrivers": {
+     "point": null,
+     "price": 108
+    },
+    "betus": {
+     "point": null,
+     "price": 105
+    },
+    "bovada": {
+     "point": null,
+     "price": 115
+    },
+    "circasports": {
+     "point": null,
+     "price": 105
+    },
+    "draftkings": {
+     "point": null,
+     "price": 110
+    },
+    "fanatics": {
+     "point": null,
+     "price": 110
+    },
+    "fanduel": {
+     "point": null,
+     "price": 108
+    },
+    "kalshi": {
+     "point": null,
+     "price": 113
+    },
+    "lowvig": {
+     "point": null,
+     "price": 110
+    },
+    "mybookieag": {
+     "point": null,
+     "price": 106
+    },
+    "novig": {
+     "point": null,
+     "price": 115
+    },
+    "polymarket": {
+     "point": null,
+     "price": 117
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": 113
+    },
+    "prophetx": {
+     "point": null,
+     "price": 111
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": 110
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "market_id": "01a23a3f-85ed-7562-b68d-ab2f80b17bbf",
+    "outcome_id": "01a23a3f-85ed-7562-b68d-ab4e3b6a8bfc"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "kalshi"
+   ],
+   "second_book_fresh": true,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Gonzaga",
+   "side_label": "Gonzaga (0)",
+   "size_x": 13.34,
+   "start_source": "odds",
+   "start_utc": "2026-12-06T04:30:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "Gonzaga",
+    "UCLA"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-06T01:40:23Z",
    "base_depth": 209184,
    "best_price": 0.7474,
@@ -730,7 +944,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 1,
+   "settle_tries": 2,
    "sharp_agree": [
     "UC Riverside Highlanders -7.5 (-110)"
    ],
