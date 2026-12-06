@@ -1,6 +1,307 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-06T01:40:23Z",
+   "base_depth": 209184,
+   "best_price": 0.7474,
+   "best_price_american": -296,
+   "best_price_book": "prophetx",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.74,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-05",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 29811,
+     "new_this_side": 90253,
+     "other_side": 42294,
+     "other_side_all_levels": 79683,
+     "ratio": 2.1,
+     "this_side": 89899,
+     "this_side_all_levels": 301536
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "UC Irvine",
+     "price": 0.7436,
+     "this_side": 11528
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 2643.87,
+    "volume_24h_fp": 2465.04,
+    "volume_fp": 2643.87
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 2.65,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 2.65
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 2641.22,
+    "volume_24h_fp": 2465.04,
+    "volume_fp": 2641.22
+   },
+   "fade_price": 0.27,
+   "first_seen_utc": "2026-12-06T01:30:27Z",
+   "game": "UC San Diego vs UC Irvine",
+   "game_surge_books": [],
+   "game_x": 1.97,
+   "key": "kalshi|KXNCAAMBGAME-26DEC05UCSDUCI|ml|1",
+   "lead_min": 80,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 90253,
+   "new_x": 1.09,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 2643.87,
+      "volume_24h_fp": 2465.04,
+      "volume_fp": 2643.87
+     },
+     "game_normal": 153424,
+     "game_x": 1.97,
+     "normal": 83121,
+     "now": 301536,
+     "type": "ML",
+     "x": 3.63
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 7407,
+     "game_x": 1.64,
+     "normal": 1556,
+     "now": 12136,
+     "type": "ML",
+     "x": 7.8
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.74,
+   "price_american": -285,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.74,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -300
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -325
+    },
+    "betrivers": {
+     "point": null,
+     "price": -315
+    },
+    "betus": {
+     "point": null,
+     "price": -320
+    },
+    "bovada": {
+     "point": null,
+     "price": -300
+    },
+    "circasports": {
+     "point": null,
+     "price": -320
+    },
+    "draftkings": {
+     "point": null,
+     "price": -310
+    },
+    "fanatics": {
+     "point": null,
+     "price": -320
+    },
+    "fanduel": {
+     "point": null,
+     "price": -295
+    },
+    "kalshi": {
+     "point": null,
+     "price": -285
+    },
+    "lowvig": {
+     "point": null,
+     "price": -325
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -319
+    },
+    "novig": {
+     "point": null,
+     "price": -285
+    },
+    "polymarket": {
+     "point": null,
+     "price": -270
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -285
+    },
+    "prophetx": {
+     "point": null,
+     "price": -290
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -305
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC05UCSDUCI-UCI"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "prophetx"
+   ],
+   "second_book_fresh": false,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [
+    "UC San Diego Tritons +7.5 (-125)"
+   ],
+   "side": "UC Irvine",
+   "side_label": "UC Irvine",
+   "size_x": 3.63,
+   "start_source": "odds",
+   "start_utc": "2026-12-06T03:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "prophetx"
+   ],
+   "teams": [
+    "UC San Diego",
+    "UC Irvine"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-12-06T01:40:23Z",
+   "base_depth": 106572,
+   "best_price": 0.6267,
+   "best_price_american": -168,
+   "best_price_book": "kalshi",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.61,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-05",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 737,
+     "new_this_side": 73454,
+     "other_side": 17570,
+     "other_side_all_levels": 47277,
+     "ratio": 6.0,
+     "this_side": 105558,
+     "this_side_all_levels": 181834
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 18058.08,
+    "volume_24h_fp": 16822.47,
+    "volume_fp": 18793.28
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 913.9,
+    "volume_24h_fp": 104.88,
+    "volume_fp": 913.9
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 17144.18,
+    "volume_24h_fp": 16717.59,
+    "volume_fp": 17879.38
+   },
+   "fade_price": 0.4,
+   "first_seen_utc": "2026-12-06T01:30:27Z",
+   "game": "Colorado St. vs Colorado",
+   "game_surge_books": [
+    "kalshi"
+   ],
+   "game_x": 2.09,
+   "key": "kalshi|KXNCAAMBGAME-26DEC05CSUCOLO|ml|None",
+   "lead_min": 80,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 73454,
+   "new_x": 0.88,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 18058.08,
+      "volume_24h_fp": 16822.47,
+      "volume_fp": 18793.28
+     },
+     "game_normal": 86948,
+     "game_x": 2.09,
+     "normal": 83121,
+     "now": 181834,
+     "type": "ML",
+     "x": 2.19
+    }
+   },
+   "norm_ready_books": 1,
+   "paper_only": false,
+   "price": 0.61,
+   "price_american": -156,
+   "price_rule": "ml_edge_unknown",
+   "price_when_first_seen": 0.61,
+   "prices_by_book": {},
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "no",
+    "market_ticker": "KXNCAAMBGAME-26DEC05CSUCOLO-CSU"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "no_match",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "NOT Colorado St.",
+   "side_label": "NOT Colorado St.",
+   "size_x": 2.19,
+   "start_source": "odds",
+   "start_utc": "2026-12-06T03:00:00Z",
+   "surge_books": [
+    "kalshi"
+   ],
+   "teams": [
+    "Colorado St.",
+    "Colorado"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-06T01:10:23Z",
    "base_depth": 241529,
    "best_price": 0.625,
@@ -271,9 +572,9 @@
     "volume_fp": 41.4
    },
    "ex_stats_close": {
-    "open_interest_fp": 20795.28,
+    "open_interest_fp": 20834.949999999997,
     "volume_24h_fp": 23960.66,
-    "volume_fp": 24252.329999999998
+    "volume_fp": 24292.0
    },
    "ex_stats_first": {
     "open_interest_fp": 20724.4,
