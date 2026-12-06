@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 5, 7:40 PM ET. This run: 1 new, 1 not confirmed, 0 pending. Open alerts: 97.
+Updated Sat Dec 5, 7:46 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 97.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -22,19 +22,19 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 5 5:45PM | NHL | Dallas vs Vancouver: Spread | spread: Dallas wins by over 1.5 goals | kalshi | $48k | -127 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 5 5:40PM | NBA | Memphis Grizzlies @ Portland Trail Blazers | moneyline: POR (0) | novig | $26k | -150 | ✅ kalshi,prophetx | ✅ | +0.0c |  | pending |
 | Dec 5 5:35PM | NFL | Washington vs Tennessee: Total Points | total: NOT Over 42.5 points | kalshi | $74k | -104 |  |  | +0.0c |  | pending |
-| Dec 5 5:35PM | NFL | Philadelphia vs Arizona: Spread | spread: NOT Philadelphia wins by over 3.5 points | kalshi | $74k | +108 | ✅ novig |  | +0.0c |  | pending |
+| Dec 5 5:35PM | NFL | Philadelphia vs Arizona: Spread | spread: NOT Philadelphia wins by over 3.5 points | kalshi | $74k | +108 | ✅ novig |  | +1.0c |  | pending |
 | Dec 5 5:25PM | NCAAF | Indiana vs UCLA: Spread | spread: Indiana wins by over 14.5 points | kalshi | $228k | +108 |  |  | +0.0c |  | pending |
 | Dec 5 5:25PM | NFL | Houston vs Pittsburgh: Spread | spread: NOT Houston wins by over 2.5 points | kalshi | $97k | -108 |  |  | +0.0c | yes | pending |
 | Dec 5 5:25PM | NFL | Houston vs Pittsburgh | moneyline: Houston | kalshi | $466k | -122 | ✅ prophetx |  | +0.0c | yes | pending |
 | Dec 5 5:20PM | NFL | Carolina Panthers @ Minnesota Vikings | moneyline: MIN (0) | novig | $25k | -277 | ✅ kalshi,prophetx |  | +0.5c | yes | pending |
-| Dec 5 5:20PM | NCAAF | North Texas vs UTSA: Spread | spread: UTSA wins by over 4.5 points | kalshi | $30k | +104 | ✅ novig |  | +0.0c |  | pending |
+| Dec 5 5:20PM | NCAAF | North Texas vs UTSA: Spread | spread: UTSA wins by over 4.5 points | kalshi | $30k | +104 | ✅ novig |  | +1.0c |  | pending |
 | Dec 5 5:00PM | NHL | Colorado vs New York R | moneyline: Colorado | kalshi | $119k | -144 | ✅ novig |  | +2.0c |  | pending |
-| Dec 5 4:45PM | NCAAF | Indiana vs UCLA: Total Points | total: Over 40.5 points | kalshi | $51k | -104 |  | ✅ | +2.0c |  | pending |
+| Dec 5 4:45PM | NCAAF | Indiana vs UCLA: Total Points | total: Over 40.5 points | kalshi | $51k | -104 |  | ✅ | +1.0c |  | pending |
 | Dec 5 4:30PM | NFL | Buffalo Bills @ New England Patriots | moneyline: BUF (0) | novig | $27k | -413 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
 | Dec 5 4:15PM | NHL | Dallas vs Vancouver: Spread | spread: NOT Dallas wins by over 1.5 goals | kalshi | $65k | +117 |  |  | -1.0c |  | pending |
 | Dec 5 4:10PM | NFL | Miami vs Denver: Total Points | total: Over 36.5 points | kalshi | $97k | -100 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 5 4:10PM | NCAAF | Montana vs Tarleton St. | moneyline: Tarleton St. | kalshi | $106k | -285 |  |  | +22.0c | yes | pending |
-| Dec 5 4:00PM | NFL | Miami Dolphins at Denver Broncos | total: over 36.5 (36.5) | prophetx | $30k | -104 | ✅ kalshi,novig |  | +0.2c |  | pending |
+| Dec 5 4:00PM | NFL | Miami Dolphins at Denver Broncos | total: over 36.5 (36.5) | prophetx | $30k | -104 | ✅ kalshi,novig |  | +0.2c | yes | pending |
 | Dec 5 3:46PM | NCAAF | Texas vs Georgia: Spread | spread: NOT Georgia wins by over 7.5 points | kalshi | $142k | -100 | ✅ novig,prophetx |  | +1.0c | yes | pending |
 | Dec 5 3:40PM | NFL | San Francisco 49ers @ New York Giants | spread: NYG +7.5 (7.5) | novig | $26k | -117 | ✅ kalshi |  | -2.5c | yes | pending |
 | Dec 5 3:35PM | NFL | Philadelphia Eagles @ Arizona Cardinals | moneyline: PHI (0) | novig | $26k | -186 | ✅ kalshi,prophetx |  | +0.5c |  | pending |
@@ -71,7 +71,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 5 11:20AM | NFL | Los Angeles C vs Tampa Bay: Spread | spread: NOT Tampa Bay wins by over 6.5 points | kalshi | $79k | -113 |  |  | +0.0c |  | pending |
 | Dec 5 11:20AM | NHL | Florida vs Montreal | moneyline: Montreal | kalshi | $49k | -104 |  |  | +1.0c |  | W |
 | Dec 5 11:15AM | NCAAF | Texas vs Georgia: Spread | spread: Georgia wins by over 9.5 points | kalshi | $244k | +108 |  |  | -1.0c | yes | pending |
-| Dec 5 11:15AM | NHL | Philadelphia vs Minnesota | moneyline: Minnesota | kalshi | $29k | -194 | ✅ novig |  | -1.0c | yes | pending |
+| Dec 5 11:15AM | NHL | Philadelphia vs Minnesota | moneyline: Minnesota | kalshi | $29k | -194 | ✅ novig |  | -2.0c | yes | pending |
 | Dec 5 10:53AM | NBA | Memphis vs Portland: Spread | spread: Portland wins by over 4.5 points | kalshi | $32k | -104 |  | ✅ | -4.0c | yes | pending |
 | Dec 5 10:45AM | NHL | Winnipeg vs Vegas | moneyline: Vegas | kalshi | $34k | -150 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 5 10:35AM | NCAAF | Wake Forest @ Miami Florida | spread: WAKE +2.5 (-2.5) | novig | $26k | +115 |  |  | +0.0c |  | W |
@@ -92,7 +92,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 5 10:00AM | NHL | Colorado vs New York R: Spread | spread: NOT Colorado wins by over 1.5 goals | kalshi | $37k | -186 | ✅ novig |  | -1.0c |  | pending |
 | Dec 5 10:00AM | NHL | Tampa Bay vs Ottawa | moneyline: Ottawa | kalshi | $106k | -117 | ✅ novig,prophetx |  | +8.0c | yes | pending |
 | Dec 5 10:00AM | NCAAF | Tennessee Tech vs Youngstown St. | moneyline: Youngstown St. | kalshi | $56k | -376 | ✅ novig |  | +0.0c | yes | W |
-| Dec 5 9:56AM | NCAAF | North Texas @ UTSA | moneyline: UTSA (0) | novig | $34k | -186 | ✅ kalshi |  | -1.0c |  | pending |
+| Dec 5 9:56AM | NCAAF | North Texas @ UTSA | moneyline: UTSA (0) | novig | $34k | -186 | ✅ kalshi |  | -0.5c |  | pending |
 | Dec 5 9:56AM | NCAAF | Toledo @ Buffalo | moneyline: TOL (0) | novig | $41k | -277 | ✅ kalshi,prophetx |  | +0.0c |  | W |
 | Dec 5 9:40AM | NFL | Los Angeles Chargers @ Tampa Bay Buccaneers | moneyline: TB (0) | novig | $42k | -264 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
 | Dec 5 9:35AM | NHL | Utah vs Los Angeles | moneyline: Los Angeles | kalshi | $33k | -104 |  |  | +0.0c |  | pending |
@@ -116,7 +116,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 5 3:10AM | NFL | San Francisco vs New York G | moneyline: San Francisco | kalshi | $227k | -270 | ✅ novig,prophetx |  | +3.0c |  | pending |
 | Dec 5 2:50AM | NCAAF | Wake Forest vs Miami (FL): Spread | spread: NOT Miami (FL) wins by over 3.5 points | kalshi | $190k | -122 |  |  | -1.0c | yes | W |
 | Dec 5 2:35AM | NCAAF | Tennessee Tech @ Youngstown State | moneyline: YSU (0) | novig | $27k | -376 | ✅ kalshi |  | +0.5c | yes | W |
-| Dec 5 2:05AM | NFL | Philadelphia vs Arizona | moneyline: Philadelphia | kalshi | $157k | -186 | ✅ novig,prophetx |  | +0.0c |  | pending |
+| Dec 5 2:05AM | NFL | Philadelphia vs Arizona | moneyline: Philadelphia | kalshi | $157k | -186 | ✅ novig,prophetx |  | +1.0c |  | pending |
 | Dec 5 1:35AM | NFL | Green Bay Packers @ New Orleans Saints | moneyline: GB (0) | novig | $27k | -257 | ✅ kalshi,prophetx |  | +0.5c | yes | pending |
 | Dec 5 1:30AM | NCAAF | Indiana @ UCLA | moneyline: IND (0) | novig | $31k | -567 | ✅ kalshi,prophetx |  | -2.0c | yes | pending |
 | Dec 5 1:20AM | NFL | Cincinnati Bengals @ Cleveland Browns | moneyline: CIN (0) | novig | $36k | -317 | ✅ kalshi,prophetx |  | -0.5c | yes | pending |
@@ -172,7 +172,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 4 6:05AM | NCAAF | Toledo vs Buffalo: Spread | spread: NOT Toledo wins by over 7.5 points | kalshi | $37k | -100 | ✅ novig,prophetx |  | -1.0c | yes | W |
 | Dec 4 6:05AM | NCAAF | San Diego St. vs Boise St.: Spread | spread: NOT Boise St. wins by over 17.5 points | kalshi | $90k | -104 | ✅ prophetx |  | +1.0c |  | W |
 | Dec 4 5:35AM | NHL | San Jose vs New York I | moneyline: New York I | kalshi | $25k | -163 | ✅ novig |  | -4.0c |  | L |
-| Dec 4 3:20AM | NCAAF | American Conference Championship: North Texas vs UTSA | moneyline: UTSA | kalshi | $103k | -194 | ✅ novig |  | -2.0c | yes | pending |
+| Dec 4 3:20AM | NCAAF | American Conference Championship: North Texas vs UTSA | moneyline: UTSA | kalshi | $103k | -194 | ✅ novig |  | -1.0c | yes | pending |
 | Dec 4 2:20AM | NBA | San Antonio Spurs @ Dallas Mavericks | moneyline: SAS (0) | novig | $26k | -317 | ✅ kalshi |  | -1.0c | yes | W |
 | Dec 4 2:20AM | NCAAF | Jacksonville State @ Liberty | moneyline: LIB (0) | novig | $34k | -456 | ✅ kalshi,prophetx |  | +0.0c | yes | L |
 | Dec 4 2:20AM | NCAAF | Louisiana Tech @ Georgia Southern | moneyline: GASO (0) | novig | $36k | -147 |  |  | +2.5c |  | L |
