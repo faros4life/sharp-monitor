@@ -1,19 +1,19 @@
-# Paper splits (updated 2026-12-06T01:25:26Z)
+# Paper splits (updated 2026-12-06T01:30:32Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
 | Split | Type | Start | W-L-P | Units | u/play | True close % | Status |
 |---|---|---|---|---|---|---|---|
 | Phase-1 live filter (paper view) | a-priori | 2026-10-26 | 47-47-0 | -6.44 | -0.069 | -2.17 | CLOSED |
-| Phase-1 control group | control | 2026-10-26 | 100-75-3 | +10.84 | +0.061 | -1.63 | OPEN |
-| Hard Rock-priced, routed | a-priori | 2026-10-26 | 136-121-0 | +0.56 | +0.002 | -1.06 | ELIGIBLE at next review |
-| Fade Hard Rock-priced | scan | 2026-10-26 | 136-121-0 | -13.30 | -0.052 | -1.06 | CLOSED |
+| Phase-1 control group | control | 2026-10-26 | 100-76-3 | +9.84 | +0.055 | -1.61 | OPEN |
+| Hard Rock-priced, routed | a-priori | 2026-10-26 | 137-122-0 | +0.47 | +0.002 | -1.06 | ELIGIBLE at next review |
+| Fade Hard Rock-priced | scan | 2026-10-26 | 137-122-0 | -13.19 | -0.051 | -1.06 | CLOSED |
 | PM-global-priced, routed | a-priori | 2026-10-26 | 0-0-0 | +0.00 |  |  | OPEN |
-| Unders only | scan | 2026-10-26 | 140-112-1 | +11.85 | +0.047 | -0.92 | OPEN |
-| Combined filter | scan | 2026-10-26 | 158-151-1 | -11.39 | -0.037 | -2.02 | OPEN |
+| Unders only | scan | 2026-10-26 | 141-112-1 | +12.76 | +0.050 | -0.92 | OPEN |
+| Combined filter | scan | 2026-10-26 | 158-152-1 | -12.39 | -0.040 | -2.01 | OPEN |
 | Priced -125 or worse | scan | 2026-10-26 | 22-29-0 | -11.57 | -0.227 | -2.62 | CLOSED |
-| College basketball | scan | 2026-10-26 | 679-568-0 | +28.78 | +0.023 | -1.20 | OPEN |
-| Fade alerts sent 12-24h out | scan | 2026-10-26 | 112-90-0 | -18.75 | -0.093 | -1.13 | CLOSED |
+| College basketball | scan | 2026-10-26 | 681-572-0 | +26.60 | +0.021 | -1.19 | OPEN |
+| Fade alerts sent 12-24h out | scan | 2026-10-26 | 113-90-0 | -19.75 | -0.097 | -1.12 | CLOSED |
 | Tier 2 core (paper) | tier | 2026-10-27 | 31-31-0 | -4.43 | -0.071 | -2.46 | CLOSED |
 | Evening sends, ex-Hard Rock | scan | 2026-10-26 | 35-27-0 | +3.47 | +0.056 | -2.00 | OPEN |
 | Muted midday (11 AM-2 PM ET) | scan | 2026-10-26 | 183-156-0 | +7.21 | +0.021 | -0.74 | OPEN |
