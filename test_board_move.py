@@ -123,5 +123,25 @@ rows = [{"status": "pushed", "utc": bm.iso(T)}] * 10 + [{"status": "switch_off",
 ck("cap: 10 pushed today", bm.pushes_today(rows, T), 10)
 ck("cap: yesterday's pushes do not count", bm.pushes_today([{"status": "pushed", "utc": bm.iso(T - timedelta(days=1))}], T), 0)
 
+# 8 Dec 6 adds: fair price, CLV, tripwire, to-win scoring
+fr = got[0][2]
+ck("fair: row carries Pinnacle's fair for the side", (fr["fair_price"], round(fr["fair_dec"], 3)),
+   (bm.am(100 / fr["pin_p"]), round(100 / fr["pin_p"], 3)))
+ck("side_p: Under takes 100 - P(Over)", bm.side_p(52.0, ("total", 44.5), "UNDER", "x"), 48.0)
+ck("side_p: away ML takes 100 - P(home)", bm.side_p(60.0, ("moneyline",), "Boston Celtics", "Detroit Pistons"), 40.0)
+ck("clv: 1.98 vs close 50.74% = +0.47%", round(bm.clv(1.98, 50.74), 2), 0.47)
+ck("clv: missing close is unknown, not zero", bm.clv(1.98, None), None)
+ck("tripwire: 14 priced plays never fire", bm.tripwire([-9.0] * 14)[0], False)
+ck("tripwire: 15 at -3.5% fire", bm.tripwire([-3.5] * 15)[0], True)
+ck("tripwire: 15 at -2.9% hold", bm.tripwire([-2.9] * 15)[0], False)
+ck("tripwire: unknown closes don't count toward 15", bm.tripwire([-5.0] * 14 + [None] * 5)[0], False)
+txt, worse = bm.fair_line({"fair_price": -103, "fair_dec": 1.9709, "hr_dec": 2.0})
+ck("fair line text + Hard Rock better than fair", (txt, worse), ("-103 (1.97x)", False))
+ck("Hard Rock worse than fair is flagged", bm.fair_line({"fair_price": -103, "fair_dec": 1.9709, "hr_dec": 1.952})[1], True)
+ck("score: to-win units, W at 2.0 and L at 2.0 = 0 net", bm.score([(2.0, "W"), (2.0, "L")]).split(" ROI")[0],
+   "graded 2 1-1-0 net +0.00u on 2.00u risked")
+ck("score: a loss at -200 risks 2u", bm.score([(1.5, "L")]).split(" ROI")[0], "graded 1 0-1-0 net -2.00u on 2.00u risked")
+ck("score: ungraded plays left out", bm.score([(1.9, None)]), "graded 0")
+
 print(f"{len(OK)} passed, {len(BAD)} failed")
 sys.exit(1 if BAD else 0)
