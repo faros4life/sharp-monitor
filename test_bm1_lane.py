@@ -146,5 +146,17 @@ ok("NO PLAY is sent once, only on a price-only miss with nothing placed or bid",
    'bm1_once("n", p)' in SRC and "_price_only" in SRC)
 ok("tokens are per play and per kind", ex.bm1_tok("m", p) != ex.bm1_tok("n", p) and ex.bm1_tok("m", p).startswith("xbm1m"))
 
+# 8 Peter, Dec 6 12:23: a close one like today's Bengals (Hard Rock -115 vs fair -111) must auto-bid, not be missed
+import px_live
+_pl = px_live.LIVE
+px_live.LIVE = True
+bp = dict(p, bm1_hr_price=-115, bm1_fair=-111, bm1_hr_playable=False)
+rb = {"play": bp, "verdict": "SKIP", "reason": "price: best -115 worse than the alert -111", "books": {"novig": {}},
+      "live": {"go": False, "lane": "bm1", "why": ["price: best -115 worse than the alert -111"]}}
+ok("Bengals case: no bot book at fair -> the bot rests a Novig bid at fair", ex.rest_wanted(rb) is True)
+ok("...and it is not a manual play (Hard Rock is below fair)", bp["bm1_hr_playable"] is False)
+ok("...sized $111 to win $100 at -111", ex.live_stake(-111, ex.BM1_UNIT) == (111.0, 100.0))
+px_live.LIVE = _pl
+
 print(f"\n{len(OK)} passed, {len(BAD)} failed")
 sys.exit(1 if BAD else 0)
