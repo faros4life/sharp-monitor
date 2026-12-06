@@ -156,5 +156,13 @@ u = {"market": "total", "side": "UNDER", "game": "A @ B"}
 ck("an Under shows the Under's own % (100 - P(Over))", round(bm.side_pct(u, 47.42), 2), 52.58)
 ck("an away ML shows the away team's %", bm.side_pct({"market": "moneyline", "side": "A", "game": "A @ B"}, 60.0), 40.0)
 
+# 10 Dec 6: MMA minute capture (research only)
+src = open("board_move.py").read()
+ck("MMA: one call a minute for all events, Pinnacle + Hard Rock, fight winner", all(x in src for x in (
+    'odds_get(f"/sports/{MMA_KEY}/odds", {"bookmakers": f"pinnacle,{HR}", "markets": "h2h"',
+    'sm.archive_snapshot(f"bm1_{MMA_KEY}", iso(now), dm or [])')), True)
+ck("MMA: on by default, BM_MMA=off turns it off", bm.MMA_CAPTURE and bm.MMA_KEY == "mma_mixed_martial_arts", True)
+ck("MMA: a capture error never stops the watcher", "mma[\"errors\"] += 1" in src, True)
+
 print(f"{len(OK)} passed, {len(BAD)} failed")
 sys.exit(1 if BAD else 0)

@@ -71,6 +71,11 @@ WATCH_MAX = int(os.environ.get("BM_WATCH_MAX", "") or "20")
 HR = os.environ.get("BM_HR_BOOK", "") or "hardrockbet_fl"      # the monitor's own Hard Rock key (Florida)
 SPORT = {"NBA": "basketball_nba", "NFL": "americanfootball_nfl", "NHL": "icehockey_nhl"}
 MARKETS = {"NBA": ("total",), "NFL": ("total",), "NHL": ("total", "moneyline")}
+# Dec 6 (Peter: "Can we find a place for tennis and mma?" -> "Go"): MMA has no price history in our OddsPapi plan, so
+# build one. Every watcher minute: ONE Odds API call for all UFC/MMA events (fight winner, Pinnacle + Hard Rock FL),
+# archived with the minute odds (bm1-odds artifact). About 1 credit a call. Research only - nothing is pushed or bet.
+MMA_KEY = "mma_mixed_martial_arts"
+MMA_CAPTURE = (os.environ.get("BM_MMA") or "on").strip().lower() not in ("off", "0", "false", "no")
 STOP = {"total", "points", "vs", "the", "fc", "goals", "runs", "game"}
 
 
@@ -445,6 +450,7 @@ def run(minutes):
     except Exception:
         close = {}
     open_close = set()            # flags still pre-game; a kickoff finalizes the close and publishes it
+    mma = {"calls": 0, "events": 0, "errors": 0}
     hist = {}                      # (event_id, key) -> [(t, p)] Pinnacle, last 35 minutes
     events, alerts, last_ref = {}, [], 0
     calls = credits = new = 0
@@ -510,7 +516,7 @@ def run(minutes):
             seen = {"games_with_both": set(), "pin_lines": 0, "shared_lines": 0, "snaps": 0}
             if time.time() - last_status > 1800:                      # status on main every 30 minutes
                 write_status({"watching": len(events), "flags_this_run": new, "calls_this_run": calls,
-                              "credits_this_run": credits})
+                              "credits_this_run": credits, "mma_capture": dict(mma)})
                 git_sync(f"{LANE}: status")
                 last_status = time.time()
         for eid, (lg, ev) in list(events.items()):
@@ -591,6 +597,19 @@ def run(minutes):
         if open_close - still:
             git_sync(f"{LANE}: close captured")
         open_close = still
+        if MMA_CAPTURE:
+            try:
+                dm, cm = odds_get(f"/sports/{MMA_KEY}/odds", {"bookmakers": f"pinnacle,{HR}", "markets": "h2h",
+                                                             "oddsFormat": "decimal"})
+                calls += 1
+                credits += cm or 0
+                mma["calls"] += 1
+                mma["events"] = len(dm or [])
+                sm.archive_snapshot(f"bm1_{MMA_KEY}", iso(now), dm or [])
+            except Exception as e:           # type only: the URL carries the key
+                mma["errors"] += 1
+                if mma["errors"] <= 3:
+                    print(f"  mma capture: {type(e).__name__}", flush=True)
         time.sleep(max(1.0, 60 - (time.time() - tick)))
     git_sync(f"{LANE}: run end (closes)")
     print(f"{LANE}: run done - calls {calls}, credits used {credits}, flags {new}; final window: snapshots "
