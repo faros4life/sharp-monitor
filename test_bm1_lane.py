@@ -130,7 +130,7 @@ ok("...with the minimum and the walk-away rule", "minimum -111 (Pinnacle fair)" 
    and "walk away" in sent[-1][1])
 ex.bm1_alert(dict(pm, bm1_hr_price=-115), "none", "Novig does not list line 40")
 ok("NO PLAY alert says nothing to do, and why", sent[-1][0].startswith("[BM1] NO PLAY - nothing for you to do:")
-   and "Novig does not list line 40" in sent[-1][1], sent[-1:])
+   and "Why: Novig does not list line 40." in sent[-1][1], sent[-1:])
 ex.push = _push
 ok("the bot's own LIVE PLAY alert says nothing to do", '"BOT IS BETTING THIS - nothing for you to do."' in SRC)
 ok("the bot's resting alert says nothing to do and names Novig only",
@@ -142,8 +142,13 @@ ok("manual hand-off: no bot book at fair AND Hard Rock at fair -> no Novig bid, 
 ok("a play handed to Peter is never bet by the bot later", "bm1_manual_sent(p)" in br2)
 ok("a manual hand-off cannot rest (rest_wanted needs the exact no-book reason)",
    '"why": ["BM1: no bot book at fair, Hard Rock is - MANUAL PLAY sent to Peter"]' in br2)
-ok("NO PLAY is sent once, only on a price-only miss with nothing placed or bid",
-   'bm1_once("n", p)' in SRC and "_price_only" in SRC)
+ok("NO PLAY is sent once for ANY outcome with nothing placed, bid or handed to Peter (transient refusals retry)",
+   'bm1_once("n", p)' in SRC and "_transient" in SRC and '"held:"' in SRC)
+# Dec 6 12:39 (Peter: "I didn't get a telegram"): Lane 1's earlier alert on the same game+side hid BM1's hand-off
+ok("BM1 is deduped under its OWN key, not the game+side another lane handled",
+   ex.handled_keys(p) == {p["play_key"]}, ex.handled_keys(p))
+_l1 = {"source": "board", "play_key": "board|X", "sport": "NFL", "game": p["game"], "bet": "Under 40 (-110)"}
+ok("...while the other lanes keep the shared game+side key", len(ex.handled_keys(_l1)) == 2)
 ok("tokens are per play and per kind", ex.bm1_tok("m", p) != ex.bm1_tok("n", p) and ex.bm1_tok("m", p).startswith("xbm1m"))
 
 # 8 Peter, Dec 6 12:23: a close one like today's Bengals (Hard Rock -115 vs fair -111) must auto-bid, not be missed
