@@ -454,7 +454,7 @@ def run(minutes):
     print(f"{LANE}: manual-hold guard " + (f"readable ({len(h0)} held keys)" if h0 is not None else
                                            "UNREADABLE - every flag would be withheld"), flush=True)
     status = {"run_started_utc": iso(datetime.now(timezone.utc)),
-              "switch": ("BOT - handed to the executor's BM1 lane, no alert" if BOT else
+              "switch": ("BOT - the executor bets or bids it and alerts you (MANUAL PLAY when it is yours)" if BOT else
                          "ON - pushing" if LIVE else "OFF - record only"),
               "guard": "readable" if h0 is not None else "UNREADABLE (pushes withheld)", "cap_per_day": CAP}
 
