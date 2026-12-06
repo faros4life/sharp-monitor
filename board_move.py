@@ -35,6 +35,7 @@ ET = ZoneInfo("America/New_York")
 LANE = "BM1"
 PLAYS = os.environ.get("BM_PLAYS", "") or "board_move_plays.jsonl"
 RESULTS = os.environ.get("BM_RESULTS", "") or "board_move_results.json"
+PLACED = os.environ.get("BM_PLACED", "") or "board_move_placed.jsonl"   # Peter's actual placements (venue, net price)
 FEED = os.environ.get("BM_FEED", "") or "liquidity/alerts.json"
 LIVE = (os.environ.get("BM_LIVE") or "off").strip().lower() in ("on", "true", "1", "yes")
 STATUS = os.environ.get("BM_STATUS", "") or "board_move_status.json"   # Dec 6: shows switch/guard/watch state on main
@@ -247,7 +248,7 @@ def git_sync(msg):
     commit contention (sharp-monitor.yml's publish step): fetch, reset hard to origin, lay our files back, commit, push,
     retry. Save-over-upstream is correct: only BM1 writes these two files and its runs are serial."""
     keep = {}
-    for f in (PLAYS, RESULTS, STATUS):
+    for f in (PLAYS, RESULTS, STATUS, PLACED):
         try:
             keep[f] = open(f).read()
         except FileNotFoundError:
@@ -490,9 +491,16 @@ def grade():
         W, L, P = (sum(1 for _, w in g_ if w == c) for c in "WLP")
         print(f"  {label:34s} flags {len(xs):3d}, graded {len(g_):3d}  {W}-{L}-{P}  {sum(u):+.2f}u  "
               f"ROI {100 * m:+.1f}% [{100 * (m - 1.96 * sd / len(u) ** .5):+.1f},{100 * (m + 1.96 * sd / len(u) ** .5):+.1f}]")
-    print(f"{LANE} SCORECARD (separate; flat 1u risked at the pushed Hard Rock price; 'placed' comes from Peter's tracker)")
+    print(f"{LANE} SCORECARD (separate; flat 1u risked; flags at the pushed Hard Rock price, placed plays at the price taken)")
     card(rows, "every flag")
     card([r for r in rows if r.get("status") == "pushed"], "pushed")
+    try:
+        placed = {"|".join(map(str, p["gd"])): p for p in (json.loads(x) for x in open(PLACED) if x.strip())}
+    except FileNotFoundError:
+        placed = {}
+    pl = [dict(r, hr_dec=placed["|".join(map(str, r["gd"]))]["net_dec"]) for r in rows
+          if "|".join(map(str, r["gd"])) in placed]
+    card(pl, "PLACED (kill read at 30)")
     for lg in SPORT:
         for m in MARKETS[lg]:
             card([r for r in rows if r["league"] == lg and r["market"] == m], f"  {lg} {m}")
