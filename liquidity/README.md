@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 5, 8:35 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 91.
+Updated Sat Dec 5, 8:40 PM ET. This run: 1 new, 0 not confirmed, 2 pending. Open alerts: 92.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 5 8:40PM | NFL | San Francisco 49ers at New York Giants | spread: San Francisco 49ers -7.5 (-7.5) | prophetx | $37k | +104 | ✅ kalshi,novig |  | +0.0c |  | pending |
 | Dec 5 8:20PM | NBA | Los Angeles L vs Oklahoma City | moneyline: Los Angeles L | kalshi | $36k | -127 |  |  | -1.0c |  | pending |
 | Dec 5 7:40PM | NFL | San Francisco 49ers at New York Giants | spread: New York Giants +7.5 (+7.5) | prophetx | $35k | -106 | ✅ novig |  | +0.5c |  | pending |
 | Dec 5 7:36PM | NCAAF | Indiana @ UCLA | spread: UCLA +14.5 (14.5) | novig | $39k | -113 | ✅ kalshi |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 3 1:56PM | NHL | Columbus vs Carolina: Spread | spread: NOT Carolina wins by over 1.5 goals | kalshi | $28k | -100 |  |  | +1.0c |  | W |
 | Dec 3 1:56PM | NHL | Washington vs Edmonton | moneyline: Washington | kalshi | $71k | +113 |  |  | +1.0c |  | L |
 | Dec 3 1:50PM | NBA | Cleveland Cavaliers @ Chicago Bulls | moneyline: CLE (0) | novig | $93k | -170 | ✅ kalshi,prophetx |  | +0.0c | yes | W |
-| Dec 3 1:16PM | NBA | Philadelphia vs Atlanta | moneyline: Atlanta | kalshi | $38k | +113 |  |  | +1.0c | yes | W |
