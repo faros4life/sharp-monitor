@@ -6,13 +6,13 @@
    "best_now": {
     "american": -112,
     "book": "prophetx",
-    "dollars_at_alert_price_or_better_all_books": 30788,
+    "dollars_at_alert_price_or_better_all_books": 38463,
     "exact_line": true,
     "line": -3.5
    },
    "bet": "Portland Trail Blazers -3.5 (-116)",
    "book": "novig",
-   "checked_utc": "2026-12-06T01:20:21Z",
+   "checked_utc": "2026-12-06T01:30:26Z",
    "first": {
     "checked_utc": "2026-12-05T15:40:22Z",
     "status": "game_not_on_novig"
@@ -156,7 +156,7 @@
       "american": -116,
       "american_after_fee_qual": -116,
       "american_displayed": -108,
-      "dollars": 30351,
+      "dollars": 38026,
       "price": 0.52,
       "price_after_fee": 0.5375,
       "price_after_fee_qual": 0.5375
@@ -165,7 +165,7 @@
       "american": -121,
       "american_after_fee_qual": -121,
       "american_displayed": -113,
-      "dollars": 48526,
+      "dollars": 43092,
       "price": 0.53,
       "price_after_fee": 0.5474,
       "price_after_fee_qual": 0.5474
@@ -174,7 +174,7 @@
       "american": -126,
       "american_after_fee_qual": -126,
       "american_displayed": -117,
-      "dollars": 34746,
+      "dollars": 21561,
       "price": 0.54,
       "price_after_fee": 0.5574,
       "price_after_fee_qual": 0.5574
@@ -183,7 +183,7 @@
       "american": -131,
       "american_after_fee_qual": -131,
       "american_displayed": -122,
-      "dollars": 33223,
+      "dollars": 32632,
       "price": 0.55,
       "price_after_fee": 0.5673,
       "price_after_fee_qual": 0.5673
@@ -192,7 +192,7 @@
       "american": -137,
       "american_after_fee_qual": -137,
       "american_displayed": -127,
-      "dollars": 22052,
+      "dollars": 21205,
       "price": 0.56,
       "price_after_fee": 0.5772,
       "price_after_fee_qual": 0.5772
@@ -201,7 +201,7 @@
       "american": -142,
       "american_after_fee_qual": -142,
       "american_displayed": -133,
-      "dollars": 13419,
+      "dollars": 12889,
       "price": 0.57,
       "price_after_fee": 0.5872,
       "price_after_fee_qual": 0.5872
@@ -243,8 +243,8 @@
       "price_after_fee_qual": 0.6267
      }
     ],
-    "dollars_at_alert_price_or_better": 30351,
-    "dollars_at_best": 30351,
+    "dollars_at_alert_price_or_better": 38026,
+    "dollars_at_best": 38026,
     "exact_line": true,
     "kalshi_buy": [
      {
@@ -263,7 +263,7 @@
    "latest": {
     "status": "game_not_on_novig"
    },
-   "lead_min_now": 100,
+   "lead_min_now": 90,
    "polymarket_first": {
     "checked_utc": "2026-12-05T15:40:22Z",
     "status": "game_not_on_polymarket"
@@ -8976,5 +8976,5 @@
   }
  ],
  "note": "Exchange book check (FLAG ONLY) for sharp-monitor phone alerts with 2h+ lead. latest/first = Novig (public order books, no key); prophetx_latest/prophetx_first = ProphetX (read-only key; prices are AFTER its 2%% fee on winnings, displayed price kept as best_price_american_displayed): best_price_american, dollars_at_best and dollars_at_alert_price_or_better = amount you could bet at the alert price or better, buy_levels = the ladder. kalshi_latest/_first and polymarket_latest/_first: same fields (public books, no key), prices AFTER taker fees (Kalshi 0.07, Polymarket global 0.03 x P x (1-P) per contract unless gamma marks the market zero-fee; displayed price kept as best_price_american_displayed). Novig pregame: no fee. hardrock_latest/_first: Hard Rock sportsbook price and line via The Odds API (no order book; refreshed every 30 min). best_now = best gettable price across the books, plus total dollars at the alert price or better on books with the exact line. Novig fields: best_price = cheapest cost to BUY the alert side now (0-1, with American); dollars_at_alert_price_or_better = dollars you could buy at the alert's price or better on the same line; exact_line=false means Novig had no market at the alert's line and the nearest line is shown. resting_bids_on_this_side_dollars = others bidding the same side. 'first' = first check after the alert, 'latest' = this run. Novig orders are bids (verified Oct 21).",
- "updated_utc": "2026-12-06T01:20:21Z"
+ "updated_utc": "2026-12-06T01:30:26Z"
 }
