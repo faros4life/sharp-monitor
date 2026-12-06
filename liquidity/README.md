@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 6, 1:10 PM ET. This run: 3 new, 1 not confirmed, 1 pending. Open alerts: 103.
+Updated Sun Dec 6, 1:12 PM ET. This run: 3 new, 1 not confirmed, 1 pending. Open alerts: 103.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,9 +10,9 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 6 1:10PM | NFL | Dallas Cowboys @ Seattle Seahawks | total: Over 51.5 (51.5) | novig | $27k | -100 |  |  | +0.0c |  | pending |
-| Dec 6 1:10PM | NFL | Houston Texans @ Pittsburgh Steelers | moneyline: PIT (0) | novig | $82k | +117 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
-| Dec 6 1:10PM | NFL | Philadelphia Eagles @ Arizona Cardinals | spread: PHI -4.5 (4.5) | novig | $60k | +108 | ✅ kalshi |  | +0.0c |  | pending |
+| Dec 6 1:12PM | NFL | Dallas Cowboys @ Seattle Seahawks | total: Over 51.5 (51.5) | novig | $27k | -100 |  |  | +0.0c |  | pending |
+| Dec 6 1:12PM | NFL | Houston Texans @ Pittsburgh Steelers | moneyline: PIT (0) | novig | $82k | +117 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
+| Dec 6 1:12PM | NFL | Philadelphia Eagles @ Arizona Cardinals | spread: PHI -4.5 (4.5) | novig | $60k | +108 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 6 12:52PM | NFL | Washington Commanders at Tennessee Titans | moneyline: Washington Commanders | prophetx | $25k | -196 | ✅ kalshi,novig |  | +0.0c |  | pending |
 | Dec 6 12:52PM | NFL | Washington Commanders @ Tennessee Titans | total: Under 41.5 (41.5) | novig | $26k | -102 | ✅ prophetx | ✅ | +0.0c |  | pending |
 | Dec 6 12:45PM | NHL | Ottawa vs Montreal | moneyline: Montreal | kalshi | $27k | -113 | ✅ novig |  | +0.0c |  | pending |
