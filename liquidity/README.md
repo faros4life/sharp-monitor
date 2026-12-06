@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 6, 3:40 PM ET. This run: 0 new, 1 not confirmed, 0 pending. Open alerts: 118.
+Updated Sun Dec 6, 3:42 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 118.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -11,7 +11,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 6 3:32PM | NFL | Buffalo Bills @ New England Patriots | spread: NE +8.5 (8.5) | novig | $48k | -106 |  | ✅ | +0.0c |  | pending |
-| Dec 6 3:25PM | NFL | Buffalo Bills at New England Patriots | spread: New England Patriots +8 (+8) | prophetx | $60k | -101 |  | ✅ | +0.0c |  | pending |
+| Dec 6 3:25PM | NFL | Buffalo Bills at New England Patriots | spread: New England Patriots +8 (+8) | prophetx | $60k | -101 |  | ✅ | -0.2c |  | pending |
 | Dec 6 3:15PM | NFL | Dallas Cowboys at Seattle Seahawks | spread: Seattle Seahawks -7 (-7) | prophetx | $36k | +105 |  |  | +0.0c | yes | pending |
 | Dec 6 3:15PM | NHL | Ottawa vs Montreal | moneyline: Ottawa | kalshi | $67k | +113 |  |  | +0.0c |  | pending |
 | Dec 6 3:12PM | NBA | Phoenix Suns at Houston Rockets | moneyline: Houston Rockets | prophetx | $36k | -365 | ✅ kalshi,novig |  | -0.5c |  | pending |
@@ -23,7 +23,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 6 2:05PM | NHL | Edmonton vs Chicago: Spread | spread: NOT Edmonton wins by over 1.5 goals | kalshi | $60k | -138 | ✅ novig |  | +0.0c |  | pending |
 | Dec 6 2:05PM | NHL | San Jose vs Pittsburgh | moneyline: San Jose | kalshi | $77k | +127 |  |  | +0.0c |  | pending |
 | Dec 6 1:45PM | NFL | Carolina Panthers @ Minnesota Vikings | spread: CAR +6.5 (-6.5) | novig | $26k | +102 | ✅ kalshi,prophetx |  | +0.5c | yes | pending |
-| Dec 6 1:42PM | NFL | Miami Dolphins @ Denver Broncos | spread: DEN -16.5 (-16.5) | novig | $26k | -111 |  |  | +0.5c |  | pending |
+| Dec 6 1:42PM | NFL | Miami Dolphins @ Denver Broncos | spread: DEN -16.5 (-16.5) | novig | $26k | -111 |  |  | +0.0c |  | pending |
 | Dec 6 1:35PM | NFL | Philadelphia Eagles @ Arizona Cardinals | spread: ARI +4.5 (4.5) | novig | $44k | -111 |  |  | +0.0c | yes | pending |
 | Dec 6 1:25PM | NFL | Miami Dolphins @ Denver Broncos | total: Under 37.5 (37.5) | novig | $40k | -111 |  |  | +0.0c |  | pending |
 | Dec 6 1:15PM | NFL | Buffalo Bills @ New England Patriots | spread: BUF -8.5 (8.5) | novig | $48k | +104 |  | ❌ | +0.0c |  | pending |
@@ -69,7 +69,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 6 5:15AM | NFL | Los Angeles Chargers @ Tampa Bay Buccaneers | spread: LAC +5.5 (-5.5) | novig | $30k | +104 | ✅ kalshi |  | -0.5c | yes | pending |
 | Dec 6 4:50AM | NFL | Los Angeles Chargers at Tampa Bay Buccaneers | spread: Los Angeles Chargers +6 (+6) | prophetx | $36k | -104 |  |  | -1.2c | yes | pending |
 | Dec 6 4:25AM | NFL | Cincinnati vs Cleveland: Spread | spread: NOT Cincinnati wins by over 7.5 points | kalshi | $82k | -113 | ✅ novig |  | +1.0c | yes | pending |
-| Dec 6 2:30AM | NBA | Los Angeles Clippers @ Minnesota Timberwolves | moneyline: MIN (0) | novig | $29k | -292 | ✅ kalshi |  | -1.0c | yes | pending |
+| Dec 6 2:30AM | NBA | Los Angeles Clippers @ Minnesota Timberwolves | moneyline: MIN (0) | novig | $29k | -292 | ✅ kalshi |  | -1.5c | yes | pending |
 | Dec 6 2:30AM | NBA | Washington Wizards @ New York Knicks | moneyline: NYK (0) | novig | $29k | -441 | ✅ kalshi | ❌ | -2.0c | yes | pending |
 | Dec 6 2:30AM | NFL | Jacksonville Jaguars @ Chicago Bears | spread: JAX +3.5 (-3.5) | novig | $38k | -122 | ✅ kalshi |  | -0.5c | yes | pending |
 | Dec 6 1:35AM | NFL | Cincinnati vs Cleveland: Total Points | total: Over 39.5 points | kalshi | $59k | -108 | ✅ novig |  | -4.0c | yes | pending |
