@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 6, 3:50 PM ET. This run: 0 new, 1 not confirmed, 1 pending. Open alerts: 116.
+Updated Sun Dec 6, 3:52 PM ET. This run: 0 new, 1 not confirmed, 2 pending. Open alerts: 115.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 2492-1917 (-32.52u flat) | rule met: 1500-1135
+**Record:** 2492-1918 (-33.52u flat) | rule met: 1500-1135
 
-**Fade (paper, betting against the print):** 1651-2219 (-213.65u flat, after fees)
+**Fade (paper, betting against the print):** 1652-2219 (-212.75u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -28,7 +28,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 6 1:25PM | NFL | Miami Dolphins @ Denver Broncos | total: Under 37.5 (37.5) | novig | $40k | -111 |  |  | +0.0c |  | pending |
 | Dec 6 1:15PM | NFL | Buffalo Bills @ New England Patriots | spread: BUF -8.5 (8.5) | novig | $48k | +104 |  | ❌ | +0.0c |  | pending |
 | Dec 6 1:12PM | NFL | Dallas Cowboys @ Seattle Seahawks | total: Over 51.5 (51.5) | novig | $27k | -100 |  |  | -0.5c |  | pending |
-| Dec 6 1:12PM | NFL | Houston Texans @ Pittsburgh Steelers | moneyline: PIT (0) | novig | $82k | +117 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
+| Dec 6 1:12PM | NFL | Houston Texans @ Pittsburgh Steelers | moneyline: PIT (0) | novig | $82k | +117 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
 | Dec 6 1:12PM | NFL | Philadelphia Eagles @ Arizona Cardinals | spread: PHI -4.5 (4.5) | novig | $60k | +108 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 6 12:52PM | NFL | Washington Commanders at Tennessee Titans | moneyline: Washington Commanders | prophetx | $25k | -196 | ✅ kalshi,novig |  | +0.0c |  | pending |
 | Dec 6 12:52PM | NFL | Washington Commanders @ Tennessee Titans | total: Under 41.5 (41.5) | novig | $26k | -102 | ✅ prophetx | ✅ | +0.0c |  | pending |
@@ -36,7 +36,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 6 12:42PM | NFL | Carolina vs Minnesota: Spread | spread: NOT Minnesota wins by over 6.5 points | kalshi | $112k | +104 | ✅ novig,prophetx |  | +1.0c | yes | pending |
 | Dec 6 12:30PM | NFL | Cincinnati Bengals at Cleveland Browns | spread: Cleveland Browns +7 (+7) | prophetx | $59k | -104 |  | ✅ | -0.5c | yes | pending |
 | Dec 6 12:05PM | NFL | Detroit Lions at Atlanta Falcons | moneyline: Detroit Lions | prophetx | $44k | -280 | ✅ kalshi,novig |  | +0.0c | yes | pending |
-| Dec 6 12:02PM | NFL | San Francisco vs New York G: Total Points | total: NOT Over 47.5 points | kalshi | $167k | -100 |  | ❌ | +0.0c | yes | pending |
+| Dec 6 12:02PM | NFL | San Francisco vs New York G: Total Points | total: NOT Over 47.5 points | kalshi | $167k | -100 |  | ❌ | +0.0c | yes | L |
 | Dec 6 11:55AM | NFL | Jacksonville Jaguars at Chicago Bears | moneyline: Chicago Bears | prophetx | $42k | -156 | ✅ kalshi,novig |  | +0.6c |  | pending |
 | Dec 6 11:45AM | NFL | San Francisco 49ers at New York Giants | moneyline: San Francisco 49ers | prophetx | $59k | -320 | ✅ kalshi,novig |  | -0.6c |  | pending |
 | Dec 6 11:45AM | NFL | Detroit vs Atlanta: Spread | spread: NOT Detroit wins by over 6.5 points | kalshi | $218k | +104 | ✅ novig,prophetx |  | +1.0c | yes | pending |
@@ -78,7 +78,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 6 1:06AM | NFL | Dallas vs Seattle: Spread | spread: NOT Seattle wins by over 6.5 points | kalshi | $133k | +104 | ✅ novig |  | +0.0c |  | pending |
 | Dec 6 12:55AM | NBA | Orlando vs Cleveland | moneyline: Orlando | kalshi | $56k | +113 |  |  | +4.0c | yes | pending |
 | Dec 6 12:35AM | NFL | Buffalo vs New England: Total Points | total: Over 44.5 points | kalshi | $52k | -100 | ✅ novig |  | +2.0c | yes | pending |
-| Dec 5 11:05PM | NHL | Nashville vs St. Louis | moneyline: St. Louis | kalshi | $30k | -144 | ✅ novig |  | +1.0c | yes | pending |
+| Dec 5 11:05PM | NHL | Nashville vs St. Louis | moneyline: St. Louis | kalshi | $30k | -144 | ✅ novig |  | -1.0c | yes | pending |
 | Dec 5 10:50PM | NCAAF | Northern Arizona vs South Dakota: Total Points | total: Over 76.5 points | kalshi | $37k | +104 |  |  | +16.0c |  | L |
 | Dec 5 10:20PM | NFL | San Francisco 49ers @ New York Giants | spread: SF -7.5 (7.5) | novig | $29k | +104 | ✅ kalshi,prophetx |  | -2.0c | yes | pending |
 | Dec 5 10:10PM | NCAAF | Northern Arizona vs South Dakota | moneyline: South Dakota | kalshi | $79k | -355 |  |  | -1.0c | yes | W |
