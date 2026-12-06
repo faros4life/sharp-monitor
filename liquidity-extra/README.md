@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 6, 10:30 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 27.
+Updated Sun Dec 6, 10:40 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 27.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -11,7 +11,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 6 10:30AM | NCAAB | Louisiana vs Tulane | moneyline: Tulane | kalshi | $32k | -194 |  |  | +0.0c |  | pending |
-| Dec 6 10:20AM | NCAAB | Vanderbilt @ California | moneyline: VAN (0) | novig | $32k | -426 | ✅ kalshi |  | -0.5c |  | pending |
+| Dec 6 10:20AM | NCAAB | Vanderbilt @ California | moneyline: VAN (0) | novig | $32k | -426 | ✅ kalshi |  | -1.0c |  | pending |
 | Dec 6 10:20AM | NCAAB | Kansas @ Missouri | moneyline: KU (0) | novig | $27k | -223 | ✅ kalshi |  | +0.5c |  | pending |
 | Dec 6 10:20AM | NCAAB | Longwood @ James Madison | moneyline: JMU (0) | novig | $33k | -413 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 6 10:20AM | NCAAB | Pacific @ Stanford | moneyline: STAN (0) | novig | $42k | -545 | ✅ kalshi |  | +0.0c |  | pending |
@@ -27,7 +27,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 6 2:40AM | NCAAB | Southern Indiana @ Indiana State | moneyline: INST (0) | novig | $31k | -525 |  |  | +0.5c |  | pending |
 | Dec 5 11:50PM | NCAAB | Maryland vs Ohio St. | moneyline: Ohio St. | kalshi | $36k | -300 |  |  | +0.0c |  | pending |
 | Dec 5 11:40PM | NCAAB | Wake Forest vs UMass | moneyline: Wake Forest | kalshi | $41k | -567 |  |  | +0.0c |  | pending |
-| Dec 5 11:40PM | NCAAB | Vanderbilt vs California | moneyline: Vanderbilt | kalshi | $36k | -426 |  |  | +0.0c |  | pending |
+| Dec 5 11:40PM | NCAAB | Vanderbilt vs California | moneyline: Vanderbilt | kalshi | $36k | -426 |  |  | -1.0c |  | pending |
 | Dec 5 11:40PM | NCAAB | Little Rock vs Arkansas St. | moneyline: Arkansas St. | kalshi | $25k | -567 |  |  | -1.0c |  | pending |
 | Dec 5 11:30PM | NCAAB | Siena vs Quinnipiac | moneyline: Siena | kalshi | $37k | -150 |  |  | +5.0c |  | pending |
 | Dec 5 11:10PM | NCAAB | Gonzaga @ UCLA | moneyline: Gonzaga (0) | novig | $33k | +115 | ✅ kalshi |  | +0.0c |  | L |
