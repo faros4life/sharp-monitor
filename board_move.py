@@ -315,6 +315,17 @@ def push(row):
 
 
 # ------------------------------------------------------------------ watcher
+def odds_get(path, params):
+    """(body, cost of THIS call). The Odds API's x-requests-last header is the call's own cost; the remaining-credits
+    difference also counts every other workflow on the same key, so it overstates this lane's spend."""
+    import urllib.request
+    import sharp_monitor as sm
+    url = f"{sm.API}{path}?{urllib.parse.urlencode(dict(params, apiKey=sm.KEY))}"
+    with urllib.request.urlopen(url, timeout=30) as r:
+        last = r.headers.get("x-requests-last")
+        return json.loads(r.read().decode()), (int(float(last)) if last is not None else None)
+
+
 def run(minutes):
     import sharp_monitor as sm
     t_end = time.time() + minutes * 60
@@ -323,7 +334,6 @@ def run(minutes):
     hist = {}                      # (event_id, key) -> [(t, p)] Pinnacle, last 35 minutes
     events, alerts, last_ref = {}, [], 0
     calls = credits = new = 0
-    rem0 = None
     print(f"{LANE}: watcher start, switch {'ON' if LIVE else 'OFF (record only)'}, {len(rows)} rows on file", flush=True)
     while time.time() < t_end:
         tick = time.time()
@@ -357,15 +367,13 @@ def run(minutes):
         for eid, (lg, ev) in list(events.items()):
             mk = "totals,alternate_totals" + (",h2h" if "moneyline" in MARKETS[lg] else "")
             try:
-                d, rem = sm.http_get(f"/sports/{SPORT[lg]}/events/{eid}/odds",
-                                     {"bookmakers": f"pinnacle,{HR}", "markets": mk, "oddsFormat": "decimal"})
-            except Exception as e:
+                d, cost = odds_get(f"/sports/{SPORT[lg]}/events/{eid}/odds",
+                                   {"bookmakers": f"pinnacle,{HR}", "markets": mk, "oddsFormat": "decimal"})
+            except Exception as e:      # type only: the URL carries the key
                 print(f"  odds {lg}: {type(e).__name__}", flush=True)
                 continue
             calls += 1
-            if rem is not None:
-                rem0 = rem if rem0 is None else rem0
-                credits = rem0 - rem
+            credits += cost or 0
             snap = parse_event(d or {})
             ev = dict(ev, **{k: d.get(k) for k in ("home_team", "away_team", "commence_time") if d and d.get(k)})
             h = {k[1:]: v for k, v in hist.items() if k[0] == eid}
