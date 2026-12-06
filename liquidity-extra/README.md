@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 6, 2:30 AM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 12.
+Updated Sun Dec 6, 2:40 AM ET. This run: 2 new, 0 not confirmed, 0 pending. Open alerts: 14.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,10 +10,12 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 6 2:40AM | NCAAB | Little Rock @ Arkansas State | moneyline: ARST (0) | novig | $27k | -506 |  |  | +0.0c |  | pending |
+| Dec 6 2:40AM | NCAAB | Southern Indiana @ Indiana State | moneyline: INST (0) | novig | $31k | -525 |  |  | +0.0c |  | pending |
 | Dec 5 11:50PM | NCAAB | Maryland vs Ohio St. | moneyline: Ohio St. | kalshi | $36k | -300 |  |  | +1.0c |  | pending |
 | Dec 5 11:40PM | NCAAB | Wake Forest vs UMass | moneyline: Wake Forest | kalshi | $41k | -567 |  |  | +1.0c |  | pending |
 | Dec 5 11:40PM | NCAAB | Vanderbilt vs California | moneyline: Vanderbilt | kalshi | $36k | -426 |  |  | +0.0c |  | pending |
-| Dec 5 11:40PM | NCAAB | Little Rock vs Arkansas St. | moneyline: Arkansas St. | kalshi | $25k | -567 |  |  | +0.0c |  | pending |
+| Dec 5 11:40PM | NCAAB | Little Rock vs Arkansas St. | moneyline: Arkansas St. | kalshi | $25k | -567 |  |  | -1.0c |  | pending |
 | Dec 5 11:30PM | NCAAB | Siena vs Quinnipiac | moneyline: Siena | kalshi | $37k | -150 |  |  | +1.0c |  | pending |
 | Dec 5 11:10PM | NCAAB | Gonzaga @ UCLA | moneyline: Gonzaga (0) | novig | $33k | +115 | ✅ kalshi |  | +0.0c |  | L |
 | Dec 5 8:40PM | NCAAB | UC San Diego vs UC Irvine | moneyline: UC Irvine | kalshi | $90k | -285 | ✅ prophetx | ❌ | +0.0c |  | W |
@@ -208,5 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Nov 29 10:00AM | NCAAB | Central Connecticut @ Fairfield | moneyline: Fairfield (0) | novig | $28k | -355 | ✅ kalshi |  | +0.0c |  | W |
 | Nov 29 10:00AM | NCAAB | North Dakota State @ Boise State | moneyline: BOIS (0) | novig | $33k | -567 | ✅ kalshi |  | +0.0c |  | W |
 | Nov 29 10:00AM | NCAAB | Quinnipiac @ Yale | moneyline: YALE (0) | novig | $31k | -471 |  |  | -2.5c |  | W |
-| Nov 29 10:00AM | NCAAB | Dartmouth @ Appalachian State | moneyline: APP (0) | novig | $36k | -400 |  | ❌ | -3.0c | yes | W |
-| Nov 29 10:00AM | NCAAB | UTSA vs SIU Edwardsville | moneyline: UTSA | kalshi | $51k | -108 | ✅ novig |  | +1.0c |  | L |
