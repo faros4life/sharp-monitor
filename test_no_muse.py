@@ -100,7 +100,8 @@ ck("Lane 2 is still dry-run only",
 # Exact tuple on purpose.
 # Nov 28 (Peter): "12k|" for the 12K lane, added WITH its producer. Without the prefix both
 # duplicate guards are blind to a 12k key - proved by review before the entry existed.
-ck("lane prefixes unchanged", ex.LANE_PREFIXES, ("rule|", "board|", "r1|", "lane2|", "ncs|", "dogs|", "12k|"))
+# Dec 6: "bm1|" for the BM1 lane, added WITH its producer, for the same reason.
+ck("lane prefixes unchanged", ex.LANE_PREFIXES, ("rule|", "board|", "r1|", "lane2|", "ncs|", "dogs|", "12k|", "bm1|"))
 
 print("\n7. nothing about execution, pricing, staking or resting moved")
 ck("price cap", ex.CAP_LINE, -130)

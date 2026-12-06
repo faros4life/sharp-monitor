@@ -150,7 +150,8 @@ ck("gate: exactly fair is pushed", bm.playable({"hr_dec": 1.95, "fair_dec": 1.95
 ck("gate: no fair on the row is not pushed", bm.playable({"hr_dec": 2.0}), False)
 src = open("board_move.py").read()
 ck("gate: run() records below_fair before the cap and the push",
-   src.index('row["status"] = "below_fair"') < src.index('row["status"] = "cap"') < src.index("push(row)\n"), True)
+   src.index('row["status"] = "below_fair"') < src.rindex('row["status"] = "cap"') < src.index("push(row)\n"), True)
+# (Dec 6: the bot hand-off has its own cap line earlier in run(); the manual path's cap is the LAST one)
 u = {"market": "total", "side": "UNDER", "game": "A @ B"}
 ck("an Under shows the Under's own % (100 - P(Over))", round(bm.side_pct(u, 47.42), 2), 52.58)
 ck("an away ML shows the away team's %", bm.side_pct({"market": "moneyline", "side": "A", "game": "A @ B"}, 60.0), 40.0)

@@ -315,9 +315,9 @@ ok("...and the mirrored plays carry the COMPLEMENT price, not the mirror row's o
 # with only CAP_LINE behind it - the Nov 11 Board defect, reopened. Found by review, not by me.
 _ev = inspect.getsource(ex.evaluate)
 ok("the alert-line floor covers this lane on the TAKE path",
-   '"ncs", "dogs", "12k")' in _ev and "floor is None and mtype in" in _ev)
+   ('"ncs", "dogs", "12k")' in _ev or '"ncs", "dogs", "12k", "bm1")' in _ev) and "floor is None and mtype in" in _ev)
 ok("...and the unit_for caller covers it too (it asked for Lane 1's $300 before)",
-   SRC.count('("board", "r1", "ncs", "dogs", "12k")') >= 2)
+   SRC.count('("board", "r1", "ncs", "dogs", "12k"') >= 2)   # Dec 6: prefix, so the next lane (BM1) can follow
 ok("unit_for knows the lane, so the two cannot disagree",
    ex.unit_for("12k") == ex.K12_UNIT == 200.0)
 
@@ -329,7 +329,7 @@ ok("the per-lane run report names this lane (it placed and rested with no line b
 ok("a 12K push carries its lane tag (it was empty)", ex.src_tag({"source": "12k"}) == "[12K] ")
 ok("lane_tag on a result names it", ex.lane_tag({"play": {"source": "12k"}, "live": {}}) == "[12K] ")
 ok("12K is excluded from taken_now like every other lane, so it cannot over-block another lane",
-   '("rules", "board", "r1", "lane2", "ncs", "dogs", "12k")' in SRC)
+   '("rules", "board", "r1", "lane2", "ncs", "dogs", "12k"' in SRC)   # Dec 6: prefix, BM1 follows
 import reconcile_live as _rl
 ok("the reconciler labels it (via the upper-case fallback, checked not assumed)",
    _rl.lane_label({"lane": "12k"}) == "12K")

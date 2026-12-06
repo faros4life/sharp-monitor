@@ -47,6 +47,7 @@ src = open("executor.py").read()
 # place must call trigger_first, or its order skips the trigger-venue ordering entirely.
 # Nov 28: six with 12K. Every lane that can place MUST call trigger_first, or its order skips the
 # trigger-venue ordering entirely - which is why this is a count and not a spot check.
-check("applied in all six live lanes", src.count("                trigger_first(r, ent)\n") == 6)
+# Dec 6: seven with BM1.
+check("applied in all seven live lanes", src.count("                trigger_first(r, ent)\n") == 7)
 print("ALL PASS" if not BAD else f"{len(BAD)} FAILED")
 sys.exit(1 if BAD else 0)
