@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 5, 9:30 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 21.
+Updated Sat Dec 5, 9:40 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 20.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 722-407 (-4.67u flat) | rule met: 186-114
+**Record:** 723-407 (-4.38u flat) | rule met: 187-114
 
-**Fade (paper, betting against the print):** 382-687 (+0.53u flat, after fees)
+**Fade (paper, betting against the print):** 382-688 (-0.47u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -24,7 +24,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 5 5:00PM | NCAAB | Boise St. vs Wichita St. | moneyline: Wichita St. | kalshi | $52k | -186 | ✅ novig | ❌ | +1.0c |  | W |
 | Dec 5 4:10PM | NCAAB | UT Rio Grande Valley vs New Orleans | moneyline: UT Rio Grande Valley | kalshi | $32k | -144 |  |  | +0.0c |  | W |
 | Dec 5 4:10PM | NCAAB | SMU vs DePaul | moneyline: DePaul | kalshi | $143k | -285 | ✅ novig |  | +0.0c |  | L |
-| Dec 5 4:10PM | NCAAB | South Dakota vs San Francisco | moneyline: San Francisco | kalshi | $43k | -355 | ✅ novig |  | +0.0c |  | pending |
+| Dec 5 4:10PM | NCAAB | South Dakota vs San Francisco | moneyline: San Francisco | kalshi | $43k | -355 | ✅ novig |  | +0.0c |  | W |
 | Dec 5 4:10PM | NCAAB | Long Beach St. vs Cal State Fullerton | moneyline: Cal State Fullerton | kalshi | $54k | -335 | ✅ novig |  | +0.0c |  | L |
 | Dec 5 4:10PM | NCAAB | Bethune-Cookman vs Marshall | moneyline: Marshall | kalshi | $31k | -257 |  |  | +1.0c |  | W |
 | Dec 5 3:40PM | NCAAB | Samford vs Tennessee Tech | moneyline: Tennessee Tech | kalshi | $108k | -355 | ✅ prophetx |  | +0.0c |  | W |
