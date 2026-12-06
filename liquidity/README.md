@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 6, 3:32 PM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 120.
+Updated Sun Dec 6, 3:35 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 118.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 2489-1916 (-34.34u flat) | rule met: 1499-1135
+**Record:** 2491-1916 (-32.44u flat) | rule met: 1500-1135
 
-**Fade (paper, betting against the print):** 1650-2216 (-211.58u flat, after fees)
+**Fade (paper, betting against the print):** 1650-2218 (-213.58u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -42,7 +42,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 6 11:45AM | NFL | Detroit vs Atlanta: Spread | spread: NOT Detroit wins by over 6.5 points | kalshi | $218k | +104 | ✅ novig,prophetx |  | +1.0c | yes | pending |
 | Dec 6 11:22AM | NFL | San Francisco 49ers at New York Giants | spread: New York Giants +7 (+7) | prophetx | $63k | +103 |  |  | +0.5c |  | pending |
 | Dec 6 11:22AM | NFL | Philadelphia vs Arizona: Total Points | total: NOT Over 38.5 points | kalshi | $107k | -108 | ✅ novig |  | +0.0c | yes | pending |
-| Dec 6 11:15AM | NFL | Houston Texans at Pittsburgh Steelers | moneyline: Pittsburgh Steelers | prophetx | $29k | +119 | ✅ kalshi,novig |  | +0.4c |  | pending |
+| Dec 6 11:15AM | NFL | Houston Texans at Pittsburgh Steelers | moneyline: Pittsburgh Steelers | prophetx | $29k | +119 | ✅ kalshi,novig |  | +0.6c |  | pending |
 | Dec 6 11:05AM | NBA | Phoenix Suns @ Houston Rockets | moneyline: HOU (0) | novig | $26k | -388 | ✅ kalshi,prophetx |  | -1.5c | yes | pending |
 | Dec 6 10:55AM | NFL | Dallas Cowboys @ Seattle Seahawks | moneyline: SEA (0) | novig | $30k | -277 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
 | Dec 6 10:55AM | NFL | Philadelphia vs Arizona: Spread | spread: Philadelphia wins by over 4.5 points | kalshi | $294k | +108 |  |  | +0.0c |  | pending |
@@ -59,7 +59,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 6 9:45AM | NFL | Jacksonville Jaguars @ Chicago Bears | spread: CHI -3.5 (-3.5) | novig | $91k | +120 |  |  | +0.5c |  | pending |
 | Dec 6 9:45AM | NFL | Dallas vs Seattle | moneyline: Seattle | kalshi | $411k | -270 | ✅ novig,prophetx |  | +1.0c | yes | pending |
 | Dec 6 9:31AM | NFL | Green Bay Packers at New Orleans Saints | spread: Green Bay Packers -6 (-6) | prophetx | $33k | -100 |  |  | +1.7c | yes | pending |
-| Dec 6 9:05AM | NFL | Green Bay vs New Orleans: Total Points | total: Over 44.5 points | kalshi | $65k | -100 | ✅ prophetx | ✅ | +4.0c | yes | pending |
+| Dec 6 9:05AM | NFL | Green Bay vs New Orleans: Total Points | total: Over 44.5 points | kalshi | $65k | -100 | ✅ prophetx | ✅ | +4.0c | yes | W |
 | Dec 6 9:05AM | NFL | San Francisco vs New York G: Spread | spread: San Francisco wins by over 7.5 points | kalshi | $177k | +108 | ✅ novig |  | -1.0c | yes | pending |
 | Dec 6 8:54AM | NBA | Los Angeles L vs Oklahoma City | moneyline: Oklahoma City | kalshi | $47k | +113 | ✅ novig,prophetx |  | +5.0c | yes | pending |
 | Dec 6 8:45AM | NFL | Cincinnati vs Cleveland: Total Points | total: NOT Over 39.5 points | kalshi | $257k | -100 | ✅ novig,prophetx |  | +3.0c | yes | pending |
@@ -112,7 +112,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 5 4:15PM | NHL | Dallas vs Vancouver: Spread | spread: NOT Dallas wins by over 1.5 goals | kalshi | $65k | +117 |  |  | -2.0c |  | L |
 | Dec 5 4:10PM | NFL | Miami vs Denver: Total Points | total: Over 36.5 points | kalshi | $97k | -100 | ✅ novig,prophetx |  | +3.0c | yes | pending |
 | Dec 5 4:10PM | NCAAF | Montana vs Tarleton St. | moneyline: Tarleton St. | kalshi | $106k | -285 |  |  | +22.0c | yes | W |
-| Dec 5 4:00PM | NFL | Miami Dolphins at Denver Broncos | total: over 36.5 (36.5) | prophetx | $30k | -104 | ✅ kalshi,novig |  | +1.8c | yes | pending |
+| Dec 5 4:00PM | NFL | Miami Dolphins at Denver Broncos | total: over 36.5 (36.5) | prophetx | $30k | -104 | ✅ kalshi,novig |  | +2.3c | yes | pending |
 | Dec 5 3:46PM | NCAAF | Texas vs Georgia: Spread | spread: NOT Georgia wins by over 7.5 points | kalshi | $142k | -100 | ✅ novig,prophetx |  | +1.0c | yes | L |
 | Dec 5 3:40PM | NFL | San Francisco 49ers @ New York Giants | spread: NYG +7.5 (7.5) | novig | $26k | -117 | ✅ kalshi |  | -0.5c | yes | pending |
 | Dec 5 3:35PM | NFL | Philadelphia Eagles @ Arizona Cardinals | moneyline: PHI (0) | novig | $26k | -186 | ✅ kalshi,prophetx |  | +1.0c |  | pending |
@@ -189,7 +189,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 5 6:46AM | NHL | Dallas vs Vancouver | moneyline: Dallas | kalshi | $101k | -317 | ✅ novig |  | +2.0c |  | W |
 | Dec 5 5:56AM | NFL | Los Angeles C vs Tampa Bay | moneyline: Tampa Bay | kalshi | $134k | -270 | ✅ novig,prophetx |  | -1.0c | yes | pending |
 | Dec 5 4:50AM | NBA | Boston Celtics @ Detroit Pistons | moneyline: BOS (0) | novig | $227k | -199 | ✅ kalshi |  | -2.0c | yes | W |
-| Dec 5 4:50AM | NFL | Green Bay vs New Orleans: Total Points | total: Over 43.5 points | kalshi | $35k | -108 |  |  | +5.0c |  | pending |
+| Dec 5 4:50AM | NFL | Green Bay vs New Orleans: Total Points | total: Over 43.5 points | kalshi | $35k | -108 |  |  | +5.0c |  | W |
 | Dec 5 3:15AM | NFL | Washington vs Tennessee: Total Points | total: Over 42.5 points | kalshi | $37k | -108 |  |  | -4.0c | yes | pending |
 | Dec 5 3:10AM | NFL | San Francisco vs New York G | moneyline: San Francisco | kalshi | $227k | -270 | ✅ novig,prophetx |  | +3.0c |  | pending |
 | Dec 5 2:50AM | NCAAF | Wake Forest vs Miami (FL): Spread | spread: NOT Miami (FL) wins by over 3.5 points | kalshi | $190k | -122 |  |  | -1.0c | yes | W |
