@@ -336,6 +336,9 @@ def run(minutes):
     calls = credits = new = 0
     seen = {"games_with_both": set(), "pin_lines": 0, "shared_lines": 0, "snaps": 0}   # proof the data is flowing
     print(f"{LANE}: watcher start, switch {'ON' if LIVE else 'OFF (record only)'}, {len(rows)} rows on file", flush=True)
+    h0 = manual_holds()           # the guard fails closed, so an unreadable store must be LOUD at start, not discovered later
+    print(f"{LANE}: manual-hold guard " + (f"readable ({len(h0)} held keys)" if h0 is not None else
+                                           "UNREADABLE - every flag would be withheld"), flush=True)
     while time.time() < t_end:
         tick = time.time()
         now = datetime.now(timezone.utc)
