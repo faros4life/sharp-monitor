@@ -3850,7 +3850,8 @@ def short(r):
     return bet_text(r, r.get("take_line"), r["american"]).replace(" ML ", " ")
 
 
-BOOK_NAME = {"novig": "Novig", "prophetx": "ProphetX", "kalshi": "Kalshi", "polymarket_us": "Polymarket US"}
+BOOK_NAME = {"novig": "Novig", "prophetx": "ProphetX", "kalshi": "Kalshi", "polymarket_us": "Polymarket US",
+             "tracker": "Muse tracker (Peter's open bets)"}
 
 
 def src_tag(p):
@@ -8577,7 +8578,8 @@ def main():
     with perf("positions read (first attempt)"), ThreadPoolExecutor(max_workers=4) as tp:   # Oct 31: all 4 position reads at the same time
         f_nv = tp.submit(_timed_pos("novig", novig_positions))
         f_h = {b: tp.submit(_timed_pos(b, fn)) for b, fn in (("kalshi", positions.kalshi_positions), ("prophetx", positions.px_positions),
-                                              ("polymarket_us", positions.pmus_positions))}
+                                              ("polymarket_us", positions.pmus_positions),
+                                              ("tracker", positions.tracker_positions))}   # Dec 6: Peter's open bets (Muse tracker)
         pos = f_nv.result()
         held = {b: f.result() for b, f in f_h.items()}   # Kalshi / ProphetX / Polymarket US open positions (read-only)
     for _b, _s in sorted(POSW.items(), key=lambda kv: -kv[1]):
@@ -8600,7 +8602,7 @@ def main():
         with perf("positions retry (after 5s)"):
             time.sleep(5)
             retry = {"kalshi": positions.kalshi_positions, "prophetx": positions.px_positions,
-                     "polymarket_us": positions.pmus_positions}
+                     "polymarket_us": positions.pmus_positions, "tracker": positions.tracker_positions}
             need = [b for b, v in held.items() if v is None]
             with ThreadPoolExecutor(max_workers=4) as tp:
                 f_nv2 = tp.submit(novig_positions) if pos is None else None

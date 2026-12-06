@@ -13,6 +13,7 @@ FROZEN TERMS (Peter, Dec 6 00:53 ET - no re-choosing after forward results start
   cap       10 pushes per ET day; after the cap a flag is recorded, not sent
   guard     Peter's manual-bet notes (private registry mirror, as the bot reads them): same side held -> no push;
             other side held -> recorded, not pushed. Unreadable holdings -> no push (fail closed).
+            Dec 6: also Peter's open bets in Muse's tracker (positions.tracker_positions), matched by team and date.
   switch    repo variable BM_LIVE=on (Peter flips it). Off -> every flag recorded, nothing sent.
   scorecard every flag logged to board_move_plays.jsonl (append-only); graded separately, never merged into a lane
   review    at 30 placed plays: stop if ROI is worse than -10%. No size change or bot version before ~100 games.
@@ -289,6 +290,17 @@ def hold_status(row, held):
     return None
 
 
+def tracker_status(row, trk):
+    """'same' / 'other' / None against Peter's open tracker bets, matched by team and date (positions.conflict)."""
+    import positions
+    away, home = row["game"].split(" @ ", 1)
+    teams = [away, home]
+    side = row["side"] if row["market"] == "total" else teams.index(row["side"])
+    c = positions.conflict({"sport": row["league"], "start_utc": row["start_utc"]},
+                           "total" if row["market"] == "total" else "moneyline", side, teams, {"tracker": trk or []})
+    return None if not c else ("same" if c[0] == "duplicate" else "other")
+
+
 def tp(s):
     try:
         return datetime.fromisoformat(str(s).replace("Z", "+00:00"))
@@ -523,8 +535,13 @@ def run(minutes):
                 played.add(tuple(row["gd"]))
                 new += 1
                 held = manual_holds()
-                hs = None if held is None else hold_status(row, held)
-                if held is None:
+                try:
+                    import positions
+                    trk = positions.tracker_positions()
+                except Exception:
+                    trk = None
+                hs = None if (held is None or trk is None) else (hold_status(row, held) or tracker_status(row, trk))
+                if held is None or trk is None:
                     row["status"] = "holds_unreadable"
                 elif hs == "same":
                     row["status"] = "held_same_side"
