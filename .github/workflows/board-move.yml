@@ -47,3 +47,14 @@ jobs:
           git config user.name "board-move"
           git config user.email "board-move@users.noreply.github.com"
           python -u board_move.py
+      - name: Keep the watched games' minute-by-minute odds (90-day artifact for forward research)
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: bm1-odds-${{ github.run_id }}
+          path: odds_minutes/
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: ignore
+
