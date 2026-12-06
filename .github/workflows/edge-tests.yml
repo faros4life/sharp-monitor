@@ -6,7 +6,7 @@ name: edge-tests
 on:
   workflow_dispatch:
     inputs:
-      which: {required: false, type: string, default: "lead"}   # lead | post | open | leadbet | arb | respected | calib | leadx | pinmoves | snaphr | snapx | verifytick | verifysnap | verifyfast | verifycausal | verifypath | verifypathall | verifybreak | verifynhlpl | verifymlspr
+      which: {required: false, type: string, default: "lead"}   # lead | post | open | leadbet | arb | respected | calib | leadx | pinmoves | snaphr | snapx | verifytick | verifysnap | verifyfast | verifycausal | verifypath | verifypathall | verifybreak | verifynhlpl | verifymlspr | clvlane
       replay_from: {required: false, type: string, default: "2026-09-08"}
       per_league: {required: false, type: string, default: "300"}
 
@@ -49,4 +49,4 @@ jobs:
           LB_FOLLOW_S: ${{ startsWith(inputs.which, 'snap') && '180' || '' }}
           # Dec 5: VALUE LAB verification package for the Hard Rock lag test (verifytick / verifysnap)
           VER_PART: ${{ inputs.which == 'verifysnap' && 'snap' || (inputs.which == 'verifyfast' && 'fast' || (inputs.which == 'verifycausal' && 'causal' || (inputs.which == 'verifypath' && 'path' || (inputs.which == 'verifypathall' && 'pathall' || (inputs.which == 'verifybreak' && 'pathbreak' || (inputs.which == 'verifymlspr' && 'mlspread' || (inputs.which == 'verifynhlpl' && 'nhlpl' || 'tick'))))))) }}
-        run: python -u ${{ startsWith(inputs.which, 'verify') && 'hr_lag_verify.py' || (inputs.which == 'post' && 'post_sim.py' || (inputs.which == 'open' && 'open_drift.py' || (inputs.which == 'leadbet' && 'lead_bet.py' || (inputs.which == 'arb' && 'arb_scan.py' || (inputs.which == 'respected' && 'respected.py' || (inputs.which == 'calib' && 'calibrate.py' || ((inputs.which == 'leadx' || startsWith(inputs.which, 'snap')) && 'lead_bet.py' || (inputs.which == 'pinmoves' && 'pin_moves.py' || 'lead_lag.py')))))))) }}
+        run: python -u ${{ inputs.which == 'clvlane' && 'clv_by_lane.py' || (startsWith(inputs.which, 'verify') && 'hr_lag_verify.py' || (inputs.which == 'post' && 'post_sim.py' || (inputs.which == 'open' && 'open_drift.py' || (inputs.which == 'leadbet' && 'lead_bet.py' || (inputs.which == 'arb' && 'arb_scan.py' || (inputs.which == 'respected' && 'respected.py' || (inputs.which == 'calib' && 'calibrate.py' || ((inputs.which == 'leadx' || startsWith(inputs.which, 'snap')) && 'lead_bet.py' || (inputs.which == 'pinmoves' && 'pin_moves.py' || 'lead_lag.py'))))))))) }}
