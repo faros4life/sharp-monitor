@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 5, 10:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 11.
+Updated Sat Dec 5, 11:00 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 10.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 729-410 (-5.39u flat) | rule met: 189-115
+**Record:** 730-410 (-5.08u flat) | rule met: 190-115
 
-**Fade (paper, betting against the print):** 385-694 (+1.07u flat, after fees)
+**Fade (paper, betting against the print):** 385-695 (+0.07u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -18,7 +18,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 5 5:50PM | NCAAB | Saint Joseph's vs Villanova | moneyline: Villanova | kalshi | $35k | -426 | ✅ novig |  | -1.0c |  | W |
 | Dec 5 5:30PM | NCAAB | Kansas City vs Duquesne | moneyline: Duquesne | kalshi | $36k | -488 | ✅ novig |  | +0.0c | yes | L |
 | Dec 5 5:30PM | NCAAB | Santa Clara vs Grand Canyon | moneyline: Grand Canyon | kalshi | $29k | -300 | ✅ novig |  | +1.0c |  | W |
-| Dec 5 5:20PM | NCAAB | Hampton vs Howard | moneyline: Howard | kalshi | $83k | -335 | ✅ novig |  | -2.0c |  | pending |
+| Dec 5 5:20PM | NCAAB | Hampton vs Howard | moneyline: Howard | kalshi | $83k | -335 | ✅ novig |  | -2.0c |  | W |
 | Dec 5 5:10PM | NCAAB | Temple vs Penn | moneyline: Penn | kalshi | $31k | -144 |  |  | -15.0c | yes | W |
 | Dec 5 5:00PM | NCAAB | Florida Gulf Coast vs Pepperdine | moneyline: Pepperdine | kalshi | $30k | -400 |  |  | +0.0c |  | W |
 | Dec 5 5:00PM | NCAAB | Boise St. vs Wichita St. | moneyline: Wichita St. | kalshi | $52k | -186 | ✅ novig | ❌ | +1.0c |  | W |
