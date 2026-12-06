@@ -163,7 +163,7 @@
   },
   {
    "alert_utc": "2026-12-06T11:00:35Z",
-   "beat_close": true,
+   "beat_close": false,
    "beat_true_close": true,
    "bet": "Under 218.5 (-115)",
    "book": "Hard Rock",
@@ -172,7 +172,7 @@
    "close_fair_prob": 0.5399,
    "close_read_mins_before": 30,
    "close_value_pct": 0.9,
-   "clv": "+1.5 pts",
+   "clv": "-0.5 pts",
    "clv_conv_pts": 1.5,
    "clv_pin_line": 217.0,
    "clv_read_utc": "2026-12-06T23:30:27Z",
@@ -253,7 +253,7 @@
    "close_fair_prob": 0.4677,
    "close_read_mins_before": 30,
    "close_value_pct": -15.4,
-   "clv": "-1 pts",
+   "clv": "-2 pts",
    "clv_conv_pts": 1.0,
    "clv_pin_line": -6.5,
    "clv_read_utc": "2026-12-06T23:30:27Z",
@@ -495,7 +495,7 @@
    "close_fair_prob": 0.5041,
    "close_read_mins_before": 30,
    "close_value_pct": -5.8,
-   "clv": "+0.5 pts",
+   "clv": "+2.5 pts",
    "clv_conv_pts": 0.5,
    "clv_pin_line": 217.0,
    "clv_read_utc": "2026-12-06T23:30:27Z",
@@ -152327,6 +152327,31 @@
  ],
  "all_alerts": [
   {
+   "alert_text": "Over 217.5 (-106) at Novig (also: Hard Rock, ProphetX, Kalshi)",
+   "bet": "Over 217.5 (-106)",
+   "bet_result": null,
+   "book": "Novig",
+   "confirmed_by": [
+    "BetOnline",
+    "Matchbook"
+   ],
+   "edge_pct": 4.9,
+   "final": null,
+   "game": "Los Angeles Clippers @ Minnesota Timberwolves",
+   "grade": "A",
+   "late": true,
+   "minutes_before_start": 6,
+   "price": -106,
+   "price_after_fee": -106,
+   "pushed_to_phone": false,
+   "repeat": true,
+   "score": 77,
+   "sent_et": "2026-12-06 18:53",
+   "sport": "NBA",
+   "start_utc": "2026-12-07T00:00:00Z",
+   "why": "Pinnacle total moved 217 -> 219; bet only at 218.5 or better (confirmed by BetOnline, Matchbook)"
+  },
+  {
    "alert_text": "Denver Nuggets -14.5 (-108) at Novig (also: Hard Rock, ProphetX, Kalshi)",
    "bet": "Denver Nuggets -14.5 (-108)",
    "bet_result": null,
@@ -227327,16 +227352,16 @@
  ],
  "feed_health": {
   "alerts_sent": 0,
-  "credits_remaining": 4958994,
+  "credits_remaining": 4958904,
   "events_seen": 12,
   "fetch_ok": true,
-  "last_fetch_ok_utc": "2026-12-06T23:49:30Z",
+  "last_fetch_ok_utc": "2026-12-06T23:53:30Z",
   "quota_exhausted": false,
   "reason": "",
   "sports_due": 4,
   "sports_polled": 4,
   "state": "HEALTHY",
-  "written_utc": "2026-12-06T23:49:30Z"
+  "written_utc": "2026-12-06T23:53:30Z"
  },
  "note": "alerts = one entry per bet (game/market/side), used for the record; result W/L/P or null. all_alerts = every alert sent, newest first, repeats marked repeat=true (logged from Oct 21). units_flat = 1u risked at the first alert's price, after the book's fee on winnings (ProphetX 2%; price_after_fee). Edge, the -130 cap, best-book choice and CLV all use price_after_fee. fade_* (from Oct 26) = best retail price on the OTHER side at the mirrored number when the alert fired; fade_units = 1u on that side, after fees. close_value_pct = TRUE closing value (from Oct 25): expected profit per 1u of price_after_fee at Pinnacle's no-vig win chance from one final read just before start, at the play's own number; beat_true_close = close_value_pct > 0. close_value_pct is PROVISIONAL, not certified: it comes from a read 20-30 min before start (clv_source, clv_read_utc, close_read_mins_before), and against the certified historical Pinnacle close it runs about 0.61 pt optimistic on average, up to 6.4 pt on one play. clv_verified is True only for a certified historical close; it is False on every live read, including clv_conv_pts == 0, and None where no reading exists. clv_pin_line is Pinnacle's own number and clv_conv_pts the half-point conversion applied (0 = our line); both are null on rows written before Nov 10, where no conversion record was kept. clv_skipped says why a play has no reading. CERTIFIED, MODELED and PROVISIONAL CLV are never combined in one figure. The older beat_close/clv fields beat the close almost by construction (ignore). executable_book = the alert book or an 'also' book is Novig/Kalshi/ProphetX/Polymarket. pushed_to_phone/sent_to_phone = not muted (delivery to the phone is not confirmed)."
 }
