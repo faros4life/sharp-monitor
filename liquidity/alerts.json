@@ -457,10 +457,6 @@
     "openInterest": 14957.0,
     "volume": 164739.0
    },
-   "ex_stats_close": {
-    "openInterest": 25746948.0,
-    "volume": 29809704.0
-   },
    "ex_stats_first": {
     "openInterest": 25570097.0,
     "volume": 28627620.0
@@ -704,6 +700,8 @@
    "norm_ready_books": 2,
    "paper_only": false,
    "price": 0.66,
+   "price_after_15m": 0.645,
+   "price_after_15m_book": "novig",
    "price_american": -194,
    "price_rule": "fails_cap",
    "price_when_first_seen": 0.66,
@@ -796,6 +794,7 @@
    "size_x": 4.46,
    "start_source": "odds",
    "start_utc": "2026-12-06T22:00:00Z",
+   "still_actionable": true,
    "surge_books": [
     "kalshi",
     "novig"
@@ -859,9 +858,9 @@
     "volume_fp": 9669.92
    },
    "ex_stats_close": {
-    "open_interest_fp": 61075.759999999995,
+    "open_interest_fp": 61206.71,
     "volume_24h_fp": 58923.979999999996,
-    "volume_fp": 63837.53999999999
+    "volume_fp": 63968.490000000005
    },
    "ex_stats_first": {
     "open_interest_fp": 33826.8,
@@ -1045,8 +1044,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.505,
-   "clv_cents": -1.0,
+   "close_price": 0.5,
+   "clv_cents": -1.5,
    "confirmed_after_min": 7,
    "date": "2026-12-06",
    "depth_by_book": {
@@ -1069,8 +1068,8 @@
     "volume": 128718.0
    },
    "ex_stats_close": {
-    "openInterest": 36714435.0,
-    "volume": 38593102.0
+    "openInterest": 37514352.0,
+    "volume": 39455178.0
    },
    "ex_stats_first": {
     "openInterest": 4617950.0,
@@ -1593,9 +1592,9 @@
     "volume_fp": 254.31
    },
    "ex_stats_close": {
-    "open_interest_fp": 17125.46,
+    "open_interest_fp": 17197.46,
     "volume_24h_fp": 17536.96,
-    "volume_fp": 19686.52
+    "volume_fp": 19758.52
    },
    "ex_stats_first": {
     "open_interest_fp": 15523.99,
@@ -2193,9 +2192,9 @@
     "volume_fp": 104.55
    },
    "ex_stats_close": {
-    "open_interest_fp": 23454.16,
+    "open_interest_fp": 25811.58,
     "volume_24h_fp": 21553.01,
-    "volume_fp": 23811.4
+    "volume_fp": 26168.82
    },
    "ex_stats_first": {
     "open_interest_fp": 16674.16,
@@ -2411,8 +2410,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 12090740.0,
-    "volume": 13468193.0
+    "openInterest": 12110823.0,
+    "volume": 13492368.0
    },
    "ex_stats_first": {
     "openInterest": 11355840.0,
@@ -2629,8 +2628,8 @@
     "volume": 420174.0
    },
    "ex_stats_close": {
-    "openInterest": 9009407.0,
-    "volume": 10232249.0
+    "openInterest": 9132325.0,
+    "volume": 10416869.0
    },
    "ex_stats_first": {
     "openInterest": 7125228.0,
@@ -3456,8 +3455,8 @@
     "volume": 22801.0
    },
    "ex_stats_close": {
-    "openInterest": 26154479.0,
-    "volume": 32257271.0
+    "openInterest": 29085046.0,
+    "volume": 35191915.0
    },
    "ex_stats_first": {
     "openInterest": 13195110.0,
@@ -4205,8 +4204,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 36714435.0,
-    "volume": 38593102.0
+    "openInterest": 37514352.0,
+    "volume": 39455178.0
    },
    "ex_stats_first": {
     "openInterest": 3384658.0,
@@ -4603,8 +4602,8 @@
     "volume": 4656.0
    },
    "ex_stats_close": {
-    "openInterest": 12090740.0,
-    "volume": 13468193.0
+    "openInterest": 12110823.0,
+    "volume": 13492368.0
    },
    "ex_stats_first": {
     "openInterest": 11188095.0,
@@ -5430,9 +5429,9 @@
     "volume_fp": 39.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 17125.46,
+    "open_interest_fp": 17197.46,
     "volume_24h_fp": 17536.96,
-    "volume_fp": 19686.52
+    "volume_fp": 19758.52
    },
    "ex_stats_first": {
     "open_interest_fp": 9549.810000000001,
@@ -5651,9 +5650,9 @@
     "volume_fp": 2898.56
    },
    "ex_stats_close": {
-    "open_interest_fp": 775131.31,
+    "open_interest_fp": 807494.67,
     "volume_24h_fp": 767301.15,
-    "volume_fp": 1154327.63
+    "volume_fp": 1199192.05
    },
    "ex_stats_first": {
     "open_interest_fp": 214700.66,
@@ -5851,10 +5850,12 @@
    "ex_stats_change": null,
    "ex_stats_first": null,
    "fade_price": 0.4975,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-06T17:27:58Z",
    "game": "Cincinnati Bengals at Cleveland Browns",
    "game_surge_books": [],
    "game_x": 1.29,
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 7.0, \"px_event\": 1700051019, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 29,
    "league": "NFL",
@@ -5959,12 +5960,13 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
+   "result": "W",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
    "settle_tries": 17,
+   "settled_utc": "2026-12-06T21:21:25Z",
    "sharp_agree": [
     "Cleveland Browns +7.5 (-115)"
    ],
@@ -5983,7 +5985,7 @@
     "Cleveland Browns"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.94
   },
   {
    "alerted_utc": "2026-12-06T17:05:09Z",
@@ -9371,9 +9373,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 3219.16,
+    "open_interest_fp": 3221.13,
     "volume_24h_fp": 3223.86,
-    "volume_fp": 3223.86
+    "volume_fp": 3225.83
    },
    "ex_stats_first": {
     "open_interest_fp": 562.22,
@@ -9549,8 +9551,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.48,
-   "clv_cents": -2.0,
+   "close_price": 0.47,
+   "clv_cents": -3.0,
    "confirmed_after_min": 4,
    "date": "2026-12-06",
    "depth_by_book": {
@@ -9581,9 +9583,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 21987.56,
+    "open_interest_fp": 22075.94,
     "volume_24h_fp": 23387.56,
-    "volume_fp": 23387.56
+    "volume_fp": 23475.94
    },
    "ex_stats_first": {
     "open_interest_fp": 0.0,
@@ -9993,10 +9995,12 @@
     "volume": 11701343.0
    },
    "fade_price": 0.525,
+   "fade_units": 0.9,
    "first_seen_utc": "2026-12-06T14:42:13Z",
    "game": "Cincinnati Bengals @ Cleveland Browns",
    "game_surge_books": [],
    "game_x": 1.83,
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a20f53-52cf-7673-aaf0-f334daca5ee0\", \"outcome_id\": \"01a20f53-52cf-7673-aaf0-f35a6328f48e\"}",
    "lead_min": 195,
    "league": "NFL",
@@ -10114,7 +10118,7 @@
     "market_id": "01a20f53-52cf-7673-aaf0-f334daca5ee0",
     "outcome_id": "01a20f53-52cf-7673-aaf0-f35a6328f48e"
    },
-   "result": null,
+   "result": "L",
    "rule_met": true,
    "second_book": [
     "kalshi"
@@ -10122,6 +10126,7 @@
    "second_book_fresh": true,
    "second_book_status": "ok",
    "settle_tries": 17,
+   "settled_utc": "2026-12-06T21:21:25Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Cincinnati Bengals",
@@ -10136,7 +10141,7 @@
     "Cleveland Browns"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-06T14:45:00Z",
@@ -10610,9 +10615,9 @@
     "volume_fp": 417.97
    },
    "ex_stats_close": {
-    "open_interest_fp": 560887.77,
+    "open_interest_fp": 562232.89,
     "volume_24h_fp": 264859.58,
-    "volume_fp": 647747.41
+    "volume_fp": 649096.51
    },
    "ex_stats_first": {
     "open_interest_fp": 423663.69,
@@ -11428,9 +11433,9 @@
     "volume_fp": 24.09
    },
    "ex_stats_close": {
-    "open_interest_fp": 448670.98,
+    "open_interest_fp": 450039.91,
     "volume_24h_fp": 379999.26,
-    "volume_fp": 477716.88
+    "volume_fp": 479085.80999999994
    },
    "ex_stats_first": {
     "open_interest_fp": 117543.8,
@@ -11668,10 +11673,12 @@
     "volume_fp": 344635.94
    },
    "fade_price": 0.51,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-06T13:41:45Z",
    "game": "Cincinnati vs Cleveland: Total Points",
    "game_surge_books": [],
    "game_x": 1.74,
+   "graded_by": "espn",
    "key": "kalshi|{\"kalshi_side\": \"no\", \"market_ticker\": \"KXNFLTOTAL-26DEC06CINCLE-40\"}",
    "lead_min": 255,
    "league": "NFL",
@@ -11799,7 +11806,7 @@
     "kalshi_side": "no",
     "market_ticker": "KXNFLTOTAL-26DEC06CINCLE-40"
    },
-   "result": null,
+   "result": "W",
    "rule_met": true,
    "second_book": [
     "novig",
@@ -11808,6 +11815,7 @@
    "second_book_fresh": false,
    "second_book_status": "ok",
    "settle_tries": 17,
+   "settled_utc": "2026-12-06T21:21:25Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "UNDER",
@@ -11822,7 +11830,7 @@
     "Cleveland"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 1.06
   },
   {
    "alerted_utc": "2026-12-06T12:35:55Z",
@@ -12279,9 +12287,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 45243.29,
+    "open_interest_fp": 45255.65,
     "volume_24h_fp": 44518.729999999996,
-    "volume_fp": 45767.44
+    "volume_fp": 45779.8
    },
    "ex_stats_first": {
     "open_interest_fp": 2166.1800000000003,
@@ -12861,10 +12869,12 @@
     "volume_fp": 130240.22
    },
    "fade_price": 0.48,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-06T09:20:27Z",
    "game": "Cincinnati vs Cleveland: Spread",
    "game_surge_books": [],
    "game_x": 1.09,
+   "graded_by": "espn",
    "key": "kalshi|{\"kalshi_side\": \"no\", \"market_ticker\": \"KXNFLSPREAD-26DEC06CINCLE-CIN8\"}",
    "lead_min": 514,
    "league": "NFL",
@@ -12983,7 +12993,7 @@
     "kalshi_side": "no",
     "market_ticker": "KXNFLSPREAD-26DEC06CINCLE-CIN8"
    },
-   "result": null,
+   "result": "W",
    "rule_met": true,
    "second_book": [
     "novig"
@@ -12991,6 +13001,7 @@
    "second_book_fresh": true,
    "second_book_status": "ok",
    "settle_tries": 17,
+   "settled_utc": "2026-12-06T21:21:25Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Cleveland",
@@ -13005,7 +13016,7 @@
     "Cleveland"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.87
   },
   {
    "alerted_utc": "2026-12-06T07:30:26Z",
@@ -13709,10 +13720,12 @@
     "volume_fp": 319550.05
    },
    "fade_price": 0.49,
+   "fade_units": 0.97,
    "first_seen_utc": "2026-12-06T06:30:24Z",
    "game": "Cincinnati vs Cleveland: Total Points",
    "game_surge_books": [],
    "game_x": 1.13,
+   "graded_by": "espn",
    "key": "kalshi|{\"kalshi_side\": \"yes\", \"market_ticker\": \"KXNFLTOTAL-26DEC06CINCLE-40\"}",
    "lead_min": 684,
    "league": "NFL",
@@ -13831,7 +13844,7 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNFLTOTAL-26DEC06CINCLE-40"
    },
-   "result": null,
+   "result": "L",
    "rule_met": true,
    "second_book": [
     "novig"
@@ -13839,6 +13852,7 @@
    "second_book_fresh": false,
    "second_book_status": "ok",
    "settle_tries": 17,
+   "settled_utc": "2026-12-06T21:21:25Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "OVER",
@@ -13853,7 +13867,7 @@
     "Cleveland"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-06T06:35:53Z",
@@ -14292,9 +14306,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 197526.05,
+    "open_interest_fp": 197571.45,
     "volume_24h_fp": 27285.28,
-    "volume_fp": 203046.36
+    "volume_fp": 203091.76
    },
    "ex_stats_first": {
     "open_interest_fp": 176091.72,
@@ -14507,9 +14521,9 @@
     "volume_fp": 1052.6
    },
    "ex_stats_close": {
-    "open_interest_fp": 60036.18,
+    "open_interest_fp": 60131.259999999995,
     "volume_24h_fp": 55135.76,
-    "volume_fp": 65960.89
+    "volume_fp": 66055.97
    },
    "ex_stats_first": {
     "open_interest_fp": 15356.18,
@@ -14721,9 +14735,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 651458.39,
+    "open_interest_fp": 655570.94,
     "volume_24h_fp": 393838.13,
-    "volume_fp": 655338.71
+    "volume_fp": 659451.26
    },
    "ex_stats_first": {
     "open_interest_fp": 203234.52,
@@ -14928,9 +14942,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 61075.759999999995,
+    "open_interest_fp": 61206.71,
     "volume_24h_fp": 58923.979999999996,
-    "volume_fp": 63837.53999999999
+    "volume_fp": 63968.490000000005
    },
    "ex_stats_first": {
     "open_interest_fp": 1249.6,
@@ -15592,9 +15606,9 @@
     "volume_fp": 271.79
    },
    "ex_stats_close": {
-    "open_interest_fp": 60036.18,
+    "open_interest_fp": 60131.259999999995,
     "volume_24h_fp": 55135.76,
-    "volume_fp": 65960.89
+    "volume_fp": 66055.97
    },
    "ex_stats_first": {
     "open_interest_fp": 11652.82,
@@ -15807,9 +15821,9 @@
     "volume_fp": 462.44
    },
    "ex_stats_close": {
-    "open_interest_fp": 1262109.7000000002,
+    "open_interest_fp": 1270325.03,
     "volume_24h_fp": 609676.3400000001,
-    "volume_fp": 1327570.85
+    "volume_fp": 1335828.49
    },
    "ex_stats_first": {
     "open_interest_fp": 580676.74,
@@ -16019,9 +16033,9 @@
     "volume_fp": 35999.25
    },
    "ex_stats_close": {
-    "open_interest_fp": 604195.5,
+    "open_interest_fp": 634169.94,
     "volume_24h_fp": 282095.62,
-    "volume_fp": 690349.01
+    "volume_fp": 722136.62
    },
    "ex_stats_first": {
     "open_interest_fp": 41485.95,
@@ -16212,9 +16226,9 @@
     "volume_fp": 16.98
    },
    "ex_stats_close": {
-    "open_interest_fp": 149255.89,
+    "open_interest_fp": 151035.75,
     "volume_24h_fp": 141318.42,
-    "volume_fp": 188630.93
+    "volume_fp": 190410.79
    },
    "ex_stats_first": {
     "open_interest_fp": 47417.799999999996,
@@ -16623,9 +16637,9 @@
     "volume_fp": 84.62
    },
    "ex_stats_close": {
-    "open_interest_fp": 448670.98,
+    "open_interest_fp": 450039.91,
     "volume_24h_fp": 379999.26,
-    "volume_fp": 477716.88
+    "volume_fp": 479085.80999999994
    },
    "ex_stats_first": {
     "open_interest_fp": 45819.6,
@@ -17234,9 +17248,9 @@
     "volume_fp": 26.88
    },
    "ex_stats_close": {
-    "open_interest_fp": 112788.07999999999,
+    "open_interest_fp": 112867.97,
     "volume_24h_fp": 117168.01,
-    "volume_fp": 170752.46
+    "volume_fp": 170832.34999999998
    },
    "ex_stats_first": {
     "open_interest_fp": 31521.11,
@@ -17651,10 +17665,12 @@
     "volume": 8691012.0
    },
    "fade_price": 0.475,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-05T23:46:02Z",
    "game": "Cincinnati Bengals @ Cleveland Browns",
    "game_surge_books": [],
    "game_x": 1.58,
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a20f53-52cf-7673-aaf0-f334daca5ee0\", \"outcome_id\": \"01a20f53-52cf-7673-aaf0-f34241c1b2a8\"}",
    "lead_min": 1090,
    "league": "NFL",
@@ -17773,12 +17789,13 @@
     "market_id": "01a20f53-52cf-7673-aaf0-f334daca5ee0",
     "outcome_id": "01a20f53-52cf-7673-aaf0-f34241c1b2a8"
    },
-   "result": null,
+   "result": "W",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
    "settle_tries": 17,
+   "settled_utc": "2026-12-06T21:21:25Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Cleveland Browns",
@@ -17793,7 +17810,7 @@
     "Cleveland Browns"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.87
   },
   {
    "alerted_utc": "2026-12-05T23:50:20Z",
@@ -19756,9 +19773,9 @@
     "volume_fp": 45.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 216740.3,
+    "open_interest_fp": 216830.67,
     "volume_24h_fp": 158108.63,
-    "volume_fp": 231741.95
+    "volume_fp": 231832.32
    },
    "ex_stats_first": {
     "open_interest_fp": 57482.72,
@@ -19949,9 +19966,9 @@
     "volume_fp": 656.53
    },
    "ex_stats_close": {
-    "open_interest_fp": 1262109.7000000002,
+    "open_interest_fp": 1270325.03,
     "volume_24h_fp": 609676.3400000001,
-    "volume_fp": 1327570.85
+    "volume_fp": 1335828.49
    },
    "ex_stats_first": {
     "open_interest_fp": 558280.67,
@@ -20171,8 +20188,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 23030743.0,
-    "volume": 24740715.0
+    "openInterest": 23691645.0,
+    "volume": 25718675.0
    },
    "ex_stats_first": {
     "openInterest": 791262.0,
@@ -21033,8 +21050,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 45900325.0,
-    "volume": 49780211.0
+    "openInterest": 45924784.0,
+    "volume": 49804670.0
    },
    "ex_stats_first": {
     "openInterest": 8513438.0,
@@ -31315,8 +31332,8 @@
     "volume": 1349.0
    },
    "ex_stats_close": {
-    "openInterest": 23030743.0,
-    "volume": 24740715.0
+    "openInterest": 23691645.0,
+    "volume": 25718675.0
    },
    "ex_stats_first": {
     "openInterest": 734917.0,
@@ -39335,10 +39352,12 @@
     "volume": 8574128.0
    },
    "fade_price": 0.25,
+   "fade_units": 3.0,
    "first_seen_utc": "2026-12-05T06:15:53Z",
    "game": "Cincinnati Bengals @ Cleveland Browns",
    "game_surge_books": [],
    "game_x": 1.83,
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a20f53-52ce-7e22-bad1-bcbd0070d707\", \"outcome_id\": \"01a20f53-52ce-7e22-bad1-bcdb69e1d3d6\"}",
    "lead_min": 2140,
    "league": "NFL",
@@ -39474,7 +39493,7 @@
     "market_id": "01a20f53-52ce-7e22-bad1-bcbd0070d707",
     "outcome_id": "01a20f53-52ce-7e22-bad1-bcdb69e1d3d6"
    },
-   "result": null,
+   "result": "L",
    "rule_met": true,
    "second_book": [
     "kalshi",
@@ -39483,6 +39502,7 @@
    "second_book_fresh": true,
    "second_book_status": "ok",
    "settle_tries": 17,
+   "settled_utc": "2026-12-06T21:21:25Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Cincinnati Bengals",
@@ -39497,7 +39517,7 @@
     "Cleveland Browns"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-05T06:20:20Z",
@@ -40015,10 +40035,12 @@
     "volume_fp": 326391.93
    },
    "fade_price": 0.25,
+   "fade_units": 2.8,
    "first_seen_utc": "2026-12-05T06:15:53Z",
    "game": "Cincinnati vs Cleveland",
    "game_surge_books": [],
    "game_x": 1.18,
+   "graded_by": "espn",
    "key": "kalshi|KXNFLGAME-26DEC06CINCLE|ml|0",
    "lead_min": 2140,
    "league": "NFL",
@@ -40154,7 +40176,7 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNFLGAME-26DEC06CINCLE-CIN"
    },
-   "result": null,
+   "result": "L",
    "rule_met": true,
    "second_book": [
     "novig",
@@ -40163,6 +40185,7 @@
    "second_book_fresh": true,
    "second_book_status": "ok",
    "settle_tries": 17,
+   "settled_utc": "2026-12-06T21:21:25Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Cincinnati",
@@ -40177,7 +40200,7 @@
     "Cleveland"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-05T06:10:22Z",
@@ -40413,9 +40436,9 @@
     "volume_fp": 70.47
    },
    "ex_stats_close": {
-    "open_interest_fp": 1560551.52,
+    "open_interest_fp": 1620213.37,
     "volume_24h_fp": 988230.8400000001,
-    "volume_fp": 1643649.61
+    "volume_fp": 1703729.1700000002
    },
    "ex_stats_first": {
     "open_interest_fp": 191175.68,
@@ -40631,9 +40654,9 @@
     "volume_fp": 2553.44
    },
    "ex_stats_close": {
-    "open_interest_fp": 359156.67000000004,
+    "open_interest_fp": 359529.24,
     "volume_24h_fp": 314689.64,
-    "volume_fp": 413462.63
+    "volume_fp": 413835.19999999995
    },
    "ex_stats_first": {
     "open_interest_fp": 32457.95,
@@ -41223,9 +41246,9 @@
     "volume_fp": 8437.64
    },
    "ex_stats_close": {
-    "open_interest_fp": 1879333.4,
+    "open_interest_fp": 1930174.56,
     "volume_24h_fp": 1088590.08,
-    "volume_fp": 1984699.8199999998
+    "volume_fp": 2039055.33
    },
    "ex_stats_first": {
     "open_interest_fp": 214759.65000000002,
