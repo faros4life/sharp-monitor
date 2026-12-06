@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 6, 8:50 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 68.
+Updated Sun Dec 6, 8:52 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 68.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -13,7 +13,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 6 8:45AM | NFL | Cincinnati vs Cleveland: Total Points | total: NOT Over 39.5 points | kalshi | $257k | -100 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 6 7:35AM | NFL | Detroit vs Atlanta: Total Points | total: Over 53.5 points | kalshi | $63k | -113 |  |  | +0.0c |  | pending |
 | Dec 6 6:30AM | NFL | Detroit Lions @ Atlanta Falcons | spread: DET -6.5 (6.5) | novig | $53k | -104 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
-| Dec 6 5:40AM | NHL | Buffalo vs Seattle | moneyline: Buffalo | kalshi | $52k | -150 | ✅ novig |  | +0.0c |  | pending |
+| Dec 6 5:40AM | NHL | Buffalo vs Seattle | moneyline: Buffalo | kalshi | $52k | -150 | ✅ novig |  | +1.0c |  | pending |
 | Dec 6 5:15AM | NFL | Los Angeles Chargers @ Tampa Bay Buccaneers | spread: LAC +5.5 (-5.5) | novig | $30k | +104 | ✅ kalshi |  | +0.5c |  | pending |
 | Dec 6 4:50AM | NFL | Los Angeles Chargers at Tampa Bay Buccaneers | spread: Los Angeles Chargers +6 (+6) | prophetx | $36k | -104 |  |  | +0.2c | yes | pending |
 | Dec 6 4:25AM | NFL | Cincinnati vs Cleveland: Spread | spread: NOT Cincinnati wins by over 7.5 points | kalshi | $82k | -113 | ✅ novig |  | +0.0c |  | pending |
@@ -33,7 +33,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 5 10:05PM | NBA | Orlando vs Cleveland | moneyline: Cleveland | kalshi | $36k | -122 |  |  | -4.0c | yes | pending |
 | Dec 5 10:00PM | NFL | Houston vs Pittsburgh | moneyline: Pittsburgh | kalshi | $187k | +117 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 5 8:45PM | NFL | Buffalo vs New England: Spread | spread: NOT Buffalo wins by over 9.5 points | kalshi | $126k | -113 |  |  | +0.0c | yes | pending |
-| Dec 5 8:45PM | NBA | Milwaukee vs Utah | moneyline: Utah | kalshi | $63k | -144 |  |  | -2.0c |  | pending |
+| Dec 5 8:45PM | NBA | Milwaukee vs Utah | moneyline: Utah | kalshi | $63k | -144 |  |  | -3.0c |  | pending |
 | Dec 5 8:40PM | NFL | San Francisco 49ers at New York Giants | spread: San Francisco 49ers -7.5 (-7.5) | prophetx | $37k | +104 | ✅ kalshi,novig |  | -0.9c | yes | pending |
 | Dec 5 8:20PM | NBA | Los Angeles L vs Oklahoma City | moneyline: Los Angeles L | kalshi | $36k | -127 |  |  | -2.0c | yes | pending |
 | Dec 5 7:40PM | NFL | San Francisco 49ers at New York Giants | spread: New York Giants +7.5 (+7.5) | prophetx | $35k | -106 | ✅ novig |  | +1.4c | yes | pending |
