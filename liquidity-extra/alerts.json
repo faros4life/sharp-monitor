@@ -1,6 +1,222 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-07T23:10:25Z",
+   "base_depth": 649003,
+   "best_price": 0.535,
+   "best_price_american": -115,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": true,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.53,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-07",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 3233,
+     "new_this_side": 104003,
+     "other_side": 363223,
+     "other_side_all_levels": 594667,
+     "ratio": 1.3,
+     "this_side": 485583,
+     "this_side_all_levels": 746238
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "IOWA (0)",
+     "price": 0.535,
+     "this_side": 64112
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Iowa",
+     "price": 0.5413,
+     "this_side": 16197
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 609734.19,
+    "volume_24h_fp": 660142.3200000001,
+    "volume_fp": 714547.78
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 33676.4,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 33881.66
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 576057.79,
+    "volume_24h_fp": 660142.3200000001,
+    "volume_fp": 680666.12
+   },
+   "fade_price": 0.47,
+   "first_seen_utc": "2026-12-07T23:00:46Z",
+   "game": "Indiana vs Iowa",
+   "game_surge_books": [],
+   "game_x": 1.44,
+   "key": "kalshi|KXNCAAMBGAME-26DEC07INDIOWA|ml|1",
+   "lead_min": 50,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 104003,
+   "new_x": 7.97,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 609734.19,
+      "volume_24h_fp": 660142.3200000001,
+      "volume_fp": 714547.78
+     },
+     "game_normal": 517245,
+     "game_x": 1.44,
+     "normal": 13049,
+     "now": 746238,
+     "type": "ML",
+     "x": 57.19
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 14770550.0,
+      "volume": 18252563.0
+     },
+     "game_normal": 89642,
+     "game_x": 1.08,
+     "normal": 2298,
+     "now": 96704,
+     "type": "ML",
+     "x": 42.07
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 10653,
+     "game_x": 1.52,
+     "normal": 2192,
+     "now": 16197,
+     "type": "ML",
+     "x": 7.39
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.53,
+   "price_american": -113,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.53,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -125
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -117
+    },
+    "betopenly": {
+     "point": null,
+     "price": -117
+    },
+    "betrivers": {
+     "point": null,
+     "price": -137
+    },
+    "betus": {
+     "point": null,
+     "price": -125
+    },
+    "bovada": {
+     "point": null,
+     "price": -125
+    },
+    "circasports": {
+     "point": null,
+     "price": -128
+    },
+    "draftkings": {
+     "point": null,
+     "price": -122
+    },
+    "fanatics": {
+     "point": null,
+     "price": -125
+    },
+    "fanduel": {
+     "point": null,
+     "price": -125
+    },
+    "kalshi": {
+     "point": null,
+     "price": -117
+    },
+    "lowvig": {
+     "point": null,
+     "price": -117
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -131
+    },
+    "novig": {
+     "point": null,
+     "price": -115
+    },
+    "polymarket": {
+     "point": null,
+     "price": -113
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -113
+    },
+    "prophetx": {
+     "point": null,
+     "price": -118
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -125
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC07INDIOWA-IOWA"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "novig",
+    "prophetx"
+   ],
+   "second_book_fresh": true,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Iowa",
+   "side_label": "Iowa",
+   "size_x": 57.19,
+   "start_source": "odds",
+   "start_utc": "2026-12-08T00:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "Indiana",
+    "Iowa"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-07T23:00:46Z",
    "base_depth": 16136,
    "best_price": 0.84,
@@ -48,6 +264,10 @@
    "ex_stats_change": {
     "openInterest": 74154.0,
     "volume": 74154.0
+   },
+   "ex_stats_close": {
+    "openInterest": 1465604.0,
+    "volume": 1728776.0
    },
    "ex_stats_first": {
     "openInterest": 1391450.0,
@@ -258,9 +478,9 @@
     "volume_fp": 13.97
    },
    "ex_stats_close": {
-    "open_interest_fp": 5615.22,
+    "open_interest_fp": 6018.2,
     "volume_24h_fp": 5914.68,
-    "volume_fp": 5921.08
+    "volume_fp": 6324.0599999999995
    },
    "ex_stats_first": {
     "open_interest_fp": 3398.66,
@@ -465,9 +685,9 @@
     "volume_fp": 1600.99
    },
    "ex_stats_close": {
-    "open_interest_fp": 576057.79,
+    "open_interest_fp": 609734.19,
     "volume_24h_fp": 660142.3200000001,
-    "volume_fp": 680666.12
+    "volume_fp": 714547.78
    },
    "ex_stats_first": {
     "open_interest_fp": 134070.09,
@@ -667,9 +887,9 @@
     "volume_fp": 323.54
    },
    "ex_stats_close": {
-    "open_interest_fp": 32237.0,
+    "open_interest_fp": 33443.72,
     "volume_24h_fp": 33360.03,
-    "volume_fp": 33427.53
+    "volume_fp": 34634.25
    },
    "ex_stats_first": {
     "open_interest_fp": 18885.850000000002,
