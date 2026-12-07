@@ -63,9 +63,17 @@ try:
     ok("an ended, unfilled bid gets the next round", len(got) == 1, got)
     p = got[0] if got else {}
     ok("round 1 (one bid on file - the journal and ledger rows are ONE order)", p.get("bm1_round") == 1, p.get("bm1_round"))
-    ok("re-priced at Pinnacle's fair NOW, not the flag's", p.get("bet") == "Under 40 (-118)", p.get("bet"))
-    ok("the alert number the price gate reads is the new fair",
-       (p.get("bm1_entry") or {}).get("price_after_fee") == -118)
+    # Dec 7 (Peter: "Fair, never below alert"): fair now -118 is WORSE than the -115 alert, so the bid holds at -115
+    ok("fair moved worse than the alert -> the round bids at the ALERT price, never below it",
+       p.get("bet") == "Under 40 (-115)", p.get("bet"))
+    ok("the bid number the price gate reads is the alert floor",
+       (p.get("bm1_entry") or {}).get("price_after_fee") == -115 and ex.bm1_bid_am(p) == -115, ex.bm1_bid_am(p))
+    ok("the round carries both prices for its alert lines", p.get("bm1_hr_price") == -115 and p.get("bm1_fair") == -118)
+    _better = ex.bm1_reposts(NOW, rows=rows_for(leg()), flags=[FLAG], venue=({"C1": vrow()}, {}),
+                             fair=lambda x: (-105, 1.9524))
+    ok("fair now BETTER than the alert -> the round bids at fair (the priority)",
+       bool(_better) and _better[0].get("bet") == "Under 40 (-105)"
+       and (_better[0].get("bm1_entry") or {}).get("price_after_fee") == -105, _better[:1])
     ok("same bm1 play key, so lane, cap and ledger identity are unchanged", p.get("play_key") == "bm1|" + KEY)
     ok("a round is never a manual play", p.get("bm1_hr_playable") is False)
     two = reposts(rows_for(leg("C1"), leg("C2")), {"C1": vrow("C1"), "C2": vrow("C2")})
@@ -282,7 +290,7 @@ ok("BM1 branch: no take for a round or a trigger inside MIN_LEAD_MIN",
 ok("BM1 branch: the own-bet LIVEKEYS refusal is skipped only for a round",
    'if not _round and (lk in LIVEKEYS or any(same_bet(lk, k) for k in LIVEKEYS)):' in SRC)
 ok("BM1 branch: MANUAL PLAY and NO PLAY alerts are first-decision only",
-   "if (BM1_LIVE and not _round and not r[\"live\"].get(\"go\") and p.get(\"bm1_hr_playable\")" in SRC
+   "if (BM1_LIVE and not _round and not r[\"live\"].get(\"go\") and r.get(\"books\") is not None" in SRC
    and 'if p.get("source") == "bm1" and BM1_LIVE and not p.get("bm1_round"):' in SRC)
 _sv2 = (ex.px_live.LIVE, ex.REST_BOOKS)
 ex.px_live.LIVE, ex.REST_BOOKS = True, ("novig",)

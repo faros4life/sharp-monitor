@@ -180,6 +180,30 @@ ck("bot take at -140 vs fair -142 is qualifying", bp[0]["qualifying"], True)
 ck("filled Novig bid: placed at the alert number (fair)", round(bm.bot_placements([ok_rest], [fr])[0]["net_dec"], 4),
    round(1 + 100 / 142, 4))
 ck("an unfilled order is not a placed play", bm.bot_placements([unfilled], [fr]), [])
+# Dec 7 (Peter): fill tiers - FAIR OR BETTER apart from BELOW FAIR BUT ALERT OR BETTER
+ck("tier from the flag's fair on an older row: -140 vs fair -142 is FAIR_OR_BETTER", bp[0]["tier"], "FAIR_OR_BETTER")
+ck("tier against the fair the bot decided on: -140 vs fair -135 is ALERT_OR_BETTER",
+   bm.bot_placements([dict(ok_take, bm1_fair=-135)], [fr])[0]["tier"], "ALERT_OR_BETTER")
+ck("the executor's own tier wins when recorded", bm.bot_placements([dict(ok_take, bm1_tier="ALERT_OR_BETTER")], [fr])[0]["tier"],
+   "ALERT_OR_BETTER")
+ck("a filled bid is placed at the bid it rested at (max of fair and alert)",
+   round(bm.bot_placements([dict(ok_rest, bm1_bid=-138)], [fr])[0]["net_dec"], 4), round(1 + 100 / 138, 4))
+import io as _io, contextlib as _cx
+_rows = [dict(fr, utc="2026-12-07T00:00:00Z", status="to_bot", hr_dec=1.70, gd=["e9", "total", "UNDER"]),
+         dict(fr, utc="2026-12-07T01:00:00Z", status="to_bot", hr_dec=1.95, gd=["e8", "total", "OVER"]),
+         dict(fr, utc="2026-12-07T02:00:00Z", status="held_same_side", hr_dec=1.95, gd=["e7", "total", "OVER"])]
+_placed = {"e9|total|UNDER": {"source": "bot", "tier": "FAIR_OR_BETTER", "net_dec": 1.714}}
+_buf = _io.StringIO()
+with _cx.redirect_stdout(_buf):
+    bm.pricing_split(_rows, _placed, {"e9|total|UNDER": "W", "e8|total|OVER": "L"},
+                     {"e9|total|UNDER": {"p_side": 60.0}, "e8|total|OVER": {"p_side": 50.0}})
+_o = _buf.getvalue()
+ck("pricing split: the four groups and the missed signals are printed",
+   all(x in _o for x in ("BOT FILLS - FAIR OR BETTER: 1 plays", "BOT FILLS - BELOW FAIR, ALERT OR BETTER: 0 plays",
+                         "MANUAL HARD ROCK PLAYS: 0 plays", "EVERY VALID SIGNAL at its alert price (filled or not): 2 plays",
+                         "SIGNALS NOT PLAYED (missed) at the alert price: 1 plays")), True)
+ck("pricing split: economic CLV, market CLV, beat-close % and both halves",
+   all(x in _o for x in ("econ CLV +2.84%", "market CLV +2.31%", "beat close 100%", "first half", "second half")), True)
 ck("another lane's order is ignored", bm.bot_placements([other], [fr]), [])
 ck("flag key matches the executor's derive_key", bm.flag_key(fr), "NFL|Houston Texans @ Pittsburgh Steelers|total|UNDER")
 ck("grade() merges bot placements first", "merge_bot_placements(rows)" in open("board_move.py").read(), True)
@@ -216,10 +240,21 @@ try:
     for _st in ("to_bot", "held_same_side", "held_other_side", "holds_unreadable", "cap", "below_fair"):
         _sent.clear()
         bm.push(_r, _st)
-        ck(f"{_st}: one phone alert, live, headline names the game and the outcome",
-           (len(_sent), _sent[0][3], _r["game"] in _sent[0][1], bm.NOTE[_st][0] in _sent[0][1]), (1, True, True, True))
+        ck(f"{_st}: one phone alert, live, headline names the game and leads with the status heading",
+           (len(_sent), _sent[0][3], _r["game"] in _sent[0][1], _sent[0][1].startswith(bm.HEAD[bm.NOTE[_st][0]])),
+           (1, True, True, True))
+        ck(f"{_st}: ALERT / FAIR / BEST AVAILABLE / STATUS lines",
+           all(x in _sent[0][2] for x in ("ALERT PRICE: Under 40 -115 (Hard Rock", "FAIR PRICE: -111 (Pinnacle no-vig",
+                                         "BEST AVAILABLE: Hard Rock -115", "STATUS: ")), True)
+    ck("to_bot is BOT ORDER WORKING - DO NOT BET (the bot's own alert follows)", bm.NOTE["to_bot"][0], "working")
+    ck("held / cap / unreadable / below fair are NO PLAY - DO NOT BET",
+       {bm.NOTE[k][0] for k in ("held_same_side", "held_other_side", "holds_unreadable", "cap", "below_fair")}, {"none"})
     _sent.clear(); bm.push(_r)
-    ck("the manual BET push is unchanged", _sent[0][0], "BM1 MANUAL Board+Move")
+    # Dec 7 (Peter): the bot-off manual push leads with the green heading and the alert price is the minimum
+    ck("the manual push (bot off) is MANUAL PLAY - ACTION REQUIRED", _sent[0][0].startswith(bm.HEAD["manual"]), True)
+    ck("...with book, exact line, minimum = the alert price, and the size",
+       all(x in _sent[0][2] for x in ("BOOK: Hard Rock", "BET: Under 40 - line 40", "MINIMUM PRICE: -115 (the alert price)",
+                                     "SIZE: target $100 net profit after fees", "ALERT PRICE:", "FAIR PRICE:")), True)
 finally:
     if _sv_sm is not None:
         sys.modules["sharp_monitor"] = _sv_sm

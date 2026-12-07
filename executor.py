@@ -1778,7 +1778,8 @@ BM1_MIN_LEAD_MIN = BM1_REST_STOP_MIN + BM1_REST_MIN_LIFE_S / 60.0   # 10: a trig
 
 
 def bm1_bet(x):
-    """The bet at the FAIR price, e.g. 'Under 40 (-111)' or 'New York Rangers ML (+105)'. None if unreadable."""
+    """The bet at the price in fair_price, e.g. 'Under 40 (-111)' or 'New York Rangers ML (+105)'. None if unreadable.
+    Dec 7: bm1_plays passes the ALERT price in that field (the take threshold); the key never carries a price."""
     try:
         fp = int(x["fair_price"])
         if x.get("market") == "total":
@@ -1813,6 +1814,87 @@ def bm1_select(rows, now, live=None):
     return out, skipped
 
 
+def _am_dec(am):
+    a = float(am)
+    return 1 + (a / 100 if a > 0 else 100 / -a)
+
+
+def _dec_am(d):
+    d = float(d)
+    return int(round((d - 1) * 100)) if d >= 2 else int(round(-100 / (d - 1)))
+
+
+def bm1_pricing(x, fair_now=None):
+    """Dec 7 (Peter, 8:23 AM - BM1 pricing priority): the two prices every BM1 decision and alert uses.
+      ALERT = Hard Rock's own price at the trigger (it carries no fee): the FLOOR - never accept worse, even if
+              Pinnacle's fair moves against us.
+      FAIR  = Pinnacle's no-vig price at the exact line NOW (bm1_fair_now); the flag's own fair when Pinnacle cannot be
+              read now, labelled as such.
+    The take threshold is ALERT; a fill at or above FAIR is the FAIR_OR_BETTER tier, one between the two ALERT_OR_BETTER."""
+    fp, fd = (fair_now or bm1_fair_now)(x)
+    t = iso_t(x.get("utc"))
+    if fp is not None:
+        fair_am, fair_dec = int(fp), float(fd)
+        src = f"Pinnacle no-vig, {datetime.now(timezone.utc).astimezone(lm.ET):%-I:%M %p} ET"
+    else:
+        fair_am, fair_dec = int(x["fair_price"]), float(x.get("fair_dec") or _am_dec(x["fair_price"]))
+        src = (f"Pinnacle no-vig at the flag, {t.astimezone(lm.ET):%-I:%M %p} ET - not readable now" if t
+               else "Pinnacle no-vig at the flag - not readable now")
+    alert_am = int(x["hr_price"]) if x.get("hr_price") is not None else fair_am
+    return {"alert": alert_am, "alert_dec": round(_am_dec(alert_am), 4), "fair": fair_am, "fair_dec": round(fair_dec, 4),
+            "fair_src": src, "flag_et": (f"{t.astimezone(lm.ET):%-I:%M %p} ET" if t else "")}
+
+
+def bm1_bid_am(p):
+    """Dec 7 (Peter: "Fair, never below alert"): a BM1 Novig bid sits at the BETTER of current fair and the alert price
+    - fair is the priority, and if fair has moved worse than the alert price the bid holds at the alert price."""
+    ds = [float(d) for d in (p.get("bm1_fair_dec"), p.get("bm1_alert_dec")) if d]
+    return _dec_am(max(ds)) if ds else None
+
+
+def bm1_tier(fill_dec, p):
+    """FAIR_OR_BETTER when the price is at or above the fair the decision used, else ALERT_OR_BETTER (Peter, Dec 7:
+    track the two separately). Below the alert price cannot happen - it is the floor."""
+    try:   # against fair AS SHOWN (whole American cents) - the number the alert prints and the bid rounds to
+        return "FAIR_OR_BETTER" if float(fill_dec) >= _am_dec(int(p.get("bm1_fair"))) - 1e-9 else "ALERT_OR_BETTER"
+    except (TypeError, ValueError):
+        return None
+
+
+def bm1_best(r):
+    """(after-fee american, venue name) of the best price any bot venue shows at the play's EXACT line, or None."""
+    best = None
+    for b in BOOKS:
+        x = (r.get("books") or {}).get(b) or {}
+        if x.get("status") != "ok" or not x.get("exact_line") or x.get("best_price_american") is None:
+            continue
+        d = _am_dec(x["best_price_american"])
+        if best is None or d > best[0]:
+            best = (d, int(x["best_price_american"]), BOOK_NAME.get(b, b))
+    return None if best is None else best[1:]
+
+
+BM1_HEAD = {   # Dec 7 (Peter, MANDATORY TELEGRAM CLARITY): one of these four leads every BM1 alert
+    "manual": "\U0001F7E2 MANUAL PLAY \u2014 ACTION REQUIRED",
+    "filled": "\U0001F916 BOT FILLED \u2014 DO NOT BET",
+    "working": "\U0001F7E1 BOT ORDER WORKING \u2014 DO NOT BET",
+    "none": "\U0001F534 NO PLAY \u2014 DO NOT BET",
+}
+
+
+def bm1_block(p, r, status):
+    """The four lines every BM1 alert leads with (Peter, Dec 7): ALERT PRICE, FAIR PRICE, BEST AVAILABLE, STATUS."""
+    nm = str(p.get("bet") or "").split(" (")[0]
+    b = bm1_best(r or {})
+    return [(f"ALERT PRICE: {nm} {int(p['bm1_hr_price']):+d} (Hard Rock, {p.get('bm1_flag_et') or 'at the trigger'})"
+             if p.get("bm1_hr_price") is not None else "ALERT PRICE: unknown"),
+            (f"FAIR PRICE: {int(p['bm1_fair']):+d} ({p.get('bm1_fair_src') or 'Pinnacle no-vig'})"
+             if p.get("bm1_fair") is not None else "FAIR PRICE: unknown"),
+            (f"BEST AVAILABLE: {b[0]:+d} {b[1]} (after fees)" if b
+             else "BEST AVAILABLE: none - no bot venue shows this exact line"),
+            f"STATUS: {status}"]
+
+
 def bm1_plays(now):
     """BM1's candidates, as PLAY DICTS for the shared downstream path (the same shape as k12_plays)."""
     try:
@@ -1825,7 +1907,13 @@ def bm1_plays(now):
     sel, skipped = bm1_select(rows, now)
     out, seen = [], set()
     for x in sel:
-        bet = bm1_bet(x)
+        try:
+            pr = bm1_pricing(x)
+        except Exception as ex:
+            LOG.append(f"BM1: a flag's prices are unreadable ({type(ex).__name__}) - not priced")
+            skipped += 1
+            continue
+        bet = bm1_bet(dict(x, fair_price=pr["alert"]))   # Dec 7: the bet at the ALERT price - the take threshold
         if not bet:
             skipped += 1
             continue
@@ -1833,11 +1921,15 @@ def bm1_plays(now):
              "start_utc": x.get("start_utc"), "late": False, "source": "bm1", "alert_utc": x.get("utc"),
              "rules": {"verdict": "AGREE", "gate": None,
                        "reason": "BM1 (Bets Board money + Pinnacle 1.5-pt move in 30 min + Hard Rock 1.5 behind; "
-                                 "bet at Pinnacle no-vig fair or better)"},
-             "bm1_hr_price": x.get("hr_price"), "bm1_fair": int(x["fair_price"]),
-             "bm1_hr_playable": bool(x.get("hr_dec") and x.get("fair_dec") and float(x["hr_dec"]) >= float(x["fair_dec"])),
+                                 "best venue after fees - Pinnacle fair or better first, never worse than the Hard "
+                                 "Rock alert price)"},
+             # Dec 7 (Peter, 8:23 AM): the take threshold is the ALERT price (the floor) and the best venue wins; a fill
+             # at or above FAIR is tracked apart from one between the two. Novig bids: bm1_bid_am.
+             "bm1_hr_price": pr["alert"], "bm1_alert_dec": pr["alert_dec"], "bm1_fair": pr["fair"],
+             "bm1_fair_dec": pr["fair_dec"], "bm1_fair_src": pr["fair_src"], "bm1_flag_et": pr["flag_et"],
+             "bm1_hr_playable": pr["alert_dec"] >= pr["fair_dec"] - 1e-9,
              "bm1_entry": {"alert_utc": x.get("utc"), "book_key": "pinnacle",
-                           "price_after_fee": int(x["fair_price"]), "alert_price_raw": int(x["fair_price"]),
+                           "price_after_fee": pr["alert"], "alert_price_raw": pr["alert"],
                            "point": x.get("line"), "line": x.get("line"), "sport": x.get("league"), "bet": None}}
         k = derive_key(p)
         if not k:
@@ -1902,25 +1994,33 @@ def bm1_manual_sent(p):
         return False
 
 
-def bm1_alert(p, kind, why=""):
-    """Peter, Dec 6 11:56: "alert me no matter what but make it clear when I need to manual play"."""
+def bm1_alert(p, kind, why="", r=None):
+    """Peter, Dec 6 11:56: "alert me no matter what but make it clear when I need to manual play". Dec 7: every BM1
+    alert leads with ALERT PRICE / FAIR PRICE / BEST AVAILABLE / STATUS (bm1_block)."""
     s_ = iso_t(p.get("start_utc"))
     when = f"Starts {s_.astimezone(lm.ET).strftime('%-I:%M %p')} ET." if s_ else ""
-    hr, fair = p.get("bm1_hr_price"), p.get("bm1_fair")
+    hr = p.get("bm1_hr_price")
     nm = str(p.get("bet") or "").split(" (")[0]
+    game = f"{p.get('sport') or ''} {p.get('game') or ''}".strip()
     if kind == "manual":
-        title = f"[BM1] MANUAL PLAY - YOU BET IT: {nm} @ Hard Rock {int(hr):+d}"
-        body = [f"YOU NEED TO PLACE THIS. The bot is NOT betting it.",
-                f"{p.get('sport') or ''} {p.get('game') or ''}".strip(),
-                f"{nm} at Hard Rock {int(hr):+d} - minimum {int(fair):+d} (Pinnacle fair). Same line only.",
-                "None of the bot's books has fair, so it will not bid. Worse than the minimum: walk away.",
-                when, "Tell Claude placed (price) or passed."]
+        _risk, _tw = live_stake(int(hr), BM1_UNIT)
+        title = f"{BM1_HEAD['manual']}: BM1 {nm} @ Hard Rock {int(hr):+d}"
+        body = ["YOU NEED TO PLACE THIS. The bot is NOT betting it."] + bm1_block(
+            p, r, "MANUAL PLAY - no bot venue has the alert price or better, so only Hard Rock qualifies. The bot has "
+                  "no order and no fill on this game.") + [
+            "BOOK: Hard Rock",
+            f"BET: {nm} - this exact line only",
+            f"MINIMUM PRICE: {int(hr):+d} (the alert price). A worse number or a worse price = NO BET.",
+            f"SIZE: ${_risk:,.2f} to win ${_tw:,.2f}",
+            game, when, "Tell Claude placed (price) or passed."]
+    elif kind == "held":
+        title = f"{BM1_HEAD['none']}: BM1 {nm} (bot held)"
+        body = bm1_block(p, r, f"NO PLAY YET - the bot is held: {why}") + [
+            f"REASON: {why}. Nothing is placed while held. The bot retries while the signal is under "
+            f"{BM1_FRESH_MIN:.0f} min old and sends a new alert if that changes.", game, when]
     else:
-        title = f"[BM1] NO PLAY - nothing for you to do: {nm}"
-        body = [f"{p.get('sport') or ''} {p.get('game') or ''}".strip(),
-                f"{nm}: no book at Pinnacle fair {int(fair):+d}"
-                + (f" (Hard Rock {int(hr):+d})" if hr is not None else "") + ".",
-                (f"Why: {why}." if why else ""), when]
+        title = f"{BM1_HEAD['none']}: BM1 {nm}"
+        body = bm1_block(p, r, "NO PLAY") + [f"REASON: {why or 'not stated'}", game, when]
     push(title, "\n".join(x for x in body if x))
 
 
@@ -2131,16 +2231,19 @@ def bm1_reposts(now, rows=None, flags=None, venue=None, fair=None):
         if fp is None:
             held[k] = f"no fair now ({fd})"
             continue
-        xn = dict(x, fair_price=int(fp), fair_dec=fd)
-        bet = bm1_bet(xn)
+        pr = bm1_pricing(x, fair_now=lambda _x: (fp, fd))
+        _bid = _dec_am(max(pr["fair_dec"], pr["alert_dec"]))   # Dec 7 (Peter: "Fair, never below alert")
+        bet = bm1_bet(dict(x, fair_price=_bid))
         p = {"sport": x.get("league") or "", "game": x.get("game") or "", "bet": bet,
              "start_utc": x.get("start_utc"), "late": False, "source": "bm1", "alert_utc": x.get("utc"),
              "rules": {"verdict": "AGREE", "gate": None,
                        "reason": f"BM1 re-post round {len(legs)}: Pinnacle fair now {int(fp):+d} (flag fair "
-                                 f"{int(x['fair_price']):+d})"},
-             "bm1_round": len(legs), "bm1_hr_price": None, "bm1_fair": int(fp), "bm1_hr_playable": False,
+                                 f"{int(x['fair_price']):+d}), alert {pr['alert']:+d}, bid {_bid:+d}"},
+             "bm1_round": len(legs), "bm1_hr_price": pr["alert"], "bm1_alert_dec": pr["alert_dec"],
+             "bm1_fair": pr["fair"], "bm1_fair_dec": pr["fair_dec"], "bm1_fair_src": pr["fair_src"],
+             "bm1_flag_et": pr["flag_et"], "bm1_hr_playable": False,
              "bm1_entry": {"alert_utc": x.get("utc"), "book_key": "pinnacle",
-                           "price_after_fee": int(fp), "alert_price_raw": int(fp),
+                           "price_after_fee": _bid, "alert_price_raw": pr["alert"],
                            "point": x.get("line"), "line": x.get("line"), "sport": x.get("league"), "bet": None}}
         if not bet or derive_key(p) != k:
             held[k] = "re-priced bet does not match the bet on file"
@@ -2150,7 +2253,7 @@ def bm1_reposts(now, rows=None, flags=None, venue=None, fair=None):
         _why = {}
         for v in held.values():
             _why[v] = _why.get(v, 0) + 1
-        LOG.append(f"BM1 re-post: {len(out)} round(s) to post at the current fair; waiting/held: {_why or 'none'}")
+        LOG.append(f"BM1 re-post: {len(out)} round(s) to post (current fair, never below the alert); waiting/held: {_why or 'none'}")
     return out
 
 
@@ -2906,11 +3009,16 @@ def live_play_alert(r):
     af = e.get("price_after_fee")
     bk = lv.get("book") or "?"
     body = "\n".join(x for x in [
-        ("BOT IS BETTING THIS - nothing for you to do." if p.get("source") == "bm1" else ""),
+        ("BOT IS BETTING THIS - nothing for you to do." if p.get("source") == "bm1" and not paused else ""),
+        ("\n".join(bm1_block(p, r, f"NO PLAY - {pause_why}" if paused else (
+            f"BOT ORDER GOING IN - {BOOK_NAME.get(bk, bk)}"
+            + (f" at {int(lv['am']):+d} after fees" if lv.get("am") is not None else "")
+            + (f" ({lv['bm1_tier']})" if lv.get("bm1_tier") else ""))))
+         if p.get("source") == "bm1" else ""),
         (f"SAME PLAY \u2014 attempt {attempt}, previous attempt did not fill." if again else ""),
         f"{p.get('sport') or ''} {p.get('game') or ''}".strip(),
         p.get("bet") or "",
-        (f"alert {int(af):+d} after fees" if af is not None else ""),
+        (f"alert {int(af):+d} after fees" if af is not None and p.get("source") != "bm1" else ""),
         (f"routing to {BOOK_NAME.get(bk, bk)} at {int(lv['shown']):+d}"
          f" ({int(lv['am']):+d} after fees)" if lv.get("shown") is not None and lv.get("am") is not None
          else f"routing to {BOOK_NAME.get(bk, bk)}"),
@@ -2922,10 +3030,14 @@ def live_play_alert(r):
         (f"NOTHING WILL BE PLACED - {pause_why}. This is a qualifying opportunity, not an order."
          if paused else "Send STOP on ntfy to pause."),
     ] if x)
-    push(f"{lane_tag(r)}"
-         + ("QUALIFYING PLAY \u2014 BOT PAUSED: " if paused
-            else f"{'SAME PLAY - attempt ' + str(attempt) + ': ' if again else ''}LIVE PLAY: ")
-         + f"{(p.get('bet') or '')[:50]}", body)   # mirror=True: one ntfy, one Telegram
+    if p.get("source") == "bm1":   # Dec 7 (Peter): the status heading leads
+        push(f"{BM1_HEAD['none'] if paused else BM1_HEAD['working']}: BM1 {(p.get('bet') or '').split(' (')[0][:50]}"
+             + (" (bot paused)" if paused else ""), body)
+    else:
+        push(f"{lane_tag(r)}"
+             + ("QUALIFYING PLAY \u2014 BOT PAUSED: " if paused
+                else f"{'SAME PLAY - attempt ' + str(attempt) + ': ' if again else ''}LIVE PLAY: ")
+             + f"{(p.get('bet') or '')[:50]}", body)   # mirror=True: one ntfy, one Telegram
     # Nov 13 (Peter, item 3): remember that THIS play has been pre-announced, so the resting
     # remainder of the same play does not announce it a second time.
     try:
@@ -2963,6 +3075,12 @@ def lane_note(r, head, res=None, book=None, limit=None, extra=""):
     asked = res.get("asked_stake") if res.get("asked_stake") is not None else lv.get("risk")
     fs, oid = res.get("filled_stake"), res.get("order_id")
     out = [f"{lane_tag(r)}{head}", f"{p.get('sport') or ''} {p.get('game') or ''}".strip()]
+    if p.get("source") == "bm1":             # Dec 7 (Peter): every BM1 alert shows the heading and the four lines
+        out[0] = BM1_HEAD["filled" if head == "FILLED" else "none" if ("REFUSED" in head or head == "NO FILL")
+                          else "working"] + f" ({lane_tag(r).strip()} {head})"
+        _st = (f"BOT FILLED - {BOOK_NAME.get(bk, bk)}" if head == "FILLED" else f"{head} - {BOOK_NAME.get(bk, bk)}")
+        out[1:1] = bm1_block(p, r, _st + (f" at {int(shown):+d} after fees" if shown is not None else "")
+                             + (f" ({bm1_tier(_am_dec(shown), p)})" if shown is not None and bm1_tier(_am_dec(shown), p) else ""))
     out.append(p.get("bet") or "")          # the alert, as Peter saw it
     took = bet_text(r, lv.get("line"), shown) if shown is not None else ""
     if took and "?" not in took:             # the line actually taken, when it differs
@@ -6618,7 +6736,11 @@ def live_order_other(r):
                     + (". Acceptance is receipt only: this venue rewrites terms silently, so the "
                        "price and time-in-force are not confirmed by it" if book == "polymarket_us" else ""))
             _am = "\n".join(x for x in [
+                (BM1_HEAD["working"] if p.get("source") == "bm1" else ""),
                 f"{lane_tag(r)}{_acc} - {name}",
+                ("\n".join(bm1_block(p, r, f"BOT ORDER {'SENT' if _runner else 'ACCEPTED'} - {name}"
+                                     + (f" at {int(limit_am):+d} after fees" if limit_am is not None else "")))
+                 if p.get("source") == "bm1" else ""),
                 f"{p.get('sport') or ''} {p.get('game') or ''}".strip(),
                 bet_text(r, lv.get("line"), limit_am) or (p.get("bet") or ""),
                 _why,
@@ -6752,15 +6874,19 @@ def rest_pre_alert(r, risk, expire, books):
     if p.get("source") == "bm1":
         books = tuple(b for b in (books or ()) if b == "novig")   # Dec 6: BM1 bids on Novig only
     body = "\n".join(x for x in [
-        ("BOT IS BIDDING ON NOVIG AT FAIR - nothing for you to do." if p.get("source") == "bm1" else ""),
+        ("BOT IS BIDDING ON NOVIG - nothing for you to do." if p.get("source") == "bm1" else ""),
+        ("\n".join(bm1_block(p, r, f"BID WORKING - Novig at {int(bm1_bid_am(p)):+d} (fair, never below the alert price)"))
+         if p.get("source") == "bm1" and bm1_bid_am(p) is not None else ""),
         "RESTING BID - about to be submitted (not yet placed).",
         f"{p.get('sport') or ''} {p.get('game') or ''}".strip(),
         p.get("bet") or "",
-        (f"alert {int(af):+d} after fees" if af is not None else "alert price unknown"),
+        ("" if p.get("source") == "bm1" and bm1_bid_am(p) is not None else
+         f"alert {int(af):+d} after fees" if af is not None else "alert price unknown"),
         (f"line {fmt_line(mtype, lv['line'])}" if lv.get("line") is not None else ""),
         f"venue(s): {', '.join(BOOK_NAME.get(b, b) for b in (books or ()))}" if books else "",
         (f"proposed stake ${float(risk):,.2f}" if risk else ""),
         ((f"rests until {expire.astimezone(lm.ET).strftime('%-I:%M %p')} ET, then re-posted at Pinnacle's current fair "
+          f"(never below the alert price) "
           f"every {BM1_REST_TTL_MIN:.0f} min until {BM1_REST_STOP_MIN:.0f} min before the start while nothing fills"
           if p.get("source") == "bm1" else
           f"rests until {expire.astimezone(lm.ET).strftime('%-I:%M %p')} ET ({REST_BEFORE_MIN} min before the start)")
@@ -6768,7 +6894,9 @@ def rest_pre_alert(r, risk, expire, books):
         "STOP on ntfy does NOT cancel a resting bid: cancel in the venue's app.",
     ] if x)
     try:
-        tg_push(f"{lane_tag(r)}RESTING BID (pre-submission): {(p.get('bet') or '')[:50]}", body)
+        tg_push((f"{BM1_HEAD['working']}: BM1 bid on Novig, {(p.get('bet') or '').split(' (')[0][:50]}"
+                 if p.get("source") == "bm1" else
+                 f"{lane_tag(r)}RESTING BID (pre-submission): {(p.get('bet') or '')[:50]}"), body)
         if key:
             PRE_ALERTED.add(key)
         return True
@@ -7134,6 +7262,8 @@ def rest_bid(r):
         if secs < 600:
             return {"status": "refused", "reason": "under 40 min to the start: no resting bid"}
     af = e.get("price_after_fee")
+    if _bm1 and bm1_bid_am(p) is not None:
+        af = bm1_bid_am(p)   # Dec 7 (Peter: "Fair, never below alert") - the better of current fair and the alert price
     if af is None:
         return {"status": "refused", "reason": "alert after-fee price unknown (fail closed)"}
     p_star = american_to_prob(int(af))
@@ -7783,6 +7913,30 @@ def novig_refusal_writeback():
     return done
 
 
+def bm1_report_head(x, head, fq, base):
+    """The heading and ALERT / FAIR / BEST AVAILABLE / STATUS lines for a BM1 Novig result, from the order's own ledger
+    row (bm1_alert, bm1_fair, bm1_best, bm1_bid). A field the row lacks reads 'not on file' - never guessed."""
+    row = {}
+    try:
+        for r_ in registry.rows() or []:
+            if lane_strip(str(r_.get("key") or "")) == base and r_.get("source") == "bm1" and r_.get("bm1_alert") is not None:
+                row = r_
+    except Exception:
+        row = {}
+    kind = ("filled" if fq and fq > 0 else "none" if head == "NOVIG NO FILL" else "working")
+    nm = str(x.get("label") or "").split(" | ")[-1].split(" (")[0]
+    b = row.get("bm1_best")
+    st = {"filled": "BOT FILLED on Novig", "none": "NO PLAY - the Novig order ended with nothing filled",
+          "working": "BOT ORDER WORKING on Novig (or its status is not confirmed yet - do not bet it by hand)"}[kind]
+    return "\n".join([
+        BM1_HEAD[kind],
+        f"ALERT PRICE: {nm} {int(row['bm1_alert']):+d} (Hard Rock)" if row.get("bm1_alert") is not None else "ALERT PRICE: not on file",
+        f"FAIR PRICE: {int(row['bm1_fair']):+d} (Pinnacle no-vig at the decision)" if row.get("bm1_fair") is not None
+        else "FAIR PRICE: not on file",
+        f"BEST AVAILABLE: {int(b[0]):+d} {b[1]} (after fees, at the decision)" if b else "BEST AVAILABLE: not on file",
+        f"STATUS: {st}" + (f" - bid {int(row['bm1_bid']):+d}" if row.get("bm1_bid") is not None else "")])
+
+
 def novig_reports():
     """Oct 28: the home runner writes each Novig order's result to snapshot/novig_orders.json; report each new or
     changed result to Telegram once (token email = the record, the same pattern as the watchdog). Counts only in the log."""
@@ -7968,7 +8122,10 @@ def novig_reports():
             # once (its outcome, Nov 12 audit), since that is the end of a bid he was told went out
             # A confirmed zero-fill fill-or-kill stays muted (Peter, 12 Nov: "no fill i dont
             # need"). An UNKNOWN status is never muted: it is the one that needs him to look.
-            _mute_nofill = head == "NOVIG NO FILL" and x.get("tif") != "GTT"
+            _is_bm1 = _lanes.get(lane_strip(str(x.get("play_key") or ""))) == "BM1"
+            # Dec 7 (Peter: "never leave me guessing"): a BM1 fill-or-kill that came back empty IS reported - it ends
+            # the play, and his last word from the bot was BOT ORDER WORKING.
+            _mute_nofill = head == "NOVIG NO FILL" and x.get("tif") != "GTT" and not _is_bm1
             # Dec 6 (BM1 re-posts): every 10-minute BM1 round would otherwise put a RESTING and a NO FILL on his phone.
             # The first bid was announced; a FILL on any round, an UNKNOWN and the LAST round's no-fill still report.
             if (not _mute_nofill and x.get("tif") == "GTT"
@@ -7986,6 +8143,8 @@ def novig_reports():
             # The registry carries the lane; the runner's play_key does not (see lane_lookup).
             _base = lane_strip(str(x.get('play_key') or ''))
             msg = f"[{_lanes.get(_base) or lane_from_key(x.get('play_key'))}] {head}: {x.get('label') or ''}"
+            if _is_bm1:   # Dec 7 (Peter): the status heading and the four price lines lead every BM1 alert
+                msg = bm1_report_head(x, head, fq, _base) + "\n" + msg
             # Nov 19 (Peter, priority 3): "Trigger, order, delayed fill and final grade must share
             # the same actual play ID." This message carried the VENUE order id and no xpid at all,
             # so a delayed fill could not be tied to the trigger that caused it. pid() is computed
@@ -8534,6 +8693,14 @@ def ledger_row(r, run_start):
             # Nov 25 (Peter): Dogs gate version and give-back (alert after-fee vs order price after-fee, in cents;
             # the order is a limit, so a fill can only be at this price or better). Logging only.
             "k12_band": (p.get("k12_band") if p.get("source") == "12k" else None),   # Dec 6: graded band by band
+            # Dec 7 (Peter): BM1's two prices and the fill tier, so FAIR_OR_BETTER and ALERT_OR_BETTER are graded apart.
+            # A bid sits at max(fair, alert), so a bid fill is always FAIR_OR_BETTER.
+            "bm1_alert": (p.get("bm1_hr_price") if p.get("source") == "bm1" else None),
+            "bm1_fair": (p.get("bm1_fair") if p.get("source") == "bm1" else None),
+            "bm1_bid": (bm1_bid_am(p) if p.get("source") == "bm1" else None),
+            "bm1_best": ((list(bm1_best(r)) if bm1_best(r) else None) if p.get("source") == "bm1" else None),
+            "bm1_tier": ((lv.get("bm1_tier") or ("FAIR_OR_BETTER" if (lv.get("rest") or {}).get("status") == "placed"
+                                                 else None)) if p.get("source") == "bm1" else None),
             "k12_lead_min": (p.get("k12_lead_min") if p.get("source") == "12k" else None),
             "dogs_gate": (DOGS_GATE_VERSION if dogs_strict(p) else None),
             "dogs_tol_cents": (DOGS_TOL_CENTS if dogs_strict(p) else None),
@@ -9473,9 +9640,10 @@ def main():
                 else:
                     r["live"] = {"go": False, "lane": "12k", "why": why}
             elif p.get("source") == "bm1":   # BM1 lane (Dec 6): own live decision, own $100 unit, own daily limit
-                # Peter, Dec 6. Mirrors the 12K branch line for line so the lane branches cannot drift. The
-                # alert number in bm1_entry is Pinnacle's no-vig FAIR at the flag, so "WOULD PLACE" means a
-                # live book is at fair or better after fees; nothing filled -> rest_bid rests it on Novig.
+                # Peter, Dec 6. Mirrors the 12K branch line for line so the lane branches cannot drift. Dec 7 (Peter,
+                # 8:23 AM): the alert number in bm1_entry is Hard Rock's ALERT price - the floor - so "WOULD PLACE" means
+                # a live book is at the alert price or better after fees, and the BEST one is taken (trigger_first keeps
+                # best-price order: "pinnacle" is no live venue). Nothing taken -> a Novig bid at max(fair, alert).
                 r["entry"] = ent = p.get("bm1_entry") or {}
                 trigger_first(r, ent)
                 lk = derive_key(p) or p["play_key"]
@@ -9503,30 +9671,41 @@ def main():
                 if not why and r["verdict"] == "WOULD PLACE" and r.get("lc") and not _rest_only:
                     r["live"] = {"go": True, "book": lc["book"], "risk": lr, "to_win": lw, "am": lc["am"], "shown": lc["shown"],
                                  "line": lc["line"], "partial": lc["avail"] < lr, "px": lc, "ids": lc.get("ids") or {},
-                                 "nfl": p.get("sport") == "NFL", "lane": "bm1", "unit": BM1_UNIT}
+                                 "nfl": p.get("sport") == "NFL", "lane": "bm1", "unit": BM1_UNIT,
+                                 "bm1_tier": bm1_tier(_am_dec(lc["am"]), p)}   # Dec 7: which side of fair
                 elif not why and r["verdict"] == "WOULD PLACE" and _rest_only:
                     # its own reason, never "no live book has it": a bot book MAY be at fair here; the rule bids instead
                     r["live"] = {"go": False, "lane": "bm1", "bm1_rest_only": True,
                                  "why": [f"BM1 bid only ({'re-post round ' + str(_round) if _round else 'under ' + str(int(MIN_LEAD_MIN)) + ' min to the start'}): "
-                                         f"rests on Novig at Pinnacle's fair"]}
+                                         f"rests on Novig at Pinnacle's fair, never below the alert price"]}
                 elif not why:
                     r["live"] = {"go": False, "lane": "bm1", "why": ["no live book has the alert number or better"
                                                                       if r["verdict"] == "WOULD PLACE" else (r.get("reason") or "skipped")]}
                 else:
                     r["live"] = {"go": False, "lane": "bm1", "why": why}
                 r["live"]["bm1_round"] = _round
-                # Dec 6 (Peter): no bot book at fair, but Hard Rock is -> HIS play. The bot does not rest a Novig bid
+                # Dec 6 (Peter): no bot book at the alert price or better (Dec 7 floor), but Hard Rock is at fair -> HIS play. The bot does not rest a Novig bid
                 # (that could double him), and the alert says plainly that he must place it. First decision only: a
                 # re-post round follows a bid the bot already made.
                 _lw = r["live"].get("why") or []
-                if (BM1_LIVE and not _round and not r["live"].get("go") and p.get("bm1_hr_playable") and r.get("books") is not None
+                # Dec 7 (Peter, answering "Hard Rock below fair, no bot venue at the alert price": "Manual play at alert
+                # price"): ONLY Hard Rock qualifies -> his play at the alert price, whatever Hard Rock is vs fair; no bid.
+                # Before it is sent, the order store must have been read this run (BM1["known"]): that read is what put
+                # every bot order and fill on file into LIVEKEYS, and any of them on this bet, either side, already
+                # stopped this branch above. Unread -> held, never a manual play that could double a bot order.
+                if (BM1_LIVE and not _round and not r["live"].get("go") and r.get("books") is not None
                         and (_lw == ["no live book has the alert number or better"]
                              or (r.get("verdict") == "SKIP" and str(r.get("reason") or "").startswith("price:")
                                  and _lw == [r.get("reason")]))):
-                    r["live"] = {"go": False, "lane": "bm1", "bm1_manual": True,
-                                 "why": ["BM1: no bot book at fair, Hard Rock is - MANUAL PLAY sent to Peter"]}
-                    if bm1_once("m", p):
-                        bm1_alert(p, "manual")
+                    if not BM1.get("known"):
+                        r["live"] = {"go": False, "lane": "bm1",
+                                     "why": ["BM1: the bot's order store is unreadable, so no MANUAL PLAY can be sent "
+                                             "(it could double a bot order) - fail closed, retried next pass"]}
+                    else:
+                        r["live"] = {"go": False, "lane": "bm1", "bm1_manual": True,
+                                     "why": ["BM1: no bot book at the alert price or better - MANUAL PLAY sent to Peter"]}
+                        if bm1_once("m", p):
+                            bm1_alert(p, "manual", r=r)
             elif p.get("source") == "dogs":   # DOGS lane: own live decision, own $100 unit, own daily limit
                 r["entry"] = ent = p.get("dogs_entry") or {}
                 trigger_first(r, ent)
@@ -9634,7 +9813,12 @@ def main():
             if p.get("source") == "bm1" and BM1_LIVE and not p.get("bm1_round"):   # Dec 6 (Peter): every BM1 trigger is told, plainly
                 try:
                     _blv = r.get("live") or {}
-                    _placed = (_blv.get("order") or {}).get("status") == "placed"
+                    _o = _blv.get("order") or {}
+                    # Dec 7 (Peter: "never leave me guessing"): a take the venue confirmed as ZERO filled, with no bid
+                    # after it, still gets its NO PLAY. An unknown fill counts as placed (its own report follows).
+                    _placed = _o.get("status") == "placed" and not (
+                        _o.get("fills_read") is True and not _o.get("sent_to_runner") and not (_o.get("filled_stake") or 0)
+                        and not any(_got(x) > 0 for x in (_blv.get("more") or [])))
                     _rest = _blv.get("rest") or {}
                     if not _placed and _rest.get("status") != "placed" and not _blv.get("bm1_manual"):
                         _why = (_rest.get("reason") or "; ".join(str(w) for w in (_blv.get("why") or []))
@@ -9644,7 +9828,11 @@ def main():
                         _transient = any(t in _why.lower() for t in ("unknown", "unreadable", "blind", "held:",
                                                                       "fail closed", "stop", "paused"))
                         if _why and not _transient and bm1_once("n", p):
-                            bm1_alert(p, "none", _why[:160])
+                            bm1_alert(p, "none", _why[:160], r=r)
+                        elif _why and _transient and bm1_once("t", p):
+                            # Dec 7 (Peter: "never suppress the Telegram alert because of pricing, exposure or execution
+                            # restrictions"): a hold is told once too; the bot still retries while the flag is fresh.
+                            bm1_alert(p, "held", _why[:160], r=r)
                 except Exception as _bex:
                     LOG.append(f"BM1 outcome alert failed: {type(_bex).__name__}")
             # Nov 27 (Peter): charge this play to its lane NOW, so the next play in THIS pass is gated

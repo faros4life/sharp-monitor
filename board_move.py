@@ -433,43 +433,59 @@ def manual_holds():
 # Dec 7 (Peter, 8:10 AM: "BM1 I WANT TO SEE THE ALERT NO MATTER WHAT"). Every flag reaches his phone from the watcher
 # itself, whatever happens next: a flag handed to the bot says the bot is on it (its outcome follows from the executor),
 # and a flag that is not played says why. Only the master switch (BM_LIVE off) stays silent.
+# Dec 7 (Peter, MANDATORY TELEGRAM CLARITY): every BM1 alert leads with one of four headings and shows the original
+# ALERT PRICE, the PINNACLE FAIR PRICE, the BEST AVAILABLE price and the STATUS - here, at the hand-off; the executor
+# sends the next alert (order working, filled, manual play or no play) the moment it knows.
+HEAD = {"manual": "\U0001F7E2 MANUAL PLAY \u2014 ACTION REQUIRED", "filled": "\U0001F916 BOT FILLED \u2014 DO NOT BET",
+        "working": "\U0001F7E1 BOT ORDER WORKING \u2014 DO NOT BET", "none": "\U0001F534 NO PLAY \u2014 DO NOT BET"}
 NOTE = {
-    "to_bot": ("BOT ON IT", "The bot is pricing it now - it bets it, bids it on Novig, or sends you MANUAL PLAY or "
-                            "NO PLAY next. Nothing for you to do yet."),
-    "held_same_side": ("NOT PLAYED", "You already hold this side, so nothing was placed."),
-    "held_other_side": ("NOT PLAYED", "You hold the OTHER side of this game, so nothing was placed."),
-    "holds_unreadable": ("NOT PLAYED", "Your open bets could not be read, so nothing was placed (fail closed). Check your "
-                                       "bets before playing it by hand."),
-    "cap": ("NOT PLAYED", "The 10-a-day BM1 cap is reached, so the bot will not play it. Yours to place by hand if you "
-                          "want it, at the minimum below."),
-    "below_fair": ("NOT A PLAY AT HARD ROCK", "Hard Rock's price is below Pinnacle fair. Only if it improves to the "
-                                              "minimum below."),
+    "to_bot": ("working", "The bot is checking ProphetX, Kalshi, Polymarket US and Novig now for the best price after "
+                          "fees - Pinnacle fair or better first, never worse than the alert price. Its next alert says "
+                          "BOT FILLED, BOT ORDER WORKING, MANUAL PLAY (you bet it) or NO PLAY."),
+    "held_same_side": ("none", "You already hold this side - nothing placed, nothing for you to do."),
+    "held_other_side": ("none", "You hold the OTHER side of this game - nothing placed, nothing for you to do."),
+    "holds_unreadable": ("none", "Your open bets could not be read, so nothing was placed (fail closed)."),
+    "cap": ("none", "The 10-a-day BM1 cap is reached - nothing placed."),
+    "below_fair": ("none", "Hard Rock's price is below Pinnacle fair (bot switched off) - nothing placed."),
 }
 
 
+def lines4(row, best, status):
+    """ALERT PRICE / FAIR PRICE / BEST AVAILABLE / STATUS for a flag."""
+    at = tp(row["utc"]).astimezone(ET)
+    nm = row["bet"].split(" (")[0]
+    return (f"ALERT PRICE: {nm} {row['hr_price']:+d} (Hard Rock, {at:%-I:%M %p} ET)\n"
+            f"FAIR PRICE: {row['fair_price']:+d} (Pinnacle no-vig, {at:%-I:%M %p} ET)\n"
+            f"BEST AVAILABLE: {best}\n"
+            f"STATUS: {status}")
+
+
 def push(row, status=None):
-    """The phone alert for a flag. status None = the manual BET push (unchanged); otherwise a NOTE status above."""
+    """The phone alert for a flag. status None = the manual BET push (bot switched off); otherwise a NOTE status."""
     import sharp_monitor as sm
     s = tp(row["start_utc"]).astimezone(ET)
-    fair, worse = fair_line(row)
-    at = tp(row["utc"]).astimezone(ET)
     ln = f"line {row['line']:g}" if row["market"] == "total" else "moneyline"
     nm = row["bet"].split(" (")[0]
-    rule = (f"BET at Hard Rock {row['hr_price']:+d} - MINIMUM {fair} (Pinnacle fair, {at:%-I:%M %p} ET), {ln}. "
-            f"If Hard Rock has moved worse than {fair}: walk away. Other venue: same line only, {fair} or better after fees.")
-    body = (f"{rule}\n{row['league']} {'total' if row['market'] == 'total' else 'moneyline'} - Bets Board money on {nm}, "
-            f"then Pinnacle {nm} {side_pct(row, row['pin_p_open']):.1f}% -> {side_pct(row, row['pin_p']):.1f}% (30 min); "
-            f"Hard Rock {side_pct(row, row['hr_p']):.1f}% ({row['behind_pts']:.1f} pts behind).\n"
-            f"Size: {UNIT_TEXT}. Starts {s:%-I:%M %p} ET.\n"
-            f"PILOT - you place it by hand; tell Claude placed (venue, price) or passed (reason).")
+    why = (f"{row['league']} {'total' if row['market'] == 'total' else 'moneyline'} - Bets Board money on {nm}, "
+           f"then Pinnacle {nm} {side_pct(row, row['pin_p_open']):.1f}% -> {side_pct(row, row['pin_p']):.1f}% (30 min); "
+           f"Hard Rock {side_pct(row, row['hr_p']):.1f}% ({row['behind_pts']:.1f} pts behind).")
     if status in NOTE:
-        head, why = NOTE[status]
-        body = (f"{why}\nMinimum price: {fair} (Pinnacle fair, {at:%-I:%M %p} ET), {ln}.\n"
-                + body.split("\n", 1)[1].rsplit("\nPILOT", 1)[0])
-        sm.notify(f"{LANE} {head}", body, headline=f"{row['game']} - {row['bet']} | {head}",
+        kind, txt = NOTE[status]
+        best = (f"Hard Rock {row['hr_price']:+d} - the bot's venues are being checked now" if status == "to_bot"
+                else f"Hard Rock {row['hr_price']:+d} (the bot's venues were not checked)")
+        body = (f"{lines4(row, best, txt)}\n{why}\n{row['league']} {row['game']}, {ln}. Starts {s:%-I:%M %p} ET.")
+        sm.notify(f"{HEAD[kind]}: {LANE} {nm}", body, headline=f"{HEAD[kind]}: {row['game']} - {nm}",
                   extra_tags=("mag",), live=True)
         return
-    sm.notify(f"{LANE} MANUAL Board+Move", body, headline=f"{row['game']} - {row['bet']} @ Hard Rock | min {fair}",
+    hr_txt = f"Hard Rock {row['hr_price']:+d}"
+    body = (f"YOU NEED TO PLACE THIS.\n"
+            f"{lines4(row, hr_txt, 'MANUAL PLAY - the bot is switched off; you place it at Hard Rock')}\n"
+            f"BOOK: Hard Rock\nBET: {nm} - {ln}, this exact line only\n"
+            f"MINIMUM PRICE: {row['hr_price']:+d} (the alert price). A worse number or a worse price = NO BET.\n"
+            f"SIZE: {UNIT_TEXT}. Starts {s:%-I:%M %p} ET.\n{why}\n"
+            f"Tell Claude placed (venue, price) or passed (reason).")
+    sm.notify(f"{HEAD['manual']}: {LANE} {nm}", body,
+              headline=f"{HEAD['manual']}: {row['game']} - {nm} @ Hard Rock | min {row['hr_price']:+d}",
               extra_tags=("mag",), live=True)
 
 
@@ -706,12 +722,17 @@ def bot_placements(orders, rows, fills=None):
         if took:
             d, venue = dec_of(o.get("live_px_price_after_fee") or o.get("fill_price_after_fee")), took[0].get("book")
         elif float(rest.get("filled_stake") or 0) > 0 or str(rest.get("order_id") or "") in filled_cids:
-            d, venue = dec_of(o.get("alert_price_after_fee")), rest.get("book")
+            # Dec 7: a bid rests at max(fair, alert) (bm1_bid) - a limit, so a fill is at that price or better
+            d, venue = dec_of(o.get("bm1_bid") or o.get("alert_price_after_fee")), rest.get("book")
         else:
             continue                       # nothing filled (yet): not a placed play
         if not d:
             continue
-        out.append({"action": "placed", "source": "bot", "gd": r["gd"], "game": r["game"],
+        # Dec 7 (Peter): FAIR OR BETTER apart from BELOW FAIR BUT ALERT OR BETTER - against the fair the bot decided on
+        # (as shown, whole cents), else the flag's own fair for rows written before Dec 7
+        _fd = dec_of(o.get("bm1_fair")) or r.get("fair_dec")
+        tier = o.get("bm1_tier") or (None if not _fd else ("FAIR_OR_BETTER" if d >= _fd - 1e-9 else "ALERT_OR_BETTER"))
+        out.append({"action": "placed", "source": "bot", "tier": tier, "gd": r["gd"], "game": r["game"],
                     "bet": r["bet"].split(" (")[0], "line": r.get("line"), "venue": str(venue or "").lower(),
                     "placed_utc": o.get("decided_utc"), "price_shown_dec": round(d, 4), "net_dec": round(d, 4),
                     "fee": 0.0, "fair_dec_at_push": r.get("fair_dec"),
@@ -822,7 +843,49 @@ def grade():
         except Exception as e:
             print(f"{LANE}: tripwire push failed ({type(e).__name__})")
     print(f"  CLV tripwire: {'FIRED' if fire else 'not fired'} (needs {TRIP_N} priced placed plays, avg < {TRIP_CLV:+.0f}%)")
+    pricing_split(rows, placed, res, close)
     return res
+
+
+def pricing_split(rows, placed, res, close):
+    """Dec 7 (Peter): bot fills at FAIR OR BETTER apart from bot fills BELOW FAIR BUT ALERT OR BETTER, manual Hard Rock
+    plays apart from both, and EVERY valid signal (unfilled included) at its alert price, so missed plays are measured.
+    Each: W-L-P, net units, ROI, economic CLV (the price taken x Pinnacle's no-vig close - 1), market-movement CLV
+    (Pinnacle's no-vig at the signal x its close - 1: did the market move our way, whatever price we got), beat-close %,
+    and the same for each chronological half. Counts and units only."""
+    by = {gkey(r): r for r in rows}
+
+    def stats(items, label):
+        """items: [(flag row, decimal taken)] in time order."""
+        items = sorted(items, key=lambda x: str(x[0].get("utc") or ""))
+
+        def one(xs):
+            ec = [c for c in (clv(d, (close.get(gkey(r)) or {}).get("p_side")) for r, d in xs) if c is not None]
+            mm = [c for c in (clv(r.get("fair_dec"), (close.get(gkey(r)) or {}).get("p_side")) for r, d in xs)
+                  if c is not None]
+            return (f"{score([(d, res.get(gkey(r))) for r, d in xs])}; "
+                    f"econ CLV {(f'{sum(ec) / len(ec):+.2f}%' if ec else '-')}, "
+                    f"market CLV {(f'{sum(mm) / len(mm):+.2f}%' if mm else '-')}, "
+                    f"beat close {(f'{100 * sum(1 for c in ec if c > 0) / len(ec):.0f}%' if ec else '-')} "
+                    f"(priced {len(ec)} of {len(xs)})")
+        h = len(items) // 2
+        print(f"  {label}: {len(items)} plays, {len({r['gd'][0] for r, _ in items})} games")
+        print(f"     all          {one(items)}")
+        if len(items) >= 2:
+            print(f"     first half   {one(items[:h])}")
+            print(f"     second half  {one(items[h:])}")
+
+    bot = [(by[k], a["net_dec"]) for k, a in placed.items() if a.get("source") == "bot" and k in by and a.get("net_dec")]
+    tier = {k: a.get("tier") for k, a in placed.items() if a.get("source") == "bot"}
+    man = [(by[k], a["net_dec"]) for k, a in placed.items() if a.get("source") != "bot" and k in by and a.get("net_dec")]
+    print(f"{LANE} PRICING SPLIT (Dec 7: fair or better vs below fair but alert or better; manual apart; all signals)")
+    stats([x for x in bot if tier.get(gkey(x[0])) == "FAIR_OR_BETTER"], "BOT FILLS - FAIR OR BETTER")
+    stats([x for x in bot if tier.get(gkey(x[0])) == "ALERT_OR_BETTER"], "BOT FILLS - BELOW FAIR, ALERT OR BETTER")
+    stats(man, "MANUAL HARD ROCK PLAYS")
+    valid = [r for r in rows if r.get("status") in ("to_bot", "pushed", "below_fair", "cap") and r.get("hr_dec")]
+    stats([(r, r["hr_dec"]) for r in valid], "EVERY VALID SIGNAL at its alert price (filled or not)")
+    done = {gkey(x[0]) for x in bot + man}
+    stats([(r, r["hr_dec"]) for r in valid if gkey(r) not in done], "SIGNALS NOT PLAYED (missed) at the alert price")
 
 
 def wake_executor():
