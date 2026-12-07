@@ -161,9 +161,10 @@ jobs:
           # repo variable says. Ships off; Peter flips EXEC_12K_LIVE.
           EXEC_12K_LIVE: ${{ vars.EXEC_12K_LIVE || 'off' }}
           # Dec 6 (Peter): BM1 bot lane - Board + Move at Pinnacle fair or better, remainder rests on Novig.
-          # Dec 7 (Peter's ruling, via Muse): OFF - BM1 is manual-only, every trigger is pushed to Peter.
-          # Was on by default Dec 6 11:50 ET - Dec 7. $100 to win, 10 a day (shared with BM1's manual alerts).
-          EXEC_BM1_LIVE: ${{ vars.EXEC_BM1_LIVE || 'off' }}
+          # ON again Dec 7 7:25 AM ET (Peter: "I didn't want this off. I want it in" - manual only for Hard Rock, "not
+          # if fair or better in other exchanges"). Off ~6:58-7:30 AM Dec 7 from a misread ruling relayed via Muse.
+          # Repo variable EXEC_BM1_LIVE=off turns it off. $100 to win, 10 a day (shared with BM1's manual alerts).
+          EXEC_BM1_LIVE: ${{ vars.EXEC_BM1_LIVE || 'on' }}
           EXEC_BM1_DAILY_RISK: ${{ vars.EXEC_BM1_DAILY_RISK || '1300' }}
           EXEC_BM1_MAX_PLAYS: ${{ vars.EXEC_BM1_MAX_PLAYS || '10' }}
           # Nov 25: EXEC_DOGS_DAILY_RISK and EXEC_NCS_DAILY_RISK were NOT passed here, so both ran on

@@ -1754,8 +1754,9 @@ def k12_gate(risk, key=None):
 # The trigger is board_move.py's (Bets Board money + Pinnacle 1.5-pt move in 30 min + Hard Rock 1.5 behind,
 # pre-game, one per game-direction, Peter's manual holds and tracker checked). The watcher records the flag; this lane
 # prices it. The ALERT NUMBER is Pinnacle's no-vig fair at the flag, so the shared price gate takes nothing worse.
-# OFF from Dec 7 (Peter's ruling, via Muse: BM1 is manual-only); it was on by workflow default Dec 6 11:50 ET - Dec 7.
-# The repo variable EXEC_BM1_LIVE=on would turn it on. Off, the lane logs WOULD PLACE and places nothing.
+# ON by workflow default (Peter, Dec 6 11:50 "leave it all on"; again Dec 7 7:25 AM "I didn't want this off. I want
+# it in" - Hard Rock-only is his manual play, a bot book at fair or better is the bot's). Briefly off Dec 7 ~7:00 AM
+# from a misread ruling. The repo variable EXEC_BM1_LIVE=off turns it off. Off, the lane logs WOULD PLACE only.
 BM1_LIVE = (os.environ.get("EXEC_BM1_LIVE") or "off").strip().lower() == "on"   # money switch (repo variable; Peter flips it)
 BM1_UNIT = 100.0          # "$100 to win": to win $100 at minus, risk $100 at plus (live_stake, as every lane)
 BM1_DAILY_RISK = float(os.environ.get("EXEC_BM1_DAILY_RISK", "") or "1300")   # 10 plays at the -130 price cap
