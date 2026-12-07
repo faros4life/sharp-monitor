@@ -632,10 +632,15 @@ def dec_of(american):
     return 1 + (a / 100 if a > 0 else 100 / -a) if a else None
 
 
-def bot_placements(orders, rows):
+def bot_placements(orders, rows, fills=None):
     """Dec 6 (Peter: the 30-play review counts the bot's BM1 bets too). Every BM1 order in the private registry with a
     FILLED leg, as a placed entry at its after-fee price: a take at the price it filled at, a filled Novig bid at the
-    alert number it rested at (Pinnacle's fair). Matched to the flag by the executor's own key. No stakes copied."""
+    alert number it rested at (Pinnacle's fair). Matched to the flag by the executor's own key. No stakes copied.
+    A Novig bid's fill is NOT written back onto its order row - the home runner's read lands in the registry's fills
+    store, keyed by venue order id and carrying the client id - so a bid also counts as filled when that store says
+    FILLED or PARTIAL for its client id (Dec 6: BM1's 10-minute re-posts make Novig bids its main way in)."""
+    filled_cids = {str((v or {}).get("client_id") or k) for k, v in (fills or {}).items()
+                   if str((v or {}).get("state") or "").upper() in ("FILLED", "PARTIAL")}
     by_key = {flag_key(r): r for r in rows}
     out = []
     for o in orders or []:
@@ -649,7 +654,7 @@ def bot_placements(orders, rows):
         rest = o.get("live_rest") or {}
         if took:
             d, venue = dec_of(o.get("live_px_price_after_fee") or o.get("fill_price_after_fee")), took[0].get("book")
-        elif float(rest.get("filled_stake") or 0) > 0:
+        elif float(rest.get("filled_stake") or 0) > 0 or str(rest.get("order_id") or "") in filled_cids:
             d, venue = dec_of(o.get("alert_price_after_fee")), rest.get("book")
         else:
             continue                       # nothing filled (yet): not a placed play
@@ -678,7 +683,7 @@ def merge_bot_placements(rows):
         have = {gkey(json.loads(x)) for x in open(PLACED) if x.strip()}
     except FileNotFoundError:
         have = set()
-    new = [p for p in bot_placements(d.get("orders"), rows) if gkey(p) not in have]
+    new = [p for p in bot_placements(d.get("orders"), rows, d.get("fills")) if gkey(p) not in have]
     if new:
         with open(PLACED, "a") as fh:
             for p in new:
