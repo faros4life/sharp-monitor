@@ -328,6 +328,7 @@ HR1_FLAG_TOTAL_DEAD = (145.0, 155.0)    # inclusive: no flag on a total in this 
 # cut -111..-119 cell keeps grading; review it pooled with the totals cell (~16 Jan 2027), bar on the restore side.
 # Basis: his placed HR1 fills, 35 games - -111..-119 went 4-10, -110 or better 13-9.
 HR1_FLAG_PRICE = (-110.0, -101.0)       # inclusive, after fee
+HR1_FLAG_SPREADS_OFF = True             # Dec 7 (Peter): HR1 pushes totals UNDERS only; spreads graded, never flagged
 
 
 def hr1_flag(a):
@@ -380,6 +381,12 @@ def hr1_flag(a):
     """
     ok, why = hr1(a)
     why = list(why)
+    if a.get("kind") == "spr" and HR1_FLAG_SPREADS_OFF:
+        # Dec 7 (Peter, 7:41 AM: "turn HR1 spreads off"). Flag-only, like every cut here: spreads stay in hr1()'s
+        # pool, so they keep being recorded and graded for any later review. Basis: backtest flag spreads 21-18,
+        # +3.1% n39 (first half +24.3%, second half -19.4%) against totals 29-10 +42.9% n39; his live HR1 spreads
+        # 8-10 by game, -22.0% (Nov 18 - Dec 5).
+        why.append("HR1 spreads off (Peter, Dec 7) - not flagged")
     ld = lead_min(a)
     if ld is None or ld < HR1_FLAG_MIN_LEAD:
         why.append(f"under {HR1_FLAG_MIN_LEAD} min before tip (flag floor; pool floor is {HR1_MIN_LEAD})")
