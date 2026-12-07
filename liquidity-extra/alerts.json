@@ -1,6 +1,191 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-07T15:00:54Z",
+   "base_depth": 105340,
+   "best_price": 0.845,
+   "best_price_american": -545,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.85,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-07",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 5674,
+     "new_this_side": 45815,
+     "other_side": 13813,
+     "other_side_all_levels": 22633,
+     "ratio": 2.5,
+     "this_side": 34283,
+     "this_side_all_levels": 149976
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "LAM (0)",
+     "price": 0.845,
+     "this_side": 3406
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 18920.75,
+    "volume_24h_fp": 19198.58,
+    "volume_fp": 19263.46
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 34.9,
+    "volume_24h_fp": 52.58,
+    "volume_fp": 34.9
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 18885.850000000002,
+    "volume_24h_fp": 19146.0,
+    "volume_fp": 19228.559999999998
+   },
+   "fade_price": 0.16,
+   "first_seen_utc": "2026-12-07T14:50:26Z",
+   "game": "East Texas A&M vs Lamar",
+   "game_surge_books": [],
+   "game_x": 1.83,
+   "key": "kalshi|KXNCAAMBGAME-26DEC07ETAMLAM|ml|1",
+   "lead_min": 539,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 45815,
+   "new_x": 3.38,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 18920.75,
+      "volume_24h_fp": 19198.58,
+      "volume_fp": 19263.46
+     },
+     "game_normal": 81957,
+     "game_x": 1.83,
+     "normal": 13570,
+     "now": 149976,
+     "type": "ML",
+     "x": 11.05
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 687654.0,
+      "volume": 855661.0
+     },
+     "game_normal": 3489,
+     "game_x": 1.62,
+     "normal": 2302,
+     "now": 5658,
+     "type": "ML",
+     "x": 2.46
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.85,
+   "price_american": -567,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.85,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -650
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -650
+    },
+    "betrivers": {
+     "point": null,
+     "price": -715
+    },
+    "bovada": {
+     "point": null,
+     "price": -750
+    },
+    "circasports": {
+     "point": null,
+     "price": -650
+    },
+    "draftkings": {
+     "point": null,
+     "price": -650
+    },
+    "fanatics": {
+     "point": null,
+     "price": -700
+    },
+    "fanduel": {
+     "point": null,
+     "price": -650
+    },
+    "kalshi": {
+     "point": null,
+     "price": -567
+    },
+    "lowvig": {
+     "point": null,
+     "price": -650
+    },
+    "novig": {
+     "point": null,
+     "price": -545
+    },
+    "polymarket": {
+     "point": null,
+     "price": -567
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -567
+    },
+    "prophetx": {
+     "point": null,
+     "price": -580
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -650
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC07ETAMLAM-LAM"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Lamar",
+   "side_label": "Lamar",
+   "size_x": 11.05,
+   "start_source": "odds",
+   "start_utc": "2026-12-08T00:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig"
+   ],
+   "teams": [
+    "East Texas A&M",
+    "Lamar"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-06T23:30:35Z",
    "base_depth": 33310,
    "best_price": 0.66,
