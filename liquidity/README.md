@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 7, 7:51 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 19.
+Updated Mon Dec 7, 7:55 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 19.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -77,7 +77,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 6 9:45AM | NFL | Cincinnati Bengals @ Cleveland Browns | spread: CIN -7.5 (7.5) | novig | $26k | +108 | ✅ kalshi |  | -1.0c |  | L |
 | Dec 6 9:45AM | NFL | Detroit Lions @ Atlanta Falcons | spread: ATL +6.5 (6.5) | novig | $29k | -100 | ✅ kalshi,prophetx |  | +0.0c |  | L |
 | Dec 6 9:45AM | NFL | Jacksonville Jaguars @ Chicago Bears | spread: CHI -3.5 (-3.5) | novig | $91k | +120 |  |  | +0.5c |  | W |
-| Dec 6 9:45AM | NFL | Dallas vs Seattle | moneyline: Seattle | kalshi | $411k | -270 | ✅ novig,prophetx |  | -1.0c | yes | pending |
+| Dec 6 9:45AM | NFL | Dallas vs Seattle | moneyline: Seattle | kalshi | $411k | -270 | ✅ novig,prophetx |  | -2.0c | yes | pending |
 | Dec 6 9:31AM | NFL | Green Bay Packers at New Orleans Saints | spread: Green Bay Packers -6 (-6) | prophetx | $33k | -100 |  |  | +1.7c | yes | W |
 | Dec 6 9:05AM | NFL | Green Bay vs New Orleans: Total Points | total: Over 44.5 points | kalshi | $65k | -100 | ✅ prophetx | ✅ | +4.0c | yes | W |
 | Dec 6 9:05AM | NFL | San Francisco vs New York G: Spread | spread: San Francisco wins by over 7.5 points | kalshi | $177k | +108 | ✅ novig |  | -1.0c | yes | W |
