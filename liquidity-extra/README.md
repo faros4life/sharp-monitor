@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 7, 11:10 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 9.
+Updated Mon Dec 7, 11:20 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 9.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -11,7 +11,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 7 10:50AM | NCAAB | Indiana vs Iowa | moneyline: Indiana | kalshi | $59k | +108 |  |  | +0.0c |  | pending |
-| Dec 7 10:04AM | NCAAB | East Texas A&M vs Lamar | moneyline: Lamar | kalshi | $46k | -567 |  |  | +0.0c |  | pending |
+| Dec 7 10:04AM | NCAAB | East Texas A&M vs Lamar | moneyline: Lamar | kalshi | $46k | -567 |  |  | -1.0c |  | pending |
 | Dec 6 6:30PM | NCAAB | North Carolina State @ Tennessee | moneyline: TENN (0) | novig | $29k | -194 | ✅ kalshi |  | +0.5c |  | L |
 | Dec 6 1:30PM | NCAAB | NC St. vs Tennessee | moneyline: Tennessee | kalshi | $27k | -194 |  |  | +0.0c |  | L |
 | Dec 6 12:40PM | NCAAB | Rider vs Niagara | moneyline: Niagara | kalshi | $107k | -233 | ✅ novig |  | +0.0c |  | W |
