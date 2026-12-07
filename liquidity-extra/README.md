@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 7, 6:20 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 12.
+Updated Mon Dec 7, 6:30 PM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 13.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,8 +10,9 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 7 6:10PM | NCAAB | Indiana vs Iowa | moneyline: Iowa | kalshi | $104k | -113 | ✅ novig,prophetx |  | +0.0c |  | pending |
-| Dec 7 6:00PM | NCAAB | East Texas A&M @ Lamar | moneyline: LAM (0) | novig | $35k | -525 | ✅ kalshi |  | +0.0c |  | pending |
+| Dec 7 6:30PM | NCAAB | FDU vs Fordham: Point Total | total: Over 144.5 points | kalshi | $42k | +108 |  |  | +0.0c |  | pending |
+| Dec 7 6:10PM | NCAAB | Indiana vs Iowa | moneyline: Iowa | kalshi | $104k | -113 | ✅ novig,prophetx |  | +1.0c |  | pending |
+| Dec 7 6:00PM | NCAAB | East Texas A&M @ Lamar | moneyline: LAM (0) | novig | $35k | -525 | ✅ kalshi |  | -0.5c |  | pending |
 | Dec 7 12:30PM | NCAAB | Florida Gulf Coast vs Loyola Marymount | moneyline: Loyola Marymount | kalshi | $27k | -285 |  |  | +0.0c |  | pending |
 | Dec 7 10:50AM | NCAAB | Indiana vs Iowa | moneyline: Indiana | kalshi | $59k | +108 |  |  | -1.0c |  | pending |
 | Dec 7 10:04AM | NCAAB | East Texas A&M vs Lamar | moneyline: Lamar | kalshi | $46k | -567 |  |  | -1.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 1 8:20AM | NCAAB | South Carolina @ North Carolina State | moneyline: NCSU (0) | novig | $28k | -335 | ✅ kalshi |  | +0.5c | yes | L |
 | Dec 1 8:20AM | NCAAB | Boston College @ Georgia | moneyline: UGA (0) | novig | $32k | -388 |  |  | -0.5c | yes | L |
 | Dec 1 8:20AM | NCAAB | Tennessee Tech vs Middle Tennessee | moneyline: Tennessee Tech | kalshi | $35k | -150 |  |  | -1.0c |  | W |
-| Dec 1 3:40AM | NCAAB | Southern Indiana vs West Georgia | moneyline: Southern Indiana | kalshi | $78k | +127 | ✅ novig |  | -2.0c | yes | L |
