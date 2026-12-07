@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""12K lane: NFL 12K all-three-books ML trigger, spread play, 12-24h first print. Offline.
+"""12K lane: NFL 12K all-three-books ML trigger, spread play, 4-48h first print (12-24h until Dec 6). Offline.
 
 Peter's decision, 28 Nov 2026, and his instruction when commissioning it: "build it but don't turn
 it on." So the first thing asserted is that it ships OFF, and the second is that the one input that
@@ -137,9 +137,10 @@ def _row(game, side, lead_min, teams=None, market="moneyline", alerted="2026-11-
 
 _t0 = datetime(2026, 11, 27, 23, 0, tzinfo=timezone.utc)
 _G, _T = "Chicago Bears vs Detroit Lions", ["Chicago Bears", "Detroit Lions"]
-# the window: 12h inclusive, 24h EXCLUSIVE. Peter's relay said my old 1440-inclusive test "matched"
-# the spec; it did not, and one minute is one play, so the boundary is pinned here both ways.
-for _lead, _want in ((719, 0), (720, 1), (1439, 1), (1440, 0), (1441, 0), (300, 0)):
+# the window: Dec 6 (Peter, "Add both") 4h inclusive, 48h EXCLUSIVE - was 12h/24h. Pinned both ways at both ends,
+# and the old band's edges (719, 1440, 1441) are now inside it.
+for _lead, _want in ((239, 0), (240, 1), (300, 1), (719, 1), (720, 1), (1439, 1), (1440, 1), (1441, 1),
+                     (2879, 1), (2880, 0), (2881, 0), (100, 0)):
     _p, _ = ex.k12_select([_row(_G, "Detroit Lions", _lead, teams=_T),
                             _row(_G, "Detroit Lions", _lead, teams=_T, market="spread")], _t0)
     ok(f"a {_lead}-minute lead selects {_want}", len(_p) == _want, len(_p))
@@ -459,6 +460,15 @@ ok("a DIRECT row is preferred over an earlier MIRRORED row (Peter, 28 Nov)",
    [(s.get("line"), s.get("k12_spread_source")) for s in _selp])
 ok("...and the docstring states that two-tier rule rather than a single ordering",
    "direct-first, earliest within each tier" in ex.k12_spread_play.__doc__)
+
+# Dec 6: the widened band - constants, band labels, and the band riding into the ledger row
+ok("band is 4h..48h (minutes 240..2880)", (ex.K12_LEAD_LO, ex.K12_LEAD_HI) == (240.0, 2880.0))
+ok("band labels", [ex.k12_band(m) for m in (200, 240, 719, 720, 1439, 1440, 2879, 2880)] ==
+   ["under 4h", "4-12h", "4-12h", "12-24h", "12-24h", "24-48h", "24-48h", "48h+"])
+ok("the play and the ledger row carry the band", '"k12_band": k12_band(x.get("k12_lead_min"))' in SRC
+   and '"k12_band": (p.get("k12_band") if p.get("source") == "12k" else None)' in SRC)
+ok("sizing and caps unchanged by the widening", ex.K12_UNIT == 200.0 and ex.K12_MAX_PLAYS == 5
+   and ex.K12_DAILY_RISK == 1200.0)
 
 print(f"\n{len(RAN) - len(FAILED)} passed, {len(FAILED)} failed")
 sys.exit(1 if FAILED else 0)

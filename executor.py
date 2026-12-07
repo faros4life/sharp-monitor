@@ -1314,7 +1314,13 @@ NCS_MIN_LEAD = 240          # minutes: the 4h+ condition the board's v3 PLAY rul
 NCS_BOOK = "kalshi"
 NCS = {"risk": 0.0, "keys": set(), "known": False}
 
-# ---------------------------------------------------------------- 12K (NFL 12K, 12-24h lead)
+# ---------------------------------------------------------------- 12K (NFL 12K, 4-48h lead since Dec 6)
+# Dec 6, 2026 (Peter, relayed by Muse: "We need to add 24-48 back... too small", "We need to add that in too"; then
+# to Claude, "Add both"): the auto-place band widens from 12-24h to 4-48h - the 4-12h, 12-24h and 24-48h bands
+# combined. Trigger, first-side rule, sizing and caps UNCHANGED. Under 4h stays OUT (the 1-4h backtest cell was the
+# one negative cell, -0.142/play n12) and 48h+ has no prints. Every play carries k12_band so each band is graded on
+# its own. Basis noted at the ruling: backtest 4-12h +0.340 n21, 12-24h +0.338 n47, 24-48h +0.021 n8; forward 12-24h
+# +0.443 n11, 24h+ -0.292 n14 (flagged to Peter before he ruled; his call).
 # Peter's decision, 28 Nov 2026, relayed as a written spec: make the 12K 12K subset a live bot
 # lane. SCOPE is exactly that subset - NFL 12K spread plays, first side only, whose FIRST qualifying
 # print falls 12-24h before the start. Every other 12K print stays alert-only/manual, and the paper
@@ -1356,7 +1362,13 @@ K12_MIN_MONEY = float(os.environ.get("EXEC_12K_MIN_MONEY", "") or "12000")    # 
 # said my earlier 719/720/1440/1441 boundary tests "match this" - they did not: the old code and
 # test admitted exactly 1440 (24h on the nose). Written to the spec, and the test now pins 1439 in
 # and 1440 OUT. One minute, one play, so it is worth the correction rather than the assumption.
-K12_LEAD_LO, K12_LEAD_HI = 720.0, 1440.0
+K12_LEAD_LO, K12_LEAD_HI = 240.0, 2880.0   # Dec 6 (Peter): 4h <= lead < 48h (was 720/1440); high end still EXCLUSIVE
+
+
+def k12_band(lead_min):
+    """The band a first print's lead falls in, for band-by-band grading (Dec 6 ruling)."""
+    h = (lead_min or 0) / 60.0
+    return "under 4h" if h < 4 else "4-12h" if h < 12 else "12-24h" if h < 24 else "24-48h" if h < 48 else "48h+"
 K12_LEAGUE = "NFL"
 K12 = {"risk": 0.0, "keys": set(), "known": False}
 
@@ -1576,7 +1588,7 @@ def k12_select(rows, now):
     qualifying print on the opposite side is skipped, not played. Matching is across book dialects,
     so "Chicago vs Detroit" and "Chicago Bears vs Detroit Lions" are the same play.
 
-    The 12-24h test is applied to THAT first print's own lead, not to now: a play whose first
+    The lead test (4-48h since Dec 6; 12-24h before) is applied to THAT first print's own lead, not to now: a play whose first
     qualifying print was 30h out does not become eligible by being re-read at 20h. The high end is
     EXCLUSIVE (lead < 24h), per the registered spec."""
     elig = [x for x in (rows or []) if isinstance(x, dict) and not x.get("artifact")
@@ -1669,14 +1681,16 @@ def k12_plays(now):
              "alert_utc": x.get("k12_trigger_utc") or x.get("alerted_utc"),
              "rules": {"verdict": "AGREE", "gate": None,
                        "reason": "12K (NFL, $12k+ this-side depth on Kalshi+Novig+ProphetX on the "
-                                 "ML print, first print 12-24h out, spread played)"},
+                                 "ML print, first print 4-48h out, spread played)"},
              "k12_entry": {"alert_utc": x.get("k12_trigger_utc") or x.get("alerted_utc"),
                            "book_key": x.get("book"),
                            "price_after_fee": x.get("price_american"),
                            "alert_price_raw": x.get("price_american"),
                            "point": x.get("line"), "line": x.get("line"),
                            "sport": x.get("league"), "bet": None,
-                           "k12_spread_source": x.get("k12_spread_source")}}
+                           "k12_spread_source": x.get("k12_spread_source")},
+             # Dec 6: the band travels with the play and into the ledger row, so each band is graded on its own
+             "k12_lead_min": x.get("k12_lead_min"), "k12_band": k12_band(x.get("k12_lead_min"))}
         k = derive_key(p)
         if not k:
             skipped += 1
@@ -8157,6 +8171,8 @@ def ledger_row(r, run_start):
             "live_px_price_after_fee": lv.get("am"), "live_px_line": lv.get("line"), "live_book": lv.get("book"),
             # Nov 25 (Peter): Dogs gate version and give-back (alert after-fee vs order price after-fee, in cents;
             # the order is a limit, so a fill can only be at this price or better). Logging only.
+            "k12_band": (p.get("k12_band") if p.get("source") == "12k" else None),   # Dec 6: graded band by band
+            "k12_lead_min": (p.get("k12_lead_min") if p.get("source") == "12k" else None),
             "dogs_gate": (DOGS_GATE_VERSION if dogs_strict(p) else None),
             "dogs_tol_cents": (DOGS_TOL_CENTS if dogs_strict(p) else None),
             "dogs_giveback_cents": (dogs_giveback_cents(e.get("price_after_fee"), lv.get("am"))
