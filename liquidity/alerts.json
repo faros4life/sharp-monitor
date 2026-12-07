@@ -1,6 +1,204 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-07T08:29:52Z",
+   "base_depth": 30977,
+   "best_price": 0.49,
+   "best_price_american": 104,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "prophetx",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.4926,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 5,
+   "date": "2026-12-07",
+   "depth_by_book": {
+    "kalshi": {
+     "heavier_side": true,
+     "label": "NOT Seattle wins by over 6.5 points",
+     "price": 0.5,
+     "this_side": 1523287
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "DAL +6.5 (-6.5)",
+     "price": 0.49,
+     "this_side": 79197
+    },
+    "prophetx": {
+     "new_other_side": 28,
+     "new_this_side": 36188,
+     "other_side": 64497,
+     "other_side_all_levels": 64497,
+     "ratio": 1.0,
+     "this_side": 67165,
+     "this_side_all_levels": 67165
+    }
+   },
+   "ex_stats_alert": null,
+   "ex_stats_change": null,
+   "ex_stats_first": null,
+   "fade_price": 0.5122,
+   "first_seen_utc": "2026-12-07T08:24:56Z",
+   "game": "Dallas Cowboys at Seattle Seahawks",
+   "game_surge_books": [],
+   "game_x": 1.76,
+   "key": "prophetx|{\"line\": 6.5, \"px_event\": 1700053028, \"px_market\": 223, \"side\": \"0\"}",
+   "lead_min": 1005,
+   "league": "NFL",
+   "line": 6.5,
+   "market": "spread",
+   "new_money": 36188,
+   "new_x": 0.78,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 380316.45,
+      "volume_24h_fp": 208362.29,
+      "volume_fp": 391081.76
+     },
+     "game_normal": 1753605,
+     "game_x": 1.01,
+     "normal": 1468862,
+     "now": 1775672,
+     "type": "SPREAD",
+     "x": 1.21
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 11929561.0,
+      "volume": 12595975.0
+     },
+     "game_normal": 129868,
+     "game_x": 1.05,
+     "normal": 119847,
+     "now": 136438,
+     "type": "SPREAD",
+     "x": 1.14
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 38192,
+     "game_x": 1.76,
+     "normal": 46551,
+     "now": 67165,
+     "type": "SPREAD",
+     "x": 1.44
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.4926,
+   "price_american": 103,
+   "price_rule": "ok",
+   "price_when_first_seen": 0.4926,
+   "prices_by_book": {
+    "betmgm": {
+     "point": 6.5,
+     "price": -105
+    },
+    "betonlineag": {
+     "point": 7.0,
+     "price": -119
+    },
+    "betopenly": {
+     "point": 6.5,
+     "price": 100
+    },
+    "betrivers": {
+     "point": 6.5,
+     "price": -113
+    },
+    "betus": {
+     "point": 7.0,
+     "price": -120
+    },
+    "bovada": {
+     "point": 6.5,
+     "price": -108
+    },
+    "circasports": {
+     "point": 6.5,
+     "price": -115
+    },
+    "draftkings": {
+     "point": 6.5,
+     "price": -108
+    },
+    "fanatics": {
+     "point": 6.5,
+     "price": -110
+    },
+    "fanduel": {
+     "point": 6.5,
+     "price": -105
+    },
+    "kalshi": {
+     "point": 6.5,
+     "price": 100
+    },
+    "lowvig": {
+     "point": 7.0,
+     "price": -115
+    },
+    "mybookieag": {
+     "point": 7.0,
+     "price": -115
+    },
+    "novig": {
+     "point": 6.5,
+     "price": 104
+    },
+    "polymarket": {
+     "point": 6.5,
+     "price": 100
+    },
+    "prophetx": {
+     "point": 6.5,
+     "price": 103
+    },
+    "williamhill_us": {
+     "point": 6.5,
+     "price": -104
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "line": 6.5,
+    "px_event": 1700053028,
+    "px_market": 223,
+    "side": "0"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "kalshi",
+    "novig"
+   ],
+   "second_book_fresh": false,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Dallas Cowboys",
+   "side_label": "Dallas Cowboys +6.5 (+6.5)",
+   "size_x": 1.44,
+   "start_source": "odds",
+   "start_utc": "2026-12-08T01:15:00Z",
+   "surge_books": [],
+   "teams": [
+    "Dallas Cowboys",
+    "Seattle Seahawks"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-07T06:20:57Z",
    "base_depth": 28513,
    "best_price": 0.515,
@@ -563,7 +761,8 @@
      "price": -110
     }
    },
-   "pulled": false,
+   "pulled": true,
+   "pulled_utc": "2026-12-07T08:29:52Z",
    "ref": {
     "market_id": "01a24e1d-a034-7553-82a2-9d3ac92ac5b3",
     "outcome_id": "01a24e1d-a034-7553-82a2-9d420d773061"
@@ -643,9 +842,9 @@
     "volume_fp": 965.58
    },
    "ex_stats_close": {
-    "open_interest_fp": 36414.869999999995,
+    "open_interest_fp": 36648.979999999996,
     "volume_24h_fp": 34794.33,
-    "volume_fp": 39449.78
+    "volume_fp": 39683.89
    },
    "ex_stats_first": {
     "open_interest_fp": 7968.12,
@@ -852,9 +1051,9 @@
     "volume_fp": 998.08
    },
    "ex_stats_close": {
-    "open_interest_fp": 41453.29,
+    "open_interest_fp": 41476.31,
     "volume_24h_fp": 32800.490000000005,
-    "volume_fp": 47281.87
+    "volume_fp": 47304.89
    },
    "ex_stats_first": {
     "open_interest_fp": 17494.9,
@@ -1059,9 +1258,9 @@
     "volume_fp": 1088.28
    },
    "ex_stats_close": {
-    "open_interest_fp": 34930.15,
+    "open_interest_fp": 35012.53,
     "volume_24h_fp": 33377.18,
-    "volume_fp": 39706.85
+    "volume_fp": 39789.23
    },
    "ex_stats_first": {
     "open_interest_fp": 19316.34,
@@ -1635,9 +1834,9 @@
     "volume_fp": 9.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 282316.9,
+    "open_interest_fp": 282578.4,
     "volume_24h_fp": 287218.28,
-    "volume_fp": 303853.88
+    "volume_fp": 304115.38
    },
    "ex_stats_first": {
     "open_interest_fp": 54882.1,
@@ -3961,8 +4160,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.4695,
-   "clv_cents": -1.8,
+   "close_price": 0.4717,
+   "clv_cents": -1.6,
    "confirmed_after_min": 3,
    "date": "2026-12-07",
    "depth_by_book": {
@@ -13285,9 +13484,9 @@
     "volume_fp": 417.97
    },
    "ex_stats_close": {
-    "open_interest_fp": 1857900.1,
+    "open_interest_fp": 1858627.44,
     "volume_24h_fp": 1566501.69,
-    "volume_fp": 2044129.6800000002
+    "volume_fp": 2045932.44
    },
    "ex_stats_first": {
     "open_interest_fp": 423663.69,
@@ -16994,9 +17193,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 379655.13,
+    "open_interest_fp": 380316.45,
     "volume_24h_fp": 208362.29,
-    "volume_fp": 390403.38
+    "volume_fp": 391081.76
    },
    "ex_stats_first": {
     "open_interest_fp": 176091.72,
