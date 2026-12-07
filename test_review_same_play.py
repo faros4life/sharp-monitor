@@ -105,8 +105,10 @@ for x in LIQ:
     gg, tb, i0 = cands[0]
     n += 1
     kd = K(lg, g, "side", str(x["side"]))
-    hit += ex._ledger_same_play(kd, K(lg, gg, "side", tb[i0]))
-    other += ex._ledger_same_play(kd, K(lg, gg, "side", tb[1 - i0]))
+    # Dec 7: the twin is found on the SAME day, so it is asked the way the budget matcher asks once both days are read
+    # (same_day=True) - that is what joins a neutral-site game listed home/away both ways.
+    hit += ex._ledger_same_play(kd, K(lg, gg, "side", tb[i0]), same_day=True)
+    other += ex._ledger_same_play(kd, K(lg, gg, "side", tb[1 - i0]), same_day=True)
 ok(f"every DOGS row with a main-feed twin that day is matched to it ({n} rows, {ambiguous} ambiguous to the twin-finder skipped)", n >= 60 and hit == n, f"{hit}/{n}")
 ok("...and never to the other side of that game", other == 0, other)
 
