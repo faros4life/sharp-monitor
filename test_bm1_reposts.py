@@ -282,11 +282,14 @@ res = run_rest("r1", 360)
 ok("other lanes unchanged: 6 h out rests to T-30", res.get("status") == "placed" and abs(MS[-1] - 330 * 60000) < 3000, MS)
 
 # ---------------------------------------------------------------- 10 wiring (source)
-ok("evaluate: BM1 is priced down to 10 minutes, every other lane at MIN_LEAD_MIN",
-   'if lead < (BM1_MIN_LEAD_MIN if p.get("source") == "bm1" else MIN_LEAD_MIN):' in SRC)
-ok("BM1 branch: no take for a round or a trigger inside MIN_LEAD_MIN",
-   '_rest_only = bool(_round) or (r.get("lead") is not None and r["lead"] < MIN_LEAD_MIN)' in SRC
-   and SRC.count('and r.get("lc") and not _rest_only:') == 2)
+# Dec 7 (Peter, 9:11 AM: "same rules all the way to 5 minutes before the start")
+ok("evaluate: BM1 is priced down to 5 minutes, every other lane at MIN_LEAD_MIN (60)",
+   'if lead < (BM1_REST_STOP_MIN if p.get("source") == "bm1" else MIN_LEAD_MIN):' in SRC and ex.BM1_REST_STOP_MIN == 5.0
+   and ex.MIN_LEAD_MIN == 60.0)
+ok("BM1 branch: only a re-post round is bid-only; a first decision takes, hands off or bids at any lead",
+   '_rest_only = bool(_round)\n' in SRC and SRC.count('and r.get("lc") and not _rest_only:') == 2)
+ok("a BM1 bid still needs 10 minutes (5 of life, gone 5 before the start)", ex.BM1_MIN_LEAD_MIN == 10.0
+   and 'f"under {BM1_MIN_LEAD_MIN:.0f} min to the start: no BM1 bid "' in SRC)
 ok("BM1 branch: the own-bet LIVEKEYS refusal is skipped only for a round",
    'if not _round and (lk in LIVEKEYS or any(same_bet(lk, k) for k in LIVEKEYS)):' in SRC)
 ok("BM1 branch: MANUAL PLAY and NO PLAY alerts are first-decision only",

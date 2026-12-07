@@ -3973,9 +3973,10 @@ def evaluate(p, now, evs_by, mks_by_event, pos, taken=None, held=None):
     lead = (st - now).total_seconds() / 60
     if p.get("late"):
         return dict(out, verdict="SKIP", reason="late (alert tagged late)")
-    # Dec 6 (Peter: late BM1 triggers may bid): BM1 is evaluated down to 10 minutes. Its branch makes anything inside
-    # MIN_LEAD_MIN a Novig BID only, so no lane takes a price later than it did before.
-    if lead < (BM1_MIN_LEAD_MIN if p.get("source") == "bm1" else MIN_LEAD_MIN):
+    # Dec 7 (Peter, 9:11 AM: "i want same rules all the way to 5 minutes before the start"): BM1 is evaluated - take,
+    # manual play or bid, the same rules - down to 5 minutes before the start. The 60-minute cutoff (MIN_LEAD_MIN) is the
+    # other lanes' rule and stays theirs. A Novig bid still needs 10 minutes (5 minutes of life, gone 5 before the start).
+    if lead < (BM1_REST_STOP_MIN if p.get("source") == "bm1" else MIN_LEAD_MIN):
         return dict(out, verdict="SKIP", reason=f"late ({round(lead)} min to start)")
     teams = lm.split_teams(al["game"])
     mtype, side, line, price = bc.parse_bet(al["bet"], teams, al["sport"]) if teams else (None, None, None, None)
@@ -9647,10 +9648,11 @@ def main():
                 r["entry"] = ent = p.get("bm1_entry") or {}
                 trigger_first(r, ent)
                 lk = derive_key(p) or p["play_key"]
-                # Dec 6 (Peter: bids follow fair; late triggers may bid). A RE-POST round (bm1_reposts) and a trigger
-                # inside MIN_LEAD_MIN are Novig BIDS ONLY: no take is priced for them, so the take rule is unchanged.
+                # Dec 6 (Peter: bids follow fair). A RE-POST round (bm1_reposts) is a Novig BID ONLY. Dec 7 (Peter: "same
+                # rules all the way to 5 minutes before the start"): a first decision takes, hands off or bids at any lead
+                # down to 5 minutes - no 60-minute bid-only zone for BM1.
                 _round = int(p.get("bm1_round") or 0)
-                _rest_only = bool(_round) or (r.get("lead") is not None and r["lead"] < MIN_LEAD_MIN)
+                _rest_only = bool(_round)
                 why = [] if BM1_LIVE else ["BM1 lane not switched on (EXEC_BM1_LIVE)"]
                 if BM1_LIVE and bm1_manual_sent(p):
                     why.append("BM1: already sent to Peter as a MANUAL PLAY at Hard Rock - the bot does not bet it")
@@ -9676,7 +9678,7 @@ def main():
                 elif not why and r["verdict"] == "WOULD PLACE" and _rest_only:
                     # its own reason, never "no live book has it": a bot book MAY be at fair here; the rule bids instead
                     r["live"] = {"go": False, "lane": "bm1", "bm1_rest_only": True,
-                                 "why": [f"BM1 bid only ({'re-post round ' + str(_round) if _round else 'under ' + str(int(MIN_LEAD_MIN)) + ' min to the start'}): "
+                                 "why": [f"BM1 bid only (re-post round {_round}): "
                                          f"rests on Novig at Pinnacle's fair, never below the alert price"]}
                 elif not why:
                     r["live"] = {"go": False, "lane": "bm1", "why": ["no live book has the alert number or better"
