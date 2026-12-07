@@ -124,6 +124,10 @@ def read_json(path, timeout=15):
         return None, f"unparseable: {str(ex)[:40]}"
 
 
+def _now_s(now=None):
+    return (now or datetime.now(timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def _cutoff():
     return (datetime.now(timezone.utc) - timedelta(days=KEEP_DAYS)).strftime("%Y-%m-%d")
 
@@ -413,7 +417,9 @@ def invalidate():
     missing from a store that still claimed to be complete, and the daily stop would UNDERCOUNT -
     fail-open on the one guard that caps a losing day. Falling back to a slow, complete Gmail read
     is always the right trade against that."""
-    return _commit(lambda d: d.setdefault("meta", {}).update({"complete_through": ""}))
+    # Dec 7: also stamps WHEN, so a rebuild that started before this invalidation can see it and refuse to assert
+    # completeness over it (assert_complete_since). Additive; complete_through is cleared exactly as before.
+    return _commit(lambda d: d.setdefault("meta", {}).update({"complete_through": "", "invalidated_at": _now_s()}))
 
 
 STRIKE_FIELDS = ("book", "game", "date", "mtype", "label")
@@ -619,7 +625,7 @@ def touch_tokens_complete(now=None):
 
 
 def invalidate_tokens():
-    return _commit(lambda d: d.setdefault("meta", {}).update({"tok_complete_through": ""}))
+    return _commit(lambda d: d.setdefault("meta", {}).update({"tok_complete_through": "", "invalidated_at": _now_s()}))
 
 
 # ------------------------------------------------------- manual notes (Nov 12, Peter: "Phase 1 only")
@@ -1451,3 +1457,90 @@ def lane_of(order_ref, index, venue=None):
     v = _venue(venue)
     claims = {(ln, k) for ven, ln, k in index.get(str(order_ref)) or [] if v is None or ven is None or ven == v}
     return next(iter(claims)) if len(claims) == 1 else None
+
+
+# ------------------------------------------------------------------ Dec 7 (Peter): proactive completeness keeper
+# Night of Dec 6: the TOKEN claim's window (tok_complete_through) is advanced ONLY by the Gmail rebuild inside
+# bot_orders(), and that rebuild only runs when some lane's live order reaches the risk gate. The last rebuild was
+# Dec 2, so the 4-day window ran out at 00:00 UTC Dec 7 = 6:59 PM ET, NBA tip-off; DOGS (which never uses the Gmail
+# fallback) skipped every trigger until another lane happened to rebuild at 04:25 UTC. A GitHub gap of 12+ minutes
+# lapses both claims the same way (19:15 -> 19:30 UTC Dec 7). The keeper below rebuilds proactively and immediately,
+# using the SAME Gmail ledger the rebuild has always used - completeness is still only ever asserted from it.
+
+def claims_health(now=None):
+    """Both completeness claims, read once. None if the store is unreadable (assert nothing about it).
+    days_left: whole UTC days the claim's WINDOW has left (0 = it lapses at the next 00:00 UTC); -1 = already out."""
+    d = load()
+    if d is None:
+        return None
+    now = now or datetime.now(timezone.utc)
+    meta = d.get("meta") or {}
+    cut = (now - timedelta(days=KEEP_DAYS)).strftime("%Y-%m-%d")
+    out = {}
+    for name, tk, ak in (("tokens", "tok_complete_through", "tok_complete_at"),
+                         ("orders", "complete_through", "complete_at")):
+        through = str(meta.get(tk) or "")
+        window_ok = bool(through) and through >= cut
+        fresh = _stamp_fresh(meta.get(ak), now)
+        try:
+            left = (datetime.strptime(through, "%Y-%m-%d").date() + timedelta(days=KEEP_DAYS) - now.date()).days
+        except ValueError:
+            left = -1
+        out[name] = {"through": through, "window_ok": window_ok, "fresh": fresh, "valid": window_ok and fresh,
+                     "days_left": left if window_ok else -1}
+    out["keeper_try_at"] = str(meta.get("keeper_try_at") or "")
+    out["invalidated_at"] = str(meta.get("invalidated_at") or "")
+    return out
+
+
+def keeper_mark_try(now=None):
+    """Record a rebuild ATTEMPT (for the renewal back-off). Best-effort."""
+    stamp = _now_s(now)
+    return _commit(lambda d: d.setdefault("meta", {}).update({"keeper_try_at": stamp}))
+
+
+def assert_complete_since(started, now=None):
+    """Assert BOTH claims complete through today - but only if nothing invalidated the store after `started`
+    (the moment the caller began reading Gmail). Closes the race where another run's failed write invalidates the
+    store while this rebuild is reading, and the rebuild then declares a store complete that is missing that run's
+    order. True only on a confirmed write that was not aborted."""
+    stamp, day = _now_s(now), (now or datetime.now(timezone.utc)).strftime("%Y-%m-%d")
+    aborted = []
+
+    def merge(d):
+        m = d.setdefault("meta", {})
+        if str(m.get("invalidated_at") or "") >= str(started or ""):
+            aborted.append("invalidated during the rebuild")
+            return False
+        m.update({"complete_through": day, "complete_at": stamp, "tok_complete_through": day,
+                  "tok_complete_at": stamp, "keeper_ok_at": stamp})
+    ok = _commit(merge)
+    return bool(ok) and not aborted
+
+
+# DOGS triggers held back by an infrastructure fault, kept until they are placed, decided, or run out of time.
+def dogs_pending():
+    """{play_key: record}. None if the store is unreadable."""
+    d = load()
+    return None if d is None else dict(d.get("dogs_pending") or {})
+
+
+def dogs_pending_update(upsert=None, drop=None):
+    """Upsert records and drop keys in ONE commit. A record already on file keeps its first_skip_utc (the outage
+    start for that play) - an upsert never moves it later. True only on a confirmed write."""
+    upsert = dict(upsert or {})
+    drop = set(drop or ())
+    if not upsert and not drop:
+        return True
+
+    def merge(d):
+        dp = d.setdefault("dogs_pending", {})
+        for k in drop:
+            dp.pop(k, None)
+        for k, rec in upsert.items():
+            cur = dp.get(k) or {}
+            new = dict(cur, **rec)
+            if cur.get("first_skip_utc"):
+                new["first_skip_utc"] = min(str(cur["first_skip_utc"]), str(rec.get("first_skip_utc") or cur["first_skip_utc"]))
+            dp[k] = new
+    return _commit(merge)

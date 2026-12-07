@@ -2500,6 +2500,10 @@ def dogs_plays(now):
     out, skipped = dogs_select(rows, now)
     if skipped:
         LOG.append(f"DOGS: {skipped} qualifying row(s) skipped - bet string not readable (never guessed)")
+    try:
+        out = out + dogs_pending_plays(now, {p["play_key"] for p in out})
+    except Exception as ex:   # the fresh triggers above are never lost to a pending-store problem
+        LOG.append(f"DOGS pending unreadable: {type(ex).__name__}")
     return out
 
 
@@ -5402,7 +5406,294 @@ def dogs_no_gmail(cands, where):
         return cands
     LOG.append(f"DOGS: {n} candidate(s) skipped this run at the {where} - the private store cannot answer, and DOGS "
                f"never uses the Gmail fallback")
+    for p in cands:   # Dec 7 (Peter): held back, not lost - kept on file and retried the moment the store answers
+        if dogs_strict(p) and p.get("play_key"):
+            DOGS_HELD.setdefault(p["play_key"], p)
     return [p for p in cands if not dogs_strict(p)]
+
+
+# ---------------------------------------------------------------- Dec 7 (Peter): no more silent DOGS misses
+# "My number one priority is capturing valid Dogs triggers and executing without unnecessary delay." Night of Dec 6
+# DOGS skipped Pacers ML +104 and Raptors -6.5 +108 because the duplicate-check record could not answer from 6:59 PM
+# to 11:25 PM ET (registry.claims_health() has the cause). Three parts, none of which loosens a guard:
+#   1. KEEPER - after every run (never before a trigger is handled) the record is rebuilt from the same Gmail ledger
+#      that has always been the authority: at once when either claim has lapsed, daily in the quiet hours, and on
+#      any run when a claim's window is down to its last day. The 4-day cliff can no longer be reached.
+#   2. HELD TRIGGERS - a DOGS trigger the store cannot clear is kept on file (registry dogs_pending) instead of being
+#      dropped. When the store answers again it re-enters as an ordinary DOGS candidate with the attempt time it lost
+#      to the outage given back (the lane's 30 minutes of live attempts, counted only while the store was up). Every
+#      normal guard still decides it: dedupe, other-side conflict, manual holds, the kill bar, the $ limits, and the
+#      alert-number-or-better price rule.
+#   3. RECHECK - a run whose keeper brings the store back while triggers are held asks the workflow for one more
+#      pass at once (EXEC_RECHECK_FILE), so a held trigger is retried seconds after recovery, not at the next tick.
+# A held trigger that ends without an order gets ONE ntfy notice (never Telegram, which stays live plays only) with
+# the reason and how long the outage lasted.
+DOGS_HELD = {}          # play_key -> play, held back THIS run because the store could not answer
+DOGS_PENDING_IN = {}    # play_key -> record, held triggers re-entered as candidates THIS run
+DOGS_PENDING_GONE = {}  # play_key -> (record, reason), held triggers out of time - notify once and drop
+RUN = {"results": None, "keeper": None, "now": None}
+KEEPER_QUIET_UTC = (8, 16)        # 3:00-10:59 AM ET: the daily renewal runs here, never at tip-off
+KEEPER_RENEW_RETRY_MIN = 30       # a failed QUIET renewal is retried every 30 min; a lapsed claim is retried every run
+DOGS_HELD_REASON = "the duplicate-check record could not answer"
+
+
+def keeper_need(h, now):
+    """None, or why the record should be rebuilt NOW. h = registry.claims_health()."""
+    if not h:
+        return None                          # store unreadable: nothing can be written either
+    t, o = h["tokens"], h["orders"]
+    if not t["valid"] or not o["valid"]:
+        return "recover"                     # lapsed (4-day window, a 12-min GitHub gap, an invalidation)
+    if min(t["days_left"], o["days_left"]) <= 1:
+        return "expiring"                    # backstop if the quiet-hours renewal kept failing
+    if KEEPER_QUIET_UTC[0] <= now.hour < KEEPER_QUIET_UTC[1] and min(t["through"], o["through"]) < now.strftime("%Y-%m-%d"):
+        last = iso_t(h.get("keeper_try_at"))
+        if not last or now - last >= timedelta(minutes=KEEPER_RENEW_RETRY_MIN):
+            return "renew"
+    return None
+
+
+def gmail_backfill(M, days=None, now=None):
+    """Rebuild the private store from the 'Bets LIVE:' ledger emails - the same read bot_orders() does on its
+    Gmail path - and assert completeness only if nothing invalidated the store meanwhile. Counts only.
+    Returns {"ok", "why", "emails", "rows", "tokens", "rows_only_in_gmail", "tokens_only_in_gmail"}."""
+    days = days or registry.KEEP_DAYS
+    now = now or datetime.now(timezone.utc)
+    started = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    out = {"ok": False, "why": "", "emails": 0, "rows": 0, "tokens": 0, "rows_only_in_gmail": 0, "tokens_only_in_gmail": 0}
+    since = (now - timedelta(days=days)).strftime("%d-%b-%Y")
+    typ, data = M.uid("SEARCH", None, "SUBJECT", '"Bets LIVE:"', "SINCE", since)
+    if typ != "OK":
+        out["why"] = "Gmail search failed"
+        return out
+    rows, toks = [], set()
+    uids = data[0].split() if data and data[0] else []
+    raws = []
+    # ONE FETCH per 50 emails instead of one per email: the real rebuild fetched 169-178 emails one round trip at a
+    # time (36-99 s). Fails closed if Gmail returns fewer messages than were asked for.
+    for i in range(0, len(uids), 50):
+        chunk = uids[i:i + 50]
+        typ, d = M.uid("FETCH", b",".join(chunk), "(RFC822)")
+        got = [x[1] for x in (d or []) if isinstance(x, tuple) and len(x) > 1 and x[1]]
+        if typ != "OK" or len(got) != len(chunk):
+            out["why"] = "Gmail fetch failed or incomplete"
+            return out
+        raws.extend(got)
+    for raw in raws:
+        subj = str(email.header.make_header(email.header.decode_header(email.message_from_bytes(raw).get("Subject") or "")))
+        if not subj.startswith("Bets LIVE:"):
+            continue
+        txt = body_text(raw)
+        i = txt.rfind("LEDGER (machine-readable")
+        if i < 0:
+            out["why"] = "a live email without its ledger"
+            return out
+        toks.update(TOKRE.findall(txt))
+        got, _ = json.JSONDecoder().raw_decode(txt[txt.index("[", i):])
+        rows.extend(got)
+        out["emails"] += 1
+    out["rows"], out["tokens"] = len(rows), len(toks)
+    try:   # evidence for retiring Gmail: what the ledger held that the store did not (counts only)
+        d0 = registry.load() or {}
+        have_c = {str(o.get("_rid") or registry._rid(o)) for o in d0.get("orders") or [] if (o.get("_rid") or registry._rid(o))}
+        out["rows_only_in_gmail"] = len({str(registry._rid(r)) for r in rows if registry._rid(r)} - have_c)
+        out["tokens_only_in_gmail"] = len(toks - set((d0.get("handled") or {}).keys()))
+    except Exception:
+        pass
+    if not (registry.put_rows(rows) and registry.put_tokens(toks)):
+        registry.invalidate()
+        registry.invalidate_tokens()
+        out["why"] = "store write failed"
+        return out
+    if not registry.assert_complete_since(started):
+        out["why"] = "the store was invalidated during the rebuild - not asserted, next run retries"
+        return out
+    out["ok"] = True
+    return out
+
+
+def keeper(now=None, imap_factory=None):
+    """Rebuild the record if keeper_need() says so. Returns None (nothing needed) or the gmail_backfill() result."""
+    now = now or datetime.now(timezone.utc)
+    if not registry.enabled():
+        return None
+    need = keeper_need(registry.claims_health(now), now)
+    if not need:
+        return None
+    try:
+        registry.keeper_mark_try(now)
+    except Exception:
+        pass
+    M = (imap_factory or _LazyIMAP)()
+    try:
+        res = gmail_backfill(M, now=now)
+    except Exception as ex:
+        res = {"ok": False, "why": f"{type(ex).__name__}"}
+    finally:
+        try:
+            M.close()
+        except Exception:
+            pass
+    res["need"] = need
+    return res
+
+
+def _et(t):
+    try:
+        return (t - timedelta(hours=5)).strftime("%-I:%M %p ET")
+    except Exception:
+        return "?"
+
+
+def _held_used_min(rec, now):
+    """Attempt-minutes this held trigger has already had while the store was answering."""
+    used = float(rec.get("used_min") or 0.0)
+    res = iso_t(rec.get("resume_utc"))
+    if res:
+        used += max(0.0, (now - res).total_seconds() / 60.0)
+    return used
+
+
+def dogs_pending_plays(now, have):
+    """Held DOGS triggers that may be tried this run, as ordinary DOGS candidates. A held trigger is OUT of time once
+    its game is inside the lane's lead time or its attempt minutes are spent; those are queued for one notice."""
+    if not registry.enabled():
+        return []
+    pend = registry.dogs_pending()
+    if not pend:
+        return []
+    store_ok = dogs_store_ok()
+    out = []
+    for k, rec in pend.items():
+        p = dict(rec.get("play") or {})
+        st = iso_t(p.get("start_utc"))
+        if not st or not p.get("play_key"):
+            DOGS_PENDING_GONE[k] = (rec, "record unreadable")
+            continue
+        if (st - now).total_seconds() / 60.0 < MIN_LEAD_MIN:
+            DOGS_PENDING_GONE[k] = (rec, f"the game came inside {MIN_LEAD_MIN:.0f} min of start before the bot could act")
+            continue
+        if not store_ok:
+            continue                       # still down: dogs_no_gmail() holds it again this run
+        if _held_used_min(rec, now) >= DOGS_MAX_AGE_MIN:
+            DOGS_PENDING_GONE[k] = (rec, f"no order in its {DOGS_MAX_AGE_MIN} min of attempts after the record came back")
+            continue
+        DOGS_PENDING_IN[k] = rec
+        if k not in have:
+            out.append(dict(p, dogs_held=True))
+    if out:
+        LOG.append(f"DOGS: {len(out)} held trigger(s) re-entered after the record came back")
+    return out
+
+
+def _r_placed(r):
+    lv = (r or {}).get("live") or {}
+    return any(((lv.get(f) or {}).get("status") == "placed") for f in ("order", "rest"))
+
+
+def _held_notice(rec, reason, now):
+    p = rec.get("play") or {}
+    ent = p.get("dogs_entry") or {}
+    a = iso_t(rec.get("first_skip_utc"))
+    b = iso_t(rec.get("resume_utc")) or now
+    mins = int(max(0, (b - a).total_seconds()) // 60) if a else 0
+    am = ent.get("price_after_fee")
+    price = (f"{int(am):+d}" if isinstance(am, (int, float)) else "?") + f" {ent.get('book_key') or ''}".rstrip()
+    return ("DOGS MISSED - infrastructure",
+            f"{p.get('bet')} ({p.get('game')})\nAlert: {price}\nOutage: {DOGS_HELD_REASON}, "
+            f"{_et(a) if a else '?'} to {_et(b)} ({mins} min)\nNot placed: {reason}\n"
+            f"The bot will not place it. Bet by hand only at the alert price or better.")
+
+
+def dogs_pending_flush(now):
+    """Persist this run's held triggers, give held ones their resume time, and close out the ones that ended.
+    Returns (held_now, notices_sent)."""
+    if not registry.enabled() or not (DOGS_HELD or DOGS_PENDING_IN or DOGS_PENDING_GONE):
+        return 0, 0                          # nothing held, retried or ended this run: no store read
+    pend = registry.dogs_pending()
+    if pend is None:
+        return 0, 0
+    stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    up, drop, notices = {}, set(), []
+    for k, p in DOGS_HELD.items():          # held THIS run (store down)
+        rec = dict(pend.get(k) or {})
+        if not rec:
+            a = iso_t(p.get("alert_utc"))
+            rec = {"play": {x: v for x, v in p.items() if x != "dogs_held"}, "first_skip_utc": stamp,
+                   "used_min": round(max(0.0, (now - a).total_seconds() / 60.0), 2) if a else 0.0}
+        elif rec.get("resume_utc"):         # the outage came back after a resume: bank the minutes it had
+            rec["used_min"] = round(_held_used_min(rec, now), 2)
+            rec["resume_utc"] = ""
+        rec["last_skip_utc"] = stamp
+        up[k] = rec
+    by_key = {}
+    for r in RUN.get("results") or []:
+        pk = ((r or {}).get("play") or {}).get("play_key")
+        if pk:
+            by_key[pk] = r
+    toks = None
+    for k, rec in DOGS_PENDING_IN.items():  # re-entered this run (store up)
+        if k in up:
+            continue
+        r = by_key.get(k)
+        if r is not None and _r_placed(r):
+            drop.add(k)                      # placed: the LIVE PLAY alert already said so
+            continue
+        if r is not None and r.get("verdict") != "HELD" and not order_retryable(r):
+            drop.add(k)                      # decided without an order: one notice
+            why = r.get("reason") or "; ".join(((r.get("live") or {}).get("why")) or []) or "not placed"
+            notices.append(_held_notice(rec, why, now))
+            continue
+        if r is None:
+            if toks is None:
+                toks = registry.token_set()
+            if pid(k) in toks:
+                drop.add(k)                  # already decided by an earlier run
+                continue
+        if not rec.get("resume_utc"):
+            up[k] = dict(rec, resume_utc=stamp)
+    for k, (rec, why) in DOGS_PENDING_GONE.items():
+        if k in up:
+            continue
+        drop.add(k)
+        notices.append(_held_notice(rec, why, now))
+    ok = registry.dogs_pending_update(upsert=up, drop=drop)
+    sent = 0
+    if ok:                                   # notify only once the record is closed, so a notice is never repeated
+        for title, body in notices:
+            try:
+                sent += int(bool(push(title, body, mirror=False)))   # ntfy only: Telegram stays live plays only
+            except Exception:
+                pass
+    return len(up), sent
+
+
+def after_run():
+    """End of every pass: rebuild the record if needed, then settle held DOGS triggers. Never raises."""
+    now = datetime.now(timezone.utc)
+    lines = []
+    try:
+        res = keeper(now)
+        RUN["keeper"] = res
+        if res is not None:
+            lines.append(f"record keeper ({res.get('need')}): {'REBUILT' if res.get('ok') else 'FAILED - ' + str(res.get('why'))}"
+                         f"; {res.get('emails', 0)} ledger emails, {res.get('rows_only_in_gmail', 0)} rows and "
+                         f"{res.get('tokens_only_in_gmail', 0)} tokens were in Gmail but not the store")
+    except Exception as ex:
+        res = None
+        lines.append(f"record keeper error: {type(ex).__name__}")
+    try:
+        held, sent = dogs_pending_flush(now)
+        if held or sent or DOGS_PENDING_IN:
+            lines.append(f"DOGS held triggers: {held} on file, {len(DOGS_PENDING_IN)} retried, {sent} missed notice(s)")
+        if held and res and res.get("ok") and os.environ.get("EXEC_RECHECK_FILE"):
+            with open(os.environ["EXEC_RECHECK_FILE"], "w") as fh:
+                fh.write("recheck")
+            lines.append("record back with DOGS triggers held: asking for an immediate recheck pass")
+    except Exception as ex:
+        lines.append(f"DOGS held-trigger step error: {type(ex).__name__}")
+    for ln in lines:
+        print(ln)
 
 
 # ---------------------------------------------------------------- DOGS kill bar (Peter, Nov 23) - ENFORCED
@@ -9521,6 +9812,7 @@ def main():
                 ThreadPoolExecutor(max_workers=PREFETCH_WORKERS) as tp:
             list(tp.map(_warm, new))
     results, taken_now = [], set()
+    RUN["results"] = results   # Dec 7: read by after_run() for held DOGS triggers decided this run
     _phase("probe prefetch (parallel)")
     M2 = imap_open()
     _phase("imap2 open")
@@ -10130,4 +10422,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    finally:
+        after_run()   # Dec 7 (Peter): never raises, never changes the exit code
