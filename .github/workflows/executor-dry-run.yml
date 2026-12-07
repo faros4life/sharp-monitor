@@ -195,6 +195,7 @@ jobs:
           PX_QTY_MEANS: ${{ vars.PX_QTY_MEANS }}                   # "stake" (default) or "to_win" - set from the $1 test
           PROPHETX_TRADE_ACCESS_KEY: ${{ secrets.PROPHETX_TRADE_ACCESS_KEY }}
           PROPHETX_TRADE_SECRET_KEY: ${{ secrets.PROPHETX_TRADE_SECRET_KEY }}
+          EXEC_RECHECK_FILE: /tmp/exec_recheck   # Dec 7: see the recheck pass below
         # Nov 1: a wake that arrives while another executor run is busy can be dropped by GitHub's queue (the 6:00 AM
         # Celtics/Magic alert waited 10 min for the timer). So after each pass, if alerts.json got a newer commit
         # than this pass started with, pull it and run again (same job = never two at once).
@@ -243,6 +244,13 @@ jobs:
           }
           job_t0=$(date -u +%s)
           if run_pass; then
+            # Dec 7 (Peter): the duplicate-check record came back at the end of this pass while DOGS triggers were
+            # held - retry them NOW, not at the next tick. executor.after_run() writes the file only in that case.
+            if [ -f "$EXEC_RECHECK_FILE" ]; then
+              rm -f "$EXEC_RECHECK_FILE"
+              echo "record back with DOGS triggers held: recheck pass now"
+              run_pass || true
+            fi
             for i in 1; do
               # Nov 23 (Peter): this fetch hung ~12 minutes on two runs today (14:52 and 18:06 UTC: PASS END to
               # JOB TOTAL with nothing in between), and the concurrency queue dropped every run behind it. Bounded
