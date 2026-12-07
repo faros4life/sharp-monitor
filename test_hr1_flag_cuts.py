@@ -17,6 +17,12 @@ def ok(name, cond):
         FAILED.append(name)
 
 
+# Dec 7: HR1 spreads are off in production (asserted at the end). The tests below pin the OTHER flag cuts on a
+# spread fixture, so they run with the switch off; the spreads rule has its own tests after them.
+assert ar.HR1_FLAG_SPREADS_OFF is True
+ar.HR1_FLAG_SPREADS_OFF = False
+
+
 def play(**kw):
     """An otherwise-eligible HR1 play: non-Top-25 NCAAB, Hard Rock, -110 after fee, 6 hours out."""
     a = {"sport": "NCAAB", "book_key": "hardrockbet", "kind": "spr", "bet": "HOME -3.5 ",
@@ -103,6 +109,15 @@ ok("recorder still stamps hr1_eligible from hr1", 'row["hr1_eligible"] = _ar.hr1
 flag_call = src[src.index("_ar.hr1_flag("):]
 ok("push site passes point (or the dead zone cuts nothing)",
    '"point": a.get("pt")' in flag_call[:600])
+
+
+# ---- Dec 7 (Peter: "turn HR1 spreads off"): spreads are never flagged; unders still are; the pool still holds both
+ar.HR1_FLAG_SPREADS_OFF = True
+ok("Dec 7: an otherwise-flaggable spread is NOT flagged", ar.hr1_flag(play())[0] is False)
+ok("Dec 7: ...and says why", any("spreads off" in w for w in ar.hr1_flag(play())[1]))
+ok("Dec 7: the spread stays in the graded pool", ar.hr1(play())[0] is True)
+ok("Dec 7: a total under outside the dead zone is still flagged",
+   ar.hr1_flag(play(kind="tot", bet="UNDER 160.5 ", point=160.5))[0] is True)
 
 print(f"\n{len(FAILED)} failed" if FAILED else "\nall passed")
 raise SystemExit(1 if FAILED else 0)
