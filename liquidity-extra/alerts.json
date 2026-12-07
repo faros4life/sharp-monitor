@@ -1,6 +1,212 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-07T23:00:46Z",
+   "base_depth": 16136,
+   "best_price": 0.84,
+   "best_price_american": -525,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "novig",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.84,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-07",
+   "depth_by_book": {
+    "kalshi": {
+     "heavier_side": true,
+     "label": "Lamar",
+     "price": 0.84,
+     "this_side": 155699
+    },
+    "novig": {
+     "new_other_side": 2634,
+     "new_this_side": 35029,
+     "other_side": 4563,
+     "other_side_all_levels": 7722,
+     "ratio": 2.4,
+     "this_side": 10729,
+     "this_side_all_levels": 50192
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Lamar",
+     "price": 0.8438,
+     "this_side": 8791
+    }
+   },
+   "ex_stats_alert": {
+    "openInterest": 1465604.0,
+    "volume": 1725229.0
+   },
+   "ex_stats_change": {
+    "openInterest": 74154.0,
+    "volume": 74154.0
+   },
+   "ex_stats_first": {
+    "openInterest": 1391450.0,
+    "volume": 1651075.0
+   },
+   "fade_price": 0.165,
+   "first_seen_utc": "2026-12-07T22:50:39Z",
+   "game": "East Texas A&M @ Lamar",
+   "game_surge_books": [
+    "novig"
+   ],
+   "game_x": 3.39,
+   "key": "novig|{\"market_id\": \"01a24399-58d9-71f2-a839-32bd9af8de5c\", \"outcome_id\": \"01a24399-58d9-71f2-a839-32c4b736713e\"}",
+   "lead_min": 59,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 35029,
+   "new_x": 15.3,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 32237.0,
+      "volume_24h_fp": 33360.03,
+      "volume_fp": 33427.53
+     },
+     "game_normal": 255690,
+     "game_x": 1.48,
+     "normal": 12982,
+     "now": 377501,
+     "type": "ML",
+     "x": 29.08
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 1465604.0,
+      "volume": 1725229.0
+     },
+     "game_normal": 14822,
+     "game_x": 3.39,
+     "normal": 2289,
+     "now": 50192,
+     "type": "ML",
+     "x": 21.93
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 5698,
+     "game_x": 1.54,
+     "normal": 2132,
+     "now": 8791,
+     "type": "ML",
+     "x": 4.12
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.84,
+   "price_american": -525,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.84,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -625
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -580
+    },
+    "betopenly": {
+     "point": null,
+     "price": -552
+    },
+    "betrivers": {
+     "point": null,
+     "price": -590
+    },
+    "bovada": {
+     "point": null,
+     "price": -650
+    },
+    "circasports": {
+     "point": null,
+     "price": -630
+    },
+    "draftkings": {
+     "point": null,
+     "price": -600
+    },
+    "fanatics": {
+     "point": null,
+     "price": -650
+    },
+    "fanduel": {
+     "point": null,
+     "price": -580
+    },
+    "kalshi": {
+     "point": null,
+     "price": -525
+    },
+    "lowvig": {
+     "point": null,
+     "price": -580
+    },
+    "novig": {
+     "point": null,
+     "price": -525
+    },
+    "polymarket": {
+     "point": null,
+     "price": -525
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -525
+    },
+    "prophetx": {
+     "point": null,
+     "price": -540
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -600
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "market_id": "01a24399-58d9-71f2-a839-32bd9af8de5c",
+    "outcome_id": "01a24399-58d9-71f2-a839-32c4b736713e"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "kalshi"
+   ],
+   "second_book_fresh": true,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Lamar",
+   "side_label": "LAM (0)",
+   "size_x": 21.93,
+   "start_source": "odds",
+   "start_utc": "2026-12-08T00:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "East Texas A&M",
+    "Lamar"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-07T17:30:39Z",
    "base_depth": 176044,
    "best_price": 0.74,
@@ -52,9 +258,9 @@
     "volume_fp": 13.97
    },
    "ex_stats_close": {
-    "open_interest_fp": 5588.17,
-    "volume_24h_fp": 5211.42,
-    "volume_fp": 5894.03
+    "open_interest_fp": 5615.22,
+    "volume_24h_fp": 5914.68,
+    "volume_fp": 5921.08
    },
    "ex_stats_first": {
     "open_interest_fp": 3398.66,
@@ -227,8 +433,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.48,
-   "clv_cents": 0.0,
+   "close_price": 0.47,
+   "clv_cents": -1.0,
    "confirmed_after_min": 10,
    "date": "2026-12-07",
    "depth_by_book": {
@@ -259,9 +465,9 @@
     "volume_fp": 1600.99
    },
    "ex_stats_close": {
-    "open_interest_fp": 541225.02,
-    "volume_24h_fp": 542151.66,
-    "volume_fp": 573042.47
+    "open_interest_fp": 576057.79,
+    "volume_24h_fp": 660142.3200000001,
+    "volume_fp": 680666.12
    },
    "ex_stats_first": {
     "open_interest_fp": 134070.09,
@@ -461,9 +667,9 @@
     "volume_fp": 323.54
    },
    "ex_stats_close": {
-    "open_interest_fp": 31946.04,
-    "volume_24h_fp": 29398.74,
-    "volume_fp": 33136.57
+    "open_interest_fp": 32237.0,
+    "volume_24h_fp": 33360.03,
+    "volume_fp": 33427.53
    },
    "ex_stats_first": {
     "open_interest_fp": 18885.850000000002,
