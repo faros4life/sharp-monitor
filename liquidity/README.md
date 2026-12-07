@@ -1,27 +1,27 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 7, 3:55 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 30.
+Updated Mon Dec 7, 4:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 26.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 2552-1974 (-43.51u flat) | rule met: 1537-1171
+**Record:** 2555-1975 (-42.40u flat) | rule met: 1540-1172
 
-**Fade (paper, betting against the print):** 1708-2279 (-197.06u flat, after fees)
+**Fade (paper, betting against the print):** 1709-2282 (-199.39u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 7 1:45PM | NBA | Golden State vs New Orleans: Spread | spread: NOT Golden State wins by over 2.5 points | kalshi | $57k | +108 |  |  | +0.0c |  | pending |
 | Dec 7 12:45PM | NHL | Columbus vs Tampa Bay: Total Goals | total: Over 5.5 goals scored | kalshi | $29k | +104 | ✅ novig |  | +0.0c |  | pending |
-| Dec 7 11:20AM | NHL | Colorado vs New York I: Spread | spread: NOT Colorado wins by over 1.5 goals | kalshi | $36k | -178 | ✅ novig |  | -1.0c | yes | pending |
-| Dec 7 11:10AM | NHL | Colorado vs New York I | moneyline: New York I | kalshi | $62k | +133 | ✅ prophetx |  | -2.0c |  | pending |
+| Dec 7 11:20AM | NHL | Colorado vs New York I: Spread | spread: NOT Colorado wins by over 1.5 goals | kalshi | $36k | -178 | ✅ novig |  | -1.0c | yes | W |
+| Dec 7 11:10AM | NHL | Colorado vs New York I | moneyline: New York I | kalshi | $62k | +133 | ✅ prophetx |  | -2.0c |  | L |
 | Dec 7 11:05AM | NHL | Columbus vs Tampa Bay | moneyline: Columbus | kalshi | $125k | +117 |  |  | +0.0c |  | pending |
 | Dec 7 10:05AM | NFL | Dallas Cowboys @ Seattle Seahawks | moneyline: DAL (0) | novig | $54k | +233 |  |  | +0.5c |  | pending |
 | Dec 7 9:55AM | NFL | Dallas Cowboys @ Seattle Seahawks | spread: DAL +6.5 (-6.5) | novig | $163k | -104 | ✅ kalshi |  | +1.0c |  | pending |
 | Dec 7 9:51AM | NBA | San Antonio vs Memphis | moneyline: San Antonio | kalshi | $27k | -300 |  |  | -1.0c |  | pending |
 | Dec 7 9:45AM | NHL | Washington vs Vancouver | moneyline: Washington | kalshi | $29k | -285 | ✅ novig,prophetx |  | -1.0c |  | pending |
 | Dec 7 8:25AM | NFL | Dallas Cowboys at Seattle Seahawks | moneyline: Seattle Seahawks | prophetx | $43k | -255 | ✅ kalshi |  | -1.2c | yes | pending |
-| Dec 7 8:15AM | NHL | Colorado vs New York I | moneyline: Colorado | kalshi | $65k | -144 | ✅ novig,prophetx |  | +1.0c |  | pending |
-| Dec 7 5:25AM | NHL | Colorado vs New York I: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $26k | -117 | ✅ novig |  | +0.0c |  | pending |
+| Dec 7 8:15AM | NHL | Colorado vs New York I | moneyline: Colorado | kalshi | $65k | -144 | ✅ novig,prophetx |  | +1.0c |  | W |
+| Dec 7 5:25AM | NHL | Colorado vs New York I: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $26k | -117 | ✅ novig |  | +0.0c |  | W |
 | Dec 7 3:30AM | NFL | Dallas Cowboys at Seattle Seahawks | spread: Dallas Cowboys +6.5 (+6.5) | prophetx | $36k | +103 | ✅ kalshi,novig |  | +2.4c | yes | pending |
 | Dec 7 1:20AM | NFL | Dallas Cowboys at Seattle Seahawks | spread: Seattle Seahawks -6.5 (-6.5) | prophetx | $36k | -105 |  |  | -2.4c | yes | pending |
 | Dec 6 11:40PM | NFL | Dallas vs Seattle: Total Points | total: NOT Over 51.5 points | kalshi | $126k | -104 | ✅ novig |  | +0.0c | yes | pending |
