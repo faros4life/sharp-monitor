@@ -191,5 +191,16 @@ ck("a Novig bid the fills store reads FILLED (by client id) is placed at fair",
    round(1 + 100 / 142, 4))
 ck("... and a NO_FILL there is not", bm.bot_placements([nv_rest], [fr], {"V9": {"client_id": "CID9", "state": "NO_FILL"}}), [])
 
+# Dec 7: a running watcher laid its start-of-run placed log over main and deleted Peter's manual plays (twice)
+import tempfile
+_d = tempfile.mkdtemp()
+_f = os.path.join(_d, "placed.jsonl")
+open(_f, "w").write('{"a": 1}\n{"m": 2}\n')                    # upstream: play 1 + a manual play added mid-run
+ck("placed log: a stale copy does not delete upstream's manual play", bm.merge_lines(_f, '{"a": 1}\n'), '{"a": 1}\n{"m": 2}\n')
+ck("placed log: the watcher's own new line is kept after upstream's",
+   bm.merge_lines(_f, '{"a": 1}\n{"b": 3}\n'), '{"a": 1}\n{"m": 2}\n{"b": 3}\n')
+ck("placed log: no file upstream -> ours as is", bm.merge_lines(os.path.join(_d, "none"), '{"a": 1}\n'), '{"a": 1}\n')
+ck("git_sync merges the placed log instead of overwriting it", "txt = merge_lines(f, txt)" in open("board_move.py").read(), True)
+
 print(f"{len(OK)} passed, {len(BAD)} failed")
 sys.exit(1 if BAD else 0)
