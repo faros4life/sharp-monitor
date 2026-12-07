@@ -122,7 +122,7 @@ ok("exactly ONE dispatch branch", SRC.count('elif p.get("source") == "bm1":') ==
 i = SRC.index('elif p.get("source") == "bm1":')
 br = SRC[i:SRC.index("elif p.get(\"source\") == \"dogs\":", i)]
 for need, label in (('p.get("bm1_entry")', "reads its own entry"), ("BM1_LIVE else", "its own switch"),
-                    ("MANUAL_HELD", "manual holds"), ("opp_bet(lk, k)", "first side stays"),
+                    ("manual_hold(lk)", "manual holds"), ("opp_bet(lk, k)", "first side stays"),
                     ("bm1_gate(lr, lk)", "its own gate"), ("live_stake(lc[\"shown\"], BM1_UNIT)", "its own unit"),
                     ('"lane": "bm1"', "labels the lane"), ("trigger_first(r, ent)", "trigger venue first")):
     ok(f"branch: {label}", need in br)

@@ -679,6 +679,24 @@ MUSE_DISAGREE = set()   # keys Muse killed on purpose: clear the watchdog, never
 MANUAL_HELD = {}   # Oct 30: play key -> "duplicate"/"conflict" from Peter's manual bets on books the bot can't read
 
 
+def manual_hold(lk):
+    """'duplicate' / 'conflict' when Peter holds this play (or its other side) by hand, else None.
+
+    Dec 7: the lookup was EXACT-key only. Peter's manual note spells the game "Dallas Cowboys @ Seattle Seahawks"; the
+    liquidity feed (DOGS) and the 12K feed spell it "Dallas Cowboys at Seattle Seahawks". So his Cowboys +7 did NOT
+    block DOGS Cowboys +6.5 (a second Cowboys bet) or 12K Seahawks -7 (the other side of his own bet); both were
+    stopped today only because no book had the price. Exact first, then the same team-name match every other
+    cross-lane guard already uses (same_bet): it can only ever ADD a refusal."""
+    if not lk:
+        return None
+    if lk in MANUAL_HELD:
+        return MANUAL_HELD[lk]
+    for k, v in MANUAL_HELD.items():
+        if same_bet(lk, k):
+            return v
+    return None
+
+
 def _apply_manual(d, held):
     """The MANUAL_HELD accounting for ONE parsed note: the bet's own side is a duplicate, the other
     side a conflict, and no live order or resting bid goes on either.
@@ -9882,8 +9900,8 @@ def main():
                 why = [] if BOARD_LIVE else ["board lane not switched on (EXEC_BOARD_LIVE)"]
                 if BOARD_V4 and (p.get("board_v4") or {}).get("ok") is not True:   # V4: no confirmation = no bet (fail closed)
                     why.append(f"Board V4: {(p.get('board_v4') or {}).get('why') or 'confirmation not verified'} - V3 signal logged, not bet")
-                if lk in MANUAL_HELD:
-                    why.append(f"{MANUAL_HELD[lk]} with Peter's manual bet (Bets manual note)")
+                if manual_hold(lk):
+                    why.append(f"{manual_hold(lk)} with Peter's manual bet (Bets manual note)")
                 if lk in LIVEKEYS or any(same_bet(lk, k) for k in LIVEKEYS):
                     why.append("a live order or resting bid was already sent for this bet (another lane)")
                 if any(opp_bet(lk, k) for k in LIVEKEYS):
@@ -9908,8 +9926,8 @@ def main():
                 trigger_first(r, ent)
                 lk = derive_key(p) or p["play_key"]
                 why = [] if R1_LIVE else ["R1 lane not switched on (EXEC_R1_LIVE)"]
-                if lk in MANUAL_HELD:
-                    why.append(f"{MANUAL_HELD[lk]} with Peter's manual bet (Bets manual note)")
+                if manual_hold(lk):
+                    why.append(f"{manual_hold(lk)} with Peter's manual bet (Bets manual note)")
                 if lk in LIVEKEYS or any(same_bet(lk, k) for k in LIVEKEYS):
                     why.append("a live order or resting bid was already sent for this bet (another lane)")
                 if any(opp_bet(lk, k) for k in LIVEKEYS):
@@ -9934,8 +9952,8 @@ def main():
                 trigger_first(r, ent)
                 lk = derive_key(p) or p["play_key"]
                 why = [] if NCS_LIVE else ["NCS lane not switched on (EXEC_NCS_LIVE)"]
-                if lk in MANUAL_HELD:
-                    why.append(f"{MANUAL_HELD[lk]} with Peter's manual bet (Bets manual note)")
+                if manual_hold(lk):
+                    why.append(f"{manual_hold(lk)} with Peter's manual bet (Bets manual note)")
                 if lk in LIVEKEYS or any(same_bet(lk, k) for k in LIVEKEYS):
                     why.append("a live order or resting bid was already sent for this bet (another lane)")
                 if any(opp_bet(lk, k) for k in LIVEKEYS):
@@ -9963,8 +9981,8 @@ def main():
                 trigger_first(r, ent)
                 lk = derive_key(p) or p["play_key"]
                 why = [] if K12_LIVE else ["12K lane not switched on (EXEC_12K_LIVE)"]
-                if lk in MANUAL_HELD:
-                    why.append(f"{MANUAL_HELD[lk]} with Peter's manual bet (Bets manual note)")
+                if manual_hold(lk):
+                    why.append(f"{manual_hold(lk)} with Peter's manual bet (Bets manual note)")
                 if lk in LIVEKEYS or any(same_bet(lk, k) for k in LIVEKEYS):
                     why.append("a live order or resting bid was already sent for this bet (another lane)")
                 if any(opp_bet(lk, k) for k in LIVEKEYS):
@@ -10000,8 +10018,8 @@ def main():
                 why = [] if BM1_LIVE else ["BM1 lane not switched on (EXEC_BM1_LIVE)"]
                 if BM1_LIVE and bm1_manual_sent(p):
                     why.append("BM1: already sent to Peter as a MANUAL PLAY at Hard Rock - the bot does not bet it")
-                if lk in MANUAL_HELD:
-                    why.append(f"{MANUAL_HELD[lk]} with Peter's manual bet (Bets manual note)")
+                if manual_hold(lk):
+                    why.append(f"{manual_hold(lk)} with Peter's manual bet (Bets manual note)")
                 # A re-post round follows its OWN earlier BM1 bid, which is why this key is in LIVEKEYS. bm1_reposts only
                 # builds a round when every order on file for this bet (and every same-bet spelling) is BM1's own.
                 if not _round and (lk in LIVEKEYS or any(same_bet(lk, k) for k in LIVEKEYS)):
@@ -10058,8 +10076,8 @@ def main():
                 dogs_route(r)   # Nov 23 (Peter): trigger venue first, then Novig - no third venue
                 lk = derive_key(p) or p["play_key"]
                 why = [] if DOGS_LIVE else ["DOGS lane not switched on (EXEC_DOGS_LIVE)"]
-                if lk in MANUAL_HELD:
-                    why.append(f"{MANUAL_HELD[lk]} with Peter's manual bet (Bets manual note)")
+                if manual_hold(lk):
+                    why.append(f"{manual_hold(lk)} with Peter's manual bet (Bets manual note)")
                 if lk in LIVEKEYS or any(same_bet(lk, k) for k in LIVEKEYS):
                     why.append("a live order or resting bid was already sent for this bet (another lane)")
                 if any(opp_bet(lk, k) for k in LIVEKEYS):
@@ -10085,8 +10103,8 @@ def main():
                 lk = derive_key(p) or p["play_key"]
                 if ok and lk in MUSE_DISAGREE:
                     ok, why = False, ["Muse DISAGREE (veto)"]
-                elif ok and lk in MANUAL_HELD:
-                    ok, why = False, [f"{MANUAL_HELD[lk]} with Peter's manual bet (Bets manual note)"]
+                elif ok and manual_hold(lk):
+                    ok, why = False, [f"{manual_hold(lk)} with Peter's manual bet (Bets manual note)"]
                 elif ok and lk in LIVEKEYS:
                     ok, why = False, ["a live order or resting bid was already sent for this play"]
                 elif ok and any(opp_bet(lk, k) for k in LIVEKEYS):   # Nov 3 (Peter 2:51 PM): first side stays, any lane
