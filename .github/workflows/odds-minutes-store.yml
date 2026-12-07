@@ -1,0 +1,35 @@
+name: odds-minutes-store
+
+# Dec 7 (Peter: "Yes. We want to be smart and efficient"): once a day, copy the minute-by-minute odds the live monitors
+# already collect (90-day run artifacts odds-* and bm1-odds-*) into permanent storage - a release of the private
+# novig-runner repo plus an encrypted backup release here - so forward tests of any trigger can reuse them without
+# API spending. About 15 MB a day. Nothing here touches betting. See minstore.py.
+on:
+  schedule:
+    - cron: "23 9 * * *"     # 4:23 AM ET, off-peak
+  workflow_dispatch:
+
+permissions:
+  contents: write   # the encrypted backup release of this repo
+  actions: read     # read the odds artifacts
+
+concurrency:
+  group: odds-minutes-store
+  cancel-in-progress: false
+
+jobs:
+  store:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q cryptography
+      - name: Copy new odds artifacts into permanent storage (counts only)
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+        run: python -u minstore.py save
