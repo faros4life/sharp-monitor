@@ -33,6 +33,7 @@ ADDS ADOPTED Dec 6, 2026 ~09:00 ET (Muse's three, as refined by Peter; play #1 k
             EXEC_BM1_LIVE=on, a guard-passed trigger is handed to the executor's BM1 lane (status to_bot) and NOT pushed:
             the bot bets the best of its books at fair or better and rests the rest on Novig. "Bot bets it, no alert."
             The 10 a day covers alerts and bot hand-offs together. Off -> the alerts above, unchanged.
+            Dec 7 (Peter, via Muse): OFF. BM1 is manual-only; both workflow defaults are off, every trigger is a push.
   units     1u = the target net profit (to-win sizing), so risk per play = 1/(decimal-1) u and ROI = net / risked.
             Dollars never go in the repo (Peter's rule); actual dollars stay in his own records.
 
@@ -348,6 +349,20 @@ def append_row(row):
         fh.write(json.dumps(row, sort_keys=True) + "\n")
 
 
+def merge_lines(path, ours):
+    """Dec 7: the placed log is NOT written by BM1 alone - Peter's manual plays are added to it on main while a
+    330-minute watcher is running, and laying the watcher's start-of-run copy back deleted them twice (16:20 and
+    03:05 UTC, Dec 6-7). It is append-only, so keep upstream's lines in order and add ours that upstream lacks."""
+    try:
+        up = [x for x in open(path).read().splitlines() if x.strip()]
+    except FileNotFoundError:
+        up = []
+    seen = set(up)
+    extra = [x for x in ours.splitlines() if x.strip() and x not in seen]
+    out = up + extra
+    return "\n".join(out) + "\n" if out else ""
+
+
 def git_sync(msg):
     """Publish the plays and results files (prices and counts only - no stakes). The repo's proven pattern under
     commit contention (sharp-monitor.yml's publish step): fetch, reset hard to origin, lay our files back, commit, push,
@@ -362,6 +377,8 @@ def git_sync(msg):
         subprocess.run(["git", "fetch", "-q", "origin", "main"], capture_output=True)
         subprocess.run(["git", "reset", "-q", "--hard", "origin/main"], capture_output=True)
         for f, txt in keep.items():
+            if f == PLACED:
+                txt = merge_lines(f, txt)
             open(f, "w").write(txt)
         subprocess.run(["git", "add"] + list(keep), capture_output=True)
         if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode == 0:
