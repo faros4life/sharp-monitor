@@ -1,16 +1,16 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 6, 9:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 10.
+Updated Sun Dec 6, 10:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 9.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 748-421 (-8.90u flat) | rule met: 197-117
+**Record:** 748-422 (-9.90u flat) | rule met: 197-118
 
-**Fade (paper, betting against the print):** 396-713 (+15.50u flat, after fees)
+**Fade (paper, betting against the print):** 397-713 (+17.40u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 6 6:30PM | NCAAB | North Carolina State @ Tennessee | moneyline: TENN (0) | novig | $29k | -194 | ✅ kalshi |  | +0.5c |  | pending |
+| Dec 6 6:30PM | NCAAB | North Carolina State @ Tennessee | moneyline: TENN (0) | novig | $29k | -194 | ✅ kalshi |  | +0.5c |  | L |
 | Dec 6 1:30PM | NCAAB | NC St. vs Tennessee | moneyline: Tennessee | kalshi | $27k | -194 |  |  | +0.0c |  | L |
 | Dec 6 12:40PM | NCAAB | Rider vs Niagara | moneyline: Niagara | kalshi | $107k | -233 | ✅ novig |  | +0.0c |  | W |
 | Dec 6 12:40PM | NCAAB | Navy vs Air Force | moneyline: Air Force | kalshi | $94k | -317 |  | ✅ | +0.0c |  | W |
