@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 7, 10:35 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 25.
+Updated Mon Dec 7, 10:40 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 25.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -17,7 +17,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 7 8:25AM | NFL | Dallas Cowboys at Seattle Seahawks | moneyline: Seattle Seahawks | prophetx | $43k | -255 | ✅ kalshi |  | -0.8c | yes | pending |
 | Dec 7 8:15AM | NHL | Colorado vs New York I | moneyline: Colorado | kalshi | $65k | -144 | ✅ novig,prophetx |  | +1.0c |  | pending |
 | Dec 7 5:25AM | NHL | Colorado vs New York I: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $26k | -117 | ✅ novig |  | +1.0c |  | pending |
-| Dec 7 3:30AM | NFL | Dallas Cowboys at Seattle Seahawks | spread: Dallas Cowboys +6.5 (+6.5) | prophetx | $36k | +103 | ✅ kalshi,novig |  | +2.4c | yes | pending |
+| Dec 7 3:30AM | NFL | Dallas Cowboys at Seattle Seahawks | spread: Dallas Cowboys +6.5 (+6.5) | prophetx | $36k | +103 | ✅ kalshi,novig |  | +2.2c | yes | pending |
 | Dec 7 1:20AM | NFL | Dallas Cowboys at Seattle Seahawks | spread: Seattle Seahawks -6.5 (-6.5) | prophetx | $36k | -105 |  |  | -2.2c | yes | pending |
 | Dec 6 11:40PM | NFL | Dallas vs Seattle: Total Points | total: NOT Over 51.5 points | kalshi | $126k | -104 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 6 10:51PM | NBA | Charlotte Hornets @ Toronto Raptors | spread: TOR -6.5 (-6.5) | novig | $28k | +108 |  |  | +1.0c | yes | pending |
