@@ -1994,7 +1994,7 @@ def bm1_manual_sent(p):
         return False
 
 
-def bm1_alert(p, kind, why="", r=None):
+def bm1_alert(p, kind, why="", r=None, status=None):
     """Peter, Dec 6 11:56: "alert me no matter what but make it clear when I need to manual play". Dec 7: every BM1
     alert leads with ALERT PRICE / FAIR PRICE / BEST AVAILABLE / STATUS (bm1_block)."""
     s_ = iso_t(p.get("start_utc"))
@@ -2006,8 +2006,8 @@ def bm1_alert(p, kind, why="", r=None):
         _risk, _tw = live_stake(int(hr), BM1_UNIT)
         title = f"{BM1_HEAD['manual']}: BM1 {nm} @ Hard Rock {int(hr):+d}"
         body = ["YOU NEED TO PLACE THIS. The bot is NOT betting it."] + bm1_block(
-            p, r, "MANUAL PLAY - no bot venue has the alert price or better, so only Hard Rock qualifies. The bot has "
-                  "no order and no fill on this game.") + [
+            p, r, status or ("MANUAL PLAY - no bot venue has the alert price or better, so only Hard Rock qualifies. "
+                             "The bot has no order and no fill on this game.")) + [
             "BOOK: Hard Rock",
             f"BET: {nm} - this exact line only",
             f"MINIMUM PRICE: {int(hr):+d} (the alert price). A worse number or a worse price = NO BET.",
@@ -7914,6 +7914,56 @@ def novig_refusal_writeback():
     return done
 
 
+def bm1_nofill_manual(x, head, fq, base, now=None):
+    """Dec 7 (Peter, 11:16 AM: "MAKE IT SAY MANUAL"): a BM1 bot order that ended with NOTHING filled - a fill-or-kill the
+    venue confirmed empty, or the last bid round - becomes his MANUAL PLAY at the alert price, once, while the game has
+    not started. Sent only when the order store proves there is no bot fill or open order left on this play: every take
+    leg placed for it read zero, no Novig result for it filled, and every other bid on file is proven ended. Anything
+    unread or open -> no manual play (the NO PLAY report stands), so he is never told to double a bot bet.
+    True when the manual alert went out (the caller then mutes the NO PLAY report)."""
+    if head != "NOVIG NO FILL" or (fq and fq > 0):
+        return False
+    try:
+        rows = [r_ for r_ in (registry.rows() or []) if r_.get("source") == "bm1"
+                and lane_strip(str(r_.get("key") or "")) == base]
+        fl = registry.fills()
+    except Exception:
+        return False
+    if not rows or rows[-1].get("bm1_alert") is None:
+        return False
+    row = rows[-1]
+    st = iso_t(row.get("start_utc"))
+    if not st or (now or datetime.now(timezone.utc)) >= st:
+        return False                                   # started (or unknown start): no manual play
+    me = str(x.get("client_id") or "")
+    done = {str((v or {}).get("client_id") or k): str((v or {}).get("state") or "").upper() for k, v in (fl or {}).items()}
+    for r_ in rows:
+        for t in [r_.get("live_order") or {}] + [y or {} for y in (r_.get("live_more") or [])]:
+            if t.get("status") == "placed" and (_acct_fill(t) is None or float(_acct_fill(t) or 0) > 0):
+                if str(t.get("order_id") or "") != me:
+                    return False                       # a take filled, or its fill is unread
+        lr = r_.get("live_rest") or {}
+        if lr.get("status") == "placed" and str(lr.get("order_id") or "") != me:
+            s_ = done.get(str(lr.get("order_id") or ""))
+            if s_ is None or s_ in ("FILLED", "PARTIAL", "OPEN", "PENDING", "SENT", "UNKNOWN"):
+                return False                           # another bid filled, is open, or its end is not on file
+    if any(str((v or {}).get("play_key") or "").endswith(base) and str((v or {}).get("state") or "").upper()
+           in ("FILLED", "PARTIAL") for v in (fl or {}).values()):
+        return False
+    sp, gm = (base.split("|") + ["", ""])[:2]
+    nm = str(x.get("label") or "").split(" | ")[-1].split(" (")[0] or base
+    p = {"play_key": base, "source": "bm1", "sport": sp, "game": gm, "bet": nm, "start_utc": row.get("start_utc"),
+         "bm1_hr_price": row["bm1_alert"], "bm1_fair": row.get("bm1_fair"),
+         "bm1_fair_src": "Pinnacle no-vig at the bot's decision"}
+    if not bm1_once("m", dict(p, bet=None)):            # same token as the executor's (keyed by the play key)
+        return False
+    mins = int((st - (now or datetime.now(timezone.utc))).total_seconds() // 60)
+    bm1_alert(p, "manual", r={"books": {}}, status=(
+        f"MANUAL PLAY - the bot's Novig order ended with nothing filled, so only Hard Rock is left. The bot has no fill and "
+        f"no open order on this game. Starts in {mins} min."))
+    return True
+
+
 def bm1_report_head(x, head, fq, base):
     """The heading and ALERT / FAIR / BEST AVAILABLE / STATUS lines for a BM1 Novig result, from the order's own ledger
     row (bm1_alert, bm1_fair, bm1_best, bm1_bid). A field the row lacks reads 'not on file' - never guessed."""
@@ -8144,6 +8194,8 @@ def novig_reports():
             # The registry carries the lane; the runner's play_key does not (see lane_lookup).
             _base = lane_strip(str(x.get('play_key') or ''))
             msg = f"[{_lanes.get(_base) or lane_from_key(x.get('play_key'))}] {head}: {x.get('label') or ''}"
+            if _is_bm1 and not _mute_nofill and bm1_nofill_manual(x, head, fq, _base):
+                _mute_nofill = True   # Dec 7 (Peter: "MAKE IT SAY MANUAL"): the MANUAL PLAY alert went out instead
             if _is_bm1:   # Dec 7 (Peter): the status heading and the four price lines lead every BM1 alert
                 msg = bm1_report_head(x, head, fq, _base) + "\n" + msg
             # Nov 19 (Peter, priority 3): "Trigger, order, delayed fill and final grade must share
@@ -9829,7 +9881,18 @@ def main():
                         # flag is fresh, so it is not announced as NO PLAY. Everything else is told, once.
                         _transient = any(t in _why.lower() for t in ("unknown", "unreadable", "blind", "held:",
                                                                       "fail closed", "stop", "paused"))
-                        if _why and not _transient and bm1_once("n", p):
+                        _st9 = iso_t(p.get("start_utc"))
+                        if (_o.get("status") == "placed" and not _o.get("sent_to_runner") and BM1.get("known")
+                                and _st9 and datetime.now(timezone.utc) < _st9):
+                            # Dec 7 (Peter: "MAKE IT SAY MANUAL"): the venue CONFIRMED the take empty (a read zero, not
+                            # an unknown) and no bid followed - his manual play at the alert price. The order store
+                            # was read this run, so any other bot order or fill on the bet already stopped this branch.
+                            if bm1_once("m", p):
+                                bm1_alert(p, "manual", r=r, status=(
+                                    f"MANUAL PLAY - the bot's order on {BOOK_NAME.get(_blv.get('book'), _blv.get('book') or '?')} "
+                                    f"did not fill (the venue confirmed nothing matched) and no bid followed, so only Hard "
+                                    f"Rock is left. The bot has no fill and no open order on this game."))
+                        elif _why and not _transient and bm1_once("n", p):
                             bm1_alert(p, "none", _why[:160], r=r)
                         elif _why and _transient and bm1_once("t", p):
                             # Dec 7 (Peter: "never suppress the Telegram alert because of pricing, exposure or execution
