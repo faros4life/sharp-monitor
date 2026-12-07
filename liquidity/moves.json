@@ -1,6 +1,51 @@
 {
  "moves": [
   {
+   "alerted_utc": "2026-12-07T00:14:58Z",
+   "bar": false,
+   "best_price": 0.36,
+   "best_price_book": "novig",
+   "book": "kalshi",
+   "close_price": 0.36,
+   "clv_cents": 0.0,
+   "date": "2026-12-07",
+   "dir": "RAISE",
+   "ex_stats": {
+    "open_interest_fp": 98.5,
+    "volume_24h_fp": 73.28,
+    "volume_fp": 98.5
+   },
+   "first_play": false,
+   "game": "New Jersey vs New York R: Spread",
+   "key": "kalshi|{\"kalshi_side\": \"yes\", \"market_ticker\": \"KXNHLSPREAD-26DEC07NJNYR-NJ2\"}",
+   "lead_min": 1425,
+   "league": "NHL",
+   "league_x": 0.17,
+   "line": -1.5,
+   "market": "spread",
+   "normal_4h": 4614,
+   "now": 9742,
+   "other_side_now": 21900,
+   "paper_only": true,
+   "price": 0.36,
+   "price_american": 178,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNHLSPREAD-26DEC07NJNYR-NJ2"
+   },
+   "result": null,
+   "side": "New Jersey",
+   "side_label": "New Jersey wins by over 1.5 goals",
+   "side_raw": 0,
+   "start_utc": "2026-12-08T00:00:00Z",
+   "teams": [
+    "New Jersey",
+    "New York R"
+   ],
+   "units_flat": null,
+   "x": 2.11
+  },
+  {
    "alerted_utc": "2026-12-07T00:11:51Z",
    "bar": false,
    "best_price": 0.37,
@@ -11,6 +56,11 @@
    "date": "2026-12-07",
    "dir": "RAISE",
    "ex_stats": {
+    "open_interest_fp": 2.52,
+    "volume_24h_fp": 2.52,
+    "volume_fp": 2.52
+   },
+   "ex_stats_close": {
     "open_interest_fp": 2.52,
     "volume_24h_fp": 2.52,
     "volume_fp": 2.52
@@ -51,11 +101,15 @@
    "best_price": 0.5,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.5,
-   "clv_cents": 0.0,
+   "close_price": 0.505,
+   "clv_cents": 0.5,
    "date": "2026-12-07",
    "dir": "RAISE",
    "ex_stats": {
+    "openInterest": 244075.0,
+    "volume": 325048.0
+   },
+   "ex_stats_close": {
     "openInterest": 244075.0,
     "volume": 325048.0
    },
@@ -656,8 +710,8 @@
    "best_price": 0.465,
    "best_price_book": "novig",
    "book": "kalshi",
-   "close_price": 0.51,
-   "clv_cents": 5.0,
+   "close_price": 0.5,
+   "clv_cents": 4.0,
    "date": "2026-12-07",
    "dir": "DROP",
    "ex_stats": {
@@ -666,9 +720,9 @@
     "volume_fp": 47699.19
    },
    "ex_stats_close": {
-    "open_interest_fp": 54898.31,
-    "volume_24h_fp": 45704.36,
-    "volume_fp": 59130.87
+    "open_interest_fp": 54990.78,
+    "volume_24h_fp": 45741.34,
+    "volume_fp": 59223.34
    },
    "first_play": false,
    "game": "Miami vs Indiana",
@@ -1676,8 +1730,8 @@
    "best_price": 0.445,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.463,
-   "clv_cents": 1.1,
+   "close_price": 0.4651,
+   "clv_cents": 1.3,
    "date": "2026-12-06",
    "dir": "DROP",
    "ex_stats": null,
@@ -1838,9 +1892,9 @@
     "volume_fp": 733.3299999999999
    },
    "ex_stats_close": {
-    "open_interest_fp": 1719.6599999999999,
-    "volume_24h_fp": 1669.31,
-    "volume_fp": 1869.8799999999999
+    "open_interest_fp": 1802.86,
+    "volume_24h_fp": 1691.17,
+    "volume_fp": 1953.08
    },
    "first_play": false,
    "game": "Colorado vs New York I",
@@ -2159,7 +2213,7 @@
     "outcome_id": "01a244cb-f814-7cc1-b300-d7c092d584f6"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UNDER",
    "side_label": "Under 230.5 (230.5)",
    "side_raw": "UNDER",
@@ -2303,7 +2357,7 @@
     "outcome_id": "01a244cb-f814-7cc1-b300-d7b8a046bdb4"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "OVER",
    "side_label": "Over 230.5 (230.5)",
    "side_raw": "OVER",
@@ -2385,9 +2439,9 @@
     "volume_fp": 730.46
    },
    "ex_stats_close": {
-    "open_interest_fp": 1394.85,
+    "open_interest_fp": 1408.47,
     "volume_24h_fp": 1323.97,
-    "volume_fp": 1419.54
+    "volume_fp": 1433.16
    },
    "first_play": false,
    "game": "Washington vs Vancouver",
@@ -2438,9 +2492,9 @@
     "volume_fp": 1907.79
    },
    "ex_stats_close": {
-    "open_interest_fp": 2130.17,
-    "volume_24h_fp": 1623.8600000000001,
-    "volume_fp": 2492.52
+    "open_interest_fp": 2171.36,
+    "volume_24h_fp": 1630.45,
+    "volume_fp": 2556.97
    },
    "first_play": false,
    "game": "New Jersey vs New York R",
@@ -2685,9 +2739,9 @@
     "volume_fp": 730.46
    },
    "ex_stats_close": {
-    "open_interest_fp": 1394.85,
+    "open_interest_fp": 1408.47,
     "volume_24h_fp": 1323.97,
-    "volume_fp": 1419.54
+    "volume_fp": 1433.16
    },
    "first_play": false,
    "game": "Washington vs Vancouver",
@@ -2802,7 +2856,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UNDER",
    "side_label": "under 230.5 (230.5)",
    "side_raw": "UNDER",
@@ -3000,7 +3054,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "OVER",
    "side_label": "over 230.5 (230.5)",
    "side_raw": "OVER",
@@ -3047,7 +3101,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "Buffalo Bills",
    "side_label": "Buffalo Bills -8 (-8)",
    "side_raw": 0,
@@ -3094,7 +3148,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "New England Patriots",
    "side_label": "New England Patriots +8 (+8)",
    "side_raw": 1,
@@ -3141,7 +3195,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UNDER",
    "side_label": "under 230.5 (230.5)",
    "side_raw": "UNDER",
@@ -3280,7 +3334,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UNDER",
    "side_label": "under 6 (6)",
    "side_raw": "UNDER",
@@ -3386,7 +3440,7 @@
     "outcome_id": "01a20f53-5634-79d0-b2fe-243ca6867500"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "New England Patriots",
    "side_label": "NE (0)",
    "side_raw": 1,
@@ -3536,7 +3590,7 @@
     "outcome_id": "01a244ca-2dae-7f01-8d16-ed63ca055871"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Milwaukee Bucks",
    "side_label": "MIL +2.5 (-2.5)",
    "side_raw": 0,
@@ -3657,8 +3711,8 @@
    "best_price": 0.455,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.4587,
-   "clv_cents": 0.2,
+   "close_price": 0.463,
+   "clv_cents": 0.6,
    "date": "2026-12-06",
    "dir": "RAISE",
    "ex_stats": null,
@@ -3703,8 +3757,8 @@
    "best_price": 0.565,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.51,
-   "clv_cents": -5.5,
+   "close_price": 0.505,
+   "clv_cents": -6.0,
    "date": "2026-12-07",
    "dir": "RAISE",
    "ex_stats": {
@@ -3831,7 +3885,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Milwaukee Bucks",
    "side_label": "Milwaukee Bucks +0.5 (+0.5)",
    "side_raw": 0,
@@ -3878,7 +3932,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Utah Jazz",
    "side_label": "Utah Jazz -0.5 (-0.5)",
    "side_raw": 1,
@@ -4214,9 +4268,9 @@
     "volume_fp": 387.15000000000003
    },
    "ex_stats_close": {
-    "open_interest_fp": 1719.6599999999999,
-    "volume_24h_fp": 1669.31,
-    "volume_fp": 1869.8799999999999
+    "open_interest_fp": 1802.86,
+    "volume_24h_fp": 1691.17,
+    "volume_fp": 1953.08
    },
    "first_play": false,
    "game": "Colorado vs New York I",
@@ -4635,7 +4689,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "OVER",
    "side_label": "over 230 (230)",
    "side_raw": "OVER",
@@ -4682,7 +4736,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UNDER",
    "side_label": "under 230 (230)",
    "side_raw": "UNDER",
@@ -5040,7 +5094,7 @@
     "outcome_id": "01a20f53-5634-79d0-b2fe-2443f5147cb3"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "Buffalo Bills",
    "side_label": "BUF (0)",
    "side_raw": 0,
@@ -5296,7 +5350,7 @@
     "outcome_id": "01a20f53-5634-79d0-b2fe-24c2cbdad1cc"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "OVER",
    "side_label": "Over 44.5 (44.5)",
    "side_raw": "OVER",
@@ -5348,7 +5402,7 @@
     "outcome_id": "01a20f53-5696-7533-80b0-312d1015cf53"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "UNDER",
    "side_label": "Under 44.5 (44.5)",
    "side_raw": "UNDER",
@@ -5400,7 +5454,7 @@
     "outcome_id": "01a20f53-5696-7533-80b0-31180e99331b"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "OVER",
    "side_label": "Over 44.5 (44.5)",
    "side_raw": "OVER",
@@ -5482,8 +5536,8 @@
     "volume": 6371781.0
    },
    "ex_stats_close": {
-    "openInterest": 22582800.0,
-    "volume": 24578445.0
+    "openInterest": 23638797.0,
+    "volume": 25636096.0
    },
    "first_play": true,
    "game": "Houston Texans @ Pittsburgh Steelers",
@@ -6085,8 +6139,8 @@
    "best_price": 0.55,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.51,
-   "clv_cents": -4.0,
+   "close_price": 0.505,
+   "clv_cents": -4.5,
    "date": "2026-12-07",
    "dir": "DROP",
    "ex_stats": {
@@ -6136,8 +6190,8 @@
    "best_price": 0.4673,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.5,
-   "clv_cents": 2.5,
+   "close_price": 0.505,
+   "clv_cents": 3.0,
    "date": "2026-12-07",
    "dir": "DROP",
    "ex_stats": {
@@ -6824,8 +6878,8 @@
     "volume": 6095945.0
    },
    "ex_stats_close": {
-    "openInterest": 22582800.0,
-    "volume": 24578445.0
+    "openInterest": 23638797.0,
+    "volume": 25636096.0
    },
    "first_play": true,
    "game": "Houston Texans @ Pittsburgh Steelers",
@@ -7117,8 +7171,8 @@
     "volume": 717018.0
    },
    "ex_stats_close": {
-    "openInterest": 17911534.0,
-    "volume": 20045493.0
+    "openInterest": 17926804.0,
+    "volume": 20158324.0
    },
    "first_play": false,
    "game": "Houston Texans @ Pittsburgh Steelers",
@@ -7394,7 +7448,7 @@
     "outcome_id": "01a20f53-5635-7e21-92f1-37c5b08f3588"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "New England Patriots",
    "side_label": "NE +8.5 (8.5)",
    "side_raw": 1,
@@ -7628,9 +7682,9 @@
     "volume_fp": 23084.07
    },
    "ex_stats_close": {
-    "open_interest_fp": 95784.46,
+    "open_interest_fp": 98475.55,
     "volume_24h_fp": 109021.12,
-    "volume_fp": 128450.43
+    "volume_fp": 133218.64
    },
    "first_play": true,
    "game": "Houston vs Pittsburgh: Total Points",
@@ -8614,8 +8668,8 @@
    "best_price": 0.45,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.463,
-   "clv_cents": 0.9,
+   "close_price": 0.4651,
+   "clv_cents": 1.1,
    "date": "2026-12-06",
    "dir": "RAISE",
    "ex_stats": null,
@@ -9107,7 +9161,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "OVER",
    "side_label": "over 6 (6)",
    "side_raw": "OVER",
@@ -9154,7 +9208,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UNDER",
    "side_label": "under 6 (6)",
    "side_raw": "UNDER",
@@ -9318,8 +9372,8 @@
    "best_price": 0.405,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.4032,
-   "clv_cents": -0.7,
+   "close_price": 0.4065,
+   "clv_cents": -0.3,
    "date": "2026-12-06",
    "dir": "RAISE",
    "ex_stats": null,
@@ -10521,8 +10575,8 @@
     "volume": 266269.0
    },
    "ex_stats_close": {
-    "openInterest": 3165930.0,
-    "volume": 3484762.0
+    "openInterest": 3888288.0,
+    "volume": 4207120.0
    },
    "first_play": false,
    "game": "Winnipeg Jets @ Anaheim Ducks",
@@ -10981,8 +11035,8 @@
     "volume": 429837.0
    },
    "ex_stats_close": {
-    "openInterest": 1797252.0,
-    "volume": 1864411.0
+    "openInterest": 1814477.0,
+    "volume": 1881636.0
    },
    "first_play": true,
    "game": "Houston Texans @ Pittsburgh Steelers",
@@ -11056,7 +11110,7 @@
     "outcome_id": "01a23ded-3e35-7e13-9859-9dfab73ce24e"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "St. Louis Blues",
    "side_label": "STL (0)",
    "side_raw": 1,
@@ -11084,8 +11138,8 @@
     "volume": 232643.0
    },
    "ex_stats_close": {
-    "openInterest": 17911534.0,
-    "volume": 20045493.0
+    "openInterest": 17926804.0,
+    "volume": 20158324.0
    },
    "first_play": true,
    "game": "Houston Texans @ Pittsburgh Steelers",
@@ -11205,7 +11259,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "Carolina Panthers",
    "side_label": "Carolina Panthers",
    "side_raw": 0,
@@ -11252,7 +11306,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "Carolina Panthers",
    "side_label": "Carolina Panthers +7 (+7)",
    "side_raw": 0,
@@ -11299,7 +11353,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "Minnesota Vikings",
    "side_label": "Minnesota Vikings -7 (-7)",
    "side_raw": 1,
@@ -12141,8 +12195,8 @@
     "volume": 24124.0
    },
    "ex_stats_close": {
-    "openInterest": 522736.0,
-    "volume": 630731.0
+    "openInterest": 560247.0,
+    "volume": 668242.0
    },
    "first_play": false,
    "game": "Buffalo Sabres @ Seattle Kraken",
@@ -12192,8 +12246,8 @@
     "volume": 9298.0
    },
    "ex_stats_close": {
-    "openInterest": 222698.0,
-    "volume": 242150.0
+    "openInterest": 238538.0,
+    "volume": 257990.0
    },
    "first_play": false,
    "game": "Winnipeg Jets @ Anaheim Ducks",
@@ -12294,8 +12348,8 @@
     "volume": 24124.0
    },
    "ex_stats_close": {
-    "openInterest": 522736.0,
-    "volume": 630731.0
+    "openInterest": 560247.0,
+    "volume": 668242.0
    },
    "first_play": false,
    "game": "Buffalo Sabres @ Seattle Kraken",
@@ -12420,7 +12474,7 @@
     "outcome_id": "01a23ded-3e35-7e13-9859-9e0bcc1ee2c1"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Nashville Predators",
    "side_label": "NSH (0)",
    "side_raw": 0,
@@ -13009,9 +13063,9 @@
     "volume_fp": 1825.08
    },
    "ex_stats_close": {
-    "open_interest_fp": 25921.5,
+    "open_interest_fp": 26270.35,
     "volume_24h_fp": 22619.6,
-    "volume_fp": 27592.95
+    "volume_fp": 27941.8
    },
    "first_play": false,
    "game": "Winnipeg vs Anaheim",
@@ -13080,7 +13134,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "OVER",
    "side_label": "over 44.5 (44.5)",
    "side_raw": "OVER",
@@ -13278,7 +13332,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Milwaukee Bucks",
    "side_label": "Milwaukee Bucks +7 (+7)",
    "side_raw": 0,
@@ -13326,7 +13380,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Utah Jazz",
    "side_label": "Utah Jazz -7 (-7)",
    "side_raw": 1,
@@ -13714,7 +13768,7 @@
     "outcome_id": "01a244ca-2dae-7f01-8d16-ec43ea2bf608"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Milwaukee Bucks",
    "side_label": "MIL +3.5 (-3.5)",
    "side_raw": 0,
@@ -13766,7 +13820,7 @@
     "outcome_id": "01a244ca-2dae-7f01-8d16-ec33f6102730"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Utah Jazz",
    "side_label": "UTA -3.5 (-3.5)",
    "side_raw": 1,
@@ -13933,7 +13987,7 @@
    },
    "ex_stats_close": {
     "openInterest": 1004141.0,
-    "volume": 1205060.0
+    "volume": 1209120.0
    },
    "first_play": false,
    "game": "Sacramento Kings @ Denver Nuggets",
@@ -14224,8 +14278,8 @@
     "volume": 217710.0
    },
    "ex_stats_close": {
-    "openInterest": 17911534.0,
-    "volume": 20045493.0
+    "openInterest": 17926804.0,
+    "volume": 20158324.0
    },
    "first_play": true,
    "game": "Houston Texans @ Pittsburgh Steelers",
@@ -14525,7 +14579,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "Buffalo Bills",
    "side_label": "Buffalo Bills -8.5 (-8.5)",
    "side_raw": 0,
@@ -14572,7 +14626,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "New England Patriots",
    "side_label": "New England Patriots +8.5 (+8.5)",
    "side_raw": 1,
@@ -14624,7 +14678,7 @@
     "outcome_id": "01a244cb-f814-7cc1-b300-d78dad9b76b1"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "OVER",
    "side_label": "Over 229.5 (229.5)",
    "side_raw": "OVER",
@@ -14780,7 +14834,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "OVER",
    "side_label": "over 232 (232)",
    "side_raw": "OVER",
@@ -14799,8 +14853,8 @@
    "best_price": 0.495,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.485,
-   "clv_cents": -1.0,
+   "close_price": 0.49,
+   "clv_cents": -0.5,
    "date": "2026-12-06",
    "dir": "RAISE",
    "ex_stats": {
@@ -14809,7 +14863,7 @@
    },
    "ex_stats_close": {
     "openInterest": 1004141.0,
-    "volume": 1205060.0
+    "volume": 1209120.0
    },
    "first_play": false,
    "game": "Sacramento Kings @ Denver Nuggets",
@@ -14978,7 +15032,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Nashville Predators",
    "side_label": "Nashville Predators",
    "side_raw": 0,
@@ -15199,9 +15253,9 @@
     "volume_fp": 28.92
    },
    "ex_stats_close": {
-    "open_interest_fp": 2719.63,
-    "volume_24h_fp": 2691.84,
-    "volume_fp": 2727.13
+    "open_interest_fp": 2783.4,
+    "volume_24h_fp": 2700.84,
+    "volume_fp": 2790.9
    },
    "first_play": false,
    "game": "Winnipeg vs Anaheim: Spread",
@@ -15270,7 +15324,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "OVER",
    "side_label": "over 228.5 (228.5)",
    "side_raw": "OVER",
@@ -15317,7 +15371,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UNDER",
    "side_label": "under 228.5 (228.5)",
    "side_raw": "UNDER",
@@ -15443,9 +15497,9 @@
     "volume_fp": 1417.72
    },
    "ex_stats_close": {
-    "open_interest_fp": 25921.5,
+    "open_interest_fp": 26270.35,
     "volume_24h_fp": 22619.6,
-    "volume_fp": 27592.95
+    "volume_fp": 27941.8
    },
    "first_play": false,
    "game": "Winnipeg vs Anaheim",
@@ -15514,7 +15568,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UNDER",
    "side_label": "under 226.5 (226.5)",
    "side_raw": "UNDER",
@@ -15610,7 +15664,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UNDER",
    "side_label": "under 226.5 (226.5)",
    "side_raw": "UNDER",
@@ -16138,9 +16192,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 38067.07,
-    "volume_24h_fp": 36368.23,
-    "volume_fp": 38069.16
+    "open_interest_fp": 38742.07,
+    "volume_24h_fp": 37549.47,
+    "volume_fp": 38744.16
    },
    "first_play": false,
    "game": "Winnipeg vs Anaheim: Total Goals",
@@ -16191,9 +16245,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 38067.07,
-    "volume_24h_fp": 36368.23,
-    "volume_fp": 38069.16
+    "open_interest_fp": 38742.07,
+    "volume_24h_fp": 37549.47,
+    "volume_fp": 38744.16
    },
    "first_play": false,
    "game": "Winnipeg vs Anaheim: Total Goals",
@@ -16244,9 +16298,9 @@
     "volume_fp": 1063.94
    },
    "ex_stats_close": {
-    "open_interest_fp": 54639.020000000004,
-    "volume_24h_fp": 53336.35,
-    "volume_fp": 55281.07
+    "open_interest_fp": 54665.45,
+    "volume_24h_fp": 54220.41,
+    "volume_fp": 55307.5
    },
    "first_play": false,
    "game": "Buffalo vs Seattle",
@@ -16315,7 +16369,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "St. Louis Blues",
    "side_label": "St. Louis Blues",
    "side_raw": 1,
@@ -16344,9 +16398,9 @@
     "volume_fp": 26.29
    },
    "ex_stats_close": {
-    "open_interest_fp": 2719.63,
-    "volume_24h_fp": 2691.84,
-    "volume_fp": 2727.13
+    "open_interest_fp": 2783.4,
+    "volume_24h_fp": 2700.84,
+    "volume_fp": 2790.9
    },
    "first_play": false,
    "game": "Winnipeg vs Anaheim: Spread",
@@ -16397,9 +16451,9 @@
     "volume_fp": 10.56
    },
    "ex_stats_close": {
-    "open_interest_fp": 11863.45,
+    "open_interest_fp": 11909.03,
     "volume_24h_fp": 11854.68,
-    "volume_fp": 11865.24
+    "volume_fp": 11910.82
    },
    "first_play": false,
    "game": "Buffalo vs Seattle: Spread",
@@ -16450,9 +16504,9 @@
     "volume_fp": 10.56
    },
    "ex_stats_close": {
-    "open_interest_fp": 11863.45,
+    "open_interest_fp": 11909.03,
     "volume_24h_fp": 11854.68,
-    "volume_fp": 11865.24
+    "volume_fp": 11910.82
    },
    "first_play": false,
    "game": "Buffalo vs Seattle: Spread",
@@ -16503,9 +16557,9 @@
     "volume_fp": 1063.94
    },
    "ex_stats_close": {
-    "open_interest_fp": 54639.020000000004,
-    "volume_24h_fp": 53336.35,
-    "volume_fp": 55281.07
+    "open_interest_fp": 54665.45,
+    "volume_24h_fp": 54220.41,
+    "volume_fp": 55307.5
    },
    "first_play": false,
    "game": "Buffalo vs Seattle",
@@ -16704,7 +16758,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 10249.62,
-    "volume_24h_fp": 10564.21,
+    "volume_24h_fp": 10935.15,
     "volume_fp": 10935.15
    },
    "first_play": false,
@@ -16901,7 +16955,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 10249.62,
-    "volume_24h_fp": 10564.21,
+    "volume_24h_fp": 10935.15,
     "volume_fp": 10935.15
    },
    "first_play": false,
@@ -17025,7 +17079,7 @@
     "outcome_id": "01a244cb-f814-7cc1-b300-d7ea1e4fda0b"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "OVER",
    "side_label": "Over 231.5 (231.5)",
    "side_raw": "OVER",
@@ -17851,7 +17905,7 @@
     "outcome_id": "01a244cb-f814-7cc1-b300-d769e1cdf24e"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UNDER",
    "side_label": "Under 228.5 (228.5)",
    "side_raw": "UNDER",
@@ -17903,7 +17957,7 @@
     "outcome_id": "01a244cb-f814-7cc1-b300-d750fec9d5f0"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "OVER",
    "side_label": "Over 228.5 (228.5)",
    "side_raw": "OVER",
@@ -18006,7 +18060,7 @@
     "outcome_id": "01a244cb-f814-7cc1-b300-d7ea1e4fda0b"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "OVER",
    "side_label": "Over 231.5 (231.5)",
    "side_raw": "OVER",
@@ -18058,7 +18112,7 @@
     "outcome_id": "01a244ca-2dae-7f01-8d16-ed63ca055871"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Milwaukee Bucks",
    "side_label": "MIL +2.5 (-2.5)",
    "side_raw": 0,
@@ -18110,7 +18164,7 @@
     "outcome_id": "01a244ca-2dae-7f01-8d16-ed514f4d82ed"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Utah Jazz",
    "side_label": "UTA -2.5 (-2.5)",
    "side_raw": 1,
@@ -18162,7 +18216,7 @@
     "outcome_id": "01a23e08-9140-7df3-9f95-111916072ac0"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Utah Jazz",
    "side_label": "UTA (0)",
    "side_raw": 1,
@@ -19056,7 +19110,7 @@
     "outcome_id": "01a23e08-9140-7df3-9f95-1125a21f25c8"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Milwaukee Bucks",
    "side_label": "MIL (0)",
    "side_raw": 0,
@@ -19301,7 +19355,7 @@
     "outcome_id": "01a20f53-5635-7e21-92f1-37d0e7542e7c"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "Buffalo Bills",
    "side_label": "BUF -8.5 (8.5)",
    "side_raw": 0,
@@ -19696,7 +19750,7 @@
     "market_ticker": "KXNHLGAME-26DEC06NSHSTL-NSH"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Nashville",
    "side_label": "Nashville",
    "side_raw": 0,
@@ -20088,7 +20142,7 @@
     "market_ticker": "KXNHLTOTAL-26DEC06NSHSTL-7"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UNDER",
    "side_label": "NOT Over 6.5 goals scored",
    "side_raw": "UNDER",
@@ -20142,7 +20196,7 @@
     "market_ticker": "KXNHLTOTAL-26DEC06NSHSTL-7"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "OVER",
    "side_label": "Over 6.5 goals scored",
    "side_raw": "OVER",
@@ -21066,8 +21120,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 222698.0,
-    "volume": 242150.0
+    "openInterest": 238538.0,
+    "volume": 257990.0
    },
    "first_play": false,
    "game": "Winnipeg Jets @ Anaheim Ducks",
@@ -21117,8 +21171,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 856491.0,
-    "volume": 883320.0
+    "openInterest": 862826.0,
+    "volume": 889655.0
    },
    "first_play": true,
    "game": "Winnipeg Jets @ Anaheim Ducks",
@@ -21350,7 +21404,7 @@
     "outcome_id": "01a23e2c-3b13-7b01-8221-7043c69f427d"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Nashville Predators",
    "side_label": "NSH +1.5 (-1.5)",
    "side_raw": 0,
@@ -22756,7 +22810,7 @@
     "outcome_id": "01a244cb-f814-7cc1-b300-d8720e2ada77"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "OVER",
    "side_label": "Over 235.5 (235.5)",
    "side_raw": "OVER",
@@ -22958,7 +23012,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Milwaukee Bucks",
    "side_label": "Milwaukee Bucks",
    "side_raw": 0,
@@ -23665,7 +23719,7 @@
     "outcome_id": "01a244cb-f814-7cc1-b300-d8876549f43a"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UNDER",
    "side_label": "Under 235.5 (235.5)",
    "side_raw": "UNDER",
@@ -23717,7 +23771,7 @@
     "outcome_id": "01a244cb-f814-7cc1-b300-d8720e2ada77"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "OVER",
    "side_label": "Over 235.5 (235.5)",
    "side_raw": "OVER",
@@ -23880,7 +23934,7 @@
     "market_ticker": "KXNBASPREAD-26DEC06MILUTA-UTA6"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Milwaukee",
    "side_label": "NOT Utah wins by over 5.5 points",
    "side_raw": 0,
@@ -23935,7 +23989,7 @@
     "market_ticker": "KXNBASPREAD-26DEC06MILUTA-UTA6"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Utah",
    "side_label": "Utah wins by over 5.5 points",
    "side_raw": 1,
@@ -24038,7 +24092,7 @@
     "outcome_id": "01a244e2-a581-7890-b16f-d1f07ae1ca50"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "OVER",
    "side_label": "Over 226.5 (226.5)",
    "side_raw": "OVER",
@@ -24918,7 +24972,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Utah Jazz",
    "side_label": "Utah Jazz",
    "side_raw": 1,
@@ -25172,7 +25226,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "New England Patriots",
    "side_label": "New England Patriots",
    "side_raw": 1,
@@ -25377,7 +25431,7 @@
     "market_ticker": "KXNHLGAME-26DEC06NSHSTL-STL"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "St. Louis",
    "side_label": "St. Louis",
    "side_raw": 1,
@@ -25405,8 +25459,8 @@
     "volume": 132405.0
    },
    "ex_stats_close": {
-    "openInterest": 3165930.0,
-    "volume": 3484762.0
+    "openInterest": 3888288.0,
+    "volume": 4207120.0
    },
    "first_play": false,
    "game": "Winnipeg Jets @ Anaheim Ducks",
@@ -26354,7 +26408,7 @@
     "outcome_id": "01a23e2c-3b13-7b01-8221-7043c69f427d"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Nashville Predators",
    "side_label": "NSH +1.5 (-1.5)",
    "side_raw": 0,
@@ -26406,7 +26460,7 @@
     "outcome_id": "01a23e2c-3b45-7e02-9935-e093227d5633"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "OVER",
    "side_label": "Over 6.5 (6.5)",
    "side_raw": "OVER",
@@ -26512,7 +26566,7 @@
     "market_ticker": "KXNBATOTAL-26DEC06MILUTA-231"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UNDER",
    "side_label": "NOT Over 230.5 points",
    "side_raw": "UNDER",
@@ -26567,7 +26621,7 @@
     "market_ticker": "KXNBATOTAL-26DEC06MILUTA-231"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "OVER",
    "side_label": "Over 230.5 points",
    "side_raw": "OVER",
@@ -26622,7 +26676,7 @@
     "market_ticker": "KXNBASPREAD-26DEC06MILUTA-UTA5"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Milwaukee",
    "side_label": "NOT Utah wins by over 4.5 points",
    "side_raw": 0,
@@ -26677,7 +26731,7 @@
     "market_ticker": "KXNBASPREAD-26DEC06MILUTA-UTA5"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Utah",
    "side_label": "Utah wins by over 4.5 points",
    "side_raw": 1,
@@ -26732,7 +26786,7 @@
     "market_ticker": "KXNBAGAME-26DEC06MILUTA-UTA"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Utah",
    "side_label": "Utah",
    "side_raw": 1,
@@ -26787,7 +26841,7 @@
     "market_ticker": "KXNBAGAME-26DEC06MILUTA-MIL"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Milwaukee",
    "side_label": "Milwaukee",
    "side_raw": 0,
@@ -26834,7 +26888,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Milwaukee Bucks",
    "side_label": "Milwaukee Bucks",
    "side_raw": 0,
@@ -26881,7 +26935,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Utah Jazz",
    "side_label": "Utah Jazz",
    "side_raw": 1,
@@ -27613,8 +27667,8 @@
     "volume": 4631.0
    },
    "ex_stats_close": {
-    "openInterest": 522736.0,
-    "volume": 630731.0
+    "openInterest": 560247.0,
+    "volume": 668242.0
    },
    "first_play": false,
    "game": "Buffalo Sabres @ Seattle Kraken",
@@ -27664,8 +27718,8 @@
     "volume": 4631.0
    },
    "ex_stats_close": {
-    "openInterest": 522736.0,
-    "volume": 630731.0
+    "openInterest": 560247.0,
+    "volume": 668242.0
    },
    "first_play": false,
    "game": "Buffalo Sabres @ Seattle Kraken",
@@ -27841,7 +27895,7 @@
     "outcome_id": "01a23ded-3e35-7e13-9859-9dfab73ce24e"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "St. Louis Blues",
    "side_label": "STL (0)",
    "side_raw": 1,
@@ -28003,7 +28057,7 @@
     "market_ticker": "KXNHLSPREAD-26DEC06NSHSTL-STL2"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Nashville",
    "side_label": "NOT St. Louis wins by over 1.5 goals",
    "side_raw": 0,
@@ -28057,7 +28111,7 @@
     "market_ticker": "KXNHLSPREAD-26DEC06NSHSTL-STL2"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "St. Louis",
    "side_label": "St. Louis wins by over 1.5 goals",
    "side_raw": 1,
@@ -28413,7 +28467,7 @@
     "outcome_id": "01a20f53-5694-7a83-941b-03f257c3ab59"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "Minnesota Vikings",
    "side_label": "MIN (0)",
    "side_raw": 1,
@@ -28541,8 +28595,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 856491.0,
-    "volume": 883320.0
+    "openInterest": 862826.0,
+    "volume": 889655.0
    },
    "first_play": true,
    "game": "Winnipeg Jets @ Anaheim Ducks",
@@ -29384,7 +29438,7 @@
     "outcome_id": "01a20f53-5694-7a83-941b-04062d952b09"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "Carolina Panthers",
    "side_label": "CAR (0)",
    "side_raw": 0,
@@ -29488,7 +29542,7 @@
     "outcome_id": "01a20f53-5695-7543-a83b-452110806746"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "Carolina Panthers",
    "side_label": "CAR +6.5 (-6.5)",
    "side_raw": 0,
@@ -29739,7 +29793,7 @@
     "outcome_id": "01a244cb-f814-7cc1-b300-d7935ab201f0"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UNDER",
    "side_label": "Under 229.5 (229.5)",
    "side_raw": "UNDER",
@@ -29946,7 +30000,7 @@
     "outcome_id": "01a244ca-2dae-7f01-8d16-ed938cdba5af"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Milwaukee Bucks",
    "side_label": "MIL +1.5 (-1.5)",
    "side_raw": 0,
@@ -31165,7 +31219,7 @@
     "outcome_id": "01a20f53-5695-7543-a83b-451ecf8466fa"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "Minnesota Vikings",
    "side_label": "MIN -6.5 (-6.5)",
    "side_raw": 1,
@@ -31623,7 +31677,7 @@
     "outcome_id": "01a244ca-2dae-7f01-8d16-ed223efbfed1"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Utah Jazz",
    "side_label": "UTA -4.5 (-4.5)",
    "side_raw": 1,
@@ -31983,7 +32037,7 @@
     "outcome_id": "01a20f53-5634-79d0-b2fe-24c2cbdad1cc"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "OVER",
    "side_label": "Over 44.5 (44.5)",
    "side_raw": "OVER",
@@ -32214,8 +32268,8 @@
     "volume": 2176097.0
    },
    "ex_stats_close": {
-    "openInterest": 22582800.0,
-    "volume": 24578445.0
+    "openInterest": 23638797.0,
+    "volume": 25636096.0
    },
    "first_play": true,
    "game": "Houston Texans @ Pittsburgh Steelers",
@@ -32595,7 +32649,7 @@
     "outcome_id": "01a23e08-9140-7df3-9f95-1125a21f25c8"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Milwaukee Bucks",
    "side_label": "MIL (0)",
    "side_raw": 0,
@@ -32881,8 +32935,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 222698.0,
-    "volume": 242150.0
+    "openInterest": 238538.0,
+    "volume": 257990.0
    },
    "first_play": true,
    "game": "Winnipeg Jets @ Anaheim Ducks",
@@ -33007,7 +33061,7 @@
     "outcome_id": "01a244ca-2dae-7f01-8d16-ed37f9d7d161"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Milwaukee Bucks",
    "side_label": "MIL +4.5 (-4.5)",
    "side_raw": 0,
@@ -33059,7 +33113,7 @@
     "outcome_id": "01a20f53-5634-79d0-b2fe-24d836bbdabf"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "UNDER",
    "side_label": "Under 44.5 (44.5)",
    "side_raw": "UNDER",
@@ -33111,7 +33165,7 @@
     "outcome_id": "01a20f53-5696-7533-80b0-312d1015cf53"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "UNDER",
    "side_label": "Under 44.5 (44.5)",
    "side_raw": "UNDER",
@@ -33163,7 +33217,7 @@
     "outcome_id": "01a20f53-5696-7533-80b0-31180e99331b"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "OVER",
    "side_label": "Over 44.5 (44.5)",
    "side_raw": "OVER",
@@ -33377,7 +33431,7 @@
     "outcome_id": "01a23e08-9140-7df3-9f95-111916072ac0"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Utah Jazz",
    "side_label": "UTA (0)",
    "side_raw": 1,
@@ -34001,7 +34055,7 @@
     "outcome_id": "01a23e2c-3b45-7e02-9935-e13e576c9d67"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UNDER",
    "side_label": "Under 5.5 (5.5)",
    "side_raw": "UNDER",
@@ -34054,7 +34108,7 @@
     "outcome_id": "01a23e2c-3b45-7e02-9935-e0ae9d1ec258"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UNDER",
    "side_label": "Under 6.5 (6.5)",
    "side_raw": "UNDER",
@@ -34106,7 +34160,7 @@
     "outcome_id": "01a244cb-f814-7cc1-b300-d8426fa59c7c"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "OVER",
    "side_label": "Over 234.5 (234.5)",
    "side_raw": "OVER",
@@ -36369,7 +36423,7 @@
     "outcome_id": "01a244cb-f814-7cc1-b300-d7935ab201f0"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UNDER",
    "side_label": "Under 229.5 (229.5)",
    "side_raw": "UNDER",
@@ -36421,7 +36475,7 @@
     "outcome_id": "01a23e2c-3b13-7b01-8221-7039a50c5998"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "St. Louis Blues",
    "side_label": "STL -1.5 (-1.5)",
    "side_raw": 1,
@@ -36841,8 +36895,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 856491.0,
-    "volume": 883320.0
+    "openInterest": 862826.0,
+    "volume": 889655.0
    },
    "first_play": true,
    "game": "Winnipeg Jets @ Anaheim Ducks",
@@ -38220,8 +38274,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 856491.0,
-    "volume": 883320.0
+    "openInterest": 862826.0,
+    "volume": 889655.0
    },
    "first_play": true,
    "game": "Winnipeg Jets @ Anaheim Ducks",
@@ -38373,8 +38427,8 @@
     "volume": 1170.0
    },
    "ex_stats_close": {
-    "openInterest": 3165930.0,
-    "volume": 3484762.0
+    "openInterest": 3888288.0,
+    "volume": 4207120.0
    },
    "first_play": true,
    "game": "Winnipeg Jets @ Anaheim Ducks",
@@ -38544,7 +38598,7 @@
     "outcome_id": "01a244ca-2dae-7f01-8d16-ed37f9d7d161"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Milwaukee Bucks",
    "side_label": "MIL +4.5 (-4.5)",
    "side_raw": 0,
@@ -38596,7 +38650,7 @@
     "outcome_id": "01a244ca-2dae-7f01-8d16-ed938cdba5af"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Milwaukee Bucks",
    "side_label": "MIL +1.5 (-1.5)",
    "side_raw": 0,
@@ -38649,7 +38703,7 @@
     "outcome_id": "01a244cb-f814-7cc1-b300-d8552dba80c5"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UNDER",
    "side_label": "Under 234.5 (234.5)",
    "side_raw": "UNDER",
@@ -38677,8 +38731,8 @@
     "volume": 1170.0
    },
    "ex_stats_close": {
-    "openInterest": 3165930.0,
-    "volume": 3484762.0
+    "openInterest": 3888288.0,
+    "volume": 4207120.0
    },
    "first_play": true,
    "game": "Winnipeg Jets @ Anaheim Ducks",
@@ -38803,7 +38857,7 @@
     "outcome_id": "01a244ca-2dae-7f01-8d16-ed223efbfed1"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Utah Jazz",
    "side_label": "UTA -4.5 (-4.5)",
    "side_raw": 1,
@@ -38957,7 +39011,7 @@
     "outcome_id": "01a244ca-2dae-7f01-8d16-ed8577792b44"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Utah Jazz",
    "side_label": "UTA -1.5 (-1.5)",
    "side_raw": 1,
@@ -39009,7 +39063,7 @@
     "outcome_id": "01a244cb-f814-7cc1-b300-d8426fa59c7c"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "OVER",
    "side_label": "Over 234.5 (234.5)",
    "side_raw": "OVER",
@@ -39320,7 +39374,7 @@
     "outcome_id": "01a244ca-2dae-7f01-8d16-ed8577792b44"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Utah Jazz",
    "side_label": "UTA -1.5 (-1.5)",
    "side_raw": 1,
@@ -39416,7 +39470,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "New England Patriots",
    "side_label": "New England Patriots +8 (+8)",
    "side_raw": 1,
@@ -39623,7 +39677,7 @@
     "outcome_id": "01a244cb-f814-7cc1-b300-d8552dba80c5"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UNDER",
    "side_label": "Under 234.5 (234.5)",
    "side_raw": "UNDER",
@@ -40174,7 +40228,7 @@
     "outcome_id": "01a23e2c-3b45-7e02-9935-e13e576c9d67"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UNDER",
    "side_label": "Under 5.5 (5.5)",
    "side_raw": "UNDER",
@@ -40226,7 +40280,7 @@
     "outcome_id": "01a23e2c-3b45-7e02-9935-e12483fb1c2b"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "OVER",
    "side_label": "Over 5.5 (5.5)",
    "side_raw": "OVER",
@@ -40608,7 +40662,7 @@
     "outcome_id": "01a23e2c-3b45-7e02-9935-e0ae9d1ec258"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UNDER",
    "side_label": "Under 6.5 (6.5)",
    "side_raw": "UNDER",
@@ -40921,7 +40975,7 @@
     "outcome_id": "01a23ded-3e35-7e13-9859-9e0bcc1ee2c1"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Nashville Predators",
    "side_label": "NSH (0)",
    "side_raw": 0,
@@ -41001,8 +41055,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 222698.0,
-    "volume": 242150.0
+    "openInterest": 238538.0,
+    "volume": 257990.0
    },
    "first_play": true,
    "game": "Winnipeg Jets @ Anaheim Ducks",
@@ -41753,7 +41807,7 @@
     "outcome_id": "01a23e2c-3b13-7b01-8221-7039a50c5998"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "St. Louis Blues",
    "side_label": "STL -1.5 (-1.5)",
    "side_raw": 1,
@@ -42087,8 +42141,8 @@
     "volume": 151627.0
    },
    "ex_stats_close": {
-    "openInterest": 17911534.0,
-    "volume": 20045493.0
+    "openInterest": 17926804.0,
+    "volume": 20158324.0
    },
    "first_play": true,
    "game": "Houston Texans @ Pittsburgh Steelers",
@@ -42213,7 +42267,7 @@
     "outcome_id": "01a20f53-5635-7e21-92f1-37d0e7542e7c"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "Buffalo Bills",
    "side_label": "BUF -8.5 (8.5)",
    "side_raw": 0,
@@ -42265,7 +42319,7 @@
     "outcome_id": "01a20f53-5635-7e21-92f1-37c5b08f3588"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "New England Patriots",
    "side_label": "NE +8.5 (8.5)",
    "side_raw": 1,
