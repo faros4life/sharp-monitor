@@ -301,7 +301,9 @@ UNIT_HISTORY = {"LANE 1": (("2026-11-09T00:00:00+00:00", 300.0),),
                 # 12K: Peter's written spec, 27 Nov - "To win 200". The lane has placed NOTHING (it has
                 # never been switched on), so this segment values no existing play; it is here so that the
                 # first play is valued the day the switch is flipped rather than reported UNAVAILABLE.
-                "12K": (("2026-11-27T00:00:00+00:00", 200.0),)}
+                "12K": (("2026-11-27T00:00:00+00:00", 200.0),),
+                # BM1: Peter, Dec 6 ("Ok go") - $100 to win; BM_LIVE on ~7:50 AM ET Dec 6, the bot lane from 11:33 AM
+                "BM1": (("2026-12-06T12:50:00+00:00", 100.0),)}
 # The CURRENT unit per lane, kept in the original shape for every caller that wants one number and one date.
 UNIT_SCHEDULE = {ln: h[-1] for ln, h in UNIT_HISTORY.items()}
 

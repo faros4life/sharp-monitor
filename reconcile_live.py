@@ -39,7 +39,7 @@ def lane_label(b):
     """The tracker's display lane, normalised only for spelling (rules / phase 1 / lane 1 are one label)."""
     s = str(b.get("lane") or "").strip().lower()
     return {"rules": "LANE 1", "phase 1": "LANE 1", "lane 1": "LANE 1", "r1": "R1", "board v3": "BOARD V3",
-            "board v4": "BOARD V4", "dogs": "DOGS", "ncs": "NCS"}.get(s, s.upper() or "(no tracker lane)")
+            "board v4": "BOARD V4", "dogs": "DOGS", "ncs": "NCS", "bm1": "BM1"}.get(s, s.upper() or "(no tracker lane)")
 
 
 def ci(xs):
