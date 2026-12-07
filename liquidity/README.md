@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 7, 5:57 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 30.
+Updated Mon Dec 7, 6:00 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 30.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -12,7 +12,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 7 5:47PM | NBA | Miami vs Indiana: Spread | spread: NOT Indiana wins by over 3.5 points | kalshi | $37k | +104 |  | ❌ | +0.0c |  | pending |
 | Dec 7 5:30PM | NFL | Dallas Cowboys at Seattle Seahawks | spread: Dallas Cowboys +6 (+6) | prophetx | $62k | +102 |  |  | +0.5c | yes | pending |
-| Dec 7 4:55PM | NBA | Brooklyn Nets @ Chicago Bulls | moneyline: CHI (0) | novig | $32k | -138 |  |  | +0.0c | yes | pending |
+| Dec 7 4:55PM | NBA | Brooklyn Nets @ Chicago Bulls | moneyline: CHI (0) | novig | $32k | -138 |  |  | -0.5c | yes | pending |
 | Dec 7 4:21PM | NHL | Columbus vs Tampa Bay: Total Goals | total: NOT Over 5.5 goals scored | kalshi | $40k | -108 |  |  | -1.0c |  | pending |
 | Dec 7 1:45PM | NBA | Golden State vs New Orleans: Spread | spread: NOT Golden State wins by over 2.5 points | kalshi | $57k | +108 |  |  | +1.0c |  | pending |
 | Dec 7 12:45PM | NHL | Columbus vs Tampa Bay: Total Goals | total: Over 5.5 goals scored | kalshi | $29k | +104 | ✅ novig |  | +1.0c |  | pending |
