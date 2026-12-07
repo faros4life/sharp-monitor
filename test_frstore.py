@@ -106,7 +106,7 @@ broken = os.path.join(fs.DIR, "g8__kalshi.json.gz")
 open(broken, "wb").write(gzip.compress(json.dumps({"a": list(range(1000))}).encode())[:200])
 os.utime(broken, (time.time() - 600, time.time() - 600))
 fs.PART_MAX = 2500
-res = fs.save("t")
+res = fs.save("checkpoint")
 ok("both releases exist after the first save", fs.PRIMARY[1] in STORE.get(fs.PRIMARY[0], {})
    and fs.BACKUP[1] in STORE.get(fs.BACKUP[0], {}))
 prim, back = STORE[fs.PRIMARY[0]][fs.PRIMARY[1]], STORE[fs.BACKUP[0]][fs.BACKUP[1]]
