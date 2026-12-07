@@ -1,0 +1,32 @@
+name: backup-restore-test
+
+# Dec 7 (Peter): "Verify every backup using checksums and perform an actual restoration test." Read-only: downloads
+# every permanent backup (tracker state, odds history, minute odds) into a temp directory, checks sha256 on the primary
+# AND the independent backup copy, decrypts, opens every file and compares the tracker with the repo copy. Prints
+# counts only. Changes nothing. See backup_restore_test.py.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup-restore-test
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q cryptography
+      - name: Restore every backup into a scratch directory and check it (counts only)
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+        run: python -u backup_restore_test.py
