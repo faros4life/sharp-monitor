@@ -1,6 +1,211 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-07T13:25:09Z",
+   "base_depth": 43309,
+   "best_price": 0.715,
+   "best_price_american": -251,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": true,
+   "book": "prophetx",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.7183,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 4,
+   "date": "2026-12-07",
+   "depth_by_book": {
+    "kalshi": {
+     "heavier_side": true,
+     "label": "Seattle",
+     "price": 0.71,
+     "this_side": 5101494
+    },
+    "novig": {
+     "heavier_side": false,
+     "label": "SEA (0)",
+     "price": 0.715,
+     "this_side": 91969
+    },
+    "prophetx": {
+     "new_other_side": 12300,
+     "new_this_side": 43010,
+     "other_side": 42806,
+     "other_side_all_levels": 44461,
+     "ratio": 1.9,
+     "this_side": 81239,
+     "this_side_all_levels": 82080
+    }
+   },
+   "ex_stats_alert": null,
+   "ex_stats_change": null,
+   "ex_stats_first": null,
+   "fade_price": 0.2857,
+   "first_seen_utc": "2026-12-07T13:21:28Z",
+   "game": "Dallas Cowboys at Seattle Seahawks",
+   "game_surge_books": [],
+   "game_x": 1.17,
+   "key": "prophetx|{\"line\": 0, \"px_event\": 1700053028, \"px_market\": 219, \"side\": \"1\"}",
+   "lead_min": 710,
+   "league": "NFL",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 43010,
+   "new_x": 0.69,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 2153240.2800000003,
+      "volume_24h_fp": 1867827.8499999999,
+      "volume_fp": 2362306.87
+     },
+     "game_normal": 5710376,
+     "game_x": 1.15,
+     "normal": 5542939,
+     "now": 6553775,
+     "type": "ML",
+     "x": 1.18
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 28039616.0,
+      "volume": 33805674.0
+     },
+     "game_normal": 194272,
+     "game_x": 0.98,
+     "normal": 229581,
+     "now": 191356,
+     "type": "ML",
+     "x": 0.83
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 70397,
+     "game_x": 1.17,
+     "normal": 62657,
+     "now": 82080,
+     "type": "ML",
+     "x": 1.31
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.7183,
+   "price_american": -255,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.7183,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -285
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -275
+    },
+    "betopenly": {
+     "point": null,
+     "price": -290
+    },
+    "betrivers": {
+     "point": null,
+     "price": -335
+    },
+    "betus": {
+     "point": null,
+     "price": -275
+    },
+    "bovada": {
+     "point": null,
+     "price": -285
+    },
+    "circasports": {
+     "point": null,
+     "price": -270
+    },
+    "draftkings": {
+     "point": null,
+     "price": -289
+    },
+    "fanatics": {
+     "point": null,
+     "price": -285
+    },
+    "fanduel": {
+     "point": null,
+     "price": -300
+    },
+    "kalshi": {
+     "point": null,
+     "price": -257
+    },
+    "limitless": {
+     "point": null,
+     "price": -269
+    },
+    "lowvig": {
+     "point": null,
+     "price": -275
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -300
+    },
+    "novig": {
+     "point": null,
+     "price": -251
+    },
+    "polymarket": {
+     "point": null,
+     "price": -257
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -248
+    },
+    "prophetx": {
+     "point": null,
+     "price": -255
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -290
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "line": 0,
+    "px_event": 1700053028,
+    "px_market": 219,
+    "side": "1"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "kalshi"
+   ],
+   "second_book_fresh": false,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Seattle Seahawks",
+   "side_label": "Seattle Seahawks",
+   "size_x": 1.31,
+   "start_source": "odds",
+   "start_utc": "2026-12-08T01:15:00Z",
+   "surge_books": [],
+   "teams": [
+    "Dallas Cowboys",
+    "Seattle Seahawks"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-07T13:15:11Z",
    "base_depth": 209749,
    "best_price": 0.59,
@@ -52,9 +257,9 @@
     "volume_fp": 314.31
    },
    "ex_stats_close": {
-    "open_interest_fp": 46520.54,
-    "volume_24h_fp": 46830.08,
-    "volume_fp": 47717.75
+    "open_interest_fp": 46537.01,
+    "volume_24h_fp": 47385.520000000004,
+    "volume_fp": 47734.22
    },
    "ex_stats_first": {
     "open_interest_fp": 45981.47,
@@ -268,7 +473,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 6606.28,
-    "volume_24h_fp": 6981.16,
+    "volume_24h_fp": 7014.5,
     "volume_fp": 7014.5
    },
    "ex_stats_first": {
@@ -438,8 +643,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.5025,
-   "clv_cents": 1.0,
+   "close_price": 0.5,
+   "clv_cents": 0.7,
    "confirmed_after_min": 6,
    "date": "2026-12-07",
    "depth_by_book": {
@@ -640,8 +845,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.5025,
-   "clv_cents": -1.0,
+   "close_price": 0.505,
+   "clv_cents": -0.7,
    "confirmed_after_min": 6,
    "date": "2026-12-07",
    "depth_by_book": {
@@ -877,9 +1082,9 @@
     "volume_fp": 1374.13
    },
    "ex_stats_close": {
-    "open_interest_fp": 100665.14,
-    "volume_24h_fp": 93469.97,
-    "volume_fp": 107483.42
+    "open_interest_fp": 101741.97,
+    "volume_24h_fp": 94125.0,
+    "volume_fp": 108560.25
    },
    "ex_stats_first": {
     "open_interest_fp": 54415.17,
@@ -1271,9 +1476,9 @@
     "volume_fp": 965.58
    },
    "ex_stats_close": {
-    "open_interest_fp": 51240.39,
-    "volume_24h_fp": 49978.39,
-    "volume_fp": 54920.08
+    "open_interest_fp": 51260.29,
+    "volume_24h_fp": 50210.19,
+    "volume_fp": 54939.979999999996
    },
    "ex_stats_first": {
     "open_interest_fp": 7968.12,
@@ -1480,9 +1685,9 @@
     "volume_fp": 998.08
    },
    "ex_stats_close": {
-    "open_interest_fp": 46913.25,
-    "volume_24h_fp": 38055.36,
-    "volume_fp": 53230.32
+    "open_interest_fp": 46978.46000000001,
+    "volume_24h_fp": 38178.869999999995,
+    "volume_fp": 53295.53
    },
    "ex_stats_first": {
     "open_interest_fp": 17494.9,
@@ -1687,9 +1892,9 @@
     "volume_fp": 1088.28
    },
    "ex_stats_close": {
-    "open_interest_fp": 41093.19,
-    "volume_24h_fp": 39310.1,
-    "volume_fp": 46018.28
+    "open_interest_fp": 41455.53,
+    "volume_24h_fp": 39550.59,
+    "volume_fp": 46380.619999999995
    },
    "ex_stats_first": {
     "open_interest_fp": 19316.34,
@@ -2263,9 +2468,9 @@
     "volume_fp": 9.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 313323.91000000003,
-    "volume_24h_fp": 328860.79,
-    "volume_fp": 346888.34
+    "open_interest_fp": 314101.6,
+    "volume_24h_fp": 329698.06,
+    "volume_fp": 347666.03
    },
    "ex_stats_first": {
     "open_interest_fp": 54882.1,
@@ -4589,8 +4794,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.4717,
-   "clv_cents": -1.6,
+   "close_price": 0.4673,
+   "clv_cents": -2.1,
    "confirmed_after_min": 3,
    "date": "2026-12-07",
    "depth_by_book": {
@@ -7645,8 +7850,8 @@
     "volume": 12177.0
    },
    "ex_stats_close": {
-    "openInterest": 6741824.0,
-    "volume": 6896925.0
+    "openInterest": 6749553.0,
+    "volume": 6904654.0
    },
    "ex_stats_first": {
     "openInterest": 4246912.0,
@@ -11207,7 +11412,7 @@
    },
    "ex_stats_close": {
     "openInterest": 28039616.0,
-    "volume": 33425785.0
+    "volume": 33805674.0
    },
    "ex_stats_first": {
     "openInterest": 7743014.0,
@@ -13913,9 +14118,9 @@
     "volume_fp": 417.97
    },
    "ex_stats_close": {
-    "open_interest_fp": 2147278.67,
-    "volume_24h_fp": 1846017.24,
-    "volume_fp": 2356308.02
+    "open_interest_fp": 2153240.2800000003,
+    "volume_24h_fp": 1867827.8499999999,
+    "volume_fp": 2362306.87
    },
    "ex_stats_first": {
     "open_interest_fp": 423663.69,
@@ -17622,9 +17827,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 419190.14,
-    "volume_24h_fp": 245094.92,
-    "volume_fp": 430414.43
+    "open_interest_fp": 431383.87,
+    "volume_24h_fp": 247764.66,
+    "volume_fp": 442608.16
    },
    "ex_stats_first": {
     "open_interest_fp": 176091.72,
