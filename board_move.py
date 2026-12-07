@@ -619,9 +619,78 @@ def run(minutes):
 
 
 # ------------------------------------------------------------------ scorecard (separate; never merged into a lane)
+def flag_key(r):
+    """The executor's derive_key for a BM1 flag row ('NFL|A @ B|total|UNDER' / 'NHL|A @ B|side|Team')."""
+    return f"{r['league']}|{r['game']}|{'total' if r['market'] == 'total' else 'side'}|{r['side']}"
+
+
+def dec_of(american):
+    try:
+        a = float(american)
+    except (TypeError, ValueError):
+        return None
+    return 1 + (a / 100 if a > 0 else 100 / -a) if a else None
+
+
+def bot_placements(orders, rows):
+    """Dec 6 (Peter: the 30-play review counts the bot's BM1 bets too). Every BM1 order in the private registry with a
+    FILLED leg, as a placed entry at its after-fee price: a take at the price it filled at, a filled Novig bid at the
+    alert number it rested at (Pinnacle's fair). Matched to the flag by the executor's own key. No stakes copied."""
+    by_key = {flag_key(r): r for r in rows}
+    out = []
+    for o in orders or []:
+        if str(o.get("source") or "") != "bm1":
+            continue
+        r = by_key.get(str(o.get("key") or ""))
+        if not r:
+            continue
+        legs = [o.get("live_order") or {}] + [x or {} for x in (o.get("live_more") or [])]
+        took = [x for x in legs if float(x.get("filled_stake") or 0) > 0]
+        rest = o.get("live_rest") or {}
+        if took:
+            d, venue = dec_of(o.get("live_px_price_after_fee") or o.get("fill_price_after_fee")), took[0].get("book")
+        elif float(rest.get("filled_stake") or 0) > 0:
+            d, venue = dec_of(o.get("alert_price_after_fee")), rest.get("book")
+        else:
+            continue                       # nothing filled (yet): not a placed play
+        if not d:
+            continue
+        out.append({"action": "placed", "source": "bot", "gd": r["gd"], "game": r["game"],
+                    "bet": r["bet"].split(" (")[0], "line": r.get("line"), "venue": str(venue or "").lower(),
+                    "placed_utc": o.get("decided_utc"), "price_shown_dec": round(d, 4), "net_dec": round(d, 4),
+                    "fee": 0.0, "fair_dec_at_push": r.get("fair_dec"),
+                    "qualifying": (d >= r["fair_dec"]) if r.get("fair_dec") else None,
+                    "note": "bot BM1 fill from the executor's registry order (after-fee price)"})
+    return out
+
+
+def merge_bot_placements(rows):
+    """Append bot placements not already on file. Registry orders are kept 4 days, so this runs at every grade."""
+    try:
+        import registry
+        d = registry.load()
+    except Exception as e:
+        print(f"{LANE}: registry unreadable for bot placements ({type(e).__name__})")
+        return 0
+    if not d:
+        return 0
+    try:
+        have = {gkey(json.loads(x)) for x in open(PLACED) if x.strip()}
+    except FileNotFoundError:
+        have = set()
+    new = [p for p in bot_placements(d.get("orders"), rows) if gkey(p) not in have]
+    if new:
+        with open(PLACED, "a") as fh:
+            for p in new:
+                fh.write(json.dumps(p, sort_keys=True) + "\n")
+    print(f"{LANE}: bot placements added to the scorecard: {len(new)}")
+    return len(new)
+
+
 def grade():
     import sharp_monitor as sm
     rows = load_rows()
+    merge_bot_placements(rows)
     try:
         res = json.load(open(RESULTS))
     except Exception:

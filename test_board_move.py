@@ -164,5 +164,25 @@ ck("MMA: one call a minute for all events, Pinnacle + Hard Rock, fight winner", 
 ck("MMA: on by default, BM_MMA=off turns it off", bm.MMA_CAPTURE and bm.MMA_KEY == "mma_mixed_martial_arts", True)
 ck("MMA: a capture error never stops the watcher", "mma[\"errors\"] += 1" in src, True)
 
+# 11 Dec 6: the bot's BM1 fills count toward the 30-play review
+fr = {"league": "NFL", "game": "Houston Texans @ Pittsburgh Steelers", "market": "total", "side": "UNDER", "line": 38.5,
+      "bet": "Under 38.5 (-154)", "gd": ["e9", "total", "UNDER"], "fair_dec": 1.7051}
+ok_take = {"source": "bm1", "key": "NFL|Houston Texans @ Pittsburgh Steelers|total|UNDER", "decided_utc": "2026-12-07T01:11:30Z",
+           "live_order": {"status": "placed", "filled_stake": 100.0, "book": "novig"}, "live_px_price_after_fee": -140}
+ok_rest = dict(ok_take, live_order=None, live_rest={"status": "placed", "filled_stake": 50.0, "book": "novig"},
+               alert_price_after_fee=-142, live_px_price_after_fee=None)
+unfilled = dict(ok_take, live_order={"status": "placed", "filled_stake": 0, "book": "novig"})
+other = dict(ok_take, source="12k")
+bp = bm.bot_placements([ok_take], [fr])
+ck("bot take: placed at its after-fee fill price", (len(bp), round(bp[0]["net_dec"], 4), bp[0]["source"]),
+   (1, round(1 + 100 / 140, 4), "bot"))
+ck("bot take at -140 vs fair -142 is qualifying", bp[0]["qualifying"], True)
+ck("filled Novig bid: placed at the alert number (fair)", round(bm.bot_placements([ok_rest], [fr])[0]["net_dec"], 4),
+   round(1 + 100 / 142, 4))
+ck("an unfilled order is not a placed play", bm.bot_placements([unfilled], [fr]), [])
+ck("another lane's order is ignored", bm.bot_placements([other], [fr]), [])
+ck("flag key matches the executor's derive_key", bm.flag_key(fr), "NFL|Houston Texans @ Pittsburgh Steelers|total|UNDER")
+ck("grade() merges bot placements first", "merge_bot_placements(rows)" in open("board_move.py").read(), True)
+
 print(f"{len(OK)} passed, {len(BAD)} failed")
 sys.exit(1 if BAD else 0)
