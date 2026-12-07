@@ -141,6 +141,9 @@ jobs:
               if [ -d "$RUNNER_TEMP/out/tracker" ]; then rm -rf tracker && cp -r "$RUNNER_TEMP/out/tracker" .; fi
               if [ "$TSAVE" = "success" ] && [ "$(python3 tracker_store.py due)" = "0" ] && git cat-file -e origin/main:tracker/state.enc 2>/dev/null; then
                 git checkout -q origin/main -- tracker/state.enc   # stored this run; the repo copy waits for its 30 minutes
+                git checkout -q origin/main -- tracker/state.stamp 2>/dev/null || rm -f tracker/state.stamp
+              else
+                python3 tracker_store.py mark                      # the repo copy goes in now: record when
               fi
               git add -A lanes tracker
               git diff --cached --quiet && break

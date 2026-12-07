@@ -57,9 +57,12 @@ os.makedirs("tracker")
 write = lambda bets: json.dump(tb.enc({"bets": bets}), open(ts.STATE, "w"))
 bets_of = lambda: tb.dec(json.load(open(ts.STATE)))["bets"]
 write({"a": 1})
+import time as _tm
+gt = int(_tm.time()) - 3600
+ts.mark(now=gt)
 run("git", "add", "-A")
 run("git", "commit", "-q", "-m", "s1")
-gt = ts.git_time()
+run("git", "commit", "-q", "--allow-empty", "-m", "a later commit of something else")
 
 ok("no stored copy yet -> the repo copy is used", ts.restore() == "repo" and bets_of() == {"a": 1})
 write({"a": 1, "b": 2})
@@ -81,6 +84,8 @@ run("git", "checkout", "-q", "--", ts.STATE)
 run("git", "update-ref", "refs/remotes/origin/main", "HEAD")
 ok("repo copy not due inside 30 minutes", ts.due(now=gt + 29 * 60) is False)
 ok("repo copy due at 30 minutes", ts.due(now=gt + 30 * 60) is True)
+ok("the repo copy's age comes from its own stamp, not from the newest commit of anything (shallow checkout)",
+   ts.git_time() == gt and ts.git_time("origin/main") == gt)
 os.chdir(HERE)
 shutil.rmtree(root, ignore_errors=True)
 
@@ -89,6 +94,7 @@ i_r, i_t = Y.index("python -u tracker_store.py restore"), Y.index("python -u tra
 ok("workflow: restore runs before the tracker build", i_r < i_t)
 ok("workflow: save runs every run, after the tracker and the recap", Y.index("python -u plays_recap.py")
    < Y.index("python -u tracker_store.py save") < Y.index("Commit lane log and encrypted tracker state"))
+ok("workflow: a committed repo copy records its save time", "python3 tracker_store.py mark" in Y)
 ok("workflow: the repo copy is held back only when THIS run's save succeeded and it is not due",
    '[ "$TSAVE" = "success" ] && [ "$(python3 tracker_store.py due)" = "0" ]' in Y and "TSAVE: ${{ steps.tsave.outcome }}" in Y)
 print(f"\n{len(OK)} passed, {len(BAD)} failed")

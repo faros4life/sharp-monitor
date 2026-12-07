@@ -16,7 +16,8 @@ The file is the same ciphertext the repo already holds publicly; no new secret. 
 
   python tracker_store.py restore     before tracker_build.py
   python tracker_store.py save        after the tracker steps
-  python tracker_store.py due         prints 1 when the repo copy is due (>= TRACKER_GIT_EVERY_MIN old), else 0"""
+  python tracker_store.py due         prints 1 when the repo copy is due (>= TRACKER_GIT_EVERY_MIN old), else 0
+  python tracker_store.py mark        records the repo copy's save time (tracker/state.stamp) when it is committed"""
 import json
 import os
 import shutil
@@ -26,6 +27,7 @@ import tempfile
 import time
 
 STATE = "tracker/state.enc"
+STAMP = "tracker/state.stamp"   # when the REPO copy was saved: git history cannot say (the workflow checkout is shallow)
 TAG = "tracker-state"
 EVERY_MIN = float(os.environ.get("TRACKER_GIT_EVERY_MIN", "") or "30")
 
@@ -38,13 +40,22 @@ def _gh(*args, check=True):
     return r
 
 
-def git_time(ref="HEAD"):
-    """Unix time of the last commit of the state on `ref`, 0 if never."""
-    r = subprocess.run(["git", "log", "-1", "--format=%ct", ref, "--", STATE], capture_output=True, text=True)
+def git_time(ref=None):
+    """When the repo copy of the state was saved (tracker/state.stamp, on disk or on `ref`), 0 if never recorded.
+    NOT the commit time: in the workflow's shallow checkout `git log -- path` answers the newest commit of anything."""
     try:
-        return int((r.stdout or "0").strip() or 0)
-    except ValueError:
+        if ref:
+            r = subprocess.run(["git", "show", f"{ref}:{STAMP}"], capture_output=True, text=True)
+            return int((r.stdout or "0").strip() or 0) if r.returncode == 0 else 0
+        return int(open(STAMP).read().strip() or 0)
+    except (OSError, ValueError):
         return 0
+
+
+def mark(now=None):
+    """The repo copy is being committed now: record when, beside it."""
+    os.makedirs(os.path.dirname(STAMP), exist_ok=True)
+    open(STAMP, "w").write(str(int(now or time.time())))
 
 
 def readable(path):
@@ -115,6 +126,8 @@ if __name__ == "__main__":
         save()
     elif cmd == "due":
         print("1" if due() else "0")
+    elif cmd == "mark":
+        mark()
     else:
         print("usage: tracker_store.py restore | save | due")
         sys.exit(2)
