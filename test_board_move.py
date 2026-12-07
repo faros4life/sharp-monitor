@@ -202,5 +202,33 @@ ck("placed log: the watcher's own new line is kept after upstream's",
 ck("placed log: no file upstream -> ours as is", bm.merge_lines(os.path.join(_d, "none"), '{"a": 1}\n'), '{"a": 1}\n')
 ck("git_sync merges the placed log instead of overwriting it", "txt = merge_lines(f, txt)" in open("board_move.py").read(), True)
 
+# 12 Dec 7 (Peter: "BM1 I WANT TO SEE THE ALERT NO MATTER WHAT"): every flag reaches the phone from the watcher
+import types as _ty
+_sent = []
+_sv_sm = sys.modules.get("sharp_monitor")
+sys.modules["sharp_monitor"] = _ty.SimpleNamespace(
+    notify=lambda t, b, headline=None, extra_tags=None, live=None: _sent.append((t, headline, b, live)))
+_r = {"utc": "2026-12-06T15:52:20Z", "league": "NFL", "game": "Cincinnati Bengals @ Cleveland Browns",
+      "start_utc": "2026-12-06T18:00:00Z", "market": "total", "side": "UNDER", "line": 40.0, "bet": "Under 40 (-115)",
+      "hr_dec": 1.87, "hr_price": -115, "fair_dec": 1.9019, "fair_price": -111, "pin_p_open": 50.0, "pin_p": 53.0,
+      "hr_p": 51.0, "behind_pts": 2.0}
+try:
+    for _st in ("to_bot", "held_same_side", "held_other_side", "holds_unreadable", "cap", "below_fair"):
+        _sent.clear()
+        bm.push(_r, _st)
+        ck(f"{_st}: one phone alert, live, headline names the game and the outcome",
+           (len(_sent), _sent[0][3], _r["game"] in _sent[0][1], bm.NOTE[_st][0] in _sent[0][1]), (1, True, True, True))
+    _sent.clear(); bm.push(_r)
+    ck("the manual BET push is unchanged", _sent[0][0], "BM1 MANUAL Board+Move")
+finally:
+    if _sv_sm is not None:
+        sys.modules["sharp_monitor"] = _sv_sm
+    else:
+        sys.modules.pop("sharp_monitor", None)
+_src = open("board_move.py").read()
+ck("run(): every NOTE status is pushed before the row is written (BM_LIVE on)",
+   _src.index('if LIVE and row["status"] in NOTE:') < _src.index('append_row(row)\n                print(f"  {LANE} flag:'), True)
+ck("a flag handed to the bot also alerts", "to_bot" in bm.NOTE, True)
+
 print(f"{len(OK)} passed, {len(BAD)} failed")
 sys.exit(1 if BAD else 0)
