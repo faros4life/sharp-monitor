@@ -15,8 +15,8 @@ on:
       per_league: {required: false, type: string, default: ""}   # Dec 3: newest N finished games per league   # auto | compute (report on what is cached now)
 
 permissions:
-  contents: read
-  actions: write   # start the next run, prune older copies of this job's own cache
+  contents: write  # Dec 7: the encrypted BACKUP copy of the history is a release of this repo (frstore.py)
+  actions: write   # start the next run
 
 concurrency:
   group: fair-replay-${{ inputs.phase || 'auto' }}-${{ inputs.shard }}   # Dec 4: an interim compute run can go beside the download chain
@@ -32,12 +32,17 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q cryptography
-      - name: Restore this replay's own history cache
-        uses: actions/cache/restore@v4
-        with:
-          path: frcache
-          key: fairrep-${{ github.run_id }}
-          restore-keys: fairrep-
+      # Dec 7 (Peter): the history lives in PERMANENT storage now, never in the Actions cache - a repo's cache is capped at
+      # 10 GB and GitHub deleted this one (least recently used) between Dec 5 and Dec 6. Primary: a release of the private
+      # novig-runner repo; backup: an encrypted release of this repo. A download run reads only the LIST of stored files;
+      # compute and merge runs unpack everything. See frstore.py.
+      - name: Restore the history from permanent storage
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+          HCACHE_DIR: frcache
+        run: python -u frstore.py restore --mode ${{ (inputs.phase == 'compute' || inputs.phase == 'merge') && 'full' || 'list' }}
       - name: Fair-value replay (private email)
         id: rep
         timeout-minutes: ${{ inputs.phase == 'compute' && 170 || 118 }}   # Dec 4: a step timeout (not the job's) so the cache-save step below still runs
@@ -50,7 +55,12 @@ jobs:
           ODDSPAPI_FREE_KEY2: ${{ secrets.ODDSPAPI_FREE_KEY2 }}   # Dec 3: optional second free key (empty = not used)
           TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
           HCACHE_DIR: frcache
-          HCACHE_THIN_S: "60"   # Dec 4: one tick per minute per series - the 9.2 GB cache was evicted by the 10 GB limit
+          HCACHE_THIN_S: "0"    # Dec 7 (Peter: "preserve raw timestamps, prices, market lines and liquidity"): every tick kept
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}   # Dec 7: frstore checkpoints write the primary copy
+          FRSTORE: "1"
+          FRSTORE_CHECKPOINT_MIN: "30"   # Peter: "save every hour" - every 30 minutes, and again at the end of the run
+          REPLAY_PRIORITY: "NBA,NFL,NHL"   # Dec 7: BM1's leagues first, for the A/B/C pricing comparison
+          REPLAY_ONLY: bm1board   # Dec 7 (Peter: "only get data for bm1 triggers"): games with Board money in a BM1 market
           REPLAY_FROM: ${{ inputs.replay_from }}
           REPLAY_MAX: ${{ inputs.replay_max }}
           REPLAY_PHASE: ${{ inputs.phase }}
@@ -61,23 +71,25 @@ jobs:
           REPLAY_BUDGET_MIN: ${{ inputs.phase == 'compute' && '150' || '60' }}   # Dec 4: a full compute of 1,288 games needs ~90 min
           #   # Dec 3: short chained runs - a lost runner (seen 3x) loses at most ~100 min of downloads
         run: python -u fair_replay.py
-      - name: Save this replay's cache even if the run is stopped
+      - name: Save to permanent storage (primary + encrypted backup), even if the run was stopped
         if: always() && inputs.phase != 'compute' && inputs.phase != 'merge'
-        uses: actions/cache/save@v4
-        with:
-          path: frcache
-          key: fairrep-${{ github.run_id }}
-      - name: Remove older copies of this replay's cache
-        if: success() && inputs.phase != 'compute' && inputs.phase != 'merge'
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+          HCACHE_DIR: frcache
+        run: python -u frstore.py save
+      - name: Completeness check (counts only)
+        if: always() && inputs.phase != 'compute' && inputs.phase != 'merge'
         continue-on-error: true
         env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
           GH_TOKEN: ${{ github.token }}
-          R: ${{ github.repository }}
-          ME: fairrep-${{ github.run_id }}
-        run: |
-          keys=$(gh cache list --repo "$R" --key fairrep- --limit 50 --json key -q '.[].key')
-          if ! echo "$keys" | grep -qx "$ME"; then echo "new copy not found - keeping older ones"; exit 0; fi
-          echo "$keys" | grep -vx "$ME" | while read -r k; do [ -n "$k" ] && gh cache delete "$k" --repo "$R"; done || true
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+          HCACHE_DIR: frcache
+          REPLAY_FROM: ${{ inputs.replay_from }}
+          REPLAY_ONLY: bm1board
+        run: python -u frstore.py verify
       - name: Start the next run (only if games remain to download)
         if: success() && steps.rep.outputs.more == '1' && inputs.phase != 'compute' && inputs.phase != 'merge'
         env:
