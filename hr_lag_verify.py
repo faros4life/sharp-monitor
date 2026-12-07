@@ -421,6 +421,23 @@ def main():
             xs = [x for x in bs if x["market"] == "totals" and x["side"] == sd]
             line(xs, f"totals {sd}", full=True)
             line(dedupe(xs), f"  totals {sd}, one per game-dir", full=True)
+        # Dec 7 (Peter: "do you think we make it alert price or better?"): BM1's frozen population - totals in NBA, NFL,
+        # NHL and NHL moneylines, Board same side, one per game-direction - split by Hard Rock's after-fee price against
+        # Pinnacle's no-vig fair AT THE BET (edge_at_bet = fair prob x HR net decimal - 1). The pilot pushes only edge
+        # >= 0 ("fair or better"); the +24.5% basis was graded at Hard Rock's price whatever the edge.
+        bm = dedupe([x for x in bs if (x["market"] == "totals" and x["league"] in ("NBA", "NFL", "NHL"))
+                     or (x["market"] == "moneyline" and x["league"] == "NHL")])
+        print("\nBM1 POPULATION by Hard Rock price vs Pinnacle fair at the bet (one per game-dir)")
+        line(bm, "BM1 all", full=True)
+        have = [x for x in bm if x.get("edge_at_bet") is not None]
+        print(f"  with fair at the bet: {len(have)} of {len(bm)}")
+        line([x for x in have if x["edge_at_bet"] >= 0], "HR at fair or better (edge >= 0)", full=True)
+        line([x for x in have if x["edge_at_bet"] < 0], "HR below fair (edge < 0)", full=True)
+        for lo, hi in ((-99, -4), (-4, -2), (-2, 0), (0, 2), (2, 99)):
+            line([x for x in have if lo <= x["edge_at_bet"] < hi], f"  edge {lo:+d}..{hi:+d}%")
+        for m_ in ("totals", "moneyline"):
+            line([x for x in have if x["market"] == m_ and x["edge_at_bet"] >= 0], f"{m_}: at fair or better")
+            line([x for x in have if x["market"] == m_ and x["edge_at_bet"] < 0], f"{m_}: below fair")
         print("\nBoard OTHER side and no Board, for contrast (one per game-dir)")
         for lab, b_ in (("OTHER", "other"), ("none", "none")):
             for m_ in ("spreads", "totals", "moneyline"):
