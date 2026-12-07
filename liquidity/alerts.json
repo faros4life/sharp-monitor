@@ -1,7 +1,7 @@
 {
  "alerts": [
   {
-   "alerted_utc": "2026-12-07T02:40:12Z",
+   "alerted_utc": "2026-12-07T02:42:00Z",
    "base_depth": 245842,
    "best_price": 0.59,
    "best_price_american": -144,
@@ -16,40 +16,40 @@
    ],
    "close_price": 0.58,
    "clv_cents": 0.0,
-   "confirmed_after_min": 5,
+   "confirmed_after_min": 7,
    "date": "2026-12-07",
    "depth_by_book": {
     "kalshi": {
      "new_other_side": 583,
      "new_this_side": 45231,
-     "other_side": 6677,
-     "other_side_all_levels": 154447,
-     "ratio": 8.1,
-     "this_side": 54235,
-     "this_side_all_levels": 291034
+     "other_side": 7961,
+     "other_side_all_levels": 158336,
+     "ratio": 7.2,
+     "this_side": 57423,
+     "this_side_all_levels": 294200
     },
     "novig": {
-     "heavier_side": true,
+     "heavier_side": false,
      "label": "GSW (0)",
      "price": 0.59,
-     "this_side": 5102
+     "this_side": 4612
     },
     "prophetx": {
      "heavier_side": true,
      "label": "Golden State Warriors",
      "price": 0.5968,
-     "this_side": 1040
+     "this_side": 1177
     }
    },
    "ex_stats_alert": {
-    "open_interest_fp": 17663.1,
+    "open_interest_fp": 18492.98,
     "volume_24h_fp": 8276.24,
-    "volume_fp": 21709.739999999998
+    "volume_fp": 22539.62
    },
    "ex_stats_change": {
-    "open_interest_fp": 168.2,
+    "open_interest_fp": 998.08,
     "volume_24h_fp": 223.31,
-    "volume_fp": 168.2
+    "volume_fp": 998.08
    },
    "ex_stats_first": {
     "open_interest_fp": 17494.9,
@@ -62,9 +62,9 @@
    "game_surge_books": [
     "prophetx"
    ],
-   "game_x": 1.33,
+   "game_x": 1.35,
    "key": "kalshi|KXNBAGAME-26DEC07GSWNOP|ml|0",
-   "lead_min": 1340,
+   "lead_min": 1338,
    "league": "NBA",
    "line": null,
    "market": "moneyline",
@@ -73,16 +73,16 @@
    "norm_by_book": {
     "kalshi": {
      "ex_stats": {
-      "open_interest_fp": 17663.1,
+      "open_interest_fp": 18492.98,
       "volume_24h_fp": 8276.24,
-      "volume_fp": 21709.739999999998
+      "volume_fp": 22539.62
      },
      "game_normal": 218067,
-     "game_x": 1.33,
+     "game_x": 1.35,
      "normal": 176957,
-     "now": 291034,
+     "now": 294200,
      "type": "ML",
-     "x": 1.64
+     "x": 1.66
     },
     "novig": {
      "ex_stats": {
@@ -90,20 +90,20 @@
       "volume": 431588.0
      },
      "game_normal": 6294,
-     "game_x": 1.62,
+     "game_x": 1.55,
      "normal": 8913,
-     "now": 10195,
+     "now": 9786,
      "type": "ML",
-     "x": 1.14
+     "x": 1.1
     },
     "prophetx": {
      "ex_stats": null,
      "game_normal": 473,
-     "game_x": 4.53,
+     "game_x": 4.82,
      "normal": 11914,
-     "now": 2144,
+     "now": 2281,
      "type": "ML",
-     "x": 0.18
+     "x": 0.19
     }
    },
    "norm_ready_books": 3,
@@ -143,7 +143,7 @@
     },
     "kalshi": {
      "point": null,
-     "price": -144
+     "price": -150
     },
     "limitless": {
      "point": null,
@@ -155,7 +155,7 @@
     },
     "novig": {
      "point": null,
-     "price": -147
+     "price": -144
     },
     "polymarket": {
      "point": null,
@@ -188,7 +188,7 @@
    "sharp_oppose": [],
    "side": "Golden State",
    "side_label": "Golden State",
-   "size_x": 1.64,
+   "size_x": 1.66,
    "start_source": "odds",
    "start_utc": "2026-12-08T01:00:00Z",
    "surge_books": [],
@@ -251,9 +251,9 @@
     "volume_fp": 1088.28
    },
    "ex_stats_close": {
-    "open_interest_fp": 21349.83,
+    "open_interest_fp": 21367.66,
     "volume_24h_fp": 15198.46,
-    "volume_fp": 22110.600000000002
+    "volume_fp": 22128.43
    },
    "ex_stats_first": {
     "open_interest_fp": 19316.34,
@@ -784,8 +784,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.52,
-   "clv_cents": 3.0,
+   "close_price": 0.5,
+   "clv_cents": 1.0,
    "confirmed_after_min": 4,
    "date": "2026-12-07",
    "depth_by_book": {
@@ -816,9 +816,9 @@
     "volume_fp": 9.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 74248.12,
+    "open_interest_fp": 75716.9,
     "volume_24h_fp": 66244.68,
-    "volume_fp": 80462.5
+    "volume_fp": 82080.47
    },
    "ex_stats_first": {
     "open_interest_fp": 54882.1,
@@ -11405,6 +11405,7 @@
     "volume_fp": 0.0
    },
    "fade_price": 0.52,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-06T15:01:33Z",
    "game": "Los Angeles C vs Minnesota: Total Points",
    "game_surge_books": [
@@ -11529,12 +11530,13 @@
     "kalshi_side": "no",
     "market_ticker": "KXNBATOTAL-26DEC06LACMIN-216"
    },
-   "result": null,
+   "result": "W",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
    "settle_tries": 9,
+   "settled_utc": "2026-12-07T02:42:00Z",
    "sharp_agree": [
     "Under 217.5 (-118)",
     "Under 218.5 (-115)"
@@ -11552,7 +11554,7 @@
     "Minnesota"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 1.02
   },
   {
    "alerted_utc": "2026-12-06T14:54:53Z",
@@ -12432,9 +12434,9 @@
     "volume_fp": 417.97
    },
    "ex_stats_close": {
-    "open_interest_fp": 900374.24,
+    "open_interest_fp": 902676.71,
     "volume_24h_fp": 632177.03,
-    "volume_fp": 1047734.78
+    "volume_fp": 1050037.25
    },
    "ex_stats_first": {
     "open_interest_fp": 423663.69,
@@ -16135,9 +16137,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 236929.17,
+    "open_interest_fp": 236966.38,
     "volume_24h_fp": 64560.16,
-    "volume_fp": 242769.63
+    "volume_fp": 242806.84
    },
    "ex_stats_first": {
     "open_interest_fp": 176091.72,
@@ -19235,7 +19237,7 @@
    "second_book_fresh": false,
    "second_book_status": "none_10k",
    "settle_tries": 9,
-   "settled_utc": "2026-12-07T02:40:12Z",
+   "settled_utc": "2026-12-07T02:42:00Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Minnesota",
