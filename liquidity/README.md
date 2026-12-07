@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 7, 2:45 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 30.
+Updated Mon Dec 7, 2:50 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 30.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -28,7 +28,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 6 10:51PM | NBA | Charlotte Hornets @ Toronto Raptors | spread: TOR -6.5 (-6.5) | novig | $28k | +108 |  |  | +2.0c | yes | pending |
 | Dec 6 9:45PM | NBA | Charlotte vs Toronto | moneyline: Toronto | kalshi | $61k | -213 | ✅ novig |  | +2.0c |  | pending |
 | Dec 6 9:42PM | NBA | Golden State vs New Orleans | moneyline: Golden State | kalshi | $45k | -138 |  |  | +1.0c |  | pending |
-| Dec 6 9:32PM | NBA | Brooklyn vs Chicago | moneyline: Chicago | kalshi | $35k | -138 | ✅ novig |  | -1.0c |  | pending |
+| Dec 6 9:32PM | NBA | Brooklyn vs Chicago | moneyline: Chicago | kalshi | $35k | -138 | ✅ novig |  | +0.0c |  | pending |
 | Dec 6 7:55PM | NFL | Houston Texans @ Pittsburgh Steelers | total: Under 36.5 (36.5) | novig | $73k | -106 |  |  | -0.5c |  | W |
 | Dec 6 7:14PM | NFL | Houston Texans @ Pittsburgh Steelers | spread: PIT +1.5 (1.5) | novig | $79k | +104 |  |  | +0.5c |  | W |
 | Dec 6 7:05PM | NBA | Miami vs Indiana | moneyline: Indiana | kalshi | $27k | +104 |  |  | +6.0c |  | pending |
