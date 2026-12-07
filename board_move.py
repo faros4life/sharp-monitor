@@ -430,7 +430,25 @@ def manual_holds():
         return None
 
 
-def push(row):
+# Dec 7 (Peter, 8:10 AM: "BM1 I WANT TO SEE THE ALERT NO MATTER WHAT"). Every flag reaches his phone from the watcher
+# itself, whatever happens next: a flag handed to the bot says the bot is on it (its outcome follows from the executor),
+# and a flag that is not played says why. Only the master switch (BM_LIVE off) stays silent.
+NOTE = {
+    "to_bot": ("BOT ON IT", "The bot is pricing it now - it bets it, bids it on Novig, or sends you MANUAL PLAY or "
+                            "NO PLAY next. Nothing for you to do yet."),
+    "held_same_side": ("NOT PLAYED", "You already hold this side, so nothing was placed."),
+    "held_other_side": ("NOT PLAYED", "You hold the OTHER side of this game, so nothing was placed."),
+    "holds_unreadable": ("NOT PLAYED", "Your open bets could not be read, so nothing was placed (fail closed). Check your "
+                                       "bets before playing it by hand."),
+    "cap": ("NOT PLAYED", "The 10-a-day BM1 cap is reached, so the bot will not play it. Yours to place by hand if you "
+                          "want it, at the minimum below."),
+    "below_fair": ("NOT A PLAY AT HARD ROCK", "Hard Rock's price is below Pinnacle fair. Only if it improves to the "
+                                              "minimum below."),
+}
+
+
+def push(row, status=None):
+    """The phone alert for a flag. status None = the manual BET push (unchanged); otherwise a NOTE status above."""
     import sharp_monitor as sm
     s = tp(row["start_utc"]).astimezone(ET)
     fair, worse = fair_line(row)
@@ -444,6 +462,13 @@ def push(row):
             f"Hard Rock {side_pct(row, row['hr_p']):.1f}% ({row['behind_pts']:.1f} pts behind).\n"
             f"Size: {UNIT_TEXT}. Starts {s:%-I:%M %p} ET.\n"
             f"PILOT - you place it by hand; tell Claude placed (venue, price) or passed (reason).")
+    if status in NOTE:
+        head, why = NOTE[status]
+        body = (f"{why}\nMinimum price: {fair} (Pinnacle fair, {at:%-I:%M %p} ET), {ln}.\n"
+                + body.split("\n", 1)[1].rsplit("\nPILOT", 1)[0])
+        sm.notify(f"{LANE} {head}", body, headline=f"{row['game']} - {row['bet']} | {head}",
+                  extra_tags=("mag",), live=True)
+        return
     sm.notify(f"{LANE} MANUAL Board+Move", body, headline=f"{row['game']} - {row['bet']} @ Hard Rock | min {fair}",
               extra_tags=("mag",), live=True)
 
@@ -608,6 +633,12 @@ def run(minutes):
                         row["status"] = "pushed"
                     except Exception as e:
                         row["status"] = f"push_failed_{type(e).__name__}"
+                if LIVE and row["status"] in NOTE:
+                    try:
+                        push(row, row["status"])     # Dec 7: every flag reaches the phone; the status is unchanged
+                        row["noted"] = True
+                    except Exception as e:
+                        row["noted"] = f"failed_{type(e).__name__}"
                 append_row(row)
                 print(f"  {LANE} flag: {lg} {row['market']} -> {row['status']}", flush=True)
                 git_sync(f"{LANE}: flag recorded ({lg} {row['market']}, {row['status']})")
