@@ -1,6 +1,176 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-07T03:50:13Z",
+   "base_depth": 2939,
+   "best_price": 0.48,
+   "best_price_american": 108,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "novig",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.48,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 5,
+   "date": "2026-12-07",
+   "depth_by_book": {
+    "novig": {
+     "new_other_side": -296,
+     "new_this_side": 27843,
+     "other_side": 2486,
+     "other_side_all_levels": 5390,
+     "ratio": 11.2,
+     "this_side": 27953,
+     "this_side_all_levels": 32229
+    }
+   },
+   "ex_stats_alert": {
+    "openInterest": 116206.0,
+    "volume": 116206.0
+   },
+   "ex_stats_change": {
+    "openInterest": 7512.0,
+    "volume": 7512.0
+   },
+   "ex_stats_first": {
+    "openInterest": 108694.0,
+    "volume": 108694.0
+   },
+   "fade_price": 0.525,
+   "first_seen_utc": "2026-12-07T03:44:55Z",
+   "game": "Charlotte Hornets @ Toronto Raptors",
+   "game_surge_books": [],
+   "game_x": null,
+   "key": "novig|{\"market_id\": \"01a24e1d-a034-7553-82a2-9d3ac92ac5b3\", \"outcome_id\": \"01a24e1d-a034-7553-82a2-9d420d773061\"}",
+   "lead_min": 1240,
+   "league": "NBA",
+   "line": -6.5,
+   "market": "spread",
+   "new_money": 27843,
+   "new_x": 2.34,
+   "norm_by_book": {
+    "novig": {
+     "ex_stats": {
+      "openInterest": 116206.0,
+      "volume": 116206.0
+     },
+     "game_normal": null,
+     "game_x": null,
+     "normal": 11913,
+     "now": 32229,
+     "type": "SPREAD",
+     "x": 2.71
+    }
+   },
+   "norm_ready_books": 1,
+   "paper_only": false,
+   "price": 0.48,
+   "price_american": 108,
+   "price_rule": "ok",
+   "price_when_first_seen": 0.48,
+   "prices_by_book": {
+    "betmgm": {
+     "point": -5.5,
+     "price": -115
+    },
+    "betonlineag": {
+     "point": -6.0,
+     "price": -115
+    },
+    "betopenly": {
+     "point": -6.0,
+     "price": 100
+    },
+    "betrivers": {
+     "point": -5.5,
+     "price": -109
+    },
+    "betus": {
+     "point": -6.0,
+     "price": -115
+    },
+    "bovada": {
+     "point": -6.0,
+     "price": -105
+    },
+    "circasports": {
+     "point": -6.5,
+     "price": -110
+    },
+    "draftkings": {
+     "point": -5.5,
+     "price": -114
+    },
+    "fanatics": {
+     "point": -6.0,
+     "price": -110
+    },
+    "fanduel": {
+     "point": -5.5,
+     "price": -112
+    },
+    "kalshi": {
+     "point": -5.5,
+     "price": -117
+    },
+    "lowvig": {
+     "point": -6.0,
+     "price": -111
+    },
+    "mybookieag": {
+     "point": -6.0,
+     "price": -110
+    },
+    "novig": {
+     "point": -31.5,
+     "price": -1718
+    },
+    "polymarket": {
+     "point": -5.5,
+     "price": -108
+    },
+    "prophetx": {
+     "point": -5.5,
+     "price": -116
+    },
+    "williamhill_us": {
+     "point": -6.0,
+     "price": -110
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "market_id": "01a24e1d-a034-7553-82a2-9d3ac92ac5b3",
+    "outcome_id": "01a24e1d-a034-7553-82a2-9d420d773061"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "no_match",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Toronto Raptors",
+   "side_label": "TOR -6.5 (-6.5)",
+   "size_x": 2.71,
+   "start_source": "odds",
+   "start_utc": "2026-12-08T00:30:00Z",
+   "surge_books": [
+    "novig"
+   ],
+   "teams": [
+    "Charlotte Hornets",
+    "Toronto Raptors"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-07T02:45:18Z",
    "base_depth": 281736,
    "best_price": 0.675,
@@ -52,9 +222,9 @@
     "volume_fp": 965.58
    },
    "ex_stats_close": {
-    "open_interest_fp": 11877.369999999999,
-    "volume_24h_fp": 10239.79,
-    "volume_fp": 14052.61
+    "open_interest_fp": 11931.64,
+    "volume_24h_fp": 10359.3,
+    "volume_fp": 14106.880000000001
    },
    "ex_stats_first": {
     "open_interest_fp": 7968.12,
@@ -261,9 +431,9 @@
     "volume_fp": 998.08
    },
    "ex_stats_close": {
-    "open_interest_fp": 21910.3,
-    "volume_24h_fp": 13562.09,
-    "volume_fp": 27212.57
+    "open_interest_fp": 22047.92,
+    "volume_24h_fp": 13791.65,
+    "volume_fp": 27350.190000000002
    },
    "ex_stats_first": {
     "open_interest_fp": 17494.9,
@@ -469,8 +639,8 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 22044.579999999998,
-    "volume_24h_fp": 17956.26,
-    "volume_fp": 24092.92
+    "volume_24h_fp": 17977.1,
+    "volume_fp": 24109.289999999997
    },
    "ex_stats_first": {
     "open_interest_fp": 19316.34,
@@ -797,7 +967,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 5,
+   "settle_tries": 6,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "UNDER",
@@ -975,7 +1145,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Pittsburgh Steelers",
@@ -1006,8 +1176,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.51,
-   "clv_cents": 2.0,
+   "close_price": 0.52,
+   "clv_cents": 3.0,
    "confirmed_after_min": 4,
    "date": "2026-12-07",
    "depth_by_book": {
@@ -1038,9 +1208,9 @@
     "volume_fp": 9.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 127629.26999999999,
-    "volume_24h_fp": 121034.63,
-    "volume_fp": 135983.12
+    "open_interest_fp": 128191.84,
+    "volume_24h_fp": 122062.2,
+    "volume_fp": 136797.15000000002
    },
    "ex_stats_first": {
     "open_interest_fp": 54882.1,
@@ -4549,7 +4719,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Houston Texans",
@@ -6778,7 +6948,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Pittsburgh Steelers",
@@ -9671,7 +9841,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Pittsburgh Steelers",
@@ -9969,8 +10139,8 @@
     "volume": 1087.0
    },
    "ex_stats_close": {
-    "openInterest": 11688947.0,
-    "volume": 13651460.0
+    "openInterest": 11696549.0,
+    "volume": 13659062.0
    },
    "ex_stats_first": {
     "openInterest": 7743014.0,
@@ -12676,9 +12846,9 @@
     "volume_fp": 417.97
    },
    "ex_stats_close": {
-    "open_interest_fp": 974596.91,
+    "open_interest_fp": 976757.03,
     "volume_24h_fp": 703413.3500000001,
-    "volume_fp": 1129263.43
+    "volume_fp": 1133589.54
    },
    "ex_stats_first": {
     "open_interest_fp": 423663.69,
@@ -16385,9 +16555,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 239395.25,
-    "volume_24h_fp": 65903.14,
-    "volume_fp": 245237.68
+    "open_interest_fp": 239501.25,
+    "volume_24h_fp": 66107.14,
+    "volume_fp": 245343.68
    },
    "ex_stats_first": {
     "open_interest_fp": 176091.72,
@@ -18070,7 +18240,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Pittsburgh",
@@ -22013,7 +22183,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Pittsburgh",
@@ -22239,7 +22409,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Houston",
