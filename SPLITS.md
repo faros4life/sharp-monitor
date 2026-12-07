@@ -1,4 +1,4 @@
-# Paper splits (updated 2026-12-07T01:49:28Z)
+# Paper splits (updated 2026-12-07T01:54:22Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
@@ -17,15 +17,15 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 | Tier 2 core (paper) | tier | 2026-10-27 | 31-32-0 | -5.43 | -0.086 | -2.52 | CLOSED |
 | Evening sends, ex-Hard Rock | scan | 2026-10-26 | 35-28-0 | +2.47 | +0.039 | -1.91 | OPEN |
 | Muted midday (11 AM-2 PM ET) | scan | 2026-10-26 | 190-162-0 | +7.47 | +0.021 | -0.77 | OPEN |
-| Liquidity totals, no sharp agree | scan | 2026-10-22 | 405-369-0 | +20.90 | +0.027 |  | OPEN |
+| Liquidity totals, no sharp agree | scan | 2026-10-22 | 405-370-0 | +19.90 | +0.026 |  | OPEN |
 | Liquidity vs sharp (oppose) | scan | 2026-10-22 | 317-272-0 | -1.71 | -0.003 |  | CLOSED |
 | Liquidity spreads | scan | 2026-10-22 | 779-726-0 | -34.29 | -0.023 |  | CLOSED (by decision, 2026-10-27) |
 | Liquidity overnight (12-5 AM ET) | scan | 2026-10-26 | 232-158-0 | -8.08 | -0.021 |  | CLOSED |
 | Liquidity evening (5-8 PM ET) | scan | 2026-10-26 | 445-361-0 | -16.99 | -0.021 |  | CLOSED |
-| NBA liquidity totals (lane) | scan | 2026-10-28 | 158-131-0 | +21.08 | +0.073 |  | OPEN |
-| NBA liquidity totals - unders | scan | 2026-10-28 | 83-70-0 | +10.75 | +0.070 |  | OPEN |
-| NBA liquidity totals - no sharp tag | scan | 2026-10-28 | 78-65-0 | +9.76 | +0.068 |  | OPEN |
-| NBA liquidity totals - lead 4-12h | scan | 2026-10-28 | 83-62-0 | +18.61 | +0.128 |  | ELIGIBLE at next review |
+| NBA liquidity totals (lane) | scan | 2026-10-28 | 158-132-0 | +20.08 | +0.069 |  | OPEN |
+| NBA liquidity totals - unders | scan | 2026-10-28 | 83-71-0 | +9.75 | +0.063 |  | OPEN |
+| NBA liquidity totals - no sharp tag | scan | 2026-10-28 | 78-66-0 | +8.76 | +0.061 |  | OPEN |
+| NBA liquidity totals - lead 4-12h | scan | 2026-10-28 | 83-63-0 | +17.61 | +0.121 |  | ELIGIBLE at next review |
 | NBA liquidity totals - $25-50k prints | scan | 2026-10-28 | 117-82-0 | +30.58 | +0.154 |  | ELIGIBLE at next review |
 | NBA liquidity totals - evacuation | scan | 2026-10-28 | 46-48-0 | -3.50 | -0.037 |  | CLOSED |
 | NBA liquidity, price -129..-105 | scan | 2026-10-28 | 153-144-0 | -5.31 | -0.018 |  | OPEN |
