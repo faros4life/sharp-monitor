@@ -183,6 +183,13 @@ ck("an unfilled order is not a placed play", bm.bot_placements([unfilled], [fr])
 ck("another lane's order is ignored", bm.bot_placements([other], [fr]), [])
 ck("flag key matches the executor's derive_key", bm.flag_key(fr), "NFL|Houston Texans @ Pittsburgh Steelers|total|UNDER")
 ck("grade() merges bot placements first", "merge_bot_placements(rows)" in open("board_move.py").read(), True)
+nv_rest = dict(ok_take, live_order=None, live_rest={"status": "placed", "filled_stake": None, "book": "novig",
+                                                     "order_id": "CID9"}, alert_price_after_fee=-142)
+ck("a Novig bid with no fill on its row and none in the fills store is not placed", bm.bot_placements([nv_rest], [fr], {}), [])
+ck("a Novig bid the fills store reads FILLED (by client id) is placed at fair",
+   round(bm.bot_placements([nv_rest], [fr], {"V9": {"client_id": "CID9", "state": "FILLED"}})[0]["net_dec"], 4),
+   round(1 + 100 / 142, 4))
+ck("... and a NO_FILL there is not", bm.bot_placements([nv_rest], [fr], {"V9": {"client_id": "CID9", "state": "NO_FILL"}}), [])
 
 print(f"{len(OK)} passed, {len(BAD)} failed")
 sys.exit(1 if BAD else 0)

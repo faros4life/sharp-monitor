@@ -190,7 +190,7 @@ hits = subprocess.run(["grep", "-rln", "review_unit_reservation", "--include=*.p
 # The stronger one for the wired state: the ONLY production file that may reference it is
 # executor.py, its import must be LAZY (inside the flag-gated helper, never at module import), and
 # the reference must sit behind the flag.
-prod = [h for h in hits if not h.split("/")[-1].startswith(("review_", "test_review_"))]
+prod = [h for h in hits if not h.split("/")[-1].startswith(("review_", "test_"))]   # Dec 6: a test is never production (test_bm1_reposts stubs these)
 ok("the only production file referencing it is executor.py", prod == ["./executor.py"], str(prod))
 _ex = open("executor.py", encoding="utf-8").read()
 ok("executor imports it LAZILY, never at module scope",

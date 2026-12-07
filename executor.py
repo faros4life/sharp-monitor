@@ -1765,6 +1765,15 @@ BM1_FEED = os.environ.get("BM_PLAYS", "") or "board_move_plays.jsonl"
 BM1_LIVE_STATUS = ("to_bot",)                          # switch on: the watcher handed these to the bot
 BM1_DRY_STATUS = ("to_bot", "pushed", "below_fair")    # switch off: price every guard-passed flag, place nothing
 BM1 = {"risk": 0.0, "keys": set(), "known": False}
+# Dec 6 (Peter, 8:49 PM + the 9:20 PM answers): BM1 bids FOLLOW FAIR. "Yes 2. But needs to adjust to fair" - late triggers
+# may bid, every BM1 Novig bid is short and is re-posted at Pinnacle's CURRENT fair, "10 min" bids, "5 min before start".
+# Novig bids cannot be moved (the home runner has no cancel), so a bid lives 10 minutes and the next one goes up only once
+# the runner's own read proves the last one ENDED with a read fill. Nothing here relaxes a guard: every round passes the
+# same claims, shared unit ledger, lane cap, daily stop and venue re-read as the first bid.
+BM1_REST_TTL_MIN = 10.0       # each BM1 bid lives 10 minutes (Peter)
+BM1_REST_STOP_MIN = 5.0       # no BM1 bid rests past 5 minutes before the start (Peter)
+BM1_REST_MIN_LIFE_S = 300     # book_live.novig_place refuses a GTT under 5 minutes; asked for here, not discovered there
+BM1_MIN_LEAD_MIN = BM1_REST_STOP_MIN + BM1_REST_MIN_LIFE_S / 60.0   # 10: a trigger later than this cannot rest 5 minutes
 
 
 def bm1_bet(x):
@@ -1912,6 +1921,236 @@ def bm1_alert(p, kind, why=""):
                 + (f" (Hard Rock {int(hr):+d})" if hr is not None else "") + ".",
                 (f"Why: {why}." if why else ""), when]
     push(title, "\n".join(x for x in body if x))
+
+
+def bm1_last_round(x, flags=None):
+    """True when this BM1 Novig bid (a runner row) was the round that ran to the 5-minutes-before-start cutoff - the
+    no-fill Peter is told about. Unknown start or unreadable times answer True: report rather than stay quiet."""
+    try:
+        if flags is None:
+            flags = [json.loads(l) for l in open(BM1_FEED) if l.strip()]
+        k = lane_strip(str(x.get("play_key") or ""))
+        sts = [iso_t(f.get("start_utc")) for f in flags if isinstance(f, dict) and f.get("fair_price") is not None
+               and bm1_bet(f) and derive_key({"sport": f.get("league") or "", "game": f.get("game") or "",
+                                              "bet": bm1_bet(f)}) == k]
+        st = max([t for t in sts if t], default=None)
+        placed = datetime.strptime(str(x["placed_utc"])[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc)
+        exp = placed + timedelta(milliseconds=int(x.get("ttl_ms") or 0))
+        if not st or not int(x.get("ttl_ms") or 0):
+            return True
+        # the last round can end anywhere from 20 minutes out (no later round fits) to the 5-minute cutoff: a bid ending
+        # in that span is reported, so the end of the bidding is never silent (two reports at worst, never none)
+        return exp >= st - timedelta(minutes=BM1_REST_TTL_MIN + BM1_MIN_LEAD_MIN)
+    except Exception:
+        return True
+
+
+def bm1_fair_now(x):
+    """(fair american, fair decimal) for a BM1 flag's exact line and side from Pinnacle NOW, or (None, why).
+
+    Dec 6 (Peter: bids "need to adjust to fair"). The SAME read and arithmetic the BM1 watcher used to set the flag's own
+    fair - board_move's event call, parse_event's no-vig split, side_p - so a re-post cannot price on a second opinion.
+    One Odds API event call per re-post round; any failure answers None and that round waits for the next pass."""
+    try:
+        import board_move as bmv
+        lg, eid = str(x.get("league") or ""), x.get("event_id")
+        if lg not in bmv.SPORT or not eid or " @ " not in str(x.get("game") or ""):
+            return None, "flag has no league, event or game"
+        mk = "totals,alternate_totals" if x.get("market") == "total" else "h2h"
+        d, _ = bmv.odds_get(f"/sports/{bmv.SPORT[lg]}/events/{eid}/odds",
+                            {"bookmakers": "pinnacle", "markets": mk, "oddsFormat": "decimal"})
+        k = bmv.rkey(x)
+        e = (bmv.parse_event(d or {}).get("pinnacle") or {}).get(k)
+        if not e or e.get("p") is None:
+            return None, "Pinnacle has no two-sided price at this line now"
+        fp = bmv.side_p(e["p"], k, x.get("side"), str(x["game"]).split(" @ ", 1)[1])
+        if fp is None or not (0 < fp < 100):
+            return None, "Pinnacle price unreadable"
+        return bmv.am(100 / fp), round(100 / fp, 4)
+    except Exception as ex:          # type only: the URL carries the key
+        return None, f"Pinnacle read failed ({type(ex).__name__})"
+
+
+def bm1_ledger_settle(leg, cls, ev, by):
+    """Record an ENDED BM1 Novig bid in the shared unit ledger, so the next round's reservation can be judged.
+
+    Without this the ledger keeps the ended bid's full ask held (nothing in production records a Novig outcome there),
+    and every re-post would be refused as a second bet. Uses record_outcome's own release rule - terminal status, a READ
+    fill and venue evidence - on the exact leg the home runner CLAIMED for this order (its row's ledger_leg), never a
+    guess. True when the leg is terminal in the ledger after this call; False keeps the round from going up."""
+    if _unit_ledger_mode() != "on":
+        return True                      # nothing enforced to settle (and bm1_gate refuses in that mode anyway)
+    v = (by or {}).get(str(nvr.normalize_ids(leg)["client_id"] or "")) or {}
+    lid, pk = v.get("ledger_leg"), v.get("play_key")
+    if not lid or not pk:
+        LOG.append("BM1 re-post: the runner's row names no ledger leg for the last bid - not re-posted (fail closed)")
+        return False
+    try:
+        import review_integration as _ri
+        import review_store_registry as _rs
+        import review_unit_reservation as _R
+        store, key = _rs.RegistryStore(registry), _ri.key_from_registry(pk)
+        got = store.read()
+        cur = next((l for l in (((got or (None,))[0] or {}).get("legs") or [])
+                    if l.get("key") == key and str(l.get("leg_id")) == str(lid)), None)
+        if cur is None:
+            LOG.append("BM1 re-post: the last bid's ledger leg is not in the ledger - not re-posted (fail closed)")
+            return False
+        if cur.get("terminal_verified") is True:
+            return True                  # already settled (an earlier pass)
+        f = float(ev.get("filled_usd") or 0.0)
+        st = "filled" if cls == nvr.FILLED else "cancelled"
+        note = (f"novig order {ev.get('venue_order_id') or ev.get('client_id')}: {ev.get('venue_status')}, filled "
+                f"{f:.2f} of {float(ev.get('asked_usd') or 0):.2f} (home runner read, fill_read {ev.get('fill_read')})")
+        for _a in range(5):
+            try:
+                _R.record_outcome(store, key, lid, st, f, True, note)
+                return True
+            except _R.ReservationRefused as ex:
+                if "compare-and-swap" not in str(ex):
+                    raise
+                _R._cas_pause(_a)
+    except Exception as ex:
+        LOG.append(f"BM1 re-post: ledger settle failed ({type(ex).__name__}) - not re-posted, the bid keeps its hold")
+    return False
+
+
+def bm1_reposts(now, rows=None, flags=None, venue=None, fair=None):
+    """Dec 6 (Peter): the next round of every live BM1 bid, re-priced at Pinnacle's CURRENT fair. Play dicts, or [].
+
+    A round is built for a BM1 bet only when ALL of these hold - each failure waits for a later pass, none guesses:
+      * BM1 and live are on and Novig is a resting book;
+      * the bot already bid this bet on Novig (a MANUAL PLAY, a refusal or a take-only play never gets rounds);
+      * no other lane has an order on this bet or any spelling of it (the first lane's bet is never stacked);
+      * every BM1 Novig bid on file for it is PROVEN ENDED by the home runner's read - a terminal status AND a read fill
+        (novig_reconcile.classify; OPEN or UNKNOWN waits) - and NOTHING has filled anywhere: a fill ends the rounds;
+      * that ended bid is settled in the shared unit ledger on the leg the runner claimed for it;
+      * the next bid can live 5 minutes and end 5 minutes before the start;
+      * Pinnacle prices the flag's exact line now.
+    The round then runs the ordinary BM1 path - evaluate's position and duplicate checks, claims, the shared ledger,
+    the lane cap, the daily stop and the venue re-read - as a Novig bid only."""
+    if not (BM1_LIVE and px_live.LIVE and "novig" in REST_BOOKS):
+        return []
+    held = {}
+    try:
+        rows = registry.rows() if rows is None else rows
+    except Exception as ex:
+        LOG.append(f"BM1 re-post: order rows unreadable ({type(ex).__name__}) - nothing re-posted")
+        return []
+    if rows is None:
+        LOG.append("BM1 re-post: order rows unavailable - nothing re-posted")
+        return []
+    if venue is None:
+        if VENUE["idx"][0] is None:
+            VENUE["idx"], VENUE["why"] = nvr.load_venue()
+        venue = VENUE["idx"]
+    by, fb = venue
+    if by is None:
+        LOG.append(f"BM1 re-post: no Novig evidence ({VENUE.get('why')}) - nothing re-posted (fail closed)")
+        return []
+    if flags is None:
+        try:
+            flags = [json.loads(l) for l in open(BM1_FEED) if l.strip()]
+        except Exception:
+            flags = []
+    fl = {}
+    for x in flags or []:
+        if not isinstance(x, dict) or x.get("fair_price") is None:
+            continue
+        b = bm1_bet(x)
+        k = derive_key({"sport": x.get("league") or "", "game": x.get("game") or "", "bet": b}) if b else None
+        if k and (k not in fl or str(x.get("utc") or "") > str(fl[k].get("utc") or "")):
+            fl[k] = x
+    mine, other = {}, []
+    for row in rows or []:
+        if not isinstance(row, dict):
+            continue
+        k = lane_strip(str(row.get("key") or ""))
+        if row.get("source") == "bm1":
+            mine.setdefault(k, []).append(row)
+        elif any((row.get(f) or {}).get("status") == "placed" for f in ("live_order", "live_rest")) \
+                or any((x or {}).get("status") == "placed" for x in (row.get("live_more") or [])):
+            other.append(k)
+    out = []
+    for k, rs in mine.items():
+        _x0 = fl.get(k)
+        _st0 = iso_t((_x0 or {}).get("start_utc"))
+        if _st0:   # this game's orders only - the same two teams can meet again inside the registry's 4 days
+            rs = [row for row in rs if iso_t(row.get("start_utc")) is None
+                  or abs((iso_t(row.get("start_utc")) - _st0).total_seconds()) <= 3600]
+        legs, takes = {}, []
+        if any((row.get("live_rest") or {}).get("status") == "error" for row in rs):
+            held[k] = "a bid's dispatch outcome is unknown - check Novig"
+            continue
+        for row in rs:
+            lr = row.get("live_rest") or {}
+            if lr.get("status") == "placed":
+                legs[str(lr.get("order_id") or "")] = lr      # the journal row and the run's ledger row repeat one order
+            for t in [row.get("live_order") or {}] + [x or {} for x in (row.get("live_more") or [])]:
+                if t.get("status") == "placed":
+                    takes.append(t)
+        if not legs:
+            continue
+        if "" in legs or any(str(l.get("book") or "").lower() not in ("novig", "novig.us") for l in legs.values()):
+            held[k] = "a bid on file is not an identifiable Novig order"
+            continue
+        if any(o == k or same_bet(k, o) for o in other):
+            held[k] = "another lane has an order on this bet"
+            continue
+        if any(_acct_fill(t) is None or float(_acct_fill(t) or 0) > 0 for t in takes):
+            held[k] = "a take filled (or its fill is unknown) - no more rounds"
+            continue
+        x = fl.get(k)
+        st_ = iso_t((x or {}).get("start_utc"))
+        if not x or not st_:
+            held[k] = "flag not on file"
+            continue
+        if now > st_ - timedelta(minutes=BM1_MIN_LEAD_MIN):
+            continue                                   # the bidding window has closed: quietly done
+        ended, filled = [], False
+        for l in legs.values():
+            cls, ev = nvr.classify(dict(l, resting=True), by, fb)
+            vst = str(ev.get("venue_status") or "").upper()
+            if cls in (nvr.UNKNOWN, nvr.OPEN) or vst in ("OPEN", "PENDING", "SENT", ""):
+                ended = None
+                break
+            if float(ev.get("filled_usd") or 0) > 0:
+                filled = True
+            ended.append((l, cls, ev))
+        if ended is None:
+            held[k] = "the last bid is not proven ended yet"
+            continue
+        if filled:
+            held[k] = "a bid filled - no more rounds"
+            continue
+        if not all(bm1_ledger_settle(l, c, e_, by) for l, c, e_ in ended):
+            held[k] = "the ended bid could not be settled in the shared ledger"
+            continue
+        fp, fd = (fair or bm1_fair_now)(x)
+        if fp is None:
+            held[k] = f"no fair now ({fd})"
+            continue
+        xn = dict(x, fair_price=int(fp), fair_dec=fd)
+        bet = bm1_bet(xn)
+        p = {"sport": x.get("league") or "", "game": x.get("game") or "", "bet": bet,
+             "start_utc": x.get("start_utc"), "late": False, "source": "bm1", "alert_utc": x.get("utc"),
+             "rules": {"verdict": "AGREE", "gate": None,
+                       "reason": f"BM1 re-post round {len(legs)}: Pinnacle fair now {int(fp):+d} (flag fair "
+                                 f"{int(x['fair_price']):+d})"},
+             "bm1_round": len(legs), "bm1_hr_price": None, "bm1_fair": int(fp), "bm1_hr_playable": False,
+             "bm1_entry": {"alert_utc": x.get("utc"), "book_key": "pinnacle",
+                           "price_after_fee": int(fp), "alert_price_raw": int(fp),
+                           "point": x.get("line"), "line": x.get("line"), "sport": x.get("league"), "bet": None}}
+        if not bet or derive_key(p) != k:
+            held[k] = "re-priced bet does not match the bet on file"
+            continue
+        out.append(dict(p, play_key="bm1|" + k))
+    if out or held:
+        _why = {}
+        for v in held.values():
+            _why[v] = _why.get(v, 0) + 1
+        LOG.append(f"BM1 re-post: {len(out)} round(s) to post at the current fair; waiting/held: {_why or 'none'}")
+    return out
 
 
 def ncs_teams(x):
@@ -3015,6 +3254,8 @@ def handled_keys(p):
 
     source rules/lane2 get their own namespace, so Muse's verdict on the same play is still
     evaluated (Lane 2 too: it never blocks or is blocked by another lane's record)."""
+    if p.get("source") == "bm1" and p.get("bm1_round"):
+        return {f"{p['play_key']}#r{int(p['bm1_round'])}"}   # Dec 6: each re-post round is its own decision
     if p.get("source") in ("rules", "lane2", "bm1"):
         # Dec 6 (Peter: "I didn't get a telegram"): BM1 too. Its Packers/Saints Over 44.5 hand-off was never
         # priced because Lane 1 had alerted the same game+side at 8:37, so the game+side token read it as handled.
@@ -3613,7 +3854,9 @@ def evaluate(p, now, evs_by, mks_by_event, pos, taken=None, held=None):
     lead = (st - now).total_seconds() / 60
     if p.get("late"):
         return dict(out, verdict="SKIP", reason="late (alert tagged late)")
-    if lead < MIN_LEAD_MIN:
+    # Dec 6 (Peter: late BM1 triggers may bid): BM1 is evaluated down to 10 minutes. Its branch makes anything inside
+    # MIN_LEAD_MIN a Novig BID only, so no lane takes a price later than it did before.
+    if lead < (BM1_MIN_LEAD_MIN if p.get("source") == "bm1" else MIN_LEAD_MIN):
         return dict(out, verdict="SKIP", reason=f"late ({round(lead)} min to start)")
     teams = lm.split_teams(al["game"])
     mtype, side, line, price = bc.parse_bet(al["bet"], teams, al["sport"]) if teams else (None, None, None, None)
@@ -4572,8 +4815,11 @@ def _account_rows(rows, graded, ids, seen_oids, _intents, _confirmed):
                     BM1["keys"].add(lane_strip(row["key"]))
                 if graded.get(row.get("key")) not in ("W", "P"):
                     fs_b = _acct_fill(lo)
-                    BM1["risk"] += (max(float(fs_b or 0), float(lo.get("asked_stake") or 0))
-                                    if (is_rest or fs_b is None) else float(fs_b))
+                    _amt_b = (max(float(fs_b or 0), float(lo.get("asked_stake") or 0))
+                              if (is_rest or fs_b is None) else float(fs_b))
+                    # Dec 6 (re-posts): an ENDED BM1 bid counts its read fill, exactly as the daily stop below counts
+                    # it - otherwise every expired 10-minute bid would eat the $1,300 limit at its full ask.
+                    BM1["risk"] += reconciled_amount(lo, _amt_b, is_rest)[0]
             if row.get("source") == "dogs" and d_et in (None, datetime.now(lm.ET).date()):   # same rules again
                 if row.get("key"):
                     DOGS["keys"].add(row["key"])
@@ -5877,6 +6123,10 @@ def _unit_ledger_guard(r, path, book=None, stake=None, shown=None, unit=None):
     # follows the same explicit value the reservation uses; on the take path the two are the same
     # read, so that identity string is unchanged.
     _id = f"{_id}|{lv.get('line')}|{lv.get('shown') if shown is None else shown}"
+    if lv.get("lane") == "bm1" and lv.get("bm1_round"):
+        # Dec 6: a BM1 re-post round is a NEW order. At an unchanged fair its id would otherwise equal the ended round's,
+        # and reserve() would hand back that terminal leg instead of judging this one against the play's budget.
+        _id = f"{_id}|r{int(lv['bm1_round'])}"
     # Every earlier order ATTEMPT is swept into the ledger before this one is judged: an older run
     # still in flight, a record that failed, an order placed just before enforcement began. Each
     # wrote a write-ahead intent, and an intent with no ledger entry is exposure not yet counted.
@@ -6466,8 +6716,11 @@ def rest_pre_alert(r, risk, expire, books):
         (f"line {fmt_line(mtype, lv['line'])}" if lv.get("line") is not None else ""),
         f"venue(s): {', '.join(BOOK_NAME.get(b, b) for b in (books or ()))}" if books else "",
         (f"proposed stake ${float(risk):,.2f}" if risk else ""),
-        (f"rests until {expire.astimezone(lm.ET).strftime('%-I:%M %p')} ET "
-         f"({REST_BEFORE_MIN} min before the start)" if expire else ""),
+        ((f"rests until {expire.astimezone(lm.ET).strftime('%-I:%M %p')} ET, then re-posted at Pinnacle's current fair "
+          f"every {BM1_REST_TTL_MIN:.0f} min until {BM1_REST_STOP_MIN:.0f} min before the start while nothing fills"
+          if p.get("source") == "bm1" else
+          f"rests until {expire.astimezone(lm.ET).strftime('%-I:%M %p')} ET ({REST_BEFORE_MIN} min before the start)")
+         if expire else ""),
         "STOP on ntfy does NOT cancel a resting bid: cancel in the venue's app.",
     ] if x)
     try:
@@ -6526,7 +6779,9 @@ def rest_wanted(r):
     if r.get("books") is None:
         return False
     if r.get("verdict") == "WOULD PLACE":
-        return lv.get("why") == ["no live book has the alert number or better"]
+        # Dec 6: a BM1 re-post round or late trigger is a bid by rule (its branch sets bm1_rest_only and says why)
+        return lv.get("why") == ["no live book has the alert number or better"] or (
+            lv.get("lane") == "bm1" and lv.get("bm1_rest_only") is True and not lv.get("go"))
     return r.get("verdict") == "SKIP" and str(r.get("reason") or "").startswith("price:") and lv.get("why") == [r.get("reason")]
 
 
@@ -6666,7 +6921,7 @@ def pmus_rest_sweep(now):
 _NEVER_SUBMITTED = ("refused", "void", "dry")
 
 
-def committed_risk(pkey, rows_=None):
+def committed_risk(pkey, rows_=None, reconcile=False):
     """(risk_committed, why) for one lane-stripped play key, across every venue and run.
 
     why is None when the figure is trustworthy; a string when it is not, and then the caller must
@@ -6737,6 +6992,12 @@ def committed_risk(pkey, rows_=None):
                 if _v < 0:
                     return None, "a recorded order leg carries a negative stake"
             exposure = max(f or 0.0, a or 0.0)   # unknown fill reserves the full ask
+            if reconcile:
+                # Dec 6 (BM1 re-posts): the daily stop's own five rules (reconciled_amount, active since Nov 18) - a
+                # Novig leg the runner's read proves ENDED counts its read fill, one still OPEN counts in full, and
+                # anything unproven keeps the figure above. It can only ever count LESS than that figure when the
+                # venue says so, never more.
+                exposure = reconciled_amount(lo, exposure, lo is row.get("live_rest") or bool(lo.get("resting")))[0]
             hit = sorted({by_id[i] for i in ids if i in by_id})
             if not hit:
                 gi = len(groups)
@@ -6811,10 +7072,23 @@ def rest_bid(r):
         st = datetime.fromisoformat(str(p.get("start_utc")).replace("Z", "+00:00"))
     except Exception:
         return {"status": "refused", "reason": "no start time"}
-    expire = st - timedelta(minutes=REST_BEFORE_MIN)
-    secs = (expire - datetime.now(timezone.utc)).total_seconds()
-    if secs < 600:
-        return {"status": "refused", "reason": "under 40 min to the start: no resting bid"}
+    _lv_in = r.get("live") or {}
+    _bm1 = _lv_in.get("lane") == "bm1"
+    _round = int(_lv_in.get("bm1_round") or 0) if _bm1 else 0
+    if _bm1:
+        # Dec 6 (Peter): a BM1 bid lives 10 minutes, never past 5 minutes before the start, and is re-posted at the
+        # current fair by bm1_reposts. A bid that cannot live Novig's 5 minutes inside that window is not posted.
+        _nw = datetime.now(timezone.utc)
+        expire = min(_nw + timedelta(minutes=BM1_REST_TTL_MIN), st - timedelta(minutes=BM1_REST_STOP_MIN))
+        secs = (expire - _nw).total_seconds()
+        if secs < BM1_REST_MIN_LIFE_S:
+            return {"status": "refused", "reason": f"under {BM1_MIN_LEAD_MIN:.0f} min to the start: no BM1 bid "
+                                                   f"(5 min of life, ending 5 min before the start)"}
+    else:
+        expire = st - timedelta(minutes=REST_BEFORE_MIN)
+        secs = (expire - datetime.now(timezone.utc)).total_seconds()
+        if secs < 600:
+            return {"status": "refused", "reason": "under 40 min to the start: no resting bid"}
     af = e.get("price_after_fee")
     if af is None:
         return {"status": "refused", "reason": "alert after-fee price unknown (fail closed)"}
@@ -6871,7 +7145,9 @@ def rest_bid(r):
         return {"status": "refused",
                 "reason": "no durable store for the resting submission claim - without it two "
                           "overlapping runs could both post this bid (fail closed)"}
-    _rkey, _ourcid = _pkey + "|rest", str((r.get("live") or {}).get("client_id")
+    # Dec 6: a BM1 re-post round claims its OWN key - "<key>|rest|r<n>" - so round n can go up once and only once,
+    # and the first bid's "<key>|rest" claim (held for good once placed) does not block it.
+    _rkey, _ourcid = _pkey + "|rest" + (f"|r{_round}" if _round else ""), str((r.get("live") or {}).get("client_id")
                                           or ((r.get("live") or {}).get("order") or {}).get("client_id") or "")
     try:
         _held = registry.submission_held(_pkey)
@@ -6899,7 +7175,8 @@ def rest_bid(r):
         _remainder_settle_first(_lv0, _lv0.get("order") or {})
     except Exception:
         pass
-    _committed, _cwhy = committed_risk(_pkey)
+    # Dec 6: BM1 counts an ENDED Novig bid at its read fill (reconcile); every other lane's call is unchanged.
+    _committed, _cwhy = committed_risk(_pkey) if not _bm1 else committed_risk(_pkey, reconcile=True)
     if _cwhy:
         registry.release_submission(_rkey, REST_CID)
         return {"status": "refused",
@@ -6996,7 +7273,10 @@ def rest_bid(r):
         if not _lok:
             registry.release_submission(_rkey, REST_CID)
             return {"status": "refused", "reason": _lwhy}
-    rest_pre_alert(r, risk, expire, REST_BOOKS)
+    if not _round:
+        rest_pre_alert(r, risk, expire, REST_BOOKS)
+    else:
+        LOG.append(f"BM1 re-post round {_round}: posting at the current fair (not announced - the first bid was)")
     why_not = []
     _rb_grant = None
     _novig_only = (r.get("live") or {}).get("lane") == "bm1"   # Dec 6 (Peter): BM1 rests on Novig only
@@ -7158,6 +7438,8 @@ def rest_bid(r):
         res = dict(res, book=b, limit=lm.american(c), asked_stake=round(risk, 2),
                    expires_utc=expire.strftime("%Y-%m-%dT%H:%M:%SZ"),
                    passed_over="; ".join(why_not) or None)
+        if _bm1:
+            res["bm1_round"] = _round
         if res.get("status") == "placed":   # Nov 11: durable row NOW; a resting bid outlives the run
             res["journaled"] = journal_order(r, res, is_rest=True, cid=(r.get("live") or {}).get("client_id"))
         name = BOOK_NAME.get(b, b)
@@ -7170,12 +7452,19 @@ def rest_bid(r):
             _po = (f"\nPassed over: {res.get('passed_over')}" if res.get("passed_over")
                    else f"\n{name} is first in the resting order, so nothing was passed over.")
             _rb = (f"{lane_tag(r)}RESTING BID {name}: {p.get('bet')} at {lm.american(c):+d} (= the alert's {int(af):+d} after fees), "
-                   f"${risk:,.2f}" + (f"; ${got:,.2f} filled right away" if got else "") + f". Cancels itself at {when}.\n"
+                   f"${risk:,.2f}" + (f"; ${got:,.2f} filled right away" if got else "") + f". Cancels itself at {when}."
+                   + (f" Re-posted at Pinnacle's current fair every {BM1_REST_TTL_MIN:.0f} min until {BM1_REST_STOP_MIN:.0f} min "
+                      f"before the start while nothing fills." if _bm1 else "") + "\n"
                    f"{p.get('sport')} {p.get('game')}{_po}\n"
                    f"STOP on ntfy does NOT cancel it: cancel in the {name} app if needed.")
-            tg(_rb)
-            # Nov 12 (Peter: "just tell me that resting bid went out ... and where"): ntfy too, same text, venue in the head
-            push(f"RESTING BID OUT on {name}: " + (p.get("bet") or "")[:40], _rb, mirror=False)
+            if _round:
+                # Dec 6: a re-post is the same bid at the new fair - the phone heard about it at the first round, and a
+                # fill on any round reports through novig_reports as always. Counts only here (public log).
+                LOG.append(f"BM1 re-post round {_round} resting on {name}")
+            else:
+                tg(_rb)
+                # Nov 12 (Peter: "just tell me that resting bid went out ... and where"): ntfy too, same text, venue in the head
+                push(f"RESTING BID OUT on {name}: " + (p.get("bet") or "")[:40], _rb, mirror=False)
         elif res["status"] == "error":
             _re = f"{lane_tag(r)}RESTING BID ERROR {name}: {(p.get('bet') or '')[:60]}\n{res['reason'][:200]}\nCheck {name} before retrying."
             tg(_re)
@@ -7193,6 +7482,11 @@ def rest_bid(r):
     except Exception as _ex:
         LOG.append(f"resting claim not released ({str(_ex)[:40]}) - it stays held, next run refuses")
     _why = "; ".join(why_not) or "no resting book"
+    if _round:
+        # Dec 6: a re-post round that no venue took (the Novig line moved, the market closed) is retried next pass while
+        # the window is open. Nothing was announced for it, so there is nothing to retract on the phone.
+        LOG.append(f"BM1 re-post round {_round} not placed: {len(why_not)} venue refusal(s)")   # counts only: public log
+        return {"status": "refused", "reason": _why}
     # Nov 18 (Peter: "I don't see resting bid ... nothing on either"). rest_pre_alert() announces
     # "about to be submitted" and the two SUBMITTED outcomes above each push - but this path, where
     # every book refuses, pushed NOTHING. So a bid that never went out ended in silence after being
@@ -7530,8 +7824,20 @@ def novig_reports():
         except Exception:
             return True   # unparseable: treat as reportable rather than risk dropping a fill
 
-    cand = [x for x in recs[-30:] if _recent(x)]
-    _aged = len(recs[-30:]) - len(cand)
+    # Dec 6: BM1's 10-minute re-posts add a row per round, which could push an older lane's long-resting bid out of
+    # the last 30 before the runner reads its fill - and then that fill would never be reported. A row the runner
+    # CHANGED in the last hour is the only kind that can carry a new outcome (it re-reads every 5 minutes), so those
+    # join the window wherever they sit. Not the whole file: each candidate costs a claim read on every pass.
+    def _changed_lately(x):
+        try:
+            t = str(x.get("updated_utc") or "")[:19]
+            return bool(t) and (datetime.now(timezone.utc) - datetime.strptime(t, "%Y-%m-%dT%H:%M:%S").replace(
+                tzinfo=timezone.utc)).total_seconds() <= 3600
+        except Exception:
+            return False
+    _win = recs[:-30][-570:]
+    cand = [x for x in _win if _changed_lately(x)] + [x for x in recs[-30:] if _recent(x)]
+    _aged = len(recs[-30:]) - sum(1 for x in recs[-30:] if _recent(x))
     if not any(_final(x) for x in cand):
         print(f"novig fill reports: nothing final to report in the last {RPT_WINDOW_H:.0f}h "
               f"(no Gmail connection opened; {_aged} older row(s) already reported)")
@@ -7619,6 +7925,15 @@ def novig_reports():
             # A confirmed zero-fill fill-or-kill stays muted (Peter, 12 Nov: "no fill i dont
             # need"). An UNKNOWN status is never muted: it is the one that needs him to look.
             _mute_nofill = head == "NOVIG NO FILL" and x.get("tif") != "GTT"
+            # Dec 6 (BM1 re-posts): every 10-minute BM1 round would otherwise put a RESTING and a NO FILL on his phone.
+            # The first bid was announced; a FILL on any round, an UNKNOWN and the LAST round's no-fill still report.
+            if (not _mute_nofill and x.get("tif") == "GTT"
+                    and _lanes.get(lane_strip(str(x.get("play_key") or ""))) == "BM1"
+                    and (head == "NOVIG RESTING (nothing filled yet)"
+                         or (head == "NOVIG NO FILL" and not bm1_last_round(x)))):
+                _mute_nofill = _bm1_quiet = True
+            else:
+                _bm1_quiet = False
             # Nov 13 (Peter, requirement 2): the lane and the venue order id were missing from every
             # Novig fill report - the Utah/Houston RESTING message carried neither, so a report could
             # not be tied to a lane or looked up in the Novig app. Both are already on the snapshot
@@ -7667,7 +7982,9 @@ def novig_reports():
                         + ", so whether this matched is NOT known."
                         "\nThis is NOT a no-fill. Check the Novig app before acting on it.")
             if x.get("tif") == "GTT" and st == "OPEN" and not x.get("_unresolved"):
-                msg += "\nResting until 30 min before the start (cancel in the Novig app if needed)."
+                msg += ("\nBM1 bid: lives 10 min, then re-posted at the current fair (cancel in the Novig app if needed)."
+                        if _lanes.get(lane_strip(str(x.get("play_key") or ""))) == "BM1"
+                        else "\nResting until 30 min before the start (cancel in the Novig app if needed).")
             if not fq_read(x)[0]:
                 msg += ("\nMATCHED QUANTITY NOT READ"
                         + (f" ({x['fill_read_why']})" if x.get("fill_read_why") else "")
@@ -7709,7 +8026,8 @@ def novig_reports():
                 continue
             claimer.sent(tok)
             try:
-                send(f"Bets Novig order: {head.replace('NOVIG ', '')}", msg + f"\n\n{tok}")
+                if not _bm1_quiet:   # Dec 6: no backup email per 10-minute BM1 round either - the claim is the record
+                    send(f"Bets Novig order: {head.replace('NOVIG ', '')}", msg + f"\n\n{tok}")
             except Exception:
                 pass   # backup record only; the registry claim above is the authority
             n += 1
@@ -8730,6 +9048,12 @@ def main():
         _phase("dedupe resolved")
     SEEN["tok"] = _seen   # live_play_alert() reads the xrty tokens from here to suppress re-alerts
     new = [p for p in _cand if not already_handled(M, p, _seen)]
+    try:   # Dec 6 (Peter): BM1 bids follow fair - the next round of each ended bid. Its own "|rest|r<n>" claim is the
+        # duplicate guard, so a round is never filtered as "handled" by an earlier round's record.
+        with perf("bm1 re-posts"):
+            new = new + bm1_reposts(now)
+    except Exception as ex:
+        LOG.append(f"bm1 re-posts unavailable: {type(ex).__name__}")
     with perf("imap close"):
         M.close()          # the proxy's own close: a never-opened connection is not dialled to shut it
     feed = load_feed()
@@ -9111,34 +9435,47 @@ def main():
                 r["entry"] = ent = p.get("bm1_entry") or {}
                 trigger_first(r, ent)
                 lk = derive_key(p) or p["play_key"]
+                # Dec 6 (Peter: bids follow fair; late triggers may bid). A RE-POST round (bm1_reposts) and a trigger
+                # inside MIN_LEAD_MIN are Novig BIDS ONLY: no take is priced for them, so the take rule is unchanged.
+                _round = int(p.get("bm1_round") or 0)
+                _rest_only = bool(_round) or (r.get("lead") is not None and r["lead"] < MIN_LEAD_MIN)
                 why = [] if BM1_LIVE else ["BM1 lane not switched on (EXEC_BM1_LIVE)"]
                 if BM1_LIVE and bm1_manual_sent(p):
                     why.append("BM1: already sent to Peter as a MANUAL PLAY at Hard Rock - the bot does not bet it")
                 if lk in MANUAL_HELD:
                     why.append(f"{MANUAL_HELD[lk]} with Peter's manual bet (Bets manual note)")
-                if lk in LIVEKEYS or any(same_bet(lk, k) for k in LIVEKEYS):
+                # A re-post round follows its OWN earlier BM1 bid, which is why this key is in LIVEKEYS. bm1_reposts only
+                # builds a round when every order on file for this bet (and every same-bet spelling) is BM1's own.
+                if not _round and (lk in LIVEKEYS or any(same_bet(lk, k) for k in LIVEKEYS)):
                     why.append("a live order or resting bid was already sent for this bet (another lane)")
                 if any(opp_bet(lk, k) for k in LIVEKEYS):
                     why.append("CONFLICT: the other side of this game was already bet (first side stays)")
-                if not why and r["verdict"] == "WOULD PLACE" and r.get("lc"):
+                if not why and r["verdict"] == "WOULD PLACE" and r.get("lc") and not _rest_only:
                     lc = r["lc"]
                     lr, lw = live_stake(lc["shown"], BM1_UNIT)   # to win $100; $100 risked at plus
                     g_ok, g_why = bm1_gate(lr, lk)
                     if not g_ok:
                         why.append(g_why)
-                if not why and r["verdict"] == "WOULD PLACE" and r.get("lc"):
+                if not why and r["verdict"] == "WOULD PLACE" and r.get("lc") and not _rest_only:
                     r["live"] = {"go": True, "book": lc["book"], "risk": lr, "to_win": lw, "am": lc["am"], "shown": lc["shown"],
                                  "line": lc["line"], "partial": lc["avail"] < lr, "px": lc, "ids": lc.get("ids") or {},
                                  "nfl": p.get("sport") == "NFL", "lane": "bm1", "unit": BM1_UNIT}
+                elif not why and r["verdict"] == "WOULD PLACE" and _rest_only:
+                    # its own reason, never "no live book has it": a bot book MAY be at fair here; the rule bids instead
+                    r["live"] = {"go": False, "lane": "bm1", "bm1_rest_only": True,
+                                 "why": [f"BM1 bid only ({'re-post round ' + str(_round) if _round else 'under ' + str(int(MIN_LEAD_MIN)) + ' min to the start'}): "
+                                         f"rests on Novig at Pinnacle's fair"]}
                 elif not why:
                     r["live"] = {"go": False, "lane": "bm1", "why": ["no live book has the alert number or better"
                                                                       if r["verdict"] == "WOULD PLACE" else (r.get("reason") or "skipped")]}
                 else:
                     r["live"] = {"go": False, "lane": "bm1", "why": why}
+                r["live"]["bm1_round"] = _round
                 # Dec 6 (Peter): no bot book at fair, but Hard Rock is -> HIS play. The bot does not rest a Novig bid
-                # (that could double him), and the alert says plainly that he must place it.
+                # (that could double him), and the alert says plainly that he must place it. First decision only: a
+                # re-post round follows a bid the bot already made.
                 _lw = r["live"].get("why") or []
-                if (BM1_LIVE and not r["live"].get("go") and p.get("bm1_hr_playable") and r.get("books") is not None
+                if (BM1_LIVE and not _round and not r["live"].get("go") and p.get("bm1_hr_playable") and r.get("books") is not None
                         and (_lw == ["no live book has the alert number or better"]
                              or (r.get("verdict") == "SKIP" and str(r.get("reason") or "").startswith("price:")
                                  and _lw == [r.get("reason")]))):
@@ -9250,7 +9587,7 @@ def main():
                 with perf("rest_bid"):
                     r["live"]["rest"] = rest_bid(r)
                 LIVEKEYS.add(derive_key(p) or p["play_key"])
-            if p.get("source") == "bm1" and BM1_LIVE:   # Dec 6 (Peter): every BM1 trigger is told, plainly
+            if p.get("source") == "bm1" and BM1_LIVE and not p.get("bm1_round"):   # Dec 6 (Peter): every BM1 trigger is told, plainly
                 try:
                     _blv = r.get("live") or {}
                     _placed = (_blv.get("order") or {}).get("status") == "placed"
