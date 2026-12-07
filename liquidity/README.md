@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 6, 8:40 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 38.
+Updated Sun Dec 6, 8:41 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 37.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 2538-1961 (-43.10u flat) | rule met: 1531-1162
+**Record:** 2538-1962 (-44.10u flat) | rule met: 1531-1162
 
-**Fade (paper, betting against the print):** 1695-2265 (-202.42u flat, after fees)
+**Fade (paper, betting against the print):** 1696-2265 (-198.44u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
