@@ -1,17 +1,17 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 6, 9:45 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 30.
+Updated Sun Dec 6, 9:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 28.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 2543-1967 (-45.45u flat) | rule met: 1533-1166
+**Record:** 2544-1968 (-45.34u flat) | rule met: 1533-1167
 
-**Fade (paper, betting against the print):** 1701-2270 (-195.49u flat, after fees)
+**Fade (paper, betting against the print):** 1702-2271 (-195.48u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 6 9:45PM | NBA | Charlotte vs Toronto | moneyline: Toronto | kalshi | $61k | -213 | ✅ novig |  | +0.0c |  | pending |
-| Dec 6 9:42PM | NBA | Golden State vs New Orleans | moneyline: Golden State | kalshi | $45k | -138 |  |  | +0.0c |  | pending |
+| Dec 6 9:42PM | NBA | Golden State vs New Orleans | moneyline: Golden State | kalshi | $45k | -138 |  |  | +1.0c |  | pending |
 | Dec 6 9:32PM | NBA | Brooklyn vs Chicago | moneyline: Chicago | kalshi | $35k | -138 | ✅ novig |  | +0.0c |  | pending |
 | Dec 6 7:55PM | NFL | Houston Texans @ Pittsburgh Steelers | total: Under 36.5 (36.5) | novig | $73k | -106 |  |  | -0.5c |  | pending |
 | Dec 6 7:14PM | NFL | Houston Texans @ Pittsburgh Steelers | spread: PIT +1.5 (1.5) | novig | $79k | +104 |  |  | +0.5c |  | pending |
@@ -28,7 +28,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 6 3:32PM | NFL | Buffalo Bills @ New England Patriots | spread: NE +8.5 (8.5) | novig | $48k | -106 |  | ✅ | -1.5c | yes | W |
 | Dec 6 3:25PM | NFL | Buffalo Bills at New England Patriots | spread: New England Patriots +8 (+8) | prophetx | $60k | -101 |  | ✅ | -1.9c | yes | W |
 | Dec 6 3:15PM | NFL | Dallas Cowboys at Seattle Seahawks | spread: Seattle Seahawks -7 (-7) | prophetx | $36k | +105 |  |  | +0.2c | yes | pending |
-| Dec 6 3:15PM | NHL | Ottawa vs Montreal | moneyline: Ottawa | kalshi | $67k | +113 |  |  | +0.0c | yes | pending |
+| Dec 6 3:15PM | NHL | Ottawa vs Montreal | moneyline: Ottawa | kalshi | $67k | +113 |  |  | +0.0c | yes | W |
 | Dec 6 3:12PM | NBA | Phoenix Suns at Houston Rockets | moneyline: Houston Rockets | prophetx | $36k | -365 | ✅ kalshi,novig |  | -0.5c |  | W |
 | Dec 6 3:02PM | NFL | Buffalo Bills at New England Patriots | spread: Buffalo Bills -8 (-8) | prophetx | $63k | -102 |  | ❌ | +1.6c | yes | L |
 | Dec 6 2:55PM | NHL | Edmonton vs Chicago | moneyline: Edmonton | kalshi | $33k | -203 | ✅ novig,prophetx |  | +0.0c |  | W |
@@ -47,7 +47,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 6 1:12PM | NFL | Philadelphia Eagles @ Arizona Cardinals | spread: PHI -4.5 (4.5) | novig | $60k | +108 | ✅ kalshi |  | +0.0c | yes | L |
 | Dec 6 12:52PM | NFL | Washington Commanders at Tennessee Titans | moneyline: Washington Commanders | prophetx | $25k | -196 | ✅ kalshi,novig |  | +0.0c |  | L |
 | Dec 6 12:52PM | NFL | Washington Commanders @ Tennessee Titans | total: Under 41.5 (41.5) | novig | $26k | -102 | ✅ prophetx | ✅ | +0.0c |  | L |
-| Dec 6 12:45PM | NHL | Ottawa vs Montreal | moneyline: Montreal | kalshi | $27k | -113 | ✅ novig |  | +0.0c | yes | pending |
+| Dec 6 12:45PM | NHL | Ottawa vs Montreal | moneyline: Montreal | kalshi | $27k | -113 | ✅ novig |  | +0.0c | yes | L |
 | Dec 6 12:42PM | NFL | Carolina vs Minnesota: Spread | spread: NOT Minnesota wins by over 6.5 points | kalshi | $112k | +104 | ✅ novig,prophetx |  | +0.0c | yes | L |
 | Dec 6 12:30PM | NFL | Cincinnati Bengals at Cleveland Browns | spread: Cleveland Browns +7 (+7) | prophetx | $59k | -104 |  | ✅ | -0.5c | yes | W |
 | Dec 6 12:05PM | NFL | Detroit Lions at Atlanta Falcons | moneyline: Detroit Lions | prophetx | $44k | -280 | ✅ kalshi,novig |  | +0.0c | yes | W |
