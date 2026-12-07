@@ -185,7 +185,9 @@ def save(tag="end"):
             continue
         if n in stored and int(os.path.getmtime(p)) <= int((m.get("mtime") or {}).get(n, 0)):
             continue                     # stored, and unchanged since (a re-fetched file has a newer mtime)
-        if now - os.path.getmtime(p) < SETTLE_S:
+        # only a CHECKPOINT runs beside a live download; at the end of a run nothing is writing any more, so a young
+        # file is a finished one (a broken one still fails _readable below and is removed)
+        if tag == "checkpoint" and now - os.path.getmtime(p) < SETTLE_S:
             young += 1                   # may still be being written: the next save takes it
             continue
         ok, paid_empty = _readable(p)
