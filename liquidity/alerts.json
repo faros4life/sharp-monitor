@@ -1,12 +1,12 @@
 {
  "alerts": [
   {
-   "alerted_utc": "2026-12-07T02:30:11Z",
+   "alerted_utc": "2026-12-07T02:32:05Z",
    "base_depth": 215677,
-   "best_price": 0.585,
-   "best_price_american": -141,
+   "best_price": 0.59,
+   "best_price_american": -144,
    "best_price_book": "novig",
-   "bid_improved": false,
+   "bid_improved": true,
    "bid_improved_at_pending": false,
    "book": "kalshi",
    "books_live": [
@@ -16,47 +16,47 @@
    ],
    "close_price": 0.58,
    "clv_cents": 0.0,
-   "confirmed_after_min": 5,
+   "confirmed_after_min": 7,
    "date": "2026-12-07",
    "depth_by_book": {
     "kalshi": {
      "new_other_side": 1232,
      "new_this_side": 34816,
-     "other_side": 34432,
-     "other_side_all_levels": 156776,
-     "ratio": 1.6,
-     "this_side": 55325,
-     "this_side_all_levels": 253168
+     "other_side": 37988,
+     "other_side_all_levels": 160188,
+     "ratio": 1.4,
+     "this_side": 51849,
+     "this_side_all_levels": 250306
     },
     "novig": {
      "heavier_side": true,
      "label": "CHI (0)",
-     "price": 0.585,
-     "this_side": 11197
+     "price": 0.59,
+     "this_side": 10183
     },
     "prophetx": {
      "heavier_side": true,
      "label": "Chicago Bulls",
-     "price": 0.5902,
-     "this_side": 972
+     "price": 0.5968,
+     "this_side": 960
     }
    },
    "ex_stats_alert": {
-    "open_interest_fp": 20393.809999999998,
-    "volume_24h_fp": 13818.92,
-    "volume_fp": 21141.94
+    "open_interest_fp": 20397.43,
+    "volume_24h_fp": 15068.25,
+    "volume_fp": 21145.56
    },
    "ex_stats_change": {
-    "open_interest_fp": 1077.47,
-    "volume_24h_fp": 0.0,
-    "volume_fp": 1084.66
+    "open_interest_fp": 1081.09,
+    "volume_24h_fp": 1249.33,
+    "volume_fp": 1088.28
    },
    "ex_stats_first": {
     "open_interest_fp": 19316.34,
     "volume_24h_fp": 13818.92,
     "volume_fp": 20057.28
    },
-   "fade_price": 0.43,
+   "fade_price": 0.41,
    "first_seen_utc": "2026-12-07T02:25:06Z",
    "game": "Brooklyn vs Chicago",
    "game_surge_books": [
@@ -64,9 +64,9 @@
     "novig",
     "prophetx"
    ],
-   "game_x": 2.42,
+   "game_x": 2.39,
    "key": "kalshi|KXNBAGAME-26DEC07BKNCHI|ml|1",
-   "lead_min": 1350,
+   "lead_min": 1348,
    "league": "NBA",
    "line": null,
    "market": "moneyline",
@@ -75,16 +75,16 @@
    "norm_by_book": {
     "kalshi": {
      "ex_stats": {
-      "open_interest_fp": 20393.809999999998,
-      "volume_24h_fp": 13818.92,
-      "volume_fp": 21141.94
+      "open_interest_fp": 20397.43,
+      "volume_24h_fp": 15068.25,
+      "volume_fp": 21145.56
      },
      "game_normal": 104599,
-     "game_x": 2.42,
+     "game_x": 2.39,
      "normal": 174189,
-     "now": 253168,
+     "now": 250306,
      "type": "ML",
-     "x": 1.45
+     "x": 1.44
     },
     "novig": {
      "ex_stats": {
@@ -92,18 +92,18 @@
       "volume": 459793.0
      },
      "game_normal": 6430,
-     "game_x": 3.47,
+     "game_x": 3.35,
      "normal": 8896,
-     "now": 22337,
+     "now": 21561,
      "type": "ML",
-     "x": 2.51
+     "x": 2.42
     },
     "prophetx": {
      "ex_stats": null,
      "game_normal": 636,
-     "game_x": 3.01,
+     "game_x": 2.99,
      "normal": 12845,
-     "now": 1913,
+     "now": 1901,
      "type": "ML",
      "x": 0.15
     }
@@ -141,7 +141,7 @@
     },
     "kalshi": {
      "point": null,
-     "price": -144
+     "price": -150
     },
     "limitless": {
      "point": null,
@@ -165,7 +165,7 @@
     },
     "prophetx": {
      "point": null,
-     "price": -144
+     "price": -148
     }
    },
    "pulled": false,
@@ -184,7 +184,7 @@
    "sharp_oppose": [],
    "side": "Chicago",
    "side_label": "Chicago",
-   "size_x": 1.45,
+   "size_x": 1.44,
    "start_source": "odds",
    "start_utc": "2026-12-08T01:00:00Z",
    "surge_books": [
@@ -612,9 +612,9 @@
     "volume_fp": 9.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 68019.29,
-    "volume_24h_fp": 58878.759999999995,
-    "volume_fp": 73802.47
+    "open_interest_fp": 68520.4,
+    "volume_24h_fp": 59691.08,
+    "volume_fp": 74417.23
    },
    "ex_stats_first": {
     "open_interest_fp": 54882.1,
@@ -1069,7 +1069,7 @@
    "second_book_fresh": true,
    "second_book_status": "ok",
    "settle_tries": 7,
-   "settled_utc": "2026-12-07T02:30:11Z",
+   "settled_utc": "2026-12-07T02:32:05Z",
    "sharp_agree": [
     "Oklahoma City Thunder +1.5 (-115)"
    ],
@@ -1278,7 +1278,7 @@
    "second_book_fresh": true,
    "second_book_status": "ok",
    "settle_tries": 7,
-   "settled_utc": "2026-12-07T02:30:11Z",
+   "settled_utc": "2026-12-07T02:32:05Z",
    "sharp_agree": [],
    "sharp_oppose": [
     "Oklahoma City Thunder +1.5 (-115)"
@@ -5975,8 +5975,8 @@
     "volume": 12177.0
    },
    "ex_stats_close": {
-    "openInterest": 5979994.0,
-    "volume": 6065005.0
+    "openInterest": 5981984.0,
+    "volume": 6066995.0
    },
    "ex_stats_first": {
     "openInterest": 4246912.0,
@@ -12228,9 +12228,9 @@
     "volume_fp": 417.97
    },
    "ex_stats_close": {
-    "open_interest_fp": 889367.1900000001,
-    "volume_24h_fp": 613637.46,
-    "volume_fp": 1035864.6699999999
+    "open_interest_fp": 890477.7200000001,
+    "volume_24h_fp": 621867.72,
+    "volume_fp": 1037133.9099999999
    },
    "ex_stats_first": {
     "open_interest_fp": 423663.69,
@@ -13205,7 +13205,7 @@
    "second_book_fresh": false,
    "second_book_status": "ok",
    "settle_tries": 7,
-   "settled_utc": "2026-12-07T02:30:11Z",
+   "settled_utc": "2026-12-07T02:32:05Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Oklahoma City",
@@ -15931,9 +15931,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 233000.63,
-    "volume_24h_fp": 59072.57,
-    "volume_fp": 238841.09
+    "open_interest_fp": 233019.48,
+    "volume_24h_fp": 60631.62,
+    "volume_fp": 238859.94
    },
    "ex_stats_first": {
     "open_interest_fp": 176091.72,
@@ -18421,7 +18421,7 @@
    "second_book_fresh": false,
    "second_book_status": "none_10k",
    "settle_tries": 7,
-   "settled_utc": "2026-12-07T02:30:11Z",
+   "settled_utc": "2026-12-07T02:32:05Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Los Angeles L",
