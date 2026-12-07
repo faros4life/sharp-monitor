@@ -73,6 +73,15 @@ jobs:
           # BOARD_TG: ${{ vars.BOARD_TG }}
         run: python -u board_alerts.py
       - run: pip install -q cryptography
+      # Dec 7 (Peter): the tracker state is kept OUTSIDE git history (tracker_store.py) - saved every run to a release
+      # and committed to the repo every 30 minutes - so this step must start from the NEWEST copy, which may be the
+      # release's. A missing or unreadable stored copy leaves the repo copy in place (fail safe).
+      - name: Start the tracker from its newest state (counts only)
+        continue-on-error: true
+        env:
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+          GH_TOKEN: ${{ github.token }}
+        run: python -u tracker_store.py restore
       - name: Private bet tracker (encrypted; counts only in this log)
         continue-on-error: true   # a book read failing never stops the board
         env:
@@ -107,7 +116,19 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
         run: python -u plays_recap.py
+      - name: Save the tracker state to permanent storage (every run; counts only)
+        id: tsave
+        continue-on-error: true
+        env:
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+          GH_TOKEN: ${{ github.token }}
+        run: python -u tracker_store.py save
       - name: Commit lane log and encrypted tracker state
+        env:
+          # Dec 7 (Peter: "every 30 minutes"): the 25 MB encrypted state goes into git history at most every 30 minutes
+          # (it was ~385 times a day, ~8 GB a day). Only when this run's save to permanent storage SUCCEEDED; if it
+          # failed, the state is committed now as before, so nothing is ever held in one place only.
+          TSAVE: ${{ steps.tsave.outcome }}
         run: |
           # Only this workflow writes lanes/ and tracker/; save over upstream, never a merge.
           if [ -n "$(git status --porcelain lanes tracker)" ]; then
@@ -118,6 +139,9 @@ jobs:
               git fetch -q origin main && git reset -q --hard origin/main
               rm -rf lanes && cp -r "$RUNNER_TEMP/out/lanes" .
               if [ -d "$RUNNER_TEMP/out/tracker" ]; then rm -rf tracker && cp -r "$RUNNER_TEMP/out/tracker" .; fi
+              if [ "$TSAVE" = "success" ] && [ "$(python3 tracker_store.py due)" = "0" ] && git cat-file -e origin/main:tracker/state.enc 2>/dev/null; then
+                git checkout -q origin/main -- tracker/state.enc   # stored this run; the repo copy waits for its 30 minutes
+              fi
               git add -A lanes tracker
               git diff --cached --quiet && break
               # Nov 13: suppress the volatile-only churn. mins_to_start, snapshot_utc and the
