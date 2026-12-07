@@ -5314,6 +5314,37 @@ def dogs_units(am, res):
     return am / 100.0 if am > 0 else 100.0 / abs(am)
 
 
+def _dogs_same_side(a, b):
+    """Dec 7: True when two play keys name the SAME game and the SAME side, however each source spells the teams
+    ("Tennessee @ Vanderbilt" / "Tennessee Volunteers @ Vanderbilt Commodores", "at" / "@"). BOTH teams must match -
+    one name's words all inside the other's - and the side must be the same team. Stricter than same_bet() on
+    purpose: same_bet errs toward a match, which is safe for blocking a duplicate and wrong for reading a grade
+    (it calls Jets @ Dolphins and Patriots at Dolphins the same bet)."""
+    import re as _re
+
+    def _parts(k):
+        p = str(k or "").split("|")
+        if len(p) < 4:
+            return None
+        g = _re.split(r"\s+(?:@|at|vs\.?)\s+", p[1].strip(), maxsplit=1, flags=_re.I)
+        return (p[0].upper(), p[2], [g[0], g[1]] if len(g) == 2 else None, p[3]) if len(g) == 2 else None
+
+    def _w(t):
+        return set(_re.findall(r"[a-z0-9]+", str(t).lower()))
+
+    def _same(x, y):
+        wx, wy = _w(x), _w(y)
+        return bool(wx and wy) and (wx <= wy or wy <= wx)
+    pa, pb = _parts(a), _parts(b)
+    if not pa or not pb or pa[0] != pb[0] or pa[1] != pb[1]:
+        return False
+    if not (_same(pa[2][0], pb[2][0]) and _same(pa[2][1], pb[2][1])):
+        return False
+    sa = 0 if _same(pa[3], pa[2][0]) else 1 if _same(pa[3], pa[2][1]) else None
+    sb = 0 if _same(pb[3], pb[2][0]) else 1 if _same(pb[3], pb[2][1]) else None
+    return sa is not None and sa == sb
+
+
 def dogs_kill_eval(orders, fill_ids, results, now, ledger_seen=None):
     """Pure. orders = stored DOGS order rows; fill_ids = ids with a FILLED/PARTIAL fill record;
     results = {(key, market): W/L/P}.
@@ -5348,8 +5379,20 @@ def dogs_kill_eval(orders, fill_ids, results, now, ledger_seen=None):
         d["am"] = am if am is not None else d["am"]
         d["start"] = iso_t(o.get("start_utc")) or d["start"]
     late = timedelta(hours=DOGS_KILL_OVERDUE_H)
+
+    def _graded(k):
+        # Dec 7 (Peter: "fix asap"): the feed names a game its own way ("Tennessee @ Vanderbilt", "New York Jets at
+        # Miami Dolphins") while the order carries the executor's key ("Tennessee Volunteers @ Vanderbilt Commodores",
+        # "... @ ..."). The exact lookup missed both Nov 28-29 bets, called them ungraded, and the 72-hour rule then
+        # stopped the lane from Dec 2 on - 31 selectable signals last week, zero bets. Same market, and the SAME BET by
+        # the matcher duplicate blocking already trusts (it tells the two sides apart). Two different grades for one
+        # bet is unreadable, not a guess: it stays ungraded and the lane stays closed.
+        if k in results:
+            return results[k]
+        hits = {v for (rk, rm), v in results.items() if rm == k[1] and _dogs_same_side(k[0], rk)}
+        return hits.pop() if len(hits) == 1 else None
     for k, d in plays.items():
-        res = results.get(k)
+        res = _graded(k)
         old = d["start"] is None or now - d["start"] > late
         if not d["ver"]:
             out["unverified"] += 1

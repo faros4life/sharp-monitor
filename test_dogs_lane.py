@@ -403,5 +403,38 @@ ok("limits unchanged: $300 unit, 8 plays, 30-minute freshness",   # label was st
    (ex.DOGS_UNIT, ex.DOGS_MAX_PLAYS, ex.DOGS_MAX_AGE_MIN) == (300.0, 8, 30)
    or any(os.environ.get(v) for v in ("EXEC_DOGS_DAILY_RISK", "EXEC_DOGS_MAX_PLAYS", "EXEC_DOGS_MAX_AGE_MIN")))
 
+# Dec 7: the feed's own spelling of a game still grades the order (the lane was stopped for a week by this)
+from datetime import datetime, timezone
+def _sp(key, line=6.5):
+    return {"key": key, "live": True, "alert_line": line, "live_px_price_after_fee": 101, "start_utc": "2026-11-29T18:00:00Z",
+            "live_order": {"status": "placed", "order_id": "P1", "filled_stake": 300.0}}
+_now = datetime(2026, 12, 7, 12, 0, tzinfo=timezone.utc)
+_k = "NFL|New York Jets @ Miami Dolphins|side|New York Jets"
+_r = {("NFL|New York Jets at Miami Dolphins|side|New York Jets", "spread"): "W"}
+_e = ex.dogs_kill_eval([_sp(_k)], set(), _r, _now, _now)
+ok("feed spelled 'at', order '@': graded W, not overdue", (_e["blocked"], _e["n"], _e["overdue"]) == (False, 1, 0), _e)
+_e = ex.dogs_kill_eval([_sp("NCAAF|Tennessee Volunteers @ Vanderbilt Commodores|side|Vanderbilt Commodores", 13.5)], set(),
+                       {("NCAAF|Tennessee @ Vanderbilt|side|Vanderbilt", "spread"): "L"}, _now, _now)
+ok("feed short names: graded L", (_e["blocked"], _e["n"], _e["units"]) == (False, 1, -1.0), _e)
+_e = ex.dogs_kill_eval([_sp("NCAAF|Tennessee Volunteers @ Vanderbilt Commodores|side|Vanderbilt Commodores", 13.5)], set(),
+                       {("NCAAF|Tennessee @ Vanderbilt|side|Tennessee", "spread"): "W"}, _now, _now)
+ok("the OTHER side's grade is never used: still overdue, lane closed", _e["blocked"] and _e["overdue"] == 1, _e)
+_e = ex.dogs_kill_eval([_sp(_k)], set(), {("NFL|New York Jets at Miami Dolphins|side|New York Jets", "spread"): "W",
+                                          ("NFL|Jets @ Dolphins|side|Jets", "spread"): "L"}, _now, _now)
+ok("two spellings with different grades: unreadable, lane closed", _e["blocked"] and _e["overdue"] == 1, _e)
+_e = ex.dogs_kill_eval([_sp(_k)], set(), {("NFL|New York Jets at Miami Dolphins|side|New York Jets", "moneyline"): "W"},
+                       _now, _now)
+ok("a different market's grade is never used", _e["blocked"] and _e["overdue"] == 1, _e)
+ok("Patriots at Dolphins never grades a Jets @ Dolphins order",
+   ex._dogs_same_side(_k, "NFL|New England Patriots at Miami Dolphins|side|New England Patriots") is False)
+_e = ex.dogs_kill_eval([_sp(_k)], set(), {("NFL|New England Patriots at Miami Dolphins|side|New England Patriots", "spread"): "L",
+                                          ("NFL|New York Jets at Miami Dolphins|side|New York Jets", "spread"): "W"}, _now, _now)
+ok("...so with both in the feed the Jets order grades W", (_e["blocked"], _e["n"]) == (False, 1), _e)
+ok("the real feed grades both stuck orders (Vanderbilt L, Jets W)",
+   [ex.dogs_kill_eval([_sp(k_, l_)], set(), ex.dogs_feed_results(), _now, _now)["units"] for k_, l_ in
+    (("NCAAF|Tennessee Volunteers @ Vanderbilt Commodores|side|Vanderbilt Commodores", 13.5), (_k, 6.5))] == [-1.0, 1.01])
+
+
 print(f"\n{len(RAN) - len(FAILED)} passed, {len(FAILED)} failed")
 sys.exit(1 if FAILED else 0)
+
