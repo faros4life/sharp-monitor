@@ -500,7 +500,7 @@ ok("the global daily stop is $3,000", ex.px_live.DAILY_STOP == 3000.0, ex.px_liv
 ok("MAX_COST in this repo's Novig mirror is $415",
    "MAX_COST = 415.0" in open("novig_live_order.py", encoding="utf-8").read())
 ok("MANUAL_HELD still blocks a play in every live lane",
-   open("executor.py", encoding="utf-8").read().count("in MANUAL_HELD") >= 4)
+   open("executor.py", encoding="utf-8").read().count("manual_hold(lk)") >= 4)   # Dec 7: exact lookup -> manual_hold()
 ok("duplicate protection: the resting claim is a separate |rest key",
    '_pkey + "|rest"' in open("executor.py", encoding="utf-8").read())
 ok("T-30 expiry unchanged", ex.REST_BEFORE_MIN == 30)
