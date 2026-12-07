@@ -100,12 +100,12 @@ def _last_change(series, when):
 #      better than Pinnacle's no-vig fair AT THE FLAG, after fees. Novig resting-bid fills are NOT in the history (it
 #      keeps quotes, not trades), so they are reported as unavailable, never simulated.
 #   C  filled under A, not under B's taker.
-# Execution identical for both: flag = the watcher's minute + 60 s (the research basis); takes only >= 60 min before
-# the start (EXEC_MIN_LEAD_MIN; 10-60 min out is bid-only); totals never worse than -130 after fees (CAP_LINE); a quote
+# Execution identical for both: flag = the watcher's minute + 60 s (the research basis); takes down to 5 min before
+# the start (Dec 7, Peter - as live; a Novig bid needs 10 min); A at or above Hard Rock's alert price; totals never worse than -130 after fees (CAP_LINE); a quote
 # older than 24 h is not a quote (lead_lag.nv_series); one play per game-direction; 10 a day (ET); no opposite side of a
 # market already played (conflict). Size: to win 1u; ROI = net / risked.
 BM1G_WIN = timedelta(minutes=15)
-BM1G_TAKE_LEAD = timedelta(minutes=60)
+BM1G_TAKE_LEAD = timedelta(minutes=5)    # Dec 7 (Peter): BM1 takes down to 5 minutes before the start, as live
 BM1G_BID_LEAD = timedelta(minutes=10)
 BM1G_CAP_AM = -130
 BM1G_STALE = timedelta(hours=24)
@@ -134,9 +134,9 @@ def _bm1_gate(r, h):
     names = {v: k for k, v in outs.items()}
     a, b = (names.get("Over"), names.get("Under")) if typ == "totals" else (names.get("1"), names.get("2"))
     lead = start - flag
-    zone = "take" if lead >= BM1G_TAKE_LEAD else ("bid" if lead >= BM1G_BID_LEAD else "late")
+    zone = "take" if lead >= BM1G_TAKE_LEAD else "late"   # Dec 7: one rule set down to 5 minutes, as live
     g = {"zone": zone, "flag_utc": cl.iso(flag), "fair_dec": None, "A": None, "B": None, "bid_ok": False,
-         "edge_flag": None, "a_age_min": None}
+         "edge_flag": None, "a_age_min": None, "lead_min": round(lead.total_seconds() / 60, 1)}
     oc = ((cl.book_markets(h, "pinnacle") or {}).get(mid) or {}).get("outcomes") or {}
     qa = fr.Ser(fr.series(oc.get(a) or {})).at(flag)
     qb = fr.Ser(fr.series(oc.get(b) or {})).at(flag)
@@ -169,9 +169,17 @@ def _bm1_gate(r, h):
             if out is None or net > out[1]:
                 out = (t, net, v, (t - q[0]).total_seconds() / 60)
         return out
+    # Dec 7 (Peter, 8:16/8:23 AM): A is "alert price or better" - the ALERT price is Hard Rock's own price at the bet
+    # (entry_dec_after_fee; Hard Rock carries no fee). A bot-book quote below it is not an A fill.
+    alert = r.get("entry_dec_after_fee")
+    g["alert_dec"] = round(alert, 4) if alert else None
+    g["A_below_alert"] = False
     if zone == "take":
         end = min(flag + BM1G_WIN, start - BM1G_TAKE_LEAD)
         x = best(flag)
+        if x and alert and x[1] < alert - 1e-9:
+            g["A_below_alert"] = True
+            x = None
         if x:
             g["A"] = {"net": round(x[1], 4), "venue": x[2]}
             g["a_age_min"] = round(x[3], 1)
@@ -183,7 +191,7 @@ def _bm1_gate(r, h):
         if y:
             g["B"] = {"net": round(y[1], 4), "venue": y[2], "delay_s": round((y[0] - flag).total_seconds())}
     # a Novig bid could have rested: the flag is >= 10 min out, fair is known and Novig lists this market at all
-    g["bid_ok"] = bool(zone != "late" and g["fair_dec"] and "novig.us" in sers)
+    g["bid_ok"] = bool(lead >= BM1G_BID_LEAD and g["fair_dec"] and "novig.us" in sers)
     return g
 
 
@@ -644,6 +652,9 @@ def bm1g_block(name, ps, denom):
         bm1g_line(f"2nd half (flags from {srt[h]['g']['flag_utc'][:10]})", srt[h:])
     for lg, m_ in (("NBA", "totals"), ("NFL", "totals"), ("NHL", "totals"), ("NHL", "moneyline")):
         bm1g_line(f"{lg} {m_}", [x for x in ps if x["league"] == lg and x["market"] == m_])
+    # Dec 7 (Peter: "is there a reason not to play those"): the last hour before the start, apart
+    bm1g_line("60+ min before the start", [x for x in ps if (x["g"].get("lead_min") or 0) >= 60])
+    bm1g_line("5-60 min before the start", [x for x in ps if 5 <= (x["g"].get("lead_min") or 0) < 60])
     bm1g_line("all totals", [x for x in ps if x["market"] == "totals"])
     bm1g_line("all moneylines", [x for x in ps if x["market"] == "moneyline"])
     bm1g_line("research cohort (before Dec 6 pilot)", [x for x in ps if x["g"]["flag_utc"] < FWD_FROM])
@@ -660,8 +671,8 @@ def bm1g_report(V, dedupe):
     print("signals: the 1-minute watcher (path60), Board money same side, pre-game, NBA/NFL/NHL totals + NHL moneylines, "
           "one per game-direction - the research basis's own population, identical for every rule")
     zc = Counter(x["g"]["zone"] for x in bm)
-    print(f"  BM1 flags {len(bm)} ({len({x['fixture'] for x in bm})} games): >=60 min out (take allowed) {zc['take']}, "
-          f"10-60 min (bid only) {zc['bid']}, <10 min {zc['late']}")
+    print(f"  BM1 flags {len(bm)} ({len({x['fixture'] for x in bm})} games): >=5 min out (the live rules apply) "
+          f"{zc['take']}, <5 min {zc['late']}")
     tk = [x for x in bm if x["g"]["zone"] == "take"]
     print(f"  of the {len(tk)} take-zone flags: Pinnacle fair at the flag {sum(1 for x in tk if x['g']['fair_dec'])}, "
           f"a bot-book quote at the flag (within -130 on totals) {sum(1 for x in tk if x['g']['A'])}")
@@ -674,7 +685,9 @@ def bm1g_report(V, dedupe):
     C = [x for x in A if (x["fixture"], x["side"]) not in bkeys]
     print(f"  guards: daily cap blocked A {ca}, B {cb}; conflict blocked A {fa}, B {fb}. Fill % = fills / {denom} "
           f"take-zone flags (the guard-passed flags the taker rules can act on)")
-    bm1g_block("A - alert price or better (best bot book at the flag, no fair gate)", A, denom)
+    print(f"  A: best bot-book quote at the flag BELOW the Hard Rock alert price (not an A fill): "
+          f"{sum(1 for x in tk if x['g'].get('A_below_alert'))} of {len(tk)}")
+    bm1g_block("A - alert price or better (best bot book at the flag, at or above Hard Rock's alert price)", A, denom)
     bm1g_block("B - Pinnacle fair or better, taker within 15 min", B, denom)
     dl = sorted(x["fill"]["delay_s"] for x in B)
     if dl:

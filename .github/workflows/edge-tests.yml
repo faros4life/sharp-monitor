@@ -29,7 +29,7 @@ jobs:
       - run: pip install -q cryptography
       # Dec 7: the history lives in permanent storage (frstore.py) - the Actions cache that held it was evicted Dec 5-6.
       - name: Restore the replay's history from permanent storage
-        if: startsWith(inputs.which, 'verify') || inputs.which == 'leadbet' || inputs.which == 'clvlane'
+        # every mode reads HCACHE_DIR=frcache, as every mode restored the old cache
         env:
           REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
           GH_TOKEN: ${{ github.token }}
