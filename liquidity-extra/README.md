@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 7, 4:30 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 10.
+Updated Mon Dec 7, 4:40 PM ET. This run: 0 new, 1 not confirmed, 0 pending. Open alerts: 10.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 7 12:30PM | NCAAB | Florida Gulf Coast vs Loyola Marymount | moneyline: Loyola Marymount | kalshi | $27k | -285 |  |  | -1.0c |  | pending |
+| Dec 7 12:30PM | NCAAB | Florida Gulf Coast vs Loyola Marymount | moneyline: Loyola Marymount | kalshi | $27k | -285 |  |  | +0.0c |  | pending |
 | Dec 7 10:50AM | NCAAB | Indiana vs Iowa | moneyline: Indiana | kalshi | $59k | +108 |  |  | +0.0c |  | pending |
 | Dec 7 10:04AM | NCAAB | East Texas A&M vs Lamar | moneyline: Lamar | kalshi | $46k | -567 |  |  | -1.0c |  | pending |
 | Dec 6 6:30PM | NCAAB | North Carolina State @ Tennessee | moneyline: TENN (0) | novig | $29k | -194 | ✅ kalshi |  | +0.5c |  | L |
