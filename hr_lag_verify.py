@@ -696,6 +696,15 @@ def bm1g_report(V, dedupe):
     bmiss = [x for x in bm if x["g"]["zone"] != "late" and not x["g"]["B"]]
     print(f"  B misses that a Novig bid at fair could have rested on: {sum(1 for x in bmiss if x['g']['bid_ok'])} of "
           f"{len(bmiss)} (fills UNAVAILABLE)")
+    # Dec 7 (Peter: "separate immediately available prices from later bid fills"; "do not assume a Novig bid was filled
+    # because the market touched our price"). The live bot decides ONCE at the flag and then only BIDS on Novig, so B's
+    # later takes are hypothetical: on Novig a resting bid at fair might have caught them, elsewhere the bot would not.
+    B_now = [x for x in B if x["fill"]["delay_s"] == 0]
+    B_nov = [x for x in B if x["fill"]["delay_s"] > 0 and x["fill"]["venue"] == "novig.us"]
+    B_oth = [x for x in B if x["fill"]["delay_s"] > 0 and x["fill"]["venue"] != "novig.us"]
+    bm1g_block("B1 - fair or better AT THE FLAG (what the live bot can take)", B_now, denom)
+    bm1g_block("B2 - fair reached LATER on Novig (hypothetical: only a resting bid at fair could catch it)", B_nov, denom)
+    bm1g_block("B3 - fair reached LATER on another venue (the live bot would NOT take it)", B_oth, denom)
     bm1g_block("C - the incremental set: filled under A, NOT under B's taker", C, denom)
     ed = [x["g"]["edge_flag"] for x in C if x["g"].get("edge_flag") is not None]
     if ed:
