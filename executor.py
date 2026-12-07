@@ -6318,6 +6318,12 @@ _LEDGER_DISTINCT = frozenset((
     "methodist", "baptist", "pacific", "upstate", "ii", "b", "u21", "u23", "women", "w"))
 
 
+# Dec 7: "Miami Florida" (one feed) and "Miami Hurricanes" (another) were not joined - Wake Forest @ Miami, ACC title
+# game. "Florida" after "Miami" names the Hurricanes, the same team a bare "Miami" already reads as. "Miami (OH)" is
+# deliberately NOT mapped: it must stay a different team from a bare "Miami".
+_LEDGER_QUALIFIED = {"miami": {"florida": "hurricanes", "fl": "hurricanes"}}
+
+
 def _ledger_words(name):
     t = re.sub(r"\s*[\(\[:|].*$", lambda m: " " + re.sub(r"[^a-z0-9 ]", " ", m.group(0)) if m.group(0).lstrip()[:1] == "(" else "",
                str(name or "").lower())
@@ -6326,7 +6332,14 @@ def _ledger_words(name):
         t = t.replace(_a, _b)
     w = re.findall(r"[a-z0-9]+", t)
     # "Ohio St." / "Ball St" is State; a LEADING "St." is Saint ("St. John's") and is left alone
-    return frozenset("state" if (x == "st" and i > 0) else x for i, x in enumerate(w))
+    ws = {"state" if (x == "st" and i > 0) else x for i, x in enumerate(w)}
+    for base, qmap in _LEDGER_QUALIFIED.items():
+        if base in ws:
+            for q, nick in qmap.items():
+                if q in ws:
+                    ws.discard(q)
+                    ws.add(nick)
+    return frozenset(ws)
 
 
 def _ledger_team_eq(x, y, lg):
@@ -6354,8 +6367,13 @@ def _ledger_team_eq(x, y, lg):
     return False
 
 
-def _ledger_same_play(key_a, key_b):
-    """Teams, market and side only - the day is checked by the caller, which knows where a day can be read from."""
+def _ledger_same_play(key_a, key_b, same_day=False):
+    """Teams, market and side only - the day is checked by the caller, which knows where a day can be read from.
+
+    same_day=True means the caller has READ both games' dates and they are the same day. Two "@" keys that disagree on
+    who is home are then ONE game listed two ways - a neutral site (Dec 7: the Big Ten title game was "Indiana @ UCLA"
+    on one feed and "UCLA Bruins @ Indiana Hoosiers" on the other) - because a home-and-home's legs are never on the
+    same day. Without a read day the home-and-home rule below is unchanged."""
     a, b = str(key_a or "").split("|"), str(key_b or "").split("|")
     if len(a) != 4 or len(b) != 4 or a[0] != b[0] or a[2] != b[2]:
         return False
@@ -6369,7 +6387,7 @@ def _ledger_same_play(key_a, key_b):
     elif eq(ta[0], tb[1]) and eq(ta[1], tb[0]):
         # "A @ B" states who is away. Two keys that BOTH say so and disagree are the two legs of a home-and-home
         # (Colorado @ Dallas, then Dallas @ Colorado the next night) - different games. "vs" states no order.
-        if " @ " in a[1] and " @ " in b[1]:
+        if " @ " in a[1] and " @ " in b[1] and not same_day:
             return False
         pair = {0: 1, 1: 0}
     else:
@@ -6411,7 +6429,11 @@ def _unit_ledger_matcher(p, order_rows=None):
 
     def fn(leg, key):
         if not _ledger_same_play(leg.get("key"), key):
-            return False
+            # Dec 7: a neutral-site game listed home/away both ways is the same play - but ONLY when both days are READ
+            # and equal (a home-and-home is never one day). An unread day keeps the old answer.
+            known = days.get(leg.get("key"))
+            return bool(play_day is not None and known and play_day in known
+                        and _ledger_same_play(leg.get("key"), key, same_day=True))
         if play_day is None:
             return True
         known = days.get(leg.get("key"))
