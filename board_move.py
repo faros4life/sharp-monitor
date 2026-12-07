@@ -33,7 +33,10 @@ ADDS ADOPTED Dec 6, 2026 ~09:00 ET (Muse's three, as refined by Peter; play #1 k
             EXEC_BM1_LIVE=on, a guard-passed trigger is handed to the executor's BM1 lane (status to_bot) and NOT pushed:
             the bot bets the best of its books at fair or better and rests the rest on Novig. "Bot bets it, no alert."
             The 10 a day covers alerts and bot hand-offs together. Off -> the alerts above, unchanged.
-            Dec 7 (Peter, via Muse): OFF. BM1 is manual-only; both workflow defaults are off, every trigger is a push.
+            Dec 7 ~7:00 AM: switched OFF on a misread ruling relayed via Muse; back ON 7:30 AM (Peter: "I didn't want this
+            off. I want it in" - manual only for Hard Rock, "not if fair or better in other exchanges").
+            Dec 6 9:31 PM (Peter): every BM1 Novig bid lives 10 min and is re-posted at Pinnacle's CURRENT fair until
+            5 min before the start; triggers 10-60 min out may bid (bids only, no take); any fill ends the rounds.
   units     1u = the target net profit (to-win sizing), so risk per play = 1/(decimal-1) u and ROI = net / risked.
             Dollars never go in the repo (Peter's rule); actual dollars stay in his own records.
 
