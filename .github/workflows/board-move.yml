@@ -39,7 +39,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
           BM_LIVE: ${{ vars.BM_LIVE }}
-          EXEC_BM1_LIVE: ${{ vars.EXEC_BM1_LIVE || 'off' }}   # Dec 7 (Peter, via Muse): BM1 is manual-only - every trigger is a push
+          EXEC_BM1_LIVE: ${{ vars.EXEC_BM1_LIVE || 'on' }}   # Dec 7 7:25 AM (Peter: "I didn't want this off. I want it in"): the bot bets triggers at fair or better; Hard Rock-only stays a manual push
           BM_MINUTES: ${{ inputs.minutes || '330' }}
           BM_PHASE: ${{ inputs.phase || 'watch' }}
           BM_ANY_HOUR: ${{ inputs.any_hour }}
