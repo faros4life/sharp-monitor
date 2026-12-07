@@ -124,10 +124,27 @@ def _paid_empty(d):
     return isinstance(d, dict) and d.get("_empty_by") == "paid"
 
 
+# Dec 7 (frstore.py): a download run no longer unpacks the whole history - it gets the list of files already in
+# permanent storage (HCACHE_REMOTE_LIST, one name per line) and treats those as present. Unset = the old behaviour.
+_REMOTE = {"set": None}
+
+
+def remote():
+    if _REMOTE["set"] is None:
+        f = os.environ.get("HCACHE_REMOTE_LIST", "")
+        try:
+            _REMOTE["set"] = set(open(f).read().split()) if f else set()
+        except Exception:
+            _REMOTE["set"] = set()
+    return _REMOTE["set"]
+
+
 def have(fid, book):
     """True when the cache holds a final answer for this game x book (a paid-key empty exchange answer is not final
     once a free key is available)."""
     p = _path(fid, book)
+    if not os.path.exists(p) and os.path.basename(p) in remote():
+        return True          # stored permanently (paid-empty answers are never on the list, so they re-fetch)
     if not os.path.exists(p):
         return False
     if FREE_KEY and book in EXCH_BOOKS:
@@ -160,6 +177,9 @@ def get_hist(fid, books, start=None):
                     continue
             except Exception:
                 pass
+        if final and not os.path.exists(p) and os.path.basename(p) in remote():
+            STATS["remote"] = STATS.get("remote", 0) + 1
+            continue           # Dec 7: already in permanent storage - not fetched again (a download run needs no data)
         need.append(b)
     if FREE_KEY:
         paid = [b for b in need if PAID_HIST and b in PAID_BOOKS]

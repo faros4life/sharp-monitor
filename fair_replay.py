@@ -704,6 +704,18 @@ def _winit(gb, mkmap):
     _cap_worker(gb)
 
 
+BM1_MARKETS = {"NBA": ("totals",), "NFL": ("totals",), "NHL": ("totals", "moneyline")}
+
+
+def bm1_board_fids(fx=None):
+    """Fixture ids with any Bets Board alert in a BM1 market (the board alert feed, matched by respected.board_index)."""
+    import respected as rm
+    fx = fixtures() if fx is None else fx
+    idx, _ = rm.board_index()
+    return {fid for (fid, typ, _sd) in idx
+            if typ in BM1_MARKETS.get((fx.get(fid) or {}).get("lg"), ())}
+
+
 def main():
     now = datetime.now(timezone.utc)
     t_end = now + timedelta(minutes=BUDGET_MIN)
@@ -711,6 +723,14 @@ def main():
     fx = fixtures()
     todo = sorted((cl.tp(f["start"]), fid, f) for fid, f in fx.items()
                   if f.get("lg") in LEAGUES and cl.tp(f.get("start")) and FROM <= cl.tp(f["start"]) <= now - hc.FINAL_AFTER)
+    # Dec 7 (Peter: "only get data for bm1 triggers should be a lot less"): REPLAY_ONLY=bm1board keeps only the games
+    # where the Bets Board had money in one of BM1's markets (NBA/NFL/NHL totals, NHL moneylines). BM1 cannot trigger
+    # without that money, so no BM1 trigger is lost - about 7% of the games.
+    if os.environ.get("REPLAY_ONLY", "") == "bm1board":
+        keep_ = bm1_board_fids(fx)
+        todo = [x for x in todo if x[1] in keep_]
+        print(f"BM1 board games only: {len(todo)} games ("
+              + ", ".join(f"{lg} {sum(1 for x in todo if x[2].get('lg') == lg)}" for lg in LEAGUES) + ")")
     # Dec 3 (Peter: "a certain number of games per league"): the most recent N finished games in each league, so every
     # league gets a full-size sample without waiting on the whole era. Unset = every game since REPLAY_FROM.
     per = int(os.environ.get("REPLAY_PER_LEAGUE", "") or "0")
@@ -744,6 +764,10 @@ def main():
         sz = sum(os.path.getsize(os.path.join(hc.DIR, n)) for n in os.listdir(hc.DIR)) // 2**20 if os.path.isdir(hc.DIR) else 0
         print(f"cache thinning: {n_thin} older files thinned to {hc.THIN_S}s ticks; cache now {sz} MB")
     missing = [(s, fid, f) for s, fid, f in todo[:MAX_GAMES] if not all(hc.have(fid, b) for b in books)][::-1]   # newest first
+    # Dec 7 (Peter: BM1 pricing comparison first): the priority leagues download first, newest first within each group.
+    _pri = [x.strip() for x in (os.environ.get("REPLAY_PRIORITY", "") or "").split(",") if x.strip()]
+    if _pri:
+        missing.sort(key=lambda x: (x[2].get("lg") not in _pri, -x[0].timestamp()))
     print("per league (downloaded / in sample): " + ", ".join(
         f"{lg} {sum(1 for x in todo if x[2].get('lg') == lg) - sum(1 for x in missing if x[2].get('lg') == lg)}"
         f"/{sum(1 for x in todo if x[2].get('lg') == lg)}" for lg in LEAGUES))
@@ -767,6 +791,12 @@ def main():
                     pool.terminate()
                     break
                 got += int(ok)
+                # Dec 7 (Peter: "save every hour so data is not lost"): finished files go to permanent storage every
+                # FRSTORE_CHECKPOINT_MIN minutes while the download runs, not only at the end of the run.
+                if os.environ.get("FRSTORE") == "1":
+                    import frstore
+                    if frstore.checkpoint_due():
+                        frstore.checkpoint()
                 if got and got % 50 == 0:
                     try:
                         import resource, shutil
@@ -788,6 +818,11 @@ def main():
                 fh.write(f"more={'1' if more else '0'}\n")
         if more:
             return
+    # Dec 7: a download run holds only the stored-file LIST. Computing needs the data itself, so unpack it all first.
+    if os.environ.get("FRSTORE") == "1" and os.environ.get("HCACHE_REMOTE_LIST"):
+        import frstore
+        frstore.restore("full")
+        hc._REMOTE["set"] = set()
     # counts-only cache diagnosis (Dec 2: the first trial read 0 hits / 336 downloads from a 7.6 GB restored cache)
     try:
         names = os.listdir(hc.DIR)
