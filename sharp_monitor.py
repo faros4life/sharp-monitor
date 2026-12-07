@@ -152,6 +152,17 @@ def iso(dt):
 HR1_PUSH_LOG = "hr1_pushes.jsonl"
 
 
+def hr1_minimum(bet, price, when=None):
+    """Dec 6 (Peter, after 8 of 46 HR1 bets went on at a worse number than the alert, 3-5 -38.5%): the HR1 push leads
+    with the MINIMUM, same as BM1 - the alert's exact Hard Rock number and price. Text only; nothing else changes."""
+    try:
+        px = f"{int(float(price)):+d}"
+    except (TypeError, ValueError):
+        px = str(price)
+    at = f" (alert {when.astimezone(ET):%-I:%M %p} ET)" if when else ""
+    return f" | MINIMUM {bet} at {px}{at} - a worse number or a worse price = NO BET", f" | MIN {px}"
+
+
 def record_hr1_push(row, path=HR1_PUSH_LOG):
     try:
         with open(path, "a") as fh:
@@ -2115,7 +2126,9 @@ def run():
                                       "is NOT corroborated - check the board carefully. " if _unv else "")
                                      + (f"HR1 MANUAL BET at HARD ROCK: " if hr1_first else "HR1 (PASS) at HARD ROCK: ")
                                      + f"{a['text'].split(' at ')[0]}"
-                                     f" | TRIGGER SOURCE: Hard Rock"
+                                     + (hr1_minimum(a['text'].split(' at ')[0].split(' (')[0], _q.get('price'),
+                                                    now_utc())[0] if hr1_first else "")
+                                     + f" | TRIGGER SOURCE: Hard Rock"
                                      + (f" | CONFIRMING BOOK: {_conf}" if _conf and not _unv
                                         else " | CONFIRMING BOOK: none on this exact line - UNVERIFIED")
                                      + (f" | other books (CONTEXT ONLY, not price verification): {_ctx}" if _ctx else "")
@@ -2141,7 +2154,9 @@ def run():
                                + (f"LATE: starts in {lead_text(lead)}" if late else f"starts in {lead_text(lead)}"),
                                red=late, yellow=(not late) and bool(prior or (repeat and REPEAT_MODE != "mute")),   # late = red only
                                extra_tags=("white_check_mark",) if p1_ok else (("mag",) if (hr_ev or hr1_ok) else ("page_facing_up",)),
-                               headline=f"{a['game']} \u2014 {a['text'].split(' at ')[0]} @ {nm(a['book'])}",
+                               headline=f"{a['game']} \u2014 {a['text'].split(' at ')[0]} @ {nm(a['book'])}"
+                                        + (hr1_minimum(a['text'].split(' at ')[0].split(' (')[0], a.get('price'))[1]
+                                           if (hr1_ok and hr1_first) else ""),
                                live=p1_ok or hr1_ok)   # Nov 17: HR1 mirrors to Telegram (Peter asked); mirror flag only
                     st["alerted"][a["id"]] = time.time()
                     e = {k: a[k] for k in ("id", "ev", "game", "kind", "side", "pt", "price", "book", "conf", "nconf", "cby", "evp", "fade", "prices")}

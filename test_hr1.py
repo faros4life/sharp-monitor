@@ -259,3 +259,21 @@ for f in (t_rule, t_evaluated_before_the_mute_chain, t_manual_only, t_live_path_
           t_record_kept, t_prices_at_alert, t_push_record_is_append_only, t_first_trigger_only):
     f()
 print("hr1 tests: OK")
+
+
+def test_hr1_push_leads_with_minimum():
+    """Dec 6 (Peter): the HR1 push shows the MINIMUM - the alert's exact number and price - in the body and headline."""
+    import sharp_monitor as sm
+    from datetime import datetime, timezone
+    body, head = sm.hr1_minimum("Under 132.5", -110, datetime(2026, 11, 18, 14, 30, tzinfo=timezone.utc))
+    assert body == " | MINIMUM Under 132.5 at -110 (alert 9:30 AM ET) - a worse number or a worse price = NO BET"
+    assert head == " | MIN -110"
+    assert sm.hr1_minimum("Cincinnati Bearcats -27.5", "-105.0")[1] == " | MIN -105"
+    s = open("sharp_monitor.py").read()
+    assert "hr1_minimum(a['text'].split(' at ')[0].split(' (')[0], _q.get('price')," in s      # body, first trigger only
+    assert "if (hr1_ok and hr1_first) else \"\")," in s                                       # headline, plays only
+
+
+if __name__ == "__main__" and "test_hr1_push_leads_with_minimum" not in globals().get("_RAN", ()):
+    test_hr1_push_leads_with_minimum()
+    print("test_hr1_push_leads_with_minimum ok")
