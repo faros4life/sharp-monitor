@@ -334,8 +334,24 @@ def put_rows(rows):
     def merge(d):
         cur = d.setdefault("orders", [])
         for r in keep:
-            _upsert(cur, dict(r, _rid=_rid(r)), key="_rid")
+            rr = dict(r, _rid=_rid(r))
+            # Dec 7 (Peter: "Fix it"): a write-ahead INTENT row and its CONFIRMED order row share one _rid (the client
+            # id). A Gmail backfill writes rows in IMAP order, not time order, and at 3:35 AM ET it wrote the Dec 4
+            # Spurs-Mavericks intent AFTER its confirmation: the merge replaced the placed leg with the intent leg,
+            # the order looked lost, and every lane was blocked for a $300 order that had filled and settled.
+            # A confirmed order is never demoted back to its intent. The other direction is unchanged.
+            if _is_intent_leg(rr):
+                ex = next((x for x in cur if x.get("_rid") == rr["_rid"]), None)
+                if ex is not None and not _is_intent_leg(ex):
+                    continue
+            _upsert(cur, rr, key="_rid")
     return _commit(merge)
+
+
+def _is_intent_leg(row):
+    """True when the row's order leg is a write-ahead intent - the leg flag bot_orders() itself reads, not the
+    row-level flag (a confirmed row merged over its intent keeps the row-level one)."""
+    return bool((row.get("live_order") or {}).get("intent"))
 
 
 def rows():
