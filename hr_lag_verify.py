@@ -49,7 +49,7 @@ def variants():
         return [("fast60", dict(SNAP_S=60, FOLLOW_S=60, SNAP_LEAD=False, SNAP_GAPS=[], SNAP_PATH=False)),
                 ("fast120", dict(SNAP_S=120, FOLLOW_S=60, SNAP_LEAD=False, SNAP_GAPS=[], SNAP_PATH=False)),
                 ("fast60lead", dict(SNAP_S=60, FOLLOW_S=60, SNAP_LEAD=True, SNAP_GAPS=[], SNAP_PATH=False))]
-    if PART in ("pathbreak", "mlspread", "nhlpl"):
+    if PART in ("pathbreak", "mlspread", "nhlpl", "bm1gate"):
         # Dec 5 (Peter: "show me broken down the numbers"): the 1-minute watcher only, by league x market
         return [("path60", dict(SNAP_S=60, FOLLOW_S=60, SNAP_LEAD=False, SNAP_GAPS=[], SNAP_PATH=True))]
     if PART in ("path", "pathall"):
@@ -91,6 +91,100 @@ def _last_change(series, when):
     import bisect
     i = bisect.bisect_right(t, when) - 1
     return t[i] if i >= 0 else None
+
+
+# ------------------------------------------------------------------ Dec 7: BM1 price-gate backtest (PART=bm1gate)
+# Muse's pre-registration (Dec 7, for Peter): the SAME BM1 signals, three fill rules on the BOT books.
+#   A  alert price or better: take the best bot-book after-fee price quoted AT THE FLAG. No fair gate.
+#   B  Pinnacle fair or better (the live rule): take the first bot-book price within 15 min of the flag that is at or
+#      better than Pinnacle's no-vig fair AT THE FLAG, after fees. Novig resting-bid fills are NOT in the history (it
+#      keeps quotes, not trades), so they are reported as unavailable, never simulated.
+#   C  filled under A, not under B's taker.
+# Execution identical for both: flag = the watcher's minute + 60 s (the research basis); takes only >= 60 min before
+# the start (EXEC_MIN_LEAD_MIN; 10-60 min out is bid-only); totals never worse than -130 after fees (CAP_LINE); a quote
+# older than 24 h is not a quote (lead_lag.nv_series); one play per game-direction; 10 a day (ET); no opposite side of a
+# market already played (conflict). Size: to win 1u; ROI = net / risked.
+BM1G_WIN = timedelta(minutes=15)
+BM1G_TAKE_LEAD = timedelta(minutes=60)
+BM1G_BID_LEAD = timedelta(minutes=10)
+BM1G_CAP_AM = -130
+BM1G_STALE = timedelta(hours=24)
+
+
+def bm1g_first_at_fair(points, fair_dec):
+    """points: [(t, net_dec, venue)] in time order (best bot book at each change). The first at or above fair, else None."""
+    if not fair_dec:
+        return None
+    return next((x for x in points if x[1] >= fair_dec - 1e-9), None)
+
+
+def bm1g_units(result, net):
+    """(net units, units risked) for a to-win-1u play at after-fee decimal `net`."""
+    risk = 1.0 / (net - 1.0)
+    return (1.0 if result == "W" else 0.0 if result == "P" else -risk), risk
+
+
+def _bm1_gate(r, h):
+    """Bot-book prices for one BM1 row: zone, Pinnacle fair at the flag, A's fill, B's taker fill, bid eligibility."""
+    import clv_std as cs
+    mid, oid, lg = r["mid"], r["oid"], r["league"]
+    flag = cl.tp(r["move_utc"]) + timedelta(seconds=60)
+    start = cl.tp(r["start_utc"])
+    _s, typ, _hc, outs = _MK[mid]
+    names = {v: k for k, v in outs.items()}
+    a, b = (names.get("Over"), names.get("Under")) if typ == "totals" else (names.get("1"), names.get("2"))
+    lead = start - flag
+    zone = "take" if lead >= BM1G_TAKE_LEAD else ("bid" if lead >= BM1G_BID_LEAD else "late")
+    g = {"zone": zone, "flag_utc": cl.iso(flag), "fair_dec": None, "A": None, "B": None, "bid_ok": False,
+         "edge_flag": None, "a_age_min": None}
+    oc = ((cl.book_markets(h, "pinnacle") or {}).get(mid) or {}).get("outcomes") or {}
+    qa = fr.Ser(fr.series(oc.get(a) or {})).at(flag)
+    qb = fr.Ser(fr.series(oc.get(b) or {})).at(flag)
+    if qa and qb and flag - min(qa[0], qb[0]) <= BM1G_STALE:
+        ia, ib = 1 / qa[1], 1 / qb[1]
+        fp = (ia if oid == a else ib) / (ia + ib)
+        g["fair_dec"] = round(1 / fp, 4)
+    sers = {}
+    for v in lb.VEN:
+        bk = cl.book_markets(h, v) or {}
+        if mid in bk:
+            sr = fr.series(((bk.get(mid) or {}).get("outcomes") or {}).get(oid) or {})
+            if sr:
+                sers[v] = fr.Ser(sr)
+
+    def best(t):
+        out = None
+        for v, sr in sers.items():
+            q = sr.at(t)
+            if not q or t - q[0] > BM1G_STALE:
+                continue
+            try:
+                net = cs.net_dec(fr.VENUES[v], q[1], maker=False, league=lg)
+            except Exception:
+                continue
+            if not net or net <= 1:
+                continue
+            if typ == "totals" and cl.dec_to_am(net) < BM1G_CAP_AM:
+                continue
+            if out is None or net > out[1]:
+                out = (t, net, v, (t - q[0]).total_seconds() / 60)
+        return out
+    if zone == "take":
+        end = min(flag + BM1G_WIN, start - BM1G_TAKE_LEAD)
+        x = best(flag)
+        if x:
+            g["A"] = {"net": round(x[1], 4), "venue": x[2]}
+            g["a_age_min"] = round(x[3], 1)
+            if g["fair_dec"]:
+                g["edge_flag"] = round(100 * (x[1] / g["fair_dec"] - 1), 2)
+        ts = sorted({flag} | {p[0] for sr in sers.values() for p in sr.s if flag < p[0] <= end})
+        pts = [y for y in (best(t) for t in ts) if y]
+        y = bm1g_first_at_fair(pts, g["fair_dec"])
+        if y:
+            g["B"] = {"net": round(y[1], 4), "venue": y[2], "delay_s": round((y[0] - flag).total_seconds())}
+    # a Novig bid could have rested: the flag is >= 10 min out, fair is known and Novig lists this market at all
+    g["bid_ok"] = bool(zone != "late" and g["fair_dec"] and "novig.us" in sers)
+    return g
 
 
 def _one(item):
@@ -157,6 +251,11 @@ def _one(item):
                     pc = [_last_change(S(pbk, o), trig) for o in mk[3]]
                     pc = [x for x in pc if x]
                     r["pin_age_s"] = (trig - max(pc)).total_seconds() if pc else None
+            if PART == "bm1gate":
+                for r in b:
+                    if (r["market"] == "totals" and r["league"] in ("NBA", "NFL", "NHL")) or \
+                            (r["market"] == "moneyline" and r["league"] == "NHL"):
+                        r["g"] = _bm1_gate(r, h)
             if PART == "mlspread":
                 b += [y for y in (_ml_to_spread(r, h, f) for r in b if r["market"] == "moneyline") if y]
             out += b
@@ -222,7 +321,7 @@ def cs_net(dec, lg):
 def main():
     mk_all = json.load(open(cl.MKFILE))["m"]
     # Dec 5 (Peter: "We just care roi"): pathall = the watcher versions on ALL markets - spreads were the only market tested
-    mk = mk_all if PART in ("pathall", "pathbreak", "mlspread", "nhlpl") else {k: v for k, v in mk_all.items() if v[1] == "spreads"}
+    mk = mk_all if PART in ("pathall", "pathbreak", "mlspread", "nhlpl", "bm1gate") else {k: v for k, v in mk_all.items() if v[1] == "spreads"}
     import respected as rm
     bidx, bst = rm.board_index()
     covered = {k[0] for k in bidx}
@@ -442,6 +541,8 @@ def main():
         for lab, b_ in (("OTHER", "other"), ("none", "none")):
             for m_ in ("spreads", "totals", "moneyline"):
                 line(dedupe([x for x in V["path60"] if x["board"] == b_ and x["market"] == m_]), f"Board {lab}, {m_}")
+    elif PART == "bm1gate":
+        bm1g_report(V, dedupe)
     elif PART == "mlspread":
         ml = [x for x in V["path60"] if x["board"] == "same" and x["market"] == "moneyline"]
         sp = [x for x in V["path60_ml2spr"] if x["board"] == "same"]
@@ -482,6 +583,120 @@ def main():
                 for m_ in ("spreads", "totals", "moneyline"):
                     line([x for x in bs if x["market"] == m_], f"Board SAME, {m_}", full=True)
         print("  ITEM 7 = prod* rows: real poll gaps " + PROD_GAPS + " min, 9:00-24:00 ET, price D s after the poll")
+
+FWD_FROM = "2026-12-06T05:53"       # the pilot's frozen terms (Dec 6 00:53 ET): flags after this are the forward cohort
+
+
+def bm1g_execute(cands, pick):
+    """Apply the shared execution guards in flag order: conflict (the other side of a market already played) and the
+    10-a-day ET cap. cands: deduped BM1 rows; pick(row) -> fill dict or None. Returns (plays, cap_blocked, conflicts)."""
+    from zoneinfo import ZoneInfo
+    et = ZoneInfo("America/New_York")
+    plays, per_day, sides, capped, confl = [], Counter(), {}, 0, 0
+    for r in sorted(cands, key=lambda z: z["g"]["flag_utc"]):
+        f = pick(r)
+        if not f:
+            continue
+        mk = (r["fixture"], r["market"])
+        if mk in sides and sides[mk] != r["side"]:
+            confl += 1
+            continue
+        day = cl.tp(r["g"]["flag_utc"]).astimezone(et).date()
+        if per_day[day] >= 10:
+            capped += 1
+            continue
+        per_day[day] += 1
+        sides[mk] = r["side"]
+        plays.append(dict(r, fill=f))
+    return plays, capped, confl
+
+
+def bm1g_line(label, ps, denom=None):
+    if not ps:
+        print(f"  {label:40s} n    0")
+        return
+    u = [bm1g_units(x["result"], x["fill"]["net"]) for x in ps]
+    net, risk = sum(a for a, _ in u), sum(b for _, b in u)
+    roi = net / risk if risk else 0.0
+    n = len(ps)
+    rk = [b for _, b in u]
+    se = (st.stdev([a - roi * b for a, b in u]) / (st.mean(rk) * n ** .5)) if n > 1 else float("nan")
+    w = sum(1 for x in ps if x["result"] == "W")
+    lo = sum(1 for x in ps if x["result"] == "L")
+    pu = n - w - lo
+    cv = [100 * (x["close_fair"] * x["fill"]["net"] - 1) for x in ps if x.get("close_fair") is not None]
+    cse = st.stdev(cv) / len(cv) ** .5 if len(cv) > 1 else float("nan")
+    fill = f" fill {100 * n / denom:5.1f}% of {denom}" if denom else ""
+    print(f"  {label:40s} n {n:4d} games {len({x['fixture'] for x in ps}):4d}{fill}  {w}-{lo}-{pu} "
+          f"win {100 * w / (w + lo) if w + lo else 0:4.1f}%  net {net:+6.2f}u on {risk:6.2f}u risked  "
+          f"ROI {100 * roi:+5.1f}% [{100 * (roi - 1.96 * se):+.1f},{100 * (roi + 1.96 * se):+.1f}]  "
+          + (f"CLV {st.mean(cv):+.2f}% (se {cse:.2f}) beat close {100 * sum(1 for c in cv if c > 0) / len(cv):4.1f}% "
+             f"on {len(cv)} observed, {n - len(cv)} excluded" if cv else f"CLV n/a, {n} excluded"))
+
+
+def bm1g_block(name, ps, denom):
+    print(f"\n-- RULE {name}")
+    bm1g_line("all", ps, denom)
+    if len(ps) >= 2:
+        srt = sorted(ps, key=lambda z: z["g"]["flag_utc"])
+        h = len(srt) // 2
+        bm1g_line(f"1st half (flags to {srt[h - 1]['g']['flag_utc'][:10]})", srt[:h])
+        bm1g_line(f"2nd half (flags from {srt[h]['g']['flag_utc'][:10]})", srt[h:])
+    for lg, m_ in (("NBA", "totals"), ("NFL", "totals"), ("NHL", "totals"), ("NHL", "moneyline")):
+        bm1g_line(f"{lg} {m_}", [x for x in ps if x["league"] == lg and x["market"] == m_])
+    bm1g_line("all totals", [x for x in ps if x["market"] == "totals"])
+    bm1g_line("all moneylines", [x for x in ps if x["market"] == "moneyline"])
+    bm1g_line("research cohort (before Dec 6 pilot)", [x for x in ps if x["g"]["flag_utc"] < FWD_FROM])
+    bm1g_line("forward cohort (pilot period)", [x for x in ps if x["g"]["flag_utc"] >= FWD_FROM])
+    print(f"  taker fills {len(ps)} | bid fills: UNAVAILABLE (the history keeps quotes, not trades)")
+    print(f"  fill venues: {dict(Counter(x['fill']['venue'] for x in ps).most_common())}")
+
+
+def bm1g_report(V, dedupe):
+    bs = [x for x in V["path60"] if x["board"] == "same"]
+    bm = dedupe([x for x in bs if x.get("g")])
+    print("\n" + "=" * 110 + "\nBM1 PRICE-GATE BACKTEST, PRE-REGISTERED (Muse for Peter, Dec 7): A alert price | B Pinnacle "
+          "fair | C = A not B")
+    print("signals: the 1-minute watcher (path60), Board money same side, pre-game, NBA/NFL/NHL totals + NHL moneylines, "
+          "one per game-direction - the research basis's own population, identical for every rule")
+    zc = Counter(x["g"]["zone"] for x in bm)
+    print(f"  BM1 flags {len(bm)} ({len({x['fixture'] for x in bm})} games): >=60 min out (take allowed) {zc['take']}, "
+          f"10-60 min (bid only) {zc['bid']}, <10 min {zc['late']}")
+    tk = [x for x in bm if x["g"]["zone"] == "take"]
+    print(f"  of the {len(tk)} take-zone flags: Pinnacle fair at the flag {sum(1 for x in tk if x['g']['fair_dec'])}, "
+          f"a bot-book quote at the flag (within -130 on totals) {sum(1 for x in tk if x['g']['A'])}")
+    print(f"  forward cohort: {sum(1 for x in bm if x['g']['flag_utc'] >= FWD_FROM)} flags after {FWD_FROM}Z "
+          f"(the live log has 5 BM1 flags since Dec 6; history may not hold their bot-book quotes)")
+    denom = len(tk)
+    A, ca, fa = bm1g_execute(tk, lambda r: r["g"]["A"])
+    B, cb, fb = bm1g_execute(tk, lambda r: r["g"]["B"])
+    bkeys = {(x["fixture"], x["side"]) for x in B}
+    C = [x for x in A if (x["fixture"], x["side"]) not in bkeys]
+    print(f"  guards: daily cap blocked A {ca}, B {cb}; conflict blocked A {fa}, B {fb}. Fill % = fills / {denom} "
+          f"take-zone flags (the guard-passed flags the taker rules can act on)")
+    bm1g_block("A - alert price or better (best bot book at the flag, no fair gate)", A, denom)
+    bm1g_block("B - Pinnacle fair or better, taker within 15 min", B, denom)
+    dl = sorted(x["fill"]["delay_s"] for x in B)
+    if dl:
+        print(f"  B taker delay after the flag: at the flag {sum(1 for d in dl if d == 0)}, later {sum(1 for d in dl if d > 0)}"
+              f" (median of later {st.median([d for d in dl if d > 0]) / 60 if any(d > 0 for d in dl) else 0:.1f} min)")
+    bmiss = [x for x in bm if x["g"]["zone"] != "late" and not x["g"]["B"]]
+    print(f"  B misses that a Novig bid at fair could have rested on: {sum(1 for x in bmiss if x['g']['bid_ok'])} of "
+          f"{len(bmiss)} (fills UNAVAILABLE)")
+    bm1g_block("C - the incremental set: filled under A, NOT under B's taker", C, denom)
+    ed = [x["g"]["edge_flag"] for x in C if x["g"].get("edge_flag") is not None]
+    if ed:
+        print(f"  C price vs Pinnacle fair at the flag: median {st.median(ed):+.2f}%, worst {min(ed):+.2f}% (n {len(ed)})")
+    akeys = {(x["fixture"], x["side"]) for x in A}
+    print(f"  B fills that A did not take (no bot quote at the flag, fair reached later): "
+          f"{sum(1 for x in B if (x['fixture'], x['side']) not in akeys)}")
+    ag = [x["g"]["a_age_min"] for x in A if x["g"].get("a_age_min") is not None]
+    if ag:
+        print(f"  A quote age at the flag (minutes since the price last changed): median {st.median(ag):.0f}, "
+              f"> 60 min {sum(1 for a in ag if a > 60)} of {len(ag)} - a quote in the history is not proof of size")
+    print("\nDECISION READ (registered): C judged on net units, ROI and CLV with its n. No gate change follows from this "
+          "test alone - a live change needs Peter's explicit yes.")
+
 
 
 if __name__ == "__main__":
