@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 6, 8:00 PM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 41.
+Updated Sun Dec 6, 8:01 PM ET. This run: 0 new, 1 not confirmed, 1 pending. Open alerts: 40.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,6 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 6 8:00PM | NFL | Houston Texans at Pittsburgh Steelers | total: over 36.5 (36.5) | prophetx | $64k | +101 |  |  | +0.0c |  | pending |
 | Dec 6 7:55PM | NFL | Houston Texans @ Pittsburgh Steelers | total: Under 36.5 (36.5) | novig | $73k | -106 |  |  | +0.0c |  | pending |
 | Dec 6 7:14PM | NFL | Houston Texans @ Pittsburgh Steelers | spread: PIT +1.5 (1.5) | novig | $79k | +104 |  |  | +0.5c |  | pending |
 | Dec 6 7:05PM | NBA | Miami vs Indiana | moneyline: Indiana | kalshi | $27k | +104 |  |  | +1.0c |  | pending |
@@ -55,7 +54,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 6 11:45AM | NFL | Detroit vs Atlanta: Spread | spread: NOT Detroit wins by over 6.5 points | kalshi | $218k | +104 | ✅ novig,prophetx |  | +1.0c | yes | L |
 | Dec 6 11:22AM | NFL | San Francisco 49ers at New York Giants | spread: New York Giants +7 (+7) | prophetx | $63k | +103 |  |  | +0.5c |  | L |
 | Dec 6 11:22AM | NFL | Philadelphia vs Arizona: Total Points | total: NOT Over 38.5 points | kalshi | $107k | -108 | ✅ novig |  | +0.0c | yes | L |
-| Dec 6 11:15AM | NFL | Houston Texans at Pittsburgh Steelers | moneyline: Pittsburgh Steelers | prophetx | $29k | +119 | ✅ kalshi,novig |  | +1.1c | yes | pending |
+| Dec 6 11:15AM | NFL | Houston Texans at Pittsburgh Steelers | moneyline: Pittsburgh Steelers | prophetx | $29k | +119 | ✅ kalshi,novig |  | +0.6c | yes | pending |
 | Dec 6 11:05AM | NBA | Phoenix Suns @ Houston Rockets | moneyline: HOU (0) | novig | $26k | -388 | ✅ kalshi,prophetx |  | -1.5c | yes | W |
 | Dec 6 10:55AM | NFL | Dallas Cowboys @ Seattle Seahawks | moneyline: SEA (0) | novig | $30k | -277 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
 | Dec 6 10:55AM | NFL | Philadelphia vs Arizona: Spread | spread: Philadelphia wins by over 4.5 points | kalshi | $294k | +108 |  |  | +0.0c | yes | L |
@@ -210,3 +209,4 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 5 2:05AM | NFL | Philadelphia vs Arizona | moneyline: Philadelphia | kalshi | $157k | -186 | ✅ novig,prophetx |  | +1.0c | yes | L |
 | Dec 5 1:35AM | NFL | Green Bay Packers @ New Orleans Saints | moneyline: GB (0) | novig | $27k | -257 | ✅ kalshi,prophetx |  | +2.0c | yes | W |
 | Dec 5 1:30AM | NCAAF | Indiana @ UCLA | moneyline: IND (0) | novig | $31k | -567 | ✅ kalshi,prophetx |  | -2.0c | yes | W |
+| Dec 5 1:20AM | NFL | Cincinnati Bengals @ Cleveland Browns | moneyline: CIN (0) | novig | $36k | -317 | ✅ kalshi,prophetx |  | -1.0c | yes | L |
