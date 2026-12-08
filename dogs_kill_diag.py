@@ -44,7 +44,8 @@ print(f"runner 'not submitted' ids read: {len(ns)}")
 for o in orders:
     for x in [o.get("live_order")] + list(o.get("live_more") or []):
         if isinstance(x, dict) and "Buffalo vs Akron" in str(o.get("key")):
-            print("  Buffalo leg:", x.get("status"), "| client id in runner proof:", str(x.get("client_id")) in ns,
+            print("  Buffalo leg:", x.get("status"), "| book:", x.get("book"), "| order id in proof:", str(x.get("order_id")) in ns,
+                  "| order id prefix:", str(x.get("order_id"))[:9], "| intent:", x.get("intent"), "| client id in runner proof:", str(x.get("client_id")) in ns,
                   "| client id length:", len(str(x.get("client_id") or "")), "| filled_stake:", x.get("filled_stake"))
 st = ex.dogs_kill_state(now)
 print("kill bar now:", st.get("why"))
