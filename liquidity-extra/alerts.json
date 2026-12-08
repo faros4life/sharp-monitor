@@ -1,6 +1,214 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-08T06:30:40Z",
+   "base_depth": 103103,
+   "best_price": 0.84,
+   "best_price_american": -525,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.85,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-08",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 821,
+     "new_this_side": 26035,
+     "other_side": 4574,
+     "other_side_all_levels": 12436,
+     "ratio": 7.1,
+     "this_side": 32624,
+     "this_side_all_levels": 137183
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "USC (0)",
+     "price": 0.84,
+     "this_side": 5134
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "USC",
+     "price": 0.8485,
+     "this_side": 1355
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 1235.6100000000001,
+    "volume_24h_fp": 1143.12,
+    "volume_fp": 1240.18
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 0.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 1235.6100000000001,
+    "volume_24h_fp": 1143.12,
+    "volume_fp": 1240.18
+   },
+   "fade_price": 0.16,
+   "first_seen_utc": "2026-12-08T06:20:30Z",
+   "game": "USC vs San Diego",
+   "game_surge_books": [],
+   "game_x": 1.49,
+   "key": "kalshi|KXNCAAMBGAME-26DEC08USCUSD|ml|0",
+   "lead_min": 1199,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 26035,
+   "new_x": 1.5,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 1235.6100000000001,
+      "volume_24h_fp": 1143.12,
+      "volume_fp": 1240.18
+     },
+     "game_normal": 92373,
+     "game_x": 1.49,
+     "normal": 17310,
+     "now": 137183,
+     "type": "ML",
+     "x": 7.93
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 50638.0,
+      "volume": 59140.0
+     },
+     "game_normal": 6714,
+     "game_x": 0.97,
+     "normal": 2705,
+     "now": 6533,
+     "type": "ML",
+     "x": 2.42
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 1376,
+     "game_x": 1.05,
+     "normal": 1324,
+     "now": 1445,
+     "type": "ML",
+     "x": 1.09
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.85,
+   "price_american": -567,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.85,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -625
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -635
+    },
+    "betopenly": {
+     "point": null,
+     "price": -554
+    },
+    "betrivers": {
+     "point": null,
+     "price": -625
+    },
+    "betus": {
+     "point": null,
+     "price": -635
+    },
+    "bovada": {
+     "point": null,
+     "price": -650
+    },
+    "circasports": {
+     "point": null,
+     "price": -640
+    },
+    "draftkings": {
+     "point": null,
+     "price": -600
+    },
+    "fanatics": {
+     "point": null,
+     "price": -600
+    },
+    "fanduel": {
+     "point": null,
+     "price": -580
+    },
+    "kalshi": {
+     "point": null,
+     "price": -567
+    },
+    "lowvig": {
+     "point": null,
+     "price": -635
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -699
+    },
+    "novig": {
+     "point": null,
+     "price": -525
+    },
+    "polymarket": {
+     "point": null,
+     "price": -567
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -525
+    },
+    "prophetx": {
+     "point": null,
+     "price": -560
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC08USCUSD-USC"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "USC",
+   "side_label": "USC",
+   "size_x": 7.93,
+   "start_source": "odds",
+   "start_utc": "2026-12-09T02:30:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig"
+   ],
+   "teams": [
+    "USC",
+    "San Diego"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-08T03:10:25Z",
    "base_depth": 91424,
    "best_price": 0.84,
@@ -52,9 +260,9 @@
     "volume_fp": 414.88
    },
    "ex_stats_close": {
-    "open_interest_fp": 35916.57,
-    "volume_24h_fp": 32429.260000000002,
-    "volume_fp": 43074.06
+    "open_interest_fp": 35955.229999999996,
+    "volume_24h_fp": 32466.18,
+    "volume_fp": 43112.72
    },
    "ex_stats_first": {
     "open_interest_fp": 20152.43,
@@ -266,9 +474,9 @@
     "volume_fp": 57.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 2241.61,
-    "volume_24h_fp": 1497.3000000000002,
-    "volume_fp": 2269.39
+    "open_interest_fp": 2245.41,
+    "volume_24h_fp": 1501.1,
+    "volume_fp": 2273.19
    },
    "ex_stats_first": {
     "open_interest_fp": 1574.3400000000001,
