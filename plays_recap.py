@@ -10,6 +10,7 @@ Reads the encrypted tracker state (tracker/state.enc, the same record the Bet Tr
 profit/loss in dollars for day, week and month (units beside them, 1u = UNIT, default $200); nothing goes to the log. The only thing written is lanes/plays_recap.json
 (the last date sent - public, no bet data). The Actions log prints counts only.
 """
+import tracker_store  # noqa: E402  (Dec 8: every tracker read takes the newest copy)
 import json
 import os
 from datetime import datetime, timedelta, timezone
@@ -64,7 +65,7 @@ def main(force=False):
     if not force and (now.hour < HOUR or mark.get("sent_day") == today):
         print("plays recap: not due")
         return
-    bets = (tb.dec(json.load(open(tb.STATE))).get("bets") or {}).values()
+    bets = (tracker_store.load().get("bets") or {}).values()
     sett = [b for b in bets if b.get("result") in ("W", "L", "P") and gdate(b)]
     y = now.date() - timedelta(days=1)
     yday = sorted([b for b in sett if gdate(b) == y], key=lambda b: b.get("game_start") or "")

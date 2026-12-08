@@ -23,6 +23,7 @@ and no push is bolted on afterwards). Classes, never merged:
   conv_estimated   published masses (NCAAF/NCAAB) or NBA probability-points on half-point lines: ESTIMATES, not validated
   conv_unsupported anything else, with the line_value reason; never interpolated, never guessed
 """
+import tracker_store  # noqa: E402  (Dec 8: every tracker read takes the newest copy)
 import collections
 import contextlib
 import dataclasses
@@ -492,7 +493,7 @@ def main():
     say("CLV_STANDARD.md is unchanged; no headline, gate, lane rule or live setting reads any figure below.")
     try:
         st = tb.dec(json.load(open(cl.STATE)))
-        tracker = (tb.dec(json.load(open(tb.STATE))) or {}).get("bets") or {}
+        tracker = (tracker_store.load() or {}).get("bets") or {}
     except Exception as e:
         say(f"FATAL: encrypted state unreadable ({type(e).__name__})")
         return 1

@@ -24,6 +24,7 @@ AMBIGUITY IS FLAGGED, NEVER RESOLVED SILENTLY
   A group whose rows disagree on result (one W, one L) is NOT counted as either. It is reported as
   ambiguous with its row count, because a wrong W-L record is worse than an incomplete one.
 """
+import tracker_store  # noqa: E402  (Dec 8: every tracker read takes the newest copy)
 import copy
 import json
 import re
@@ -54,7 +55,7 @@ def money(x):
 
 def main():
     now = datetime.now(timezone.utc)
-    st = tb.dec(json.load(open(tb.STATE)))
+    st = tracker_store.load()
     raw = copy.deepcopy(st.get("bets") or {})
     tb.mark_manual_dups(raw)
     rows = tb.group_fills([b for b in raw.values() if not b.get("dup_of")])

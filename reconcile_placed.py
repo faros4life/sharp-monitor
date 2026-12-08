@@ -36,6 +36,7 @@ A' and A'' cannot be compared to C key-by-key: tracker_build.bot_match returns a
 not store which key it matched, so a book row knows it was the bot's but not which play it was.
 That is a real limit of the existing join and is stated, not papered over.
 """
+import tracker_store  # noqa: E402  (Dec 8: every tracker read takes the newest copy)
 import collections
 import json
 import os
@@ -197,7 +198,7 @@ def main():
     say("")
     say("  C - what the books themselves recorded as the bot's:")
     try:
-        st = tb.dec(json.load(open(TSTATE)))
+        st = tracker_store.load()
     except Exception as e:
         say(f"      tracker state unreadable ({type(e).__name__}: {str(e)[:70]}) - C unavailable.")
         st = None

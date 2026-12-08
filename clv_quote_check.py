@@ -7,6 +7,7 @@ treated as absent (a line whose last pregame tick is active=False). Same result 
 withdrawn line. Different -> AFFECTED. Also flags closes older than 60 min (stale-feed warning).
 Counts only in the log; no prices, ids or amounts. Writes nothing; the ledger is never changed.
 """
+import tracker_store  # noqa: E402  (Dec 8: every tracker read takes the newest copy)
 import collections
 import json
 import sys
@@ -46,7 +47,7 @@ def main():
     import p2_audit_core as pc
     import registry as reg
     import reporting_ledger as rl
-    trk = (tb.dec(json.load(open("tracker/state.enc"))) or {}).get("bets") or {}
+    trk = (tracker_store.load() or {}).get("bets") or {}
     lo = [d for (kd, _i), (_f, d) in rl.latest(rl.load_ledger()).items() if kd == "order"] if os.path.exists(rl.OUT) else []
     idx, _st = pc.index_from_sources([("ledger", lo)], reg.row_lane, reg._venue)
     bot = {k for k, b in trk.items() if not b.get("dup_of") and ((b.get("source") or "") == "bot" or str(b.get("order_ref") or "") in idx)}

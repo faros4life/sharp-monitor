@@ -11,6 +11,7 @@ For each window (last month / 3 weeks / 2 weeks) and each standard bucket (BUCKE
   KELLY (hindsight) = quarter / full Kelly on the bet's own CLV vs Pinnacle's close (known only after the close: upper bound)
 Bankroll for the Kelly runs starts at 100 units; results are % of that bankroll.
 """
+import tracker_store  # noqa: E402  (Dec 8: every tracker read takes the newest copy)
 import json
 import statistics as stt
 from datetime import datetime, timedelta, timezone
@@ -29,7 +30,7 @@ STALE = {}   # {stale clv key: live tracker key} excluded by plays() this run - 
 def plays():
     st = tb.dec(json.load(open(cl.STATE)))
     try:   # Nov 2 19:20: fresh prices straight from the tracker (Novig losses now carry them) ahead of the ledger's next run
-        trk = tb.dec(json.load(open(tb.STATE))).get("bets") or {}
+        trk = tracker_store.load().get("bets") or {}
     except Exception:
         trk = {}
     # Nov 10 (Peter, Option 2): drop rows proven stale BEFORE seeding, and before any play is built. These are

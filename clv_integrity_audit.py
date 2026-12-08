@@ -20,6 +20,7 @@ ever setdefault()s keys into its own st["bets"] and prunes by first_seen age (60
 retired key survives there with its snapshot and its CLV and keeps being counted.
 Anything that fails the second test is reported as UNPROVEN and is never called a duplicate.
 """
+import tracker_store  # noqa: E402  (Dec 8: every tracker read takes the newest copy)
 import json
 import math
 import os
@@ -97,7 +98,7 @@ def main():
     L = ["CLV INTEGRITY AUDIT - read-only. No deletions, no recalculation, no rule change, no OddsPapi call.", ""]
     try:
         cs = tb.dec(json.load(open(CLV_STATE))) or {}
-        trk = (tb.dec(json.load(open(tb.STATE))) or {}).get("bets") or {}
+        trk = (tracker_store.load() or {}).get("bets") or {}
     except Exception as e:
         ex.send("Bets CLV INTEGRITY AUDIT (failed)", f"could not read a state file: {type(e).__name__}: {str(e)[:200]}")
         print(f"clv integrity audit: state unreadable ({type(e).__name__})")

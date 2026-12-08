@@ -32,6 +32,7 @@ cannot be built is marked NOT AVAILABLE and still appears, because a missing ban
 clean one. A `cancelled` workflow run is reported as UNKNOWN, never as a pass or a failure: the
 repo's own rule is that it means two different things needing opposite fixes.
 """
+import tracker_store  # noqa: E402  (Dec 8: every tracker read takes the newest copy)
 import collections
 import json
 import os
@@ -280,7 +281,8 @@ def band_a(now, reg, st, counts):
                      "budget_h": b, "when": cl.iso(when), "detail": extra})
 
     add("ledger", age_of("clv/state.enc"), f"{counts.get('rows', 0)} ledger rows")
-    add("tracker", age_of("tracker/state.enc"))
+    tracker_store.fresh()   # Dec 8: the age of the copy actually read (release stamp), not the repo commit time
+    add("tracker", tracker_store.saved_at() or age_of("tracker/state.enc"))
     add("liquidity", age_of("liquidity/alerts.json"))
     add("sharp", age_of("alerts.json"))
     # The registry's own freshness key is complete_at; "updated"/"ts" do not exist, and reading
@@ -321,7 +323,7 @@ def build():
     # tracker, silently losing dup_of resolution and the stale exclusion while still printing a
     # full-looking page.
     try:
-        tracker = (tb.dec(json.load(open(tb.STATE))) or {}).get("bets") or {}
+        tracker = (tracker_store.load() or {}).get("bets") or {}
     except Exception as e:
         tracker, _ = {}, warn.append(
             f"tracker/state.enc unreadable ({type(e).__name__}) - dup_of resolution and the stale "

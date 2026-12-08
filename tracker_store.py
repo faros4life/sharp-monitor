@@ -68,11 +68,39 @@ def readable(path):
         return False
 
 
+PUBLIC_URL = "https://github.com/{repo}/releases/download/" + TAG + "/{name}"
+_SAVED_AT = None     # unix time of the copy this process reads (release stamp, or the repo copy's), set by fresh()
+
+
+def _download(td):
+    """Fetch stamp.txt and state.enc of the release into td. gh first (token); the repo is public, so a plain HTTPS
+    download of the release assets is the fallback for jobs that carry no GH_TOKEN. Stamp FIRST: a save landing in
+    between can only make the state newer than its stamp, never older. Returns True when both arrived."""
+    r = _gh("release", "download", TAG, "-p", "stamp.txt", "-D", td, "--clobber", check=False)
+    if r.returncode == 0:
+        r = _gh("release", "download", TAG, "-p", "state.enc", "-D", td, "--clobber", check=False)
+        if r.returncode == 0:
+            return True
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return False          # tests and local runs never reach the network
+    import urllib.request
+    repo = os.environ.get("GITHUB_REPOSITORY", "faros4life/sharp-monitor")
+    try:
+        for name in ("stamp.txt", "state.enc"):
+            with urllib.request.urlopen(PUBLIC_URL.format(repo=repo, name=name), timeout=60) as resp, \
+                    open(os.path.join(td, name), "wb") as fh:
+                shutil.copyfileobj(resp, fh)
+        return True
+    except Exception:
+        return False
+
+
 def restore():
+    global _SAVED_AT
     gt = git_time()
+    _SAVED_AT = gt or None
     with tempfile.TemporaryDirectory() as td:
-        r = _gh("release", "download", TAG, "-p", "state.enc", "-p", "stamp.txt", "-D", td, "--clobber", check=False)
-        if r.returncode != 0:
+        if not _download(td):
             print("tracker state: no stored copy yet - the repo copy is used")
             return "repo"
         try:
@@ -88,8 +116,44 @@ def restore():
             return "repo"
         os.makedirs(os.path.dirname(STATE), exist_ok=True)
         shutil.copyfile(os.path.join(td, "state.enc"), STATE)
+        _SAVED_AT = rt
         print(f"tracker state: newest copy from permanent storage ({round((rt - gt) / 60)} min newer than the repo's)")
         return "stored"
+
+
+_FRESH = None
+
+
+def fresh():
+    """EVERY reader of the tracker goes through here (Dec 8, Peter: "speed it up" - readers off the repo copy, so the
+    30-minute repo commit can stop). Inside GitHub Actions, once per process, tracker/state.enc on disk is replaced by
+    the newest copy in the "tracker-state" release when that copy is newer than the repo's and decrypts; otherwise
+    the repo copy stays (fail safe: never worse than today). Returns the path to open.
+    Off: outside Actions (tests, local), and where TRACKER_FETCH=0 - the bets-board job, which WRITES the tracker
+    and restores it itself (a fetch there could put an older copy over the state it just built)."""
+    global _FRESH
+    if _FRESH is None:
+        _FRESH = "local"
+        if os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get("TRACKER_FETCH", "1") != "0":
+            try:
+                _FRESH = restore()
+            except Exception as ex:
+                print(f"tracker state: newest-copy fetch failed ({type(ex).__name__}) - the repo copy is used")
+                _FRESH = "repo"
+    return STATE
+
+
+def load():
+    """The decrypted tracker state from the newest copy - what every reader should call."""
+    import tracker_build as tb
+    return tb.dec(json.load(open(fresh())))
+
+
+def saved_at():
+    """When the copy being read was saved (aware UTC datetime), or None when unknown."""
+    from datetime import datetime, timezone
+    t = _SAVED_AT or git_time()
+    return datetime.fromtimestamp(t, timezone.utc) if t else None
 
 
 def save(now=None):

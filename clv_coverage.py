@@ -34,6 +34,7 @@ strategies or change execution without my approval."
 
 READ-ONLY: no write, no fetch, no IMAP.
 """
+import tracker_store  # noqa: E402  (Dec 8: every tracker read takes the newest copy)
 import collections
 import glob
 import gzip
@@ -297,7 +298,7 @@ def main():
         return 1
     bets = st.get("bets") or {}
     try:
-        tracker = (tb.dec(json.load(open(tb.STATE))) or {}).get("bets") or {}
+        tracker = (tracker_store.load() or {}).get("bets") or {}
     except Exception as e:
         tracker = {}
         say(f"WARNING: tracker unreadable ({type(e).__name__}) - dup_of not honoured")

@@ -52,6 +52,7 @@ Set XC_CACHE_ONLY=0 to allow purchases - it will say what it bought.
 Read-only: places no bet, changes no rule, opens no file for writing. Dollars go to the private
 email; the Actions log gets counts only.
 """
+import tracker_store  # noqa: E402  (Dec 8: every tracker read takes the newest copy)
 import json
 import math
 import os
@@ -186,7 +187,7 @@ SINCE_ET = (os.environ.get("XC_SINCE") or "2026-11-12").strip()      # YYYY-MM-D
 
 def fill_rows():
     """Bot fills by default. With XC_SOURCES / XC_UNGRADED / XC_SINCE, any source and any grade."""
-    st = tb.dec(json.load(open(TSTATE)))
+    st = tracker_store.load()
     raw = (st or {}).get("bets")
     rows = ([dict(b, _id=i) for i, b in raw.items()] if isinstance(raw, dict)
             else (raw if isinstance(raw, list) else []))

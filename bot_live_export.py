@@ -9,6 +9,7 @@ NO DOLLARS: units are profit / stake per play (flat 1u risked, the same conventi
 plus the logged price, result and scoreboard. Stakes and balances are not exported.
 The log prints counts only.
 """
+import tracker_store  # noqa: E402  (Dec 8: every tracker read takes the newest copy)
 import copy
 import json
 import re
@@ -301,7 +302,7 @@ def trigger_plays(rows, triggers=None):
 
 
 def main():
-    st = tb.dec(json.load(open(tb.STATE)))
+    st = tracker_store.load()
     raw = copy.deepcopy(st.get("bets") or {})
     tb.mark_manual_dups(raw)
     rows = tb.group_fills([b for b in raw.values() if not b.get("dup_of")])

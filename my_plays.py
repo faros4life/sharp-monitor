@@ -31,6 +31,7 @@ MONEY. The repo is public. say() carries counts, lines, prices and percentages; 
 figure goes through priv() to the private email only, the same split executed_clv uses after the
 Nov 9 run that put 28 dollar figures into a public log.
 """
+import tracker_store  # noqa: E402  (Dec 8: every tracker read takes the newest copy)
 import json
 import os
 import re
@@ -178,7 +179,7 @@ def main():
     say("=" * 96)
 
     try:
-        tstate = tb.dec(json.load(open(TSTATE)))
+        tstate = tracker_store.load()
     except Exception as e:
         say(f"  tracker state unreadable ({type(e).__name__}: {str(e)[:60]}) - nothing to report.")
         return 1

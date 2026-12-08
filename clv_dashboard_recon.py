@@ -1,4 +1,5 @@
 """Reconcile the dashboard against source records. Read-only, zero credits."""
+import tracker_store  # noqa: E402  (Dec 8: every tracker read takes the newest copy)
 import json, os, collections
 import clv_dashboard as dash, clv_coverage as cov, clv_selection as csel, clv_ledger as cl
 import tracker_build as tb, registry as rg
@@ -13,7 +14,7 @@ def ck(label, cond, extra=""):
 
 st = tb.dec(json.load(open(cl.STATE)))
 bets = st.get("bets") or {}
-tracker = (tb.dec(json.load(open(tb.STATE))) or {}).get("bets") or {}
+tracker = (tracker_store.load() or {}).get("bets") or {}
 import clv_stale as cstale
 stale = cstale.stale_map(bets, tracker)
 cert = {k: r for k, r in bets.items() if r.get("clv") is not None and not r.get("fixture_doubt") and k not in stale}

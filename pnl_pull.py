@@ -23,6 +23,7 @@ report says so instead of guessing, and names what would carry it.
 READ-ONLY: opens no file for writing, places no bet, changes no rule. Dollars go to the private
 email; the Actions log gets counts only.
 """
+import tracker_store  # noqa: E402  (Dec 8: every tracker read takes the newest copy)
 import json
 import os
 from collections import Counter, defaultdict
@@ -44,7 +45,7 @@ def rows():
     accepts either, and falls back to scanning for the largest collection of dicts that look like
     bet records, so a future reshape degrades to a wrong label rather than a silent zero.
     """
-    st = tb.dec(json.load(open(STATE)))
+    st = tracker_store.load()
     for key in ("bets", "all", "rows"):
         v = (st or {}).get(key)
         if isinstance(v, dict) and v:
@@ -76,7 +77,7 @@ def main():
         print(f"pnl pull: state unreadable ({str(e)[:60]})")
         return
     try:
-        top = sorted((tb.dec(json.load(open(STATE))) or {}).keys())
+        top = sorted((tracker_store.load() or {}).keys())
     except Exception:
         top = []
     L += [f"tracker state: {len(R)} rows, read from st[{where!r}]",

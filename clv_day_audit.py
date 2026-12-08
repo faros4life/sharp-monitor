@@ -41,6 +41,7 @@ touches only records that actually moved. Delete the file to force a full re-cla
 MONEY RULE (CLAUDE.md): the log prints counts, American odds, results and reasons. Dollar
 amounts go to the private email only - say(..., money=True) never reaches stdout.
 """
+import tracker_store  # noqa: E402  (Dec 8: every tracker read takes the newest copy)
 import collections
 import gzip
 import hashlib
@@ -733,7 +734,7 @@ def main():
         return 1
     cbets = st.get("bets") or {}
     try:
-        tracker = (tb.dec(json.load(open(tb.STATE))) or {}).get("bets") or {}
+        tracker = (tracker_store.load() or {}).get("bets") or {}
     except Exception as e:
         tracker = {}
         say(f"WARNING: tracker/state.enc unreadable ({type(e).__name__}) - tracker rows UNKNOWN")

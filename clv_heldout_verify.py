@@ -30,6 +30,7 @@ The close basis is reported separately (Peter item 3): rec["how"] is "own line" 
 a verified same-line close, and "main X moved to Y" for a CONVERTED one, which carries the
 half-point conversion's error and is never treated as same-line.
 """
+import tracker_store  # noqa: E402  (Dec 8: every tracker read takes the newest copy)
 import collections
 import json
 import os
@@ -65,7 +66,7 @@ def main():
     bets = cst.get("bets") or {}
     fx = cst.get("fixtures") or {}
     try:
-        tst = tb.dec(json.load(open(TSTATE)))
+        tst = tracker_store.load()
         raw = (tst or {}).get("bets")
         tbets = raw if isinstance(raw, dict) else {}
     except Exception:

@@ -26,6 +26,7 @@ SV notes. Everything else manual is "manual, no feed origin" and is reported but
 Certified CLV only: clv/state.enc row with how in ("own line", "moneyline") and a close, via clv_scorecard.std_clv.
 Units are flat 1u at the actual fill price (stake-weighted average across a play's fills). No dollars leave this module.
 """
+import tracker_store  # noqa: E402  (Dec 8: every tracker read takes the newest copy)
 import json
 import os
 import re
@@ -551,7 +552,7 @@ def load():
     try:
         import tracker_build as tb
         L = tb.dec(json.load(open("reporting/ledger.enc")))
-        B = (tb.dec(json.load(open(tb.STATE))) or {}).get("bets") or {}
+        B = (tracker_store.load() or {}).get("bets") or {}
         try:
             C = (tb.dec(json.load(open("clv/state.enc"))) or {}).get("bets") or {}
         except Exception:

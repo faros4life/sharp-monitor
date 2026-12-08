@@ -6,6 +6,7 @@ last 10 days) and every group that looks like the SAME bet more than once (same 
 each row's id, source, stake, result and score, so the cause can be fixed in tracker_build. PRIVATE email (amounts stay in
 email); the Actions log prints counts only.
 """
+import tracker_store  # noqa: E402  (Dec 8: every tracker read takes the newest copy)
 import json
 import re
 from collections import defaultdict
@@ -23,7 +24,7 @@ def norm_bet(s):
 
 def main():
     now = datetime.now(timezone.utc)
-    st = tb.dec(json.load(open(tb.STATE)))
+    st = tracker_store.load()
     B = list((st.get("bets") or {}).values())
     cut = now - timedelta(days=10)
     def when(b):

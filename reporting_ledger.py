@@ -15,6 +15,7 @@ write, no claim, no prune), holds no venue or trading credential, makes no OddsP
 
 PUBLIC LOG = COUNTS ONLY. Stakes, prices and P/L stay inside the encrypted file.
 """
+import tracker_store  # noqa: E402  (Dec 8: every tracker read takes the newest copy)
 import collections, hashlib, json, os, sys
 from datetime import datetime, timezone, timedelta
 
@@ -161,7 +162,7 @@ def main():
     if reg is None:
         print("FAIL: registry unreadable - nothing written")
         return 1
-    tracker = (tb.dec(json.load(open(tb.STATE))) or {}).get("bets") or {}
+    tracker = (tracker_store.load() or {}).get("bets") or {}
     clv = (tb.dec(json.load(open(cl.STATE))) or {}).get("bets") or {}
     L = load_ledger()
     before = len(L["events"])

@@ -24,6 +24,7 @@ FAIL-SAFE BY CONSTRUCTION: both conditions are checked against the tracker dict.
 empty dict is passed, every key looks absent but nothing can resolve, so the result is empty and NOTHING is
 excluded. A missing tracker must never silently delete rows from a report.
 """
+import tracker_store  # noqa: E402  (Dec 8: every tracker read takes the newest copy)
 import tracker_build as tb
 
 
@@ -60,7 +61,7 @@ def load_tracker():
     """The tracker's bets dict, or {} when it cannot be read (which disables exclusion - see FAIL-SAFE)."""
     import json
     try:
-        return (tb.dec(json.load(open(tb.STATE))) or {}).get("bets") or {}
+        return (tracker_store.load() or {}).get("bets") or {}
     except Exception:
         return {}
 

@@ -5,6 +5,7 @@ Novig GET /v3/portfolio/fills with the READ-ONLY key (verified read-only by novi
 POST /auth/login (authentication only) then GET trades - no trading key, no order route, no odds API. The dollar / ROI report goes ONLY to Peter's
 private EMAIL (Peter, Nov 24: "stop this going to telegram"), the same route last50_report uses; nothing is written to disk.
 Fails closed: unreadable registry -> nothing is reported. executor is NOT imported (see the index block)."""
+import tracker_store  # noqa: E402  (Dec 8: every tracker read takes the newest copy)
 import csv
 import io
 import json
@@ -176,7 +177,7 @@ def main():
     import registry as reg
     from p2_audit_core import build
 
-    st = tb.dec(json.load(open(tb.STATE)))
+    st = tracker_store.load()
     raw = copy.deepcopy(st.get("bets") or {})
     tb.mark_manual_dups(raw)
     # RAW rows, NOT tb.group_fills(): group_fills merges on a ProphetX strike id (a market id), which can span orders and lanes.

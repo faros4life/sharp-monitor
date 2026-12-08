@@ -32,6 +32,7 @@ adjudicate - neither implementation is privileged.
 
 Writes nothing. Corrected P&L is reported as a PROPOSED ADJUSTMENT, never applied.
 """
+import tracker_store  # noqa: E402  (Dec 8: every tracker read takes the newest copy)
 import json
 import os
 import re
@@ -163,7 +164,7 @@ def main():
     if not os.environ.get("TRACKER_PASSPHRASE"):
         print("grade audit: TRACKER_PASSPHRASE not set; skipped")
         return
-    bets = (tb.dec(json.load(open(tb.STATE))) or {}).get("bets") or {}
+    bets = (tracker_store.load() or {}).get("bets") or {}
     L = [f"GRADING AUDIT - READ-ONLY | {now.astimezone(ET):%Y-%m-%d %H:%M} ET", "",
          "Asks whether the tracker's own W/L and P&L are right, using only evidence the grading path",
          "could not have written. Nothing is changed; corrected P&L is a PROPOSED adjustment only.",
