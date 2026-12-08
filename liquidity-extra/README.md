@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 8, 2:20 AM ET. This run: 0 new, 0 not confirmed, 9 pending. Open alerts: 10.
+Updated Tue Dec 8, 2:30 AM ET. This run: 9 new, 0 not confirmed, 0 pending. Open alerts: 19.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,15 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 8 2:30AM | NCAAB | Long Beach State @ San Jose State | moneyline: SJSU (0) | novig | $27k | -456 | ✅ kalshi |  | +0.0c |  | pending |
+| Dec 8 2:30AM | NCAAB | USC @ San Diego | moneyline: USC (0) | novig | $28k | -525 | ✅ kalshi |  | +0.0c |  | pending |
+| Dec 8 2:30AM | NCAAB | Houston @ Alabama | moneyline: HOU (0) | novig | $28k | -567 | ✅ kalshi |  | +0.0c |  | pending |
+| Dec 8 2:30AM | NCAAB | Milwaukee vs South Dakota St. | moneyline: South Dakota St. | kalshi | $26k | -233 |  |  | +0.0c |  | pending |
+| Dec 8 2:30AM | NCAAB | Loyola Maryland vs Manhattan | moneyline: Manhattan | kalshi | $31k | -213 |  |  | +0.0c |  | pending |
+| Dec 8 2:30AM | NCAAB | Long Beach St. vs San Jose St. | moneyline: San Jose St. | kalshi | $28k | -456 |  |  | +0.0c |  | pending |
+| Dec 8 2:30AM | NCAAB | Illinois vs Minnesota | moneyline: Illinois | kalshi | $28k | -567 | ✅ novig |  | +0.0c |  | pending |
+| Dec 8 2:30AM | NCAAB | Boston University vs Saint Joseph's | moneyline: Saint Joseph's | kalshi | $36k | -400 |  |  | +0.0c |  | pending |
+| Dec 8 2:30AM | NCAAB | Belmont vs UAB | moneyline: UAB | kalshi | $33k | -223 |  |  | +0.0c |  | pending |
 | Dec 8 1:30AM | NCAAB | USC vs San Diego | moneyline: USC | kalshi | $26k | -567 |  |  | -1.0c |  | pending |
 | Dec 7 10:10PM | NCAAB | Houston vs Alabama | moneyline: Houston | kalshi | $31k | -525 |  |  | +1.0c |  | pending |
 | Dec 7 9:20PM | NCAAB | Nebraska vs Penn St. | moneyline: Nebraska | kalshi | $38k | -317 |  |  | +0.0c |  | pending |
@@ -201,12 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 1 12:50PM | NCAAB | Furman @ Troy | spread: FUR -3.5 (3.5) | novig | $48k | -104 |  |  | -2.0c | yes | L |
 | Dec 1 12:50PM | NCAAB | Little Rock vs Jacksonville St. | moneyline: Jacksonville St. | kalshi | $40k | -156 |  |  | +2.0c |  | W |
 | Dec 1 12:50PM | NCAAB | Syracuse vs Oklahoma | moneyline: Oklahoma | kalshi | $42k | -203 | ✅ novig |  | -1.0c | yes | L |
-| Dec 1 12:50PM | NCAAB | The Citadel vs Charleston Southern | moneyline: Charleston Southern | kalshi | $37k | -178 |  |  | -1.0c | yes | W |
-| Dec 1 12:50PM | NCAAB | Brown vs Rhode Island | moneyline: Rhode Island | kalshi | $62k | -567 | ✅ novig | ❌ | +0.0c |  | W |
-| Dec 1 11:00AM | NCAAB | Denver vs Air Force | moneyline: Air Force | kalshi | $25k | -163 |  |  | -1.0c | yes | L |
-| Dec 1 10:50AM | NCAAB | UNC Greensboro vs VMI | moneyline: VMI | kalshi | $33k | -138 | ✅ novig |  | +0.0c |  | W |
-| Dec 1 10:40AM | NCAAB | Southern Indiana vs West Georgia: Spread | spread: NOT West Georgia wins by over 3.5 points | kalshi | $34k | -117 |  |  | -1.0c |  | L |
-| Dec 1 9:30AM | NCAAB | Southern Indiana vs West Georgia | moneyline: West Georgia | kalshi | $43k | -156 |  |  | -2.0c |  | W |
-| Dec 1 9:30AM | NCAAB | Pepperdine vs Abilene Christian | moneyline: Pepperdine | kalshi | $32k | -194 | ✅ novig |  | +0.0c |  | L |
-| Dec 1 8:30AM | NCAAB | Texas vs Louisville | moneyline: Louisville | kalshi | $29k | -186 | ✅ novig |  | +4.0c | yes | L |
-| Dec 1 8:20AM | NCAAB | Boston University @ Fordham | moneyline: FOR (0) | novig | $29k | -376 | ✅ kalshi |  | +0.5c | yes | W |
