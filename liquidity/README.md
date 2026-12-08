@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 7, 9:20 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 37.
+Updated Mon Dec 7, 9:27 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 38.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 7 8:43PM | NBA | Boston vs Atlanta | moneyline: Boston | kalshi | $180k | -170 | ✅ novig |  | +1.0c |  | pending |
+| Dec 7 9:27PM | NBA | Boston Celtics @ Atlanta Hawks | moneyline: BOS (0) | novig | $50k | -186 | ✅ kalshi |  | +0.0c |  | pending |
+| Dec 7 8:43PM | NBA | Boston vs Atlanta | moneyline: Boston | kalshi | $180k | -170 | ✅ novig |  | +2.0c |  | pending |
 | Dec 7 7:54PM | NBA | Golden State vs New Orleans: Spread | spread: Golden State wins by over 2.5 points | kalshi | $79k | -113 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 7 7:15PM | NHL | Anaheim vs Ottawa | moneyline: Ottawa | kalshi | $31k | -186 |  |  | +0.0c |  | pending |
 | Dec 7 6:20PM | NHL | New Jersey vs New York R: Spread | spread: NOT New Jersey wins by over 1.5 goals | kalshi | $43k | -186 | ✅ novig |  | +1.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 5 10:00AM | NHL | Washington vs Calgary: Spread | spread: NOT Washington wins by over 1.5 goals | kalshi | $57k | -178 | ✅ novig |  | -1.0c |  | L |
 | Dec 5 10:00AM | NHL | Philadelphia vs Minnesota: Spread | spread: NOT Minnesota wins by over 1.5 goals | kalshi | $39k | -133 | ✅ novig |  | +1.0c |  | W |
 | Dec 5 10:00AM | NHL | New Jersey vs Pittsburgh: Spread | spread: NOT New Jersey wins by over 1.5 goals | kalshi | $47k | -186 | ✅ novig |  | +2.0c |  | L |
-| Dec 5 10:00AM | NHL | Colorado vs New York R: Spread | spread: NOT Colorado wins by over 1.5 goals | kalshi | $37k | -186 | ✅ novig |  | -1.0c |  | W |
