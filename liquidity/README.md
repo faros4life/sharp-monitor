@@ -13,7 +13,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 8 1:21PM | NHL | Nashville vs Calgary: Spread | spread: NOT Nashville wins by over 1.5 goals | kalshi | $49k | -186 | ✅ novig |  | +0.0c |  | pending |
 | Dec 8 1:01PM | NHL | Nashville vs Calgary: Total Goals | total: Over 5.5 goals scored | kalshi | $55k | -127 |  |  | +0.0c |  | pending |
 | Dec 8 12:35PM | NHL | Colorado vs St. Louis | moneyline: St. Louis | kalshi | $68k | +104 | ✅ novig,prophetx |  | +0.0c | yes | pending |
-| Dec 8 12:11PM | NHL | Boston vs Florida: Spread | spread: NOT Florida wins by over 1.5 goals | kalshi | $26k | -194 | ✅ novig |  | +0.0c | yes | pending |
+| Dec 8 12:11PM | NHL | Boston vs Florida: Spread | spread: NOT Florida wins by over 1.5 goals | kalshi | $26k | -194 | ✅ novig |  | +1.0c | yes | pending |
 | Dec 8 12:05PM | NHL | Nashville vs Calgary | moneyline: Calgary | kalshi | $61k | +133 |  |  | +0.0c |  | pending |
 | Dec 8 11:45AM | NHL | Boston vs Florida: Total Goals | total: Over 5.5 goals scored | kalshi | $27k | -122 |  |  | +2.0c | yes | pending |
 | Dec 8 11:45AM | NHL | New York R vs Carolina: Spread | spread: Carolina wins by over 1.5 goals | kalshi | $70k | -122 | ✅ novig |  | +1.0c |  | pending |
