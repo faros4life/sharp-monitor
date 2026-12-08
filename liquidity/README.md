@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 7, 10:16 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 29.
+Updated Mon Dec 7, 10:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 28.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 2560-1979 (-41.00u flat) | rule met: 1541-1174
+**Record:** 2560-1980 (-42.00u flat) | rule met: 1541-1175
 
-**Fade (paper, betting against the print):** 1713-2287 (-200.11u flat, after fees)
+**Fade (paper, betting against the print):** 1714-2287 (-198.77u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -40,7 +40,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 6 10:51PM | NBA | Charlotte Hornets @ Toronto Raptors | spread: TOR -6.5 (-6.5) | novig | $28k | +108 |  |  | +0.0c | yes | pending |
 | Dec 6 9:45PM | NBA | Charlotte vs Toronto | moneyline: Toronto | kalshi | $61k | -213 | ✅ novig |  | +0.0c |  | W |
 | Dec 6 9:42PM | NBA | Golden State vs New Orleans | moneyline: Golden State | kalshi | $45k | -138 |  |  | -1.0c |  | pending |
-| Dec 6 9:32PM | NBA | Brooklyn vs Chicago | moneyline: Chicago | kalshi | $35k | -138 | ✅ novig |  | -5.0c |  | pending |
+| Dec 6 9:32PM | NBA | Brooklyn vs Chicago | moneyline: Chicago | kalshi | $35k | -138 | ✅ novig |  | -5.0c |  | L |
 | Dec 6 7:55PM | NFL | Houston Texans @ Pittsburgh Steelers | total: Under 36.5 (36.5) | novig | $73k | -106 |  |  | -0.5c |  | W |
 | Dec 6 7:14PM | NFL | Houston Texans @ Pittsburgh Steelers | spread: PIT +1.5 (1.5) | novig | $79k | +104 |  |  | +0.5c |  | W |
 | Dec 6 7:05PM | NBA | Miami vs Indiana | moneyline: Indiana | kalshi | $27k | +104 |  |  | +11.0c |  | W |
