@@ -1,6 +1,93 @@
 {
  "moves": [
   {
+   "alerted_utc": "2026-12-08T04:00:31Z",
+   "bar": false,
+   "best_price": 0.5,
+   "best_price_book": "novig",
+   "book": "prophetx",
+   "close_price": 0.5098,
+   "clv_cents": 0.0,
+   "date": "2026-12-08",
+   "dir": "DROP",
+   "ex_stats": null,
+   "first_play": false,
+   "game": "San Antonio Spurs at Memphis Grizzlies",
+   "key": "prophetx|{\"line\": 219.5, \"px_event\": 1704803182, \"px_market\": 225, \"side\": \"OVER\"}",
+   "lead_min": 1349,
+   "league": "NBA",
+   "league_x": 0.39,
+   "line": 219.5,
+   "market": "total",
+   "normal_4h": 5405,
+   "now": 2489,
+   "other_side_now": 4344,
+   "paper_only": true,
+   "price": 0.5098,
+   "price_american": -104,
+   "ref": {
+    "line": 219.5,
+    "px_event": 1704803182,
+    "px_market": 225,
+    "side": "OVER"
+   },
+   "result": null,
+   "side": "OVER",
+   "side_label": "over 219.5 (219.5)",
+   "side_raw": "OVER",
+   "start_utc": "2026-12-09T02:30:00Z",
+   "teams": [
+    "San Antonio Spurs",
+    "Memphis Grizzlies"
+   ],
+   "units_flat": null,
+   "x": 0.46
+  },
+  {
+   "alerted_utc": "2026-12-08T04:00:31Z",
+   "bar": true,
+   "best_price": 0.505,
+   "best_price_book": "novig",
+   "book": "novig",
+   "close_price": 0.505,
+   "clv_cents": 0.0,
+   "date": "2026-12-08",
+   "dir": "RAISE",
+   "ex_stats": {
+    "openInterest": 662709.0,
+    "volume": 679662.0
+   },
+   "first_play": false,
+   "game": "San Antonio Spurs @ Memphis Grizzlies",
+   "key": "novig|{\"market_id\": \"01a24a09-0ccf-7992-aab9-9984ac755949\", \"outcome_id\": \"01a24a09-0ccf-7992-aab9-99a72084f7ac\"}",
+   "lead_min": 1349,
+   "league": "NBA",
+   "league_x": 3.54,
+   "line": 219.5,
+   "market": "total",
+   "normal_4h": 7633,
+   "now": 42569,
+   "other_side_now": 6816,
+   "paper_only": true,
+   "price": 0.505,
+   "price_american": -102,
+   "ref": {
+    "market_id": "01a24a09-0ccf-7992-aab9-9984ac755949",
+    "outcome_id": "01a24a09-0ccf-7992-aab9-99a72084f7ac"
+   },
+   "result": null,
+   "side": "UNDER",
+   "side_label": "Under 219.5 (219.5)",
+   "side_raw": "UNDER",
+   "start_utc": "2026-12-09T02:30:00Z",
+   "teams": [
+    "San Antonio Spurs",
+    "Memphis Grizzlies"
+   ],
+   "units_flat": null,
+   "x": 5.58
+  },
+  {
    "alerted_utc": "2026-12-08T03:41:39Z",
    "bar": false,
    "best_price": 0.58,
@@ -31,6 +118,8 @@
    "other_side_now": 1669,
    "paper_only": true,
    "price": 0.58,
+   "price_after_15m": 0.58,
+   "price_after_15m_book": "novig",
    "price_american": -138,
    "ref": {
     "market_id": "01a25184-1cd8-7621-956c-75033750f5c9",
@@ -41,6 +130,7 @@
    "side_label": "Over 5.5 (5.5)",
    "side_raw": "OVER",
    "start_utc": "2026-12-09T00:00:00Z",
+   "still_actionable": true,
    "teams": [
     "New York Rangers",
     "Carolina Hurricanes"
@@ -197,8 +287,8 @@
    "best_price": 0.49,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.4926,
-   "clv_cents": -0.2,
+   "close_price": 0.5,
+   "clv_cents": 0.5,
    "date": "2026-12-08",
    "dir": "RAISE",
    "ex_stats": null,
@@ -243,8 +333,8 @@
    "best_price": 0.52,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.5215,
-   "clv_cents": -0.2,
+   "close_price": 0.5146,
+   "clv_cents": -0.9,
    "date": "2026-12-08",
    "dir": "RAISE",
    "ex_stats": null,
@@ -289,8 +379,8 @@
    "best_price": 0.52,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.51,
-   "clv_cents": -1.0,
+   "close_price": 0.505,
+   "clv_cents": -1.5,
    "date": "2026-12-08",
    "dir": "DROP",
    "ex_stats": {
@@ -298,8 +388,8 @@
     "volume": 656707.0
    },
    "ex_stats_close": {
-    "openInterest": 662704.0,
-    "volume": 676702.0
+    "openInterest": 662709.0,
+    "volume": 679662.0
    },
    "first_play": false,
    "game": "San Antonio Spurs @ Memphis Grizzlies",
@@ -401,9 +491,9 @@
     "volume_fp": 30.6
    },
    "ex_stats_close": {
-    "open_interest_fp": 29.6,
+    "open_interest_fp": 157.53,
     "volume_24h_fp": 30.6,
-    "volume_fp": 30.6
+    "volume_fp": 158.53
    },
    "first_play": false,
    "game": "Colorado vs St. Louis: Spread",
@@ -444,8 +534,8 @@
    "best_price": 0.3147,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.3,
-   "clv_cents": 0.0,
+   "close_price": 0.29,
+   "clv_cents": -1.0,
    "date": "2026-12-08",
    "dir": "RAISE",
    "ex_stats": {
@@ -557,8 +647,8 @@
     "volume": 1069560.0
    },
    "ex_stats_close": {
-    "openInterest": 1210653.0,
-    "volume": 1330286.0
+    "openInterest": 1215653.0,
+    "volume": 1339430.0
    },
    "first_play": false,
    "game": "Boston Celtics @ Atlanta Hawks",
@@ -1157,8 +1247,8 @@
     "volume": 634653.0
    },
    "ex_stats_close": {
-    "openInterest": 877715.0,
-    "volume": 924882.0
+    "openInterest": 882373.0,
+    "volume": 929540.0
    },
    "first_play": false,
    "game": "San Antonio Spurs @ Memphis Grizzlies",
@@ -1208,8 +1298,8 @@
     "volume": 517041.0
    },
    "ex_stats_close": {
-    "openInterest": 1210653.0,
-    "volume": 1330286.0
+    "openInterest": 1215653.0,
+    "volume": 1339430.0
    },
    "first_play": false,
    "game": "Boston Celtics @ Atlanta Hawks",
@@ -1874,8 +1964,8 @@
    "best_price": 0.665,
    "best_price_book": "novig",
    "book": "kalshi",
-   "close_price": 0.65,
-   "clv_cents": 0.0,
+   "close_price": 0.66,
+   "clv_cents": 1.0,
    "date": "2026-12-08",
    "dir": "DROP",
    "ex_stats": {
@@ -2029,8 +2119,8 @@
    "best_price": 0.51,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.51,
-   "clv_cents": 0.0,
+   "close_price": 0.505,
+   "clv_cents": -0.5,
    "date": "2026-12-08",
    "dir": "RAISE",
    "ex_stats": {
@@ -2596,6 +2686,7 @@
    },
    "first_play": false,
    "game": "Golden State Warriors @ New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24e2f-f0e7-7201-a939-43b30362d78a\", \"outcome_id\": \"01a24e2f-f0e7-7201-a939-43c14a604925\"}",
    "lead_min": 289,
    "league": "NBA",
@@ -2614,8 +2705,9 @@
     "market_id": "01a24e2f-f0e7-7201-a939-43b30362d78a",
     "outcome_id": "01a24e2f-f0e7-7201-a939-43c14a604925"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "New Orleans Pelicans",
    "side_label": "NOP +2.5 (2.5)",
    "side_raw": 1,
@@ -2625,7 +2717,7 @@
     "Golden State Warriors",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": 1.08,
    "x": 2.28
   },
   {
@@ -2739,6 +2831,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Brooklyn Nets at Chicago Bulls",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704803587, \"px_market\": 219, \"side\": \"1\"}",
    "lead_min": 309,
    "league": "NBA",
@@ -2759,8 +2852,9 @@
     "px_market": 219,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "Chicago Bulls",
    "side_label": "Chicago Bulls",
    "side_raw": 1,
@@ -2770,7 +2864,7 @@
     "Brooklyn Nets",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.95
   },
   {
@@ -2779,8 +2873,8 @@
    "best_price": 0.6202,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5556,
-   "clv_cents": -6.0,
+   "close_price": 0.5536,
+   "clv_cents": -6.2,
    "date": "2026-12-08",
    "dir": "DROP",
    "ex_stats": null,
@@ -2890,6 +2984,7 @@
    },
    "first_play": false,
    "game": "Brooklyn Nets @ Chicago Bulls",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24e36-2780-72d2-817d-aec2851a87ee\", \"outcome_id\": \"01a24e36-2780-72d2-817d-aee98067a20a\"}",
    "lead_min": 320,
    "league": "NBA",
@@ -2908,8 +3003,9 @@
     "market_id": "01a24e36-2780-72d2-817d-aec2851a87ee",
     "outcome_id": "01a24e36-2780-72d2-817d-aee98067a20a"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "UNDER",
    "side_label": "Under 228.5 (228.5)",
    "side_raw": "UNDER",
@@ -2919,7 +3015,7 @@
     "Brooklyn Nets",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": 0.98,
    "x": 2.27
   },
   {
@@ -2942,6 +3038,7 @@
    },
    "first_play": false,
    "game": "Brooklyn Nets @ Chicago Bulls",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24e36-2780-72d2-817d-aec2851a87ee\", \"outcome_id\": \"01a24e36-2780-72d2-817d-aed4b4a13a06\"}",
    "lead_min": 320,
    "league": "NBA",
@@ -2960,8 +3057,9 @@
     "market_id": "01a24e36-2780-72d2-817d-aec2851a87ee",
     "outcome_id": "01a24e36-2780-72d2-817d-aed4b4a13a06"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "OVER",
    "side_label": "Over 228.5 (228.5)",
    "side_raw": "OVER",
@@ -2971,7 +3069,7 @@
     "Brooklyn Nets",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.52
   },
   {
@@ -3008,7 +3106,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "Dallas Cowboys",
    "side_label": "Dallas Cowboys +6 (+6)",
    "side_raw": 0,
@@ -3155,7 +3253,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "Seattle Seahawks",
    "side_label": "Seattle Seahawks -6.5 (-6.5)",
    "side_raw": 1,
@@ -3181,6 +3279,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Brooklyn Nets at Chicago Bulls",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 229.0, \"px_event\": 1704803587, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 368,
    "league": "NBA",
@@ -3201,8 +3300,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "OVER",
    "side_label": "over 229 (229)",
    "side_raw": "OVER",
@@ -3212,7 +3312,7 @@
     "Brooklyn Nets",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.02
   },
   {
@@ -3228,6 +3328,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Brooklyn Nets at Chicago Bulls",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 229.0, \"px_event\": 1704803587, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 368,
    "league": "NBA",
@@ -3248,8 +3349,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "UNDER",
    "side_label": "under 229 (229)",
    "side_raw": "UNDER",
@@ -3259,7 +3361,7 @@
     "Brooklyn Nets",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": 0.88,
    "x": 0.03
   },
   {
@@ -3275,6 +3377,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Brooklyn Nets at Chicago Bulls",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 228.5, \"px_event\": 1704803587, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 405,
    "league": "NBA",
@@ -3295,8 +3398,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "OVER",
    "side_label": "over 228.5 (228.5)",
    "side_raw": "OVER",
@@ -3306,7 +3410,7 @@
     "Brooklyn Nets",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.42
   },
   {
@@ -3329,6 +3433,7 @@
    },
    "first_play": false,
    "game": "Brooklyn Nets @ Chicago Bulls",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24e36-2780-72d2-817d-aec2851a87ee\", \"outcome_id\": \"01a24e36-2780-72d2-817d-aee98067a20a\"}",
    "lead_min": 405,
    "league": "NBA",
@@ -3347,8 +3452,9 @@
     "market_id": "01a24e36-2780-72d2-817d-aec2851a87ee",
     "outcome_id": "01a24e36-2780-72d2-817d-aee98067a20a"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "UNDER",
    "side_label": "Under 228.5 (228.5)",
    "side_raw": "UNDER",
@@ -3358,7 +3464,7 @@
     "Brooklyn Nets",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": 0.98,
    "x": 0.26
   },
   {
@@ -3381,6 +3487,7 @@
    },
    "first_play": true,
    "game": "Brooklyn Nets @ Chicago Bulls",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24e36-2780-72d2-817d-aec2851a87ee\", \"outcome_id\": \"01a24e36-2780-72d2-817d-aed4b4a13a06\"}",
    "lead_min": 405,
    "league": "NBA",
@@ -3399,8 +3506,9 @@
     "market_id": "01a24e36-2780-72d2-817d-aec2851a87ee",
     "outcome_id": "01a24e36-2780-72d2-817d-aed4b4a13a06"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "OVER",
    "side_label": "Over 228.5 (228.5)",
    "side_raw": "OVER",
@@ -3410,7 +3518,7 @@
     "Brooklyn Nets",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.16
   },
   {
@@ -3524,8 +3632,8 @@
    "best_price": 0.51,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.4695,
-   "clv_cents": -4.3,
+   "close_price": 0.4762,
+   "clv_cents": -3.6,
    "date": "2026-12-08",
    "dir": "RAISE",
    "ex_stats": null,
@@ -3577,6 +3685,7 @@
    "ex_stats": null,
    "first_play": true,
    "game": "Brooklyn Nets at Chicago Bulls",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 228.5, \"px_event\": 1704803587, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 425,
    "league": "NBA",
@@ -3597,8 +3706,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "UNDER",
    "side_label": "under 228.5 (228.5)",
    "side_raw": "UNDER",
@@ -3608,7 +3718,7 @@
     "Brooklyn Nets",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": 0.98,
    "x": 0.33
   },
   {
@@ -4012,6 +4122,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Brooklyn Nets at Chicago Bulls",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704803587, \"px_market\": 219, \"side\": \"0\"}",
    "lead_min": 449,
    "league": "NBA",
@@ -4032,8 +4143,9 @@
     "px_market": 219,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "Brooklyn Nets",
    "side_label": "Brooklyn Nets",
    "side_raw": 0,
@@ -4043,7 +4155,7 @@
     "Brooklyn Nets",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": 1.44,
    "x": 0.43
   },
   {
@@ -4059,6 +4171,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Brooklyn Nets at Chicago Bulls",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704803587, \"px_market\": 219, \"side\": \"1\"}",
    "lead_min": 449,
    "league": "NBA",
@@ -4079,8 +4192,9 @@
     "px_market": 219,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "Chicago Bulls",
    "side_label": "Chicago Bulls",
    "side_raw": 1,
@@ -4090,7 +4204,7 @@
     "Brooklyn Nets",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.47
   },
   {
@@ -4106,6 +4220,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Golden State Warriors at New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 232.0, \"px_event\": 1704803589, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 455,
    "league": "NBA",
@@ -4126,8 +4241,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "UNDER",
    "side_label": "under 232 (232)",
    "side_raw": "UNDER",
@@ -4137,7 +4253,7 @@
     "Golden State Warriors",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.37
   },
   {
@@ -4350,8 +4466,8 @@
    "best_price": 0.54,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.545,
-   "clv_cents": 0.5,
+   "close_price": 0.54,
+   "clv_cents": 0.0,
    "date": "2026-12-08",
    "dir": "RAISE",
    "ex_stats": {
@@ -4411,9 +4527,9 @@
     "volume_fp": 490.14
    },
    "ex_stats_close": {
-    "open_interest_fp": 807.84,
+    "open_interest_fp": 818.31,
     "volume_24h_fp": 545.24,
-    "volume_fp": 807.84
+    "volume_fp": 818.31
    },
    "first_play": false,
    "game": "Seattle vs San Jose",
@@ -4570,9 +4686,9 @@
     "volume_fp": 2868.8199999999997
    },
    "ex_stats_close": {
-    "open_interest_fp": 3659.12,
+    "open_interest_fp": 3677.12,
     "volume_24h_fp": 4303.46,
-    "volume_fp": 5305.46
+    "volume_fp": 5323.46
    },
    "first_play": false,
    "game": "Colorado vs St. Louis",
@@ -4623,9 +4739,9 @@
     "volume_fp": 2868.8199999999997
    },
    "ex_stats_close": {
-    "open_interest_fp": 3659.12,
+    "open_interest_fp": 3677.12,
     "volume_24h_fp": 4303.46,
-    "volume_fp": 5305.46
+    "volume_fp": 5323.46
    },
    "first_play": false,
    "game": "Colorado vs St. Louis",
@@ -4827,8 +4943,8 @@
     "volume": 469072.0
    },
    "ex_stats_close": {
-    "openInterest": 1210653.0,
-    "volume": 1330286.0
+    "openInterest": 1215653.0,
+    "volume": 1339430.0
    },
    "first_play": false,
    "game": "Boston Celtics @ Atlanta Hawks",
@@ -5452,8 +5568,8 @@
    "best_price": 0.6,
    "best_price_book": "novig",
    "book": "kalshi",
-   "close_price": 0.57,
-   "clv_cents": -2.0,
+   "close_price": 0.58,
+   "clv_cents": -1.0,
    "date": "2026-12-08",
    "dir": "RAISE",
    "ex_stats": {
@@ -5515,9 +5631,9 @@
     "volume_fp": 490.14
    },
    "ex_stats_close": {
-    "open_interest_fp": 807.84,
+    "open_interest_fp": 818.31,
     "volume_24h_fp": 545.24,
-    "volume_fp": 807.84
+    "volume_fp": 818.31
    },
    "first_play": false,
    "game": "Seattle vs San Jose",
@@ -5762,8 +5878,8 @@
    "best_price": 0.4472,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.44,
-   "clv_cents": 1.0,
+   "close_price": 0.43,
+   "clv_cents": 0.0,
    "date": "2026-12-08",
    "dir": "RAISE",
    "ex_stats": {
@@ -5825,9 +5941,9 @@
     "volume_fp": 2279.98
    },
    "ex_stats_close": {
-    "open_interest_fp": 4058.0600000000004,
+    "open_interest_fp": 4060.8,
     "volume_24h_fp": 3050.6200000000003,
-    "volume_fp": 4749.23
+    "volume_fp": 4893.51
    },
    "first_play": false,
    "game": "Vegas vs Montreal",
@@ -5878,9 +5994,9 @@
     "volume_fp": 2279.98
    },
    "ex_stats_close": {
-    "open_interest_fp": 4058.0600000000004,
+    "open_interest_fp": 4060.8,
     "volume_24h_fp": 3050.6200000000003,
-    "volume_fp": 4749.23
+    "volume_fp": 4893.51
    },
    "first_play": false,
    "game": "Vegas vs Montreal",
@@ -5931,9 +6047,9 @@
     "volume_fp": 1151.4099999999999
    },
    "ex_stats_close": {
-    "open_interest_fp": 1413.1399999999999,
+    "open_interest_fp": 1420.06,
     "volume_24h_fp": 985.14,
-    "volume_fp": 1799.9499999999998
+    "volume_fp": 1806.87
    },
    "first_play": false,
    "game": "Philadelphia vs Winnipeg",
@@ -5986,7 +6102,7 @@
    "ex_stats_close": {
     "open_interest_fp": 10635.650000000001,
     "volume_24h_fp": 3981.63,
-    "volume_fp": 10903.609999999999
+    "volume_fp": 10910.08
    },
    "first_play": false,
    "game": "New York R vs Carolina",
@@ -6143,9 +6259,9 @@
     "volume_fp": 675.18
    },
    "ex_stats_close": {
-    "open_interest_fp": 2257.69,
+    "open_interest_fp": 2272.7,
     "volume_24h_fp": 2022.4900000000002,
-    "volume_fp": 2574.9799999999996
+    "volume_fp": 2589.99
    },
    "first_play": false,
    "game": "Anaheim vs Ottawa",
@@ -6200,6 +6316,7 @@
    },
    "first_play": false,
    "game": "Golden State Warriors @ New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24e2f-f0e7-7201-a939-43b30362d78a\", \"outcome_id\": \"01a24e2f-f0e7-7201-a939-43d5772b8ae0\"}",
    "lead_min": 469,
    "league": "NBA",
@@ -6218,8 +6335,9 @@
     "market_id": "01a24e2f-f0e7-7201-a939-43b30362d78a",
     "outcome_id": "01a24e2f-f0e7-7201-a939-43d5772b8ae0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "Golden State Warriors",
    "side_label": "GSW -2.5 (2.5)",
    "side_raw": 0,
@@ -6229,7 +6347,7 @@
     "Golden State Warriors",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.47
   },
   {
@@ -6252,6 +6370,7 @@
    },
    "first_play": false,
    "game": "Golden State Warriors @ New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24e2f-f0e7-7201-a939-43b30362d78a\", \"outcome_id\": \"01a24e2f-f0e7-7201-a939-43c14a604925\"}",
    "lead_min": 469,
    "league": "NBA",
@@ -6270,8 +6389,9 @@
     "market_id": "01a24e2f-f0e7-7201-a939-43b30362d78a",
     "outcome_id": "01a24e2f-f0e7-7201-a939-43c14a604925"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "New Orleans Pelicans",
    "side_label": "NOP +2.5 (2.5)",
    "side_raw": 1,
@@ -6281,7 +6401,7 @@
     "Golden State Warriors",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": 1.08,
    "x": 0.44
   },
   {
@@ -6979,8 +7099,8 @@
    "best_price": 0.67,
    "best_price_book": "novig",
    "book": "kalshi",
-   "close_price": 0.65,
-   "clv_cents": -1.0,
+   "close_price": 0.66,
+   "clv_cents": 0.0,
    "date": "2026-12-08",
    "dir": "RAISE",
    "ex_stats": {
@@ -7032,8 +7152,8 @@
    "best_price": 0.38,
    "best_price_book": "novig",
    "book": "kalshi",
-   "close_price": 0.36,
-   "clv_cents": -1.0,
+   "close_price": 0.35,
+   "clv_cents": -2.0,
    "date": "2026-12-08",
    "dir": "RAISE",
    "ex_stats": {
@@ -7201,9 +7321,9 @@
     "volume_fp": 1147.04
    },
    "ex_stats_close": {
-    "open_interest_fp": 1413.1399999999999,
+    "open_interest_fp": 1420.06,
     "volume_24h_fp": 985.14,
-    "volume_fp": 1799.9499999999998
+    "volume_fp": 1806.87
    },
    "first_play": false,
    "game": "Philadelphia vs Winnipeg",
@@ -7254,9 +7374,9 @@
     "volume_fp": 675.18
    },
    "ex_stats_close": {
-    "open_interest_fp": 2257.69,
+    "open_interest_fp": 2272.7,
     "volume_24h_fp": 2022.4900000000002,
-    "volume_fp": 2574.9799999999996
+    "volume_fp": 2589.99
    },
    "first_play": false,
    "game": "Anaheim vs Ottawa",
@@ -7364,6 +7484,7 @@
    },
    "first_play": false,
    "game": "Golden State Warriors @ New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24e2f-f0e7-7201-a939-432d7eb523fb\", \"outcome_id\": \"01a24e2f-f0e7-7201-a939-43446b397d7a\"}",
    "lead_min": 485,
    "league": "NBA",
@@ -7382,8 +7503,9 @@
     "market_id": "01a24e2f-f0e7-7201-a939-432d7eb523fb",
     "outcome_id": "01a24e2f-f0e7-7201-a939-43446b397d7a"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "Golden State Warriors",
    "side_label": "GSW -3.5 (3.5)",
    "side_raw": 0,
@@ -7393,7 +7515,7 @@
     "Golden State Warriors",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.25
   },
   {
@@ -8216,8 +8338,8 @@
    "best_price": 0.35,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.35,
-   "clv_cents": 0.0,
+   "close_price": 0.345,
+   "clv_cents": -0.5,
    "date": "2026-12-08",
    "dir": "RAISE",
    "ex_stats": {
@@ -8624,8 +8746,8 @@
    "best_price": 0.5,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.52,
-   "clv_cents": 2.0,
+   "close_price": 0.515,
+   "clv_cents": 1.5,
    "date": "2026-12-08",
    "dir": "RAISE",
    "ex_stats": {
@@ -8675,8 +8797,8 @@
    "best_price": 0.52,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.495,
-   "clv_cents": -2.5,
+   "close_price": 0.49,
+   "clv_cents": -3.0,
    "date": "2026-12-08",
    "dir": "RAISE",
    "ex_stats": {
@@ -9177,8 +9299,8 @@
    "best_price": 0.395,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.3546,
-   "clv_cents": -4.9,
+   "close_price": 0.3521,
+   "clv_cents": -5.1,
    "date": "2026-12-08",
    "dir": "RAISE",
    "ex_stats": null,
@@ -9232,8 +9354,8 @@
     "volume": 124014.0
    },
    "ex_stats_close": {
-    "openInterest": 877715.0,
-    "volume": 924882.0
+    "openInterest": 882373.0,
+    "volume": 929540.0
    },
    "first_play": false,
    "game": "San Antonio Spurs @ Memphis Grizzlies",
@@ -9307,7 +9429,7 @@
     "outcome_id": "01a20f53-57a2-7a60-a95d-5ff12f2accc0"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "Seattle Seahawks",
    "side_label": "SEA -6.5 (-6.5)",
    "side_raw": 1,
@@ -9391,6 +9513,7 @@
    },
    "first_play": false,
    "game": "Golden State Warriors @ New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24e2f-f0e6-70a0-8aad-e7fbda3ead22\", \"outcome_id\": \"01a24e2f-f0e6-70a0-8aad-e81c7e391898\"}",
    "lead_min": 598,
    "league": "NBA",
@@ -9407,8 +9530,9 @@
     "market_id": "01a24e2f-f0e6-70a0-8aad-e7fbda3ead22",
     "outcome_id": "01a24e2f-f0e6-70a0-8aad-e81c7e391898"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "UNDER",
    "side_label": "Under 231.5 (231.5)",
    "side_raw": "UNDER",
@@ -9417,7 +9541,7 @@
     "Golden State Warriors",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 3.26
   },
   {
@@ -9541,6 +9665,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Golden State Warriors at New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 6.5, \"px_event\": 1704803589, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 605,
    "league": "NBA",
@@ -9561,8 +9686,9 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "Golden State Warriors",
    "side_label": "Golden State Warriors -6.5 (-6.5)",
    "side_raw": 0,
@@ -9572,7 +9698,7 @@
     "Golden State Warriors",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.49
   },
   {
@@ -9747,6 +9873,7 @@
    },
    "first_play": false,
    "game": "Golden State Warriors @ New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24e2f-f0e6-70a0-8aad-e82768362c08\", \"outcome_id\": \"01a24e2f-f0e6-70a0-8aad-e845be5c369c\"}",
    "lead_min": 609,
    "league": "NBA",
@@ -9765,8 +9892,9 @@
     "market_id": "01a24e2f-f0e6-70a0-8aad-e82768362c08",
     "outcome_id": "01a24e2f-f0e6-70a0-8aad-e845be5c369c"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "UNDER",
    "side_label": "Under 232.5 (232.5)",
    "side_raw": "UNDER",
@@ -9776,7 +9904,7 @@
     "Golden State Warriors",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.43
   },
   {
@@ -9799,6 +9927,7 @@
    },
    "first_play": false,
    "game": "Golden State Warriors @ New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24e2f-f0e6-70a0-8aad-e82768362c08\", \"outcome_id\": \"01a24e2f-f0e6-70a0-8aad-e83795546bf3\"}",
    "lead_min": 609,
    "league": "NBA",
@@ -9817,8 +9946,9 @@
     "market_id": "01a24e2f-f0e6-70a0-8aad-e82768362c08",
     "outcome_id": "01a24e2f-f0e6-70a0-8aad-e83795546bf3"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "OVER",
    "side_label": "Over 232.5 (232.5)",
    "side_raw": "OVER",
@@ -9828,7 +9958,7 @@
     "Golden State Warriors",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": 1.04,
    "x": 2.35
   },
   {
@@ -9901,6 +10031,7 @@
    },
    "first_play": false,
    "game": "Brooklyn Nets @ Chicago Bulls",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24e27-0b3d-7af0-9fdb-c0e10e0a861e\", \"outcome_id\": \"01a24e27-0b3d-7af0-9fdb-c0f6e4496e55\"}",
    "lead_min": 615,
    "league": "NBA",
@@ -9917,8 +10048,9 @@
     "market_id": "01a24e27-0b3d-7af0-9fdb-c0e10e0a861e",
     "outcome_id": "01a24e27-0b3d-7af0-9fdb-c0f6e4496e55"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "OVER",
    "side_label": "Over 230.5 (230.5)",
    "side_raw": "OVER",
@@ -9927,7 +10059,7 @@
     "Brooklyn Nets",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.76
   },
   {
@@ -9943,6 +10075,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Brooklyn Nets at Chicago Bulls",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 231.0, \"px_event\": 1704803587, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 618,
    "league": "NBA",
@@ -9963,8 +10096,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "UNDER",
    "side_label": "under 231 (231)",
    "side_raw": "UNDER",
@@ -9974,7 +10108,7 @@
     "Brooklyn Nets",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": 0.95,
    "x": 2.98
   },
   {
@@ -10092,6 +10226,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Brooklyn Nets at Chicago Bulls",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 231.0, \"px_event\": 1704803587, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 629,
    "league": "NBA",
@@ -10112,8 +10247,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "OVER",
    "side_label": "over 231 (231)",
    "side_raw": "OVER",
@@ -10123,7 +10259,7 @@
     "Brooklyn Nets",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.42
   },
   {
@@ -10165,7 +10301,7 @@
     "outcome_id": "01a20f53-57a2-7a60-a95d-600c145c3950"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "Dallas Cowboys",
    "side_label": "DAL +6.5 (-6.5)",
    "side_raw": 0,
@@ -10198,6 +10334,7 @@
    },
    "first_play": false,
    "game": "Brooklyn Nets @ Chicago Bulls",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24e27-0b3d-7af0-9fdb-c0e10e0a861e\", \"outcome_id\": \"01a24e27-0b3d-7af0-9fdb-c10feee8907d\"}",
    "lead_min": 635,
    "league": "NBA",
@@ -10216,8 +10353,9 @@
     "market_id": "01a24e27-0b3d-7af0-9fdb-c0e10e0a861e",
     "outcome_id": "01a24e27-0b3d-7af0-9fdb-c10feee8907d"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "UNDER",
    "side_label": "Under 230.5 (230.5)",
    "side_raw": "UNDER",
@@ -10227,7 +10365,7 @@
     "Brooklyn Nets",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": 0.98,
    "x": 2.07
   },
   {
@@ -10250,6 +10388,7 @@
    },
    "first_play": false,
    "game": "Brooklyn Nets @ Chicago Bulls",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24e27-0b34-7b60-87c2-5cf7164f75c7\", \"outcome_id\": \"01a24e27-0b34-7b60-87c2-5d1d86f1202d\"}",
    "lead_min": 639,
    "league": "NBA",
@@ -10268,8 +10407,9 @@
     "market_id": "01a24e27-0b34-7b60-87c2-5cf7164f75c7",
     "outcome_id": "01a24e27-0b34-7b60-87c2-5d1d86f1202d"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "Brooklyn Nets",
    "side_label": "BKN +3.5 (-3.5)",
    "side_raw": 0,
@@ -10279,7 +10419,7 @@
     "Brooklyn Nets",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": 0.96,
    "x": 2.0
   },
   {
@@ -10295,6 +10435,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Golden State Warriors at New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 6.5, \"px_event\": 1704803589, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 644,
    "league": "NBA",
@@ -10315,8 +10456,9 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "New Orleans Pelicans",
    "side_label": "New Orleans Pelicans +6.5 (+6.5)",
    "side_raw": 1,
@@ -10326,7 +10468,7 @@
     "Golden State Warriors",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": 0.6,
    "x": 0.49
   },
   {
@@ -10451,6 +10593,7 @@
    },
    "first_play": false,
    "game": "Brooklyn Nets @ Chicago Bulls",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24e27-0b34-7b60-87c2-5cf7164f75c7\", \"outcome_id\": \"01a24e27-0b34-7b60-87c2-5d0ee98ea1bf\"}",
    "lead_min": 655,
    "league": "NBA",
@@ -10469,8 +10612,9 @@
     "market_id": "01a24e27-0b34-7b60-87c2-5cf7164f75c7",
     "outcome_id": "01a24e27-0b34-7b60-87c2-5d0ee98ea1bf"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "Chicago Bulls",
    "side_label": "CHI -3.5 (-3.5)",
    "side_raw": 1,
@@ -10480,7 +10624,7 @@
     "Brooklyn Nets",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.08
   },
   {
@@ -10496,6 +10640,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Brooklyn Nets at Chicago Bulls",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 230.5, \"px_event\": 1704803587, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 659,
    "league": "NBA",
@@ -10516,8 +10661,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "OVER",
    "side_label": "over 230.5 (230.5)",
    "side_raw": "OVER",
@@ -10527,7 +10673,7 @@
     "Brooklyn Nets",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.86
   },
   {
@@ -10543,6 +10689,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Brooklyn Nets at Chicago Bulls",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 230.5, \"px_event\": 1704803587, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 659,
    "league": "NBA",
@@ -10563,8 +10710,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "UNDER",
    "side_label": "under 230.5 (230.5)",
    "side_raw": "UNDER",
@@ -10574,7 +10722,7 @@
     "Brooklyn Nets",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": 1.0,
    "x": 3.59
   },
   {
@@ -10694,8 +10842,8 @@
     "volume": 124014.0
    },
    "ex_stats_close": {
-    "openInterest": 877715.0,
-    "volume": 924882.0
+    "openInterest": 882373.0,
+    "volume": 929540.0
    },
    "first_play": true,
    "game": "San Antonio Spurs @ Memphis Grizzlies",
@@ -10750,6 +10898,7 @@
    },
    "first_play": false,
    "game": "Golden State Warriors @ New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24e2f-f0e7-7201-a939-43b30362d78a\", \"outcome_id\": \"01a24e2f-f0e7-7201-a939-43d5772b8ae0\"}",
    "lead_min": 675,
    "league": "NBA",
@@ -10768,8 +10917,9 @@
     "market_id": "01a24e2f-f0e7-7201-a939-43b30362d78a",
     "outcome_id": "01a24e2f-f0e7-7201-a939-43d5772b8ae0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "Golden State Warriors",
    "side_label": "GSW -2.5 (2.5)",
    "side_raw": 0,
@@ -10779,7 +10929,7 @@
     "Golden State Warriors",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.18
   },
   {
@@ -10816,6 +10966,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Washington Capitals",
    "side_label": "Washington Capitals",
    "side_raw": 0,
@@ -11090,6 +11241,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Golden State Warriors at New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704803589, \"px_market\": 219, \"side\": \"1\"}",
    "lead_min": 729,
    "league": "NBA",
@@ -11110,8 +11262,9 @@
     "px_market": 219,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "New Orleans Pelicans",
    "side_label": "New Orleans Pelicans",
    "side_raw": 1,
@@ -11121,7 +11274,7 @@
     "Golden State Warriors",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.1
   },
   {
@@ -11130,8 +11283,8 @@
    "best_price": 0.355,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.35,
-   "clv_cents": -0.5,
+   "close_price": 0.345,
+   "clv_cents": -1.0,
    "date": "2026-12-08",
    "dir": "DROP",
    "ex_stats": {
@@ -11242,7 +11395,7 @@
    },
    "ex_stats_close": {
     "openInterest": 124156.0,
-    "volume": 134356.0
+    "volume": 134771.0
    },
    "first_play": true,
    "game": "New York Rangers @ Carolina Hurricanes",
@@ -11290,6 +11443,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Brooklyn Nets at Chicago Bulls",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 6.5, \"px_event\": 1704803587, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 749,
    "league": "NBA",
@@ -11310,8 +11464,9 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "Brooklyn Nets",
    "side_label": "Brooklyn Nets +6.5 (+6.5)",
    "side_raw": 0,
@@ -11321,7 +11476,7 @@
     "Brooklyn Nets",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": 0.61,
    "x": 3.35
   },
   {
@@ -11388,6 +11543,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Golden State Warriors at New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704803589, \"px_market\": 219, \"side\": \"0\"}",
    "lead_min": 765,
    "league": "NBA",
@@ -11408,8 +11564,9 @@
     "px_market": 219,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "Golden State Warriors",
    "side_label": "Golden State Warriors",
    "side_raw": 0,
@@ -11419,7 +11576,7 @@
     "Golden State Warriors",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": 0.71,
    "x": 2.03
   },
   {
@@ -11435,6 +11592,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Golden State Warriors at New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 6.5, \"px_event\": 1704803589, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 769,
    "league": "NBA",
@@ -11455,8 +11613,9 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "Golden State Warriors",
    "side_label": "Golden State Warriors -6.5 (-6.5)",
    "side_raw": 0,
@@ -11466,7 +11625,7 @@
     "Golden State Warriors",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.01
   },
   {
@@ -11654,6 +11813,7 @@
     "side": "OVER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "over 6.5 (6.5)",
    "side_raw": "OVER",
@@ -11700,6 +11860,7 @@
     "side": "UNDER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "under 6.5 (6.5)",
    "side_raw": "UNDER",
@@ -11781,6 +11942,7 @@
    },
    "first_play": false,
    "game": "Brooklyn Nets @ Chicago Bulls",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24e27-0b34-7b60-87c2-5cf7164f75c7\", \"outcome_id\": \"01a24e27-0b34-7b60-87c2-5d1d86f1202d\"}",
    "lead_min": 795,
    "league": "NBA",
@@ -11799,8 +11961,9 @@
     "market_id": "01a24e27-0b34-7b60-87c2-5cf7164f75c7",
     "outcome_id": "01a24e27-0b34-7b60-87c2-5d1d86f1202d"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "Brooklyn Nets",
    "side_label": "BKN +3.5 (-3.5)",
    "side_raw": 0,
@@ -11810,7 +11973,7 @@
     "Brooklyn Nets",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": 0.96,
    "x": 0.38
   },
   {
@@ -11833,6 +11996,7 @@
    },
    "first_play": false,
    "game": "Golden State Warriors @ New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24e2f-f0e7-7201-a939-432d7eb523fb\", \"outcome_id\": \"01a24e2f-f0e7-7201-a939-43446b397d7a\"}",
    "lead_min": 795,
    "league": "NBA",
@@ -11851,8 +12015,9 @@
     "market_id": "01a24e2f-f0e7-7201-a939-432d7eb523fb",
     "outcome_id": "01a24e2f-f0e7-7201-a939-43446b397d7a"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "Golden State Warriors",
    "side_label": "GSW -3.5 (3.5)",
    "side_raw": 0,
@@ -11862,7 +12027,7 @@
     "Golden State Warriors",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.27
   },
   {
@@ -11885,6 +12050,7 @@
    },
    "first_play": false,
    "game": "Golden State Warriors @ New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24e2f-f0e6-70a0-8aad-e82768362c08\", \"outcome_id\": \"01a24e2f-f0e6-70a0-8aad-e845be5c369c\"}",
    "lead_min": 795,
    "league": "NBA",
@@ -11903,8 +12069,9 @@
     "market_id": "01a24e2f-f0e6-70a0-8aad-e82768362c08",
     "outcome_id": "01a24e2f-f0e6-70a0-8aad-e845be5c369c"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "UNDER",
    "side_label": "Under 232.5 (232.5)",
    "side_raw": "UNDER",
@@ -11914,7 +12081,7 @@
     "Golden State Warriors",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.29
   },
   {
@@ -11937,6 +12104,7 @@
    },
    "first_play": true,
    "game": "Golden State Warriors @ New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24e2f-f0e6-70a0-8aad-e82768362c08\", \"outcome_id\": \"01a24e2f-f0e6-70a0-8aad-e83795546bf3\"}",
    "lead_min": 795,
    "league": "NBA",
@@ -11955,8 +12123,9 @@
     "market_id": "01a24e2f-f0e6-70a0-8aad-e82768362c08",
     "outcome_id": "01a24e2f-f0e6-70a0-8aad-e83795546bf3"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "OVER",
    "side_label": "Over 232.5 (232.5)",
    "side_raw": "OVER",
@@ -11966,7 +12135,7 @@
     "Golden State Warriors",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": 1.05,
    "x": 0.2
   },
   {
@@ -12219,6 +12388,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Vancouver Canucks",
    "side_label": "Vancouver Canucks",
    "side_raw": 1,
@@ -12270,6 +12440,7 @@
     "outcome_id": "01a24407-0659-7331-bfa6-37791f02b6a7"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Washington Capitals",
    "side_label": "WSH (0)",
    "side_raw": 0,
@@ -12393,6 +12564,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Golden State Warriors at New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 231.5, \"px_event\": 1704803589, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 809,
    "league": "NBA",
@@ -12413,8 +12585,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "OVER",
    "side_label": "over 231.5 (231.5)",
    "side_raw": "OVER",
@@ -12424,7 +12597,7 @@
     "Golden State Warriors",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": 0.95,
    "x": 2.47
   },
   {
@@ -12691,7 +12864,7 @@
    },
    "ex_stats_close": {
     "openInterest": 124156.0,
-    "volume": 134356.0
+    "volume": 134771.0
    },
    "first_play": false,
    "game": "New York Rangers @ Carolina Hurricanes",
@@ -12997,6 +13170,7 @@
    "ex_stats": null,
    "first_play": true,
    "game": "Golden State Warriors at New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 231.5, \"px_event\": 1704803589, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 889,
    "league": "NBA",
@@ -13017,8 +13191,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "UNDER",
    "side_label": "under 231.5 (231.5)",
    "side_raw": "UNDER",
@@ -13028,7 +13203,7 @@
     "Golden State Warriors",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.34
   },
   {
@@ -13256,6 +13431,7 @@
    },
    "first_play": false,
    "game": "Golden State Warriors @ New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24e2f-f0e6-70a0-8aad-e7fbda3ead22\", \"outcome_id\": \"01a24e2f-f0e6-70a0-8aad-e81c7e391898\"}",
    "lead_min": 915,
    "league": "NBA",
@@ -13274,8 +13450,9 @@
     "market_id": "01a24e2f-f0e6-70a0-8aad-e7fbda3ead22",
     "outcome_id": "01a24e2f-f0e6-70a0-8aad-e81c7e391898"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "UNDER",
    "side_label": "Under 231.5 (231.5)",
    "side_raw": "UNDER",
@@ -13285,7 +13462,7 @@
     "Golden State Warriors",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.45
   },
   {
@@ -13301,6 +13478,7 @@
    "ex_stats": null,
    "first_play": true,
    "game": "Golden State Warriors at New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 231.5, \"px_event\": 1704803589, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 925,
    "league": "NBA",
@@ -13321,8 +13499,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "UNDER",
    "side_label": "under 231.5 (231.5)",
    "side_raw": "UNDER",
@@ -13332,7 +13511,7 @@
     "Golden State Warriors",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.27
   },
   {
@@ -13355,6 +13534,7 @@
    },
    "first_play": true,
    "game": "Golden State Warriors @ New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24e2f-f0e6-70a0-8aad-e7fbda3ead22\", \"outcome_id\": \"01a24e2f-f0e6-70a0-8aad-e802929bf259\"}",
    "lead_min": 925,
    "league": "NBA",
@@ -13373,8 +13553,9 @@
     "market_id": "01a24e2f-f0e6-70a0-8aad-e7fbda3ead22",
     "outcome_id": "01a24e2f-f0e6-70a0-8aad-e802929bf259"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "OVER",
    "side_label": "Over 231.5 (231.5)",
    "side_raw": "OVER",
@@ -13384,7 +13565,7 @@
     "Golden State Warriors",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": 0.96,
    "x": 7.84
   },
   {
@@ -13444,8 +13625,8 @@
    "best_price": 0.5,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.52,
-   "clv_cents": 2.0,
+   "close_price": 0.515,
+   "clv_cents": 1.5,
    "date": "2026-12-08",
    "dir": "DROP",
    "ex_stats": {
@@ -13505,7 +13686,7 @@
    },
    "ex_stats_close": {
     "openInterest": 124156.0,
-    "volume": 134356.0
+    "volume": 134771.0
    },
    "first_play": false,
    "game": "New York Rangers @ Carolina Hurricanes",
@@ -14005,8 +14186,8 @@
    "best_price": 0.5,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.475,
-   "clv_cents": -2.5,
+   "close_price": 0.465,
+   "clv_cents": -3.5,
    "date": "2026-12-08",
    "dir": "DROP",
    "ex_stats": {
@@ -14314,8 +14495,8 @@
    "best_price": 0.5,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.475,
-   "clv_cents": -2.5,
+   "close_price": 0.465,
+   "clv_cents": -3.5,
    "date": "2026-12-08",
    "dir": "RAISE",
    "ex_stats": {
@@ -14568,8 +14749,8 @@
    "best_price": 0.5673,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.545,
-   "clv_cents": -2.5,
+   "close_price": 0.54,
+   "clv_cents": -3.0,
    "date": "2026-12-08",
    "dir": "DROP",
    "ex_stats": {
@@ -14680,7 +14861,7 @@
    },
    "ex_stats_close": {
     "openInterest": 124156.0,
-    "volume": 134356.0
+    "volume": 134771.0
    },
    "first_play": true,
    "game": "New York Rangers @ Carolina Hurricanes",
@@ -14749,7 +14930,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "Dallas Cowboys",
    "side_label": "Dallas Cowboys +6.5 (+6.5)",
    "side_raw": 0,
@@ -14796,7 +14977,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "Seattle Seahawks",
    "side_label": "Seattle Seahawks -6.5 (-6.5)",
    "side_raw": 1,
@@ -14822,6 +15003,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Golden State Warriors at New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704803589, \"px_market\": 219, \"side\": \"0\"}",
    "lead_min": 1079,
    "league": "NBA",
@@ -14842,8 +15024,9 @@
     "px_market": 219,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "Golden State Warriors",
    "side_label": "Golden State Warriors",
    "side_raw": 0,
@@ -14853,7 +15036,7 @@
     "Golden State Warriors",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": 0.72,
    "x": 0.46
   },
   {
@@ -14993,7 +15176,7 @@
     "outcome_id": "01a20f53-57a2-7a60-a95d-5f90848c62f3"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "Seattle Seahawks",
    "side_label": "SEA (0)",
    "side_raw": 1,
@@ -15122,6 +15305,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Golden State Warriors at New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 7.0, \"px_event\": 1704803589, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 1165,
    "league": "NBA",
@@ -15142,8 +15326,9 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "New Orleans Pelicans",
    "side_label": "New Orleans Pelicans +7 (+7)",
    "side_raw": 1,
@@ -15153,7 +15338,7 @@
     "Golden State Warriors",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": 0.54,
    "x": 7.19
   },
   {
@@ -15218,6 +15403,7 @@
    "ex_stats": null,
    "first_play": true,
    "game": "Brooklyn Nets at Chicago Bulls",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 227.0, \"px_event\": 1704803587, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 1179,
    "league": "NBA",
@@ -15238,8 +15424,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "OVER",
    "side_label": "over 227 (227)",
    "side_raw": "OVER",
@@ -15249,7 +15436,7 @@
     "Brooklyn Nets",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 19.33
   },
   {
@@ -15265,6 +15452,7 @@
    "ex_stats": null,
    "first_play": true,
    "game": "Brooklyn Nets at Chicago Bulls",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 227.0, \"px_event\": 1704803587, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 1179,
    "league": "NBA",
@@ -15285,8 +15473,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "UNDER",
    "side_label": "under 227 (227)",
    "side_raw": "UNDER",
@@ -15296,7 +15485,7 @@
     "Brooklyn Nets",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": 0.98,
    "x": 20.8
   },
   {
@@ -15733,6 +15922,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Brooklyn Nets at Chicago Bulls",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704803587, \"px_market\": 219, \"side\": \"0\"}",
    "lead_min": 1205,
    "league": "NBA",
@@ -15753,8 +15943,9 @@
     "px_market": 219,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "Brooklyn Nets",
    "side_label": "Brooklyn Nets",
    "side_raw": 0,
@@ -15764,7 +15955,7 @@
     "Brooklyn Nets",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": 1.38,
    "x": 2.32
   },
   {
@@ -16010,7 +16201,7 @@
     "market_ticker": "KXNFLGAME-26DEC07DALSEA-DAL"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "Dallas",
    "side_label": "Dallas",
    "side_raw": 0,
@@ -16118,7 +16309,7 @@
     "outcome_id": "01a20f53-57a2-7a60-a95d-5fadd3d631d3"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "Dallas Cowboys",
    "side_label": "DAL (0)",
    "side_raw": 0,
@@ -16170,7 +16361,7 @@
     "outcome_id": "01a20f53-57a2-7a60-a95d-5f90848c62f3"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "Seattle Seahawks",
    "side_label": "SEA (0)",
    "side_raw": 1,
@@ -16252,6 +16443,7 @@
    },
    "first_play": true,
    "game": "Golden State Warriors @ New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a243d0-6334-7b63-899d-d0b11560f248\", \"outcome_id\": \"01a243d0-6334-7b63-899d-d0c65219a245\"}",
    "lead_min": 1385,
    "league": "NBA",
@@ -16270,8 +16462,9 @@
     "market_id": "01a243d0-6334-7b63-899d-d0b11560f248",
     "outcome_id": "01a243d0-6334-7b63-899d-d0c65219a245"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "New Orleans Pelicans",
    "side_label": "NOP (0)",
    "side_raw": 1,
@@ -16281,7 +16474,7 @@
     "Golden State Warriors",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.31
   },
   {
@@ -16527,6 +16720,7 @@
    },
    "first_play": true,
    "game": "Brooklyn Nets @ Chicago Bulls",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a243d0-6279-7ce0-81ed-4aeeede78e36\", \"outcome_id\": \"01a243d0-6279-7ce0-81ed-4b0fd8650064\"}",
    "lead_min": 1399,
    "league": "NBA",
@@ -16545,8 +16739,9 @@
     "market_id": "01a243d0-6279-7ce0-81ed-4aeeede78e36",
     "outcome_id": "01a243d0-6279-7ce0-81ed-4b0fd8650064"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "Brooklyn Nets",
    "side_label": "BKN (0)",
    "side_raw": 0,
@@ -16556,7 +16751,7 @@
     "Brooklyn Nets",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": 1.38,
    "x": 2.64
   },
   {
@@ -16580,6 +16775,7 @@
    },
    "first_play": true,
    "game": "Brooklyn Nets @ Chicago Bulls",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a243d0-6279-7ce0-81ed-4aeeede78e36\", \"outcome_id\": \"01a243d0-6279-7ce0-81ed-4af444853750\"}",
    "lead_min": 1399,
    "league": "NBA",
@@ -16598,8 +16794,9 @@
     "market_id": "01a243d0-6279-7ce0-81ed-4aeeede78e36",
     "outcome_id": "01a243d0-6279-7ce0-81ed-4af444853750"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-08T04:00:31Z",
    "side": "Chicago Bulls",
    "side_label": "CHI (0)",
    "side_raw": 1,
@@ -16609,7 +16806,7 @@
     "Brooklyn Nets",
     "Chicago Bulls"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.08
   },
   {
@@ -16870,7 +17067,7 @@
     "outcome_id": "01a243d0-6334-7b63-899d-d0dd224697c5"
    },
    "result": null,
-   "settle_tries": 11,
+   "settle_tries": 12,
    "side": "Golden State Warriors",
    "side_label": "GSW (0)",
    "side_raw": 0,
@@ -17239,7 +17436,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "OVER",
    "side_label": "over 51.5 (51.5)",
    "side_raw": "OVER",
@@ -17286,7 +17483,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "UNDER",
    "side_label": "under 51.5 (51.5)",
    "side_raw": "UNDER",
@@ -17333,7 +17530,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "Seattle Seahawks",
    "side_label": "Seattle Seahawks -7 (-7)",
    "side_raw": 1,
@@ -17380,7 +17577,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "Dallas Cowboys",
    "side_label": "Dallas Cowboys",
    "side_raw": 0,
@@ -17427,7 +17624,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "Seattle Seahawks",
    "side_label": "Seattle Seahawks",
    "side_raw": 1,
@@ -17474,7 +17671,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "Seattle Seahawks",
    "side_label": "Seattle Seahawks -7 (-7)",
    "side_raw": 1,
@@ -17521,7 +17718,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "Dallas Cowboys",
    "side_label": "Dallas Cowboys +7 (+7)",
    "side_raw": 0,
@@ -17941,6 +18138,7 @@
     "market_ticker": "KXNHLTOTAL-26DEC07WSHVAN-7"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "NOT Over 6.5 goals scored",
    "side_raw": "UNDER",
@@ -17995,6 +18193,7 @@
     "market_ticker": "KXNHLTOTAL-26DEC07WSHVAN-7"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 6.5 goals scored",
    "side_raw": "OVER",
@@ -18095,6 +18294,7 @@
     "outcome_id": "01a24407-0659-7331-bfa6-371664bd9fb2"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Washington Capitals",
    "side_label": "WSH -1.5 (1.5)",
    "side_raw": 0,
@@ -19098,7 +19298,7 @@
     "outcome_id": "01a20f53-57a2-7a60-a95d-603eb1e52bd3"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "UNDER",
    "side_label": "Under 51.5 (51.5)",
    "side_raw": "UNDER",
@@ -19150,7 +19350,7 @@
     "outcome_id": "01a20f53-57a2-7a60-a95d-5ff12f2accc0"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "Seattle Seahawks",
    "side_label": "SEA -6.5 (-6.5)",
    "side_raw": 1,
@@ -19354,7 +19554,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "Dallas Cowboys",
    "side_label": "Dallas Cowboys +6.5 (+6.5)",
    "side_raw": 0,
@@ -19463,6 +19663,7 @@
     "market_ticker": "KXNHLSPREAD-26DEC07WSHVAN-WSH2"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Washington",
    "side_label": "Washington wins by over 1.5 goals",
    "side_raw": 0,
@@ -19517,6 +19718,7 @@
     "market_ticker": "KXNHLGAME-26DEC07WSHVAN-VAN"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Vancouver",
    "side_label": "Vancouver",
    "side_raw": 1,
@@ -19832,6 +20034,7 @@
     "market_ticker": "KXNHLGAME-26DEC07WSHVAN-WSH"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Washington",
    "side_label": "Washington",
    "side_raw": 0,
@@ -21256,6 +21459,7 @@
     "market_ticker": "KXNHLSPREAD-26DEC07WSHVAN-WSH2"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Vancouver",
    "side_label": "NOT Washington wins by over 1.5 goals",
    "side_raw": 1,
@@ -21307,6 +21511,7 @@
     "outcome_id": "01a24407-0659-7331-bfa6-3769ba1e99e4"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Vancouver Canucks",
    "side_label": "VAN (0)",
    "side_raw": 1,
@@ -21358,6 +21563,7 @@
     "outcome_id": "01a24407-0659-7331-bfa6-37012caff3a2"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Vancouver Canucks",
    "side_label": "VAN +1.5 (1.5)",
    "side_raw": 1,
@@ -21464,6 +21670,7 @@
     "outcome_id": "01a24407-065a-7df3-be90-bb0e4ba3c5ac"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 6.5 (6.5)",
    "side_raw": "UNDER",
@@ -21569,6 +21776,7 @@
     "outcome_id": "01a24407-065a-7df3-be90-baf66371fd57"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 6.5 (6.5)",
    "side_raw": "OVER",
@@ -21667,6 +21875,7 @@
     "outcome_id": "01a24407-0659-7331-bfa6-37791f02b6a7"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Washington Capitals",
    "side_label": "WSH (0)",
    "side_raw": 0,
@@ -22136,7 +22345,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "OVER",
    "side_label": "over 51.5 (51.5)",
    "side_raw": "OVER",
@@ -22986,6 +23195,7 @@
     "market_ticker": "KXNHLSPREAD-26DEC07WSHVAN-WSH2"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Vancouver",
    "side_label": "NOT Washington wins by over 1.5 goals",
    "side_raw": 1,
@@ -23092,7 +23302,7 @@
     "outcome_id": "01a243d0-6279-7ce0-81ed-4af444853750"
    },
    "result": null,
-   "settle_tries": 11,
+   "settle_tries": 12,
    "side": "Chicago Bulls",
    "side_label": "CHI (0)",
    "side_raw": 1,
@@ -23144,7 +23354,7 @@
     "outcome_id": "01a243d0-6334-7b63-899d-d0dd224697c5"
    },
    "result": null,
-   "settle_tries": 11,
+   "settle_tries": 12,
    "side": "Golden State Warriors",
    "side_label": "GSW (0)",
    "side_raw": 0,
@@ -23196,7 +23406,7 @@
     "outcome_id": "01a243d0-6334-7b63-899d-d0c65219a245"
    },
    "result": null,
-   "settle_tries": 11,
+   "settle_tries": 12,
    "side": "New Orleans Pelicans",
    "side_label": "NOP (0)",
    "side_raw": 1,
@@ -23575,6 +23785,7 @@
     "market_ticker": "KXNHLTOTAL-26DEC07WSHVAN-7"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 6.5 goals scored",
    "side_raw": "OVER",
@@ -23629,6 +23840,7 @@
     "market_ticker": "KXNHLSPREAD-26DEC07WSHVAN-WSH2"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Washington",
    "side_label": "Washington wins by over 1.5 goals",
    "side_raw": 0,
@@ -24061,7 +24273,7 @@
     "outcome_id": "01a243d0-6279-7ce0-81ed-4b0fd8650064"
    },
    "result": null,
-   "settle_tries": 11,
+   "settle_tries": 12,
    "side": "Brooklyn Nets",
    "side_label": "BKN (0)",
    "side_raw": 0,
@@ -28341,6 +28553,7 @@
     "outcome_id": "01a24407-065a-7df3-be90-bb0e4ba3c5ac"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 6.5 (6.5)",
    "side_raw": "UNDER",
@@ -28392,6 +28605,7 @@
     "outcome_id": "01a24407-065a-7df3-be90-baf66371fd57"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 6.5 (6.5)",
    "side_raw": "OVER",
