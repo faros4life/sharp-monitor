@@ -51,6 +51,11 @@
     "volume_24h_fp": 0.0,
     "volume_fp": 13.1
    },
+   "ex_stats_close": {
+    "open_interest_fp": 5204.75,
+    "volume_24h_fp": 3960.6099999999997,
+    "volume_fp": 5472.71
+   },
    "ex_stats_first": {
     "open_interest_fp": 5165.45,
     "volume_24h_fp": 3960.6099999999997,
@@ -257,6 +262,11 @@
     "open_interest_fp": 5.31,
     "volume_24h_fp": 0.0,
     "volume_fp": 5.31
+   },
+   "ex_stats_close": {
+    "open_interest_fp": 3960.5600000000004,
+    "volume_24h_fp": 3485.2300000000005,
+    "volume_fp": 4055.79
    },
    "ex_stats_first": {
     "open_interest_fp": 3955.25,
@@ -692,9 +702,9 @@
     "volume_fp": 127.19
    },
    "ex_stats_close": {
-    "open_interest_fp": 251324.84999999998,
+    "open_interest_fp": 256686.82,
     "volume_24h_fp": 248179.81,
-    "volume_fp": 256993.63
+    "volume_fp": 267535.74
    },
    "ex_stats_first": {
     "open_interest_fp": 237843.14,
@@ -915,6 +925,7 @@
     "volume_fp": 297999.47
    },
    "fade_price": 0.48,
+   "fade_units": 1.01,
    "first_seen_utc": "2026-12-08T00:51:12Z",
    "game": "Golden State vs New Orleans: Spread",
    "game_surge_books": [],
@@ -1037,14 +1048,15 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNBASPREAD-26DEC07GSWNOP-GSW3"
    },
-   "result": null,
+   "result": "L",
    "rule_met": true,
    "second_book": [
     "novig"
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 10,
+   "settle_tries": 11,
+   "settled_utc": "2026-12-08T03:50:22Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Golden State",
@@ -1062,7 +1074,7 @@
     "New Orleans"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-08T00:15:08Z",
@@ -1116,9 +1128,9 @@
     "volume_fp": 5.17
    },
    "ex_stats_close": {
-    "open_interest_fp": 2079.31,
+    "open_interest_fp": 2239.02,
     "volume_24h_fp": 1849.98,
-    "volume_fp": 2396.6
+    "volume_fp": 2556.31
    },
    "ex_stats_first": {
     "open_interest_fp": 1483.81,
@@ -1730,6 +1742,7 @@
     "volume_fp": 268632.73
    },
    "fade_price": 0.57,
+   "fade_units": 0.7,
    "first_seen_utc": "2026-12-07T23:10:22Z",
    "game": "Golden State vs New Orleans",
    "game_surge_books": [],
@@ -1869,14 +1882,15 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNBAGAME-26DEC07GSWNOP-NOP"
    },
-   "result": null,
+   "result": "L",
    "rule_met": true,
    "second_book": [
     "prophetx"
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 10,
+   "settle_tries": 11,
+   "settled_utc": "2026-12-08T03:50:22Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "New Orleans",
@@ -1893,7 +1907,7 @@
     "New Orleans"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-07T23:07:03Z",
@@ -2449,7 +2463,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 7,
+   "settle_tries": 8,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Dallas Cowboys",
@@ -2665,7 +2679,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Chicago Bulls",
@@ -2961,6 +2975,7 @@
     "volume_fp": 14913.89
    },
    "fade_price": 0.53,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-07T18:41:25Z",
    "game": "Golden State vs New Orleans: Spread",
    "game_surge_books": [],
@@ -3083,12 +3098,13 @@
     "kalshi_side": "no",
     "market_ticker": "KXNBASPREAD-26DEC07GSWNOP-GSW3"
    },
-   "result": null,
+   "result": "W",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 10,
+   "settle_tries": 11,
+   "settled_utc": "2026-12-08T03:50:22Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "New Orleans",
@@ -3103,7 +3119,7 @@
     "New Orleans"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 1.08
   },
   {
    "alerted_utc": "2026-12-07T17:45:12Z",
@@ -4183,7 +4199,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 7,
+   "settle_tries": 8,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Dallas Cowboys",
@@ -4397,7 +4413,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 7,
+   "settle_tries": 8,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Dallas Cowboys",
@@ -4468,9 +4484,9 @@
     "volume_fp": 257.7
    },
    "ex_stats_close": {
-    "open_interest_fp": 89928.12,
+    "open_interest_fp": 94779.23999999999,
     "volume_24h_fp": 100542.67000000001,
-    "volume_fp": 122651.83
+    "volume_fp": 127846.75
    },
    "ex_stats_first": {
     "open_interest_fp": 49221.5,
@@ -5044,7 +5060,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 7,
+   "settle_tries": 8,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Seattle Seahawks",
@@ -5680,7 +5696,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 7,
+   "settle_tries": 8,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Dallas Cowboys",
@@ -5880,7 +5896,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 7,
+   "settle_tries": 8,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Seattle Seahawks",
@@ -6097,7 +6113,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 7,
+   "settle_tries": 8,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "UNDER",
@@ -6571,6 +6587,7 @@
     "volume_fp": 21541.54
    },
    "fade_price": 0.42,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-07T02:35:05Z",
    "game": "Golden State vs New Orleans",
    "game_surge_books": [
@@ -6695,12 +6712,13 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNBAGAME-26DEC07GSWNOP-GSW"
    },
-   "result": null,
+   "result": "W",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 10,
+   "settle_tries": 11,
+   "settled_utc": "2026-12-08T03:50:22Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Golden State",
@@ -6715,7 +6733,7 @@
     "New Orleans"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.69
   },
   {
    "alerted_utc": "2026-12-07T02:32:05Z",
@@ -9812,7 +9830,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 7,
+   "settle_tries": 8,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Seattle Seahawks",
@@ -12879,7 +12897,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 7,
+   "settle_tries": 8,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "OVER",
@@ -16453,7 +16471,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 7,
+   "settle_tries": 8,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Seattle Seahawks",
@@ -19163,7 +19181,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 7,
+   "settle_tries": 8,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Seattle",
@@ -22863,7 +22881,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 7,
+   "settle_tries": 8,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Dallas",
