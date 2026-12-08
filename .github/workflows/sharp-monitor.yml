@@ -44,7 +44,7 @@ jobs:
           RECAP_REPLAY_HOURS: ${{ vars.RECAP_REPLAY_HOURS }}
           LATE_MINUTES: ${{ vars.LATE_MINUTES }}
           LATE_MODE: ${{ vars.LATE_MODE }}
-          ACTIVE_START_ET: "6"
+          ACTIVE_START_ET: "0"   # Dec 8 (Peter): Lane 1 feed 24/7; manual Hard Rock alerts + recap stay 6 AM-midnight (MANUAL_START_ET)
           # Dec 6 (Peter: "we are doing it now"): a pass every minute - see monitor_loop.sh
           MIN_INTERVAL_MIN: "1"
           GH_TOKEN: ${{ github.token }}

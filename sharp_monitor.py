@@ -65,6 +65,15 @@ WINDOW_H = float(os.environ.get("MOVE_WINDOW_HOURS", "") or "2")   # compare aga
 MIN_EDGE = float(os.environ.get("MIN_EDGE", "") or "0.02")
 ACTIVE_START_ET = int(os.environ.get("ACTIVE_START_ET", "") or "9")  # only poll 9am..midnight ET
 ACTIVE_END_ET = int(os.environ.get("ACTIVE_END_ET", "") or "24")
+# Dec 8 (Peter: Lane 1 24/7, "HR1 alerts held to 6 AM-midnight"): the feed may poll around the clock, but the MANUAL
+# Hard Rock pushes (HR1, the Hard Rock edge ping) and the morning recap stay inside MANUAL_START_ET-midnight. Bot plays
+# are never held - they need nobody awake.
+MANUAL_START_ET = int(os.environ.get("MANUAL_START_ET", "") or "6")
+
+
+def manual_quiet(n=None):
+    """True between midnight and MANUAL_START_ET New York time: no manual Hard Rock push, no recap."""
+    return (n or now_utc()).astimezone(ET).hour < MANUAL_START_ET
 RESERVE = int(os.environ.get("CREDIT_RESERVE", "") or "15")          # never spend below this
 MIN_INTERVAL = float(os.environ.get("MIN_INTERVAL_MIN", "") or "5")  # fastest polling per sport
 # Dec 5 (Peter: "Fix"): runs are dispatched every 5 minutes, but last_poll is stamped AFTER each sport's fetch and the
@@ -1842,8 +1851,10 @@ def run():
         print("Outside active hours; graded finished games only.")
         return
     settle_pending(st, n)  # final scores + W/L for finished games
-    recap(st, n)  # once a day: how yesterday's alerts did (W/L, score, closing line)
-    weekly_recap(st, n)  # Mondays: last Monday-Sunday totals
+    if not manual_quiet(n):   # Dec 8: the feed now polls 24/7; the once-a-day recap still waits for the morning
+        recap(st, n)  # once a day: how yesterday's alerts did (W/L, score, closing line)
+    if not manual_quiet(n):   # Dec 8: the Monday recap also waits for the morning now that the feed runs 24/7
+        weekly_recap(st, n)  # Mondays: last Monday-Sunday totals
 
     # Free endpoints: which sports are in season, and which have games soon.
     sports, _ = http_get("/sports", {})
@@ -2020,6 +2031,17 @@ def run():
                     if hr1_pass:
                         print(f"HR1 PASS, not pushed (later trigger, opposite of an earlier alert): {a['text']} | {a['game']}")
                         hr1_ok = False
+                    if hr1_ok and manual_quiet():
+                        # Dec 8 (Peter): HR1 is placed by hand, so it is held to 6 AM-midnight now that the feed runs
+                        # 24/7. Not sent = not a play (Nov 18 rule); written to the HR1 log so the record stays whole.
+                        print(f"HR1 held overnight (manual alerts {MANUAL_START_ET} AM-midnight ET): {a['text']} | {a['game']}")
+                        record_hr1_push({"source": "night_not_pushed", "alert_utc": iso(now_utc()),
+                                         "game": a["game"], "kind": a["kind"], "bet": a["text"].split(" at ")[0],
+                                         "hr_line": a.get("pt"), "hr_price": a.get("price"), "pin_line": a.get("pin_line"),
+                                         "start_utc": a["commence"], "mins_before_tip": round(lead),
+                                         "quote_check": a.get("hr1_verify_status"), "first_trigger": hr1_first,
+                                         "play": False, "sent": False})
+                        hr1_ok = False
                     prior_note = ""
                     if opp:
                         prior_note = f"\nOPPOSITE of earlier alert {describe(opp[0])} - first alert is the play, don't bet this"
@@ -2055,6 +2077,9 @@ def run():
                         hr_ev = (a.get("book") in ("hardrockbet", "hardrockbet_fl") and a.get("evp") is not None
                                  and a["evp"] >= 2.0 and not p1_ok
                                  and cfg["label"] in hr_scanner.FLAG_LEAGUES)
+                        if hr_ev and manual_quiet():   # Dec 8: a manual Hard Rock ping, held to 6 AM-midnight
+                            hr_ev = False
+                            print("HR edge ping held overnight (manual Hard Rock alerts 6 AM-midnight ET)")
                         if hr_ev:   # Nov 4 9:09 (Peter "fix double ping"): one Hard Rock ping per game / market / side
                             _hk = f"{a.get('ev')}|{'totals' if a.get('kind') == 'tot' else 'spreads'}|{a.get('side')}"
                             if hr_scanner.pinged(HRS, _hk):
