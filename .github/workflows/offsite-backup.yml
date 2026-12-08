@@ -57,6 +57,8 @@ jobs:
           MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (github.event.schedule == '23 10 * * *' && 'verify' || 'backup') }}
         run: |
           [ -n "$NTFY_TOPIC" ] || exit 0
+          # setup is a one-off configuration check run by hand, not a backup or a restore test: never page Peter for it
+          [ "$MODE" = "setup" ] && exit 0
           if [ "$MODE" = "backup" ]; then
             prev=$(gh api "repos/${{ github.repository }}/actions/workflows/offsite-backup.yml/runs?per_page=2&status=completed" --jq '.workflow_runs[0].conclusion' || echo "")
             [ "$prev" = "failure" ] || exit 0
