@@ -4,6 +4,8 @@ on:
   schedule:
     - cron: "*/10 * * * *"   # every 10 min: a full run takes ~4.5 min
   workflow_dispatch:
+    inputs:
+      wake_test: {required: false, type: string, default: ""}   # Dec 8: "1" = prove the DOGS wake can start the executor (an extra ordinary executor pass; no bet logic changes)
 
 concurrency:
   group: liquidity-monitor
@@ -70,6 +72,7 @@ jobs:
         run: |
           git fetch -q origin main && git checkout -q origin/main -- liquidity/alerts.json 2>/dev/null || true
           python3 dogs_wake.py || true
+          if [ "${{ inputs.wake_test }}" = "1" ]; then echo "WAKE TEST: forcing one executor start"; echo test > wake_executor_dogs; fi
           if [ -f wake_executor_dogs ]; then
             gh workflow run executor-dry-run.yml --ref main && echo "executor woken for a fresh DOGS trigger" \
               || echo "executor wake failed (its timer will pick it up)"
