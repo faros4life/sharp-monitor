@@ -1,6 +1,223 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-08T16:20:30Z",
+   "base_depth": 160615,
+   "best_price": 0.665,
+   "best_price_american": -199,
+   "best_price_book": "novig",
+   "bid_improved": true,
+   "bid_improved_at_pending": true,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.66,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-08",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": -2958,
+     "new_this_side": 45444,
+     "other_side": 10987,
+     "other_side_all_levels": 62615,
+     "ratio": 7.6,
+     "this_side": 82950,
+     "this_side_all_levels": 211140
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "MONT (0)",
+     "price": 0.665,
+     "this_side": 11607
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Montana",
+     "price": 0.6721,
+     "this_side": 6729
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 6491.92,
+    "volume_24h_fp": 6485.13,
+    "volume_fp": 6513.139999999999
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 13.0,
+    "volume_24h_fp": 23.0,
+    "volume_fp": 23.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 6478.92,
+    "volume_24h_fp": 6462.13,
+    "volume_fp": 6490.139999999999
+   },
+   "fade_price": 0.35,
+   "first_seen_utc": "2026-12-08T16:10:21Z",
+   "game": "South Dakota vs Montana",
+   "game_surge_books": [
+    "novig"
+   ],
+   "game_x": 1.65,
+   "key": "kalshi|KXNCAAMBGAME-26DEC08SDAKMONT|ml|1",
+   "lead_min": 579,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 45444,
+   "new_x": 2.69,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 6491.92,
+      "volume_24h_fp": 6485.13,
+      "volume_fp": 6513.139999999999
+     },
+     "game_normal": 128160,
+     "game_x": 1.65,
+     "normal": 16882,
+     "now": 211140,
+     "type": "ML",
+     "x": 12.51
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 201691.0,
+      "volume": 212198.0
+     },
+     "game_normal": 17839,
+     "game_x": 2.43,
+     "normal": 2365,
+     "now": 43329,
+     "type": "ML",
+     "x": 18.32
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 4457,
+     "game_x": 1.65,
+     "normal": 1596,
+     "now": 7371,
+     "type": "ML",
+     "x": 4.62
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.66,
+   "price_american": -194,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.65,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -220
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -205
+    },
+    "betopenly": {
+     "point": null,
+     "price": -205
+    },
+    "betrivers": {
+     "point": null,
+     "price": -230
+    },
+    "betus": {
+     "point": null,
+     "price": -205
+    },
+    "bovada": {
+     "point": null,
+     "price": -220
+    },
+    "circasports": {
+     "point": null,
+     "price": -200
+    },
+    "draftkings": {
+     "point": null,
+     "price": -205
+    },
+    "fanatics": {
+     "point": null,
+     "price": -205
+    },
+    "fanduel": {
+     "point": null,
+     "price": -220
+    },
+    "kalshi": {
+     "point": null,
+     "price": -194
+    },
+    "lowvig": {
+     "point": null,
+     "price": -205
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -202
+    },
+    "novig": {
+     "point": null,
+     "price": -199
+    },
+    "polymarket": {
+     "point": null,
+     "price": -203
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -194
+    },
+    "prophetx": {
+     "point": null,
+     "price": -205
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -220
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC08SDAKMONT-MONT"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "novig"
+   ],
+   "second_book_fresh": false,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Montana",
+   "side_label": "Montana",
+   "size_x": 12.51,
+   "start_source": "odds",
+   "start_utc": "2026-12-09T02:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "South Dakota",
+    "Montana"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-08T15:40:28Z",
    "base_depth": 171300,
    "best_price": 0.595,
@@ -52,9 +269,9 @@
     "volume_fp": 30.42
    },
    "ex_stats_close": {
-    "open_interest_fp": 31573.75,
-    "volume_24h_fp": 32990.4,
-    "volume_fp": 33186.05
+    "open_interest_fp": 31957.940000000002,
+    "volume_24h_fp": 33347.27,
+    "volume_fp": 33570.240000000005
    },
    "ex_stats_first": {
     "open_interest_fp": 30687.870000000003,
@@ -462,9 +679,9 @@
     "volume_fp": 1.43
    },
    "ex_stats_close": {
-    "open_interest_fp": 12988.199999999999,
+    "open_interest_fp": 13023.199999999999,
     "volume_24h_fp": 13361.73,
-    "volume_fp": 13373.109999999999
+    "volume_fp": 13408.109999999999
    },
    "ex_stats_first": {
     "open_interest_fp": 12943.23,
@@ -795,8 +1012,8 @@
     "volume": 2700.0
    },
    "ex_stats_close": {
-    "openInterest": 1257568.0,
-    "volume": 1448071.0
+    "openInterest": 1272262.0,
+    "volume": 1463039.0
    },
    "ex_stats_first": {
     "openInterest": 351678.0,
@@ -1008,8 +1225,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 199113.0,
-    "volume": 233215.0
+    "openInterest": 218033.0,
+    "volume": 252135.0
    },
    "ex_stats_first": {
     "openInterest": 50638.0,
@@ -1215,8 +1432,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 1312061.0,
-    "volume": 1744014.0
+    "openInterest": 1342220.0,
+    "volume": 1774423.0
    },
    "ex_stats_first": {
     "openInterest": 474751.0,
@@ -1423,9 +1640,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 3157.9700000000003,
-    "volume_24h_fp": 3386.6000000000004,
-    "volume_fp": 3446.4100000000003
+    "open_interest_fp": 3186.3900000000003,
+    "volume_24h_fp": 3415.0200000000004,
+    "volume_fp": 3474.8300000000004
    },
    "ex_stats_first": {
     "open_interest_fp": 2876.31,
@@ -1624,8 +1841,8 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 8327.24,
-    "volume_24h_fp": 8572.49,
-    "volume_fp": 8592.81
+    "volume_24h_fp": 8824.45,
+    "volume_fp": 8835.83
    },
    "ex_stats_first": {
     "open_interest_fp": 2157.72,
@@ -2034,9 +2251,9 @@
     "volume_fp": 34.92
    },
    "ex_stats_close": {
-    "open_interest_fp": 31875.510000000002,
-    "volume_24h_fp": 27563.53,
-    "volume_fp": 32608.46
+    "open_interest_fp": 32335.61,
+    "volume_24h_fp": 28081.36,
+    "volume_fp": 33068.56
    },
    "ex_stats_first": {
     "open_interest_fp": 20153.38,
@@ -2645,9 +2862,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 6034.41,
-    "volume_24h_fp": 6252.03,
-    "volume_fp": 6364.290000000001
+    "open_interest_fp": 6063.92,
+    "volume_24h_fp": 6281.54,
+    "volume_fp": 6393.799999999999
    },
    "ex_stats_first": {
     "open_interest_fp": 1235.6100000000001,
@@ -2861,9 +3078,9 @@
     "volume_fp": 414.88
    },
    "ex_stats_close": {
-    "open_interest_fp": 72470.89,
-    "volume_24h_fp": 68015.48,
-    "volume_fp": 80488.35
+    "open_interest_fp": 82871.45,
+    "volume_24h_fp": 78409.14,
+    "volume_fp": 90888.91
    },
    "ex_stats_first": {
     "open_interest_fp": 20152.43,
@@ -3075,9 +3292,9 @@
     "volume_fp": 57.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 5191.99,
-    "volume_24h_fp": 4612.98,
-    "volume_fp": 5401.71
+    "open_interest_fp": 5199.5599999999995,
+    "volume_24h_fp": 4620.55,
+    "volume_fp": 5409.280000000001
    },
    "ex_stats_first": {
     "open_interest_fp": 1574.3400000000001,
