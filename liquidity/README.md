@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 7, 10:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 25.
+Updated Mon Dec 7, 10:55 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 25.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 7 10:46PM | NHL | New York R vs Carolina | moneyline: Carolina | kalshi | $30k | -300 |  |  | +0.0c |  | pending |
+| Dec 7 10:46PM | NHL | New York R vs Carolina | moneyline: Carolina | kalshi | $30k | -300 |  |  | +1.0c |  | pending |
 | Dec 7 10:46PM | NHL | Chicago vs Pittsburgh | moneyline: Pittsburgh | kalshi | $27k | -194 | ✅ novig |  | +0.0c |  | pending |
 | Dec 7 9:27PM | NBA | Boston Celtics @ Atlanta Hawks | moneyline: BOS (0) | novig | $50k | -186 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 7 8:43PM | NBA | Boston vs Atlanta | moneyline: Boston | kalshi | $180k | -170 | ✅ novig |  | +2.0c |  | pending |
