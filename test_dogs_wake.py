@@ -51,18 +51,39 @@ ok("inside the executor's lead window (60 min): no wake, it would be refused",
    dw.fresh_dogs([row(start_utc=z(NOW + timedelta(minutes=40)))], NOW) == [])
 ok("a started game: no wake", dw.fresh_dogs([row(start_utc=z(NOW - timedelta(minutes=5)))], NOW) == [])
 
+# 12K (Dec 8, Peter "yes"): the same instant start, through the lane's own producer k12_plays
+real_k12 = ex.k12_plays
+fresh12 = {"alert_utc": z(NOW - timedelta(minutes=2)), "start_utc": z(NOW + timedelta(hours=20)), "play_key": "12k|x"}
+old12 = {"alert_utc": z(NOW - timedelta(hours=5)), "start_utc": z(NOW + timedelta(hours=20)), "play_key": "12k|y"}
+ex.k12_plays = lambda now: [fresh12, old12]
+ok("12K: a fresh 12K trigger wakes the executor; an old one does not", dw.fresh_k12([], NOW) == [fresh12])
+ex.k12_plays = lambda now: [dict(fresh12, start_utc=z(NOW + timedelta(minutes=30)))]
+ok("12K: inside the lead window, no wake", dw.fresh_k12([], NOW) == [])
+seen_feed = []
+ex.k12_plays = lambda now: seen_feed.append(ex.DOGS_FEED) or [fresh12]
+
 d = tempfile.mkdtemp()
 cwd = os.getcwd()
 os.chdir(d)
 p = os.path.join(d, "alerts.json")
 json.dump({"alerts": [row()]}, open(p, "w"))
-ok("main(): writes the wake flag when there is a fresh trigger", dw.main(NOW, p) == 1 and os.path.exists(dw.FLAG))
+ok("main(): writes the wake flag when there is a fresh trigger (DOGS + the stubbed 12K)",
+   dw.main(NOW, p) == 2 and os.path.exists(dw.FLAG))
+seen_feed.clear()
 os.remove(dw.FLAG)
 json.dump({"alerts": [row(price_american=-120)]}, open(p, "w"))
+ok("main(): a fresh 12K trigger alone writes the wake flag, reading the SAME feed file",
+   dw.main(NOW, p) == 1 and os.path.exists(dw.FLAG) and seen_feed == [p])
+os.remove(dw.FLAG)
+ok("main(): the feed path is restored afterwards", ex.DOGS_FEED != p)
+ex.k12_plays = lambda now: (_ for _ in ()).throw(RuntimeError("boom"))
+ok("main(): a 12K check failure never blocks the DOGS check", dw.main(NOW, p) == 0)
+ex.k12_plays = lambda now: []
 ok("main(): no flag when there is none", dw.main(NOW, p) == 0 and not os.path.exists(dw.FLAG))
 open(p, "w").write("{broken")
 ok("main(): an unreadable feed never raises and never wakes", dw.main(NOW, p) == 0 and not os.path.exists(dw.FLAG))
 os.chdir(cwd)
+ex.k12_plays = real_k12
 
 Y = open(os.path.join(HERE, ".github/workflows/liquidity-monitor.yml")).read()
 i_c, i_w = Y.index("Commit state and alerts"), Y.index("python3 dogs_wake.py")

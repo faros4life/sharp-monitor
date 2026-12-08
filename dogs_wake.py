@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Start the executor AT ONCE when a fresh DOGS trigger lands (Peter, Dec 8: "yes do it").
+"""Start the executor AT ONCE when a fresh DOGS or 12K trigger lands (Peter, Dec 8: "yes do it"; 12K added the same
+day: "yes").
 
 WHY. A DOGS print waited for the executor's next scheduled pass. Dec 8, Philadelphia ML +127 (Kalshi, $27k): printed
 13:07:18Z, in the feed 13:07:50Z, the executor started 13:12:08Z - by then no venue offered +127 or better. Sharp alerts
@@ -37,6 +38,17 @@ def fresh_dogs(rows, now, window_min=WINDOW_MIN):
     return out
 
 
+def fresh_k12(rows, now, window_min=WINDOW_MIN):
+    """Same question for 12K, through the lane's own producer (executor.k12_plays: k12_select's first-side, three-venue
+    depth and 4-48h band). k12_plays reads the feed file itself, so it is given the path through ex.DOGS_FEED."""
+    out = []
+    for p in ex.k12_plays(now):
+        t, st = ex.iso_t(p.get("alert_utc")), ex.iso_t(p.get("start_utc"))
+        if t and st and now - t <= timedelta(minutes=window_min) and (st - now).total_seconds() / 60.0 >= ex.MIN_LEAD_MIN:
+            out.append(p)
+    return out
+
+
 def main(now=None, path=None):
     now = now or datetime.now(timezone.utc)
     try:
@@ -47,10 +59,20 @@ def main(now=None, path=None):
         print(f"dogs wake: feed unreadable ({type(e).__name__}) - no wake (the executor's timer still runs)")
         return 0
     f = fresh_dogs(rows, now)
-    print(f"dogs wake: {len(f)} fresh DOGS trigger(s) in the last {WINDOW_MIN} min")
-    if f:
-        open(FLAG, "w").write(str(len(f)))
-    return len(f)
+    feed0 = ex.DOGS_FEED
+    try:
+        if path:
+            ex.DOGS_FEED = path
+        k = fresh_k12(rows, now)
+    except Exception as e:
+        print(f"12k wake: check failed ({type(e).__name__}) - DOGS unaffected")
+        k = []
+    finally:
+        ex.DOGS_FEED = feed0
+    print(f"dogs wake: {len(f)} fresh DOGS trigger(s), {len(k)} fresh 12K trigger(s) in the last {WINDOW_MIN} min")
+    if f or k:
+        open(FLAG, "w").write(str(len(f) + len(k)))
+    return len(f) + len(k)
 
 
 if __name__ == "__main__":
