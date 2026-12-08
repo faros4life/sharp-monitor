@@ -1,6 +1,189 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-08T04:05:21Z",
+   "base_depth": 10834,
+   "best_price": 0.505,
+   "best_price_american": -102,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "novig",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.505,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 4,
+   "date": "2026-12-08",
+   "depth_by_book": {
+    "novig": {
+     "new_other_side": -2524,
+     "new_this_side": 30035,
+     "other_side": 3402,
+     "other_side_all_levels": 6407,
+     "ratio": 8.8,
+     "this_side": 29921,
+     "this_side_all_levels": 38652
+    },
+    "prophetx": {
+     "heavier_side": false,
+     "label": "under 219.5 (219.5)",
+     "price": 0.5,
+     "this_side": 2255
+    }
+   },
+   "ex_stats_alert": {
+    "openInterest": 702117.0,
+    "volume": 719070.0
+   },
+   "ex_stats_change": {
+    "openInterest": 39408.0,
+    "volume": 39408.0
+   },
+   "ex_stats_first": {
+    "openInterest": 662709.0,
+    "volume": 679662.0
+   },
+   "fade_price": 0.5,
+   "first_seen_utc": "2026-12-08T04:01:34Z",
+   "game": "San Antonio Spurs @ Memphis Grizzlies",
+   "game_surge_books": [
+    "novig"
+   ],
+   "game_x": 3.53,
+   "key": "novig|{\"market_id\": \"01a24a09-0ccf-7992-aab9-9984ac755949\", \"outcome_id\": \"01a24a09-0ccf-7992-aab9-99a72084f7ac\"}",
+   "lead_min": 1345,
+   "league": "NBA",
+   "line": 219.5,
+   "market": "total",
+   "new_money": 30035,
+   "new_x": 2.44,
+   "norm_by_book": {
+    "novig": {
+     "ex_stats": {
+      "openInterest": 702117.0,
+      "volume": 719070.0
+     },
+     "game_normal": 10943,
+     "game_x": 3.53,
+     "normal": 12323,
+     "now": 38652,
+     "type": "UNDER",
+     "x": 3.14
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 4450,
+     "game_x": 0.61,
+     "normal": 5646,
+     "now": 2722,
+     "type": "UNDER",
+     "x": 0.48
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.505,
+   "price_american": -102,
+   "price_rule": "ok",
+   "price_when_first_seen": 0.505,
+   "prices_by_book": {
+    "betmgm": {
+     "point": 219.5,
+     "price": -112
+    },
+    "betonlineag": {
+     "point": 219.5,
+     "price": -110
+    },
+    "betrivers": {
+     "point": 220.5,
+     "price": -115
+    },
+    "betus": {
+     "point": 219.5,
+     "price": -110
+    },
+    "bovada": {
+     "point": 219.0,
+     "price": -110
+    },
+    "circasports": {
+     "point": 219.5,
+     "price": -110
+    },
+    "draftkings": {
+     "point": 219.5,
+     "price": -112
+    },
+    "fanatics": {
+     "point": 219.0,
+     "price": -110
+    },
+    "fanduel": {
+     "point": 218.5,
+     "price": -105
+    },
+    "kalshi": {
+     "point": 218.5,
+     "price": 108
+    },
+    "lowvig": {
+     "point": 219.5,
+     "price": -107
+    },
+    "mybookieag": {
+     "point": 219.5,
+     "price": -110
+    },
+    "novig": {
+     "point": 219.5,
+     "price": -102
+    },
+    "polymarket": {
+     "point": 219.5,
+     "price": 100
+    },
+    "prophetx": {
+     "point": 218.5,
+     "price": 111
+    },
+    "williamhill_us": {
+     "point": 219.5,
+     "price": -114
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "market_id": "01a24a09-0ccf-7992-aab9-9984ac755949",
+    "outcome_id": "01a24a09-0ccf-7992-aab9-99a72084f7ac"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "UNDER",
+   "side_label": "Under 219.5 (219.5)",
+   "size_x": 3.14,
+   "start_source": "odds",
+   "start_utc": "2026-12-09T02:30:00Z",
+   "surge_books": [
+    "novig"
+   ],
+   "teams": [
+    "San Antonio Spurs",
+    "Memphis Grizzlies"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-08T03:46:07Z",
    "base_depth": 96583,
    "best_price": 0.745,
@@ -52,9 +235,9 @@
     "volume_fp": 13.1
    },
    "ex_stats_close": {
-    "open_interest_fp": 10635.650000000001,
+    "open_interest_fp": 10664.09,
     "volume_24h_fp": 9419.0,
-    "volume_fp": 10910.08
+    "volume_fp": 10938.52
    },
    "ex_stats_first": {
     "open_interest_fp": 5165.45,
@@ -267,9 +450,9 @@
     "volume_fp": 5.31
    },
    "ex_stats_close": {
-    "open_interest_fp": 3995.42,
+    "open_interest_fp": 4023.0699999999997,
     "volume_24h_fp": 1928.97,
-    "volume_fp": 4090.6499999999996
+    "volume_fp": 4118.3
    },
    "ex_stats_first": {
     "open_interest_fp": 3955.25,
@@ -483,8 +666,8 @@
     "volume": 11487.0
    },
    "ex_stats_close": {
-    "openInterest": 1215653.0,
-    "volume": 1339430.0
+    "openInterest": 1246178.0,
+    "volume": 1369955.0
    },
    "ex_stats_first": {
     "openInterest": 1174049.0,
@@ -670,8 +853,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.65,
-   "clv_cents": 2.0,
+   "close_price": 0.66,
+   "clv_cents": 3.0,
    "confirmed_after_min": 5,
    "date": "2026-12-08",
    "depth_by_book": {
@@ -708,9 +891,9 @@
     "volume_fp": 127.19
    },
    "ex_stats_close": {
-    "open_interest_fp": 272031.51,
+    "open_interest_fp": 277202.05,
     "volume_24h_fp": 275602.18,
-    "volume_fp": 283277.55000000005
+    "volume_fp": 289307.74
    },
    "ex_stats_first": {
     "open_interest_fp": 237843.14,
@@ -1134,9 +1317,9 @@
     "volume_fp": 5.17
    },
    "ex_stats_close": {
-    "open_interest_fp": 2272.7,
+    "open_interest_fp": 2302.73,
     "volume_24h_fp": 2056.17,
-    "volume_fp": 2589.99
+    "volume_fp": 2620.02
    },
    "ex_stats_first": {
     "open_interest_fp": 1483.81,
@@ -2469,7 +2652,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Dallas Cowboys",
@@ -4208,7 +4391,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Dallas Cowboys",
@@ -4422,7 +4605,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Dallas Cowboys",
@@ -4493,9 +4676,9 @@
     "volume_fp": 257.7
    },
    "ex_stats_close": {
-    "open_interest_fp": 101231.37,
+    "open_interest_fp": 103430.61,
     "volume_24h_fp": 114708.33,
-    "volume_fp": 134625.33000000002
+    "volume_fp": 137090.16999999998
    },
    "ex_stats_first": {
     "open_interest_fp": 49221.5,
@@ -4856,7 +5039,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 1,
+   "settle_tries": 2,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Washington",
@@ -5070,7 +5253,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Seattle Seahawks",
@@ -5706,7 +5889,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Dallas Cowboys",
@@ -5906,7 +6089,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Seattle Seahawks",
@@ -6123,7 +6306,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "UNDER",
@@ -9840,7 +10023,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Seattle Seahawks",
@@ -12907,7 +13090,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "OVER",
@@ -16481,7 +16664,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Seattle Seahawks",
@@ -19191,7 +19374,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Seattle",
@@ -22891,7 +23074,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Dallas",
