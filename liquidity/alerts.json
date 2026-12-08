@@ -1,6 +1,221 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-08T01:43:33Z",
+   "base_depth": 445542,
+   "best_price": 0.635,
+   "best_price_american": -174,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.63,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 5,
+   "date": "2026-12-08",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 2603,
+     "new_this_side": 179660,
+     "other_side": 144062,
+     "other_side_all_levels": 275168,
+     "ratio": 1.7,
+     "this_side": 249395,
+     "this_side_all_levels": 631138
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "BOS (0)",
+     "price": 0.635,
+     "this_side": 12637
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Boston Celtics",
+     "price": 0.6377,
+     "this_side": 5663
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 237970.33,
+    "volume_24h_fp": 236527.90000000002,
+    "volume_fp": 241414.31
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 127.19,
+    "volume_24h_fp": -646.05,
+    "volume_fp": 127.19
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 237843.14,
+    "volume_24h_fp": 237173.95,
+    "volume_fp": 241287.12
+   },
+   "fade_price": 0.37,
+   "first_seen_utc": "2026-12-08T01:38:47Z",
+   "game": "Boston vs Atlanta",
+   "game_surge_books": [],
+   "game_x": 1.33,
+   "key": "kalshi|KXNBAGAME-26DEC08BOSATL|ml|0",
+   "lead_min": 1336,
+   "league": "NBA",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 179660,
+   "new_x": 0.37,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 237970.33,
+      "volume_24h_fp": 236527.90000000002,
+      "volume_fp": 241414.31
+     },
+     "game_normal": 474904,
+     "game_x": 1.33,
+     "normal": 489401,
+     "now": 631138,
+     "type": "ML",
+     "x": 1.29
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 1015552.0,
+      "volume": 1100201.0
+     },
+     "game_normal": 14190,
+     "game_x": 0.91,
+     "normal": 35039,
+     "now": 12891,
+     "type": "ML",
+     "x": 0.37
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 7381,
+     "game_x": 0.93,
+     "normal": 16500,
+     "now": 6852,
+     "type": "ML",
+     "x": 0.42
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.63,
+   "price_american": -170,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.63,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -185
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -180
+    },
+    "betopenly": {
+     "point": null,
+     "price": -172
+    },
+    "betrivers": {
+     "point": null,
+     "price": -177
+    },
+    "betus": {
+     "point": null,
+     "price": -180
+    },
+    "bovada": {
+     "point": null,
+     "price": -185
+    },
+    "circasports": {
+     "point": null,
+     "price": -185
+    },
+    "draftkings": {
+     "point": null,
+     "price": -180
+    },
+    "fanatics": {
+     "point": null,
+     "price": -190
+    },
+    "fanduel": {
+     "point": null,
+     "price": -180
+    },
+    "kalshi": {
+     "point": null,
+     "price": -170
+    },
+    "limitless": {
+     "point": null,
+     "price": -206
+    },
+    "lowvig": {
+     "point": null,
+     "price": -180
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -195
+    },
+    "novig": {
+     "point": null,
+     "price": -174
+    },
+    "polymarket": {
+     "point": null,
+     "price": -178
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -170
+    },
+    "prophetx": {
+     "point": null,
+     "price": -176
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -182
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNBAGAME-26DEC08BOSATL-BOS"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "novig"
+   ],
+   "second_book_fresh": false,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Boston",
+   "side_label": "Boston",
+   "size_x": 1.29,
+   "start_source": "odds",
+   "start_utc": "2026-12-09T00:00:00Z",
+   "surge_books": [],
+   "teams": [
+    "Boston",
+    "Atlanta"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-08T00:54:56Z",
    "base_depth": 373781,
    "best_price": 0.52,
@@ -3578,7 +3793,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 85539.07,
-    "volume_24h_fp": 90285.26,
+    "volume_24h_fp": 93490.04000000001,
     "volume_fp": 104019.17000000001
    },
    "ex_stats_first": {
@@ -3790,9 +4005,9 @@
     "volume_fp": 15.65
    },
    "ex_stats_close": {
-    "open_interest_fp": 47689.520000000004,
-    "volume_24h_fp": 42975.3,
-    "volume_fp": 51225.72
+    "open_interest_fp": 52119.25,
+    "volume_24h_fp": 46674.97,
+    "volume_fp": 55655.45
    },
    "ex_stats_first": {
     "open_interest_fp": 9187.560000000001,
