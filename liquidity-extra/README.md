@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 8, 6:20 PM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 32.
+Updated Tue Dec 8, 6:30 PM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 33.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 8 6:30PM | NCAAB | Evansville vs Ball St. | moneyline: Ball St. | kalshi | $30k | -144 | ✅ novig | ✅ | +0.0c |  | pending |
 | Dec 8 5:50PM | NCAAB | Nebraska @ Penn State | moneyline: NEB (0) | novig | $33k | -344 | ✅ kalshi,prophetx |  | -0.5c |  | pending |
 | Dec 8 5:50PM | NCAAB | Hofstra @ Columbia | moneyline: COLU (0) | novig | $26k | -203 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 8 5:50PM | NCAAB | Boston University @ Saint Joseph's | moneyline: JOES (0) | novig | $32k | -441 |  |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 2 2:20AM | NCAAB | Northern Kentucky vs Oakland | moneyline: Oakland | kalshi | $25k | -245 |  |  | -1.0c | yes | L |
 | Dec 2 2:20AM | NCAAB | George Mason vs High Point | moneyline: High Point | kalshi | $37k | -170 |  |  | +0.0c |  | W |
 | Dec 2 1:30AM | NCAAB | Vanderbilt vs Notre Dame | moneyline: Vanderbilt | kalshi | $28k | -245 |  |  | -4.0c |  | W |
-| Dec 2 1:30AM | NCAAB | Samford vs UAB | moneyline: UAB | kalshi | $27k | -213 |  |  | -1.0c |  | L |
