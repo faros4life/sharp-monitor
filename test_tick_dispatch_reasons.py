@@ -19,6 +19,7 @@ EXPECTED_AFTER = {
     "liquidity-monitor.yml", "deadman.yml", "signal-alerts.yml", "balances-email.yml",
     "ncaab-openers.yml", "plimit-level.yml", "reporting-ledger.yml", "clv-dashboard.yml",
     "p2-audit.yml",
+    "offsite-backup.yml",   # Dec 8: ADDED on purpose (30-minute off-site tracker backup) - not a removal
 }
 
 FAILED = []
@@ -41,7 +42,7 @@ def fake_gh(rc, out="", err=""):
 # --- the closed study is out of the dispatch table ---------------------------------------------
 ok("ev-sightings is no longer dispatched", "ev-sightings.yml" not in tick.JOBS)
 ok("it is not in the daily table either", "ev-sightings.yml" not in tick.DAILY_ET)
-ok("the rest of the table is intact", len(tick.JOBS) + len(tick.DAILY_ET) == 18,
+ok("the rest of the table is intact", len(tick.JOBS) + len(tick.DAILY_ET) == 19,
    len(tick.JOBS) + len(tick.DAILY_ET))
 
 # --- every OTHER scheduled workflow is unaffected and still dispatchable ------------------------
