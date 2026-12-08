@@ -2,38 +2,6 @@
  "note": "PAPER ONLY (Oct 25; persistence added Oct 26): opposite sides of the same game/market/line on two different exchanges whose combined cost after fees is under $1 (Kalshi/Novig/ProphetX; Polymarket here is the global book, excluded). edge_pct = locked profit per $ staked at first sight; max/last_edge_pct while open. size_est = smaller leg's near-price depth (UPPER BOUND). first/last_seen_utc, scans_seen, lifetime_min = how long the gap stayed open (scan-interval resolution; a 1-scan gap may be a feed artifact). scan_sec = seconds from run start to this save, the most the two legs' reads can be apart. Measurement only: never alerted, never bet.",
  "gaps": [
   {
-   "seen_utc": "2026-11-23T05:00:26Z",
-   "league": "NCAAB",
-   "game": "Alabama A&M @ North Alabama",
-   "market": "moneyline",
-   "line": null,
-   "edge_pct": 35.92,
-   "total_cost": 0.7357,
-   "size_est": 69,
-   "legs": [
-    {
-     "book": "novig",
-     "side": "North Alabama (0)",
-     "price": 0.64,
-     "cost_after_fee": 0.64
-    },
-    {
-     "book": "kalshi",
-     "side": "Florida A&M",
-     "price": 0.09,
-     "cost_after_fee": 0.0957
-    }
-   ],
-   "first_seen_utc": "2026-11-23T05:00:26Z",
-   "last_seen_utc": "2026-11-24T00:00:27Z",
-   "scans_seen": 108,
-   "max_edge_pct": 43.74,
-   "scan_sec": 275,
-   "lifetime_min": 1140,
-   "last_edge_pct": 40.71,
-   "last_size_est": 1119
-  },
-  {
    "seen_utc": "2026-11-24T00:10:25Z",
    "league": "NCAAB",
    "game": "Sacred Heart @ Rutgers",
