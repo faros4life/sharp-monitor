@@ -1,6 +1,208 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-08T14:40:33Z",
+   "base_depth": 117108,
+   "best_price": 0.84,
+   "best_price_american": -525,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.84,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-08",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 764,
+     "new_this_side": 25321,
+     "other_side": 11667,
+     "other_side_all_levels": 21171,
+     "ratio": 6.1,
+     "this_side": 71116,
+     "this_side_all_levels": 179773
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "CSU (0)",
+     "price": 0.84,
+     "this_side": 5304
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Colorado State",
+     "price": 0.8462,
+     "this_side": 1363
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 770.9200000000001,
+    "volume_24h_fp": 758.85,
+    "volume_fp": 770.9200000000001
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 6.17,
+    "volume_24h_fp": 1.17,
+    "volume_fp": 6.17
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 764.75,
+    "volume_24h_fp": 757.6800000000001,
+    "volume_fp": 764.75
+   },
+   "fade_price": 0.16,
+   "first_seen_utc": "2026-12-08T14:30:33Z",
+   "game": "Queens University vs Colorado St.",
+   "game_surge_books": [
+    "prophetx"
+   ],
+   "game_x": 1.37,
+   "key": "kalshi|KXNCAAMBGAME-26DEC08QUCCSU|ml|1",
+   "lead_min": 679,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 25321,
+   "new_x": 1.56,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 770.9200000000001,
+      "volume_24h_fp": 758.85,
+      "volume_fp": 770.9200000000001
+     },
+     "game_normal": 131304,
+     "game_x": 1.37,
+     "normal": 16277,
+     "now": 179773,
+     "type": "ML",
+     "x": 11.04
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 58394.0,
+      "volume": 58394.0
+     },
+     "game_normal": 16467,
+     "game_x": 1.24,
+     "normal": 2359,
+     "now": 20367,
+     "type": "ML",
+     "x": 8.63
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 322,
+     "game_x": 4.23,
+     "normal": 1442,
+     "now": 1363,
+     "type": "ML",
+     "x": 0.94
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.84,
+   "price_american": -525,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.84,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -550
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -600
+    },
+    "betrivers": {
+     "point": null,
+     "price": -590
+    },
+    "bovada": {
+     "point": null,
+     "price": -625
+    },
+    "circasports": {
+     "point": null,
+     "price": -600
+    },
+    "draftkings": {
+     "point": null,
+     "price": -600
+    },
+    "fanatics": {
+     "point": null,
+     "price": -600
+    },
+    "fanduel": {
+     "point": null,
+     "price": -580
+    },
+    "kalshi": {
+     "point": null,
+     "price": -525
+    },
+    "lowvig": {
+     "point": null,
+     "price": -600
+    },
+    "novig": {
+     "point": null,
+     "price": -525
+    },
+    "polymarket": {
+     "point": null,
+     "price": -567
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -525
+    },
+    "prophetx": {
+     "point": null,
+     "price": -550
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -600
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC08QUCCSU-CSU"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Colorado St.",
+   "side_label": "Colorado St.",
+   "size_x": 11.04,
+   "start_source": "odds",
+   "start_utc": "2026-12-09T02:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig"
+   ],
+   "teams": [
+    "Queens University",
+    "Colorado St."
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-08T07:30:28Z",
    "base_depth": 8838,
    "best_price": 0.82,
@@ -879,7 +1081,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 7730.64,
-    "volume_24h_fp": 7976.0,
+    "volume_24h_fp": 7975.370000000001,
     "volume_fp": 7986.75
    },
    "ex_stats_first": {
@@ -1074,9 +1276,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 3913.38,
-    "volume_24h_fp": 3750.7400000000002,
-    "volume_fp": 3990.17
+    "open_interest_fp": 3914.6099999999997,
+    "volume_24h_fp": 3751.9700000000003,
+    "volume_fp": 3991.3999999999996
    },
    "ex_stats_first": {
     "open_interest_fp": 3679.23,
@@ -1289,9 +1491,9 @@
     "volume_fp": 34.92
    },
    "ex_stats_close": {
-    "open_interest_fp": 26962.35,
-    "volume_24h_fp": 22858.17,
-    "volume_fp": 27690.86
+    "open_interest_fp": 27031.33,
+    "volume_24h_fp": 22925.11,
+    "volume_fp": 27759.84
    },
    "ex_stats_first": {
     "open_interest_fp": 20153.38,
@@ -1501,7 +1703,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 1089.2,
-    "volume_24h_fp": 959.49,
+    "volume_24h_fp": 955.01,
     "volume_fp": 1092.14
    },
    "ex_stats_first": {
@@ -1862,8 +2064,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.85,
-   "clv_cents": 0.0,
+   "close_price": 0.84,
+   "clv_cents": -1.0,
    "confirmed_after_min": 10,
    "date": "2026-12-08",
    "depth_by_book": {
@@ -1900,9 +2102,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 2405.0,
-    "volume_24h_fp": 2628.63,
-    "volume_fp": 2734.88
+    "open_interest_fp": 2406.16,
+    "volume_24h_fp": 2629.79,
+    "volume_fp": 2736.04
    },
    "ex_stats_first": {
     "open_interest_fp": 1235.6100000000001,
@@ -2116,9 +2318,9 @@
     "volume_fp": 414.88
    },
    "ex_stats_close": {
-    "open_interest_fp": 61893.95,
-    "volume_24h_fp": 57910.72,
-    "volume_fp": 69897.97
+    "open_interest_fp": 61960.17,
+    "volume_24h_fp": 57966.72,
+    "volume_fp": 69964.19
    },
    "ex_stats_first": {
     "open_interest_fp": 20152.43,
@@ -2331,7 +2533,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 4853.29,
-    "volume_24h_fp": 4084.3,
+    "volume_24h_fp": 4103.42,
     "volume_fp": 4881.07
    },
    "ex_stats_first": {
