@@ -1,4 +1,4 @@
-# Paper splits (updated 2026-12-08T01:28:33Z)
+# Paper splits (updated 2026-12-08T01:13:42Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
@@ -48,7 +48,7 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 
 **ProphetX tripwire:** 30/30 resulted, -0.106u/play - PAUSE LIVE.
 
-**Price gaps (measurement only):** {"gaps": 120, "per_day": 10.0, "edge_pct_median": 1.8, "edge_pct_p90": 8.86, "size_est_median_upper_bound": 2036.0, "seen_once_share": 0.3, "lifetime_min_median": 45.0, "lived_10min_plus": 79, "with_200_both_legs_upper_bound": 86, "scan_sec_median": 200.5}
+**Price gaps (measurement only):** {"gaps": 125, "per_day": 9.6, "edge_pct_median": 1.79, "edge_pct_p90": 8.41, "size_est_median_upper_bound": 2036, "seen_once_share": 0.33, "lifetime_min_median": 40, "lived_10min_plus": 79, "with_200_both_legs_upper_bound": 90, "scan_sec_median": 199}
 
 **Counting rules:** resulted = W, L or P with a unit value (pushes count, at 0u); liquidity artifacts excluded; pending/ungraded plays don't count. Times are America/New_York (DST-aware). Lead = start minus alert time. Streams: SENT (pushed), MUTED (logged, never pushed), LIVE (phase-1 subset of SENT), LIQ-MAIN, LIQ-EXTRA; paper = never bet. ALL PLAYS = every resulted play in a stream; GRADED ERA = Oct 20+ only.
 
