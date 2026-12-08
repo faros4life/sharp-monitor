@@ -1599,6 +1599,10 @@ def _k12_mirror_team(x):
     return after.strip()
 
 
+K12_SKIPS = collections.Counter()   # filled by k12_select: reason -> rows passed over this run
+K12_MISS = "TRIGGERED in band but no playable spread"
+
+
 def k12_select(rows, now):
     """(plays, skipped) for the 12K lane.
 
@@ -1614,25 +1618,30 @@ def k12_select(rows, now):
             and str(x.get("book") or "").strip().lower() not in DOGS_NOT_BETTABLE]
     elig.sort(key=lambda x: iso_t(x.get("alerted_utc")))
     out, taken, skipped = [], [], 0
+    K12_SKIPS.clear()   # Dec 8: WHY rows were passed over, so the log can separate a real miss from routine repeats
     for x in elig:
         if not k12_qualifies(x):
             continue
         if any(k12_same_game(x, t) for t in taken):
             skipped += 1          # the matchup already fired on its first print; first side stays
+            K12_SKIPS["repeat print of a matchup that already fired"] += 1
             continue
         at, st = iso_t(x.get("alerted_utc")), iso_t(x.get("start_utc"))
         if not st or not at or st <= now:
             skipped += 1
+            K12_SKIPS["game started or time unreadable"] += 1
             continue
         lead = (st - at).total_seconds() / 60.0
         if not (K12_LEAD_LO <= lead < K12_LEAD_HI):
             taken.append(x)       # it WAS this matchup's first qualifying print - just not 12K
             skipped += 1
+            K12_SKIPS["first print outside the 4-48h band"] += 1
             continue
         spr, note = k12_spread_play(elig, x)
         taken.append(x)
         if spr is None:
             skipped += 1          # triggered, but no playable spread - never bet the ML instead
+            K12_SKIPS[K12_MISS] += 1
             continue
         out.append(dict(spr, k12_lead_min=round(lead, 1), k12_trigger_utc=x.get("alerted_utc"),
                         k12_spread_source=note,
@@ -1718,7 +1727,14 @@ def k12_plays(now):
         seen.add(k)
         out.append(dict(p, play_key="12k|" + k))
     if skipped:
-        LOG.append(f"12K: {skipped} qualifying row(s) skipped - not playable (never guessed)")
+        # Dec 8: one line used to lump ~240 routine repeats and started games with the one case that is a real miss.
+        # A trigger in band with no playable spread, or a bet string that cannot be read, is now named on its own line.
+        unread = skipped - sum(K12_SKIPS.values())
+        if K12_SKIPS.get(K12_MISS) or unread > 0:
+            LOG.append(f"12K MISS: {K12_SKIPS.get(K12_MISS, 0)} trigger(s) in the 4-48h band with no playable spread, "
+                       f"{max(unread, 0)} with an unreadable bet - never guessed")
+        LOG.append("12K passed over (routine): " + ", ".join(f"{v} {k}" for k, v in sorted(K12_SKIPS.items())
+                                                            if k != K12_MISS) )
     return out
 
 
@@ -1822,7 +1838,11 @@ def bm1_select(rows, now, live=None):
         if not isinstance(x, dict) or x.get("status") not in ok_status:
             continue
         t, st = iso_t(x.get("utc")), iso_t(x.get("start_utc"))
-        if not t or not st or st <= now or (now - t).total_seconds() / 60.0 > BM1_FRESH_MIN or t > now + timedelta(minutes=2):
+        if t and st and (st <= now or (now - t).total_seconds() / 60.0 > BM1_FRESH_MIN):
+            # Dec 8: an EXPIRED flag (game started, or older than BM1_FRESH_MIN - it had its runs when it was fresh) is
+            # not "not priced". Counting it made every run report the Dec 6 Green Bay and Houston flags as unpriced.
+            continue
+        if not t or not st or t > now + timedelta(minutes=2):
             skipped += 1
             continue
         if x.get("fair_price") is None:
@@ -1958,7 +1978,7 @@ def bm1_plays(now):
         seen.add(k)
         out.append(dict(p, play_key="bm1|" + k))
     if skipped:
-        LOG.append(f"BM1: {skipped} flag(s) not priced (stale, started, or unreadable - never guessed)")
+        LOG.append(f"BM1: {skipped} FRESH flag(s) not priced (time, fair price or bet unreadable - never guessed)")
     return out
 
 
@@ -9832,7 +9852,13 @@ def main():
         print(f"PM US sweep call failed: {str(ex)[:60]}")
     print(f"Verdict plays seen (2 days): {len(plays)}; coded-rule alerts: {len(rplays)}; new: {len(new)}")
     if wake_s is not None:
-        print(f"Wake: run started {wake_s:.0f}s after the newest sent alert (trigger: {trig})")
+        # Dec 8 (Peter/Muse asked about "957s" and "987s"): this number is the AGE of the newest sent alert when the run
+        # started, whatever started the run. Over 2 minutes it is not a wake delay - that alert already had its own run
+        # within seconds, and this run came from the timer or another lane's start - so the line now says so.
+        if wake_s <= 120:
+            print(f"Wake: run started {wake_s:.0f}s after the newest sent alert (trigger: {trig})")
+        else:
+            print(f"Wake: not started by a new alert (newest sent alert {wake_s:.0f}s old; trigger: {trig})")
     if not new:
         # Nov 11: this early return skipped the whole report block, so a run with nothing to do
         # printed NO PERF and NO registry line - and those are exactly the cheap, frequent runs
