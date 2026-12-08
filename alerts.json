@@ -263,8 +263,8 @@
    "fade_point": -24.5,
    "fade_price": 100,
    "fade_price_after_fee": 100,
-   "fade_units": null,
-   "final": null,
+   "fade_units": 1.0,
+   "final": "ALST 45, OU 86",
    "floor_line": 24.5,
    "game": "Alabama St Hornets @ Oklahoma Sooners",
    "grade": "A",
@@ -302,13 +302,13 @@
    "quote_book_utc": "2026-12-07T15:36:10Z",
    "quote_pin_utc": "2026-12-07T15:36:07Z",
    "quote_recv_utc": "2026-12-07T15:36:29Z",
-   "result": null,
+   "result": "L",
    "score": 84,
    "sent_to_phone": false,
    "sport": "NCAAB",
    "start_utc": "2026-12-08T02:00:00Z",
    "top25": false,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alert_utc": "2026-12-07T17:33:36Z",
@@ -338,8 +338,8 @@
    "fade_point": 141.5,
    "fade_price": 113,
    "fade_price_after_fee": 105,
-   "fade_units": null,
-   "final": null,
+   "fade_units": -1.0,
+   "final": "ALST 45, OU 86",
    "floor_line": 140.5,
    "game": "Alabama St Hornets @ Oklahoma Sooners",
    "grade": "B",
@@ -382,13 +382,13 @@
    "quote_book_utc": "2026-12-07T17:33:25Z",
    "quote_pin_utc": "2026-12-07T17:33:30Z",
    "quote_recv_utc": "2026-12-07T17:33:36Z",
-   "result": null,
+   "result": "W",
    "score": 65,
    "sent_to_phone": false,
    "sport": "NCAAB",
    "start_utc": "2026-12-08T02:00:00Z",
    "top25": false,
-   "units_flat": null
+   "units_flat": 0.8
   },
   {
    "alert_utc": "2026-12-07T03:43:23Z",
@@ -153420,13 +153420,13 @@
   {
    "alert_text": "Under 141.5 (-117) at Kalshi [-126 after Kalshi fee] (also: Novig)",
    "bet": "Under 141.5 (-117)",
-   "bet_result": null,
+   "bet_result": "W",
    "book": "Kalshi",
    "confirmed_by": [
     "BetOnline"
    ],
    "edge_pct": -3.5,
-   "final": null,
+   "final": "ALST 45, OU 86",
    "game": "Alabama St Hornets @ Oklahoma Sooners",
    "grade": "B",
    "late": false,
@@ -153517,13 +153517,13 @@
   {
    "alert_text": "Alabama St Hornets +24.5 (-104) at Novig (also: Hard Rock, ProphetX)",
    "bet": "Alabama St Hornets +24.5 (-104)",
-   "bet_result": null,
+   "bet_result": "L",
    "book": "Novig",
    "confirmed_by": [
     "BetOnline"
    ],
    "edge_pct": -0.3,
-   "final": null,
+   "final": "ALST 45, OU 86",
    "game": "Alabama St Hornets @ Oklahoma Sooners",
    "grade": "A",
    "late": false,
@@ -227807,16 +227807,16 @@
  ],
  "feed_health": {
   "alerts_sent": 0,
-  "credits_remaining": 4934362,
-  "events_seen": 55,
-  "fetch_ok": true,
+  "credits_remaining": null,
+  "events_seen": 0,
+  "fetch_ok": false,
   "last_fetch_ok_utc": "2026-12-08T04:59:30Z",
   "quota_exhausted": false,
-  "reason": "",
-  "sports_due": 3,
-  "sports_polled": 3,
-  "state": "HEALTHY",
-  "written_utc": "2026-12-08T04:59:30Z"
+  "reason": "no poll attempted this run",
+  "sports_due": 0,
+  "sports_polled": 0,
+  "state": "FAILED",
+  "written_utc": "2026-12-08T05:00:40Z"
  },
  "note": "alerts = one entry per bet (game/market/side), used for the record; result W/L/P or null. all_alerts = every alert sent, newest first, repeats marked repeat=true (logged from Oct 21). units_flat = 1u risked at the first alert's price, after the book's fee on winnings (ProphetX 2%; price_after_fee). Edge, the -130 cap, best-book choice and CLV all use price_after_fee. fade_* (from Oct 26) = best retail price on the OTHER side at the mirrored number when the alert fired; fade_units = 1u on that side, after fees. close_value_pct = TRUE closing value (from Oct 25): expected profit per 1u of price_after_fee at Pinnacle's no-vig win chance from one final read just before start, at the play's own number; beat_true_close = close_value_pct > 0. close_value_pct is PROVISIONAL, not certified: it comes from a read 20-30 min before start (clv_source, clv_read_utc, close_read_mins_before), and against the certified historical Pinnacle close it runs about 0.61 pt optimistic on average, up to 6.4 pt on one play. clv_verified is True only for a certified historical close; it is False on every live read, including clv_conv_pts == 0, and None where no reading exists. clv_pin_line is Pinnacle's own number and clv_conv_pts the half-point conversion applied (0 = our line); both are null on rows written before Nov 10, where no conversion record was kept. clv_skipped says why a play has no reading. CERTIFIED, MODELED and PROVISIONAL CLV are never combined in one figure. The older beat_close/clv fields beat the close almost by construction (ignore). executable_book = the alert book or an 'also' book is Novig/Kalshi/ProphetX/Polymarket. pushed_to_phone/sent_to_phone = not muted (delivery to the phone is not confirmed)."
 }
