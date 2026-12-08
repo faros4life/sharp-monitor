@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 8, 12:35 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 33.
+Updated Tue Dec 8, 12:40 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 33.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,13 +10,13 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 8 12:35PM | NHL | Colorado vs St. Louis | moneyline: St. Louis | kalshi | $68k | +104 | ✅ novig,prophetx |  | +0.0c |  | pending |
+| Dec 8 12:35PM | NHL | Colorado vs St. Louis | moneyline: St. Louis | kalshi | $68k | +104 | ✅ novig,prophetx |  | +0.0c | yes | pending |
 | Dec 8 12:11PM | NHL | Boston vs Florida: Spread | spread: NOT Florida wins by over 1.5 goals | kalshi | $26k | -194 | ✅ novig |  | +0.0c |  | pending |
 | Dec 8 12:05PM | NHL | Nashville vs Calgary | moneyline: Calgary | kalshi | $61k | +133 |  |  | +0.0c |  | pending |
 | Dec 8 11:45AM | NHL | Boston vs Florida: Total Goals | total: Over 5.5 goals scored | kalshi | $27k | -122 |  |  | +1.0c | yes | pending |
 | Dec 8 11:45AM | NHL | New York R vs Carolina: Spread | spread: Carolina wins by over 1.5 goals | kalshi | $70k | -122 | ✅ novig |  | +0.0c |  | pending |
 | Dec 8 11:45AM | NHL | Philadelphia vs Winnipeg: Total Goals | total: NOT Over 5.5 goals scored | kalshi | $36k | +117 |  |  | +0.0c |  | pending |
-| Dec 8 11:45AM | NHL | Colorado vs St. Louis: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $27k | -113 | ✅ novig |  | +0.0c |  | pending |
+| Dec 8 11:45AM | NHL | Colorado vs St. Louis: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $27k | -113 | ✅ novig |  | +1.0c |  | pending |
 | Dec 8 11:45AM | NHL | Edmonton vs Minnesota | moneyline: Minnesota | kalshi | $98k | -150 | ✅ novig |  | +0.0c |  | pending |
 | Dec 8 11:41AM | NHL | New York Rangers @ Carolina Hurricanes | moneyline: CAR (0) | novig | $35k | -344 | ✅ kalshi,prophetx |  | -0.5c |  | pending |
 | Dec 8 11:05AM | NHL | Boston vs Florida | moneyline: Boston | kalshi | $54k | +133 | ✅ novig,prophetx |  | +2.0c |  | pending |
