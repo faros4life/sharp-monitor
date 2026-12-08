@@ -5710,8 +5710,143 @@ def after_run():
             lines.append("record back with DOGS triggers held: asking for an immediate recheck pass")
     except Exception as ex:
         lines.append(f"DOGS held-trigger step error: {type(ex).__name__}")
+    try:
+        lane_observe_results(RUN.get("results"))
+        n = lane_health_step(now)
+        if n:
+            lines.append(f"lane health: {n} lane notice(s) sent (ntfy)")
+    except Exception as ex:
+        lines.append(f"lane health step error: {type(ex).__name__}")
     for ln in lines:
         print(ln)
+
+
+# ---------------------------------------------------------------- Dec 7 (Peter: "It's been down a lot")
+# The BOT BLOCKED alert (Nov 28) fires only when EVERY lane stops. A single lane could stop for days unseen: DOGS was
+# refused for about a week (kill-bar grading could not read one order) and Peter found out late. So each live lane
+# now has its own edge alert, on ntfy only (Telegram stays live plays only):
+#   LANE BLOCKED   when a lane-wide fail-closed refusal has lasted LANE_BLOCK_ALERT_MIN minutes (a one-pass blip that
+#                  clears on the recheck stays quiet), once per block;
+#   LANE RECOVERED once, when evidence shows the lane can bet again (a play went live, or the failing check passed).
+# Rule limits (play cap, daily risk, price, timing) are NOT outages and are never reported here. Every block, short or
+# long, is kept with its start and end (registry lane_outages) for the weekly uptime line (lane_uptime.py).
+# Alerting only: nothing here gates, delays or changes an order.
+LANE_LABEL = {"rules": "Lane 1", "board": "Board", "dogs": "DOGS", "12k": "12K", "bm1": "BM1", "r1": "R1",
+              "ncs": "NCS", "all": "ALL LANES"}
+LANE_BLOCK_ALERT_MIN = 10
+LANE_INFRA = (("exposure unknown this run", "exposure"), ("needs the shared unit ledger enforced", "unit_ledger"),
+              ("DOGS kill bar", "kill_bar"))
+LANE_OBS = {}   # lane -> {"ok": bool, "why", "cat"} seen THIS run
+
+
+def lanes_live():
+    on = (("rules", RULES_LIVE), ("board", BOARD_LIVE), ("dogs", DOGS_LIVE), ("12k", K12_LIVE), ("bm1", BM1_LIVE),
+          ("r1", R1_LIVE), ("ncs", NCS_LIVE))
+    return {k for k, v in on if v and px_live.LIVE}
+
+
+def lane_observe_results(results):
+    """Lane-wide verdicts from this run's decisions: a play that went live proves its lane works; a lane-wide
+    fail-closed refusal is a block. Everything else (rules, prices, caps) says nothing about the lane's health."""
+    for r in results or []:
+        lane = ((r or {}).get("play") or {}).get("source")
+        lv = (r or {}).get("live") or {}
+        if lane not in LANE_LABEL or not lv:
+            continue
+        if lv.get("go"):
+            LANE_OBS.setdefault(lane, {"ok": True})
+            continue
+        for w in lv.get("why") or []:
+            w = str(w)
+            for pat, cat in LANE_INFRA:
+                if pat in w and ("fail closed" in w or cat == "kill_bar"):
+                    LANE_OBS[lane] = {"ok": False, "why": w[:200], "cat": cat}
+
+
+def _lane_healthy(lane, cat):
+    """True when THIS run proves the check behind a block now passes (no play needed)."""
+    try:
+        if cat == "store":
+            return dogs_store_ok()
+        if cat == "kill_bar":
+            return not dogs_kill_state().get("blocked")
+        if cat == "unit_ledger":
+            return _unit_ledger_mode() == "on"
+        if cat == "exposure":
+            st = {"board": BOARD, "dogs": DOGS, "12k": K12, "bm1": BM1, "r1": R1, "ncs": NCS}.get(lane)
+            return bool(st and st.get("known"))
+        if cat == "guard":
+            return not (registry.guard_block_state() or {}).get("key")
+    except Exception:
+        return False
+    return False
+
+
+def _dur(a, b):
+    m = int(max(0, (b - a).total_seconds()) // 60)
+    return f"{m // 60} h {m % 60} min" if m >= 60 else f"{m} min"
+
+
+def lane_health_step(now):
+    """Run once per pass, after the run's work. Opens, alerts and closes per-lane blocks. Returns notices sent."""
+    if not registry.enabled():
+        return 0
+    live = lanes_live()
+    if "dogs" in live:
+        if DOGS_HELD:
+            LANE_OBS["dogs"] = {"ok": False, "why": DOGS_HELD_REASON, "cat": "store"}
+        try:
+            ks = dogs_kill_state(now)
+            if ks.get("blocked"):
+                LANE_OBS["dogs"] = {"ok": False, "why": str(ks.get("why") or "DOGS kill bar")[:200], "cat": "kill_bar"}
+        except Exception:
+            pass
+    blocks, _ = registry.lane_blocks()
+    if blocks is None:
+        return 0
+    up, close, notes = {}, {}, []
+    stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    try:   # every lane at once: the Nov 28 guard keeps its own immediate alert; recorded here for uptime only
+        g = registry.guard_block_state() or {}
+    except Exception:
+        g = {}
+    if g.get("key") and "all" not in blocks:
+        up["all"] = {"since": g.get("since") or stamp, "why": str(g.get("key"))[:200], "cat": "guard", "alerted": True}
+    elif not g.get("key") and "all" in blocks:
+        close["all"] = blocks["all"]
+    for lane in sorted(set(LANE_LABEL) - {"all"}):
+        cur, obs = blocks.get(lane), LANE_OBS.get(lane)
+        if lane not in live:
+            if cur:
+                close[lane] = cur          # switched off: an intentional stop, not an outage to report
+            continue
+        if obs and not obs["ok"]:
+            up[lane] = dict(cur or {"since": stamp, "alerted": False}, why=obs["why"], cat=obs["cat"])
+        elif cur and ((obs and obs["ok"]) or _lane_healthy(lane, cur.get("cat"))):
+            close[lane] = cur
+            if cur.get("alerted"):
+                a = iso_t(cur.get("since")) or now
+                notes.append((f"LANE RECOVERED: {LANE_LABEL[lane]}",
+                              f"{LANE_LABEL[lane]} can bet again.\nBlocked {_et(a)} to {_et(now)} ({_dur(a, now)}).\n"
+                              f"Why it was blocked: {cur.get('why')}"))
+    for lane, b in list(up.items()) + [(k, v) for k, v in blocks.items() if k not in up and k not in close]:
+        a = iso_t(b.get("since")) or now
+        if not b.get("alerted") and lane != "all" and now - a >= timedelta(minutes=LANE_BLOCK_ALERT_MIN):
+            up[lane] = dict(b, alerted=True)
+            others = sorted(LANE_LABEL[x] for x in live if x != lane)
+            notes.append((f"LANE BLOCKED: {LANE_LABEL[lane]}",
+                          f"{LANE_LABEL[lane]} cannot place bets.\nWhy: {b.get('why')}\n"
+                          f"Since {_et(a)} ({_dur(a, now)}).\n"
+                          + (f"Still able to bet: {', '.join(others)}." if others else "")))
+    if not registry.lane_blocks_update(upsert=up, close=close, now=now):
+        return 0          # not recorded: say nothing, so the next run sends each notice exactly once
+    sent = 0
+    for title, body in notes:
+        try:
+            sent += int(bool(push(title, body, mirror=False)))   # ntfy only
+        except Exception:
+            pass
+    return sent
 
 
 # ---------------------------------------------------------------- DOGS kill bar (Peter, Nov 23) - ENFORCED

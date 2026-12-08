@@ -1544,3 +1544,39 @@ def dogs_pending_update(upsert=None, drop=None):
                 new["first_skip_utc"] = min(str(cur["first_skip_utc"]), str(rec.get("first_skip_utc") or cur["first_skip_utc"]))
             dp[k] = new
     return _commit(merge)
+
+
+# ------------------------------------------------------------------ Dec 7 (Peter: "It's been down a lot")
+# Per-lane blocks and the outage record behind the weekly uptime line. A block is OPEN in lane_blocks until evidence
+# that the lane can bet again; then it moves to lane_outages with its start and end. Kept 60 days.
+OUTAGE_KEEP_DAYS = 60
+
+
+def lane_blocks():
+    """({lane: block}, [outages]) or (None, None) if the store is unreadable."""
+    d = load()
+    if d is None:
+        return None, None
+    return dict(d.get("lane_blocks") or {}), list(d.get("lane_outages") or [])
+
+
+def lane_blocks_update(upsert=None, close=None, now=None):
+    """Upsert open blocks and close others (closing appends {lane, why, cat, start, end} to lane_outages) in ONE
+    commit. True only on a confirmed write."""
+    upsert, close = dict(upsert or {}), dict(close or {})
+    if not upsert and not close:
+        return True
+    end = _now_s(now)
+    cut = ((now or datetime.now(timezone.utc)) - timedelta(days=OUTAGE_KEEP_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    def merge(d):
+        lb = d.setdefault("lane_blocks", {})
+        out = d.setdefault("lane_outages", [])
+        for lane, b in close.items():
+            cur = lb.pop(lane, None) or b
+            out.append({"lane": lane, "why": cur.get("why"), "cat": cur.get("cat"), "start": cur.get("since"),
+                        "end": end, "alerted": bool(cur.get("alerted"))})
+        for lane, b in upsert.items():
+            lb[lane] = dict(lb.get(lane) or {}, **b)
+        d["lane_outages"] = [o for o in out if str(o.get("end") or "") >= cut]
+    return _commit(merge)

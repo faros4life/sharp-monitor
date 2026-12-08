@@ -1,0 +1,33 @@
+name: lane-uptime
+
+# Dec 7 (Peter: "It's been down a lot"): weekly per-lane uptime in betting hours, on ntfy, Monday morning.
+# Read-only on the registry. See lane_uptime.py.
+on:
+  schedule:
+    - cron: "43 12 * * 1"   # Monday 7:43 AM ET
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Weekly uptime per lane (counts and times only)
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          # the same switch expressions as executor-dry-run.yml, so the report covers exactly the lanes that can bet
+          EXEC_LIVE: ${{ vars.EXEC_LIVE }}
+          EXEC_BOARD_LIVE: ${{ vars.EXEC_BOARD_LIVE || 'off' }}
+          EXEC_R1_LIVE: ${{ vars.EXEC_R1_LIVE || 'off' }}
+          EXEC_DOGS_LIVE: ${{ vars.EXEC_DOGS_LIVE || 'off' }}
+          EXEC_12K_LIVE: ${{ vars.EXEC_12K_LIVE || 'off' }}
+          EXEC_BM1_LIVE: ${{ vars.EXEC_BM1_LIVE || 'on' }}
+        run: python -u lane_uptime.py
