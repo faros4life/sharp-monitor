@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 8, 5:50 PM ET. This run: 3 new, 0 not confirmed, 0 pending. Open alerts: 32.
+Updated Tue Dec 8, 6:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 32.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -11,7 +11,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 8 5:50PM | NCAAB | Nebraska @ Penn State | moneyline: NEB (0) | novig | $33k | -344 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
-| Dec 8 5:50PM | NCAAB | Hofstra @ Columbia | moneyline: COLU (0) | novig | $26k | -203 | ✅ kalshi |  | +0.0c |  | pending |
+| Dec 8 5:50PM | NCAAB | Hofstra @ Columbia | moneyline: COLU (0) | novig | $26k | -203 | ✅ kalshi |  | +0.5c |  | pending |
 | Dec 8 5:50PM | NCAAB | Boston University @ Saint Joseph's | moneyline: JOES (0) | novig | $32k | -441 |  |  | +0.0c |  | pending |
 | Dec 8 5:20PM | NCAAB | Hofstra vs Columbia | moneyline: Columbia | kalshi | $34k | -203 | ✅ novig |  | +0.0c |  | pending |
 | Dec 8 4:30PM | NCAAB | Presbyterian vs East Tennessee St. | moneyline: East Tennessee St. | kalshi | $30k | -257 | ✅ novig |  | +0.0c |  | pending |
