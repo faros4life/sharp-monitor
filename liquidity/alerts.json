@@ -1,6 +1,196 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-08T18:55:10Z",
+   "base_depth": 163276,
+   "best_price": 0.495,
+   "best_price_american": 102,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.5,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 4,
+   "date": "2026-12-08",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 6534,
+     "new_this_side": 25776,
+     "other_side": 21294,
+     "other_side_all_levels": 119496,
+     "ratio": 2.4,
+     "this_side": 51513,
+     "this_side_all_levels": 187378
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "MEM +9.5 (9.5)",
+     "price": 0.495,
+     "this_side": 4928
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 11431.43,
+    "volume_24h_fp": 12446.08,
+    "volume_fp": 12500.96
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 54.88,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 54.88
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 11376.55,
+    "volume_24h_fp": 12446.08,
+    "volume_fp": 12446.08
+   },
+   "fade_price": 0.51,
+   "first_seen_utc": "2026-12-08T18:51:28Z",
+   "game": "San Antonio vs Memphis: Spread",
+   "game_surge_books": [
+    "novig"
+   ],
+   "game_x": 1.55,
+   "key": "kalshi|{\"kalshi_side\": \"no\", \"market_ticker\": \"KXNBASPREAD-26DEC08SASMEM-SAS10\"}",
+   "lead_min": 455,
+   "league": "NBA",
+   "line": 9.5,
+   "market": "spread",
+   "new_money": 25776,
+   "new_x": 0.17,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 11431.43,
+      "volume_24h_fp": 12446.08,
+      "volume_fp": 12500.96
+     },
+     "game_normal": 120616,
+     "game_x": 1.55,
+     "normal": 150921,
+     "now": 187378,
+     "type": "SPREAD",
+     "x": 1.24
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 485017.0,
+      "volume": 548330.0
+     },
+     "game_normal": 2808,
+     "game_x": 4.04,
+     "normal": 14297,
+     "now": 11355,
+     "type": "SPREAD",
+     "x": 0.79
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.5,
+   "price_american": -100,
+   "price_rule": "ok",
+   "price_when_first_seen": 0.5,
+   "prices_by_book": {
+    "betonlineag": {
+     "point": 9.5,
+     "price": -110
+    },
+    "betopenly": {
+     "point": 9.5,
+     "price": -106
+    },
+    "betrivers": {
+     "point": 9.5,
+     "price": -109
+    },
+    "betus": {
+     "point": 9.5,
+     "price": -110
+    },
+    "bovada": {
+     "point": 9.5,
+     "price": -115
+    },
+    "circasports": {
+     "point": 9.5,
+     "price": -110
+    },
+    "draftkings": {
+     "point": 9.5,
+     "price": -110
+    },
+    "fanatics": {
+     "point": 9.5,
+     "price": -110
+    },
+    "fanduel": {
+     "point": 9.5,
+     "price": -118
+    },
+    "kalshi": {
+     "point": 9.5,
+     "price": 100
+    },
+    "lowvig": {
+     "point": 9.5,
+     "price": -106
+    },
+    "mybookieag": {
+     "point": 9.5,
+     "price": -110
+    },
+    "novig": {
+     "point": 9.5,
+     "price": 102
+    },
+    "polymarket": {
+     "point": 9.5,
+     "price": -104
+    },
+    "prophetx": {
+     "point": 8.5,
+     "price": 111
+    },
+    "williamhill_us": {
+     "point": 9.5,
+     "price": -112
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "no",
+    "market_ticker": "KXNBASPREAD-26DEC08SASMEM-SAS10"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [
+    "San Antonio Spurs -8.5 (-120)"
+   ],
+   "side": "Memphis",
+   "side_label": "NOT San Antonio wins by over 9.5 points",
+   "size_x": 1.24,
+   "start_source": "odds",
+   "start_utc": "2026-12-09T02:30:00Z",
+   "surge_books": [],
+   "teams": [
+    "San Antonio",
+    "Memphis"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-08T18:45:26Z",
    "base_depth": 27347,
    "best_price": 0.515,
@@ -44,8 +234,8 @@
     "volume": 5549.0
    },
    "ex_stats_close": {
-    "openInterest": 4532212.0,
-    "volume": 4884319.0
+    "openInterest": 4532260.0,
+    "volume": 4884367.0
    },
    "ex_stats_first": {
     "openInterest": 4491259.0,
@@ -239,9 +429,9 @@
     "volume_fp": 51.77
    },
    "ex_stats_close": {
-    "open_interest_fp": 26793.309999999998,
+    "open_interest_fp": 27006.65,
     "volume_24h_fp": 26866.059999999998,
-    "volume_fp": 29208.09
+    "volume_fp": 29421.43
    },
    "ex_stats_first": {
     "open_interest_fp": 26376.73,
@@ -453,9 +643,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 1274.86,
+    "open_interest_fp": 1357.44,
     "volume_24h_fp": 1356.74,
-    "volume_fp": 1356.74
+    "volume_fp": 1439.32
    },
    "ex_stats_first": {
     "open_interest_fp": 1230.1,
@@ -836,9 +1026,9 @@
     "volume_fp": 5777.41
    },
    "ex_stats_close": {
-    "open_interest_fp": 31404.770000000004,
+    "open_interest_fp": 31442.770000000004,
     "volume_24h_fp": 30674.78,
-    "volume_fp": 33636.899999999994
+    "volume_fp": 33674.899999999994
    },
    "ex_stats_first": {
     "open_interest_fp": 20588.16,
@@ -2054,9 +2244,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 905.3,
+    "open_interest_fp": 1011.25,
     "volume_24h_fp": 1016.27,
-    "volume_fp": 1016.27
+    "volume_fp": 1139.35
    },
    "ex_stats_first": {
     "open_interest_fp": 98.62,
@@ -2265,9 +2455,9 @@
     "volume_fp": 200.95
    },
    "ex_stats_close": {
-    "open_interest_fp": 27188.57,
+    "open_interest_fp": 27570.440000000002,
     "volume_24h_fp": 23740.31,
-    "volume_fp": 29385.47
+    "volume_fp": 29767.34
    },
    "ex_stats_first": {
     "open_interest_fp": 20203.09,
@@ -2707,9 +2897,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 183369.32,
+    "open_interest_fp": 183650.00999999998,
     "volume_24h_fp": 182792.17,
-    "volume_fp": 184413.88
+    "volume_fp": 184694.57
    },
    "ex_stats_first": {
     "open_interest_fp": 11570.75,
@@ -2924,9 +3114,9 @@
     "volume_fp": 256.65
    },
    "ex_stats_close": {
-    "open_interest_fp": 52321.05,
+    "open_interest_fp": 54311.09,
     "volume_24h_fp": 56826.97,
-    "volume_fp": 56977.6
+    "volume_fp": 58967.64
    },
    "ex_stats_first": {
     "open_interest_fp": 32449.7,
@@ -3128,9 +3318,9 @@
     "volume_fp": 1346.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 31404.770000000004,
+    "open_interest_fp": 31442.770000000004,
     "volume_24h_fp": 30674.78,
-    "volume_fp": 33636.899999999994
+    "volume_fp": 33674.899999999994
    },
    "ex_stats_first": {
     "open_interest_fp": 10542.15,
@@ -3561,9 +3751,9 @@
     "volume_fp": 332.29
    },
    "ex_stats_close": {
-    "open_interest_fp": 52321.05,
+    "open_interest_fp": 54311.09,
     "volume_24h_fp": 56826.97,
-    "volume_fp": 56977.6
+    "volume_fp": 58967.64
    },
    "ex_stats_first": {
     "open_interest_fp": 28475.37,
@@ -3751,9 +3941,9 @@
     "volume_fp": 18.23
    },
    "ex_stats_close": {
-    "open_interest_fp": 33192.98,
+    "open_interest_fp": 33214.8,
     "volume_24h_fp": 39084.66,
-    "volume_fp": 39188.98
+    "volume_fp": 39210.8
    },
    "ex_stats_first": {
     "open_interest_fp": 13761.78,
@@ -3945,9 +4135,9 @@
     "volume_fp": 23.53
    },
    "ex_stats_close": {
-    "open_interest_fp": 11495.79,
+    "open_interest_fp": 11530.79,
     "volume_24h_fp": 10849.15,
-    "volume_fp": 12040.720000000001
+    "volume_fp": 12075.720000000001
    },
    "ex_stats_first": {
     "open_interest_fp": 3879.73,
@@ -4555,9 +4745,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 26793.309999999998,
+    "open_interest_fp": 27006.65,
     "volume_24h_fp": 26866.059999999998,
-    "volume_fp": 29208.09
+    "volume_fp": 29421.43
    },
    "ex_stats_first": {
     "open_interest_fp": 9118.59,
@@ -4773,7 +4963,7 @@
    },
    "ex_stats_close": {
     "openInterest": 23900358.0,
-    "volume": 25571218.0
+    "volume": 25575561.0
    },
    "ex_stats_first": {
     "openInterest": 2277749.0,
@@ -4990,9 +5180,9 @@
     "volume_fp": 27.31
    },
    "ex_stats_close": {
-    "open_interest_fp": 183369.32,
+    "open_interest_fp": 183650.00999999998,
     "volume_24h_fp": 182792.17,
-    "volume_fp": 184413.88
+    "volume_fp": 184694.57
    },
    "ex_stats_first": {
     "open_interest_fp": 2922.63,
@@ -5402,9 +5592,9 @@
     "volume_fp": 13.1
    },
    "ex_stats_close": {
-    "open_interest_fp": 48414.9,
+    "open_interest_fp": 48555.479999999996,
     "volume_24h_fp": 51769.229999999996,
-    "volume_fp": 54402.03999999999
+    "volume_fp": 54542.619999999995
    },
    "ex_stats_first": {
     "open_interest_fp": 5165.45,
@@ -5617,9 +5807,9 @@
     "volume_fp": 5.31
    },
    "ex_stats_close": {
-    "open_interest_fp": 14909.880000000001,
+    "open_interest_fp": 15144.3,
     "volume_24h_fp": 12205.57,
-    "volume_fp": 15413.880000000001
+    "volume_fp": 15648.3
    },
    "ex_stats_first": {
     "open_interest_fp": 3955.25,
@@ -5834,8 +6024,8 @@
     "volume": 11487.0
    },
    "ex_stats_close": {
-    "openInterest": 8528884.0,
-    "volume": 9439440.0
+    "openInterest": 8533169.0,
+    "volume": 9443725.0
    },
    "ex_stats_first": {
     "openInterest": 1174049.0,
@@ -6059,9 +6249,9 @@
     "volume_fp": 127.19
    },
    "ex_stats_close": {
-    "open_interest_fp": 698014.76,
+    "open_interest_fp": 698821.6799999999,
     "volume_24h_fp": 733464.56,
-    "volume_fp": 755551.36
+    "volume_fp": 756598.3400000001
    },
    "ex_stats_first": {
     "open_interest_fp": 237843.14,
@@ -6485,9 +6675,9 @@
     "volume_fp": 5.17
    },
    "ex_stats_close": {
-    "open_interest_fp": 31956.47,
+    "open_interest_fp": 32037.23,
     "volume_24h_fp": 31778.04,
-    "volume_fp": 32503.920000000002
+    "volume_fp": 32584.68
    },
    "ex_stats_first": {
     "open_interest_fp": 1483.81,
@@ -9853,9 +10043,9 @@
     "volume_fp": 257.7
    },
    "ex_stats_close": {
-    "open_interest_fp": 527974.83,
+    "open_interest_fp": 528438.94,
     "volume_24h_fp": 619150.16,
-    "volume_fp": 696000.95
+    "volume_fp": 697076.6799999999
    },
    "ex_stats_first": {
     "open_interest_fp": 49221.5,
