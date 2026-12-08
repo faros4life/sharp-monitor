@@ -120,8 +120,10 @@ function render(){
     const has=books.some(b=>g.books[b]&&g.books[b][MK]);
     if(!has)continue;
     const d=etDay(g.start); if(d!==day){html+=`<div class="day">${d}</div>`;day=d}
-    // best VALUE per side (edge vs fair, converted where needed) - not best raw price
-    const best=sd.map(s=>{let bb=null,bs=-1e18;for(const b of books){if(b===sharp)continue;const v=g.books[b]&&g.books[b][MK]&&g.books[b][MK][s];if(v==null)continue;const E=edgeOf(g,MK,s,v);if(!E)continue;if(E.e>bs){bs=E.e;bb=b}}return bb});
+    // Dec 8 (Peter: "highlight the best odds for me to take"): green = best ODDS to take on each side among the
+    // books he bets - best number first, then best price, all after fees. Pinnacle is the reference, never green.
+    // The edge % is a separate read, shown only at Pinnacle's own number (see edgeOf).
+    const best=sd.map(s=>{let bb=null,bs=-1e18;for(const b of books){if(b===sharp)continue;const v=g.books[b]&&g.books[b][MK]&&g.books[b][MK][s];if(v==null)continue;const sc=score(v,MK,s);if(sc>bs){bs=sc;bb=b}}return bb});
     const fair=g.fair&&g.fair[MK];
     const rk=g.t25.map(([t,r])=>`#${r} ${short(t)}`).join(", ");
     const stale=(Date.now()/1000-(g.upd||0))>1800;
@@ -154,7 +156,7 @@ function render(){
     html+=`</table></div>`;
   }
   out.innerHTML=html||`<div class="empty">No games${q?` matching “${Q.replace(/[<>&]/g,"")}”`:""} in view.</div>`;
-  out.innerHTML+=`<div class="note">Prices are after each book's fee. Green = best VALUE on that side (edge vs ${N[sharp]||"Pinnacle"} no-vig fair), not best raw price. % and green appear ONLY where ${N[sharp]||"Pinnacle"} hangs that exact number; at any other number the price is shown plain, with no edge and no green. Reference only, not a signal: on our replay, beating fair did not win. Underlined prices open that game on the book. NFL and college football: next 7 days; other sports: next 24 hours; each sport refreshes on the monitor's poll.</div>`;
+  out.innerHTML+=`<div class="note">Prices are after each book's fee. Green = best odds to take on that side: best number first, then best price, after fees (${N[sharp]||"Pinnacle"} is the reference and never green). % = edge vs ${N[sharp]||"Pinnacle"} no-vig fair, shown ONLY where ${N[sharp]||"Pinnacle"} hangs that exact number. Reference only, not a signal: on our replay, beating fair did not win. Underlined prices open that game on the book. NFL and college football: next 7 days; other sports: next 24 hours; each sport refreshes on the monitor's poll.</div>`;
 }
 function chips(){
   const lgs=["All",...[...new Set(D.games.map(g=>g.lg))]];
