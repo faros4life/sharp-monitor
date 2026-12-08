@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 7, 10:00 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 9.
+Updated Mon Dec 7, 10:10 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 10.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 7 10:10PM | NCAAB | Houston vs Alabama | moneyline: Houston | kalshi | $31k | -525 |  |  | +0.0c |  | pending |
 | Dec 7 9:20PM | NCAAB | Nebraska vs Penn St. | moneyline: Nebraska | kalshi | $38k | -317 |  |  | +0.0c |  | pending |
 | Dec 7 6:30PM | NCAAB | FDU vs Fordham: Point Total | total: Over 144.5 points | kalshi | $42k | +108 |  |  | +19.0c | yes | pending |
 | Dec 7 6:10PM | NCAAB | Indiana vs Iowa | moneyline: Iowa | kalshi | $104k | -113 | ✅ novig,prophetx |  | +1.0c |  | L |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 1 8:30AM | NCAAB | Texas vs Louisville | moneyline: Louisville | kalshi | $29k | -186 | ✅ novig |  | +4.0c | yes | L |
 | Dec 1 8:20AM | NCAAB | Boston University @ Fordham | moneyline: FOR (0) | novig | $29k | -376 | ✅ kalshi |  | +0.5c | yes | W |
 | Dec 1 8:20AM | NCAAB | South Carolina @ North Carolina State | moneyline: NCSU (0) | novig | $28k | -335 | ✅ kalshi |  | +0.5c | yes | L |
-| Dec 1 8:20AM | NCAAB | Boston College @ Georgia | moneyline: UGA (0) | novig | $32k | -388 |  |  | -0.5c | yes | L |
