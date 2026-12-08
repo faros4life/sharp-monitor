@@ -1,6 +1,214 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-08T07:24:56Z",
+   "base_depth": 20818,
+   "best_price": 0.75,
+   "best_price_american": -300,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "novig",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.75,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 4,
+   "date": "2026-12-08",
+   "depth_by_book": {
+    "kalshi": {
+     "heavier_side": true,
+     "label": "San Antonio",
+     "price": 0.76,
+     "this_side": 725337
+    },
+    "novig": {
+     "new_other_side": 5206,
+     "new_this_side": 25340,
+     "other_side": 5362,
+     "other_side_all_levels": 17225,
+     "ratio": 3.3,
+     "this_side": 17902,
+     "this_side_all_levels": 52170
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "San Antonio Spurs",
+     "price": 0.759,
+     "this_side": 7656
+    }
+   },
+   "ex_stats_alert": {
+    "openInterest": 2277749.0,
+    "volume": 2502119.0
+   },
+   "ex_stats_change": {
+    "openInterest": 0.0,
+    "volume": 0.0
+   },
+   "ex_stats_first": {
+    "openInterest": 2277749.0,
+    "volume": 2502119.0
+   },
+   "fade_price": 0.255,
+   "first_seen_utc": "2026-12-08T07:21:23Z",
+   "game": "San Antonio Spurs @ Memphis Grizzlies",
+   "game_surge_books": [],
+   "game_x": 1.76,
+   "key": "novig|{\"market_id\": \"01a24a09-0cce-7e72-9b0a-7397f916f5aa\", \"outcome_id\": \"01a24a09-0cce-7e72-9b0a-73b38242c899\"}",
+   "lead_min": 1145,
+   "league": "NBA",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 25340,
+   "new_x": 0.89,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 258754.02000000002,
+      "volume_24h_fp": 345655.95,
+      "volume_fp": 397425.26
+     },
+     "game_normal": 1154819,
+     "game_x": 1.02,
+     "normal": 821255,
+     "now": 1183139,
+     "type": "ML",
+     "x": 1.44
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 2277749.0,
+      "volume": 2502119.0
+     },
+     "game_normal": 29578,
+     "game_x": 1.76,
+     "normal": 28480,
+     "now": 52170,
+     "type": "ML",
+     "x": 1.83
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 8062,
+     "game_x": 0.96,
+     "normal": 9132,
+     "now": 7716,
+     "type": "ML",
+     "x": 0.84
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.75,
+   "price_american": -300,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.75,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -350
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -340
+    },
+    "betrivers": {
+     "point": null,
+     "price": -375
+    },
+    "betus": {
+     "point": null,
+     "price": -340
+    },
+    "bovada": {
+     "point": null,
+     "price": -350
+    },
+    "circasports": {
+     "point": null,
+     "price": -350
+    },
+    "draftkings": {
+     "point": null,
+     "price": -354
+    },
+    "fanatics": {
+     "point": null,
+     "price": -350
+    },
+    "fanduel": {
+     "point": null,
+     "price": -350
+    },
+    "kalshi": {
+     "point": null,
+     "price": -317
+    },
+    "limitless": {
+     "point": null,
+     "price": -352
+    },
+    "lowvig": {
+     "point": null,
+     "price": -336
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -360
+    },
+    "novig": {
+     "point": null,
+     "price": -300
+    },
+    "polymarket": {
+     "point": null,
+     "price": -317
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -317
+    },
+    "prophetx": {
+     "point": null,
+     "price": -315
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -350
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "market_id": "01a24a09-0cce-7e72-9b0a-7397f916f5aa",
+    "outcome_id": "01a24a09-0cce-7e72-9b0a-73b38242c899"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "kalshi"
+   ],
+   "second_book_fresh": true,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "San Antonio Spurs",
+   "side_label": "SAS (0)",
+   "size_x": 1.83,
+   "start_source": "odds",
+   "start_utc": "2026-12-09T02:30:00Z",
+   "surge_books": [],
+   "teams": [
+    "San Antonio Spurs",
+    "Memphis Grizzlies"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-08T04:25:08Z",
    "base_depth": 79016,
    "best_price": 0.58,
@@ -464,9 +672,9 @@
     "volume_fp": 13.1
    },
    "ex_stats_close": {
-    "open_interest_fp": 17855.12,
+    "open_interest_fp": 17856.12,
     "volume_24h_fp": 16725.72,
-    "volume_fp": 18328.45
+    "volume_fp": 18329.45
    },
    "ex_stats_first": {
     "open_interest_fp": 5165.45,
@@ -1121,9 +1329,9 @@
     "volume_fp": 127.19
    },
    "ex_stats_close": {
-    "open_interest_fp": 382801.38,
+    "open_interest_fp": 383122.2,
     "volume_24h_fp": 391551.23,
-    "volume_fp": 401808.02999999997
+    "volume_fp": 402137.86
    },
    "ex_stats_first": {
     "open_interest_fp": 237843.14,
@@ -4915,9 +5123,9 @@
     "volume_fp": 257.7
    },
    "ex_stats_close": {
-    "open_interest_fp": 258373.91999999998,
+    "open_interest_fp": 258754.02000000002,
     "volume_24h_fp": 345655.95,
-    "volume_fp": 397034.81
+    "volume_fp": 397425.26
    },
    "ex_stats_first": {
     "open_interest_fp": 49221.5,
