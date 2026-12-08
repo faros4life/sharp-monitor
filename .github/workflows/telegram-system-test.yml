@@ -33,8 +33,28 @@ jobs:
           msg = ("SYSTEM TEST - NOT A BET, NOT A PICK\n"
                  f"Telegram delivery check, {now}.\n"
                  "Sent through the bot's own Telegram sender. No order, no play, nothing to do.")
+          # Dec 8 (Peter): report Telegram's own message_id. The production sender returns only True/False, so the
+          # response is captured on its way back - the send itself is executor.tg, unchanged.
+          import urllib.request as _u
+          _real, _seen = _u.urlopen, []
+          class _Tap:
+              def __init__(self, r): self.r = r
+              def read(self, *a):
+                  b = self.r.read(*a); _seen.append(b); return b
+              def __getattr__(self, k): return getattr(self.r, k)
+          _u.urlopen = lambda *a, **k: _Tap(_real(*a, **k))
           ok = executor.tg(msg)
-          print("telegram system test:", "DELIVERED (Telegram confirmed ok:true)" if ok else "NOT DELIVERED")
+          _u.urlopen = _real
+          import json as _j
+          mid = None
+          for b in _seen:
+              try:
+                  r = _j.loads(b.decode())
+                  if r.get("ok"):
+                      mid = (r.get("result") or {}).get("message_id")
+              except Exception:
+                  pass
+          print("telegram system test:", f"DELIVERED - Telegram ok:true, message_id {mid}" if ok else "NOT DELIVERED")
           for line in executor.LOG:
               print(line)
           sys.exit(0 if ok else 1)
