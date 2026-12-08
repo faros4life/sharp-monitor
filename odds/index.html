@@ -102,7 +102,10 @@ function fairAt(g,mk,side,pt){
   else{better=pt>fpt;v=hpv(g.lg,"spr",fpt,pt,fpt)}
   return{p:Math.min(Math.max(p+(better?v:-v),.01),.99),basis:"CONVERTED"};
 }
-function edgeOf(g,mk,side,v){const px=mk==="m"?v:v[1],pt=mk==="m"?null:v[0];const F=fairAt(g,mk,side,pt);if(!F)return null;return{e:(F.p/prob(px)-1)*100,basis:F.basis}}
+// Dec 8 (Peter, VALUE LAB): edge % and the green are shown ONLY where Pinnacle hangs that exact number (OBSERVED).
+// A converted (≈) fair is never shown as a value read - Purdue @ Wisconsin, Under 139.5 went green off a converted
+// fair and nearly prompted a second bet on a worse line. fairAt() keeps the conversion for data only.
+function edgeOf(g,mk,side,v){const px=mk==="m"?v:v[1],pt=mk==="m"?null:v[0];const F=fairAt(g,mk,side,pt);if(!F||F.basis!=="OBSERVED")return null;return{e:(F.p/prob(px)-1)*100,basis:F.basis}}
 // Dec 4: the 2%+ "take" marker is OFF - the fair-value replay showed beating Pinnacle fair by 2%+ does not win (Peter yes).
 
 function render(){
@@ -151,7 +154,7 @@ function render(){
     html+=`</table></div>`;
   }
   out.innerHTML=html||`<div class="empty">No games${q?` matching “${Q.replace(/[<>&]/g,"")}”`:""} in view.</div>`;
-  out.innerHTML+=`<div class="note">Prices are after each book's fee. Green = best VALUE on that side (edge vs ${N[sharp]||"Pinnacle"} no-vig fair), not best raw price. % = edge vs fair on every price: plain = OBSERVED (Pinnacle's own number), ≈ = CONVERTED (Pinnacle's line moved to that number with the half-point table). Reference only, not a signal: on our replay, beating fair did not win, and ≈ figures read high. Underlined prices open that game on the book. NFL and college football: next 7 days; other sports: next 24 hours; each sport refreshes on the monitor's poll.</div>`;
+  out.innerHTML+=`<div class="note">Prices are after each book's fee. Green = best VALUE on that side (edge vs ${N[sharp]||"Pinnacle"} no-vig fair), not best raw price. % and green appear ONLY where ${N[sharp]||"Pinnacle"} hangs that exact number; at any other number the price is shown plain, with no edge and no green. Reference only, not a signal: on our replay, beating fair did not win. Underlined prices open that game on the book. NFL and college football: next 7 days; other sports: next 24 hours; each sport refreshes on the monitor's poll.</div>`;
 }
 function chips(){
   const lgs=["All",...[...new Set(D.games.map(g=>g.lg))]];
