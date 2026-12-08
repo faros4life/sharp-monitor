@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 8, 1:50 PM ET. This run: 0 new, 1 not confirmed, 0 pending. Open alerts: 25.
+Updated Tue Dec 8, 2:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 25.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -26,7 +26,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 8 2:30AM | NCAAB | Boston University vs Saint Joseph's | moneyline: Saint Joseph's | kalshi | $36k | -400 |  |  | +1.0c | yes | pending |
 | Dec 8 2:30AM | NCAAB | Belmont vs UAB | moneyline: UAB | kalshi | $33k | -223 |  |  | +6.0c | yes | pending |
 | Dec 8 1:30AM | NCAAB | USC vs San Diego | moneyline: USC | kalshi | $26k | -567 |  |  | +0.0c |  | pending |
-| Dec 7 10:10PM | NCAAB | Houston vs Alabama | moneyline: Houston | kalshi | $31k | -525 |  |  | +1.0c |  | pending |
+| Dec 7 10:10PM | NCAAB | Houston vs Alabama | moneyline: Houston | kalshi | $31k | -525 |  |  | +2.0c |  | pending |
 | Dec 7 9:20PM | NCAAB | Nebraska vs Penn St. | moneyline: Nebraska | kalshi | $38k | -317 |  |  | +1.0c |  | pending |
 | Dec 7 6:30PM | NCAAB | FDU vs Fordham: Point Total | total: Over 144.5 points | kalshi | $42k | +108 |  |  | +19.0c | yes | W |
 | Dec 7 6:10PM | NCAAB | Indiana vs Iowa | moneyline: Iowa | kalshi | $104k | -113 | ✅ novig,prophetx |  | +1.0c |  | L |
