@@ -238,13 +238,41 @@ def setup():
                   f"(tracker/30min/ {KEEP_DAYS['30min']}d, tracker/daily/ {KEEP_DAYS['daily']}d, "
                   f"tracker/monthly/ {KEEP_DAYS['monthly']}d)")
             continue
-        rules = [{"ID": f"expire-{tier}", "Status": "Enabled", "Filter": {"Prefix": f"tracker/{tier}/"},
-                  "Expiration": {"Days": days}} for tier, days in KEEP_DAYS.items()]
+        # Dec 8: Peter set these rules himself in the R2 dashboard (beside R2's own multipart-abort rule). Read them
+        # first and write nothing when they are already there - a put would REPLACE every rule on the bucket.
+        want = {f"tracker/{k}/": v for k, v in KEEP_DAYS.items()}
+
+        def ours(rr):
+            out = {}
+            for r in rr or []:
+                pre = ((r.get("Filter") or {}).get("Prefix") if isinstance(r.get("Filter"), dict) else None) \
+                    or r.get("Prefix") or ""
+                days = (r.get("Expiration") or {}).get("Days")
+                if pre in want and r.get("Status", "Enabled") == "Enabled" and days:
+                    out[pre] = days
+            return out
+
+        try:
+            have = cl.get_bucket_lifecycle_configuration(Bucket=bucket).get("Rules") or []
+        except Exception as ex:
+            if "NoSuchLifecycleConfiguration" not in str(ex):
+                print(f"FAIL {name}: expiry rules could not be read ({type(ex).__name__})")
+                rc = 1
+                continue
+            have = []
+        if ours(have) == want:
+            print(f"{name}: expiry rules already in place (tracker/30min/ {want['tracker/30min/']}d, "
+                  f"tracker/daily/ {want['tracker/daily/']}d, tracker/monthly/ {want['tracker/monthly/']}d) - "
+                  f"nothing written")
+            continue
+        keep = [r for r in have if (((r.get("Filter") or {}).get("Prefix") if isinstance(r.get("Filter"), dict)
+                                     else r.get("Prefix")) or "") not in want]
+        rules = keep + [{"ID": f"expire-{tier}", "Status": "Enabled", "Filter": {"Prefix": f"tracker/{tier}/"},
+                         "Expiration": {"Days": days}} for tier, days in KEEP_DAYS.items()]
         try:
             cl.put_bucket_lifecycle_configuration(Bucket=bucket, LifecycleConfiguration={"Rules": rules})
             got = cl.get_bucket_lifecycle_configuration(Bucket=bucket)["Rules"]
-            ok = sorted((r["Filter"]["Prefix"], r["Expiration"]["Days"]) for r in got) == \
-                sorted((f"tracker/{k}/", v) for k, v in KEEP_DAYS.items())
+            ok = ours(got) == want and len(got) == len(rules)
             print(f"{name}: expiry rules {'SET and read back' if ok else 'MISMATCH on read-back'}")
             rc |= 0 if ok else 1
         except Exception as ex:
