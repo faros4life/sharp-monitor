@@ -177,6 +177,21 @@ with mock_aws():
        sorted((x["Filter"]["Prefix"], x["Expiration"]["Days"]) for x in rules),
        [("tracker/30min/", 8), ("tracker/daily/", 92), ("tracker/monthly/", 400)])
     ck("no expiry rule touches odds history", all(not x["Filter"]["Prefix"].startswith("history") for x in rules))
+    # Dec 8: Peter set the rules in the R2 dashboard beside R2's own multipart-abort rule. setup must not replace them.
+    abort = {"ID": "Default Multipart Abort Rule", "Status": "Enabled", "Filter": {"Prefix": ""},
+             "AbortIncompleteMultipartUpload": {"DaysAfterInitiation": 7}}
+    cl.put_bucket_lifecycle_configuration(Bucket="r2b", LifecycleConfiguration={"Rules": [abort] + rules})
+    calls = []
+    real_put = cl.put_bucket_lifecycle_configuration
+    cl.put_bucket_lifecycle_configuration = lambda **kw: calls.append(kw) or real_put(**kw)
+    ck("rules already there: setup succeeds", ob.setup(), 0)
+    ck("... and writes nothing", calls, [])
+    cl.put_bucket_lifecycle_configuration = real_put
+    real_put(Bucket="r2b", LifecycleConfiguration={"Rules": [abort]})
+    ck("only the abort rule: setup succeeds", ob.setup(), 0)
+    got = cl.get_bucket_lifecycle_configuration(Bucket="r2b")["Rules"]
+    ck("... adds the three expiry rules and KEEPS the abort rule",
+       (len(got), any(x.get("AbortIncompleteMultipartUpload") for x in got)), (4, True))
 
     print("\n6. RESTORATION TEST (verify)")
     cl.delete_object(Bucket="r2b", Key="tracker/30min/test/readback.enc")
