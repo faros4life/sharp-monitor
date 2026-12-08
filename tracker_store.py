@@ -95,28 +95,42 @@ def _download(td):
         return False
 
 
+WHY = ""          # why the last restore() kept or replaced the checkout's copy
+HOLD_MIN = float(os.environ.get("TRACKER_HOLD_MIN", "") or "45")
+
+
+def _why(w):
+    global WHY
+    WHY = w
+
+
 def restore():
     global _SAVED_AT
     gt = git_time()
     _SAVED_AT = gt or None
     with tempfile.TemporaryDirectory() as td:
         if not _download(td):
+            _why("unreachable")
             print("tracker state: no stored copy yet - the repo copy is used")
             return "repo"
         try:
             rt = int(open(os.path.join(td, "stamp.txt")).read().strip())
         except Exception:
+            _why("no stamp")
             print("tracker state: stored copy has no readable stamp - the repo copy is used")
             return "repo"
         if rt <= gt:
+            _why("repo newest")
             print(f"tracker state: the repo copy is the newest (stored copy {round((gt - rt) / 60)} min older)")
             return "repo"
         if not readable(os.path.join(td, "state.enc")):
+            _why("unreadable")
             print("tracker state: stored copy does not decrypt - the repo copy is used (fail safe)")
             return "repo"
         os.makedirs(os.path.dirname(STATE), exist_ok=True)
         shutil.copyfile(os.path.join(td, "state.enc"), STATE)
         _SAVED_AT = rt
+        _why("stored")
         print(f"tracker state: newest copy from permanent storage ({round((rt - gt) / 60)} min newer than the repo's)")
         return "stored"
 
@@ -178,6 +192,23 @@ def save(now=None):
     return True
 
 
+def restore_or_hold(now=None):
+    """The tracker-WRITING job's start (bets-board). Dec 8 (Peter: stop the 30-minute repo commit): the repo copy now
+    goes stale, so building from it when the newest copy cannot be read would SAVE AN OLD TRACKER OVER THE NEWER ONE
+    and lose every row added since. So: newest copy restored -> 0, build. Repo copy genuinely the newest, or no older
+    than HOLD_MIN minutes (always true before the cutover) -> 0, build. Otherwise -> 3: HOLD - this run builds and
+    saves nothing, the stored copy is left as it was, and the next run tries again."""
+    r = restore()
+    if r == "stored" or WHY == "repo newest":
+        return 0
+    age = (int(now or time.time()) - git_time()) / 60
+    if age <= HOLD_MIN:
+        return 0
+    print(f"tracker state: HOLD - the newest copy could not be read ({WHY}) and the repo copy is {round(age)} min old; "
+          f"this run builds and saves no tracker, so an old copy never replaces the newer one")
+    return 3
+
+
 def due(now=None):
     return (int(now or time.time()) - git_time("origin/main")) >= EVERY_MIN * 60
 
@@ -186,6 +217,8 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "restore":
         restore()
+    elif cmd == "restore-or-hold":
+        sys.exit(restore_or_hold())
     elif cmd == "save":
         save()
     elif cmd == "due":
