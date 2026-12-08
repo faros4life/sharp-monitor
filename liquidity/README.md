@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 8, 6:30 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 49.
+Updated Tue Dec 8, 6:37 PM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 50.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 8 6:37PM | NHL | Chicago vs Pittsburgh: Spread | spread: Pittsburgh wins by over 1.5 goals | kalshi | $91k | +117 |  |  | +0.0c |  | pending |
 | Dec 8 6:20PM | NHL | Chicago Blackhawks @ Pittsburgh Penguins | moneyline: PIT (0) | novig | $68k | -228 | ✅ kalshi,prophetx |  | -0.5c |  | pending |
 | Dec 8 6:08PM | NHL | Seattle vs San Jose | moneyline: Seattle | kalshi | $39k | +133 |  |  | +0.0c |  | pending |
 | Dec 8 6:03PM | NHL | Anaheim vs Ottawa: Spread | spread: Ottawa wins by over 1.5 goals | kalshi | $86k | +138 |  |  | +0.0c |  | pending |
@@ -20,10 +21,10 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 8 5:25PM | NHL | Seattle vs San Jose: Total Goals | total: Over 6.5 goals scored | kalshi | $25k | -108 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 8 5:15PM | NHL | Boston vs Florida: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $26k | -127 | ✅ novig |  | +0.0c |  | pending |
 | Dec 8 4:35PM | NHL | Chicago vs Pittsburgh: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $25k | -113 | ✅ prophetx |  | +0.0c | yes | pending |
-| Dec 8 3:25PM | NBA | San Antonio vs Memphis: Spread | spread: San Antonio wins by over 9.5 points | kalshi | $88k | -100 |  | ✅ | +3.0c | yes | pending |
-| Dec 8 1:55PM | NBA | San Antonio vs Memphis: Spread | spread: NOT San Antonio wins by over 9.5 points | kalshi | $26k | -100 |  | ❌ | +0.0c | yes | pending |
+| Dec 8 3:25PM | NBA | San Antonio vs Memphis: Spread | spread: San Antonio wins by over 9.5 points | kalshi | $88k | -100 |  | ✅ | +2.0c | yes | pending |
+| Dec 8 1:55PM | NBA | San Antonio vs Memphis: Spread | spread: NOT San Antonio wins by over 9.5 points | kalshi | $26k | -100 |  | ❌ | -1.0c | yes | pending |
 | Dec 8 1:45PM | NBA | Boston Celtics @ Atlanta Hawks | spread: ATL +5.5 (5.5) | novig | $33k | -106 | ✅ kalshi |  | +0.5c |  | pending |
-| Dec 8 1:45PM | NHL | Vegas vs Montreal | moneyline: Vegas | kalshi | $122k | -100 | ✅ novig,prophetx |  | +0.0c |  | pending |
+| Dec 8 1:45PM | NHL | Vegas vs Montreal | moneyline: Vegas | kalshi | $122k | -100 | ✅ novig,prophetx |  | +1.0c |  | pending |
 | Dec 8 1:21PM | NHL | Nashville vs Calgary: Spread | spread: NOT Nashville wins by over 1.5 goals | kalshi | $49k | -186 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 8 1:01PM | NHL | Nashville vs Calgary: Total Goals | total: Over 5.5 goals scored | kalshi | $55k | -127 |  |  | +0.0c |  | pending |
 | Dec 8 12:35PM | NHL | Colorado vs St. Louis | moneyline: St. Louis | kalshi | $68k | +104 | ✅ novig,prophetx |  | +0.0c | yes | pending |
@@ -33,19 +34,19 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 8 11:45AM | NHL | New York R vs Carolina: Spread | spread: Carolina wins by over 1.5 goals | kalshi | $70k | -122 | ✅ novig |  | +4.0c |  | pending |
 | Dec 8 11:45AM | NHL | Philadelphia vs Winnipeg: Total Goals | total: NOT Over 5.5 goals scored | kalshi | $36k | +117 |  |  | +0.0c |  | pending |
 | Dec 8 11:45AM | NHL | Colorado vs St. Louis: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $27k | -113 | ✅ novig |  | +1.0c |  | pending |
-| Dec 8 11:45AM | NHL | Edmonton vs Minnesota | moneyline: Minnesota | kalshi | $98k | -150 | ✅ novig |  | -1.0c |  | pending |
-| Dec 8 11:41AM | NHL | New York Rangers @ Carolina Hurricanes | moneyline: CAR (0) | novig | $35k | -344 | ✅ kalshi,prophetx |  | +1.5c |  | pending |
+| Dec 8 11:45AM | NHL | Edmonton vs Minnesota | moneyline: Minnesota | kalshi | $98k | -150 | ✅ novig |  | +0.0c |  | pending |
+| Dec 8 11:41AM | NHL | New York Rangers @ Carolina Hurricanes | moneyline: CAR (0) | novig | $35k | -344 | ✅ kalshi,prophetx |  | +2.0c |  | pending |
 | Dec 8 11:05AM | NHL | Boston vs Florida | moneyline: Boston | kalshi | $54k | +133 | ✅ novig,prophetx |  | +1.0c |  | pending |
 | Dec 8 10:55AM | NBA | Boston vs Atlanta: Spread | spread: Boston wins by over 5.5 points | kalshi | $143k | +104 |  |  | +0.0c |  | pending |
 | Dec 8 10:30AM | NHL | Colorado vs St. Louis | moneyline: Colorado | kalshi | $48k | -104 |  |  | +0.0c |  | pending |
 | Dec 8 9:45AM | NHL | New York R vs Carolina: Total Goals | total: Over 6.5 goals scored | kalshi | $98k | +108 |  | ✅ | +0.0c |  | pending |
 | Dec 8 9:15AM | NBA | Boston vs Atlanta: Spread | spread: NOT Boston wins by over 5.5 points | kalshi | $99k | -108 |  |  | +0.0c |  | pending |
-| Dec 8 9:10AM | NBA | Boston vs Atlanta: Total Points | total: Over 216.5 points | kalshi | $47k | -117 |  | ✅ | +0.0c |  | pending |
-| Dec 8 8:07AM | NHL | Philadelphia vs Winnipeg | moneyline: Philadelphia | kalshi | $27k | +127 |  |  | +3.0c | yes | pending |
+| Dec 8 9:10AM | NBA | Boston vs Atlanta: Total Points | total: Over 216.5 points | kalshi | $47k | -117 |  | ✅ | +1.0c |  | pending |
+| Dec 8 8:07AM | NHL | Philadelphia vs Winnipeg | moneyline: Philadelphia | kalshi | $27k | +127 |  |  | +4.0c | yes | pending |
 | Dec 8 6:44AM | NHL | Philadelphia vs Winnipeg: Spread | spread: NOT Winnipeg wins by over 1.5 goals | kalshi | $30k | -203 |  |  | +1.0c |  | pending |
 | Dec 8 5:24AM | NHL | Seattle vs San Jose | moneyline: San Jose | kalshi | $40k | -122 |  |  | +2.0c |  | pending |
 | Dec 8 5:20AM | NHL | Vegas vs Montreal | moneyline: Montreal | kalshi | $44k | -100 |  |  | +0.0c |  | pending |
-| Dec 8 2:24AM | NBA | San Antonio Spurs @ Memphis Grizzlies | moneyline: SAS (0) | novig | $25k | -300 | ✅ kalshi |  | +3.5c | yes | pending |
+| Dec 8 2:24AM | NBA | San Antonio Spurs @ Memphis Grizzlies | moneyline: SAS (0) | novig | $25k | -300 | ✅ kalshi |  | +4.0c | yes | pending |
 | Dec 7 11:25PM | NHL | Boston vs Florida | moneyline: Florida | kalshi | $30k | -138 | ✅ novig |  | -2.0c |  | pending |
 | Dec 7 11:05PM | NBA | San Antonio Spurs @ Memphis Grizzlies | total: Under 219.5 (219.5) | novig | $30k | -102 |  |  | +2.0c |  | pending |
 | Dec 7 10:46PM | NHL | New York R vs Carolina | moneyline: Carolina | kalshi | $30k | -300 |  |  | +4.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 5 2:20PM | NCAAF | Alabama A&M vs Prairie View A&M | moneyline: Alabama A&M | kalshi | $49k | -170 |  |  | -7.0c | yes | L |
 | Dec 5 2:16PM | NFL | San Francisco 49ers @ New York Giants | moneyline: SF (0) | novig | $72k | -270 | ✅ kalshi,prophetx |  | +3.0c | yes | W |
 | Dec 5 1:45PM | NHL | Columbus vs Nashville | moneyline: Columbus | kalshi | $91k | +108 | ✅ prophetx |  | +0.0c |  | W |
-| Dec 5 1:40PM | NCAAF | North Dakota vs Mercer: Spread | spread: Mercer wins by over 20.5 points | kalshi | $46k | +104 |  |  | +21.0c | yes | W |
