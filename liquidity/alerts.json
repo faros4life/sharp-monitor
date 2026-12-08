@@ -1,6 +1,195 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-08T11:44:35Z",
+   "base_depth": 51125,
+   "best_price": 0.675,
+   "best_price_american": -208,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.67,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 4,
+   "date": "2026-12-08",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 7656,
+     "new_this_side": 30015,
+     "other_side": 15444,
+     "other_side_all_levels": 28002,
+     "ratio": 3.7,
+     "this_side": 56458,
+     "this_side_all_levels": 82564
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "PHI +1.5 (-1.5)",
+     "price": 0.675,
+     "this_side": 3702
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 164.58,
+    "volume_24h_fp": 164.58,
+    "volume_fp": 164.58
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 0.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 164.58,
+    "volume_24h_fp": 164.58,
+    "volume_fp": 164.58
+   },
+   "fade_price": 0.34,
+   "first_seen_utc": "2026-12-08T11:40:40Z",
+   "game": "Philadelphia vs Winnipeg: Spread",
+   "game_surge_books": [],
+   "game_x": 1.59,
+   "key": "kalshi|{\"kalshi_side\": \"no\", \"market_ticker\": \"KXNHLSPREAD-26DEC08PHIWPG-WPG2\"}",
+   "lead_min": 735,
+   "league": "NHL",
+   "line": 1.5,
+   "market": "spread",
+   "new_money": 30015,
+   "new_x": 1.53,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 164.58,
+      "volume_24h_fp": 164.58,
+      "volume_fp": 164.58
+     },
+     "game_normal": 51812,
+     "game_x": 1.59,
+     "normal": 19589,
+     "now": 82564,
+     "type": "SPREAD",
+     "x": 4.21
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 4863.0,
+      "volume": 4863.0
+     },
+     "game_normal": 7250,
+     "game_x": 1.1,
+     "normal": 2597,
+     "now": 7984,
+     "type": "SPREAD",
+     "x": 3.07
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.67,
+   "price_american": -203,
+   "price_rule": "fails_cap",
+   "price_when_first_seen": 0.67,
+   "prices_by_book": {
+    "betmgm": {
+     "point": 1.5,
+     "price": -200
+    },
+    "betonlineag": {
+     "point": 1.5,
+     "price": -225
+    },
+    "betrivers": {
+     "point": 1.5,
+     "price": -235
+    },
+    "betus": {
+     "point": 1.5,
+     "price": -225
+    },
+    "bovada": {
+     "point": 1.5,
+     "price": -225
+    },
+    "circasports": {
+     "point": 1.5,
+     "price": -225
+    },
+    "draftkings": {
+     "point": 1.5,
+     "price": -225
+    },
+    "fanatics": {
+     "point": 1.5,
+     "price": -225
+    },
+    "fanduel": {
+     "point": 1.5,
+     "price": -225
+    },
+    "kalshi": {
+     "point": 1.5,
+     "price": -203
+    },
+    "lowvig": {
+     "point": 1.5,
+     "price": -225
+    },
+    "mybookieag": {
+     "point": 1.5,
+     "price": -222
+    },
+    "novig": {
+     "point": 1.5,
+     "price": -208
+    },
+    "polymarket": {
+     "point": 1.5,
+     "price": -213
+    },
+    "prophetx": {
+     "point": 1.5,
+     "price": -210
+    },
+    "williamhill_us": {
+     "point": 1.5,
+     "price": -213
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "no",
+    "market_ticker": "KXNHLSPREAD-26DEC08PHIWPG-WPG2"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Philadelphia",
+   "side_label": "NOT Winnipeg wins by over 1.5 goals",
+   "size_x": 4.21,
+   "start_source": "odds",
+   "start_utc": "2026-12-09T00:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig"
+   ],
+   "teams": [
+    "Philadelphia",
+    "Winnipeg"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-08T10:24:51Z",
    "base_depth": 116997,
    "best_price": 0.5645,
@@ -253,9 +442,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 9403.61,
-    "volume_24h_fp": 8713.7,
-    "volume_fp": 10755.960000000001
+    "open_interest_fp": 9429.61,
+    "volume_24h_fp": 8715.59,
+    "volume_fp": 10781.960000000001
    },
    "ex_stats_first": {
     "open_interest_fp": 9118.59,
@@ -434,8 +623,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.76,
-   "clv_cents": 1.0,
+   "close_price": 0.755,
+   "clv_cents": 0.5,
    "confirmed_after_min": 4,
    "date": "2026-12-08",
    "depth_by_book": {
@@ -470,8 +659,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 3002445.0,
-    "volume": 3510148.0
+    "openInterest": 3011384.0,
+    "volume": 3519087.0
    },
    "ex_stats_first": {
     "openInterest": 2277749.0,
@@ -688,7 +877,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 6450.540000000001,
-    "volume_24h_fp": 5469.53,
+    "volume_24h_fp": 5495.8099999999995,
     "volume_fp": 6731.219999999999
    },
    "ex_stats_first": {
@@ -1100,7 +1289,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 26555.58,
-    "volume_24h_fp": 25960.02,
+    "volume_24h_fp": 26172.63,
     "volume_fp": 27884.04
    },
    "ex_stats_first": {
@@ -1315,7 +1504,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 9479.179999999998,
-    "volume_24h_fp": 6301.0599999999995,
+    "volume_24h_fp": 6618.65,
     "volume_fp": 9716.91
    },
    "ex_stats_first": {
@@ -1756,9 +1945,9 @@
     "volume_fp": 127.19
    },
    "ex_stats_close": {
-    "open_interest_fp": 404875.68,
-    "volume_24h_fp": 414015.41,
-    "volume_fp": 427044.02999999997
+    "open_interest_fp": 406192.41000000003,
+    "volume_24h_fp": 415386.39,
+    "volume_fp": 428360.76
    },
    "ex_stats_first": {
     "open_interest_fp": 237843.14,
@@ -2183,7 +2372,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 8605.72,
-    "volume_24h_fp": 8437.58,
+    "volume_24h_fp": 8470.58,
     "volume_fp": 9132.31
    },
    "ex_stats_first": {
@@ -5550,9 +5739,9 @@
     "volume_fp": 257.7
    },
    "ex_stats_close": {
-    "open_interest_fp": 301624.76,
-    "volume_24h_fp": 388421.54,
-    "volume_fp": 448084.80000000005
+    "open_interest_fp": 301785.57999999996,
+    "volume_24h_fp": 390175.63,
+    "volume_fp": 448252.17
    },
    "ex_stats_first": {
     "open_interest_fp": 49221.5,
