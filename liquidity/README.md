@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 8, 5:39 PM ET. This run: 2 new, 0 not confirmed, 1 pending. Open alerts: 44.
+Updated Tue Dec 8, 5:40 PM ET. This run: 2 new, 0 not confirmed, 0 pending. Open alerts: 44.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,8 +10,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 8 5:39PM | NHL | Anaheim Ducks @ Ottawa Senators | moneyline: ANA (0) | novig | $45k | +167 |  |  | +0.0c |  | pending |
-| Dec 8 5:39PM | NHL | Anaheim vs Ottawa: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $41k | -104 | ✅ novig |  | +0.0c |  | pending |
+| Dec 8 5:40PM | NHL | Anaheim Ducks @ Ottawa Senators | moneyline: ANA (0) | novig | $45k | +167 |  |  | +0.0c |  | pending |
+| Dec 8 5:40PM | NHL | Anaheim vs Ottawa: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $41k | -104 | ✅ novig |  | +0.0c |  | pending |
 | Dec 8 5:25PM | NHL | Seattle vs San Jose: Total Goals | total: Over 6.5 goals scored | kalshi | $25k | -108 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 8 5:15PM | NHL | Boston vs Florida: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $26k | -127 | ✅ novig |  | +0.0c |  | pending |
 | Dec 8 4:35PM | NHL | Chicago vs Pittsburgh: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $25k | -113 | ✅ prophetx |  | +0.0c | yes | pending |
