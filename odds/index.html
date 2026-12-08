@@ -102,10 +102,7 @@ function fairAt(g,mk,side,pt){
   else{better=pt>fpt;v=hpv(g.lg,"spr",fpt,pt,fpt)}
   return{p:Math.min(Math.max(p+(better?v:-v),.01),.99),basis:"CONVERTED"};
 }
-// Dec 8 (Peter, VALUE LAB): edge % and the green are shown ONLY where Pinnacle hangs that exact number (OBSERVED).
-// A converted (≈) fair is never shown as a value read - Purdue @ Wisconsin, Under 139.5 went green off a converted
-// fair and nearly prompted a second bet on a worse line. fairAt() keeps the conversion for data only.
-function edgeOf(g,mk,side,v){const px=mk==="m"?v:v[1],pt=mk==="m"?null:v[0];const F=fairAt(g,mk,side,pt);if(!F||F.basis!=="OBSERVED")return null;return{e:(F.p/prob(px)-1)*100,basis:F.basis}}
+function edgeOf(g,mk,side,v){const px=mk==="m"?v:v[1],pt=mk==="m"?null:v[0];const F=fairAt(g,mk,side,pt);if(!F)return null;return{e:(F.p/prob(px)-1)*100,basis:F.basis}}
 // Dec 4: the 2%+ "take" marker is OFF - the fair-value replay showed beating Pinnacle fair by 2%+ does not win (Peter yes).
 
 function render(){
@@ -120,10 +117,14 @@ function render(){
     const has=books.some(b=>g.books[b]&&g.books[b][MK]);
     if(!has)continue;
     const d=etDay(g.start); if(d!==day){html+=`<div class="day">${d}</div>`;day=d}
-    // Dec 8 (Peter: "highlight the best odds for me to take"): green = best ODDS to take on each side among the
-    // books he bets - best number first, then best price, all after fees. Pinnacle is the reference, never green.
-    // The edge % is a separate read, shown only at Pinnacle's own number (see edgeOf).
-    const best=sd.map(s=>{let bb=null,bs=-1e18;for(const b of books){if(b===sharp)continue;const v=g.books[b]&&g.books[b][MK]&&g.books[b][MK][s];if(v==null)continue;const sc=score(v,MK,s);if(sc>bs){bs=sc;bb=b}}return bb});
+    // best VALUE per side: price vs Pinnacle no-vig fair, taking the line into account (Peter, Dec 8: "the best price vs
+    // pin fair value taking into account the line"). Moving fair to another number uses the half-point table, which is
+    // an estimate (the Dec 4 replay found those reads run high), so a near-tie goes to the BETTER NUMBER: when the value
+    // leader beats the best-number quote by less than TIE_PCT, the best number gets the green (Purdue @ Wisconsin, Dec 8:
+    // Under 139.5 +100 led 140.5 -110 by ~0.3% and nearly prompted a second bet on the worse line).
+    const TIE_PCT=1.0;
+    const best=sd.map(s=>{let bb=null,bs=-1e18,nb=null,ns=-1e18;for(const b of books){if(b===sharp)continue;const v=g.books[b]&&g.books[b][MK]&&g.books[b][MK][s];if(v==null)continue;const E=edgeOf(g,MK,s,v);if(!E)continue;if(E.e>bs){bs=E.e;bb=b}const sc=score(v,MK,s);if(sc>ns){ns=sc;nb=b}}
+      if(bb&&nb&&bb!==nb){const en=edgeOf(g,MK,s,g.books[nb][MK][s]);if(en&&bs-en.e<TIE_PCT)return nb}return bb});
     const fair=g.fair&&g.fair[MK];
     const rk=g.t25.map(([t,r])=>`#${r} ${short(t)}`).join(", ");
     const stale=(Date.now()/1000-(g.upd||0))>1800;
@@ -156,7 +157,7 @@ function render(){
     html+=`</table></div>`;
   }
   out.innerHTML=html||`<div class="empty">No games${q?` matching “${Q.replace(/[<>&]/g,"")}”`:""} in view.</div>`;
-  out.innerHTML+=`<div class="note">Prices are after each book's fee. Green = best odds to take on that side: best number first, then best price, after fees (${N[sharp]||"Pinnacle"} is the reference and never green). % = edge vs ${N[sharp]||"Pinnacle"} no-vig fair, shown ONLY where ${N[sharp]||"Pinnacle"} hangs that exact number. Reference only, not a signal: on our replay, beating fair did not win. Underlined prices open that game on the book. NFL and college football: next 7 days; other sports: next 24 hours; each sport refreshes on the monitor's poll.</div>`;
+  out.innerHTML+=`<div class="note">Prices are after each book's fee. Green = best VALUE on that side: price vs ${N[sharp]||"Pinnacle"} no-vig fair, taking the line into account; within 1% it goes to the better number. % = edge vs fair on every price: plain = OBSERVED (Pinnacle's own number), ≈ = CONVERTED (Pinnacle's line moved to that number with the half-point table). Reference only, not a signal: on our replay, beating fair did not win, and ≈ figures read high. Underlined prices open that game on the book. NFL and college football: next 7 days; other sports: next 24 hours; each sport refreshes on the monitor's poll.</div>`;
 }
 function chips(){
   const lgs=["All",...[...new Set(D.games.map(g=>g.lg))]];
