@@ -1,18 +1,18 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 7, 11:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 10.
+Updated Tue Dec 8, 12:00 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 9.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 754-423 (-8.64u flat) | rule met: 199-119
+**Record:** 755-423 (-7.63u flat) | rule met: 199-119
 
-**Fade (paper, betting against the print):** 398-719 (+12.45u flat, after fees)
+**Fade (paper, betting against the print):** 398-720 (+11.45u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 7 10:10PM | NCAAB | Houston vs Alabama | moneyline: Houston | kalshi | $31k | -525 |  |  | +0.0c |  | pending |
 | Dec 7 9:20PM | NCAAB | Nebraska vs Penn St. | moneyline: Nebraska | kalshi | $38k | -317 |  |  | +0.0c |  | pending |
-| Dec 7 6:30PM | NCAAB | FDU vs Fordham: Point Total | total: Over 144.5 points | kalshi | $42k | +108 |  |  | +19.0c | yes | pending |
+| Dec 7 6:30PM | NCAAB | FDU vs Fordham: Point Total | total: Over 144.5 points | kalshi | $42k | +108 |  |  | +19.0c | yes | W |
 | Dec 7 6:10PM | NCAAB | Indiana vs Iowa | moneyline: Iowa | kalshi | $104k | -113 | ✅ novig,prophetx |  | +1.0c |  | L |
 | Dec 7 6:00PM | NCAAB | East Texas A&M @ Lamar | moneyline: LAM (0) | novig | $35k | -525 | ✅ kalshi |  | -0.5c |  | W |
 | Dec 7 12:30PM | NCAAB | Florida Gulf Coast vs Loyola Marymount | moneyline: Loyola Marymount | kalshi | $27k | -285 |  |  | +0.0c |  | W |
