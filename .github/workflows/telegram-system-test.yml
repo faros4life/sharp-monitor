@@ -1,0 +1,41 @@
+name: telegram-system-test
+
+# Dec 8 (Peter): "Send a clearly labeled Telegram system test to verify delivery without generating a bet or pick
+# alert." Manual only. Sends ONE message through the bot's own production sender (executor.tg - same formatting, same
+# ok:true check) and FAILS the run unless Telegram itself confirms delivery. Places, sizes and records nothing.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q cryptography
+      - name: Send the system test through the production Telegram sender
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python3 - <<'PY'
+          import sys
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          import executor
+          now = datetime.now(ZoneInfo("America/New_York")).strftime("%a %b %-d, %-I:%M %p ET")
+          msg = ("SYSTEM TEST - NOT A BET, NOT A PICK\n"
+                 f"Telegram delivery check, {now}.\n"
+                 "Sent through the bot's own Telegram sender. No order, no play, nothing to do.")
+          ok = executor.tg(msg)
+          print("telegram system test:", "DELIVERED (Telegram confirmed ok:true)" if ok else "NOT DELIVERED")
+          for line in executor.LOG:
+              print(line)
+          sys.exit(0 if ok else 1)
+          PY
