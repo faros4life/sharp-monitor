@@ -1,6 +1,214 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-08T02:20:32Z",
+   "base_depth": 44676,
+   "best_price": 0.76,
+   "best_price_american": -317,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": true,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.76,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-08",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 11413,
+     "new_this_side": 38400,
+     "other_side": 11799,
+     "other_side_all_levels": 23566,
+     "ratio": 4.0,
+     "this_side": 46898,
+     "this_side_all_levels": 92690
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "NEB (0)",
+     "price": 0.76,
+     "this_side": 6237
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Nebraska",
+     "price": 0.7701,
+     "this_side": 1192
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 1631.3400000000001,
+    "volume_24h_fp": 956.42,
+    "volume_fp": 1659.12
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 57.0,
+    "volume_24h_fp": 57.0,
+    "volume_fp": 57.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 1574.3400000000001,
+    "volume_24h_fp": 899.42,
+    "volume_fp": 1602.12
+   },
+   "fade_price": 0.25,
+   "first_seen_utc": "2026-12-08T02:10:28Z",
+   "game": "Nebraska vs Penn St.",
+   "game_surge_books": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "game_x": 2.48,
+   "key": "kalshi|KXNCAAMBGAME-26DEC08NEBPSU|ml|0",
+   "lead_min": 1359,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 38400,
+   "new_x": 2.63,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 1631.3400000000001,
+      "volume_24h_fp": 956.42,
+      "volume_fp": 1659.12
+     },
+     "game_normal": 37403,
+     "game_x": 2.48,
+     "normal": 14598,
+     "now": 92690,
+     "type": "ML",
+     "x": 6.35
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 33484.0,
+      "volume": 33675.0
+     },
+     "game_normal": 5098,
+     "game_x": 2.25,
+     "normal": 2421,
+     "now": 11488,
+     "type": "ML",
+     "x": 4.74
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 585,
+     "game_x": 2.14,
+     "normal": 1749,
+     "now": 1252,
+     "type": "ML",
+     "x": 0.72
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.76,
+   "price_american": -317,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.76,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -350
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -340
+    },
+    "betrivers": {
+     "point": null,
+     "price": -375
+    },
+    "betus": {
+     "point": null,
+     "price": -340
+    },
+    "bovada": {
+     "point": null,
+     "price": -360
+    },
+    "circasports": {
+     "point": null,
+     "price": -380
+    },
+    "draftkings": {
+     "point": null,
+     "price": -355
+    },
+    "fanatics": {
+     "point": null,
+     "price": -340
+    },
+    "fanduel": {
+     "point": null,
+     "price": -335
+    },
+    "kalshi": {
+     "point": null,
+     "price": -317
+    },
+    "lowvig": {
+     "point": null,
+     "price": -340
+    },
+    "novig": {
+     "point": null,
+     "price": -317
+    },
+    "polymarket": {
+     "point": null,
+     "price": -335
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -317
+    },
+    "prophetx": {
+     "point": null,
+     "price": -335
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -350
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC08NEBPSU-NEB"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Nebraska",
+   "side_label": "Nebraska",
+   "size_x": 6.35,
+   "start_source": "odds",
+   "start_utc": "2026-12-09T01:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig"
+   ],
+   "teams": [
+    "Nebraska",
+    "Penn St."
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-07T23:30:29Z",
    "base_depth": 69161,
    "best_price": 0.4975,
@@ -536,7 +744,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 2,
+   "settle_tries": 3,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Lamar",
