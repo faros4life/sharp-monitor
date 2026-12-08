@@ -1,0 +1,24 @@
+name: dogs-kill-diag
+
+# Dec 7: READ-ONLY - which DOGS order keeps the kill bar closed. No stakes, prices or amounts. See dogs_kill_diag.py.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q cryptography
+      - name: DOGS kill bar - which order blocks
+        env:
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+        run: python -u dogs_kill_diag.py
