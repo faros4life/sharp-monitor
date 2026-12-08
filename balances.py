@@ -240,11 +240,17 @@ def week_compare(now):
 
 
 def _nv_label(p):
-    """Novig position -> 'game | side' from the public catalog (no key); falls back to the market id."""
+    """Novig position -> 'HELD side (market ...)' from the public catalog (no key); falls back to the market id.
+
+    Dec 8 (Peter: "Doesn't tell you the play" / "telegram not clear"): this used to read
+    '{market description} | {side}'. On a Novig SPREAD market the description is itself named after
+    ONE side, so a correct message came out as "SEA -7.5 | NYG +7.5" - indistinguishable from a
+    two-sided quote. The held side now leads and is labelled; the market is parenthesised behind it."""
     try:
         mk = lm.get(f"{lm.NOVIG}/v3/public/catalog/markets/{p.get('marketId')}")
         side = next((o.get("name") for o in mk.get("outcomes") or [] if o.get("outcomeId") == p.get("outcomeId")), "?")
-        return f"{mk.get('description') or mk.get('title') or mk.get('marketType') or 'market'} | {side}"
+        mkt = mk.get("description") or mk.get("title") or mk.get("marketType") or "market"
+        return f"HELD {side}" + (f" (market {mkt})" if str(mkt).strip() != str(side).strip() else "")
     except Exception:
         return f"market {str(p.get('marketId'))[:8]}"
 
@@ -287,8 +293,14 @@ def new_positions():
         snap, age = ex._snap_read(book_live._read_token())
         for p in snap.get("positions") or []:
             c = _num(p.get("cost"))
+            # Dec 8 (Peter): cost alone cannot be checked against the $300-to-win unit, and twice today the
+            # payout was the only field that identified which side a ticket was on. The snapshot already
+            # carries it; carry it through. to-win = payout - cost, so a full unit reads "to win $300".
+            w = _num(p.get("payout"))
             cur.append((f"Novig|{p.get('marketId')}|{p.get('outcomeId')}",
-                        (lambda p=p, c=c: f"Novig: {_nv_label(p)}" + (f" | cost {money(c)}" if c else ""))))   # label only if new
+                        (lambda p=p, c=c, w=w: f"Novig: {_nv_label(p)}"
+                         + (f" | cost {money(c)}" if c else "")
+                         + (f" to win {money(w - c)}" if (w and c and w > c) else ""))))   # label only if new
     except Exception:
         pass
     M = ex.imap_open()
