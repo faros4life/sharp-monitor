@@ -28,6 +28,7 @@ SEVEN CONDITIONS, ALL required per row:
 A row failing ANY condition is reported and left held out. If any allowlisted id fails, the run
 stops without writing.
 """
+import tracker_store  # noqa: E402  (Dec 8: every tracker read takes the newest copy)
 import collections
 import json
 import os
@@ -67,7 +68,7 @@ def main():
     bets = st.get("bets") or {}
     fx = st.get("fixtures") or {}
     try:
-        tst = tb.dec(json.load(open(TSTATE)))
+        tst = tracker_store.load()
         raw = (tst or {}).get("bets")
         tbets = raw if isinstance(raw, dict) else {}
     except Exception:

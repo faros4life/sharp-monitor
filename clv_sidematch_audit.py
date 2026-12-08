@@ -15,6 +15,7 @@ can repair or a row with no recoverable side.
 
 READ-ONLY: no write, no fetch, no OddsPapi call, no IMAP.
 """
+import tracker_store  # noqa: E402  (Dec 8: every tracker read takes the newest copy)
 import collections
 import gzip
 import json
@@ -65,7 +66,7 @@ def main():
         say(f"FATAL: {MKFILE} unreadable ({type(e).__name__})")
         return 1
     try:
-        tracker = (tb.dec(json.load(open(tb.STATE))) or {}).get("bets") or {}
+        tracker = (tracker_store.load() or {}).get("bets") or {}
     except Exception:
         tracker = {}
     smap = {}

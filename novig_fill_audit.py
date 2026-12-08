@@ -25,6 +25,7 @@ needs a venue read - and collapsing them is what let this run for a week.
 
 READ-ONLY: no venue call at all, no write to any state, no email. Counts and prices only.
 """
+import tracker_store  # noqa: E402  (Dec 8: every tracker read takes the newest copy)
 import collections
 import json
 import os
@@ -144,7 +145,7 @@ def main():
             f"and is reported as UNAVAILABLE rather than empty.")
         bets = None
     try:
-        trk = (tb.dec(json.load(open(tb.STATE))) or {}).get("bets") or {}
+        trk = (tracker_store.load() or {}).get("bets") or {}
     except Exception as e:
         say(f"  tracker/state.enc unreadable ({type(e).__name__}) - the grading column cannot be "
             f"built, and is reported as UNAVAILABLE rather than empty.")

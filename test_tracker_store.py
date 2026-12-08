@@ -86,6 +86,48 @@ ok("repo copy not due inside 30 minutes", ts.due(now=gt + 29 * 60) is False)
 ok("repo copy due at 30 minutes", ts.due(now=gt + 30 * 60) is True)
 ok("the repo copy's age comes from its own stamp, not from the newest commit of anything (shallow checkout)",
    ts.git_time() == gt and ts.git_time("origin/main") == gt)
+
+# Dec 8: fresh() / load() - the one door every reader uses
+REL["tracker-state"]["state.enc"] = json.dumps(tb.enc({"bets": {"a": 1, "b": 2, "c": 3}})).encode()
+REL["tracker-state"]["stamp.txt"] = str(gt + 1800).encode()
+
+
+def fresh_run(env):
+    for k in ("GITHUB_ACTIONS", "TRACKER_FETCH"):
+        os.environ.pop(k, None)
+    os.environ.update(env)
+    ts._FRESH, ts._SAVED_AT = None, None
+    run("git", "checkout", "-q", "--", ts.STATE)
+
+
+fresh_run({})
+ok("outside Actions: load() reads the repo copy, no fetch", ts.load()["bets"] == {"a": 1} and ts._FRESH == "local")
+fresh_run({"GITHUB_ACTIONS": "true"})
+ok("in Actions: load() reads the NEWER stored copy", ts.load()["bets"] == {"a": 1, "b": 2, "c": 3})
+ok("... and saved_at() is the stored copy's stamp", int(ts.saved_at().timestamp()) == gt + 1800)
+calls = []
+real = ts._gh
+ts._gh = lambda *a, **k: calls.append(a) or real(*a, **k)
+ts.load()
+ok("... fetched once per process, not once per read", calls == [])
+ts._gh = real
+fresh_run({"GITHUB_ACTIONS": "true", "TRACKER_FETCH": "0"})
+ok("TRACKER_FETCH=0 (the job that writes the tracker): never fetched over", ts.load()["bets"] == {"a": 1})
+REL["tracker-state"]["stamp.txt"] = str(gt - 60).encode()
+fresh_run({"GITHUB_ACTIONS": "true"})
+ok("a stored copy OLDER than the repo's is not used", ts.load()["bets"] == {"a": 1})
+ok("... and saved_at() is then the repo copy's stamp", int(ts.saved_at().timestamp()) == gt)
+REL["tracker-state"]["stamp.txt"] = str(gt + 1800).encode()
+REL["tracker-state"]["state.enc"] = b'{"broken": true}'
+fresh_run({"GITHUB_ACTIONS": "true"})
+ok("a stored copy that does not decrypt is not used (repo copy read)", ts.load()["bets"] == {"a": 1})
+saved_net = ts._download
+ts._download = lambda td: (_ for _ in ()).throw(OSError("network down"))
+fresh_run({"GITHUB_ACTIONS": "true"})
+ok("a failed fetch falls back to the repo copy, never to nothing", ts.load()["bets"] == {"a": 1} and ts._FRESH == "repo")
+ts._download = saved_net
+for k in ("GITHUB_ACTIONS", "TRACKER_FETCH"):
+    os.environ.pop(k, None)
 os.chdir(HERE)
 shutil.rmtree(root, ignore_errors=True)
 
@@ -97,5 +139,25 @@ ok("workflow: save runs every run, after the tracker and the recap", Y.index("py
 ok("workflow: a committed repo copy records its save time", "python3 tracker_store.py mark" in Y)
 ok("workflow: the repo copy is held back only when THIS run's save succeeded and it is not due",
    '[ "$TSAVE" = "success" ] && [ "$(python3 tracker_store.py due)" = "0" ]' in Y and "TSAVE: ${{ steps.tsave.outcome }}" in Y)
+
+# Dec 8 completeness guard: once the repo copy stops updating, a reader that opens tracker/state.enc directly would
+# read a FROZEN tracker without a word. Every reader must go through tracker_store.load() (or fresh()).
+import glob  # noqa: E402
+import re  # noqa: E402
+ALLOWED = {"tracker_store.py", "tracker_build.py", "backup_restore_test.py", "offsite_backup.py"}
+raw = []
+for f in sorted(glob.glob(os.path.join(HERE, "*.py"))):
+    b = os.path.basename(f)
+    if b in ALLOWED or b.startswith("test_"):
+        continue
+    s = open(f).read()
+    names = ["tb.STATE", "tracker_build.STATE", '"tracker/state.enc"', "'tracker/state.enc'"] + \
+        re.findall(r'^(\w+)\s*=\s*["\']tracker/state\.enc["\']', s, re.M)
+    for nm in names:
+        if re.search(r'open\(\s*' + re.escape(nm) + r'\s*[,)]', s):
+            raw.append(f"{b}: open({nm})")
+ok("every tracker reader goes through tracker_store (none opens tracker/state.enc directly)", not raw, raw)
+ok("the job that writes the tracker never fetches over it (TRACKER_FETCH=0 at job level)",
+   'TRACKER_FETCH: "0"' in Y)
 print(f"\n{len(OK)} passed, {len(BAD)} failed")
 sys.exit(1 if BAD else 0)

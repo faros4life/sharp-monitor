@@ -9,6 +9,7 @@ hold prints as a dash with its reason. Missing V2 never hides the other columns.
 No dollar figures: units only, at UNIT per unit, per the repo rule that logs carry counts and units.
 No API calls, no paid credits, no writes, nothing touching a live trading path.
 """
+import tracker_store  # noqa: E402  (Dec 8: every tracker read takes the newest copy)
 import json
 import os
 import sys
@@ -539,7 +540,7 @@ def main(argv):
         print("daily report: TRACKER_PASSPHRASE not set; cannot read the encrypted records")
         return 1
     try:
-        tracker = (tb.dec(json.load(open(tb.STATE))) or {}).get("bets") or {}
+        tracker = (tracker_store.load() or {}).get("bets") or {}
     except Exception as e:
         print(f"daily report: tracker state unreadable ({type(e).__name__})")
         return 1

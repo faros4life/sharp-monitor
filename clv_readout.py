@@ -18,6 +18,7 @@ record of a prior validation of that same fixture is excluded, not counted.
 
 Anything that cannot be verified from local state is printed as such rather than estimated.
 """
+import tracker_store  # noqa: E402  (Dec 8: every tracker read takes the newest copy)
 import json
 import sys
 from datetime import datetime, timezone
@@ -58,7 +59,7 @@ def main():
         return 1
     bets = st.get("bets") or {}
     try:
-        tst = tb.dec(json.load(open(TSTATE)))
+        tst = tracker_store.load()
         raw = (tst or {}).get("bets")
         tracker = raw if isinstance(raw, dict) else {}
     except Exception as e:

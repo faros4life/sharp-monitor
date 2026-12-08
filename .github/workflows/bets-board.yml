@@ -44,6 +44,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
+      # Dec 8: this job WRITES the tracker and restores it itself (tracker_store.py restore/save), so readers in this
+      # job (plays_recap) must read the state it just built - never fetch an older stored copy over it.
+      TRACKER_FETCH: "0"
       # Polymarket US fee model (18 Nov, Peter yes): 'schedule' prices the venue's published Nov 14
       # tiers (0.095 unverified taker, zero maker rebate); 'legacy' keeps the pre-Nov-14 0.06 basis.
       # Set at JOB level: board_build.py and tracker_build.py are different steps, and a per-step

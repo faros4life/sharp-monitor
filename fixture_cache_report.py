@@ -19,6 +19,7 @@ WHAT IT SEPARATES, which "no OddsPapi fixture matched" does not:
 Nothing is forced. A row with no unique winner stays unmatched: find_fixture returns None on a tie
 by design, because a wrong fixture produces a confidently wrong CLV, which is worse than no CLV.
 """
+import tracker_store  # noqa: E402  (Dec 8: every tracker read takes the newest copy)
 import collections
 import json
 import os
@@ -56,7 +57,7 @@ def main():
     fx_last = cst.get("fx_last") or {}
     bets = cst.get("bets") or {}
     try:
-        tst = tb.dec(json.load(open(TSTATE)))
+        tst = tracker_store.load()
         raw = (tst or {}).get("bets")
         tbets = raw if isinstance(raw, dict) else {}
     except Exception:

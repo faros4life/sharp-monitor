@@ -40,6 +40,7 @@ A LIMITATION THAT CANNOT BE ENGINEERED AWAY: fair_am was stored ROUNDED to a who
 before any conversion is applied. The corrected gap below is therefore good to roughly a half point,
 which is stated with every figure rather than hidden behind a decimal.
 """
+import tracker_store  # noqa: E402  (Dec 8: every tracker read takes the newest copy)
 import collections
 import json
 import math
@@ -219,7 +220,7 @@ def main():
     except Exception as e:
         say(f"  CLV ledger unreadable ({type(e).__name__}) - join cannot be tested")
     try:
-        tst = tb.dec(json.load(open(TSTATE)))
+        tst = tracker_store.load()
         raw = (tst or {}).get("bets")
         tbets = (list(raw.items()) if isinstance(raw, dict)
                  else [(str(i), b) for i, b in enumerate(raw or [])])

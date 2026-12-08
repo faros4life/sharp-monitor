@@ -36,6 +36,7 @@ WHAT CANNOT BE ANSWERED FROM THIS DATA, and is reported as a limitation rather t
     result exists only because it was NOT refused. Realized units for the refused group describe
     what the gate would have given up, which is the honest framing.
 """
+import tracker_store  # noqa: E402  (Dec 8: every tracker read takes the newest copy)
 import collections
 import json
 import math
@@ -420,7 +421,7 @@ def main():
 
     # ---------------------------------------------------------------- realized, private
     try:
-        tst = tb.dec(json.load(open(TSTATE)))
+        tst = tracker_store.load()
         raw = (tst or {}).get("bets")
         brows = list(raw.values()) if isinstance(raw, dict) else (raw if isinstance(raw, list) else [])
         prof = {}

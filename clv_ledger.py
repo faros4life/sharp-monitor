@@ -15,6 +15,7 @@ Read-only. Bets come from the encrypted tracker state (tracker/state.enc); this 
 Hard cap CLV_MONTH_CAP billable calls per month. Private email; the Actions log prints counts only.
 Kill-switch (Muse registration, alert-only until Peter decides): rolling 50 scored bot bets, average CLV < 0 -> ALERT.
 """
+import tracker_store  # noqa: E402  (Dec 8: every tracker read takes the newest copy)
 import collections
 import json
 import os
@@ -859,7 +860,7 @@ def recover_leagues(st, now, max_rows=400):
             LG_LOG.append(_smap_why)
         trk = {}
         try:
-            trk = (tb.dec(json.load(open(tb.STATE))) or {}).get("bets") or {}
+            trk = (tracker_store.load() or {}).get("bets") or {}
         except Exception:
             pass
         for k, r in nogame:
@@ -2196,7 +2197,7 @@ def main():
     st.setdefault("bets", {})
     st.setdefault("billable", {})
     try:
-        tracker = tb.dec(json.load(open(tb.STATE))).get("bets") or {}
+        tracker = tracker_store.load().get("bets") or {}
     except Exception:
         tracker = {}
     _stage("capture tracker rows")

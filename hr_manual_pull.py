@@ -14,6 +14,7 @@ sizing) are counted and flagged. Mean return per bet is reported with sd, SE and
 READ-ONLY: writes nothing, places nothing, changes no rule. Dollars go to the private email only; the Actions log
 prints COUNTS only.
 """
+import tracker_store  # noqa: E402  (Dec 8: every tracker read takes the newest copy)
 import json
 import math
 import os
@@ -185,7 +186,7 @@ def main():
     import executor as ex
     import tracker_build as tb
     try:
-        st = tb.dec(json.load(open(STATE)))
+        st = tracker_store.load()
         bets = (st or {}).get("bets")
         R = list(bets.values()) if isinstance(bets, dict) else (bets or [])
     except Exception as e:

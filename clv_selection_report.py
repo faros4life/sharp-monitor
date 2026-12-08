@@ -16,6 +16,7 @@ prints. The flag CLV_SELECTION_MODE is NOT consulted here - this report exists t
 MONEY RULE (CLAUDE.md): the log prints counts, percentages and ratios. Dollar amounts go to the
 private email only.
 """
+import tracker_store  # noqa: E402  (Dec 8: every tracker read takes the newest copy)
 import copy
 import json
 import os
@@ -81,7 +82,7 @@ def main():
         return 1
     bets = st.get("bets") or {}
     try:
-        tracker = (tb.dec(json.load(open(tb.STATE))) or {}).get("bets") or {}
+        tracker = (tracker_store.load() or {}).get("bets") or {}
     except Exception as e:
         tracker = {}
         say(f"WARNING: tracker unreadable ({type(e).__name__}) - dup_of CANNOT be honoured, "

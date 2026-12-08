@@ -38,6 +38,7 @@ collapse into one row by design, so attaching several orders' CLV to that row wo
 aggregation Muse's item 3 forbids. This counts the collapse instead, which is the evidence for
 whether order-level tracking is worth a new field.
 """
+import tracker_store  # noqa: E402  (Dec 8: every tracker read takes the newest copy)
 import collections
 import json
 import os
@@ -145,7 +146,7 @@ def main():
     # ------------------------------------------------ the two state files (hop 4)
     tbets, cbets, call_ = {}, {}, {}
     try:
-        tst = tb.dec(json.load(open(TSTATE)))
+        tst = tracker_store.load()
         raw = (tst or {}).get("bets")
         tbets = raw if isinstance(raw, dict) else {str(i): b for i, b in enumerate(raw or [])}
     except Exception as e:
