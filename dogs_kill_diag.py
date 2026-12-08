@@ -39,5 +39,12 @@ for o in orders:
     flag = "BLOCKS" if (old and (not ver or g not in ("W", "L", "P"))) and not zero else ""
     print(f"{flag:6s} {k[0]} | {mk} | start {o.get('start_utc')} | fill read back: {'yes' if ver else ('ZERO' if zero else 'NO')}"
           f" | grade: {g} | order ids: {[str(x.get('client_id') or x.get('order_id'))[:8] for x in sent]}")
+ns = ex.novig_not_sent_ids()
+print(f"runner 'not submitted' ids read: {len(ns)}")
+for o in orders:
+    for x in [o.get("live_order")] + list(o.get("live_more") or []):
+        if isinstance(x, dict) and "Buffalo vs Akron" in str(o.get("key")):
+            print("  Buffalo leg:", x.get("status"), "| client id in runner proof:", str(x.get("client_id")) in ns,
+                  "| client id length:", len(str(x.get("client_id") or "")), "| filled_stake:", x.get("filled_stake"))
 st = ex.dogs_kill_state(now)
 print("kill bar now:", st.get("why"))
