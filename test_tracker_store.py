@@ -128,6 +128,27 @@ ok("a failed fetch falls back to the repo copy, never to nothing", ts.load()["be
 ts._download = saved_net
 for k in ("GITHUB_ACTIONS", "TRACKER_FETCH"):
     os.environ.pop(k, None)
+
+# Dec 8: restore_or_hold - the tracker-WRITING job never builds on a stale repo copy when the newest one is unreadable
+REL["tracker-state"]["state.enc"] = json.dumps(tb.enc({"bets": {"a": 1, "b": 2, "c": 3}})).encode()
+REL["tracker-state"]["stamp.txt"] = str(gt + 1800).encode()
+run("git", "checkout", "-q", "--", ts.STATE)
+ok("hold-check: newest stored copy restored -> build (0)", ts.restore_or_hold(now=gt + 7200) == 0 and bets_of()["c"] == 3)
+REL["tracker-state"]["stamp.txt"] = str(gt - 60).encode()
+run("git", "checkout", "-q", "--", ts.STATE)
+ok("hold-check: the repo copy is genuinely the newest -> build (0)", ts.restore_or_hold(now=gt + 7200) == 0)
+saved_net = ts._download
+ts._download = lambda td: False
+run("git", "checkout", "-q", "--", ts.STATE)
+ok("hold-check: stored copy unreachable but the repo copy is fresh (<= 45 min, i.e. before the cutover) -> build (0)",
+   ts.restore_or_hold(now=gt + 30 * 60) == 0)
+ok("hold-check: stored copy unreachable and the repo copy is stale -> HOLD (3), checkout copy untouched",
+   ts.restore_or_hold(now=gt + 3 * 3600) == 3 and bets_of() == {"a": 1})
+ts._download = saved_net
+REL["tracker-state"]["stamp.txt"] = str(gt + 1800).encode()
+REL["tracker-state"]["state.enc"] = b'{"broken": true}'
+run("git", "checkout", "-q", "--", ts.STATE)
+ok("hold-check: stored copy unreadable and the repo copy is stale -> HOLD (3)", ts.restore_or_hold(now=gt + 3 * 3600) == 3)
 os.chdir(HERE)
 shutil.rmtree(root, ignore_errors=True)
 
@@ -137,8 +158,11 @@ ok("workflow: restore runs before the tracker build", i_r < i_t)
 ok("workflow: save runs every run, after the tracker and the recap", Y.index("python -u plays_recap.py")
    < Y.index("python -u tracker_store.py save") < Y.index("Commit lane log and encrypted tracker state"))
 ok("workflow: a committed repo copy records its save time", "python3 tracker_store.py mark" in Y)
-ok("workflow: the repo copy is held back only when THIS run's save succeeded and it is not due",
-   '[ "$TSAVE" = "success" ] && [ "$(python3 tracker_store.py due)" = "0" ]' in Y and "TSAVE: ${{ steps.tsave.outcome }}" in Y)
+ok("workflow (Dec 8): the state is committed ONLY when this run's release save FAILED (held or saved runs commit none)",
+   '[ "$TSAVE" != "failure" ] && git cat-file -e origin/main:tracker/state.enc' in Y and "TSAVE: ${{ steps.tsave.outcome }}" in Y
+   and "tracker_store.py due" not in Y)
+ok("workflow (Dec 8): the tracker job starts with restore-or-hold, and a hold skips build, recap and save",
+   "python -u tracker_store.py restore-or-hold" in Y and Y.count("if: steps.trestore.outcome == 'success'") == 3)
 
 # Dec 8 completeness guard: once the repo copy stops updating, a reader that opens tracker/state.enc directly would
 # read a FROZEN tracker without a word. Every reader must go through tracker_store.load() (or fresh()).

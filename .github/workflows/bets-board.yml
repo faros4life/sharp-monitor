@@ -79,13 +79,18 @@ jobs:
       # Dec 7 (Peter): the tracker state is kept OUTSIDE git history (tracker_store.py) - saved every run to a release
       # and committed to the repo every 30 minutes - so this step must start from the NEWEST copy, which may be the
       # release's. A missing or unreadable stored copy leaves the repo copy in place (fail safe).
+      # Dec 8 (Peter: stop the 30-minute repo commit): the repo copy now goes stale, so if the newest copy cannot be read
+      # this step HOLDS (exit 3) and the tracker build, recap and save below are skipped - an old copy is never built on
+      # and saved over the newer one. The next run tries again.
       - name: Start the tracker from its newest state (counts only)
+        id: trestore
         continue-on-error: true
         env:
           TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
           GH_TOKEN: ${{ github.token }}
-        run: python -u tracker_store.py restore
+        run: python -u tracker_store.py restore-or-hold
       - name: Private bet tracker (encrypted; counts only in this log)
+        if: steps.trestore.outcome == 'success'
         continue-on-error: true   # a book read failing never stops the board
         env:
           TRACKER_OUT: tracker   # Nov 11: page is committed (encrypted) so board-page.yml can publish it
@@ -112,6 +117,7 @@ jobs:
           NOVIG_READ_TOKEN: ${{ secrets.NOVIG_READ_TOKEN }}   # narrow read credential; preferred over the broad one once it exists
         run: python -u tracker_build.py
       - name: Real plays recap by email (Peter Nov 3; Nov 12 moved off the phone; once a day after 8 AM ET; counts only in this log)
+        if: steps.trestore.outcome == 'success'
         continue-on-error: true
         env:
           TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
@@ -121,6 +127,7 @@ jobs:
         run: python -u plays_recap.py
       - name: Save the tracker state to permanent storage (every run; counts only)
         id: tsave
+        if: steps.trestore.outcome == 'success'
         continue-on-error: true
         env:
           TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
@@ -128,9 +135,11 @@ jobs:
         run: python -u tracker_store.py save
       - name: Commit lane log and encrypted tracker state
         env:
-          # Dec 7 (Peter: "every 30 minutes"): the 25 MB encrypted state goes into git history at most every 30 minutes
-          # (it was ~385 times a day, ~8 GB a day). Only when this run's save to permanent storage SUCCEEDED; if it
-          # failed, the state is committed now as before, so nothing is ever held in one place only.
+          # Dec 8 (Peter: "Stop the 30-minute GitHub tracker commits once the replacement R2 backups are verified,
+          # including a successful restoration"): the 25 MB encrypted state no longer goes into git history. It is saved
+          # every run to the tracker-state release (+ 48 half-hour slots) and copied every 30 minutes to Cloudflare R2.
+          # ONE exception, the old safety net: if THIS run's save to the release FAILED, the state is committed now, so
+          # nothing is ever held in one place only. A held run (skipped save) commits no state.
           TSAVE: ${{ steps.tsave.outcome }}
         run: |
           # Only this workflow writes lanes/ and tracker/; save over upstream, never a merge.
@@ -142,11 +151,11 @@ jobs:
               git fetch -q origin main && git reset -q --hard origin/main
               rm -rf lanes && cp -r "$RUNNER_TEMP/out/lanes" .
               if [ -d "$RUNNER_TEMP/out/tracker" ]; then rm -rf tracker && cp -r "$RUNNER_TEMP/out/tracker" .; fi
-              if [ "$TSAVE" = "success" ] && [ "$(python3 tracker_store.py due)" = "0" ] && git cat-file -e origin/main:tracker/state.enc 2>/dev/null; then
-                git checkout -q origin/main -- tracker/state.enc   # stored this run; the repo copy waits for its 30 minutes
+              if [ "$TSAVE" != "failure" ] && git cat-file -e origin/main:tracker/state.enc 2>/dev/null; then
+                git checkout -q origin/main -- tracker/state.enc   # saved to the release this run (or held): not committed
                 git checkout -q origin/main -- tracker/state.stamp 2>/dev/null || rm -f tracker/state.stamp
               else
-                python3 tracker_store.py mark                      # the repo copy goes in now: record when
+                python3 tracker_store.py mark                      # the release save FAILED: the repo copy goes in now
               fi
               git add -A lanes tracker
               git diff --cached --quiet && break
