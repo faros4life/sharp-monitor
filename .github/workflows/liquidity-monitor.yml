@@ -65,7 +65,7 @@ jobs:
       # scheduled pass (Philadelphia +127 waited ~4 min and the price was gone). dogs_wake.py uses the lane's own
       # selection; every rule, price check, cap and duplicate guard stays in the executor. Runs after the commit so the
       # executor's checkout holds the new print. A failed wake changes nothing: the timer still runs.
-      - name: Wake the executor on a fresh DOGS trigger
+      - name: Wake the executor on a fresh DOGS or 12K trigger
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
@@ -74,6 +74,6 @@ jobs:
           python3 dogs_wake.py || true
           if [ "${{ inputs.wake_test }}" = "1" ]; then echo "WAKE TEST: forcing one executor start"; echo test > wake_executor_dogs; fi
           if [ -f wake_executor_dogs ]; then
-            gh workflow run executor-dry-run.yml --ref main && echo "executor woken for a fresh DOGS trigger" \
+            gh workflow run executor-dry-run.yml --ref main && echo "executor woken for a fresh DOGS/12K trigger" \
               || echo "executor wake failed (its timer will pick it up)"
           fi
