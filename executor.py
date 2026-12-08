@@ -5934,8 +5934,13 @@ def dogs_kill_eval(orders, fill_ids, results, now, ledger_seen=None, not_sent_id
                    and float(x["filled_stake"]) > 0)
                or str(x.get("order_id") or "") in fill_ids or str(x.get("client_id") or "") in fill_ids]
         _ns = not_sent_ids or set()
+        # a Novig leg's order_id IS the runner's client id (book_live.novig_place returns the same uuid for both),
+        # while its client_id field holds the cloud's own id - so both are asked, as novig_writeback indexes them
         zero = all((isinstance(x.get("filled_stake"), (int, float)) and not isinstance(x.get("filled_stake"), bool)
-                    and float(x["filled_stake"]) == 0) or str(x.get("client_id") or "") in _ns for x in sent) and not ver
+                    and float(x["filled_stake"]) == 0)
+                   or str(x.get("client_id") or "") in _ns
+                   or (str(x.get("book") or "").strip().lower() in ("", "novig") and str(x.get("order_id") or "") in _ns)
+                   for x in sent) and not ver
         if zero:
             continue   # read back and nothing filled: not a fill
         mk = "spread" if o.get("alert_line") is not None else "moneyline"   # ledger_row: alert_line = the spread, None on ML
