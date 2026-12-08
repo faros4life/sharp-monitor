@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 8, 6:13 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 48.
+Updated Tue Dec 8, 6:18 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 48.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -13,9 +13,9 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 8 6:08PM | NHL | Seattle vs San Jose | moneyline: Seattle | kalshi | $39k | +133 |  |  | +0.0c |  | pending |
 | Dec 8 6:03PM | NHL | Anaheim vs Ottawa: Spread | spread: Ottawa wins by over 1.5 goals | kalshi | $86k | +138 |  |  | +0.0c |  | pending |
 | Dec 8 5:54PM | NBA | Boston Celtics at Atlanta Hawks | moneyline: Boston Celtics | prophetx | $39k | -178 | ✅ kalshi,novig |  | +0.5c |  | pending |
-| Dec 8 5:54PM | NHL | Anaheim vs Ottawa: Total Goals | total: Over 6.5 goals scored | kalshi | $25k | -100 | ✅ prophetx |  | +0.0c |  | pending |
+| Dec 8 5:54PM | NHL | Anaheim vs Ottawa: Total Goals | total: Over 6.5 goals scored | kalshi | $25k | -100 | ✅ prophetx |  | +1.0c |  | pending |
 | Dec 8 5:40PM | NHL | Anaheim Ducks @ Ottawa Senators | moneyline: ANA (0) | novig | $45k | +167 |  |  | +0.0c |  | pending |
-| Dec 8 5:40PM | NHL | Anaheim vs Ottawa: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $41k | -104 | ✅ novig |  | +0.0c | yes | pending |
+| Dec 8 5:40PM | NHL | Anaheim vs Ottawa: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $41k | -104 | ✅ novig |  | -1.0c | yes | pending |
 | Dec 8 5:25PM | NHL | Seattle vs San Jose: Total Goals | total: Over 6.5 goals scored | kalshi | $25k | -108 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 8 5:15PM | NHL | Boston vs Florida: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $26k | -127 | ✅ novig |  | +0.0c |  | pending |
 | Dec 8 4:35PM | NHL | Chicago vs Pittsburgh: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $25k | -113 | ✅ prophetx |  | +0.0c | yes | pending |
@@ -39,7 +39,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 8 10:30AM | NHL | Colorado vs St. Louis | moneyline: Colorado | kalshi | $48k | -104 |  |  | +0.0c |  | pending |
 | Dec 8 9:45AM | NHL | New York R vs Carolina: Total Goals | total: Over 6.5 goals scored | kalshi | $98k | +108 |  | ✅ | +0.0c |  | pending |
 | Dec 8 9:15AM | NBA | Boston vs Atlanta: Spread | spread: NOT Boston wins by over 5.5 points | kalshi | $99k | -108 |  |  | +0.0c |  | pending |
-| Dec 8 9:10AM | NBA | Boston vs Atlanta: Total Points | total: Over 216.5 points | kalshi | $47k | -117 |  | ✅ | +1.0c |  | pending |
+| Dec 8 9:10AM | NBA | Boston vs Atlanta: Total Points | total: Over 216.5 points | kalshi | $47k | -117 |  | ✅ | +0.0c |  | pending |
 | Dec 8 8:07AM | NHL | Philadelphia vs Winnipeg | moneyline: Philadelphia | kalshi | $27k | +127 |  |  | +3.0c | yes | pending |
 | Dec 8 6:44AM | NHL | Philadelphia vs Winnipeg: Spread | spread: NOT Winnipeg wins by over 1.5 goals | kalshi | $30k | -203 |  |  | +1.0c |  | pending |
 | Dec 8 5:24AM | NHL | Seattle vs San Jose | moneyline: San Jose | kalshi | $40k | -122 |  |  | +2.0c |  | pending |
@@ -68,7 +68,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 7 11:05AM | NHL | Columbus vs Tampa Bay | moneyline: Columbus | kalshi | $125k | +117 |  |  | +0.0c |  | W |
 | Dec 7 10:05AM | NFL | Dallas Cowboys @ Seattle Seahawks | moneyline: DAL (0) | novig | $54k | +233 |  |  | +0.5c |  | L |
 | Dec 7 9:55AM | NFL | Dallas Cowboys @ Seattle Seahawks | spread: DAL +6.5 (-6.5) | novig | $163k | -104 | ✅ kalshi |  | +1.0c |  | L |
-| Dec 7 9:51AM | NBA | San Antonio vs Memphis | moneyline: San Antonio | kalshi | $27k | -300 |  |  | +3.0c |  | pending |
+| Dec 7 9:51AM | NBA | San Antonio vs Memphis | moneyline: San Antonio | kalshi | $27k | -300 |  |  | +4.0c |  | pending |
 | Dec 7 9:45AM | NHL | Washington vs Vancouver | moneyline: Washington | kalshi | $29k | -285 | ✅ novig,prophetx |  | -1.0c | yes | W |
 | Dec 7 8:25AM | NFL | Dallas Cowboys at Seattle Seahawks | moneyline: Seattle Seahawks | prophetx | $43k | -255 | ✅ kalshi |  | -1.7c | yes | W |
 | Dec 7 8:15AM | NHL | Colorado vs New York I | moneyline: Colorado | kalshi | $65k | -144 | ✅ novig,prophetx |  | +1.0c |  | W |
