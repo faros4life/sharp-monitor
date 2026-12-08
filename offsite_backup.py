@@ -383,6 +383,38 @@ def verify(now=None, rng=None):
     return 1 if fails else 0
 
 
+VERIFY_AT_ET = (5, 23)   # the daily restoration test's slot, New York time
+
+
+def _verify_marker(now):
+    return f"verify/{now.astimezone(ZoneInfo('America/New_York')).strftime('%Y-%m-%d')}.ok"
+
+
+def verify_due(now, ts):
+    """Dec 8: GitHub's own cron barely fires in this repo, so the 30-minute backup is started by tick.py - and the
+    daily restoration test rides on it: due once the New York clock passes 5:23 AM and today's pass marker is not in
+    the first provider. A failed test leaves no marker, so the next 30-minute run tries again."""
+    et = now.astimezone(ZoneInfo("America/New_York"))
+    if not ts or (et.hour, et.minute) < VERIFY_AT_ET:
+        return False
+    return _head(ts[0], _verify_marker(now)) is None
+
+
+def backup_then_verify(now=None):
+    now = now or datetime.now(timezone.utc)
+    rc = backup(now)
+    ts = targets()
+    if verify_due(now, ts):
+        print("\ndaily restoration test is due:")
+        rv = verify(now)
+        if rv == 0:
+            name, cl, bucket, _ = ts[0]
+            cl.put_object(Bucket=bucket, Key=_verify_marker(now), Body=b"ok")
+            print(f"daily restoration test passed - marker {_verify_marker(now)} written to {name}")
+        rc |= rv
+    return rc
+
+
 if __name__ == "__main__":
     mode = (sys.argv[1] if len(sys.argv) > 1 else "backup").strip()
-    sys.exit({"backup": backup, "setup": setup, "verify": verify}[mode]())
+    sys.exit({"backup": backup_then_verify, "setup": setup, "verify": verify}[mode]())

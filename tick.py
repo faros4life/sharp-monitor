@@ -68,6 +68,10 @@ JOBS = {   # workflow file: minimum minutes between runs (matches each workflow'
     # 4-day prune). p2-audit's gate keeps automatic Telegram reports to one per ET day; the dashboard's
     # committed marker keeps its email to one per ET day.
     "reporting-ledger.yml": 360,
+    # Dec 8 (Peter: storage plan, "keep the 30-minute backup frequency"): its own cron fired twice in 3 hours. Encrypted
+    # tracker copies to Cloudflare R2 (and Backblaze when set up); the daily restoration test rides on the first run
+    # after 5:23 AM ET. Reads GitHub releases, writes only the off-site buckets: no bot state, no bet.
+    "offsite-backup.yml": 30,
 }
 # Nov 16 (Peter): DAILY jobs run once per reporting day at a fixed New York time. An interval job counts ANY run
 # (a manual run restarted its 24 h clock and pushed the morning report later each time). A daily job counts only

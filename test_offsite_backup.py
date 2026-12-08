@@ -215,6 +215,21 @@ with mock_aws():
        ob.backup(now3) == 0 and ob.verify(now3, random.Random(7)) == 1)
     ck("a stale off-site copy (newest point 3 h old) FAILS the test", ob.verify(now3 + timedelta(hours=3), random.Random(7)), 1)
 
+    print("\n6b. DAILY RESTORE TEST RIDES ON THE 30-MINUTE BACKUP (Dec 8: GitHub cron barely fires; tick starts backups)")
+    tsx = ob.targets()
+    d0 = datetime(2026, 12, 9, 10, 0, tzinfo=timezone.utc)          # 5:00 AM ET - before the 5:23 slot
+    ck("not due before 5:23 AM New York time", ob.verify_due(d0, tsx), False)
+    d1 = datetime(2026, 12, 9, 10, 30, tzinfo=timezone.utc)         # 5:30 AM ET
+    ck("due after 5:23 AM when today has no pass marker", ob.verify_due(d1, tsx), True)
+    tsx[0][1].put_object(Bucket=tsx[0][2], Key=ob._verify_marker(d1), Body=b"ok")
+    ck("not due again once today's pass marker is there", ob.verify_due(d1 + timedelta(hours=3), tsx), False)
+    ck("due again the next New York day", ob.verify_due(d1 + timedelta(days=1), tsx), True)
+    ck("no providers configured: never due", ob.verify_due(d1, []), False)
+    ck("the workflow's default mode runs backup then the due test",
+       "backup_then_verify" in open("offsite_backup.py").read().split('if __name__ == "__main__":')[1])
+    import tick
+    ck("tick.py starts the backup every 30 minutes", tick.JOBS.get("offsite-backup.yml"), 30)
+
     print("\n7. SAFETY")
     src = open("offsite_backup.py").read()
     ck("only the ENCRYPTED history releases leave GitHub", ob.HISTORY_TAGS == ("fr-history-backup", "odds-minutes-backup"))
