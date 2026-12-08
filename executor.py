@@ -5909,9 +5909,10 @@ def _dogs_same_side(a, b):
     return sa is not None and sa == sb
 
 
-def dogs_kill_eval(orders, fill_ids, results, now, ledger_seen=None):
+def dogs_kill_eval(orders, fill_ids, results, now, ledger_seen=None, not_sent_ids=None):
     """Pure. orders = stored DOGS order rows; fill_ids = ids with a FILLED/PARTIAL fill record;
-    results = {(key, market): W/L/P}.
+    results = {(key, market): W/L/P}; not_sent_ids = client ids the Novig runner itself recorded as refused BEFORE
+    submission (nothing reached the venue, zero filled) - read back as a zero fill, exactly like filled_stake 0.
     Returns {"blocked", "why", "n", "units", "mean", "unverified", "overdue"}."""
     out = {"blocked": False, "why": "", "n": 0, "units": 0.0, "mean": None, "unverified": 0, "overdue": 0}
 
@@ -5932,8 +5933,9 @@ def dogs_kill_eval(orders, fill_ids, results, now, ledger_seen=None):
                if (isinstance(x.get("filled_stake"), (int, float)) and not isinstance(x.get("filled_stake"), bool)
                    and float(x["filled_stake"]) > 0)
                or str(x.get("order_id") or "") in fill_ids or str(x.get("client_id") or "") in fill_ids]
-        zero = all(isinstance(x.get("filled_stake"), (int, float)) and not isinstance(x.get("filled_stake"), bool)
-                   and float(x["filled_stake"]) == 0 for x in sent) and not ver
+        _ns = not_sent_ids or set()
+        zero = all((isinstance(x.get("filled_stake"), (int, float)) and not isinstance(x.get("filled_stake"), bool)
+                    and float(x["filled_stake"]) == 0) or str(x.get("client_id") or "") in _ns for x in sent) and not ver
         if zero:
             continue   # read back and nothing filled: not a fill
         mk = "spread" if o.get("alert_line") is not None else "moneyline"   # ledger_row: alert_line = the spread, None on ML
@@ -6006,6 +6008,27 @@ def dogs_feed_results():
     return out
 
 
+def novig_not_sent_ids():
+    """Client ids the home Novig runner recorded as refused BEFORE submission - its own read-back says nothing was
+    sent and nothing filled (status refused, fill_read true, fill_read_src "not submitted", filled_qty 0).
+
+    Dec 7 (Peter: "Fix now"). DOGS was refused from Nov 30 noon ET on: the bot's Nov 27 Buffalo -7.5 order
+    (0801d4d2) was stopped by the runner's hard limits and never sent - Peter's hand bet was the only one - but the
+    grading ledger never got that read-back, so the kill bar counted it as an unread fill and failed closed for a
+    week. Only this exact proof counts; anything else stays unread. An unreadable snapshot gives an empty set, so the
+    kill bar fails closed exactly as before."""
+    try:
+        d, _why = registry.read_json("snapshot/novig_orders.json")
+    except Exception:
+        return set()
+    out = set()
+    for o in ((d or {}).get("orders") or []) if isinstance(d, dict) else []:
+        if (isinstance(o, dict) and o.get("client_id") and str(o.get("status")) == "refused" and o.get("fill_read") is True
+                and str(o.get("fill_read_src") or "") == "not submitted" and o.get("filled_qty") in (0, 0.0, "0")):
+            out.add(str(o["client_id"]))
+    return out
+
+
 def dogs_kill_state(now=None):
     """The kill-bar verdict for this run, read once. Any failure to read is a refusal, never a pass."""
     if DOGS_KILL["state"] is not None:
@@ -6026,7 +6049,7 @@ def dogs_kill_state(now=None):
         fill_ids = {str(x) for (kind, i), (_f, d) in cur.items()
                     if kind == "fill" and (d or {}).get("state") in ("FILLED", "PARTIAL")
                     for x in (i, (d or {}).get("client_id")) if x}
-        st = dogs_kill_eval(orders, fill_ids, dogs_feed_results(), now, seen)
+        st = dogs_kill_eval(orders, fill_ids, dogs_feed_results(), now, seen, novig_not_sent_ids())
     except Exception as ex:
         st = {"blocked": True, "n": 0, "units": 0.0, "mean": None, "unverified": 0, "overdue": 0,
               "why": f"DOGS kill bar: grading data unreadable ({type(ex).__name__}) - fail closed"}
