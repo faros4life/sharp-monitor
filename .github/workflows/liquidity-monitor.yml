@@ -11,6 +11,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write     # Dec 8: lets this run start the executor on a fresh DOGS trigger (as sharp-monitor does)
 
 jobs:
   run:
@@ -57,4 +58,19 @@ jobs:
               git push -q origin HEAD:main && break
               sleep 5
             done
+          fi
+      # Dec 8 (Peter: "yes do it"): a fresh DOGS trigger starts the executor AT ONCE instead of waiting for its next
+      # scheduled pass (Philadelphia +127 waited ~4 min and the price was gone). dogs_wake.py uses the lane's own
+      # selection; every rule, price check, cap and duplicate guard stays in the executor. Runs after the commit so the
+      # executor's checkout holds the new print. A failed wake changes nothing: the timer still runs.
+      - name: Wake the executor on a fresh DOGS trigger
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch -q origin main && git checkout -q origin/main -- liquidity/alerts.json 2>/dev/null || true
+          python3 dogs_wake.py || true
+          if [ -f wake_executor_dogs ]; then
+            gh workflow run executor-dry-run.yml --ref main && echo "executor woken for a fresh DOGS trigger" \
+              || echo "executor wake failed (its timer will pick it up)"
           fi
