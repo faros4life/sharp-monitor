@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 8, 12:00 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 30.
+Updated Tue Dec 8, 12:05 PM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 31.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 8 12:05PM | NHL | Nashville vs Calgary | moneyline: Calgary | kalshi | $61k | +133 |  |  | +0.0c |  | pending |
 | Dec 8 11:45AM | NHL | Boston vs Florida: Total Goals | total: Over 5.5 goals scored | kalshi | $27k | -122 |  |  | +0.0c | yes | pending |
 | Dec 8 11:45AM | NHL | New York R vs Carolina: Spread | spread: Carolina wins by over 1.5 goals | kalshi | $70k | -122 | ✅ novig |  | +0.0c |  | pending |
 | Dec 8 11:45AM | NHL | Philadelphia vs Winnipeg: Total Goals | total: NOT Over 5.5 goals scored | kalshi | $36k | +117 |  |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 5 11:35AM | NHL | New Jersey vs Pittsburgh | moneyline: Pittsburgh | kalshi | $56k | +133 | ✅ novig |  | +5.0c |  | L |
 | Dec 5 11:30AM | NFL | Washington Commanders @ Tennessee Titans | moneyline: WSH (0) | novig | $26k | -199 | ✅ kalshi,prophetx |  | -0.5c | yes | L |
 | Dec 5 11:25AM | NHL | Tampa Bay vs Ottawa: Spread | spread: NOT Ottawa wins by over 1.5 goals | kalshi | $38k | -203 | ✅ novig |  | -3.0c | yes | L |
-| Dec 5 11:20AM | NHL | Winnipeg vs Vegas: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $25k | -108 | ✅ novig |  | -1.0c | yes | W |
