@@ -662,8 +662,8 @@
    "fade_point": 209.5,
    "fade_price": 115,
    "fade_price_after_fee": 113,
-   "fade_units": null,
-   "final": null,
+   "fade_units": 1.13,
+   "final": "CHA 111, TOR 117",
    "floor_line": 209.0,
    "game": "Charlotte Hornets @ Toronto Raptors",
    "grade": "C",
@@ -706,13 +706,13 @@
    "quote_book_utc": "2026-12-07T11:00:05Z",
    "quote_pin_utc": "2026-12-07T11:00:37Z",
    "quote_recv_utc": "2026-12-07T11:00:39Z",
-   "result": null,
+   "result": "L",
    "score": 59,
    "sent_to_phone": true,
    "sport": "NBA",
    "start_utc": "2026-12-08T00:30:00Z",
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alert_utc": "2026-12-07T15:57:36Z",
@@ -742,8 +742,8 @@
    "fade_point": 144.5,
    "fade_price": 113,
    "fade_price_after_fee": 105,
-   "fade_units": null,
-   "final": null,
+   "fade_units": 1.05,
+   "final": "FGCU 69, LMU 73",
    "floor_line": 146.5,
    "game": "Florida Gulf Coast Eagles @ Loyola Marymount Lions",
    "grade": "B",
@@ -781,13 +781,13 @@
    "quote_book_utc": "2026-12-07T15:57:30Z",
    "quote_pin_utc": "2026-12-07T15:57:13Z",
    "quote_recv_utc": "2026-12-07T15:57:36Z",
-   "result": null,
+   "result": "L",
    "score": 70,
    "sent_to_phone": false,
    "sport": "NCAAB",
    "start_utc": "2026-12-08T00:30:00Z",
    "top25": false,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alert_utc": "2026-12-07T23:43:29Z",
@@ -817,8 +817,8 @@
    "fade_point": 144.5,
    "fade_price": 104,
    "fade_price_after_fee": -103,
-   "fade_units": null,
-   "final": null,
+   "fade_units": -1.0,
+   "final": "UIW 64, MCN 70",
    "floor_line": 144.0,
    "game": "Incarnate Word Cardinals @ McNeese Cowboys",
    "grade": "B",
@@ -861,13 +861,13 @@
    "quote_book_utc": "2026-12-07T23:43:13Z",
    "quote_pin_utc": "2026-12-07T23:43:12Z",
    "quote_recv_utc": "2026-12-07T23:43:29Z",
-   "result": null,
+   "result": "W",
    "score": 63,
    "sent_to_phone": false,
    "sport": "NCAAB",
    "start_utc": "2026-12-08T00:30:00Z",
    "top25": false,
-   "units_flat": null
+   "units_flat": 0.86
   },
   {
    "alert_utc": "2026-12-07T13:31:32Z",
@@ -152872,13 +152872,13 @@
   {
    "alert_text": "Under 144.5 (-108) at Kalshi [-116 after Kalshi fee]",
    "bet": "Under 144.5 (-108)",
-   "bet_result": null,
+   "bet_result": "W",
    "book": "Kalshi",
    "confirmed_by": [
     "BetOnline"
    ],
    "edge_pct": -6.4,
-   "final": null,
+   "final": "UIW 64, MCN 70",
    "game": "Incarnate Word Cardinals @ McNeese Cowboys",
    "grade": "B",
    "late": true,
@@ -153285,13 +153285,13 @@
   {
    "alert_text": "Over 144.5 (-117) at Kalshi [-126 after Kalshi fee] (also: ProphetX, Novig)",
    "bet": "Over 144.5 (-117)",
-   "bet_result": null,
+   "bet_result": "L",
    "book": "Kalshi",
    "confirmed_by": [
     "BetOnline"
    ],
    "edge_pct": -1.1,
-   "final": null,
+   "final": "FGCU 69, LMU 73",
    "game": "Florida Gulf Coast Eagles @ Loyola Marymount Lions",
    "grade": "B",
    "late": false,
@@ -153622,14 +153622,14 @@
   {
    "alert_text": "Under 209.5 (-120) at ProphetX [-122 after ProphetX fee]",
    "bet": "Under 209.5 (-120)",
-   "bet_result": null,
+   "bet_result": "L",
    "book": "ProphetX",
    "confirmed_by": [
     "BetOnline",
     "Matchbook"
    ],
    "edge_pct": -3.1,
-   "final": null,
+   "final": "CHA 111, TOR 117",
    "game": "Charlotte Hornets @ Toronto Raptors",
    "grade": "C",
    "late": false,
@@ -227599,16 +227599,16 @@
  ],
  "feed_health": {
   "alerts_sent": 0,
-  "credits_remaining": 4935864,
+  "credits_remaining": 4935853,
   "events_seen": 55,
   "fetch_ok": true,
-  "last_fetch_ok_utc": "2026-12-08T03:30:08Z",
+  "last_fetch_ok_utc": "2026-12-08T03:30:58Z",
   "quota_exhausted": false,
   "reason": "",
   "sports_due": 3,
   "sports_polled": 3,
   "state": "HEALTHY",
-  "written_utc": "2026-12-08T03:30:08Z"
+  "written_utc": "2026-12-08T03:30:58Z"
  },
  "note": "alerts = one entry per bet (game/market/side), used for the record; result W/L/P or null. all_alerts = every alert sent, newest first, repeats marked repeat=true (logged from Oct 21). units_flat = 1u risked at the first alert's price, after the book's fee on winnings (ProphetX 2%; price_after_fee). Edge, the -130 cap, best-book choice and CLV all use price_after_fee. fade_* (from Oct 26) = best retail price on the OTHER side at the mirrored number when the alert fired; fade_units = 1u on that side, after fees. close_value_pct = TRUE closing value (from Oct 25): expected profit per 1u of price_after_fee at Pinnacle's no-vig win chance from one final read just before start, at the play's own number; beat_true_close = close_value_pct > 0. close_value_pct is PROVISIONAL, not certified: it comes from a read 20-30 min before start (clv_source, clv_read_utc, close_read_mins_before), and against the certified historical Pinnacle close it runs about 0.61 pt optimistic on average, up to 6.4 pt on one play. clv_verified is True only for a certified historical close; it is False on every live read, including clv_conv_pts == 0, and None where no reading exists. clv_pin_line is Pinnacle's own number and clv_conv_pts the half-point conversion applied (0 = our line); both are null on rows written before Nov 10, where no conversion record was kept. clv_skipped says why a play has no reading. CERTIFIED, MODELED and PROVISIONAL CLV are never combined in one figure. The older beat_close/clv fields beat the close almost by construction (ignore). executable_book = the alert book or an 'also' book is Novig/Kalshi/ProphetX/Polymarket. pushed_to_phone/sent_to_phone = not muted (delivery to the phone is not confirmed)."
 }
