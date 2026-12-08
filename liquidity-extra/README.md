@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 8, 4:30 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 28.
+Updated Tue Dec 8, 4:40 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 28.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,10 +10,10 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 8 4:30PM | NCAAB | Presbyterian vs East Tennessee St. | moneyline: East Tennessee St. | kalshi | $30k | -257 | ✅ novig |  | +0.0c |  | pending |
+| Dec 8 4:30PM | NCAAB | Presbyterian vs East Tennessee St. | moneyline: East Tennessee St. | kalshi | $30k | -257 | ✅ novig |  | +1.0c |  | pending |
 | Dec 8 4:00PM | NCAAB | La Salle vs Monmouth | moneyline: La Salle | kalshi | $25k | -100 |  | ✅ | +0.0c |  | pending |
 | Dec 8 4:00PM | NCAAB | Bucknell vs UMBC | moneyline: UMBC | kalshi | $31k | -163 |  |  | +1.0c |  | pending |
-| Dec 8 1:00PM | NCAAB | Milwaukee vs South Dakota St.: Spread | spread: NOT South Dakota St. wins by over 6.5 points | kalshi | $33k | -127 |  |  | +0.0c |  | pending |
+| Dec 8 1:00PM | NCAAB | Milwaukee vs South Dakota St.: Spread | spread: NOT South Dakota St. wins by over 6.5 points | kalshi | $33k | -127 |  |  | -1.0c |  | pending |
 | Dec 8 11:20AM | NCAAB | South Dakota vs Montana | moneyline: Montana | kalshi | $45k | -194 | ✅ novig |  | +2.0c |  | pending |
 | Dec 8 10:40AM | NCAAB | Purdue vs Wisconsin | moneyline: Wisconsin | kalshi | $64k | -150 | ✅ novig |  | +0.0c |  | pending |
 | Dec 8 10:40AM | NCAAB | North Dakota St. vs Idaho | moneyline: Idaho | kalshi | $45k | -113 |  |  | +1.0c | yes | pending |
