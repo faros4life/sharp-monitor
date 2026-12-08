@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 8, 12:45 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 33.
+Updated Tue Dec 8, 12:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 33.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -29,7 +29,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 8 6:44AM | NHL | Philadelphia vs Winnipeg: Spread | spread: NOT Winnipeg wins by over 1.5 goals | kalshi | $30k | -203 |  |  | +1.0c |  | pending |
 | Dec 8 5:24AM | NHL | Seattle vs San Jose | moneyline: San Jose | kalshi | $40k | -122 |  |  | +1.0c |  | pending |
 | Dec 8 5:20AM | NHL | Vegas vs Montreal | moneyline: Montreal | kalshi | $44k | -100 |  |  | +1.0c |  | pending |
-| Dec 8 2:24AM | NBA | San Antonio Spurs @ Memphis Grizzlies | moneyline: SAS (0) | novig | $25k | -300 | ✅ kalshi |  | +1.0c | yes | pending |
+| Dec 8 2:24AM | NBA | San Antonio Spurs @ Memphis Grizzlies | moneyline: SAS (0) | novig | $25k | -300 | ✅ kalshi |  | +3.5c | yes | pending |
 | Dec 7 11:25PM | NHL | Boston vs Florida | moneyline: Florida | kalshi | $30k | -138 | ✅ novig |  | -2.0c |  | pending |
 | Dec 7 11:05PM | NBA | San Antonio Spurs @ Memphis Grizzlies | total: Under 219.5 (219.5) | novig | $30k | -102 |  |  | +2.0c |  | pending |
 | Dec 7 10:46PM | NHL | New York R vs Carolina | moneyline: Carolina | kalshi | $30k | -300 |  |  | +2.0c |  | pending |
@@ -53,7 +53,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 7 11:05AM | NHL | Columbus vs Tampa Bay | moneyline: Columbus | kalshi | $125k | +117 |  |  | +0.0c |  | W |
 | Dec 7 10:05AM | NFL | Dallas Cowboys @ Seattle Seahawks | moneyline: DAL (0) | novig | $54k | +233 |  |  | +0.5c |  | L |
 | Dec 7 9:55AM | NFL | Dallas Cowboys @ Seattle Seahawks | spread: DAL +6.5 (-6.5) | novig | $163k | -104 | ✅ kalshi |  | +1.0c |  | L |
-| Dec 7 9:51AM | NBA | San Antonio vs Memphis | moneyline: San Antonio | kalshi | $27k | -300 |  |  | +1.0c |  | pending |
+| Dec 7 9:51AM | NBA | San Antonio vs Memphis | moneyline: San Antonio | kalshi | $27k | -300 |  |  | +3.0c |  | pending |
 | Dec 7 9:45AM | NHL | Washington vs Vancouver | moneyline: Washington | kalshi | $29k | -285 | ✅ novig,prophetx |  | -1.0c | yes | W |
 | Dec 7 8:25AM | NFL | Dallas Cowboys at Seattle Seahawks | moneyline: Seattle Seahawks | prophetx | $43k | -255 | ✅ kalshi |  | -1.7c | yes | W |
 | Dec 7 8:15AM | NHL | Colorado vs New York I | moneyline: Colorado | kalshi | $65k | -144 | ✅ novig,prophetx |  | +1.0c |  | W |
