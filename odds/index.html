@@ -157,7 +157,7 @@ function render(){
     html+=`</table></div>`;
   }
   out.innerHTML=html||`<div class="empty">No games${q?` matching “${Q.replace(/[<>&]/g,"")}”`:""} in view.</div>`;
-  out.innerHTML+=`<div class="note">Prices are after each book's fee. Green = best VALUE on that side: price vs ${N[sharp]||"Pinnacle"} no-vig fair, taking the line into account; within 1% it goes to the better number. % = edge vs fair on every price: plain = OBSERVED (Pinnacle's own number), ≈ = CONVERTED (Pinnacle's line moved to that number with the half-point table). Reference only, not a signal: on our replay, beating fair did not win, and ≈ figures read high. Underlined prices open that game on the book. NFL and college football: next 7 days; other sports: next 24 hours; each sport refreshes on the monitor's poll.</div>`;
+  out.innerHTML+=`<div class="note">Prices are after each book's fee. Green = best VALUE on that side: price vs ${N[sharp]||"Pinnacle"} no-vig fair, taking the line into account; within 1% it goes to the better number. % = edge vs fair on every price: plain = OBSERVED (Pinnacle's own number), ≈ = CONVERTED (Pinnacle's line moved to that number with the half-point table). Reference only, not a signal: on our replay, beating fair did not win, and ≈ figures read high. Underlined prices open that game on the book. NFL and college football: next 7 days; other sports: next 48 hours; each sport refreshes on the monitor's poll.</div>`;
 }
 function chips(){
   const lgs=["All",...[...new Set(D.games.map(g=>g.lg))]];
