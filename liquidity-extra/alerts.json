@@ -1,6 +1,214 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-09T14:30:23Z",
+   "base_depth": 11221,
+   "best_price": 0.83,
+   "best_price_american": -488,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "novig",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.83,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-09",
+   "depth_by_book": {
+    "kalshi": {
+     "heavier_side": true,
+     "label": "Duquesne",
+     "price": 0.83,
+     "this_side": 32598
+    },
+    "novig": {
+     "new_other_side": 2439,
+     "new_this_side": 26134,
+     "other_side": 3020,
+     "other_side_all_levels": 6312,
+     "ratio": 3.4,
+     "this_side": 10178,
+     "this_side_all_levels": 42730
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Duquesne",
+     "price": 0.8319,
+     "this_side": 7353
+    }
+   },
+   "ex_stats_alert": {
+    "openInterest": 354312.0,
+    "volume": 401695.0
+   },
+   "ex_stats_change": {
+    "openInterest": 21176.0,
+    "volume": 23974.0
+   },
+   "ex_stats_first": {
+    "openInterest": 333136.0,
+    "volume": 377721.0
+   },
+   "fade_price": 0.18,
+   "first_seen_utc": "2026-12-09T14:20:29Z",
+   "game": "Robert Morris @ Duquesne",
+   "game_surge_books": [],
+   "game_x": 1.65,
+   "key": "novig|{\"market_id\": \"01a24e38-210f-77a0-b853-e3f50bcdca8b\", \"outcome_id\": \"01a24e38-210f-77a0-b853-e40f6a0535b0\"}",
+   "lead_min": 660,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 26134,
+   "new_x": 4.45,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 2744.28,
+      "volume_24h_fp": 2740.27,
+      "volume_fp": 2744.28
+     },
+     "game_normal": 150541,
+     "game_x": 1.27,
+     "normal": 44375,
+     "now": 190965,
+     "type": "ML",
+     "x": 4.3
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 354312.0,
+      "volume": 401695.0
+     },
+     "game_normal": 25921,
+     "game_x": 1.65,
+     "normal": 5868,
+     "now": 42730,
+     "type": "ML",
+     "x": 7.28
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 4023,
+     "game_x": 1.83,
+     "normal": 1394,
+     "now": 7353,
+     "type": "ML",
+     "x": 5.27
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.83,
+   "price_american": -488,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.83,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -550
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -585
+    },
+    "betrivers": {
+     "point": null,
+     "price": -590
+    },
+    "betus": {
+     "point": null,
+     "price": -585
+    },
+    "bovada": {
+     "point": null,
+     "price": -550
+    },
+    "circasports": {
+     "point": null,
+     "price": -550
+    },
+    "draftkings": {
+     "point": null,
+     "price": -575
+    },
+    "fanatics": {
+     "point": null,
+     "price": -550
+    },
+    "fanduel": {
+     "point": null,
+     "price": -465
+    },
+    "kalshi": {
+     "point": null,
+     "price": -525
+    },
+    "lowvig": {
+     "point": null,
+     "price": -585
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -649
+    },
+    "novig": {
+     "point": null,
+     "price": -488
+    },
+    "polymarket": {
+     "point": null,
+     "price": -525
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -488
+    },
+    "prophetx": {
+     "point": null,
+     "price": -495
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -550
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "market_id": "01a24e38-210f-77a0-b853-e3f50bcdca8b",
+    "outcome_id": "01a24e38-210f-77a0-b853-e40f6a0535b0"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "kalshi"
+   ],
+   "second_book_fresh": true,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Duquesne",
+   "side_label": "DUQ (0)",
+   "size_x": 7.28,
+   "start_source": "odds",
+   "start_utc": "2026-12-10T01:30:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "Robert Morris",
+    "Duquesne"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-09T14:20:29Z",
    "base_depth": 89102,
    "best_price": 0.6765,
@@ -44,6 +252,11 @@
     "open_interest_fp": 86.98,
     "volume_24h_fp": 224.88,
     "volume_fp": 86.98
+   },
+   "ex_stats_close": {
+    "open_interest_fp": 508.72,
+    "volume_24h_fp": 496.06,
+    "volume_fp": 511.06
    },
    "ex_stats_first": {
     "open_interest_fp": 418.1,
@@ -245,6 +458,11 @@
     "volume_24h_fp": 140.22,
     "volume_fp": 125.32
    },
+   "ex_stats_close": {
+    "open_interest_fp": 709.5,
+    "volume_24h_fp": 700.5899999999999,
+    "volume_fp": 719.47
+   },
    "ex_stats_first": {
     "open_interest_fp": 580.95,
     "volume_24h_fp": 557.14,
@@ -415,8 +633,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.52,
-   "clv_cents": -26.0,
+   "close_price": 0.59,
+   "clv_cents": -19.0,
    "confirmed_after_min": 10,
    "date": "2026-12-09",
    "depth_by_book": {
@@ -441,9 +659,9 @@
     "volume_fp": 283929.87
    },
    "ex_stats_close": {
-    "open_interest_fp": 511754.94,
+    "open_interest_fp": 514136.44000000006,
     "volume_24h_fp": 890845.0800000001,
-    "volume_fp": 905315.37
+    "volume_fp": 969891.6799999999
    },
    "ex_stats_first": {
     "open_interest_fp": 242099.87,
@@ -563,9 +781,9 @@
     "volume_fp": 419.29
    },
    "ex_stats_close": {
-    "open_interest_fp": 81533.75,
-    "volume_24h_fp": 88320.81,
-    "volume_fp": 89156.79000000001
+    "open_interest_fp": 89101.73999999999,
+    "volume_24h_fp": 97177.43000000001,
+    "volume_fp": 97967.48
    },
    "ex_stats_first": {
     "open_interest_fp": 52959.8,
@@ -719,8 +937,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.85,
-   "clv_cents": 0.0,
+   "close_price": 0.86,
+   "clv_cents": 1.0,
    "confirmed_after_min": 10,
    "date": "2026-12-09",
    "depth_by_book": {
@@ -751,9 +969,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 529.5699999999999,
-    "volume_24h_fp": 529.52,
-    "volume_fp": 529.5699999999999
+    "open_interest_fp": 1600.4399999999998,
+    "volume_24h_fp": 1641.7,
+    "volume_fp": 1641.75
    },
    "ex_stats_first": {
     "open_interest_fp": 493.87,
@@ -1067,8 +1285,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.835,
-   "clv_cents": 0.0,
+   "close_price": 0.83,
+   "clv_cents": -0.5,
    "confirmed_after_min": 10,
    "date": "2026-12-09",
    "depth_by_book": {
@@ -1091,8 +1309,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 641791.0,
-    "volume": 770454.0
+    "openInterest": 644291.0,
+    "volume": 777589.0
    },
    "ex_stats_first": {
     "openInterest": 545680.0,
@@ -1352,9 +1570,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 2717.4,
-    "volume_24h_fp": 2713.3900000000003,
-    "volume_fp": 2717.4
+    "open_interest_fp": 2744.28,
+    "volume_24h_fp": 2740.27,
+    "volume_fp": 2744.28
    },
    "ex_stats_first": {
     "open_interest_fp": 118.02,
@@ -1546,9 +1764,9 @@
     "volume_fp": 59.22
    },
    "ex_stats_close": {
-    "open_interest_fp": 9777.71,
-    "volume_24h_fp": 9594.130000000001,
-    "volume_fp": 9921.98
+    "open_interest_fp": 9875.84,
+    "volume_24h_fp": 9748.529999999999,
+    "volume_fp": 10020.11
    },
    "ex_stats_first": {
     "open_interest_fp": 2533.58,
@@ -1943,9 +2161,9 @@
     "volume_fp": 14.38
    },
    "ex_stats_close": {
-    "open_interest_fp": 7154.49,
-    "volume_24h_fp": 6317.3,
-    "volume_fp": 7190.650000000001
+    "open_interest_fp": 7209.860000000001,
+    "volume_24h_fp": 6361.67,
+    "volume_fp": 7246.02
    },
    "ex_stats_first": {
     "open_interest_fp": 5349.84,
@@ -2329,8 +2547,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.84,
-   "clv_cents": 1.0,
+   "close_price": 0.83,
+   "clv_cents": 0.0,
    "confirmed_after_min": 10,
    "date": "2026-12-09",
    "depth_by_book": {
@@ -2361,9 +2579,9 @@
     "volume_fp": 1.11
    },
    "ex_stats_close": {
-    "open_interest_fp": 2496.2200000000003,
-    "volume_24h_fp": 2453.38,
-    "volume_fp": 2597.71
+    "open_interest_fp": 2501.77,
+    "volume_24h_fp": 2461.31,
+    "volume_fp": 2605.64
    },
    "ex_stats_first": {
     "open_interest_fp": 1798.24,
