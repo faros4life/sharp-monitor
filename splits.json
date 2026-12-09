@@ -768,6 +768,27 @@
    "u_per_play": null,
    "true_close_value_pct": null,
    "true_close_n": 0
+  },
+  {
+   "id": "liq_overs",
+   "name": "Liquidity overs $25-50k (paper)",
+   "type": "scan",
+   "stream": "LIQ-MAIN",
+   "definition": "First total alert per game + side on Kalshi / Novig / ProphetX (both liquidity feeds) that is OVER with $25,000-49,999 new money; NBA, NHL, NCAAF, NCAAB, NFL; follow the over, graded flat 1u at the alert price; one play per game. Forward from Dec 9 9:40 AM ET (Peter: \"ok lets follow and report back to me\"). Paper only, judged on ROI. Reference (roi_scan.py): through Nov 19 173 plays +0.16u/play; unseen Nov 20 - Dec 8 90 plays +0.20u/play.",
+   "start_utc": "2026-12-09T14:40:00Z",
+   "promotion_bar": ">= 30 forward resulted AND >= +0.10u/play",
+   "kill_bar": ">= 30 resulted at <= -0.1u/play -> CLOSED",
+   "status": "OPEN",
+   "closed_utc": null,
+   "plays": 0,
+   "resulted": 0,
+   "W": 0,
+   "L": 0,
+   "P": 0,
+   "units": 0,
+   "u_per_play": null,
+   "true_close_value_pct": null,
+   "true_close_n": 0
   }
  ],
  "prophetx_tripwire": {
@@ -795,5 +816,5 @@
   "liq_evening": 0
  },
  "resulted_rule": "resulted = result W, L or P with a unit value (pushes count as 0u); liquidity artifacts excluded; pending and ungraded plays do not count",
- "updated_utc": "2026-12-09T14:44:34Z"
+ "updated_utc": "2026-12-09T14:54:29Z"
 }
