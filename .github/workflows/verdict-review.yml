@@ -34,6 +34,7 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
           TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}   # Dec 9: read-only, HR1 + Street Value from the tracker copy
           VERDICT_REVIEW: "1"
         run: python -u last50_report.py
       - name: Commit VERDICTS.md

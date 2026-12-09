@@ -280,6 +280,70 @@ def hr1_live_rows(acct):
     return [r for r in manual_rows(acct, "HR1") if str(r.get("ts") or "") >= HR1_START]
 
 
+# Dec 9 (Peter: "Weekly review fix - do it ... one set of numbers"): the review graded HR1 and Street Value from the
+# bot's manual-note mirror, which carried 0 of his 46 HR1 games and 0 of his 52 Street Value games. Those two lanes are
+# now graded from Muse's tracker CSV - the placed record - which tracker_holds.py copies nightly (settled rows only:
+# odds and result, no stakes) to the private runner repo. Unreadable file -> UNANSWERED, never a zero (Nov 19 rule).
+TRACKER_RESULTS = "holds/tracker_results.json"
+SV_SOURCES = ("Street Value", "Street Value CFB")
+_TR = {}
+
+
+def tracker_results():
+    """(settled rows, None) from the private copy of the tracker CSV, or (None, why)."""
+    if "v" not in _TR:
+        try:
+            import registry
+            d, why = registry.read_json(TRACKER_RESULTS)
+            rows = (d or {}).get("rows") if isinstance(d, dict) else None
+            _TR["v"] = (rows, None) if isinstance(rows, list) else (None, why or "no rows in the file")
+            if isinstance(d, dict):
+                _TR["sent"] = d.get("export_sent_utc")
+        except Exception as ex:
+            _TR["v"] = (None, f"read failed ({type(ex).__name__})")
+    return _TR["v"]
+
+
+def _bet_side(bet):
+    """'Under 140.5 (-110)' -> 'under'; 'Clemson Tigers -2.5' -> 'clemson tigers'. Line and price dropped."""
+    b = re.sub(r"\(.*?\)", " ", str(bet or "")).strip().lower()
+    b = re.sub(r"\s+[+-]?\d+(\.\d+)?\s*$", "", b).strip()
+    b = re.sub(r"\s+(ml|moneyline)$", "", b).strip()
+    return "over" if b.startswith("over") else "under" if b.startswith("under") else b
+
+
+def _am(price):
+    try:
+        v = int(round(float(str(price).replace("+", "").strip())))
+    except (TypeError, ValueError):
+        return None
+    return v if abs(v) >= 100 else None
+
+
+def tracker_rows(sources, since=None, rows=None):
+    """Settled tracker rows of `sources` as review rows, GAMES 1x: one play per event day + game + side, so a second
+    line or a second fill on the same side is the same play (the tracker CSV's own counting). The play is graded 1u
+    at its FIRST-placed row's price and result. None when the tracker copy cannot be read."""
+    if rows is None:
+        rows, _why = tracker_results()
+        if rows is None:
+            return None
+    grp = {}
+    for r in sorted((x for x in rows if x.get("source") in sources and x.get("status") in ("WON", "LOST", "PUSH")),
+                    key=lambda x: (str(x.get("placed") or ""), str(x.get("event_et") or ""))):
+        if since and str(r.get("placed") or "") < since:
+            continue
+        k = (str(r.get("event_et") or "")[:10], frozenset(sc.toks(r.get("game"))), _bet_side(r.get("bet")))
+        grp.setdefault(k, []).append(r)
+    out = []
+    for k, rs in grp.items():
+        r0 = rs[0]
+        out.append({"ts": str(r0.get("placed") or ""), "game": f"{r0.get('game')} - {r0.get('bet')}",
+                    "am": _am(r0.get("price")), "res": {"WON": "W", "LOST": "L", "PUSH": "P"}[r0["status"]],
+                    "clv": None, "book": r0.get("book"), "lg": r0.get("sport"), "key": k, "fills": len(rs)})
+    return out
+
+
 def hr1_alert_rows():
     """DIAGNOSTIC, not a record: alerts matching agree_rules.hr1, graded at the alert price. Peter has bet none of
     these. Kept so the push can be checked against what the rule selects; never reported as HR1's performance."""
@@ -829,10 +893,17 @@ def main():
     else:
         run("PETER - FEED PLAYS (reg 3)", manual_rows(acct, "Peter feed"),
             "manual bets with an alert (sharp / liquidity / board) on the same game+market+side BEFORE the bet")
-        run("STREET VALUE (reg 5)", manual_rows(acct, "Street Value"), "rows tagged Street Value from the private SV notes")
-        covered.update({3, 5})
+        covered.add(3)
         other = [m for m in acct["manual"] if m["src"] == "manual, no feed origin"]
         say(f"  manual bets with no documented feed origin (not graded as a strategy): {len(other)}")
+    # Dec 9 (Peter): Street Value is graded from the tracker CSV (the placed record), not the manual-note mirror
+    covered.add(5)
+    _sv = tracker_rows(SV_SOURCES)
+    if _sv is None:
+        say(f"  STREET VALUE (reg 5): UNANSWERED - tracker copy not readable ({tracker_results()[1]}); not shown as zero")
+    else:
+        run("STREET VALUE (reg 5)", _sv, "Muse's tracker CSV (Street Value + Street Value CFB), games 1x: one play per "
+            "game + side; 1u at the first fill's price" + (f"; export {_TR.get('sent')}" if _TR.get("sent") else ""))
 
     # ------------------------------------------------------------------ PAPER
     S = sharp_rows()
@@ -853,11 +924,20 @@ def main():
         (7, "BOARD V4 (reg 7) - LIVE since 17 Nov", board_v4_rows(), "V3 PLAY calls that a second book confirmed at alert time ($10k, same line); the live board rule"),
         (7, "BOARD V4 (reg 7) - shadow", liq_certified(board_rows()), "every PLAY call, confirmed or not; the pre-17-Nov live rule, now shadow only"),
         (14, "BOARD v2 (reg 14) - superseded 6 Nov", liq_certified(board_rows("v2")), "v2 PLAY calls from the same frozen call log; kept for history, not a live rule"),
-        (None, f"HR1 - LIVE MANUAL PLAYS (from {HR1_START})", (hr1_live_rows(acct) if acct else []),
-         f"HR1's record: Peter's own Hard Rock bets tagged source HR1, from {HR1_START}. Nothing before that date and no alert he did not bet"),
+
         (24, "ML_STAY (reg 24)", paper_certified(lane_rows("ml_stay")), "price is the logged probability"),
         (18, "EXCHANGE MISPRICE (reg 18)", paper_certified(misprice_rows()), "SENT, exchange-priced, edge >= +2% vs Pinnacle fair, from 3 Nov"),
     ]
+    # Dec 9 (Peter): HR1 is graded from the tracker CSV (placed record), from HR1_START; unreadable -> UNANSWERED, not 0
+    _hr = tracker_rows(("HR1",), since=HR1_START)
+    if _hr is None:
+        say("")
+        say(f"HR1 - LIVE MANUAL PLAYS (from {HR1_START}): UNANSWERED - tracker copy not readable "
+            f"({tracker_results()[1]}); not shown as zero")
+    else:
+        paper.append((None, f"HR1 - LIVE MANUAL PLAYS (from {HR1_START})", _hr,
+                      f"HR1's record from Muse's tracker CSV: Peter's own Hard Rock bets tagged HR1, from {HR1_START}, "
+                      "games 1x (one play per game + side), 1u at the first fill's price. No alert he did not bet"))
     for reg_n, label, dog in ((11, "SLOW-HR (reg 11) - registered cell", False), (12, "DOG BAND (reg 12)", True)):
         rows = slowhr_rows(dog)
         if rows is None:
