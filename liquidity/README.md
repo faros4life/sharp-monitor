@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 9, 3:09 AM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 11.
+Updated Wed Dec 9, 3:11 AM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 11.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 9 3:09AM | NBA | Detroit vs Philadelphia | moneyline: Detroit | kalshi | $38k | +150 |  |  | +0.0c |  | pending |
+| Dec 9 3:11AM | NBA | Detroit vs Philadelphia | moneyline: Detroit | kalshi | $38k | +150 |  |  | +0.0c |  | pending |
 | Dec 9 2:45AM | NBA | Indiana vs Washington | moneyline: Washington | kalshi | $33k | +170 |  |  | +0.0c |  | pending |
 | Dec 9 1:10AM | NBA | New York vs Charlotte | moneyline: New York | kalshi | $54k | -257 |  |  | -3.0c | yes | pending |
 | Dec 9 12:25AM | NFL | Minnesota vs New England | moneyline: Minnesota | kalshi | $305k | -223 | ✅ novig,prophetx |  | +0.0c |  | pending |
