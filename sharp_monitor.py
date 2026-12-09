@@ -60,6 +60,12 @@ CONFIRM = CONFIRMS[0] if CONFIRMS else ""
 BOOKS = list(dict.fromkeys([SHARP] + RETAIL + CONFIRMS))
 LOG_DAYS = 45   # keep graded alerts this long
 LOOKAHEAD_H = float(os.environ.get("LOOKAHEAD_HOURS", "") or "24")
+# Dec 9 (Peter: "Yes for all" - show games 48h ahead on the Odds Screen). The feed FETCHES 48h so the screen can show
+# tomorrow's lines, but alerts, the Hard Rock scanner and every lane still see only games inside LOOKAHEAD_H (24h):
+# Lane 1 blocks only 12-24h as paper, so alerting 24-48h out would quietly ADD live Lane 1 (and HR1) scope.
+# The odds call is billed per market, not per game, so the wider window costs credits only on a day when a sport has
+# no game in the next 24h but one in the next 48h.
+SCREEN_LOOKAHEAD_H = max(LOOKAHEAD_H, float(os.environ.get("SCREEN_LOOKAHEAD_HOURS", "") or "48"))
 WINDOW_H = float(os.environ.get("MOVE_WINDOW_HOURS", "") or "2")   # compare against lines seen in this window (catches fast moves)
 # Moneyline / run line: your book must beat the new sharp fair price by at least this much (0.02 = 2%).
 MIN_EDGE = float(os.environ.get("MIN_EDGE", "") or "0.02")
@@ -1864,7 +1870,7 @@ def run():
         if (ONLY and key not in ONLY) or key not in in_season:
             continue
         evs, _ = http_get(f"/sports/{key}/events", {
-            "commenceTimeFrom": iso(n), "commenceTimeTo": iso(n + timedelta(hours=LOOKAHEAD_H))})
+            "commenceTimeFrom": iso(n), "commenceTimeTo": iso(n + timedelta(hours=SCREEN_LOOKAHEAD_H))})
         if evs:
             active.append(key)
     interval = poll_interval_min(st, active)
@@ -1895,7 +1901,7 @@ def run():
         events, rem = http_get(f"/sports/{key}/odds", {
             "bookmakers": books, "markets": ",".join(cfg["markets"]), "oddsFormat": "american",
             "includeLinks": "true",   # Nov 5: book deep links for the odds screen (tap a price -> that game on the book)
-            "commenceTimeFrom": iso(n), "commenceTimeTo": iso(n + timedelta(hours=LOOKAHEAD_H))})
+            "commenceTimeFrom": iso(n), "commenceTimeTo": iso(n + timedelta(hours=SCREEN_LOOKAHEAD_H))})
         # The upstream call returned and parsed. This - not the workflow exiting 0, not the file being
         # rewritten - is what "the feed is alive" means (Nov 26).
         FEED["fetch_ok"] = True
@@ -1919,6 +1925,8 @@ def run():
                 odds_screen.add(cfg["label"], ev, lines, _rk, RETAIL, SHARP)
             except Exception as _x:
                 print(f"odds screen skipped: {str(_x)[:60]}")
+            if parse_iso(ev["commence_time"]) > n + timedelta(hours=LOOKAHEAD_H):
+                continue   # Dec 9: a 24-48h game is for the Odds Screen only - no alert, no scanner, no lane
             vals = sharp_values(lines)
             if not vals:
                 continue
