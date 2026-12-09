@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 9, 6:10 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 30.
+Updated Wed Dec 9, 6:14 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 31.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 9 6:14PM | NFL | Minnesota vs New England: Spread | spread: NOT Minnesota wins by over 4.5 points | kalshi | $306k | -100 |  |  | +0.0c |  | pending |
 | Dec 9 6:00PM | NFL | Minnesota vs New England: Total Points | total: Over 39.5 points | kalshi | $49k | -104 | ✅ prophetx |  | +0.0c |  | pending |
 | Dec 9 5:50PM | NBA | Detroit vs Philadelphia | moneyline: Philadelphia | kalshi | $39k | -170 |  |  | +0.0c |  | pending |
 | Dec 9 5:41PM | NBA | Cleveland vs Miami | moneyline: Miami | kalshi | $26k | -108 |  |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 5 6:50PM | NHL | Colorado Avalanche @ New York Rangers | moneyline: COL (0) | novig | $29k | -147 | ✅ kalshi,prophetx |  | +2.0c |  | W |
 | Dec 5 6:50PM | NFL | Cincinnati Bengals @ Cleveland Browns | spread: CLE +7.5 (7.5) | novig | $35k | -115 |  |  | +0.0c | yes | W |
 | Dec 5 6:50PM | NHL | Tampa Bay vs Ottawa: Total Goals | total: NOT Over 5.5 goals scored | kalshi | $32k | -108 | ✅ novig,prophetx |  | +0.0c | yes | W |
-| Dec 5 6:10PM | NHL | Colorado vs New York R: Spread | spread: Colorado wins by over 1.5 goals | kalshi | $68k | +178 |  |  | +1.0c |  | L |
