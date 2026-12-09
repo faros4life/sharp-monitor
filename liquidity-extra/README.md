@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 9, 4:50 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 28.
+Updated Wed Dec 9, 5:00 PM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 29.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,12 +10,13 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 9 5:00PM | NCAAB | Coastal Carolina vs East Carolina | moneyline: East Carolina | kalshi | $33k | -233 | ✅ novig,prophetx | ❌ | +0.0c |  | pending |
 | Dec 9 4:10PM | TENNIS | Landaluce vs Schwaerzler | moneyline: Landaluce | kalshi | $131k | -525 |  |  | +11.0c |  | pending |
 | Dec 9 2:50PM | NCAAB | West Virginia vs Pittsburgh | moneyline: West Virginia | kalshi | $56k | -144 | ✅ novig,prophetx | ✅ | +1.0c | yes | pending |
 | Dec 9 2:30PM | TENNIS | Cina vs Blanch | moneyline: Blanch | kalshi | $335k | -335 |  |  | -11.0c |  | pending |
-| Dec 9 2:10PM | NCAAB | West Virginia @ Pittsburgh | moneyline: WVU (0) | novig | $26k | -144 | ✅ kalshi,prophetx | ✅ | +1.0c |  | pending |
+| Dec 9 2:10PM | NCAAB | West Virginia @ Pittsburgh | moneyline: WVU (0) | novig | $26k | -144 | ✅ kalshi,prophetx | ✅ | +0.5c |  | pending |
 | Dec 9 2:00PM | TENNIS | Cina vs Blanch | moneyline: Cina | kalshi | $163k | -245 |  |  | -36.0c | yes | pending |
-| Dec 9 1:50PM | NCAAB | Michigan State @ Maryland | moneyline: MSU (0) | novig | $61k | -160 |  | ❌ | +0.5c |  | pending |
+| Dec 9 1:50PM | NCAAB | Michigan State @ Maryland | moneyline: MSU (0) | novig | $61k | -160 |  | ❌ | +1.0c |  | pending |
 | Dec 9 1:10PM | NCAAB | Michigan St. vs Maryland | moneyline: Michigan St. | kalshi | $70k | -163 |  | ❌ | +0.0c | yes | pending |
 | Dec 9 1:00PM | NCAAB | Utah St. vs BYU | moneyline: BYU | kalshi | $35k | -213 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 9 12:30PM | NCAAB | James Madison vs North Carolina A&T | moneyline: James Madison | kalshi | $25k | -203 |  |  | -1.0c | yes | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 2 8:40PM | NCAAB | California vs Utah | moneyline: California | kalshi | $35k | -108 | ✅ novig,prophetx | ✅ | +1.0c |  | W |
 | Dec 2 7:10PM | NCAAB | Robert Morris vs IU Indy | moneyline: Robert Morris | kalshi | $74k | -156 |  |  | -53.0c | yes | L |
 | Dec 2 6:50PM | NCAAB | UNC Wilmington vs Marshall | moneyline: UNC Wilmington | kalshi | $39k | -138 |  |  | +0.0c |  | W |
-| Dec 2 6:10PM | NCAAB | Saint Peter's vs Manhattan | moneyline: Manhattan | kalshi | $25k | -156 | ✅ novig,prophetx |  | -1.0c |  | L |
