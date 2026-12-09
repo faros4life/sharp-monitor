@@ -1602,9 +1602,68 @@ def _k12_mirror_team(x):
 K12_SKIPS = collections.Counter()   # filled by k12_select: reason -> rows passed over this run
 K12_MISS = "TRIGGERED in band but no playable spread"
 K12_MISSES = []   # Dec 9: the trigger rows behind K12_MISS, for the lane watch's MANUAL PLAY alert (bookkeeping only)
+# Dec 9 (Peter, 3:00-3:02 PM: "BOT IS FASTER ... I DONT HAVE TIME", "Pinnacle fair or better", "Skip games I already
+# hold", "BID IF NOT THERE"): a trigger inside the band with NO spread print is no longer left to Peter. It is priced at
+# PINNACLE'S NO-VIG FAIR for that team at Pinnacle's main spread, from the odds screen the main feed refreshes every few
+# minutes. The take gate is that fair price after fees with ZERO tolerance (take_tol_cents); nothing at fair -> the
+# lane's existing resting bid at that same number (Novig / Kalshi, T-30 expiry, every guard unchanged). Held same side
+# -> the existing "duplicate" skip; held other side -> the existing CONFLICT skip. Unit, caps, band: unchanged.
+K12_FAIR_SRC = "Pinnacle fair (no spread print)"
+K12_FAIR_N = [0]
+K12_FAIR_MAX_AGE_MIN = 20.0
+ODDS_SCREEN = os.environ.get("EXEC_ODDS_SCREEN", "") or "odds_screen.json"
 
 
-def k12_select(rows, now):
+def k12_load_odds():
+    try:
+        with open(ODDS_SCREEN) as fh:
+            return json.load(fh)
+    except Exception:
+        return None
+
+
+def k12_fair_spread(x, odds, now):
+    """(spread row priced at Pinnacle's no-vig fair, None) or (None, why). Never guessed: a stale screen, a game or side
+    that does not match exactly one team, or no Pinnacle spread on that game -> no row (the trigger stays a MISS)."""
+    if not isinstance(odds, dict):
+        return None, "odds screen unreadable"
+    up = iso_t(odds.get("updated_utc"))
+    if not up or (now - up).total_seconds() / 60.0 > K12_FAIR_MAX_AGE_MIN:
+        return None, "odds screen stale"
+    st, side = iso_t(x.get("start_utc")), x.get("side")
+    teams = [t for t in (x.get("teams") or []) if t]
+    if not st or len(teams) != 2 or not side:
+        return None, "trigger teams or start unreadable"
+    tk = lambda v: lm.toks(str(v or ""), "NFL")
+    g = None
+    for c in odds.get("games") or []:
+        cs = iso_t(c.get("start"))
+        if c.get("lg") != "NFL" or not cs or abs((cs - st).total_seconds()) > 6 * 3600:
+            continue
+        names = [c.get("away"), c.get("home")]
+        if all(any(tk(t) & tk(n) for n in names) for t in teams):
+            g = c
+            break
+    if g is None:
+        return None, "game not on the odds screen"
+    nm = [n for n in (g.get("away"), g.get("home")) if tk(n) & tk(side)]
+    if len(nm) != 1:
+        return None, "side does not match exactly one team"
+    nm = nm[0]
+    pin = (((g.get("books") or {}).get("pinnacle") or {}).get("s") or {})
+    fair = (((g.get("fair") or {}).get("s") or {}).get(nm))
+    if nm not in pin or not fair:
+        return None, "no Pinnacle spread to take fair from"
+    try:
+        ln, fp = float(fair[0]), int(fair[1])
+    except (TypeError, ValueError, IndexError):
+        return None, "fair unreadable"
+    if abs(fp) < 100:
+        return None, "fair unreadable"
+    return dict(x, market="spread", line=ln, price_american=fp, book="pinnacle", k12_fair=True), None
+
+
+def k12_select(rows, now, odds=None):
     """(plays, skipped) for the 12K lane.
 
     ONE play per matchup, from the FIRST qualifying print only, and first-side-only: a later
@@ -1621,6 +1680,7 @@ def k12_select(rows, now):
     out, taken, skipped = [], [], 0
     K12_SKIPS.clear()   # Dec 8: WHY rows were passed over, so the log can separate a real miss from routine repeats
     K12_MISSES.clear()
+    K12_FAIR_N[0] = 0
     for x in elig:
         if not k12_qualifies(x):
             continue
@@ -1642,9 +1702,17 @@ def k12_select(rows, now):
         spr, note = k12_spread_play(elig, x)
         taken.append(x)
         if spr is None:
+            # Dec 9: no spread print -> Pinnacle's fair at its main spread (odds=None keeps the old pure behavior)
+            fr, fwhy = k12_fair_spread(x, odds, now) if odds is not None else (None, "no odds screen passed")
+            if fr is not None:
+                out.append(dict(fr, k12_lead_min=round(lead, 1), k12_trigger_utc=x.get("alerted_utc"),
+                                k12_spread_source=K12_FAIR_SRC,
+                                k12_trigger_depth={b: k12_book_depth(x, b) for b in K12_TRIGGER_BOOKS}))
+                K12_FAIR_N[0] += 1
+                continue
             skipped += 1          # triggered, but no playable spread - never bet the ML instead
             K12_SKIPS[K12_MISS] += 1
-            K12_MISSES.append(x)
+            K12_MISSES.append(dict(x, k12_fair_why=fwhy))
             continue
         out.append(dict(spr, k12_lead_min=round(lead, 1), k12_trigger_utc=x.get("alerted_utc"),
                         k12_spread_source=note,
@@ -1699,7 +1767,9 @@ def k12_plays(now):
     except Exception as ex:
         LOG.append(f"liquidity feed unreadable (12k): {type(ex).__name__}")
         return []
-    sel, skipped = k12_select(rows, now)
+    sel, skipped = k12_select(rows, now, k12_load_odds())
+    if K12_FAIR_N[0]:
+        LOG.append(f"12K: {K12_FAIR_N[0]} trigger(s) with no spread print priced at Pinnacle fair (zero tolerance, bid at fair if not there)")
     out, seen = [], set()
     for x in sel:
         bet = k12_bet(x)
@@ -1720,7 +1790,12 @@ def k12_plays(now):
                            "sport": x.get("league"), "bet": None,
                            "k12_spread_source": x.get("k12_spread_source")},
              # Dec 6: the band travels with the play and into the ledger row, so each band is graded on its own
-             "k12_lead_min": x.get("k12_lead_min"), "k12_band": k12_band(x.get("k12_lead_min"))}
+             "k12_lead_min": x.get("k12_lead_min"), "k12_band": k12_band(x.get("k12_lead_min")),
+             # Dec 9: priced at Pinnacle fair because no spread print existed - zero take tolerance (take_tol_cents)
+             "k12_fair": bool(x.get("k12_fair"))}
+        if x.get("k12_fair"):
+            p["rules"] = dict(p["rules"], reason=p["rules"]["reason"] + "; no spread print, so priced at Pinnacle's "
+                                                   "no-vig fair - fair or better only, bid at fair if not there")
         k = derive_key(p)
         if not k:
             skipped += 1
@@ -4128,7 +4203,13 @@ def evaluate(p, now, evs_by, mks_by_event, pos, taken=None, held=None):
     if strict:   # Nov 25 (Peter): 2c on every Dogs book, alert line only (was 0c from Nov 23)
         px_tol = american_to_prob(cents_worse(alert_af, DOGS_TOL_CENTS)) - alert_cost
 
+    fair0 = isinstance(p, dict) and bool(p.get("k12_fair"))
+    if fair0:   # Dec 9 (Peter: "Pinnacle fair or better"): no cents allowance on any book
+        px_tol = 0.0
+
     def _tolc(b):
+        if fair0:   # same rule as take_tol_cents
+            return 0
         return DOGS_TOL_CENTS if strict else (PX_TOL_CENTS if b in TOL_BOOKS else 0)
     floor = p.get("floor_line") if mtype in ("spread", "total") else None
     # Nov 11 (Peter, "original alert line or strictly better"): board v3 plays carry NO floor_line -
@@ -4286,7 +4367,7 @@ def evaluate(p, now, evs_by, mks_by_event, pos, taken=None, held=None):
     # One dict, built once, attached to the price misses and the take alike: same inputs, no drift.
     _reval = {"al": al, "mtype": mtype, "side": side, "price": price, "teams": teams,
               "line": line, "alert_af": alert_af, "alert_cost": alert_cost,
-              "px_tol": px_tol, "strict": strict, "hp": hp, "lv_mode": lv_mode(),
+              "px_tol": px_tol, "strict": strict, "fair0": fair0, "hp": hp, "lv_mode": lv_mode(),
               "lv_ref": (dict(lv_ref.__dict__) if lv_ref is not None else None)}   # plain dict: JSON-safe
     if not cands:
         if no_qual_basis:
@@ -4772,6 +4853,8 @@ def revalidate(r, stake=None):
         return False, f"{book} has no frozen qualification price at order time - fail closed", None
     tol = rv.get("px_tol", 0.0) if (rv.get("strict") or book in TOL_BOOKS) else 0.0
     _tc = DOGS_TOL_CENTS if rv.get("strict") else (PX_TOL_CENTS if book in TOL_BOOKS else 0)   # DOGS: 2c, every book (Nov 25)
+    if rv.get("fair0"):   # Dec 9: a 12K play priced at Pinnacle fair - no allowance on any book
+        _tc = 0
     if rv.get("strict") and mtype != "moneyline" and abs(float(ln) - float(rv["line"])) > 1e-9:
         return False, f"{book}: DOGS orders only at the alert line {fmt_line(mtype, rv['line'])} - fail closed", None
     # Nov 11 FIX: compare the EQUIVALENT price at the alert line, exactly as evaluate()'s gate does
@@ -5406,6 +5489,15 @@ def r1_gate(risk, key=None):
         return False, (f"R1 daily risk limit: ${R1['risk']:,.2f} already at risk today (ET) + "
                        f"${risk:,.2f} would exceed ${R1_DAILY_RISK:,.0f}")
     return True, f"ok (R1 today: {len(R1['keys'])}/{R1_MAX_PLAYS} plays, ${R1['risk']:,.2f}/${R1_DAILY_RISK:,.0f} at risk)"
+
+
+def take_tol_cents(p, b):
+    """Cents a taker fill may sit worse than the play's after-fee number. Dec 9: a 12K play priced at Pinnacle fair
+    takes NOTHING worse than fair (Peter: "Pinnacle fair or better"); DOGS 2c on every book; otherwise 2c on
+    ProphetX / Novig only."""
+    if isinstance(p, dict) and p.get("k12_fair"):
+        return 0
+    return DOGS_TOL_CENTS if dogs_strict(p) else (PX_TOL_CENTS if b in TOL_BOOKS else 0)
 
 
 def dogs_strict(p):
@@ -9263,6 +9355,7 @@ def ledger_row(r, run_start):
             # Nov 25 (Peter): Dogs gate version and give-back (alert after-fee vs order price after-fee, in cents;
             # the order is a limit, so a fill can only be at this price or better). Logging only.
             "k12_band": (p.get("k12_band") if p.get("source") == "12k" else None),   # Dec 6: graded band by band
+            "k12_fair": (bool(p.get("k12_fair")) if p.get("source") == "12k" else None),   # Dec 9: priced at Pinnacle fair
             # Dec 7 (Peter): BM1's two prices and the fill tier, so FAIR_OR_BETTER and ALERT_OR_BETTER are graded apart.
             # A bid sits at max(fair, alert), so a bid fill is always FAIR_OR_BETTER.
             "bm1_alert": (p.get("bm1_hr_price") if p.get("source") == "bm1" else None),
@@ -9297,7 +9390,7 @@ def ledger_row(r, run_start):
             # from the winner alone. Logging only; nothing here feeds a decision.
             "venues_considered": [{"book": c.get("book"), "after_fee": c.get("am"), "screen": c.get("shown"),
                                    "line": c.get("line"), "depth_at_thr": c.get("avail"), "thr": c.get("thr"),
-                                   "tolerance_cents": (DOGS_TOL_CENTS if dogs_strict(p) else (PX_TOL_CENTS if c.get("book") in TOL_BOOKS else 0)),
+                                   "tolerance_cents": take_tol_cents(p, c.get("book")),
                                    "maker": False}
                                   for c in (r.get("lcs") or [])],
             "fee_basis": {"model": FEE_MODEL, "taker": True,
