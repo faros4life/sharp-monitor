@@ -9167,6 +9167,10 @@ PIN_MAX_AGE_S = int(os.environ.get("PIN_MAX_AGE_S", "") or "300")
 PIN_SPORT = {"NFL": "americanfootball_nfl", "NCAAF": "americanfootball_ncaaf", "NBA": "basketball_nba",
              "NCAAB": "basketball_ncaab", "NHL": "icehockey_nhl", "MLB": "baseball_mlb"}
 _PIN, _PIN_AT, _PIN_USAGE = {}, {}, {}   # usage: The Odds API quota headers from the last read (counts only, printed at run end)
+# Dec 9 (BM1 Detroit Red Wings ML NO PLAY): the check only read spreads and totals, so every BM1 NHL moneyline - in BM1's
+# approved scope - was refused as "not mapped". NHL reads now include Pinnacle's moneyline (h2h); the freshness rule
+# (PIN_MAX_AGE_S) is unchanged. Other sports' moneylines stay unmapped (no lane trades them).
+PIN_ML_SPORTS = {"icehockey_nhl"}
 
 
 def _pin_events(sk):
@@ -9176,7 +9180,8 @@ def _pin_events(sk):
         _PIN[sk] = None
         if key:
             try:
-                url = (f"https://api.the-odds-api.com/v4/sports/{sk}/odds?bookmakers=pinnacle&markets=spreads,totals"
+                url = (f"https://api.the-odds-api.com/v4/sports/{sk}/odds?bookmakers=pinnacle"
+                       f"&markets={'h2h,spreads,totals' if sk in PIN_ML_SPORTS else 'spreads,totals'}"
                        f"&oddsFormat=american&dateFormat=iso&apiKey={key}")
                 with urllib.request.urlopen(url, timeout=20) as resp:
                     _PIN[sk] = json.loads(resp.read().decode())
@@ -9205,7 +9210,8 @@ def pin_check(p, lc, now):
             return out
         teams = lm.split_teams(p.get("game") or "")
         mt, sd, _, _ = bc.parse_bet(p.get("bet") or "", teams, lg) if teams else (None, None, None, None)
-        if mt not in ("total", "spread") or sd is None:
+        if (mt not in ("total", "spread", "moneyline") or sd is None
+                or (mt == "moneyline" and sk not in PIN_ML_SPORTS)):
             out["why"] = "bet not mapped to a Pinnacle market"
             return out
         tt = [lm.toks(x, lg) for x in teams]
@@ -9214,7 +9220,8 @@ def pin_check(p, lc, now):
             out["why"] = "game not on Pinnacle"
             return out
         bk = next((b for b in ev.get("bookmakers") or [] if b.get("key") == "pinnacle"), None)
-        mk = next((m for m in (bk or {}).get("markets") or [] if m.get("key") == ("totals" if mt == "total" else "spreads")), None)
+        mkey = {"total": "totals", "spread": "spreads", "moneyline": "h2h"}[mt]
+        mk = next((m for m in (bk or {}).get("markets") or [] if m.get("key") == mkey), None)
         if not mk or len(mk.get("outcomes") or []) != 2:
             out["why"] = "Pinnacle has no price for this market"
             return out
