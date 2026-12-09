@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 9, 12:25 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 16.
+Updated Wed Dec 9, 12:29 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 14.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 2592-2010 (-49.03u flat) | rule met: 1559-1192
+**Record:** 2593-2011 (-49.01u flat) | rule met: 1559-1192
 
-**Fade (paper, betting against the print):** 1744-2319 (-201.74u flat, after fees)
+**Fade (paper, betting against the print):** 1745-2320 (-201.84u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -30,8 +30,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 8 5:25PM | NHL | Seattle vs San Jose: Total Goals | total: Over 6.5 goals scored | kalshi | $25k | -108 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 8 5:15PM | NHL | Boston vs Florida: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $26k | -127 | ✅ novig |  | -2.0c | yes | L |
 | Dec 8 4:35PM | NHL | Chicago vs Pittsburgh: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $25k | -113 | ✅ prophetx |  | -1.0c | yes | L |
-| Dec 8 3:25PM | NBA | San Antonio vs Memphis: Spread | spread: San Antonio wins by over 9.5 points | kalshi | $88k | -100 |  | ✅ | +0.0c | yes | pending |
-| Dec 8 1:55PM | NBA | San Antonio vs Memphis: Spread | spread: NOT San Antonio wins by over 9.5 points | kalshi | $26k | -100 |  | ❌ | +1.0c | yes | pending |
+| Dec 8 3:25PM | NBA | San Antonio vs Memphis: Spread | spread: San Antonio wins by over 9.5 points | kalshi | $88k | -100 |  | ✅ | +0.0c | yes | W |
+| Dec 8 1:55PM | NBA | San Antonio vs Memphis: Spread | spread: NOT San Antonio wins by over 9.5 points | kalshi | $26k | -100 |  | ❌ | +1.0c | yes | L |
 | Dec 8 1:45PM | NBA | Boston Celtics @ Atlanta Hawks | spread: ATL +5.5 (5.5) | novig | $33k | -106 | ✅ kalshi |  | +0.5c |  | L |
 | Dec 8 1:45PM | NHL | Vegas vs Montreal | moneyline: Vegas | kalshi | $122k | -100 | ✅ novig,prophetx |  | +1.0c | yes | W |
 | Dec 8 1:21PM | NHL | Nashville vs Calgary: Spread | spread: NOT Nashville wins by over 1.5 goals | kalshi | $49k | -186 | ✅ novig |  | +0.0c | yes | W |
