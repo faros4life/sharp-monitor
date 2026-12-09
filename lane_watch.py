@@ -327,7 +327,7 @@ def qualifying_today(now):
         q["BOARD V4"] = sum(1 for k, e in calls.items() if e.get("call") == "PLAY" and et(e.get("at")) == day
                             and feed.get(k) and ex.board_v4(feed[k])[0])
         rows = _load(ex.DOGS_FEED, "alerts") or []
-        sel, _ = ex.k12_select(rows, now)
+        sel, _ = ex.k12_select(rows, now, ex.k12_load_odds())
         q["12K"] = sum(1 for p in sel if et(p.get("k12_trigger_utc")) == day)
     except Exception:
         pass
@@ -361,7 +361,7 @@ def k12_manual(now, odds, rows, holds, sent, k12_select=None):
     """([(title, body)], sent keys to store). Pure given k12_select (the executor's, injected in tests)."""
     if k12_select is None:
         import executor as ex
-        ex.k12_select(rows, now)
+        ex.k12_select(rows, now, odds)   # Dec 9: with the odds screen, so a trigger the bot prices at fair is NOT a miss
         misses = list(ex.K12_MISSES)
     else:
         misses = k12_select(rows, now)
@@ -401,8 +401,8 @@ def k12_manual(now, odds, rows, holds, sent, k12_select=None):
             fair = None
         when = st.astimezone(ET).strftime("%a %-I:%M %p ET") if st else "start unknown"
         body = (f"12K triggered on {name} (NFL {x.get('game')}, {when}): $12k+ of moneyline money on all three exchanges. "
-                f"The bot cannot price the spread (no spread print in the feed), so it stays out - this one is yours if you "
-                f"want it.\nSpread now: " + (" | ".join(quotes) if quotes else "not on the odds screen yet")
+                f"The bot cannot price the spread (no spread print, and {x.get('k12_fair_why') or 'no Pinnacle fair'}), so it "
+                f"stays out - this one is yours if you want it.\nSpread now: " + (" | ".join(quotes) if quotes else "not on the odds screen yet")
                 + (f"\nPinnacle fair: {fair[0]:+g} {int(fair[1]):+d}" if fair else "")
                 + "\n12K unit: $200 to win."
                 + (f"\nYou already hold: {'; '.join(held)}." if held else ""))
