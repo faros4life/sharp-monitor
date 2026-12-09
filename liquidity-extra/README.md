@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 9, 1:20 AM ET. This run: 5 new, 0 not confirmed, 1 pending. Open alerts: 12.
+Updated Wed Dec 9, 1:30 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 13.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 9 1:30AM | NCAAB | Robert Morris vs Duquesne | moneyline: Duquesne | kalshi | $27k | -525 |  |  | +0.0c |  | pending |
 | Dec 9 1:20AM | NCAAB | Washington St. vs Weber St. | moneyline: Washington St. | kalshi | $34k | -300 |  |  | +0.0c |  | pending |
 | Dec 9 1:20AM | NCAAB | Sam Houston vs Denver | moneyline: Sam Houston | kalshi | $41k | -285 |  |  | +0.0c |  | pending |
 | Dec 9 1:20AM | NCAAB | Michigan vs Rutgers | moneyline: Michigan | kalshi | $34k | -203 |  |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 2 8:20AM | NCAAB | Tulane vs Southern Miss | moneyline: Tulane | kalshi | $30k | +127 |  |  | +2.0c |  | W |
 | Dec 2 8:20AM | NCAAB | Harvard vs New Hampshire | moneyline: Harvard | kalshi | $41k | -170 | ✅ novig |  | +5.0c |  | L |
 | Dec 2 8:20AM | NCAAB | Grand Canyon vs Oklahoma St. | moneyline: Oklahoma St. | kalshi | $37k | -213 |  |  | -1.0c |  | W |
-| Dec 2 8:20AM | NCAAB | Coastal Carolina vs Queens University | moneyline: Queens University | kalshi | $26k | -170 |  |  | +4.0c | yes | W |
