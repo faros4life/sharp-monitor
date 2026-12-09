@@ -7,12 +7,19 @@ Peter approved "Strategy Grading - Final Specification and Implementation Plan" 
   sample    one observation per GAME per trigger; legs on the same game summed (sec 1, 3)
   interval  mean units/play, cluster-robust by ET day (CR1), normal critical value (sec 1, 3)
   PROVEN    effective n >= 50 over >= 10 distinct ET days (Peter, Nov 29), forward sample only, Bonferroni interval (1 - 0.05/m) lower bound > 0,
-            CLV leg CLEARED, and at n >= 100 both chronological halves profitable
+            and at n >= 100 both chronological halves profitable. ROI DECIDES (Peter, Dec 9: "roi is the killer nothing
+            else" / "ok do it"): the CLV leg no longer gates PROVEN - every CLV figure is reported, none blocks.
   KILL      effective n >= 50 and the plain 95% interval upper bound < 0 (no Bonferroni: deliberately
             easier than PROVEN, erring toward protecting capital)
   CLV leg   precise at >= 50 certified games; representative by the four-way rule; post-stratified
             (raked) to the trigger's mix; BLOCK if the 95% upper bound < 0, CLEARED if the point >= 0,
-            otherwise OPEN. BLOCK and OPEN both keep a trigger from PROVEN; neither kills it.
+            otherwise OPEN. Since Dec 9 the state is REPORTED ONLY: BLOCK raises the INVESTIGATE flag and nothing
+            else; it neither keeps a trigger from PROVEN nor kills it.
+  CLV, three ways (Peter, Dec 9): certified Pinnacle CLV (the leg above), the same against the VENUE BASELINE
+            (the average certified CLV every trigger shows on that venue - mostly the venue's fee, so a trigger is
+            read against what we normally see, not against zero; computed by the report across all triggers), and
+            the EXCHANGE close (the alerting venue's own last pregame price - flatters liquidity triggers, whose
+            money moves that close, so it is a cross-check, never a judge). Plays carry it as "xclv".
   windows   ALL (the only one that moves a label), L50, L20, H1, H2 - all on effective plays
 
 Units only. Nothing here sees a stake, a balance or a dollar.
@@ -69,10 +76,14 @@ def collapse_games(plays):
         o["units"] += float(p["units"])
         if p.get("clv") is not None:
             o["_clv"].append(float(p["clv"]))
+        if p.get("xclv") is not None:
+            o.setdefault("_xclv", []).append(float(p["xclv"]))
     out = []
     for o in by.values():
         c = o.pop("_clv")
         o["clv"] = (sum(c) / len(c)) if c else None
+        x = o.pop("_xclv", None)
+        o["xclv"] = (sum(x) / len(x)) if x else None
         out.append(o)
     out.sort(key=lambda o: str(o["ts"]))
     return out, excluded
@@ -245,9 +256,12 @@ def verdict(plays, m=1, forward_start=None):
     label = "UNPROVEN"
     if n >= MIN_N and all95["hi"] is not None and all95["hi"] < 0:
         label = "KILL"
-    elif (n >= MIN_N and len({o["day_et"] for o in obs}) >= MIN_DAYS and bonf["lo"] is not None and bonf["lo"] > 0 and clv["state"] == "CLEARED"
+    elif (n >= MIN_N and len({o["day_et"] for o in obs}) >= MIN_DAYS and bonf["lo"] is not None and bonf["lo"] > 0
           and hv[0] in ("OK", "FLAG", "PASS") and not (n >= HALVES_BINDING_N and hv[0] != "PASS")):
         label = "PROVEN"
+    xs = [o for o in obs if o.get("xclv") is not None]
+    xm, xlo, xhi = clustered_mean_ci([o["xclv"] for o in xs], [o["day_et"] for o in xs]) if xs else (None, None, None)
     return {"label": label, "flags": flags, "n": n, "excluded": excluded, "all": all95, "bonf": bonf, "m": m,
-            "clv": clv, "halves": {"state": hv[0], "h1": hv[1], "h2": hv[2]},
+            "clv": clv, "xclv": {"n": len(xs), "mean": xm, "lo": xlo, "hi": xhi},
+            "cert": [(o.get("venue"), o["clv"]) for o in obs if o.get("clv") is not None], "halves": {"state": hv[0], "h1": hv[1], "h2": hv[2]},
             "windows": {k: stats(v) for k, v in windows(obs).items()}}

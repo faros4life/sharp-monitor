@@ -386,10 +386,18 @@ def board_rows(field="call"):
     except Exception:
         pass
     rows = []
+    try:   # Dec 9: the alert's own venue close -> exchange-close CLV (reported beside Pinnacle, never a judge)
+        import board_build as _bb2
+        _feed = {f"{a.get('key')}|{a.get('alerted_utc')}": a for a in _bb2.load() if isinstance(a, dict)}
+    except Exception:
+        _feed = {}
     for k, x in d.items():
         if x.get(field) != "PLAY" or x.get("result") not in ("W", "L", "P"):
             continue
+        _a = _feed.get(k) or {}
+        _pc = sc.std_clv(_a.get("close_price"), x.get("price"), _a.get("book")) if _a.get("close_price") is not None else None
         rows.append({"ts": str(x.get("at") or ""), "game": x.get("game") or "", "am": x.get("price"),
+                     "pclv": _pc, "pclv_src": PROV_VENUE if _pc is not None else None,
                      "res": x["result"], "clv": None, "aid": k,   # aid = the source liquidity alert id (key|alerted_utc)
                      "key": (x.get("day"), frozenset(sc.toks(x.get("game"))), x.get("mk"), x.get("side"))})
     return rows
@@ -766,7 +774,9 @@ def to_plays(rows):
         out.append({"game": str(r.get("key") or r.get("game") or ""), "ts": str(r.get("ts") or ""),
                     "day_et": _day_et(r.get("ts")), "units": 0.0 if u is None else float(u),
                     "clv": r.get("clv"), "league": r.get("lg"), "market": r.get("kind"),
-                    "venue": r.get("book"), "lead_min": r.get("lead_min")})
+                    "venue": r.get("book"), "lead_min": r.get("lead_min"),
+                    # Dec 9 (Peter): the exchange close is reported beside Pinnacle; only a venue-close source counts
+                    "xclv": r.get("pclv") if r.get("pclv_src") == PROV_VENUE else None})
     return out
 
 
@@ -774,24 +784,70 @@ def _f(x, d=3):
     return "-" if x is None else f"{x:+.{d}f}"
 
 
+GLOBAL_PM = ("polymarket", "polymarket.global", "polymarket_global")
+
+
+def bettable(rows):
+    """Dec 9: with ROI deciding labels, a play Peter cannot place must not count toward one. Polymarket GLOBAL is not
+    bettable from the US (Peter, Nov 10 "take global out of everything"; Dec 2 LIQ-SMALL ruling); liq_certified marks
+    the same class us_exec False. Excluded from the VERDICT only - the last-50 tables still show every play."""
+    return [r for r in rows or [] if r.get("us_exec") is not False
+            and str(r.get("book") or "").strip().lower() not in GLOBAL_PM]
+
+
+BASE_MIN = 20   # a venue needs this many pooled certified plays for its own baseline; otherwise the all-venue one
+
+
+def _venue(v):
+    v = str(v or "").strip().lower()
+    return {"novig.us": "novig", "polymarket.us": "polymarket_us", "hardrockbet_fl": "hardrockbet"}.get(v, v)
+
+
+def venue_baselines(verdicts):
+    """Dec 9 (Peter): the certified Pinnacle CLV every trigger shows on each venue, pooled across all triggers in
+    this review - "a -clv pin that we see as 0". ({venue: mean}, all-venue mean). Pure."""
+    pool = {}
+    for _n, _b, v in verdicts:
+        for ven, c in v.get("cert") or []:
+            pool.setdefault(_venue(ven), []).append(float(c))
+    allv = [c for cs in pool.values() for c in cs]
+    return {k: sum(cs) / len(cs) for k, cs in pool.items() if len(cs) >= BASE_MIN}, (sum(allv) / len(allv) if allv else None)
+
+
+def vs_base(v, base, base_all):
+    """A trigger's certified CLV minus its venues' baseline, play by play; None without certified plays."""
+    d = [float(c) - (base.get(_venue(ven), base_all)) for ven, c in v.get("cert") or []
+         if base.get(_venue(ven), base_all) is not None]
+    return (sum(d) / len(d)) if d else None
+
+
 def verdict_lines(official):
-    head = ("VERDICTS - approved Nov 29 specification (" + ("OFFICIAL, Monday review" if official else
+    head = ("VERDICTS - approved Nov 29 specification, Dec 9 amendment: ROI decides (" + ("OFFICIAL, Monday review" if official else
             "UNOFFICIAL live numbers; labels change only at the Monday 9 AM ET review") + ")")
-    out = [head, "  label | basis | trigger | n games | units/play [95% CI] | Bonferroni CI (m) | CLV leg (n cert) | halves | flags | family"]
+    out = [head, "  label | basis | trigger | n games | units/play [95% CI] | Bonferroni CI (m) | CLV: Pinnacle % (n cert, leg) / vs venue base / exchange close % (n) | halves | flags | family"]
     order = {"PROVEN": 0, "KILL": 1, "UNPROVEN": 2}
+    base, base_all = venue_baselines(VERDICTS)
     for name, basis, v in sorted(VERDICTS, key=lambda t: (order[t[2]["label"]], t[1], t[0])):
-        a, b = v["all"], v["bonf"]
+        a, b, c, x = v["all"], v["bonf"], v["clv"], v.get("xclv") or {}
         out.append(f"  {v['label']:<8} | {basis:<5} | {name} | {v['n']} | {_f(a['units_per_play'])} [{_f(a['lo'])}, {_f(a['hi'])}]"
-                   f" | [{_f(b['lo'])}, {_f(b['hi'])}] (m={v['m']}) | {v['clv']['state']} ({v['clv']['n_cert']})"
+                   f" | [{_f(b['lo'])}, {_f(b['hi'])}] (m={v['m']})"
+                   f" | {_f(c.get('mean'), 2)} ({c['n_cert']}, {c['state']}) / {_f(vs_base(v, base, base_all), 2)} / {_f(x.get('mean'), 2)} ({x.get('n', 0)})"
                    f" | {v['halves']['state']} | {','.join(v['flags']) or '-'} | {v.get('family', '-')}")
     out.append("  Alert-basis labels are THEORETICAL; only a fill-basis PROVEN is a proven live edge.")
+    ng = sum(int(v.get("not_bettable") or 0) for _n, _b, v in VERDICTS)
+    out.append(f"  Labels count only plays Peter can place: {ng} Polymarket Global play(s) excluded across all triggers (still shown in the tables).")
+    out.append("  ROI DECIDES (Peter, Dec 9). The three CLV figures are reported, none blocks: certified Pinnacle; the same minus the")
+    out.append("  venue baseline (average certified CLV across every trigger on that venue: " + (", ".join(
+        f"{k} {val:+.2f}" for k, val in sorted(base.items())) or "none yet") + (f"; all venues {base_all:+.2f}" if base_all is not None else "")
+        + "); the exchange's own close, which liquidity money itself moves - a cross-check, never a judge.")
     return out
 
 
 def write_verdicts_md(lines):
     from datetime import datetime, timezone
     body = ["# VERDICTS", "", f"Official weekly review, {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}. "
-            "Units only - no dollars in this repo. Rules: the approved Nov 29 specification (verdict_core.py).", "", "```"]
+            "Units only - no dollars in this repo. Rules: the approved Nov 29 specification with Peter's Dec 9 amendment - "
+            "ROI decides, CLV is reported three ways and blocks nothing (verdict_core.py).", "", "```"]
     body += lines + ["```", ""]
     open("VERDICTS.md", "w").write("\n".join(body))
 
@@ -817,7 +873,8 @@ def main():
         basis = "fill" if "live fill" in label.lower() else "alert"
         fam, m = family_for(label, FAMILIES)
         if fam != "no_verdict":
-            v = VC.verdict(to_plays(rows), m=m or 1)
+            v = VC.verdict(to_plays(bettable(rows)), m=m or 1)
+            v["not_bettable"] = len(rows or []) - len(bettable(rows))
             v["family"] = fam or "family unregistered"
             VERDICTS.append((label, basis, v))
 
