@@ -43,6 +43,8 @@ jobs:
           git add VERDICTS.md
           git diff --cached --quiet && exit 0
           git commit -m "Weekly verdict review $(date -u +%Y-%m-%d)"
+          # Dec 9: discard the read-only newest tracker copy the reader swapped in, or "pull --rebase" refuses.
+          git checkout -- tracker/state.enc 2>/dev/null || true
           for i in 1 2 3 4 5; do
             git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
             sleep $((i * 5))

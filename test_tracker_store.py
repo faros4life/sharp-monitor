@@ -183,5 +183,14 @@ for f in sorted(glob.glob(os.path.join(HERE, "*.py"))):
 ok("every tracker reader goes through tracker_store (none opens tracker/state.enc directly)", not raw, raw)
 ok("the job that writes the tracker never fetches over it (TRACKER_FETCH=0 at job level)",
    'TRACKER_FETCH: "0"' in Y)
+# Dec 9: a tracker READER in Actions leaves tracker/state.enc modified (fresh() swaps in the newest copy). A workflow that
+# then commits with "pull --rebase" (no --autostash) refuses on the unstaged file - bot-live-export failed so on Dec 8.
+stuck = []
+for f in sorted(glob.glob(os.path.join(HERE, ".github", "workflows", "*.yml"))):
+    w = open(f).read()
+    if "TRACKER_PASSPHRASE" in w and re.search(r"git pull[^\n]*--rebase", w) and "--autostash" not in w \
+            and "TRACKER_FETCH" not in w and "git checkout -- tracker/state.enc" not in w:
+        stuck.append(os.path.basename(f))
+ok("every tracker-reading workflow that commits discards the swapped-in state before pull --rebase", not stuck, stuck)
 print(f"\n{len(OK)} passed, {len(BAD)} failed")
 sys.exit(1 if BAD else 0)
