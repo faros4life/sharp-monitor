@@ -60,11 +60,18 @@ ck("a large family widens the Bonferroni interval", big_m["bonf"]["lo"] < r["bon
 print("4. CLV leg")
 thin = plays([0.95 if i % 4 else -1.0 for i in range(60)], clv=[1.5 if i < 40 else None for i in range(60)])
 rt = V.verdict(thin)
-ck("40 certified (< 50): CLV OPEN, cannot be PROVEN", (rt["clv"]["state"], rt["label"]), ("OPEN", "UNPROVEN"))
+ck("40 certified (< 50): CLV OPEN, and since Dec 9 ROI decides -> PROVEN", (rt["clv"]["state"], rt["label"]), ("OPEN", "PROVEN"))
 neg = plays([0.95 if i % 4 else -1.0 for i in range(60)], clv=[-3.0 + (0.5 if i % 2 else -0.5) for i in range(60)])
 rn = V.verdict(neg)
-ck("negative CLV: BLOCK + INVESTIGATE, not PROVEN", (rn["clv"]["state"], "INVESTIGATE" in rn["flags"], rn["label"]),
-   ("BLOCK", True, "UNPROVEN"))
+ck("negative CLV: BLOCK raises INVESTIGATE but no longer stops PROVEN (Peter, Dec 9: ROI decides)",
+   (rn["clv"]["state"], "INVESTIGATE" in rn["flags"], rn["label"]), ("BLOCK", True, "PROVEN"))
+xs = plays([0.95 if i % 4 else -1.0 for i in range(60)], clv=1.5)
+for i, o in enumerate(xs):
+    o["xclv"] = 2.0 if i % 2 else 1.0
+rx = V.verdict(xs)
+ck("exchange-close CLV is carried per game and reported, n and mean", (rx["xclv"]["n"], round(rx["xclv"]["mean"], 2)), (60, 1.5))
+ck("certified CLV pairs (venue, clv) are exposed for the venue baseline", len(rx["cert"]), 60)
+ck("a losing trigger with positive CLV is still KILL - CLV never rescues", V.verdict(plays([-1.0 if i % 5 else 0.9 for i in range(60)], clv=3.0))["label"], "KILL")
 ck("negative CLV alone never KILLs a winning trigger", rn["label"] != "KILL", True)
 lg = ["NFL" if i % 3 == 0 else "NBA" for i in range(60)]
 skew = plays([0.5] * 60, clv=[1.0 if lg[i] == "NBA" else (1.0 if i < 6 else None) for i in range(60)], league=lg)

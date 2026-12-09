@@ -5,6 +5,10 @@ basis for the whole betting system. It supersedes every earlier CLV convention i
 
 Recorded here so that it is versioned with the code it governs, rather than living only in email.
 
+**Dec 9, 2026 amendment (Peter).** CLV is a measuring stick, not a gate: ROI decides every verdict. Every trigger
+now shows three CLV figures - this certified Pinnacle CLV, the same minus the venue baseline (the average certified
+CLV across all triggers on that venue), and the exchange's own close (cross-check only). The formula below is unchanged.
+
 ---
 
 ## 1. The formula

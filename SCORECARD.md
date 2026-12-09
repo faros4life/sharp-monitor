@@ -7,6 +7,25 @@ this file and one of those disagree, the other file wins and this one gets corre
 
 Units only, 1u flat after fees. No dollar figures in this repo.
 
+## Dec 9, 2026 amendment (Peter: "roi is the killer nothing else" ... "ok do it") - governs from the next review
+
+- **ROI decides.** A label moves on units per play only: PROVEN = n >= 50 over >= 10 ET days, Bonferroni
+  lower bound > 0, and at n >= 100 both halves profitable; KILL = n >= 50 and the 95% upper bound < 0.
+  **No CLV figure blocks PROVEN or rescues a KILL** (this replaces the Nov 27 "positive certified CLV in
+  both halves" requirement and the Nov 29 CLV-leg gate; `verdict_core.py`).
+- **CLV is reported three ways on every trigger** (VERDICTS.md): certified Pinnacle CLV; the same against
+  the **venue baseline** (the average certified CLV every trigger shows on that venue - on Dec 9 all NBA-totals
+  liquidity alerts sat at -3.43%, 213 of 217 on Kalshi, against a measured Kalshi taker-fee drag of 3.42%);
+  and the **exchange close** (the alerting venue's own last pregame price - a cross-check only, because
+  liquidity money itself moves that close). A certified CLV range fully below zero raises INVESTIGATE, nothing more.
+- **Labels count only plays Peter can place.** Polymarket Global plays are excluded from every verdict (still shown
+  in the last-50 tables). Without this, LIQ-SMALL would have read PROVEN on 50 unbettable Global plays; on the 190
+  bettable plays it is +0.12u/play, 95% [+0.01, +0.23], Bonferroni [-0.01, +0.26] - UNPROVEN.
+- New paper split the same day: **Liquidity Overs $25-50k** (`splits.py` liq_overs, forward from 2026-12-09
+  14:40 UTC; found by `roi_scan.py` - search through Nov 19 +0.16u/play n=173, unseen Nov 20 - Dec 8
+  +0.20u/play n=90, not significant after the 29-candidate Holm correction). **Early Board** (`early_board.py`)
+  ran the same morning: -0.03u/play on n=100, ROI range below zero - not passed.
+
 ## The policy this scorecard applies (FUTURE research only; adopted 11 Nov)
 
 - **Primary evidence is realized after-fee profitability, from actual fills at the alert price or
