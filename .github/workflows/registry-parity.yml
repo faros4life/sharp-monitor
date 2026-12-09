@@ -1,0 +1,37 @@
+name: registry-parity
+
+# Dec 9, 2026 (Peter: Gmail plan step 2 - "Go"). Once a day: does the private order store hold every order the Gmail
+# order registry holds? Read-only against the bot's registry (never writes it, never touches a completeness marker);
+# the result goes to the PRIVATE repo (ops/registry_parity.json). Public log: counts only. A FAIL sends one
+# Telegram/ntfy message; a clean day sends nothing. Seven clean days in a row are the bar for step 3 (Peter's OK).
+on:
+  schedule:
+    - cron: "17 11 * * *"   # 6:17 AM ET - after the overnight runs, before the betting day
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: registry-parity
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q cryptography
+      - name: Parity (read-only, counts only)
+        env:
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python -u registry_parity.py
