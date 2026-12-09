@@ -1,16 +1,16 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 9, 10:50 AM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 24.
+Updated Wed Dec 9, 11:00 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 23.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 773-433 (-10.71u flat) | rule met: 205-124
+**Record:** 774-433 (-10.45u flat) | rule met: 205-124
 
-**Fade (paper, betting against the print):** 408-738 (+15.40u flat, after fees)
+**Fade (paper, betting against the print):** 408-739 (+14.40u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 9 10:50AM | TENNIS | Sakamoto vs Kumstat | moneyline: Kumstat | kalshi | $58k | -170 |  |  | +0.0c |  | pending |
+| Dec 9 10:50AM | TENNIS | Sakamoto vs Kumstat | moneyline: Kumstat | kalshi | $58k | -170 |  |  | +1.0c |  | pending |
 | Dec 9 10:10AM | NCAAB | Campbell vs Davidson | moneyline: Davidson | kalshi | $27k | -567 |  |  | +0.0c |  | pending |
 | Dec 9 9:30AM | NCAAB | Robert Morris @ Duquesne | moneyline: DUQ (0) | novig | $26k | -488 | ✅ kalshi |  | -0.5c |  | pending |
 | Dec 9 9:20AM | NCAAB | Tennessee-Martin vs North Alabama | moneyline: Tennessee-Martin | kalshi | $38k | -203 |  |  | +0.0c |  | pending |
@@ -20,9 +20,9 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 9 7:20AM | NCAAB | Southeast Missouri St. vs Southern Illinois | moneyline: Southern Illinois | kalshi | $30k | -567 |  |  | +0.0c |  | pending |
 | Dec 9 2:30AM | NCAAB | Southeast Missouri State @ Southern Illinois | moneyline: Southern Illinois (0) | novig | $29k | -567 |  |  | +0.0c |  | pending |
 | Dec 9 2:30AM | NCAAB | Eastern Illinois @ Kansas City | moneyline: UMKC (0) | novig | $25k | -506 |  |  | +0.5c | yes | pending |
-| Dec 9 2:00AM | TENNIS | Kouame vs Basile | moneyline: Kouame | kalshi | $34k | -400 |  |  | +2.0c | yes | pending |
+| Dec 9 2:00AM | TENNIS | Kouame vs Basile | moneyline: Kouame | kalshi | $34k | -400 |  |  | +2.0c | yes | W |
 | Dec 9 1:30AM | NCAAB | Robert Morris vs Duquesne | moneyline: Duquesne | kalshi | $27k | -525 |  |  | -1.0c |  | pending |
-| Dec 9 1:20AM | NCAAB | Washington St. vs Weber St. | moneyline: Washington St. | kalshi | $34k | -300 |  |  | +1.0c |  | pending |
+| Dec 9 1:20AM | NCAAB | Washington St. vs Weber St. | moneyline: Washington St. | kalshi | $34k | -300 |  |  | +0.0c |  | pending |
 | Dec 9 1:20AM | NCAAB | Sam Houston vs Denver | moneyline: Sam Houston | kalshi | $41k | -285 |  |  | +0.0c |  | pending |
 | Dec 9 1:20AM | NCAAB | Michigan vs Rutgers | moneyline: Michigan | kalshi | $34k | -203 |  |  | +1.0c | yes | pending |
 | Dec 9 1:20AM | NCAAB | Georgia Southern vs Wofford | moneyline: Wofford | kalshi | $25k | -223 |  | ✅ | +0.0c |  | pending |
