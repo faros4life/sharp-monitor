@@ -1,6 +1,111 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-09T18:50:24Z",
+   "base_depth": 42207,
+   "best_price": 0.615,
+   "best_price_american": -160,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "novig",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.615,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-09",
+   "depth_by_book": {
+    "novig": {
+     "new_other_side": -6,
+     "new_this_side": 61390,
+     "other_side": 11201,
+     "other_side_all_levels": 32752,
+     "ratio": 5.5,
+     "this_side": 61651,
+     "this_side_all_levels": 103592
+    }
+   },
+   "ex_stats_alert": {
+    "openInterest": 1887531.0,
+    "volume": 2251507.0
+   },
+   "ex_stats_change": {
+    "openInterest": 32952.0,
+    "volume": 32952.0
+   },
+   "ex_stats_first": {
+    "openInterest": 1854579.0,
+    "volume": 2218555.0
+   },
+   "fade_price": 0.39,
+   "first_seen_utc": "2026-12-09T18:40:28Z",
+   "game": "Michigan State @ Maryland",
+   "game_surge_books": [
+    "novig"
+   ],
+   "game_x": 2.44,
+   "key": "novig|{\"market_id\": \"01a24e38-216a-7201-981d-08425c242c41\", \"outcome_id\": \"01a24e38-216a-7201-981d-086a58301e2b\"}",
+   "lead_min": 400,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 61390,
+   "new_x": 6.69,
+   "norm_by_book": {
+    "novig": {
+     "ex_stats": {
+      "openInterest": 1887531.0,
+      "volume": 2251507.0
+     },
+     "game_normal": 42449,
+     "game_x": 2.44,
+     "normal": 9177,
+     "now": 103592,
+     "type": "ML",
+     "x": 11.29
+    }
+   },
+   "norm_ready_books": 1,
+   "paper_only": false,
+   "price": 0.615,
+   "price_american": -160,
+   "price_rule": "ml_edge_unknown",
+   "price_when_first_seen": 0.615,
+   "prices_by_book": {},
+   "pulled": false,
+   "ref": {
+    "market_id": "01a24e38-216a-7201-981d-08425c242c41",
+    "outcome_id": "01a24e38-216a-7201-981d-086a58301e2b"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "no_match",
+   "sharp_agree": [],
+   "sharp_oppose": [
+    "Maryland Terrapins +4.5 (-120)"
+   ],
+   "side": "MSU (0)",
+   "side_label": "MSU (0)",
+   "size_x": 11.29,
+   "start_source": "odds",
+   "start_utc": "2026-12-10T01:30:00Z",
+   "surge_books": [
+    "novig"
+   ],
+   "teams": [
+    "Michigan State",
+    "Maryland"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-09T18:10:32Z",
    "base_depth": 382338,
    "best_price": 0.6231,
@@ -46,9 +151,9 @@
     "volume_fp": 861.49
    },
    "ex_stats_close": {
-    "open_interest_fp": 132924.25,
-    "volume_24h_fp": 135965.08000000002,
-    "volume_fp": 141684.34
+    "open_interest_fp": 139081.3,
+    "volume_24h_fp": 141144.77,
+    "volume_fp": 147841.39
    },
    "ex_stats_first": {
     "open_interest_fp": 124038.12999999999,
@@ -252,9 +357,9 @@
     "volume_fp": 56.24
    },
    "ex_stats_close": {
-    "open_interest_fp": 11427.29,
-    "volume_24h_fp": 10808.939999999999,
-    "volume_fp": 11911.650000000001
+    "open_interest_fp": 11618.619999999999,
+    "volume_24h_fp": 10898.97,
+    "volume_fp": 12102.98
    },
    "ex_stats_first": {
     "open_interest_fp": 10815.99,
@@ -463,9 +568,9 @@
     "volume_fp": 187.62
    },
    "ex_stats_close": {
-    "open_interest_fp": 10006.279999999999,
-    "volume_24h_fp": 10085.9,
-    "volume_fp": 10399.07
+    "open_interest_fp": 10034.67,
+    "volume_24h_fp": 10087.35,
+    "volume_fp": 10427.46
    },
    "ex_stats_first": {
     "open_interest_fp": 9205.27,
@@ -790,9 +895,9 @@
     "volume_fp": 105.5
    },
    "ex_stats_close": {
-    "open_interest_fp": 7959.24,
-    "volume_24h_fp": 8461.07,
-    "volume_fp": 8482.13
+    "open_interest_fp": 7959.41,
+    "volume_24h_fp": 8461.24,
+    "volume_fp": 8482.3
    },
    "ex_stats_first": {
     "open_interest_fp": 6458.07,
@@ -2273,8 +2378,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 1140141.0,
-    "volume": 1289331.0
+    "openInterest": 1145795.0,
+    "volume": 1294985.0
    },
    "ex_stats_first": {
     "openInterest": 545680.0,
@@ -2699,8 +2804,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.78,
-   "clv_cents": 3.0,
+   "close_price": 0.8,
+   "clv_cents": 5.0,
    "confirmed_after_min": 10,
    "date": "2026-12-09",
    "depth_by_book": {
@@ -2731,9 +2836,9 @@
     "volume_fp": 59.22
    },
    "ex_stats_close": {
-    "open_interest_fp": 305033.35,
-    "volume_24h_fp": 305133.15,
-    "volume_fp": 307526.5
+    "open_interest_fp": 383630.27,
+    "volume_24h_fp": 391357.85000000003,
+    "volume_fp": 393304.18000000005
    },
    "ex_stats_first": {
     "open_interest_fp": 2533.58,
@@ -2925,9 +3030,9 @@
     "volume_fp": 1.32
    },
    "ex_stats_close": {
-    "open_interest_fp": 6397.0,
-    "volume_24h_fp": 5424.7300000000005,
-    "volume_fp": 7031.9400000000005
+    "open_interest_fp": 7918.93,
+    "volume_24h_fp": 6997.72,
+    "volume_fp": 8604.93
    },
    "ex_stats_first": {
     "open_interest_fp": 2192.1,
@@ -3128,9 +3233,9 @@
     "volume_fp": 14.38
    },
    "ex_stats_close": {
-    "open_interest_fp": 12660.130000000001,
-    "volume_24h_fp": 11777.17,
-    "volume_fp": 12769.45
+    "open_interest_fp": 13088.07,
+    "volume_24h_fp": 12233.869999999999,
+    "volume_fp": 13197.39
    },
    "ex_stats_first": {
     "open_interest_fp": 5349.84,
@@ -3340,9 +3445,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 1997.2599999999998,
-    "volume_24h_fp": 1965.84,
-    "volume_fp": 2007.2199999999998
+    "open_interest_fp": 2095.5099999999998,
+    "volume_24h_fp": 2092.45,
+    "volume_fp": 2105.47
    },
    "ex_stats_first": {
     "open_interest_fp": 724.5,
@@ -3546,9 +3651,9 @@
     "volume_fp": 1.11
    },
    "ex_stats_close": {
-    "open_interest_fp": 2858.5099999999998,
-    "volume_24h_fp": 2887.58,
-    "volume_fp": 3035.36
+    "open_interest_fp": 2881.79,
+    "volume_24h_fp": 2910.86,
+    "volume_fp": 3058.6400000000003
    },
    "ex_stats_first": {
     "open_interest_fp": 1798.24,
