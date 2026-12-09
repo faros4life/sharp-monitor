@@ -1,6 +1,212 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-09T15:45:25Z",
+   "base_depth": 94474,
+   "best_price": 0.515,
+   "best_price_american": -106,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.52,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 3,
+   "date": "2026-12-09",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 12560,
+     "new_this_side": 37825,
+     "other_side": 54729,
+     "other_side_all_levels": 87414,
+     "ratio": 1.7,
+     "this_side": 91160,
+     "this_side_all_levels": 133836
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "Under 6.5 (6.5)",
+     "price": 0.515,
+     "this_side": 18670
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "under 6.5 (6.5)",
+     "price": 0.5146,
+     "this_side": 9272
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 3429.09,
+    "volume_24h_fp": 3454.22,
+    "volume_fp": 3557.0
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 39.4,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 39.4
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 3389.69,
+    "volume_24h_fp": 3454.22,
+    "volume_fp": 3517.6
+   },
+   "fade_price": 0.49,
+   "first_seen_utc": "2026-12-09T15:41:56Z",
+   "game": "San Jose vs Los Angeles: Total Goals",
+   "game_surge_books": [],
+   "game_x": 1.36,
+   "key": "kalshi|{\"kalshi_side\": \"no\", \"market_ticker\": \"KXNHLTOTAL-26DEC09SJLA-7\"}",
+   "lead_min": 645,
+   "league": "NHL",
+   "line": 6.5,
+   "market": "total",
+   "new_money": 37825,
+   "new_x": 6.35,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 3429.09,
+      "volume_24h_fp": 3454.22,
+      "volume_fp": 3557.0
+     },
+     "game_normal": 98699,
+     "game_x": 1.36,
+     "normal": 5955,
+     "now": 133836,
+     "type": "UNDER",
+     "x": 22.47
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 395186.0,
+      "volume": 457550.0
+     },
+     "game_normal": 16148,
+     "game_x": 1.66,
+     "normal": 256,
+     "now": 26879,
+     "type": "UNDER",
+     "x": 104.82
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 8126,
+     "game_x": 1.14,
+     "normal": 6162,
+     "now": 9272,
+     "type": "UNDER",
+     "x": 1.5
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.52,
+   "price_american": -108,
+   "price_rule": "ok",
+   "price_when_first_seen": 0.52,
+   "prices_by_book": {
+    "betmgm": {
+     "point": 6.0,
+     "price": 100
+    },
+    "betonlineag": {
+     "point": 6.5,
+     "price": -116
+    },
+    "betopenly": {
+     "point": 6.5,
+     "price": -111
+    },
+    "betrivers": {
+     "point": 6.5,
+     "price": -118
+    },
+    "betus": {
+     "point": 6.5,
+     "price": -115
+    },
+    "bovada": {
+     "point": 6.5,
+     "price": -120
+    },
+    "draftkings": {
+     "point": 6.5,
+     "price": -120
+    },
+    "fanatics": {
+     "point": 6.5,
+     "price": -120
+    },
+    "fanduel": {
+     "point": 6.5,
+     "price": -122
+    },
+    "kalshi": {
+     "point": 6.5,
+     "price": -108
+    },
+    "lowvig": {
+     "point": 6.5,
+     "price": -116
+    },
+    "mybookieag": {
+     "point": 6.5,
+     "price": -121
+    },
+    "novig": {
+     "point": 6.5,
+     "price": -106
+    },
+    "polymarket": {
+     "point": 6.5,
+     "price": -108
+    },
+    "prophetx": {
+     "point": 6.5,
+     "price": -106
+    },
+    "williamhill_us": {
+     "point": 6.5,
+     "price": -125
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "no",
+    "market_ticker": "KXNHLTOTAL-26DEC09SJLA-7"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "novig"
+   ],
+   "second_book_fresh": false,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "UNDER",
+   "side_label": "NOT Over 6.5 goals scored",
+   "size_x": 22.47,
+   "start_source": "odds",
+   "start_utc": "2026-12-10T02:30:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig"
+   ],
+   "teams": [
+    "San Jose",
+    "Los Angeles"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-09T15:15:26Z",
    "base_depth": 132006,
    "best_price": 0.5872,
@@ -40,9 +246,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 4308.77,
+    "open_interest_fp": 4379.99,
     "volume_24h_fp": 4819.9,
-    "volume_fp": 4821.99
+    "volume_fp": 4893.21
    },
    "ex_stats_first": {
     "open_interest_fp": 4229.38,
@@ -226,7 +432,7 @@
    "ex_stats_close": {
     "open_interest_fp": 22085.65,
     "volume_24h_fp": 17900.06,
-    "volume_fp": 23374.87
+    "volume_fp": 23378.87
    },
    "ex_stats_first": {
     "open_interest_fp": 18515.35,
@@ -429,9 +635,9 @@
     "volume_fp": 93.26
    },
    "ex_stats_close": {
-    "open_interest_fp": 55907.6,
+    "open_interest_fp": 55940.29,
     "volume_24h_fp": 59019.46000000001,
-    "volume_fp": 74215.85
+    "volume_fp": 74252.64
    },
    "ex_stats_first": {
     "open_interest_fp": 46620.009999999995,
@@ -595,9 +801,9 @@
     "volume_fp": 83.48
    },
    "ex_stats_close": {
-    "open_interest_fp": 105015.98999999999,
+    "open_interest_fp": 105198.54999999999,
     "volume_24h_fp": 119428.89,
-    "volume_fp": 154803.71000000002
+    "volume_fp": 155193.28
    },
    "ex_stats_first": {
     "open_interest_fp": 90254.95999999999,
@@ -724,9 +930,9 @@
     "volume_fp": 51.77
    },
    "ex_stats_close": {
-    "open_interest_fp": 37072.45,
+    "open_interest_fp": 37205.97,
     "volume_24h_fp": 25952.870000000003,
-    "volume_fp": 42743.91
+    "volume_fp": 42877.43
    },
    "ex_stats_first": {
     "open_interest_fp": 27383.91,
@@ -894,9 +1100,9 @@
     "volume_fp": 239.89
    },
    "ex_stats_close": {
-    "open_interest_fp": 55907.6,
+    "open_interest_fp": 55940.29,
     "volume_24h_fp": 59019.46000000001,
-    "volume_fp": 74215.85
+    "volume_fp": 74252.64
    },
    "ex_stats_first": {
     "open_interest_fp": 37087.5,
@@ -1055,9 +1261,9 @@
     "volume_fp": 930.48
    },
    "ex_stats_close": {
-    "open_interest_fp": 831650.87,
+    "open_interest_fp": 832220.04,
     "volume_24h_fp": 469528.14,
-    "volume_fp": 1007112.8899999999
+    "volume_fp": 1007682.06
    },
    "ex_stats_first": {
     "open_interest_fp": 723169.6000000001,
@@ -1279,9 +1485,9 @@
     "volume_fp": 449.16
    },
    "ex_stats_close": {
-    "open_interest_fp": 139132.53,
+    "open_interest_fp": 139141.37,
     "volume_24h_fp": 139364.64,
-    "volume_fp": 141052.61
+    "volume_fp": 141061.45
    },
    "ex_stats_first": {
     "open_interest_fp": 10390.38,
@@ -1716,9 +1922,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 23893.31,
+    "open_interest_fp": 23893.44,
     "volume_24h_fp": 22900.36,
-    "volume_fp": 24969.42
+    "volume_fp": 24969.55
    },
    "ex_stats_first": {
     "open_interest_fp": 2212.14,
