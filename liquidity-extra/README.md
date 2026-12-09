@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 9, 1:10 AM ET. This run: 0 new, 0 not confirmed, 5 pending. Open alerts: 7.
+Updated Wed Dec 9, 1:20 AM ET. This run: 5 new, 0 not confirmed, 1 pending. Open alerts: 12.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,11 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 9 1:20AM | NCAAB | Washington St. vs Weber St. | moneyline: Washington St. | kalshi | $34k | -300 |  |  | +0.0c |  | pending |
+| Dec 9 1:20AM | NCAAB | Sam Houston vs Denver | moneyline: Sam Houston | kalshi | $41k | -285 |  |  | +0.0c |  | pending |
+| Dec 9 1:20AM | NCAAB | Michigan vs Rutgers | moneyline: Michigan | kalshi | $34k | -203 |  |  | +0.0c |  | pending |
+| Dec 9 1:20AM | NCAAB | Georgia Southern vs Wofford | moneyline: Wofford | kalshi | $25k | -223 |  | ✅ | +0.0c |  | pending |
+| Dec 9 1:20AM | NCAAB | Eastern Illinois vs Kansas City | moneyline: Kansas City | kalshi | $34k | -488 |  |  | +0.0c |  | pending |
 | Dec 8 9:10PM | NCAAB | Long Beach St. vs San Jose St.: Point Total | total: Over 145.5 points | kalshi | $34k | -104 |  | ✅ | +1.0c |  | W |
 | Dec 8 7:00PM | NCAAB | Denver vs Kansas City | moneyline: Denver | kalshi | $33k | -178 |  |  | +19.0c | yes | W |
 | Dec 8 6:30PM | NCAAB | Evansville vs Ball St. | moneyline: Ball St. | kalshi | $30k | -144 | ✅ novig | ✅ | +1.0c |  | L |
@@ -205,8 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 2 8:20AM | NCAAB | Harvard vs New Hampshire | moneyline: Harvard | kalshi | $41k | -170 | ✅ novig |  | +5.0c |  | L |
 | Dec 2 8:20AM | NCAAB | Grand Canyon vs Oklahoma St. | moneyline: Oklahoma St. | kalshi | $37k | -213 |  |  | -1.0c |  | W |
 | Dec 2 8:20AM | NCAAB | Coastal Carolina vs Queens University | moneyline: Queens University | kalshi | $26k | -170 |  |  | +4.0c | yes | W |
-| Dec 2 5:20AM | NCAAB | Buffalo vs Western Michigan | moneyline: Western Michigan | kalshi | $28k | -335 |  |  | -4.0c | yes | W |
-| Dec 2 3:00AM | NCAAB | Ohio St. vs Nebraska | moneyline: Nebraska | kalshi | $29k | -335 |  | ✅ | -2.0c | yes | L |
-| Dec 2 2:50AM | NCAAB | Charleston vs Charlotte | moneyline: Charlotte | kalshi | $29k | -186 |  |  | +0.0c | yes | W |
-| Dec 2 2:40AM | NCAAB | Minnesota @ Michigan State | moneyline: MSU (0) | novig | $26k | -344 |  |  | +0.0c |  | L |
-| Dec 2 2:20AM | NCAAB | Northern Kentucky vs Oakland | moneyline: Oakland | kalshi | $25k | -245 |  |  | -1.0c | yes | L |
