@@ -187,6 +187,52 @@ FORCED_CLOSED = {   # closed by decision at a review (sticky), not by the kill b
     "liq_spreads": ("2026-10-27T10:00:00Z", "Closed by Peter, Oct 27, on Muse's complete-log read: 191 resulted, "
                     "-32.15u (-0.17/play), negative in every time block and every lead window."),
 }
+
+# Dec 9 (Peter): DOGS paused (EXEC_DOGS_LIVE off) and "Yes" to a spreads-only paper test. Forward PAPER record of the DOGS
+# trigger restricted to spreads - the leg that carried the pre-go-live proof. Same rule as executor.dogs_qualifies and
+# executor.dogs_select (first print per game + market + side over bettable, non-artifact rows; dog >= +100;
+# $25k <= new_money < $50k; no sharp tag), spreads only. One play counts once (Peter, Nov 4): a second venue's print of
+# the same game, side and line is not a new play. Nothing here reaches the executor, which reads alerts.json only.
+DOGS_NOT_BETTABLE = ("polymarket", "polymarket.global", "polymarket_global")
+_DOGS_SPREAD_KEYS = None
+
+
+def _dogs_row_key(a):
+    return (str(a.get("game")).lower(), a.get("market"), str(a.get("side")).lower(), a.get("alerted_utc"))
+
+
+def dogs_spread_keys(rows):
+    """Row keys of the qualifying DOGS spread plays in `rows` (the whole liquidity feed). Pure."""
+    elig = sorted((x for x in rows if isinstance(x, dict) and not x.get("artifact") and not x.get("close_suspect")
+                   and str(x.get("book") or "").strip().lower() not in DOGS_NOT_BETTABLE and x.get("alerted_utc")),
+                  key=lambda x: x["alerted_utc"])
+    first = {}
+    for x in elig:
+        first.setdefault((str(x.get("game")).lower(), x.get("market"), str(x.get("side")).lower()), x)
+    out, plays = set(), set()
+    for x in sorted(first.values(), key=lambda x: x["alerted_utc"]):
+        try:
+            am, nm = x.get("price_american"), float(x.get("new_money") or 0)
+        except (TypeError, ValueError):
+            continue
+        if not (x.get("market") == "spread" and am is not None and am >= 100 and 25000 <= nm < 50000
+                and not x.get("sharp_agree") and not x.get("sharp_oppose")):
+            continue
+        play = (x.get("start_utc"), str(x.get("side")).lower()[:6], x.get("line"))   # same play on another venue
+        if play in plays:
+            continue
+        plays.add(play)
+        out.add(_dogs_row_key(x))
+    return out
+
+
+def is_dogs_spread(a):
+    global _DOGS_SPREAD_KEYS
+    if _DOGS_SPREAD_KEYS is None:
+        _DOGS_SPREAD_KEYS = dogs_spread_keys(load(os.path.join("liquidity", "alerts.json"), "alerts"))
+    return _dogs_row_key(a) in _DOGS_SPREAD_KEYS
+
+
 LIQ = [
     ("liq_totals_not_agree", "Liquidity totals, no sharp agree", "scan",
      "Liquidity main feed, market = total, sharp_agree empty, artifacts excluded, alerted from Oct 22 10:30 AM ET.",
@@ -231,8 +277,15 @@ LIQ = [
     ("liq_nba_price_band", "NBA liquidity, price -129..-105", "scan",
      "LIQ-MAIN NBA, any market, price_american -129 to -105 (history: 50-29, +0.20/play). Registered Oct 27.",
      lambda a: a.get("league") == "NBA" and -129 <= (a.get("price_american") or 0) <= -105, "units_flat"),
+    ("dogs_spreads", "DOGS spreads only (paper)", "scan",
+     "DOGS trigger (first print, dog +100 or longer, $25-50k new money, no sharp tag) on SPREADS only, graded flat 1u at "
+     "the print price, one play per game/side/line across venues. Forward from Dec 9 7:15 AM ET, when Peter paused DOGS "
+     "live. Paper only: DOGS goes live again only by Peter's decision after 50+ forward resulted plays meet the Nov 27 "
+     "qualification standard. Reference since go-live (Nov 25 - Dec 8): 11-18, -5.91u, -0.20u/play, n=29.",
+     is_dogs_spread, "units_flat"),
 ]
-LIQ_START = {"liq_overnight": FWD, "liq_evening": FWD, **{k: "2026-10-28T04:00:00Z" for k in ("liq_nba_totals", "liq_nba_totals_under", "liq_nba_totals_quiet", "liq_nba_totals_4to12", "liq_nba_totals_small", "liq_nba_totals_evac", "liq_nba_price_band")}}   # time splits start at the Oct 26 registry start
+LIQ_START = {"liq_overnight": FWD, "liq_evening": FWD, **{k: "2026-10-28T04:00:00Z" for k in ("liq_nba_totals", "liq_nba_totals_under", "liq_nba_totals_quiet", "liq_nba_totals_4to12", "liq_nba_totals_small", "liq_nba_totals_evac", "liq_nba_price_band")},
+             "dogs_spreads": "2026-12-09T12:15:00Z"}   # time splits start at the Oct 26 registry start
 
 
 def load(path, key):
