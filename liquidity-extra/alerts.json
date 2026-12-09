@@ -1,6 +1,407 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-09T14:20:29Z",
+   "base_depth": 89102,
+   "best_price": 0.6765,
+   "best_price_american": -209,
+   "best_price_book": "prophetx",
+   "bid_improved": true,
+   "bid_improved_at_pending": true,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.67,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-09",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 5594,
+     "new_this_side": 38208,
+     "other_side": 5315,
+     "other_side_all_levels": 42691,
+     "ratio": 2.3,
+     "this_side": 12429,
+     "this_side_all_levels": 119623
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "UT Martin",
+     "price": 0.6721,
+     "this_side": 3051
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 505.08000000000004,
+    "volume_24h_fp": 492.42,
+    "volume_fp": 507.42
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 86.98,
+    "volume_24h_fp": 224.88,
+    "volume_fp": 86.98
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 418.1,
+    "volume_24h_fp": 267.53999999999996,
+    "volume_fp": 420.44
+   },
+   "fade_price": 0.34,
+   "first_seen_utc": "2026-12-09T14:10:20Z",
+   "game": "Tennessee-Martin vs North Alabama",
+   "game_surge_books": [],
+   "game_x": 1.22,
+   "key": "kalshi|KXNCAAMBGAME-26DEC09UTMUNA|ml|0",
+   "lead_min": 610,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 38208,
+   "new_x": 0.87,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 505.08000000000004,
+      "volume_24h_fp": 492.42,
+      "volume_fp": 507.42
+     },
+     "game_normal": 98363,
+     "game_x": 1.22,
+     "normal": 43888,
+     "now": 119623,
+     "type": "ML",
+     "x": 2.73
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 2732,
+     "game_x": 1.63,
+     "normal": 1367,
+     "now": 4454,
+     "type": "ML",
+     "x": 3.26
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.67,
+   "price_american": -203,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.67,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -210
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -205
+    },
+    "betopenly": {
+     "point": null,
+     "price": -172
+    },
+    "betrivers": {
+     "point": null,
+     "price": -265
+    },
+    "betus": {
+     "point": null,
+     "price": -205
+    },
+    "bovada": {
+     "point": null,
+     "price": -220
+    },
+    "circasports": {
+     "point": null,
+     "price": -215
+    },
+    "draftkings": {
+     "point": null,
+     "price": -218
+    },
+    "fanatics": {
+     "point": null,
+     "price": -215
+    },
+    "fanduel": {
+     "point": null,
+     "price": -210
+    },
+    "kalshi": {
+     "point": null,
+     "price": -203
+    },
+    "lowvig": {
+     "point": null,
+     "price": -205
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -236
+    },
+    "novig": {
+     "point": null,
+     "price": -199
+    },
+    "polymarket": {
+     "point": null,
+     "price": -203
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -203
+    },
+    "prophetx": {
+     "point": null,
+     "price": -198
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -220
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC09UTMUNA-UTM"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Tennessee-Martin",
+   "side_label": "Tennessee-Martin",
+   "size_x": 2.73,
+   "start_source": "odds",
+   "start_utc": "2026-12-10T00:30:00Z",
+   "surge_books": [
+    "kalshi",
+    "prophetx"
+   ],
+   "teams": [
+    "Tennessee-Martin",
+    "North Alabama"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-12-09T14:20:29Z",
+   "base_depth": 83371,
+   "best_price": 0.755,
+   "best_price_american": -308,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.75,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-09",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 7024,
+     "new_this_side": 37605,
+     "other_side": 3377,
+     "other_side_all_levels": 22949,
+     "ratio": 7.5,
+     "this_side": 25284,
+     "this_side_all_levels": 123037
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "SFA (0)",
+     "price": 0.755,
+     "this_side": 8460
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Stephen F. Austin",
+     "price": 0.7619,
+     "this_side": 6847
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 706.27,
+    "volume_24h_fp": 697.3599999999999,
+    "volume_fp": 716.24
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 125.32,
+    "volume_24h_fp": 140.22,
+    "volume_fp": 125.32
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 580.95,
+    "volume_24h_fp": 557.14,
+    "volume_fp": 590.9200000000001
+   },
+   "fade_price": 0.26,
+   "first_seen_utc": "2026-12-09T14:10:20Z",
+   "game": "UT Arlington vs Stephen F. Austin",
+   "game_surge_books": [
+    "prophetx"
+   ],
+   "game_x": 1.18,
+   "key": "kalshi|KXNCAAMBGAME-26DEC09UTASFA|ml|1",
+   "lead_min": 610,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 37605,
+   "new_x": 0.86,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 706.27,
+      "volume_24h_fp": 697.3599999999999,
+      "volume_fp": 716.24
+     },
+     "game_normal": 104241,
+     "game_x": 1.18,
+     "normal": 43888,
+     "now": 123037,
+     "type": "ML",
+     "x": 2.8
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 881047.0,
+      "volume": 975091.0
+     },
+     "game_normal": 17063,
+     "game_x": 1.51,
+     "normal": 5767,
+     "now": 25695,
+     "type": "ML",
+     "x": 4.46
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 3113,
+     "game_x": 2.21,
+     "normal": 1367,
+     "now": 6865,
+     "type": "ML",
+     "x": 5.02
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.75,
+   "price_american": -300,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.75,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -325
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -330
+    },
+    "betopenly": {
+     "point": null,
+     "price": -324
+    },
+    "betrivers": {
+     "point": null,
+     "price": -345
+    },
+    "bovada": {
+     "point": null,
+     "price": -340
+    },
+    "circasports": {
+     "point": null,
+     "price": -325
+    },
+    "draftkings": {
+     "point": null,
+     "price": -340
+    },
+    "fanatics": {
+     "point": null,
+     "price": -330
+    },
+    "fanduel": {
+     "point": null,
+     "price": -295
+    },
+    "kalshi": {
+     "point": null,
+     "price": -300
+    },
+    "lowvig": {
+     "point": null,
+     "price": -330
+    },
+    "novig": {
+     "point": null,
+     "price": -308
+    },
+    "polymarket": {
+     "point": null,
+     "price": -300
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -300
+    },
+    "prophetx": {
+     "point": null,
+     "price": -320
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -335
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC09UTASFA-SFA"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Stephen F. Austin",
+   "side_label": "Stephen F. Austin",
+   "size_x": 2.8,
+   "start_source": "odds",
+   "start_utc": "2026-12-10T00:30:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "UT Arlington",
+    "Stephen F. Austin"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-09T14:00:32Z",
    "base_depth": 224982,
    "best_price": 0.792,
@@ -14,8 +415,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.56,
-   "clv_cents": -22.0,
+   "close_price": 0.52,
+   "clv_cents": -26.0,
    "confirmed_after_min": 10,
    "date": "2026-12-09",
    "depth_by_book": {
@@ -40,9 +441,9 @@
     "volume_fp": 283929.87
    },
    "ex_stats_close": {
-    "open_interest_fp": 488815.22000000003,
-    "volume_24h_fp": 694452.5700000001,
-    "volume_fp": 856193.3
+    "open_interest_fp": 511754.94,
+    "volume_24h_fp": 890845.0800000001,
+    "volume_fp": 905315.37
    },
    "ex_stats_first": {
     "open_interest_fp": 242099.87,
@@ -81,11 +482,14 @@
    "norm_ready_books": 1,
    "paper_only": true,
    "price": 0.78,
+   "price_after_15m": 0.5375,
+   "price_after_15m_book": "kalshi",
    "price_american": -355,
    "price_rule": "ml_edge_fail",
    "price_when_first_seen": 0.82,
    "prices_by_book": {},
-   "pulled": false,
+   "pulled": true,
+   "pulled_utc": "2026-12-09T14:20:29Z",
    "ref": {
     "kalshi_side": "yes",
     "market_ticker": "KXATPMATCH-26DEC09KOUBAS-BAS"
@@ -102,6 +506,7 @@
    "size_x": 234.7,
    "start_source": "kalshi",
    "start_utc": "2026-12-09T16:00:00Z",
+   "still_actionable": true,
    "surge_books": [
     "kalshi"
    ],
@@ -158,9 +563,9 @@
     "volume_fp": 419.29
    },
    "ex_stats_close": {
-    "open_interest_fp": 78683.79,
-    "volume_24h_fp": 83968.36,
-    "volume_fp": 86292.27
+    "open_interest_fp": 81533.75,
+    "volume_24h_fp": 88320.81,
+    "volume_fp": 89156.79000000001
    },
    "ex_stats_first": {
     "open_interest_fp": 52959.8,
@@ -346,9 +751,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 524.39,
-    "volume_24h_fp": 518.59,
-    "volume_fp": 524.39
+    "open_interest_fp": 529.5699999999999,
+    "volume_24h_fp": 529.52,
+    "volume_fp": 529.5699999999999
    },
    "ex_stats_first": {
     "open_interest_fp": 493.87,
@@ -662,8 +1067,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.84,
-   "clv_cents": 0.5,
+   "close_price": 0.835,
+   "clv_cents": 0.0,
    "confirmed_after_min": 10,
    "date": "2026-12-09",
    "depth_by_book": {
@@ -686,8 +1091,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 639091.0,
-    "volume": 753791.0
+    "openInterest": 641791.0,
+    "volume": 770454.0
    },
    "ex_stats_first": {
     "openInterest": 545680.0,
@@ -948,7 +1353,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 2717.4,
-    "volume_24h_fp": 2704.57,
+    "volume_24h_fp": 2713.3900000000003,
     "volume_fp": 2717.4
    },
    "ex_stats_first": {
@@ -1141,9 +1546,9 @@
     "volume_fp": 59.22
    },
    "ex_stats_close": {
-    "open_interest_fp": 9382.4,
-    "volume_24h_fp": 9257.99,
-    "volume_fp": 9526.67
+    "open_interest_fp": 9777.71,
+    "volume_24h_fp": 9594.130000000001,
+    "volume_fp": 9921.98
    },
    "ex_stats_first": {
     "open_interest_fp": 2533.58,
@@ -1335,9 +1740,9 @@
     "volume_fp": 1.32
    },
    "ex_stats_close": {
-    "open_interest_fp": 3311.37,
-    "volume_24h_fp": 2029.2199999999998,
-    "volume_fp": 3631.58
+    "open_interest_fp": 3314.6400000000003,
+    "volume_24h_fp": 2048.34,
+    "volume_fp": 3634.85
    },
    "ex_stats_first": {
     "open_interest_fp": 2192.1,
@@ -1538,9 +1943,9 @@
     "volume_fp": 14.38
    },
    "ex_stats_close": {
-    "open_interest_fp": 7101.370000000001,
-    "volume_24h_fp": 6243.28,
-    "volume_fp": 7129.38
+    "open_interest_fp": 7154.49,
+    "volume_24h_fp": 6317.3,
+    "volume_fp": 7190.650000000001
    },
    "ex_stats_first": {
     "open_interest_fp": 5349.84,
@@ -1750,9 +2155,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 953.81,
-    "volume_24h_fp": 946.8900000000001,
-    "volume_fp": 963.77
+    "open_interest_fp": 974.4000000000001,
+    "volume_24h_fp": 977.54,
+    "volume_fp": 984.3599999999999
    },
    "ex_stats_first": {
     "open_interest_fp": 724.5,
@@ -1957,7 +2362,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 2496.2200000000003,
-    "volume_24h_fp": 2445.15,
+    "volume_24h_fp": 2453.38,
     "volume_fp": 2597.71
    },
    "ex_stats_first": {
