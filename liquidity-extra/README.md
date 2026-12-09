@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 9, 12:20 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 23.
+Updated Wed Dec 9, 12:30 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 24.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 9 12:30PM | NCAAB | James Madison vs North Carolina A&T | moneyline: James Madison | kalshi | $25k | -203 |  |  | +0.0c |  | pending |
 | Dec 9 10:50AM | TENNIS | Sakamoto vs Kumstat | moneyline: Kumstat | kalshi | $58k | -170 |  |  | +16.0c |  | pending |
 | Dec 9 10:10AM | NCAAB | Campbell vs Davidson | moneyline: Davidson | kalshi | $27k | -567 |  |  | +0.0c |  | pending |
 | Dec 9 9:30AM | NCAAB | Robert Morris @ Duquesne | moneyline: DUQ (0) | novig | $26k | -488 | ✅ kalshi |  | -0.5c |  | pending |
@@ -22,7 +23,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 9 2:30AM | NCAAB | Eastern Illinois @ Kansas City | moneyline: UMKC (0) | novig | $25k | -506 |  |  | +1.0c | yes | pending |
 | Dec 9 2:00AM | TENNIS | Kouame vs Basile | moneyline: Kouame | kalshi | $34k | -400 |  |  | +2.0c | yes | W |
 | Dec 9 1:30AM | NCAAB | Robert Morris vs Duquesne | moneyline: Duquesne | kalshi | $27k | -525 |  |  | -1.0c |  | pending |
-| Dec 9 1:20AM | NCAAB | Washington St. vs Weber St. | moneyline: Washington St. | kalshi | $34k | -300 |  |  | +0.0c |  | pending |
+| Dec 9 1:20AM | NCAAB | Washington St. vs Weber St. | moneyline: Washington St. | kalshi | $34k | -300 |  |  | +1.0c |  | pending |
 | Dec 9 1:20AM | NCAAB | Sam Houston vs Denver | moneyline: Sam Houston | kalshi | $41k | -285 |  |  | +0.0c |  | pending |
 | Dec 9 1:20AM | NCAAB | Michigan vs Rutgers | moneyline: Michigan | kalshi | $34k | -203 |  |  | +1.0c | yes | pending |
 | Dec 9 1:20AM | NCAAB | Georgia Southern vs Wofford | moneyline: Wofford | kalshi | $25k | -223 |  | ✅ | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 2 1:50PM | NCAAB | Minnesota vs Michigan St.: Spread | spread: Michigan St. wins by over 6.5 points | kalshi | $30k | -122 |  |  | +3.0c | yes | W |
 | Dec 2 1:50PM | NCAAB | Kentucky vs Virginia: Spread | spread: NOT Virginia wins by over 13.5 points | kalshi | $40k | -108 |  |  | +0.0c |  | W |
 | Dec 2 1:50PM | NCAAB | Florida Atlantic vs Florida International | moneyline: Florida Atlantic | kalshi | $27k | +117 |  | ✅ | +3.0c |  | W |
-| Dec 2 1:00PM | NCAAB | Louisiana Tech @ Texas State | moneyline: TXST (0) | novig | $26k | -525 |  | ❌ | -1.5c | yes | L |

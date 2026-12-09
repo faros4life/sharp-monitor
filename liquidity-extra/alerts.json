@@ -1,6 +1,215 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-09T17:30:55Z",
+   "base_depth": 148726,
+   "best_price": 0.675,
+   "best_price_american": -208,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.67,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-09",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 4986,
+     "new_this_side": 25178,
+     "other_side": 18453,
+     "other_side_all_levels": 71331,
+     "ratio": 3.0,
+     "this_side": 54538,
+     "this_side_all_levels": 179655
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "JMU (0)",
+     "price": 0.675,
+     "this_side": 7509
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "James Madison",
+     "price": 0.6721,
+     "this_side": 4549
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 9390.89,
+    "volume_24h_fp": 9780.69,
+    "volume_fp": 9782.97
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 185.62,
+    "volume_24h_fp": 187.62,
+    "volume_fp": 187.62
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 9205.27,
+    "volume_24h_fp": 9593.07,
+    "volume_fp": 9595.35
+   },
+   "fade_price": 0.34,
+   "first_seen_utc": "2026-12-09T17:20:27Z",
+   "game": "James Madison vs North Carolina A&T",
+   "game_surge_books": [],
+   "game_x": 1.29,
+   "key": "kalshi|KXNCAAMBGAME-26DEC09JMUNCAT|ml|0",
+   "lead_min": 389,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 25178,
+   "new_x": 0.46,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 9390.89,
+      "volume_24h_fp": 9780.69,
+      "volume_fp": 9782.97
+     },
+     "game_normal": 138930,
+     "game_x": 1.29,
+     "normal": 54853,
+     "now": 179655,
+     "type": "ML",
+     "x": 3.28
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 98860.0,
+      "volume": 105822.0
+     },
+     "game_normal": 26447,
+     "game_x": 1.09,
+     "normal": 8051,
+     "now": 28938,
+     "type": "ML",
+     "x": 3.59
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 4356,
+     "game_x": 1.04,
+     "normal": 1975,
+     "now": 4549,
+     "type": "ML",
+     "x": 2.3
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.67,
+   "price_american": -203,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.67,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -225
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -220
+    },
+    "betopenly": {
+     "point": null,
+     "price": -224
+    },
+    "betrivers": {
+     "point": null,
+     "price": -245
+    },
+    "betus": {
+     "point": null,
+     "price": -220
+    },
+    "bovada": {
+     "point": null,
+     "price": -225
+    },
+    "draftkings": {
+     "point": null,
+     "price": -230
+    },
+    "fanatics": {
+     "point": null,
+     "price": -225
+    },
+    "fanduel": {
+     "point": null,
+     "price": -225
+    },
+    "kalshi": {
+     "point": null,
+     "price": -203
+    },
+    "lowvig": {
+     "point": null,
+     "price": -220
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -244
+    },
+    "novig": {
+     "point": null,
+     "price": -208
+    },
+    "polymarket": {
+     "point": null,
+     "price": -203
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -213
+    },
+    "prophetx": {
+     "point": null,
+     "price": -205
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -225
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC09JMUNCAT-JMU"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "James Madison",
+   "side_label": "James Madison",
+   "size_x": 3.28,
+   "start_source": "odds",
+   "start_utc": "2026-12-10T00:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "James Madison",
+    "North Carolina A&T"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-09T15:50:30Z",
    "base_depth": 41201,
    "best_price": 0.6463,
@@ -162,9 +371,9 @@
     "volume_fp": 105.5
    },
    "ex_stats_close": {
-    "open_interest_fp": 7254.4,
-    "volume_24h_fp": 7649.33,
-    "volume_fp": 7670.39
+    "open_interest_fp": 7265.4,
+    "volume_24h_fp": 7660.33,
+    "volume_fp": 7681.39
    },
    "ex_stats_first": {
     "open_interest_fp": 6458.07,
@@ -578,9 +787,9 @@
     "volume_fp": 86.98
    },
    "ex_stats_close": {
-    "open_interest_fp": 557.47,
-    "volume_24h_fp": 544.81,
-    "volume_fp": 559.81
+    "open_interest_fp": 572.26,
+    "volume_24h_fp": 559.6,
+    "volume_fp": 574.6
    },
    "ex_stats_first": {
     "open_interest_fp": 418.1,
@@ -1903,9 +2112,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 2806.2799999999997,
-    "volume_24h_fp": 2828.27,
-    "volume_fp": 2832.2799999999997
+    "open_interest_fp": 2817.2799999999997,
+    "volume_24h_fp": 2839.27,
+    "volume_fp": 2843.2799999999997
    },
    "ex_stats_first": {
     "open_interest_fp": 118.02,
@@ -2065,8 +2274,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.75,
-   "clv_cents": 0.0,
+   "close_price": 0.76,
+   "clv_cents": 1.0,
    "confirmed_after_min": 10,
    "date": "2026-12-09",
    "depth_by_book": {
@@ -2097,9 +2306,9 @@
     "volume_fp": 59.22
    },
    "ex_stats_close": {
-    "open_interest_fp": 16535.53,
-    "volume_24h_fp": 16490.11,
-    "volume_fp": 16728.0
+    "open_interest_fp": 20904.85,
+    "volume_24h_fp": 20879.7,
+    "volume_fp": 21097.32
    },
    "ex_stats_first": {
     "open_interest_fp": 2533.58,
@@ -2291,9 +2500,9 @@
     "volume_fp": 1.32
    },
    "ex_stats_close": {
-    "open_interest_fp": 4103.41,
-    "volume_24h_fp": 2837.35,
-    "volume_fp": 4428.860000000001
+    "open_interest_fp": 4577.4,
+    "volume_24h_fp": 3235.1099999999997,
+    "volume_fp": 4902.85
    },
    "ex_stats_first": {
     "open_interest_fp": 2192.1,
@@ -2494,9 +2703,9 @@
     "volume_fp": 14.38
    },
    "ex_stats_close": {
-    "open_interest_fp": 11102.230000000001,
-    "volume_24h_fp": 10256.54,
-    "volume_fp": 11143.390000000001
+    "open_interest_fp": 11183.82,
+    "volume_24h_fp": 10327.24,
+    "volume_fp": 11224.980000000001
    },
    "ex_stats_first": {
     "open_interest_fp": 5349.84,
@@ -2706,9 +2915,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 1694.9499999999998,
-    "volume_24h_fp": 1694.6799999999998,
-    "volume_fp": 1704.9099999999999
+    "open_interest_fp": 1751.04,
+    "volume_24h_fp": 1750.77,
+    "volume_fp": 1761.0
    },
    "ex_stats_first": {
     "open_interest_fp": 724.5,
@@ -2912,9 +3121,9 @@
     "volume_fp": 1.11
    },
    "ex_stats_close": {
-    "open_interest_fp": 2775.7,
-    "volume_24h_fp": 2754.55,
-    "volume_fp": 2902.33
+    "open_interest_fp": 2787.34,
+    "volume_24h_fp": 2766.19,
+    "volume_fp": 2913.9700000000003
    },
    "ex_stats_first": {
     "open_interest_fp": 1798.24,
