@@ -1,18 +1,18 @@
-# Paper splits (updated 2026-12-09T05:04:29Z)
+# Paper splits (updated 2026-12-09T05:34:34Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
 | Split | Type | Start | W-L-P | Units | u/play | True close % | Status |
 |---|---|---|---|---|---|---|---|
 | Phase-1 live filter (paper view) | a-priori | 2026-10-26 | 48-51-0 | -9.66 | -0.098 | -2.18 | CLOSED |
-| Phase-1 control group | control | 2026-10-26 | 109-79-3 | +14.39 | +0.075 | -1.53 | OPEN |
-| Hard Rock-priced, routed | a-priori | 2026-10-26 | 144-130-0 | -1.28 | -0.005 | -0.97 | OPEN |
-| Fade Hard Rock-priced | scan | 2026-10-26 | 144-130-0 | -11.95 | -0.044 | -0.97 | CLOSED |
+| Phase-1 control group | control | 2026-10-26 | 110-79-3 | +15.19 | +0.079 | -1.54 | OPEN |
+| Hard Rock-priced, routed | a-priori | 2026-10-26 | 146-130-0 | +0.50 | +0.002 | -0.98 | ELIGIBLE at next review |
+| Fade Hard Rock-priced | scan | 2026-10-26 | 146-130-0 | -13.95 | -0.051 | -0.98 | CLOSED |
 | PM-global-priced, routed | a-priori | 2026-10-26 | 0-0-0 | +0.00 |  |  | OPEN |
-| Unders only | scan | 2026-10-26 | 146-123-1 | +6.07 | +0.022 | -0.93 | OPEN |
-| Combined filter | scan | 2026-10-26 | 166-163-1 | -16.31 | -0.049 | -2.02 | OPEN |
-| Priced -125 or worse | scan | 2026-10-26 | 23-31-0 | -12.79 | -0.237 | -2.73 | CLOSED |
-| College basketball | scan | 2026-10-26 | 739-626-0 | +24.06 | +0.018 | -1.19 | OPEN |
+| Unders only | scan | 2026-10-26 | 148-123-1 | +7.82 | +0.029 | -0.94 | OPEN |
+| Combined filter | scan | 2026-10-26 | 167-163-1 | -15.51 | -0.047 | -2.02 | OPEN |
+| Priced -125 or worse | scan | 2026-10-26 | 24-31-0 | -11.99 | -0.218 | -2.74 | CLOSED |
+| College basketball | scan | 2026-10-26 | 740-626-0 | +24.86 | +0.018 | -1.19 | OPEN |
 | Fade alerts sent 12-24h out | scan | 2026-10-26 | 117-94-0 | -19.42 | -0.092 | -1.01 | CLOSED |
 | Tier 2 core (paper) | tier | 2026-10-27 | 32-33-0 | -5.65 | -0.087 | -2.50 | CLOSED |
 | Evening sends, ex-Hard Rock | scan | 2026-10-26 | 35-28-0 | +2.47 | +0.039 | -1.91 | OPEN |
