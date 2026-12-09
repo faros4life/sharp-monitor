@@ -1,6 +1,113 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-09T14:00:32Z",
+   "base_depth": 224982,
+   "best_price": 0.792,
+   "best_price_american": -381,
+   "best_price_book": "kalshi",
+   "bid_improved": false,
+   "bid_improved_at_pending": true,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.78,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-09",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": -392717,
+     "new_this_side": 218501,
+     "other_side": 36532,
+     "other_side_all_levels": 106908,
+     "ratio": 0.9,
+     "this_side": 31318,
+     "this_side_all_levels": 575068
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 443365.03,
+    "volume_24h_fp": 694452.5700000001,
+    "volume_fp": 703748.64
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 201265.16,
+    "volume_24h_fp": 321701.64,
+    "volume_fp": 283929.87
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 242099.87,
+    "volume_24h_fp": 372750.93,
+    "volume_fp": 419818.77
+   },
+   "fade_price": 0.23,
+   "first_seen_utc": "2026-12-09T13:50:27Z",
+   "game": "Kouame vs Basile",
+   "game_surge_books": [
+    "kalshi"
+   ],
+   "game_x": 10.2,
+   "key": "kalshi|KXATPMATCH-26DEC09KOUBAS|ml|1",
+   "lead_min": 119,
+   "league": "TENNIS",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 218501,
+   "new_x": 89.18,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 443365.03,
+      "volume_24h_fp": 694452.5700000001,
+      "volume_fp": 703748.64
+     },
+     "game_normal": 56384,
+     "game_x": 10.2,
+     "normal": 2450,
+     "now": 575068,
+     "type": "ML",
+     "x": 234.7
+    }
+   },
+   "norm_ready_books": 1,
+   "paper_only": true,
+   "price": 0.78,
+   "price_american": -355,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.82,
+   "prices_by_book": {},
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXATPMATCH-26DEC09KOUBAS-BAS"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "no_match",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Basile",
+   "side_label": "Basile",
+   "size_x": 234.7,
+   "start_source": "kalshi",
+   "start_utc": "2026-12-09T16:00:00Z",
+   "surge_books": [
+    "kalshi"
+   ],
+   "teams": [
+    "Kouame",
+    "Basile"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-09T12:40:26Z",
    "base_depth": 114263,
    "best_price": 0.6069,
@@ -46,9 +153,9 @@
     "volume_fp": 419.29
    },
    "ex_stats_close": {
-    "open_interest_fp": 74587.09,
-    "volume_24h_fp": 82006.56,
-    "volume_fp": 82195.56999999999
+    "open_interest_fp": 76518.65,
+    "volume_24h_fp": 83968.36,
+    "volume_fp": 84127.13
    },
    "ex_stats_first": {
     "open_interest_fp": 52959.8,
@@ -234,9 +341,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 518.41,
-    "volume_24h_fp": 518.36,
-    "volume_fp": 518.41
+    "open_interest_fp": 518.64,
+    "volume_24h_fp": 518.59,
+    "volume_fp": 518.64
    },
    "ex_stats_first": {
     "open_interest_fp": 493.87,
@@ -415,8 +522,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 29507.0,
-    "volume": 29757.0
+    "openInterest": 38667.0,
+    "volume": 38917.0
    },
    "ex_stats_first": {
     "openInterest": 3146.0,
@@ -574,8 +681,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 589774.0,
-    "volume": 677268.0
+    "openInterest": 639091.0,
+    "volume": 753791.0
    },
    "ex_stats_first": {
     "openInterest": 545680.0,
@@ -618,7 +725,8 @@
    "price_rule": "ml_edge_fail",
    "price_when_first_seen": 0.83,
    "prices_by_book": {},
-   "pulled": false,
+   "pulled": true,
+   "pulled_utc": "2026-12-09T14:00:32Z",
    "ref": {
     "market_id": "01a24dca-5af7-7f23-9d37-396c028bb043",
     "outcome_id": "01a24dca-5af7-7f23-9d37-397301473e4c"
@@ -834,9 +942,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 2708.38,
-    "volume_24h_fp": 2704.3700000000003,
-    "volume_fp": 2708.38
+    "open_interest_fp": 2708.58,
+    "volume_24h_fp": 2704.57,
+    "volume_fp": 2708.58
    },
    "ex_stats_first": {
     "open_interest_fp": 118.02,
@@ -1028,9 +1136,9 @@
     "volume_fp": 59.22
    },
    "ex_stats_close": {
-    "open_interest_fp": 8680.3,
-    "volume_24h_fp": 8626.119999999999,
-    "volume_fp": 8824.57
+    "open_interest_fp": 9312.27,
+    "volume_24h_fp": 9257.99,
+    "volume_fp": 9456.54
    },
    "ex_stats_first": {
     "open_interest_fp": 2533.58,
@@ -1222,9 +1330,9 @@
     "volume_fp": 1.32
    },
    "ex_stats_close": {
-    "open_interest_fp": 3257.54,
-    "volume_24h_fp": 1532.6,
-    "volume_fp": 3577.75
+    "open_interest_fp": 3295.52,
+    "volume_24h_fp": 2029.2199999999998,
+    "volume_fp": 3615.73
    },
    "ex_stats_first": {
     "open_interest_fp": 2192.1,
@@ -1425,9 +1533,9 @@
     "volume_fp": 14.38
    },
    "ex_stats_close": {
-    "open_interest_fp": 6899.3,
-    "volume_24h_fp": 6053.96,
-    "volume_fp": 6927.31
+    "open_interest_fp": 7088.620000000001,
+    "volume_24h_fp": 6243.28,
+    "volume_fp": 7116.63
    },
    "ex_stats_first": {
     "open_interest_fp": 5349.84,
@@ -1637,9 +1745,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 933.69,
-    "volume_24h_fp": 936.8299999999999,
-    "volume_fp": 943.6500000000001
+    "open_interest_fp": 943.75,
+    "volume_24h_fp": 946.8900000000001,
+    "volume_fp": 953.71
    },
    "ex_stats_first": {
     "open_interest_fp": 724.5,
@@ -1843,9 +1951,9 @@
     "volume_fp": 1.11
    },
    "ex_stats_close": {
-    "open_interest_fp": 2493.7400000000002,
-    "volume_24h_fp": 2408.42,
-    "volume_fp": 2552.75
+    "open_interest_fp": 2496.2200000000003,
+    "volume_24h_fp": 2445.15,
+    "volume_fp": 2589.48
    },
    "ex_stats_first": {
     "open_interest_fp": 1798.24,
