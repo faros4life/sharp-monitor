@@ -1,6 +1,51 @@
 {
  "moves": [
   {
+   "alerted_utc": "2026-12-09T14:25:12Z",
+   "bar": false,
+   "best_price": 0.56,
+   "best_price_book": "novig",
+   "book": "kalshi",
+   "close_price": 0.57,
+   "clv_cents": 0.0,
+   "date": "2026-12-10",
+   "dir": "RAISE",
+   "ex_stats": {
+    "open_interest_fp": 1827.05,
+    "volume_24h_fp": 647.06,
+    "volume_fp": 2055.16
+   },
+   "first_play": false,
+   "game": "Boston vs Tampa Bay",
+   "key": "kalshi|KXNHLGAME-26DEC10BOSTB|ml|1",
+   "lead_min": 2015,
+   "league": "NHL",
+   "league_x": 1.88,
+   "line": null,
+   "market": "moneyline",
+   "normal_4h": 17566,
+   "now": 35706,
+   "other_side_now": 15514,
+   "paper_only": true,
+   "price": 0.57,
+   "price_american": -133,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNHLGAME-26DEC10BOSTB-TB"
+   },
+   "result": null,
+   "side": "Tampa Bay",
+   "side_label": "Tampa Bay",
+   "side_raw": 1,
+   "start_utc": "2026-12-11T00:00:00Z",
+   "teams": [
+    "Boston",
+    "Tampa Bay"
+   ],
+   "units_flat": null,
+   "x": 2.03
+  },
+  {
    "alerted_utc": "2026-12-09T14:21:33Z",
    "bar": true,
    "best_price": 0.56,
@@ -11,6 +56,10 @@
    "date": "2026-12-10",
    "dir": "RAISE",
    "ex_stats": {
+    "openInterest": 0.0,
+    "volume": 0.0
+   },
+   "ex_stats_close": {
     "openInterest": 0.0,
     "volume": 0.0
    },
@@ -58,6 +107,10 @@
     "openInterest": 0.0,
     "volume": 0.0
    },
+   "ex_stats_close": {
+    "openInterest": 0.0,
+    "volume": 0.0
+   },
    "first_play": true,
    "game": "New York Knicks @ Charlotte Hornets",
    "key": "novig|{\"market_id\": \"01a25976-1058-7db3-b028-b5f6a6e4bb9d\", \"outcome_id\": \"01a25976-1058-7db3-b028-b601343d1280\"}",
@@ -99,6 +152,11 @@
    "date": "2026-12-10",
    "dir": "RAISE",
    "ex_stats": {
+    "open_interest_fp": 1093.33,
+    "volume_24h_fp": 648.48,
+    "volume_fp": 1313.1399999999999
+   },
+   "ex_stats_close": {
     "open_interest_fp": 1093.33,
     "volume_24h_fp": 648.48,
     "volume_fp": 1313.1399999999999
@@ -441,8 +499,8 @@
     "volume": 101347.0
    },
    "ex_stats_close": {
-    "openInterest": 83015.0,
-    "volume": 101347.0
+    "openInterest": 92867.0,
+    "volume": 111199.0
    },
    "first_play": true,
    "game": "Indiana Pacers @ Washington Wizards",
@@ -457,6 +515,8 @@
    "other_side_now": 1072,
    "paper_only": true,
    "price": 0.51,
+   "price_after_15m": 0.5051,
+   "price_after_15m_book": "prophetx",
    "price_american": -104,
    "ref": {
     "market_id": "01a25982-7dce-7352-87a0-1b9fe7d38f3f",
@@ -467,6 +527,7 @@
    "side_label": "Under 231.5 (231.5)",
    "side_raw": "UNDER",
    "start_utc": "2026-12-11T00:00:00Z",
+   "still_actionable": true,
    "teams": [
     "Indiana Pacers",
     "Washington Wizards"
@@ -480,8 +541,8 @@
    "best_price": 0.495,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.495,
-   "clv_cents": 0.0,
+   "close_price": 0.505,
+   "clv_cents": 1.0,
    "date": "2026-12-10",
    "dir": "RAISE",
    "ex_stats": {
@@ -489,8 +550,8 @@
     "volume": 101347.0
    },
    "ex_stats_close": {
-    "openInterest": 83015.0,
-    "volume": 101347.0
+    "openInterest": 92867.0,
+    "volume": 111199.0
    },
    "first_play": false,
    "game": "Indiana Pacers @ Washington Wizards",
@@ -505,6 +566,8 @@
    "other_side_now": 1188,
    "paper_only": true,
    "price": 0.495,
+   "price_after_15m": 0.505,
+   "price_after_15m_book": "novig",
    "price_american": 102,
    "ref": {
     "market_id": "01a25982-7dce-7352-87a0-1b9fe7d38f3f",
@@ -515,6 +578,7 @@
    "side_label": "Over 231.5 (231.5)",
    "side_raw": "OVER",
    "start_utc": "2026-12-11T00:00:00Z",
+   "still_actionable": false,
    "teams": [
     "Indiana Pacers",
     "Washington Wizards"
@@ -538,7 +602,7 @@
    },
    "ex_stats_close": {
     "openInterest": 354473.0,
-    "volume": 444341.0
+    "volume": 445562.0
    },
    "first_play": true,
    "game": "Utah Jazz @ Los Angeles Lakers",
@@ -1075,9 +1139,9 @@
     "volume_fp": 32359.7
    },
    "ex_stats_close": {
-    "open_interest_fp": 31282.05,
+    "open_interest_fp": 31293.45,
     "volume_24h_fp": 12489.01,
-    "volume_fp": 34942.74
+    "volume_fp": 34954.14
    },
    "first_play": true,
    "game": "Minnesota vs New England: Total Points",
@@ -1128,9 +1192,9 @@
     "volume_fp": 32359.7
    },
    "ex_stats_close": {
-    "open_interest_fp": 31282.05,
+    "open_interest_fp": 31293.45,
     "volume_24h_fp": 12489.01,
-    "volume_fp": 34942.74
+    "volume_fp": 34954.14
    },
    "first_play": true,
    "game": "Minnesota vs New England: Total Points",
@@ -1528,8 +1592,8 @@
    "best_price": 0.5,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.53,
-   "clv_cents": 3.0,
+   "close_price": 0.525,
+   "clv_cents": 2.5,
    "date": "2026-12-10",
    "dir": "RAISE",
    "ex_stats": {
@@ -1891,8 +1955,8 @@
     "volume": 348172.0
    },
    "ex_stats_close": {
-    "openInterest": 229722.0,
-    "volume": 372514.0
+    "openInterest": 236529.0,
+    "volume": 384946.0
    },
    "first_play": true,
    "game": "Detroit Pistons @ Philadelphia 76ers",
@@ -1993,8 +2057,8 @@
     "volume": 3203359.0
    },
    "ex_stats_close": {
-    "openInterest": 2937391.0,
-    "volume": 3259405.0
+    "openInterest": 2968016.0,
+    "volume": 3290030.0
    },
    "first_play": false,
    "game": "Minnesota Vikings @ New England Patriots",
@@ -2044,8 +2108,8 @@
     "volume": 3203359.0
    },
    "ex_stats_close": {
-    "openInterest": 2937391.0,
-    "volume": 3259405.0
+    "openInterest": 2968016.0,
+    "volume": 3290030.0
    },
    "first_play": false,
    "game": "Minnesota Vikings @ New England Patriots",
@@ -2547,8 +2611,8 @@
    "best_price": 0.325,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.365,
-   "clv_cents": 0.0,
+   "close_price": 0.355,
+   "clv_cents": -1.0,
    "date": "2026-12-10",
    "dir": "RAISE",
    "ex_stats": {
@@ -2962,8 +3026,8 @@
    "best_price": 0.325,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.365,
-   "clv_cents": 3.0,
+   "close_price": 0.355,
+   "clv_cents": 2.0,
    "date": "2026-12-10",
    "dir": "DROP",
    "ex_stats": {
@@ -3022,8 +3086,8 @@
     "volume": 325818.0
    },
    "ex_stats_close": {
-    "openInterest": 229722.0,
-    "volume": 372514.0
+    "openInterest": 236529.0,
+    "volume": 384946.0
    },
    "first_play": true,
    "game": "Detroit Pistons @ Philadelphia 76ers",
@@ -3064,8 +3128,8 @@
    "best_price": 0.6463,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.695,
-   "clv_cents": 4.0,
+   "close_price": 0.68,
+   "clv_cents": 2.5,
    "date": "2026-12-10",
    "dir": "DROP",
    "ex_stats": {
@@ -3639,7 +3703,7 @@
    },
    "ex_stats_close": {
     "openInterest": 354473.0,
-    "volume": 444341.0
+    "volume": 445562.0
    },
    "first_play": false,
    "game": "Utah Jazz @ Los Angeles Lakers",
@@ -3690,9 +3754,9 @@
     "volume_fp": 61712.92
    },
    "ex_stats_close": {
-    "open_interest_fp": 68188.82,
+    "open_interest_fp": 68196.16,
     "volume_24h_fp": 61408.090000000004,
-    "volume_fp": 81834.31
+    "volume_fp": 81851.39
    },
    "first_play": true,
    "game": "Utah vs Los Angeles L",
@@ -5825,8 +5889,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 236036.0,
-    "volume": 258372.0
+    "openInterest": 260056.0,
+    "volume": 302392.0
    },
    "first_play": false,
    "game": "San Jose Sharks @ Los Angeles Kings",
@@ -5968,8 +6032,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 236036.0,
-    "volume": 258372.0
+    "openInterest": 260056.0,
+    "volume": 302392.0
    },
    "first_play": false,
    "game": "San Jose Sharks @ Los Angeles Kings",
@@ -6606,8 +6670,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 236036.0,
-    "volume": 258372.0
+    "openInterest": 260056.0,
+    "volume": 302392.0
    },
    "first_play": false,
    "game": "San Jose Sharks @ Los Angeles Kings",
@@ -6657,8 +6721,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 236036.0,
-    "volume": 258372.0
+    "openInterest": 260056.0,
+    "volume": 302392.0
    },
    "first_play": false,
    "game": "San Jose Sharks @ Los Angeles Kings",
@@ -7671,9 +7735,9 @@
     "volume_fp": 2.09
    },
    "ex_stats_close": {
-    "open_interest_fp": 3763.89,
+    "open_interest_fp": 3763.9,
     "volume_24h_fp": 3891.25,
-    "volume_fp": 3893.34
+    "volume_fp": 4064.2
    },
    "first_play": true,
    "game": "San Jose vs Los Angeles: Spread",
@@ -7724,9 +7788,9 @@
     "volume_fp": 2.09
    },
    "ex_stats_close": {
-    "open_interest_fp": 3763.89,
+    "open_interest_fp": 3763.9,
     "volume_24h_fp": 3891.25,
-    "volume_fp": 3893.34
+    "volume_fp": 4064.2
    },
    "first_play": false,
    "game": "San Jose vs Los Angeles: Spread",
@@ -7832,7 +7896,7 @@
    "ex_stats_close": {
     "open_interest_fp": 19261.84,
     "volume_24h_fp": 14950.75,
-    "volume_fp": 20364.75
+    "volume_fp": 20535.06
    },
    "first_play": false,
    "game": "Detroit vs New Jersey: Spread",
@@ -8388,8 +8452,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 153249.0,
-    "volume": 191236.0
+    "openInterest": 180049.0,
+    "volume": 241527.0
    },
    "first_play": true,
    "game": "San Jose Sharks @ Los Angeles Kings",
@@ -8439,8 +8503,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 153249.0,
-    "volume": 191236.0
+    "openInterest": 180049.0,
+    "volume": 241527.0
    },
    "first_play": false,
    "game": "San Jose Sharks @ Los Angeles Kings",
@@ -8490,8 +8554,8 @@
     "volume": 16081.0
    },
    "ex_stats_close": {
-    "openInterest": 385255.0,
-    "volume": 410572.0
+    "openInterest": 386718.0,
+    "volume": 412035.0
    },
    "first_play": true,
    "game": "San Jose Sharks @ Los Angeles Kings",
@@ -8541,8 +8605,8 @@
     "volume": 16081.0
    },
    "ex_stats_close": {
-    "openInterest": 385255.0,
-    "volume": 410572.0
+    "openInterest": 386718.0,
+    "volume": 412035.0
    },
    "first_play": false,
    "game": "San Jose Sharks @ Los Angeles Kings",
@@ -8694,8 +8758,8 @@
     "volume": 25004.0
    },
    "ex_stats_close": {
-    "openInterest": 430058.0,
-    "volume": 491650.0
+    "openInterest": 444901.0,
+    "volume": 509333.0
    },
    "first_play": false,
    "game": "Detroit Red Wings @ New Jersey Devils",
@@ -8906,9 +8970,9 @@
     "volume_fp": 2.09
    },
    "ex_stats_close": {
-    "open_interest_fp": 3763.89,
+    "open_interest_fp": 3763.9,
     "volume_24h_fp": 3891.25,
-    "volume_fp": 3893.34
+    "volume_fp": 4064.2
    },
    "first_play": false,
    "game": "San Jose vs Los Angeles: Spread",
@@ -9067,7 +9131,7 @@
    "ex_stats_close": {
     "open_interest_fp": 19261.84,
     "volume_24h_fp": 14950.75,
-    "volume_fp": 20364.75
+    "volume_fp": 20535.06
    },
    "first_play": false,
    "game": "Detroit vs New Jersey: Spread",
@@ -9118,9 +9182,9 @@
     "volume_fp": 7657.41
    },
    "ex_stats_close": {
-    "open_interest_fp": 22415.93,
+    "open_interest_fp": 22442.18,
     "volume_24h_fp": 18895.379999999997,
-    "volume_fp": 26550.21
+    "volume_fp": 26576.46
    },
    "first_play": false,
    "game": "San Jose vs Los Angeles",
@@ -9171,9 +9235,9 @@
     "volume_fp": 2051.4
    },
    "ex_stats_close": {
-    "open_interest_fp": 21653.22,
+    "open_interest_fp": 21680.21,
     "volume_24h_fp": 20751.5,
-    "volume_fp": 22729.329999999998
+    "volume_fp": 22756.32
    },
    "first_play": false,
    "game": "Toronto vs Dallas",
@@ -9224,9 +9288,9 @@
     "volume_fp": 2051.4
    },
    "ex_stats_close": {
-    "open_interest_fp": 21653.22,
+    "open_interest_fp": 21680.21,
     "volume_24h_fp": 20751.5,
-    "volume_fp": 22729.329999999998
+    "volume_fp": 22756.32
    },
    "first_play": false,
    "game": "Toronto vs Dallas",
@@ -9277,9 +9341,9 @@
     "volume_fp": 1641.44
    },
    "ex_stats_close": {
-    "open_interest_fp": 129232.16,
+    "open_interest_fp": 129250.56,
     "volume_24h_fp": 129577.0,
-    "volume_fp": 131084.24
+    "volume_fp": 131102.63999999998
    },
    "first_play": false,
    "game": "Detroit vs New Jersey",
@@ -9330,9 +9394,9 @@
     "volume_fp": 1641.44
    },
    "ex_stats_close": {
-    "open_interest_fp": 129232.16,
+    "open_interest_fp": 129250.56,
     "volume_24h_fp": 129577.0,
-    "volume_fp": 131084.24
+    "volume_fp": 131102.63999999998
    },
    "first_play": false,
    "game": "Detroit vs New Jersey",
@@ -9485,9 +9549,9 @@
     "volume_fp": 2.09
    },
    "ex_stats_close": {
-    "open_interest_fp": 3763.89,
+    "open_interest_fp": 3763.9,
     "volume_24h_fp": 3891.25,
-    "volume_fp": 3893.34
+    "volume_fp": 4064.2
    },
    "first_play": true,
    "game": "San Jose vs Los Angeles: Spread",
@@ -9646,8 +9710,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 153249.0,
-    "volume": 191236.0
+    "openInterest": 180049.0,
+    "volume": 241527.0
    },
    "first_play": true,
    "game": "San Jose Sharks @ Los Angeles Kings",
@@ -9899,8 +9963,8 @@
     "volume": 1570.0
    },
    "ex_stats_close": {
-    "openInterest": 263665.0,
-    "volume": 289429.0
+    "openInterest": 265009.0,
+    "volume": 290773.0
    },
    "first_play": true,
    "game": "Toronto Maple Leafs @ Dallas Stars",
@@ -9950,8 +10014,8 @@
     "volume": 13389.0
    },
    "ex_stats_close": {
-    "openInterest": 385255.0,
-    "volume": 410572.0
+    "openInterest": 386718.0,
+    "volume": 412035.0
    },
    "first_play": false,
    "game": "San Jose Sharks @ Los Angeles Kings",
@@ -10217,8 +10281,8 @@
     "volume": 13389.0
    },
    "ex_stats_close": {
-    "openInterest": 385255.0,
-    "volume": 410572.0
+    "openInterest": 386718.0,
+    "volume": 412035.0
    },
    "first_play": true,
    "game": "San Jose Sharks @ Los Angeles Kings",
@@ -10594,7 +10658,7 @@
    "ex_stats_close": {
     "open_interest_fp": 19261.84,
     "volume_24h_fp": 14950.75,
-    "volume_fp": 20364.75
+    "volume_fp": 20535.06
    },
    "first_play": false,
    "game": "Detroit vs New Jersey: Spread",
@@ -10645,9 +10709,9 @@
     "volume_fp": 7653.360000000001
    },
    "ex_stats_close": {
-    "open_interest_fp": 22415.93,
+    "open_interest_fp": 22442.18,
     "volume_24h_fp": 18895.379999999997,
-    "volume_fp": 26550.21
+    "volume_fp": 26576.46
    },
    "first_play": true,
    "game": "San Jose vs Los Angeles",
@@ -11403,8 +11467,8 @@
     "volume": 22911.0
    },
    "ex_stats_close": {
-    "openInterest": 430058.0,
-    "volume": 491650.0
+    "openInterest": 444901.0,
+    "volume": 509333.0
    },
    "first_play": true,
    "game": "Detroit Red Wings @ New Jersey Devils",
@@ -12924,8 +12988,8 @@
     "volume": 1570.0
    },
    "ex_stats_close": {
-    "openInterest": 263665.0,
-    "volume": 289429.0
+    "openInterest": 265009.0,
+    "volume": 290773.0
    },
    "first_play": true,
    "game": "Toronto Maple Leafs @ Dallas Stars",
@@ -13122,8 +13186,8 @@
     "volume": 1570.0
    },
    "ex_stats_close": {
-    "openInterest": 263665.0,
-    "volume": 289429.0
+    "openInterest": 265009.0,
+    "volume": 290773.0
    },
    "first_play": false,
    "game": "Toronto Maple Leafs @ Dallas Stars",
@@ -13222,8 +13286,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 153249.0,
-    "volume": 191236.0
+    "openInterest": 180049.0,
+    "volume": 241527.0
    },
    "first_play": true,
    "game": "San Jose Sharks @ Los Angeles Kings",
@@ -13422,8 +13486,8 @@
     "volume": 1570.0
    },
    "ex_stats_close": {
-    "openInterest": 263665.0,
-    "volume": 289429.0
+    "openInterest": 265009.0,
+    "volume": 290773.0
    },
    "first_play": true,
    "game": "Toronto Maple Leafs @ Dallas Stars",
@@ -13473,8 +13537,8 @@
     "volume": 22911.0
    },
    "ex_stats_close": {
-    "openInterest": 430058.0,
-    "volume": 491650.0
+    "openInterest": 444901.0,
+    "volume": 509333.0
    },
    "first_play": false,
    "game": "Detroit Red Wings @ New Jersey Devils",
@@ -13527,7 +13591,7 @@
    "ex_stats_close": {
     "open_interest_fp": 19261.84,
     "volume_24h_fp": 14950.75,
-    "volume_fp": 20364.75
+    "volume_fp": 20535.06
    },
    "first_play": false,
    "game": "Detroit vs New Jersey: Spread",
@@ -13578,9 +13642,9 @@
     "volume_fp": 1376.52
    },
    "ex_stats_close": {
-    "open_interest_fp": 129232.16,
+    "open_interest_fp": 129250.56,
     "volume_24h_fp": 129577.0,
-    "volume_fp": 131084.24
+    "volume_fp": 131102.63999999998
    },
    "first_play": true,
    "game": "Detroit vs New Jersey",
