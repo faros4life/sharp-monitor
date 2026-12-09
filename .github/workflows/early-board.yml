@@ -1,0 +1,33 @@
+name: early-board
+
+# Dec 9, 2026: ONE history replay, paper only (Muse's registration, Peter relayed the go). Board calls posted 2h+
+# before start where Pinnacle had not moved; Pinnacle-close CLV and units against the registered bar.
+# Manual only. contents: read, no commit, no email, no state written, no order, no switch. No OddsPapi key is
+# passed, so nothing can be billed: Pinnacle history comes from the shared cache only. Prints counts, units and
+# percentages only.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q cryptography
+      - name: Restore shared OddsPapi history cache (read only)
+        uses: actions/cache/restore@v4
+        with:
+          path: hcache
+          key: hcache-${{ github.run_id }}
+          restore-keys: hcache-
+      - name: Early Board replay (read-only, 0 credits)
+        env:
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+        run: python -u early_board.py
