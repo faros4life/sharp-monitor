@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 9, 2:20 AM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 14.
+Updated Wed Dec 9, 2:30 AM ET. This run: 2 new, 0 not confirmed, 0 pending. Open alerts: 16.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 9 2:30AM | NCAAB | Southeast Missouri State @ Southern Illinois | moneyline: Southern Illinois (0) | novig | $29k | -567 |  |  | +0.0c |  | pending |
+| Dec 9 2:30AM | NCAAB | Eastern Illinois @ Kansas City | moneyline: UMKC (0) | novig | $25k | -506 |  |  | +0.0c |  | pending |
 | Dec 9 2:00AM | TENNIS | Kouame vs Basile | moneyline: Kouame | kalshi | $34k | -400 |  |  | +0.0c |  | pending |
 | Dec 9 1:30AM | NCAAB | Robert Morris vs Duquesne | moneyline: Duquesne | kalshi | $27k | -525 |  |  | +0.0c |  | pending |
 | Dec 9 1:20AM | NCAAB | Washington St. vs Weber St. | moneyline: Washington St. | kalshi | $34k | -300 |  |  | +0.0c |  | pending |
@@ -208,5 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 2 10:20AM | NCAAB | UMBC vs Army | moneyline: Army | kalshi | $40k | -127 |  | ✅ | +0.0c |  | L |
 | Dec 2 10:00AM | NCAAB | Bowling Green vs Kent St. | moneyline: Kent St. | kalshi | $28k | -156 |  |  | +2.0c |  | W |
 | Dec 2 8:20AM | NCAAB | UMBC vs Army | moneyline: UMBC | kalshi | $30k | +127 | ✅ novig |  | +1.0c | yes | W |
-| Dec 2 8:20AM | NCAAB | Tulane vs Southern Miss | moneyline: Tulane | kalshi | $30k | +127 |  |  | +2.0c |  | W |
-| Dec 2 8:20AM | NCAAB | Harvard vs New Hampshire | moneyline: Harvard | kalshi | $41k | -170 | ✅ novig |  | +5.0c |  | L |
