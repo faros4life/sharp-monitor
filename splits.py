@@ -233,6 +233,48 @@ def is_dogs_spread(a):
     return _dogs_row_key(a) in _DOGS_SPREAD_KEYS
 
 
+# Dec 9 (Peter, 9:38 AM ET: "ok lets follow and report back to me"): LIQUIDITY OVERS $25-50k, paper. Found by roi_scan.py
+# (search through Nov 19: 173 plays +27.4u +0.16/play; unseen Nov 20 - Dec 8: 90 plays +17.9u +0.20/play; positive in
+# every league in both periods; not significant after the 29-candidate Holm correction). Same rule as the scan: the FIRST
+# total alert per game + side across Kalshi / Novig / ProphetX (main AND extra feeds - NCAAB lives in liquidity-extra),
+# and it plays only when that first alert is OVER with $25,000-49,999 of new money. NBA, NHL, NCAAF, NCAAB, NFL.
+LIQ_OVERS_BOOKS = ("kalshi", "novig", "prophetx")
+LIQ_OVERS_LEAGUES = ("NBA", "NHL", "NCAAF", "NCAAB", "NFL")
+_LIQ_OVERS_KEYS = None
+
+
+def liq_overs_keys(rows):
+    """Row keys of the qualifying Liquidity Overs plays in `rows` (both liquidity feeds). Pure."""
+    elig = sorted((x for x in rows if isinstance(x, dict) and not x.get("artifact") and not x.get("close_suspect")
+                   and str(x.get("book") or "").strip().lower() in LIQ_OVERS_BOOKS
+                   and x.get("league") in LIQ_OVERS_LEAGUES and x.get("market") == "total" and x.get("alerted_utc")),
+                  key=lambda x: x["alerted_utc"])
+    first = {}
+    for x in elig:
+        first.setdefault((x.get("league"), x.get("start_utc"), tuple(sorted(str(t) for t in (x.get("teams") or []))),
+                          str(x.get("side") or "").upper()), x)
+    out = set()
+    for x in first.values():
+        try:
+            nm = float(x.get("new_money") or 0)
+        except (TypeError, ValueError):
+            continue
+        if str(x.get("side") or "").upper() == "OVER" and 25000 <= nm < 50000:
+            out.add(_dogs_row_key(x))
+    return out
+
+
+def liq_overs_pool():
+    return [a for f in ("liquidity", "liquidity-extra") for a in load(os.path.join(f, "alerts.json"), "alerts")]
+
+
+def is_liq_over(a):
+    global _LIQ_OVERS_KEYS
+    if _LIQ_OVERS_KEYS is None:
+        _LIQ_OVERS_KEYS = liq_overs_keys(liq_overs_pool())
+    return _dogs_row_key(a) in _LIQ_OVERS_KEYS
+
+
 LIQ = [
     ("liq_totals_not_agree", "Liquidity totals, no sharp agree", "scan",
      "Liquidity main feed, market = total, sharp_agree empty, artifacts excluded, alerted from Oct 22 10:30 AM ET.",
@@ -283,9 +325,16 @@ LIQ = [
      "live. Paper only: DOGS goes live again only by Peter's decision after 50+ forward resulted plays meet the Nov 27 "
      "qualification standard. Reference since go-live (Nov 25 - Dec 8): 11-18, -5.91u, -0.20u/play, n=29.",
      is_dogs_spread, "units_flat"),
+    ("liq_overs", "Liquidity overs $25-50k (paper)", "scan",
+     "First total alert per game + side on Kalshi / Novig / ProphetX (both liquidity feeds) that is OVER with $25,000-49,999 "
+     "new money; NBA, NHL, NCAAF, NCAAB, NFL; follow the over, graded flat 1u at the alert price; one play per game. "
+     "Forward from Dec 9 9:40 AM ET (Peter: \"ok lets follow and report back to me\"). Paper only, judged on ROI. "
+     "Reference (roi_scan.py): through Nov 19 173 plays +0.16u/play; unseen Nov 20 - Dec 8 90 plays +0.20u/play.",
+     is_liq_over, "units_flat"),
 ]
 LIQ_START = {"liq_overnight": FWD, "liq_evening": FWD, **{k: "2026-10-28T04:00:00Z" for k in ("liq_nba_totals", "liq_nba_totals_under", "liq_nba_totals_quiet", "liq_nba_totals_4to12", "liq_nba_totals_small", "liq_nba_totals_evac", "liq_nba_price_band")},
-             "dogs_spreads": "2026-12-09T12:15:00Z"}   # time splits start at the Oct 26 registry start
+             "dogs_spreads": "2026-12-09T12:15:00Z", "liq_overs": "2026-12-09T14:40:00Z"}
+LIQ_EXTRA_POOL = {"liq_overs"}   # splits whose pool is BOTH liquidity feeds (the rest read the main feed only)   # time splits start at the Oct 26 registry start
 
 
 def load(path, key):
@@ -372,6 +421,8 @@ def main():
             start = (TIER[sid]["start"] if sid in TIER else FWD) if stream != "LIQ-MAIN" else LIQ_START.get(sid, LIQ_CLEAN)
             tf = TIMED.get(sid)
             pool = src
+            if stream == "LIQ-MAIN" and sid in LIQ_EXTRA_POOL:
+                pool = [a for a in liq_overs_pool() if not a.get("artifact")]
             if tf:   # time splits: entries with no usable time stay in the stream's record, out of this split - counted
                 ut = [a for a in src if et_hour(a, *tf) is None]
                 untimed[sid] = len(ut)
