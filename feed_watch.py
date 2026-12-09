@@ -216,13 +216,24 @@ def main():
     bad = evaluate(now, feed, liq, exe, credits_left, QUOTA, cause, health)
     # Dec 9 (Peter: "distinguish ZERO QUALIFYING TRIGGERS and UNABLE TO EVALUATE TRIGGERS"): per-lane data checks.
     # A lane watch failure is itself a warning - never a silent skip.
-    seen, status = prev.get("_lane_seen"), {}
+    seen, status, k12_sent = prev.get("_lane_seen"), {}, prev.get("_k12_sent") or []
     try:
         import lane_watch as lw
         alertable, seen, status = lw.step(now, prev.get("_lane_seen"), exec_logs(exe), registry_doc())
         bad.update(alertable)
         for line in lw.summary(status):
             print("  lane " + line)
+        try:   # Dec 9: 12K triggers the bot cannot price -> one MANUAL PLAY message each (Peter: "do what is smart")
+            import executor as ex
+            hd, _w = __import__("registry").read_json("holds/tracker_pending.json")
+            kmsgs, k12_sent = lw.k12_manual(now, lw._load("odds_screen.json"), lw._load(ex.DOGS_FEED, "alerts") or [],
+                                            (hd or {}).get("rows") or [], prev.get("_k12_sent"))
+            for t, b in kmsgs:
+                send(t, b)
+            if kmsgs:
+                print(f"  12K manual-play message(s) sent: {len(kmsgs)}")
+        except Exception as e:
+            bad["K12_MANUAL_ERROR"] = f"the 12K manual-play check could not run ({type(e).__name__})"
         os.makedirs(os.path.dirname(STATE) or ".", exist_ok=True)
         json.dump({"checked_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "lanes": status},
                   open(os.path.join(os.path.dirname(STATE) or ".", "lane_status.json"), "w"), indent=1)
@@ -234,7 +245,7 @@ def main():
     for k in cleared:
         send(*recover_text(k, prev[k], now + ET_OFF))
     os.makedirs(os.path.dirname(STATE) or ".", exist_ok=True)
-    json.dump(dict(bad, _lane_seen=seen or []), open(STATE, "w"))
+    json.dump(dict(bad, _lane_seen=seen or [], _k12_sent=k12_sent or []), open(STATE, "w"))
     print(f"feed watch: open conditions {sorted(bad)} | new {len(started)} | recovered {len(cleared)} | "
           f"credits_left known {credits_left is not None}")
     return 0
