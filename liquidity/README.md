@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 9, 10:12 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 13.
+Updated Wed Dec 9, 10:15 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 14.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,9 +10,10 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 9 10:15AM | NHL | San Jose vs Los Angeles: Spread | spread: NOT Los Angeles wins by over 1.5 goals | kalshi | $42k | -133 |  |  | +0.0c |  | pending |
 | Dec 9 7:05AM | NHL | Detroit vs New Jersey: Spread | spread: NOT New Jersey wins by over 1.5 goals | kalshi | $30k | -133 | ✅ novig |  | +0.0c |  | pending |
 | Dec 9 3:15AM | NBA | New York vs Charlotte | moneyline: Charlotte | kalshi | $27k | +212 |  |  | +2.0c |  | pending |
-| Dec 9 3:11AM | NBA | Detroit vs Philadelphia | moneyline: Detroit | kalshi | $38k | +150 |  |  | +0.0c |  | pending |
+| Dec 9 3:11AM | NBA | Detroit vs Philadelphia | moneyline: Detroit | kalshi | $38k | +150 |  |  | -1.0c |  | pending |
 | Dec 9 2:45AM | NBA | Indiana vs Washington | moneyline: Washington | kalshi | $33k | +170 |  |  | +0.0c |  | pending |
 | Dec 9 1:10AM | NBA | New York vs Charlotte | moneyline: New York | kalshi | $54k | -257 |  |  | -5.0c | yes | pending |
 | Dec 9 12:25AM | NFL | Minnesota vs New England | moneyline: Minnesota | kalshi | $305k | -223 | ✅ novig,prophetx |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 5 4:30PM | NFL | Buffalo Bills @ New England Patriots | moneyline: BUF (0) | novig | $27k | -413 | ✅ kalshi,prophetx |  | -1.0c | yes | L |
 | Dec 5 4:15PM | NHL | Dallas vs Vancouver: Spread | spread: NOT Dallas wins by over 1.5 goals | kalshi | $65k | +117 |  |  | -2.0c |  | L |
 | Dec 5 4:10PM | NFL | Miami vs Denver: Total Points | total: Over 36.5 points | kalshi | $97k | -100 | ✅ novig,prophetx |  | +3.0c | yes | W |
-| Dec 5 4:10PM | NCAAF | Montana vs Tarleton St. | moneyline: Tarleton St. | kalshi | $106k | -285 |  |  | +22.0c | yes | W |
