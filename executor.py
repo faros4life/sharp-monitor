@@ -1601,6 +1601,7 @@ def _k12_mirror_team(x):
 
 K12_SKIPS = collections.Counter()   # filled by k12_select: reason -> rows passed over this run
 K12_MISS = "TRIGGERED in band but no playable spread"
+K12_MISSES = []   # Dec 9: the trigger rows behind K12_MISS, for the lane watch's MANUAL PLAY alert (bookkeeping only)
 
 
 def k12_select(rows, now):
@@ -1619,6 +1620,7 @@ def k12_select(rows, now):
     elig.sort(key=lambda x: iso_t(x.get("alerted_utc")))
     out, taken, skipped = [], [], 0
     K12_SKIPS.clear()   # Dec 8: WHY rows were passed over, so the log can separate a real miss from routine repeats
+    K12_MISSES.clear()
     for x in elig:
         if not k12_qualifies(x):
             continue
@@ -1642,6 +1644,7 @@ def k12_select(rows, now):
         if spr is None:
             skipped += 1          # triggered, but no playable spread - never bet the ML instead
             K12_SKIPS[K12_MISS] += 1
+            K12_MISSES.append(x)
             continue
         out.append(dict(spr, k12_lead_min=round(lead, 1), k12_trigger_utc=x.get("alerted_utc"),
                         k12_spread_source=note,

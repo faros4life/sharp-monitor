@@ -32,6 +32,9 @@ import json
 import os
 import re
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+
+ET = ZoneInfo("America/New_York")
 
 SHARP_HORIZON_H = 6
 SHARP_MIN_GAMES = 2
@@ -338,6 +341,73 @@ def qualifying_today(now):
     except (OSError, ValueError):
         pass
     return q
+
+
+# ----------------------------------------------------------------------------------------------- 12K manual plays
+# Peter, Dec 9 ("do what is smart"): a 12K trigger that fires inside its band but has no spread print to price from is
+# not bet by the bot (pricing it another way would be a strategy change, frozen that morning). Instead Peter gets ONE
+# "12K MANUAL PLAY" message per trigger with every book's current spread for that team and Pinnacle's fair, so no
+# qualifying 12K trigger goes unseen. Skipped when he already holds the OTHER side (the bot would skip it too).
+def _toks(s):
+    import liquidity_monitor as lm
+    return lm.toks(str(s or ""), "NFL")
+
+
+def _same(a_teams, b_teams):
+    return all(any(_toks(t) & _toks(u) for u in b_teams) for t in a_teams)
+
+
+def k12_manual(now, odds, rows, holds, sent, k12_select=None):
+    """([(title, body)], sent keys to store). Pure given k12_select (the executor's, injected in tests)."""
+    if k12_select is None:
+        import executor as ex
+        ex.k12_select(rows, now)
+        misses = list(ex.K12_MISSES)
+    else:
+        misses = k12_select(rows, now)
+    keys, msgs = list(sent or []), []
+    for x in misses:
+        k = f"{x.get('alerted_utc')}|{x.get('game')}"
+        if k in keys:
+            continue
+        teams = [t for t in (x.get("teams") or []) if t] or [x.get("side")]
+        side = x.get("side") or ""
+        st = tp(x.get("start_utc"))
+        g = next((g for g in ((odds or {}).get("games") or []) if g.get("lg") == (x.get("league") or "NFL")
+                  and _same(teams, [g.get("away"), g.get("home")])
+                  and st and tp(g.get("start")) and abs((tp(g["start"]) - st).total_seconds()) < 6 * 3600), None)
+        held, opposite = [], False
+        for h in holds or []:
+            hg = [p.strip() for p in re.split(r"\s+(?:@|at|vs\.?|v)\s+", str(h.get("game") or ""), flags=re.I) if p.strip()]
+            if len(hg) == 2 and _same(teams, hg):
+                if _toks(side) & _toks(h.get("bet")):
+                    held.append(f"{h.get('bet')} ({h.get('book')})")
+                else:
+                    opposite = True
+        keys.append(k)
+        if opposite:
+            continue
+        name = side
+        quotes = []
+        if g:
+            name = next((t for t in (g.get("away"), g.get("home")) if _toks(t) & _toks(side)), side)
+            for b, lab in (("prophetx", "ProphetX"), ("novig", "Novig"), ("kalshi", "Kalshi"),
+                           ("polymarket_us", "Polymarket US"), ("hardrockbet", "Hard Rock")):
+                q = (((g.get("books") or {}).get(b) or {}).get("s") or {}).get(name)
+                if q:
+                    quotes.append(f"{lab} {q[0]:+g} {int(q[1]):+d}")
+            fair = (((g.get("fair") or {}).get("s") or {}).get(name))
+        else:
+            fair = None
+        when = st.astimezone(ET).strftime("%a %-I:%M %p ET") if st else "start unknown"
+        body = (f"12K triggered on {name} (NFL {x.get('game')}, {when}): $12k+ of moneyline money on all three exchanges. "
+                f"The bot cannot price the spread (no spread print in the feed), so it stays out - this one is yours if you "
+                f"want it.\nSpread now: " + (" | ".join(quotes) if quotes else "not on the odds screen yet")
+                + (f"\nPinnacle fair: {fair[0]:+g} {int(fair[1]):+d}" if fair else "")
+                + "\n12K unit: $200 to win."
+                + (f"\nYou already hold: {'; '.join(held)}." if held else ""))
+        msgs.append(("12K MANUAL PLAY", body))
+    return msgs, keys[-60:]
 
 
 def collect(now, exec_logs=(), reg=None, files=None):

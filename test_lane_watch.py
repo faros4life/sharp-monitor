@@ -137,5 +137,25 @@ _, _, stt = run(files(o=quiet, l=liq(n=1)), {})
 ck("no games soon and a quiet order book: lanes stay OK (not judged)", (stt["LANE 1"]["state"], stt["BOARD V4"]["state"]), ("OK", "OK"))
 ck("the bookkeeping key never reads as a recovered condition", fw.transitions({"_lane_seen": ["x"]}, {}), ({}, []))
 
+print("7. 12K manual play (Peter, Dec 9: 'do what is smart')")
+MISS = {"alerted_utc": "2026-12-09T05:25:02Z", "game": "Minnesota vs New England", "side": "Minnesota", "league": "NFL",
+        "teams": ["Minnesota", "New England"], "start_utc": "2026-12-11T01:15:00Z"}
+OD = {"games": [{"lg": "NFL", "away": "Minnesota Vikings", "home": "New England Patriots", "start": "2026-12-11T01:15:00Z",
+                 "books": {"novig": {"s": {"Minnesota Vikings": [-4.5, -102]}}, "prophetx": {"s": {"Minnesota Vikings": [-4.5, -101]}}},
+                 "fair": {"s": {"Minnesota Vikings": [-4.5, -102]}}}]}
+sel = lambda rows, now: [MISS]
+m, k = lw.k12_manual(NOW, OD, [], [], [], k12_select=sel)
+ck("a 12K trigger with no spread print sends one MANUAL PLAY", [t for t, _ in m], ["12K MANUAL PLAY"])
+ck("it lists every book's spread for the trigger team and Pinnacle fair",
+   all(x in m[0][1] for x in ("ProphetX -4.5 -101", "Novig -4.5 -102", "Pinnacle fair: -4.5 -102", "$200 to win")), True)
+ck("never repeated for the same trigger", lw.k12_manual(NOW, OD, [], [], k, k12_select=sel)[0], [])
+same = [{"game": "Minnesota Vikings @ New England Patriots", "bet": "Minnesota Vikings -4.5", "book": "Hard Rock"}]
+ck("a same-side hold is named in the message", "You already hold: Minnesota Vikings -4.5 (Hard Rock)" in
+   lw.k12_manual(NOW, OD, [], same, [], k12_select=sel)[0][0][1], True)
+opp = [{"game": "Minnesota Vikings @ New England Patriots", "bet": "New England Patriots +4.5", "book": "Hard Rock"}]
+ck("holding the OTHER side sends nothing (the bot would skip it too)", lw.k12_manual(NOW, OD, [], opp, [], k12_select=sel)[0], [])
+ck("a game not on the odds screen still alerts, saying so", "not on the odds screen yet" in
+   lw.k12_manual(NOW, {"games": []}, [], [], [], k12_select=sel)[0][0][1], True)
+
 print(f"\nPASS {len(OK)}   FAIL {len(BAD)}")
 raise SystemExit(1 if BAD else 0)
