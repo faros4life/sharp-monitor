@@ -76,6 +76,7 @@ WATCH_MAX = int(os.environ.get("BM_WATCH_MAX", "") or "20")
 # (HR1 alerts, the odds screen) reads. "hardrockbet_fl" came back EMPTY: from at least Dec 8 06:30 UTC every 5-minute
 # window showed Pinnacle lines and 0 Hard Rock lines, so BM1 could not flag (last flag Dec 7 00:55 UTC).
 HR = os.environ.get("BM_HR_BOOK", "") or "hardrockbet"
+LAST_WIN = {}   # Dec 9: the last 5-minute window's Pinnacle / both-books line counts, written to board_move_status.json
 SPORT = {"NBA": "basketball_nba", "NFL": "americanfootball_nfl", "NHL": "icehockey_nhl"}
 MARKETS = {"NBA": ("total",), "NFL": ("total",), "NHL": ("total", "moneyline")}
 # Dec 6 (Peter: "Can we find a place for tennis and mma?" -> "Go"): MMA has no price history in our OddsPapi plan, so
@@ -577,10 +578,12 @@ def run(minutes):
                   f"board alerts {len(alerts)}; calls {calls}, credits used {credits}, flags {new}; "
                   f"last 5 min: snapshots {seen['snaps']}, games with Pinnacle AND Hard Rock {len(seen['games_with_both'])}, "
                   f"Pinnacle lines {seen['pin_lines']}, lines both books quote {seen['shared_lines']}", flush=True)
-            seen = {"games_with_both": set(), "pin_lines": 0, "shared_lines": 0, "snaps": 0}
+            LAST_WIN.update(pinnacle_lines=seen["pin_lines"], lines_both_books=seen["shared_lines"],
+                            games_both_books=len(seen["games_with_both"]))   # Dec 9: into the status file, so an empty
+            seen = {"games_with_both": set(), "pin_lines": 0, "shared_lines": 0, "snaps": 0}   # Hard Rock feed shows
             if time.time() - last_status > 1800:                      # status on main every 30 minutes
                 write_status({"watching": len(events), "flags_this_run": new, "calls_this_run": calls,
-                              "credits_this_run": credits, "mma_capture": dict(mma)})
+                              "credits_this_run": credits, "mma_capture": dict(mma), "last_5min": dict(LAST_WIN)})
                 git_sync(f"{LANE}: status")
                 last_status = time.time()
         for eid, (lg, ev) in list(events.items()):

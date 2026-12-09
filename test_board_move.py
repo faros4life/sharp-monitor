@@ -162,6 +162,8 @@ ck("MMA: one call a minute for all events, Pinnacle + Hard Rock, fight winner", 
     'odds_get(f"/sports/{MMA_KEY}/odds", {"bookmakers": f"pinnacle,{HR}", "markets": "h2h"',
     'sm.archive_snapshot(f"bm1_{MMA_KEY}", iso(now), dm or [])')), True)
 ck("Dec 9: BM1 asks the feed for Hard Rock as 'hardrockbet' (the key that returns prices)", bm.HR, "hardrockbet")
+ck("Dec 9: the status file carries the last window's both-books line count (an empty Hard Rock feed is visible)",
+   '"last_5min": dict(LAST_WIN)' in src and "lines_both_books=seen[\"shared_lines\"]" in src, True)
 ck("MMA: on by default, BM_MMA=off turns it off", bm.MMA_CAPTURE and bm.MMA_KEY == "mma_mixed_martial_arts", True)
 ck("MMA: a capture error never stops the watcher", "mma[\"errors\"] += 1" in src, True)
 
