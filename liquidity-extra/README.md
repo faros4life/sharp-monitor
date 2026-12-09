@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 9, 3:50 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 28.
+Updated Wed Dec 9, 4:00 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 28.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -27,7 +27,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 9 7:40AM | NCAAB | UMass Lowell vs Sacred Heart | moneyline: UMass Lowell | kalshi | $35k | -144 |  |  | +6.0c |  | W |
 | Dec 9 7:20AM | NCAAB | Southeast Missouri St. vs Southern Illinois | moneyline: Southern Illinois | kalshi | $30k | -567 |  |  | +0.0c |  | pending |
 | Dec 9 2:30AM | NCAAB | Southeast Missouri State @ Southern Illinois | moneyline: Southern Illinois (0) | novig | $29k | -567 |  |  | +0.5c |  | pending |
-| Dec 9 2:30AM | NCAAB | Eastern Illinois @ Kansas City | moneyline: UMKC (0) | novig | $25k | -506 |  |  | +1.0c | yes | pending |
+| Dec 9 2:30AM | NCAAB | Eastern Illinois @ Kansas City | moneyline: UMKC (0) | novig | $25k | -506 |  |  | +0.5c | yes | pending |
 | Dec 9 2:00AM | TENNIS | Kouame vs Basile | moneyline: Kouame | kalshi | $34k | -400 |  |  | +2.0c | yes | W |
 | Dec 9 1:30AM | NCAAB | Robert Morris vs Duquesne | moneyline: Duquesne | kalshi | $27k | -525 |  |  | -1.0c |  | pending |
 | Dec 9 1:20AM | NCAAB | Washington St. vs Weber St. | moneyline: Washington St. | kalshi | $34k | -300 |  |  | +5.0c |  | pending |
