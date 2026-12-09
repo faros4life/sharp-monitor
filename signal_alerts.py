@@ -306,7 +306,15 @@ def main():
                     pushed_ok = False
                     print(f"  alert PUSH FAILED ({type(_pe).__name__}): {title[:50]}", flush=True)
             try:
-                ex.send(f"Bets signal: {title[:60]}", body + f"\n\n{tokn}")
+                # Dec 8 (Peter: "I don't want emails if not supposed to be live play"). The NBA UNDER lane is
+                # PAPER - its phone push has been off since Nov 1 - but its email kept arriving under the same
+                # "Bets signal:" subject as the actionable lanes, so a paper call read like a play to act on.
+                # The email cannot simply be dropped: it carries tokn and IS this lane's dedupe record (the
+                # gsearch above), so without it the same signal re-alerts every run. Subject only, so it is
+                # unmistakable and filterable; gsearch is X-GM-RAW full-text against the token in the BODY,
+                # so the record still matches and no past alert is orphaned.
+                ex.send(("Bets PAPER (no action): " if key.startswith("nbau|") else "Bets signal: ")
+                        + title[:60], body + f"\n\n{tokn}")
                 mailed = True
             except Exception as _se:
                 mailed = False
