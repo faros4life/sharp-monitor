@@ -1,19 +1,19 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 8, 10:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 19.
+Updated Tue Dec 8, 11:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 17.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 764-430 (-11.29u flat) | rule met: 202-122
+**Record:** 766-430 (-10.15u flat) | rule met: 203-122
 
-**Fade (paper, betting against the print):** 405-729 (+16.43u flat, after fees)
+**Fade (paper, betting against the print):** 405-731 (+14.43u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 8 9:10PM | NCAAB | Long Beach St. vs San Jose St.: Point Total | total: Over 145.5 points | kalshi | $34k | -104 |  | ✅ | +1.0c |  | pending |
 | Dec 8 7:00PM | NCAAB | Denver vs Kansas City | moneyline: Denver | kalshi | $33k | -178 |  |  | +19.0c | yes | pending |
 | Dec 8 6:30PM | NCAAB | Evansville vs Ball St. | moneyline: Ball St. | kalshi | $30k | -144 | ✅ novig | ✅ | +1.0c |  | L |
-| Dec 8 5:50PM | NCAAB | Nebraska @ Penn State | moneyline: NEB (0) | novig | $33k | -344 | ✅ kalshi,prophetx |  | -0.5c |  | pending |
+| Dec 8 5:50PM | NCAAB | Nebraska @ Penn State | moneyline: NEB (0) | novig | $33k | -344 | ✅ kalshi,prophetx |  | -0.5c |  | W |
 | Dec 8 5:50PM | NCAAB | Hofstra @ Columbia | moneyline: COLU (0) | novig | $26k | -203 | ✅ kalshi |  | -0.5c |  | L |
 | Dec 8 5:50PM | NCAAB | Boston University @ Saint Joseph's | moneyline: JOES (0) | novig | $32k | -441 |  |  | +0.5c |  | L |
 | Dec 8 5:20PM | NCAAB | Hofstra vs Columbia | moneyline: Columbia | kalshi | $34k | -203 | ✅ novig |  | +0.0c |  | L |
@@ -23,7 +23,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 8 1:00PM | NCAAB | Milwaukee vs South Dakota St.: Spread | spread: NOT South Dakota St. wins by over 6.5 points | kalshi | $33k | -127 |  |  | -4.0c |  | L |
 | Dec 8 11:20AM | NCAAB | South Dakota vs Montana | moneyline: Montana | kalshi | $45k | -194 | ✅ novig |  | +2.0c |  | pending |
 | Dec 8 10:40AM | NCAAB | Purdue vs Wisconsin | moneyline: Wisconsin | kalshi | $64k | -150 | ✅ novig |  | +0.0c |  | pending |
-| Dec 8 10:40AM | NCAAB | North Dakota St. vs Idaho | moneyline: Idaho | kalshi | $45k | -113 |  |  | +1.0c | yes | pending |
+| Dec 8 10:40AM | NCAAB | North Dakota St. vs Idaho | moneyline: Idaho | kalshi | $45k | -113 |  |  | +1.0c | yes | W |
 | Dec 8 10:20AM | NCAAB | University at Albany vs Cornell | moneyline: University | kalshi | $26k | +525 |  |  | -10.0c | yes | pending |
 | Dec 8 9:40AM | NCAAB | Queens University vs Colorado St. | moneyline: Colorado St. | kalshi | $25k | -525 |  |  | +1.0c |  | pending |
 | Dec 8 2:30AM | NCAAB | Long Beach State @ San Jose State | moneyline: SJSU (0) | novig | $27k | -456 | ✅ kalshi |  | -4.0c | yes | pending |
