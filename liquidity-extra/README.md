@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 8, 11:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 12.
+Updated Wed Dec 9, 12:00 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 11.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 769-432 (-11.25u flat) | rule met: 203-124
+**Record:** 769-433 (-12.25u flat) | rule met: 203-124
 
-**Fade (paper, betting against the print):** 407-734 (+14.50u flat, after fees)
+**Fade (paper, betting against the print):** 408-734 (+19.40u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -24,7 +24,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 8 11:20AM | NCAAB | South Dakota vs Montana | moneyline: Montana | kalshi | $45k | -194 | ✅ novig |  | +2.0c |  | L |
 | Dec 8 10:40AM | NCAAB | Purdue vs Wisconsin | moneyline: Wisconsin | kalshi | $64k | -150 | ✅ novig |  | +0.0c |  | L |
 | Dec 8 10:40AM | NCAAB | North Dakota St. vs Idaho | moneyline: Idaho | kalshi | $45k | -113 |  |  | +1.0c | yes | W |
-| Dec 8 10:20AM | NCAAB | University at Albany vs Cornell | moneyline: University | kalshi | $26k | +525 |  |  | -10.0c | yes | pending |
+| Dec 8 10:20AM | NCAAB | University at Albany vs Cornell | moneyline: University | kalshi | $26k | +525 |  |  | -10.0c | yes | L |
 | Dec 8 9:40AM | NCAAB | Queens University vs Colorado St. | moneyline: Colorado St. | kalshi | $25k | -525 |  |  | +1.0c |  | W |
 | Dec 8 2:30AM | NCAAB | Long Beach State @ San Jose State | moneyline: SJSU (0) | novig | $27k | -456 | ✅ kalshi |  | -4.0c | yes | pending |
 | Dec 8 2:30AM | NCAAB | USC @ San Diego | moneyline: USC (0) | novig | $28k | -525 | ✅ kalshi |  | +0.0c | yes | pending |
