@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 9, 5:10 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 27.
+Updated Wed Dec 9, 5:11 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 27.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -12,7 +12,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 9 4:55PM | NHL | Detroit Red Wings @ New Jersey Devils | moneyline: NJD (0) | novig | $29k | -178 | ✅ prophetx |  | +0.0c | yes | pending |
 | Dec 9 4:45PM | NHL | Boston vs Tampa Bay | moneyline: Tampa Bay | kalshi | $26k | -138 |  |  | +0.0c |  | pending |
-| Dec 9 4:11PM | NBA | Utah vs Los Angeles L | moneyline: Los Angeles L | kalshi | $33k | -335 |  |  | +0.0c |  | pending |
+| Dec 9 4:11PM | NBA | Utah vs Los Angeles L | moneyline: Los Angeles L | kalshi | $33k | -335 |  |  | -1.0c |  | pending |
 | Dec 9 2:45PM | NFL | Minnesota vs New England: Spread | spread: Minnesota wins by over 4.5 points | kalshi | $104k | -104 | ✅ novig |  | +0.0c |  | pending |
 | Dec 9 1:15PM | NBA | Chicago vs Orlando | moneyline: Orlando | kalshi | $35k | -300 |  |  | +0.0c | yes | pending |
 | Dec 9 12:35PM | NHL | Edmonton vs Buffalo | moneyline: Edmonton | kalshi | $28k | -113 |  |  | +0.0c | yes | pending |
