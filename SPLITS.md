@@ -1,4 +1,4 @@
-# Paper splits (updated 2026-12-09T12:14:39Z)
+# Paper splits (updated 2026-12-09T12:34:40Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
@@ -29,6 +29,7 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 | NBA liquidity totals - $25-50k prints | scan | 2026-10-28 | 118-83-0 | +30.56 | +0.152 |  | ELIGIBLE at next review |
 | NBA liquidity totals - evacuation | scan | 2026-10-28 | 47-48-0 | -2.52 | -0.027 |  | CLOSED |
 | NBA liquidity, price -129..-105 | scan | 2026-10-28 | 154-148-0 | -8.52 | -0.028 |  | OPEN |
+| DOGS spreads only (paper) | scan | 2026-12-09 | 0-0-0 | +0.00 |  |  | OPEN |
 
 **All-history reference (every resulted play in the feed, not forward; read only):** Tier 2 core (paper) 34-34-0, -4.95u (-0.073/play); Evening sends, ex-Hard Rock 39-30-0, +3.97u (+0.058/play); Muted midday (11 AM-2 PM ET) 197-166-0, +9.54u (+0.026/play); Liquidity overnight (12-5 AM ET) 270-182-0, -4.86u (-0.011/play); Liquidity evening (5-8 PM ET) 508-436-0, -45.76u (-0.048/play)
 
@@ -81,3 +82,4 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 - **NBA liquidity totals - $25-50k prints** (scan; promote >= 30 forward resulted AND >= +0.10u/play; kill >= 30 resulted at <= -0.1u/play -> CLOSED): liq_nba_totals with new_money under $50,000 (history: +0.28/play). Lens on the lane.
 - **NBA liquidity totals - evacuation** (scan; promote >= 30 forward resulted AND >= +0.10u/play; kill >= 30 resulted at <= -0.1u/play -> CLOSED): liq_nba_totals where the trigger book's new_other_side < 0 (money left the other side). Registered by Muse Oct 27.
 - **NBA liquidity, price -129..-105** (scan; promote >= 30 forward resulted AND >= +0.10u/play; kill >= 30 resulted at <= -0.1u/play -> CLOSED): LIQ-MAIN NBA, any market, price_american -129 to -105 (history: 50-29, +0.20/play). Registered Oct 27.
+- **DOGS spreads only (paper)** (scan; promote >= 30 forward resulted AND >= +0.10u/play; kill >= 30 resulted at <= -0.1u/play -> CLOSED): DOGS trigger (first print, dog +100 or longer, $25-50k new money, no sharp tag) on SPREADS only, graded flat 1u at the print price, one play per game/side/line across venues. Forward from Dec 9 7:15 AM ET, when Peter paused DOGS live. Paper only: DOGS goes live again only by Peter's decision after 50+ forward resulted plays meet the Nov 27 qualification standard. Reference since go-live (Nov 25 - Dec 8): 11-18, -5.91u, -0.20u/play, n=29.

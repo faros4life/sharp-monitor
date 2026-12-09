@@ -747,6 +747,27 @@
    "u_per_play": -0.028,
    "true_close_value_pct": null,
    "true_close_n": 0
+  },
+  {
+   "id": "dogs_spreads",
+   "name": "DOGS spreads only (paper)",
+   "type": "scan",
+   "stream": "LIQ-MAIN",
+   "definition": "DOGS trigger (first print, dog +100 or longer, $25-50k new money, no sharp tag) on SPREADS only, graded flat 1u at the print price, one play per game/side/line across venues. Forward from Dec 9 7:15 AM ET, when Peter paused DOGS live. Paper only: DOGS goes live again only by Peter's decision after 50+ forward resulted plays meet the Nov 27 qualification standard. Reference since go-live (Nov 25 - Dec 8): 11-18, -5.91u, -0.20u/play, n=29.",
+   "start_utc": "2026-12-09T12:15:00Z",
+   "promotion_bar": ">= 30 forward resulted AND >= +0.10u/play",
+   "kill_bar": ">= 30 resulted at <= -0.1u/play -> CLOSED",
+   "status": "OPEN",
+   "closed_utc": null,
+   "plays": 0,
+   "resulted": 0,
+   "W": 0,
+   "L": 0,
+   "P": 0,
+   "units": 0,
+   "u_per_play": null,
+   "true_close_value_pct": null,
+   "true_close_n": 0
   }
  ],
  "prophetx_tripwire": {
@@ -774,5 +795,5 @@
   "liq_evening": 0
  },
  "resulted_rule": "resulted = result W, L or P with a unit value (pushes count as 0u); liquidity artifacts excluded; pending and ungraded plays do not count",
- "updated_utc": "2026-12-09T12:14:39Z"
+ "updated_utc": "2026-12-09T12:34:40Z"
 }
