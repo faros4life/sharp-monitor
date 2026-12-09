@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 9, 7:50 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 18.
+Updated Wed Dec 9, 8:00 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 18.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 9 7:40AM | NCAAB | UMass Lowell vs Sacred Heart | moneyline: UMass Lowell | kalshi | $35k | -144 |  |  | +0.0c |  | pending |
+| Dec 9 7:40AM | NCAAB | UMass Lowell vs Sacred Heart | moneyline: UMass Lowell | kalshi | $35k | -144 |  |  | +1.0c |  | pending |
 | Dec 9 7:20AM | NCAAB | Southeast Missouri St. vs Southern Illinois | moneyline: Southern Illinois | kalshi | $30k | -567 |  |  | +0.0c |  | pending |
 | Dec 9 2:30AM | NCAAB | Southeast Missouri State @ Southern Illinois | moneyline: Southern Illinois (0) | novig | $29k | -567 |  |  | +0.5c |  | pending |
 | Dec 9 2:30AM | NCAAB | Eastern Illinois @ Kansas City | moneyline: UMKC (0) | novig | $25k | -506 |  |  | +0.0c |  | pending |
