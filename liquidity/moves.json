@@ -1,6 +1,50 @@
 {
  "moves": [
   {
+   "alerted_utc": "2026-12-09T03:00:05Z",
+   "bar": false,
+   "best_price": 0.47,
+   "best_price_book": "novig",
+   "book": "novig",
+   "close_price": 0.47,
+   "clv_cents": 0.0,
+   "date": "2026-12-09",
+   "dir": "RAISE",
+   "ex_stats": {
+    "openInterest": 0.0,
+    "volume": 0.0
+   },
+   "first_play": false,
+   "game": "San Jose Sharks @ Los Angeles Kings",
+   "key": "novig|{\"market_id\": \"01a25677-fed9-7e12-a116-abf406925e3c\", \"outcome_id\": \"01a25677-fed9-7e12-a116-ac0f18cd4218\"}",
+   "lead_min": 1410,
+   "league": "NHL",
+   "league_x": 0.19,
+   "line": 6.5,
+   "market": "total",
+   "normal_4h": 919,
+   "now": 2572,
+   "other_side_now": 4829,
+   "paper_only": true,
+   "price": 0.47,
+   "price_american": 113,
+   "ref": {
+    "market_id": "01a25677-fed9-7e12-a116-abf406925e3c",
+    "outcome_id": "01a25677-fed9-7e12-a116-ac0f18cd4218"
+   },
+   "result": null,
+   "side": "OVER",
+   "side_label": "Over 6.5 (6.5)",
+   "side_raw": "OVER",
+   "start_utc": "2026-12-10T02:30:00Z",
+   "teams": [
+    "San Jose Sharks",
+    "Los Angeles Kings"
+   ],
+   "units_flat": null,
+   "x": 2.8
+  },
+  {
    "alerted_utc": "2026-12-09T02:54:59Z",
    "bar": false,
    "best_price": 0.3567,
@@ -117,6 +161,8 @@
    "other_side_now": 1282,
    "paper_only": true,
    "price": 0.54,
+   "price_after_15m": 0.54,
+   "price_after_15m_book": "novig",
    "price_american": -117,
    "ref": {
     "market_id": "01a25677-fed9-7e12-a116-abf406925e3c",
@@ -127,6 +173,7 @@
    "side_label": "Under 6.5 (6.5)",
    "side_raw": "UNDER",
    "start_utc": "2026-12-10T02:30:00Z",
+   "still_actionable": true,
    "teams": [
     "San Jose Sharks",
     "Los Angeles Kings"
@@ -140,8 +187,8 @@
    "best_price": 0.5355,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5349,
-   "clv_cents": 0.4,
+   "close_price": 0.5327,
+   "clv_cents": 0.2,
    "date": "2026-12-09",
    "dir": "RAISE",
    "ex_stats": null,
@@ -1648,6 +1695,7 @@
    },
    "first_play": false,
    "game": "Boston Celtics @ Atlanta Hawks",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a249b6-c6b7-7c00-998e-c2634d5216c9\", \"outcome_id\": \"01a249b6-c6b7-7c00-998e-c288b10a7226\"}",
    "lead_min": 275,
    "league": "NBA",
@@ -1666,8 +1714,9 @@
     "market_id": "01a249b6-c6b7-7c00-998e-c2634d5216c9",
     "outcome_id": "01a249b6-c6b7-7c00-998e-c288b10a7226"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Boston Celtics",
    "side_label": "BOS -5.5 (5.5)",
    "side_raw": 0,
@@ -1677,7 +1726,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": 1.04,
    "x": 2.14
   },
   {
@@ -1693,6 +1742,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Boston Celtics at Atlanta Hawks",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 217.0, \"px_event\": 1704803154, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 279,
    "league": "NBA",
@@ -1713,8 +1763,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "OVER",
    "side_label": "over 217 (217)",
    "side_raw": "OVER",
@@ -1724,7 +1775,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 5.02
   },
   {
@@ -1740,6 +1791,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Boston Celtics at Atlanta Hawks",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 217.0, \"px_event\": 1704803154, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 279,
    "league": "NBA",
@@ -1760,8 +1812,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "UNDER",
    "side_label": "under 217 (217)",
    "side_raw": "UNDER",
@@ -1771,7 +1824,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": 0.99,
    "x": 6.03
   },
   {
@@ -1949,9 +2002,9 @@
     "volume_fp": 5553.67
    },
    "ex_stats_close": {
-    "open_interest_fp": 5736.77,
-    "volume_24h_fp": 5937.41,
-    "volume_fp": 5965.61
+    "open_interest_fp": 5881.77,
+    "volume_24h_fp": 6082.41,
+    "volume_fp": 6110.61
    },
    "first_play": false,
    "game": "Detroit vs New Jersey: Spread",
@@ -2251,6 +2304,7 @@
    },
    "first_play": false,
    "game": "Boston Celtics @ Atlanta Hawks",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24a01-6600-7632-8c2c-ae333ccf1b05\", \"outcome_id\": \"01a24a01-6600-7632-8c2c-ae403be836fc\"}",
    "lead_min": 375,
    "league": "NBA",
@@ -2269,8 +2323,9 @@
     "market_id": "01a24a01-6600-7632-8c2c-ae333ccf1b05",
     "outcome_id": "01a24a01-6600-7632-8c2c-ae403be836fc"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "OVER",
    "side_label": "Over 217.5 (217.5)",
    "side_raw": "OVER",
@@ -2280,7 +2335,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.39
   },
   {
@@ -2317,7 +2372,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Pittsburgh Penguins",
    "side_label": "Pittsburgh Penguins",
    "side_raw": 1,
@@ -2389,6 +2444,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Boston Celtics at Atlanta Hawks",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 217.0, \"px_event\": 1704803154, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 405,
    "league": "NBA",
@@ -2409,8 +2465,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "OVER",
    "side_label": "over 217 (217)",
    "side_raw": "OVER",
@@ -2420,7 +2477,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.42
   },
   {
@@ -2436,6 +2493,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Boston Celtics at Atlanta Hawks",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 217.0, \"px_event\": 1704803154, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 405,
    "league": "NBA",
@@ -2456,8 +2514,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "UNDER",
    "side_label": "under 217 (217)",
    "side_raw": "UNDER",
@@ -2467,7 +2526,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": 0.98,
    "x": 0.38
   },
   {
@@ -2847,6 +2906,7 @@
    },
    "first_play": false,
    "game": "Boston Celtics @ Atlanta Hawks",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24a01-6600-7632-8c2c-ae333ccf1b05\", \"outcome_id\": \"01a24a01-6600-7632-8c2c-ae5ed1312f69\"}",
    "lead_min": 445,
    "league": "NBA",
@@ -2865,8 +2925,9 @@
     "market_id": "01a24a01-6600-7632-8c2c-ae333ccf1b05",
     "outcome_id": "01a24a01-6600-7632-8c2c-ae5ed1312f69"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "UNDER",
    "side_label": "Under 217.5 (217.5)",
    "side_raw": "UNDER",
@@ -2876,7 +2937,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": 1.02,
    "x": 2.27
   },
   {
@@ -3160,9 +3221,9 @@
     "volume_fp": 5438.81
    },
    "ex_stats_close": {
-    "open_interest_fp": 5736.77,
-    "volume_24h_fp": 5937.41,
-    "volume_fp": 5965.61
+    "open_interest_fp": 5881.77,
+    "volume_24h_fp": 6082.41,
+    "volume_fp": 6110.61
    },
    "first_play": false,
    "game": "Detroit vs New Jersey: Spread",
@@ -3213,9 +3274,9 @@
     "volume_fp": 7657.41
    },
    "ex_stats_close": {
-    "open_interest_fp": 8200.310000000001,
-    "volume_24h_fp": 3458.71,
-    "volume_fp": 9737.89
+    "open_interest_fp": 8230.57,
+    "volume_24h_fp": 3491.92,
+    "volume_fp": 9768.15
    },
    "first_play": false,
    "game": "San Jose vs Los Angeles",
@@ -3266,9 +3327,9 @@
     "volume_fp": 2051.4
    },
    "ex_stats_close": {
-    "open_interest_fp": 2591.0899999999997,
-    "volume_24h_fp": 1549.3999999999999,
-    "volume_fp": 2961.71
+    "open_interest_fp": 2596.2599999999998,
+    "volume_24h_fp": 1652.1,
+    "volume_fp": 2966.88
    },
    "first_play": false,
    "game": "Toronto vs Dallas",
@@ -3319,9 +3380,9 @@
     "volume_fp": 2051.4
    },
    "ex_stats_close": {
-    "open_interest_fp": 2591.0899999999997,
-    "volume_24h_fp": 1549.3999999999999,
-    "volume_fp": 2961.71
+    "open_interest_fp": 2596.2599999999998,
+    "volume_24h_fp": 1652.1,
+    "volume_fp": 2966.88
    },
    "first_play": false,
    "game": "Toronto vs Dallas",
@@ -3372,9 +3433,9 @@
     "volume_fp": 1641.44
    },
    "ex_stats_close": {
-    "open_interest_fp": 7295.42,
-    "volume_24h_fp": 6447.5,
-    "volume_fp": 7460.43
+    "open_interest_fp": 7964.99,
+    "volume_24h_fp": 6502.7,
+    "volume_fp": 8130.0
    },
    "first_play": false,
    "game": "Detroit vs New Jersey",
@@ -3425,9 +3486,9 @@
     "volume_fp": 1641.44
    },
    "ex_stats_close": {
-    "open_interest_fp": 7295.42,
-    "volume_24h_fp": 6447.5,
-    "volume_fp": 7460.43
+    "open_interest_fp": 7964.99,
+    "volume_24h_fp": 6502.7,
+    "volume_fp": 8130.0
    },
    "first_play": false,
    "game": "Detroit vs New Jersey",
@@ -3798,6 +3859,7 @@
    },
    "first_play": false,
    "game": "Boston Celtics @ Atlanta Hawks",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a249b6-c6b7-7c00-998e-c2634d5216c9\", \"outcome_id\": \"01a249b6-c6b7-7c00-998e-c277d31b437f\"}",
    "lead_min": 509,
    "league": "NBA",
@@ -3816,8 +3878,9 @@
     "market_id": "01a249b6-c6b7-7c00-998e-c2634d5216c9",
     "outcome_id": "01a249b6-c6b7-7c00-998e-c277d31b437f"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Atlanta Hawks",
    "side_label": "ATL +5.5 (5.5)",
    "side_raw": 1,
@@ -3827,7 +3890,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.03
   },
   {
@@ -3864,7 +3927,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "OVER",
    "side_label": "over 6.5 (6.5)",
    "side_raw": "OVER",
@@ -3911,7 +3974,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "UNDER",
    "side_label": "under 6.5 (6.5)",
    "side_raw": "UNDER",
@@ -3958,7 +4021,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "OVER",
    "side_label": "over 6 (6)",
    "side_raw": "OVER",
@@ -4214,6 +4277,7 @@
     "outcome_id": "01a2518d-4434-76f0-b5f4-4bad6985201f"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 6.5 (6.5)",
    "side_raw": "UNDER",
@@ -4265,6 +4329,7 @@
     "outcome_id": "01a2518d-4434-76f0-b5f4-4b905fd3ab20"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 6.5 (6.5)",
    "side_raw": "OVER",
@@ -4349,6 +4414,7 @@
    },
    "first_play": false,
    "game": "Boston Celtics @ Atlanta Hawks",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a249b6-c6b7-7c00-998e-c2634d5216c9\", \"outcome_id\": \"01a249b6-c6b7-7c00-998e-c288b10a7226\"}",
    "lead_min": 604,
    "league": "NBA",
@@ -4367,8 +4433,9 @@
     "market_id": "01a249b6-c6b7-7c00-998e-c2634d5216c9",
     "outcome_id": "01a249b6-c6b7-7c00-998e-c288b10a7226"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Boston Celtics",
    "side_label": "BOS -5.5 (5.5)",
    "side_raw": 0,
@@ -4378,7 +4445,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": 1.0,
    "x": 0.33
   },
   {
@@ -4577,7 +4644,7 @@
     "outcome_id": "01a25184-1cd8-7621-956c-749a1504e5cb"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "UNDER",
    "side_label": "Under 6.5 (6.5)",
    "side_raw": "UNDER",
@@ -4629,7 +4696,7 @@
     "outcome_id": "01a25184-1cd8-7621-956c-7484814d72ce"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "OVER",
    "side_label": "Over 6.5 (6.5)",
    "side_raw": "OVER",
@@ -4658,9 +4725,9 @@
     "volume_fp": 5166.15
    },
    "ex_stats_close": {
-    "open_interest_fp": 5736.77,
-    "volume_24h_fp": 5937.41,
-    "volume_fp": 5965.61
+    "open_interest_fp": 5881.77,
+    "volume_24h_fp": 6082.41,
+    "volume_fp": 6110.61
    },
    "first_play": false,
    "game": "Detroit vs New Jersey: Spread",
@@ -4711,9 +4778,9 @@
     "volume_fp": 7653.360000000001
    },
    "ex_stats_close": {
-    "open_interest_fp": 8200.310000000001,
-    "volume_24h_fp": 3458.71,
-    "volume_fp": 9737.89
+    "open_interest_fp": 8230.57,
+    "volume_24h_fp": 3491.92,
+    "volume_fp": 9768.15
    },
    "first_play": true,
    "game": "San Jose vs Los Angeles",
@@ -4904,6 +4971,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Anaheim Ducks at Ottawa Senators",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 6.5, \"px_event\": 1704803820, \"px_market\": 412, \"side\": \"UNDER\"}",
    "lead_min": 682,
    "league": "NHL",
@@ -4924,8 +4992,9 @@
     "px_market": 412,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "UNDER",
    "side_label": "under 6.5 (6.5)",
    "side_raw": "UNDER",
@@ -4935,7 +5004,7 @@
     "Anaheim Ducks",
     "Ottawa Senators"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 3.69
   },
   {
@@ -4951,6 +5020,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Boston Celtics at Atlanta Hawks",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 216.5, \"px_event\": 1704803154, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 689,
    "league": "NBA",
@@ -4971,8 +5041,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "OVER",
    "side_label": "over 216.5 (216.5)",
    "side_raw": "OVER",
@@ -4982,7 +5053,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.33
   },
   {
@@ -4998,6 +5069,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Boston Celtics at Atlanta Hawks",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 216.5, \"px_event\": 1704803154, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 689,
    "league": "NBA",
@@ -5018,8 +5090,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "UNDER",
    "side_label": "under 216.5 (216.5)",
    "side_raw": "UNDER",
@@ -5029,7 +5102,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": 0.96,
    "x": 0.31
   },
   {
@@ -5122,7 +5195,7 @@
     "outcome_id": "01a248bf-b2ad-7883-8b16-b03b67faece6"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "Florida Panthers",
    "side_label": "FLA (0)",
    "side_raw": 1,
@@ -5224,7 +5297,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Pittsburgh Penguins",
    "side_label": "Pittsburgh Penguins",
    "side_raw": 1,
@@ -5363,6 +5436,7 @@
     "side": "OVER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "over 6 (6)",
    "side_raw": "OVER",
@@ -5695,6 +5769,7 @@
     "side": "UNDER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "under 6 (6)",
    "side_raw": "UNDER",
@@ -5741,7 +5816,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "OVER",
    "side_label": "over 6.5 (6.5)",
    "side_raw": "OVER",
@@ -5788,7 +5863,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "UNDER",
    "side_label": "under 6.5 (6.5)",
    "side_raw": "UNDER",
@@ -5835,7 +5910,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "OVER",
    "side_label": "over 6 (6)",
    "side_raw": "OVER",
@@ -5882,7 +5957,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "UNDER",
    "side_label": "under 6 (6)",
    "side_raw": "UNDER",
@@ -5929,7 +6004,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "OVER",
    "side_label": "over 6 (6)",
    "side_raw": "OVER",
@@ -5976,7 +6051,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "UNDER",
    "side_label": "under 6 (6)",
    "side_raw": "UNDER",
@@ -6002,6 +6077,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Philadelphia Flyers at Winnipeg Jets",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 6.0, \"px_event\": 1704803848, \"px_market\": 412, \"side\": \"OVER\"}",
    "lead_min": 739,
    "league": "NHL",
@@ -6022,8 +6098,9 @@
     "px_market": 412,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "OVER",
    "side_label": "over 6 (6)",
    "side_raw": "OVER",
@@ -6033,7 +6110,7 @@
     "Philadelphia Flyers",
     "Winnipeg Jets"
    ],
-   "units_flat": null,
+   "units_flat": 0.99,
    "x": 2.88
   },
   {
@@ -6049,6 +6126,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Philadelphia Flyers at Winnipeg Jets",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 6.0, \"px_event\": 1704803848, \"px_market\": 412, \"side\": \"UNDER\"}",
    "lead_min": 739,
    "league": "NHL",
@@ -6069,8 +6147,9 @@
     "px_market": 412,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "UNDER",
    "side_label": "under 6 (6)",
    "side_raw": "UNDER",
@@ -6080,7 +6159,7 @@
     "Philadelphia Flyers",
     "Winnipeg Jets"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.24
   },
   {
@@ -6347,6 +6426,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Nashville Predators",
    "side_label": "Nashville Predators",
    "side_raw": 0,
@@ -6393,6 +6473,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Calgary Flames",
    "side_label": "Calgary Flames",
    "side_raw": 1,
@@ -6439,7 +6520,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "New York Rangers",
    "side_label": "New York Rangers",
    "side_raw": 0,
@@ -6486,7 +6567,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "Boston Bruins",
    "side_label": "Boston Bruins",
    "side_raw": 0,
@@ -6533,7 +6614,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "Vegas Golden Knights",
    "side_label": "Vegas Golden Knights",
    "side_raw": 0,
@@ -6580,7 +6661,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 10,
+   "settle_tries": 11,
    "side": "Montreal Canadiens",
    "side_label": "Montreal Canadiens",
    "side_raw": 1,
@@ -6606,6 +6687,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Philadelphia Flyers at Winnipeg Jets",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704803848, \"px_market\": 406, \"side\": \"0\"}",
    "lead_min": 739,
    "league": "NHL",
@@ -6626,8 +6708,9 @@
     "px_market": 406,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Philadelphia Flyers",
    "side_label": "Philadelphia Flyers",
    "side_raw": 0,
@@ -6637,7 +6720,7 @@
     "Philadelphia Flyers",
     "Winnipeg Jets"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.58
   },
   {
@@ -6653,6 +6736,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Philadelphia Flyers at Winnipeg Jets",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704803848, \"px_market\": 406, \"side\": \"1\"}",
    "lead_min": 739,
    "league": "NHL",
@@ -6673,8 +6757,9 @@
     "px_market": 406,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Winnipeg Jets",
    "side_label": "Winnipeg Jets",
    "side_raw": 1,
@@ -6684,7 +6769,7 @@
     "Philadelphia Flyers",
     "Winnipeg Jets"
    ],
-   "units_flat": null,
+   "units_flat": 0.77,
    "x": 2.52
   },
   {
@@ -6700,6 +6785,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Anaheim Ducks at Ottawa Senators",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 6.5, \"px_event\": 1704803820, \"px_market\": 412, \"side\": \"OVER\"}",
    "lead_min": 749,
    "league": "NHL",
@@ -6720,8 +6806,9 @@
     "px_market": 412,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "OVER",
    "side_label": "over 6.5 (6.5)",
    "side_raw": "OVER",
@@ -6731,7 +6818,7 @@
     "Anaheim Ducks",
     "Ottawa Senators"
    ],
-   "units_flat": null,
+   "units_flat": 0.98,
    "x": 3.12
   },
   {
@@ -6747,6 +6834,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Boston Celtics at Atlanta Hawks",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 5.0, \"px_event\": 1704803154, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 749,
    "league": "NBA",
@@ -6767,8 +6855,9 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Boston Celtics",
    "side_label": "Boston Celtics -5 (-5)",
    "side_raw": 0,
@@ -6778,7 +6867,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": 0.87,
    "x": 3.34
   },
   {
@@ -6794,6 +6883,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Boston Celtics at Atlanta Hawks",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 5.0, \"px_event\": 1704803154, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 749,
    "league": "NBA",
@@ -6814,8 +6904,9 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Atlanta Hawks",
    "side_label": "Atlanta Hawks +5 (+5)",
    "side_raw": 1,
@@ -6825,7 +6916,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 3.05
   },
   {
@@ -6841,6 +6932,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Anaheim Ducks at Ottawa Senators",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704803820, \"px_market\": 406, \"side\": \"1\"}",
    "lead_min": 749,
    "league": "NHL",
@@ -6861,8 +6953,9 @@
     "px_market": 406,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Ottawa Senators",
    "side_label": "Ottawa Senators",
    "side_raw": 1,
@@ -6872,7 +6965,7 @@
     "Anaheim Ducks",
     "Ottawa Senators"
    ],
-   "units_flat": null,
+   "units_flat": 0.57,
    "x": 2.64
   },
   {
@@ -7052,7 +7145,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Chicago Blackhawks",
    "side_label": "Chicago Blackhawks",
    "side_raw": 0,
@@ -7129,6 +7222,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Boston Bruins at Florida Panthers",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704803844, \"px_market\": 406, \"side\": \"1\"}",
    "lead_min": 865,
    "league": "NHL",
@@ -7149,8 +7243,9 @@
     "px_market": 406,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Florida Panthers",
    "side_label": "Florida Panthers",
    "side_raw": 1,
@@ -7160,7 +7255,7 @@
     "Boston Bruins",
     "Florida Panthers"
    ],
-   "units_flat": null,
+   "units_flat": 0.72,
    "x": 2.03
   },
   {
@@ -7299,6 +7394,7 @@
     "side": "OVER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "over 6.5 (6.5)",
    "side_raw": "OVER",
@@ -7345,6 +7441,7 @@
     "side": "UNDER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "under 6.5 (6.5)",
    "side_raw": "UNDER",
@@ -7475,9 +7572,9 @@
     "volume_fp": 5140.15
    },
    "ex_stats_close": {
-    "open_interest_fp": 5736.77,
-    "volume_24h_fp": 5937.41,
-    "volume_fp": 5965.61
+    "open_interest_fp": 5881.77,
+    "volume_24h_fp": 6082.41,
+    "volume_fp": 6110.61
    },
    "first_play": false,
    "game": "Detroit vs New Jersey: Spread",
@@ -7528,9 +7625,9 @@
     "volume_fp": 1376.52
    },
    "ex_stats_close": {
-    "open_interest_fp": 7295.42,
-    "volume_24h_fp": 6447.5,
-    "volume_fp": 7460.43
+    "open_interest_fp": 7964.99,
+    "volume_24h_fp": 6502.7,
+    "volume_fp": 8130.0
    },
    "first_play": true,
    "game": "Detroit vs New Jersey",
@@ -7599,6 +7696,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "St. Louis Blues",
    "side_label": "St. Louis Blues",
    "side_raw": 1,
@@ -7624,6 +7722,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "New York Rangers at Carolina Hurricanes",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 6.0, \"px_event\": 1704803841, \"px_market\": 412, \"side\": \"OVER\"}",
    "lead_min": 1039,
    "league": "NHL",
@@ -7644,8 +7743,9 @@
     "px_market": 412,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "P",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "OVER",
    "side_label": "over 6 (6)",
    "side_raw": "OVER",
@@ -7655,7 +7755,7 @@
     "New York Rangers",
     "Carolina Hurricanes"
    ],
-   "units_flat": null,
+   "units_flat": 0.0,
    "x": 6.08
   },
   {
@@ -7671,6 +7771,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "New York Rangers at Carolina Hurricanes",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 6.0, \"px_event\": 1704803841, \"px_market\": 412, \"side\": \"UNDER\"}",
    "lead_min": 1039,
    "league": "NHL",
@@ -7691,8 +7792,9 @@
     "px_market": 412,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "P",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "UNDER",
    "side_label": "under 6 (6)",
    "side_raw": "UNDER",
@@ -7702,7 +7804,7 @@
     "New York Rangers",
     "Carolina Hurricanes"
    ],
-   "units_flat": null,
+   "units_flat": 0.0,
    "x": 6.19
   },
   {
@@ -7739,7 +7841,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Chicago Blackhawks",
    "side_label": "Chicago Blackhawks",
    "side_raw": 0,
@@ -7786,6 +7888,7 @@
     "side": "OVER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "over 6 (6)",
    "side_raw": "OVER",
@@ -7811,6 +7914,7 @@
    "ex_stats": null,
    "first_play": true,
    "game": "Anaheim Ducks at Ottawa Senators",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 6.5, \"px_event\": 1704803820, \"px_market\": 412, \"side\": \"OVER\"}",
    "lead_min": 1085,
    "league": "NHL",
@@ -7831,8 +7935,9 @@
     "px_market": 412,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "OVER",
    "side_label": "over 6.5 (6.5)",
    "side_raw": "OVER",
@@ -7842,7 +7947,7 @@
     "Anaheim Ducks",
     "Ottawa Senators"
    ],
-   "units_flat": null,
+   "units_flat": 1.0,
    "x": 0.17
   },
   {
@@ -8042,6 +8147,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Anaheim Ducks at Ottawa Senators",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 6.5, \"px_event\": 1704803820, \"px_market\": 412, \"side\": \"UNDER\"}",
    "lead_min": 1099,
    "league": "NHL",
@@ -8062,8 +8168,9 @@
     "px_market": 412,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "UNDER",
    "side_label": "under 6.5 (6.5)",
    "side_raw": "UNDER",
@@ -8073,7 +8180,7 @@
     "Anaheim Ducks",
     "Ottawa Senators"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.32
   },
   {
@@ -8096,6 +8203,7 @@
    },
    "first_play": false,
    "game": "Boston Celtics @ Atlanta Hawks",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a249fd-6ef6-7453-80b3-fc952befa29e\", \"outcome_id\": \"01a249fd-6ef6-7453-80b3-fcbf5f9f3fc5\"}",
    "lead_min": 1099,
    "league": "NBA",
@@ -8114,8 +8222,9 @@
     "market_id": "01a249fd-6ef6-7453-80b3-fc952befa29e",
     "outcome_id": "01a249fd-6ef6-7453-80b3-fcbf5f9f3fc5"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "UNDER",
    "side_label": "Under 216.5 (216.5)",
    "side_raw": "UNDER",
@@ -8125,7 +8234,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": 0.96,
    "x": 0.46
   },
   {
@@ -8148,6 +8257,7 @@
    },
    "first_play": true,
    "game": "Boston Celtics @ Atlanta Hawks",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a249fd-6ef6-7453-80b3-fc952befa29e\", \"outcome_id\": \"01a249fd-6ef6-7453-80b3-fca58765851a\"}",
    "lead_min": 1099,
    "league": "NBA",
@@ -8166,8 +8276,9 @@
     "market_id": "01a249fd-6ef6-7453-80b3-fc952befa29e",
     "outcome_id": "01a249fd-6ef6-7453-80b3-fca58765851a"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "OVER",
    "side_label": "Over 216.5 (216.5)",
    "side_raw": "OVER",
@@ -8177,7 +8288,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.43
   },
   {
@@ -8201,6 +8312,7 @@
    },
    "first_play": false,
    "game": "Boston Celtics @ Atlanta Hawks",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a249b6-c6b7-7c00-998e-c2634d5216c9\", \"outcome_id\": \"01a249b6-c6b7-7c00-998e-c277d31b437f\"}",
    "lead_min": 1099,
    "league": "NBA",
@@ -8219,8 +8331,9 @@
     "market_id": "01a249b6-c6b7-7c00-998e-c2634d5216c9",
     "outcome_id": "01a249b6-c6b7-7c00-998e-c277d31b437f"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Atlanta Hawks",
    "side_label": "ATL +5.5 (5.5)",
    "side_raw": 1,
@@ -8230,7 +8343,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.31
   },
   {
@@ -8267,6 +8380,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Colorado Avalanche",
    "side_label": "Colorado Avalanche",
    "side_raw": 0,
@@ -8292,6 +8406,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Vegas Golden Knights at Montreal Canadiens",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704803845, \"px_market\": 406, \"side\": \"0\"}",
    "lead_min": 1099,
    "league": "NHL",
@@ -8312,8 +8427,9 @@
     "px_market": 406,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Vegas Golden Knights",
    "side_label": "Vegas Golden Knights",
    "side_raw": 0,
@@ -8323,7 +8439,7 @@
     "Vegas Golden Knights",
     "Montreal Canadiens"
    ],
-   "units_flat": null,
+   "units_flat": 0.93,
    "x": 0.47
   },
   {
@@ -8339,6 +8455,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Boston Bruins at Florida Panthers",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704803844, \"px_market\": 406, \"side\": \"1\"}",
    "lead_min": 1099,
    "league": "NHL",
@@ -8359,8 +8476,9 @@
     "px_market": 406,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Florida Panthers",
    "side_label": "Florida Panthers",
    "side_raw": 1,
@@ -8370,7 +8488,7 @@
     "Boston Bruins",
     "Florida Panthers"
    ],
-   "units_flat": null,
+   "units_flat": 0.72,
    "x": 0.4
   },
   {
@@ -8393,6 +8511,7 @@
    },
    "first_play": false,
    "game": "Philadelphia Flyers @ Winnipeg Jets",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2517b-3848-7e12-95d6-b626f1c0d9dc\", \"outcome_id\": \"01a2517b-3848-7e12-95d6-b63cb39cbd0c\"}",
    "lead_min": 1139,
    "league": "NHL",
@@ -8411,8 +8530,9 @@
     "market_id": "01a2517b-3848-7e12-95d6-b626f1c0d9dc",
     "outcome_id": "01a2517b-3848-7e12-95d6-b63cb39cbd0c"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "OVER",
    "side_label": "Over 5.5 (5.5)",
    "side_raw": "OVER",
@@ -8422,7 +8542,7 @@
     "Philadelphia Flyers",
     "Winnipeg Jets"
    ],
-   "units_flat": null,
+   "units_flat": 0.83,
    "x": 2.03
   },
   {
@@ -8438,6 +8558,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "New York Rangers at Carolina Hurricanes",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 6.5, \"px_event\": 1704803841, \"px_market\": 412, \"side\": \"UNDER\"}",
    "lead_min": 1145,
    "league": "NHL",
@@ -8458,8 +8579,9 @@
     "px_market": 412,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "UNDER",
    "side_label": "under 6.5 (6.5)",
    "side_raw": "UNDER",
@@ -8469,7 +8591,7 @@
     "New York Rangers",
     "Carolina Hurricanes"
    ],
-   "units_flat": null,
+   "units_flat": 0.73,
    "x": 2.08
   },
   {
@@ -8492,6 +8614,7 @@
    },
    "first_play": false,
    "game": "Anaheim Ducks @ Ottawa Senators",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a25173-7077-7741-a8d4-94099f35ada9\", \"outcome_id\": \"01a25173-7077-7741-a8d4-941b7d78f947\"}",
    "lead_min": 1169,
    "league": "NHL",
@@ -8510,8 +8633,9 @@
     "market_id": "01a25173-7077-7741-a8d4-94099f35ada9",
     "outcome_id": "01a25173-7077-7741-a8d4-941b7d78f947"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "OVER",
    "side_label": "Over 6.5 (6.5)",
    "side_raw": "OVER",
@@ -8521,7 +8645,7 @@
     "Anaheim Ducks",
     "Ottawa Senators"
    ],
-   "units_flat": null,
+   "units_flat": 1.0,
    "x": 2.11
   },
   {
@@ -8537,6 +8661,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Boston Celtics at Atlanta Hawks",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 213.0, \"px_event\": 1704803154, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 1175,
    "league": "NBA",
@@ -8557,8 +8682,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "OVER",
    "side_label": "over 213 (213)",
    "side_raw": "OVER",
@@ -8568,7 +8694,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.66
   },
   {
@@ -8584,6 +8710,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Boston Celtics at Atlanta Hawks",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 213.0, \"px_event\": 1704803154, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 1175,
    "league": "NBA",
@@ -8604,8 +8731,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "UNDER",
    "side_label": "under 213 (213)",
    "side_raw": "UNDER",
@@ -8615,7 +8743,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": 0.97,
    "x": 16.06
   },
   {
@@ -8769,7 +8897,7 @@
     "outcome_id": "01a248db-2bcc-7001-9d4b-879c4b07d5eb"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Pittsburgh Penguins",
    "side_label": "PIT (0)",
    "side_raw": 1,
@@ -8795,6 +8923,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "New York Rangers at Carolina Hurricanes",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 6.5, \"px_event\": 1704803841, \"px_market\": 412, \"side\": \"OVER\"}",
    "lead_min": 1179,
    "league": "NHL",
@@ -8815,8 +8944,9 @@
     "px_market": 412,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "OVER",
    "side_label": "over 6.5 (6.5)",
    "side_raw": "OVER",
@@ -8826,7 +8956,7 @@
     "New York Rangers",
     "Carolina Hurricanes"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.62
   },
   {
@@ -8849,6 +8979,7 @@
    },
    "first_play": false,
    "game": "New York Rangers @ Carolina Hurricanes",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a25184-1cd8-7621-956c-75033750f5c9\", \"outcome_id\": \"01a25184-1cd8-7621-956c-752c254e6592\"}",
    "lead_min": 1179,
    "league": "NHL",
@@ -8867,8 +8998,9 @@
     "market_id": "01a25184-1cd8-7621-956c-75033750f5c9",
     "outcome_id": "01a25184-1cd8-7621-956c-752c254e6592"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "UNDER",
    "side_label": "Under 5.5 (5.5)",
    "side_raw": "UNDER",
@@ -8878,7 +9010,7 @@
     "New York Rangers",
     "Carolina Hurricanes"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.37
   },
   {
@@ -8998,6 +9130,7 @@
    },
    "first_play": false,
    "game": "New York Rangers @ Carolina Hurricanes",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a25184-1cd8-7621-956c-75033750f5c9\", \"outcome_id\": \"01a25184-1cd8-7621-956c-7512d0a6526d\"}",
    "lead_min": 1218,
    "league": "NHL",
@@ -9016,8 +9149,9 @@
     "market_id": "01a25184-1cd8-7621-956c-75033750f5c9",
     "outcome_id": "01a25184-1cd8-7621-956c-7512d0a6526d"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "OVER",
    "side_label": "Over 5.5 (5.5)",
    "side_raw": "OVER",
@@ -9027,7 +9161,7 @@
     "New York Rangers",
     "Carolina Hurricanes"
    ],
-   "units_flat": null,
+   "units_flat": 0.72,
    "x": 2.08
   },
   {
@@ -9043,6 +9177,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "New York Rangers at Carolina Hurricanes",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704803841, \"px_market\": 406, \"side\": \"1\"}",
    "lead_min": 1244,
    "league": "NHL",
@@ -9063,8 +9198,9 @@
     "px_market": 406,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Carolina Hurricanes",
    "side_label": "Carolina Hurricanes",
    "side_raw": 1,
@@ -9074,7 +9210,7 @@
     "New York Rangers",
     "Carolina Hurricanes"
    ],
-   "units_flat": null,
+   "units_flat": 0.34,
    "x": 2.02
   },
   {
@@ -9090,6 +9226,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Anaheim Ducks at Ottawa Senators",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704803820, \"px_market\": 406, \"side\": \"0\"}",
    "lead_min": 1244,
    "league": "NHL",
@@ -9110,8 +9247,9 @@
     "px_market": 406,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Anaheim Ducks",
    "side_label": "Anaheim Ducks",
    "side_raw": 0,
@@ -9121,7 +9259,7 @@
     "Anaheim Ducks",
     "Ottawa Senators"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.27
   },
   {
@@ -9144,6 +9282,7 @@
    },
    "first_play": false,
    "game": "New York Rangers @ Carolina Hurricanes",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a25184-1cd8-7621-956c-75033750f5c9\", \"outcome_id\": \"01a25184-1cd8-7621-956c-752c254e6592\"}",
    "lead_min": 1250,
    "league": "NHL",
@@ -9162,8 +9301,9 @@
     "market_id": "01a25184-1cd8-7621-956c-75033750f5c9",
     "outcome_id": "01a25184-1cd8-7621-956c-752c254e6592"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "UNDER",
    "side_label": "Under 5.5 (5.5)",
    "side_raw": "UNDER",
@@ -9173,7 +9313,7 @@
     "New York Rangers",
     "Carolina Hurricanes"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.22
   },
   {
@@ -9189,6 +9329,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Boston Celtics at Atlanta Hawks",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 5.5, \"px_event\": 1704803154, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 1293,
    "league": "NBA",
@@ -9209,8 +9350,9 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Boston Celtics",
    "side_label": "Boston Celtics -5.5 (-5.5)",
    "side_raw": 0,
@@ -9220,7 +9362,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": 1.04,
    "x": 6.55
   },
   {
@@ -9236,6 +9378,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Boston Celtics at Atlanta Hawks",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 5.5, \"px_event\": 1704803154, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 1293,
    "league": "NBA",
@@ -9256,8 +9399,9 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Atlanta Hawks",
    "side_label": "Atlanta Hawks +5.5 (+5.5)",
    "side_raw": 1,
@@ -9267,7 +9411,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.3
   },
   {
@@ -9341,6 +9485,7 @@
    },
    "first_play": false,
    "game": "Boston Celtics @ Atlanta Hawks",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a249b6-c6b7-7c00-998e-c23c8bbc9de2\", \"outcome_id\": \"01a249b6-c6b7-7c00-998e-c249c8024b3d\"}",
    "lead_min": 1361,
    "league": "NBA",
@@ -9359,8 +9504,9 @@
     "market_id": "01a249b6-c6b7-7c00-998e-c23c8bbc9de2",
     "outcome_id": "01a249b6-c6b7-7c00-998e-c249c8024b3d"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Atlanta Hawks",
    "side_label": "ATL +4.5 (4.5)",
    "side_raw": 1,
@@ -9370,7 +9516,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.44
   },
   {
@@ -9415,6 +9561,7 @@
     "market_ticker": "KXNHLSPREAD-26DEC08COLSTL-STL2"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "St. Louis",
    "side_label": "St. Louis wins by over 1.5 goals",
    "side_raw": 1,
@@ -9503,6 +9650,7 @@
    },
    "first_play": false,
    "game": "Vegas Golden Knights @ Montreal Canadiens",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24920-5655-71f2-a7e5-fd14c1cbc4f9\", \"outcome_id\": \"01a24920-5655-71f2-a7e5-fd2ef5785fa4\"}",
    "lead_min": 1429,
    "league": "NHL",
@@ -9521,8 +9669,9 @@
     "market_id": "01a24920-5655-71f2-a7e5-fd14c1cbc4f9",
     "outcome_id": "01a24920-5655-71f2-a7e5-fd2ef5785fa4"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Montreal Canadiens",
    "side_label": "MTL -1.5 (-1.5)",
    "side_raw": 1,
@@ -9532,7 +9681,7 @@
     "Vegas Golden Knights",
     "Montreal Canadiens"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.21
   },
   {
@@ -9556,6 +9705,7 @@
    },
    "first_play": false,
    "game": "Boston Celtics @ Atlanta Hawks",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a249b6-c6b7-7c00-998e-bd897b9c285a\", \"outcome_id\": \"01a249b6-c6b7-7c00-998e-bda98454f680\"}",
    "lead_min": 1435,
    "league": "NBA",
@@ -9574,8 +9724,9 @@
     "market_id": "01a249b6-c6b7-7c00-998e-bd897b9c285a",
     "outcome_id": "01a249b6-c6b7-7c00-998e-bda98454f680"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Boston Celtics",
    "side_label": "BOS (0)",
    "side_raw": 0,
@@ -9585,7 +9736,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": 0.59,
    "x": 2.19
   },
   {
@@ -9629,7 +9780,7 @@
     "market_ticker": "KXNHLTOTAL-26DEC08CHIPIT-7"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "UNDER",
    "side_label": "NOT Over 6.5 goals scored",
    "side_raw": "UNDER",
@@ -9795,7 +9946,7 @@
     "market_ticker": "KXNHLTOTAL-26DEC08CHIPIT-7"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "OVER",
    "side_label": "Over 6.5 goals scored",
    "side_raw": "OVER",
@@ -9877,6 +10028,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Boston Celtics at Atlanta Hawks",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 219.0, \"px_event\": 1704803154, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 1480,
    "league": "NBA",
@@ -9897,8 +10049,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "UNDER",
    "side_label": "under 219 (219)",
    "side_raw": "UNDER",
@@ -9908,7 +10061,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": 0.64,
    "x": 24.88
   },
   {
@@ -10225,6 +10378,7 @@
    },
    "first_play": false,
    "game": "Boston Celtics @ Atlanta Hawks",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a249b6-c6b7-7c00-998e-bd897b9c285a\", \"outcome_id\": \"01a249b6-c6b7-7c00-998e-bda98454f680\"}",
    "lead_min": 1530,
    "league": "NBA",
@@ -10243,8 +10397,9 @@
     "market_id": "01a249b6-c6b7-7c00-998e-bd897b9c285a",
     "outcome_id": "01a249b6-c6b7-7c00-998e-bda98454f680"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Boston Celtics",
    "side_label": "BOS (0)",
    "side_raw": 0,
@@ -10254,7 +10409,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": 0.64,
    "x": 0.32
   },
   {
@@ -10565,6 +10720,7 @@
     "outcome_id": "01a2518d-4434-76f0-b5f4-4ae3c8ce9f10"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 5.5 (5.5)",
    "side_raw": "UNDER",
@@ -10616,6 +10772,7 @@
     "outcome_id": "01a2518d-4434-76f0-b5f4-4ad1db042ddb"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 5.5 (5.5)",
    "side_raw": "OVER",
@@ -10667,6 +10824,7 @@
     "outcome_id": "01a25191-d822-79d1-8ffe-239e18cc0e5e"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 6.5 (6.5)",
    "side_raw": "UNDER",
@@ -10718,6 +10876,7 @@
     "outcome_id": "01a25191-d822-79d1-8ffe-238f80df7eec"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 6.5 (6.5)",
    "side_raw": "OVER",
@@ -10771,6 +10930,7 @@
     "market_ticker": "KXNHLSPREAD-26DEC08NSHCGY-NSH2"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Calgary",
    "side_label": "NOT Nashville wins by over 1.5 goals",
    "side_raw": 1,
@@ -10989,7 +11149,7 @@
     "outcome_id": "01a2517c-983e-7f21-a7ba-cb9a6f87401c"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "UNDER",
    "side_label": "Under 6.5 (6.5)",
    "side_raw": "UNDER",
@@ -11041,7 +11201,7 @@
     "outcome_id": "01a2517c-983e-7f21-a7ba-cb84511cbb37"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "OVER",
    "side_label": "Over 6.5 (6.5)",
    "side_raw": "OVER",
@@ -11074,6 +11234,7 @@
    },
    "first_play": false,
    "game": "Anaheim Ducks @ Ottawa Senators",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a25173-7077-7741-a8d4-94099f35ada9\", \"outcome_id\": \"01a25173-7077-7741-a8d4-942a42102161\"}",
    "lead_min": 1560,
    "league": "NHL",
@@ -11092,8 +11253,9 @@
     "market_id": "01a25173-7077-7741-a8d4-94099f35ada9",
     "outcome_id": "01a25173-7077-7741-a8d4-942a42102161"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "UNDER",
    "side_label": "Under 6.5 (6.5)",
    "side_raw": "UNDER",
@@ -11103,7 +11265,7 @@
     "Anaheim Ducks",
     "Ottawa Senators"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.3
   },
   {
@@ -11126,6 +11288,7 @@
    },
    "first_play": false,
    "game": "Philadelphia Flyers @ Winnipeg Jets",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2517b-3848-7e12-95d6-b626f1c0d9dc\", \"outcome_id\": \"01a2517b-3848-7e12-95d6-b64b24d1fc8d\"}",
    "lead_min": 1560,
    "league": "NHL",
@@ -11144,8 +11307,9 @@
     "market_id": "01a2517b-3848-7e12-95d6-b626f1c0d9dc",
     "outcome_id": "01a2517b-3848-7e12-95d6-b64b24d1fc8d"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "UNDER",
    "side_label": "Under 5.5 (5.5)",
    "side_raw": "UNDER",
@@ -11155,7 +11319,7 @@
     "Philadelphia Flyers",
     "Winnipeg Jets"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.39
   },
   {
@@ -11178,6 +11342,7 @@
    },
    "first_play": false,
    "game": "Boston Bruins @ Florida Panthers",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a25178-04ec-7020-a744-66cc6472be8b\", \"outcome_id\": \"01a25178-04ec-7020-a744-66e892c5a765\"}",
    "lead_min": 1565,
    "league": "NHL",
@@ -11196,8 +11361,9 @@
     "market_id": "01a25178-04ec-7020-a744-66cc6472be8b",
     "outcome_id": "01a25178-04ec-7020-a744-66e892c5a765"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "UNDER",
    "side_label": "Under 5.5 (5.5)",
    "side_raw": "UNDER",
@@ -11207,7 +11373,7 @@
     "Boston Bruins",
     "Florida Panthers"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.09
   },
   {
@@ -11230,6 +11396,7 @@
    },
    "first_play": false,
    "game": "Boston Bruins @ Florida Panthers",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a25178-04ec-7020-a744-66cc6472be8b\", \"outcome_id\": \"01a25178-04ec-7020-a744-66d9314556cb\"}",
    "lead_min": 1565,
    "league": "NHL",
@@ -11248,8 +11415,9 @@
     "market_id": "01a25178-04ec-7020-a744-66cc6472be8b",
     "outcome_id": "01a25178-04ec-7020-a744-66d9314556cb"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "OVER",
    "side_label": "Over 5.5 (5.5)",
    "side_raw": "OVER",
@@ -11259,7 +11427,7 @@
     "Boston Bruins",
     "Florida Panthers"
    ],
-   "units_flat": null,
+   "units_flat": 0.83,
    "x": 2.92
   },
   {
@@ -11282,6 +11450,7 @@
    },
    "first_play": true,
    "game": "Vegas Golden Knights @ Montreal Canadiens",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a25174-5b3b-7722-9be5-bc90aeda2cb1\", \"outcome_id\": \"01a25174-5b3b-7722-9be5-bcad98d47e86\"}",
    "lead_min": 1569,
    "league": "NHL",
@@ -11300,8 +11469,9 @@
     "market_id": "01a25174-5b3b-7722-9be5-bc90aeda2cb1",
     "outcome_id": "01a25174-5b3b-7722-9be5-bcad98d47e86"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "OVER",
    "side_label": "Over 6.5 (6.5)",
    "side_raw": "OVER",
@@ -11311,7 +11481,7 @@
     "Vegas Golden Knights",
     "Montreal Canadiens"
    ],
-   "units_flat": null,
+   "units_flat": 1.15,
    "x": 2.6
   },
   {
@@ -11356,6 +11526,7 @@
     "market_ticker": "KXNHLTOTAL-26DEC08EDMMIN-6"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "NOT Over 5.5 goals scored",
    "side_raw": "UNDER",
@@ -11410,6 +11581,7 @@
     "market_ticker": "KXNHLTOTAL-26DEC08EDMMIN-6"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 5.5 goals scored",
    "side_raw": "OVER",
@@ -11536,6 +11708,7 @@
    },
    "first_play": true,
    "game": "Vegas Golden Knights @ Montreal Canadiens",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a25174-5b3b-7722-9be5-bc90aeda2cb1\", \"outcome_id\": \"01a25174-5b3b-7722-9be5-bcb3a8b9e604\"}",
    "lead_min": 1639,
    "league": "NHL",
@@ -11554,8 +11727,9 @@
     "market_id": "01a25174-5b3b-7722-9be5-bc90aeda2cb1",
     "outcome_id": "01a25174-5b3b-7722-9be5-bcb3a8b9e604"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "UNDER",
    "side_label": "Under 6.5 (6.5)",
    "side_raw": "UNDER",
@@ -11565,7 +11739,7 @@
     "Vegas Golden Knights",
     "Montreal Canadiens"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.08
   },
   {
@@ -11582,6 +11756,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Boston Celtics at Atlanta Hawks",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 219.0, \"px_event\": 1704803154, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 1669,
    "league": "NBA",
@@ -11602,8 +11777,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "OVER",
    "side_label": "over 219 (219)",
    "side_raw": "OVER",
@@ -11613,7 +11789,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 4.41
   },
   {
@@ -11737,6 +11913,7 @@
    },
    "first_play": false,
    "game": "Boston Celtics @ Atlanta Hawks",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a249b6-c6b7-7c00-998e-c23c8bbc9de2\", \"outcome_id\": \"01a249b6-c6b7-7c00-998e-c249c8024b3d\"}",
    "lead_min": 1679,
    "league": "NBA",
@@ -11755,8 +11932,9 @@
     "market_id": "01a249b6-c6b7-7c00-998e-c23c8bbc9de2",
     "outcome_id": "01a249b6-c6b7-7c00-998e-c249c8024b3d"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Atlanta Hawks",
    "side_label": "ATL +4.5 (4.5)",
    "side_raw": 1,
@@ -11766,7 +11944,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 14.41
   },
   {
@@ -11831,6 +12009,7 @@
    "ex_stats": null,
    "first_play": true,
    "game": "Boston Celtics at Atlanta Hawks",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 6.5, \"px_event\": 1704803154, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 1695,
    "league": "NBA",
@@ -11851,8 +12030,9 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Atlanta Hawks",
    "side_label": "Atlanta Hawks +6.5 (+6.5)",
    "side_raw": 1,
@@ -11862,7 +12042,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.02
   },
   {
@@ -12516,6 +12696,7 @@
     "outcome_id": "01a24925-0182-7160-91b7-98072d0ac7e9"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Nashville Predators",
    "side_label": "NSH -1.5 (1.5)",
    "side_raw": 0,
@@ -12880,6 +13061,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Boston Celtics at Atlanta Hawks",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 214.5, \"px_event\": 1704803154, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 1829,
    "league": "NBA",
@@ -12900,8 +13082,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "OVER",
    "side_label": "over 214.5 (214.5)",
    "side_raw": "OVER",
@@ -12911,7 +13094,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 9.07
   },
   {
@@ -12927,6 +13110,7 @@
    "ex_stats": null,
    "first_play": true,
    "game": "Boston Celtics at Atlanta Hawks",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 214.5, \"px_event\": 1704803154, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 1829,
    "league": "NBA",
@@ -12947,8 +13131,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "UNDER",
    "side_label": "under 214.5 (214.5)",
    "side_raw": "UNDER",
@@ -12958,7 +13143,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": 0.98,
    "x": 34.27
   },
   {
@@ -13002,6 +13187,7 @@
     "market_ticker": "KXNHLTOTAL-26DEC08NSHCGY-6"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "NOT Over 5.5 goals scored",
    "side_raw": "UNDER",
@@ -13055,6 +13241,7 @@
     "market_ticker": "KXNHLTOTAL-26DEC08NSHCGY-6"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 5.5 goals scored",
    "side_raw": "OVER",
@@ -13387,6 +13574,7 @@
    },
    "first_play": false,
    "game": "Boston Celtics @ Atlanta Hawks",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a249b6-c6b7-7c00-998e-be45dce336e0\", \"outcome_id\": \"01a249b6-c6b7-7c00-998e-be6d44d2ba70\"}",
    "lead_min": 1835,
    "league": "NBA",
@@ -13405,8 +13593,9 @@
     "market_id": "01a249b6-c6b7-7c00-998e-be45dce336e0",
     "outcome_id": "01a249b6-c6b7-7c00-998e-be6d44d2ba70"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Boston Celtics",
    "side_label": "BOS -3.5 (3.5)",
    "side_raw": 0,
@@ -13416,7 +13605,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": 0.96,
    "x": 2.74
   },
   {
@@ -13439,6 +13628,7 @@
    },
    "first_play": false,
    "game": "New York Rangers @ Carolina Hurricanes",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24920-5685-7343-bb32-9b61ffe67b89\", \"outcome_id\": \"01a24920-5685-7343-bb32-9b70632b594d\"}",
    "lead_min": 1835,
    "league": "NHL",
@@ -13457,8 +13647,9 @@
     "market_id": "01a24920-5685-7343-bb32-9b61ffe67b89",
     "outcome_id": "01a24920-5685-7343-bb32-9b70632b594d"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Carolina Hurricanes",
    "side_label": "CAR -1.5 (-1.5)",
    "side_raw": 1,
@@ -13468,7 +13659,7 @@
     "New York Rangers",
     "Carolina Hurricanes"
    ],
-   "units_flat": null,
+   "units_flat": 0.85,
    "x": 2.14
   },
   {
@@ -13565,6 +13756,7 @@
     "market_ticker": "KXNHLGAME-26DEC08NSHCGY-NSH"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Nashville",
    "side_label": "Nashville",
    "side_raw": 0,
@@ -13618,6 +13810,7 @@
     "market_ticker": "KXNHLGAME-26DEC08NSHCGY-CGY"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Calgary",
    "side_label": "Calgary",
    "side_raw": 1,
@@ -13672,6 +13865,7 @@
     "market_ticker": "KXNHLGAME-26DEC08COLSTL-COL"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Colorado",
    "side_label": "Colorado",
    "side_raw": 0,
@@ -13726,6 +13920,7 @@
     "market_ticker": "KXNHLGAME-26DEC08COLSTL-STL"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "St. Louis",
    "side_label": "St. Louis",
    "side_raw": 1,
@@ -13779,7 +13974,7 @@
     "market_ticker": "KXNHLGAME-26DEC08CHIPIT-CHI"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Chicago",
    "side_label": "Chicago",
    "side_raw": 0,
@@ -13833,7 +14028,7 @@
     "market_ticker": "KXNHLGAME-26DEC08CHIPIT-PIT"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Pittsburgh",
    "side_label": "Pittsburgh",
    "side_raw": 1,
@@ -13859,6 +14054,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Boston Celtics at Atlanta Hawks",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704803154, \"px_market\": 219, \"side\": \"0\"}",
    "lead_min": 1835,
    "league": "NBA",
@@ -13879,8 +14075,9 @@
     "px_market": 219,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Boston Celtics",
    "side_label": "Boston Celtics",
    "side_raw": 0,
@@ -13890,7 +14087,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": 0.64,
    "x": 4.14
   },
   {
@@ -13914,6 +14111,7 @@
    },
    "first_play": false,
    "game": "Boston Celtics @ Atlanta Hawks",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a249b6-c6b7-7c00-998e-bd897b9c285a\", \"outcome_id\": \"01a249b6-c6b7-7c00-998e-bd92b7848e06\"}",
    "lead_min": 1835,
    "league": "NBA",
@@ -13932,8 +14130,9 @@
     "market_id": "01a249b6-c6b7-7c00-998e-bd897b9c285a",
     "outcome_id": "01a249b6-c6b7-7c00-998e-bd92b7848e06"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Atlanta Hawks",
    "side_label": "ATL (0)",
    "side_raw": 1,
@@ -13943,7 +14142,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.28
   },
   {
@@ -14200,6 +14399,7 @@
     "market_ticker": "KXNHLTOTAL-26DEC08COLSTL-7"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "NOT Over 6.5 goals scored",
    "side_raw": "UNDER",
@@ -14254,6 +14454,7 @@
     "market_ticker": "KXNHLTOTAL-26DEC08COLSTL-7"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 6.5 goals scored",
    "side_raw": "OVER",
@@ -14307,6 +14508,7 @@
     "market_ticker": "KXNHLSPREAD-26DEC08NSHCGY-NSH2"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Calgary",
    "side_label": "NOT Nashville wins by over 1.5 goals",
    "side_raw": 1,
@@ -14361,6 +14563,7 @@
     "market_ticker": "KXNHLSPREAD-26DEC08EDMMIN-MIN2"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Edmonton",
    "side_label": "NOT Minnesota wins by over 1.5 goals",
    "side_raw": 0,
@@ -14415,6 +14618,7 @@
     "market_ticker": "KXNHLSPREAD-26DEC08EDMMIN-MIN2"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Minnesota",
    "side_label": "Minnesota wins by over 1.5 goals",
    "side_raw": 1,
@@ -14468,7 +14672,7 @@
     "market_ticker": "KXNHLTOTAL-26DEC08CHIPIT-7"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "UNDER",
    "side_label": "NOT Over 6.5 goals scored",
    "side_raw": "UNDER",
@@ -14522,7 +14726,7 @@
     "market_ticker": "KXNHLTOTAL-26DEC08CHIPIT-7"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "OVER",
    "side_label": "Over 6.5 goals scored",
    "side_raw": "OVER",
@@ -14576,7 +14780,7 @@
     "market_ticker": "KXNHLSPREAD-26DEC08CHIPIT-PIT2"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Chicago",
    "side_label": "NOT Pittsburgh wins by over 1.5 goals",
    "side_raw": 0,
@@ -14684,6 +14888,7 @@
     "market_ticker": "KXNHLGAME-26DEC08EDMMIN-EDM"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Edmonton",
    "side_label": "Edmonton",
    "side_raw": 0,
@@ -14835,6 +15040,7 @@
     "outcome_id": "01a24925-0167-71b2-b156-fcff7e0c39ab"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Minnesota Wild",
    "side_label": "MIN -1.5 (-1.5)",
    "side_raw": 1,
@@ -14888,7 +15094,7 @@
     "market_ticker": "KXNHLSPREAD-26DEC08CHIPIT-PIT2"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Pittsburgh",
    "side_label": "Pittsburgh wins by over 1.5 goals",
    "side_raw": 1,
@@ -16494,6 +16700,7 @@
     "market_ticker": "KXNHLSPREAD-26DEC08NSHCGY-NSH2"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Nashville",
    "side_label": "Nashville wins by over 1.5 goals",
    "side_raw": 0,
@@ -16573,6 +16780,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Boston Celtics at Atlanta Hawks",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 6.5, \"px_event\": 1704803154, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 1878,
    "league": "NBA",
@@ -16593,8 +16801,9 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Boston Celtics",
    "side_label": "Boston Celtics -6.5 (-6.5)",
    "side_raw": 0,
@@ -16604,7 +16813,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": 1.14,
    "x": 3.58
   },
   {
@@ -16681,6 +16890,7 @@
    },
    "first_play": true,
    "game": "Boston Celtics @ Atlanta Hawks",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24a01-6600-7632-8c2c-ae333ccf1b05\", \"outcome_id\": \"01a24a01-6600-7632-8c2c-ae403be836fc\"}",
    "lead_min": 1904,
    "league": "NBA",
@@ -16699,8 +16909,9 @@
     "market_id": "01a24a01-6600-7632-8c2c-ae333ccf1b05",
     "outcome_id": "01a24a01-6600-7632-8c2c-ae403be836fc"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "OVER",
    "side_label": "Over 217.5 (217.5)",
    "side_raw": "OVER",
@@ -16710,7 +16921,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 6.78
   },
   {
@@ -16752,6 +16963,7 @@
     "outcome_id": "01a24925-0182-7160-91b7-97f35a739ecd"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Calgary Flames",
    "side_label": "CGY +1.5 (1.5)",
    "side_raw": 1,
@@ -16803,6 +17015,7 @@
     "outcome_id": "01a24925-019c-7f91-b61a-0bcd32fe691e"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "St. Louis Blues",
    "side_label": "STL +1.5 (1.5)",
    "side_raw": 1,
@@ -16835,6 +17048,7 @@
    },
    "first_play": false,
    "game": "Philadelphia Flyers @ Winnipeg Jets",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24925-0181-7493-b634-84427e9fcfed\", \"outcome_id\": \"01a24925-0181-7493-b634-846b53b13b4c\"}",
    "lead_min": 1910,
    "league": "NHL",
@@ -16853,8 +17067,9 @@
     "market_id": "01a24925-0181-7493-b634-84427e9fcfed",
     "outcome_id": "01a24925-0181-7493-b634-846b53b13b4c"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Philadelphia Flyers",
    "side_label": "PHI +1.5 (-1.5)",
    "side_raw": 0,
@@ -16864,7 +17079,7 @@
     "Philadelphia Flyers",
     "Winnipeg Jets"
    ],
-   "units_flat": null,
+   "units_flat": 0.43,
    "x": 2.02
   },
   {
@@ -16887,6 +17102,7 @@
    },
    "first_play": false,
    "game": "Philadelphia Flyers @ Winnipeg Jets",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24925-0181-7493-b634-84427e9fcfed\", \"outcome_id\": \"01a24925-0181-7493-b634-84565da6f2c1\"}",
    "lead_min": 1910,
    "league": "NHL",
@@ -16905,8 +17121,9 @@
     "market_id": "01a24925-0181-7493-b634-84427e9fcfed",
     "outcome_id": "01a24925-0181-7493-b634-84565da6f2c1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Winnipeg Jets",
    "side_label": "WPG -1.5 (-1.5)",
    "side_raw": 1,
@@ -16916,7 +17133,7 @@
     "Philadelphia Flyers",
     "Winnipeg Jets"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.26
   },
   {
@@ -16939,6 +17156,7 @@
    },
    "first_play": false,
    "game": "Anaheim Ducks @ Ottawa Senators",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24925-0182-7160-91b7-98d8616fe71e\", \"outcome_id\": \"01a24925-0182-7160-91b7-98f466177ceb\"}",
    "lead_min": 1910,
    "league": "NHL",
@@ -16957,8 +17175,9 @@
     "market_id": "01a24925-0182-7160-91b7-98d8616fe71e",
     "outcome_id": "01a24925-0182-7160-91b7-98f466177ceb"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Anaheim Ducks",
    "side_label": "ANA +1.5 (-1.5)",
    "side_raw": 0,
@@ -16968,7 +17187,7 @@
     "Anaheim Ducks",
     "Ottawa Senators"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.5
   },
   {
@@ -16991,6 +17210,7 @@
    },
    "first_play": false,
    "game": "Anaheim Ducks @ Ottawa Senators",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24925-0182-7160-91b7-98d8616fe71e\", \"outcome_id\": \"01a24925-0182-7160-91b7-98ea3dfe1f6c\"}",
    "lead_min": 1910,
    "league": "NHL",
@@ -17009,8 +17229,9 @@
     "market_id": "01a24925-0182-7160-91b7-98d8616fe71e",
     "outcome_id": "01a24925-0182-7160-91b7-98ea3dfe1f6c"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Ottawa Senators",
    "side_label": "OTT -1.5 (-1.5)",
    "side_raw": 1,
@@ -17020,7 +17241,7 @@
     "Anaheim Ducks",
     "Ottawa Senators"
    ],
-   "units_flat": null,
+   "units_flat": 1.29,
    "x": 2.34
   },
   {
@@ -17164,6 +17385,7 @@
     "outcome_id": "01a248f6-7336-7e10-843e-a46f8adea7b4"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "St. Louis Blues",
    "side_label": "STL (0)",
    "side_raw": 1,
@@ -17215,6 +17437,7 @@
     "outcome_id": "01a248f6-7381-7292-b4ad-b330e5fd7b8f"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Edmonton Oilers",
    "side_label": "EDM (0)",
    "side_raw": 0,
@@ -17266,6 +17489,7 @@
     "outcome_id": "01a248f6-7381-7292-b4ad-b323c90be802"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Minnesota Wild",
    "side_label": "MIN (0)",
    "side_raw": 1,
@@ -17317,6 +17541,7 @@
     "outcome_id": "01a248f6-73c0-7232-899e-aaeecfb37178"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Nashville Predators",
    "side_label": "NSH (0)",
    "side_raw": 0,
@@ -17368,6 +17593,7 @@
     "outcome_id": "01a248f6-73c0-7232-899e-aadf26e54131"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Calgary Flames",
    "side_label": "CGY (0)",
    "side_raw": 1,
@@ -17419,7 +17645,7 @@
     "outcome_id": "01a248db-2bcc-7001-9d4b-87aa62f9ab51"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Chicago Blackhawks",
    "side_label": "CHI (0)",
    "side_raw": 0,
@@ -17471,7 +17697,7 @@
     "outcome_id": "01a248db-2bcc-7001-9d4b-879c4b07d5eb"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Pittsburgh Penguins",
    "side_label": "PIT (0)",
    "side_raw": 1,
@@ -17504,6 +17730,7 @@
    },
    "first_play": true,
    "game": "Anaheim Ducks @ Ottawa Senators",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a248bf-b266-7dc1-a4f4-e441b3b318c9\", \"outcome_id\": \"01a248bf-b266-7dc1-a4f4-e463ef946dcb\"}",
    "lead_min": 1910,
    "league": "NHL",
@@ -17522,8 +17749,9 @@
     "market_id": "01a248bf-b266-7dc1-a4f4-e441b3b318c9",
     "outcome_id": "01a248bf-b266-7dc1-a4f4-e463ef946dcb"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Anaheim Ducks",
    "side_label": "ANA (0)",
    "side_raw": 0,
@@ -17533,7 +17761,7 @@
     "Anaheim Ducks",
     "Ottawa Senators"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 6.6
   },
   {
@@ -17556,6 +17784,7 @@
    },
    "first_play": true,
    "game": "Anaheim Ducks @ Ottawa Senators",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a248bf-b266-7dc1-a4f4-e441b3b318c9\", \"outcome_id\": \"01a248bf-b266-7dc1-a4f4-e456225ebf21\"}",
    "lead_min": 1910,
    "league": "NHL",
@@ -17574,8 +17803,9 @@
     "market_id": "01a248bf-b266-7dc1-a4f4-e441b3b318c9",
     "outcome_id": "01a248bf-b266-7dc1-a4f4-e456225ebf21"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Ottawa Senators",
    "side_label": "OTT (0)",
    "side_raw": 1,
@@ -17585,7 +17815,7 @@
     "Anaheim Ducks",
     "Ottawa Senators"
    ],
-   "units_flat": null,
+   "units_flat": 0.61,
    "x": 3.29
   },
   {
@@ -17608,6 +17838,7 @@
    },
    "first_play": false,
    "game": "Boston Bruins @ Florida Panthers",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a248bf-b2ad-7883-8b16-b021b375efa1\", \"outcome_id\": \"01a248bf-b2ad-7883-8b16-b04febc00a69\"}",
    "lead_min": 1910,
    "league": "NHL",
@@ -17626,8 +17857,9 @@
     "market_id": "01a248bf-b2ad-7883-8b16-b021b375efa1",
     "outcome_id": "01a248bf-b2ad-7883-8b16-b04febc00a69"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Boston Bruins",
    "side_label": "BOS (0)",
    "side_raw": 0,
@@ -17637,7 +17869,7 @@
     "Boston Bruins",
     "Florida Panthers"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 3.51
   },
   {
@@ -17660,6 +17892,7 @@
    },
    "first_play": false,
    "game": "Boston Bruins @ Florida Panthers",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a248bf-b2ad-7883-8b16-b021b375efa1\", \"outcome_id\": \"01a248bf-b2ad-7883-8b16-b03b67faece6\"}",
    "lead_min": 1910,
    "league": "NHL",
@@ -17678,8 +17911,9 @@
     "market_id": "01a248bf-b2ad-7883-8b16-b021b375efa1",
     "outcome_id": "01a248bf-b2ad-7883-8b16-b03b67faece6"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Florida Panthers",
    "side_label": "FLA (0)",
    "side_raw": 1,
@@ -17689,7 +17923,7 @@
     "Boston Bruins",
     "Florida Panthers"
    ],
-   "units_flat": null,
+   "units_flat": 0.72,
    "x": 3.01
   },
   {
@@ -17712,6 +17946,7 @@
    },
    "first_play": true,
    "game": "Philadelphia Flyers @ Winnipeg Jets",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a248bf-b2e9-7de2-8ef0-830549169776\", \"outcome_id\": \"01a248bf-b2e9-7de2-8ef0-83205f34b3bc\"}",
    "lead_min": 1910,
    "league": "NHL",
@@ -17730,8 +17965,9 @@
     "market_id": "01a248bf-b2e9-7de2-8ef0-830549169776",
     "outcome_id": "01a248bf-b2e9-7de2-8ef0-83205f34b3bc"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Philadelphia Flyers",
    "side_label": "PHI (0)",
    "side_raw": 0,
@@ -17741,7 +17977,7 @@
     "Philadelphia Flyers",
     "Winnipeg Jets"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 3.84
   },
   {
@@ -17764,6 +18000,7 @@
    },
    "first_play": true,
    "game": "Philadelphia Flyers @ Winnipeg Jets",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a248bf-b2e9-7de2-8ef0-830549169776\", \"outcome_id\": \"01a248bf-b2e9-7de2-8ef0-8313d7face4b\"}",
    "lead_min": 1910,
    "league": "NHL",
@@ -17782,8 +18019,9 @@
     "market_id": "01a248bf-b2e9-7de2-8ef0-830549169776",
     "outcome_id": "01a248bf-b2e9-7de2-8ef0-8313d7face4b"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Winnipeg Jets",
    "side_label": "WPG (0)",
    "side_raw": 1,
@@ -17793,7 +18031,7 @@
     "Philadelphia Flyers",
     "Winnipeg Jets"
    ],
-   "units_flat": null,
+   "units_flat": 0.79,
    "x": 2.65
   },
   {
@@ -17816,6 +18054,7 @@
    },
    "first_play": false,
    "game": "Vegas Golden Knights @ Montreal Canadiens",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a248bf-b32c-7511-bc98-d611c5249ce7\", \"outcome_id\": \"01a248bf-b32c-7511-bc98-d63ffacad473\"}",
    "lead_min": 1910,
    "league": "NHL",
@@ -17834,8 +18073,9 @@
     "market_id": "01a248bf-b32c-7511-bc98-d611c5249ce7",
     "outcome_id": "01a248bf-b32c-7511-bc98-d63ffacad473"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Vegas Golden Knights",
    "side_label": "VGK (0)",
    "side_raw": 0,
@@ -17845,7 +18085,7 @@
     "Vegas Golden Knights",
     "Montreal Canadiens"
    ],
-   "units_flat": null,
+   "units_flat": 1.0,
    "x": 4.48
   },
   {
@@ -17868,6 +18108,7 @@
    },
    "first_play": true,
    "game": "Vegas Golden Knights @ Montreal Canadiens",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a248bf-b32c-7511-bc98-d611c5249ce7\", \"outcome_id\": \"01a248bf-b32c-7511-bc98-d62a2d956ecf\"}",
    "lead_min": 1910,
    "league": "NHL",
@@ -17886,8 +18127,9 @@
     "market_id": "01a248bf-b32c-7511-bc98-d611c5249ce7",
     "outcome_id": "01a248bf-b32c-7511-bc98-d62a2d956ecf"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Montreal Canadiens",
    "side_label": "MTL (0)",
    "side_raw": 1,
@@ -17897,7 +18139,7 @@
     "Vegas Golden Knights",
     "Montreal Canadiens"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 3.91
   },
   {
@@ -17914,6 +18156,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Boston Celtics at Atlanta Hawks",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 6.5, \"px_event\": 1704803154, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 1914,
    "league": "NBA",
@@ -17934,8 +18177,9 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Boston Celtics",
    "side_label": "Boston Celtics -6.5 (-6.5)",
    "side_raw": 0,
@@ -17945,7 +18189,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": 1.19,
    "x": 0.36
   },
   {
@@ -17962,6 +18206,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Boston Celtics at Atlanta Hawks",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 6.5, \"px_event\": 1704803154, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 1914,
    "league": "NBA",
@@ -17982,8 +18227,9 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Atlanta Hawks",
    "side_label": "Atlanta Hawks +6.5 (+6.5)",
    "side_raw": 1,
@@ -17993,7 +18239,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 134.16
   },
   {
@@ -18217,6 +18463,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Boston Celtics at Atlanta Hawks",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704803154, \"px_market\": 219, \"side\": \"0\"}",
    "lead_min": 1945,
    "league": "NBA",
@@ -18237,8 +18484,9 @@
     "px_market": 219,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Boston Celtics",
    "side_label": "Boston Celtics",
    "side_raw": 0,
@@ -18248,7 +18496,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": 0.63,
    "x": 0.43
   },
   {
@@ -18367,6 +18615,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Boston Celtics at Atlanta Hawks",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704803154, \"px_market\": 219, \"side\": \"1\"}",
    "lead_min": 1968,
    "league": "NBA",
@@ -18387,8 +18636,9 @@
     "px_market": 219,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Atlanta Hawks",
    "side_label": "Atlanta Hawks",
    "side_raw": 1,
@@ -18398,7 +18648,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.7
   },
   {
@@ -18527,6 +18777,7 @@
    },
    "first_play": true,
    "game": "Boston Celtics @ Atlanta Hawks",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24a01-6600-7632-8c2c-ae333ccf1b05\", \"outcome_id\": \"01a24a01-6600-7632-8c2c-ae5ed1312f69\"}",
    "lead_min": 1978,
    "league": "NBA",
@@ -18545,8 +18796,9 @@
     "market_id": "01a24a01-6600-7632-8c2c-ae333ccf1b05",
     "outcome_id": "01a24a01-6600-7632-8c2c-ae5ed1312f69"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "UNDER",
    "side_label": "Under 217.5 (217.5)",
    "side_raw": "UNDER",
@@ -18556,7 +18808,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": 0.68,
    "x": 0.11
   },
   {
@@ -19197,6 +19449,7 @@
    },
    "first_play": true,
    "game": "Boston Bruins @ Florida Panthers",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24925-019b-78e0-bd02-710866efccc9\", \"outcome_id\": \"01a24925-019b-78e0-bd02-712998ac7859\"}",
    "lead_min": 1998,
    "league": "NHL",
@@ -19215,8 +19468,9 @@
     "market_id": "01a24925-019b-78e0-bd02-710866efccc9",
     "outcome_id": "01a24925-019b-78e0-bd02-712998ac7859"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Boston Bruins",
    "side_label": "BOS +1.5 (-1.5)",
    "side_raw": 0,
@@ -19226,7 +19480,7 @@
     "Boston Bruins",
     "Florida Panthers"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.92
   },
   {
@@ -19611,6 +19865,7 @@
    },
    "first_play": true,
    "game": "Boston Celtics @ Atlanta Hawks",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a249b6-c6b7-7c00-998e-be45dce336e0\", \"outcome_id\": \"01a249b6-c6b7-7c00-998e-be5707b9e91b\"}",
    "lead_min": 2035,
    "league": "NBA",
@@ -19629,8 +19884,9 @@
     "market_id": "01a249b6-c6b7-7c00-998e-be45dce336e0",
     "outcome_id": "01a249b6-c6b7-7c00-998e-be5707b9e91b"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Atlanta Hawks",
    "side_label": "ATL +3.5 (3.5)",
    "side_raw": 1,
@@ -19640,7 +19896,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.25
   },
   {
@@ -20238,7 +20494,7 @@
     "outcome_id": "01a24920-5653-7092-b52b-744c8409f45b"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Chicago Blackhawks",
    "side_label": "CHI +1.5 (-1.5)",
    "side_raw": 0,
@@ -20390,7 +20646,7 @@
     "outcome_id": "01a248db-2bcc-7001-9d4b-87aa62f9ab51"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Chicago Blackhawks",
    "side_label": "CHI (0)",
    "side_raw": 0,
@@ -20442,6 +20698,7 @@
     "outcome_id": "01a248f6-7336-7e10-843e-a47da57c2880"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Colorado Avalanche",
    "side_label": "COL (0)",
    "side_raw": 0,
@@ -20474,6 +20731,7 @@
    },
    "first_play": true,
    "game": "New York Rangers @ Carolina Hurricanes",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a248bf-b368-72f1-aa2c-51e4f0c549ac\", \"outcome_id\": \"01a248bf-b368-72f1-aa2c-51fb97f15146\"}",
    "lead_min": 2125,
    "league": "NHL",
@@ -20492,8 +20750,9 @@
     "market_id": "01a248bf-b368-72f1-aa2c-51e4f0c549ac",
     "outcome_id": "01a248bf-b368-72f1-aa2c-51fb97f15146"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Carolina Hurricanes",
    "side_label": "CAR (0)",
    "side_raw": 1,
@@ -20503,7 +20762,7 @@
     "New York Rangers",
     "Carolina Hurricanes"
    ],
-   "units_flat": null,
+   "units_flat": 0.29,
    "x": 2.2
   },
   {
@@ -20594,6 +20853,7 @@
     "outcome_id": "01a24925-0167-71b2-b156-fd0fef7dd688"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Edmonton Oilers",
    "side_label": "EDM +1.5 (-1.5)",
    "side_raw": 0,
@@ -20724,6 +20984,7 @@
    },
    "first_play": true,
    "game": "Boston Bruins @ Florida Panthers",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24925-019b-78e0-bd02-710866efccc9\", \"outcome_id\": \"01a24925-019b-78e0-bd02-711c93ec732c\"}",
    "lead_min": 2155,
    "league": "NHL",
@@ -20742,8 +21003,9 @@
     "market_id": "01a24925-019b-78e0-bd02-710866efccc9",
     "outcome_id": "01a24925-019b-78e0-bd02-711c93ec732c"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Florida Panthers",
    "side_label": "FLA -1.5 (-1.5)",
    "side_raw": 1,
@@ -20753,7 +21015,7 @@
     "Boston Bruins",
     "Florida Panthers"
    ],
-   "units_flat": null,
+   "units_flat": 1.6,
    "x": 0.43
   },
   {
@@ -20825,6 +21087,7 @@
    },
    "first_play": true,
    "game": "Boston Celtics @ Atlanta Hawks",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a249b6-c6b7-7c00-998e-c23c8bbc9de2\", \"outcome_id\": \"01a249b6-c6b7-7c00-998e-c25e2ca9862b\"}",
    "lead_min": 2169,
    "league": "NBA",
@@ -20843,8 +21106,9 @@
     "market_id": "01a249b6-c6b7-7c00-998e-c23c8bbc9de2",
     "outcome_id": "01a249b6-c6b7-7c00-998e-c25e2ca9862b"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Boston Celtics",
    "side_label": "BOS -4.5 (4.5)",
    "side_raw": 0,
@@ -20854,7 +21118,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": 1.0,
    "x": 2.57
   },
   {
@@ -21707,6 +21971,7 @@
    },
    "first_play": false,
    "game": "Vegas Golden Knights @ Montreal Canadiens",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24920-5655-71f2-a7e5-fdde282de8f0\", \"outcome_id\": \"01a24920-5655-71f2-a7e5-fdfbbcc4539f\"}",
    "lead_min": 2189,
    "league": "NHL",
@@ -21725,8 +21990,9 @@
     "market_id": "01a24920-5655-71f2-a7e5-fdde282de8f0",
     "outcome_id": "01a24920-5655-71f2-a7e5-fdfbbcc4539f"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Vegas Golden Knights",
    "side_label": "VGK -1.5 (1.5)",
    "side_raw": 0,
@@ -21736,7 +22002,7 @@
     "Vegas Golden Knights",
     "Montreal Canadiens"
    ],
-   "units_flat": null,
+   "units_flat": 2.18,
    "x": 0.39
   },
   {
@@ -21955,6 +22221,7 @@
    },
    "first_play": false,
    "game": "New York Rangers @ Carolina Hurricanes",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a248bf-b368-72f1-aa2c-51e4f0c549ac\", \"outcome_id\": \"01a248bf-b368-72f1-aa2c-520b6e570075\"}",
    "lead_min": 2195,
    "league": "NHL",
@@ -21973,8 +22240,9 @@
     "market_id": "01a248bf-b368-72f1-aa2c-51e4f0c549ac",
     "outcome_id": "01a248bf-b368-72f1-aa2c-520b6e570075"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "New York Rangers",
    "side_label": "NYR (0)",
    "side_raw": 0,
@@ -21984,7 +22252,7 @@
     "New York Rangers",
     "Carolina Hurricanes"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.47
   },
   {
@@ -22008,6 +22276,7 @@
    },
    "first_play": true,
    "game": "Vegas Golden Knights @ Montreal Canadiens",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24920-5655-71f2-a7e5-fdde282de8f0\", \"outcome_id\": \"01a24920-5655-71f2-a7e5-fdfbbcc4539f\"}",
    "lead_min": 2205,
    "league": "NHL",
@@ -22026,8 +22295,9 @@
     "market_id": "01a24920-5655-71f2-a7e5-fdde282de8f0",
     "outcome_id": "01a24920-5655-71f2-a7e5-fdfbbcc4539f"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Vegas Golden Knights",
    "side_label": "VGK -1.5 (1.5)",
    "side_raw": 0,
@@ -22037,7 +22307,7 @@
     "Vegas Golden Knights",
     "Montreal Canadiens"
    ],
-   "units_flat": null,
+   "units_flat": 1.99,
    "x": 2.24
   },
   {
@@ -22185,6 +22455,7 @@
     "outcome_id": "01a24925-019c-7f91-b61a-0bd36c4f75c0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Colorado Avalanche",
    "side_label": "COL -1.5 (1.5)",
    "side_raw": 0,
@@ -22217,6 +22488,7 @@
    },
    "first_play": true,
    "game": "Boston Celtics @ Atlanta Hawks",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a249b6-c6b7-7c00-998e-c206aa51bc39\", \"outcome_id\": \"01a249b6-c6b7-7c00-998e-c22cbd0b6bbf\"}",
    "lead_min": 2255,
    "league": "NBA",
@@ -22235,8 +22507,9 @@
     "market_id": "01a249b6-c6b7-7c00-998e-c206aa51bc39",
     "outcome_id": "01a249b6-c6b7-7c00-998e-c22cbd0b6bbf"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Boston Celtics",
    "side_label": "BOS -2.5 (2.5)",
    "side_raw": 0,
@@ -22246,7 +22519,7 @@
     "Boston Celtics",
     "Atlanta Hawks"
    ],
-   "units_flat": null,
+   "units_flat": 0.79,
    "x": 0.4
   },
   {
@@ -22338,6 +22611,7 @@
     "outcome_id": "01a24925-0182-7160-91b7-97f35a739ecd"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Calgary Flames",
    "side_label": "CGY +1.5 (1.5)",
    "side_raw": 1,
@@ -22389,7 +22663,7 @@
     "outcome_id": "01a24920-5653-7092-b52b-7434d6e31f6f"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Pittsburgh Penguins",
    "side_label": "PIT -1.5 (-1.5)",
    "side_raw": 1,
@@ -22441,6 +22715,7 @@
     "outcome_id": "01a24925-0167-71b2-b156-fcff7e0c39ab"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Minnesota Wild",
    "side_label": "MIN -1.5 (-1.5)",
    "side_raw": 1,
@@ -22473,6 +22748,7 @@
    },
    "first_play": true,
    "game": "Vegas Golden Knights @ Montreal Canadiens",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24920-5655-71f2-a7e5-fd14c1cbc4f9\", \"outcome_id\": \"01a24920-5655-71f2-a7e5-fd2ef5785fa4\"}",
    "lead_min": 2295,
    "league": "NHL",
@@ -22491,8 +22767,9 @@
     "market_id": "01a24920-5655-71f2-a7e5-fd14c1cbc4f9",
     "outcome_id": "01a24920-5655-71f2-a7e5-fd2ef5785fa4"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Montreal Canadiens",
    "side_label": "MTL -1.5 (-1.5)",
    "side_raw": 1,
@@ -22502,7 +22779,7 @@
     "Vegas Golden Knights",
     "Montreal Canadiens"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.28
   },
   {
@@ -22682,6 +22959,7 @@
    },
    "first_play": false,
    "game": "Philadelphia Flyers @ Winnipeg Jets",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a248bf-b2e9-7de2-8ef0-830549169776\", \"outcome_id\": \"01a248bf-b2e9-7de2-8ef0-8313d7face4b\"}",
    "lead_min": 2328,
    "league": "NHL",
@@ -22700,8 +22978,9 @@
     "market_id": "01a248bf-b2e9-7de2-8ef0-830549169776",
     "outcome_id": "01a248bf-b2e9-7de2-8ef0-8313d7face4b"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Winnipeg Jets",
    "side_label": "WPG (0)",
    "side_raw": 1,
@@ -22711,7 +22990,7 @@
     "Philadelphia Flyers",
     "Winnipeg Jets"
    ],
-   "units_flat": null,
+   "units_flat": 0.75,
    "x": 0.48
   },
   {
@@ -22734,6 +23013,7 @@
    },
    "first_play": true,
    "game": "Vegas Golden Knights @ Montreal Canadiens",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a248bf-b32c-7511-bc98-d611c5249ce7\", \"outcome_id\": \"01a248bf-b32c-7511-bc98-d63ffacad473\"}",
    "lead_min": 2328,
    "league": "NHL",
@@ -22752,8 +23032,9 @@
     "market_id": "01a248bf-b32c-7511-bc98-d611c5249ce7",
     "outcome_id": "01a248bf-b32c-7511-bc98-d63ffacad473"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Vegas Golden Knights",
    "side_label": "VGK (0)",
    "side_raw": 0,
@@ -22763,7 +23044,7 @@
     "Vegas Golden Knights",
     "Montreal Canadiens"
    ],
-   "units_flat": null,
+   "units_flat": 1.0,
    "x": 0.43
   },
   {
@@ -22786,6 +23067,7 @@
    },
    "first_play": false,
    "game": "New York Rangers @ Carolina Hurricanes",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a248bf-b368-72f1-aa2c-51e4f0c549ac\", \"outcome_id\": \"01a248bf-b368-72f1-aa2c-51fb97f15146\"}",
    "lead_min": 2339,
    "league": "NHL",
@@ -22804,8 +23086,9 @@
     "market_id": "01a248bf-b368-72f1-aa2c-51e4f0c549ac",
     "outcome_id": "01a248bf-b368-72f1-aa2c-51fb97f15146"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Carolina Hurricanes",
    "side_label": "CAR (0)",
    "side_raw": 1,
@@ -22815,7 +23098,7 @@
     "New York Rangers",
     "Carolina Hurricanes"
    ],
-   "units_flat": null,
+   "units_flat": 0.32,
    "x": 0.35
   },
   {
@@ -22889,6 +23172,7 @@
    },
    "first_play": true,
    "game": "Philadelphia Flyers @ Winnipeg Jets",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24925-0181-7493-b634-84427e9fcfed\", \"outcome_id\": \"01a24925-0181-7493-b634-84565da6f2c1\"}",
    "lead_min": 2349,
    "league": "NHL",
@@ -22907,8 +23191,9 @@
     "market_id": "01a24925-0181-7493-b634-84427e9fcfed",
     "outcome_id": "01a24925-0181-7493-b634-84565da6f2c1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Winnipeg Jets",
    "side_label": "WPG -1.5 (-1.5)",
    "side_raw": 1,
@@ -22918,7 +23203,7 @@
     "Philadelphia Flyers",
     "Winnipeg Jets"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.25
   },
   {
@@ -22941,6 +23226,7 @@
    },
    "first_play": true,
    "game": "Boston Bruins @ Florida Panthers",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24925-019b-78e0-bd02-710866efccc9\", \"outcome_id\": \"01a24925-019b-78e0-bd02-711c93ec732c\"}",
    "lead_min": 2349,
    "league": "NHL",
@@ -22959,8 +23245,9 @@
     "market_id": "01a24925-019b-78e0-bd02-710866efccc9",
     "outcome_id": "01a24925-019b-78e0-bd02-711c93ec732c"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Florida Panthers",
    "side_label": "FLA -1.5 (-1.5)",
    "side_raw": 1,
@@ -22970,7 +23257,7 @@
     "Boston Bruins",
     "Florida Panthers"
    ],
-   "units_flat": null,
+   "units_flat": 1.6,
    "x": 2.17
   },
   {
@@ -23012,6 +23299,7 @@
     "outcome_id": "01a24925-0167-71b2-b156-fd0fef7dd688"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Edmonton Oilers",
    "side_label": "EDM +1.5 (-1.5)",
    "side_raw": 0,
@@ -23044,6 +23332,7 @@
    },
    "first_play": true,
    "game": "Philadelphia Flyers @ Winnipeg Jets",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24925-0181-7493-b634-84427e9fcfed\", \"outcome_id\": \"01a24925-0181-7493-b634-846b53b13b4c\"}",
    "lead_min": 2355,
    "league": "NHL",
@@ -23062,8 +23351,9 @@
     "market_id": "01a24925-0181-7493-b634-84427e9fcfed",
     "outcome_id": "01a24925-0181-7493-b634-846b53b13b4c"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Philadelphia Flyers",
    "side_label": "PHI +1.5 (-1.5)",
    "side_raw": 0,
@@ -23073,7 +23363,7 @@
     "Philadelphia Flyers",
     "Winnipeg Jets"
    ],
-   "units_flat": null,
+   "units_flat": 0.44,
    "x": 0.39
   },
   {
@@ -23217,6 +23507,7 @@
     "outcome_id": "01a24925-019c-7f91-b61a-0bd36c4f75c0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Colorado Avalanche",
    "side_label": "COL -1.5 (1.5)",
    "side_raw": 0,
@@ -23268,7 +23559,7 @@
     "outcome_id": "01a24920-5653-7092-b52b-744c8409f45b"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Chicago Blackhawks",
    "side_label": "CHI +1.5 (-1.5)",
    "side_raw": 0,
@@ -23301,6 +23592,7 @@
    },
    "first_play": true,
    "game": "New York Rangers @ Carolina Hurricanes",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24920-5685-7343-bb32-9b61ffe67b89\", \"outcome_id\": \"01a24920-5685-7343-bb32-9b899cdc4f6f\"}",
    "lead_min": 2359,
    "league": "NHL",
@@ -23319,8 +23611,9 @@
     "market_id": "01a24920-5685-7343-bb32-9b61ffe67b89",
     "outcome_id": "01a24920-5685-7343-bb32-9b899cdc4f6f"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "New York Rangers",
    "side_label": "NYR +1.5 (-1.5)",
    "side_raw": 0,
@@ -23330,7 +23623,7 @@
     "New York Rangers",
     "Carolina Hurricanes"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.47
   },
   {
@@ -23353,6 +23646,7 @@
    },
    "first_play": true,
    "game": "Anaheim Ducks @ Ottawa Senators",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24925-0182-7160-91b7-98d8616fe71e\", \"outcome_id\": \"01a24925-0182-7160-91b7-98f466177ceb\"}",
    "lead_min": 2359,
    "league": "NHL",
@@ -23371,8 +23665,9 @@
     "market_id": "01a24925-0182-7160-91b7-98d8616fe71e",
     "outcome_id": "01a24925-0182-7160-91b7-98f466177ceb"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Anaheim Ducks",
    "side_label": "ANA +1.5 (-1.5)",
    "side_raw": 0,
@@ -23382,7 +23677,7 @@
     "Anaheim Ducks",
     "Ottawa Senators"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.21
   },
   {
@@ -23405,6 +23700,7 @@
    },
    "first_play": true,
    "game": "Anaheim Ducks @ Ottawa Senators",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24925-0182-7160-91b7-98d8616fe71e\", \"outcome_id\": \"01a24925-0182-7160-91b7-98ea3dfe1f6c\"}",
    "lead_min": 2359,
    "league": "NHL",
@@ -23423,8 +23719,9 @@
     "market_id": "01a24925-0182-7160-91b7-98d8616fe71e",
     "outcome_id": "01a24925-0182-7160-91b7-98ea3dfe1f6c"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Ottawa Senators",
    "side_label": "OTT -1.5 (-1.5)",
    "side_raw": 1,
@@ -23434,7 +23731,7 @@
     "Anaheim Ducks",
     "Ottawa Senators"
    ],
-   "units_flat": null,
+   "units_flat": 1.3,
    "x": 0.22
   },
   {
@@ -23457,6 +23754,7 @@
    },
    "first_play": true,
    "game": "Boston Bruins @ Florida Panthers",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24925-019b-78e0-bd02-710866efccc9\", \"outcome_id\": \"01a24925-019b-78e0-bd02-712998ac7859\"}",
    "lead_min": 2359,
    "league": "NHL",
@@ -23475,8 +23773,9 @@
     "market_id": "01a24925-019b-78e0-bd02-710866efccc9",
     "outcome_id": "01a24925-019b-78e0-bd02-712998ac7859"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Boston Bruins",
    "side_label": "BOS +1.5 (-1.5)",
    "side_raw": 0,
@@ -23486,7 +23785,7 @@
     "Boston Bruins",
     "Florida Panthers"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.37
   },
   {
@@ -23614,6 +23913,7 @@
    },
    "first_play": false,
    "game": "New York Rangers @ Carolina Hurricanes",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24920-5685-7343-bb32-9b61ffe67b89\", \"outcome_id\": \"01a24920-5685-7343-bb32-9b899cdc4f6f\"}",
    "lead_min": 2389,
    "league": "NHL",
@@ -23632,8 +23932,9 @@
     "market_id": "01a24920-5685-7343-bb32-9b61ffe67b89",
     "outcome_id": "01a24920-5685-7343-bb32-9b899cdc4f6f"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "New York Rangers",
    "side_label": "NYR +1.5 (-1.5)",
    "side_raw": 0,
@@ -23643,7 +23944,7 @@
     "New York Rangers",
     "Carolina Hurricanes"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.11
   },
   {
@@ -23786,6 +24087,7 @@
     "outcome_id": "01a24925-0182-7160-91b7-98072d0ac7e9"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Nashville Predators",
    "side_label": "NSH -1.5 (1.5)",
    "side_raw": 0,
@@ -23837,7 +24139,7 @@
     "outcome_id": "01a24920-5653-7092-b52b-7434d6e31f6f"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Pittsburgh Penguins",
    "side_label": "PIT -1.5 (-1.5)",
    "side_raw": 1,
@@ -23870,6 +24172,7 @@
    },
    "first_play": true,
    "game": "New York Rangers @ Carolina Hurricanes",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24920-5685-7343-bb32-9b61ffe67b89\", \"outcome_id\": \"01a24920-5685-7343-bb32-9b70632b594d\"}",
    "lead_min": 2395,
    "league": "NHL",
@@ -23888,8 +24191,9 @@
     "market_id": "01a24920-5685-7343-bb32-9b61ffe67b89",
     "outcome_id": "01a24920-5685-7343-bb32-9b70632b594d"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "Carolina Hurricanes",
    "side_label": "CAR -1.5 (-1.5)",
    "side_raw": 1,
@@ -23899,7 +24203,7 @@
     "New York Rangers",
     "Carolina Hurricanes"
    ],
-   "units_flat": null,
+   "units_flat": 0.76,
    "x": 0.44
   },
   {
@@ -23941,6 +24245,7 @@
     "outcome_id": "01a248f6-7336-7e10-843e-a47da57c2880"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Colorado Avalanche",
    "side_label": "COL (0)",
    "side_raw": 0,
@@ -23973,6 +24278,7 @@
    },
    "first_play": true,
    "game": "New York Rangers @ Carolina Hurricanes",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a248bf-b368-72f1-aa2c-51e4f0c549ac\", \"outcome_id\": \"01a248bf-b368-72f1-aa2c-520b6e570075\"}",
    "lead_min": 2395,
    "league": "NHL",
@@ -23991,8 +24297,9 @@
     "market_id": "01a248bf-b368-72f1-aa2c-51e4f0c549ac",
     "outcome_id": "01a248bf-b368-72f1-aa2c-520b6e570075"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "side": "New York Rangers",
    "side_label": "NYR (0)",
    "side_raw": 0,
@@ -24002,7 +24309,7 @@
     "New York Rangers",
     "Carolina Hurricanes"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.07
   },
   {

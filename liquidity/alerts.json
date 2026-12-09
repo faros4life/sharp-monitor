@@ -265,9 +265,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 2591.0899999999997,
-    "volume_24h_fp": 1549.3999999999999,
-    "volume_fp": 2961.71
+    "open_interest_fp": 2596.2599999999998,
+    "volume_24h_fp": 1652.1,
+    "volume_fp": 2966.88
    },
    "ex_stats_first": {
     "open_interest_fp": 2212.14,
@@ -835,6 +835,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Nashville",
@@ -1317,10 +1318,12 @@
     "volume": 3212275.0
    },
    "fade_price": 0.505,
+   "fade_units": 0.98,
    "first_seen_utc": "2026-12-08T23:37:40Z",
    "game": "Anaheim Ducks @ Ottawa Senators",
    "game_surge_books": [],
    "game_x": 1.5,
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a25173-7077-7741-a8d4-94099f35ada9\", \"outcome_id\": \"01a25173-7077-7741-a8d4-942a42102161\"}",
    "lead_min": 20,
    "league": "NHL",
@@ -1447,14 +1450,15 @@
     "market_id": "01a25173-7077-7741-a8d4-94099f35ada9",
     "outcome_id": "01a25173-7077-7741-a8d4-942a42102161"
    },
-   "result": null,
+   "result": "L",
    "rule_met": true,
    "second_book": [
     "kalshi"
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 12,
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "UNDER",
@@ -1471,7 +1475,7 @@
     "Ottawa Senators"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-08T23:37:40Z",
@@ -1655,7 +1659,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Pittsburgh",
@@ -1876,7 +1880,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Pittsburgh Penguins",
@@ -2362,10 +2366,12 @@
    "ex_stats_change": null,
    "ex_stats_first": null,
    "fade_price": 0.3623,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-08T22:50:28Z",
    "game": "Boston Celtics at Atlanta Hawks",
    "game_surge_books": [],
    "game_x": 1.41,
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704803154, \"px_market\": 219, \"side\": \"0\"}",
    "lead_min": 66,
    "league": "NBA",
@@ -2498,7 +2504,7 @@
     "px_market": 219,
     "side": "0"
    },
-   "result": null,
+   "result": "W",
    "rule_met": true,
    "second_book": [
     "kalshi",
@@ -2506,7 +2512,8 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 12,
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Boston Celtics",
@@ -2524,7 +2531,7 @@
     "Atlanta Hawks"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.55
   },
   {
    "alerted_utc": "2026-12-08T22:54:15Z",
@@ -2802,12 +2809,14 @@
     "volume": 2275809.0
    },
    "fade_price": 0.63,
+   "fade_units": 0.59,
    "first_seen_utc": "2026-12-08T22:35:01Z",
    "game": "Anaheim Ducks @ Ottawa Senators",
    "game_surge_books": [
     "novig"
    ],
    "game_x": 2.01,
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a248bf-b266-7dc1-a4f4-e441b3b318c9\", \"outcome_id\": \"01a248bf-b266-7dc1-a4f4-e463ef946dcb\"}",
    "lead_min": 79,
    "league": "NHL",
@@ -2939,12 +2948,13 @@
     "market_id": "01a248bf-b266-7dc1-a4f4-e441b3b318c9",
     "outcome_id": "01a248bf-b266-7dc1-a4f4-e463ef946dcb"
    },
-   "result": null,
+   "result": "L",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 12,
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Anaheim Ducks",
@@ -2961,7 +2971,7 @@
     "Ottawa Senators"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-08T22:40:57Z",
@@ -3802,7 +3812,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "UNDER",
@@ -4285,10 +4295,12 @@
     "volume": 4843366.0
    },
    "fade_price": 0.49,
+   "fade_units": 1.04,
    "first_seen_utc": "2026-12-08T18:40:59Z",
    "game": "Boston Celtics @ Atlanta Hawks",
    "game_surge_books": [],
    "game_x": 1.89,
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a249b6-c6b7-7c00-998e-c2634d5216c9\", \"outcome_id\": \"01a249b6-c6b7-7c00-998e-c277d31b437f\"}",
    "lead_min": 315,
    "league": "NBA",
@@ -4398,14 +4410,15 @@
     "market_id": "01a249b6-c6b7-7c00-998e-c2634d5216c9",
     "outcome_id": "01a249b6-c6b7-7c00-998e-c277d31b437f"
    },
-   "result": null,
+   "result": "L",
    "rule_met": true,
    "second_book": [
     "kalshi"
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 12,
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Atlanta Hawks",
@@ -4422,7 +4435,7 @@
     "Atlanta Hawks"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-08T18:45:26Z",
@@ -4832,6 +4845,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Calgary",
@@ -5011,6 +5025,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "OVER",
@@ -5654,6 +5669,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Calgary",
@@ -6893,7 +6909,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Carolina Hurricanes",
@@ -10060,7 +10076,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 6,
+   "settle_tries": 7,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Pittsburgh",
@@ -10139,12 +10155,14 @@
     "volume": 1258783.0
    },
    "fade_price": 0.355,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-08T02:20:23Z",
    "game": "Boston Celtics @ Atlanta Hawks",
    "game_surge_books": [
     "novig"
    ],
    "game_x": 4.31,
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a249b6-c6b7-7c00-998e-bd897b9c285a\", \"outcome_id\": \"01a249b6-c6b7-7c00-998e-bda98454f680\"}",
    "lead_min": 1293,
    "league": "NBA",
@@ -10279,14 +10297,15 @@
     "market_id": "01a249b6-c6b7-7c00-998e-bd897b9c285a",
     "outcome_id": "01a249b6-c6b7-7c00-998e-bda98454f680"
    },
-   "result": null,
+   "result": "W",
    "rule_met": true,
    "second_book": [
     "kalshi"
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 12,
+   "settle_tries": 13,
+   "settled_utc": "2026-12-09T03:00:05Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Boston Celtics",
@@ -10303,7 +10322,7 @@
     "Atlanta Hawks"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.54
   },
   {
    "alerted_utc": "2026-12-08T01:43:33Z",
