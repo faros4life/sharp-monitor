@@ -124,6 +124,7 @@ def evaluate(now, feed, liq, exe, credits_left, quota=QUOTA, quota_cause=None, h
 
 def transitions(prev, now_bad):
     """(started, cleared): conditions to alert and to report as recovered."""
+    prev = {k: v for k, v in (prev or {}).items() if not str(k).startswith("_")}   # Dec 9: "_" keys are bookkeeping
     started = {k: v for k, v in now_bad.items() if k not in prev}
     cleared = [k for k in prev if k not in now_bad]
     # A quota LEVEL stepping up (50 -> 70) is not a recovery of the lower level. Nov 26: this used to
@@ -138,6 +139,37 @@ def transitions(prev, now_bad):
     cleared = [k for k in cleared
                if not (k.startswith("QUOTA_") and (_lvl(k) is not None) and _lvl(k) < hi)]
     return started, cleared
+
+
+def warn_text(k, v, now_et):
+    if k.startswith("LANE_UNABLE:") or k in ("NOTIFY_FAIL", "TRIGGER_EVAL_ERROR"):
+        import lane_watch as lw
+        return lw.warning_text(k, v, now_et)
+    return f"FEED WARNING: {k}", f"FEED WARNING ({k}): {v}.\nChecked {now_et:%-I:%M %p} ET by the independent feed watch."
+
+
+def recover_text(k, was, now_et):
+    if k.startswith("LANE_UNABLE:") or k in ("NOTIFY_FAIL", "TRIGGER_EVAL_ERROR"):
+        import lane_watch as lw
+        return lw.recovered_text(k, was, now_et)
+    return f"FEED RECOVERED: {k}", f"RECOVERED ({k}): back to normal as of {now_et:%-I:%M %p} ET (was: {was})."
+
+
+def exec_logs(exe, n=2):
+    """Logs of the newest n COMPLETED executor runs, newest first (for delivery and evaluation checks)."""
+    out = []
+    for r in [r for r in exe if r.get("status") == "completed"][:n]:
+        p = subprocess.run(["gh", "run", "view", "-R", REPO, str(r["databaseId"]), "--log"], capture_output=True,
+                           text=True, timeout=120)
+        out.append(p.stdout or "")
+    return out
+
+
+def registry_doc():
+    """The private order registry (open lane outages, guard block). None = unreadable, which the lane watch reports."""
+    import registry as rg
+    d, _why = rg.read_json(rg.PATH)
+    return d
 
 
 def send(title, text):
@@ -182,15 +214,27 @@ def main():
     if health is None:
         print("feed_health missing from alerts.json - staleness cannot be checked this run")
     bad = evaluate(now, feed, liq, exe, credits_left, QUOTA, cause, health)
+    # Dec 9 (Peter: "distinguish ZERO QUALIFYING TRIGGERS and UNABLE TO EVALUATE TRIGGERS"): per-lane data checks.
+    # A lane watch failure is itself a warning - never a silent skip.
+    seen, status = prev.get("_lane_seen"), {}
+    try:
+        import lane_watch as lw
+        alertable, seen, status = lw.step(now, prev.get("_lane_seen"), exec_logs(exe), registry_doc())
+        bad.update(alertable)
+        for line in lw.summary(status):
+            print("  lane " + line)
+        os.makedirs(os.path.dirname(STATE) or ".", exist_ok=True)
+        json.dump({"checked_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "lanes": status},
+                  open(os.path.join(os.path.dirname(STATE) or ".", "lane_status.json"), "w"), indent=1)
+    except Exception as e:
+        bad["LANE_WATCH_ERROR"] = f"the lane watch could not run ({type(e).__name__}) - lane data health is UNKNOWN"
     started, cleared = transitions(prev, bad)
     for k, v in started.items():
-        send(f"FEED WARNING: {k}", f"FEED WARNING ({k}): {v}.\nChecked {(now + ET_OFF):%-I:%M %p} ET by the "
-             f"independent feed watch.")
+        send(*warn_text(k, v, now + ET_OFF))
     for k in cleared:
-        send(f"FEED RECOVERED: {k}", f"RECOVERED ({k}): back to normal as of {(now + ET_OFF):%-I:%M %p} ET "
-             f"(was: {prev[k]}).")
+        send(*recover_text(k, prev[k], now + ET_OFF))
     os.makedirs(os.path.dirname(STATE) or ".", exist_ok=True)
-    json.dump(bad, open(STATE, "w"))
+    json.dump(dict(bad, _lane_seen=seen or []), open(STATE, "w"))
     print(f"feed watch: open conditions {sorted(bad)} | new {len(started)} | recovered {len(cleared)} | "
           f"credits_left known {credits_left is not None}")
     return 0

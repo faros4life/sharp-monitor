@@ -1,0 +1,363 @@
+#!/usr/bin/env python3
+"""LANE WATCH - can each live lane actually EVALUATE its triggers right now? (Peter, Dec 9, 2026:
+"The system must distinguish between ZERO QUALIFYING TRIGGERS and UNABLE TO EVALUATE TRIGGERS.")
+
+WHY THIS EXISTS. On Dec 8-9 the BM1 watcher ran "successfully" every minute for ~32 hours while the odds feed returned no
+Hard Rock prices under the key it asked for. Every run was green, feed_watch saw nothing wrong (it reads run conclusions
+and the alert feed's own fetch), and BM1 reported zero flags - indistinguishable from a quiet board. A lane that cannot
+see a required book does not fail; it just never fires. This module checks the DATA each live lane needs, lane by lane,
+and says which of three states it is in:
+
+  OK        inputs present and fresh - "0 qualifying" from this lane is a real zero
+  UNABLE    a required input is missing or stale - zero from this lane means NOTHING until it clears
+  OFF       the lane's switch is off (reported, never alerted)
+
+Checks (all thresholds fixed here, none tuned on outcomes):
+  sharp feed  (LANE 1, HR1)   odds_screen.json age; for games starting within SHARP_HORIZON_H whose market at least two
+                              books quote, the share each REQUIRED book quotes. Below SHARP_MIN_SHARE on >= SHARP_MIN_GAMES
+                              games = that book is missing. Too few games soon = "not judged" (no alert either way).
+  liquidity   (BOARD V4, 12K) a required exchange (Kalshi / Novig / ProphetX) absent from depth_by_book on EVERY one of
+                              >= LIQ_MIN_ALERTS recent alerts = that book's read is failing. A book missing reads as $0, so
+                              12K's three-book condition silently fails and Board V4's second-book check cannot pass.
+  BM1 watcher (BM1)           board_move_status.json older than BM1_STALE_MIN; or the last 5-minute window saw
+                              >= BM1_MIN_PIN Pinnacle lines and 0 lines Hard Rock also quotes (the Dec 8-9 failure).
+  registry    (all live)      an OPEN lane outage (end missing) or a guard_block in the private registry.
+  executor    (all live)      a notification that FAILED / HTTP not ok / NOT CONFIGURED in recent executor runs, or a
+                              trigger-evaluation error ("unreadable", Traceback) in the latest runs.
+Alerting is feed_watch's: once when a condition starts, RECOVERED when it clears. A lane condition must be seen on TWO
+consecutive checks before it alerts (one 5-minute blip is not an outage). Pure functions below; I/O only in collect().
+Units and counts only - no stakes, balances or bets.
+"""
+import json
+import os
+import re
+from datetime import datetime, timedelta, timezone
+
+SHARP_HORIZON_H = 6
+SHARP_MIN_GAMES = 2
+SHARP_MIN_SHARE = 0.5
+SHARP_STALE_MIN = 20
+LIQ_HOURS = 6
+LIQ_MIN_ALERTS = 6
+LIQ_BOOKS = ("kalshi", "novig", "prophetx")
+K12_HOURS = 72
+K12_MIN_ALERTS = 3
+BM1_STALE_MIN = 50
+BM1_MIN_PIN = 10
+
+# What each live lane needs. Lane 1: ProphetX-priced totals in NBA / NFL / NCAAF, judged against Pinnacle (agree_rules
+# PHASE1). HR1: Hard Rock-priced NCAAB totals (unders only since Dec 7), judged against Pinnacle. The two liquidity lanes
+# read the exchange order books. BM1 has its own watcher.
+LANES = {
+    "LANE 1": {"switch": "EXEC_LIVE", "sharp": [(lg, "t", ("pinnacle", "prophetx")) for lg in ("NBA", "NFL", "NCAAF")]},
+    "HR1": {"switch": None, "sharp": [("NCAAB", "t", ("pinnacle", "hardrockbet"))]},
+    "BOARD V4": {"switch": "EXEC_BOARD_LIVE", "liq": {"leagues": None, "market": None}},
+    "12K": {"switch": "EXEC_12K_LIVE", "liq": {"leagues": ("NFL",), "market": "moneyline"}},
+    "BM1": {"switch": "EXEC_BM1_LIVE", "bm1": True},
+}
+LANE_KEY = {"LANE 1": ("rules",), "BOARD V4": ("board",), "12K": ("12k",), "BM1": ("bm1",), "HR1": ()}
+
+
+def tp(s):
+    try:
+        return datetime.fromisoformat(str(s).replace("Z", "+00:00")) if s else None
+    except ValueError:
+        return None
+
+
+def _mins(now, t):
+    return round((now - t).total_seconds() / 60)
+
+
+# ----------------------------------------------------------------------------------------------- pure checks
+def sharp_reasons(odds, now, need, horizon_h=SHARP_HORIZON_H, min_games=SHARP_MIN_GAMES, min_share=SHARP_MIN_SHARE):
+    """(reasons, judged) for a sharp-feed lane. reasons: why it cannot evaluate; judged: what was checked, for the log."""
+    if not isinstance(odds, dict):
+        return ["odds snapshot unreadable"], []
+    up = tp(odds.get("updated_utc"))
+    if up is None:
+        return ["odds snapshot has no update time"], []
+    if now - up > timedelta(minutes=SHARP_STALE_MIN):
+        return [f"odds snapshot is {_mins(now, up)} min old"], []
+    out, judged = [], []
+    games = odds.get("games") or []
+    for lg, mk, books in need:
+        soon = []
+        for g in games:
+            st = tp(g.get("start"))
+            if g.get("lg") != lg or not st or not (now < st <= now + timedelta(hours=horizon_h)):
+                continue
+            quoting = {b for b, q in (g.get("books") or {}).items() if isinstance(q, dict) and q.get(mk)}
+            if len(quoting) >= 2:           # the market exists: at least two books hang it
+                soon.append(quoting)
+        if len(soon) < min_games:
+            judged.append(f"{lg} not judged ({len(soon)} game(s) within {horizon_h}h)")
+            continue
+        for b in books:
+            have = sum(1 for q in soon if b in q)
+            judged.append(f"{lg} {b} {have}/{len(soon)}")
+            if have < min_share * len(soon):
+                out.append(f"{b} quotes {have} of {len(soon)} {lg} {'totals' if mk == 't' else mk} starting within "
+                           f"{horizon_h}h that other books hang")
+    return out, judged
+
+
+def liq_reasons(alerts, now, leagues=None, market=None, hours=LIQ_HOURS, min_alerts=LIQ_MIN_ALERTS, books=LIQ_BOOKS):
+    """(reasons, judged) for a liquidity lane: a required exchange absent from depth_by_book on EVERY recent alert."""
+    rec = []
+    for x in alerts or []:
+        t = tp((x or {}).get("alerted_utc"))
+        if not t or now - t > timedelta(hours=hours) or t > now:
+            continue
+        if leagues and x.get("league") not in leagues:
+            continue
+        if market and x.get("market") != market:
+            continue
+        if x.get("book") in ("polymarket", "polymarket.global"):
+            continue
+        rec.append(x)
+    scope = f"{'/'.join(leagues) + ' ' if leagues else ''}{market + ' ' if market else ''}alerts"
+    if len(rec) < min_alerts:
+        return [], [f"not judged ({len(rec)} {scope} in {hours}h)"]
+    # Judge the MOST RECENT min_alerts reads only: requiring a book to be absent from every alert in a long window
+    # would take that whole window to notice a break (72h for 12K). The newest few reads show it within a few alerts.
+    rec = sorted(rec, key=lambda x: x["alerted_utc"], reverse=True)[:min_alerts]
+    scope = f"latest {len(rec)} {scope}"
+    out, judged = [], []
+    for b in books:
+        have = sum(1 for x in rec if any(str(k).strip().lower() == b for k in (x.get("depth_by_book") or {})))
+        judged.append(f"{b} {have}/{len(rec)}")
+        if have == 0:
+            out.append(f"{b} missing from the order-book read on the {scope}")
+    return out, judged
+
+
+def bm1_reasons(status, now, stale_min=BM1_STALE_MIN, min_pin=BM1_MIN_PIN):
+    if not isinstance(status, dict):
+        return ["BM1 watcher status unreadable"], []
+    up = tp(status.get("updated_utc"))
+    if up is None or now - up > timedelta(minutes=stale_min):
+        return [f"BM1 watcher status {'missing' if up is None else str(_mins(now, up)) + ' min old'}"], []
+    lw = status.get("last_5min")
+    if not isinstance(lw, dict):
+        return [], ["last window not reported yet"]
+    pin, both = int(lw.get("pinnacle_lines") or 0), int(lw.get("lines_both_books") or 0)
+    judged = [f"Pinnacle lines {pin}, both books {both}"]
+    if pin >= min_pin and both == 0:
+        return [f"Hard Rock missing: 0 of {pin} Pinnacle lines have a Hard Rock price"], judged
+    return [], judged
+
+
+def registry_reasons(reg, lane_keys):
+    """Open outages and guard blocks from the private registry that stop this lane."""
+    if not isinstance(reg, dict):
+        return ["order registry unreadable"]
+    out = []
+    gb = reg.get("guard_block") or {}
+    if gb:
+        out.append(f"guard block {next(iter(gb))[:40]}")
+    for o in reg.get("lane_outages") or []:
+        if isinstance(o, dict) and not o.get("end"):
+            ln = str(o.get("lane") or "")
+            if ln == "all" or ln in lane_keys:
+                out.append(f"lane outage open since {o.get('start')} ({str(o.get('why') or '')[:60]})")
+    return out
+
+
+NOTE = re.compile(r"notifications \(counts only\): (.*)")
+
+
+def notify_problems(log_text):
+    """Channel/state pairs that did not deliver, from the executor's 'notifications (counts only)' lines."""
+    bad = {}
+    for m in NOTE.finditer(log_text or ""):
+        for part in m.group(1).split(";"):
+            p = part.strip()
+            for st in ("FAILED", "HTTP not ok", "NOT CONFIGURED"):
+                if st in p:
+                    ch = p.split(" ", 1)[0]
+                    bad[f"{ch} {st}"] = bad.get(f"{ch} {st}", 0) + 1
+    return bad
+
+
+EVAL_ERR = ("Traceback (most recent call last)", "feed unreadable", "unreadable (12k)", "liquidity feed unreadable")
+
+
+def eval_errors(log_text):
+    return sorted({n for n in EVAL_ERR if n in (log_text or "")})
+
+
+def switches(log_text):
+    """{EXEC_X: 'on'|'off'} from the executor's printed env (the first value seen wins)."""
+    out = {}
+    # Raw Actions logs prefix every line with job, step and a timestamp, so the match is not anchored to the line start;
+    # only on/off values count (the workflow also echoes masked values like "EXEC_UNIT: ***").
+    for m in re.finditer(r"\s(EXEC_[A-Z0-9_]+):\s+(on|off|ON|OFF)\s*$", log_text or "", re.M):
+        out.setdefault(m.group(1), m.group(2).strip().lower())
+    return out
+
+
+def lane_status(now, odds, liq, bm1, reg, sw, qualifying=None):
+    """{lane: {state, reasons, judged, qualifying}}. Pure."""
+    res = {}
+    for lane, req in LANES.items():
+        s = req.get("switch")
+        if s and sw.get(s) not in (None, "on"):
+            res[lane] = {"state": "OFF", "reasons": [], "judged": [f"{s} {sw.get(s)}"],
+                         "qualifying": (qualifying or {}).get(lane)}
+            continue
+        reasons, judged = [], []
+        if req.get("sharp"):
+            r, j = sharp_reasons(odds, now, req["sharp"])
+            reasons += r
+            judged += j
+        if req.get("liq"):
+            r, j = liq_reasons(liq, now)          # a broken book read shows first across every league
+            if lane == "12K":                      # ... and 12K also needs all three on its own NFL moneyline prints
+                r2, j2 = liq_reasons(liq, now, req["liq"]["leagues"], req["liq"]["market"], K12_HOURS, K12_MIN_ALERTS)
+                r, j = r + [x for x in r2 if x not in r], j + j2
+            reasons += r
+            judged += j
+        if req.get("bm1"):
+            r, j = bm1_reasons(bm1, now)
+            reasons += r
+            judged += j
+        if lane != "HR1":   # HR1 is placed by hand; the bot's registry does not gate it
+            reasons += registry_reasons(reg, LANE_KEY.get(lane, ()))
+        res[lane] = {"state": "UNABLE" if reasons else "OK", "reasons": reasons, "judged": judged,
+                     "qualifying": (qualifying or {}).get(lane)}
+    return res
+
+
+def conditions(status, notify_bad=None, eval_bad=None, reg=None):
+    """feed_watch-style {condition: detail} for everything that should alert."""
+    out = {}
+    for lane, st in status.items():
+        if st["state"] != "UNABLE":
+            continue
+        rs = st["reasons"]
+        # An outage the executor already announced (LANE BLOCKED, alerted=True) is not announced twice.
+        if rs and all(r.startswith("lane outage open") for r in rs) and _outages_alerted(reg):
+            continue
+        out[f"LANE_UNABLE:{lane}"] = "; ".join(rs)
+    if notify_bad:
+        out["NOTIFY_FAIL"] = ", ".join(f"{k} x{v}" for k, v in sorted(notify_bad.items()))
+    if eval_bad:
+        out["TRIGGER_EVAL_ERROR"] = ", ".join(eval_bad)
+    return out
+
+
+def _outages_alerted(reg):
+    opens = [o for o in ((reg or {}).get("lane_outages") or []) if isinstance(o, dict) and not o.get("end")]
+    return bool(opens) and all(o.get("alerted") for o in opens)
+
+
+def confirm(prev_seen, now_conds):
+    """Two-in-a-row debounce: only conditions also present on the previous check may alert. Returns (alertable, seen)."""
+    seen = sorted(now_conds)
+    return {k: v for k, v in now_conds.items() if k in set(prev_seen or [])}, seen
+
+
+def summary(status):
+    """One line per lane for the log and the status file. Counts only."""
+    out = []
+    for lane, st in status.items():
+        q = st.get("qualifying")
+        qs = "" if q is None else f" | qualifying today {q}"
+        if st["state"] == "OK":
+            out.append(f"{lane}: OK - evaluating{qs}" + (" (0 = a real zero)" if q == 0 else ""))
+        elif st["state"] == "OFF":
+            out.append(f"{lane}: OFF")
+        else:
+            out.append(f"{lane}: UNABLE TO EVALUATE - " + "; ".join(st["reasons"]) + qs)
+    return out
+
+
+def warning_text(cond, detail, now_et):
+    lane = cond.split(":", 1)[1] if ":" in cond else cond
+    if cond.startswith("LANE_UNABLE:"):
+        return (f"LANE CAN'T EVALUATE: {lane}", f"{lane} CANNOT EVALUATE its triggers: {detail}.\nZero plays from {lane} "
+                f"mean nothing until this clears. Checked {now_et:%-I:%M %p} ET by the lane watch.")
+    if cond == "NOTIFY_FAIL":
+        return ("ALERT DELIVERY FAILING", f"Bot notifications did not deliver in recent executor runs: {detail}. "
+                f"Live-play messages may be missing. Checked {now_et:%-I:%M %p} ET.")
+    return ("TRIGGER EVALUATION ERROR", f"The executor hit an error while evaluating triggers: {detail}. "
+            f"Checked {now_et:%-I:%M %p} ET.")
+
+
+def recovered_text(cond, was, now_et):
+    lane = cond.split(":", 1)[1] if ":" in cond else cond
+    return (f"LANE RECOVERED: {lane}" if cond.startswith("LANE_UNABLE:") else f"RECOVERED: {cond}",
+            f"RECOVERED ({lane}): evaluating again as of {now_et:%-I:%M %p} ET (was: {was}).")
+
+
+# ----------------------------------------------------------------------------------------------- I/O
+def _load(path, key=None):
+    try:
+        d = json.load(open(path))
+    except (OSError, ValueError):
+        return None
+    if key and isinstance(d, dict):
+        return d.get(key)
+    return d
+
+
+def qualifying_today(now):
+    """Qualifying triggers per lane since midnight ET, from the same files the lanes read. Best effort: None = unknown."""
+    from zoneinfo import ZoneInfo
+    day = now.astimezone(ZoneInfo("America/New_York")).strftime("%Y-%m-%d")
+    et = lambda s: (tp(s).astimezone(ZoneInfo("America/New_York")).strftime("%Y-%m-%d") if tp(s) else "")
+    q = {}
+    try:
+        import agree_rules as ar
+        al = _load("alerts.json", "alerts") or []
+        q["LANE 1"] = sum(1 for a in al if et(a.get("alert_utc")) == day and a.get("sent_to_phone")
+                          and ar.phase1(a, True)[0])
+        q["HR1"] = sum(1 for a in al if et(a.get("alert_utc")) == day and ar.hr1(a)[0])
+    except Exception:
+        pass
+    try:
+        import executor as ex
+        import board_build as bb
+        feed = {f"{a.get('key')}|{a.get('alerted_utc')}": a for a in bb.load()}
+        calls = (_load("board/calls.json") or {}).get("calls") or {}
+        q["BOARD V4"] = sum(1 for k, e in calls.items() if e.get("call") == "PLAY" and et(e.get("at")) == day
+                            and feed.get(k) and ex.board_v4(feed[k])[0])
+        rows = _load(ex.DOGS_FEED, "alerts") or []
+        sel, _ = ex.k12_select(rows, now)
+        q["12K"] = sum(1 for p in sel if et(p.get("k12_trigger_utc")) == day)
+    except Exception:
+        pass
+    try:
+        n = 0
+        for line in open("board_move_plays.jsonl"):
+            r = json.loads(line)
+            if et(r.get("board_utc") or r.get("flagged_utc")) == day:
+                n += 1
+        q["BM1"] = n
+    except (OSError, ValueError):
+        pass
+    return q
+
+
+def collect(now, exec_logs=(), reg=None, files=None):
+    """Read every input and return (status, conditions). exec_logs: the latest COMPLETED executor run logs, newest
+    first. files: optional {name: parsed object} overrides, used by the simulations and tests."""
+    f = files or {}
+    get = lambda name, key=None: f[name] if name in f else _load(name, key)
+    liq = (get("liquidity/alerts.json", "alerts") or []) + (get("liquidity-extra/alerts.json", "alerts") or [])
+    logs = list(exec_logs or [])
+    status = lane_status(now, get("odds_screen.json"), liq, get("board_move_status.json"), reg,
+                         switches(logs[0] if logs else ""), f.get("_qualifying") if "_qualifying" in f else qualifying_today(now))
+    # Delivery: any failure in the newest run. Evaluation errors: only when BOTH of the two newest runs show one
+    # (a single handled IMAP traceback is a known one-off; two in a row is not).
+    nb = notify_problems(logs[0]) if logs else {}
+    ev = sorted(set(eval_errors(logs[0])) & set(eval_errors(logs[1]))) if len(logs) >= 2 else []
+    return status, conditions(status, nb, ev, reg)
+
+
+def step(now, prev_seen, exec_logs=(), reg=None, files=None):
+    """One check: (alertable conditions after the two-in-a-row debounce, seen list to store, status)."""
+    status, conds = collect(now, exec_logs, reg, files)
+    alertable, seen = confirm(prev_seen, conds)
+    return alertable, seen, status
