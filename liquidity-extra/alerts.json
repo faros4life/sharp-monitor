@@ -1,6 +1,198 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-09T18:10:32Z",
+   "base_depth": 382338,
+   "best_price": 0.6231,
+   "best_price_american": -165,
+   "best_price_book": "prophetx",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.62,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-09",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 17966,
+     "new_this_side": 70278,
+     "other_side": 140236,
+     "other_side_all_levels": 223437,
+     "ratio": 2.0,
+     "this_side": 282756,
+     "this_side_all_levels": 449110
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Michigan State",
+     "price": 0.6183,
+     "this_side": 5045
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 124850.44,
+    "volume_24h_fp": 128613.08,
+    "volume_fp": 133594.82
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 812.31,
+    "volume_24h_fp": 748.52,
+    "volume_fp": 861.49
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 124038.12999999999,
+    "volume_24h_fp": 127864.56,
+    "volume_fp": 132733.33000000002
+   },
+   "fade_price": 0.39,
+   "first_seen_utc": "2026-12-09T18:00:35Z",
+   "game": "Michigan St. vs Maryland",
+   "game_surge_books": [],
+   "game_x": 1.57,
+   "key": "kalshi|KXNCAAMBGAME-26DEC09MSUMD|ml|0",
+   "lead_min": 439,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 70278,
+   "new_x": 1.23,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 124850.44,
+      "volume_24h_fp": 128613.08,
+      "volume_fp": 133594.82
+     },
+     "game_normal": 285410,
+     "game_x": 1.57,
+     "normal": 57295,
+     "now": 449110,
+     "type": "ML",
+     "x": 7.84
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 5690,
+     "game_x": 1.01,
+     "normal": 2126,
+     "now": 5764,
+     "type": "ML",
+     "x": 2.71
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.62,
+   "price_american": -163,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.62,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -170
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -163
+    },
+    "betopenly": {
+     "point": null,
+     "price": -151
+    },
+    "betrivers": {
+     "point": null,
+     "price": -186
+    },
+    "betus": {
+     "point": null,
+     "price": -165
+    },
+    "bovada": {
+     "point": null,
+     "price": -165
+    },
+    "draftkings": {
+     "point": null,
+     "price": -170
+    },
+    "fanatics": {
+     "point": null,
+     "price": -170
+    },
+    "fanduel": {
+     "point": null,
+     "price": -166
+    },
+    "kalshi": {
+     "point": null,
+     "price": -163
+    },
+    "lowvig": {
+     "point": null,
+     "price": -163
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -170
+    },
+    "novig": {
+     "point": null,
+     "price": -163
+    },
+    "polymarket": {
+     "point": null,
+     "price": -163
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -163
+    },
+    "prophetx": {
+     "point": null,
+     "price": -162
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -165
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC09MSUMD-MSU"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [
+    "Maryland Terrapins +4.5 (-120)"
+   ],
+   "side": "Michigan St.",
+   "side_label": "Michigan St.",
+   "size_x": 7.84,
+   "start_source": "odds",
+   "start_utc": "2026-12-10T01:30:00Z",
+   "surge_books": [
+    "kalshi",
+    "prophetx"
+   ],
+   "teams": [
+    "Michigan St.",
+    "Maryland"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-09T18:00:35Z",
    "base_depth": 268854,
    "best_price": 0.68,
@@ -50,6 +242,11 @@
     "open_interest_fp": 56.24,
     "volume_24h_fp": 92.29,
     "volume_fp": 56.24
+   },
+   "ex_stats_close": {
+    "open_interest_fp": 10907.2,
+    "volume_24h_fp": 10293.369999999999,
+    "volume_fp": 11388.560000000001
    },
    "ex_stats_first": {
     "open_interest_fp": 10815.99,
@@ -256,7 +453,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 9927.06,
-    "volume_24h_fp": 10315.189999999999,
+    "volume_24h_fp": 10007.42,
     "volume_fp": 10319.14
    },
    "ex_stats_first": {
@@ -583,7 +780,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 7831.550000000001,
-    "volume_24h_fp": 8232.38,
+    "volume_24h_fp": 8333.38,
     "volume_fp": 8354.44
    },
    "ex_stats_first": {
@@ -1206,9 +1403,9 @@
     "volume_fp": 125.32
    },
    "ex_stats_close": {
-    "open_interest_fp": 1246.71,
-    "volume_24h_fp": 1327.8,
-    "volume_fp": 1346.68
+    "open_interest_fp": 1252.81,
+    "volume_24h_fp": 1333.9,
+    "volume_fp": 1352.78
    },
    "ex_stats_first": {
     "open_interest_fp": 580.95,
@@ -1657,7 +1854,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 1,
+   "settle_tries": 2,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "UMass Lowell",
@@ -1723,9 +1920,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 1695.34,
-    "volume_24h_fp": 1736.6000000000001,
-    "volume_fp": 1736.65
+    "open_interest_fp": 1707.92,
+    "volume_24h_fp": 1749.18,
+    "volume_fp": 1749.23
    },
    "ex_stats_first": {
     "open_interest_fp": 493.87,
@@ -1904,8 +2101,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 55144.0,
-    "volume": 56694.0
+    "openInterest": 55729.0,
+    "volume": 57279.0
    },
    "ex_stats_first": {
     "openInterest": 3146.0,
@@ -2064,7 +2261,7 @@
    },
    "ex_stats_close": {
     "openInterest": 1139439.0,
-    "volume": 1278829.0
+    "volume": 1279461.0
    },
    "ex_stats_first": {
     "openInterest": 545680.0,
@@ -2521,9 +2718,9 @@
     "volume_fp": 59.22
    },
    "ex_stats_close": {
-    "open_interest_fp": 27959.6,
-    "volume_24h_fp": 29793.74,
-    "volume_fp": 30066.22
+    "open_interest_fp": 38022.47,
+    "volume_24h_fp": 34712.93,
+    "volume_fp": 40155.09
    },
    "ex_stats_first": {
     "open_interest_fp": 2533.58,
@@ -2715,9 +2912,9 @@
     "volume_fp": 1.32
    },
    "ex_stats_close": {
-    "open_interest_fp": 5664.5,
-    "volume_24h_fp": 4653.34,
-    "volume_fp": 6239.85
+    "open_interest_fp": 5793.6,
+    "volume_24h_fp": 4824.42,
+    "volume_fp": 6428.54
    },
    "ex_stats_first": {
     "open_interest_fp": 2192.1,
@@ -2918,9 +3115,9 @@
     "volume_fp": 14.38
    },
    "ex_stats_close": {
-    "open_interest_fp": 11962.14,
-    "volume_24h_fp": 11118.94,
-    "volume_fp": 12003.3
+    "open_interest_fp": 12026.929999999998,
+    "volume_24h_fp": 11097.82,
+    "volume_fp": 12068.09
    },
    "ex_stats_first": {
     "open_interest_fp": 5349.84,
@@ -3130,9 +3327,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 1918.7,
-    "volume_24h_fp": 1914.68,
-    "volume_fp": 1928.66
+    "open_interest_fp": 1928.91,
+    "volume_24h_fp": 1919.89,
+    "volume_fp": 1938.8700000000001
    },
    "ex_stats_first": {
     "open_interest_fp": 724.5,
