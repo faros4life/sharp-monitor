@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 8, 9:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 24.
+Updated Tue Dec 8, 10:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 22.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 762-427 (-9.03u flat) | rule met: 202-121
+**Record:** 762-429 (-11.03u flat) | rule met: 202-122
 
-**Fade (paper, betting against the print):** 402-727 (+11.04u flat, after fees)
+**Fade (paper, betting against the print):** 404-727 (+17.29u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -14,8 +14,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 8 7:00PM | NCAAB | Denver vs Kansas City | moneyline: Denver | kalshi | $33k | -178 |  |  | +19.0c | yes | pending |
 | Dec 8 6:30PM | NCAAB | Evansville vs Ball St. | moneyline: Ball St. | kalshi | $30k | -144 | ✅ novig | ✅ | +1.0c |  | L |
 | Dec 8 5:50PM | NCAAB | Nebraska @ Penn State | moneyline: NEB (0) | novig | $33k | -344 | ✅ kalshi,prophetx |  | -0.5c |  | pending |
-| Dec 8 5:50PM | NCAAB | Hofstra @ Columbia | moneyline: COLU (0) | novig | $26k | -203 | ✅ kalshi |  | -0.5c |  | pending |
-| Dec 8 5:50PM | NCAAB | Boston University @ Saint Joseph's | moneyline: JOES (0) | novig | $32k | -441 |  |  | +0.5c |  | pending |
+| Dec 8 5:50PM | NCAAB | Hofstra @ Columbia | moneyline: COLU (0) | novig | $26k | -203 | ✅ kalshi |  | -0.5c |  | L |
+| Dec 8 5:50PM | NCAAB | Boston University @ Saint Joseph's | moneyline: JOES (0) | novig | $32k | -441 |  |  | +0.5c |  | L |
 | Dec 8 5:20PM | NCAAB | Hofstra vs Columbia | moneyline: Columbia | kalshi | $34k | -203 | ✅ novig |  | +0.0c |  | L |
 | Dec 8 4:30PM | NCAAB | Presbyterian vs East Tennessee St. | moneyline: East Tennessee St. | kalshi | $30k | -257 | ✅ novig |  | +0.0c |  | W |
 | Dec 8 4:00PM | NCAAB | La Salle vs Monmouth | moneyline: La Salle | kalshi | $25k | -100 |  | ✅ | +2.0c |  | W |
