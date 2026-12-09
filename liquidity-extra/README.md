@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 8, 7:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 34.
+Updated Tue Dec 8, 7:30 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 34.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 8 7:00PM | NCAAB | Denver vs Kansas City | moneyline: Denver | kalshi | $33k | -178 |  |  | -27.0c | yes | pending |
+| Dec 8 7:00PM | NCAAB | Denver vs Kansas City | moneyline: Denver | kalshi | $33k | -178 |  |  | -24.0c | yes | pending |
 | Dec 8 6:30PM | NCAAB | Evansville vs Ball St. | moneyline: Ball St. | kalshi | $30k | -144 | ✅ novig | ✅ | +1.0c |  | pending |
 | Dec 8 5:50PM | NCAAB | Nebraska @ Penn State | moneyline: NEB (0) | novig | $33k | -344 | ✅ kalshi,prophetx |  | -0.5c |  | pending |
 | Dec 8 5:50PM | NCAAB | Hofstra @ Columbia | moneyline: COLU (0) | novig | $26k | -203 | ✅ kalshi |  | -0.5c |  | pending |
@@ -23,7 +23,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 8 11:20AM | NCAAB | South Dakota vs Montana | moneyline: Montana | kalshi | $45k | -194 | ✅ novig |  | +3.0c |  | pending |
 | Dec 8 10:40AM | NCAAB | Purdue vs Wisconsin | moneyline: Wisconsin | kalshi | $64k | -150 | ✅ novig |  | +1.0c |  | pending |
 | Dec 8 10:40AM | NCAAB | North Dakota St. vs Idaho | moneyline: Idaho | kalshi | $45k | -113 |  |  | +0.0c | yes | pending |
-| Dec 8 10:20AM | NCAAB | University at Albany vs Cornell | moneyline: University | kalshi | $26k | +525 |  |  | +10.0c | yes | pending |
+| Dec 8 10:20AM | NCAAB | University at Albany vs Cornell | moneyline: University | kalshi | $26k | +525 |  |  | -7.0c | yes | pending |
 | Dec 8 9:40AM | NCAAB | Queens University vs Colorado St. | moneyline: Colorado St. | kalshi | $25k | -525 |  |  | +1.0c |  | pending |
 | Dec 8 2:30AM | NCAAB | Long Beach State @ San Jose State | moneyline: SJSU (0) | novig | $27k | -456 | ✅ kalshi |  | -3.5c | yes | pending |
 | Dec 8 2:30AM | NCAAB | USC @ San Diego | moneyline: USC (0) | novig | $28k | -525 | ✅ kalshi |  | +1.0c | yes | pending |
