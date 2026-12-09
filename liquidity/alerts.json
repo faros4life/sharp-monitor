@@ -1,6 +1,168 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-09T07:45:13Z",
+   "base_depth": 119141,
+   "best_price": 0.375,
+   "best_price_american": 167,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.37,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 4,
+   "date": "2026-12-10",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": -1063,
+     "new_this_side": 33187,
+     "other_side": 80802,
+     "other_side_all_levels": 138710,
+     "ratio": 1.4,
+     "this_side": 115800,
+     "this_side_all_levels": 151751
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "WAS (0)",
+     "price": 0.375,
+     "this_side": 2448
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 27435.68,
+    "volume_24h_fp": 22043.989999999998,
+    "volume_fp": 32891.880000000005
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 51.77,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 51.77
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 27383.91,
+    "volume_24h_fp": 22043.989999999998,
+    "volume_fp": 32840.11
+   },
+   "fade_price": 0.64,
+   "first_seen_utc": "2026-12-09T07:41:16Z",
+   "game": "Indiana vs Washington",
+   "game_surge_books": [],
+   "game_x": 1.31,
+   "key": "kalshi|KXNBAGAME-26DEC10INDWAS|ml|1",
+   "lead_min": 2415,
+   "league": "NBA",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 33187,
+   "new_x": 0.1,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 27435.68,
+      "volume_24h_fp": 22043.989999999998,
+      "volume_fp": 32891.880000000005
+     },
+     "game_normal": 115540,
+     "game_x": 1.31,
+     "normal": 339653,
+     "now": 151751,
+     "type": "ML",
+     "x": 0.45
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 153010.0,
+      "volume": 188571.0
+     },
+     "game_normal": 3200,
+     "game_x": 1.55,
+     "normal": 14516,
+     "now": 4970,
+     "type": "ML",
+     "x": 0.34
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.37,
+   "price_american": 170,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.37,
+   "prices_by_book": {
+    "betopenly": {
+     "point": null,
+     "price": 166
+    },
+    "betrivers": {
+     "point": null,
+     "price": 150
+    },
+    "bovada": {
+     "point": null,
+     "price": 160
+    },
+    "draftkings": {
+     "point": null,
+     "price": 151
+    },
+    "fanduel": {
+     "point": null,
+     "price": 150
+    },
+    "kalshi": {
+     "point": null,
+     "price": 170
+    },
+    "limitless": {
+     "point": null,
+     "price": 148
+    },
+    "novig": {
+     "point": null,
+     "price": 167
+    },
+    "polymarket": {
+     "point": null,
+     "price": 163
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": 170
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNBAGAME-26DEC10INDWAS-WAS"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Washington",
+   "side_label": "Washington",
+   "size_x": 0.45,
+   "start_source": "odds",
+   "start_utc": "2026-12-11T00:00:00Z",
+   "surge_books": [],
+   "teams": [
+    "Indiana",
+    "Washington"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-09T06:10:57Z",
    "base_depth": 119052,
    "best_price": 0.715,
@@ -46,9 +208,9 @@
     "volume_fp": 239.89
    },
    "ex_stats_close": {
-    "open_interest_fp": 45941.43,
+    "open_interest_fp": 46014.86,
     "volume_24h_fp": 48865.99,
-    "volume_fp": 61002.46
+    "volume_fp": 61075.89
    },
    "ex_stats_first": {
     "open_interest_fp": 37087.5,
@@ -207,9 +369,9 @@
     "volume_fp": 930.48
    },
    "ex_stats_close": {
-    "open_interest_fp": 755587.6200000001,
+    "open_interest_fp": 755690.1699999999,
     "volume_24h_fp": 464776.14999999997,
-    "volume_fp": 924096.92
+    "volume_fp": 924199.47
    },
    "ex_stats_first": {
     "open_interest_fp": 723169.6000000001,
@@ -431,9 +593,9 @@
     "volume_fp": 449.16
    },
    "ex_stats_close": {
-    "open_interest_fp": 104356.08,
+    "open_interest_fp": 104428.08,
     "volume_24h_fp": 104311.91,
-    "volume_fp": 105683.02
+    "volume_fp": 105755.02
    },
    "ex_stats_first": {
     "open_interest_fp": 10390.38,
@@ -868,9 +1030,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 13038.99,
+    "open_interest_fp": 15249.28,
     "volume_24h_fp": 11712.27,
-    "volume_fp": 13599.01
+    "volume_fp": 15821.3
    },
    "ex_stats_first": {
     "open_interest_fp": 2212.14,
