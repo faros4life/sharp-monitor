@@ -1,6 +1,203 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-09T12:05:19Z",
+   "base_depth": 44915,
+   "best_price": 0.555,
+   "best_price_american": -125,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": true,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.57,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 4,
+   "date": "2026-12-09",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 5326,
+     "new_this_side": 30456,
+     "other_side": 19139,
+     "other_side_all_levels": 34036,
+     "ratio": 2.1,
+     "this_side": 41020,
+     "this_side_all_levels": 75761
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "DET +1.5 (-1.5)",
+     "price": 0.555,
+     "this_side": 12036
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 18560.1,
+    "volume_24h_fp": 13955.93,
+    "volume_fp": 19166.83
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 44.75,
+    "volume_24h_fp": 647.11,
+    "volume_fp": 44.75
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 18515.35,
+    "volume_24h_fp": 13308.82,
+    "volume_fp": 19122.08
+   },
+   "fade_price": 0.44,
+   "first_seen_utc": "2026-12-09T12:01:27Z",
+   "game": "Detroit vs New Jersey: Spread",
+   "game_surge_books": [
+    "novig"
+   ],
+   "game_x": 1.62,
+   "key": "kalshi|{\"kalshi_side\": \"no\", \"market_ticker\": \"KXNHLSPREAD-26DEC09DETNJ-NJ2\"}",
+   "lead_min": 715,
+   "league": "NHL",
+   "line": 1.5,
+   "market": "spread",
+   "new_money": 30456,
+   "new_x": 4.32,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 18560.1,
+      "volume_24h_fp": 13955.93,
+      "volume_fp": 19166.83
+     },
+     "game_normal": 46844,
+     "game_x": 1.62,
+     "normal": 7053,
+     "now": 75761,
+     "type": "SPREAD",
+     "x": 10.74
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 347237.0,
+      "volume": 351007.0
+     },
+     "game_normal": 4661,
+     "game_x": 2.59,
+     "normal": 374,
+     "now": 12090,
+     "type": "SPREAD",
+     "x": 32.29
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.57,
+   "price_american": -133,
+   "price_rule": "ok",
+   "price_when_first_seen": 0.57,
+   "prices_by_book": {
+    "betmgm": {
+     "point": 1.5,
+     "price": -135
+    },
+    "betonlineag": {
+     "point": 1.5,
+     "price": -136
+    },
+    "betopenly": {
+     "point": 1.5,
+     "price": -124
+    },
+    "betrivers": {
+     "point": 1.5,
+     "price": -139
+    },
+    "betus": {
+     "point": 1.5,
+     "price": -135
+    },
+    "bovada": {
+     "point": 1.5,
+     "price": -135
+    },
+    "circasports": {
+     "point": 1.5,
+     "price": -145
+    },
+    "draftkings": {
+     "point": 1.5,
+     "price": -142
+    },
+    "fanatics": {
+     "point": 1.5,
+     "price": -140
+    },
+    "fanduel": {
+     "point": 1.5,
+     "price": -144
+    },
+    "kalshi": {
+     "point": 1.5,
+     "price": -133
+    },
+    "lowvig": {
+     "point": 1.5,
+     "price": -136
+    },
+    "mybookieag": {
+     "point": 1.5,
+     "price": -138
+    },
+    "novig": {
+     "point": 1.5,
+     "price": -125
+    },
+    "polymarket": {
+     "point": 1.5,
+     "price": -133
+    },
+    "prophetx": {
+     "point": 1.5,
+     "price": -124
+    },
+    "williamhill_us": {
+     "point": 1.5,
+     "price": -139
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "no",
+    "market_ticker": "KXNHLSPREAD-26DEC09DETNJ-NJ2"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "novig"
+   ],
+   "second_book_fresh": false,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Detroit",
+   "side_label": "NOT New Jersey wins by over 1.5 goals",
+   "size_x": 10.74,
+   "start_source": "odds",
+   "start_utc": "2026-12-10T00:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig"
+   ],
+   "teams": [
+    "Detroit",
+    "New Jersey"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-09T08:15:01Z",
    "base_depth": 135223,
    "best_price": 0.325,
@@ -14,8 +211,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.33,
-   "clv_cents": 1.0,
+   "close_price": 0.34,
+   "clv_cents": 2.0,
    "confirmed_after_min": 4,
    "date": "2026-12-10",
    "depth_by_book": {
@@ -46,9 +243,9 @@
     "volume_fp": 93.26
    },
    "ex_stats_close": {
-    "open_interest_fp": 51556.399999999994,
-    "volume_24h_fp": 53758.07,
-    "volume_fp": 67167.19
+    "open_interest_fp": 51576.03,
+    "volume_24h_fp": 53852.409999999996,
+    "volume_fp": 67242.78
    },
    "ex_stats_first": {
     "open_interest_fp": 46620.009999999995,
@@ -212,9 +409,9 @@
     "volume_fp": 83.48
    },
    "ex_stats_close": {
-    "open_interest_fp": 96599.55,
-    "volume_24h_fp": 112875.38,
-    "volume_fp": 143349.16
+    "open_interest_fp": 96640.33,
+    "volume_24h_fp": 112883.2,
+    "volume_fp": 143389.94
    },
    "ex_stats_first": {
     "open_interest_fp": 90254.95999999999,
@@ -342,7 +539,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 30249.21,
-    "volume_24h_fp": 19742.690000000002,
+    "volume_24h_fp": 19753.0,
     "volume_fp": 35821.4
    },
    "ex_stats_first": {
@@ -479,8 +676,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.68,
-   "clv_cents": -4.0,
+   "close_price": 0.67,
+   "clv_cents": -5.0,
    "confirmed_after_min": 6,
    "date": "2026-12-10",
    "depth_by_book": {
@@ -511,9 +708,9 @@
     "volume_fp": 239.89
    },
    "ex_stats_close": {
-    "open_interest_fp": 51556.399999999994,
-    "volume_24h_fp": 53758.07,
-    "volume_fp": 67167.19
+    "open_interest_fp": 51576.03,
+    "volume_24h_fp": 53852.409999999996,
+    "volume_fp": 67242.78
    },
    "ex_stats_first": {
     "open_interest_fp": 37087.5,
@@ -672,9 +869,9 @@
     "volume_fp": 930.48
    },
    "ex_stats_close": {
-    "open_interest_fp": 791203.3400000001,
-    "volume_24h_fp": 481970.21,
-    "volume_fp": 961590.73
+    "open_interest_fp": 792126.96,
+    "volume_24h_fp": 481569.12,
+    "volume_fp": 962602.29
    },
    "ex_stats_first": {
     "open_interest_fp": 723169.6000000001,
@@ -896,9 +1093,9 @@
     "volume_fp": 449.16
    },
    "ex_stats_close": {
-    "open_interest_fp": 114260.09,
-    "volume_24h_fp": 114355.98000000001,
-    "volume_fp": 115818.17
+    "open_interest_fp": 114416.97,
+    "volume_24h_fp": 114377.23999999999,
+    "volume_fp": 115975.05
    },
    "ex_stats_first": {
     "open_interest_fp": 10390.38,
@@ -1295,8 +1492,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.64,
-   "clv_cents": 0.0,
+   "close_price": 0.65,
+   "clv_cents": 1.0,
    "confirmed_after_min": 6,
    "date": "2026-12-09",
    "depth_by_book": {
@@ -1333,9 +1530,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 17379.3,
-    "volume_24h_fp": 15846.35,
-    "volume_fp": 18161.89
+    "open_interest_fp": 17537.33,
+    "volume_24h_fp": 16226.09,
+    "volume_fp": 18319.92
    },
    "ex_stats_first": {
     "open_interest_fp": 2212.14,
