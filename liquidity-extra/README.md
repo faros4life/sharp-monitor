@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 9, 2:10 PM ET. This run: 1 new, 0 not confirmed, 2 pending. Open alerts: 26.
+Updated Wed Dec 9, 2:20 PM ET. This run: 0 new, 2 not confirmed, 1 pending. Open alerts: 26.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -11,7 +11,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 9 2:10PM | NCAAB | West Virginia @ Pittsburgh | moneyline: WVU (0) | novig | $26k | -144 | ✅ kalshi,prophetx | ✅ | +0.0c |  | pending |
-| Dec 9 2:00PM | TENNIS | Cina vs Blanch | moneyline: Cina | kalshi | $163k | -245 |  |  | -16.0c |  | pending |
+| Dec 9 2:00PM | TENNIS | Cina vs Blanch | moneyline: Cina | kalshi | $163k | -245 |  |  | -26.0c |  | pending |
 | Dec 9 1:50PM | NCAAB | Michigan State @ Maryland | moneyline: MSU (0) | novig | $61k | -160 |  | ❌ | +0.0c |  | pending |
 | Dec 9 1:10PM | NCAAB | Michigan St. vs Maryland | moneyline: Michigan St. | kalshi | $70k | -163 |  | ❌ | +0.0c |  | pending |
 | Dec 9 1:00PM | NCAAB | Utah St. vs BYU | moneyline: BYU | kalshi | $35k | -213 | ✅ novig |  | +0.0c | yes | pending |
