@@ -1,6 +1,132 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-09T07:00:35Z",
+   "base_depth": 43227,
+   "best_price": 0.795,
+   "best_price_american": -388,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": true,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.8,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-09",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 2424,
+     "new_this_side": 33524,
+     "other_side": 7950,
+     "other_side_all_levels": 17605,
+     "ratio": 6.9,
+     "this_side": 55206,
+     "this_side_all_levels": 89215
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "M. Kouame (0)",
+     "price": 0.795,
+     "this_side": 5173
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 11957.5,
+    "volume_24h_fp": 12288.67,
+    "volume_fp": 12289.03
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 7879.51,
+    "volume_fp": 0.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 11957.5,
+    "volume_24h_fp": 4409.16,
+    "volume_fp": 12289.03
+   },
+   "fade_price": 0.21,
+   "first_seen_utc": "2026-12-09T06:50:22Z",
+   "game": "Kouame vs Basile",
+   "game_surge_books": [
+    "kalshi"
+   ],
+   "game_x": 2.24,
+   "key": "kalshi|KXATPMATCH-26DEC09KOUBAS|ml|0",
+   "lead_min": 359,
+   "league": "TENNIS",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 33524,
+   "new_x": 9.03,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 11957.5,
+      "volume_24h_fp": 12288.67,
+      "volume_fp": 12289.03
+     },
+     "game_normal": 39867,
+     "game_x": 2.24,
+     "normal": 3711,
+     "now": 89215,
+     "type": "ML",
+     "x": 24.04
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 88491.0,
+      "volume": 101983.0
+     },
+     "game_normal": 5337,
+     "game_x": 1.93,
+     "normal": 1211,
+     "now": 10305,
+     "type": "ML",
+     "x": 8.51
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": true,
+   "price": 0.8,
+   "price_american": -400,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.8,
+   "prices_by_book": {},
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXATPMATCH-26DEC09KOUBAS-KOU"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Kouame",
+   "side_label": "Kouame",
+   "size_x": 24.04,
+   "start_source": "novig",
+   "start_utc": "2026-12-09T13:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig"
+   ],
+   "teams": [
+    "Kouame",
+    "Basile"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-09T06:30:28Z",
    "base_depth": 66480,
    "best_price": 0.83,
@@ -53,7 +179,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 123.9,
-    "volume_24h_fp": 114.01,
+    "volume_24h_fp": 119.89,
     "volume_fp": 123.9
    },
    "ex_stats_first": {
@@ -246,9 +372,9 @@
     "volume_fp": 59.22
    },
    "ex_stats_close": {
-    "open_interest_fp": 2627.89,
-    "volume_24h_fp": 2479.68,
-    "volume_fp": 2635.95
+    "open_interest_fp": 2734.11,
+    "volume_24h_fp": 2605.55,
+    "volume_fp": 2742.17
    },
    "ex_stats_first": {
     "open_interest_fp": 2533.58,
@@ -440,9 +566,9 @@
     "volume_fp": 1.32
    },
    "ex_stats_close": {
-    "open_interest_fp": 2325.87,
-    "volume_24h_fp": 869.12,
-    "volume_fp": 2582.08
+    "open_interest_fp": 2348.87,
+    "volume_24h_fp": 1024.5700000000002,
+    "volume_fp": 2605.08
    },
    "ex_stats_first": {
     "open_interest_fp": 2192.1,
@@ -643,9 +769,9 @@
     "volume_fp": 14.38
    },
    "ex_stats_close": {
-    "open_interest_fp": 5456.98,
-    "volume_24h_fp": 4594.77,
-    "volume_fp": 5484.990000000001
+    "open_interest_fp": 5458.41,
+    "volume_24h_fp": 4624.96,
+    "volume_fp": 5486.42
    },
    "ex_stats_first": {
     "open_interest_fp": 5349.84,
@@ -855,7 +981,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 770.43,
-    "volume_24h_fp": 723.61,
+    "volume_24h_fp": 763.61,
     "volume_fp": 770.43
    },
    "ex_stats_first": {
