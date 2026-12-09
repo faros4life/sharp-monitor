@@ -72,7 +72,10 @@ BOARD_BACK = timedelta(hours=24)
 CAP = 10
 UNIT_TEXT = "target $100 net profit after fees"
 WATCH_MAX = int(os.environ.get("BM_WATCH_MAX", "") or "20")
-HR = os.environ.get("BM_HR_BOOK", "") or "hardrockbet_fl"      # the monitor's own Hard Rock key (Florida)
+# Dec 9 (operational fix): the odds feed returns Hard Rock under "hardrockbet" - the key every other part of the system
+# (HR1 alerts, the odds screen) reads. "hardrockbet_fl" came back EMPTY: from at least Dec 8 06:30 UTC every 5-minute
+# window showed Pinnacle lines and 0 Hard Rock lines, so BM1 could not flag (last flag Dec 7 00:55 UTC).
+HR = os.environ.get("BM_HR_BOOK", "") or "hardrockbet"
 SPORT = {"NBA": "basketball_nba", "NFL": "americanfootball_nfl", "NHL": "icehockey_nhl"}
 MARKETS = {"NBA": ("total",), "NFL": ("total",), "NHL": ("total", "moneyline")}
 # Dec 6 (Peter: "Can we find a place for tennis and mma?" -> "Go"): MMA has no price history in our OddsPapi plan, so
