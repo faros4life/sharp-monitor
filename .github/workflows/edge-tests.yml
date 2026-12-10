@@ -6,7 +6,7 @@ name: edge-tests
 on:
   workflow_dispatch:
     inputs:
-      which: {required: false, type: string, default: "lead"}   # lead | lone | post | open | leadbet | arb | respected | calib | leadx | pinmoves | snaphr | snapx | verifytick | verifysnap | verifyfast | verifycausal | verifypath | verifypathall | verifybreak | verifynhlpl | verifymlspr | clvlane
+      which: {required: false, type: string, default: "lead"}   # lead | lone | hc3 | post | open | leadbet | arb | respected | calib | leadx | pinmoves | snaphr | snapx | verifytick | verifysnap | verifyfast | verifycausal | verifypath | verifypathall | verifybreak | verifynhlpl | verifymlspr | clvlane
       replay_from: {required: false, type: string, default: "2026-09-08"}
       per_league: {required: false, type: string, default: "300"}
 
@@ -45,8 +45,9 @@ jobs:
           TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
           HCACHE_DIR: frcache
           # Dec 9: lone = the lone-offer trap registered test (lone_offer.py); its per-row CSV goes by private email
-          GMAIL_ADDRESS: ${{ inputs.which == 'lone' && secrets.GMAIL_ADDRESS || '' }}
-          GMAIL_APP_PASSWORD: ${{ inputs.which == 'lone' && secrets.GMAIL_APP_PASSWORD || '' }}
+          # Dec 10: hc3 = HC70 / HC3 mispriced ML favorites registered test (hc3_ml_fav.py), same private email
+          GMAIL_ADDRESS: ${{ (inputs.which == 'lone' || inputs.which == 'hc3') && secrets.GMAIL_ADDRESS || '' }}
+          GMAIL_APP_PASSWORD: ${{ (inputs.which == 'lone' || inputs.which == 'hc3') && secrets.GMAIL_APP_PASSWORD || '' }}
           REPLAY_FROM: ${{ inputs.replay_from }}
           REPLAY_PER_LEAGUE: ${{ inputs.per_league }}
           LB_TARGET: ${{ (inputs.which == 'leadx' || inputs.which == 'snapx' || inputs.which == 'exfirstx') && 'exchange' || 'hr' }}
@@ -58,4 +59,4 @@ jobs:
           # Dec 5: VALUE LAB verification package for the Hard Rock lag test (verifytick / verifysnap)
           CLV_DEEP: ${{ inputs.which == 'clvlane' && 'NBA total' || '' }}
           VER_PART: ${{ inputs.which == 'verifysnap' && 'snap' || (inputs.which == 'verifyfast' && 'fast' || (inputs.which == 'verifycausal' && 'causal' || (inputs.which == 'verifypath' && 'path' || (inputs.which == 'verifypathall' && 'pathall' || (inputs.which == 'verifybreak' && 'pathbreak' || (inputs.which == 'verifymlspr' && 'mlspread' || (inputs.which == 'verifynhlpl' && 'nhlpl' || (inputs.which == 'verifybm1gate' && 'bm1gate' || (inputs.which == 'verifylivecmp' && 'livecmp' || 'tick'))))))))) }}
-        run: python -u ${{ inputs.which == 'boardverify' && 'board_match_verify.py' || (inputs.which == 'lone' && 'lone_offer.py' || (inputs.which == 'clvlane' && 'clv_by_lane.py' || (startsWith(inputs.which, 'verify') && 'hr_lag_verify.py' || (inputs.which == 'post' && 'post_sim.py' || (inputs.which == 'open' && 'open_drift.py' || (inputs.which == 'leadbet' && 'lead_bet.py' || (inputs.which == 'arb' && 'arb_scan.py' || (inputs.which == 'respected' && 'respected.py' || (inputs.which == 'calib' && 'calibrate.py' || ((inputs.which == 'leadx' || startsWith(inputs.which, 'snap') || startsWith(inputs.which, 'exfirst')) && 'lead_bet.py' || (inputs.which == 'pinmoves' && 'pin_moves.py' || 'lead_lag.py'))))))))))) }}
+        run: python -u ${{ inputs.which == 'hc3' && 'hc3_ml_fav.py' || (inputs.which == 'boardverify' && 'board_match_verify.py' || (inputs.which == 'lone' && 'lone_offer.py' || (inputs.which == 'clvlane' && 'clv_by_lane.py' || (startsWith(inputs.which, 'verify') && 'hr_lag_verify.py' || (inputs.which == 'post' && 'post_sim.py' || (inputs.which == 'open' && 'open_drift.py' || (inputs.which == 'leadbet' && 'lead_bet.py' || (inputs.which == 'arb' && 'arb_scan.py' || (inputs.which == 'respected' && 'respected.py' || (inputs.which == 'calib' && 'calibrate.py' || ((inputs.which == 'leadx' || startsWith(inputs.which, 'snap') || startsWith(inputs.which, 'exfirst')) && 'lead_bet.py' || (inputs.which == 'pinmoves' && 'pin_moves.py' || 'lead_lag.py')))))))))))) }}
