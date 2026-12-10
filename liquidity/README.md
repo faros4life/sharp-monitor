@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 10, 8:50 AM ET. This run: 2 new, 0 not confirmed, 0 pending. Open alerts: 43.
+Updated Thu Dec 10, 8:51 AM ET. This run: 2 new, 0 not confirmed, 1 pending. Open alerts: 43.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,8 +10,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 10 8:50AM | NBA | Toronto Raptors @ Milwaukee Bucks | moneyline: TOR (0) | novig | $40k | -239 | ✅ kalshi |  | +0.0c |  | pending |
-| Dec 10 8:50AM | NBA | Chicago Bulls @ Orlando Magic | moneyline: ORL (0) | novig | $39k | -308 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
+| Dec 10 8:51AM | NBA | Toronto Raptors @ Milwaukee Bucks | moneyline: TOR (0) | novig | $40k | -239 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
+| Dec 10 8:51AM | NBA | Chicago Bulls @ Orlando Magic | moneyline: ORL (0) | novig | $39k | -308 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
 | Dec 10 8:45AM | NBA | Denver vs Golden State | moneyline: Golden State | kalshi | $67k | -104 | ✅ novig |  | +0.0c |  | pending |
 | Dec 10 8:25AM | NHL | Nashville vs Vancouver | moneyline: Nashville | kalshi | $73k | -213 |  |  | +0.0c |  | pending |
 | Dec 10 8:15AM | NHL | Chicago vs Winnipeg: Spread | spread: NOT Winnipeg wins by over 1.5 goals | kalshi | $37k | -122 |  |  | +0.0c |  | pending |
