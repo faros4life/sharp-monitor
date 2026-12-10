@@ -1,0 +1,33 @@
+name: lane-health-check
+# Dec 10 (Peter, decision 3): ONE lane-health check on demand, as a DRY RUN - it prints each lane's state, its causes
+# and what the monitor WOULD send, and sends and writes nothing. The live monitor is feed-watch (a check every 5
+# minutes). Dispatch only; its own concurrency group so it never waits behind the 5-hour monitor loop. Log: counts only.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: lane-health-check
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q cryptography
+      - name: One dry-run lane-health check (nothing sent, nothing written)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          FW_DRY: "1"
+          FW_LOOP_MIN: "0"
+          FW_STATE: fw_dry/state.json
+        run: python -u feed_watch.py

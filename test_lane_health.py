@@ -339,6 +339,23 @@ ok("end to end: FAILED sent, then RECOVERED, state carried between checks",
 ok("end to end: the heartbeat is written every check", puts.count("health/lane_health.json") == 2, puts)
 ok("end to end: lane_status.json carries state and last verified time per lane",
    json.load(open(os.path.join(d, "lane_status.json")))["lanes"]["BM1"]["state"] == lh.VERIFIED)
+sent2, puts2 = [], []
+saved = (fw.runs, fw.exec_logs_ran, fw.collect_evidence, fw.send, rg.put_json, fw.evaluate)
+fw.runs = lambda wf, n=6: [{"databaseId": 1, "createdAt": Z(NOW), "status": "completed", "conclusion": "success"}]
+fw.exec_logs_ran = lambda exe, n=2: [exec_log(), exec_log()]
+fw.collect_evidence = lambda now, feed, liq, exe, logs: bad_at(NOW)
+fw.send = lambda t, b: sent2.append(t)
+rg.put_json = lambda path, obj, msg="": puts2.append(path) or True
+fw.evaluate = lambda *a, **k: {}
+os.environ["FW_DRY"] = "1"
+fw.STATE = os.path.join(tempfile.mkdtemp(), "dry.json")
+try:
+    fw.check_once(NOW, {})
+finally:
+    os.environ.pop("FW_DRY", None)
+    fw.runs, fw.exec_logs_ran, fw.collect_evidence, fw.send, rg.put_json, fw.evaluate = saved
+ok("dry-run check: sends nothing, writes no heartbeat, no state", sent2 == [] and puts2 == []
+   and not os.path.exists(fw.STATE), (sent2, puts2))
 wf = open(".github/workflows/feed-watch.yml").read()
 ok("the monitor job loops every 5 minutes (FW_LOOP_MIN) inside a long timeout", "FW_LOOP_MIN" in wf
    and "timeout-minutes: 345" in wf and "time.sleep(max(30.0, 300 - (time.time() - t0)))" in open("feed_watch.py").read())
