@@ -1876,6 +1876,10 @@ BM1_MAX_PLAYS = int(os.environ.get("EXEC_BM1_MAX_PLAYS", "") or "10")         # 
 BM1_FRESH_MIN = 15.0      # a flag's fair price is minutes old at best; older flags are not priced
 BM1_FEED = os.environ.get("BM_PLAYS", "") or "board_move_plays.jsonl"
 BM1_LIVE_STATUS = ("to_bot",)                          # switch on: the watcher handed these to the bot
+# Dec 10 (Peter, 11:39 AM ET: "NHL totals: OFF for live execution and manual play pushes"). The watcher marks these
+# "paused_paper" and never hands them over; this is the executor's own refusal as well (defense in depth), so a stale or
+# hand-edited "to_bot" row in a paused market still places nothing and sends nothing. Mirrors board_move.PAUSED.
+BM1_PAUSED = {("NHL", "total")}
 BM1_DRY_STATUS = ("to_bot", "pushed", "below_fair")    # switch off: price every guard-passed flag, place nothing
 BM1 = {"risk": 0.0, "keys": set(), "known": False}
 # Dec 6 (Peter, 8:49 PM + the 9:20 PM answers): BM1 bids FOLLOW FAIR. "Yes 2. But needs to adjust to fair" - late triggers
@@ -1915,6 +1919,8 @@ def bm1_select(rows, now, live=None):
     for x in rows or []:
         if not isinstance(x, dict) or x.get("status") not in ok_status:
             continue
+        if (x.get("league"), x.get("market")) in BM1_PAUSED:
+            continue   # Dec 10 (Peter): paper only - never priced, placed, bid or pushed
         t, st = iso_t(x.get("utc")), iso_t(x.get("start_utc"))
         if t and st and (st <= now or (now - t).total_seconds() / 60.0 > BM1_FRESH_MIN):
             # Dec 8: an EXPIRED flag (game started, or older than BM1_FRESH_MIN - it had its runs when it was fresh) is
@@ -2358,6 +2364,8 @@ def bm1_reposts(now, rows=None, flags=None, venue=None, fair=None):
     for x in flags or []:
         if not isinstance(x, dict) or x.get("fair_price") is None:
             continue
+        if (x.get("league"), x.get("market")) in BM1_PAUSED:
+            continue   # Dec 10 (Peter): no re-post rounds in a paused market - its bid is never renewed
         b = bm1_bet(x)
         k = derive_key({"sport": x.get("league") or "", "game": x.get("game") or "", "bet": b}) if b else None
         if k and (k not in fl or str(x.get("utc") or "") > str(fl[k].get("utc") or "")):
@@ -8643,6 +8651,9 @@ def bm1_nofill_manual(x, head, fq, base, now=None):
     True when the manual alert went out (the caller then mutes the NO PLAY report)."""
     if head != "NOVIG NO FILL" or (fq and fq > 0):
         return False
+    _b = str(base or "").split("|")
+    if len(_b) >= 3 and (_b[0], "total" if _b[2] == "total" else "moneyline") in BM1_PAUSED:
+        return False   # Dec 10 (Peter): a paused market never becomes a manual play push
     try:
         rows = [r_ for r_ in (registry.rows() or []) if r_.get("source") == "bm1"
                 and lane_strip(str(r_.get("key") or "")) == base]
