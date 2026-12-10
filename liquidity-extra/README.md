@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 10, 8:00 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 8.
+Updated Thu Dec 10, 8:10 AM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 8.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 10 1:20AM | NCAAB | Air Force vs Austin Peay | moneyline: Austin Peay | kalshi | $30k | -270 |  |  | +0.0c | yes | pending |
+| Dec 10 1:20AM | NCAAB | Air Force vs Austin Peay | moneyline: Austin Peay | kalshi | $30k | -270 |  |  | +1.0c | yes | pending |
 | Dec 9 9:30PM | NCAAB | Utah St. vs BYU: Spread | spread: NOT BYU wins by over 3.5 points | kalshi | $25k | +104 |  | ✅ | -2.0c |  | W |
 | Dec 9 8:10PM | NCAAB | Robert Morris vs Duquesne: Point Total | total: Over 131.5 points | kalshi | $44k | -113 |  | ❌ | +0.0c |  | L |
 | Dec 9 7:40PM | NCAAB | Western Michigan vs UMass | moneyline: UMass | kalshi | $86k | -194 |  |  | -8.0c | yes | W |
