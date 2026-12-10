@@ -1,6 +1,172 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-10T18:50:45Z",
+   "base_depth": 184358,
+   "best_price": 0.8554,
+   "best_price_american": -592,
+   "best_price_book": "prophetx",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.85,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-10",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 4585,
+     "new_this_side": 38665,
+     "other_side": 14583,
+     "other_side_all_levels": 25862,
+     "ratio": 4.4,
+     "this_side": 63720,
+     "this_side_all_levels": 227117
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 2855.8399999999997,
+    "volume_24h_fp": 2828.8399999999997,
+    "volume_fp": 2855.8399999999997
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 0.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 2855.8399999999997,
+    "volume_24h_fp": 2828.8399999999997,
+    "volume_fp": 2855.8399999999997
+   },
+   "fade_price": 0.16,
+   "first_seen_utc": "2026-12-10T18:40:28Z",
+   "game": "UNC Asheville vs St. Thomas",
+   "game_surge_books": [],
+   "game_x": 1.92,
+   "key": "kalshi|KXNCAAMBGAME-26DEC10UNCAUST|ml|1",
+   "lead_min": 369,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 38665,
+   "new_x": 1.4,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 2855.8399999999997,
+      "volume_24h_fp": 2828.8399999999997,
+      "volume_fp": 2855.8399999999997
+     },
+     "game_normal": 118229,
+     "game_x": 1.92,
+     "normal": 27629,
+     "now": 227117,
+     "type": "ML",
+     "x": 8.22
+    }
+   },
+   "norm_ready_books": 1,
+   "paper_only": false,
+   "price": 0.85,
+   "price_american": -567,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.85,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -650
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -700
+    },
+    "betrivers": {
+     "point": null,
+     "price": -590
+    },
+    "bovada": {
+     "point": null,
+     "price": -675
+    },
+    "circasports": {
+     "point": null,
+     "price": -600
+    },
+    "draftkings": {
+     "point": null,
+     "price": -650
+    },
+    "fanatics": {
+     "point": null,
+     "price": -700
+    },
+    "fanduel": {
+     "point": null,
+     "price": -610
+    },
+    "kalshi": {
+     "point": null,
+     "price": -567
+    },
+    "lowvig": {
+     "point": null,
+     "price": -700
+    },
+    "novig": {
+     "point": null,
+     "price": -567
+    },
+    "polymarket": {
+     "point": null,
+     "price": -614
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -567
+    },
+    "prophetx": {
+     "point": null,
+     "price": -580
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -650
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC10UNCAUST-UST"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "no_match",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "St. Thomas",
+   "side_label": "St. Thomas",
+   "size_x": 8.22,
+   "start_source": "odds",
+   "start_utc": "2026-12-11T01:00:00Z",
+   "surge_books": [
+    "kalshi"
+   ],
+   "teams": [
+    "UNC Asheville",
+    "St. Thomas"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-10T13:20:35Z",
    "base_depth": 46641,
    "best_price": 0.7728,
@@ -307,9 +473,9 @@
     "volume_fp": 97.88
    },
    "ex_stats_close": {
-    "open_interest_fp": 5062.26,
-    "volume_24h_fp": 4993.5,
-    "volume_fp": 5102.82
+    "open_interest_fp": 5089.26,
+    "volume_24h_fp": 5011.82,
+    "volume_fp": 5129.82
    },
    "ex_stats_first": {
     "open_interest_fp": 680.9399999999999,
