@@ -271,6 +271,7 @@ def lane_rows(name):
     return rows
 
 
+HR1_CURRENT_START = "2026-12-07"   # Dec 10 (Peter): HR1 judged on its current rule (spreads off Dec 7 7:41 AM ET)
 HR1_START = "2026-11-18"   # Peter, 18 Nov: "start the hr1 fresh today with 0. We only count live plays."
 
 
@@ -995,6 +996,12 @@ def main():
         paper.append((None, f"HR1 - LIVE MANUAL PLAYS (from {HR1_START})", _hr,
                       f"HR1's record from Muse's tracker CSV: Peter's own Hard Rock bets tagged HR1, from {HR1_START}, "
                       "games 1x (one play per game + side), 1u at the first fill's price. No alert he did not bet"))
+        # Dec 10 (Peter, 3:14 PM: judge HR1 on its current rule): the live rule took its present shape Dec 7 7:41 AM ET
+        # (spreads off; totals unders only). Same tracker rows, placed from Dec 7, unders only. Reporting only.
+        paper.append((None, f"HR1 - CURRENT RULE (bets from {HR1_CURRENT_START}, unders only)",
+                      [r for r in _hr if str(r.get("ts") or "") >= HR1_CURRENT_START
+                       and str(r.get("game") or "").split(" - ")[-1].strip().lower().startswith("under")],
+                      "the same HR1 tracker rows, only those placed under the live rule's current shape"))
     for reg_n, label, dog in ((11, "SLOW-HR (reg 11) - registered cell", False), (12, "DOG BAND (reg 12)", True)):
         rows = slowhr_rows(dog)
         if rows is None:
