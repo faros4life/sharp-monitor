@@ -4306,7 +4306,10 @@ def evaluate(p, now, evs_by, mks_by_event, pos, taken=None, held=None):
     if strict:   # Nov 25 (Peter): 2c on every Dogs book, alert line only (was 0c from Nov 23)
         px_tol = american_to_prob(cents_worse(alert_af, DOGS_TOL_CENTS)) - alert_cost
 
-    fair0 = isinstance(p, dict) and bool(p.get("k12_fair"))
+    # Dec 10 (Peter, 12:11 PM: "yes" - BM1 is "never worse than the original alert price"): BM1 takes the same ZERO
+    # allowance as a 12K-fair play. Its bar is the Hard Rock alert price (bm1_entry); the 2c ProphetX/Novig allowance let a
+    # BM1 take fill up to 2c worse. Carried to revalidate() through rv["fair0"], so the order-time re-check matches.
+    fair0 = isinstance(p, dict) and (bool(p.get("k12_fair")) or p.get("source") == "bm1")
     if fair0:   # Dec 9 (Peter: "Pinnacle fair or better"): no cents allowance on any book
         px_tol = 0.0
 
@@ -4956,7 +4959,7 @@ def revalidate(r, stake=None):
         return False, f"{book} has no frozen qualification price at order time - fail closed", None
     tol = rv.get("px_tol", 0.0) if (rv.get("strict") or book in TOL_BOOKS) else 0.0
     _tc = DOGS_TOL_CENTS if rv.get("strict") else (PX_TOL_CENTS if book in TOL_BOOKS else 0)   # DOGS: 2c, every book (Nov 25)
-    if rv.get("fair0"):   # Dec 9: a 12K play priced at Pinnacle fair - no allowance on any book
+    if rv.get("fair0"):   # Dec 9: a 12K play priced at Pinnacle fair - no allowance on any book (Dec 10: and BM1)
         _tc = 0
     if rv.get("strict") and mtype != "moneyline" and abs(float(ln) - float(rv["line"])) > 1e-9:
         return False, f"{book}: DOGS orders only at the alert line {fmt_line(mtype, rv['line'])} - fail closed", None
@@ -5598,7 +5601,7 @@ def take_tol_cents(p, b):
     """Cents a taker fill may sit worse than the play's after-fee number. Dec 9: a 12K play priced at Pinnacle fair
     takes NOTHING worse than fair (Peter: "Pinnacle fair or better"); DOGS 2c on every book; otherwise 2c on
     ProphetX / Novig only."""
-    if isinstance(p, dict) and p.get("k12_fair"):
+    if isinstance(p, dict) and (p.get("k12_fair") or p.get("source") == "bm1"):   # Dec 10: BM1 too (Peter: "yes")
         return 0
     return DOGS_TOL_CENTS if dogs_strict(p) else (PX_TOL_CENTS if b in TOL_BOOKS else 0)
 
