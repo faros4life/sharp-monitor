@@ -24,6 +24,7 @@ import json
 import os
 import random
 import re
+from datetime import timedelta
 import statistics as st
 import sys
 from collections import Counter
@@ -393,7 +394,76 @@ def board_v4_rows(field="call"):
         feed = {f"{x.get('key')}|{x.get('alerted_utc')}": x for x in with_archive(bb.load())}
     except Exception:
         return []
-    return [r for r in liq_certified(board_rows(field)) if ex.board_v4(feed.get(r.get("aid") or ""))[0]]
+    # Dec 10 (Peter, 3:47 PM: "Ensure the backtest and forward grading use this exact live rule, including the 15-minute
+    # confirmation and executable pricing requirements"). The live selection (executor.board_plays + board_v4 +
+    # the after-fee floor) applied to the frozen calls, step by step:
+    #   1. second book at alert time (board_v4, the executor's own function - unchanged);
+    #   2. money NOT pulled inside BOARD_CONFIRM_MIN (15) minutes of posting (the bot bets only a call still there then);
+    #   3. EXECUTABLE price: a trigger venue the bot trades is graded at its own AFTER-FEE alert price (the live floor);
+    #      a Polymarket GLOBAL trigger is confirm-only - it is graded at the best executable venue's after-fee price at
+    #      alert time on the SAME line when that is at or better than the floor (where the bot would route it),
+    #      and leaves the record when no executable venue had it. Grading stays at the alert-time price.
+    out = []
+    calls = (load_calls_raw() or {})
+    for r in liq_certified(board_rows(field)):
+        x = feed.get(r.get("aid") or "")
+        if not ex.board_v4(x)[0]:
+            continue
+        c = calls.get(r.get("aid") or "") or {}
+        at = _ts(c.get("at") or r.get("ts"))
+        pu = _ts(x.get("pulled_utc")) if x.get("pulled") else None
+        if x.get("artifact") or (pu is not None and at is not None and pu < at + timedelta(minutes=ex.BOARD_CONFIRM_MIN)):
+            continue
+        px = board_exec_price(x, ex)
+        if px is None:
+            continue
+        am, venue = px
+        out.append(dict(r, am=am, book=venue, us_exec=True, trigger_book=x.get("book")))
+    return out
+
+
+def _ts(s):
+    from datetime import datetime
+    try:
+        return datetime.fromisoformat(str(s).replace("Z", "+00:00")) if s else None
+    except ValueError:
+        return None
+
+
+def load_calls_raw():
+    try:
+        return (json.load(open("board/calls.json")) or {}).get("calls") or {}
+    except (OSError, ValueError):
+        return {}
+
+
+def board_exec_price(x, ex):
+    """(american after fee, venue) the live bot could take for this board alert at alert time, or None."""
+    import board_build as bb
+    import clv_ledger as cl
+    trig = str(x.get("book") or "").strip().lower()
+    fl, _why = ex.board_after_fee_floor(x)
+    floor = fl if fl is not None else x.get("price_american")
+    if floor is None:
+        return None
+    if trig not in GLOBAL_PM:
+        return int(round(floor)), trig
+    fdec = 1 + (floor / 100 if floor > 0 else 100 / -floor)
+    best = None
+    for b, d in ((x.get("depth_by_book") or {}).items()):
+        bk = str(b).strip().lower()
+        if bk in GLOBAL_PM or not isinstance(d, dict) or bk not in ("novig", "prophetx", "kalshi", "polymarket_us"):
+            continue
+        try:
+            pr = float(d.get("price"))
+            nums = [float(v) for v in re.findall(r"\d+(?:\.\d+)?", str(d.get("label") or ""))]
+            same = x.get("line") is not None and any(abs(v - float(x["line"])) < 1e-9 for v in nums)
+        except (TypeError, ValueError):
+            continue
+        dec = bb.after_fee_dec(bk, pr, "NBA") if same else None
+        if dec and dec >= fdec - 1e-9 and (best is None or dec > best[0]):
+            best = (dec, bk)
+    return (int(round(cl.dec_to_am(best[0]))), best[1]) if best else None
 
 
 def board_rows(field="call"):

@@ -46,8 +46,15 @@ def t_empty_and_warning():
 def t_reporting_only():
     s = open("last50_report.py").read()
     assert "board_v4_split(live_rows(acct" in s and s.count("def board_v4_split") == 1
-    for name in ("EXEC_BOARD", "BOARD_V4_MIN", "board_after_fee_floor"):
+    for name in ("EXEC_BOARD", "BOARD_V4_MIN"):
         assert name not in s
+    # Dec 10 (Peter: grade Board V4 on the exact live rule, executable prices): the report now CALLS the executor's
+    # floor function read-only, in exactly one place, to grade at the live after-fee floor. It still never sets,
+    # wraps or passes a switch, and the split function itself does not touch it.
+    assert s.count("board_after_fee_floor") == 1 and "ex.board_after_fee_floor(x)" in s
+    split_src = s[s.index("def board_v4_split"):]
+    split_src = split_src[:split_src.index("\ndef ", 1)]
+    assert "board_after_fee_floor" not in split_src
     # the ledger exposes what the split needs, and only as added fields
     L = open("live_ledger.py").read()
     assert '"books": sorted(' in L and '"fee_basis": p.get("fee_basis")' in L
