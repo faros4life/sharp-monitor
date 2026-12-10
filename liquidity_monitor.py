@@ -1262,6 +1262,45 @@ def espn_result(a, n):
 # Deliberately generous: Peter's instruction is reliability over compute, and an ungradable
 # legitimate game is a worse outcome than some wasted lookups.
 SETTLE_TRIES = int(os.environ.get("LIQ_SETTLE_TRIES", "") or "250")
+# Dec 10 (Peter: "fix it"): REPO SIZE. moves.json (the silent raise/drop log, Nov 4) was rewritten in full on every run -
+# 28 MB here, 49 MB in liquidity-extra - and those two files were ~90% of the repo's growth (measured on a fresh clone:
+# 47 of 53 MB added in 1.5 hours). Nothing but this script reads them. So the HOT file keeps only what this script still
+# works on - moves from the last MOVES_HOT_DAYS days, plus any still waiting to settle - and once a day everything older
+# and finished (settled, or past SETTLE_STALE_DAYS so it will never be asked again) moves to moves_archive/<alert day>.json.
+# A day file is written when its moves roll, and again at most once when its last stragglers go stale. Nothing is
+# deleted (the old 60-day drop no longer reaches these), no result changes, and first_play only ever compares moves on
+# games dated today or tomorrow, which are always in the hot file.
+MOVES_HOT_DAYS = 3
+
+
+def roll_moves(moves, n, state, out_dir=None):
+    out_dir = out_dir or OUT_DIR
+    today = n.astimezone(ET).date().isoformat()
+    if state.get("moves_rolled_day") == today:
+        return moves
+    hot_cut = (n - timedelta(days=MOVES_HOT_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    stale_cut = (n - timedelta(days=SETTLE_STALE_DAYS + 1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    keep, roll = [], {}
+    for m in moves:
+        t = str(m.get("alerted_utc") or "")
+        if t and t < hot_cut and (m.get("result") is not None or t < stale_cut):
+            roll.setdefault(t[:10], []).append(m)
+        else:
+            keep.append(m)
+    for day, ms in roll.items():
+        path = os.path.join(out_dir, "moves_archive", f"{day}.json")
+        have = load(path, {"moves": []}).get("moves", [])
+        seen = {(x.get("key"), x.get("alerted_utc"), x.get("book"), x.get("dir")) for x in have}
+        add = [x for x in ms if (x.get("key"), x.get("alerted_utc"), x.get("book"), x.get("dir")) not in seen]
+        save(path, {"note": "Archived unusual raise / drop moves (silent paper log), alert day " + day +
+                    ". Rolled out of moves.json once settled or stale (Dec 10, repo size). Never pushed; not read by any lane.",
+                    "moves": sorted(have + add, key=lambda x: str(x.get("alerted_utc") or ""))})
+    state["moves_rolled_day"] = today
+    if roll:
+        print(f"Moves: {sum(len(v) for v in roll.values())} archived into {len(roll)} day file(s); {len(keep)} kept hot")
+    return keep
+
+
 SETTLE_STALE_DAYS = int(os.environ.get("LIQ_SETTLE_STALE_DAYS", "") or "3")
 SETTLE_AFTER_H = float(os.environ.get("LIQ_SETTLE_AFTER_H", "") or "2")
 
@@ -2123,6 +2162,10 @@ def run():
     alerts = [a for a in alerts if a["alerted_utc"] >= cutoff]
     state["alerted"] = {k: v for k, v in state["alerted"].items() if v >= cutoff}
     moves = [m for m in moves if m["alerted_utc"] >= cutoff]
+    try:   # Dec 10 (repo size): once a day, settled moves older than 3 days go to per-day archive files
+        moves = roll_moves(moves, n, state)
+    except Exception as _rx:
+        print(f"moves roll skipped: {type(_rx).__name__}")
     state["v"] = STATE_VERSION
     try:   # Nov 4: fold this run into the normals AFTER alerts were measured (log-only; never blocks the run)
         update_norms(norms, by_key.values(), now_s)
