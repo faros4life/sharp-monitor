@@ -18,4 +18,10 @@ jobs:
       - name: Replay the missed triggers through the watcher's own check
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python -u bm1_misscheck.py
+          ODDSPAPI_FREE_KEY: ${{ secrets.ODDSPAPI_FREE_KEY }}     # /historical-odds is a free path
+          ODDSPAPI_FREE_KEY2: ${{ secrets.ODDSPAPI_FREE_KEY2 }}
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}   # fixtures for the newest games live in the encrypted states
+          HCACHE_DIR: hcache_misscheck
+        run: |
+          pip install -q cryptography
+          python -u bm1_misscheck.py
