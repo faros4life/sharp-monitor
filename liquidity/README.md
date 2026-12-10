@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 10, 12:19 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 58.
+Updated Thu Dec 10, 12:21 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 58.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -17,7 +17,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 10 11:05AM | NHL | Boston vs Tampa Bay: Total Goals | total: NOT Over 5.5 goals scored | kalshi | $52k | +108 | ✅ novig |  | +0.0c |  | pending |
 | Dec 10 11:05AM | NHL | Washington vs Seattle: Spread | spread: NOT Washington wins by over 1.5 goals | kalshi | $37k | -144 | ✅ novig |  | -1.0c |  | pending |
 | Dec 10 11:05AM | NHL | Vegas vs Ottawa | moneyline: Ottawa | kalshi | $92k | -122 | ✅ novig |  | +1.0c |  | pending |
-| Dec 10 11:05AM | NHL | Minnesota vs Columbus | moneyline: Columbus | kalshi | $69k | +138 |  |  | +1.0c |  | pending |
+| Dec 10 11:05AM | NHL | Minnesota vs Columbus | moneyline: Columbus | kalshi | $69k | +138 |  |  | +2.0c |  | pending |
 | Dec 10 11:05AM | NHL | Anaheim vs Montreal | moneyline: Montreal | kalshi | $127k | -156 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 10 10:35AM | NHL | Calgary vs New York I | moneyline: New York I | kalshi | $56k | -163 | ✅ novig |  | +1.0c |  | pending |
 | Dec 10 9:45AM | NHL | St. Louis vs Utah | moneyline: Utah | kalshi | $64k | -138 | ✅ novig,prophetx |  | +0.0c |  | pending |
