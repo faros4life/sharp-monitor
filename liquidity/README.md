@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 10, 12:05 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 58.
+Updated Thu Dec 10, 12:10 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 58.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -26,7 +26,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 10 9:15AM | NHL | Nashville vs Vancouver: Spread | spread: Nashville wins by over 1.5 goals | kalshi | $40k | -100 |  |  | +0.0c |  | pending |
 | Dec 10 8:55AM | NHL | Minnesota vs Columbus: Spread | spread: NOT Minnesota wins by over 1.5 goals | kalshi | $30k | -186 |  |  | +1.0c |  | pending |
 | Dec 10 8:51AM | NBA | Toronto Raptors @ Milwaukee Bucks | moneyline: TOR (0) | novig | $40k | -239 | ✅ kalshi,prophetx |  | +0.5c | yes | pending |
-| Dec 10 8:51AM | NBA | Chicago Bulls @ Orlando Magic | moneyline: ORL (0) | novig | $39k | -308 | ✅ kalshi,prophetx |  | -1.0c | yes | pending |
+| Dec 10 8:51AM | NBA | Chicago Bulls @ Orlando Magic | moneyline: ORL (0) | novig | $39k | -308 | ✅ kalshi,prophetx |  | -0.5c | yes | pending |
 | Dec 10 8:45AM | NBA | Denver vs Golden State | moneyline: Golden State | kalshi | $67k | -104 | ✅ novig |  | -1.0c |  | pending |
 | Dec 10 8:25AM | NHL | Nashville vs Vancouver | moneyline: Nashville | kalshi | $73k | -213 |  |  | +4.0c |  | pending |
 | Dec 10 8:15AM | NHL | Chicago vs Winnipeg: Spread | spread: NOT Winnipeg wins by over 1.5 goals | kalshi | $37k | -122 |  |  | +2.0c |  | pending |
@@ -36,7 +36,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 10 2:05AM | NBA | Toronto Raptors @ Milwaukee Bucks | moneyline: MIL (0) | novig | $163k | +239 |  |  | +0.0c | yes | pending |
 | Dec 10 2:05AM | NBA | Detroit Pistons @ Philadelphia 76ers | moneyline: DET (0) | novig | $193k | +186 |  |  | +1.5c | yes | pending |
 | Dec 10 1:55AM | NBA | Oklahoma City Thunder @ Phoenix Suns | moneyline: OKC (0) | novig | $243k | -147 |  |  | +0.5c | yes | pending |
-| Dec 10 12:25AM | NFL | Minnesota Vikings at New England Patriots | spread: New England Patriots +5.5 (+5.5) | prophetx | $36k | -115 |  |  | +0.6c | yes | pending |
+| Dec 10 12:25AM | NFL | Minnesota Vikings at New England Patriots | spread: New England Patriots +5.5 (+5.5) | prophetx | $36k | -115 |  |  | +0.8c | yes | pending |
 | Dec 9 11:45PM | NBA | New York Knicks @ Charlotte Hornets | moneyline: NYK (0) | novig | $29k | -174 |  |  | +0.0c |  | pending |
 | Dec 9 11:05PM | NBA | Houston Rockets @ Los Angeles Clippers | moneyline: HOU (0) | novig | $43k | -376 | ✅ kalshi |  | -0.5c | yes | pending |
 | Dec 9 10:25PM | NBA | Utah Jazz @ Los Angeles Lakers | moneyline: LAL (0) | novig | $35k | -223 | ✅ kalshi |  | +0.0c | yes | pending |
@@ -57,7 +57,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 9 4:45PM | NHL | Boston vs Tampa Bay | moneyline: Tampa Bay | kalshi | $26k | -138 |  |  | +2.0c | yes | pending |
 | Dec 9 4:11PM | NBA | Utah vs Los Angeles L | moneyline: Los Angeles L | kalshi | $33k | -335 |  |  | -8.0c |  | pending |
 | Dec 9 2:45PM | NFL | Minnesota vs New England: Spread | spread: Minnesota wins by over 4.5 points | kalshi | $104k | -104 | ✅ novig |  | +0.0c | yes | pending |
-| Dec 9 1:15PM | NBA | Chicago vs Orlando | moneyline: Orlando | kalshi | $35k | -300 |  |  | -2.0c | yes | pending |
+| Dec 9 1:15PM | NBA | Chicago vs Orlando | moneyline: Orlando | kalshi | $35k | -300 |  |  | +0.0c | yes | pending |
 | Dec 9 12:35PM | NHL | Edmonton vs Buffalo | moneyline: Edmonton | kalshi | $28k | -113 |  |  | +1.0c | yes | pending |
 | Dec 9 12:05PM | NBA | Houston vs Los Angeles C | moneyline: Houston | kalshi | $215k | -376 |  |  | +0.0c |  | pending |
 | Dec 9 11:50AM | NHL | Detroit vs New Jersey: Total Goals | total: NOT Over 5.5 goals scored | kalshi | $27k | +117 |  |  | +2.0c | yes | L |
