@@ -1,7 +1,8 @@
 """Dec 10 (Peter: "Fix it" / "You can fill partial and rest the bid"). Vikings @ Patriots Over 39.5: the BM1 take went to
 Novig as fill-or-kill at -104, came back REJECTED (less than the full size there 40 s after the read) and nothing filled
 or rested. A BM1 take on Novig now goes GTT: it fills what is there and rests the remainder at the same price for a BM1
-bid's window; when it ends unfilled, the BM1 re-post rounds follow at Pinnacle's current fair.
+bid's window until 5 minutes before the start (Peter, 3:53 AM: "Why only 10 minutes. Should stay"); if Novig ends it
+early and unfilled, the BM1 re-post rounds follow at Pinnacle's current fair.
 OFFLINE - no network, no orders."""
 import os
 import sys
@@ -26,8 +27,11 @@ C104 = 0.51            # -104 on Novig (no pre-game fee)
 C110 = 0.524           # about -110: between the -110 alert floor and fair
 
 # ---------------------------------------------------------------- 1 when a take goes GTT
-ok("BM1 take at -104 (better than fair -107), 22 h out -> GTT for the full 10-minute bid window",
-   ex.bm1_take_ttl_ms(P, C104, NOW) == 10 * 60 * 1000, ex.bm1_take_ttl_ms(P, C104, NOW))
+ok("BM1 take at -104 (better than fair -107), 22 h out -> rests until 5 min before the start (not 10 min)",
+   ex.bm1_take_ttl_ms(P, C104, NOW) == (22 * 60 - 5) * 60 * 1000, ex.bm1_take_ttl_ms(P, C104, NOW))
+far = dict(P, start_utc=(NOW + timedelta(hours=30)).strftime("%Y-%m-%dT%H:%M:%SZ"))
+ok("30 h out -> capped at the runner's 24 h GTT limit", ex.bm1_take_ttl_ms(far, C104, NOW) == 24 * 3600 * 1000,
+   ex.bm1_take_ttl_ms(far, C104, NOW))
 ok("a take priced below fair stays fill-or-kill (a resting part never sits below fair)",
    ex.bm1_take_ttl_ms(P, C110, NOW) is None, ex.bm1_take_ttl_ms(P, C110, NOW))
 near = dict(P, start_utc=(NOW + timedelta(minutes=12)).strftime("%Y-%m-%dT%H:%M:%SZ"))
@@ -45,7 +49,8 @@ ok("unreadable limit -> fill-or-kill", ex.bm1_take_ttl_ms(P, "x", NOW) is None a
 ok("the Novig take passes the GTT life to novig_place",
    "_gtt = bm1_take_ttl_ms(p, limit_cost)" in SRC
    and 'novig_place(ids["outcome_id"], limit_cost, count * 100, label, _gtt, derive_key(p) or "")' in SRC)
-ok("the sent note says what happens (fills now, rest rests, then fair re-posts)", "the rest RESTS at this price until" in SRC)
+ok("the sent note says what happens (fills now, the rest rests to 5 min before the start)",
+   "the rest RESTS at this price until" in SRC and "(5 min before the start; Peter, Dec 10)" in SRC)
 
 # ---------------------------------------------------------------- 2 the re-post rounds follow a GTT take
 FLAG = {"utc": "2026-12-10T02:53:24Z", "league": "NFL", "game": "Minnesota Vikings @ New England Patriots",

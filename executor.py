@@ -1974,9 +1974,10 @@ def bm1_take_ttl_ms(p, limit_cost, now=None):
     Dec 10 (Peter, after Vikings @ Patriots Over 39.5 came back REJECTED: the fill-or-kill at -104 found less than the
     full size 40 seconds after the read, so nothing filled and nothing rested - "Fix it" / "You can fill partial and rest
     the bid"): a BM1 take on Novig goes GTT. It fills whatever is there at the take price or better now and RESTS the
-    remainder at that same price, for a BM1 bid's window (BM1_REST_TTL_MIN, never past BM1_REST_STOP_MIN before the
-    start). bm1_reposts then treats it as the bid on file, so when it ends unfilled the next round re-posts at Pinnacle's
-    current fair - the existing BM1 bid rules, unchanged (any fill ends the rounds).
+    remainder at that same price until BM1_REST_STOP_MIN before the start (Peter, Dec 10 3:53 AM: "Why only 10 minutes.
+    Should stay" - not a 10-minute bid window; capped at the runner's 24 h GTT limit). bm1_reposts treats it as the bid
+    on file: if Novig ends it early and unfilled, the next round re-posts at Pinnacle's current fair (existing BM1 bid
+    rules, unchanged: any fill ends the rounds).
     Only when the take price is at fair or better, so the resting part never sits below fair (bids: "Fair, never below
     alert"); a take between the alert floor and fair stays fill-or-kill. A re-post round is a bid already (rest_bid),
     never this path. A window under BM1_REST_MIN_LIFE_S (Novig refuses a GTT under 5 minutes) stays fill-or-kill."""
@@ -1991,7 +1992,7 @@ def bm1_take_ttl_ms(p, limit_cost, now=None):
     if not st or not fd or not (0 < c < 1) or 1.0 / c < float(fd) - 1e-9:
         return None
     now = now or datetime.now(timezone.utc)
-    exp = min(now + timedelta(minutes=BM1_REST_TTL_MIN), st - timedelta(minutes=BM1_REST_STOP_MIN))
+    exp = min(now + timedelta(hours=24), st - timedelta(minutes=BM1_REST_STOP_MIN))
     secs = (exp - now).total_seconds()
     return int(secs * 1000) if secs >= BM1_REST_MIN_LIFE_S else None
 
@@ -7424,7 +7425,7 @@ def live_order_other(r):
                         extra=(("Fills what is there at this price or better now; the rest RESTS at this price until "
                                 + (lambda t: t.astimezone(lm.ET).strftime("%-I:%M %p ET") if t else "its expiry")(
                                     iso_t(res.get("expires_utc")))
-                                + ", then BM1 re-posts at Pinnacle's fair (Peter, Dec 10). The fill result follows.")
+                                + " (5 min before the start; Peter, Dec 10). The fill result follows.")
                                if res.get("bm1_take_gtt") else
                                "Fill-or-kill at this price or better; the fill result follows next run."))
         push("Novig order sent", _sn, mirror=False)   # Nov 11 (Peter): ntfy only, off Telegram
