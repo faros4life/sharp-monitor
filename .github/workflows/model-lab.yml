@@ -20,12 +20,15 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q cryptography
-      - name: Restore shared OddsPapi history cache (private Actions cache, never committed)
-        uses: actions/cache/restore@v4   # Nov 3: restore-only (a saved 6 GB copy per run filled the 10 GB limit)
-        with:
-          path: hcache
-          key: hcache-${{ github.run_id }}
-          restore-keys: hcache-
+      # Dec 10: the Actions cache this restored (hcache-) was evicted Dec 5-6, so every run since re-downloaded the whole
+      # history and hit the 6-hour limit (no successful run since Nov 26). Same fix as edge-tests: permanent storage.
+      - name: Restore the history from permanent storage (frstore.py)
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+          HCACHE_DIR: frcache
+        run: python -u frstore.py restore --mode full
       - name: NCAAB Top 100 ratings (last season, from the ncaab-openers branch; Nov 6)
         continue-on-error: true
         run: git fetch -q --depth 1 origin ncaab-openers && git show FETCH_HEAD:ncaab_prior.json > ncaab_prior.json || echo "no ratings file - NCAAB skipped"
@@ -40,4 +43,5 @@ jobs:
           TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
           ODDSPAPI_FREE_KEY: ${{ secrets.ODDSPAPI_FREE_KEY }}   # Nov 3: history goes through the free key (paid key: 403 on pinnacle)
           LAB_LEAGUES: ${{ inputs.leagues }}
+          HCACHE_DIR: frcache
         run: python -u model_lab.py
