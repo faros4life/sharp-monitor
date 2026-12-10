@@ -323,7 +323,7 @@ def check_once(now, prev):
         msgs, hst = lh.alert_step(hst, assessed, now)
         for t, b in msgs:
             send_(t, b)
-        for line in lh.summary(assessed, ev.get("qualifying"), hst, now):
+        for line in lh.summary(assessed, ev.get("qualifying"), hst, now, ev):
             print("  lane " + line)
         if msgs:
             print(f"  lane health messages sent: {len(msgs)}")

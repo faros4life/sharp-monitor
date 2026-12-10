@@ -198,6 +198,13 @@ ev = good(); ev["odds"] = None
 lines = lh.summary(lh.assess_all(ev, NOW), {"LANE 1": 0}, {}, NOW)
 ok("FAILED reads as UNABLE TO EVALUATE, never as zero", any(l.startswith("LANE 1: FAILED - UNABLE TO EVALUATE") for l in lines)
    and not any("ZERO" in l for l in lines if l.startswith("LANE 1")), lines)
+for stt in (lh.UNVERIFIED, lh.DEGRADED, lh.FAILED):
+    fake = {"BM1": {"state": stt, "causes": [lh.C("unver" if stt == lh.UNVERIFIED else "degr", "x")], "paper": []}}
+    ok(f"{stt} with 0 qualifying never reads ZERO QUALIFYING", not any("ZERO" in l for l in lh.summary(fake, {"BM1": 0}, {}, NOW)))
+ok("VERIFIED with an unknown count says unknown, never zero",
+   "qualifying count unknown" in lh.summary({"BM1": {"state": lh.VERIFIED, "causes": [], "paper": []}}, {}, {}, NOW)[0])
+ok("the log shows the evidence behind BM1 (counts only)", "evaluations 240" in lh.summary(
+    lh.assess_all(good(), NOW), {}, {}, NOW, good())[4] and "$" not in " ".join(lh.summary(lh.assess_all(good(), NOW), {}, {}, NOW, good())))
 ok("paper lanes listed apart (SLOW-HR + DOG BAND, Lane 2, BM1 NHL totals)",
    sum(1 for l in lines if "PAPER ONLY" in l) == 3 and all(n not in lh.ACTIVE_LANES for n in lh.PAPER_LANES))
 
