@@ -41,5 +41,10 @@ ok("live matcher with official names finds the Clippers game, and only it", bv.l
 ok("exchange event id: Kalshi event ticker without the side", bv.exch_event({"book": "kalshi", "ref": {
     "market_ticker": "KXNBAGAME-26DEC06LACMIN-LAC"}}) == "kalshi:KXNBAGAME-26DEC06LACMIN")
 
+import respected as rm
+fxb = {"NBA": [("f1", {"lg": "NBA", "n1": "Minnesota Timberwolves", "n2": "LA Clippers", "start": "2026-12-07T00:00:00Z"})]}
+ok("backtest matcher: Kalshi 'Los Angeles C' finds OddsPapi's 'LA Clippers' (was missed: all 44 Clippers alerts)",
+   (rm.fixture_for({"league": "NBA", "game": "Los Angeles C vs Minnesota: Total Points", "start_utc": "2026-12-07T00:00:00Z"},
+                   fxb) or [None])[0] == "f1")
 print(f"\n{len(OK)} passed, {len(BAD)} failed")
 sys.exit(1 if BAD else 0)
