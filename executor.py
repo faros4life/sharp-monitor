@@ -10181,6 +10181,22 @@ def main():
         mks_by_event.setdefault(mk.get("eventId"), []).append(mk)
     MD["c"].clear(); MD["hit"] = MD["miss"] = 0   # one cache per run, never across runs
     MKT["evs"], MKT["mks"] = evs_by, mks_by_event   # Nov 11: revalidate() re-reads Novig through this map
+    # Dec 10 (Peter: "GO", item 2 - speed): EARLY PROBE PREFETCH. The probe used to start only after the venue positions
+    # read and the guards (~11 s), and only when 2+ plays were new - so a lone BM1 flag waited for both and was then
+    # probed serially (Nashville -270: ProphetX 16.8 s inside a 100 s flag-to-order). The same warm-only evaluate() now
+    # starts HERE, in the background, for every new play, and is joined before the Nov 11 parallel prefetch below.
+    # Positions are not read yet, so it passes pos, taken and held as None: it can only fill the per-run MD price cache.
+    # The serial loop still decides every play with the real positions, the real conflict check and its own ordering,
+    # and the order itself still prices from a fresh venue read (revalidate bypasses MD). Results are discarded.
+    _early_tp, _early = None, []
+    if new:
+        def _warm_early(p):
+            try:
+                evaluate(p, now, evs_by, mks_by_event, None, None, None)
+            except Exception:
+                pass   # warming only: the serial pass handles real failures
+        _early_tp = ThreadPoolExecutor(max_workers=PREFETCH_WORKERS)
+        _early = [_early_tp.submit(_warm_early, p) for p in new]
     # Nov 12 (Peter): time all FOUR reads SEPARATELY, entry to exit - waits, retries, cache access
     # and network calls included. `positions read (first attempt)` measured 378.6s as ONE number on
     # run 43298427494 while every per-call venue counter came back under a second, so the bracket
@@ -10298,6 +10314,14 @@ def main():
     if px_live.LIVE and new:
         live_guards()   # Oct 30: load the ledger registry FIRST, so LIVEKEYS blocks a second live order on a play
     _phase("live guards (exposure)")
+    if _early_tp is not None:   # Dec 10: the early prefetch (above) has been running since the Novig catalogue
+        with perf("probe prefetch (early, joined)", n=len(_early)):
+            for _f in _early:
+                try:
+                    _f.result()
+                except Exception:
+                    pass
+            _early_tp.shutdown(wait=True)
     # Nov 11 (Peter, "finish this"): PARALLEL PROBE PREFETCH. probe alert line measured 107.2s
     # across 21 plays - 5.1s each - and is the largest item left on the critical path now that the
     # registry read is 6s and the blind positions loop is gone.
