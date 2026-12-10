@@ -916,7 +916,9 @@ def bot_placements(orders, rows, fills=None):
         if not r:
             continue
         legs = [o.get("live_order") or {}] + [x or {} for x in (o.get("live_more") or [])]
-        took = [x for x in legs if float(x.get("filled_stake") or 0) > 0]
+        # Dec 10: a Novig TAKE is filled at the home PC and its fill lands in the fills store under its client id (the
+        # order's own id), never on the order row - so before this a Novig take fill (most BM1 bot fills) was not counted
+        took = [x for x in legs if float(x.get("filled_stake") or 0) > 0 or str(x.get("order_id") or "") in filled_cids]
         rest = o.get("live_rest") or {}
         if took:
             d, venue = dec_of(o.get("live_px_price_after_fee") or o.get("fill_price_after_fee")), took[0].get("book")
