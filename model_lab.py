@@ -258,7 +258,10 @@ def run_league(lg, mkmap, st, sigs, why):
                              "clv_x": None if (pc is None or not exb) else round(100 * (pc * exb[0] - 1), 2),
                              "clv_hr": None if (pc is None or not hrd) else round(100 * (pc * hrd - 1), 2),
                              "move": None if pc is None else round(100 * (pc - (m["pa"] if side_a else 1 - m["pa"])), 2),
-                             "u": 0.0 if res == "P" else (dec - 1 if res == "W" else -1.0)})
+                             "u": 0.0 if res == "P" else (dec - 1 if res == "W" else -1.0),
+                             # Dec 10 (Peter ranks on ROI at prices he can get): units at the best exchange after fees
+                             # and at Hard Rock's open price, None where that venue had no price
+                             "ux": _u(res, exb[0] if exb else None), "uhr": _u(res, hrd)})
         if lg in ("NBA", "NCAAB"):   # baseline only (NCAAB: no model yet, Nov 6)
             continue
         if not r:
@@ -308,7 +311,21 @@ def run_league(lg, mkmap, st, sigs, why):
                              "clv": None if pc is None else round(100 * (pc * dec - 1), 2),
                              "clv_x": None if (pc is None or not exb) else round(100 * (pc * exb[0] - 1), 2),
                              "xbook": exb[1] if exb else None,
-                             "u": 0.0 if res == "P" else (dec - 1 if res == "W" else -1.0)})
+                             "u": 0.0 if res == "P" else (dec - 1 if res == "W" else -1.0),
+                             "ux": _u(res, exb[0] if exb else None)})
+
+
+def _u(res, dec):
+    """1u flat at a decimal price; None when that venue had no price."""
+    if not dec or res not in ("W", "L", "P"):
+        return None
+    return 0.0 if res == "P" else (float(dec) - 1 if res == "W" else -1.0)
+
+
+def roi(S, key):
+    """ROI at a venue's price (units per 1u risked) with n, or '-' when no sighting had that price."""
+    u = [s[key] for s in S if s.get(key) is not None]
+    return f"{100 * stt.mean(u):+.1f}% (n {len(u)})" if u else "-"
 
 
 def stats(S, key="clv"):
@@ -368,6 +385,8 @@ def main():
                   f"  best exchange after fees: {stats(S, 'clv_x')}", f"  Hard Rock open price: {stats(S, 'clv_hr')}",
                   f"  FIT  {stats(F)} | exch {stats(F, 'clv_x')} | HR {stats(F, 'clv_hr')}",
                   f"  CHECK {stats(C)} | exch {stats(C, 'clv_x')} | HR {stats(C, 'clv_hr')}",
+                  f"  EXECUTABLE ROI - best exchange after fees: FIT {roi(F, 'ux')} | CHECK {roi(C, 'ux')}; "
+                  f"Hard Rock open: FIT {roi(F, 'uhr')} | CHECK {roi(C, 'uhr')}",
                   f"  bar (>= 100, CLV > 0, beat-close >= 53% both halves) at best exchange: "
                   + ("MEETS" if len(S) >= 100 and passes(F, "clv_x") and passes(C, "clv_x") else "no")
                   + f"; at Hard Rock: " + ("MEETS" if len(S) >= 100 and passes(F, "clv_hr") and passes(C, "clv_hr") else "no"), ""]
@@ -390,6 +409,7 @@ def main():
                 if e == EDGE_REG:
                     L.append(f"      FIT  {stats(F)} | exch {stats(F, 'clv_x')}")
                     L.append(f"      CHECK {stats(C)} | exch {stats(C, 'clv_x')}")
+                    L.append(f"      EXECUTABLE ROI (best exchange after fees): FIT {roi(F, 'ux')} | CHECK {roi(C, 'ux')}")
     def _b(s):
         mk = "totals" if s["typ"].startswith("all-") else s["typ"]
         ln_ = s["line"] if (mk != "spreads" or s["side"] == "team1") else -s["line"]
