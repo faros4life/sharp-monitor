@@ -46,6 +46,18 @@ def test_no_amount_fields():
     assert not any(w in k for k in e for w in ("stake", "amount", "risk", "dollar", "balance"))
 
 
+def test_bm1_health_into_lane_errors():
+    from datetime import datetime, timezone
+    now = datetime(2026, 12, 10, 17, 0, tzinfo=timezone.utc)
+    ok = {"updated_utc": "2026-12-10T16:46:41Z", "guard": "readable", "watching": 0}
+    assert af.bm1_health(ok, now) is None
+    assert "missing" in af.bm1_health(None, now)
+    assert "stale" in af.bm1_health(dict(ok, updated_utc="2026-12-10T15:50:00Z"), now)
+    assert "guard" in af.bm1_health(dict(ok, guard="UNREADABLE (pushes withheld)"), now)
+    assert "0 Pinnacle" in af.bm1_health(dict(ok, watching=4, last_5min={"pinnacle_lines": 0}), now)
+    assert af.bm1_health(dict(ok, watching=4, last_5min={"pinnacle_lines": 12}), now) is None
+
+
 if __name__ == "__main__":
     for n, f in list(globals().items()):
         if n.startswith("test_"):

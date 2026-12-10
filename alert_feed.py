@@ -160,8 +160,34 @@ def merge(old, new):
     return out, added
 
 
+BM1_STALE_MIN = 50   # the watcher writes board_move_status.json at start and every ~30-35 minutes while running
+
+
+def bm1_health(status, now):
+    """Dec 10 (Peter, item 9): a BM1 watcher/feed failure belongs in lane_errors the same run, not only in a log.
+    Returns a short reason, or None when the watcher looks alive and the Pinnacle feed is flowing."""
+    if not status:
+        return "watcher status file missing or unreadable"
+    try:
+        upd = datetime.strptime(status["updated_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    except (KeyError, TypeError, ValueError):
+        return "watcher status has no readable updated_utc"
+    age = (now - upd).total_seconds() / 60
+    if age > BM1_STALE_MIN:
+        return f"watcher stale: last status {age:.0f} min ago (limit {BM1_STALE_MIN})"
+    if str(status.get("guard", "")).startswith("UNREADABLE"):
+        return "manual-hold guard unreadable: flags are withheld"
+    lw = status.get("last_5min") or {}
+    if (status.get("watching") or 0) > 0 and lw and not lw.get("pinnacle_lines"):
+        return f"feed: watching {status['watching']} games but 0 Pinnacle lines in the last 5-minute window"
+    return None
+
+
 def collect(now):
     out, errs = [], {}
+    h = bm1_health(_j("board_move_status.json"), now)
+    if h:
+        errs["BM1 watcher"] = h
     steps = [
         ("LANE 1", lambda: lane1(_j("alerts.json", "alerts"))),
         ("HR1", lambda: hr1(_jl("hr1_pushes.jsonl"))),
