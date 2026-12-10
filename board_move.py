@@ -134,7 +134,10 @@ def window_note(w, d, lg, snap, hist, now, eid=None):
     evaluations had all three inputs (a Pinnacle line with 30-minute history, a Hard Rock price at that line, Board
     money on the game). Pure apart from w."""
     for bk in (d or {}).get("bookmakers") or []:
-        lu = tp(bk.get("last_update"))
+        # Dec 10: the provider's update time sits on each MARKET (sharp_monitor.quote_lu reads it there first); the
+        # bookmaker-level field came back empty on the first live windows, so freshness read "None". Newest of both.
+        lus = [t for t in [tp(bk.get("last_update"))] + [tp(m.get("last_update")) for m in bk.get("markets") or []] if t]
+        lu = max(lus) if lus else None
         slot = "pin_lu" if bk.get("key") == "pinnacle" else ("hr_lu" if bk.get("key") in (HR, "hardrockbet") else None)
         if slot and lu and (w[slot] is None or lu > w[slot]):
             w[slot] = lu
@@ -180,6 +183,10 @@ def window_health(w, watching, board_read_ok, now):
         if t is not None and (now - t) > timedelta(minutes=lim):
             out.append((f"stale {book}", f"{book} stale: its newest update on any watched game is "
                                          f"{round((now - t).total_seconds() / 60)} min old"))
+    for slot, book in (("pin_lu", "Pinnacle"), ("hr_lu", "Hard Rock")):
+        if w.get("snaps") and w.get(slot) is None:
+            deg.append((f"unmeasured {book}", f"{book} freshness not measured: no provider update time in "
+                                              f"{w.get('snaps')} odds responses"))
     if w.get("shared_lines") and not w.get("evals") and w.get("snaps", 0) > len(w.get("games_with_both") or ()):
         blk.append(("evals", "0 trigger evaluations although both books were quoted"))
     return blk, deg
@@ -194,7 +201,8 @@ def window_summary(w, now):
 
 
 _BOOK = {"board": "Bets Board feed", "calls": "The Odds API", "pinnacle": "Pinnacle", "hardrock": "Hard Rock",
-         "stale Pinnacle": "Pinnacle", "stale Hard Rock": "Hard Rock"}
+         "stale Pinnacle": "Pinnacle", "stale Hard Rock": "Hard Rock", "unmeasured Pinnacle": "Pinnacle",
+         "unmeasured Hard Rock": "Hard Rock"}
 
 
 def window_doc(blk, deg, ws, watched, now):
@@ -205,9 +213,12 @@ def window_doc(blk, deg, ws, watched, now):
         return {"code": k, "text": t, "sev": sev, "book": "Hard Rock" if k.startswith("cov ") else _BOOK.get(k),
                 "market": mk}
     paper = [one(k, t, "paper") for k, t in deg if k.startswith("cov ") and tuple(k[4:].split(" ", 1)) in PAUSED]
-    live = [one(k, t, "fail") for k, t in blk] + [one(k, t, "degr") for k, t in deg
+    live = [one(k, t, "fail") for k, t in blk] + [one(k, t, "unver" if k.startswith("unmeasured ") else "degr")
+                                                  for k, t in deg
                                                   if not (k.startswith("cov ") and tuple(k[4:].split(" ", 1)) in PAUSED)]
-    state = ("UNABLE TO EVALUATE" if any(p["sev"] == "fail" for p in live) else "DEGRADED" if live else
+    state = ("UNABLE TO EVALUATE" if any(p["sev"] == "fail" for p in live) else
+             "DEGRADED" if any(p["sev"] == "degr" for p in live) else
+             "EVALUATING (freshness not measured)" if live else
              "EVALUATING" if watched else "NOTHING TO WATCH (a real zero)")
     return dict(ws, written_utc=iso(now), watched=watched, state=state, problems=live, paper=paper,
                 run_id=os.environ.get("GITHUB_RUN_ID"))
