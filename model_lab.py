@@ -405,6 +405,12 @@ def main():
     if os.environ.get("LAB_PRINT") == "1":     # Dec 10: on request only - units, CLV % and counts, no dollars
         print("\n".join(L))
     print(f"model lab: sightings {len(sigs)}, calls {len(cl.CALLS)}")   # counts only
+    # Dec 10 (Peter: the daily run must produce USABLE results): no sightings at all, or a league that crashed, is a
+    # failed run - exit non-zero so the workflow's alert fires instead of a silent empty report.
+    crashed = [lg for lg, w in why.items() if isinstance(w, dict) and w.get("crashed")]
+    if not sigs or crashed:
+        print(f"model lab: NOT USABLE - sightings {len(sigs)}, crashed leagues {crashed or 'none'}")
+        raise SystemExit(2)
 
 
 if __name__ == "__main__":

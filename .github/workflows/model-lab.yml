@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       leagues: {required: false, type: string, default: "NBA,NHL,NFL,NCAAF,NCAAB"}
-      print_report: {required: false, type: string, default: ""}   # Dec 10: "1" = also print the report (units/CLV/counts) to this log
+      print_report: {required: false, type: string, default: "1"}   # Dec 10: "1" = also print the report (units/CLV/counts) to this log; on by default so the daily run is readable
 
 permissions:
   contents: write   # Dec 10: frstore's encrypted backup copy is a release of this repo
@@ -34,6 +34,8 @@ jobs:
         continue-on-error: true
         run: git fetch -q --depth 1 origin ncaab-openers && git show FETCH_HEAD:ncaab_prior.json > ncaab_prior.json || echo "no ratings file - NCAAB skipped"
       - name: Model lab (private email)
+        id: lab
+        timeout-minutes: 320   # Dec 10: leaves the job's last 40 min for the history save and the failure alert below
         env:
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
@@ -57,3 +59,14 @@ jobs:
           TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
           HCACHE_DIR: frcache
         run: python -u frstore.py save
+      # Dec 10 (Peter: "Make sure its daily run actually completes and produces usable results. Alert me if it fails to
+      # complete again"). ntfy only (infrastructure notice). No result, no figures - just that it did not complete.
+      - name: Alert if the lab did not complete
+        if: always() && steps.lab.outcome != 'success'
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          [ -n "$NTFY_TOPIC" ] || { echo "no NTFY_TOPIC"; exit 0; }
+          curl -s -o /dev/null -w "ntfy %{http_code}\n" -H "Title: MODEL LAB DID NOT COMPLETE" -H "Tags: warning" \
+            --data "Model Lab run $GITHUB_RUN_ID ended without a usable report (step: ${{ steps.lab.outcome }}). Research only - no betting impact. https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            "https://ntfy.sh/$NTFY_TOPIC"
