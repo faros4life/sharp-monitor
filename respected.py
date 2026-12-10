@@ -34,6 +34,7 @@ Reads the replay's own history cache (free) plus the board's graded feed. Counts
 """
 import bisect
 import json
+import re
 import os
 import statistics as st
 from collections import Counter, defaultdict
@@ -77,7 +78,8 @@ def norm_team(s):
 def fixture_for(alert, fx_by_lg):
     """Match a board alert to a replay fixture by league, start time and team words."""
     lg = alert.get("league")
-    want = set(w for w in norm_team(alert.get("game")).split() if len(w) > 2)
+    # Dec 10: words, not whitespace tokens - "Minnesota: Total Points" gave "minnesota:", which matched no team
+    want = set(w for w in re.findall(r"[a-z0-9]+", norm_team(alert.get("game"))) if len(w) > 2)
     st_ = cl.tp(alert.get("start_utc"))
     best, score = None, 0
     for fid, f in fx_by_lg.get(lg, []):
@@ -86,8 +88,15 @@ def fixture_for(alert, fx_by_lg):
         fs = cl.tp(f.get("start"))
         if not st_ or not fs or abs((fs - st_).total_seconds()) > 12 * 3600:
             continue
-        hay = set(w for w in norm_team(f"{f.get('n1')} {f.get('n2')}").split() if len(w) > 2)
-        ov = len(want & hay)
+        w1 = set(w for w in re.findall(r"[a-z0-9]+", norm_team(f.get("n1"))) if len(w) > 2)
+        w2 = set(w for w in re.findall(r"[a-z0-9]+", norm_team(f.get("n2"))) if len(w) > 2)
+        # Dec 10: a word from EACH team, as the live BM1 watcher requires (board_move.board_match). Two words from ONE
+        # team matched Kalshi's "Los Angeles C vs Minnesota: Total Points" (Clippers @ Timberwolves) to Lakers @ Thunder
+        # - same city, same start - whenever the right fixture was missing, and the backtest flagged a BM1 trigger on a
+        # game the Board never had money on.
+        if not (want & w1 and want & w2):
+            continue
+        ov = len(want & (w1 | w2))
         if ov > score:
             best, score = (fid, f), ov
     return best if score >= 2 else None
