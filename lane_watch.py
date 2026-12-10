@@ -335,7 +335,9 @@ def qualifying_today(now):
         n = 0
         for line in open("board_move_plays.jsonl"):
             r = json.loads(line)
-            if et(r.get("board_utc") or r.get("flagged_utc")) == day:
+            # Dec 10: by the FLAG's own time ("utc") - board_utc is when the Board money came, often the day before - and
+            # only live-eligible flags: a paused market's flag (Peter, Dec 10: NHL totals) is paper, not a live trigger
+            if r.get("status") != "paused_paper" and et(r.get("utc") or r.get("board_utc")) == day:
                 n += 1
         q["BM1"] = n
     except (OSError, ValueError):

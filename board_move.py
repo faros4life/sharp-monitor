@@ -79,6 +79,29 @@ HR = os.environ.get("BM_HR_BOOK", "") or "hardrockbet"
 LAST_WIN = {}   # Dec 9: the last 5-minute window's Pinnacle / both-books line counts, written to board_move_status.json
 SPORT = {"NBA": "basketball_nba", "NFL": "americanfootball_nfl", "NHL": "icehockey_nhl"}
 MARKETS = {"NBA": ("total",), "NFL": ("total",), "NHL": ("total", "moneyline")}
+# Dec 10, 11:39 AM ET (Peter: "NHL totals: OFF for live execution and manual play pushes. Continue paper capture and
+# grading. ... No automatic restart of NHL totals."). The corrected backtest put NHL totals at 4-12, -49.4% on 16. They are
+# still WATCHED, FLAGGED and GRADED (MARKETS above is unchanged), but a flag in a paused market gets status "paused_paper":
+# never handed to the bot, never pushed, never on the phone, and it does not use the 10-a-day cap. Nothing switches this
+# back on: removing a market from here is a code change that needs Peter's approval. A PROSPECTIVE configuration - every
+# flag before PAUSE_FROM keeps the status it had, so the historical and forward splits are untouched.
+PAUSED = {("NHL", "total")}
+PAUSE_FROM = "2026-12-10T16:39:00Z"   # Peter's approval time (11:39 AM ET); CONFIG_EPOCHS records the deploy
+CONFIG_EPOCHS = [   # BM1 live configurations, oldest first - every report splits forward results by these
+    {"id": "v1", "from_utc": "2026-12-06T05:53:00Z", "markets_live": "NBA/NFL/NHL totals + NHL moneylines",
+     "note": "Dec 6 frozen terms (Peter 00:53 ET)"},
+    {"id": "v2", "from_utc": PAUSE_FROM, "markets_live": "NBA/NFL totals + NHL moneylines; NHL totals paper only",
+     "note": "Dec 10 (Peter 11:39 AM ET): NHL totals paused for live and manual; paper capture and grading continue"},
+]
+
+
+def config_epoch(utc):
+    """The BM1 configuration id in force at a flag's time ('v1', 'v2', ...)."""
+    cur = None
+    for c in CONFIG_EPOCHS:
+        if str(utc or "") >= c["from_utc"]:
+            cur = c["id"]
+    return cur
 # Dec 6 (Peter: "Can we find a place for tennis and mma?" -> "Go"): MMA has no price history in our OddsPapi plan, so
 # build one. Every watcher minute: ONE Odds API call for all UFC/MMA events (fight winner, Pinnacle + Hard Rock FL),
 # archived with the minute odds (bm1-odds artifact). About 1 credit a call. Research only - nothing is pushed or bet.
@@ -634,7 +657,10 @@ def run(minutes):
                 except Exception:
                     trk = None
                 hs = None if (held is None or trk is None) else (hold_status(row, held) or tracker_status(row, trk))
-                if held is None or trk is None:
+                row["config"] = config_epoch(row["utc"])
+                if (lg, row["market"]) in PAUSED:
+                    row["status"] = "paused_paper"         # Dec 10 (Peter): paper only - no bot, no push, no cap use
+                elif held is None or trk is None:
                     row["status"] = "holds_unreadable"
                 elif hs == "same":
                     row["status"] = "held_same_side"
@@ -890,6 +916,9 @@ def pricing_split(rows, placed, res, close):
     stats(man, "MANUAL HARD ROCK PLAYS")
     valid = [r for r in rows if r.get("status") in ("to_bot", "pushed", "below_fair", "cap") and r.get("hr_dec")]
     stats([(r, r["hr_dec"]) for r in valid], "EVERY VALID SIGNAL at its alert price (filled or not)")
+    # Dec 10 (Peter): NHL totals are paper from v2 - graded here, never mixed into the live signals above
+    paper = [r for r in rows if r.get("status") == "paused_paper" and r.get("hr_dec")]
+    stats([(r, r["hr_dec"]) for r in paper], "PAPER ONLY - PAUSED MARKETS (NHL totals from Dec 10) at the alert price")
     done = {gkey(x[0]) for x in bot + man}
     stats([(r, r["hr_dec"]) for r in valid if gkey(r) not in done], "SIGNALS NOT PLAYED (missed) at the alert price")
 
