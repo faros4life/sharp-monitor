@@ -121,7 +121,26 @@ def path_b(t, fx_by_lg, mkmap):
         return None, "not settled"
     took = bool(exb) and exb[0] >= fair_dec - 1e-9
     d = exb[0] if took else fair_dec
-    return {"path": "B fair - TAKEN" if took else "B fair - RESTED (fill unknown)", "res": res, "dec": d,
+    filled = None
+    if not took:
+        # Dec 10 (fill check): a resting bid at fair (Novig / Kalshi - the only resting venues) is evidenced as FILLED when
+        # that venue later OFFERED our side at fair or better, after its fee, before the bid expires (T-30). No offer at
+        # that level = no evidence of a fill, and the play stays out. Ticks are change-only, so this is the evidence we
+        # have, not a queue model.
+        end = t["start"] - timedelta(minutes=30)
+        for bk in ("novig.us", "kalshi"):
+            ticks = (((cl.book_markets(h, bk) or {}).get(m["mid"]) or {}).get("outcomes") or {}).get(oid) or {}
+            for tk in (ticks.get("players") or {}).get("0") or []:
+                tt = cl.tp(tk.get("createdAt"))
+                try:
+                    pr = float(tk.get("price"))
+                except (TypeError, ValueError):
+                    continue
+                if tt and t["at"] + EXEC_LAG < tt <= end and ml.el.eff(bk, pr) >= fair_dec - 1e-9:
+                    filled = bk if filled is None else filled
+                    break
+    path = "B fair - TAKEN" if took else ("B fair - RESTED, fill evidenced" if filled else "B fair - RESTED, no fill evidence")
+    return {"path": path, "res": res, "dec": d,
             "venue": exb[1] if took else None, "econ": None if pc is None else 100 * (pc * d - 1),
             "mm": None if pc is None else 100 * (pc / p - 1), "line": line}, None
 
@@ -171,8 +190,9 @@ def main():
     G.sort(key=lambda g: g["t"])
     print(f"12K EXACT LIVE RULE: {nfirst} qualifying first prints; in the 4-48h band {len(T)}; skipped {dict(why)}")
     print(f"  not evaluable: {dict(miss)} | history cache hits {hc.STATS.get('hit')}, downloads {hc.STATS.get('miss')}")
-    head = [g for g in G if not g["path"].endswith("(fill unknown)")]
-    rest = [g for g in G if g["path"].endswith("(fill unknown)")]
+    head = [g for g in G if "RESTED" not in g["path"]]
+    rest = [g for g in G if "RESTED" in g["path"]]
+    fev = [g for g in rest if g["path"].endswith("fill evidenced")]
     print("HEADLINE - plays the bot would actually have placed (A + B taken)")
     line_(head, "all")
     for b in ("4-12h", "12-24h", "24-48h"):
@@ -183,7 +203,16 @@ def main():
     line_([g for g in head if g["t"] >= "2026-11-28T20"], "  since 12K went live")
     line_([g for g in head if g["t"] >= "2026-12-09T20"], "  since the fair rule (Dec 9 3 PM)")
     print(f"NOT IN THE HEADLINE - fair-path bids that would have RESTED at fair: {len(rest)} (a fill is never assumed)")
-    line_(rest, "  IF FILLED at fair (hypothetical, labelled)")
+    line_(rest, "  IF ALL FILLED at fair (hypothetical, labelled)")
+    line_(fev, "  rested, FILL EVIDENCED (Novig/Kalshi offered fair+ before T-30)")
+    line_([g for g in rest if g not in fev], "  rested, NO fill evidence (would not have filled)")
+    print("WITH EVIDENCED FILLS - placed (A + B taken) plus rested bids with fill evidence, graded at fair")
+    allp = sorted(head + fev, key=lambda g: g["t"])
+    line_(allp, "all")
+    for b_ in ("4-12h", "12-24h", "24-48h"):
+        line_([g for g in allp if g["band"] == b_], "  band " + b_)
+    line_([g for g in allp if g["t"] < "2026-11-28T20"], "  before 12K went live (Nov 28)")
+    line_([g for g in allp if g["t"] >= "2026-11-28T20"], "  since 12K went live")
     print("  takes by venue:", dict(Counter(g.get("venue") for g in head if g["path"].startswith("B"))))
 
 
