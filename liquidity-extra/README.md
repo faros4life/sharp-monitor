@@ -1,17 +1,17 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 10, 11:00 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 10.
+Updated Thu Dec 10, 11:10 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 9.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 794-445 (-13.90u flat) | rule met: 208-128
+**Record:** 795-445 (-13.05u flat) | rule met: 208-128
 
-**Fade (paper, betting against the print):** 420-759 (+21.53u flat, after fees)
+**Fade (paper, betting against the print):** 420-760 (+20.53u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 10 8:20AM | TENNIS | Sakamoto vs Basile | moneyline: Sakamoto | kalshi | $45k | -317 |  |  | +19.0c |  | pending |
-| Dec 10 8:20AM | TENNIS | Kouame vs Kumstat | moneyline: Kumstat | kalshi | $25k | -117 |  |  | +1.0c | yes | pending |
+| Dec 10 8:20AM | TENNIS | Kouame vs Kumstat | moneyline: Kumstat | kalshi | $25k | -117 |  |  | +1.0c | yes | W |
 | Dec 10 1:20AM | NCAAB | Air Force vs Austin Peay | moneyline: Austin Peay | kalshi | $30k | -270 |  |  | +2.0c | yes | pending |
 | Dec 9 9:30PM | NCAAB | Utah St. vs BYU: Spread | spread: NOT BYU wins by over 3.5 points | kalshi | $25k | +104 |  | ✅ | -2.0c |  | W |
 | Dec 9 8:10PM | NCAAB | Robert Morris vs Duquesne: Point Total | total: Over 131.5 points | kalshi | $44k | -113 |  | ❌ | +0.0c |  | L |
