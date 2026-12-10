@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 10, 6:00 PM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 10.
+Updated Thu Dec 10, 6:10 PM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 11.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 10 6:10PM | NCAAB | Iowa St. vs Iowa | moneyline: NOT Iowa St. | kalshi | $69k | +113 |  |  | +0.0c |  | pending |
 | Dec 10 6:00PM | NCAAB | UNC Asheville @ St. Thomas-Minnesota | moneyline: STMN (0) | novig | $30k | -545 |  |  | +0.0c |  | pending |
 | Dec 10 1:50PM | NCAAB | UNC Asheville vs St. Thomas | moneyline: St. Thomas | kalshi | $39k | -567 |  |  | -1.0c |  | pending |
 | Dec 10 8:20AM | TENNIS | Sakamoto vs Basile | moneyline: Sakamoto | kalshi | $45k | -317 |  |  | +19.0c |  | W |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 3 7:10AM | NCAAB | Princeton vs Vermont | moneyline: Princeton | kalshi | $29k | -122 | ✅ novig |  | +5.0c |  | W |
 | Dec 3 5:20AM | NCAAB | Weber St. vs Utah Tech | moneyline: Utah Tech | kalshi | $44k | -213 |  |  | +2.0c |  | W |
 | Dec 3 5:10AM | NCAAB | Utah Valley vs Long Beach St. | moneyline: Utah Valley | kalshi | $38k | -245 |  |  | +1.0c |  | L |
-| Dec 3 5:10AM | NCAAB | UC Riverside vs UC Irvine | moneyline: UC Irvine | kalshi | $66k | -525 |  |  | -4.0c |  | W |
