@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 10, 2:01 AM ET. This run: 0 new, 0 not confirmed, 3 pending. Open alerts: 33.
+Updated Thu Dec 10, 2:05 AM ET. This run: 3 new, 0 not confirmed, 0 pending. Open alerts: 36.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,9 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 10 2:05AM | NBA | Oklahoma City Thunder @ Phoenix Suns | moneyline: PHX (0) | novig | $225k | +144 | ✅ kalshi |  | +0.0c |  | pending |
+| Dec 10 2:05AM | NBA | Toronto Raptors @ Milwaukee Bucks | moneyline: MIL (0) | novig | $163k | +239 |  |  | +0.0c |  | pending |
+| Dec 10 2:05AM | NBA | Detroit Pistons @ Philadelphia 76ers | moneyline: DET (0) | novig | $193k | +186 |  |  | +0.0c |  | pending |
 | Dec 10 1:55AM | NBA | Oklahoma City Thunder @ Phoenix Suns | moneyline: OKC (0) | novig | $243k | -147 |  |  | +0.0c | yes | pending |
 | Dec 10 12:25AM | NFL | Minnesota Vikings at New England Patriots | spread: New England Patriots +5.5 (+5.5) | prophetx | $36k | -115 |  |  | +0.2c | yes | pending |
 | Dec 9 11:45PM | NBA | New York Knicks @ Charlotte Hornets | moneyline: NYK (0) | novig | $29k | -174 |  |  | +0.0c |  | pending |
@@ -207,6 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 6 1:10AM | NFL | Washington vs Tennessee: Spread | spread: Washington wins by over 3.5 points | kalshi | $85k | -104 |  |  | +1.0c | yes | L |
 | Dec 6 1:06AM | NFL | Dallas vs Seattle: Spread | spread: NOT Seattle wins by over 6.5 points | kalshi | $133k | +104 | ✅ novig |  | +4.0c |  | L |
 | Dec 6 12:55AM | NBA | Orlando vs Cleveland | moneyline: Orlando | kalshi | $56k | +113 |  |  | +0.0c | yes | W |
-| Dec 6 12:35AM | NFL | Buffalo vs New England: Total Points | total: Over 44.5 points | kalshi | $52k | -100 | ✅ novig |  | +2.0c | yes | W |
-| Dec 5 11:05PM | NHL | Nashville vs St. Louis | moneyline: St. Louis | kalshi | $30k | -144 | ✅ novig |  | -5.0c | yes | W |
-| Dec 5 10:50PM | NCAAF | Northern Arizona vs South Dakota: Total Points | total: Over 76.5 points | kalshi | $37k | +104 |  |  | +16.0c |  | L |
