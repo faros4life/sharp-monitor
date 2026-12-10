@@ -368,7 +368,8 @@ def bm1_exec_check(now, rows, exe):
     or after the flag has completed (the executor's own refusals and errors already reach the phone; this is the
     case where it never ran). BM1_NOTICE_FAIL: a flag whose phone notice failed in the last 6 hours. Pure."""
     out, late, fails = {}, [], 0
-    done = [tp(r.get("createdAt")) for r in (exe or []) if r.get("status") == "completed" and tp(r.get("createdAt"))]
+    done = [tp(r.get("createdAt")) for r in (exe or []) if r.get("status") == "completed" and tp(r.get("createdAt"))
+            and r.get("conclusion") not in ("cancelled", "skipped")]   # a run dropped from the queue never ran
     for r in rows or []:
         t, st = tp(r.get("utc")), tp(r.get("start_utc"))
         if not t:

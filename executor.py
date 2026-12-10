@@ -1995,6 +1995,37 @@ def bm1_floor_cost(r):
     return math.floor(1000.0 / d) / 1000.0
 
 
+MONITOR_STALE_MIN = 15   # Dec 10: no lane-health check for this long = every active lane is UNVERIFIED
+
+
+def monitor_heartbeat_due(age_min, now):
+    """Pure: alert on a silent lane-health monitor at most once per 30 minutes, without state - the executor runs
+    every ~5 minutes, so the 5-minute slot after 15, 45, 75 ... minutes is one message per half hour."""
+    if age_min is None:
+        return now.minute % 30 < 5
+    return age_min >= MONITOR_STALE_MIN and (age_min - MONITOR_STALE_MIN) % 30 < 5
+
+
+def monitor_heartbeat_check(now=None):
+    """The executor (the one job cron-job.org runs every 5 minutes) watches the watcher: the lane-health heartbeat in the
+    private registry must be under MONITOR_STALE_MIN old. Read-only apart from the alert; never gates anything."""
+    import registry
+    now = now or datetime.now(timezone.utc)
+    d, why = registry.read_json("health/lane_health.json")
+    if d is None and str(why).startswith("http 404"):
+        return None                   # not deployed yet: the monitor writes it on its first check
+    t = iso_t((d or {}).get("checked_utc")) if isinstance(d, dict) else None
+    age = (now - t).total_seconds() / 60 if t else None
+    if age is not None and age < MONITOR_STALE_MIN:
+        return age
+    if monitor_heartbeat_due(age, now):
+        tg_push("LANE HEALTH MONITOR DOWN",
+                "LANE HEALTH MONITOR DOWN: "
+                + (f"no lane check for {age:.0f} min" if age is not None else f"heartbeat unreadable ({why})")
+                + ".\nEvery active lane is UNVERIFIED until it resumes - zero plays cannot be trusted. Sent by the executor.")
+    return age
+
+
 GTT_TAKE_LANES = ("rules", "board", "12k")   # Dec 10 (Peter: "Yes fix") - BM1 has its own rule (bm1_take_ttl_ms)
 
 
@@ -10969,6 +11000,10 @@ def main():
          "\n".join(body))
     print(f"Dry-run email sent: {len(golive)} would go live, {nw} would place, {len(helds)} held, {len(skips)} skipped.")   # counts only
     _phase("report email built + sent")
+    try:   # Dec 10 (Peter: "Do not allow an active lane to remain silently unverified"): the lane-health monitor's heartbeat
+        monitor_heartbeat_check()
+    except Exception as _hx:
+        print(f"lane-health heartbeat check skipped: {type(_hx).__name__}")
     # Nov 12: which rule set the line-conversion prices in THIS run, printed once so activation is verifiable from the log
     print(f"line-value mode: {lv_mode()} ({'REPLACEMENT maximum' if lv_mode() == 'live' else 'legacy half-point credit'}) "
           f"for selection, order limit and recheck; capture {'on' if os.environ.get('LINE_VALUE_SHADOW', '1') != '0' else 'off'}; "

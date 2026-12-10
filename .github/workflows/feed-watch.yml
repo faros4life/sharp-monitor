@@ -22,7 +22,7 @@ concurrency:
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 345   # Dec 10 (Peter: every active lane every 5 minutes): one job loops FW_LOOP_MIN minutes
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 1}
@@ -42,7 +42,9 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}   # Dec 9: read-only - open lane outages and guard blocks for the lane watch
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}   # Dec 9: outages, guard blocks; Dec 10: BM1 window, Novig snapshot, heartbeat
+          FW_LOOP_MIN: ${{ inputs.test == '1' && '0' || '320' }}   # Dec 10: a check every 5 minutes; the next queued run takes over
+          HC_WATCH_URL: ${{ secrets.HC_WATCH_URL }}
         run: python -u feed_watch.py
       - name: External dead-man ping (Healthchecks.io; skipped until Peter adds the HC_WATCH_URL secret)
         if: success()
