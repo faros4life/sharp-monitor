@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 10, 10:52 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 49.
+Updated Thu Dec 10, 10:55 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 49.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -45,7 +45,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 9 5:50PM | NBA | Detroit vs Philadelphia | moneyline: Philadelphia | kalshi | $39k | -170 |  |  | +1.0c |  | pending |
 | Dec 9 5:41PM | NBA | Cleveland vs Miami | moneyline: Miami | kalshi | $26k | -108 |  |  | +1.0c |  | pending |
 | Dec 9 4:55PM | NHL | Detroit Red Wings @ New Jersey Devils | moneyline: NJD (0) | novig | $29k | -178 | ✅ prophetx |  | -1.5c | yes | W |
-| Dec 9 4:45PM | NHL | Boston vs Tampa Bay | moneyline: Tampa Bay | kalshi | $26k | -138 |  |  | +1.0c | yes | pending |
+| Dec 9 4:45PM | NHL | Boston vs Tampa Bay | moneyline: Tampa Bay | kalshi | $26k | -138 |  |  | +2.0c | yes | pending |
 | Dec 9 4:11PM | NBA | Utah vs Los Angeles L | moneyline: Los Angeles L | kalshi | $33k | -335 |  |  | -8.0c |  | pending |
 | Dec 9 2:45PM | NFL | Minnesota vs New England: Spread | spread: Minnesota wins by over 4.5 points | kalshi | $104k | -104 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 9 1:15PM | NBA | Chicago vs Orlando | moneyline: Orlando | kalshi | $35k | -300 |  |  | -2.0c | yes | pending |
@@ -62,7 +62,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 9 3:15AM | NBA | New York vs Charlotte | moneyline: Charlotte | kalshi | $27k | +212 |  |  | +5.0c |  | pending |
 | Dec 9 3:11AM | NBA | Detroit vs Philadelphia | moneyline: Detroit | kalshi | $38k | +150 |  |  | -4.0c | yes | pending |
 | Dec 9 2:45AM | NBA | Indiana vs Washington | moneyline: Washington | kalshi | $33k | +170 |  |  | +0.0c |  | pending |
-| Dec 9 1:10AM | NBA | New York vs Charlotte | moneyline: New York | kalshi | $54k | -257 |  |  | -8.0c | yes | pending |
+| Dec 9 1:10AM | NBA | New York vs Charlotte | moneyline: New York | kalshi | $54k | -257 |  |  | -9.0c | yes | pending |
 | Dec 9 12:25AM | NFL | Minnesota vs New England | moneyline: Minnesota | kalshi | $305k | -223 | ✅ novig,prophetx |  | -1.0c |  | pending |
 | Dec 8 11:10PM | NHL | Detroit vs New Jersey | moneyline: New Jersey | kalshi | $28k | -203 | ✅ novig |  | -4.0c | yes | W |
 | Dec 8 9:15PM | NBA | San Antonio Spurs at Memphis Grizzlies | moneyline: San Antonio Spurs | prophetx | $45k | -370 | ✅ kalshi,novig | ✅ | +0.0c |  | W |
