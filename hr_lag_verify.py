@@ -26,7 +26,7 @@ import json
 import os
 import statistics as st
 from collections import Counter, defaultdict
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 import clv_ledger as cl
 import fair_replay as fr
@@ -49,7 +49,7 @@ def variants():
         return [("fast60", dict(SNAP_S=60, FOLLOW_S=60, SNAP_LEAD=False, SNAP_GAPS=[], SNAP_PATH=False)),
                 ("fast120", dict(SNAP_S=120, FOLLOW_S=60, SNAP_LEAD=False, SNAP_GAPS=[], SNAP_PATH=False)),
                 ("fast60lead", dict(SNAP_S=60, FOLLOW_S=60, SNAP_LEAD=True, SNAP_GAPS=[], SNAP_PATH=False))]
-    if PART in ("pathbreak", "mlspread", "nhlpl", "bm1gate"):
+    if PART in ("pathbreak", "mlspread", "nhlpl", "bm1gate", "livecmp"):
         # Dec 5 (Peter: "show me broken down the numbers"): the 1-minute watcher only, by league x market
         return [("path60", dict(SNAP_S=60, FOLLOW_S=60, SNAP_LEAD=False, SNAP_GAPS=[], SNAP_PATH=True))]
     if PART in ("path", "pathall"):
@@ -198,7 +198,8 @@ def _bm1_gate(r, h):
 def _one(item):
     s, fid, f = item
     try:
-        h = hc.get_hist(fid, ["pinnacle"] + lb.VEN + [lb.HR], s)
+        # livecmp needs only the two books BM1's trigger reads (Pinnacle moves, Hard Rock lags) - free /historical-odds
+        h = hc.get_hist(fid, ["pinnacle", lb.HR] if PART == "livecmp" else ["pinnacle"] + lb.VEN + [lb.HR], s)
         if isinstance(h, dict) and h.get("_error"):
             return []
         out = []
@@ -326,10 +327,95 @@ def cs_net(dec, lg):
     return cs.net_dec(fr.VENUES[lb.HR], dec, maker=False, league=lg)
 
 
+LIVECMP_FROM = datetime.fromisoformat(os.environ.get("LIVECMP_FROM", "") or "2026-12-06T05:53:00+00:00")   # BM1 start
+
+
+def _bm1_pop(r):
+    return r.get("board") == "same" and ((r["market"] == "totals" and r["league"] in ("NBA", "NFL", "NHL"))
+                                         or (r["market"] == "moneyline" and r["league"] == "NHL"))
+
+
+def livecmp_match(x, fx, toks):
+    """(fixture, market, side) for one live BM1 flag, or None. Same league, start within 3 h, both teams' words."""
+    import liquidity_monitor as lmm
+    lg = x.get("league")
+    st = cl.tp(x.get("start_utc"))
+    teams = lmm.split_teams(x.get("game") or "") or []
+    if not st or len(teams) != 2:
+        return None
+    tw = [toks(t, lg) for t in teams]
+    for fid, f in fx.items():
+        fs = cl.tp(f.get("start"))
+        if f.get("lg") != lg or not fs or abs((fs - st).total_seconds()) > 3 * 3600:
+            continue
+        nw = [toks(f.get("n1") or "", lg), toks(f.get("n2") or "", lg)]
+        if not all(any(a & b for b in nw) for a in tw):
+            continue
+        mkt = "totals" if x.get("market") == "total" else "moneyline" if x.get("market") == "moneyline" else None
+        if mkt == "totals":
+            sd = "Over" if str(x.get("side")).upper() == "OVER" else "Under"
+        elif mkt == "moneyline":
+            s_ = toks(str(x.get("side") or ""), lg)
+            sd = "1" if s_ & nw[0] else "2" if s_ & nw[1] else None
+        else:
+            sd = None
+        return (fid, mkt, sd) if mkt and sd else None
+    return None
+
+
+def livecmp_report(rows, fx, pop):
+    """Item 1 (Dec 10): backtest flags vs live flags, same games, one per game-direction. Public info only: games,
+    sides and times - no prices."""
+    import liquidity_monitor as lmm
+    from zoneinfo import ZoneInfo
+    et = ZoneInfo("America/New_York")
+    toks = lmm.toks
+    fmt = lambda t: cl.tp(t).astimezone(et).strftime("%a %-I:%M %p") if t else "?"
+    bt = {}
+    for r in sorted((r for r in rows if _bm1_pop(r)), key=lambda r: r["move_utc"]):
+        bt.setdefault((r["fixture"], r["market"], str(r["side"])), r)
+    live = [json.loads(l) for l in open(os.environ.get("BM_PLAYS", "") or "board_move_plays.jsonl") if l.strip()]
+    games = {fid for _, fid, _ in pop}
+    lmap, unmapped, notrep = {}, [], []
+    for x in live:
+        k = livecmp_match(x, fx, toks)
+        if k is None:
+            unmapped.append(x)
+        elif k[0] not in games:
+            notrep.append(x)            # not finished yet, or outside the replayed window
+        else:
+            lmap.setdefault(k, x)
+    name = lambda fid: f"{(fx.get(fid) or {}).get('lg')} {(fx.get(fid) or {}).get('n2')} @ {(fx.get(fid) or {}).get('n1')}"
+    side = lambda k: k[2] if k[1] == "totals" else ((fx.get(k[0]) or {}).get("n1") if k[2] == "1" else (fx.get(k[0]) or {}).get("n2"))
+    both = sorted(set(bt) & set(lmap), key=lambda k: bt[k]["move_utc"])
+    bonly = sorted(set(bt) - set(lmap), key=lambda k: bt[k]["move_utc"])
+    lonly = sorted(set(lmap) - set(bt), key=lambda k: str(lmap[k].get("utc")))
+    print("\nLIVE vs BACKTEST - BM1 trigger (Dec 10, item 1): same rule, OddsPapi history vs the live watcher's feed")
+    print(f"  games watched with Board money in a BM1 market since BM1 started: {len(games)}; finished and replayed")
+    print(f"  backtest flags (Board same side, one per game-direction, pre-game): {len(bt)}")
+    print(f"  live flags in board_move_plays.jsonl: {len(live)} ({len(lmap)} on replayed games, {len(notrep)} on games "
+          f"not replayed (unfinished), {len(unmapped)} not matched to a game)")
+    print(f"  BOTH flagged: {len(both)} | backtest only (live missed): {len(bonly)} | live only (backtest would not): {len(lonly)}")
+    if both:
+        lag = [(cl.tp(lmap[k]["utc"]) - (cl.tp(bt[k]["move_utc"]) + timedelta(seconds=60))).total_seconds() / 60 for k in both]
+        print(f"  timing on the BOTH flags: live minus backtest bet time, minutes: median {sorted(lag)[len(lag) // 2]:+.1f}, "
+              f"min {min(lag):+.1f}, max {max(lag):+.1f}")
+    for title, ks, src in (("BOTH", both, "b"), ("BACKTEST ONLY", bonly, "b"), ("LIVE ONLY", lonly, "l")):
+        print(f"  {title}:")
+        for k in ks:
+            t_b = fmt(cl.iso(cl.tp(bt[k]["move_utc"]) + timedelta(seconds=60))) if k in bt else "-"
+            t_l = fmt(lmap[k].get("utc")) if k in lmap else "-"
+            print(f"    {name(k[0])} | {k[1]} {side(k)} | backtest {t_b} | live {t_l}"
+                  + (f" | live status {lmap[k].get('status')}" if k in lmap else ""))
+    for x in unmapped:
+        print(f"  live flag not matched to a replayed game: {x.get('league')} {x.get('game')} {x.get('market')} "
+              f"{x.get('side')} ({fmt(x.get('utc'))})")
+
+
 def main():
     mk_all = json.load(open(cl.MKFILE))["m"]
     # Dec 5 (Peter: "We just care roi"): pathall = the watcher versions on ALL markets - spreads were the only market tested
-    mk = mk_all if PART in ("pathall", "pathbreak", "mlspread", "nhlpl", "bm1gate") else {k: v for k, v in mk_all.items() if v[1] == "spreads"}
+    mk = mk_all if PART in ("pathall", "pathbreak", "mlspread", "nhlpl", "bm1gate", "livecmp") else {k: v for k, v in mk_all.items() if v[1] == "spreads"}
     import respected as rm
     bidx, bst = rm.board_index()
     covered = {k[0] for k in bidx}
@@ -343,8 +429,17 @@ def main():
     for lg in fr.LEAGUES:
         keep += sorted((x for x in todo if x[2].get("lg") == lg), key=lambda x: x[0], reverse=True)[:300]
     pop = sorted((x for x in keep if x[1] in covered), key=lambda x: x[0])
+    if PART == "livecmp":
+        # Dec 10 (Peter: "CAN WE FIX 1-3" / "GO", item 1): the backtest's own trigger, run on OddsPapi's history for the
+        # games the live BM1 watcher has watched (Board money in a BM1 market, from BM1's start), to see whether the
+        # live feed (The Odds API polls) flags the same plays at the same time. No cache requirement: the two books
+        # are fetched on the free /historical-odds path.
+        b1 = fr.bm1_board_fids(fx)
+        pop = sorted((cl.tp(f["start"]), fid, f) for fid, f in fx.items()
+                     if fid in b1 and f.get("lg") in ("NBA", "NFL", "NHL") and cl.tp(f.get("start"))
+                     and LIVECMP_FROM <= cl.tp(f["start"]) <= now - hc.FINAL_AFTER)
     per = int(os.environ.get("REPLAY_PER_LEAGUE", "") or "0")
-    if 0 < per < 300:
+    if 0 < per < 300 and PART != "livecmp":
         pop = [x for lg in fr.LEAGUES for x in [y for y in pop if y[2]["lg"] == lg][:per]]
     print(f"VERIFY part={PART}: population = cached games (newest 300/league) that the Bets Board covered, "
           f"{'ALL markets' if PART == 'pathall' else 'SPREADS only'}")
@@ -388,6 +483,9 @@ def main():
         to = bidx.get((r["fixture"], tm, osd)) or []
         r["board"] = ("same" if any(t1 - timedelta(hours=24) <= t <= t1 for t in ts)
                       else "other" if any(t1 - timedelta(hours=24) <= t <= t1 for t in to) else "none")
+    if PART == "livecmp":
+        livecmp_report(rows, fx, pop)
+        return
     g = [r for r in rows if r.get("result") in ("W", "L", "P")]
     print(f"rows {len(rows)}, graded {len(g)}, ungraded {len(rows) - len(g)}")
     if not g:
