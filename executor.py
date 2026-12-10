@@ -8075,8 +8075,9 @@ def rest_bid(r):
                           f"above the ${_unit_risk:,.2f} intended stake - nothing left to rest"}
     if _allowed < risk:                               # a ceiling, never a second subtraction
         risk = _allowed
-        LOG.append(f"resting bid trimmed to ${risk:,.2f}: ${_committed:,.2f} already committed "
-                   f"across venues against ${_unit_risk:,.2f} intended")
+        # Dec 10: LOG is the PUBLIC Actions log - counts only, no dollar figures (CLAUDE.md).
+        LOG.append("resting bid trimmed: stake already committed on this play across venues "
+                   "leaves less than the intended stake")
     # The last gate before any venue is touched. Also unreachable today - every input to `risk`
     # is validated above - and also kept deliberately: this is the single line that guarantees
     # what reaches novig_place is a finite positive number, whatever future path sets `risk`.
@@ -10617,7 +10618,8 @@ def main():
             try:
                 _charged = lane_consume(p, r)
                 if _charged:
-                    LOG.append(f"lane charge: {derive_key(p) or p['play_key']} ${_charged:,.2f}")
+                    # Dec 10: no dollar figure - LOG is printed in the public Actions log.
+                    LOG.append(f"lane charge: {derive_key(p) or p['play_key']}")
             except Exception as _lex:
                 LOG.append(f"IN-RUN LANE CHARGE FAILED ({type(_lex).__name__}) - the next play this "
                            f"pass is gated on the run-start figure only")
