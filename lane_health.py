@@ -86,7 +86,11 @@ def exec_causes(lane, ev, now):
     if any(x in rl for x in ("write FAILED", "UNREADABLE", "LOST UPDATE", "no REGISTRY_TOKEN")):
         out.append(C("fail", "the order registry cannot be written and read back - duplicate protection cannot be "
                              "confirmed (the bot fails closed)", code="registry io"))
-    elif "read-back FAILED" in rl:
+    elif "read-back FAILED" in rl and not ("STALE READ" in rl and "present 1s later" in rl):
+        # Dec 10 (2:51 PM false alarm on four lanes): a STALE READ means the probe was absent on the first read and
+        # PRESENT one second later - the write is confirmed, it is read-after-write consistency, not a lost write.
+        # The read-back is a diagnostic (registry.selftest), not an order gate. Only a read-back that never shows
+        # the write (LOST UPDATE / UNREADABLE, above) or one this code does not recognise degrades the lane.
         out.append(C("degr", "the order registry read-back was not clean (" + rl.split("read-back FAILED", 1)[1][:80].strip()
                      + ")", code="registry readback"))
     return out

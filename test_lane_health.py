@@ -173,6 +173,14 @@ ev = good(); ev["exec_logs"] = [exec_log().replace("exposure reconciliation: LOA
 ok("exposure unreadable (bot fails closed): FAILED", st(ev, "BOARD V4")["state"] == lh.FAILED)
 ev = good(); ev["exec_logs"] = [exec_log().replace("write ok", "write FAILED")] * 2
 ok("registry write failed: FAILED", st(ev, "12K")["state"] == lh.FAILED)
+# Dec 10 2:51 PM: a STALE READ (absent, then present 1s later) is a confirmed write - no alert on any lane
+SR = "read-back FAILED [STALE READ: absent at once, present 1s later (consistency, not a lost write)]"
+ev = good(); ev["exec_logs"] = [exec_log().replace("read-back ok", SR)] * 2
+ok("registry stale read, write confirmed 1s later: still VERIFIED", st(ev, "LANE 1")["state"] == lh.VERIFIED)
+ev = good(); ev["exec_logs"] = [exec_log().replace("read-back ok", "read-back FAILED [MISSING on two reads: LOST UPDATE - do not trust the store]")] * 2
+ok("registry lost update: still FAILED", st(ev, "BM1")["state"] == lh.FAILED)
+ev = good(); ev["exec_logs"] = [exec_log().replace("read-back ok", "read-back FAILED [something new]")] * 2
+ok("registry read-back failure of an unknown kind: still DEGRADED", st(ev, "BOARD V4")["state"] == lh.DEGRADED)
 tb = f"{P}Traceback (most recent call last)\n"
 ev = good(); ev["exec_logs"] = [exec_log(extra=tb), exec_log()]
 ok("one Traceback is not enough", st(ev, "LANE 1")["state"] == lh.VERIFIED)
