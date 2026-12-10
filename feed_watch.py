@@ -22,6 +22,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 
 REPO = os.environ.get("GITHUB_REPOSITORY") or "faros4life/sharp-monitor"
@@ -185,24 +186,111 @@ def send(title, text):
     return dict(ex.NOTIFY)
 
 
-def main():
-    now = datetime.now(timezone.utc)
-    if (os.environ.get("TEST") or "").strip() == "1":
-        a = send("FEED WATCH TEST - warning", "TEST: feed-watch warning path. No real problem - this is a test.")
-        b = send("FEED WATCH TEST - recovered", "TEST: feed-watch recovery path. No real problem - this is a test.")
-        print(f"TEST sent: delivery counts {b}")
-        return 0
+LOG_CACHE = {}   # run id -> log text: a finished run's log never changes, so each is downloaded once per loop job
+
+
+def ran(r):
+    """A run that actually executed (a run dropped from the concurrency queue completes as 'cancelled' with no log)."""
+    return r.get("status") == "completed" and r.get("conclusion") not in ("cancelled", "skipped")
+
+
+def exec_logs_ran(exe, n=2):
+    """Logs of the newest n executor runs that actually ran, newest first."""
+    out = []
+    for r in [r for r in exe if ran(r)][:n]:
+        rid = r["databaseId"]
+        if rid not in LOG_CACHE:
+            p = subprocess.run(["gh", "run", "view", "-R", REPO, str(rid), "--log"], capture_output=True, text=True,
+                               timeout=120)
+            if p.returncode:
+                out.append("")
+                continue
+            LOG_CACHE[rid] = p.stdout or ""
+        out.append(LOG_CACHE[rid])
+    return out
+
+
+def parse_stop(log_text):
+    """The executor's brake as its newest run logged it: None (GO / no command), 'user', 'auto' or 'unknown'."""
+    import re
+    if not log_text:
+        return None
+    if "switch state unreadable" in log_text:
+        return "unknown"
+    m = re.search(r"switch: (GO|STOP|no command)(?: \[(\w+)\])?", log_text)
+    if not m or m.group(1) != "STOP":
+        return None
+    return m.group(2) if m.group(2) in ("user", "auto", "unknown") else "unknown"
+
+
+def probe_channels(timeout=10):
+    """Dec 10 (Peter: VERIFIED WORKING needs a functioning notification path). Each channel is probed WITHOUT sending a
+    message: Telegram getChat on the bot's own chat, ntfy a 1-minute poll of the topic. True / False / None (not set).
+    Two attempts each, so one dropped packet is not an outage. Nothing about the token or topic is printed."""
+    import urllib.request
+    out = {}
+    tok, chat, topic = (os.environ.get(k, "").strip() for k in ("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "NTFY_TOPIC"))
+
+    def ok(url, check):
+        for _ in range(2):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "sharp-monitor"}),
+                                            timeout=timeout) as r:
+                    if r.status == 200 and check(r.read()):
+                        return True
+            except Exception:
+                pass
+        return False
+    out["Telegram"] = ok(f"https://api.telegram.org/bot{tok}/getChat?chat_id={chat}",
+                         lambda b: bool(json.loads(b or b"{}").get("ok"))) if (tok and chat) else None
+    out["ntfy"] = ok(f"https://ntfy.sh/{topic}/json?poll=1&since=1m", lambda b: True) if topic else None
+    return out
+
+
+def collect_evidence(now, feed, liq, exe, logs):
+    """Everything lane_health.assess reads. Each piece that cannot be read is None (UNVERIFIED), never a guess."""
+    import lane_watch as lw
+    import registry as rg
+    ev = {"exec_logs": logs, "exe_runs": exe}
+    ok_runs = [tp(r["createdAt"]) for r in exe if ran(r) and r.get("conclusion") == "success"]
+    ev["exec_last_utc"] = max(ok_runs) if ok_runs else None
+    ev["switches"] = lw.switches(logs[0]) if logs and logs[0] else None
+    ev["stop"] = parse_stop(logs[0] if logs else "")
+    lok = [tp(r["createdAt"]) for r in liq if r.get("conclusion") == "success"]
+    ev["liq_last_ok_utc"] = max(lok) if lok else None
     try:
-        prev = json.load(open(STATE))
+        ev["feed_health"] = (json.load(open("alerts.json")) or {}).get("feed_health")
     except (OSError, ValueError):
-        prev = {}
+        ev["feed_health"] = None
+    ev["odds"] = lw._load("odds_screen.json")
+    ev["liq"] = (lw._load("liquidity/alerts.json", "alerts") or []) + (lw._load("liquidity-extra/alerts.json", "alerts") or [])
+    ev["reg"] = registry_doc()
+    w, _why = rg.read_json("health/bm1_window.json")
+    ev["bm1_window"] = w
+    snap, _why = rg.read_json("snapshot/novig_positions.json")
+    t = tp((snap or {}).get("snapshot_utc")) if isinstance(snap, dict) else None
+    ev["novig_snap_age_min"] = (now - t).total_seconds() / 60 if t else None
     try:
-        feed, liq, exe = runs("sharp-monitor.yml", 6), runs("liquidity-monitor.yml", 4), runs("executor-dry-run.yml", 4)
+        ev["bm1_rows"] = [json.loads(x) for x in open("board_move_plays.jsonl") if x.strip()]
+    except (OSError, ValueError):
+        ev["bm1_rows"] = []
+    ev["probe"] = probe_channels()
+    try:
+        ev["qualifying"] = lw.qualifying_today(now)
+    except Exception:
+        ev["qualifying"] = {}
+    return ev
+
+
+def check_once(now, prev):
+    """One full check. Returns the new state (also written to STATE)."""
+    try:
+        feed, liq, exe = runs("sharp-monitor.yml", 6), runs("liquidity-monitor.yml", 6), runs("executor-dry-run.yml", 6)
     except Exception as e:
         send("FEED WATCH: cannot read GitHub run history", f"feed-watch could not read run history ({type(e).__name__})."
-             " Feed health is UNKNOWN until this clears.")
+             " Feed and lane health are UNKNOWN until this clears.")
         print("run history unreadable - warned")
-        return 1
+        return prev
     cause = None
     last = next((r for r in feed if r.get("status") == "completed"), None)
     if last and last.get("conclusion") == "failure":
@@ -221,24 +309,37 @@ def main():
     if health is None:
         print("feed_health missing from alerts.json - staleness cannot be checked this run")
     bad = evaluate(now, feed, liq, exe, credits_left, QUOTA, cause, health)
-    # Dec 9 (Peter: "distinguish ZERO QUALIFYING TRIGGERS and UNABLE TO EVALUATE TRIGGERS"): per-lane data checks.
-    # A lane watch failure is itself a warning - never a silent skip.
-    seen, status, k12_sent = prev.get("_lane_seen"), {}, prev.get("_k12_sent") or []
+    hst, k12_sent = prev.get("_health") or {}, prev.get("_k12_sent") or []
+    # Dec 10 (Peter, decision 3): LANE HEALTH - four states for every active lane, every 5 minutes; immediate alerts on
+    # DEGRADED / FAILED, reminders every 30 minutes, UNVERIFIED past 10 minutes warned, RECOVERED only when verified.
     try:
-        import lane_watch as lw
-        alertable, seen, status = lw.step(now, prev.get("_lane_seen"), exec_logs(exe), registry_doc())
-        bad.update(alertable)
-        try:   # Dec 10 (Peter, item 6): a BM1 flag the executor never ran on, or a flag notice that failed
-            bm1_rows = [json.loads(x) for x in open("board_move_plays.jsonl") if x.strip()]
-            bad.update(lw.bm1_exec_check(now, bm1_rows, exe))
-        except OSError:
-            pass
-        except Exception as e:
-            bad["BM1_CHECK_ERROR"] = f"the BM1 execution check could not run ({type(e).__name__})"
-        for line in lw.summary(status):
+        import lane_health as lh
+        logs = exec_logs_ran(exe)
+        ev = collect_evidence(now, feed, liq, exe, logs)
+        assessed = lh.assess_all(ev, now)
+        msgs, hst = lh.alert_step(hst, assessed, now)
+        for t, b in msgs:
+            send(t, b)
+        for line in lh.summary(assessed, ev.get("qualifying"), hst, now):
             print("  lane " + line)
+        if msgs:
+            print(f"  lane health messages sent: {len(msgs)}")
+        doc = {"checked_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "run_id": os.environ.get("GITHUB_RUN_ID"),
+               "lanes": {ln: {"state": a["state"], "last_verified_utc": (hst.get("last_ok") or {}).get(ln),
+                              "causes": [c["text"] for c in a["causes"]], "why_off": a.get("why_off"),
+                              "paper": a.get("paper") or []} for ln, a in assessed.items()},
+               "paper_lanes": lh.PAPER_LANES}
+        os.makedirs(os.path.dirname(STATE) or ".", exist_ok=True)
+        json.dump(doc, open(os.path.join(os.path.dirname(STATE) or ".", "lane_status.json"), "w"), indent=1)
+        try:   # the heartbeat the executor checks: a silent monitor is itself an alert (every lane UNVERIFIED)
+            import registry as rg
+            if not rg.put_json("health/lane_health.json", doc, "lane health"):
+                print("  lane health heartbeat NOT written (registry write failed)")
+        except Exception as e:
+            print(f"  lane health heartbeat NOT written ({type(e).__name__})")
         try:   # Dec 9: 12K triggers the bot cannot price -> one MANUAL PLAY message each (Peter: "do what is smart")
             import executor as ex
+            import lane_watch as lw
             hd, _w = __import__("registry").read_json("holds/tracker_pending.json")
             kmsgs, k12_sent = lw.k12_manual(now, lw._load("odds_screen.json"), lw._load(ex.DOGS_FEED, "alerts") or [],
                                             (hd or {}).get("rows") or [], prev.get("_k12_sent"))
@@ -248,22 +349,57 @@ def main():
                 print(f"  12K manual-play message(s) sent: {len(kmsgs)}")
         except Exception as e:
             bad["K12_MANUAL_ERROR"] = f"the 12K manual-play check could not run ({type(e).__name__})"
-        os.makedirs(os.path.dirname(STATE) or ".", exist_ok=True)
-        json.dump({"checked_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "lanes": status},
-                  open(os.path.join(os.path.dirname(STATE) or ".", "lane_status.json"), "w"), indent=1)
     except Exception as e:
-        bad["LANE_WATCH_ERROR"] = f"the lane watch could not run ({type(e).__name__}) - lane data health is UNKNOWN"
+        bad["LANE_HEALTH_ERROR"] = (f"the lane-health check could not run ({type(e).__name__}) - every lane is "
+                                    f"UNVERIFIED until it does")
     started, cleared = transitions(prev, bad)
+    # Dec 10: the old two-state lane conditions are superseded by lane health - closed silently, never "recovered"
+    cleared = [k for k in cleared if not (str(k).startswith("LANE_UNABLE:") or k in ("NOTIFY_FAIL", "TRIGGER_EVAL_ERROR",
+                                                                                      "BM1_NOT_ACTED", "BM1_NOTICE_FAIL"))]
     for k, v in started.items():
         send(*warn_text(k, v, now + ET_OFF))
     for k in cleared:
         send(*recover_text(k, prev[k], now + ET_OFF))
+    state = dict(bad, _health=hst, _k12_sent=k12_sent or [])
     os.makedirs(os.path.dirname(STATE) or ".", exist_ok=True)
-    json.dump(dict(bad, _lane_seen=seen or [], _k12_sent=k12_sent or []), open(STATE, "w"))
+    json.dump(state, open(STATE, "w"))
     print(f"feed watch: open conditions {sorted(bad)} | new {len(started)} | recovered {len(cleared)} | "
           f"credits_left known {credits_left is not None}")
-    return 0
+    return state
 
+
+def refresh_checkout():
+    """Loop mode: the repo files (feeds, plays) as they are on main NOW, not as they were when the job started."""
+    subprocess.run(["git", "fetch", "-q", "--depth=1", "origin", "main"], capture_output=True, timeout=60)
+    subprocess.run(["git", "reset", "-q", "--hard", "origin/main"], capture_output=True, timeout=60)
+
+
+def main():
+    if (os.environ.get("TEST") or "").strip() == "1":
+        a = send("FEED WATCH TEST - warning", "TEST: feed-watch warning path. No real problem - this is a test.")
+        b = send("FEED WATCH TEST - recovered", "TEST: feed-watch recovery path. No real problem - this is a test.")
+        print(f"TEST sent: delivery counts {b}")
+        return 0
+    # Dec 10 (Peter: "Check every active lane every 5 minutes"): GitHub's 5-minute cron barely fires here (runs came every
+    # ~10 minutes, only after liquidity-monitor), so the job loops: one check every 5 minutes for FW_LOOP_MIN minutes.
+    # The next queued trigger (liquidity-monitor's, every 10 minutes) takes over when it ends.
+    loop = float(os.environ.get("FW_LOOP_MIN") or "0")
+    end = time.time() + loop * 60
+    while True:
+        try:
+            prev = json.load(open(STATE))
+        except (OSError, ValueError):
+            prev = {}
+        if loop:
+            refresh_checkout()
+        t0 = time.time()
+        check_once(datetime.now(timezone.utc), prev)
+        hc = os.environ.get("HC_WATCH_URL", "").strip()
+        if hc:
+            subprocess.run(["curl", "-fsS", "-m", "10", "--retry", "2", hc], capture_output=True)
+        if not loop or time.time() + 300 > end:
+            return 0
+        time.sleep(max(30.0, 300 - (time.time() - t0)))
 
 if __name__ == "__main__":
     sys.exit(main())

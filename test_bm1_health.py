@@ -129,8 +129,8 @@ ok("each response is noted before the trigger check", 0 < loop.find("window_note
 ok("the health check is judged against the games watched DURING the window",
    "window_health(seen, prev_watching, board_read_ok, now)" in loop and loop.find("window_health(") < loop.find(
        "prev_watching = len(events)"))
-ok("alerts go to the phone on both channels (live=True)", "_hs.notify(msg[0], msg[1], headline=msg[0]" in loop
-   and "live=True)" in loop)
+ok("each window is published for the 5-minute lane-health monitor (which alerts; the watcher no longer does)",
+   'put_json("health/bm1_window.json", doc' in loop and "_hs.notify(" not in loop)
 ok("the health lands in the status file", "LAST_WIN.update(ws, problems=" in loop)
 ok("monitoring cannot stop the watcher", 'print(f"  health note skipped: {type(e).__name__}"' in loop)
 ok("the Board matcher is not shadowed by the new flag", "board_ok = " not in src)

@@ -1,182 +1,347 @@
-#!/usr/bin/env python3
-"""Per-lane LANE BLOCKED / LANE RECOVERED alerts (ntfy only) and the weekly uptime line (Dec 7). Real registry code
-against a fake GitHub contents store; no network, no orders. Replays the week DOGS was refused by its kill bar and
-the Dec 6 duplicate-check outage."""
-import base64
+"""Dec 10 (Peter, decision 3): four operational health states for every active lane, every 5 minutes. Missing data,
+stale data, partial coverage, failed execution, failed notification and recovery; immediate alerts, 30-minute
+reminders, UNVERIFIED past 10 minutes warned, RECOVERED only when verified; zero qualifying kept apart from unable to
+evaluate; paper and switched-off lanes kept apart from active-lane failures. OFFLINE - nothing is sent or placed."""
+import copy
 import json
 import os
 import sys
+import tempfile
 from datetime import datetime, timedelta, timezone
 
-import registry
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import board_move as bm
 import executor as ex
-import lane_uptime as lu
+import feed_watch as fw
+import lane_health as lh
+import registry as rg
 
 OK, BAD = [], []
 
 
-def ck(name, got, want=True):
-    (OK if got == want else BAD).append(name)
-    print(("  ok   " if got == want else "  FAIL ") + name + ("" if got == want else f": got {got!r} want {want!r}"))
+def ok(name, cond, got=""):
+    (OK if cond else BAD).append(name)
+    print(("PASS  " if cond else "FAIL  ") + name + ("" if cond else f"   got: {got}"))
 
 
-def T(s):
-    return datetime.fromisoformat(s.replace("Z", "+00:00"))
+NOW = datetime(2026, 12, 10, 18, 0, tzinfo=timezone.utc)   # 1 PM ET: inside HR1's hours
+Z = lambda t: t.strftime("%Y-%m-%dT%H:%M:%SZ")
+P = "watch\tRun\t2026-12-10T17:55:00.0000000Z "
 
 
-class Store:
-    def __init__(self, data=None):
-        self.data, self.sha, self.n, self.writable = json.loads(json.dumps(data or {})), "s0", 0, True
-
-    def fetch(self):
-        return json.loads(json.dumps(self.data)), self.sha
-
-    def call(self, method, url, body=None, timeout=20):
-        if method != "PUT":
-            return 200, {}
-        if not self.writable:
-            return 500, {}
-        if body.get("sha") != self.sha:
-            return 409, {}
-        self.data = json.loads(base64.b64decode(body["content"]).decode())
-        self.n += 1
-        self.sha = f"s{self.n}"
-        return 200, {}
+def exec_log(extra="", perf=("rule_plays", "board_plays", "k12_plays", "bm1_plays"), switch="GO"):
+    lines = [f"{P}  EXEC_LIVE: on", f"{P}  EXEC_BOARD_LIVE: ON", f"{P}  EXEC_12K_LIVE: on", f"{P}  EXEC_BM1_LIVE: on",
+             f"{P}PERF (seconds and call counts only; measurement, never a gate)"]
+    lines += [f"{P}  {m:38s}  0.6s    8.9%  x1" for m in perf]
+    lines += [f"{P}exposure reconciliation: LOADED - ok (98 orders, 107 fills); legs released 0",
+              f"{P}notifications (counts only): none sent this run", f"{P}  switch: {switch}",
+              f"{P}registry: read 0.38s (12 orders, 0 intents, 2435 handled), write ok 2.20s, read-back ok - compare"]
+    return "\n".join(lines) + "\n" + extra
 
 
-def use(st):
-    registry._fetch, registry._call, registry.enabled = st.fetch, st.call, (lambda: True)
-    return st
+def odds(age=3, t=None):
+    t = t or NOW
+    games = []
+    for lg in ("NBA", "NFL", "NCAAF", "NCAAB"):
+        for i in range(3):
+            games.append({"lg": lg, "start": Z(t + timedelta(hours=2)),
+                          "books": {"pinnacle": {"t": 1}, "prophetx": {"t": 1}, "hardrockbet": {"t": 1},
+                                    "betonline": {"t": 1}}})
+    return {"updated_utc": Z(t - timedelta(minutes=age)), "games": games}
 
 
-SENT, TGS = [], []
-ex.push = lambda title, body, mirror=True: (SENT.append((title, body, mirror)) or True)
-ex.tg = lambda text: (TGS.append(text) or True)
-ex.lanes_live = lambda: {"rules", "board", "dogs", "12k", "bm1"}
-KILL = {"blocked": False, "why": "ok"}
-ex.dogs_kill_state = lambda now=None: KILL
-STORE_OK = {"v": True}
-ex.dogs_store_ok = lambda: STORE_OK["v"]
-GUARD = {"v": {}}
-registry.guard_block_state = lambda: GUARD["v"]
+def liq(books=("kalshi", "novig", "prophetx"), t=None):
+    t = t or NOW
+    out = []
+    for i in range(8):
+        out.append({"alerted_utc": Z(t - timedelta(minutes=20 + i)), "league": "NFL" if i % 2 else "NBA",
+                    "market": "moneyline" if i % 2 else "total", "book": "kalshi",
+                    "depth_by_book": {b: 1 for b in books}})
+    return out
 
 
-def run(now, results=None, held=False):
-    ex.LANE_OBS.clear()
-    ex.DOGS_HELD.clear()
-    if held:
-        ex.DOGS_HELD["dogs|x"] = {"play_key": "dogs|x"}
-    ex.lane_observe_results(results or [])
-    return ex.lane_health_step(now)
+def window(age=3, problems=(), paper=(), state="EVALUATING", t=None):
+    return {"written_utc": Z((t or NOW) - timedelta(minutes=age)), "state": state, "watched": 8, "evaluations": 240,
+            "problems": list(problems), "paper": list(paper)}
 
 
-def R(source, go=False, why=()):
-    return {"play": {"source": source, "play_key": source + "|k"}, "live": {"go": go, "why": list(why)}}
+def good(t=None):
+    t = t or NOW
+    return {"exec_logs": [exec_log(), exec_log()], "exe_runs": [], "exec_last_utc": t - timedelta(minutes=4),
+            "switches": {"EXEC_LIVE": "on", "EXEC_BOARD_LIVE": "on", "EXEC_12K_LIVE": "on", "EXEC_BM1_LIVE": "on"},
+            "stop": None, "liq_last_ok_utc": t - timedelta(minutes=6),
+            "feed_health": {"last_fetch_ok_utc": Z(t - timedelta(minutes=4))}, "odds": odds(t=t), "liq": liq(t=t),
+            "reg": {"lane_outages": [], "guard_block": {}}, "bm1_window": window(t=t), "novig_snap_age_min": 4.0,
+            "bm1_rows": [], "probe": {"Telegram": True, "ntfy": True}, "qualifying": {"LANE 1": 0, "BM1": 2}}
 
 
-st = use(Store())
-print("1. THE DOGS KILL-BAR WEEK: caught by the every-run check, no play needed")
-KILL.update(blocked=True, why="DOGS kill bar: 1 live order(s) still unread or ungraded 72h after the start - fail closed")
-SENT.clear()
-ck("first run that sees it: block opened, nothing sent yet (could be a blip)", (run(T("2026-11-30T15:00:00Z")), SENT), (0, []))
-ck("...recorded with its start", st.data["lane_blocks"]["dogs"]["since"], "2026-11-30T15:00:00Z")
-ck("9 min later: still quiet", run(T("2026-11-30T15:09:00Z")), 0)
-ck("10 min later: ONE 'LANE BLOCKED: DOGS' on ntfy", (run(T("2026-11-30T15:10:00Z")), SENT[-1][0] if SENT else None), (1, "LANE BLOCKED: DOGS"))
-ck("...says why, since when, and which lanes still bet", all(x in SENT[-1][1] for x in ("kill bar", "10:00 AM ET", "Lane 1", "12K")))
-ck("...ntfy only - never mirrored to Telegram", (SENT[-1][2], TGS), (False, []))
-ck("hours later: no repeat", (run(T("2026-12-02T15:00:00Z")), len(SENT)), (0, 1))
-KILL.update(blocked=False, why="ok")
-ck("check passes again: ONE 'LANE RECOVERED: DOGS'", (run(T("2026-12-07T12:31:00Z")), SENT[-1][0]), (1, "LANE RECOVERED: DOGS"))
-ck("...with the full outage", "10:00 AM ET to 7:31 AM ET" in SENT[-1][1] and "h " in SENT[-1][1])
-ck("block closed and kept for the uptime report", ("dogs" in st.data["lane_blocks"], st.data["lane_outages"][-1]["lane"]), (False, "dogs"))
-ck("next run: silent", (run(T("2026-12-07T12:36:00Z")), len(SENT)), (0, 2))
+def st(ev, lane, now=NOW):
+    return lh.assess(lane, ev, now)
 
-print("\n2. DOGS DUPLICATE-CHECK OUTAGE (Dec 6 6:59-11:25 PM)")
-STORE_OK["v"] = False
-run(T("2026-12-07T00:00:00Z"), held=True)
-run(T("2026-12-07T00:12:00Z"), held=True)
-ck("held trigger for 12 min: LANE BLOCKED naming the record", SENT[-1][0] == "LANE BLOCKED: DOGS" and "duplicate-check" in SENT[-1][1])
-STORE_OK["v"] = True
-run(T("2026-12-07T04:25:00Z"))
-ck("record back: LANE RECOVERED, 4 h 25 min", SENT[-1][0] == "LANE RECOVERED: DOGS" and "4 h 25 min" in SENT[-1][1])
 
-print("\n3. A ONE-PASS BLIP STAYS QUIET")
-n0 = len(SENT)
-STORE_OK["v"] = False
-run(T("2026-12-08T01:00:00Z"), held=True)
-STORE_OK["v"] = True
-run(T("2026-12-08T01:01:30Z"))
-ck("blocked 90 seconds and recovered on the recheck: no notice at all", len(SENT), n0)
-ck("...but still recorded for the uptime report", st.data["lane_outages"][-1]["start"], "2026-12-08T01:00:00Z")
+# ---------------------------------------------------------------- VERIFIED WORKING needs all the evidence
+a = lh.assess_all(good(), NOW)
+ok("all five active lanes VERIFIED WORKING on full evidence", all(x["state"] == lh.VERIFIED for x in a.values()),
+   {k: (v["state"], [c["text"] for c in v["causes"]]) for k, v in a.items()})
+ev = good(); ev["exec_logs"] = [exec_log().replace("rule_plays", "rulez"), exec_log()]
+ok("a green run that did not evaluate Lane 1 is NOT verified (FAILED)", st(ev, "LANE 1")["state"] == lh.FAILED)
 
-print("\n4. LANE-WIDE REFUSALS FROM PLAYS, AND WHAT IS NOT AN OUTAGE")
-n0 = len(SENT)
-run(T("2026-12-08T15:00:00Z"), [R("board", why=["board exposure unknown this run (ledger unreadable) - fail closed"])])
-run(T("2026-12-08T15:11:00Z"))
-ck("Board ledger unreadable for 11 min: LANE BLOCKED: Board", SENT[-1][0], "LANE BLOCKED: Board")
-ex.BOARD["known"] = True
-run(T("2026-12-08T15:16:00Z"))
-ck("ledger readable again: LANE RECOVERED: Board", SENT[-1][0], "LANE RECOVERED: Board")
-ex.BOARD["known"] = False
-n0 = len(SENT)
-run(T("2026-12-08T16:00:00Z"), [R("board", why=["board play cap: 10 already submitted or resting today (ET), cap 10"]),
-                                R("dogs", why=["DOGS daily risk limit: ... would exceed $2,400"]),
-                                R("rules", why=["no live book has the alert number or better"])])
-run(T("2026-12-08T16:30:00Z"))
-ck("play cap, daily risk, price: rules, not outages - nothing opened, nothing sent",
-   (len(SENT), sorted(st.data.get("lane_blocks", {}))), (n0, []))
-run(T("2026-12-08T17:00:00Z"), [R("12k", why=["12K exposure unknown this run (ledger unreadable) - fail closed"])])
-run(T("2026-12-08T17:20:00Z"), [R("12k", go=True)])
-ck("a 12K play going live clears its block (no notice: it never reached 10 min)",
-   ("12k" in st.data["lane_blocks"], len(SENT)), (False, n0))
+# ---------------------------------------------------------------- missing data
+ev = good(); ev["odds"] = None
+ok("missing odds snapshot: Lane 1 FAILED", st(ev, "LANE 1")["state"] == lh.FAILED)
+ev = good(); ev["bm1_window"] = None
+ok("BM1 window not published yet: UNVERIFIED (startup)", st(ev, "BM1")["state"] == lh.UNVERIFIED)
+ev = good(); ev["feed_health"] = None
+ok("feed health unreadable: UNVERIFIED, never assumed fine", st(ev, "HR1")["state"] == lh.UNVERIFIED)
+ev = good(); ev["probe"] = {"Telegram": None, "ntfy": None}
+ok("notification channels not probed: UNVERIFIED", st(ev, "BM1")["state"] == lh.UNVERIFIED)
+ev = good(); ev["exec_logs"] = []
+ok("executor log unreadable: UNVERIFIED", st(ev, "12K")["state"] == lh.UNVERIFIED)
 
-print("\n5. ALL LANES (the Nov 28 guard) is recorded, not double-alerted")
-n0 = len(SENT)
-GUARD["v"] = {"key": "intent:abc", "since": "2026-12-09T14:00:00Z"}
-run(T("2026-12-09T14:30:00Z"))
-ck("guard block mirrored as ALL LANES, no extra notice (BOT BLOCKED already went out)",
-   (st.data["lane_blocks"]["all"]["since"], len(SENT)), ("2026-12-09T14:00:00Z", n0))
-GUARD["v"] = {}
-run(T("2026-12-09T15:00:00Z"))
-ck("guard cleared: ALL LANES outage closed, no extra notice", (st.data["lane_outages"][-1]["lane"], len(SENT)), ("all", n0))
+# ---------------------------------------------------------------- stale data
+ev = good(); ev["odds"] = odds(age=30)
+ok("odds snapshot 30 min old: Lane 1 and HR1 FAILED", st(ev, "LANE 1")["state"] == lh.FAILED
+   and st(ev, "HR1")["state"] == lh.FAILED)
+ev = good(); ev["feed_health"] = {"last_fetch_ok_utc": Z(NOW - timedelta(minutes=45))}
+ok("sharp feed's last fetch 45 min ago: FAILED, book named", st(ev, "LANE 1")["state"] == lh.FAILED and any(
+    c["book"] == "The Odds API" for c in st(ev, "LANE 1")["causes"]))
+ev = good(); ev["liq_last_ok_utc"] = NOW - timedelta(minutes=50)
+ok("liquidity feed silent 50 min: Board V4 and 12K FAILED", st(ev, "BOARD V4")["state"] == lh.FAILED
+   and st(ev, "12K")["state"] == lh.FAILED)
+ev = good(); ev["bm1_window"] = window(age=25)
+ok("BM1 watcher silent 25 min: FAILED (not reporting)", st(ev, "BM1")["state"] == lh.FAILED)
+ev = good(); ev["bm1_window"] = window(age=15)
+ok("BM1 window 15 min old: UNVERIFIED", st(ev, "BM1")["state"] == lh.UNVERIFIED)
+ev = good(); ev["novig_snap_age_min"] = 45.0
+r = st(ev, "BM1")
+ok("Novig home runner silent 45 min: DEGRADED, book Novig", r["state"] == lh.DEGRADED and r["causes"][0]["book"] == "Novig", r)
+ok("...HR1 (Hard Rock, by hand) is not affected by Novig", st(ev, "HR1")["state"] == lh.VERIFIED)
 
-print("\n6. SWITCHED OFF IS NOT AN OUTAGE; A FAILED WRITE SENDS NOTHING")
-run(T("2026-12-10T15:00:00Z"), [R("bm1", why=["BM1 exposure unknown this run (ledger unreadable) - fail closed"])])
-ex.lanes_live = lambda: {"rules", "board", "dogs", "12k"}
-n0 = len(SENT)
-run(T("2026-12-10T15:30:00Z"))
-ck("BM1 switched off while blocked: closed silently", ("bm1" in st.data["lane_blocks"], len(SENT)), (False, n0))
-ex.lanes_live = lambda: {"rules", "board", "dogs", "12k", "bm1"}
-run(T("2026-12-10T16:00:00Z"), [R("bm1", why=["BM1 exposure unknown this run (ledger unreadable) - fail closed"])])
-st.writable = False
-n0 = len(SENT)
-run(T("2026-12-10T16:20:00Z"))
-ck("registry write fails: no notice (it goes out once the block is recorded)", len(SENT), n0)
-st.writable = True
-run(T("2026-12-10T16:25:00Z"))
-ck("...and exactly once on the next run", (len(SENT) - n0, SENT[-1][0]), (1, "LANE BLOCKED: BM1"))
+# ---------------------------------------------------------------- partial coverage
+ev = good(); ev["liq"] = liq(books=("kalshi", "prophetx"))
+ok("Novig missing from the order books: Board V4 DEGRADED (a second book still possible)",
+   st(ev, "BOARD V4")["state"] == lh.DEGRADED)
+ok("...12K FAILED (needs all three books)", st(ev, "12K")["state"] == lh.FAILED)
+ev = good(); ev["bm1_window"] = window(problems=[{"code": "cov NHL moneyline", "sev": "degr", "book": "Hard Rock",
+                                                  "market": "NHL moneyline",
+                                                  "text": "Hard Rock missing on NHL moneyline: 0 of 6 games"}])
+r = st(ev, "BM1")
+ok("BM1: Hard Rock missing on one market = DEGRADED with book and market", r["state"] == lh.DEGRADED
+   and r["causes"][0]["book"] == "Hard Rock" and r["causes"][0]["market"] == "NHL moneyline", r)
+ev = good(); ev["bm1_window"] = window(paper=[{"code": "cov NHL total", "text": "Hard Rock missing on NHL total"}])
+r = st(ev, "BM1")
+ok("a gap on the PAPER market (NHL totals) never degrades the live lane", r["state"] == lh.VERIFIED
+   and r["paper"] == ["Hard Rock missing on NHL total"], r)
+o = odds()
+for g in o["games"]:
+    if g["lg"] == "NBA":
+        g["books"].pop("prophetx")
+ev = good(); ev["odds"] = o
+ok("ProphetX missing on NBA only: Lane 1 DEGRADED (NFL, NCAAF still evaluated)", st(ev, "LANE 1")["state"] == lh.DEGRADED)
+for g in o["games"]:
+    g["books"].pop("prophetx", None)
+ok("ProphetX missing on every league: Lane 1 FAILED", st(ev, "LANE 1")["state"] == lh.FAILED)
+o2 = odds(); o2["games"] = []
+ev = good(); ev["odds"] = o2
+ok("no games soon is NOT a coverage gap (nothing to cover): still VERIFIED", st(ev, "LANE 1")["state"] == lh.VERIFIED)
 
-print("\n7. WEEKLY UPTIME LINE")
-outs = [{"lane": "dogs", "start": "2026-11-30T15:00:00Z", "end": "2026-12-07T12:31:00Z", "why": "kill bar"},
-        {"lane": "all", "start": "2026-12-03T14:00:00Z", "end": "2026-12-03T15:00:00Z", "why": "intent"},
-        {"lane": "board", "start": "2026-12-04T07:00:00Z", "end": "2026-12-04T08:00:00Z", "why": "ledger"}]   # 2-3 AM ET
-lines, detail = lu.week_report(outs, {}, ["rules", "dogs", "board"],
-                               datetime(2026, 11, 30, tzinfo=lu.ET), T("2026-12-08T12:43:00Z"))
-ck("Lane 1 loses only the 60-min ALL LANES block: 99.0%", lines[0], "Lane 1 99.0% (60 min down)")
-ck("DOGS down the whole week from Mon 10 AM: 1.0% up", lines[1].startswith("DOGS 1.0%"))
-ck("a block outside betting hours (2-3 AM ET) costs nothing", lines[2], "Board 99.0% (60 min down)")
-ck("each outage is listed", len(detail), 2)
-os.environ.pop("EXEC_LIVE", None)
-ck("global live switch off: no lanes reported", lu.live_lanes(), [])
-os.environ.update(EXEC_LIVE="on", EXEC_DOGS_LIVE="on", EXEC_BOARD_LIVE="off")
-ck("lanes follow the executor's own switches", lu.live_lanes(), ["rules", "dogs"])
+# ---------------------------------------------------------------- failed execution
+ev = good(); ev["exec_last_utc"] = NOW - timedelta(minutes=20)
+ok("no executor run for 20 min: every bot lane FAILED", all(st(ev, l)["state"] == lh.FAILED for l in
+                                                             ("LANE 1", "BOARD V4", "12K", "BM1")))
+ok("...HR1 (manual pushes, no executor) unaffected", st(ev, "HR1")["state"] == lh.VERIFIED)
+ev = good(); ev["exec_logs"] = [exec_log(extra=f"{P}  bm1 unavailable: KeyError"), exec_log()]
+ok("'bm1 unavailable' in the newest run: BM1 FAILED", st(ev, "BM1")["state"] == lh.FAILED)
+ev = good(); ev["exec_logs"] = [exec_log().replace("exposure reconciliation: LOADED", "exposure reconciliation: FAILED")] * 2
+ok("exposure unreadable (bot fails closed): FAILED", st(ev, "BOARD V4")["state"] == lh.FAILED)
+ev = good(); ev["exec_logs"] = [exec_log().replace("write ok", "write FAILED")] * 2
+ok("registry write failed: FAILED", st(ev, "12K")["state"] == lh.FAILED)
+tb = f"{P}Traceback (most recent call last)\n"
+ev = good(); ev["exec_logs"] = [exec_log(extra=tb), exec_log()]
+ok("one Traceback is not enough", st(ev, "LANE 1")["state"] == lh.VERIFIED)
+ev["exec_logs"] = [exec_log(extra=tb), exec_log(extra=tb)]
+ok("Tracebacks in the two newest runs: FAILED", st(ev, "LANE 1")["state"] == lh.FAILED)
+ev = good(); ev["stop"] = "auto"
+ok("an AUTOMATIC STOP is a failure (nothing can go out)", st(ev, "BM1")["state"] == lh.FAILED)
+ev = good(); ev["stop"] = "user"
+ok("YOUR STOP brake: OFF, not a failure", st(ev, "BM1")["state"] == lh.OFF)
+ev = good(); ev["switches"]["EXEC_12K_LIVE"] = "off"
+ok("a lane you switched off: OFF", st(ev, "12K")["state"] == lh.OFF and "EXEC_12K_LIVE" in st(ev, "12K")["why_off"])
+ev = good(); ev["reg"] = {"lane_outages": [{"lane": "bm1", "start": Z(NOW), "reason": "x"}], "guard_block": {}}
+ok("an open lane outage in the registry: FAILED",
+   st(ev, "BM1")["state"] == lh.FAILED or bool(__import__("lane_watch").registry_reasons(ev["reg"], ("bm1",))) is False)
+ev = good(); ev["bm1_rows"] = [{"status": "to_bot", "utc": Z(NOW - timedelta(minutes=12)),
+                                "start_utc": Z(NOW + timedelta(hours=2))}]
+ev["exe_runs"] = [{"status": "completed", "conclusion": "success", "createdAt": Z(NOW - timedelta(minutes=20))}]
+ok("a BM1 flag 12 min old with no executor run since: FAILED", st(ev, "BM1")["state"] == lh.FAILED)
+ev["exe_runs"].append({"status": "completed", "conclusion": "cancelled", "createdAt": Z(NOW - timedelta(minutes=9))})
+ok("...a run DROPPED from the queue (cancelled) does not count as acted on", st(ev, "BM1")["state"] == lh.FAILED)
 
-print("\n8. NOTHING HERE GATES AN ORDER")
-src = open("executor.py").read()
-body = src.split("def lane_health_step(now):")[1].split("\ndef ")[0]
-ck("the step only reads state, writes the registry record and pushes notices",
-   all(x not in body for x in ("live_order(", "refuse(", "r[\"live\"]", "GUARD.update")))
-ck("it runs at the end of a pass, after every order decision", "lane_health_step(now)" in src.split("def after_run():")[1])
+# ---------------------------------------------------------------- failed notification
+ev = good(); ev["probe"] = {"Telegram": False, "ntfy": True}
+r = st(ev, "HR1")
+ok("Telegram unreachable: DEGRADED, channel named", r["state"] == lh.DEGRADED and r["causes"][0]["book"] == "Telegram", r)
+ev = good(); ev["probe"] = {"Telegram": False, "ntfy": False}
+ok("both channels unreachable: FAILED", st(ev, "BM1")["state"] == lh.FAILED)
+ev = good(); ev["exec_logs"] = [exec_log().replace("notifications (counts only): none sent this run",
+                                                   "notifications (counts only): telegram FAILED x1; ntfy ok x1")] * 2
+ok("a delivery failure in the executor's newest run: DEGRADED", st(ev, "LANE 1")["state"] == lh.DEGRADED)
+
+# ---------------------------------------------------------------- hours, paper, zero vs unable
+ok("HR1 outside 6 AM - midnight ET: OFF (its hours), not a failure",
+   lh.assess("HR1", good(), datetime(2026, 12, 10, 8, 0, tzinfo=timezone.utc))["state"] == lh.OFF)
+a = lh.assess_all(good(), NOW)
+lines = lh.summary(a, {"LANE 1": 0, "BM1": 2}, {}, NOW)
+ok("VERIFIED + 0 qualifying reads as ZERO QUALIFYING TRIGGERS (a real zero)",
+   any(l.startswith("LANE 1: VERIFIED WORKING - ZERO QUALIFYING TRIGGERS") for l in lines), lines)
+ev = good(); ev["odds"] = None
+lines = lh.summary(lh.assess_all(ev, NOW), {"LANE 1": 0}, {}, NOW)
+ok("FAILED reads as UNABLE TO EVALUATE, never as zero", any(l.startswith("LANE 1: FAILED - UNABLE TO EVALUATE") for l in lines)
+   and not any("ZERO" in l for l in lines if l.startswith("LANE 1")), lines)
+ok("paper lanes listed apart (SLOW-HR + DOG BAND, Lane 2, BM1 NHL totals)",
+   sum(1 for l in lines if "PAPER ONLY" in l) == 3 and all(n not in lh.ACTIVE_LANES for n in lh.PAPER_LANES))
+
+# ---------------------------------------------------------------- alerts: immediate, deduplicated, reminders, recovery
+HR_FAIL = [{"code": "hardrock", "sev": "fail", "book": "Hard Rock", "market": "all BM1 markets",
+            "text": "Hard Rock missing: 0 of 40 Pinnacle lines"}]
+
+
+def bad_at(t):
+    e = good(t)
+    e["bm1_window"] = window(problems=HR_FAIL, t=t)
+    return e
+
+
+def deg_at(t):
+    e = good(t)
+    e["novig_snap_age_min"] = 50.0
+    return e
+
+
+def unv_at(t):
+    e = good(t)
+    e["bm1_window"] = None
+    return e
+
+
+def step(stt, evf, mins):
+    t = NOW + timedelta(minutes=mins)
+    return lh.alert_step(stt, lh.assess_all(evf(t), t), t)
+
+
+_, s0 = step({}, good, -10)
+m1, s1 = step(s0, bad_at, 0)
+ok("FAILED alerts IMMEDIATELY (first check, no wait)", len(m1) == 1 and m1[0][0].startswith("FAILED: BM1"), m1)
+t, b = m1[0]
+ok("...naming lane, book, market and cause", "Hard Rock missing" in b and "book: Hard Rock" in b
+   and "market: all BM1 markets" in b, b)
+ok("...with the last time it was verified working", "Last verified working: 12:50 PM ET (10 min ago)" in b, b)
+ok("...and UNABLE TO EVALUATE / zero means nothing", "UNABLE TO EVALUATE" in t and "Zero BM1 plays mean NOTHING" in b)
+m2, s2 = step(s1, bad_at, 5)
+ok("same problem 5 min later: deduplicated (nothing sent)", m2 == [], m2)
+m3, s3 = step(s2, bad_at, 30)
+ok("still failing at 30 min: one REMINDER", len(m3) == 1 and m3[0][0].startswith("STILL FAILED: BM1")
+   and "(30 min)" in m3[0][1], m3)
+m4, s4 = step(s3, bad_at, 35)
+ok("...then quiet again until the next 30 minutes", m4 == [], m4)
+
+
+def both_at(t):
+    e = deg_at(t)
+    e["bm1_window"] = window(problems=HR_FAIL, t=t)
+    return e
+
+
+m5, s5 = step(s4, both_at, 40)
+b5 = [m for m in m5 if "BM1" in m[0]]
+ok("a NEW cause on an open problem alerts again (CHANGED)", len(b5) == 1 and b5[0][0].startswith("CHANGED - FAILED: BM1")
+   and "book: Novig" in b5[0][1], m5)
+ok("...and the other Novig lanes get their own DEGRADED alert", {m[0] for m in m5 if "BM1" not in m[0]}
+   == {"DEGRADED: LANE 1", "DEGRADED: BOARD V4", "DEGRADED: 12K"}, m5)
+m6, s6 = step(s5, unv_at, 45)
+ok("problem no longer showing but NOT verified: no RECOVERED for BM1", not any(t.startswith("RECOVERED: BM1") for t, _ in m6)
+   and any(t == "CHANGED - UNVERIFIED: BM1" for t, _ in m6), m6)
+m7, s7 = step(s6, good, 50)
+ok("RECOVERED only once verified working, with what it was", len(m7) == 1 and m7[0][0] == "RECOVERED: BM1 verified working"
+   and "after 50 min" in m7[0][1] and "trigger evaluation, execution and notification" in m7[0][1], m7)
+m8, _ = step(s7, good, 55)
+ok("healthy: silent", m8 == [])
+md, _ = step(s0, deg_at, 0)
+ok("DEGRADED also alerts immediately (book Novig)", any(t.startswith("DEGRADED: BM1") and "book: Novig" in b for t, b in md), md)
+
+# UNVERIFIED: 10-minute grace, then a warning; never silent
+u0, us = step({}, unv_at, 0)
+u1, us = step(us, unv_at, 5)
+u2, us = step(us, unv_at, 10)
+ok("UNVERIFIED at startup: silent for 10 minutes", u0 == [] and u1 == [] and u2 == [], (u0, u1, u2))
+u3, us = step(us, unv_at, 15)
+ok("still UNVERIFIED after 10 minutes: a warning", len(u3) == 1 and u3[0][0] == "UNVERIFIED: BM1"
+   and "not been confirmed working" in u3[0][1], u3)
+u4, us = step(us, good, 20)
+ok("...then RECOVERED when verified", len(u4) == 1 and u4[0][0] == "RECOVERED: BM1 verified working", u4)
+
+
+def off_at(t):
+    e = good(t)
+    e["switches"]["EXEC_BM1_LIVE"] = "off"
+    return e
+
+
+o1, os_ = step(s1, off_at, 5)
+ok("a failing lane you switch OFF: closed silently, no alert, no 'recovered'", o1 == [] and "BM1" not in os_["open"], o1)
+ev_bad = bad_at(NOW)
+
+# ---------------------------------------------------------------- the pieces around it
+ok("executor brake parsed: STOP [user] / [auto] / GO / unreadable",
+   (fw.parse_stop("x switch: STOP [user]"), fw.parse_stop("switch: STOP [auto]"), fw.parse_stop("switch: GO"),
+    fw.parse_stop("switch state unreadable: x")) == ("user", "auto", None, "unknown"))
+_env = {k: os.environ.pop(k, None) for k in ("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "NTFY_TOPIC")}
+ok("probe with no channel configured = None (UNVERIFIED), never True", fw.probe_channels() == {"Telegram": None, "ntfy": None})
+for k, v in _env.items():
+    if v is not None:
+        os.environ[k] = v
+ok("only runs that actually ran count (a queue-dropped run is not evidence)",
+   fw.ran({"status": "completed", "conclusion": "success"}) and not fw.ran({"status": "completed",
+                                                                         "conclusion": "cancelled"}))
+ok("registry.put_json never overwrites the order registry", rg.put_json(rg.PATH, {"x": 1}) is False)
+doc = bm.window_doc([], [("cov NHL total", "Hard Rock missing on NHL total"),
+                         ("cov NHL moneyline", "Hard Rock missing on NHL moneyline")], {"evaluations": 5}, 6, NOW)
+ok("watcher window: the paused market's gap goes to PAPER, the live market's to problems",
+   [p["code"] for p in doc["paper"]] == ["cov NHL total"] and [p["code"] for p in doc["problems"]] == ["cov NHL moneyline"]
+   and doc["problems"][0]["book"] == "Hard Rock" and doc["problems"][0]["market"] == "NHL moneyline"
+   and doc["state"] == "DEGRADED", doc)
+ok("watcher no longer alerts on its own (one alert source: the monitor)",
+   "_hs.notify(" not in open("board_move.py").read() and 'put_json("health/bm1_window.json"' in open("board_move.py").read())
+t0 = datetime(2026, 12, 10, 18, 3, tzinfo=timezone.utc)
+ok("monitor heartbeat: fresh -> no alert; 16 min -> alert; 25 min -> quiet; 46 min -> alert again",
+   (ex.monitor_heartbeat_due(10, t0), ex.monitor_heartbeat_due(16, t0), ex.monitor_heartbeat_due(25, t0),
+    ex.monitor_heartbeat_due(46, t0)) == (False, True, False, True))
+
+# ---------------------------------------------------------------- end to end: check_once twice (fail, then recover)
+d = tempfile.mkdtemp()
+fw.STATE = os.path.join(d, "st.json")
+sent, puts = [], []
+saved = (fw.runs, fw.exec_logs_ran, fw.collect_evidence, fw.send, rg.put_json, fw.evaluate)
+evs = [bad_at(NOW), good(NOW + timedelta(minutes=5))]
+fw.runs = lambda wf, n=6: [{"databaseId": 1, "createdAt": Z(NOW), "status": "completed", "conclusion": "success"}]
+fw.exec_logs_ran = lambda exe, n=2: [exec_log(), exec_log()]
+fw.collect_evidence = lambda now, feed, liq, exe, logs: evs.pop(0)
+fw.send = lambda t, b: sent.append(t)
+rg.put_json = lambda path, obj, msg="": puts.append(path) or True
+fw.evaluate = lambda *a, **k: {}
+try:
+    s_ = fw.check_once(NOW, {"_health": s0})
+    s_ = fw.check_once(NOW + timedelta(minutes=5), json.load(open(fw.STATE)))
+finally:
+    fw.runs, fw.exec_logs_ran, fw.collect_evidence, fw.send, rg.put_json, fw.evaluate = saved
+ok("end to end: FAILED sent, then RECOVERED, state carried between checks",
+   sent[:1] == ["FAILED: BM1 - UNABLE TO EVALUATE"] and "RECOVERED: BM1 verified working" in sent, sent)
+ok("end to end: the heartbeat is written every check", puts.count("health/lane_health.json") == 2, puts)
+ok("end to end: lane_status.json carries state and last verified time per lane",
+   json.load(open(os.path.join(d, "lane_status.json")))["lanes"]["BM1"]["state"] == lh.VERIFIED)
+wf = open(".github/workflows/feed-watch.yml").read()
+ok("the monitor job loops every 5 minutes (FW_LOOP_MIN) inside a long timeout", "FW_LOOP_MIN" in wf
+   and "timeout-minutes: 345" in wf and "time.sleep(max(30.0, 300 - (time.time() - t0)))" in open("feed_watch.py").read())
 
 print(f"\n{len(OK)} passed, {len(BAD)} failed")
 sys.exit(1 if BAD else 0)

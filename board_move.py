@@ -193,6 +193,26 @@ def window_summary(w, now):
             "coverage": {k: f"{len(b)}/{len(p)} games both books" for k, (p, b) in sorted((w.get("cov") or {}).items())}}
 
 
+_BOOK = {"board": "Bets Board feed", "calls": "The Odds API", "pinnacle": "Pinnacle", "hardrock": "Hard Rock",
+         "stale Pinnacle": "Pinnacle", "stale Hard Rock": "Hard Rock"}
+
+
+def window_doc(blk, deg, ws, watched, now):
+    """The window as the lane-health monitor reads it (pure). Problems carry book and market; a coverage gap on a PAUSED
+    market (NHL totals since Dec 10) is PAPER capture, kept apart from the live lane's problems."""
+    def one(k, t, sev):
+        mk = k[4:] if k.startswith("cov ") else ("all BM1 markets" if k == "hardrock" else None)
+        return {"code": k, "text": t, "sev": sev, "book": "Hard Rock" if k.startswith("cov ") else _BOOK.get(k),
+                "market": mk}
+    paper = [one(k, t, "paper") for k, t in deg if k.startswith("cov ") and tuple(k[4:].split(" ", 1)) in PAUSED]
+    live = [one(k, t, "fail") for k, t in blk] + [one(k, t, "degr") for k, t in deg
+                                                  if not (k.startswith("cov ") and tuple(k[4:].split(" ", 1)) in PAUSED)]
+    state = ("UNABLE TO EVALUATE" if any(p["sev"] == "fail" for p in live) else "DEGRADED" if live else
+             "EVALUATING" if watched else "NOTHING TO WATCH (a real zero)")
+    return dict(ws, written_utc=iso(now), watched=watched, state=state, problems=live, paper=paper,
+                run_id=os.environ.get("GITHUB_RUN_ID"))
+
+
 def health_step(state, blk, deg, now_et):
     """(message or None, new state). A problem alerts only when it was also in the previous window; each change
     alerts once; one RECOVERED when every alerted problem has cleared. Pure. message = (title, text)."""
@@ -658,7 +678,7 @@ def run(minutes):
     events, alerts, last_ref = {}, [], 0
     calls = credits = new = 0
     seen = new_window()            # proof the data is flowing - and, since Dec 10, the window's health check
-    hstate, prev_watching = {}, None
+    prev_watching = None
     print(f"{LANE}: watcher start, switch {'ON' if LIVE else 'OFF (record only)'}, {len(rows)} rows on file", flush=True)
     h0 = manual_holds()           # the guard fails closed, so an unreadable store must be LOUD at start, not discovered later
     print(f"{LANE}: manual-hold guard " + (f"readable ({len(h0)} held keys)" if h0 is not None else
@@ -725,23 +745,24 @@ def run(minutes):
             if prev_watching is not None:
                 blk, deg = window_health(seen, prev_watching, board_read_ok, now)
                 ws = window_summary(seen, now)
-                LAST_WIN.pop("health_alert_failed", None)
-                LAST_WIN.update(ws, problems=[t for _, t in blk + deg], watched=prev_watching,
-                                state=("UNABLE TO EVALUATE" if blk else "DEGRADED" if deg else
-                                       "EVALUATING" if prev_watching else "NOTHING TO WATCH (a real zero)"))
-                print(f"  health: {LAST_WIN['state']} | evaluations {ws['evaluations']}, odds calls {ws['odds_calls']} "
+                doc = window_doc(blk, deg, ws, prev_watching, now)
+                LAST_WIN.update(ws, problems=[p["text"] for p in doc["problems"]], paper=[p["text"] for p in doc["paper"]],
+                                watched=prev_watching, state=doc["state"])
+                print(f"  health: {doc['state']} | evaluations {ws['evaluations']}, odds calls {ws['odds_calls']} "
                       f"({ws['odds_errors']} failed), newest update Pinnacle {ws['pinnacle_newest_update_min']} min / "
                       f"Hard Rock {ws['hardrock_newest_update_min']} min, coverage {ws['coverage']}"
-                      + (f" | PROBLEMS: {'; '.join(LAST_WIN['problems'])}" if LAST_WIN["problems"] else ""), flush=True)
-                msg, hstate = health_step(hstate, blk, deg, now.astimezone(ET))
-                if msg:
-                    try:
-                        import sharp_monitor as _hs
-                        _hs.notify(msg[0], msg[1], headline=msg[0], extra_tags=("warning",), live=True)
-                        print(f"  health alert sent: {msg[0]}", flush=True)
-                    except Exception as e:          # type only; the status file carries the failure
-                        LAST_WIN["health_alert_failed"] = type(e).__name__
-                        print(f"  health alert FAILED to send: {type(e).__name__}", flush=True)
+                      + (f" | PROBLEMS: {'; '.join(LAST_WIN['problems'])}" if LAST_WIN["problems"] else "")
+                      + (f" | paper capture: {'; '.join(LAST_WIN['paper'])}" if LAST_WIN["paper"] else ""), flush=True)
+                # Dec 10 (Peter, decision 3): the lane-health monitor judges BM1 every 5 minutes from THIS window, so it
+                # is published each window to the private registry (counts and states only). Alerts are the monitor's.
+                try:
+                    import registry as _rg
+                    _pub = _rg.put_json("health/bm1_window.json", doc, "BM1 window")
+                except Exception:
+                    _pub = False
+                if not _pub:
+                    print("  health window NOT published (registry write failed) - the monitor will see it as late",
+                          flush=True)
             prev_watching = len(events)
             seen = new_window()
             if time.time() - last_status > 1800:                      # status on main every 30 minutes
