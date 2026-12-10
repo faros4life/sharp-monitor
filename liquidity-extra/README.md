@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 9, 7:40 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 29.
+Updated Wed Dec 9, 7:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 29.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 9 7:40PM | NCAAB | Western Michigan vs UMass | moneyline: UMass | kalshi | $86k | -194 |  |  | +0.0c |  | pending |
+| Dec 9 7:40PM | NCAAB | Western Michigan vs UMass | moneyline: UMass | kalshi | $86k | -194 |  |  | +3.0c |  | pending |
 | Dec 9 5:50PM | NCAAB | Michigan @ Rutgers | moneyline: MICH (0) | novig | $25k | -239 | ✅ kalshi,prophetx | ✅ | +1.5c |  | pending |
 | Dec 9 5:50PM | NCAAB | Georgia Southern @ Wofford | moneyline: WOF (0) | novig | $28k | -217 | ✅ kalshi | ✅ | +0.0c |  | pending |
 | Dec 9 5:40PM | NCAAB | St. Bonaventure vs Siena | moneyline: St. Bonaventure | kalshi | $33k | -133 |  |  | -1.0c |  | pending |
