@@ -97,15 +97,19 @@ def main():
         if not runs:
             print("  NOT WATCHED: no watcher run was alive at that minute")
             continue
-        rid, ra, rb = runs[0]
-        print(f"  watcher run {rid} alive {ra:%H:%MZ}-{rb:%H:%MZ}; 30-min history began at its start "
-              f"({(t - ra).total_seconds() / 60:.0f} min before the trigger)")
-        snaps = load_snaps(rid)
-        eid = next((k for k, v in snaps.items()
-                    if v and bm.words(aw) & bm.words(v[0][1].get("away_team"))
-                    and bm.words(hw) & bm.words(v[0][1].get("home_team"))), None)
+        eid = None
+        for rid, ra, rb in runs:            # overlapping runs: the one whose archive holds the game
+            snaps = load_snaps(rid)
+            eid = next((k for k, v in snaps.items()
+                        if v and bm.words(aw) & bm.words(v[0][1].get("away_team"))
+                        and bm.words(hw) & bm.words(v[0][1].get("home_team"))), None)
+            print(f"  watcher run {rid} alive {ra:%H:%MZ}-{rb:%H:%MZ}: {len(snaps)} games archived, this game "
+                  f"{'IN' if eid else 'NOT in'} its archive; history began {(t - ra).total_seconds() / 60:.0f} min before")
+            if eid:
+                break
         if not eid:
-            print(f"  NOT IN THE WATCH LIST: this run's archive has no snapshot of the game ({len(snaps)} games archived)")
+            names = sorted({f"{v[0][1].get('away_team')} @ {v[0][1].get('home_team')}" for v in snaps.values() if v})
+            print(f"  NOT IN THE WATCH LIST. Games it watched: {names[:20]}")
             continue
         seq = [(tt, ev) for tt, ev in snaps[eid] if t - PAD <= tt <= t + timedelta(minutes=15)]
         print(f"  snapshots of the game within -45/+15 min: {len(seq)}")
@@ -159,7 +163,9 @@ def main():
             print(f"  biggest live Pinnacle move on this market in the window: {best[0]:.2f} pts at {best[1]:%H:%MZ} "
                   f"(line {best[2][1:] or 'ML'}; Hard Rock quoting it: {best[3]}; behind: "
                   f"{'-' if best[4] is None else f'{best[4]:.2f}'}; side {best[5]})")
-        print("  live verdicts seen: " + ("; ".join(sorted(verdicts)) or "none"))
+        trig = sorted(v for v in verdicts if v.startswith("WOULD"))
+        rest = sorted({v.split(" (had")[0] for v in verdicts if not v.startswith("WOULD")})
+        print("  live verdicts: " + ("; ".join(trig[:2] + rest) or "none"))
 
 
 if __name__ == "__main__":
