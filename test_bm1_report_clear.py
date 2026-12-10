@@ -34,7 +34,7 @@ ok("BET says what it is and that he has nothing to do",
 ok("GAME and the ET start", h[2] == "GAME: NHL Nashville Predators @ Vancouver Canucks, starts 9:10 PM ET Thu", h[2])
 ok("ALERT from the trigger, labelled", h[3] == "ALERT PRICE: Nashville Predators ML -303 (Hard Rock, at the trigger)", h[3])
 ok("FAIR from the trigger, labelled", h[4] == "FAIR PRICE: -263 (Pinnacle no-vig at the trigger)", h[4])
-ok("BEST from the bot's own order, labelled", h[5] == "BEST AVAILABLE: -270 Novig (the bot's order price)", h[5])
+ok("BEST from the bot's own order, labelled", h[5] == "BEST AVAILABLE: -270 Novig (the bot's order limit - it fills at this or better)", h[5])
 ok("STATUS last", h[6] == "STATUS: BOT FILLED on Novig", h[6])
 ok("the four price lines keep their order",
    [x.split(":")[0] for x in h[3:]] == ["ALERT PRICE", "FAIR PRICE", "BEST AVAILABLE", "STATUS"])
