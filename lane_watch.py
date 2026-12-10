@@ -145,6 +145,14 @@ def bm1_reasons(status, now, stale_min=BM1_STALE_MIN, min_pin=BM1_MIN_PIN):
     if not isinstance(lw, dict):
         return [], ["last window not reported yet"]
     pin, both = int(lw.get("pinnacle_lines") or 0), int(lw.get("lines_both_books") or 0)
+    if "state" in lw:
+        # Dec 10: the watcher now judges every 5-minute window itself and alerts at once (two windows in a row), so
+        # its verdict is shown here and NOT alerted a second time (conditions() skips "watcher reported" reasons).
+        judged = [f"watcher: {lw.get('state')} - trigger evaluations {lw.get('evaluations')}, Pinnacle lines {pin}, "
+                  f"both books {both}, games watched {lw.get('watched')}"]
+        if lw.get("state") == "UNABLE TO EVALUATE":
+            return ["watcher reported: " + "; ".join(lw.get("problems") or ["unable to evaluate"])], judged
+        return [], judged
     judged = [f"Pinnacle lines {pin}, both books {both}"]
     if pin >= min_pin and both == 0:
         return [f"Hard Rock missing: 0 of {pin} Pinnacle lines have a Hard Rock price"], judged
@@ -183,7 +191,10 @@ def notify_problems(log_text):
     return bad
 
 
-EVAL_ERR = ("Traceback (most recent call last)", "feed unreadable", "unreadable (12k)", "liquidity feed unreadable")
+EVAL_ERR = ("Traceback (most recent call last)", "feed unreadable", "unreadable (12k)", "liquidity feed unreadable",
+            # Dec 10 (Peter, item 6 - execution failures): a fresh BM1 flag the executor could not price, or the BM1
+            # path itself failing, in BOTH of the two newest runs. Each was a LOG line nobody was told about.
+            "FRESH flag(s) not priced", "bm1 unavailable", "bm1 re-posts unavailable")
 
 
 def eval_errors(log_text):
@@ -242,6 +253,8 @@ def conditions(status, notify_bad=None, eval_bad=None, reg=None):
         # An outage the executor already announced (LANE BLOCKED, alerted=True) is not announced twice.
         if rs and all(r.startswith("lane outage open") for r in rs) and _outages_alerted(reg):
             continue
+        if rs and all(r.startswith("watcher reported") for r in rs):
+            continue          # Dec 10: the BM1 watcher already alerted this itself, minutes earlier
         out[f"LANE_UNABLE:{lane}"] = "; ".join(rs)
     if notify_bad:
         out["NOTIFY_FAIL"] = ", ".join(f"{k} x{v}" for k, v in sorted(notify_bad.items()))
@@ -345,6 +358,36 @@ def qualifying_today(now):
     return q
 
 
+BM1_ACT_MIN = 8          # a to_bot flag this old with no executor run completed since it = not acted on
+BM1_ACT_WINDOW_MIN = 60  # flags older than this are past their 15-minute pricing window; not re-alerted
+
+
+def bm1_exec_check(now, rows, exe):
+    """Dec 10 (Peter, item 6): {condition: detail} for BM1 execution failures the executor itself cannot report.
+    BM1_NOT_ACTED: a flag handed to the bot BM1_ACT_MIN+ minutes ago, game not started, and no executor run created at
+    or after the flag has completed (the executor's own refusals and errors already reach the phone; this is the
+    case where it never ran). BM1_NOTICE_FAIL: a flag whose phone notice failed in the last 6 hours. Pure."""
+    out, late, fails = {}, [], 0
+    done = [tp(r.get("createdAt")) for r in (exe or []) if r.get("status") == "completed" and tp(r.get("createdAt"))]
+    for r in rows or []:
+        t, st = tp(r.get("utc")), tp(r.get("start_utc"))
+        if not t:
+            continue
+        if str(r.get("noted") or "").startswith("failed") and now - t <= timedelta(hours=6):
+            fails += 1
+        if r.get("status") != "to_bot" or not st or st <= now:
+            continue
+        age = (now - t).total_seconds() / 60
+        if BM1_ACT_MIN <= age <= BM1_ACT_WINDOW_MIN and not any(c >= t - timedelta(seconds=30) for c in done):
+            late.append(round(age))
+    if late:
+        out["BM1_NOT_ACTED"] = (f"{len(late)} BM1 flag(s) handed to the bot {max(late)} min ago and no executor run has "
+                                f"completed since - the play may be missed")
+    if fails:
+        out["BM1_NOTICE_FAIL"] = f"{fails} BM1 flag notice(s) failed to reach the phone in the last 6 hours"
+    return out
+
+
 # ----------------------------------------------------------------------------------------------- 12K manual plays
 # Peter, Dec 9 ("do what is smart"): a 12K trigger that fires inside its band but has no spread print to price from is
 # not bet by the bot (pricing it another way would be a strategy change, frozen that morning). Instead Peter gets ONE
@@ -421,6 +464,9 @@ def collect(now, exec_logs=(), reg=None, files=None):
     logs = list(exec_logs or [])
     status = lane_status(now, get("odds_screen.json"), liq, get("board_move_status.json"), reg,
                          switches(logs[0] if logs else ""), f.get("_qualifying") if "_qualifying" in f else qualifying_today(now))
+    lat = [int(x) for x in re.findall(r"BM1 flag-to-order: (-?\d+)s", "\n".join(logs[:2]))]
+    if lat and "BM1" in status:   # Dec 10 (Peter, item 6): shown with the lane, measurement only
+        status["BM1"]["judged"].append(f"flag-to-order {', '.join(f'{x}s' for x in lat)} (last two executor runs)")
     # Delivery: any failure in the newest run. Evaluation errors: only when BOTH of the two newest runs show one
     # (a single handled IMAP traceback is a known one-off; two in a row is not).
     nb = notify_problems(logs[0]) if logs else {}

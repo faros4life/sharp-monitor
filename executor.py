@@ -10773,6 +10773,18 @@ def main():
                     LOG.append(f"live play error alert failed: {type(_nx).__name__}")
         results[-1]["decided_utc"] = datetime.now(timezone.utc)
     _phase("evaluate + order work (all lanes)")
+    for _r in results:   # Dec 10 (Peter, item 6: "actual flag-to-order latency"): BM1 only, seconds only
+        try:
+            _p, _o = _r.get("play") or {}, ((_r.get("live") or {}).get("order") or {})
+            if _p.get("source") == "bm1" and _o:
+                _at, _dt = iso_t(_p.get("alert_utc")), _r.get("decided_utc")
+                _dt = iso_t(_dt) if isinstance(_dt, str) else _dt
+                if _at and _dt:
+                    print(f"BM1 flag-to-order: {round((_dt - _at).total_seconds())}s (order {_o.get('status')}"
+                          + (", re-post round" if _p.get("bm1_round") else "")
+                          + (", sent to the home PC" if _o.get("sent_to_runner") else "") + ")")
+        except Exception as _lx:
+            print(f"BM1 latency line skipped: {type(_lx).__name__}")
     if wake_s is not None:
         print(f"  ALERT -> DECISION: {wake_s + (time.time() - _PHT0):.1f}s total "
               f"({wake_s:.0f}s alert-to-run-start + {time.time() - _PHT0:.1f}s in-run to the order decision)",

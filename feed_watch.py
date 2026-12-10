@@ -145,6 +145,10 @@ def warn_text(k, v, now_et):
     if k.startswith("LANE_UNABLE:") or k in ("NOTIFY_FAIL", "TRIGGER_EVAL_ERROR"):
         import lane_watch as lw
         return lw.warning_text(k, v, now_et)
+    if k == "BM1_NOT_ACTED":   # Dec 10 (Peter: most important first)
+        return "BM1 PLAY MAY BE MISSED", f"BM1 PLAY MAY BE MISSED: {v}.\nChecked {now_et:%-I:%M %p} ET by the feed watch."
+    if k == "BM1_NOTICE_FAIL":
+        return "BM1 NOTICE NOT DELIVERED", f"BM1 NOTICE NOT DELIVERED: {v}.\nChecked {now_et:%-I:%M %p} ET by the feed watch."
     return f"FEED WARNING: {k}", f"FEED WARNING ({k}): {v}.\nChecked {now_et:%-I:%M %p} ET by the independent feed watch."
 
 
@@ -152,6 +156,9 @@ def recover_text(k, was, now_et):
     if k.startswith("LANE_UNABLE:") or k in ("NOTIFY_FAIL", "TRIGGER_EVAL_ERROR"):
         import lane_watch as lw
         return lw.recovered_text(k, was, now_et)
+    if k == "BM1_NOT_ACTED":
+        return ("BM1 CLEARED", f"BM1 CLEARED as of {now_et:%-I:%M %p} ET: an executor run has completed since the flag, or "
+                               f"the flag passed its 60-minute window (was: {was}).")
     return f"FEED RECOVERED: {k}", f"RECOVERED ({k}): back to normal as of {now_et:%-I:%M %p} ET (was: {was})."
 
 
@@ -221,6 +228,13 @@ def main():
         import lane_watch as lw
         alertable, seen, status = lw.step(now, prev.get("_lane_seen"), exec_logs(exe), registry_doc())
         bad.update(alertable)
+        try:   # Dec 10 (Peter, item 6): a BM1 flag the executor never ran on, or a flag notice that failed
+            bm1_rows = [json.loads(x) for x in open("board_move_plays.jsonl") if x.strip()]
+            bad.update(lw.bm1_exec_check(now, bm1_rows, exe))
+        except OSError:
+            pass
+        except Exception as e:
+            bad["BM1_CHECK_ERROR"] = f"the BM1 execution check could not run ({type(e).__name__})"
         for line in lw.summary(status):
             print("  lane " + line)
         try:   # Dec 9: 12K triggers the bot cannot price -> one MANUAL PLAY message each (Peter: "do what is smart")
