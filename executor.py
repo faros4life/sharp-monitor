@@ -1968,6 +1968,40 @@ def bm1_bid_am(p):
     return _dec_am(max(ds)) if ds else None
 
 
+GTT_TAKE_LANES = ("rules", "board", "12k")   # Dec 10 (Peter: "Yes fix") - BM1 has its own rule (bm1_take_ttl_ms)
+
+
+def novig_take_ttl_ms(r, limit_cost, now=None):
+    """GTT life (ms) for a TAKE on Novig, or None = fill-or-kill as before.
+
+    Dec 10 (Peter: "Yes fix"). Novig takes go to the home PC and their result comes back a run later, so rest_wanted()
+    can never see an empty fill-or-kill there - the Oct 28 rule ("nothing filled at the number -> rest a bid until 30 min
+    before the start") never ran for Novig: Oct 28 - Dec 10, 55 Novig takes filled and 5 came back REJECTED, each lost
+    whole. Lane 1, Board V4 and 12K takes on Novig now go GTT: fill what is there at the take price or better and rest
+    the remainder at that same price until REST_BEFORE_MIN before the start - rest_bid's own cutoff and its 10-minute
+    minimum life (under it, fill-or-kill). Only when the take price is at the alert's after-fee number or better, so the
+    resting part never sits at the 2c tolerance (rest_bid rests "at the alert's after-fee number (no 2c extra)"); a take
+    using the tolerance stays fill-or-kill. BM1: bm1_take_ttl_ms. DOGS, R1 and every other lane: unchanged."""
+    lane = lane_of(r)
+    p = r.get("play") or {}
+    if lane == "bm1":
+        return bm1_take_ttl_ms(p, limit_cost, now)
+    if lane not in GTT_TAKE_LANES:
+        return None
+    st = iso_t(p.get("start_utc"))
+    try:
+        c = float(limit_cost)
+        a = int((r.get("entry") or {}).get("price_after_fee"))
+    except Exception:
+        return None
+    if not st or not (0 < c < 1) or 1.0 / c < _am_dec(a) - 1e-9:
+        return None
+    now = now or datetime.now(timezone.utc)
+    exp = min(now + timedelta(hours=24), st - timedelta(minutes=REST_BEFORE_MIN))
+    secs = (exp - now).total_seconds()
+    return int(secs * 1000) if secs >= 600 else None
+
+
 def bm1_take_ttl_ms(p, limit_cost, now=None):
     """GTT life (ms) for a BM1 TAKE on Novig, or None = fill-or-kill as before.
 
@@ -7355,10 +7389,10 @@ def live_order_other(r):
     elif book == "novig":   # Novig contracts pay 1c: plan() counted $1 contracts, so x100
         if not ids.get("outcome_id"):
             return refuse_untransmitted(r, "Novig outcome unknown - fail closed", book=book)
-        _gtt = bm1_take_ttl_ms(p, limit_cost)   # Dec 10 (Peter): a BM1 take fills what's there and rests the rest
+        _gtt = novig_take_ttl_ms(r, limit_cost)   # Dec 10 (Peter): fill what's there, rest the rest
         res = book_live.novig_place(ids["outcome_id"], limit_cost, count * 100, label, _gtt, derive_key(p) or "")
         if _gtt:
-            res = dict(res, bm1_take_gtt=True,
+            res = dict(res, take_gtt=True, bm1_take_gtt=(lane_of(r) == "bm1"),
                        expires_utc=(datetime.now(timezone.utc) + timedelta(milliseconds=_gtt)).strftime("%Y-%m-%dT%H:%M:%SZ"))
     else:
         return refuse_untransmitted(r, f"no live order code for {name}", book=book)
@@ -7425,8 +7459,9 @@ def live_order_other(r):
                         extra=(("Fills what is there at this price or better now; the rest RESTS at this price until "
                                 + (lambda t: t.astimezone(lm.ET).strftime("%-I:%M %p ET") if t else "its expiry")(
                                     iso_t(res.get("expires_utc")))
-                                + " (5 min before the start; Peter, Dec 10). The fill result follows.")
-                               if res.get("bm1_take_gtt") else
+                                + (" (5 min before the start; Peter, Dec 10)" if res.get("bm1_take_gtt")
+                                   else " (30 min before the start; Peter, Dec 10)") + ". The fill result follows.")
+                               if res.get("take_gtt") else
                                "Fill-or-kill at this price or better; the fill result follows next run."))
         push("Novig order sent", _sn, mirror=False)   # Nov 11 (Peter): ntfy only, off Telegram
         out = dict(res, asked_stake=stake, limit=limit_am)
