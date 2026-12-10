@@ -9,7 +9,7 @@ on:
       print_report: {required: false, type: string, default: ""}   # Dec 10: "1" = also print the report (units/CLV/counts) to this log
 
 permissions:
-  contents: read
+  contents: write   # Dec 10: frstore's encrypted backup copy is a release of this repo
 
 jobs:
   run:
@@ -47,3 +47,13 @@ jobs:
           HCACHE_DIR: frcache
           LAB_PRINT: ${{ inputs.print_report }}
         run: python -u model_lab.py
+      # Dec 10: the lab downloads (free key) every game the stored history lacks; keep them instead of losing them with
+      # the runner, so later research reads them free. Same save the replay uses (primary + encrypted backup).
+      - name: Save newly downloaded history to permanent storage
+        if: always()
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+          HCACHE_DIR: frcache
+        run: python -u frstore.py save
