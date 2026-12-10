@@ -1,0 +1,66 @@
+name: moves-backup
+
+# Dec 10, 2026 (Peter approved the repo-size fix "provided the two liquidity moves logs are backed up and recoverable
+# before trimming ... Verify the backup and restore before trimming"). One-off, dispatch only: copies
+# liquidity/moves.json and liquidity-extra/moves.json (gzip + SHA-256) into two releases - the private registry repo
+# (primary) and this repo (second copy) - then downloads both back and proves the restore byte-for-byte. Counts only
+# in this log. Git history is not touched.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: moves-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package the two logs with checksums
+        run: |
+          mkdir -p bk && cd bk
+          cp ../liquidity/moves.json liquidity_moves.json
+          cp ../liquidity-extra/moves.json liquidity-extra_moves.json
+          sha256sum liquidity_moves.json liquidity-extra_moves.json > SHA256SUMS.txt
+          echo "commit $GITHUB_SHA" > SOURCE.txt
+          for f in liquidity_moves.json liquidity-extra_moves.json; do
+            python3 -c "import json,sys; d=json.load(open('$f')); print('$f', 'moves', len(d['moves']))"
+          done
+          gzip -9 liquidity_moves.json liquidity-extra_moves.json
+          ls -la
+      - name: Upload - primary (private registry repo) and second copy (this repo)
+        env:
+          REG: ${{ secrets.REGISTRY_TOKEN }}
+          OWN: ${{ github.token }}
+        run: |
+          cd bk
+          TAG="moves-backup-$(date -u +%Y%m%dT%H%M)"
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+          GH_TOKEN="$REG" gh release create "$TAG" -R faros4life/novig-runner --title "liquidity moves logs before trim" \
+            --notes "Pre-trim backup (Peter, Dec 10). gunzip and check SHA256SUMS.txt to restore." \
+            liquidity_moves.json.gz liquidity-extra_moves.json.gz SHA256SUMS.txt SOURCE.txt
+          GH_TOKEN="$OWN" gh release create "$TAG" -R faros4life/sharp-monitor --title "liquidity moves logs before trim" \
+            --notes "Second copy of the pre-trim backup (Peter, Dec 10). gunzip and check SHA256SUMS.txt to restore." \
+            liquidity_moves.json.gz liquidity-extra_moves.json.gz SHA256SUMS.txt SOURCE.txt
+      - name: Restore test - download each copy and prove it byte-for-byte
+        env:
+          REG: ${{ secrets.REGISTRY_TOKEN }}
+          OWN: ${{ github.token }}
+        run: |
+          for R in novig-runner sharp-monitor; do
+            T="$OWN"; [ "$R" = novig-runner ] && T="$REG"
+            rm -rf "rt_$R" && mkdir "rt_$R" && cd "rt_$R"
+            GH_TOKEN="$T" gh release download "$TAG" -R "faros4life/$R"
+            gunzip liquidity_moves.json.gz liquidity-extra_moves.json.gz
+            sha256sum -c SHA256SUMS.txt
+            cmp liquidity_moves.json ../liquidity/moves.json && cmp liquidity-extra_moves.json ../liquidity-extra/moves.json
+            python3 -c "import json; [print('$R restore', f, len(json.load(open(f))['moves'])) for f in ('liquidity_moves.json','liquidity-extra_moves.json')]"
+            cd ..
+          done
+          echo "RESTORE VERIFIED on both copies: $TAG"
