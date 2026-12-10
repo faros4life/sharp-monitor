@@ -1,0 +1,21 @@
+name: bm1-misscheck
+# Dec 10 (Peter: "GO", item 1): why the live BM1 watcher missed triggers the backtest flagged - replays the watcher's
+# own archived minute odds (bm1-odds artifacts) through its own check. Read-only; dispatch only.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Replay the missed triggers through the watcher's own check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -u bm1_misscheck.py
