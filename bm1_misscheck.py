@@ -87,6 +87,105 @@ def board_alerts():
     return rows
 
 
+def _p2(a, b):
+    return None if not a or not b else 100 * (1 / a) / (1 / a + 1 / b)
+
+
+def feedcmp(eid, snaps, lg, aw, hw, market, side, t):
+    """Item 1, which feed is right (Dec 10): the same minutes in both feeds - Pinnacle's move and Hard Rock's lag at the
+    trigger, and when each feed last saw Hard Rock change. Times and point sizes only, no prices."""
+    import clv_ledger as cl
+    import fair_replay as fr
+    import hist_cache as hc
+    fx = fr.fixtures()
+    fid = next((k for k, f in fx.items() if f.get("lg") == lg and cl.tp(f.get("start"))
+                and abs((cl.tp(f["start"]) - t).total_seconds()) < 18 * 3600
+                and bm.words(aw) & (bm.words(f.get("n1")) | bm.words(f.get("n2")))
+                and bm.words(hw) & (bm.words(f.get("n1")) | bm.words(f.get("n2")))), None)
+    if not fid:
+        print("  FEEDS: no OddsPapi fixture for this game")
+        return
+    f = fx[fid]
+    h = hc.get_hist(fid, ["pinnacle", "hardrockbet"], cl.tp(f["start"]))
+    if isinstance(h, dict) and h.get("_error"):
+        print(f"  FEEDS: OddsPapi history unavailable ({h.get('_error')})")
+        return
+    mk = json.load(open(cl.MKFILE))["m"]
+    pin, hrb = cl.book_markets(h, "pinnacle") or {}, cl.book_markets(h, "hardrockbet") or {}
+    home_is_1 = bool(bm.words(hw) & bm.words(f.get("n1")))
+    mins = [t - timedelta(minutes=m) for m in range(40, -11, -1)]
+
+    def papi(book, mid, oa, ob):
+        sa = fr.Ser(fr.series(((book.get(mid) or {}).get("outcomes") or {}).get(oa) or {}))
+        sb = fr.Ser(fr.series(((book.get(mid) or {}).get("outcomes") or {}).get(ob) or {}))
+        out = {}
+        for m in mins:
+            a, b = sa.at(m), sb.at(m)
+            out[m] = _p2(a[1], b[1]) if a and b else None
+        return out
+
+    cands = []
+    for mid, (sid, typ, hcap, outs) in mk.items():
+        if sid != fr.SID[lg] or mid not in pin:
+            continue
+        nm = {v: k for k, v in outs.items()}
+        if market == "total" and typ == "totals" and "Over" in nm:
+            cands.append((("total", float(hcap)), mid, nm["Over"], nm["Under"]))
+        if market == "moneyline" and typ == "moneyline" and "1" in nm and "2" in nm:
+            a, b = (nm["1"], nm["2"]) if home_is_1 else (nm["2"], nm["1"])   # P(home), as the live parser keys it
+            cands.append((("moneyline",), mid, a, b))
+    live = {}
+    for tt, ev in snaps.get(eid, []):
+        live[tt.replace(second=0, microsecond=0)] = bm.parse_event(ev)
+    best = None
+    for key, mid, a, b in cands:
+        pp, hp = papi(pin, mid, a, b), papi(hrb, mid, a, b)
+        w = [pp[m] for m in mins if t - timedelta(minutes=30) <= m < t and pp[m] is not None]
+        if pp.get(t) is None or not w:
+            continue
+        mv = max(pp[t] - min(w), max(w) - pp[t])
+        if best is None or mv > best[0]:
+            best = (mv, key, pp, hp)
+    if not best:
+        print("  FEEDS: OddsPapi has no Pinnacle quote on this market at the trigger")
+        return
+    mv, key, pp, hp = best
+
+    def lv(book, m):
+        s_ = live.get(m.replace(second=0, microsecond=0)) or {}
+        e = (s_.get(book) or {}).get(key) if book == "pinnacle" else \
+            ((s_.get(bm.HR) or s_.get("hardrockbet_fl") or {}).get(key))
+        return None if not e else e.get("p")
+    lp = {m: lv("pinnacle", m) for m in mins}
+    lh = {m: lv("hr", m) for m in mins}
+    wl = [lp[m] for m in mins if t - timedelta(minutes=30) <= m < t and lp[m] is not None]
+    lmv = None if lp.get(t) is None or not wl else max(lp[t] - min(wl), max(wl) - lp[t])
+    sgn = 1 if (pp[t] - min(w for w in [pp[m] for m in mins if t - timedelta(minutes=30) <= m < t] if w is not None)) >= \
+        (max(w for w in [pp[m] for m in mins if t - timedelta(minutes=30) <= m < t] if w is not None) - pp[t]) else -1
+
+    def beh(pmap, hmap):
+        return None if pmap.get(t) is None or hmap.get(t) is None else (pmap[t] - hmap[t]) * sgn
+
+    def last_change(m_):
+        prev, last = None, None
+        for m in mins:
+            if m > t + timedelta(minutes=10):
+                break
+            v = m_.get(m)
+            if v is not None and prev is not None and abs(v - prev) >= 0.5:
+                last = m
+            if v is not None:
+                prev = v
+        return last
+    f_ = lambda x: "-" if x is None else f"{x:.2f}"
+    g_ = lambda x: "none in window" if x is None else x.strftime("%H:%MZ")
+    print(f"  FEEDS at line {key[1:] or 'ML'} (the line OddsPapi's Pinnacle moved most):")
+    print(f"    Pinnacle move into the trigger minute: OddsPapi {f_(mv)} pts | live feed {f_(lmv)} pts")
+    print(f"    Hard Rock behind Pinnacle at the trigger: OddsPapi {f_(beh(pp, hp))} | live feed {f_(beh(lp, lh))}")
+    print(f"    last Hard Rock change (0.5+ pts) up to +10 min: OddsPapi {g_(last_change(hp))} | live feed {g_(last_change(lh))}")
+    print(f"    last Pinnacle change (0.5+ pts) up to +10 min: OddsPapi {g_(last_change(pp))} | live feed {g_(last_change(lp))}")
+
+
 def main():
     alerts = board_alerts()
     print(f"bm1_misscheck: {len(TARGETS)} triggers; board alerts loaded {len(alerts)}")
@@ -163,6 +262,10 @@ def main():
             print(f"  biggest live Pinnacle move on this market in the window: {best[0]:.2f} pts at {best[1]:%H:%MZ} "
                   f"(line {best[2][1:] or 'ML'}; Hard Rock quoting it: {best[3]}; behind: "
                   f"{'-' if best[4] is None else f'{best[4]:.2f}'}; side {best[5]})")
+        try:
+            feedcmp(eid, snaps, lg, aw, hw, market, side, t)
+        except Exception as ex:
+            print(f"  FEEDS: comparison failed ({type(ex).__name__}: {str(ex)[:80]})")
         trig = sorted(v for v in verdicts if v.startswith("WOULD"))
         rest = sorted({v.split(" (had")[0] for v in verdicts if not v.startswith("WOULD")})
         print("  live verdicts: " + ("; ".join(trig[:2] + rest) or "none"))
