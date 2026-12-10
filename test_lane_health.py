@@ -62,6 +62,7 @@ def liq(books=("kalshi", "novig", "prophetx"), t=None):
 
 def window(age=3, problems=(), paper=(), state="EVALUATING", t=None):
     return {"written_utc": Z((t or NOW) - timedelta(minutes=age)), "state": state, "watched": 8, "evaluations": 240,
+            "pinnacle_newest_update_min": 1, "hardrock_newest_update_min": 2,
             "problems": list(problems), "paper": list(paper)}
 
 
@@ -112,6 +113,22 @@ ev = good(); ev["bm1_window"] = window(age=25)
 ok("BM1 watcher silent 25 min: FAILED (not reporting)", st(ev, "BM1")["state"] == lh.FAILED)
 ev = good(); ev["bm1_window"] = window(age=15)
 ok("BM1 window 15 min old: UNVERIFIED", st(ev, "BM1")["state"] == lh.UNVERIFIED)
+ev = good(); ev["bm1_window"] = dict(window(), pinnacle_newest_update_min=None)
+ok("BM1 window with no measured Pinnacle update time: UNVERIFIED (fresh data not evidenced)",
+   st(ev, "BM1")["state"] == lh.UNVERIFIED)
+w_ = bm.new_window()
+w_.update(calls=10, snaps=10, pin_lines=40, shared_lines=20, evals=30, games_with_both={"a"})
+b_, d_ = bm.window_health(w_, 10, True, NOW)
+ok("watcher: odds polled but no provider update time = 'freshness not measured'",
+   [k for k, _ in d_] == ["unmeasured Pinnacle", "unmeasured Hard Rock"], d_)
+doc_ = bm.window_doc(b_, d_, {}, 10, NOW)
+ok("...published as UNVERIFIED evidence, not as a degraded book", all(p["sev"] == "unver" for p in doc_["problems"])
+   and doc_["state"].startswith("EVALUATING (freshness not measured)"), doc_)
+d0 = {"id": "e1", "bookmakers": [{"key": "pinnacle", "markets": [{"key": "totals", "last_update": Z(NOW - timedelta(minutes=3)),
+                                                                   "outcomes": []}]}]}
+w1 = bm.new_window()
+bm.window_note(w1, d0, "NHL", {}, {}, NOW, "e1")
+ok("provider update time read from the MARKET when the bookmaker has none", w1["pin_lu"] == NOW - timedelta(minutes=3), w1)
 ev = good(); ev["novig_snap_age_min"] = 45.0
 r = st(ev, "BM1")
 ok("Novig home runner silent 45 min: DEGRADED, book Novig", r["state"] == lh.DEGRADED and r["causes"][0]["book"] == "Novig", r)

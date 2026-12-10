@@ -196,8 +196,11 @@ def bm1_causes(ev, now):
                   code="bm1 silent")], []
     if a > BM1_WINDOW_UNVERIFIED_MIN:
         return [C("unver", f"the BM1 watcher's newest window is {a:.0f} min old", code="bm1 window")], []
-    out = [C("fail" if p.get("sev") == "fail" else "degr", p.get("text") or "", book=p.get("book"),
+    out = [C(p.get("sev") if p.get("sev") in ("fail", "unver") else "degr", p.get("text") or "", book=p.get("book"),
              market=p.get("market"), code=p.get("code")) for p in (w.get("problems") or []) if isinstance(p, dict)]
+    if w.get("watched") and (w.get("pinnacle_newest_update_min") is None or w.get("hardrock_newest_update_min") is None) \
+            and not any(c["code"].startswith("unmeasured") for c in out):
+        out.append(C("unver", "price freshness not measured in the newest window", code="unmeasured freshness"))
     paper = [p.get("text") for p in (w.get("paper") or []) if isinstance(p, dict)]
     return out, paper
 
