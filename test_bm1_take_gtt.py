@@ -40,14 +40,16 @@ ok("12 min to the start -> the window ends 5 min before it (7 min)",
 late = dict(P, start_utc=(NOW + timedelta(minutes=9)).strftime("%Y-%m-%dT%H:%M:%SZ"))
 ok("9 min to the start -> under Novig's 5-minute GTT minimum -> fill-or-kill",
    ex.bm1_take_ttl_ms(late, C104, NOW) is None)
-ok("other lanes are unchanged (fill-or-kill)",
+ok("bm1_take_ttl_ms answers for BM1 only (other lanes: novig_take_ttl_ms, test_novig_take_gtt.py)",
    all(ex.bm1_take_ttl_ms(dict(P, source=s), C104, NOW) is None for s in ("rules", "board", "k12", "dogs", "r1")))
+ok("novig_take_ttl_ms routes a BM1 play to the BM1 rule",
+   ex.novig_take_ttl_ms({"play": P, "live": {"lane": "bm1"}}, C104, NOW) == ex.bm1_take_ttl_ms(P, C104, NOW))
 ok("a re-post round is a bid already (rest_bid), never this path", ex.bm1_take_ttl_ms(dict(P, bm1_round=1), C104, NOW) is None)
 ok("no fair on the play -> fill-or-kill (never guessed)", ex.bm1_take_ttl_ms(dict(P, bm1_fair_dec=None), C104, NOW) is None)
 ok("no start -> fill-or-kill", ex.bm1_take_ttl_ms(dict(P, start_utc=None), C104, NOW) is None)
 ok("unreadable limit -> fill-or-kill", ex.bm1_take_ttl_ms(P, "x", NOW) is None and ex.bm1_take_ttl_ms(P, 0, NOW) is None)
 ok("the Novig take passes the GTT life to novig_place",
-   "_gtt = bm1_take_ttl_ms(p, limit_cost)" in SRC
+   "_gtt = novig_take_ttl_ms(r, limit_cost)" in SRC
    and 'novig_place(ids["outcome_id"], limit_cost, count * 100, label, _gtt, derive_key(p) or "")' in SRC)
 ok("the sent note says what happens (fills now, the rest rests to 5 min before the start)",
    "the rest RESTS at this price until" in SRC and "(5 min before the start; Peter, Dec 10)" in SRC)
