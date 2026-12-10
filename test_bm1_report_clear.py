@@ -16,7 +16,7 @@ def ok(name, cond, got=""):
 
 
 BASE = "NHL|Nashville Predators @ Vancouver Canucks|side|Nashville Predators"
-X = {"label": "NHL Nashville Predators @ Vancouver Canucks | Nashville Predators ML -270", "avg_price": -270}
+X = {"label": "NHL Nashville Predators @ Vancouver Canucks | Nashville Predators ML -270", "avg_price": "0.73"}
 FLAG = {"utc": "2026-12-10T14:21:26Z", "league": "NHL", "game": "Nashville Predators @ Vancouver Canucks",
         "market": "moneyline", "side": "Nashville Predators", "line": None, "hr_price": -303, "fair_price": -263,
         "status": "to_bot", "start_utc": "2026-12-11T02:10:00Z"}
@@ -50,8 +50,19 @@ ok("nothing on file anywhere -> 'not on file', never guessed",
 sp = ex.bm1_report_head({"label": "NFL A @ B | San Francisco 49ers +1.5 -100"}, "NOVIG NO FILL", 0, "x", rows=[], flags=[])
 ok("a spread keeps its number, loses only the price", "BET: San Francisco 49ers +1.5 - nothing was bet" in sp, sp)
 SRC = open("executor.py", encoding="utf-8").read()
-ok("fill line reads risk / to win, not cost / total payout",
-   "FILLED {'IN FULL' if q and fq >= q else 'PART'}" in SRC and 'f" - risk ${_cost:,.2f} to win ${pay - _cost:,.2f}"' in SRC)
+# Dec 10 (Peter: "I WANT FILL 1ST" / "MOST IMPORTANT INFO 1ST ALWAYS")
+FL = ex.novig_fill_line(X, 36100, 36100, 263.53, 0.73)
+ok("the fill line: what, price, risk and to-win",
+   FL == "FILLED IN FULL: Nashville Predators ML at -270 on Novig - risk $263.53 to win $97.47", FL)
+ok("a part fill says PART", ex.novig_fill_line(X, 10000, 36100, 73.0, 0.73).startswith("FILLED PART: "))
+hf = ex.bm1_report_head(X, "NOVIG FILLED", 36100, BASE, rows=[JOURNAL], flags=[FLAG], fill_line=FL).splitlines()
+ok("BM1: the fill is line 2, right under the status heading", hf[0] == ex.BM1_HEAD["filled"] and hf[1] == FL, hf[:2])
+ok("BM1: then GAME, then the four price lines in order",
+   hf[2].startswith("GAME: ") and [x.split(":")[0] for x in hf[3:]] == ["ALERT PRICE", "FAIR PRICE", "BEST AVAILABLE", "STATUS"], hf)
+NR = __import__("inspect").getsource(ex.novig_reports)
+ok("other lanes: the fill is the FIRST line, with the lane tag", 'msg = f"{_ltag} {_fill}\\n" + msg' in NR)
+ok("BM1 gets the fill line in its header", "bm1_report_head(x, head, fq, _base, fill_line=_fill)" in NR)
+ok("the contracts detail stays in the body", 'msg += (f"\\n{fq:,} of {q:,} contracts"' in NR)
 ok("an open BM1 take says it rests to 5 min before the start", "BM1 take: the rest rests at this price until 5 min" in SRC)
 
 print(f"\n{len(OK)} passed, {len(BAD)} failed")

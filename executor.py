@@ -8676,7 +8676,20 @@ def bm1_flag_for(base, flags=None):
     return best
 
 
-def bm1_report_head(x, head, fq, base, rows=None, flags=None):
+def bet_name(label):
+    """'Nashville Predators ML' from 'NHL Nashville Predators @ Vancouver Canucks | Nashville Predators ML -270'."""
+    return re.sub(r"\s[+-]\d{3,}$", "", str(label or "").split(" | ")[-1].split(" (")[0])
+
+
+def novig_fill_line(x, fq, q, cost, ap):
+    """Dec 10 (Peter: "I WANT FILL 1ST" / "MOST IMPORTANT INFO 1ST ALWAYS"): the one line that says what filled, at
+    what price, for how much - the line a fill report leads with."""
+    pay = fq / 100
+    return (f"FILLED {'IN FULL' if q and fq >= q else 'PART'}: {bet_name(x.get('label'))}"
+            + (f" at {lm.american(ap):+d}" if ap else "") + f" on Novig - risk ${cost:,.2f} to win ${pay - cost:,.2f}")
+
+
+def bm1_report_head(x, head, fq, base, rows=None, flags=None, fill_line=None):
     """The heading, BET / GAME lines and ALERT / FAIR / BEST AVAILABLE / STATUS lines for a BM1 Novig result.
 
     Prices come from the order's own ledger row (bm1_alert, bm1_fair, bm1_best, bm1_bid). Dec 10 (Peter, on the
@@ -8696,7 +8709,7 @@ def bm1_report_head(x, head, fq, base, rows=None, flags=None):
         row, jr = {}, {}
     fg = bm1_flag_for(base, flags) if row.get("bm1_alert") is None or row.get("bm1_fair") is None else {}
     kind = ("filled" if fq and fq > 0 else "none" if head == "NOVIG NO FILL" else "working")
-    nm = re.sub(r"\s[+-]\d{3,}$", "", str(x.get("label") or "").split(" | ")[-1].split(" (")[0])   # the bet, price apart
+    nm = bet_name(x.get("label"))   # the bet, price apart
     lab = str(x.get("label") or "")
     game = lab.split(" | ")[0] if " | " in lab else (fg.get("game") or "")
     st_t = iso_t(row.get("start_utc") or jr.get("start_utc") or fg.get("start_utc"))
@@ -8723,8 +8736,8 @@ def bm1_report_head(x, head, fq, base, rows=None, flags=None):
         b_line = "BEST AVAILABLE: not on file"
     st = {"filled": "BOT FILLED on Novig", "none": "NO PLAY - the Novig order ended with nothing filled",
           "working": "BOT ORDER WORKING on Novig (or its status is not confirmed yet - do not bet it by hand)"}[kind]
-    px = f" {int(ap):+d}" if (kind == "filled" and ap) else ""
-    bet = {"filled": f"BET: {nm}{' at' + px if px else ''} on Novig - THE BOT HAS IT, nothing for you to do",
+    px = (f" {lm.american(ap):+d}" if 0 < ap < 1 else f" {int(ap):+d}") if (kind == "filled" and ap) else ""
+    bet = {"filled": fill_line or f"BET: {nm}{' at' + px if px else ''} on Novig - THE BOT HAS IT, nothing for you to do",
            "none": f"BET: {nm} - nothing was bet", "working": f"BET: {nm} on Novig - the bot's order"}[kind]
     when = f", starts {st_t.astimezone(lm.ET).strftime('%-I:%M %p ET %a')}" if st_t else ""
     return "\n".join([
@@ -8938,11 +8951,17 @@ def novig_reports():
             # carried the lane because they print row["key"], which is lane-prefixed.
             # The registry carries the lane; the runner's play_key does not (see lane_lookup).
             _base = lane_strip(str(x.get('play_key') or ''))
-            msg = f"[{_lanes.get(_base) or lane_from_key(x.get('play_key'))}] {head}: {x.get('label') or ''}"
+            _ltag = f"[{_lanes.get(_base) or lane_from_key(x.get('play_key'))}]"
+            msg = f"{_ltag} {head}: {x.get('label') or ''}"
+            # Dec 10 (Peter: "I WANT FILL 1ST" / "MOST IMPORTANT INFO 1ST ALWAYS"): a fill leads with what filled, the
+            # price and risk / to win - right under the BM1 status heading, or as the first line in every other lane.
+            _fill = (novig_fill_line(x, fq, q, cost if cost is not None else fq * c / 100, ap) if fq > 0 else None)
+            if _fill and not _is_bm1:
+                msg = f"{_ltag} {_fill}\n" + msg
             if _is_bm1 and not _mute_nofill and bm1_nofill_manual(x, head, fq, _base):
                 _mute_nofill = True   # Dec 7 (Peter: "MAKE IT SAY MANUAL"): the MANUAL PLAY alert went out instead
             if _is_bm1:   # Dec 7 (Peter): the status heading and the four price lines lead every BM1 alert
-                msg = bm1_report_head(x, head, fq, _base) + "\n" + msg
+                msg = bm1_report_head(x, head, fq, _base, fill_line=_fill) + "\n" + msg
             # Nov 19 (Peter, priority 3): "Trigger, order, delayed fill and final grade must share
             # the same actual play ID." This message carried the VENUE order id and no xpid at all,
             # so a delayed fill could not be tied to the trigger that caused it. pid() is computed
@@ -8959,13 +8978,8 @@ def novig_reports():
             # whose body contradicts its own headline is the thing this whole task is about.
             # One producer, so they cannot drift apart again.
             _asked_line = f"\nlimit {lm.american(c):+d}, ${q * c / 100:,.2f} requested"
-            if fq > 0:
-                pay = fq / 100
-                _cost = cost if cost is not None else fq * c / 100
-                # Dec 10 (Peter: "MAKE TELEGRAM CLEAR"): risk and to-win, not cost and total payout
-                msg += (f"\nFILLED {'IN FULL' if q and fq >= q else 'PART'}: {fq:,} of {q:,} contracts"
-                        + (f" at avg {lm.american(ap):+d}" if ap else "")
-                        + f" - risk ${_cost:,.2f} to win ${pay - _cost:,.2f}")
+            if fq > 0:   # the headline fill line is at the top (_fill); the detail stays here
+                msg += (f"\n{fq:,} of {q:,} contracts" + (f" at avg {lm.american(ap):+d}" if ap else ""))
             elif head == "NOVIG NO FILL":
                 msg += (_asked_line + f"; venue confirms zero matched quantity ({st})"
                         + (f", read from the {x['fill_read_src']}" if x.get("fill_read_src") else ""))
