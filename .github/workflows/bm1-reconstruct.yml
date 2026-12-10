@@ -1,0 +1,38 @@
+name: bm1-reconstruct
+# Dec 10 (Peter, priority 1): BM1 reconstructed on the LIVE feed - every archived minute (bm1-odds artifacts) replayed
+# through the watcher's own trigger code, compared with the corrected OddsPapi backtest on the same games, graded at
+# the price the live feed showed. Read-only; dispatch only; free /historical-odds calls only. Log: no stakes, no dollars.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: bm1-reconstruct
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q cryptography
+      - name: Backtest flags on the live period (corrected OddsPapi backtest, livecmp)
+        continue-on-error: true
+        env:
+          ODDSPAPI_FREE_KEY: ${{ secrets.ODDSPAPI_FREE_KEY }}
+          ODDSPAPI_FREE_KEY2: ${{ secrets.ODDSPAPI_FREE_KEY2 }}
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+          HCACHE_DIR: frcache
+          VER_PART: livecmp
+          LIVECMP_DUMP: bt_flags.json
+        run: python -u hr_lag_verify.py
+      - name: Replay the live feed and compare
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+          LIVECMP_DUMP: bt_flags.json
+        run: python -u bm1_reconstruct.py
