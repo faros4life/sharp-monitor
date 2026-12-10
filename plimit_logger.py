@@ -304,7 +304,7 @@ def main():
              f"JUDGED {len(j)} (interim at 25, verdict at 50).")
     jc = [e for e in j if e.get("clv_cents") is not None]
     if jc:
-        L.append(f"  judged with a close: {len(jc)}, avg CLV {sum(e['clv_cents'] for e in jc) / len(jc):+.2f}c, beat close {sum(1 for e in jc if e['clv_cents'] > 0)}/{len(jc)}")
+        L.append(f"  judged with a close: {len(jc)}, avg economic CLV {sum(e['clv_cents'] for e in jc) / len(jc):+.2f}c, beat close {sum(1 for e in jc if e['clv_cents'] > 0)}/{len(jc)}")
     L += ["", "LATEST Q1 EVENTS (newest 15):"]
     for e in sorted(q1, key=lambda e: e["t"])[-15:][::-1]:
         L.append(f"  {e['league']} {e['game']} | {e['book']} {e['type']} {e['team']} {e['line']} | {e['event']} {e['move_pct']:+.0f}% "
@@ -314,7 +314,7 @@ def main():
     for e in sorted(j, key=lambda e: e["t"])[-10:][::-1]:
         L.append(f"  {e['league']} {e['game']} | {e['type']} player {e['player_id']} {e['side']} {e['line']} | cut {e['cut_pct']:.0f}% "
                  f"base {e['base_first']}->{e['base_cut']} | {e['mins_before']} min pre-start | {e['am_cut']:+d}"
-                 + (f", CLV {e['clv_cents']:+.2f}c" if e.get('clv_cents') is not None else ""))
+                 + (f", economic CLV {e['clv_cents']:+.2f}c" if e.get('clv_cents') is not None else ""))
     L += ["", f"OddsPapi calls this run: {len(CALLS)} ({sum(1 for p, _ in CALLS if p != '/historical-odds')} billable); billable this month "
               f"{st['billable'].get(now.strftime('%Y-%m'), 0)}."]
     def _b(e):

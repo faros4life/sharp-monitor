@@ -1777,7 +1777,7 @@ def write_page(alerts, n, stats):
              f"Updated {n.astimezone(ET).strftime('%a %b %-d, %-I:%M %p ET')}. {stats}", "",
              "New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. "
              "**Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. "
-             "**CLV** = cents the exchange price moved toward this side before the game.", ""]
+             "**Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.", ""]
     for a in alerts:   # Oct 25 regrade: resulted plays that never had a real pregame close read (in-game reads)
         if a.get("result") in ("W", "L", "P") and a.get("close_price") is None:
             a["artifact"] = "no_pregame_close"
@@ -1792,7 +1792,7 @@ def write_page(alerts, n, stats):
     if fd:
         lines += [f"**Fade (paper, betting against the print):** {sum(1 for a in fd if a['fade_units'] > 0)}-"
                   f"{sum(1 for a in fd if a['fade_units'] < 0)} ({sum(a['fade_units'] for a in fd):+.2f}u flat, after fees)", ""]
-    lines += ["| Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |",
+    lines += ["| Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |",
               "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for a in alerts[:200]:
         t = datetime.fromisoformat(a["alerted_utc"].replace("Z", "+00:00")).astimezone(ET).strftime("%b %-d %-I:%M%p")

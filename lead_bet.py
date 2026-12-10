@@ -421,7 +421,7 @@ def main():
             ua, ub = st.mean(U(A)), st.mean(U(B))
             tag = f"  halves {ua:+.3f} / {ub:+.3f}" + ("   <= POSITIVE IN BOTH" if ua > 0 and ub > 0 else "")
         print(f"  {label:26s} n {len(xs):5d}  u/play {m:+.3f} [{m - 1.96 * se:+.3f},{m + 1.96 * se:+.3f}]  "
-              f"total {sum(u):+.1f}u  CLV {st.mean(cv) if cv else float('nan'):+.2f}%{tag}{games_tag(xs, u)}")
+              f"total {sum(u):+.1f}u  economic CLV {st.mean(cv) if cv else float('nan'):+.2f}%{tag}{games_tag(xs, u)}")
 
     def games_tag(xs, u):
         # Dec 5 (Muse's verification item 1): one game can carry several bets (spread, total, ML, alt lines, both

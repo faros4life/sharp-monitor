@@ -1012,7 +1012,7 @@ def grade():
         st = score([(placed[gkey(x)]["net_dec"], res.get(gkey(x))) for x in pl])
         cs = [c for c in (cl(x, placed[gkey(x)]["net_dec"]) for x in pl) if c is not None]
         print(f"  {label:16s} flags {len(xs):3d} -> pushed {len(pu):3d} -> placed {len(pl):3d} (passed {np_})  {st}  "
-              f"CLV {(f'{sum(cs) / len(cs):+.1f}%' if cs else '-')} (priced {len(cs)} of {len(pl)})")
+              f"economic CLV {(f'{sum(cs) / len(cs):+.1f}%' if cs else '-')} (priced {len(cs)} of {len(pl)})")
         return pl
 
     print(f"{LANE} SCORECARD (separate; 1u = target net profit; placed plays at the actual after-fee price)")
@@ -1202,8 +1202,8 @@ def pricing_split(rows, placed, res, close):
             mm = [c for c in (clv(r.get("fair_dec"), (close.get(gkey(r)) or {}).get("p_side")) for r, d in xs)
                   if c is not None]
             return (f"{score([(d, res.get(gkey(r))) for r, d in xs])}; "
-                    f"econ CLV {(f'{sum(ec) / len(ec):+.2f}%' if ec else '-')}, "
-                    f"market CLV {(f'{sum(mm) / len(mm):+.2f}%' if mm else '-')}, "
+                    f"economic CLV {(f'{sum(ec) / len(ec):+.2f}%' if ec else '-')}, "
+                    f"market-movement CLV {(f'{sum(mm) / len(mm):+.2f}%' if mm else '-')}, "
                     f"beat close {(f'{100 * sum(1 for c in ec if c > 0) / len(ec):.0f}%' if ec else '-')} "
                     f"(priced {len(ec)} of {len(xs)})")
         h = len(items) // 2
