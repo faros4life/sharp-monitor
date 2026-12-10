@@ -1,6 +1,236 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-10T13:20:35Z",
+   "base_depth": 46641,
+   "best_price": 0.7728,
+   "best_price_american": -340,
+   "best_price_book": "kalshi",
+   "bid_improved": false,
+   "bid_improved_at_pending": true,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.76,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-10",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": -1334,
+     "new_this_side": 45337,
+     "other_side": 10273,
+     "other_side_all_levels": 54432,
+     "ratio": 3.6,
+     "this_side": 36484,
+     "this_side_all_levels": 230409
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 65836.62,
+    "volume_24h_fp": 28659.33,
+    "volume_fp": 87252.65
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 39060.82,
+    "volume_24h_fp": 6653.19,
+    "volume_fp": 58411.82
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 26775.8,
+    "volume_24h_fp": 22006.14,
+    "volume_fp": 28840.829999999998
+   },
+   "fade_price": 0.25,
+   "first_seen_utc": "2026-12-10T13:10:25Z",
+   "game": "Sakamoto vs Basile",
+   "game_surge_books": [
+    "kalshi"
+   ],
+   "game_x": 5.3,
+   "key": "kalshi|KXATPMATCH-26DEC10SAKBAS|ml|0",
+   "lead_min": 159,
+   "league": "TENNIS",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 45337,
+   "new_x": 6.28,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 65836.62,
+      "volume_24h_fp": 28659.33,
+      "volume_fp": 87252.65
+     },
+     "game_normal": 43486,
+     "game_x": 5.3,
+     "normal": 7222,
+     "now": 230409,
+     "type": "ML",
+     "x": 31.9
+    }
+   },
+   "norm_ready_books": 1,
+   "paper_only": true,
+   "price": 0.76,
+   "price_american": -317,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.77,
+   "prices_by_book": {},
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXATPMATCH-26DEC10SAKBAS-SAK"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "no_match",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Sakamoto",
+   "side_label": "Sakamoto",
+   "size_x": 31.9,
+   "start_source": "kalshi",
+   "start_utc": "2026-12-10T16:00:00Z",
+   "surge_books": [
+    "kalshi"
+   ],
+   "teams": [
+    "Sakamoto",
+    "Basile"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-12-10T13:20:35Z",
+   "base_depth": 47991,
+   "best_price": 0.54,
+   "best_price_american": -117,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.54,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-10",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": -5931,
+     "new_this_side": 25429,
+     "other_side": 23547,
+     "other_side_all_levels": 56250,
+     "ratio": 2.0,
+     "this_side": 46705,
+     "this_side_all_levels": 74396
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "J. Kumstat (0)",
+     "price": 0.54,
+     "this_side": 1809
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 32975.33,
+    "volume_24h_fp": 40403.68000000001,
+    "volume_fp": 42052.619999999995
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 1648.94,
+    "volume_24h_fp": 9603.49,
+    "volume_fp": 1648.94
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 31326.39,
+    "volume_24h_fp": 30800.19,
+    "volume_fp": 40403.68000000001
+   },
+   "fade_price": 0.47,
+   "first_seen_utc": "2026-12-10T13:10:25Z",
+   "game": "Kouame vs Kumstat",
+   "game_surge_books": [],
+   "game_x": 1.56,
+   "key": "kalshi|KXATPMATCH-26DEC10KOUKUM|ml|1",
+   "lead_min": 49,
+   "league": "TENNIS",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 25429,
+   "new_x": 3.52,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 32975.33,
+      "volume_24h_fp": 40403.68000000001,
+      "volume_fp": 42052.619999999995
+     },
+     "game_normal": 47776,
+     "game_x": 1.56,
+     "normal": 7222,
+     "now": 74396,
+     "type": "ML",
+     "x": 10.3
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 559436.0,
+      "volume": 576816.0
+     },
+     "game_normal": 2679,
+     "game_x": 0.79,
+     "normal": 1386,
+     "now": 2110,
+     "type": "ML",
+     "x": 1.52
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": true,
+   "price": 0.54,
+   "price_american": -117,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.53,
+   "prices_by_book": {},
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXATPMATCH-26DEC10KOUKUM-KUM"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Kumstat",
+   "side_label": "Kumstat",
+   "size_x": 10.3,
+   "start_source": "novig",
+   "start_utc": "2026-12-10T14:10:00Z",
+   "surge_books": [
+    "kalshi"
+   ],
+   "teams": [
+    "Kouame",
+    "Kumstat"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-10T06:20:32Z",
    "base_depth": 52761,
    "best_price": 0.73,
@@ -52,9 +282,9 @@
     "volume_fp": 97.88
    },
    "ex_stats_close": {
-    "open_interest_fp": 2293.7,
-    "volume_24h_fp": 2218.85,
-    "volume_fp": 2323.29
+    "open_interest_fp": 2361.7,
+    "volume_24h_fp": 2232.29,
+    "volume_fp": 2391.29
    },
    "ex_stats_first": {
     "open_interest_fp": 680.9399999999999,
