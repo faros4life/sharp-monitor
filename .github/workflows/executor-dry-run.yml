@@ -63,6 +63,16 @@ jobs:
     timeout-minutes: 30   # Oct 29: held-retry loop; Nov 1: up to 3 catch-up passes
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Dec 10 (Peter: "GO", item 2 - speed): checkout was 17 s of a ~100 s BM1 flag-to-order. The two moves.json
+          # files are 74 of the tree's 140 MB, and nothing in this job reads them (liquidity_monitor's silent moves
+          # log: "never on the board, lanes or executor"). Everything else is checked out as before; the catch-up
+          # passes' fetch + reset keep the same sparse patterns.
+          sparse-checkout: |
+            /*
+            !/liquidity/moves.json
+            !/liquidity-extra/moves.json
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
