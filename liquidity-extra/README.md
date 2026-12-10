@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 10, 6:40 PM ET. This run: 1 new, 0 not confirmed, 2 pending. Open alerts: 12.
+Updated Thu Dec 10, 6:50 PM ET. This run: 0 new, 2 not confirmed, 1 pending. Open alerts: 12.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 10 6:40PM | NCAAB | Vermont @ Merrimack | moneyline: Merrimack (0) | novig | $27k | -186 | ✅ kalshi |  | +0.0c |  | pending |
+| Dec 10 6:40PM | NCAAB | Vermont @ Merrimack | moneyline: Merrimack (0) | novig | $27k | -186 | ✅ kalshi |  | -1.5c |  | pending |
 | Dec 10 6:10PM | NCAAB | Iowa St. vs Iowa | moneyline: NOT Iowa St. | kalshi | $69k | +113 |  |  | +0.0c |  | pending |
 | Dec 10 6:00PM | NCAAB | UNC Asheville @ St. Thomas-Minnesota | moneyline: STMN (0) | novig | $30k | -545 |  |  | +0.0c |  | pending |
 | Dec 10 1:50PM | NCAAB | UNC Asheville vs St. Thomas | moneyline: St. Thomas | kalshi | $39k | -567 |  |  | -1.0c |  | pending |
