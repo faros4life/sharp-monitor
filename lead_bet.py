@@ -70,6 +70,24 @@ INPLAY = bool(os.environ.get("LB_INPLAY"))
 # drawn in order per game from a seeded generator; polls only 9:00-24:00 ET as the monitor does.
 SNAP_LEAD = bool(os.environ.get("LB_SNAP_LEAD"))
 SNAP_GAPS = [float(x) for x in (os.environ.get("LB_SNAP_GAPS", "") or "").split(",") if x.strip()]
+# Dec 10 (Peter, priority 3: "Exchange-driven price movement research"; Dec 10 ruling: Novig/Kalshi/ProphetX moves
+# researched as a separate PAPER-ONLY candidate). Every test above needs PINNACLE to move first. LB_EXFIRST asks the
+# question none of them asked: when an EXCHANGE moves and Pinnacle has NOT followed yet, is the stale price still
+# worth taking? Rules fixed before looking:
+#   * Leader: Novig, ProphetX or Kalshi (Polymarket US excluded - its mapping/staleness artifacts are documented
+#     above). Its own no-vig probability moves >= EX_MIN points inside 30 minutes, declared at the FIRST tick that
+#     reaches it (causal).
+#   * Pinnacle not yet following: at that tick Pinnacle has moved < PIN_STILL points toward the exchange move.
+#   * Bet FOLLOW_S later, pre-game only, at the target's own after-fee taker price, only if the target has also moved
+#     < PIN_STILL toward it. TARGET hr = Hard Rock; exchange = the best of the OTHER two leaders (no Polymarket US).
+#   * One bet per game+market+side (first trigger). Graded units at that price; economic CLV vs Pinnacle's close.
+#   * Splits reported, none chosen: consensus (another leader already >= 0.75 pts the same way), did Pinnacle follow
+#     within 30 minutes (LOOK-AHEAD, labelled - it explains, it cannot trigger), board money, edge vs fair at bet time.
+#   * Verdict: positive units in BOTH chronological halves at n >= 100 each, after fees. Otherwise noise.
+EXFIRST = bool(os.environ.get("LB_EXFIRST"))
+EX_MIN = float(os.environ.get("LB_EX_MIN", "") or "1.5")
+EX_LEADERS = ("novig.us", "prophetx", "kalshi")
+PIN_STILL = 0.5
 VEN = [v for v in fr.VENUES if v != "hardrockbet"]
 HR = "hardrockbet"
 _MK = None
@@ -157,6 +175,59 @@ def game(fid, f, lg, h, mkmap, start):
         hrb = books.get(HR)
         done = set()
         ctx.update(mid=mid, a=a, b=b, typ=typ, hcap=hcap, done=done)
+        if EXFIRST:
+            for v in EX_LEADERS:
+                lv_ = vs.get(v)
+                if not lv_ or len(lv_.p) < 2:
+                    continue
+                for i, (t, q) in enumerate(lv_.p):
+                    if t >= start:
+                        break
+                    j = bisect.bisect_left(lv_.t, t + WIN)
+                    mv = next((lv_.p[k] for k in range(i + 1, j) if abs(lv_.p[k][1] - q) >= EX_MIN), None)
+                    if not mv:
+                        continue
+                    tm, qm = mv
+                    tb = tm + timedelta(seconds=FOLLOW_S)
+                    if tb >= start:
+                        continue
+                    d = qm - q
+                    sg = 1 if d > 0 else -1
+                    p0, pm = ps.at(t), ps.at(tm)
+                    if p0 is None or pm is None or (pm - p0) * sg >= PIN_STILL:
+                        continue                       # Pinnacle already following: that is the tests above
+                    side = ("Over" if typ == "totals" else "1") if d > 0 else ("Under" if typ == "totals" else "2")
+                    oid = (a if d > 0 else b)
+                    key = (mid, side)
+                    if key in done:
+                        continue
+                    peers = 0
+                    for v2 in EX_LEADERS:
+                        if v2 != v and v2 in vs:
+                            a0, a1 = vs[v2].at(t), vs[v2].at(tm)
+                            if a0 is not None and a1 is not None and (a1 - a0) * sg >= 0.75:
+                                peers += 1
+                    pick = None
+                    for tv in ([HR] if TARGET == "hr" else [x for x in EX_LEADERS if x != v]):
+                        if tv not in vs or not books.get(tv):
+                            continue
+                        b0, b1 = vs[tv].at(t), vs[tv].at(tb)
+                        if b0 is None or b1 is None or (b1 - b0) * sg >= PIN_STILL:
+                            continue                   # the target already moved: nothing stale to take
+                        tp_ = ser(books[tv], mid, oid).at(tb)
+                        if not tp_:
+                            continue
+                        nt = cs.net_dec(fr.VENUES[tv], tp_[1], maker=False, league=lg)
+                        if pick is None or nt > pick[0]:
+                            pick = (nt, tv, (qm - b1) * sg)
+                    if pick is None:
+                        continue
+                    ctx["t0"] = t
+                    emit(pick, (tm, qm), d, side, oid, key, v, abs(d))
+                    p30 = ps.at(tm + WIN)
+                    bets[-1].update(peers=peers, pin_moved_at_trigger=round((pm - p0) * sg, 2),
+                                    pin_follow_30m=None if p30 is None else round((p30 - pm) * sg, 2))
+            continue
         if SNAP_S > 0:
             t0 = max(pp[0][0], start - timedelta(hours=24))
             snaps = []
@@ -438,6 +509,29 @@ def main():
         se = (sum((tot[k] - m * cnt[k]) ** 2 for k in tot) * G / (G - 1)) ** .5 / n
         return f"  games {G} (clustered [{m - 1.96 * se:+.3f},{m + 1.96 * se:+.3f}])"
 
+    if EXFIRST:
+        print(f"\nEXCHANGE MOVES FIRST, PINNACLE NOT YET: leader {'/'.join(EX_LEADERS)} >= {EX_MIN} pts in 30 min, "
+              f"Pinnacle < {PIN_STILL} pts toward it; bet " + ("Hard Rock" if TARGET == "hr" else "the best other leader")
+              + f" {FOLLOW_S:g}s later if it has not moved either. Units after fees; halves split at {mid[:10]}")
+        line(g, "all")
+        print("  consensus (another leader >= 0.75 pts the same way at the trigger)")
+        line([x for x in g if x.get("peers", 0) == 0], "   leader alone")
+        line([x for x in g if x.get("peers", 0) >= 1], "   1+ other leader agrees")
+        print("  did Pinnacle follow within 30 min (LOOK-AHEAD - explains the result, cannot be a trigger)")
+        fl = [x for x in g if x.get("pin_follow_30m") is not None]
+        line([x for x in fl if x["pin_follow_30m"] >= 1.0], "   Pinnacle followed >= 1 pt")
+        line([x for x in fl if -1.0 < x["pin_follow_30m"] < 1.0], "   Pinnacle held")
+        line([x for x in fl if x["pin_follow_30m"] <= -1.0], "   Pinnacle went the other way")
+        if fl:
+            print(f"   share of triggers Pinnacle followed >= 1 pt: {100 * sum(1 for x in fl if x['pin_follow_30m'] >= 1) / len(fl):.1f}%"
+                  f" (n {len(fl)})")
+        print("  size of the exchange move")
+        for lo, hi in ((1.5, 3), (3, 5), (5, 1e9)):
+            line([x for x in g if lo <= x["lead_pts"] < hi], f"   move {lo}-{hi if hi < 1e9 else '+'} pts")
+        print("  hours before start at the bet")
+        for lo, hi in ((0, 1), (1, 4), (4, 12), (12, 1e9)):
+            line([x for x in g if lo <= (cl.tp(x["start_utc"]) - cl.tp(x["move_utc"])).total_seconds() / 3600 < hi],
+                 f"   {lo}-{hi if hi < 1e9 else '+'}h")
     print("\nBETTING " + ("HARD ROCK" if TARGET == "hr" else "THE BEST LAGGING EXCHANGE") + " BEHIND THE MOVE")
     line(g, "all")
     if TARGET != "hr":

@@ -49,11 +49,13 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ inputs.which == 'lone' && secrets.GMAIL_APP_PASSWORD || '' }}
           REPLAY_FROM: ${{ inputs.replay_from }}
           REPLAY_PER_LEAGUE: ${{ inputs.per_league }}
-          LB_TARGET: ${{ (inputs.which == 'leadx' || inputs.which == 'snapx') && 'exchange' || 'hr' }}
+          LB_TARGET: ${{ (inputs.which == 'leadx' || inputs.which == 'snapx' || inputs.which == 'exfirstx') && 'exchange' || 'hr' }}
+          # Dec 10: exfirst / exfirstx = an exchange moves first and Pinnacle has not followed yet (paper research)
+          LB_EXFIRST: ${{ startsWith(inputs.which, 'exfirst') && '1' || '' }}
           # Dec 5: snaphr / snapx = what the 5-minute live monitor can see (5-min snapshots, price taken 3 min later)
           LB_SNAP_S: ${{ startsWith(inputs.which, 'snap') && '300' || '' }}
           LB_FOLLOW_S: ${{ startsWith(inputs.which, 'snap') && '180' || '' }}
           # Dec 5: VALUE LAB verification package for the Hard Rock lag test (verifytick / verifysnap)
           CLV_DEEP: ${{ inputs.which == 'clvlane' && 'NBA total' || '' }}
           VER_PART: ${{ inputs.which == 'verifysnap' && 'snap' || (inputs.which == 'verifyfast' && 'fast' || (inputs.which == 'verifycausal' && 'causal' || (inputs.which == 'verifypath' && 'path' || (inputs.which == 'verifypathall' && 'pathall' || (inputs.which == 'verifybreak' && 'pathbreak' || (inputs.which == 'verifymlspr' && 'mlspread' || (inputs.which == 'verifynhlpl' && 'nhlpl' || (inputs.which == 'verifybm1gate' && 'bm1gate' || (inputs.which == 'verifylivecmp' && 'livecmp' || 'tick'))))))))) }}
-        run: python -u ${{ inputs.which == 'boardverify' && 'board_match_verify.py' || (inputs.which == 'lone' && 'lone_offer.py' || (inputs.which == 'clvlane' && 'clv_by_lane.py' || (startsWith(inputs.which, 'verify') && 'hr_lag_verify.py' || (inputs.which == 'post' && 'post_sim.py' || (inputs.which == 'open' && 'open_drift.py' || (inputs.which == 'leadbet' && 'lead_bet.py' || (inputs.which == 'arb' && 'arb_scan.py' || (inputs.which == 'respected' && 'respected.py' || (inputs.which == 'calib' && 'calibrate.py' || ((inputs.which == 'leadx' || startsWith(inputs.which, 'snap')) && 'lead_bet.py' || (inputs.which == 'pinmoves' && 'pin_moves.py' || 'lead_lag.py'))))))))))) }}
+        run: python -u ${{ inputs.which == 'boardverify' && 'board_match_verify.py' || (inputs.which == 'lone' && 'lone_offer.py' || (inputs.which == 'clvlane' && 'clv_by_lane.py' || (startsWith(inputs.which, 'verify') && 'hr_lag_verify.py' || (inputs.which == 'post' && 'post_sim.py' || (inputs.which == 'open' && 'open_drift.py' || (inputs.which == 'leadbet' && 'lead_bet.py' || (inputs.which == 'arb' && 'arb_scan.py' || (inputs.which == 'respected' && 'respected.py' || (inputs.which == 'calib' && 'calibrate.py' || ((inputs.which == 'leadx' || startsWith(inputs.which, 'snap') || startsWith(inputs.which, 'exfirst')) && 'lead_bet.py' || (inputs.which == 'pinmoves' && 'pin_moves.py' || 'lead_lag.py'))))))))))) }}
