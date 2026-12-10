@@ -402,6 +402,8 @@ def main():
                             [_b(s) for s in sigs if s["typ"].startswith("all-")], "%")
     L += ["", f"Calls: {len(cl.CALLS)} (billable {cl.STATS['billable']})"]
     ex.send("Bets MODEL LAB (HYPOTHESIS)", "\n".join(L))
+    if os.environ.get("LAB_PRINT") == "1":     # Dec 10: on request only - units, CLV % and counts, no dollars
+        print("\n".join(L))
     print(f"model lab: sightings {len(sigs)}, calls {len(cl.CALLS)}")   # counts only
 
 
