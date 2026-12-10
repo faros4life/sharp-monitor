@@ -1,4 +1,4 @@
-# Paper splits (updated 2026-12-10T00:55:47Z)
+# Paper splits (updated 2026-12-10T01:05:26Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
@@ -32,7 +32,7 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 | DOGS spreads only (paper) | scan | 2026-12-09 | 0-0-0 | +0.00 |  |  | OPEN |
 | Liquidity overs $25-50k (paper) | scan | 2026-12-09 | 0-0-0 | +0.00 |  |  | OPEN |
 
-**All-history reference (every resulted play in the feed, not forward; read only):** Tier 2 core (paper) 34-34-0, -4.95u (-0.073/play); Evening sends, ex-Hard Rock 36-29-0, +2.31u (+0.036/play); Muted midday (11 AM-2 PM ET) 197-167-0, +8.54u (+0.023/play); Liquidity overnight (12-5 AM ET) 270-182-0, -4.86u (-0.011/play); Liquidity evening (5-8 PM ET) 508-436-0, -45.76u (-0.048/play)
+**All-history reference (every resulted play in the feed, not forward; read only):** Tier 2 core (paper) 34-34-0, -4.95u (-0.073/play); Evening sends, ex-Hard Rock 35-29-0, +1.47u (+0.023/play); Muted midday (11 AM-2 PM ET) 197-167-0, +8.54u (+0.023/play); Liquidity overnight (12-5 AM ET) 270-182-0, -4.86u (-0.011/play); Liquidity evening (5-8 PM ET) 508-436-0, -45.76u (-0.048/play)
 
 **Muted midday (11 AM-2 PM ET): breakdowns** (resulted plays only)
 
@@ -50,7 +50,7 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 
 **ProphetX tripwire:** 30/30 resulted, -0.106u/play - PAUSE LIVE.
 
-**Price gaps (measurement only):** {"gaps": 123, "per_day": 10.2, "edge_pct_median": 1.79, "edge_pct_p90": 8.41, "size_est_median_upper_bound": 2041, "seen_once_share": 0.3, "lifetime_min_median": 41, "lived_10min_plus": 80, "with_200_both_legs_upper_bound": 89, "scan_sec_median": 199}
+**Price gaps (measurement only):** {"gaps": 122, "per_day": 11.1, "edge_pct_median": 1.79, "edge_pct_p90": 8.41, "size_est_median_upper_bound": 2038.5, "seen_once_share": 0.3, "lifetime_min_median": 43.0, "lived_10min_plus": 80, "with_200_both_legs_upper_bound": 88, "scan_sec_median": 199.5}
 
 **Counting rules:** resulted = W, L or P with a unit value (pushes count, at 0u); liquidity artifacts excluded; pending/ungraded plays don't count. Times are America/New_York (DST-aware). Lead = start minus alert time. Streams: SENT (pushed), MUTED (logged, never pushed), LIVE (phase-1 subset of SENT), LIQ-MAIN, LIQ-EXTRA; paper = never bet. ALL PLAYS = every resulted play in a stream; GRADED ERA = Oct 20+ only.
 
