@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""12K - THE EXACT LIVE RULE, both execution paths (Peter, Dec 10 4:20 PM: "We cannot call this an exact live-rule
+backtest when most qualifying opportunities could not be evaluated under the current configuration").
+
+Selection is the executor's own code (k12_qualifies, k12_same_game, k12_spread_play): NFL moneyline print with $12k+
+this-side depth on EACH of Kalshi, Novig and ProphetX, first qualifying print per matchup, first side only, lead 4-48h.
+No look-ahead: the spread entry is chosen only from feed rows that existed by the trigger + EXEC_LAG.
+
+PATH A - a spread entry existed: the bet is that entry (direct, or the mirrored complement), at its venue's AFTER-FEE
+  price, graded from the entry's own result (mirrored = inverted).
+PATH B - no spread entry (the Dec 9 Pinnacle-fair rule): Pinnacle's MAIN spread at the trigger (largest limit, from the
+  OddsPapi history), the team's no-vig fair at that line. The bot TAKES only where an executable exchange (Kalshi,
+  Novig, ProphetX, Polymarket US) shows that exact line at an after-fee price at or better than fair, ZERO tolerance,
+  read EXEC_LAG after the trigger. Otherwise it RESTS a bid at fair - a fill is never assumed: rested plays are counted
+  and shown separately, labelled IF FILLED, and never enter the headline.
+Graded on ESPN finals (fair_replay.settle). Economic CLV = Pinnacle no-vig close at that line x entry - 1; market-movement
+CLV = close fair / fair at the trigger - 1 (Path B only, where a fair at the trigger exists).
+History: the stored copy (frstore) first; missing games are fetched (non-billable /historical-odds) and saved after.
+Counts and units only in the log."""
+import json
+import os
+import statistics as st
+import sys
+from collections import Counter
+from datetime import timedelta
+
+import clv_ledger as cl
+import clv_std as cs
+import executor as ex
+import fair_replay as fr
+import hist_cache as hc
+import last50_report as L
+import model_lab as ml
+import respected as rm
+
+EXEC_LAG = timedelta(minutes=int(os.environ.get("K12_EXEC_LAG_MIN", "") or "2"))
+SPREAD_LAG = timedelta(minutes=10)
+BOOKS = ["pinnacle", "kalshi", "novig.us", "prophetx", "polymarket.us"]
+VEN = {"kalshi": "kalshi", "novig": "novig", "prophetx": "prophetx", "polymarket_us": "polymarket_us",
+       "polymarket.us": "polymarket_us"}
+
+
+def am2dec(am):
+    am = float(am)
+    return 1 + (am / 100 if am > 0 else 100 / -am)
+
+
+def triggers():
+    rows = L.with_archive(json.load(open("liquidity/alerts.json"))["alerts"])
+    rows = [x for x in rows if isinstance(x, dict) and not x.get("artifact") and not x.get("close_suspect")
+            and ex.iso_t(x.get("alerted_utc")) and str(x.get("book") or "").strip().lower() not in ex.DOGS_NOT_BETTABLE]
+    rows.sort(key=lambda x: ex.iso_t(x.get("alerted_utc")))
+    nfl = [x for x in rows if str(x.get("league") or "").upper() == "NFL"]
+    taken, out, why = [], [], Counter()
+    for x in nfl:
+        if not ex.k12_qualifies(x):
+            continue
+        if any(ex.k12_same_game(x, t) for t in taken):
+            why["repeat print (first side stays)"] += 1
+            continue
+        at, s0 = ex.iso_t(x.get("alerted_utc")), ex.iso_t(x.get("start_utc"))
+        if not at or not s0 or s0 <= at:
+            why["time unreadable"] += 1
+            continue
+        lead = (s0 - at).total_seconds() / 60
+        taken.append(x)
+        if not (ex.K12_LEAD_LO <= lead < ex.K12_LEAD_HI):
+            why["first print outside 4-48h"] += 1
+            continue
+        seen = [r for r in nfl if ex.iso_t(r.get("alerted_utc")) <= at + SPREAD_LAG]
+        spr, note = ex.k12_spread_play(seen, x)
+        out.append({"x": x, "at": at, "start": s0, "lead": lead, "spr": spr, "note": note,
+                    "band": "4-12h" if lead < 720 else ("12-24h" if lead < 1440 else "24-48h")})
+    return out, why, len(taken)
+
+
+def path_a(t):
+    spr, note = t["spr"], t["note"]
+    res = spr.get("result")
+    if note == "mirrored":
+        res = {"W": "L", "L": "W", "P": "P"}.get(res)
+    if res not in ("W", "L", "P"):
+        return None
+    bk = VEN.get(str(spr.get("book") or "").strip().lower())
+    d = am2dec(spr.get("price_american"))
+    d = cs.net_dec(bk, d, maker=False, league="NFL") if bk else d
+    return {"path": "A spread print", "res": res, "dec": d, "econ": None, "mm": None}
+
+
+def path_b(t, fx_by_lg, mkmap):
+    x = t["x"]
+    hit = rm.fixture_for(x, fx_by_lg)
+    if not hit:
+        return None, "no OddsPapi fixture"
+    fid, f = hit
+    side = rm.side_of(x, f)
+    if side not in ("1", "2"):
+        return None, "side matches neither team"
+    h = hc.get_hist(fid, BOOKS, t["start"])
+    if isinstance(h, dict) and h.get("_error"):
+        return None, "history error"
+    pm = cl.book_markets(h, "pinnacle")
+    if not pm:
+        return None, "no Pinnacle history"
+    sid = fr.SID["NFL"]
+    c = ml.cands(pm, mkmap, sid, "spreads", t["at"])
+    m = ml.main_of(c)
+    if not m:
+        return None, "no Pinnacle spread at the trigger"
+    p = m["pa"] if side == "1" else 1 - m["pa"]
+    line = m["line"] if side == "1" else -m["line"]
+    oid = m["a"] if side == "1" else m["b"]
+    fair_dec = 1 / p
+    exb = ml.ex_best(h, mkmap, m["mid"], oid, t["at"] + EXEC_LAG)
+    cc = ml.cands(pm, mkmap, sid, "spreads", t["start"] - timedelta(minutes=1))
+    pc = ml.close_p(cc, "spreads", m["line"], side == "1", "NFL")
+    r = {"fixture": fid, "market": "spreads", "side": side, "line": line, "n1": f.get("n1"), "n2": f.get("n2"),
+         "start_utc": cl.iso(t["start"]), "league": "NFL"}
+    res = fr.settle(r)
+    if res not in ("W", "L", "P"):
+        return None, "not settled"
+    took = bool(exb) and exb[0] >= fair_dec - 1e-9
+    d = exb[0] if took else fair_dec
+    return {"path": "B fair - TAKEN" if took else "B fair - RESTED (fill unknown)", "res": res, "dec": d,
+            "venue": exb[1] if took else None, "econ": None if pc is None else 100 * (pc * d - 1),
+            "mm": None if pc is None else 100 * (pc / p - 1), "line": line}, None
+
+
+def u(g):
+    return 0.0 if g["res"] == "P" else (g["dec"] - 1 if g["res"] == "W" else -1.0)
+
+
+def line_(xs, lab):
+    if not xs:
+        print(f"  {lab:44s} n 0")
+        return
+    us = [u(g) for g in xs]
+    n, m = len(us), st.mean(us)
+    se = st.stdev(us) / n ** .5 if n > 1 else float("nan")
+    w = sum(g["res"] == "W" for g in xs)
+    lo = sum(g["res"] == "L" for g in xs)
+    h = n // 2
+    ec = [g["econ"] for g in xs if g.get("econ") is not None]
+    mm = [g["mm"] for g in xs if g.get("mm") is not None]
+    print(f"  {lab:44s} n {n:3d}  {w}-{lo}  {sum(us):+6.2f}u  ROI {100 * m:+6.1f}% [{100 * (m - 1.96 * se):+.0f}, "
+          f"{100 * (m + 1.96 * se):+.0f}]"
+          + (f" | halves {st.mean(us[:h]):+.3f} / {st.mean(us[h:]):+.3f}" if n >= 10 else "")
+          + (f" | econ CLV {st.mean(ec):+.2f}% (n{len(ec)})" if ec else "")
+          + (f" | mkt-move CLV {st.mean(mm):+.2f}% (n{len(mm)})" if mm else ""))
+
+
+def main():
+    T, why, nfirst = triggers()
+    fx = fr.fixtures()
+    fx_by_lg = {"NFL": [(k, v) for k, v in fx.items() if v.get("lg") == "NFL"]}
+    mkmap = json.load(open(cl.MKFILE))["m"]
+    G, miss = [], Counter()
+    for t in T:
+        if t["spr"] is not None:
+            g = path_a(t)
+            if g is None:
+                miss["A: spread entry not graded"] += 1
+                continue
+        else:
+            g, w = path_b(t, fx_by_lg, mkmap)
+            if g is None:
+                miss["B: " + w] += 1
+                continue
+        g.update(t=cl.iso(t["at"]), band=t["band"])
+        G.append(g)
+    G.sort(key=lambda g: g["t"])
+    print(f"12K EXACT LIVE RULE: {nfirst} qualifying first prints; in the 4-48h band {len(T)}; skipped {dict(why)}")
+    print(f"  not evaluable: {dict(miss)} | history cache hits {hc.STATS.get('hit')}, downloads {hc.STATS.get('miss')}")
+    head = [g for g in G if not g["path"].endswith("(fill unknown)")]
+    rest = [g for g in G if g["path"].endswith("(fill unknown)")]
+    print("HEADLINE - plays the bot would actually have placed (A + B taken)")
+    line_(head, "all")
+    for b in ("4-12h", "12-24h", "24-48h"):
+        line_([g for g in head if g["band"] == b], "  band " + b)
+    line_([g for g in head if g["path"].startswith("A")], "  path A - spread print")
+    line_([g for g in head if g["path"].startswith("B")], "  path B - Pinnacle fair, taken at fair or better")
+    line_([g for g in head if g["t"] < "2026-11-28T20"], "  before 12K went live (Nov 28)")
+    line_([g for g in head if g["t"] >= "2026-11-28T20"], "  since 12K went live")
+    line_([g for g in head if g["t"] >= "2026-12-09T20"], "  since the fair rule (Dec 9 3 PM)")
+    print(f"NOT IN THE HEADLINE - fair-path bids that would have RESTED at fair: {len(rest)} (a fill is never assumed)")
+    line_(rest, "  IF FILLED at fair (hypothetical, labelled)")
+    print("  takes by venue:", dict(Counter(g.get("venue") for g in head if g["path"].startswith("B"))))
+
+
+if __name__ == "__main__":
+    main()
