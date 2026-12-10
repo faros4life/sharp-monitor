@@ -72,7 +72,11 @@ def units(x):
 
 
 def norm_team(s):
-    return " ".join(str(s or "").lower().replace("@", " ").replace(" vs. ", " ").replace(" vs ", " ").split())
+    # Dec 10 (independent verification, board_match_verify): OddsPapi names the Clippers "LA Clippers"; the 2-letter "la"
+    # was dropped as a word, so all 44 Kalshi "Los Angeles C" alerts matched no fixture. "LA" -> "Los Angeles" first.
+    s = " " + str(s or "").lower() + " "
+    s = s.replace(" la ", " los angeles ")
+    return " ".join(s.replace("@", " ").replace(" vs. ", " ").replace(" vs ", " ").split())
 
 
 def fixture_for(alert, fx_by_lg):
