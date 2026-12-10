@@ -1051,6 +1051,12 @@ def main():
         say(_ln)
     if official:
         write_verdicts_md(_vl)
+    # Dec 10 (Peter, priority 5: forward validation of the paper strategies): a mid-week read of the verdict table
+    # ONLY - units and counts, the same lines VERDICTS.md publishes - with no email, no file write, no label change.
+    if os.environ.get("VERDICT_PREVIEW") == "1" and not official:
+        for _ln in _vl:
+            print(_ln)
+        return 0
     say("")
     say("SUMMARY: " + ", ".join(f"{k}: {v}" for k, v in Counter(status.values()).items()))
     return 0 if send_report("\n".join(L), csv_rows) else 1
