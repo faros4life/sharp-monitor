@@ -183,6 +183,12 @@ ck("bot take at -140 vs fair -142 is qualifying", bp[0]["qualifying"], True)
 ck("filled Novig bid: placed at the alert number (fair)", round(bm.bot_placements([ok_rest], [fr])[0]["net_dec"], 4),
    round(1 + 100 / 142, 4))
 ck("an unfilled order is not a placed play", bm.bot_placements([unfilled], [fr]), [])
+# Dec 10: a Novig TAKE filled at the home PC - the fill is only in the fills store, under the order's client id
+nv_take = dict(ok_take, live_order={"status": "placed", "order_id": "cid-77", "filled_stake": None, "book": "novig"})
+ck("Novig take filled per the fills store (client id) counts as placed",
+   len(bm.bot_placements([nv_take], [fr], {"v1": {"client_id": "cid-77", "state": "FILLED"}})), 1)
+ck("...and an unfilled one (no fill record) still does not",
+   bm.bot_placements([nv_take], [fr], {"v1": {"client_id": "cid-77", "state": "CANCELLED"}}), [])
 # Dec 7 (Peter): fill tiers - FAIR OR BETTER apart from BELOW FAIR BUT ALERT OR BETTER
 ck("tier from the flag's fair on an older row: -140 vs fair -142 is FAIR_OR_BETTER", bp[0]["tier"], "FAIR_OR_BETTER")
 ck("tier against the fair the bot decided on: -140 vs fair -135 is ALERT_OR_BETTER",
