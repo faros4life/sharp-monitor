@@ -16,7 +16,9 @@ FROZEN TERMS (Peter, Dec 6 00:53 ET - no re-choosing after forward results start
             Dec 6: also Peter's open bets in Muse's tracker (positions.tracker_positions), matched by team and date.
   switch    repo variable BM_LIVE=on (Peter flips it). Off -> every flag recorded, nothing sent.
   scorecard every flag logged to board_move_plays.jsonl (append-only); graded separately, never merged into a lane
-  review    at 30 placed plays: stop if ROI is worse than -10%. No size change or bot version before ~100 games.
+  review    WARNING, not a stop (Peter, Dec 10 12:17 PM): after 30 distinct SETTLED plays (bot fills + confirmed manual
+            bets, actual stakes, payouts and fees), ROI = net realized profit / settled amount risked; below -10% ->
+            one warning push. No automatic shutdown - Peter decides. No size change or bot version before ~100 games.
 ADDS ADOPTED Dec 6, 2026 ~09:00 ET (Muse's three, as refined by Peter; play #1 kept exactly as executed):
   fair      every push shows the exact line, Hard Rock's price, Pinnacle's no-vig fair price and its time = the MINIMUM
             acceptable price. Never take worse than fair. Another venue only at the SAME line and at fair or better
@@ -24,7 +26,8 @@ ADDS ADOPTED Dec 6, 2026 ~09:00 ET (Muse's three, as refined by Peter; play #1 k
   close     Pinnacle's last pre-game no-vig at the exact line, kept for every flag (board_move_close.json).
             Economic CLV = actual after-fee decimal x closing no-vig probability - 1. A missing close is unknown, never 0;
             coverage is shown as a count ("priced 15 of 18").
-  tripwire  after 15 PRICED placed plays, average CLV below -3% -> one push: review early. The 30-play ROI stop is unchanged.
+  tripwire  after 15 PRICED placed plays, average ECONOMIC CLV below -3% -> one push: review early. The 30-play ROI
+            warning is separate and unchanged.
   split     NBA totals / NFL totals / NHL totals / NHL moneylines, each: flags -> pushes -> placed (passed), net units, ROI,
             CLV. A pushed play not taken is logged with ONE reason: price_moved / below_fair_after_fees / discretionary.
   gate      Dec 6 11:26 ET (Peter: "Why am I getting an alert if it's not something I should play"): a trigger is PUSHED
@@ -47,6 +50,7 @@ Logs print counts only.
 """
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -61,7 +65,10 @@ RESULTS = os.environ.get("BM_RESULTS", "") or "board_move_results.json"
 PLACED = os.environ.get("BM_PLACED", "") or "board_move_placed.jsonl"   # Peter's actual placements (venue, net price)
 CLOSE = os.environ.get("BM_CLOSE", "") or "board_move_close.json"      # Pinnacle's last pre-game fair, per flag
 TRIP = os.environ.get("BM_TRIP", "") or "board_move_trip.json"         # the CLV tripwire fires once
+ROI_STATE = os.environ.get("BM_ROI", "") or "board_move_roi.json"     # the 30-play ROI warning: counts only, fires once
 TRIP_N, TRIP_CLV = 15, -3.0
+ROI_N, ROI_WARN = 30, -0.10   # Dec 10 (Peter): a WARNING for his decision at 30 distinct settled plays, never a stop
+ROI_UNIT = 100.0             # BM1's $100 unit, for the units figure in the warning
 FEED = os.environ.get("BM_FEED", "") or "liquidity/alerts.json"
 LIVE = (os.environ.get("BM_LIVE") or "off").strip().lower() in ("on", "true", "1", "yes")
 BOT = (os.environ.get("EXEC_BM1_LIVE") or "off").strip().lower() == "on"   # Dec 6: the executor's BM1 lane bets it
@@ -506,7 +513,7 @@ def git_sync(msg):
     commit contention (sharp-monitor.yml's publish step): fetch, reset hard to origin, lay our files back, commit, push,
     retry. Save-over-upstream is correct: only BM1 writes these two files and its runs are serial."""
     keep = {}
-    for f in (PLAYS, RESULTS, STATUS, PLACED, CLOSE, TRIP):
+    for f in (PLAYS, RESULTS, STATUS, PLACED, CLOSE, TRIP, ROI_STATE):
         try:
             keep[f] = open(f).read()
         except FileNotFoundError:
@@ -1008,14 +1015,153 @@ def grade():
         n = sum(1 for x in pl if gkey(x) in close)
         try:
             sm.notify(f"{LANE} TRIPWIRE - review early",
-                      f"Average CLV on {n} priced placed plays is {mcl:+.1f}% (below {TRIP_CLV:+.0f}%). "
-                      f"Per the pilot terms: review now. The 30-play ROI stop is unchanged.", red=True)
+                      f"Average economic CLV on {n} priced placed plays is {mcl:+.1f}% (below {TRIP_CLV:+.0f}%). "
+                      f"Per the pilot terms: review now. The 30-play ROI warning is separate and unchanged.", red=True)
             json.dump({"sent_utc": iso(now), "priced_placed": n, "avg_clv": round(mcl, 2)}, open(TRIP, "w"))
         except Exception as e:
             print(f"{LANE}: tripwire push failed ({type(e).__name__})")
-    print(f"  CLV tripwire: {'FIRED' if fire else 'not fired'} (needs {TRIP_N} priced placed plays, avg < {TRIP_CLV:+.0f}%)")
+    print(f"  CLV tripwire (economic CLV): {'FIRED' if fire else 'not fired'} (needs {TRIP_N} priced placed plays, "
+          f"avg < {TRIP_CLV:+.0f}%)")
+    roi_warning(rows, placed, close, now)
     pricing_split(rows, placed, res, close)
     return res
+
+
+# ------------------------------------------------------------------ the 30-play ROI WARNING (Peter, Dec 10 12:17 PM)
+# "Evaluate ROI after 30 distinct settled BM1 plays, not simply 30 placed plays. Include actual bot fills and confirmed
+# manual bets, using actual stakes, payouts and fees. Calculate ROI as net realized profit divided by total settled amount
+# risked. Exclude paper NHL totals, unfilled orders and pending bets. Send a one-time warning if ROI is below -10%.
+# Include record, net profit/loss, units, ROI and economic CLV. No automatic shutdown. I make that decision."
+#   plays     the confirmed placements on file (board_move_placed.jsonl: the bot's registry fills + the manual bets Peter
+#             confirmed), one per flag (game + market + direction) however many fills it took. Paper flags never count.
+#   money     the tracker's own rows for that play (tracker/state.enc, decrypted inside Actions only): same game, same
+#             market and side, same book, the bot's rows for a bot play and his own for a manual one. Stake = actual risk,
+#             profit = the book's settled profit (fees included; Novig graded from the final). A row whose stake the
+#             tracker ESTIMATED is not an actual stake: that play is left out and counted.
+#   settled   every matched row W / L / P with a profit; any open row = pending; no row found = unmatched (counted).
+# Nothing here stops, pauses or resizes anything. Dollars go only into the phone warning; the log and the state file
+# carry counts.
+def _book(x):
+    return re.sub(r"[^a-z]", "", str(x or "").lower())
+
+
+def roi_rows_for(flag, place, bets):
+    """The tracker rows that ARE this placed play (pure)."""
+    import tracker_build as tb
+    venue, bot = _book(place.get("venue")), place.get("source") == "bot"
+    st = tp(flag.get("start_utc"))
+    out = []
+    for b in bets:
+        if b.get("dup_of") or _book(b.get("book")) != venue or (b.get("source") == "bot") != bot:
+            continue
+        if not tb.same_event({"league": flag.get("league"), "game": flag.get("game")}, b)[0]:
+            continue
+        bs = tp(b.get("game_start") or b.get("start"))
+        if st and bs and abs((bs - st).total_seconds()) > 12 * 3600:
+            continue
+        pb = tb.parse_bet(b.get("bet"), bool(b.get("flip")))
+        if not pb:
+            continue
+        if flag["market"] == "total":
+            if pb[0] != "total" or pb[1] != flag["side"]:
+                continue
+        else:
+            if pb[0] != "ml":
+                continue
+            names = tb.toks(pb[1])
+            mine = names & tb.toks(flag["side"])
+            if len(pb) > 3 and pb[3]:      # a NO / short side holds the other team
+                mine = not mine
+            if not mine:
+                continue
+        out.append(b)
+    return out
+
+
+def roi_review(rows, placed, bets, close):
+    """{plays: [...], settled, pending, unmatched, estimated, net, risked, roi, units, W, L, P, clv, clv_n} (pure)."""
+    by = {gkey(r): r for r in rows}
+    out = {"plays": [], "pending": 0, "unmatched": 0, "estimated": 0}
+    for k, a in sorted(placed.items(), key=lambda kv: str((by.get(kv[0]) or {}).get("utc") or "")):
+        r = by.get(k)
+        if not r or r.get("status") == "paused_paper":
+            continue
+        got = roi_rows_for(r, a, bets)
+        if not got:
+            out["unmatched"] += 1
+            continue
+        if any(", est. stake" in str(b.get("source") or "") for b in got):
+            out["estimated"] += 1
+            continue
+        if any(b.get("result") not in ("W", "L", "P") or b.get("profit") is None for b in got):
+            out["pending"] += 1
+            continue
+        try:
+            net, risk = sum(float(b["profit"]) for b in got), sum(float(b.get("stake") or b.get("risk")) for b in got)
+        except (TypeError, ValueError):
+            out["unmatched"] += 1
+            continue
+        c = close.get(k)
+        out["plays"].append({"key": k, "net": net, "risk": risk,
+                             "clv": clv(a.get("net_dec"), c["p_side"]) if c else None})
+    p = out["plays"]
+    out["settled"] = len(p)
+    out["net"], out["risked"] = sum(x["net"] for x in p), sum(x["risk"] for x in p)
+    out["roi"] = out["net"] / out["risked"] if out["risked"] else None
+    out["units"] = out["net"] / ROI_UNIT
+    out["W"], out["L"], out["P"] = (sum(1 for x in p if x["net"] > 0), sum(1 for x in p if x["net"] < 0),
+                                    sum(1 for x in p if x["net"] == 0))
+    cs = [x["clv"] for x in p if x["clv"] is not None]
+    out["clv"], out["clv_n"] = (sum(cs) / len(cs) if cs else None), len(cs)
+    return out
+
+
+def roi_warning_text(rv):
+    """(title, body) for the phone. Most important first: the ROI against the -10% line."""
+    t = f"{LANE} 30-PLAY ROI WARNING: ROI {100 * rv['roi']:+.1f}% (below {100 * ROI_WARN:.0f}%)"
+    clv_txt = f"{rv['clv']:+.2f}%" if rv["clv"] is not None else "n/a"
+    body = (f"ROI {100 * rv['roi']:+.1f}% on {rv['settled']} settled plays - below the {100 * ROI_WARN:.0f}% line.\n"
+            f"Record {rv['W']}-{rv['L']}-{rv['P']}. Net {'-' if rv['net'] < 0 else '+'}${abs(rv['net']):,.2f} "
+            f"({rv['units']:+.2f}u at ${ROI_UNIT:,.0f}) on ${rv['risked']:,.2f} risked.\n"
+            f"Economic CLV {clv_txt} "
+            f"(priced {rv['clv_n']} of {rv['settled']}).\n"
+            f"Your decision - nothing has been paused or changed. BM1 keeps running until you say otherwise.")
+    return t, body
+
+
+def roi_warning(rows, placed, close, now):
+    """Evaluate and, once, warn. Counts only in the log and in board_move_roi.json."""
+    try:
+        st = json.load(open(ROI_STATE))
+    except Exception:
+        st = {}
+    try:
+        import tracker_store
+        bets = list(((tracker_store.load() or {}).get("bets") or {}).values())
+    except Exception as e:
+        print(f"  30-play ROI warning: NOT EVALUATED - tracker unreadable ({type(e).__name__})")
+        json.dump(dict(st, evaluated_utc=iso(now), state="NOT EVALUATED (tracker unreadable)"), open(ROI_STATE, "w"),
+                  indent=1, sort_keys=True)
+        return None
+    rv = roi_review(rows, placed, bets, close)
+    fire = rv["settled"] >= ROI_N and rv["roi"] is not None and rv["roi"] < ROI_WARN
+    sent = st.get("sent_utc")
+    if fire and not sent:
+        try:
+            import sharp_monitor as sm
+            t, body = roi_warning_text(rv)
+            sm.notify(t, body, headline=t, red=True, live=True)
+            sent = iso(now)
+        except Exception as e:
+            print(f"  30-play ROI warning push FAILED ({type(e).__name__})")
+    json.dump({"evaluated_utc": iso(now), "settled": rv["settled"], "pending": rv["pending"],
+               "unmatched": rv["unmatched"], "estimated_stake": rv["estimated"], "needs": ROI_N,
+               "sent_utc": sent, "state": ("WARNED" if sent else "WATCHING")}, open(ROI_STATE, "w"), indent=1,
+              sort_keys=True)
+    print(f"  30-play ROI warning: {rv['settled']} distinct settled plays of {ROI_N} needed (pending {rv['pending']}, "
+          f"not found in the tracker {rv['unmatched']}, estimated stake {rv['estimated']}); "
+          f"{'SENT ' + sent if sent else 'not sent'}")
+    return rv
 
 
 def pricing_split(rows, placed, res, close):

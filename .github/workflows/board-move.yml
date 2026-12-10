@@ -38,6 +38,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}   # Dec 10: the 30-play ROI warning reads actual stakes (decrypted in the job only)
           BM_LIVE: ${{ vars.BM_LIVE }}
           EXEC_BM1_LIVE: ${{ vars.EXEC_BM1_LIVE || 'on' }}   # Dec 7 7:25 AM (Peter: "I didn't want this off. I want it in"): the bot bets triggers at fair or better; Hard Rock-only stays a manual push
           BM_MINUTES: ${{ inputs.minutes || '330' }}
