@@ -150,8 +150,15 @@ ok("lane play maxima and the 12K caps are unchanged",
 ok("duplicate protection still carries both key forms",
    "LIVEKEYS.add(row[\"key\"])" in inspect.getsource(ex._account_rows)
    and "lane_strip(row[\"key\"])" in inspect.getsource(ex._account_rows))
+# Dec 10 (Peter: "GO", item 3): ONE approved change touches the price in live_order_other - a BM1 Novig take's limit
+# moves to the Hard Rock alert price (bm1_floor_cost), never worse than it; covered by test_bm1_floor_limit.py. That
+# block is cut out here and the original guard still holds for everything else in the function.
+_BM1_BLK = SRC_OTH[SRC_OTH.find('    if book == "novig" and limit_cost and lane_of(r) == "bm1":'):
+                   SRC_OTH.find('    stake = round(count * limit_cost, 2) if limit_cost else 0.0')]
+ok("the approved BM1 floor block is the only price change", _BM1_BLK.count("floor") == 1 and "bm1_floor_cost(r)" in _BM1_BLK,
+   _BM1_BLK)
 ok("the fee basis and price floor are untouched in this change",
-   "tol_books" not in SRC_OTH and "floor" not in SRC_OTH)
+   "tol_books" not in SRC_OTH.replace(_BM1_BLK, "") and "floor" not in SRC_OTH.replace(_BM1_BLK, ""))
 R.set_play_matcher(None)
 
 print(f"\n{len(RAN) - len(FAILED)} passed, {len(FAILED)} failed")

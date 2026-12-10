@@ -1968,6 +1968,27 @@ def bm1_bid_am(p):
     return _dec_am(max(ds)) if ds else None
 
 
+def bm1_floor_cost(r):
+    """Novig order cost at BM1's floor - the Hard Rock alert price - or None.
+
+    Dec 10 (Peter: "GO", item 3 - fills). The plan prices a take at the best level on screen; the order reaches Novig
+    40-70 s later and is fill-or-kill, so one level moving away loses the whole play (Vikings @ Patriots Over 39.5,
+    REJECTED at -104 with ~$10.9k available down to the -110 alert). BM1's price rule is "alert price or better"
+    (Dec 7, Rule A), and Novig fills the best resting prices first (15 of 78 past bot fills came in better than their
+    limit), so a BM1 Novig take is sent with its limit AT the alert price: it fills at the best prices still there and
+    fails only if the depth runs out before the floor. Novig takes no pre-game fee, so cost = 1 / decimal, rounded DOWN
+    to Novig's 0.001 tick so the limit is never worse than the alert. The contract count is unchanged (sized at the best
+    price); the reservation covers the worst case and the unit ledger still caps it."""
+    p = r.get("play") or {}
+    try:
+        d = float(p.get("bm1_alert_dec"))
+    except (TypeError, ValueError):
+        return None
+    if not d > 1.0:
+        return None
+    return math.floor(1000.0 / d) / 1000.0
+
+
 GTT_TAKE_LANES = ("rules", "board", "12k")   # Dec 10 (Peter: "Yes fix") - BM1 has its own rule (bm1_take_ttl_ms)
 
 
@@ -7310,6 +7331,11 @@ def live_order_other(r):
     name = BOOK_NAME.get(book, book)
     limit_cost, count = book_live.plan(lv["px"].get("buy"), lv["px"].get("thr"), lv["risk"],
                                        min_order=MIN_ORDER, slip=BEST_SLIP)   # Nov 11: price-first
+    if book == "novig" and limit_cost and lane_of(r) == "bm1":
+        _fc = bm1_floor_cost(r)   # Dec 10 (Peter, "GO"): BM1's limit sits at the alert price, never worse
+        if _fc and _fc > limit_cost:
+            lv["bm1_best_cost"] = limit_cost
+            limit_cost = _fc
     stake = round(count * limit_cost, 2) if limit_cost else 0.0
     if not limit_cost or stake < MIN_TAKE - 0.01:
         return refuse_untransmitted(r, f"{name} ladder can't cover ${MIN_TAKE:.0f}+ at the alert number (have ${stake:.2f})", book=book)
@@ -8731,7 +8757,7 @@ def bm1_report_head(x, head, fq, base, rows=None, flags=None, fill_line=None):
     if b:
         b_line = f"BEST AVAILABLE: {int(b[0]):+d} {b[1]} (after fees, at the decision)"
     elif lo.get("limit") is not None:
-        b_line = f"BEST AVAILABLE: {int(lo['limit']):+d} {str(lo.get('book') or 'novig').title()} (the bot's order price)"
+        b_line = f"BEST AVAILABLE: {int(lo['limit']):+d} {str(lo.get('book') or 'novig').title()} (the bot's order limit - it fills at this or better)"
     else:
         b_line = "BEST AVAILABLE: not on file"
     st = {"filled": "BOT FILLED on Novig", "none": "NO PLAY - the Novig order ended with nothing filled",
