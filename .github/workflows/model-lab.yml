@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       leagues: {required: false, type: string, default: "NBA,NHL,NFL,NCAAF,NCAAB"}
+      print_report: {required: false, type: string, default: ""}   # Dec 10: "1" = also print the report (units/CLV/counts) to this log
 
 permissions:
   contents: read
@@ -44,4 +45,5 @@ jobs:
           ODDSPAPI_FREE_KEY: ${{ secrets.ODDSPAPI_FREE_KEY }}   # Nov 3: history goes through the free key (paid key: 403 on pinnacle)
           LAB_LEAGUES: ${{ inputs.leagues }}
           HCACHE_DIR: frcache
+          LAB_PRINT: ${{ inputs.print_report }}
         run: python -u model_lab.py
