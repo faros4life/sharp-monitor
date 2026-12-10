@@ -136,6 +136,11 @@ def replay(runs, board):
         for t, lg, ev in snaps:
             eid = ev.get("id")
             snap = bm.parse_event(ev)
+            # Dec 10 (instrument fix): until Dec 9 15:22 UTC the watcher asked for Hard Rock as "hardrockbet_fl", and the
+            # archive keeps the key it was given - the first reconstruction read those minutes as "no Hard Rock" and
+            # could not reproduce the Dec 6 flags the watcher actually made from them.
+            if not snap.get(bm.HR) and snap.get("hardrockbet_fl"):
+                snap[bm.HR] = snap["hardrockbet_fl"]
             index[eid].append((t, lg, rid, {"pin": bool(snap.get("pinnacle")),
                                             "hr": bool(snap.get(bm.HR) or snap.get("hardrockbet"))}))
             if eid not in ev_teams:
@@ -209,8 +214,6 @@ def miss_reason(k, b, index, runs, ev_teams, trig_any):
     alive = [r for r in runs if r[1] <= t <= r[2]]
     if not alive:
         return "watcher not running at that minute"
-    if HR_OUTAGE[0] <= t <= HR_OUTAGE[1]:
-        return "Hard Rock feed key outage (Dec 7 01:11 - Dec 9 15:22 UTC): no Hard Rock prices in the live feed"
     eids = [eid for eid, tm in ev_teams.items() if tm[0] == k[0] and tm[1] == k[1] and same_game(tm[2], tp(b.get("start")))]
     if not eids:
         return "game never on the live watch list (no Board match live, beyond 36 h, or the 20-game cap)"
@@ -218,7 +221,8 @@ def miss_reason(k, b, index, runs, ev_teams, trig_any):
     if not seq:
         return "game not polled within 45 min of the backtest trigger"
     if not any(len(x) > 3 and x[3]["hr"] for x in seq):
-        return "Hard Rock not quoting this game in the live feed at that time"
+        return ("Hard Rock feed key outage (no Hard Rock prices in the live feed)" if HR_OUTAGE[0] <= t <= HR_OUTAGE[1]
+                else "Hard Rock not quoting this game in the live feed at that time")
     if trig_any.get((k[0], k[1], k[2])):
         return "live flagged the OTHER side of this market first (one flag per game-direction)"
     return "the live feed's Pinnacle move or Hard Rock lag did not reach 1.5 points (feed timing/values differ)"
