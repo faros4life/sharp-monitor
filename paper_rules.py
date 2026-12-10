@@ -87,7 +87,7 @@ def main():
     better = lambda x: x["paf"] is not None and x["paf"] > -110
     l3 = lambda x: (x["lead"] or 0) >= 180
     L = [f"PAPER RULES TRACKER - FORWARD PAPER ONLY | {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC",
-         "1u flat at the alert after-fee price. Beat close / CLV = TRUE close (close_value_pct, price-based; item 16). Readouts at each rule's",
+         "1u flat at the alert after-fee price. Beat close / economic CLV = TRUE close (close_value_pct, price-based; item 16). Readouts at each rule's",
          "registered count; nothing is judged before then.", ""]
     sec = []
 
@@ -129,7 +129,7 @@ def main():
         recs = [{"day": x["day"], "clv": x.get("tcv"), "beat": x["beat"], "lg": x["lg"], "mk": x["mk"], "sc": x["sc"],
                  "lead": x["lead"], "late": x["late"], "edge": x["edge"], "am": x["paf"],
                  "units": x["u"] if x["res"] in ("W", "L", "P") else None} for x in xs]
-        L += bkt.section(f"{title} (CLV = TRUE close value %, price-based; units above)", recs, "%") + [""]
+        L += bkt.section(f"{title} (economic CLV = TRUE close value %, price-based; units above)", recs, "%") + [""]
     # Nov 3 11:45 (Peter "ok do it"): the two rebuild candidates for LIVE, judged on TRUE close, clock from T60
     import agree_rules as ar
 

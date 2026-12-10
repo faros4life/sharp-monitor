@@ -2161,7 +2161,7 @@ def lane_stats(rows):
         return "-"
     avg = sum(r["clv"] for r in rows) / n
     beat = sum(1 for r in rows if r["clv"] > 0)
-    return f"n {n}, avg CLV {100 * avg:+.2f}%, beat close {beat}/{n}"
+    return f"n {n}, avg economic CLV {100 * avg:+.2f}%, beat close {beat}/{n}"
 
 
 V2_METHOD = "line_value MASS (registered rows, no fallback, <=1pt from line)"
@@ -2616,9 +2616,9 @@ def main():
         or (alert and st.get("alerted") != today)
     if want_email:
         L = ["LIVE CLV LEDGER - your real bets vs Pinnacle's true close (OddsPapi history: last tick before start, no-vig,",
-             "at the bet's own line when Pinnacle had it). CLV = close win chance x your after-fee payout - 1.", ""]
+             "at the bet's own line when Pinnacle had it). Every CLV here is ECONOMIC CLV = close win chance x your after-fee payout - 1.", ""]
         if alert:
-            L += ["*** KILL-SWITCH ALERT: last 50 scored bot bets average CLV below 0 (alert only; no pause - Peter decides) ***", ""]
+            L += ["*** KILL-SWITCH ALERT: last 50 scored bot bets average economic CLV below 0 (alert only; no pause - Peter decides) ***", ""]
         # Stage 2 (Peter, Nov 13, "publish the new selection-level scorecard as the official
         # measurement basis; preserve the historical per-fill report for audit purposes"). With
         # CLV_SELECTION_MODE=on the selection-level figures lead and the per-fill figures follow,
@@ -2641,7 +2641,7 @@ def main():
                     _roi = (f", ROI {s_['roi_pct']:+.2f}% on {s_['n_settled']} settled"
                             if s_.get("roi_pct") is not None
                             else f", ROI UNAVAILABLE ({s_.get('has_profit', 0)}/{s_['n']} rows carry profit)")
-                    return (f"{tag}: n {s_['n']} from {s_['fills']} fills, mean CLV "
+                    return (f"{tag}: n {s_['n']} from {s_['fills']} fills, mean economic CLV "
                             f"{100 * s_['mean']:+.2f}%{_se}, beat close {s_['pos']}/{s_['n']}{_roi}")
 
                 L.append("OFFICIAL BASIS - SELECTION LEVEL (one bet = one observation, however many fills):")
@@ -2689,7 +2689,7 @@ def main():
                 # BY ID - so the one action that resolves these rows had no way to reference them. The
                 # id is an identifier, not a dollar figure, and this email is the private channel.
                 L.append(f"  {s.get('league') or '?'} {s.get('book') or '?'} {(s.get('bet') or '')[:26]} | "
-                         f"CLV {100 * r['clv']:+.2f}% | id {r.get('id') or r.get('key') or '?'} | "
+                         f"economic CLV {100 * r['clv']:+.2f}% | id {r.get('id') or r.get('key') or '?'} | "
                          f"stored fixture points at "
                          f"{(fx.get('n1') or fx.get('p1') or '?')[:22]} vs {(fx.get('n2') or fx.get('p2') or '?')[:22]}")
                 L.append(f"      flagged {(d.get('since') or '')[:16]}: {d.get('why') or '?'}")
@@ -2704,7 +2704,7 @@ def main():
             for r, why_ in unvalidated:
                 s = r["snap"]
                 L.append(f"  {s.get('league') or '?'} {s.get('book') or '?'} {(s.get('bet') or '')[:26]} | "
-                         f"CLV {100 * r['clv']:+.2f}% | {why_}")
+                         f"economic CLV {100 * r['clv']:+.2f}% | {why_}")
         try:
             sv = sv_registry()
         except Exception:
@@ -2739,11 +2739,11 @@ def main():
             s = r["snap"]
             L.append(f"  {(s.get('game_start') or '')[:10]} {s.get('league')} {s.get('book')} [{lane_of(s, sv)}] "
                      f"{s.get('bet')} | you {r['eff_am']:+d} after fee, close fair {r['close_am']:+d} ({r['how']}, "
-                     f"tick {r['age_min']} min pre-start) -> CLV {100 * r['clv']:+.1f}%"
+                     f"tick {r['age_min']} min pre-start) -> economic CLV {100 * r['clv']:+.1f}%"
                      + (f" | P limit {r['plimit']['limit']:,} {r['plimit']['grp'] or ''} @{r['plimit'].get('basis') or 'placed'}" if (r.get("plimit") or {}).get("limit")
                         else f" | P limit: {r['plimit']['why']}" if (r.get("plimit") or {}).get("why") else "")
                      if r.get("eff_am") and r.get("close_am") else
-                     f"  {s.get('bet')}: CLV {100 * r['clv']:+.1f}%")
+                     f"  {s.get('bet')}: economic CLV {100 * r['clv']:+.1f}%")
         un = [(k, r) for k, r in st["bets"].items() if r.get("done") and r.get("clv") is None]
         L += ["", f"NOT SCORED (counted, never dropped): {len(un)}"]
         reasons = {}

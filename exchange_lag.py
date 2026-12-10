@@ -300,7 +300,7 @@ def stats(xs):
     a = [x["clv_af"] for x in xs if x.get("clv_af") is not None]
     if not a:
         return f"n {len(xs)}"
-    return (f"n {len(xs)} | CLV {sum(c) / len(c):+.2f}c raw | after fees {sum(a) / len(a):+.2f}% | "
+    return (f"n {len(xs)} | economic CLV {sum(c) / len(c):+.2f}c before fees | economic CLV after fees {sum(a) / len(a):+.2f}% | "
             f"beat close {sum(1 for v in a if v > 0)}/{len(a)} ({100 * sum(1 for v in a if v > 0) / len(a):.0f}%)")
 
 
@@ -315,10 +315,10 @@ def report(st, now, read, waiting, new):
     L = [f"EXCHANGE-LAG STUDY (paper; OddsPapi history; Pinnacle vs Novig / ProphetX / Kalshi / Polymarket US; "
          f"NBA/NFL/NCAAF/NHL from {WINDOW_FROM.date()})",
          "Test = SLOW-HR registered L/P (persist 3 min + confirm at +5) with the exchange in Hard Rock's place.",
-         "CLV vs Pinnacle no-vig close at that line; after fees: ProphetX 2% of winnings, Kalshi "
+         "economic CLV vs Pinnacle no-vig close at that line; after fees: ProphetX 2% of winnings, Kalshi "
          f"0.07xPx(1-P), Polymarket US {pf.taker()}xPx(1-P) [{pf.MODEL}], Novig 0.",
          "DEPTH NOT CHECKED: a stale quote may have had no size. Any pass needs the gettable-price audit before bot use.",
-         f"FIT = sightings on game days <= {mid}; CHECK = after. Bar (proposed): >= 100, after-fee CLV > 0, beat close >= 53%, both halves.",
+         f"FIT = sightings on game days <= {mid}; CHECK = after. Bar (proposed): >= 100, after-fee economic CLV > 0, beat close >= 53%, both halves.",
          "Suspect quotes dropped (> +15% vs the close): " + ", ".join(f"{NAME[k]} {v}" for k, v in dropped.items()),
          "", f"This run: {read} games read ({waiting - read} still waiting), sightings +{new}. Games done: {len(st['done'])}.",
          "Coverage (games with that exchange in history): " + ", ".join(f"{k} {v}" for k, v in sorted((st.get("coverage") or {}).items())),
@@ -394,7 +394,7 @@ def report(st, now, read, waiting, new):
                 "units": fin.units(x, eff(x["book"], x["hr_price"]) if x.get("hr_price") else None)}   # Nov 3: ESPN final, flat 1u after fees
     L.append("(Sightings stored before Nov 2 lack still-up / market-wide / limit fields: those buckets cover new sightings only.)")
     for bx in EXCH:
-        L += [""] + bkt.section(f"{NAME[bx]} slow quotes (CLV % after fees)", [_b(x) for x in S if x["book"] == bx], "%")
+        L += [""] + bkt.section(f"{NAME[bx]} slow quotes (economic CLV % after fees)", [_b(x) for x in S if x["book"] == bx], "%")
     # Nov 3 20:55 (Peter: "beat clv both half and constant losers - that doesnt look right"): DATA CHECK. If the close is right
     # and the grading is right, wins should track the Pinnacle close win chance. Wins far below it = a side / line / match error.
     try:   # the data check must never cost the rest of the report
@@ -452,7 +452,7 @@ def report(st, now, read, waiting, new):
         L.append(f"  {x['t_confirm'][:16]}Z {NAME[x['book']]} {x['league']} {x['game']} | {x['type']} {x['team']} "
                  f"{x['line'] if x['line'] is not None else ''} | {x['hr_am']:+d} | {x['detail'].replace('Hard Rock', NAME[x['book']])} | "
                  f"Type {x['kind']}{' LATE' if x['late'] else ''} | {x['mins_before']} min pre-start"
-                 + (f" | after-fee CLV {x['clv_af']:+.2f}%" if x.get("clv_af") is not None else ""))
+                 + (f" | after-fee economic CLV {x['clv_af']:+.2f}%" if x.get("clv_af") is not None else ""))
     L += ["", f"Calls this run: {len(cl.CALLS)} (billable {cl.STATS['billable']}); history cache hits {hc.STATS['hit']}, downloads {hc.STATS['miss']}"]
     ex.send(f"Bets EXCHANGE-LAG STUDY {now.astimezone(ET).strftime('%Y-%m-%d %H:%M')}", "\n".join(L))
 

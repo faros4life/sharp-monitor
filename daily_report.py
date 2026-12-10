@@ -486,11 +486,11 @@ def render(day, views, meta=None):
                  f"understated by that many")
     for _m in L_SUMMARY:
         L.append(f"!! {_m}")
-    L.append(f"CLV SAME-LINE COVERAGE: {len(v1_cert) + len(snap_cert)}/{len(gameday)}"
+    L.append(f"ECONOMIC CLV SAME-LINE COVERAGE: {len(v1_cert) + len(snap_cert)}/{len(gameday)}"
              f" = {len(v1_cert)} certified V1 ledger close + {len(snap_cert)} same-line snapshot"
              f" | provisional converted {len(snap_prov)}"
              f" | UNAVAILABLE {len(unavail)} (never counted as zero)")
-    L.append(f"V1 CLV on {len(scored)}/{len(views)}"
+    L.append(f"V1 economic CLV on {len(scored)}/{len(views)}"
              + (f", mean {sum(v['v1'] for v in scored) / len(scored) * 100:+.2f}%" if scored else "")
              + f" | V2 on {sum(1 for v in views if v['v2'] is not None)}/{len(views)}")
     L.append("")
@@ -505,8 +505,8 @@ def render(day, views, meta=None):
             L.append(f"    SNAPSHOT ({sn['label']}): line {sn['line']} @ our side {sn['price_our']} /"
                      f" other {sn['price_other']}, captured T-{sn['t_minus']} min"
                      + (f" | movement {sn['movement']:+g} pts our way" if sn.get("movement") is not None else "")
-                     + (f" | PROVISIONAL CLV {pct(sn['clv'])}" if sn.get("clv") is not None
-                        else f" | no provisional CLV ({sn['why']})"))
+                     + (f" | PROVISIONAL economic CLV {pct(sn['clv'])}" if sn.get("clv") is not None
+                        else f" | no provisional economic CLV ({sn['why']})"))
         if v.get("placed_src") or v.get("result_src"):
             L.append("    REPORTING CORRECTION: "
                      + "; ".join(x for x in (v.get("placed_src"), v.get("settled_src"),
@@ -529,8 +529,8 @@ def render(day, views, meta=None):
                  f" | at our line {v['close_at_our_line'] if v['close_at_our_line'] is not None else '-'}"
                  + (f" | read '{v['how']}'" if v["how"] else "")
                  + (f", tick {v['age_min']} min pre-start" if v["age_min"] is not None else ""))
-        L.append(f"    V1 CLV {pct(v['v1'])}" + (f" ({v['v1_missing']})" if v["v1"] is None else "")
-                 + f" | V2 CLV {pct(v['v2'])}" + (f" ({v['v2_missing']})" if v["v2"] is None else ""))
+        L.append(f"    V1 economic CLV {pct(v['v1'])}" + (f" ({v['v1_missing']})" if v["v1"] is None else "")
+                 + f" | V2 economic CLV {pct(v['v2'])}" + (f" ({v['v2_missing']})" if v["v2"] is None else ""))
     return L
 
 

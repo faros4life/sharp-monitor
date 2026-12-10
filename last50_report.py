@@ -118,8 +118,8 @@ def fmt(h):
     if h.get("exec_n") is not None and h["exec_n"] != h["n"]:
         clv += (f" | coverage {h['clv_n']}/{h['exec_n']} US-executable, {h['clv_n']}/{h['n']} whole population"
                 f" | executable subset {h['exec_w']}-{h['exec_l']} {h['exec_units']:+.2f}u")
-    pv = "" if not h.get("pclv_n") else f" | provisional, NOT certified: {h['pclv']:+.2f}% (n {h['pclv_n']})"
-    return f"n {h['n']:2d} | {h['w']}-{h['l']} | {h['units']:+6.2f}u | ROI {roi} | CERTIFIED CLV {clv}{pv}"
+    pv = "" if not h.get("pclv_n") else f" | provisional economic CLV, NOT certified: {h['pclv']:+.2f}% (n {h['pclv_n']})"
+    return f"n {h['n']:2d} | {h['w']}-{h['l']} | {h['units']:+6.2f}u | ROI {roi} | CERTIFIED ECONOMIC CLV {clv}{pv}"
 
 
 def verdict(w, h1, h2, ho):
@@ -131,12 +131,12 @@ def verdict(w, h1, h2, ho):
     den = ho.get("exec_n", ho["n"])   # CLV_STANDARD.md s7 (14 Nov): eligible US-executable rows are the denominator
     if ho["clv_n"] < 0.8 * den:
         # without certified CLV on 80%+ of the executable window there is nothing to qualify on
-        return f"INSUFFICIENT EVIDENCE (certified CLV {ho['clv_n']}/{den} executable, {ho['clv_n']}/{ho['n']} all)"
+        return f"INSUFFICIENT EVIDENCE (certified economic CLV {ho['clv_n']}/{den} executable, {ho['clv_n']}/{ho['n']} all)"
     cc = ho.get("clv_ci")
     if cc and cc[1] < 0:
         # SCORECARD.md: CLEAR FAIL also on "a precise and representative certified-CLV CI excluding zero negative"
         # (representative = certified on 80%+ of the EXECUTABLE window, s7, checked above)
-        return f"CLEAR FAIL (certified CLV 95% CI {cc[0]:+.2f} to {cc[1]:+.2f}, below zero)"
+        return f"CLEAR FAIL (certified economic CLV 95% CI {cc[0]:+.2f} to {cc[1]:+.2f}, below zero)"
     clv_ok = all(h["clv"] is not None and h["clv"] > 0 and h["clv_n"] >= 0.8 * h.get("exec_n", h["n"]) for h in (h1, h2))
     if ci and ci[0] > 0 and h1["units"] > 0 and h2["units"] > 0 and clv_ok:
         return "POTENTIAL PASS"
@@ -167,9 +167,9 @@ def report(name, rows, note="", frozen=False):
     status = "ANSWERED" if len(w) >= N and full else "PARTIAL"
     say(f"  STATUS {status} | VERDICT {v} | CONFIDENCE {confidence(ho['n'], ho['clv_n'], ho.get('exec_n'))}")
     if ho["clv"] is None:
-        say("  CLV: n/a - no standard (Pinnacle same-line, after-fee) close on these rows; cannot pass")
+        say("  economic CLV: n/a - no standard (Pinnacle same-line, after-fee) close on these rows; cannot pass")
     elif ho["clv_n"] < ho["n"]:
-        say(f"  CLV coverage {ho['clv_n']}/{ho['n']} rows usable; the rest are EXCLUDED, not estimated")
+        say(f"  economic CLV coverage {ho['clv_n']}/{ho['n']} rows usable; the rest are EXCLUDED, not estimated")
     out = [{"test": name, "half": "H1" if i < h else "H2", "ts": r["ts"], "game": r["game"],
             "price_am": r["am"], "result": r["res"], "certified_clv_pct": ("" if r["clv"] is None else round(r["clv"], 3)),
             "provisional_clv_pct_not_certified": ("" if r.get("pclv") is None else round(r["pclv"], 3)),
@@ -465,7 +465,7 @@ def _line(tag, g):
         return f"  {tag:<34} no fills yet"
     roi = f"{g['roi']:+6.1f}%" if g["roi"] is not None else "     -"
     clv = f"{g['clv']:+.2f}% on {g['cn']}/{g['n']}" if g["clv"] is not None else f"- on 0/{g['n']}"
-    return f"  {tag:<34} n {g['n']:>3}  {g['w']}-{g['l']}  {g['u']:+7.2f}u  ROI {roi}  certified CLV {clv}"
+    return f"  {tag:<34} n {g['n']:>3}  {g['w']}-{g['l']}  {g['u']:+7.2f}u  ROI {roi}  certified economic CLV {clv}"
 
 
 def board_v4_split(rows):
@@ -483,7 +483,7 @@ def board_v4_split(rows):
                                                            and all(b in CHEAP for b in books_of(r))])))
     out.append(_line("any Kalshi / Polymarket US leg", _grp([r for r in rows if any(b in MARGINAL for b in books_of(r))])))
     out.append(_line("fill venue not recorded", _grp([r for r in rows if not books_of(r)])))
-    out.append("  a lower CLV on the newly eligible venues is expected from their entry price alone; it does not say")
+    out.append("  a lower economic CLV on the newly eligible venues is expected from their entry price alone; it does not say")
     out.append("  whether those bets are profitable. Read units and ROI beside it, and the sample size beside both.")
     return out
 
@@ -508,17 +508,17 @@ def r1_checkpoint(rows, n_target=R1_CHECK_N):
     u = sc.units(uniq)
     c = [r["clv"] for r in uniq if r.get("clv") is not None]
     m = (sum(c) / len(c)) if c else None
-    head = (f"  {n}/{n_target} unique live settled fills | units {u:+.2f} | certified CLV "
+    head = (f"  {n}/{n_target} unique live settled fills | units {u:+.2f} | certified economic CLV "
             + (f"{m:+.2f}% on {len(c)}" if m is not None else f"- on 0 of {n}"))
     if n < n_target:
         return head + f" | {n_target - n} to go, no decision before then"
     if u <= 0 and (m is not None and m <= 0):
-        return head + " | VERDICT: PAUSE FOR REVIEW (units and certified CLV both nonpositive)"
+        return head + " | VERDICT: PAUSE FOR REVIEW (units and certified economic CLV both nonpositive)"
     if m is not None and m > 0 and u < 0:
-        return head + " | VERDICT: INCONCLUSIVE - certified CLV positive, units negative. Peter decides; do NOT extend"
+        return head + " | VERDICT: INCONCLUSIVE - certified economic CLV positive, units negative. Peter decides; do NOT extend"
     if m is None:
-        return head + " | VERDICT: NO CERTIFIED CLV at the checkpoint - report coverage, Peter decides"
-    return head + " | VERDICT: CONTINUE (units and/or certified CLV positive)"
+        return head + " | VERDICT: NO CERTIFIED ECONOMIC CLV at the checkpoint - report coverage, Peter decides"
+    return head + " | VERDICT: CONTINUE (units and/or certified economic CLV positive)"
 
 
 # --------------------------------------------------------------------------- live (reporting ledger)
@@ -529,7 +529,7 @@ def live_rows(acct, lane):
             for p in acct["plays"] if p["lane"] == lane and p["res"] in ("W", "L", "P") and p["am_net"] is not None]
 
 
-FILL_IMPLIED_TITLE = "FILL-IMPLIED CLV - live plays priced at what the venues actually FILLED"
+FILL_IMPLIED_TITLE = "FILL-IMPLIED ECONOMIC CLV - live plays priced at what the venues actually FILLED"
 
 
 def fill_implied_block(acct):
@@ -544,7 +544,7 @@ def fill_implied_block(acct):
     """
     rows = [p for p in acct["plays"] if p.get("clv_fill") is not None]
     out = [FILL_IMPLIED_TITLE,
-           "  not the official clv_report basis - a separate measure, never blended with certified CLV"]
+           "  not the official clv_report basis - a separate measure, never blended with certified economic CLV"]
     if not rows:
         out.append("  no live play carries a certified close yet - nothing to price")
         return out
@@ -556,7 +556,7 @@ def fill_implied_block(acct):
         se = (sum((x - mean) ** 2 for x in v) / (len(v) * (len(v) - 1))) ** 0.5 if len(v) > 1 else None
         band = f" +/-{se:.2f} (1 s.e.)" if se is not None else " (n=1, no spread)"
         out.append(f"  {lane:<9} n {len(v)} of {sum(1 for p in acct['plays'] if p['lane'] == lane)} plays | "
-                   f"fill-implied CLV {mean:+.2f}%{band} | beat close {beat}/{len(v)}")
+                   f"fill-implied economic CLV {mean:+.2f}%{band} | beat close {beat}/{len(v)}")
     by = {}
     for p in rows:
         for l in p.get("clv_fill_legs") or []:
@@ -824,7 +824,7 @@ def vs_base(v, base, base_all):
 def verdict_lines(official):
     head = ("VERDICTS - approved Nov 29 specification, Dec 9 amendment: ROI decides (" + ("OFFICIAL, Monday review" if official else
             "UNOFFICIAL live numbers; labels change only at the Monday 9 AM ET review") + ")")
-    out = [head, "  label | basis | trigger | n games | units/play [95% CI] | Bonferroni CI (m) | CLV: Pinnacle % (n cert, leg) / vs venue base / exchange close % (n) | halves | flags | family"]
+    out = [head, "  label | basis | trigger | n games | units/play [95% CI] | Bonferroni CI (m) | economic CLV vs Pinnacle close % (n cert, leg) / venue-adjusted economic CLV / economic CLV vs the exchange's own close % (n) | halves | flags | family"]
     order = {"PROVEN": 0, "KILL": 1, "UNPROVEN": 2}
     base, base_all = venue_baselines(VERDICTS)
     for name, basis, v in sorted(VERDICTS, key=lambda t: (order[t[2]["label"]], t[1], t[0])):
@@ -836,10 +836,10 @@ def verdict_lines(official):
     out.append("  Alert-basis labels are THEORETICAL; only a fill-basis PROVEN is a proven live edge.")
     ng = sum(int(v.get("not_bettable") or 0) for _n, _b, v in VERDICTS)
     out.append(f"  Labels count only plays Peter can place: {ng} Polymarket Global play(s) excluded across all triggers (still shown in the tables).")
-    out.append("  ROI DECIDES (Peter, Dec 9). The three CLV figures are reported, none blocks: certified Pinnacle; the same minus the")
-    out.append("  venue baseline (average certified CLV across every trigger on that venue: " + (", ".join(
+    out.append("  ROI DECIDES (Peter, Dec 9). The three ECONOMIC CLV figures are reported, none blocks: certified vs Pinnacle's close; VENUE-ADJUSTED, the same minus the")
+    out.append("  venue baseline (average certified economic CLV across every trigger on that venue: " + (", ".join(
         f"{k} {val:+.2f}" for k, val in sorted(base.items())) or "none yet") + (f"; all venues {base_all:+.2f}" if base_all is not None else "")
-        + "); the exchange's own close, which liquidity money itself moves - a cross-check, never a judge.")
+        + "); vs the exchange's own close, which liquidity money itself moves - a cross-check, never a judge.")
     return out
 
 
@@ -847,7 +847,7 @@ def write_verdicts_md(lines):
     from datetime import datetime, timezone
     body = ["# VERDICTS", "", f"Official weekly review, {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}. "
             "Units only - no dollars in this repo. Rules: the approved Nov 29 specification with Peter's Dec 9 amendment - "
-            "ROI decides, CLV is reported three ways and blocks nothing (verdict_core.py).", "", "```"]
+            "ROI decides, economic CLV is reported three ways (vs Pinnacle's close, venue-adjusted, vs the exchange's close) and blocks nothing (verdict_core.py).", "", "```"]
     body += lines + ["```", ""]
     open("VERDICTS.md", "w").write("\n".join(body))
 
@@ -859,9 +859,9 @@ def main():
     say("LIVE first (real fills only), then the top 5 paper tests, then the rest. Paper and live are never pooled.")
     say("Window: last 50 graded plays per test, one play per game+market+side, older half / newer half.")
     say("Flat 1u at the actual fill (live) or logged (paper) price. No dollars. Fills are never assumed.")
-    say("CLV: CERTIFIED only (Pinnacle no-vig close, same line or moneyline, after fees); coverage printed. Provisional")
+    say("ECONOMIC CLV (the price taken against the close): CERTIFIED only (Pinnacle no-vig close, same line or moneyline, after fees); coverage printed. Provisional")
     say("     closes (live feed reads, venue closes) are shown separately, labelled, and never count toward a verdict.")
-    say("CONFIDENCE: HIGH = 50 plays and certified CLV on 80%+; MEDIUM = 25+ plays and CLV on 50%+; else LOW.")
+    say("CONFIDENCE: HIGH = 50 plays and certified economic CLV on 80%+; MEDIUM = 25+ plays and economic CLV on 50%+; else LOW.")
 
     status, csv_rows = {}, []
     covered = set()
@@ -917,7 +917,7 @@ def main():
                 for r in ll.resting(Lg) if r["filled"] and (r["am"] is not None or am_by_key.get(r["key"]) is not None)]
         run("RESTING BIDS (reg 2) - resting legs that filled", rest,
             "graded with the play's settled result at the resting leg's own fill price (the play's blended price when the leg "
-            "has none); CLV not joined per leg")
+            "has none); economic CLV not joined per leg")
         covered.add(2)
         nf = [r for r in ll.resting(Lg) if not r["filled"]]
         say(f"  resting legs with no confirmed fill: {len(nf)} (excluded)")
@@ -934,7 +934,7 @@ def main():
             vn = ",".join(f"{l['book']}@{l['am']}:{l['clv']:+.2f}%" for l in (p.get("clv_fill_legs") or [])) or "-"
             say(f"  COUNTED  {p['t'][:16]} {p['lane']:<9} {p['key']} | fill {p['am']} (after fees {p['am_net']}) "
                 f"{p['res'] or '-'} | {p['status']} | "
-                f"{p['evidence']} | legs {p['fills']} | CLV {clv} | fill-implied {fi} [{vn}]")
+                f"{p['evidence']} | legs {p['fills']} | economic CLV {clv} | fill-implied economic CLV {fi} [{vn}]")
         for e in sorted(acct["excluded"], key=lambda e: e["t"]):
             say(f"  EXCLUDED {e['t'][:16]} {str(e['lane']):<9} {e['key']} | {e['why']}")
         for u in sorted(acct["unresolved"], key=lambda u: u["t"]):

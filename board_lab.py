@@ -78,7 +78,7 @@ def st(xs):
     u = sum(r.get("units_flat") or 0 for r in xs)
     c = sum(r["clv_cents"] for r in xs) / len(xs)
     b = sum(r["clv_cents"] > 0 for r in xs)
-    return f"n{len(xs)} {w}-{l_} {u:+.1f}u CLV {c:+.2f}c beat {b}/{len(xs)}"
+    return f"n{len(xs)} {w}-{l_} {u:+.1f}u economic CLV vs board close {c:+.2f}c beat {b}/{len(xs)}"
 
 
 def gettable(r):
@@ -100,7 +100,7 @@ def gst(xs):
     c = [(r["close_price"] - g) * 100 for r, g in ok if r.get("close_price") is not None]
     w = sum(r["result"] == "W" for r, _ in ok)
     l_ = sum(r["result"] == "L" for r, _ in ok)
-    return (f"n{len(ok)} gettable (of {len(xs)}) {w}-{l_} {u:+.1f}u CLV {sum(c) / max(len(c), 1):+.2f}c "
+    return (f"n{len(ok)} gettable (of {len(xs)}) {w}-{l_} {u:+.1f}u economic CLV vs board close {sum(c) / max(len(c), 1):+.2f}c "
             f"beat {sum(v > 0 for v in c)}/{len(c)}")
 
 
@@ -122,7 +122,7 @@ def main():
     H2 = lambda xs: [r for r in xs if r["_day"] > mid]
     L = [f"BOARD LAB - PAPER, READ-ONLY | {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC",
          f"{len(R)} graded board calls {days[0] if days else '-'} to {days[-1] if days else '-'}; H1 <= {mid} < H2. "
-         "1u flat at the board price; CLV cents vs the board close. ** = positive units AND CLV in both halves, n >= 15 each.",
+         "1u flat at the board price; economic CLV = cents vs the board close. ** = positive units AND CLV in both halves, n >= 15 each.",
          "Many slices are scanned: expect some false positives. Decisions only at the scheduled review.", ""]
 
     def line(name, xs):
@@ -137,7 +137,7 @@ def main():
         line(f"v2 {t}", [r for r in R if v2(r) == t])
     line("v2-STRICT PLAY (NBA totals only)", [r for r in R if v2s(r) == "PLAY"])
     FW = [r for r in R if str(r.get("alerted_utc") or "") >= REG_UTC]
-    L.append(f"FORWARD ONLY (alerted after registration {REG_UTC}; the judged numbers; bar n >= 100, CLV > 0, beat >= 53%, both halves):")
+    L.append(f"FORWARD ONLY (alerted after registration {REG_UTC}; the judged numbers; bar n >= 100, economic CLV > 0, beat >= 53%, both halves):")
     for name, f in (("current PLAY", lambda r: r["_tag"] == "PLAY"), ("current LEAN", lambda r: r["_tag"] == "LEAN"),
                     ("v2 PLAY", lambda r: v2(r) == "PLAY"), ("v2 LEAN", lambda r: v2(r) == "LEAN"),
                     ("v2-STRICT PLAY", lambda r: v2s(r) == "PLAY"),
@@ -151,7 +151,7 @@ def main():
     L.append(f"   BOARD PLAY (NBA totals only; the one registered PLAY rule) at the +15-min GETTABLE price - THE JUDGED LINE: {gst(PL)}")
     L.append(f"   same PLAY calls at the board price (secondary): {st(PL)}")
     c50, k = gclv(PL)
-    L.append(f"   STOP-AT-50 counter (gettable basis): {min(k, 50)}/50 resulted" + (f", avg CLV {c50:+.2f}c" if c50 is not None else "")
+    L.append(f"   STOP-AT-50 counter (gettable basis): {min(k, 50)}/50 resulted" + (f", avg economic CLV {c50:+.2f}c" if c50 is not None else "")
              + (" -> STOP: negative at 50, lane closed (Muse registration)" if k >= 50 and c50 is not None and c50 < 0 else
                 (" -> passed the 50 check; live still needs the full 100" if k >= 50 else "")))
     L.append(f"   in-sample for reference, board PLAY at gettable price: {gst([r for r in R if v2s(r) == 'PLAY'])}")
@@ -220,7 +220,7 @@ def main():
                       ("Board: v2 PLAY (in-sample)", [r for r in R if v2(r) == "PLAY"]),
                       ("Board: v2 PLAY forward only", [r for r in R if v2(r) == "PLAY" and str(r.get("alerted_utc") or "") >= REG_UTC]),
                       ("Board: every call", R)):
-        L += [""] + bkt.section(f"{title} (CLV cents vs board close)", [rec(r) for r in xs], "c")
+        L += [""] + bkt.section(f"{title} (economic CLV, cents vs board close)", [rec(r) for r in xs], "c")
     ex.send("Bets BOARD LAB (paper: every board field, current vs v2 rules)", "\n".join(L))
     print(f"board lab: {len(R)} graded calls, tags {dict(Counter(r['_tag'] for r in R))}")   # counts only
 

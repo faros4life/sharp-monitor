@@ -317,7 +317,7 @@ def summary(state):
         S = [s for s in sg if sel(s)]
         clv = [s["clv_c"] for s in S if s.get("clv_c") is not None]
         wl = [s for s in S if s.get("result") in ("W", "L")]
-        L.append(f"  {lab:<8} n {len(S)} | Pinnacle CLV {st.mean(clv):+.2f}c (n={len(clv)})" if clv else f"  {lab:<8} n {len(S)} | CLV -")
+        L.append(f"  {lab:<8} n {len(S)} | economic CLV vs Pinnacle {st.mean(clv):+.2f}c (n={len(clv)})" if clv else f"  {lab:<8} n {len(S)} | economic CLV -")
         L[-1] += f" | {sum(s['result'] == 'W' for s in wl)}-{sum(s['result'] == 'L' for s in wl)} {sum(s.get('units') or 0 for s in S):+.2f}u"
     both = [g for g in gs if g.get("final") is not None and g["post"].get("pin_line") is not None]
     if both:

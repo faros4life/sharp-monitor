@@ -27,7 +27,7 @@ def t_registered_verdicts():
     assert "do NOT extend" in r.r1_checkpoint(rows(25, "L", 2.0))
     assert "CONTINUE" in r.r1_checkpoint(rows(25, "W", 2.0))
     assert "CONTINUE" in r.r1_checkpoint(rows(25, "W", -1.0))      # units positive is enough to keep running
-    assert "NO CERTIFIED CLV" in r.r1_checkpoint(rows(25, "L", None))
+    assert "NO CERTIFIED ECONOMIC CLV" in r.r1_checkpoint(rows(25, "L", None))
 
 
 def t_missing_clv_is_not_zero():

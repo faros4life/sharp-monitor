@@ -493,8 +493,8 @@ def main():
     cut = sorted(x["start_utc"] for x in g)[len(g) // 2]
     base_clv = [x["clv_pct"] for x in g if x["variant"] in ("base60", "snap180", "fast60", "path60") and x.get("clv_pct") is not None]
     off = st.mean(base_clv) if base_clv else 0.0
-    print(f"chronological split at game start {cut[:16]}Z (median of graded rows); venue-adjusted CLV = raw CLV minus "
-          f"Hard Rock's mean raw CLV in this population's baseline ({off:+.2f}%)")
+    print(f"chronological split at game start {cut[:16]}Z (median of graded rows); venue-adjusted economic CLV = economic CLV minus "
+          f"Hard Rock's mean economic CLV in this population's baseline ({off:+.2f}%)")
 
     def U(x):
         return (x["entry_dec_after_fee"] - 1) if x["result"] == "W" else (0.0 if x["result"] == "P" else -1.0)
@@ -519,10 +519,10 @@ def main():
         dec = sum(1 for x in xs if x["result"] in ("W", "L"))
         print(f"  {label:34s} n {len(xs):4d} games {games:4d}  win {100 * wins / dec if dec else 0:4.1f}%  "
               f"ROI {100 * m:+5.1f}% [{100 * (m - 1.96 * se):+.1f},{100 * (m + 1.96 * se):+.1f}]  {sum(u):+6.1f}u  "
-              f"CLV raw {st.mean(cv) if cv else float('nan'):+.2f}% adj {(st.mean(cv) - off) if cv else float('nan'):+.2f}%  "
+              f"economic CLV {st.mean(cv) if cv else float('nan'):+.2f}% venue-adjusted economic CLV {(st.mean(cv) - off) if cv else float('nan'):+.2f}%  "
               f"beat close {100 * sum(1 for c in cv if c > 0) / len(cv) if cv else 0:4.1f}%")
         if full:
-            print(f"  {'':34s} halves (ROI u/play / adj CLV): 1st {half(A)} | 2nd {half(B)}")
+            print(f"  {'':34s} halves (ROI u/play / venue-adjusted economic CLV): 1st {half(A)} | 2nd {half(B)}")
 
     def dedupe(xs):
         """One bet per game and direction (alt spreads on the same game and side are the same exposure)."""
@@ -551,7 +551,7 @@ def main():
         print(f"  bets per game-direction: {dict(sorted(Counter(per_game.values()).items()))}")
 
         print("\nITEMS 2-3 - SIGNAL ISOLATION, same games, spreads, Hard Rock read and priced 60 s after the move")
-        print("  (both halves shown: ROI per play / venue-adjusted CLV)")
+        print("  (both halves shown: ROI per play / venue-adjusted economic CLV)")
         for lab, xs in (("1 baseline: move + stale HR", V["base60"]),
                         ("2 baseline + exchange lead", V["lead60"]),
                         ("3 baseline + Board", [x for x in V["base60"] if x["board"] == "same"]),
@@ -595,7 +595,7 @@ def main():
             line([x for x in ha if lo <= x["hr_age_s"] < hi], f"  {lab}")
         print("  timestamps used (code audit): trigger, move end and Hard Rock price all at or before the bet time; Board "
               "alert at or before the move; fair at bet = Pinnacle at the bet time; close = Pinnacle 1 min before start "
-              "(CLV only); grading = final score only.")
+              "(economic CLV only); grading = final score only.")
     elif PART == "nhlpl":
         print("\n" + "=" * 110 + "\nNHL: Board money + Pinnacle move plays on the MONEYLINE vs the SAME team's Hard Rock PUCK LINE")
         ml = [x for x in V["path60"] if x["league"] == "NHL" and x["market"] == "moneyline" and x["board"] == "same"]
@@ -736,8 +736,8 @@ def bm1g_line(label, ps, denom=None):
     print(f"  {label:40s} n {n:4d} games {len({x['fixture'] for x in ps}):4d}{fill}  {w}-{lo}-{pu} "
           f"win {100 * w / (w + lo) if w + lo else 0:4.1f}%  net {net:+6.2f}u on {risk:6.2f}u risked  "
           f"ROI {100 * roi:+5.1f}% [{100 * (roi - 1.96 * se):+.1f},{100 * (roi + 1.96 * se):+.1f}]  "
-          + (f"CLV {st.mean(cv):+.2f}% (se {cse:.2f}) beat close {100 * sum(1 for c in cv if c > 0) / len(cv):4.1f}% "
-             f"on {len(cv)} observed, {n - len(cv)} excluded" if cv else f"CLV n/a, {n} excluded"))
+          + (f"economic CLV {st.mean(cv):+.2f}% (se {cse:.2f}) beat close {100 * sum(1 for c in cv if c > 0) / len(cv):4.1f}% "
+             f"on {len(cv)} observed, {n - len(cv)} excluded" if cv else f"economic CLV n/a, {n} excluded"))
 
 
 def bm1g_block(name, ps, denom):
@@ -814,7 +814,7 @@ def bm1g_report(V, dedupe):
     if ag:
         print(f"  A quote age at the flag (minutes since the price last changed): median {st.median(ag):.0f}, "
               f"> 60 min {sum(1 for a in ag if a > 60)} of {len(ag)} - a quote in the history is not proof of size")
-    print("\nDECISION READ (registered): C judged on net units, ROI and CLV with its n. No gate change follows from this "
+    print("\nDECISION READ (registered): C judged on net units, ROI and economic CLV with its n. No gate change follows from this "
           "test alone - a live change needs Peter's explicit yes.")
 
 

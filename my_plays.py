@@ -173,7 +173,7 @@ def main():
     want = days_wanted()
     say("MY PLAYS - the record, and the CLV status of each")
     say(f"generated {now.astimezone(ET):%Y-%m-%d %H:%M} ET | ET day(s): {', '.join(sorted(want))}")
-    say(f"CLV: {cs.FEE_MODEL} | certified = verified same-line Pinnacle close, net of fees")
+    say(f"economic CLV: {cs.FEE_MODEL} | certified = verified same-line Pinnacle close, net of fees")
     say("read-only: no bet, no order, no rule or switch change" +
         (" | CACHE ONLY, zero credits" if CACHE_ONLY else ""))
     say("=" * 96)
@@ -265,7 +265,7 @@ def main():
             f"{venue(b)[:11]:<11} "
             f"{(f'{am:+.0f}' if am is not None else '?'):>6} "
             f"{str(b.get('result') or '-'):>4}")
-        line = (f"       -> {status}" + (f"  CLV {clv:+.2f}%" if clv is not None else "")
+        line = (f"       -> {status}" + (f"  economic CLV {clv:+.2f}%" if clv is not None else "")
                 + (f"  [{detail}]" if detail else ""))
         say(line)
         out.append({"day": b["_day"], "league": b.get("league"), "game": b.get("game"),
@@ -340,7 +340,7 @@ def main():
         m = sum(pl) / len(pl)
         beat = sum(1 for v in pl if v > 0)
         say("")
-        say(f"  certified PLAYS {len(pl)} (from {len(cert)} fill(s)) | mean CLV {m:+.2f}% "
+        say(f"  certified PLAYS {len(pl)} (from {len(cert)} fill(s)) | mean economic CLV {m:+.2f}% "
             f"| beat the close {beat}/{len(pl)}")
         if len(cert) != len(pl):
             mf = sum(r["clv_pct"] for r in cert) / len(cert)

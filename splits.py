@@ -298,13 +298,13 @@ LIQ = [
     ("liq_nba_totals", "NBA liquidity totals (lane)", "scan",
      "LIQ-MAIN, league NBA, market total, artifacts excluded, alerted from Wed Oct 28 12:00 AM ET. Registered Oct 27 "
      "(Peter + Muse, VALUE LAB #4): the only liquidity cell beyond luck. Decision bar: 30 forward resulted at "
-     ">= +0.10u/play AND CLV+ >= 55% -> eligible for live (unders first, best after-fee price across ProphetX/Kalshi/PM US).",
+     ">= +0.10u/play AND CLV+ (definition UNVERIFIED) >= 55% -> eligible for live (unders first, best after-fee price across ProphetX/Kalshi/PM US).",
      liq_nba_tot, "units_flat"),
     ("liq_nba_totals_under", "NBA liquidity totals - unders", "scan",
      "liq_nba_totals, under side only (side_label). The side Peter would take live first.",
      lambda a: liq_nba_tot(a) and liq_total_side(a) == "under", "units_flat"),
     ("liq_nba_totals_quiet", "NBA liquidity totals - no sharp tag", "scan",
-     "liq_nba_totals with sharp_agree AND sharp_oppose both empty (history: 21-6, +0.52/play, CLV+ 78%). Lens on the lane.",
+     "liq_nba_totals with sharp_agree AND sharp_oppose both empty (history: 21-6, +0.52/play, CLV+ 78%, definition UNVERIFIED). Lens on the lane.",
      lambda a: liq_nba_tot(a) and not a.get("sharp_agree") and not a.get("sharp_oppose"), "units_flat"),
     ("liq_nba_totals_4to12", "NBA liquidity totals - lead 4-12h", "scan",
      "liq_nba_totals with lead (start_utc minus alerted_utc) 4h to under 12h (history: 22-10, +0.35/play). Lens on the lane.",

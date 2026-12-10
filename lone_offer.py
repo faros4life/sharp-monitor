@@ -207,7 +207,7 @@ def line(xs, label, out, small=30):
         out.append(f"  {label:34s} n {len(xs):5d} - too few")
         return s
     out.append(f"  {label:34s} n {s['n']:5d}  u/play {s['m']:+.3f} [{s['lo']:+.3f},{s['hi']:+.3f}]  total {s['tot']:+.1f}u  "
-               f"CLV {s['clv'] if s['clv'] is not None else float('nan'):+.2f}% (n {s['nclv']})  games {s['games']} "
+               f"economic CLV {s['clv'] if s['clv'] is not None else float('nan'):+.2f}% (n {s['nclv']})  games {s['games']} "
                f"(clustered [{s['clo']:+.3f},{s['chi']:+.3f}])")
     return s
 
@@ -223,7 +223,7 @@ def verdict(s, arm):
     if s["hi"] < 0:
         fails.append("95% CI entirely below 0")
     if s["clv"] is None or not s["clv"] > 0:
-        fails.append(f"mean CLV {s['clv'] if s['clv'] is not None else float('nan'):+.2f}% not > 0")
+        fails.append(f"mean economic CLV {s['clv'] if s['clv'] is not None else float('nan'):+.2f}% not > 0")
     v = "LIVE CANDIDATE (still needs 50 forward paper plays and Muse's rerun)" if not fails else "DEAD - " + "; ".join(fails)
     extra = ("  <= the offer IS a trap: TAKE CI entirely below 0 (a finding, not a bet)"
              if arm == "TAKE" and s["hi"] < 0 else "")
@@ -296,10 +296,10 @@ def main():
         out.append(f"  {k_}: {v_}")
     out.append(f"  TAKE rows {len(take)}, graded {len(gt)}; FADE rows {len(fade)}, graded {len(gf)} "
                f"(ungraded = no ESPN final found)")
-    out.append("\nREGISTERED RESULT (flat 1.00u, signal-time after-fee prices; CLV vs Pinnacle close, observed)")
+    out.append("\nREGISTERED RESULT (flat 1.00u, signal-time after-fee prices; economic CLV vs Pinnacle close, observed)")
     st_t = line(gt, "TAKE (offered side, offered price)", out, small=2)
     st_f = line(gf, "FADE (opposite side, best price)", out, small=2)
-    out.append("\nPASS BAR (n>=100, u/play>0, 95% CI not entirely <0, CLV>0; each arm on its own numbers)")
+    out.append("\nPASS BAR (n>=100, u/play>0, 95% CI not entirely <0, economic CLV>0; each arm on its own numbers)")
     out.append(verdict(st_t, "TAKE"))
     out.append(verdict(st_f, "FADE"))
 

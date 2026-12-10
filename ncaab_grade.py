@@ -270,14 +270,14 @@ def report(st, games, now):
         u = [fin.units_wl(r, d) for r, d in res if r and d]
         w = sum(1 for r, _ in res if r == "W")
         lo = sum(1 for r, _ in res if r == "L")
-        L.append(f"  {name}: n {len(xs)} | CLV {sum(c) / len(c):+.2f}% (n {len(c)}, beat close {sum(1 for v in c if v > 0)}/{len(c)})"
-                 if c else f"  {name}: n {len(xs)} | CLV n/a")
+        L.append(f"  {name}: n {len(xs)} | market-movement CLV {sum(c) / len(c):+.2f}% (n {len(c)}, beat close {sum(1 for v in c if v > 0)}/{len(c)})"
+                 if c else f"  {name}: n {len(xs)} | market-movement CLV n/a")
         L[-1] += f" | {w}-{lo} on the final | exchange units {sum(u):+.2f}u ({len(u)} with an exchange price at the open)"
     c_all = [x[2]["sighting"]["clv_pct"] for x in sg if x[2]["sighting"].get("clv_pct") is not None]
     if len(c_all) >= FIRST_READ:
         L.append("")
-        L.append(f"FIRST READ ({len(c_all)} sightings): CLV {sum(c_all) / len(c_all):+.2f}%"
-                 + ("  << STOP rule: CLV <= 0" if sum(c_all) <= 0 else "  (passes the CLV > 0 bar so far)"))
+        L.append(f"FIRST READ ({len(c_all)} sightings): market-movement CLV {sum(c_all) / len(c_all):+.2f}%"
+                 + ("  << STOP rule: market-movement CLV <= 0" if sum(c_all) <= 0 else "  (passes the market-movement CLV > 0 bar so far)"))
     lagged = [r.get("freeze_lag_min") for gid, g, r in posted if r.get("freeze_lag_min") is not None]
     if lagged:
         L.append("")
@@ -288,7 +288,7 @@ def report(st, games, now):
         s = r["sighting"]
         clv = f"{s['clv_pct']:+.2f}%" if s.get("clv_pct") is not None else "n/a"
         L.append(f"  {g['away']} @ {g['home']} ({(cl.tp(g['start']) or now).astimezone(ET).strftime('%b %-d')}): ours {g['number']:g}, "
-                 f"open {r['open_line']:g} ({r['diff']:+g}) -> {s['side']} {s['line']:g} [{s['band']}] | CLV {clv}")
+                 f"open {r['open_line']:g} ({r['diff']:+g}) -> {s['side']} {s['line']:g} [{s['band']}] | market-movement CLV {clv}")
         L[-1] += (f" | final {g['final']:g} {result(s, g['final'])}" if g.get("final") is not None else " | not final")
         if s.get("exch_book"):
             L[-1] += f" | best exchange at open {NAME.get(s['exch_book'], s['exch_book'])} {cl.dec_to_am(s['exch_dec_af']):+d} after fees"

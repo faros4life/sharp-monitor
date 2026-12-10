@@ -206,7 +206,7 @@ ck("pricing split: the four groups and the missed signals are printed",
                          "MANUAL HARD ROCK PLAYS: 0 plays", "EVERY VALID SIGNAL at its alert price (filled or not): 2 plays",
                          "SIGNALS NOT PLAYED (missed) at the alert price: 1 plays")), True)
 ck("pricing split: economic CLV, market CLV, beat-close % and both halves",
-   all(x in _o for x in ("econ CLV +2.84%", "market CLV +2.31%", "beat close 100%", "first half", "second half")), True)
+   all(x in _o for x in ("economic CLV +2.84%", "market-movement CLV +2.31%", "beat close 100%", "first half", "second half")), True)
 ck("another lane's order is ignored", bm.bot_placements([other], [fr]), [])
 ck("flag key matches the executor's derive_key", bm.flag_key(fr), "NFL|Houston Texans @ Pittsburgh Steelers|total|UNDER")
 ck("grade() merges bot placements first", "merge_bot_placements(rows)" in open("board_move.py").read(), True)

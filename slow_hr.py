@@ -359,12 +359,12 @@ def main():
 
     def stats(xs):
         c = [x["clv_cents"] for x in xs if x.get("clv_cents") is not None]
-        return (f"n {len(xs)}, with close {len(c)}" + (f", avg CLV {sum(c) / len(c):+.2f}c, beat close {sum(1 for v in c if v > 0)}/{len(c)}" if c else ""))
+        return (f"n {len(xs)}, with close {len(c)}" + (f", avg economic CLV {sum(c) / len(c):+.2f}c, beat close {sum(1 for v in c if v > 0)}/{len(c)}" if c else ""))
 
     L = ["SLOW-HR LOGGER (paper; OddsPapi history; Pinnacle vs Hard Rock; NFL / NCAAF / NHL; floor 2026-11-02 15:00 UTC)",
          "Registered test: L = Pinnacle main line moves >= 0.5 while Hard Rock shows the old line; P = same line, Pinnacle price",
          "moves >= 8c while Hard Rock is within 2c of its pre-move price; persists 3 min + confirmation read at +5 min.",
-         "DEVIATION: grade = CLV vs Pinnacle no-vig close at that line (consensus close not wired yet).",
+         "DEVIATION: grade = economic CLV (Hard Rock price vs Pinnacle no-vig close) at that line (consensus close not wired yet).",
          "DEVIATION: FEED-LAG sampling not wired: no day excluded yet. Times are OddsPapi capture times (createdAt).", "",
          f"This run: {len(todo[:MAX_FIX])} games read, sightings +{len(new)}.",
          f"All sightings: {stats(S)}",
@@ -399,7 +399,7 @@ def main():
         L.append(f"  {x['t_confirm'][:16]}Z {x['league']} {x['game']} | {x['type']} {x['team']} {x['line'] if x['line'] is not None else ''} | "
                  f"HR {x['hr_am']:+d} | {x['detail']} | Type {x['kind']}{' LATE' if x['late'] else ''} | {x['mins_before']} min pre-start"
                  + (f" | EV {x['ev_pct']:+.1f}%" if x.get('ev_pct') is not None else "")
-                 + (f" | CLV {x['clv_cents']:+.2f}c" if x.get('clv_cents') is not None else ""))
+                 + (f" | economic CLV {x['clv_cents']:+.2f}c" if x.get('clv_cents') is not None else ""))
     if new or os.environ.get("EMAIL_NOW") == "1" or st.get("emailed") != today:
         ex.send(f"Bets SLOW-HR LOG {today}", "\n".join(L))
         st["emailed"] = today
