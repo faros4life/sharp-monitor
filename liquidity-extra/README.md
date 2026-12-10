@@ -1,16 +1,16 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 9, 9:30 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 20.
+Updated Wed Dec 9, 9:40 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 19.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 783-443 (-16.39u flat) | rule met: 207-127
+**Record:** 784-443 (-16.21u flat) | rule met: 207-127
 
-**Fade (paper, betting against the print):** 418-748 (+29.63u flat, after fees)
+**Fade (paper, betting against the print):** 418-749 (+28.63u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 9 9:30PM | NCAAB | Utah St. vs BYU: Spread | spread: NOT BYU wins by over 3.5 points | kalshi | $25k | +104 |  | ✅ | +0.0c |  | pending |
+| Dec 9 9:30PM | NCAAB | Utah St. vs BYU: Spread | spread: NOT BYU wins by over 3.5 points | kalshi | $25k | +104 |  | ✅ | -3.0c |  | pending |
 | Dec 9 8:10PM | NCAAB | Robert Morris vs Duquesne: Point Total | total: Over 131.5 points | kalshi | $44k | -113 |  | ❌ | +0.0c |  | pending |
 | Dec 9 7:40PM | NCAAB | Western Michigan vs UMass | moneyline: UMass | kalshi | $86k | -194 |  |  | -8.0c | yes | pending |
 | Dec 9 5:50PM | NCAAB | Michigan @ Rutgers | moneyline: MICH (0) | novig | $25k | -239 | ✅ kalshi,prophetx | ✅ | +1.5c |  | L |
@@ -27,7 +27,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 9 1:00PM | NCAAB | Utah St. vs BYU | moneyline: BYU | kalshi | $35k | -213 | ✅ novig |  | -6.0c | yes | pending |
 | Dec 9 12:30PM | NCAAB | James Madison vs North Carolina A&T | moneyline: James Madison | kalshi | $25k | -203 |  |  | -1.0c | yes | W |
 | Dec 9 10:50AM | TENNIS | Sakamoto vs Kumstat | moneyline: Kumstat | kalshi | $58k | -170 |  |  | +16.0c |  | W |
-| Dec 9 10:10AM | NCAAB | Campbell vs Davidson | moneyline: Davidson | kalshi | $27k | -567 |  |  | +2.0c |  | pending |
+| Dec 9 10:10AM | NCAAB | Campbell vs Davidson | moneyline: Davidson | kalshi | $27k | -567 |  |  | +2.0c |  | W |
 | Dec 9 9:30AM | NCAAB | Robert Morris @ Duquesne | moneyline: DUQ (0) | novig | $26k | -488 | ✅ kalshi |  | +0.0c | yes | pending |
 | Dec 9 9:20AM | NCAAB | Tennessee-Martin vs North Alabama | moneyline: Tennessee-Martin | kalshi | $38k | -203 |  |  | -1.0c |  | pending |
 | Dec 9 9:20AM | NCAAB | UT Arlington vs Stephen F. Austin | moneyline: Stephen F. Austin | kalshi | $38k | -300 |  |  | -1.0c |  | pending |
