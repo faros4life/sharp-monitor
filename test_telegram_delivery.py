@@ -133,7 +133,9 @@ check("venue, in the head", "head = novig_head(x)" in nr and all(
         {"status": "REFUSED", "filled_qty": 0, "fill_read": True},
         {"status": "", "filled_qty": None, "fill_read": False})))
 check("bet and game, from the label", "x.get('label')" in nr)
-check("price and size when filled", "contracts: $" in nr and "avg " in nr)
+# Dec 10 (Peter: "MAKE TELEGRAM CLEAR"): the fill line now reads "FILLED IN FULL: n of q contracts at avg X - risk $a
+# to win $b" - the same price and size, said as risk and to-win instead of cost and total payout.
+check("price and size when filled", "contracts\"" in nr and "avg " in nr and "risk $" in nr and "to win $" in nr)
 # Nov 19 (Peter): this asserted the literal "nothing traded" - the false claim that went out on a
 # MATCHED order. The requirement it was protecting is that the limit and the size we ASKED for are
 # still stated when no fill is reported; the claim about what traded is what had to go.

@@ -8658,27 +8658,78 @@ def bm1_nofill_manual(x, head, fq, base, now=None):
     return True
 
 
-def bm1_report_head(x, head, fq, base):
-    """The heading and ALERT / FAIR / BEST AVAILABLE / STATUS lines for a BM1 Novig result, from the order's own ledger
-    row (bm1_alert, bm1_fair, bm1_best, bm1_bid). A field the row lacks reads 'not on file' - never guessed."""
-    row = {}
+def bm1_flag_for(base, flags=None):
+    """The BM1 flag that started a play (the FIRST trigger for that game-direction - later ones are the same play), or {}."""
+    if flags is None:
+        try:
+            flags = [json.loads(l) for l in open(BM1_FEED) if l.strip()]
+        except Exception:
+            flags = []
+    best = {}
+    for f in flags or []:
+        if not isinstance(f, dict):
+            continue
+        b = bm1_bet(dict(f, fair_price=f.get("hr_price") if f.get("fair_price") is None else f.get("fair_price")))
+        k = derive_key({"sport": f.get("league") or "", "game": f.get("game") or "", "bet": b}) if b else None
+        if k == base and (not best or str(f.get("utc") or "") < str(best.get("utc") or "")):
+            best = f
+    return best
+
+
+def bm1_report_head(x, head, fq, base, rows=None, flags=None):
+    """The heading, BET / GAME lines and ALERT / FAIR / BEST AVAILABLE / STATUS lines for a BM1 Novig result.
+
+    Prices come from the order's own ledger row (bm1_alert, bm1_fair, bm1_best, bm1_bid). Dec 10 (Peter, on the
+    Nashville -270 fill that read "not on file" three times: "MAKE TELEGRAM CLEAR"): the run's ledger row reaches the
+    registry later than the fill, so when it is missing the lines fall back to the BM1 trigger itself (Hard Rock's
+    price and Pinnacle's no-vig fair at the trigger) and the bot's own order price from the journal row - each labelled
+    with where it came from. A field none of them has still reads 'not on file' - never guessed."""
+    row, jr = {}, {}
     try:
-        for r_ in registry.rows() or []:
-            if lane_strip(str(r_.get("key") or "")) == base and r_.get("source") == "bm1" and r_.get("bm1_alert") is not None:
-                row = r_
+        for r_ in (registry.rows() if rows is None else rows) or []:
+            if lane_strip(str(r_.get("key") or "")) == base and r_.get("source") == "bm1":
+                if r_.get("bm1_alert") is not None:
+                    row = r_
+                if (r_.get("live_order") or {}).get("limit") is not None:
+                    jr = r_
     except Exception:
-        row = {}
+        row, jr = {}, {}
+    fg = bm1_flag_for(base, flags) if row.get("bm1_alert") is None or row.get("bm1_fair") is None else {}
     kind = ("filled" if fq and fq > 0 else "none" if head == "NOVIG NO FILL" else "working")
-    nm = str(x.get("label") or "").split(" | ")[-1].split(" (")[0]
+    nm = re.sub(r"\s[+-]\d{3,}$", "", str(x.get("label") or "").split(" | ")[-1].split(" (")[0])   # the bet, price apart
+    lab = str(x.get("label") or "")
+    game = lab.split(" | ")[0] if " | " in lab else (fg.get("game") or "")
+    st_t = iso_t(row.get("start_utc") or jr.get("start_utc") or fg.get("start_utc"))
+    ap = lm.num(x.get("avg_price"))
+    lo = jr.get("live_order") or {}
+    if row.get("bm1_alert") is not None:
+        a_line = f"ALERT PRICE: {nm} {int(row['bm1_alert']):+d} (Hard Rock)"
+    elif fg.get("hr_price") is not None:
+        a_line = f"ALERT PRICE: {nm} {int(fg['hr_price']):+d} (Hard Rock, at the trigger)"
+    else:
+        a_line = "ALERT PRICE: not on file"
+    if row.get("bm1_fair") is not None:
+        f_line = f"FAIR PRICE: {int(row['bm1_fair']):+d} (Pinnacle no-vig at the decision)"
+    elif fg.get("fair_price") is not None:
+        f_line = f"FAIR PRICE: {int(fg['fair_price']):+d} (Pinnacle no-vig at the trigger)"
+    else:
+        f_line = "FAIR PRICE: not on file"
     b = row.get("bm1_best")
+    if b:
+        b_line = f"BEST AVAILABLE: {int(b[0]):+d} {b[1]} (after fees, at the decision)"
+    elif lo.get("limit") is not None:
+        b_line = f"BEST AVAILABLE: {int(lo['limit']):+d} {str(lo.get('book') or 'novig').title()} (the bot's order price)"
+    else:
+        b_line = "BEST AVAILABLE: not on file"
     st = {"filled": "BOT FILLED on Novig", "none": "NO PLAY - the Novig order ended with nothing filled",
           "working": "BOT ORDER WORKING on Novig (or its status is not confirmed yet - do not bet it by hand)"}[kind]
+    px = f" {int(ap):+d}" if (kind == "filled" and ap) else ""
+    bet = {"filled": f"BET: {nm}{' at' + px if px else ''} on Novig - THE BOT HAS IT, nothing for you to do",
+           "none": f"BET: {nm} - nothing was bet", "working": f"BET: {nm} on Novig - the bot's order"}[kind]
+    when = f", starts {st_t.astimezone(lm.ET).strftime('%-I:%M %p ET %a')}" if st_t else ""
     return "\n".join([
-        BM1_HEAD[kind],
-        f"ALERT PRICE: {nm} {int(row['bm1_alert']):+d} (Hard Rock)" if row.get("bm1_alert") is not None else "ALERT PRICE: not on file",
-        f"FAIR PRICE: {int(row['bm1_fair']):+d} (Pinnacle no-vig at the decision)" if row.get("bm1_fair") is not None
-        else "FAIR PRICE: not on file",
-        f"BEST AVAILABLE: {int(b[0]):+d} {b[1]} (after fees, at the decision)" if b else "BEST AVAILABLE: not on file",
+        BM1_HEAD[kind], bet] + ([f"GAME: {game}{when}"] if game else []) + [
+        a_line, f_line, b_line,
         f"STATUS: {st}" + (f" - bid {int(row['bm1_bid']):+d}" if row.get("bm1_bid") is not None else "")])
 
 
@@ -8910,8 +8961,11 @@ def novig_reports():
             _asked_line = f"\nlimit {lm.american(c):+d}, ${q * c / 100:,.2f} requested"
             if fq > 0:
                 pay = fq / 100
-                msg += (f"\n{fq:,} of {q:,} contracts: ${(cost if cost is not None else fq * c / 100):,.2f} to pay ${pay:,.2f}"
-                        + (f" (avg {lm.american(ap):+d})" if ap else ""))
+                _cost = cost if cost is not None else fq * c / 100
+                # Dec 10 (Peter: "MAKE TELEGRAM CLEAR"): risk and to-win, not cost and total payout
+                msg += (f"\nFILLED {'IN FULL' if q and fq >= q else 'PART'}: {fq:,} of {q:,} contracts"
+                        + (f" at avg {lm.american(ap):+d}" if ap else "")
+                        + f" - risk ${_cost:,.2f} to win ${pay - _cost:,.2f}")
             elif head == "NOVIG NO FILL":
                 msg += (_asked_line + f"; venue confirms zero matched quantity ({st})"
                         + (f", read from the {x['fill_read_src']}" if x.get("fill_read_src") else ""))
@@ -8932,7 +8986,10 @@ def novig_reports():
                         + ", so whether this matched is NOT known."
                         "\nThis is NOT a no-fill. Check the Novig app before acting on it.")
             if x.get("tif") == "GTT" and st == "OPEN" and not x.get("_unresolved"):
-                msg += ("\nBM1 bid: lives 10 min, then re-posted at the current fair (cancel in the Novig app if needed)."
+                _ttl = lm.num(x.get("ttl_ms")) or 0
+                msg += (("\nBM1 take: the rest rests at this price until 5 min before the start (cancel in the Novig app "
+                         "if needed)." if _ttl > 15 * 60 * 1000 else
+                         "\nBM1 bid: lives 10 min, then re-posted at the current fair (cancel in the Novig app if needed).")
                         if _lanes.get(lane_strip(str(x.get("play_key") or ""))) == "BM1"
                         else "\nResting until 30 min before the start (cancel in the Novig app if needed).")
             if not fq_read(x)[0]:
