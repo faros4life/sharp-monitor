@@ -45,6 +45,7 @@ jobs:
           # decrypt fails and /fixtures is re-bought silently every run.
           TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
           ODDSPAPI_FREE_KEY: ${{ secrets.ODDSPAPI_FREE_KEY }}   # Nov 3: history goes through the free key (paid key: 403 on pinnacle)
+          ODDSPAPI_FREE_KEY2: ${{ secrets.ODDSPAPI_FREE_KEY2 }}  # Dec 10: second free key, exchange downloads alternate (as the replay does)
           LAB_LEAGUES: ${{ inputs.leagues }}
           HCACHE_DIR: frcache
           LAB_PRINT: ${{ inputs.print_report }}
