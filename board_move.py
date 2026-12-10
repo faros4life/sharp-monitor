@@ -102,6 +102,114 @@ def config_epoch(utc):
         if str(utc or "") >= c["from_utc"]:
             cur = c["id"]
     return cur
+
+
+# Dec 10 (Peter, item 6: "Immediately alert me to missing or stale data, degraded coverage or execution failures. A
+# successful workflow does not mean the strategy is working. Distinguish zero qualifying triggers from an inability to
+# evaluate triggers."). Every 5-minute window the watcher checks its OWN inputs - odds calls, Pinnacle, Hard Rock, the
+# Board read, provider update times and how many trigger evaluations actually ran - and alerts at once when it cannot
+# evaluate. A problem must show in two windows in a row (one bad window is a blip); a recovery is sent once.
+# Monitoring only: nothing here changes a trigger, a flag, a price or an order.
+HEALTH_PIN_STALE_MIN = 60    # the NEWEST Pinnacle update across every watched game older than this = Pinnacle stale
+HEALTH_HR_STALE_MIN = 120    # same for Hard Rock (it moves less often than Pinnacle)
+HEALTH_MIN_PIN = 10          # Pinnacle lines needed in a window before "Hard Rock has none of them" is judged
+HEALTH_MIN_GAMES = 2         # games Pinnacle quotes in a live market before "Hard Rock has none of them" is judged
+
+
+def new_window():
+    """The counters of one 5-minute window."""
+    return {"games_with_both": set(), "pin_lines": 0, "shared_lines": 0, "snaps": 0, "calls": 0, "errors": 0,
+            "evals": 0, "pin_lu": None, "hr_lu": None, "cov": {}}
+
+
+def window_note(w, d, lg, snap, hist, now, eid=None):
+    """Add one odds response to the window: provider update times, per-market coverage and how many trigger
+    evaluations had all three inputs (a Pinnacle line with 30-minute history, a Hard Rock price at that line, Board
+    money on the game). Pure apart from w."""
+    for bk in (d or {}).get("bookmakers") or []:
+        lu = tp(bk.get("last_update"))
+        slot = "pin_lu" if bk.get("key") == "pinnacle" else ("hr_lu" if bk.get("key") in (HR, "hardrockbet") else None)
+        if slot and lu and (w[slot] is None or lu > w[slot]):
+            w[slot] = lu
+    pin, hr = snap.get("pinnacle") or {}, snap.get(HR) or snap.get("hardrockbet") or {}
+    eid = eid or (d or {}).get("id")
+    for mk in MARKETS.get(lg, ()):
+        c = w["cov"].setdefault(f"{lg} {mk}", [set(), set()])
+        keys = [k for k in pin if k[0] == mk]
+        if keys:
+            c[0].add(eid)
+        if any(k in hr for k in keys):
+            c[1].add(eid)
+    w["evals"] += sum(1 for k in pin if k[0] in MARKETS.get(lg, ()) and k in hr and hist.get(k))
+
+
+def window_health(w, watching, board_read_ok, now):
+    """(blocking, degraded): [(key, text)] for one finished window. Blocking = BM1 cannot evaluate its triggers at
+    all; degraded = one book or market is missing while the rest is still evaluated. Pure."""
+    blk, deg = [], []
+    if not board_read_ok:
+        blk.append(("board", "the Bets Board feed is unreadable, so the games to watch cannot be chosen"))
+    if not watching:
+        return blk, deg               # nothing to watch is a real zero (no Board-money games in the next 36 h)
+    c, e = w.get("calls", 0), w.get("errors", 0)
+    if c == 0:
+        blk.append(("calls", f"no odds calls in the last 5 minutes while watching {watching} games"))
+        return blk, deg
+    if e >= c:
+        blk.append(("calls", f"every odds call failed ({e} of {c})"))
+        return blk, deg
+    if not w.get("pin_lines"):
+        blk.append(("pinnacle", f"Pinnacle missing: 0 lines in {c - e} odds responses"))
+        return blk, deg
+    if w["pin_lines"] >= HEALTH_MIN_PIN and not w.get("shared_lines"):
+        blk.append(("hardrock", f"Hard Rock missing: 0 of {w['pin_lines']} Pinnacle lines have a Hard Rock price"))
+    else:
+        for name, (pg, bg) in sorted((w.get("cov") or {}).items()):
+            if len(pg) >= HEALTH_MIN_GAMES and not bg:
+                deg.append((f"cov {name}", f"Hard Rock missing on {name}: 0 of {len(pg)} games Pinnacle quotes"))
+    for slot, book, lim, out in (("pin_lu", "Pinnacle", HEALTH_PIN_STALE_MIN, blk),
+                                 ("hr_lu", "Hard Rock", HEALTH_HR_STALE_MIN, deg)):
+        t = w.get(slot)
+        if t is not None and (now - t) > timedelta(minutes=lim):
+            out.append((f"stale {book}", f"{book} stale: its newest update on any watched game is "
+                                         f"{round((now - t).total_seconds() / 60)} min old"))
+    if w.get("shared_lines") and not w.get("evals") and w.get("snaps", 0) > len(w.get("games_with_both") or ()):
+        blk.append(("evals", "0 trigger evaluations although both books were quoted"))
+    return blk, deg
+
+
+def window_summary(w, now):
+    """The window as plain counts for the log and board_move_status.json (no prices, no money)."""
+    age = lambda t: None if t is None else round((now - t).total_seconds() / 60)
+    return {"odds_calls": w.get("calls", 0), "odds_errors": w.get("errors", 0), "evaluations": w.get("evals", 0),
+            "pinnacle_newest_update_min": age(w.get("pin_lu")), "hardrock_newest_update_min": age(w.get("hr_lu")),
+            "coverage": {k: f"{len(b)}/{len(p)} games both books" for k, (p, b) in sorted((w.get("cov") or {}).items())}}
+
+
+def health_step(state, blk, deg, now_et):
+    """(message or None, new state). A problem alerts only when it was also in the previous window; each change
+    alerts once; one RECOVERED when every alerted problem has cleared. Pure. message = (title, text)."""
+    probs = blk + deg
+    keys = {k for k, _ in probs}
+    prev, alerted = set((state or {}).get("prev") or []), set((state or {}).get("alerted") or [])
+    confirmed = keys & prev
+    msg, now_alerted = None, (alerted & keys)
+    if confirmed - alerted:
+        bk = {k for k, _ in blk}
+        txt = "; ".join(t for k, t in probs if k in confirmed or k in now_alerted)
+        if confirmed & bk or now_alerted & bk:
+            msg = ("BM1 CAN'T EVALUATE", f"BM1 CANNOT EVALUATE its triggers: {txt}.\nZero BM1 flags mean nothing until "
+                   f"this clears. Watcher check {now_et:%-I:%M %p} ET.")
+        else:
+            msg = ("BM1 COVERAGE DEGRADED", f"BM1 coverage degraded: {txt}.\nEverything else is still evaluated. "
+                   f"Watcher check {now_et:%-I:%M %p} ET.")
+        now_alerted = now_alerted | confirmed
+    elif alerted and not (alerted & keys):
+        msg = ("BM1 RECOVERED", f"BM1 RECOVERED: evaluating again as of {now_et:%-I:%M %p} ET "
+                                f"(was: {', '.join(sorted(alerted))}).")
+    return msg, {"prev": sorted(keys), "alerted": sorted(now_alerted)}
+
+
 # Dec 6 (Peter: "Can we find a place for tennis and mma?" -> "Go"): MMA has no price history in our OddsPapi plan, so
 # build one. Every watcher minute: ONE Odds API call for all UFC/MMA events (fight winner, Pinnacle + Hard Rock FL),
 # archived with the minute odds (bm1-odds artifact). About 1 credit a call. Research only - nothing is pushed or bet.
@@ -542,7 +650,8 @@ def run(minutes):
     hist = {}                      # (event_id, key) -> [(t, p)] Pinnacle, last 35 minutes
     events, alerts, last_ref = {}, [], 0
     calls = credits = new = 0
-    seen = {"games_with_both": set(), "pin_lines": 0, "shared_lines": 0, "snaps": 0}   # proof the data is flowing
+    seen = new_window()            # proof the data is flowing - and, since Dec 10, the window's health check
+    hstate, prev_watching = {}, None
     print(f"{LANE}: watcher start, switch {'ON' if LIVE else 'OFF (record only)'}, {len(rows)} rows on file", flush=True)
     h0 = manual_holds()           # the guard fails closed, so an unreadable store must be LOUD at start, not discovered later
     print(f"{LANE}: manual-hold guard " + (f"readable ({len(h0)} held keys)" if h0 is not None else
@@ -569,10 +678,12 @@ def run(minutes):
                 return True
             print(f"{LANE}: before 7:00 ET - waiting {wait / 60:.0f} min", flush=True)
             time.sleep(wait)
+            prev_watching = None          # the sleep is not a window with no odds calls
             continue
         if tick - last_ref > 300:                                  # every 5 minutes: events + board
             last_ref = tick
             a = board_alerts()
+            board_read_ok = a is not None
             if a is not None:
                 alerts = a
             events = {}
@@ -603,7 +714,29 @@ def run(minutes):
                   f"Pinnacle lines {seen['pin_lines']}, lines both books quote {seen['shared_lines']}", flush=True)
             LAST_WIN.update(pinnacle_lines=seen["pin_lines"], lines_both_books=seen["shared_lines"],
                             games_both_books=len(seen["games_with_both"]))   # Dec 9: into the status file, so an empty
-            seen = {"games_with_both": set(), "pin_lines": 0, "shared_lines": 0, "snaps": 0}   # Hard Rock feed shows
+            # Hard Rock feed shows. Dec 10: the window's health - judged against the games watched DURING it.
+            if prev_watching is not None:
+                blk, deg = window_health(seen, prev_watching, board_read_ok, now)
+                ws = window_summary(seen, now)
+                LAST_WIN.pop("health_alert_failed", None)
+                LAST_WIN.update(ws, problems=[t for _, t in blk + deg], watched=prev_watching,
+                                state=("UNABLE TO EVALUATE" if blk else "DEGRADED" if deg else
+                                       "EVALUATING" if prev_watching else "NOTHING TO WATCH (a real zero)"))
+                print(f"  health: {LAST_WIN['state']} | evaluations {ws['evaluations']}, odds calls {ws['odds_calls']} "
+                      f"({ws['odds_errors']} failed), newest update Pinnacle {ws['pinnacle_newest_update_min']} min / "
+                      f"Hard Rock {ws['hardrock_newest_update_min']} min, coverage {ws['coverage']}"
+                      + (f" | PROBLEMS: {'; '.join(LAST_WIN['problems'])}" if LAST_WIN["problems"] else ""), flush=True)
+                msg, hstate = health_step(hstate, blk, deg, now.astimezone(ET))
+                if msg:
+                    try:
+                        import sharp_monitor as _hs
+                        _hs.notify(msg[0], msg[1], headline=msg[0], extra_tags=("warning",), live=True)
+                        print(f"  health alert sent: {msg[0]}", flush=True)
+                    except Exception as e:          # type only; the status file carries the failure
+                        LAST_WIN["health_alert_failed"] = type(e).__name__
+                        print(f"  health alert FAILED to send: {type(e).__name__}", flush=True)
+            prev_watching = len(events)
+            seen = new_window()
             if time.time() - last_status > 1800:                      # status on main every 30 minutes
                 write_status({"watching": len(events), "flags_this_run": new, "calls_this_run": calls,
                               "credits_this_run": credits, "mma_capture": dict(mma), "last_5min": dict(LAST_WIN)})
@@ -611,10 +744,12 @@ def run(minutes):
                 last_status = time.time()
         for eid, (lg, ev) in list(events.items()):
             mk = "totals,alternate_totals" + (",h2h" if "moneyline" in MARKETS[lg] else "")
+            seen["calls"] += 1
             try:
                 d, cost = odds_get(f"/sports/{SPORT[lg]}/events/{eid}/odds",
                                    {"bookmakers": f"pinnacle,{HR}", "markets": mk, "oddsFormat": "decimal"})
             except Exception as e:      # type only: the URL carries the key
+                seen["errors"] += 1
                 print(f"  odds {lg}: {type(e).__name__}", flush=True)
                 continue
             calls += 1
@@ -633,6 +768,10 @@ def run(minutes):
                 seen["games_with_both"].add(eid)
             ev = dict(ev, **{k: d.get(k) for k in ("home_team", "away_team", "commence_time") if d and d.get(k)})
             h = {k[1:]: v for k, v in hist.items() if k[0] == eid}
+            try:
+                window_note(seen, d, lg, snap, h, now, eid)
+            except Exception as e:      # monitoring must never stop the watcher
+                print(f"  health note skipped: {type(e).__name__}", flush=True)
             found = check(ev, lg, snap, h, alerts, now, played)
             for k, e in (snap.get("pinnacle") or {}).items():         # history AFTER the check (window excludes now)
                 hk = (eid,) + k
