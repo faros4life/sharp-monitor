@@ -1,0 +1,52 @@
+name: k12-fair-bt
+
+# Dec 10, 2026 (Peter: the Dec 9 Pinnacle-fair rule must be backtested; the earlier "exact live rule" replay covered
+# only the spread-print path). Research only, dispatch only. Restores the stored history, fetches any missing NFL game
+# (/historical-odds is non-billable), saves what it fetched, prints counts and units only. No live change.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write   # frstore's encrypted backup copy is a release of this repo
+
+concurrency:
+  group: k12-fair-bt
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q cryptography
+      - name: Restore the history from permanent storage
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+          HCACHE_DIR: frcache
+        run: python -u frstore.py restore --mode full
+      - name: 12K backtest, both execution paths (counts and units only)
+        id: bt
+        timeout-minutes: 90
+        env:
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          ODDSPAPI_FREE_KEY: ${{ secrets.ODDSPAPI_FREE_KEY }}
+          ODDSPAPI_FREE_KEY2: ${{ secrets.ODDSPAPI_FREE_KEY2 }}
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+          HCACHE_DIR: frcache
+          HCACHE_THIN_S: "0"
+        run: python -u k12_fair_bt.py
+      - name: Save newly downloaded history to permanent storage
+        if: always()
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+          HCACHE_DIR: frcache
+        run: python -u frstore.py save
