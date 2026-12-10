@@ -346,8 +346,30 @@ def alert_step(state, assessed, now):
 
 
 # ----------------------------------------------------------------------------------------------- summary lines
-def summary(assessed, qualifying, state, now):
-    """One line per lane: the state, ZERO QUALIFYING vs UNABLE TO EVALUATE, and the last verified time."""
+def evidence_line(lane, ev, now):
+    """Counts and minutes behind a lane's state, for the log (never prices or money)."""
+    if not ev:
+        return ""
+    bits = []
+    a = _age(now, ev.get("exec_last_utc"))
+    if lane in SWITCH and a is not None:
+        bits.append(f"executor ran {a:.0f} min ago")
+    if lane == "BM1" and isinstance(ev.get("bm1_window"), dict):
+        w = ev["bm1_window"]
+        bits.append(f"window {_age(now, w.get('written_utc')):.0f} min old: watched {w.get('watched')}, evaluations "
+                    f"{w.get('evaluations')}, odds calls {w.get('odds_calls')} ({w.get('odds_errors')} failed), newest "
+                    f"update Pinnacle {w.get('pinnacle_newest_update_min')} min / Hard Rock "
+                    f"{w.get('hardrock_newest_update_min')} min, coverage {w.get('coverage')}")
+    if lane in NOVIG_LANES and ev.get("novig_snap_age_min") is not None:
+        bits.append(f"Novig runner snapshot {ev['novig_snap_age_min']:.0f} min old")
+    pr = ev.get("probe") or {}
+    bits.append("probes " + ", ".join(f"{k} {'ok' if v else 'FAILED' if v is False else 'not set'}" for k, v in pr.items()))
+    return " | evidence: " + "; ".join(bits)
+
+
+def summary(assessed, qualifying, state, now, ev=None):
+    """One line per lane: the state, ZERO QUALIFYING vs UNABLE TO EVALUATE, and the last verified time.
+    Dec 10 (Peter): ZERO QUALIFYING TRIGGERS only when the actual count is zero AND evaluation is verified."""
     out = []
     for lane, a in assessed.items():
         q = (qualifying or {}).get(lane)
@@ -365,6 +387,8 @@ def summary(assessed, qualifying, state, now):
         line += f" | last verified {_et(lo) if lo else 'not yet'}"
         if a.get("paper"):
             line += " | paper capture: " + "; ".join(a["paper"])
+        if a["state"] != OFF:
+            line += evidence_line(lane, ev, now)
         out.append(line)
     for name, why in PAPER_LANES.items():
         out.append(f"{name}: PAPER ONLY - {why}")
