@@ -283,7 +283,10 @@ def collect_evidence(now, feed, liq, exe, logs):
 
 
 def check_once(now, prev):
-    """One full check. Returns the new state (also written to STATE)."""
+    """One full check. Returns the new state (also written to STATE). FW_DRY=1: prints what it would send and writes
+    nothing (no state, no heartbeat) - the dispatch-only lane-health-check workflow, for evidence on demand."""
+    dry = os.environ.get("FW_DRY") == "1"
+    send_ = (lambda t, b: print(f"  [dry run - not sent] {t}")) if dry else send
     try:
         feed, liq, exe = runs("sharp-monitor.yml", 6), runs("liquidity-monitor.yml", 6), runs("executor-dry-run.yml", 6)
     except Exception as e:
@@ -319,7 +322,7 @@ def check_once(now, prev):
         assessed = lh.assess_all(ev, now)
         msgs, hst = lh.alert_step(hst, assessed, now)
         for t, b in msgs:
-            send(t, b)
+            send_(t, b)
         for line in lh.summary(assessed, ev.get("qualifying"), hst, now):
             print("  lane " + line)
         if msgs:
@@ -333,7 +336,7 @@ def check_once(now, prev):
         json.dump(doc, open(os.path.join(os.path.dirname(STATE) or ".", "lane_status.json"), "w"), indent=1)
         try:   # the heartbeat the executor checks: a silent monitor is itself an alert (every lane UNVERIFIED)
             import registry as rg
-            if not rg.put_json("health/lane_health.json", doc, "lane health"):
+            if not dry and not rg.put_json("health/lane_health.json", doc, "lane health"):
                 print("  lane health heartbeat NOT written (registry write failed)")
         except Exception as e:
             print(f"  lane health heartbeat NOT written ({type(e).__name__})")
@@ -344,7 +347,7 @@ def check_once(now, prev):
             kmsgs, k12_sent = lw.k12_manual(now, lw._load("odds_screen.json"), lw._load(ex.DOGS_FEED, "alerts") or [],
                                             (hd or {}).get("rows") or [], prev.get("_k12_sent"))
             for t, b in kmsgs:
-                send(t, b)
+                send_(t, b)
             if kmsgs:
                 print(f"  12K manual-play message(s) sent: {len(kmsgs)}")
         except Exception as e:
@@ -357,12 +360,13 @@ def check_once(now, prev):
     cleared = [k for k in cleared if not (str(k).startswith("LANE_UNABLE:") or k in ("NOTIFY_FAIL", "TRIGGER_EVAL_ERROR",
                                                                                       "BM1_NOT_ACTED", "BM1_NOTICE_FAIL"))]
     for k, v in started.items():
-        send(*warn_text(k, v, now + ET_OFF))
+        send_(*warn_text(k, v, now + ET_OFF))
     for k in cleared:
-        send(*recover_text(k, prev[k], now + ET_OFF))
+        send_(*recover_text(k, prev[k], now + ET_OFF))
     state = dict(bad, _health=hst, _k12_sent=k12_sent or [])
-    os.makedirs(os.path.dirname(STATE) or ".", exist_ok=True)
-    json.dump(state, open(STATE, "w"))
+    if not dry:
+        os.makedirs(os.path.dirname(STATE) or ".", exist_ok=True)
+        json.dump(state, open(STATE, "w"))
     print(f"feed watch: open conditions {sorted(bad)} | new {len(started)} | recovered {len(cleared)} | "
           f"credits_left known {credits_left is not None}")
     return state
