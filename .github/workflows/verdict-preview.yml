@@ -1,0 +1,32 @@
+name: verdict-preview
+
+# Dec 10, 2026 (Peter, priority 5: forward validation of the paper strategies). Prints the verdict table only -
+# the same units-and-counts lines VERDICTS.md publishes - mid-week. UNOFFICIAL: no email, no VERDICTS.md write,
+# no label change (labels change only at the Monday review).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verdict-preview
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q cryptography
+      - name: Verdict table, unofficial (units and counts only)
+        env:
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          VERDICT_PREVIEW: "1"
+        run: python -u last50_report.py
