@@ -236,8 +236,26 @@ def sharp_rows():
     return rows
 
 
+def archived_alerts(dirpath="liquidity/alerts_archive"):
+    """Dec 10: alerts the live export dropped after 60 days (liquidity_monitor.roll_alerts). Union them back so no
+    graded result leaves a record. Never read by any lane."""
+    import glob
+    out = []
+    for p in sorted(glob.glob(os.path.join(dirpath, "*.json"))):
+        d = load(p)                    # load() returns the "alerts" list itself for an {"alerts": [...]} file
+        out += d if isinstance(d, list) else ((d or {}).get("alerts") or [])
+    return out
+
+
+def with_archive(live):
+    """Live export first (it carries the newest results), then archived alerts it no longer holds."""
+    live = list(live or [])
+    have = {(x.get("key"), x.get("alerted_utc")) for x in live if isinstance(x, dict)}
+    return live + [x for x in archived_alerts() if (x.get("key"), x.get("alerted_utc")) not in have]
+
+
 def liq_rows():
-    Q = load("liquidity/alerts.json") or []
+    Q = with_archive(load("liquidity/alerts.json") or [])
     rows = []
     for x in Q:
         if not isinstance(x, dict) or x.get("result") not in ("W", "L", "P") or x.get("artifact") or x.get("close_suspect"):
@@ -372,7 +390,7 @@ def board_v4_rows(field="call"):
     try:
         import board_build as bb
         import executor as ex
-        feed = {f"{x.get('key')}|{x.get('alerted_utc')}": x for x in bb.load()}
+        feed = {f"{x.get('key')}|{x.get('alerted_utc')}": x for x in with_archive(bb.load())}
     except Exception:
         return []
     return [r for r in liq_certified(board_rows(field)) if ex.board_v4(feed.get(r.get("aid") or ""))[0]]

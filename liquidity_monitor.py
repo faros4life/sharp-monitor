@@ -1273,6 +1273,35 @@ SETTLE_TRIES = int(os.environ.get("LIQ_SETTLE_TRIES", "") or "250")
 MOVES_HOT_DAYS = 3
 
 
+def roll_alerts(alerts, cutoff, n, state, out_dir=None):
+    """Once a day: alerts older than `cutoff` are written to alerts_archive/<alert day>.json, then dropped from the live
+    export. On other runs nothing is dropped. Fails closed: if an archive write fails, the alert stays in the export."""
+    out_dir = out_dir or OUT_DIR
+    today = n.astimezone(ET).date().isoformat()
+    if state.get("alerts_rolled_day") == today:
+        return alerts
+    old = {}
+    for a in alerts:
+        if str(a.get("alerted_utc") or "") < cutoff:
+            old.setdefault(str(a.get("alerted_utc") or "")[:10], []).append(a)
+    gone = set()
+    for day, xs in old.items():
+        path = os.path.join(out_dir, "alerts_archive", f"{day}.json")
+        have = load(path, {"alerts": []}).get("alerts", [])
+        seen = {(x.get("key"), x.get("alerted_utc")) for x in have}
+        save(path, {"note": "Liquidity alerts past the live export's 60-day window, alert day " + day + " (Dec 10). "
+                    "Archive only: no lane or executor reads this; the reports union it so no graded result is lost.",
+                    "alerts": sorted(have + [x for x in xs if (x.get("key"), x.get("alerted_utc")) not in seen],
+                                     key=lambda x: str(x.get("alerted_utc") or ""))})
+        back = load(path, {"alerts": []}).get("alerts", [])
+        kept = {(x.get("key"), x.get("alerted_utc")) for x in back}
+        gone |= {(x.get("key"), x.get("alerted_utc")) for x in xs if (x.get("key"), x.get("alerted_utc")) in kept}
+    state["alerts_rolled_day"] = today
+    if gone:
+        print(f"Alerts: {len(gone)} past 60 days archived into {len(old)} day file(s)")
+    return [a for a in alerts if (a.get("key"), a.get("alerted_utc")) not in gone]
+
+
 def roll_moves(moves, n, state, out_dir=None):
     out_dir = out_dir or OUT_DIR
     today = n.astimezone(ET).date().isoformat()
@@ -2159,7 +2188,14 @@ def run():
               f" | bid improved: {bi}")
 
     cutoff = (n - timedelta(days=60)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    alerts = [a for a in alerts if a["alerted_utc"] >= cutoff]
+    # Dec 10 (Peter: "Do not lose historical research data"): alerts past 60 days used to be DELETED here, which from
+    # Dec 21 would have started removing graded Oct alerts from every record built on this file. They now go, once a
+    # day, to alerts_archive/<alert day>.json (write-once per day) and only then leave the live export. The live
+    # export keeps exactly the same 60-day window it always had, give or take one day.
+    try:
+        alerts = roll_alerts(alerts, cutoff, n, state)
+    except Exception as _ax:
+        print(f"alerts archive skipped (alerts kept, nothing dropped): {type(_ax).__name__}")
     state["alerted"] = {k: v for k, v in state["alerted"].items() if v >= cutoff}
     moves = [m for m in moves if m["alerted_utc"] >= cutoff]
     try:   # Dec 10 (repo size): once a day, settled moves older than 3 days go to per-day archive files
