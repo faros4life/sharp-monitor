@@ -387,6 +387,13 @@ def livecmp_report(rows, fx, pop):
             lmap.setdefault(k, x)
     name = lambda fid: f"{(fx.get(fid) or {}).get('lg')} {(fx.get(fid) or {}).get('n2')} @ {(fx.get(fid) or {}).get('n1')}"
     side = lambda k: k[2] if k[1] == "totals" else ((fx.get(k[0]) or {}).get("n1") if k[2] == "1" else (fx.get(k[0]) or {}).get("n2"))
+    dump = os.environ.get("LIVECMP_DUMP", "")
+    if dump:   # Dec 10 (Peter, priority 1): the backtest flags for bm1_reconstruct.py - same run, no second fetch
+        json.dump([dict({k: v for k, v in r.items() if isinstance(v, (str, int, float, bool, type(None)))},
+                        n1=(fx.get(r["fixture"]) or {}).get("n1"), n2=(fx.get(r["fixture"]) or {}).get("n2"),
+                        lg=(fx.get(r["fixture"]) or {}).get("lg"), start=(fx.get(r["fixture"]) or {}).get("start"))
+                   for r in bt.values()], open(dump, "w"))
+        print(f"  backtest flags written for the reconstruction: {len(bt)}")
     both = sorted(set(bt) & set(lmap), key=lambda k: bt[k]["move_utc"])
     bonly = sorted(set(bt) - set(lmap), key=lambda k: bt[k]["move_utc"])
     lonly = sorted(set(lmap) - set(bt), key=lambda k: str(lmap[k].get("utc")))
