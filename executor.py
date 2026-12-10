@@ -1968,6 +1968,34 @@ def bm1_bid_am(p):
     return _dec_am(max(ds)) if ds else None
 
 
+def bm1_take_ttl_ms(p, limit_cost, now=None):
+    """GTT life (ms) for a BM1 TAKE on Novig, or None = fill-or-kill as before.
+
+    Dec 10 (Peter, after Vikings @ Patriots Over 39.5 came back REJECTED: the fill-or-kill at -104 found less than the
+    full size 40 seconds after the read, so nothing filled and nothing rested - "Fix it" / "You can fill partial and rest
+    the bid"): a BM1 take on Novig goes GTT. It fills whatever is there at the take price or better now and RESTS the
+    remainder at that same price, for a BM1 bid's window (BM1_REST_TTL_MIN, never past BM1_REST_STOP_MIN before the
+    start). bm1_reposts then treats it as the bid on file, so when it ends unfilled the next round re-posts at Pinnacle's
+    current fair - the existing BM1 bid rules, unchanged (any fill ends the rounds).
+    Only when the take price is at fair or better, so the resting part never sits below fair (bids: "Fair, never below
+    alert"); a take between the alert floor and fair stays fill-or-kill. A re-post round is a bid already (rest_bid),
+    never this path. A window under BM1_REST_MIN_LIFE_S (Novig refuses a GTT under 5 minutes) stays fill-or-kill."""
+    if p.get("source") != "bm1" or p.get("bm1_round"):
+        return None
+    st = iso_t(p.get("start_utc"))
+    fd = p.get("bm1_fair_dec")
+    try:
+        c = float(limit_cost)
+    except Exception:
+        return None
+    if not st or not fd or not (0 < c < 1) or 1.0 / c < float(fd) - 1e-9:
+        return None
+    now = now or datetime.now(timezone.utc)
+    exp = min(now + timedelta(minutes=BM1_REST_TTL_MIN), st - timedelta(minutes=BM1_REST_STOP_MIN))
+    secs = (exp - now).total_seconds()
+    return int(secs * 1000) if secs >= BM1_REST_MIN_LIFE_S else None
+
+
 def bm1_tier(fill_dec, p):
     """FAIR_OR_BETTER when the price is at or above the fair the decision used, else ALERT_OR_BETTER (Peter, Dec 7:
     track the two separately). Below the alert price cannot happen - it is the floor."""
@@ -2299,13 +2327,24 @@ def bm1_reposts(now, rows=None, flags=None, venue=None, fair=None):
         if any((row.get("live_rest") or {}).get("status") == "error" for row in rs):
             held[k] = "a bid's dispatch outcome is unknown - check Novig"
             continue
+        # Dec 10 (Peter: "fill partial and rest the bid"): a BM1 take sent to Novig as GTT (bm1_take_ttl_ms) rests its
+        # remainder, so it IS the bid on file. The journal row marks it resting (a fill-or-kill take never is); the run's
+        # ledger row repeats the same order id in a trimmed shape, so the id - not the row - decides.
+        gtt_ids = {str(t.get("order_id") or "") for row in rs
+                   for t in [row.get("live_order") or {}]
+                   if t.get("status") == "placed" and (t.get("bm1_take_gtt") is True or t.get("resting") is True)
+                   and str(t.get("book") or "").lower() in ("novig", "novig.us")} - {""}
         for row in rs:
             lr = row.get("live_rest") or {}
             if lr.get("status") == "placed":
                 legs[str(lr.get("order_id") or "")] = lr      # the journal row and the run's ledger row repeat one order
             for t in [row.get("live_order") or {}] + [x or {} for x in (row.get("live_more") or [])]:
                 if t.get("status") == "placed":
-                    takes.append(t)
+                    if str(t.get("order_id") or "") in gtt_ids:
+                        if t.get("resting") is True or str(t.get("order_id")) not in legs:
+                            legs[str(t.get("order_id"))] = dict(t, book=t.get("book") or "novig")
+                    else:
+                        takes.append(t)
         if not legs:
             continue
         if "" in legs or any(str(l.get("book") or "").lower() not in ("novig", "novig.us") for l in legs.values()):
@@ -7315,7 +7354,11 @@ def live_order_other(r):
     elif book == "novig":   # Novig contracts pay 1c: plan() counted $1 contracts, so x100
         if not ids.get("outcome_id"):
             return refuse_untransmitted(r, "Novig outcome unknown - fail closed", book=book)
-        res = book_live.novig_place(ids["outcome_id"], limit_cost, count * 100, label, None, derive_key(p) or "")
+        _gtt = bm1_take_ttl_ms(p, limit_cost)   # Dec 10 (Peter): a BM1 take fills what's there and rests the rest
+        res = book_live.novig_place(ids["outcome_id"], limit_cost, count * 100, label, _gtt, derive_key(p) or "")
+        if _gtt:
+            res = dict(res, bm1_take_gtt=True,
+                       expires_utc=(datetime.now(timezone.utc) + timedelta(milliseconds=_gtt)).strftime("%Y-%m-%dT%H:%M:%SZ"))
     else:
         return refuse_untransmitted(r, f"no live order code for {name}", book=book)
     res = dict(res, book=book, answered_utc=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))   # Nov 26: log only
@@ -7378,7 +7421,12 @@ def live_order_other(r):
             LOG.append(f"refusal notify failed: {e}")
     if res["status"] == "placed" and res.get("sent_to_runner"):
         _sn = lane_note(r, "SENT TO NOVIG (home PC)", res, book, limit_am,
-                        extra="Fill-or-kill at this price or better; the fill result follows next run.")
+                        extra=(("Fills what is there at this price or better now; the rest RESTS at this price until "
+                                + (lambda t: t.astimezone(lm.ET).strftime("%-I:%M %p ET") if t else "its expiry")(
+                                    iso_t(res.get("expires_utc")))
+                                + ", then BM1 re-posts at Pinnacle's fair (Peter, Dec 10). The fill result follows.")
+                               if res.get("bm1_take_gtt") else
+                               "Fill-or-kill at this price or better; the fill result follows next run."))
         push("Novig order sent", _sn, mirror=False)   # Nov 11 (Peter): ntfy only, off Telegram
         out = dict(res, asked_stake=stake, limit=limit_am)
         out["journaled"] = journal_order(r, out, cid=lv.get("client_id"))   # Nov 11: durable row now
