@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 9, 9:50 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 19.
+Updated Wed Dec 9, 10:00 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 18.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **CLV** = cents the exchange price moved toward this side before the game.
 
-**Record:** 784-443 (-16.21u flat) | rule met: 207-127
+**Record:** 785-443 (-15.89u flat) | rule met: 207-127
 
-**Fade (paper, betting against the print):** 418-749 (+28.63u flat, after fees)
+**Fade (paper, betting against the print):** 418-750 (+27.63u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -30,7 +30,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 9 10:10AM | NCAAB | Campbell vs Davidson | moneyline: Davidson | kalshi | $27k | -567 |  |  | +2.0c |  | W |
 | Dec 9 9:30AM | NCAAB | Robert Morris @ Duquesne | moneyline: DUQ (0) | novig | $26k | -488 | ✅ kalshi |  | +0.0c | yes | pending |
 | Dec 9 9:20AM | NCAAB | Tennessee-Martin vs North Alabama | moneyline: Tennessee-Martin | kalshi | $38k | -203 |  |  | -1.0c |  | pending |
-| Dec 9 9:20AM | NCAAB | UT Arlington vs Stephen F. Austin | moneyline: Stephen F. Austin | kalshi | $38k | -300 |  |  | -1.0c |  | pending |
+| Dec 9 9:20AM | NCAAB | UT Arlington vs Stephen F. Austin | moneyline: Stephen F. Austin | kalshi | $38k | -300 |  |  | -1.0c |  | W |
 | Dec 9 9:00AM | TENNIS | Kouame vs Basile | moneyline: Basile | kalshi | $219k | -355 |  |  | -27.0c | yes | L |
 | Dec 9 7:40AM | NCAAB | UMass Lowell vs Sacred Heart | moneyline: UMass Lowell | kalshi | $35k | -144 |  |  | +6.0c |  | W |
 | Dec 9 7:20AM | NCAAB | Southeast Missouri St. vs Southern Illinois | moneyline: Southern Illinois | kalshi | $30k | -567 |  |  | +0.0c |  | pending |
