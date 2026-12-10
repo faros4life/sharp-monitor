@@ -201,3 +201,20 @@ jobs:
               sleep 5
             done
           fi
+      # Dec 10 (Peter: "MAKE SURE YOU HAVE ALL ALERTS FOR ALL TRIGGERS"): one cumulative feed of every lane's alerts that
+      # Muse polls. Built AFTER each fetch/reset so it always merges onto the newest committed feed - never drops an entry.
+      # Prices, lines and times only; no amounts (public repo).
+      - name: All-triggers alert feed for Muse (feeds/alerts.json; counts only)
+        continue-on-error: true   # never stops the board
+        run: |
+          git config user.name "bets-board"
+          git config user.email "bets-board@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 -u alert_feed.py || break
+            git add -A feeds
+            git diff --cached --quiet && break
+            git commit -q -m "Update all-triggers alert feed"
+            git push -q origin HEAD:main && break
+            sleep 5
+          done
