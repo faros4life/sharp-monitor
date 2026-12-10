@@ -59,6 +59,16 @@ try:
     trig2, *_ = rc.replay(runs, rc.Board([dict(alerts[0], alerted_utc=Z(T0 + timedelta(hours=1)))]))
     ok("a Board alert that came AFTER the minute is not used (no look-ahead)", trig2 == [], trig2)
     trig3, *_ = rc.replay(runs, rc.Board([dict(alerts[0], side="UNDER")]))
+    # the archive before Dec 9 15:22 UTC carries Hard Rock as "hardrockbet_fl"
+    os.makedirs("art/2/odds_minutes")
+    for m in range(0, 40):
+        t = T0 + timedelta(minutes=m)
+        doc = {"sport": "bm1_basketball_nba_ev1", "recv_utc": Z(t), "events": [ev(t, 0.50 if m < 30 else 0.53, 0.50,
+                                                                                  "hardrockbet_fl")]}
+        with gzip.open(f"art/2/odds_minutes/bm1_basketball_nba_ev1-{Z(t).replace(':', '')}.json.gz", "wt") as fh:
+            json.dump(doc, fh)
+    trig4, *_ = rc.replay([("2", runs[0][1], runs[0][2])], rc.Board(alerts))
+    ok("Hard Rock archived under the old key 'hardrockbet_fl' is read (instrument fix)", len(trig4) == 1, trig4)
     ok("Board money on the other side: no trigger", trig3 == [], trig3)
     ok("canonical game key ignores name spelling", rc.gkey("NBA", "Miami Heat @ Boston Celtics", "total", "OVER")
        == rc.bt_key({"lg": "NBA", "market": "totals", "side": "Over", "n1": "Boston Celtics", "n2": "Miami Heat"}))
@@ -74,7 +84,7 @@ try:
                         {"move_utc": Z(datetime(2026, 12, 8, 2, 0, tzinfo=timezone.utc)), "start": Z(START), "lg": "NBA"},
                         index, [("x", datetime(2026, 12, 8, 1, 0, tzinfo=timezone.utc),
                                  datetime(2026, 12, 8, 3, 0, tzinfo=timezone.utc))], ev_teams, {})
-    ok("during the Dec 7-9 Hard Rock key outage: that is the reason", "Hard Rock" in r2, r2)
+    ok("a game not polled near the trigger is named as such (not blamed on Hard Rock)", "not polled" in r2, r2)
 finally:
     os.chdir(cwd)
     shutil.rmtree(d, ignore_errors=True)
