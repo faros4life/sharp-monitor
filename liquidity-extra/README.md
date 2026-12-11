@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 11, 5:50 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 14.
+Updated Fri Dec 11, 6:00 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 15.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 11 6:00PM | NCAAB | Wichita State @ Kansas State | moneyline: Wichita State (0) | novig | $25k | -257 | ✅ kalshi,prophetx | ❌ | +0.0c |  | pending |
 | Dec 11 5:20PM | NCAAB | Grand Canyon vs Memphis | moneyline: Memphis | kalshi | $44k | -127 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 11 11:50AM | NCAAB | Denver vs UTSA: Point Total | total: NOT Over 144.5 points | kalshi | $29k | +104 |  |  | +0.0c |  | L |
 | Dec 11 11:20AM | NCAAB | Denver vs UTSA: Point Total | total: Over 144.5 points | kalshi | $56k | -113 |  |  | -1.0c |  | W |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 4 11:00AM | NCAAB | Columbia @ New Haven | moneyline: COLU (0) | novig | $26k | -413 | ✅ kalshi |  | -2.0c |  | W |
 | Dec 4 10:00AM | NCAAB | Tennessee St. vs Grambling St. | moneyline: Tennessee St. | kalshi | $113k | -270 |  |  | +3.0c |  | W |
 | Dec 4 1:30AM | NCAAB | Florida A&M vs Norfolk St. | moneyline: Norfolk St. | kalshi | $30k | -257 |  |  | +2.0c |  | W |
-| Dec 4 1:30AM | NCAAB | Bradley vs North Texas | moneyline: North Texas | kalshi | $33k | -400 |  |  | -2.0c |  | W |
