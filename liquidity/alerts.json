@@ -1,6 +1,199 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-11T13:20:21Z",
+   "base_depth": 246601,
+   "best_price": 0.535,
+   "best_price_american": -115,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.54,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 5,
+   "date": "2026-12-12",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 3560,
+     "new_this_side": 36464,
+     "other_side": 83648,
+     "other_side_all_levels": 209603,
+     "ratio": 1.6,
+     "this_side": 136966,
+     "this_side_all_levels": 283084
+    },
+    "novig": {
+     "heavier_side": false,
+     "label": "NAVY -2.5 (2.5)",
+     "price": 0.535,
+     "this_side": 6563
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 21403.1,
+    "volume_24h_fp": 16006.16,
+    "volume_fp": 25311.42
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 0.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 21403.1,
+    "volume_24h_fp": 16006.16,
+    "volume_fp": 25311.42
+   },
+   "fade_price": 0.47,
+   "first_seen_utc": "2026-12-11T13:15:08Z",
+   "game": "Navy vs Army: Spread",
+   "game_surge_books": [],
+   "game_x": 1.13,
+   "key": "kalshi|{\"kalshi_side\": \"yes\", \"market_ticker\": \"KXNCAAFSPREAD-26DEC12NAVYARMY-NAVY3\"}",
+   "lead_min": 1840,
+   "league": "NCAAF",
+   "line": -2.5,
+   "market": "spread",
+   "new_money": 36464,
+   "new_x": 0.51,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 21403.1,
+      "volume_24h_fp": 16006.16,
+      "volume_fp": 25311.42
+     },
+     "game_normal": 250153,
+     "game_x": 1.13,
+     "normal": 70918,
+     "now": 283084,
+     "type": "SPREAD",
+     "x": 3.99
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 813193.0,
+      "volume": 1055356.0
+     },
+     "game_normal": 15151,
+     "game_x": 1.11,
+     "normal": 1077,
+     "now": 16749,
+     "type": "SPREAD",
+     "x": 15.56
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.54,
+   "price_american": -117,
+   "price_rule": "ok",
+   "price_when_first_seen": 0.54,
+   "prices_by_book": {
+    "betmgm": {
+     "point": -3.0,
+     "price": -105
+    },
+    "betonlineag": {
+     "point": -3.0,
+     "price": -112
+    },
+    "betopenly": {
+     "point": -3.0,
+     "price": 105
+    },
+    "betrivers": {
+     "point": -3.0,
+     "price": -108
+    },
+    "betus": {
+     "point": -3.0,
+     "price": -105
+    },
+    "bovada": {
+     "point": -3.0,
+     "price": -105
+    },
+    "circasports": {
+     "point": -2.5,
+     "price": -120
+    },
+    "draftkings": {
+     "point": -3.0,
+     "price": -105
+    },
+    "fanatics": {
+     "point": -3.0,
+     "price": -105
+    },
+    "fanduel": {
+     "point": -2.5,
+     "price": -120
+    },
+    "kalshi": {
+     "point": -2.5,
+     "price": -117
+    },
+    "lowvig": {
+     "point": -3.0,
+     "price": -108
+    },
+    "mybookieag": {
+     "point": -2.5,
+     "price": -120
+    },
+    "novig": {
+     "point": -2.5,
+     "price": -115
+    },
+    "polymarket": {
+     "point": -2.5,
+     "price": -117
+    },
+    "prophetx": {
+     "point": -2.5,
+     "price": -115
+    },
+    "williamhill_us": {
+     "point": -3.0,
+     "price": -106
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAFSPREAD-26DEC12NAVYARMY-NAVY3"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Navy",
+   "side_label": "Navy wins by over 2.5 points",
+   "size_x": 3.99,
+   "start_source": "odds",
+   "start_utc": "2026-12-12T20:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig"
+   ],
+   "teams": [
+    "Navy",
+    "Army"
+   ],
+   "top25": false,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-11T13:05:10Z",
    "base_depth": 71815,
    "best_price": 0.7,
@@ -100,6 +293,8 @@
    "norm_ready_books": 2,
    "paper_only": false,
    "price": 0.7,
+   "price_after_15m": 0.7,
+   "price_after_15m_book": "novig",
    "price_american": -233,
    "price_rule": "fails_cap",
    "price_when_first_seen": 0.7,
@@ -192,6 +387,7 @@
    "size_x": 21.47,
    "start_source": "odds",
    "start_utc": "2026-12-12T00:00:00Z",
+   "still_actionable": true,
    "surge_books": [
     "kalshi",
     "novig"
@@ -249,9 +445,9 @@
     "volume_fp": 55.48
    },
    "ex_stats_close": {
-    "open_interest_fp": 29902.899999999998,
+    "open_interest_fp": 29929.42,
     "volume_24h_fp": 32314.1,
-    "volume_fp": 34313.94
+    "volume_fp": 34340.46
    },
    "ex_stats_first": {
     "open_interest_fp": 28208.96,
@@ -384,9 +580,9 @@
     "volume_fp": 1905.93
    },
    "ex_stats_close": {
-    "open_interest_fp": 563619.1799999999,
+    "open_interest_fp": 567434.9199999999,
     "volume_24h_fp": 622543.1599999999,
-    "volume_fp": 655420.29
+    "volume_fp": 659354.82
    },
    "ex_stats_first": {
     "open_interest_fp": 462544.38,
@@ -604,9 +800,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 17137.82,
-    "volume_24h_fp": 15958.45,
-    "volume_fp": 17814.23
+    "open_interest_fp": 17194.21,
+    "volume_24h_fp": 16104.78,
+    "volume_fp": 17870.62
    },
    "ex_stats_first": {
     "open_interest_fp": 15012.49,
@@ -819,8 +1015,8 @@
     "volume": 117585.0
    },
    "ex_stats_close": {
-    "openInterest": 6284670.0,
-    "volume": 9029390.0
+    "openInterest": 6297832.0,
+    "volume": 9042556.0
    },
    "ex_stats_first": {
     "openInterest": 3910563.0,
@@ -1032,9 +1228,9 @@
     "volume_fp": 10816.93
    },
    "ex_stats_close": {
-    "open_interest_fp": 563619.1799999999,
+    "open_interest_fp": 567434.9199999999,
     "volume_24h_fp": 622543.1599999999,
-    "volume_fp": 655420.29
+    "volume_fp": 659354.82
    },
    "ex_stats_first": {
     "open_interest_fp": 267562.0,
@@ -2053,9 +2249,9 @@
     "volume_fp": 6.31
    },
    "ex_stats_close": {
-    "open_interest_fp": 48228.07,
-    "volume_24h_fp": 71198.93000000001,
-    "volume_fp": 82498.51
+    "open_interest_fp": 48387.369999999995,
+    "volume_24h_fp": 71393.63,
+    "volume_fp": 82675.05
    },
    "ex_stats_first": {
     "open_interest_fp": 11598.02,
