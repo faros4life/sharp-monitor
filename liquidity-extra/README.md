@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 10, 7:40 PM ET. This run: 0 new, 1 not confirmed, 0 pending. Open alerts: 12.
+Updated Thu Dec 10, 7:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 12.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -12,7 +12,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 10 6:40PM | NCAAB | Vermont @ Merrimack | moneyline: Merrimack (0) | novig | $27k | -186 | ✅ kalshi |  | -1.5c |  | pending |
 | Dec 10 6:10PM | NCAAB | Iowa St. vs Iowa | moneyline: NOT Iowa St. | kalshi | $69k | +113 |  |  | +0.0c |  | pending |
-| Dec 10 6:00PM | NCAAB | UNC Asheville @ St. Thomas-Minnesota | moneyline: STMN (0) | novig | $30k | -545 |  |  | -1.0c |  | pending |
+| Dec 10 6:00PM | NCAAB | UNC Asheville @ St. Thomas-Minnesota | moneyline: STMN (0) | novig | $30k | -545 |  |  | -0.5c |  | pending |
 | Dec 10 1:50PM | NCAAB | UNC Asheville vs St. Thomas | moneyline: St. Thomas | kalshi | $39k | -567 |  |  | -1.0c |  | pending |
 | Dec 10 8:20AM | TENNIS | Sakamoto vs Basile | moneyline: Sakamoto | kalshi | $45k | -317 |  |  | +19.0c |  | W |
 | Dec 10 8:20AM | TENNIS | Kouame vs Kumstat | moneyline: Kumstat | kalshi | $25k | -117 |  |  | +1.0c | yes | W |
