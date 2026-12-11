@@ -105,8 +105,25 @@ def sharp_reasons(odds, now, need, horizon_h=SHARP_HORIZON_H, min_games=SHARP_MI
     return out, judged
 
 
+def _lists_game(x, b):
+    """Does exchange b list this game at all? The odds service's quotes at alert time (prices_by_book) say which books
+    hang it. No quotes stored = unknown, judged as before."""
+    pb = (x or {}).get("prices_by_book")
+    if not isinstance(pb, dict) or not pb:
+        return True
+    return any(str(k).strip().lower() == b for k in pb)
+
+
 def liq_reasons(alerts, now, leagues=None, market=None, hours=LIQ_HOURS, min_alerts=LIQ_MIN_ALERTS, books=LIQ_BOOKS):
-    """(reasons, judged) for a liquidity lane: a required exchange absent from depth_by_book on EVERY recent alert."""
+    """(reasons, judged) for a liquidity lane: a required exchange absent from depth_by_book on EVERY recent alert
+    that exchange could have shown.
+
+    Dec 11 (false FAILED on 12K and DEGRADED on Board V4 from 12:04 PM, while the monitor read ProphetX 11 of 11 games
+    every run): the latest six alerts were NHL / NCAAF games and lines ProphetX does not hang - Florida-Detroit and
+    Pittsburgh-Tampa Bay are not on ProphetX at all. A book is now judged only on alerts for games it LISTS (the odds
+    service's quotes at alert time); the newest min_alerts of those must all lack it. On Dec 11 that read 2 of 6 with
+    ProphetX depth - working - instead of 0 of 6. Fewer than min_alerts listed alerts = not judged for that book. A real
+    broken read still shows: games the book lists, with no depth from it.""" 
     rec = []
     for x in alerts or []:
         t = tp((x or {}).get("alerted_utc"))
@@ -122,16 +139,19 @@ def liq_reasons(alerts, now, leagues=None, market=None, hours=LIQ_HOURS, min_ale
     scope = f"{'/'.join(leagues) + ' ' if leagues else ''}{market + ' ' if market else ''}alerts"
     if len(rec) < min_alerts:
         return [], [f"not judged ({len(rec)} {scope} in {hours}h)"]
-    # Judge the MOST RECENT min_alerts reads only: requiring a book to be absent from every alert in a long window
-    # would take that whole window to notice a break (72h for 12K). The newest few reads show it within a few alerts.
-    rec = sorted(rec, key=lambda x: x["alerted_utc"], reverse=True)[:min_alerts]
-    scope = f"latest {len(rec)} {scope}"
+    rec = sorted(rec, key=lambda x: x["alerted_utc"], reverse=True)
     out, judged = [], []
     for b in books:
-        have = sum(1 for x in rec if any(str(k).strip().lower() == b for k in (x.get("depth_by_book") or {})))
-        judged.append(f"{b} {have}/{len(rec)}")
+        # Judge the MOST RECENT min_alerts reads only: requiring a book to be absent from every alert in a long window
+        # would take that whole window to notice a break (72h for 12K). The newest few reads show it within a few alerts.
+        mine = [x for x in rec if _lists_game(x, b)][:min_alerts]
+        if len(mine) < min_alerts:
+            judged.append(f"{b} not judged ({len(mine)} {scope} for games it lists in {hours}h)")
+            continue
+        have = sum(1 for x in mine if any(str(k).strip().lower() == b for k in (x.get("depth_by_book") or {})))
+        judged.append(f"{b} {have}/{len(mine)}")
         if have == 0:
-            out.append(f"{b} missing from the order-book read on the {scope}")
+            out.append(f"{b} missing from the order-book read on the latest {len(mine)} {scope} for games it lists")
     return out, judged
 
 
