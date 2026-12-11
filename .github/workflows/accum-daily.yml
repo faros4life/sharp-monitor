@@ -1,0 +1,47 @@
+name: accum-daily
+
+# Dec 11, 2026 (Peter, ACCUMULATION APPROVED: verified backups, 90-day raw retention, trade prints and summaries kept,
+# daily coverage report). Once a day: merge yesterday's capture files, store primary + encrypted backup, verify both,
+# then delete the day's run release; daily summary; coverage vs expected (ntfy alert below 90%); retention purge.
+# Research data only - touches no betting workflow. STOP SWITCH: repo variable ACCUM_CAPTURE=off.
+
+on:
+  schedule:
+    - cron: "41 6 * * *"     # 06:41 UTC = 1:41 AM ET, after the UTC day closes
+  workflow_dispatch:
+
+permissions:
+  contents: write   # the encrypted backup copy is a release of this repo
+  actions: read     # coverage counts this repo's monitor and collector runs
+
+concurrency:
+  group: accum-daily
+  cancel-in-progress: false
+
+jobs:
+  daily:
+    if: ${{ vars.ACCUM_CAPTURE != 'off' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q cryptography
+      - name: Merge, back up, verify, summarize, coverage, retention
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python -u accum_daily.py
+      - name: Alert - ACCUMULATION daily job did not complete
+        if: failure()
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          [ -n "$NTFY_TOPIC" ] || exit 0
+          curl -s -o /dev/null -H "Title: ACCUMULATION DAILY JOB FAILED" -H "Tags: warning" \
+            --data "accum-daily run $GITHUB_RUN_ID failed - capture files are kept and retried tomorrow. Research only. https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            "https://ntfy.sh/$NTFY_TOPIC"
