@@ -1,6 +1,221 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-11T23:00:34Z",
+   "base_depth": 27606,
+   "best_price": 0.72,
+   "best_price_american": -257,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "novig",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.72,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-11",
+   "depth_by_book": {
+    "kalshi": {
+     "heavier_side": true,
+     "label": "Wichita St.",
+     "price": 0.73,
+     "this_side": 195366
+    },
+    "novig": {
+     "new_other_side": 6227,
+     "new_this_side": 25047,
+     "other_side": 6459,
+     "other_side_all_levels": 18564,
+     "ratio": 2.9,
+     "this_side": 18619,
+     "this_side_all_levels": 51585
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Wichita State",
+     "price": 0.726,
+     "this_side": 10300
+    }
+   },
+   "ex_stats_alert": {
+    "openInterest": 4421323.0,
+    "volume": 5242319.0
+   },
+   "ex_stats_change": {
+    "openInterest": 23925.0,
+    "volume": 53712.0
+   },
+   "ex_stats_first": {
+    "openInterest": 4397398.0,
+    "volume": 5188607.0
+   },
+   "fade_price": 0.285,
+   "first_seen_utc": "2026-12-11T22:50:18Z",
+   "game": "Wichita State @ Kansas State",
+   "game_surge_books": [],
+   "game_x": 1.12,
+   "key": "novig|{\"market_id\": \"01a25885-1840-7b10-b6be-bc8ea48ce2a1\", \"outcome_id\": \"01a25885-1840-7b10-b6be-bca993b98385\"}",
+   "lead_min": 149,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 25047,
+   "new_x": 13.44,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 45833.11,
+      "volume_24h_fp": 47297.3,
+      "volume_fp": 49729.75
+     },
+     "game_normal": 334506,
+     "game_x": 1.18,
+     "normal": 14399,
+     "now": 394911,
+     "type": "ML",
+     "x": 27.43
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 4421323.0,
+      "volume": 5242319.0
+     },
+     "game_normal": 45853,
+     "game_x": 1.12,
+     "normal": 1863,
+     "now": 51585,
+     "type": "ML",
+     "x": 27.7
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 9199,
+     "game_x": 1.15,
+     "normal": 2570,
+     "now": 10541,
+     "type": "ML",
+     "x": 4.1
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.72,
+   "price_american": -257,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.72,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -285
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -275
+    },
+    "betopenly": {
+     "point": null,
+     "price": -255
+    },
+    "betrivers": {
+     "point": null,
+     "price": -295
+    },
+    "betus": {
+     "point": null,
+     "price": -287
+    },
+    "bovada": {
+     "point": null,
+     "price": -280
+    },
+    "circasports": {
+     "point": null,
+     "price": -300
+    },
+    "draftkings": {
+     "point": null,
+     "price": -280
+    },
+    "fanatics": {
+     "point": null,
+     "price": -285
+    },
+    "fanduel": {
+     "point": null,
+     "price": -275
+    },
+    "kalshi": {
+     "point": null,
+     "price": -270
+    },
+    "lowvig": {
+     "point": null,
+     "price": -275
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -285
+    },
+    "novig": {
+     "point": null,
+     "price": -257
+    },
+    "polymarket": {
+     "point": null,
+     "price": -257
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -270
+    },
+    "prophetx": {
+     "point": null,
+     "price": -265
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -285
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "market_id": "01a25885-1840-7b10-b6be-bc8ea48ce2a1",
+    "outcome_id": "01a25885-1840-7b10-b6be-bca993b98385"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "kalshi",
+    "prophetx"
+   ],
+   "second_book_fresh": true,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [
+    "Kansas St Wildcats +6.5 (-110)"
+   ],
+   "side": "Wichita State",
+   "side_label": "Wichita State (0)",
+   "size_x": 27.7,
+   "start_source": "odds",
+   "start_utc": "2026-12-12T01:30:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "Wichita State",
+    "Kansas State"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-11T22:20:28Z",
    "base_depth": 246664,
    "best_price": 0.565,
@@ -52,9 +267,9 @@
     "volume_fp": 4563.9
    },
    "ex_stats_close": {
-    "open_interest_fp": 125619.59,
-    "volume_24h_fp": 121687.18,
-    "volume_fp": 132837.38999999998
+    "open_interest_fp": 128729.31,
+    "volume_24h_fp": 131119.18,
+    "volume_fp": 135947.11000000002
    },
    "ex_stats_first": {
     "open_interest_fp": 101822.42000000001,
@@ -1063,8 +1278,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 1957069.0,
-    "volume": 2148572.0
+    "openInterest": 1975945.0,
+    "volume": 2167448.0
    },
    "ex_stats_first": {
     "openInterest": 333650.0,
@@ -1244,9 +1459,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 45189.009999999995,
-    "volume_24h_fp": 46157.380000000005,
-    "volume_fp": 49085.649999999994
+    "open_interest_fp": 45833.11,
+    "volume_24h_fp": 47297.3,
+    "volume_fp": 49729.75
    },
    "ex_stats_first": {
     "open_interest_fp": 2528.73,
@@ -1460,9 +1675,9 @@
     "volume_fp": 47.28
    },
    "ex_stats_close": {
-    "open_interest_fp": 26826.31,
-    "volume_24h_fp": 26991.68,
-    "volume_fp": 28606.760000000002
+    "open_interest_fp": 27190.2,
+    "volume_24h_fp": 28300.739999999998,
+    "volume_fp": 28970.65
    },
    "ex_stats_first": {
     "open_interest_fp": 16540.91,
@@ -1640,9 +1855,9 @@
     "volume_fp": 0.55
    },
    "ex_stats_close": {
-    "open_interest_fp": 38382.33,
-    "volume_24h_fp": 32517.67,
-    "volume_fp": 40156.41
+    "open_interest_fp": 39302.04,
+    "volume_24h_fp": 39846.19,
+    "volume_fp": 41093.130000000005
    },
    "ex_stats_first": {
     "open_interest_fp": 991.97,
@@ -1818,9 +2033,9 @@
     "volume_fp": 24854.5
    },
    "ex_stats_close": {
-    "open_interest_fp": 536982.37,
-    "volume_24h_fp": 540445.77,
-    "volume_fp": 576034.5599999999
+    "open_interest_fp": 549653.85,
+    "volume_24h_fp": 553839.23,
+    "volume_fp": 588709.1799999999
    },
    "ex_stats_first": {
     "open_interest_fp": 43716.75,
