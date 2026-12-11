@@ -1,0 +1,32 @@
+name: capture-probe
+
+# Dec 11, 2026 (Peter, ACCUMULATION capture approval: "Estimate daily and monthly storage requirements before
+# deployment"; "Investigate historical and prospective trade prints"). ONE-OFF measurement, dispatch only. One extra
+# round of the liquidity monitor's own free read calls; stores nothing; touches no live file. Counts, bytes and field
+# names only in the log.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: capture-probe
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Measure capture size and probe trade prints (read-only)
+        env:
+          LIQ_LEAGUES: "NFL,NCAAF,NBA,NHL"
+          PROPHETX_ACCESS_KEY: ${{ secrets.PROPHETX_ACCESS_KEY }}
+          PROPHETX_SECRET_KEY: ${{ secrets.PROPHETX_SECRET_KEY }}
+        run: python -u capture_probe.py
