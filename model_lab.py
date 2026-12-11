@@ -203,6 +203,17 @@ def first_tick(pm, mkmap, sid):
 
 
 LAB_MAX_GAME_MB = float(os.environ.get("LAB_MAX_GAME_MB", "") or "60")
+# Dec 11 (NFL run 48810266910 lost its runner at 84 min, no log - the same failure even with streamed thinning).
+# (1) A hard memory ceiling for this process: an oversized game now raises MemoryError, which is caught per game,
+#     skipped and COUNTED, instead of starving the runner. Unset = no ceiling (every other caller, local runs).
+# (2) Peter, Dec 11: "SAVE EVERY 30 MINUTES" - downloaded history is stored to permanent storage every
+#     FRSTORE_CHECKPOINT_MIN minutes during the run, so a lost runner loses at most the last half hour.
+LAB_MEM_CAP_GB = float(os.environ.get("LAB_MEM_CAP_GB", "") or "0")
+LAB_CHECKPOINT = (os.environ.get("LAB_CHECKPOINT") or "").strip() == "1"
+if LAB_MEM_CAP_GB > 0:
+    import resource
+    _cap = int(LAB_MEM_CAP_GB * 2**30)
+    resource.setrlimit(resource.RLIMIT_AS, (_cap, _cap))
 _MEM = {"n": 0, "peak": 0}
 
 
@@ -252,7 +263,18 @@ def run_league(lg, mkmap, st, sigs, why):
         if gz > LAB_MAX_GAME_MB * 1e6:
             why[lg]["history too large to load"] = why[lg].get("history too large to load", 0) + 1
             continue
-        hist = hc.get_hist(fid, BOOKS, s0)
+        if LAB_CHECKPOINT:
+            import frstore as _fs
+            if _fs.checkpoint_due():
+                _fs.checkpoint()
+        try:
+            hist = hc.get_hist(fid, BOOKS, s0)
+        except MemoryError:
+            hist = None
+            import gc
+            gc.collect()
+            why[lg]["memory ceiling hit (game skipped)"] = why[lg].get("memory ceiling hit (game skipped)", 0) + 1
+            continue
         _mem_note(lg)
         if isinstance(hist, dict) and hist.get("_error"):
             why[lg]["history error"] = why[lg].get("history error", 0) + 1
