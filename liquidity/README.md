@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 10, 10:29 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 52.
+Updated Thu Dec 10, 10:31 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 51.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 2621-2044 (-58.14u flat) | rule met: 1571-1212
+**Record:** 2621-2045 (-59.14u flat) | rule met: 1571-1213
 
-**Fade (paper, betting against the print):** 1778-2348 (-191.71u flat, after fees)
+**Fade (paper, betting against the print):** 1779-2348 (-190.91u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -17,7 +17,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 10 7:15PM | NHL | New York I vs Carolina | moneyline: Carolina | kalshi | $26k | -355 |  |  | +0.0c |  | pending |
 | Dec 10 7:12PM | NFL | Minnesota Vikings at New England Patriots | spread: Minnesota Vikings -5.5 (-5.5) | prophetx | $56k | +107 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 10 6:51PM | NHL | Boston vs Tampa Bay: Spread | spread: Tampa Bay wins by over 1.5 goals | kalshi | $112k | +163 |  |  | +0.0c |  | L |
-| Dec 10 6:34PM | NBA | Cleveland Cavaliers @ Miami Heat | moneyline: CLE (0) | novig | $62k | +120 | ✅ kalshi,prophetx | ✅ | -1.0c |  | pending |
+| Dec 10 6:34PM | NBA | Cleveland Cavaliers @ Miami Heat | moneyline: CLE (0) | novig | $62k | +120 | ✅ kalshi,prophetx | ✅ | -1.0c |  | L |
 | Dec 10 6:34PM | NBA | Cleveland vs Miami | moneyline: Cleveland | kalshi | $323k | +117 | ✅ novig,prophetx | ✅ | -1.0c |  | L |
 | Dec 10 6:32PM | NBA | Cleveland vs Miami: Spread | spread: Miami wins by over 2.5 points | kalshi | $60k | +104 |  | ❌ | +1.0c |  | W |
 | Dec 10 6:25PM | NHL | St. Louis vs Utah: Spread | spread: NOT Utah wins by over 1.5 goals | kalshi | $97k | -178 | ✅ novig |  | +0.0c | yes | pending |
