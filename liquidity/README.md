@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 10, 10:14 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 53.
+Updated Thu Dec 10, 10:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 52.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 2621-2043 (-57.14u flat) | rule met: 1571-1211
+**Record:** 2621-2044 (-58.14u flat) | rule met: 1571-1212
 
-**Fade (paper, betting against the print):** 1777-2348 (-192.64u flat, after fees)
+**Fade (paper, betting against the print):** 1778-2348 (-191.71u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -43,7 +43,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 10 3:22PM | NHL | Boston vs Tampa Bay: Spread | spread: NOT Tampa Bay wins by over 1.5 goals | kalshi | $43k | -178 | ✅ novig |  | -1.0c |  | W |
 | Dec 10 2:50PM | NBA | New York vs Charlotte: Spread | spread: NOT New York wins by over 4.5 points | kalshi | $27k | -104 | ✅ novig |  | +1.0c |  | L |
 | Dec 10 1:42PM | NHL | Edmonton vs Buffalo: Total Goals | total: Over 6.5 goals scored | kalshi | $25k | -104 | ✅ novig,prophetx |  | +1.0c | yes | L |
-| Dec 10 1:25PM | NBA | New Orleans vs Brooklyn | moneyline: New Orleans | kalshi | $90k | -100 | ✅ novig,prophetx |  | +2.0c | yes | pending |
+| Dec 10 1:25PM | NBA | New Orleans vs Brooklyn | moneyline: New Orleans | kalshi | $90k | -100 | ✅ novig,prophetx |  | +2.0c | yes | L |
 | Dec 10 12:45PM | NBA | New York vs Charlotte: Total Points | total: NOT Over 208.5 points | kalshi | $33k | -108 |  |  | -1.0c |  | L |
 | Dec 10 12:35PM | NHL | Minnesota vs Columbus: Total Goals | total: NOT Over 5.5 goals scored | kalshi | $30k | +108 | ✅ novig |  | -1.0c | yes | L |
 | Dec 10 12:31PM | NBA | Portland vs Dallas | moneyline: Portland | kalshi | $66k | +108 |  |  | +0.0c | yes | pending |
