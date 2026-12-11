@@ -238,10 +238,31 @@ def q2(G, key, lab):
               f"{sum(x < -1e-9 for x in v)}")
 
 
+_MEMO = {}
+_HIST = {"fid": None, "h": None}
+_get_hist = hc.get_hist
+
+
+def _hist_once(fid, books, start=None):
+    """Dec 11 (speed): the same game is studied under several bars; read its history once, keep only the newest."""
+    if _HIST["fid"] != fid:
+        _HIST["fid"], _HIST["h"] = fid, None
+        _HIST["h"] = _get_hist(fid, books, start)
+    return _HIST["h"]
+
+
+hc.get_hist = _hist_once
+
+
 def evaluate(T, fx_by_lg, mkmap):
     G, miss = [], Counter()
-    for t in T:
-        g, why = study(t, fx_by_lg, mkmap)
+    for t in sorted(T, key=lambda t: (t["start"], str(t["x"].get("game") or ""))):
+        k = (str(t["x"].get("key") or t["x"].get("game")), str(t["x"].get("side_label") or t["x"].get("side")),
+             cl.iso(t["at"]))
+        if k not in _MEMO:
+            _MEMO[k] = study(t, fx_by_lg, mkmap)
+        g, why = _MEMO[k]
+        g = dict(g) if g else g
         if g is None:
             miss[why] += 1
             continue
