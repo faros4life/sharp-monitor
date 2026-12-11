@@ -44,6 +44,7 @@ best possible outcome here is a candidate for FORWARD PAPER tracking, never a li
 Counts and units only in the log."""
 import json
 import math
+import os
 import statistics as st
 from collections import Counter
 from datetime import timedelta
@@ -58,6 +59,10 @@ import model_lab as ml
 import respected as rm
 
 LAG = timedelta(minutes=2)
+if float(os.environ.get("K12_MEM_CAP_GB") or 0) > 0:      # Dec 11: a hard ceiling, so a huge game is skipped, not fatal
+    import resource
+    _c = int(float(os.environ["K12_MEM_CAP_GB"]) * 2**30)
+    resource.setrlimit(resource.RLIMIT_AS, (_c, _c))
 SPREAD_LAG = timedelta(minutes=10)
 NOVIG_TAKER_MEASURED = 0.03
 BOOKS = ["pinnacle", "kalshi", "novig.us", "prophetx", "polymarket.us"]
@@ -266,7 +271,13 @@ def evaluate(T, fx_by_lg, mkmap):
         k = (str(t["x"].get("key") or t["x"].get("game")), str(t["x"].get("side_label") or t["x"].get("side")),
              cl.iso(t["at"]))
         if k not in _MEMO:
-            _MEMO[k] = study(t, fx_by_lg, mkmap)
+            try:
+                _MEMO[k] = study(t, fx_by_lg, mkmap)
+            except MemoryError:
+                _HIST["fid"], _HIST["h"] = None, None
+                _MEMO[k] = (None, "memory ceiling hit (skipped, counted)")
+            if len(_MEMO) % 10 == 0:
+                print(f"  ... {len(_MEMO)} triggers studied")
         g, why = _MEMO[k]
         g = dict(g) if g else g
         if g is None:
@@ -346,6 +357,9 @@ def main():
     fx = fr.fixtures()
     fx_by_lg = {"NFL": [(k, v) for k, v in fx.items() if v.get("lg") == "NFL"]}
     mkmap = json.load(open(cl.MKFILE))["m"]
+    # Dec 11 (memory + speed): only the NFL moneyline and spread markets are read from each game's history - the
+    # study uses nothing else, and the full files (every alternate total, prop and tick) are what sank three runners.
+    hc.KEEP_MIDS = {str(mid) for mid, (s_, t_, _, _) in mkmap.items() if s_ == fr.SID["NFL"] and t_ in ("moneyline", "spreads")}
     if "core" in PARTS:
         G, miss = evaluate(T, fx_by_lg, mkmap)
         head = [g for g in G if g["band"] in ("4-12h", "12-24h", "24-48h")]

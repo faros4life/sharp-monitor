@@ -87,6 +87,9 @@ def _thin_ticks(ticks, step=None):
     return out
 
 
+KEEP_MIDS = None   # Dec 11: a caller that needs only some markets (a set of market ids as strings) reads only those
+
+
 def _read_thin(p):
     """Dec 11: STREAM a stored book file, one market at a time, thinning each as it arrives - peak memory is one market,
     not the whole file (Model Lab runners kept dying loading full-tick NFL/NBA files). Needs ijson; returns None to
@@ -100,11 +103,16 @@ def _read_thin(p):
         out = {"markets": {}}
         with gzip.open(p, "rb") as fh:
             for mid, mk in ijson.kvitems(fh, "markets", use_float=True):
+                if KEEP_MIDS is not None and str(mid) not in KEEP_MIDS:
+                    continue
                 out["markets"][mid] = _thin_markets({mid: mk}, THIN_READ_S)[mid]
-        with gzip.open(p, "rb") as fh:
-            for prefix, event, value in ijson.parse(fh, use_float=True):
-                if prefix and "." not in prefix and prefix != "markets" and event in ("string", "number", "boolean", "null"):
-                    out[prefix] = value
+        # Dec 11 (speed): the flags are read with one C-level scan per flag. The old second pass handed EVERY token of
+        # the file to Python (ijson.parse) - minutes per full-tick NFL file, which is what kept research runs crawling.
+        for k in ("_empty_by", "_trim", "_thin"):
+            with gzip.open(p, "rb") as fh:
+                v = next(iter(ijson.items(fh, k, use_float=True)), None)
+            if v is not None and not isinstance(v, (dict, list)):
+                out[k] = v
         return out
     except Exception:
         return None
