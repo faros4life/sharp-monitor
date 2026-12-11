@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 11, 12:50 AM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 13.
+Updated Fri Dec 11, 12:52 AM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 12.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 2640-2064 (-64.19u flat) | rule met: 1581-1224
+**Record:** 2641-2064 (-63.37u flat) | rule met: 1581-1224
 
-**Fade (paper, betting against the print):** 1798-2367 (-187.36u flat, after fees)
+**Fade (paper, betting against the print):** 1798-2368 (-188.36u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -28,7 +28,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 10 6:05PM | NHL | Edmonton vs Buffalo: Spread | spread: Edmonton wins by over 1.5 goals | kalshi | $55k | +203 |  |  | +0.0c |  | W |
 | Dec 10 6:05PM | NHL | Calgary vs New York I: Spread | spread: New York I wins by over 1.5 goals | kalshi | $75k | +150 |  |  | +0.0c |  | L |
 | Dec 10 5:54PM | NHL | St. Louis Blues @ Utah Mammoth | moneyline: UTA (0) | novig | $26k | -150 | ✅ kalshi,prophetx |  | +0.5c | yes | W |
-| Dec 10 5:45PM | NBA | Utah vs Los Angeles L: Total Points | total: Over 221.5 points | kalshi | $76k | -117 |  |  | +4.0c |  | pending |
+| Dec 10 5:45PM | NBA | Utah vs Los Angeles L: Total Points | total: Over 221.5 points | kalshi | $76k | -117 |  |  | +4.0c |  | W |
 | Dec 10 5:45PM | NBA | Minnesota vs Sacramento: Total Points | total: Over 217.5 points | kalshi | $70k | +104 |  | ✅ | +1.0c |  | L |
 | Dec 10 5:45PM | NBA | Denver vs Golden State: Total Points | total: NOT Over 233.5 points | kalshi | $60k | -108 | ✅ novig | ❌ | -3.0c |  | L |
 | Dec 10 5:42PM | NFL | Minnesota Vikings at New England Patriots | total: under 39.5 (39.5) | prophetx | $57k | -101 | ✅ kalshi,novig |  | -0.7c | yes | W |
