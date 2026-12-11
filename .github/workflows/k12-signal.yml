@@ -6,12 +6,14 @@ name: k12-signal
 
 on:
   workflow_dispatch:
+    inputs:
+      parts: {required: false, type: string, default: "core,size,persist"}   # Dec 11: split across parallel runners
 
 permissions:
   contents: read
 
 concurrency:
-  group: k12-signal
+  group: k12-signal-${{ inputs.parts }}
   cancel-in-progress: false
 
 jobs:
@@ -45,4 +47,5 @@ jobs:
           # history in memory). Read-time thinning, streamed (ijson): ticks kept at most every 15 s - fine for the
           # +2m entry and the +5m move, and the same guard that made Model Lab complete.
           HCACHE_THIN_READ_S: "15"
+          K12_PARTS: ${{ inputs.parts }}
         run: python -u k12_signal.py

@@ -109,10 +109,16 @@ def triggers(rows=None, pred=None):
 
 
 def p_at(pm, mkmap, sid, typ, mid, side, when):
-    m = next((c for c in ml.cands(pm, mkmap, sid, typ, when) if c["mid"] == mid), None)
-    if not m:
+    """Pinnacle no-vig for one market at one time - the same reading ml.cands makes, for that market only (Dec 11
+    speed: cands rebuilt every market of the game for each of the four move times)."""
+    _, _, _, outs = mkmap[mid]
+    nmo = {v: k for k, v in outs.items()}
+    a, b = nmo.get("1"), nmo.get("2")
+    tw = cl.two_way(pm, mid, when)
+    if a not in tw or b not in tw or when - min(tw[a][1], tw[b][1]) > timedelta(hours=24):
         return None
-    return m["pa"] if side == "1" else 1 - m["pa"]
+    pa = cl.novig_p(tw[a][0], tw[b][0])
+    return pa if side == "1" else 1 - pa
 
 
 def best_take(h, mid, oid, t):
@@ -331,50 +337,56 @@ def q4(rows, fx_by_lg, mkmap):
               "   E2 main spread TAKEN at T+2m")
 
 
+PARTS = {x.strip() for x in (__import__("os").environ.get("K12_PARTS") or "core,size,persist").split(",") if x.strip()}
+
+
 def main():
     rows = feed()
     T = triggers(rows)
     fx = fr.fixtures()
     fx_by_lg = {"NFL": [(k, v) for k, v in fx.items() if v.get("lg") == "NFL"]}
     mkmap = json.load(open(cl.MKFILE))["m"]
-    G, miss = evaluate(T, fx_by_lg, mkmap)
-    head = [g for g in G if g["band"] in ("4-12h", "12-24h", "24-48h")]
-    expl = [g for g in G if g not in head]
-    print(f"12K SIGNAL STUDY (pre-registered Dec 11): {len(T)} first prints; evaluable {len(G)} "
-          f"(4-48h headline {len(head)}, outside it {len(expl)}); not evaluable {dict(miss)}")
-    print(f"  bands: {dict(Counter(g['band'] for g in G))} | history cache hits {hc.STATS.get('hit')}, "
-          f"downloads {hc.STATS.get('miss')}")
-    for nm, S in (("HEADLINE 4-48h", head), ("EXPLORATORY - outside 4-48h (no verdict)", expl)):
-        print(f"\n===== {nm} =====")
-        print("Q1 INFORMATION - does the 12K side beat Pinnacle's own number at the trigger?")
-        q1(S, "ml", "moneyline")
-        q1(S, "spr", "main spread")
-        print("Q2 SPEED - Pinnacle's no-vig move for the 12K side after the trigger (+ = toward it)")
-        q2(S, "ml", "moneyline")
-        q2(S, "spr", "main spread")
-        print("Q3 CAPTURE - executable, after fees (Novig taker 0.03 x p(1-p))")
-        for key, nmk in (("ml", "moneyline"), ("spr", "main spread")):
-            xs = [g for g in S if key in g]
-            line_([(g["t"], g[key]["res"], g[key]["take"][0], g[key]["pclose"]) for g in xs if g[key]["take"]],
-                  f"E{1 if key == 'ml' else 2} {nmk} TAKEN at T+2m")
-            line_([(g["t"], g[key]["res"], g[key]["fair"], g[key]["pclose"]) for g in xs if g[key]["rest_fill"]],
-                  f"E3 {nmk} rest at fair, FILL EVIDENCED")
-            print(f"     {nmk}: no exchange quote at T+2m {sum(1 for g in xs if not g[key]['take'])}; "
-                  f"rested without fill evidence {sum(1 for g in xs if not g[key]['rest_fill'])}")
-        if nm.startswith("HEADLINE"):
-            for b_ in ("4-12h", "12-24h", "24-48h"):
-                xs = [g for g in S if g["band"] == b_ and "ml" in g and g["ml"]["take"]]
-                line_([(g["t"], g["ml"]["res"], g["ml"]["take"][0], g["ml"]["pclose"]) for g in xs],
-                      f"  E1 moneyline taken, band {b_}")
-            fav = [g for g in S if "ml" in g and g["ml"]["take"] and g["ml"]["p"] >= 0.5]
-            dog = [g for g in S if "ml" in g and g["ml"]["take"] and g["ml"]["p"] < 0.5]
-            line_([(g["t"], g["ml"]["res"], g["ml"]["take"][0], g["ml"]["pclose"]) for g in fav],
-                  "  E1 moneyline taken, 12K side FAVOURITE (descriptive)")
-            line_([(g["t"], g["ml"]["res"], g["ml"]["take"][0], g["ml"]["pclose"]) for g in dog],
-                  "  E1 moneyline taken, 12K side UNDERDOG (descriptive)")
-            print("  E1 venues:", dict(Counter(g["ml"]["take"][1] for g in S if "ml" in g and g["ml"]["take"])))
-    q4(rows, fx_by_lg, mkmap)
-    q5(rows, fx_by_lg, mkmap)
+    if "core" in PARTS:
+        G, miss = evaluate(T, fx_by_lg, mkmap)
+        head = [g for g in G if g["band"] in ("4-12h", "12-24h", "24-48h")]
+        expl = [g for g in G if g not in head]
+        print(f"12K SIGNAL STUDY (pre-registered Dec 11): {len(T)} first prints; evaluable {len(G)} "
+              f"(4-48h headline {len(head)}, outside it {len(expl)}); not evaluable {dict(miss)}")
+        print(f"  bands: {dict(Counter(g['band'] for g in G))} | history cache hits {hc.STATS.get('hit')}, "
+              f"downloads {hc.STATS.get('miss')}")
+        for nm, S in (("HEADLINE 4-48h", head), ("EXPLORATORY - outside 4-48h (no verdict)", expl)):
+            print(f"\n===== {nm} =====")
+            print("Q1 INFORMATION - does the 12K side beat Pinnacle's own number at the trigger?")
+            q1(S, "ml", "moneyline")
+            q1(S, "spr", "main spread")
+            print("Q2 SPEED - Pinnacle's no-vig move for the 12K side after the trigger (+ = toward it)")
+            q2(S, "ml", "moneyline")
+            q2(S, "spr", "main spread")
+            print("Q3 CAPTURE - executable, after fees (Novig taker 0.03 x p(1-p))")
+            for key, nmk in (("ml", "moneyline"), ("spr", "main spread")):
+                xs = [g for g in S if key in g]
+                line_([(g["t"], g[key]["res"], g[key]["take"][0], g[key]["pclose"]) for g in xs if g[key]["take"]],
+                      f"E{1 if key == 'ml' else 2} {nmk} TAKEN at T+2m")
+                line_([(g["t"], g[key]["res"], g[key]["fair"], g[key]["pclose"]) for g in xs if g[key]["rest_fill"]],
+                      f"E3 {nmk} rest at fair, FILL EVIDENCED")
+                print(f"     {nmk}: no exchange quote at T+2m {sum(1 for g in xs if not g[key]['take'])}; "
+                      f"rested without fill evidence {sum(1 for g in xs if not g[key]['rest_fill'])}")
+            if nm.startswith("HEADLINE"):
+                for b_ in ("4-12h", "12-24h", "24-48h"):
+                    xs = [g for g in S if g["band"] == b_ and "ml" in g and g["ml"]["take"]]
+                    line_([(g["t"], g["ml"]["res"], g["ml"]["take"][0], g["ml"]["pclose"]) for g in xs],
+                          f"  E1 moneyline taken, band {b_}")
+                fav = [g for g in S if "ml" in g and g["ml"]["take"] and g["ml"]["p"] >= 0.5]
+                dog = [g for g in S if "ml" in g and g["ml"]["take"] and g["ml"]["p"] < 0.5]
+                line_([(g["t"], g["ml"]["res"], g["ml"]["take"][0], g["ml"]["pclose"]) for g in fav],
+                      "  E1 moneyline taken, 12K side FAVOURITE (descriptive)")
+                line_([(g["t"], g["ml"]["res"], g["ml"]["take"][0], g["ml"]["pclose"]) for g in dog],
+                      "  E1 moneyline taken, 12K side UNDERDOG (descriptive)")
+                print("  E1 venues:", dict(Counter(g["ml"]["take"][1] for g in S if "ml" in g and g["ml"]["take"])))
+    if "size" in PARTS:
+        q4(rows, fx_by_lg, mkmap)
+    if "persist" in PARTS:
+        q5(rows, fx_by_lg, mkmap)
 
 
 if __name__ == "__main__":
