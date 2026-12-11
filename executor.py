@@ -1377,9 +1377,35 @@ K12_PAUSED = (os.environ.get("EXEC_12K_PAUSED") or "on").strip().lower() != "off
 K12_LIVE = ((os.environ.get("EXEC_12K_LIVE") or "off").strip().lower() == "on") and not K12_PAUSED   # money switch
 K12_UNIT = 200.0           # Peter, 28 Nov: "to win 200" - to win $200 at minus, risk $200 at plus,
                             # which is live_stake(shown, 200.0), the same basis as R1, NCS and Board.
-K12_DAILY_RISK = float(os.environ.get("EXEC_12K_DAILY_RISK", "") or "1200")   # Peter, 28 Nov
-K12_MAX_PLAYS = int(os.environ.get("EXEC_12K_MAX_PLAYS", "") or "5")          # Peter left it at 5 (28 Nov)
-K12_MIN_MONEY = float(os.environ.get("EXEC_12K_MIN_MONEY", "") or "12000")    # per-book depth floor
+# ------------------------------------------------------------------ 12K v2 (Peter, FINAL APPROVAL Dec 11 2026 4:26 PM)
+# Replaces the original 12K strategy (spread print / Pinnacle-fair path), which stays OFF:
+#   trigger  NFL moneyline print, this-side money >= the tier bar on EACH of Kalshi, Novig and ProphetX, first qualifying
+#            print per game, first side only, 4-48h before kickoff (unchanged first-print / band / side rules)
+#   tiers    T1 $25k on each book (Kalshi always clears) to win $100; T2 each book's NFL median (Kalshi 3.30M, Novig
+#            124k, ProphetX 46k) to win $200; T3 each book's top quarter (4.88M / 227k / 89k) to win $300 - the highest
+#            tier the FIRST qualifying print reaches sets the size; never added to later.
+#            If the tier gradient fails verification: EXEC_12K_V2_FLAT=on -> every tier to win $100 (his fallback).
+#   bet      the money's side on PINNACLE'S MAIN SPREAD at that moment, that exact line (never a spread print)
+#   legs     50/50: TAKE half at the best after-fee exchange price, never more than K12_V2_TAKE_TOL_CENTS worse than
+#            Pinnacle fair (10c kept 86 of 87 backtest takes); REST half as a bid at Pinnacle fair or better
+#            (Novig / Kalshi) until 30 min before kickoff. One position per game; the two legs are its halves.
+#   caps     6 games and $1,000 total risk per day INCLUDING outstanding orders; pause at $1,000 cumulative loss
+#            (k12v2_pnl.json in the private registry, written by k12v2_pnl.py; unreadable or stale = refuse).
+K12_V2 = (os.environ.get("EXEC_12K_V2") or "on").strip().lower() != "off"
+K12_V2_START = "2026-12-11"
+K12_V2_FLAT = (os.environ.get("EXEC_12K_V2_FLAT") or "off").strip().lower() == "on"
+K12_V2_TAKE_TOL_CENTS = int(os.environ.get("EXEC_12K_V2_TAKE_TOL", "") or "10")
+K12_V2_LOSS_STOP = 1000.0
+K12_V2_PNL_MAX_AGE_H = 3.0
+K12_V2_TIERS = ((3, {"kalshi": 4881000.0, "novig": 227000.0, "prophetx": 89000.0}, 300.0),
+                (2, {"kalshi": 3299000.0, "novig": 124000.0, "prophetx": 46000.0}, 200.0),
+                (1, {"kalshi": 25000.0, "novig": 25000.0, "prophetx": 25000.0}, 100.0))
+if K12_V2:
+    K12_DAILY_RISK, K12_MAX_PLAYS, K12_MIN_MONEY = 1000.0, 6, 25000.0   # Peter's v2 caps; the old env values are void
+else:
+    K12_DAILY_RISK = float(os.environ.get("EXEC_12K_DAILY_RISK", "") or "1200")   # Peter, 28 Nov
+    K12_MAX_PLAYS = int(os.environ.get("EXEC_12K_MAX_PLAYS", "") or "5")          # Peter left it at 5 (28 Nov)
+    K12_MIN_MONEY = float(os.environ.get("EXEC_12K_MIN_MONEY", "") or "12000")    # per-book depth floor
 # 12h <= lead < 24h, in minutes. The HIGH end is EXCLUSIVE, per the registered spec. Peter's relay
 # said my earlier 719/720/1440/1441 boundary tests "match this" - they did not: the old code and
 # test admitted exactly 1440 (24h on the nose). Written to the spec, and the test now pins 1439 in
@@ -1449,6 +1475,15 @@ def k12_qualifies(x):
     return (str(x.get("league") or "").strip().upper() == K12_LEAGUE
             and x.get("price_american") is not None
             and k12_trigger_ok(x))
+
+
+def k12_tier(x):
+    """(tier, to_win) for a 12K v2 trigger row: the HIGHEST tier whose bar this print clears on EVERY book, or (None, None).
+    Flat fallback (EXEC_12K_V2_FLAT=on): the tier is still recorded, the size is $100."""
+    for tier, bars, unit in K12_V2_TIERS:
+        if all(k12_book_depth(x, b) >= bars[b] for b in K12_TRIGGER_BOOKS):
+            return tier, (100.0 if K12_V2_FLAT else unit)
+    return None, None
 
 
 def prob_to_american(p):
@@ -1703,6 +1738,21 @@ def k12_select(rows, now, odds=None):
             skipped += 1
             K12_SKIPS["first print outside the 4-48h band"] += 1
             continue
+        if K12_V2:
+            # v2: Pinnacle's main spread at this moment, always - the spread-print path is the retired strategy
+            taken.append(x)
+            tier, unit = k12_tier(x)
+            fr, fwhy = k12_fair_spread(x, odds, now) if odds is not None else (None, "no odds screen passed")
+            if tier is None or fr is None:
+                skipped += 1
+                K12_SKIPS[K12_MISS] += 1
+                K12_MISSES.append(dict(x, k12_fair_why=fwhy if fr is None else "below tier 1"))
+                continue
+            out.append(dict(fr, k12_lead_min=round(lead, 1), k12_trigger_utc=x.get("alerted_utc"),
+                            k12_spread_source="Pinnacle main spread (12K v2)", k12_v2=True, k12_tier=tier,
+                            k12_unit=unit, k12_trigger_depth={b: k12_book_depth(x, b) for b in K12_TRIGGER_BOOKS}))
+            K12_FAIR_N[0] += 1
+            continue
         spr, note = k12_spread_play(elig, x)
         taken.append(x)
         if spr is None:
@@ -1796,8 +1846,15 @@ def k12_plays(now):
              # Dec 6: the band travels with the play and into the ledger row, so each band is graded on its own
              "k12_lead_min": x.get("k12_lead_min"), "k12_band": k12_band(x.get("k12_lead_min")),
              # Dec 9: priced at Pinnacle fair because no spread print existed - zero take tolerance (take_tol_cents)
-             "k12_fair": bool(x.get("k12_fair"))}
-        if x.get("k12_fair"):
+             "k12_fair": bool(x.get("k12_fair")),
+             # Dec 11: 12K v2 - tier and the WHOLE position's to-win (take half + rest half)
+             "k12_v2": bool(x.get("k12_v2")), "k12_tier": x.get("k12_tier"), "k12_unit": x.get("k12_unit")}
+        if x.get("k12_v2"):
+            p["rules"] = dict(p["rules"], reason=(f"12K v2 tier {x.get('k12_tier')} (NFL, money on every book at or above "
+                                                  f"the tier bar, first print 4-48h out): Pinnacle main spread, to win "
+                                                  f"${float(x.get('k12_unit') or 0):,.0f} - half taken at the best exchange "
+                                                  f"price (<= {K12_V2_TAKE_TOL_CENTS}c under fair), half resting at fair"))
+        if x.get("k12_fair") and not x.get("k12_v2"):
             p["rules"] = dict(p["rules"], reason=p["rules"]["reason"] + "; no spread print, so priced at Pinnacle's "
                                                    "no-vig fair - fair or better only, bid at fair if not there")
         k = derive_key(p)
@@ -1818,6 +1875,32 @@ def k12_plays(now):
         LOG.append("12K passed over (routine): " + ", ".join(f"{v} {k}" for k, v in sorted(K12_SKIPS.items())
                                                             if k != K12_MISS) )
     return out
+
+
+K12V2_PNL = {}
+
+
+def k12v2_loss_ok(now=None):
+    """(ok, why): 12K v2's $1,000 cumulative-loss pause (Peter, Dec 11). Read once per run from the private registry's
+    health/k12v2_pnl.json (written by k12v2_pnl.py from every graded v2 order). Unreadable, missing or older than
+    K12_V2_PNL_MAX_AGE_H refuses - the pause can never be skipped by a broken grader."""
+    now = now or datetime.now(timezone.utc)
+    if "doc" not in K12V2_PNL:
+        try:
+            _d, _why = registry.read_json("health/k12v2_pnl.json")
+            K12V2_PNL["doc"] = _d if isinstance(_d, dict) else {"_error": _why or "missing"}
+        except Exception as ex:
+            K12V2_PNL["doc"] = {"_error": type(ex).__name__}
+    d = K12V2_PNL["doc"] or {}
+    if d.get("_error") or not isinstance(d.get("pnl"), (int, float)):
+        return False, "12K v2 loss ledger unreadable - refusing (the $1,000 pause cannot be checked)"
+    t = iso_t(d.get("updated_utc"))
+    if not t or (now - t).total_seconds() > K12_V2_PNL_MAX_AGE_H * 3600:
+        return False, "12K v2 loss ledger stale - refusing (the $1,000 pause cannot be checked)"
+    if float(d["pnl"]) <= -K12_V2_LOSS_STOP + 1e-9:
+        return False, (f"12K v2 PAUSED: cumulative result {float(d['pnl']):+,.2f} has reached the "
+                       f"${K12_V2_LOSS_STOP:,.0f} loss stop (Peter, Dec 11)")
+    return True, "ok"
 
 
 def k12_gate(risk, key=None):
@@ -1843,6 +1926,10 @@ def k12_gate(risk, key=None):
                        f"'{_unit_ledger_mode()}', not 'on') - fail closed")
     if not K12["known"]:
         return False, "12K exposure unknown this run (ledger unreadable) - fail closed"
+    if K12_V2:
+        ok, why = k12v2_loss_ok()
+        if not ok:
+            return False, why
     n = len(K12["keys"]) + (0 if (key and key in K12["keys"]) else 1)
     if n > K12_MAX_PLAYS:
         return False, (f"12K play cap: {len(K12['keys'])} already submitted or resting today "
@@ -4679,7 +4766,7 @@ def src_tag(p):
             else "[R1] " if p.get("source") == "r1"
             else "[NCS] " if p.get("source") == "ncs"
             else "[DOGS] " if p.get("source") == "dogs"
-            else "[12K] " if p.get("source") == "12k"   # Nov 28: absent, a 12K push carried NO lane tag
+            else (f"[12K v2 T{p.get('k12_tier')}] " if p.get("k12_v2") else "[12K] ") if p.get("source") == "12k"   # Nov 28: absent, a 12K push carried NO lane tag
             else "[BM1] " if p.get("source") == "bm1"
             else "[Lane 2 dry run] " if p.get("source") == "lane2"
             else ("[Muse] " if SOURCE == "both" else ""))
@@ -5636,6 +5723,8 @@ def take_tol_cents(p, b):
     """Cents a taker fill may sit worse than the play's after-fee number. Dec 9: a 12K play priced at Pinnacle fair
     takes NOTHING worse than fair (Peter: "Pinnacle fair or better"); DOGS 2c on every book; otherwise 2c on
     ProphetX / Novig only."""
+    if isinstance(p, dict) and p.get("k12_v2"):   # Dec 11: 12K v2 TAKE leg - best price, at most 10c under fair
+        return K12_V2_TAKE_TOL_CENTS
     if isinstance(p, dict) and (p.get("k12_fair") or p.get("source") == "bm1"):   # Dec 10: BM1 too (Peter: "yes")
         return 0
     return DOGS_TOL_CENTS if dogs_strict(p) else (PX_TOL_CENTS if b in TOL_BOOKS else 0)
@@ -7706,6 +7795,8 @@ def rest_wanted(r):
         allo = [o] + list(lv.get("more") or [])
         if o.get("status") != "placed" or any(x.get("status") == "error" for x in allo):
             return False
+        if lv.get("k12_v2"):
+            return True   # Dec 11: 12K v2's REST half is its own leg - rested whatever the take half filled
         if (o.get("fills_read") is True and not o.get("sent_to_runner") and not (o.get("filled_stake") or 0)
                 and not any(_got(x) > 0 for x in (lv.get("more") or []))):
             return True   # nothing filled anywhere: rest the full unit
@@ -8033,7 +8124,8 @@ def rest_bid(r):
     if af is None:
         return {"status": "refused", "reason": "alert after-fee price unknown (fail closed)"}
     p_star = american_to_prob(int(af))
-    _rb_unit = unit_for((r.get("live") or {}).get("lane"))   # the SAME unit the stake is sized from
+    _rb_unit = (float(_lv_in.get("unit")) if _lv_in.get("k12_v2") and _lv_in.get("unit")
+                else unit_for((r.get("live") or {}).get("lane")))   # the SAME unit the stake is sized from
     risk, _ = live_stake(int(af), _rb_unit)
     _unit_risk = risk            # the INTENDED total for one unit, before any remainder trim.
     # Nov 20 (Peter caught this in review): the cross-venue remainder below must be measured from
@@ -9594,6 +9686,10 @@ def ledger_row(r, run_start):
             # the order is a limit, so a fill can only be at this price or better). Logging only.
             "k12_band": (p.get("k12_band") if p.get("source") == "12k" else None),   # Dec 6: graded band by band
             "k12_fair": (bool(p.get("k12_fair")) if p.get("source") == "12k" else None),   # Dec 9: priced at Pinnacle fair
+            # Dec 11: 12K v2 - graded tier by tier and leg by leg (live_order = TAKE half, live_rest = REST half)
+            "k12_v2": (bool(p.get("k12_v2")) if p.get("source") == "12k" else None),
+            "k12_tier": (p.get("k12_tier") if p.get("source") == "12k" else None),
+            "k12_unit": (p.get("k12_unit") if p.get("source") == "12k" else None),
             # Dec 7 (Peter): BM1's two prices and the fill tier, so FAIR_OR_BETTER and ALERT_OR_BETTER are graded apart.
             # A bid sits at max(fair, alert), so a bid fill is always FAIR_OR_BETTER.
             "bm1_alert": (p.get("bm1_hr_price") if p.get("source") == "bm1" else None),
@@ -10557,19 +10653,33 @@ def main():
                     why.append("a live order or resting bid was already sent for this bet (another lane)")
                 if any(opp_bet(lk, k) for k in LIVEKEYS):
                     why.append("CONFLICT: the other side of this game was already bet (first side stays)")
+                # Dec 11: 12K v2 - the position is the play's tier unit; the TAKE leg is half of it, the REST leg the
+                # other half at Pinnacle fair, and the daily cap is charged for the WHOLE position up front.
+                _v2 = bool(p.get("k12_v2"))
+                _U = float(p.get("k12_unit") or K12_UNIT) if _v2 else K12_UNIT
+                _fair_am = ent.get("price_after_fee")
+                _v2x = {}
+                if _v2:
+                    try:
+                        _rest_r = live_stake(int(_fair_am), _U / 2.0)[0]
+                        _v2x = {"k12_v2": True, "k12_tier": p.get("k12_tier"), "unit": _U, "rest_risk": _rest_r}
+                    except Exception:
+                        why.append("12K v2: Pinnacle fair unreadable - fail closed")
                 if not why and r["verdict"] == "WOULD PLACE" and r.get("lc"):
                     lc = r["lc"]
-                    lr, lw = live_stake(lc["shown"], K12_UNIT)   # to win $200; $200 risked at plus
-                    g_ok, g_why = k12_gate(lr, lk)
+                    lr, lw = live_stake(lc["shown"], _U / 2.0 if _v2 else K12_UNIT)   # v2: the take half; else $200
+                    _gate_r = (lr + _v2x["rest_risk"]) if _v2 else lr
+                    g_ok, g_why = k12_gate(_gate_r, lk)
                     if not g_ok:
                         why.append(g_why)
                 if not why and r["verdict"] == "WOULD PLACE" and r.get("lc"):
-                    r["live"] = {"go": True, "book": lc["book"], "risk": lr, "to_win": lw, "am": lc["am"], "shown": lc["shown"],
-                                 "line": lc["line"], "partial": lc["avail"] < lr, "px": lc, "ids": lc.get("ids") or {},
-                                 "nfl": True, "lane": "12k", "unit": K12_UNIT}
+                    r["live"] = dict({"go": True, "book": lc["book"], "risk": lr, "to_win": lw, "am": lc["am"], "shown": lc["shown"],
+                                      "line": lc["line"], "partial": lc["avail"] < lr, "px": lc, "ids": lc.get("ids") or {},
+                                      "nfl": True, "lane": "12k", "unit": K12_UNIT}, **_v2x)
                 elif not why:
-                    r["live"] = {"go": False, "lane": "12k", "why": ["no live book has the alert number or better"
-                                                                      if r["verdict"] == "WOULD PLACE" else (r.get("reason") or "skipped")]}
+                    r["live"] = dict({"go": False, "lane": "12k", "why": ["no live book has the alert number or better"
+                                                                           if r["verdict"] == "WOULD PLACE" else (r.get("reason") or "skipped")]},
+                                     **_v2x)
                 else:
                     r["live"] = {"go": False, "lane": "12k", "why": why}
             elif p.get("source") == "bm1":   # BM1 lane (Dec 6): own live decision, own $100 unit, own daily limit

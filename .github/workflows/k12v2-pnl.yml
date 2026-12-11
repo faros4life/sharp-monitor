@@ -1,0 +1,33 @@
+name: k12v2-pnl
+
+# Dec 11, 2026 (Peter, 12K v2 FINAL APPROVAL: "Automatic pause at $1,000 cumulative loss"). Hourly: grades every 12K v2
+# order leg and writes the cumulative result to the private registry (health/k12v2_pnl.json). The executor refuses new
+# v2 orders at -$1,000, and also when this file is missing or more than 3 hours old - so this job failing can only
+# stop v2, never let it run past the stop. Counts only in the log; the dollar figure stays private.
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: k12v2-pnl
+  cancel-in-progress: false
+
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 12K v2 cumulative result -> private registry
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: python -u k12v2_pnl.py

@@ -3,6 +3,8 @@
 trigger with no spread print is priced at Pinnacle's no-vig fair and bet by the bot - zero tolerance, the lane's resting
 bid at that number if nothing is there. Pure, synthetic rows."""
 from datetime import datetime, timedelta, timezone
+import os as _os_v2
+_os_v2.environ["EXEC_12K_V2"] = "off"   # Dec 11: these tests pin the ORIGINAL 12K strategy (retired); v2 is tested in test_12k_v2.py
 import executor as ex
 
 NOW = datetime(2026, 12, 9, 20, 0, tzinfo=timezone.utc)

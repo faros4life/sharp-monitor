@@ -40,6 +40,8 @@ def _put_with_sha(data, sha):
 
 rg._fetch, rg._put_with_sha = _fetch, _put_with_sha
 
+import os as _os_v2
+_os_v2.environ["EXEC_12K_V2"] = "off"   # Dec 11: pins the ORIGINAL 12K lane for these ledger checks; v2 has test_12k_v2.py
 import executor as ex
 import review_store_registry as _rs
 import review_unit_reservation as _R
