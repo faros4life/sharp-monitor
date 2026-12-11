@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 10, 8:24 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 94.
+Updated Thu Dec 10, 8:29 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 94.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -19,7 +19,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 10 6:34PM | NBA | Cleveland Cavaliers @ Miami Heat | moneyline: CLE (0) | novig | $62k | +120 | ✅ kalshi,prophetx | ✅ | -1.0c |  | pending |
 | Dec 10 6:34PM | NBA | Cleveland vs Miami | moneyline: Cleveland | kalshi | $323k | +117 | ✅ novig,prophetx | ✅ | -1.0c |  | pending |
 | Dec 10 6:32PM | NBA | Cleveland vs Miami: Spread | spread: Miami wins by over 2.5 points | kalshi | $60k | +104 |  | ❌ | +1.0c |  | pending |
-| Dec 10 6:25PM | NHL | St. Louis vs Utah: Spread | spread: NOT Utah wins by over 1.5 goals | kalshi | $97k | -178 | ✅ novig |  | +0.0c |  | pending |
+| Dec 10 6:25PM | NHL | St. Louis vs Utah: Spread | spread: NOT Utah wins by over 1.5 goals | kalshi | $97k | -178 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 10 6:25PM | NBA | Chicago vs Orlando: Total Points | total: NOT Over 221.5 points | kalshi | $103k | -108 |  |  | +1.0c |  | pending |
 | Dec 10 6:22PM | NBA | Minnesota Timberwolves at Sacramento Kings | spread: Sacramento Kings +10.5 (+10.5) | prophetx | $27k | +101 | ✅ kalshi,novig | ❌ | +0.5c | yes | pending |
 | Dec 10 6:22PM | NFL | Minnesota Vikings at New England Patriots | moneyline: Minnesota Vikings | prophetx | $32k | -220 | ✅ kalshi,novig |  | +0.5c |  | pending |
@@ -68,7 +68,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 10 8:15AM | NHL | Chicago vs Winnipeg: Spread | spread: NOT Winnipeg wins by over 1.5 goals | kalshi | $37k | -122 |  |  | +1.0c |  | pending |
 | Dec 10 8:05AM | NHL | Washington vs Seattle | moneyline: Washington | kalshi | $28k | -170 |  |  | +2.0c |  | pending |
 | Dec 10 6:55AM | NFL | Minnesota vs New England: Total Points | total: NOT Over 39.5 points | kalshi | $166k | +104 |  |  | +1.0c |  | pending |
-| Dec 10 2:05AM | NBA | Oklahoma City Thunder @ Phoenix Suns | moneyline: PHX (0) | novig | $225k | +144 | ✅ kalshi |  | -0.5c | yes | pending |
+| Dec 10 2:05AM | NBA | Oklahoma City Thunder @ Phoenix Suns | moneyline: PHX (0) | novig | $225k | +144 | ✅ kalshi |  | +0.0c | yes | pending |
 | Dec 10 2:05AM | NBA | Toronto Raptors @ Milwaukee Bucks | moneyline: MIL (0) | novig | $163k | +239 |  |  | -2.0c | yes | pending |
 | Dec 10 2:05AM | NBA | Detroit Pistons @ Philadelphia 76ers | moneyline: DET (0) | novig | $193k | +186 |  |  | +1.0c | yes | pending |
 | Dec 10 1:55AM | NBA | Oklahoma City Thunder @ Phoenix Suns | moneyline: OKC (0) | novig | $243k | -147 |  |  | +0.5c | yes | pending |
