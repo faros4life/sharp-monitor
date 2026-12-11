@@ -1,0 +1,36 @@
+name: accum-kalshi-hist
+
+# Dec 11, 2026 (Peter: ACCUMULATION capture APPROVED, "Prioritize ... Kalshi historical backfill"). Kalshi trade prints
+# for every market in the stored liquidity record, NFL first. Resumable; hourly until the backlog is done, then each run
+# only picks up markets that newly appear in the record. Own runner, public read calls only, nothing shared with the
+# live monitor. STOP SWITCH: repo variable ACCUM_CAPTURE=off.
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: accum-kalshi-hist
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    if: ${{ vars.ACCUM_CAPTURE != 'off' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 58
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q cryptography
+      - name: Kalshi trade prints, resumable backfill -> accum-kalshi-hist release
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          ACCUM_BUDGET_S: "3000"
+        run: python -u accum_kalshi_hist.py
