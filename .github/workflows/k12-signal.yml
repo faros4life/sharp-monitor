@@ -1,0 +1,44 @@
+name: k12-signal
+
+# Dec 11, 2026 (Peter: find how the 12K idea could be an edge; is 12k the right number). Pre-registered in k12_signal.py.
+# Research only, dispatch only. Restores the stored history READ-ONLY - no save step, so it can never overlap a Model
+# Lab save; a game missing from the store is fetched (non-billable) and simply not kept. Counts and units only.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: k12-signal
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q cryptography
+      - name: Restore the history from permanent storage
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+          HCACHE_DIR: frcache
+        run: python -u frstore.py restore --mode full
+      - name: 12K signal study, pre-registered Dec 11 (counts and units only)
+        id: bt
+        timeout-minutes: 90
+        env:
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          ODDSPAPI_FREE_KEY: ${{ secrets.ODDSPAPI_FREE_KEY }}
+          ODDSPAPI_FREE_KEY2: ${{ secrets.ODDSPAPI_FREE_KEY2 }}
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+          HCACHE_DIR: frcache
+          HCACHE_THIN_S: "0"
+        run: python -u k12_signal.py
