@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 11, 12:52 AM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 12.
+Updated Fri Dec 11, 12:54 AM ET. This run: 2 new, 0 not confirmed, 0 pending. Open alerts: 14.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 11 12:54AM | NBA | San Antonio Spurs @ Boston Celtics | moneyline: SAS (0) | novig | $39k | -125 |  |  | +0.0c |  | pending |
+| Dec 11 12:54AM | NBA | San Antonio vs Boston | moneyline: San Antonio | kalshi | $43k | -127 | ✅ novig |  | +0.0c |  | pending |
 | Dec 10 9:52PM | NBA | Denver Nuggets @ Golden State Warriors | moneyline: GSW (0) | novig | $29k | +120 |  | ✅ | +0.0c |  | pending |
 | Dec 10 7:55PM | NBA | Oklahoma City vs Phoenix: Total Points | total: NOT Over 222.5 points | kalshi | $38k | -100 | ✅ novig | ✅ | +0.0c |  | L |
 | Dec 10 7:45PM | NFL | Minnesota Vikings @ New England Patriots | spread: NE +4.5 (4.5) | novig | $162k | +106 |  |  | +0.0c |  | W |
@@ -208,5 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 6 3:15PM | NHL | Ottawa vs Montreal | moneyline: Ottawa | kalshi | $67k | +113 |  |  | +0.0c | yes | W |
 | Dec 6 3:12PM | NBA | Phoenix Suns at Houston Rockets | moneyline: Houston Rockets | prophetx | $36k | -365 | ✅ kalshi,novig |  | -0.5c |  | W |
 | Dec 6 3:02PM | NFL | Buffalo Bills at New England Patriots | spread: Buffalo Bills -8 (-8) | prophetx | $63k | -102 |  | ❌ | +1.6c | yes | L |
-| Dec 6 2:55PM | NHL | Edmonton vs Chicago | moneyline: Edmonton | kalshi | $33k | -203 | ✅ novig,prophetx |  | +0.0c |  | W |
-| Dec 6 2:35PM | NFL | Houston Texans @ Pittsburgh Steelers | moneyline: HOU (0) | novig | $35k | -120 |  |  | +0.0c | yes | L |
