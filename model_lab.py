@@ -338,7 +338,18 @@ def run_league(lg, mkmap, st, sigs, why):
                              "clv_x": None if (pc is None or not exb) else round(100 * (pc * exb[0] - 1), 2),
                              "xbook": exb[1] if exb else None,
                              "u": 0.0 if res == "P" else (dec - 1 if res == "W" else -1.0),
-                             "ux": _u(res, exb[0] if exb else None)})
+                             "ux": _u(res, exb[0] if exb else None),
+                             # Dec 11 (Peter: "is anything a fade?"): the SAME pick's other side at the open - a
+                             # post-hoc reading of a pre-registered model, reported apart, never a verdict on its own
+                             **_fade(res, m, side_a, pc, ex_best(hist, mkmap, m["mid"], m["b"] if side_a else m["a"], t_open))})
+
+
+def _fade(res, m, side_a, pc, exf):
+    """Units and CLV for betting the OTHER side of a model pick at the open (Pinnacle price, and best exchange)."""
+    df = m["db"] if side_a else m["da"]
+    rf = {"W": "L", "L": "W", "P": "P"}.get(res)
+    return {"fade_u": _u(rf, df), "fade_ux": _u(rf, exf[0] if exf else None),
+            "fade_clv": None if pc is None else round(100 * ((1 - pc) * df - 1), 2)}
 
 
 def _u(res, dec):
@@ -436,6 +447,13 @@ def main():
                     L.append(f"      FIT  {stats(F)} | exch {stats(F, 'clv_x')}")
                     L.append(f"      CHECK {stats(C)} | exch {stats(C, 'clv_x')}")
                     L.append(f"      EXECUTABLE ROI (best exchange after fees): FIT {roi(F, 'ux')} | CHECK {roi(C, 'ux')}")
+                    fu = [x["fade_u"] for x in S if x.get("fade_u") is not None]
+                    fc = [x["fade_clv"] for x in S if x.get("fade_clv") is not None]
+                    if fu:
+                        L.append(f"      FADE (other side, POST-HOC - a forward test would be needed): Pinnacle price "
+                                 f"{sum(fu):+.2f}u on {len(fu)} | CLV {stt.mean(fc) if fc else float('nan'):+.2f}% | "
+                                 f"ROI Pinnacle FIT {roi(F, 'fade_u')} CHECK {roi(C, 'fade_u')} | best exchange "
+                                 f"FIT {roi(F, 'fade_ux')} CHECK {roi(C, 'fade_ux')}")
     def _b(s):
         mk = "totals" if s["typ"].startswith("all-") else s["typ"]
         ln_ = s["line"] if (mk != "spreads" or s["side"] == "team1") else -s["line"]
