@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 11, 1:10 AM ET. This run: 0 new, 0 not confirmed, 3 pending. Open alerts: 8.
+Updated Fri Dec 11, 1:20 AM ET. This run: 3 new, 0 not confirmed, 1 pending. Open alerts: 11.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,10 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 10 11:30PM | NCAAB | Tennessee vs Purdue | moneyline: Tennessee | kalshi | $44k | -127 |  |  | +1.0c |  | pending |
+| Dec 11 1:20AM | NCAAB | Wichita St. vs Kansas St. | moneyline: Wichita St. | kalshi | $28k | -285 |  |  | +0.0c |  | pending |
+| Dec 11 1:20AM | NCAAB | South Carolina St. vs Northern Kentucky | moneyline: Northern Kentucky | kalshi | $27k | -355 |  |  | +0.0c |  | pending |
+| Dec 11 1:20AM | NCAAB | Army vs Columbia | moneyline: Columbia | kalshi | $35k | -525 |  |  | +0.0c |  | pending |
+| Dec 10 11:30PM | NCAAB | Tennessee vs Purdue | moneyline: Tennessee | kalshi | $44k | -127 |  |  | +2.0c |  | pending |
 | Dec 10 6:40PM | NCAAB | Vermont @ Merrimack | moneyline: Merrimack (0) | novig | $27k | -186 | ✅ kalshi |  | -1.5c |  | L |
 | Dec 10 6:10PM | NCAAB | Iowa St. vs Iowa | moneyline: NOT Iowa St. | kalshi | $69k | +113 |  |  | +0.0c |  | L |
 | Dec 10 6:00PM | NCAAB | UNC Asheville @ St. Thomas-Minnesota | moneyline: STMN (0) | novig | $30k | -545 |  |  | -0.5c |  | L |
@@ -207,6 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 4 1:00AM | NCAAB | Purdue vs Iowa St. | moneyline: Iowa St. | kalshi | $144k | -317 |  |  | +4.0c |  | W |
 | Dec 3 10:40PM | NCAAB | Kansas St. vs Seton Hall | moneyline: Seton Hall | kalshi | $48k | -376 |  |  | -4.0c |  | W |
 | Dec 3 7:10PM | NCAAB | Missouri St. vs Arkansas St.: Spread | spread: NOT Arkansas St. wins by over 9.5 points | kalshi | $28k | +104 |  |  | -1.0c |  | L |
-| Dec 3 7:10PM | NCAAB | Wright St. vs Milwaukee | moneyline: Wright St. | kalshi | $62k | -163 |  | ❌ | +0.0c |  | W |
-| Dec 3 6:00PM | NCAAB | UC Santa Barbara @ Cal State Bakersfield | moneyline: UCSB (0) | novig | $27k | -413 |  |  | +0.5c | yes | W |
-| Dec 3 7:10AM | NCAAB | Princeton vs Vermont | moneyline: Princeton | kalshi | $29k | -122 | ✅ novig |  | +5.0c |  | W |

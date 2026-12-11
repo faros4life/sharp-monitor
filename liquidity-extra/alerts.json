@@ -1,6 +1,556 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-11T06:20:24Z",
+   "base_depth": 75637,
+   "best_price": 0.73,
+   "best_price_american": -270,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.74,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-11",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 2089,
+     "new_this_side": 28022,
+     "other_side": 5897,
+     "other_side_all_levels": 27857,
+     "ratio": 3.7,
+     "this_side": 21587,
+     "this_side_all_levels": 106142
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "Wichita State (0)",
+     "price": 0.73,
+     "this_side": 4478
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Wichita State",
+     "price": 0.7368,
+     "this_side": 1604
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 2528.73,
+    "volume_24h_fp": 2988.63,
+    "volume_fp": 3177.34
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 15.67,
+    "volume_fp": 0.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 2528.73,
+    "volume_24h_fp": 2972.96,
+    "volume_fp": 3177.34
+   },
+   "fade_price": 0.28,
+   "first_seen_utc": "2026-12-11T06:10:26Z",
+   "game": "Wichita St. vs Kansas St.",
+   "game_surge_books": [],
+   "game_x": 1.62,
+   "key": "kalshi|KXNCAAMBGAME-26DEC11WICHKSU|ml|0",
+   "lead_min": 1150,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 28022,
+   "new_x": 0.97,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 2528.73,
+      "volume_24h_fp": 2988.63,
+      "volume_fp": 3177.34
+     },
+     "game_normal": 65406,
+     "game_x": 1.62,
+     "normal": 28942,
+     "now": 106142,
+     "type": "ML",
+     "x": 3.67
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 285646.0,
+      "volume": 349388.0
+     },
+     "game_normal": 6500,
+     "game_x": 1.51,
+     "normal": 3671,
+     "now": 9836,
+     "type": "ML",
+     "x": 2.68
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 1361,
+     "game_x": 1.72,
+     "normal": 1520,
+     "now": 2344,
+     "type": "ML",
+     "x": 1.54
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.74,
+   "price_american": -285,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.74,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -300
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -300
+    },
+    "betopenly": {
+     "point": null,
+     "price": -295
+    },
+    "betrivers": {
+     "point": null,
+     "price": -345
+    },
+    "bovada": {
+     "point": null,
+     "price": -320
+    },
+    "circasports": {
+     "point": null,
+     "price": -320
+    },
+    "draftkings": {
+     "point": null,
+     "price": -316
+    },
+    "fanatics": {
+     "point": null,
+     "price": -330
+    },
+    "fanduel": {
+     "point": null,
+     "price": -285
+    },
+    "kalshi": {
+     "point": null,
+     "price": -285
+    },
+    "lowvig": {
+     "point": null,
+     "price": -300
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -340
+    },
+    "novig": {
+     "point": null,
+     "price": -270
+    },
+    "polymarket": {
+     "point": null,
+     "price": -285
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -270
+    },
+    "prophetx": {
+     "point": null,
+     "price": -280
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -305
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC11WICHKSU-WICH"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Wichita St.",
+   "side_label": "Wichita St.",
+   "size_x": 3.67,
+   "start_source": "odds",
+   "start_utc": "2026-12-12T01:30:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig"
+   ],
+   "teams": [
+    "Wichita St.",
+    "Kansas St."
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-12-11T06:20:24Z",
+   "base_depth": 70329,
+   "best_price": 0.78,
+   "best_price_american": -355,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.78,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-11",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": -582,
+     "new_this_side": 26798,
+     "other_side": 4957,
+     "other_side_all_levels": 16601,
+     "ratio": 4.5,
+     "this_side": 22078,
+     "this_side_all_levels": 109946
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "NKU (0)",
+     "price": 0.78,
+     "this_side": 6165
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Northern Kentucky",
+     "price": 0.7849,
+     "this_side": 1489
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 16588.19,
+    "volume_24h_fp": 16555.629999999997,
+    "volume_fp": 16610.92
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 47.28,
+    "volume_24h_fp": 4.12,
+    "volume_fp": 47.28
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 16540.91,
+    "volume_24h_fp": 16551.51,
+    "volume_fp": 16563.64
+   },
+   "fade_price": 0.23,
+   "first_seen_utc": "2026-12-11T06:10:26Z",
+   "game": "South Carolina St. vs Northern Kentucky",
+   "game_surge_books": [
+    "prophetx"
+   ],
+   "game_x": 1.91,
+   "key": "kalshi|KXNCAAMBGAME-26DEC11SCSTNKU|ml|1",
+   "lead_min": 1060,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 26798,
+   "new_x": 0.93,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 16588.19,
+      "volume_24h_fp": 16555.629999999997,
+      "volume_fp": 16610.92
+     },
+     "game_normal": 57664,
+     "game_x": 1.91,
+     "normal": 28942,
+     "now": 109946,
+     "type": "ML",
+     "x": 3.8
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 30519.0,
+      "volume": 30585.0
+     },
+     "game_normal": 6124,
+     "game_x": 1.48,
+     "normal": 3671,
+     "now": 9053,
+     "type": "ML",
+     "x": 2.47
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 775,
+     "game_x": 2.84,
+     "normal": 1520,
+     "now": 2199,
+     "type": "ML",
+     "x": 1.45
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.78,
+   "price_american": -355,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.78,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -400
+    },
+    "draftkings": {
+     "point": null,
+     "price": -383
+    },
+    "fanatics": {
+     "point": null,
+     "price": -400
+    },
+    "fanduel": {
+     "point": null,
+     "price": -385
+    },
+    "kalshi": {
+     "point": null,
+     "price": -355
+    },
+    "novig": {
+     "point": null,
+     "price": -355
+    },
+    "polymarket": {
+     "point": null,
+     "price": -355
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -376
+    },
+    "prophetx": {
+     "point": null,
+     "price": -365
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC11SCSTNKU-NKU"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Northern Kentucky",
+   "side_label": "Northern Kentucky",
+   "size_x": 3.8,
+   "start_source": "odds",
+   "start_utc": "2026-12-12T00:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig"
+   ],
+   "teams": [
+    "South Carolina St.",
+    "Northern Kentucky"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-12-11T06:20:24Z",
+   "base_depth": 61127,
+   "best_price": 0.84,
+   "best_price_american": -525,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.84,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-11",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 836,
+     "new_this_side": 35381,
+     "other_side": 3563,
+     "other_side_all_levels": 8809,
+     "ratio": 3.7,
+     "this_side": 13040,
+     "this_side_all_levels": 109460
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "COLU (0)",
+     "price": 0.84,
+     "this_side": 3657
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 992.52,
+    "volume_24h_fp": 1170.17,
+    "volume_fp": 1235.92
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.55,
+    "volume_24h_fp": 37.86,
+    "volume_fp": 0.55
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 991.97,
+    "volume_24h_fp": 1132.31,
+    "volume_fp": 1235.37
+   },
+   "fade_price": 0.17,
+   "first_seen_utc": "2026-12-11T06:10:26Z",
+   "game": "Army vs Columbia",
+   "game_surge_books": [],
+   "game_x": 1.78,
+   "key": "kalshi|KXNCAAMBGAME-26DEC11ARMYCLMB|ml|1",
+   "lead_min": 1060,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 35381,
+   "new_x": 1.22,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 992.52,
+      "volume_24h_fp": 1170.17,
+      "volume_fp": 1235.92
+     },
+     "game_normal": 61443,
+     "game_x": 1.78,
+     "normal": 28942,
+     "now": 109460,
+     "type": "ML",
+     "x": 3.78
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 330781.0,
+      "volume": 365174.0
+     },
+     "game_normal": 3892,
+     "game_x": 1.4,
+     "normal": 3671,
+     "now": 5446,
+     "type": "ML",
+     "x": 1.48
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.84,
+   "price_american": -525,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.84,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -650
+    },
+    "betopenly": {
+     "point": null,
+     "price": -515
+    },
+    "betrivers": {
+     "point": null,
+     "price": -715
+    },
+    "fanatics": {
+     "point": null,
+     "price": -600
+    },
+    "fanduel": {
+     "point": null,
+     "price": -580
+    },
+    "kalshi": {
+     "point": null,
+     "price": -525
+    },
+    "novig": {
+     "point": null,
+     "price": -525
+    },
+    "polymarket": {
+     "point": null,
+     "price": -567
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -567
+    },
+    "prophetx": {
+     "point": null,
+     "price": -570
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC11ARMYCLMB-CLMB"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Columbia",
+   "side_label": "Columbia",
+   "size_x": 3.78,
+   "start_source": "odds",
+   "start_utc": "2026-12-12T00:00:00Z",
+   "surge_books": [
+    "kalshi"
+   ],
+   "teams": [
+    "Army",
+    "Columbia"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-11T04:30:26Z",
    "base_depth": 95230,
    "best_price": 0.555,
@@ -14,8 +564,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.57,
-   "clv_cents": 1.0,
+   "close_price": 0.58,
+   "clv_cents": 2.0,
    "confirmed_after_min": 10,
    "date": "2026-12-11",
    "depth_by_book": {
@@ -52,9 +602,9 @@
     "volume_fp": 24854.5
    },
    "ex_stats_close": {
-    "open_interest_fp": 95116.15,
-    "volume_24h_fp": 88901.11000000002,
-    "volume_fp": 105909.93
+    "open_interest_fp": 96922.6,
+    "volume_24h_fp": 97127.98999999999,
+    "volume_fp": 107716.37999999999
    },
    "ex_stats_first": {
     "open_interest_fp": 43716.75,
