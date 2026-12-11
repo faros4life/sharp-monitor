@@ -189,6 +189,21 @@ def trades(cap):
                   f"/v3/public/catalog/markets/{mid}"):
             st_, d = http(lm.NOVIG + p)
             print(f"  Novig {p.replace(str(mid), '<id>')}: HTTP {st_} | fields {keys_of(d)}")
+        # follow-up (Dec 11): the catalog trades path answered 200 - how many prints, which fields, how far back
+        old = next((a["ref"].get("market_id") for a in hist if a.get("book") == "novig" and isinstance(a.get("ref"), dict)
+                    and a["ref"].get("market_id") and str(a.get("alerted_utc"))[:10] <= wk), None)
+        busy = sorted(((m.get("volume") or 0, m.get("marketId")) for m in nmk["items"] if m.get("marketId")), reverse=True)
+        for lab, m_ in (("busiest open market", busy[0][1] if busy else None), ("settled ~1 week ago", old)):
+            if not m_:
+                print(f"  Novig trades ({lab}): no market id")
+                continue
+            st_, d = http(f"{lm.NOVIG}/v3/public/catalog/markets/{m_}/trades?limit=1000")
+            it = (d or {}).get("items") or []
+            tsf = next((k for k in ("createdAt", "ts", "timestamp", "created_at", "time") if it and k in it[0]), None)
+            ts = sorted(str(x.get(tsf)) for x in it if tsf and x.get(tsf) is not None)
+            print(f"  Novig catalog trades ({lab}): HTTP {st_}, prints {len(it)}, next page "
+                  f"{'yes' if (d or {}).get('next') else 'no'}, first {ts[0][:19] if ts else '-'}, last "
+                  f"{ts[-1][:19] if ts else '-'} | fields {keys_of(it)}")
     else:
         print("  Novig: no catalog market in this round to probe")
     # ProphetX: candidate public/partner paths (read-only GETs)
