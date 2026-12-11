@@ -145,6 +145,16 @@ def tracker_points(assets, now):
             continue
         t = _t(a["updated_at"])
         win = datetime.fromtimestamp(int(t.timestamp()) // SLOT_S * SLOT_S, timezone.utc)
+        # Dec 11: the window is the one the slot is NAMED for (tracker_store names it from the save's start time), not
+        # the one its upload finished in. slot-08 named at 04:29:5x finished uploading at 04:30:03, so updated_at put it
+        # in 0430 beside slot-09: 0400 went missing and the second 0430 put hit the object lock on every run after.
+        try:
+            idx = int(n[len("state-slot-"):-len(".enc")])
+        except ValueError:
+            idx = None
+        if idx is not None and 0 <= idx < 48:
+            while (int(win.timestamp()) // SLOT_S) % 48 != idx:
+                win -= timedelta(seconds=SLOT_S)
         if win + timedelta(seconds=SLOT_S) <= now:
             out.append((win, a))
     return sorted(out, key=lambda x: x[0])
