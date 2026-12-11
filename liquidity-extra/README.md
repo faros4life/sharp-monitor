@@ -1,24 +1,24 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 11, 1:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 16.
+Updated Fri Dec 11, 2:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 13.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 798-448 (-15.22u flat) | rule met: 208-129
+**Record:** 799-450 (-16.34u flat) | rule met: 208-129
 
-**Fade (paper, betting against the print):** 423-763 (+25.35u flat, after fees)
+**Fade (paper, betting against the print):** 425-764 (+26.30u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 11 11:50AM | NCAAB | Denver vs UTSA: Point Total | total: NOT Over 144.5 points | kalshi | $29k | +104 |  |  | +0.0c |  | pending |
-| Dec 11 11:20AM | NCAAB | Denver vs UTSA: Point Total | total: Over 144.5 points | kalshi | $56k | -113 |  |  | -1.0c |  | pending |
-| Dec 11 9:40AM | NCAAB | Denver vs UTSA | moneyline: UTSA | kalshi | $34k | -122 |  | ❌ | -4.0c | yes | pending |
+| Dec 11 11:50AM | NCAAB | Denver vs UTSA: Point Total | total: NOT Over 144.5 points | kalshi | $29k | +104 |  |  | +0.0c |  | L |
+| Dec 11 11:20AM | NCAAB | Denver vs UTSA: Point Total | total: Over 144.5 points | kalshi | $56k | -113 |  |  | -1.0c |  | W |
+| Dec 11 9:40AM | NCAAB | Denver vs UTSA | moneyline: UTSA | kalshi | $34k | -122 |  | ❌ | -4.0c | yes | L |
 | Dec 11 9:30AM | NCAAB | South Carolina State @ Northern Kentucky | moneyline: NKU (0) | novig | $27k | -355 | ✅ kalshi |  | +0.5c |  | pending |
 | Dec 11 2:30AM | NCAAB | Army @ Columbia | moneyline: COLU (0) | novig | $28k | -525 | ✅ kalshi |  | +2.0c |  | pending |
-| Dec 11 1:20AM | NCAAB | Wichita St. vs Kansas St. | moneyline: Wichita St. | kalshi | $28k | -285 |  |  | -3.0c |  | pending |
+| Dec 11 1:20AM | NCAAB | Wichita St. vs Kansas St. | moneyline: Wichita St. | kalshi | $28k | -285 |  |  | -2.0c |  | pending |
 | Dec 11 1:20AM | NCAAB | South Carolina St. vs Northern Kentucky | moneyline: Northern Kentucky | kalshi | $27k | -355 |  |  | +1.0c |  | pending |
 | Dec 11 1:20AM | NCAAB | Army vs Columbia | moneyline: Columbia | kalshi | $35k | -525 |  |  | +2.0c |  | pending |
-| Dec 10 11:30PM | NCAAB | Tennessee vs Purdue | moneyline: Tennessee | kalshi | $44k | -127 |  |  | +4.0c |  | pending |
+| Dec 10 11:30PM | NCAAB | Tennessee vs Purdue | moneyline: Tennessee | kalshi | $44k | -127 |  |  | +5.0c |  | pending |
 | Dec 10 6:40PM | NCAAB | Vermont @ Merrimack | moneyline: Merrimack (0) | novig | $27k | -186 | ✅ kalshi |  | -1.5c |  | L |
 | Dec 10 6:10PM | NCAAB | Iowa St. vs Iowa | moneyline: NOT Iowa St. | kalshi | $69k | +113 |  |  | +0.0c |  | L |
 | Dec 10 6:00PM | NCAAB | UNC Asheville @ St. Thomas-Minnesota | moneyline: STMN (0) | novig | $30k | -545 |  |  | -0.5c |  | L |
