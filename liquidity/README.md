@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 11, 1:00 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 20.
+Updated Fri Dec 11, 1:06 PM ET. This run: 0 new, 1 not confirmed, 0 pending. Open alerts: 20.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 11 12:56PM | NHL | Los Angeles vs San Jose: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $39k | -100 | ✅ novig,prophetx |  | +0.0c |  | pending |
+| Dec 11 12:56PM | NHL | Los Angeles vs San Jose: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $39k | -100 | ✅ novig,prophetx |  | +1.0c |  | pending |
 | Dec 11 12:01PM | NHL | Pittsburgh vs Tampa Bay | moneyline: Tampa Bay | kalshi | $27k | -163 |  |  | -2.0c |  | pending |
 | Dec 11 11:45AM | NHL | Los Angeles vs San Jose: Spread | spread: NOT Los Angeles wins by over 1.5 goals | kalshi | $34k | -203 |  |  | +0.0c |  | pending |
 | Dec 11 11:35AM | NCAAF | Navy vs Army: Spread | spread: NOT Navy wins by over 2.5 points | kalshi | $68k | +113 | ✅ novig |  | +0.0c |  | pending |
