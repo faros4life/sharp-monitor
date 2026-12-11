@@ -187,6 +187,11 @@ def main():
                 continue
         g.update(t=cl.iso(t["at"]), band=t["band"])
         G.append(g)
+        x = t["x"]   # Dec 11: one ROW per play, so the live rule can be compared with other methods on identical games
+        print("ROW " + json.dumps({"level": "LIVE RULE", "key": str(x.get("key") or x.get("game")), "game": x.get("game"),
+                                   "start": x.get("start_utc"), "t": g["t"], "band": g["band"], "path": g.get("path"),
+                                   "res": g.get("res"), "dec": g.get("dec"), "venue": g.get("venue"),
+                                   "pclose": g.get("pclose")}, separators=(",", ":"), default=str))
     G.sort(key=lambda g: g["t"])
     print(f"12K EXACT LIVE RULE: {nfirst} qualifying first prints; in the 4-48h band {len(T)}; skipped {dict(why)}")
     print(f"  not evaluable: {dict(miss)} | history cache hits {hc.STATS.get('hit')}, downloads {hc.STATS.get('miss')}")

@@ -142,7 +142,11 @@ def best_take(h, mid, oid, t):
             continue
         dec = el.eff(bk, raw, coef=NOVIG_TAKER_MEASURED) if bk == "novig.us" else el.eff(bk, raw)
         if best is None or dec > best[0]:
-            best = (dec, bk)
+            try:
+                size = float(lt[1].get("limit")) if lt[1].get("limit") is not None else None
+            except (TypeError, ValueError):
+                size = None
+            best = (dec, bk, size)
     return best
 
 
@@ -178,7 +182,7 @@ def study(t, fx_by_lg, mkmap):
     sid, T, close_t = fr.SID["NFL"], t["at"], t["start"] - timedelta(minutes=1)
     base = {"fixture": fid, "side": side, "n1": f.get("n1"), "n2": f.get("n2"),
             "start_utc": cl.iso(t["start"]), "league": "NFL"}
-    g = {"t": cl.iso(T), "band": t["band"]}
+    g = {"t": cl.iso(T), "band": t["band"], "fixture": fid, "side": side}
     for typ, key in (("moneyline", "ml"), ("spreads", "spr")):
         m = ml.main_of(ml.cands(pm, mkmap, sid, typ, T))
         if not m:
@@ -265,7 +269,22 @@ def _hist_once(fid, books, start=None):
 hc.get_hist = _hist_once
 
 
-def evaluate(T, fx_by_lg, mkmap):
+def _row(lab, t, g):
+    x = t["x"]
+    r = {"level": lab, "key": str(x.get("key") or x.get("game")), "game": x.get("game"), "start": cl.iso(t["start"]),
+         "t": g["t"], "band": g["band"], "side": g.get("side"), "fixture": g.get("fixture"),
+         "depth": {b: ex.k12_book_depth(x, b) for b in ex.K12_TRIGGER_BOOKS}}
+    for k in ("ml", "spr"):
+        if k in g:
+            v = g[k]
+            r[k] = {"p": round(v["p"], 4), "res": v["res"], "fair": round(v["fair"], 4),
+                    "take": [round(v["take"][0], 4), v["take"][1], v["take"][2]] if v["take"] else None,
+                    "rest_fill": v["rest_fill"], "pclose": None if v["pclose"] is None else round(v["pclose"], 4),
+                    "mv_close": None if v["mv"].get("close") is None else round(v["mv"]["close"], 4)}
+    print("ROW " + json.dumps(r, separators=(",", ":")))
+
+
+def evaluate(T, fx_by_lg, mkmap, lab="12K"):
     G, miss = [], Counter()
     for t in sorted(T, key=lambda t: (t["start"], str(t["x"].get("game") or ""))):
         k = (str(t["x"].get("key") or t["x"].get("game")), str(t["x"].get("side_label") or t["x"].get("side")),
@@ -280,6 +299,8 @@ def evaluate(T, fx_by_lg, mkmap):
                 print(f"  ... {len(_MEMO)} triggers studied")
         g, why = _MEMO[k]
         g = dict(g) if g else g
+        if g:
+            _row(lab, t, g)
         if g is None:
             miss[why] += 1
             continue
@@ -310,7 +331,7 @@ def triggers_persist(rows, hrs):
 def q5(rows, fx_by_lg, mkmap):
     print("\n===== Q5 PERSISTENCE - 12K money still posted N hours after first seen (decision at that time) =====")
     for hrs in (6, 12, 24):
-        G, miss = evaluate(triggers_persist(rows, hrs), fx_by_lg, mkmap)
+        G, miss = evaluate(triggers_persist(rows, hrs), fx_by_lg, mkmap, f"persist {hrs}h")
         print(f"-- still posted {hrs}h after first seen: evaluable {len(G)} (not evaluable {dict(miss)}); "
               f"bands {dict(Counter(g['band'] for g in G))}")
         q1(G, "ml", "   Q1 moneyline")
@@ -337,7 +358,7 @@ def q4(rows, fx_by_lg, mkmap):
                        lambda x, a=a: x.get("market") == "moneyline" and x.get("price_american") is not None
                        and all(ex.k12_book_depth(x, b) >= a for b in ("novig", "prophetx"))))
     for lab, pred in levels:
-        G, _ = evaluate(triggers(rows, pred), fx_by_lg, mkmap)
+        G, _ = evaluate(triggers(rows, pred), fx_by_lg, mkmap, lab)
         H = [g for g in G if g["band"] in ("4-12h", "12-24h", "24-48h")]
         print(f"-- {lab}: first prints 4-48h evaluable {len(H)}")
         q1(H, "ml", "   Q1 moneyline")
