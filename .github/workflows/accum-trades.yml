@@ -1,0 +1,35 @@
+name: accum-trades
+
+# Dec 11, 2026 (Peter: ACCUMULATION capture APPROVED, "Prioritize Novig capture"). Novig trade prints, forward - they
+# are gone once a market settles. Research capture only: its own runner and schedule, public read calls only, shares
+# nothing with the live monitor. STOP SWITCH: repo variable ACCUM_CAPTURE=off (this job then does not start).
+
+on:
+  schedule:
+    - cron: "4-59/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: accum-trades
+  cancel-in-progress: false
+
+jobs:
+  novig:
+    if: ${{ vars.ACCUM_CAPTURE != 'off' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q cryptography
+      - name: Novig trade prints (new since the last run) -> accum-run release
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          ACCUM_BUDGET_S: "600"
+        run: python -u accum_trades.py
