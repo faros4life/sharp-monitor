@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q cryptography
+      - run: pip install -q cryptography ijson
       - name: Restore the history from permanent storage
         env:
           REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
@@ -41,4 +41,8 @@ jobs:
           TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
           HCACHE_DIR: frcache
           HCACHE_THIN_S: "0"
+          # Dec 11: the first run lost its runner at 51 min with no log (the Model Lab failure mode: one huge game
+          # history in memory). Read-time thinning, streamed (ijson): ticks kept at most every 15 s - fine for the
+          # +2m entry and the +5m move, and the same guard that made Model Lab complete.
+          HCACHE_THIN_READ_S: "15"
         run: python -u k12_signal.py
