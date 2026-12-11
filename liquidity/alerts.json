@@ -841,9 +841,9 @@
     "volume_fp": 6.31
    },
    "ex_stats_close": {
-    "open_interest_fp": 13563.119999999999,
-    "volume_24h_fp": 9998.550000000001,
-    "volume_fp": 14471.150000000001
+    "open_interest_fp": 13696.369999999999,
+    "volume_24h_fp": 11303.240000000002,
+    "volume_fp": 14604.400000000001
    },
    "ex_stats_first": {
     "open_interest_fp": 11598.02,
@@ -1222,6 +1222,7 @@
     "volume_fp": 8096.25
    },
    "fade_price": 0.63,
+   "fade_units": 0.55,
    "first_seen_utc": "2026-12-10T23:45:04Z",
    "game": "Boston vs Tampa Bay: Spread",
    "game_surge_books": [],
@@ -1341,12 +1342,13 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNHLSPREAD-26DEC10BOSTB-TB2"
    },
-   "result": null,
+   "result": "L",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 9,
+   "settle_tries": 10,
+   "settled_utc": "2026-12-11T03:00:04Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Tampa Bay",
@@ -1362,7 +1364,7 @@
     "Tampa Bay"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-10T23:34:59Z",
@@ -1570,7 +1572,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 5,
+   "settle_tries": 6,
    "sharp_agree": [
     "Cleveland Cavaliers +1.5 (-104)"
    ],
@@ -1654,6 +1656,7 @@
     "volume_fp": 1538757.29
    },
    "fade_price": 0.56,
+   "fade_units": 0.73,
    "first_seen_utc": "2026-12-10T23:32:16Z",
    "game": "Cleveland vs Miami",
    "game_surge_books": [
@@ -1794,7 +1797,7 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNBAGAME-26DEC10CLEMIA-CLE"
    },
-   "result": null,
+   "result": "L",
    "rule_met": true,
    "second_book": [
     "novig",
@@ -1802,7 +1805,8 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 5,
+   "settle_tries": 6,
+   "settled_utc": "2026-12-11T03:00:04Z",
    "sharp_agree": [
     "Cleveland Cavaliers +1.5 (-104)"
    ],
@@ -1821,7 +1825,7 @@
     "Miami"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-10T23:32:16Z",
@@ -1880,6 +1884,7 @@
     "volume_fp": 7186.12
    },
    "fade_price": 0.52,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-10T23:25:04Z",
    "game": "Cleveland vs Miami: Spread",
    "game_surge_books": [
@@ -2000,12 +2005,13 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNBASPREAD-26DEC10CLEMIA-MIA3"
    },
-   "result": null,
+   "result": "W",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 5,
+   "settle_tries": 6,
+   "settled_utc": "2026-12-11T03:00:04Z",
    "sharp_agree": [],
    "sharp_oppose": [
     "Cleveland Cavaliers +1.5 (-104)"
@@ -2022,7 +2028,7 @@
     "Miami"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 1.0
   },
   {
    "alerted_utc": "2026-12-10T23:25:04Z",
@@ -2889,6 +2895,7 @@
     "volume_fp": 12930.65
    },
    "fade_price": 0.5,
+   "fade_units": 0.93,
    "first_seen_utc": "2026-12-10T23:15:06Z",
    "game": "Pittsburgh vs Florida: Total Goals",
    "game_surge_books": [],
@@ -3019,7 +3026,7 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNHLTOTAL-26DEC10PITFLA-7"
    },
-   "result": null,
+   "result": "L",
    "rule_met": true,
    "second_book": [
     "novig",
@@ -3027,7 +3034,8 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 9,
+   "settle_tries": 10,
+   "settled_utc": "2026-12-11T03:00:04Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "OVER",
@@ -3046,7 +3054,7 @@
     "Florida"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-10T23:05:17Z",
@@ -5479,6 +5487,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
+   "settle_tries": 1,
    "sharp_agree": [
     "Over 225.5 (-115)"
    ],
@@ -6179,6 +6188,7 @@
     "volume_fp": 4188.35
    },
    "fade_price": 0.37,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-10T20:12:57Z",
    "game": "Boston vs Tampa Bay: Spread",
    "game_surge_books": [],
@@ -6300,14 +6310,15 @@
     "kalshi_side": "no",
     "market_ticker": "KXNHLSPREAD-26DEC10BOSTB-TB2"
    },
-   "result": null,
+   "result": "W",
    "rule_met": true,
    "second_book": [
     "novig"
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 9,
+   "settle_tries": 10,
+   "settled_utc": "2026-12-11T03:00:04Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Boston",
@@ -6325,7 +6336,7 @@
     "Tampa Bay"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.56
   },
   {
    "alerted_utc": "2026-12-10T19:50:31Z",
@@ -6950,7 +6961,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 5,
+   "settle_tries": 6,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "New Orleans",
@@ -7565,6 +7576,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Portland",
@@ -8277,6 +8289,7 @@
     "volume_fp": 4157.51
    },
    "fade_price": 0.42,
+   "fade_units": 1.29,
    "first_seen_utc": "2026-12-10T16:05:39Z",
    "game": "Pittsburgh vs Florida: Spread",
    "game_surge_books": [],
@@ -8399,14 +8412,15 @@
     "kalshi_side": "no",
     "market_ticker": "KXNHLSPREAD-26DEC10PITFLA-FLA2"
    },
-   "result": null,
+   "result": "L",
    "rule_met": true,
    "second_book": [
     "novig"
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 9,
+   "settle_tries": 10,
+   "settled_utc": "2026-12-11T03:00:04Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Pittsburgh",
@@ -8424,7 +8438,7 @@
     "Florida"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-10T16:05:39Z",
@@ -8488,6 +8502,7 @@
     "volume_fp": 610.56
    },
    "fade_price": 0.53,
+   "fade_units": 0.83,
    "first_seen_utc": "2026-12-10T16:02:05Z",
    "game": "Boston vs Tampa Bay: Total Goals",
    "game_surge_books": [
@@ -8620,14 +8635,15 @@
     "kalshi_side": "no",
     "market_ticker": "KXNHLTOTAL-26DEC10BOSTB-6"
    },
-   "result": null,
+   "result": "L",
    "rule_met": true,
    "second_book": [
     "novig"
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 9,
+   "settle_tries": 10,
+   "settled_utc": "2026-12-11T03:00:04Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "UNDER",
@@ -8646,7 +8662,7 @@
     "Tampa Bay"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-10T16:05:39Z",
@@ -10267,6 +10283,7 @@
     "volume_fp": 13042.890000000001
    },
    "fade_price": 0.38,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-10T14:22:04Z",
    "game": "Pittsburgh vs Florida",
    "game_surge_books": [],
@@ -10402,14 +10419,15 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNHLGAME-26DEC10PITFLA-FLA"
    },
-   "result": null,
+   "result": "W",
    "rule_met": true,
    "second_book": [
     "novig"
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 9,
+   "settle_tries": 10,
+   "settled_utc": "2026-12-11T03:00:04Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Florida",
@@ -10427,7 +10445,7 @@
     "Florida"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.6
   },
   {
    "alerted_utc": "2026-12-10T14:15:20Z",
@@ -11034,6 +11052,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Toronto Raptors",
@@ -11112,10 +11131,12 @@
     "volume": 4129951.0
    },
    "fade_price": 0.25,
+   "fade_units": 3.0,
    "first_seen_utc": "2026-12-10T13:45:28Z",
    "game": "Chicago Bulls @ Orlando Magic",
    "game_surge_books": [],
    "game_x": 1.84,
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2530c-3440-7752-9e96-f5a02a07a68f\", \"outcome_id\": \"01a2530c-3440-7752-9e96-f5b9e69daf21\"}",
    "lead_min": 608,
    "league": "NBA",
@@ -11251,7 +11272,7 @@
     "market_id": "01a2530c-3440-7752-9e96-f5a02a07a68f",
     "outcome_id": "01a2530c-3440-7752-9e96-f5b9e69daf21"
    },
-   "result": null,
+   "result": "L",
    "rule_met": true,
    "second_book": [
     "kalshi",
@@ -11259,7 +11280,8 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 9,
+   "settle_tries": 10,
+   "settled_utc": "2026-12-11T03:00:04Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Orlando Magic",
@@ -11278,7 +11300,7 @@
     "Orlando Magic"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-10T13:45:28Z",
@@ -12757,6 +12779,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Milwaukee Bucks",
@@ -12833,12 +12856,14 @@
     "volume": 6590292.0
    },
    "fade_price": 0.66,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-10T07:01:30Z",
    "game": "Detroit Pistons @ Philadelphia 76ers",
    "game_surge_books": [
     "novig"
    ],
    "game_x": 7.31,
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2530c-34a3-7a11-bcff-67336491216d\", \"outcome_id\": \"01a2530c-34a3-7a11-bcff-675343612d0d\"}",
    "lead_min": 1015,
    "league": "NBA",
@@ -12974,12 +12999,13 @@
     "market_id": "01a2530c-34a3-7a11-bcff-67336491216d",
     "outcome_id": "01a2530c-34a3-7a11-bcff-675343612d0d"
    },
-   "result": null,
+   "result": "W",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 9,
+   "settle_tries": 10,
+   "settled_utc": "2026-12-11T03:00:04Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Detroit Pistons",
@@ -12996,7 +13022,7 @@
     "Philadelphia 76ers"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 1.86
   },
   {
    "alerted_utc": "2026-12-10T06:55:07Z",
@@ -13441,10 +13467,12 @@
     "volume": 5037098.0
    },
    "fade_price": 0.37,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-10T04:42:12Z",
    "game": "New York Knicks @ Charlotte Hornets",
    "game_surge_books": [],
    "game_x": 1.7,
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2530c-34ef-74a3-9563-1af3f31b19a0\", \"outcome_id\": \"01a2530c-34ef-74a3-9563-1b120bdf26c0\"}",
    "lead_min": 1155,
    "league": "NBA",
@@ -13579,12 +13607,13 @@
     "market_id": "01a2530c-34ef-74a3-9563-1af3f31b19a0",
     "outcome_id": "01a2530c-34ef-74a3-9563-1b120bdf26c0"
    },
-   "result": null,
+   "result": "W",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 9,
+   "settle_tries": 10,
+   "settled_utc": "2026-12-11T03:00:04Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "New York Knicks",
@@ -13601,7 +13630,7 @@
     "Charlotte Hornets"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.57
   },
   {
    "alerted_utc": "2026-12-10T04:05:09Z",
@@ -13653,8 +13682,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 2993772.0,
-    "volume": 3591767.0
+    "openInterest": 3045667.0,
+    "volume": 3643662.0
    },
    "ex_stats_first": {
     "openInterest": 800520.0,
@@ -14324,6 +14353,7 @@
     "volume": 1379935.0
    },
    "fade_price": 0.35,
+   "fade_units": 1.86,
    "first_seen_utc": "2026-12-10T00:27:03Z",
    "game": "Detroit Pistons @ Philadelphia 76ers",
    "game_surge_books": [
@@ -14331,6 +14361,7 @@
     "novig"
    ],
    "game_x": 3.12,
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2530c-34a3-7a11-bcff-67336491216d\", \"outcome_id\": \"01a2530c-34a3-7a11-bcff-674c6a499fe7\"}",
    "lead_min": 1410,
    "league": "NBA",
@@ -14446,14 +14477,15 @@
     "market_id": "01a2530c-34a3-7a11-bcff-67336491216d",
     "outcome_id": "01a2530c-34a3-7a11-bcff-674c6a499fe7"
    },
-   "result": null,
+   "result": "L",
    "rule_met": true,
    "second_book": [
     "kalshi"
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 9,
+   "settle_tries": 10,
+   "settled_utc": "2026-12-11T03:00:04Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Philadelphia 76ers",
@@ -14472,7 +14504,7 @@
     "Philadelphia 76ers"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-10T00:30:28Z",
@@ -14658,6 +14690,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Toronto",
@@ -15307,6 +15340,7 @@
     "volume": 1054571.0
    },
    "fade_price": 0.355,
+   "fade_units": 1.82,
    "first_seen_utc": "2026-12-10T00:07:32Z",
    "game": "Indiana Pacers @ Washington Wizards",
    "game_surge_books": [
@@ -15314,6 +15348,7 @@
     "novig"
    ],
    "game_x": 3.34,
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2530c-33e0-7f50-8a9e-830bf4bfeb7b\", \"outcome_id\": \"01a2530c-33e0-7f50-8a9e-832381cd2eb7\"}",
    "lead_min": 1430,
    "league": "NBA",
@@ -15433,14 +15468,15 @@
     "market_id": "01a2530c-33e0-7f50-8a9e-830bf4bfeb7b",
     "outcome_id": "01a2530c-33e0-7f50-8a9e-832381cd2eb7"
    },
-   "result": null,
+   "result": "L",
    "rule_met": true,
    "second_book": [
     "kalshi"
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 9,
+   "settle_tries": 10,
+   "settled_utc": "2026-12-11T03:00:04Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Indiana Pacers",
@@ -15459,7 +15495,7 @@
     "Washington Wizards"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-10T00:00:32Z",
@@ -16449,6 +16485,7 @@
     "volume_fp": 57103.05
    },
    "fade_price": 0.48,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-09T22:34:51Z",
    "game": "Cleveland vs Miami",
    "game_surge_books": [],
@@ -16501,12 +16538,13 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNBAGAME-26DEC10CLEMIA-MIA"
    },
-   "result": null,
+   "result": "W",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 4,
+   "settle_tries": 5,
+   "settled_utc": "2026-12-11T03:00:04Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Miami",
@@ -16521,7 +16559,7 @@
     "Miami"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.86
   },
   {
    "alerted_utc": "2026-12-09T21:55:16Z",
@@ -16802,6 +16840,7 @@
     "volume_fp": 2911.41
    },
    "fade_price": 0.43,
+   "fade_units": 1.24,
    "first_seen_utc": "2026-12-09T21:41:31Z",
    "game": "Boston vs Tampa Bay",
    "game_surge_books": [
@@ -16910,12 +16949,13 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNHLGAME-26DEC10BOSTB-TB"
    },
-   "result": null,
+   "result": "L",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 9,
+   "settle_tries": 10,
+   "settled_utc": "2026-12-11T03:00:04Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Tampa Bay",
@@ -16933,7 +16973,7 @@
     "Tampa Bay"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-09T21:11:57Z",
@@ -17669,9 +17709,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 116325.08,
+    "open_interest_fp": 121587.67000000001,
     "volume_24h_fp": 103935.46,
-    "volume_fp": 132893.1
+    "volume_fp": 138186.87
    },
    "ex_stats_first": {
     "open_interest_fp": 13120.63,
