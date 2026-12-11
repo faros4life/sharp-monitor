@@ -87,6 +87,29 @@ def _thin_ticks(ticks, step=None):
     return out
 
 
+def _read_thin(p):
+    """Dec 11: STREAM a stored book file, one market at a time, thinning each as it arrives - peak memory is one market,
+    not the whole file (Model Lab runners kept dying loading full-tick NFL/NBA files). Needs ijson; returns None to
+    fall back to a plain load when it is missing or the file has an unexpected shape. Top-level keys other than
+    'markets' are kept only when they are scalars (the flags this module writes: _trim, _thin, _empty_by)."""
+    try:
+        import ijson
+    except ImportError:
+        return None
+    try:
+        out = {"markets": {}}
+        with gzip.open(p, "rb") as fh:
+            for mid, mk in ijson.kvitems(fh, "markets", use_float=True):
+                out["markets"][mid] = _thin_markets({mid: mk}, THIN_READ_S)[mid]
+        with gzip.open(p, "rb") as fh:
+            for prefix, event, value in ijson.parse(fh, use_float=True):
+                if prefix and "." not in prefix and prefix != "markets" and event in ("string", "number", "boolean", "null"):
+                    out[prefix] = value
+        return out
+    except Exception:
+        return None
+
+
 def _thin_markets(markets, step=None):
     for m in (markets or {}).values():
         for o in ((m or {}).get("outcomes") or {}).values():
@@ -176,10 +199,12 @@ def get_hist(fid, books, start=None):
         p = _path(fid, b)
         if final and os.path.exists(p):
             try:
-                with gzip.open(p, "rt") as fh:
-                    d = json.load(fh)
-                if THIN_READ_S and isinstance(d, dict) and isinstance(d.get("markets"), dict):
-                    _thin_markets(d["markets"], THIN_READ_S)
+                d = _read_thin(p) if THIN_READ_S else None
+                if d is None:
+                    with gzip.open(p, "rt") as fh:
+                        d = json.load(fh)
+                    if THIN_READ_S and isinstance(d, dict) and isinstance(d.get("markets"), dict):
+                        _thin_markets(d["markets"], THIN_READ_S)
                 if not (FREE_KEY and b in EXCH_BOOKS and _paid_empty(d)):
                     out["bookmakers"][b] = d
                     STATS["hit"] += 1

@@ -27,7 +27,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q cryptography
+      - run: pip install -q cryptography ijson   # Dec 11: ijson streams stored history one market at a time (memory)
       # Dec 10: the Actions cache this restored (hcache-) was evicted Dec 5-6, so every run since re-downloaded the whole
       # history and hit the 6-hour limit (no successful run since Nov 26). Same fix as edge-tests: permanent storage.
       - name: Restore the history from permanent storage (frstore.py)
