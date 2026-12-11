@@ -40,7 +40,10 @@ ok("ships OFF with the variable unset",
 ok("the code default is off, whatever the variable says",
    '(os.environ.get("EXEC_12K_LIVE") or "off")' in SRC)
 ok("OFF puts a reason in `why` before any gate is asked",
-   'why = [] if K12_LIVE else ["12K lane not switched on (EXEC_12K_LIVE)"]' in SRC)
+   'why = [] if K12_LIVE else ["12K PAUSED by Peter' in SRC and '"12K lane not switched on (EXEC_12K_LIVE)"]' in SRC)
+# Dec 11 4:28 PM (Peter: "PAUSE 12K"): paused in code, whatever the variable says
+ok("PAUSED in code by default: K12_LIVE is False even with EXEC_12K_LIVE=on",
+   ex.K12_PAUSED is True and ex.K12_LIVE is False)
 
 # --- 2. the unit is Peter's: to win $200, $200 risked at plus --------------------------------
 ok("the lane unit is $200", ex.K12_UNIT == 200.0 and ex.unit_for("12k") == 200.0)

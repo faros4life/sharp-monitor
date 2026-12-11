@@ -1370,7 +1370,11 @@ NCS = {"risk": 0.0, "keys": set(), "known": False}
 # CAPS, Peter 28 Nov: $1,200 a day, 5 plays. He left the play maximum at 5. Worth his attention
 # rather than mine: one replayed pass produced 46 qualifying plays, so on a full NFL card both caps
 # bind hard and the lane takes the first five by alert time.
-K12_LIVE = (os.environ.get("EXEC_12K_LIVE") or "off").strip().lower() == "on"   # money switch (repo variable; Peter flips it)
+# Dec 11, 2026 4:28 PM (Peter: "PAUSE 12K"): the original 12K strategy is paused IN CODE, whatever EXEC_12K_LIVE says, so
+# no new 12K order is placed. It stays paused until 12K v2 replaces it (approved 4:26 PM, after its verification gates).
+# EXEC_12K_PAUSED=off is only for the test suite and for v2's activation commit.
+K12_PAUSED = (os.environ.get("EXEC_12K_PAUSED") or "on").strip().lower() != "off"
+K12_LIVE = ((os.environ.get("EXEC_12K_LIVE") or "off").strip().lower() == "on") and not K12_PAUSED   # money switch
 K12_UNIT = 200.0           # Peter, 28 Nov: "to win 200" - to win $200 at minus, risk $200 at plus,
                             # which is live_stake(shown, 200.0), the same basis as R1, NCS and Board.
 K12_DAILY_RISK = float(os.environ.get("EXEC_12K_DAILY_RISK", "") or "1200")   # Peter, 28 Nov
@@ -10545,7 +10549,8 @@ def main():
                 r["entry"] = ent = p.get("k12_entry") or {}
                 trigger_first(r, ent)
                 lk = derive_key(p) or p["play_key"]
-                why = [] if K12_LIVE else ["12K lane not switched on (EXEC_12K_LIVE)"]
+                why = [] if K12_LIVE else ["12K PAUSED by Peter (Dec 11 4:28 PM) - v2 pending" if K12_PAUSED
+                                           else "12K lane not switched on (EXEC_12K_LIVE)"]
                 if manual_hold(lk):
                     why.append(f"{manual_hold(lk)} with Peter's manual bet (Bets manual note)")
                 if lk in LIVEKEYS or any(same_bet(lk, k) for k in LIVEKEYS):
