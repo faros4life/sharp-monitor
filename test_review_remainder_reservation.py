@@ -23,6 +23,8 @@ Every check below is driven through the production functions."""
 import inspect
 import sys
 
+import os as _os_v2
+_os_v2.environ["EXEC_12K_V2"] = "off"   # Dec 11: pins the ORIGINAL 12K lane for these ledger checks; v2 has test_12k_v2.py
 import executor as ex
 import review_unit_reservation as R
 

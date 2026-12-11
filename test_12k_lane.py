@@ -16,6 +16,8 @@ import os
 import sys
 from datetime import datetime, timedelta, timezone
 
+import os as _os_v2
+_os_v2.environ["EXEC_12K_V2"] = "off"   # Dec 11: these tests pin the ORIGINAL 12K strategy (retired); v2 is tested in test_12k_v2.py
 import executor as ex
 
 FAILED, RAN = [], []
@@ -51,8 +53,8 @@ _r, _w = ex.live_stake(-130, ex.K12_UNIT)
 ok("at minus money it sizes to WIN $200", round(_w, 2) == 200.0 and round(_r, 2) == 260.0, (_r, _w))
 _r, _w = ex.live_stake(140, ex.K12_UNIT)
 ok("at plus money it RISKS $200", round(_r, 2) == 200.0, (_r, _w))
-ok("the branch sizes from K12_UNIT, never another lane's",
-   "live_stake(lc[\"shown\"], K12_UNIT)" in SRC)
+ok("the branch sizes from K12_UNIT, never another lane's (v2 sizes from its own tier unit, test_12k_v2.py)",
+   "live_stake(lc[\"shown\"], _U / 2.0 if _v2 else K12_UNIT)" in SRC)
 
 # --- 3. the 12K trigger: per-book THIS-SIDE depth, all three books, on the ML entry ------------
 # Peter's registered definition, relayed 28 Nov. It is NOT the row's new_money and NOT a cross-row

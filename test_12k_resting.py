@@ -17,6 +17,8 @@ import os
 import sys
 from datetime import datetime, timedelta, timezone
 
+import os as _os_v2
+_os_v2.environ["EXEC_12K_V2"] = "off"   # Dec 11: these tests pin the ORIGINAL 12K strategy (retired); v2 is tested in test_12k_v2.py
 import executor as ex
 
 FAILED, RAN = [], []

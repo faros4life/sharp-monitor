@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""12K v2 cumulative result for the $1,000 loss pause (Peter, FINAL APPROVAL Dec 11 2026 4:26 PM: "Automatic pause at
+$1,000 cumulative loss").
+
+Hourly. Reads the bot's own order rows from the private registry (the store keeps 4 days), keeps every 12K v2 order leg
+it has ever seen in health/k12v2_orders.json (private), refreshes each leg's fill, grades finished games from ESPN at
+the leg's own line (fair_replay.settle, the research grader), and writes health/k12v2_pnl.json:
+    {"pnl": <cumulative $ result of all graded legs>, "graded_legs", "open_legs", "since", "updated_utc"}
+executor.k12v2_loss_ok() refuses every new v2 order when pnl <= -$1,000, and ALSO when this file is missing, unreadable
+or older than 3 hours - a broken grader can only stop v2, never let it run past the stop.
+
+Fills: a TAKE leg counts what the venue filled (executor._acct_fill). A REST leg counts its reconciled fill
+(executor.reconciled_amount, the same reconciliation the daily stop uses); where that is unknown, a LOSING leg counts
+its full ask and a WINNING leg counts nothing - the side that pauses earlier, never later.
+The dollar figures live only in the private registry. The log prints counts only."""
+import json
+import re
+import sys
+from datetime import datetime, timedelta, timezone
+
+import executor as ex
+import fair_replay as fr
+import liquidity_monitor as lm
+import registry
+
+STATE, OUT = "health/k12v2_orders.json", "health/k12v2_pnl.json"
+BET_RE = re.compile(r"^(?P<side>.+?) (?P<line>[+-]\d+(?:\.\d+)?) \((?P<am>[+-]\d+)\)$")
+
+
+def legs_of(row):
+    for kind, lo in [("take", row.get("live_order") or {}), ("rest", row.get("live_rest") or {})] + \
+            [("take", x or {}) for x in (row.get("live_more") or [])]:
+        if lo.get("status") == "placed" and lo.get("order_id"):
+            yield kind, lo
+
+
+def filled(kind, lo):
+    """(filled stake or None if unknown, asked stake)."""
+    asked = float(lo.get("asked_stake") or lo.get("stake") or 0) or None
+    try:
+        if kind == "take":
+            f = ex._acct_fill(lo)
+            return (None if f is None else float(f)), asked
+        use, _ = ex.reconciled_amount(lo, float(asked or 0), True)
+        return (None if use is None else float(use)), asked
+    except Exception:
+        return None, asked
+
+
+def dec_of(lo, am_txt):
+    for k in ("am", "shown", "price_american"):
+        try:
+            a = int(lo.get(k))
+            return 1 + (a / 100.0 if a > 0 else 100.0 / abs(a))
+        except (TypeError, ValueError):
+            continue
+    a = int(am_txt)
+    return 1 + (a / 100.0 if a > 0 else 100.0 / abs(a))
+
+
+def grade(leg):
+    m = BET_RE.match(str(leg.get("bet") or ""))
+    g = str(leg.get("game") or "")
+    teams = [t.strip() for t in re.split(r" @ | vs\.? | at ", g) if t.strip()]
+    if not m or len(teams) != 2:
+        return None
+    side = m.group("side")
+    tk = lambda v: lm.toks(str(v or ""), "NFL")
+    mine = [t for t in teams if tk(t) & tk(side)]
+    if len(mine) != 1:
+        return None
+    other = [t for t in teams if t != mine[0]][0]
+    r = {"fixture": leg.get("key"), "market": "spreads", "side": "1", "n1": mine[0], "n2": other,
+         "line": float(m.group("line")), "start_utc": leg.get("start_utc"), "league": "NFL"}
+    return fr.settle(r)
+
+
+def main():
+    now = datetime.now(timezone.utc)
+    try:
+        ex.VENUE["idx"], ex.VENUE["why"] = ex.nvr.load_venue()
+    except Exception:
+        pass
+    data = registry.load() or {}
+    rows = data.get("orders") or []
+    st, why = registry.read_json(STATE)
+    if st is None and why and "404" not in str(why) and "missing" not in str(why):
+        print(f"K12V2 PNL: state unreadable ({why}) - nothing written, the executor will refuse when the file ages")
+        return 1
+    legs = (st or {}).get("legs") or {}
+    seen = 0
+    for row in rows:
+        if row.get("source") != "12k" or not row.get("k12_v2"):
+            continue
+        for kind, lo in legs_of(row):
+            oid = str(lo["order_id"])
+            f, asked = filled(kind, lo)
+            _m = BET_RE.match(str(row.get("bet") or ""))
+            cur = legs.get(oid) or {}
+            cur.update({"key": row.get("key"), "game": row.get("game"), "bet": row.get("bet"),
+                        "start_utc": row.get("start_utc"), "tier": row.get("k12_tier"), "kind": kind,
+                        "book": lo.get("book"), "asked": asked, "filled": f if f is not None else cur.get("filled"),
+                        "am": lo.get("am") or lo.get("shown") or (_m.group("am") if _m else None)})
+            legs[oid] = cur
+            seen += 1
+    graded = pend = 0
+    for oid, leg in legs.items():
+        st_t = ex.iso_t(leg.get("start_utc"))
+        if leg.get("result") in ("W", "L", "P") or not st_t or now < st_t + timedelta(hours=4):
+            continue
+        try:
+            leg["result"] = grade(leg)
+        except Exception:
+            leg["result"] = None
+    pnl = 0.0
+    for leg in legs.values():
+        res = leg.get("result")
+        if res not in ("W", "L", "P"):
+            pend += 1
+            continue
+        graded += 1
+        f, asked = leg.get("filled"), leg.get("asked") or 0
+        if res == "L":
+            pnl -= float(f if f is not None else asked)
+        elif res == "W" and f:
+            try:
+                pnl += float(f) * (dec_of(leg, leg.get("am")) - 1)
+            except Exception:
+                pass
+    registry.put_json(STATE, {"legs": legs, "updated_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ")}, "12K v2 order legs")
+    registry.put_json(OUT, {"pnl": round(pnl, 2), "graded_legs": graded, "open_legs": pend, "since": ex.K12_V2_START,
+                            "stop": -ex.K12_V2_LOSS_STOP, "updated_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ")},
+                      "12K v2 cumulative result")
+    paused = pnl <= -ex.K12_V2_LOSS_STOP
+    print(f"K12V2 PNL: legs known {len(legs)} (rows this run {seen}), graded {graded}, open {pend}; "
+          f"loss stop {'REACHED - v2 refuses new orders' if paused else 'not reached'}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
