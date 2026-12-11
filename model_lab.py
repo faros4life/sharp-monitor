@@ -229,6 +229,9 @@ def _mem_note(lg):
 
 def run_league(lg, mkmap, st, sigs, why):
     sid = cl.SPORT.get(lg) or (11 if lg == "NCAAB" else None)
+    # Dec 11 (memory + speed - NFL lost its runner three times): read only the markets this lab uses (this sport's
+    # totals, spreads and moneylines), not every prop, half and team total in the stored game file.
+    hc.KEEP_MIDS = {str(mid) for mid, v in mkmap.items() if v[0] == sid and v[1] in ("totals", "spreads", "moneyline")}
     games = espn_games(lg)
     if lg == "NCAAB":   # Nov 6 (Peter): Top 100 games only - same rule as the history cache, so nothing extra downloads
         top = t100.load()
