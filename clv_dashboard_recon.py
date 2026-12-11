@@ -242,9 +242,12 @@ for o in orders:
 for (pre, src, lo), n in sorted(ev.items()):
     print(f"     prefix={pre:<10} source={src:<8} live_order.lane={lo:<8} orders={n}")
 
-print("11. Band D: all 32 registered entries, attribution only where evidenced")
+# Dec 11: REGISTRY.md has 34 numbered entries since 12K (#33) and BM1 (#34) were added; the literal 32 failed this
+# check on every run and kept the dashboard from publishing. The bar is "every REGISTRY.md entry listed".
+N_REG = len(dash.parse_registry_md())
+print(f"11. Band D: all {N_REG} registered entries, attribution only where evidenced")
 D = B["D_triggers"]
-ck("32 registered entries listed", D["registered_total"] == 32 and len(D["registered"]) == 32)
+ck("every REGISTRY.md entry listed", N_REG > 0 and D["registered_total"] == N_REG and len(D["registered"]) == N_REG)
 ck("every UNKNOWN entry carries no figures", all(e["attribution"] == "VERIFIED" or "whole" not in e
                                                   for e in D["registered"]))
 ck("verified entries are exactly the written mappings",
