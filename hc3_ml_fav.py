@@ -161,7 +161,9 @@ def units(x):
     return (x["entry_dec_after_fee"] - 1) if r == "W" else (0.0 if r == "P" else -1.0)
 
 
-def summary(xs, label):
+def summary(xs, label, pool=None):
+    """pool = every in-band game of the same period. Dec 11: the weekly rate divided by the span between the FIRST and
+    LAST PLAY, so 3 plays in 10 days read 2.1/week over a 13-week sample. The span is now the period's in-band games."""
     xs = sorted(xs, key=lambda z: z["start_utc"])
     n = len(xs)
     if n == 0:
@@ -187,7 +189,8 @@ def summary(xs, label):
         best = max(best, streak)
     avg_odds = st.mean(x["entry_dec_after_fee"] for x in xs)
     lims = [x["limit"] for x in xs if x.get("limit") is not None]
-    t0, t1 = xs[0]["start_utc"], xs[-1]["start_utc"]
+    span = sorted(x["start_utc"] for x in (pool or xs))
+    t0, t1 = span[0], span[-1]
     wk = max(1.0, (cl.tp(t1) - cl.tp(t0)).total_seconds() / 604800)
     s = {"n": n, "wr": wr, "roi": m, "clv": cvm, "lo": m - Z * se, "hi": m + Z * se}
     out = [f"  {label}: games {n} (W {w}, L {len(dec) - w}, P {n - len(dec)})",
@@ -269,8 +272,10 @@ def main():
     dev = [r for r in plays if cl.tp(r["start_utc"]) < SPLIT]
     val = [r for r in plays if cl.tp(r["start_utc"]) >= SPLIT]
     out.append("\nREGISTERED RESULT (flat 1.00u, decision-time after-fee prices)")
+    pool_of = {"FULL": rows, "DEVELOPMENT (start <= Nov 30)": [r for r in rows if cl.tp(r["start_utc"]) < SPLIT],
+               "VALIDATION (Dec 1 on, untouched)": [r for r in rows if cl.tp(r["start_utc"]) >= SPLIT]}
     for xs, lab in ((plays, "FULL"), (dev, "DEVELOPMENT (start <= Nov 30)"), (val, "VALIDATION (Dec 1 on, untouched)")):
-        o, _ = summary(xs, lab)
+        o, _ = summary(xs, lab, pool_of[lab])
         out += o
     halves = []
     if plays:
@@ -278,7 +283,7 @@ def main():
         mid = ps_[len(ps_) // 2]["start_utc"]
         for xs, lab in (([x for x in ps_ if x["start_utc"] < mid], f"FIRST HALF (< {mid[:10]})"),
                         ([x for x in ps_ if x["start_utc"] >= mid], "SECOND HALF")):
-            o, s = summary(xs, lab)
+            o, s = summary(xs, lab, [r for r in rows if (r["start_utc"] < mid) == lab.startswith("FIRST")])
             out += o
             halves.append(s)
         for xs, lab in ((dev, "DEV"), (val, "VAL")):
