@@ -1,6 +1,172 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-11T07:30:26Z",
+   "base_depth": 2628,
+   "best_price": 0.84,
+   "best_price_american": -525,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "novig",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.84,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-11",
+   "depth_by_book": {
+    "kalshi": {
+     "heavier_side": true,
+     "label": "Columbia",
+     "price": 0.84,
+     "this_side": 11291
+    },
+    "novig": {
+     "new_other_side": 2604,
+     "new_this_side": 27643,
+     "other_side": 1171,
+     "other_side_all_levels": 3428,
+     "ratio": 4.1,
+     "this_side": 4844,
+     "this_side_all_levels": 31238
+    }
+   },
+   "ex_stats_alert": {
+    "openInterest": 333650.0,
+    "volume": 368543.0
+   },
+   "ex_stats_change": {
+    "openInterest": 0.0,
+    "volume": 0.0
+   },
+   "ex_stats_first": {
+    "openInterest": 333650.0,
+    "volume": 368543.0
+   },
+   "fade_price": 0.165,
+   "first_seen_utc": "2026-12-11T07:20:31Z",
+   "game": "Army @ Columbia",
+   "game_surge_books": [
+    "novig"
+   ],
+   "game_x": 6.22,
+   "key": "novig|{\"market_id\": \"01a25832-dff5-7bb1-a6d7-66fb6bf5e507\", \"outcome_id\": \"01a25832-dff5-7bb1-a6d7-670ff89cd33d\"}",
+   "lead_min": 990,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 27643,
+   "new_x": 8.92,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 1240.97,
+      "volume_24h_fp": 1525.95,
+      "volume_fp": 1591.15
+     },
+     "game_normal": 84468,
+     "game_x": 1.59,
+     "normal": 25417,
+     "now": 134273,
+     "type": "ML",
+     "x": 5.28
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 333650.0,
+      "volume": 368543.0
+     },
+     "game_normal": 5022,
+     "game_x": 6.22,
+     "normal": 3098,
+     "now": 31238,
+     "type": "ML",
+     "x": 10.08
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.84,
+   "price_american": -525,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.84,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -650
+    },
+    "betrivers": {
+     "point": null,
+     "price": -715
+    },
+    "bovada": {
+     "point": null,
+     "price": -525
+    },
+    "fanatics": {
+     "point": null,
+     "price": -650
+    },
+    "fanduel": {
+     "point": null,
+     "price": -580
+    },
+    "kalshi": {
+     "point": null,
+     "price": -525
+    },
+    "novig": {
+     "point": null,
+     "price": -525
+    },
+    "polymarket": {
+     "point": null,
+     "price": -567
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -525
+    },
+    "prophetx": {
+     "point": null,
+     "price": -570
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "market_id": "01a25832-dff5-7bb1-a6d7-66fb6bf5e507",
+    "outcome_id": "01a25832-dff5-7bb1-a6d7-670ff89cd33d"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "kalshi"
+   ],
+   "second_book_fresh": true,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Columbia",
+   "side_label": "COLU (0)",
+   "size_x": 10.08,
+   "start_source": "odds",
+   "start_utc": "2026-12-12T00:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig"
+   ],
+   "teams": [
+    "Army",
+    "Columbia"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-11T06:20:24Z",
    "base_depth": 75637,
    "best_price": 0.73,
@@ -52,9 +218,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 2675.12,
-    "volume_24h_fp": 3095.0200000000004,
-    "volume_fp": 3323.73
+    "open_interest_fp": 2688.7200000000003,
+    "volume_24h_fp": 3203.62,
+    "volume_fp": 3452.33
    },
    "ex_stats_first": {
     "open_interest_fp": 2528.73,
@@ -268,9 +434,9 @@
     "volume_fp": 47.28
    },
    "ex_stats_close": {
-    "open_interest_fp": 16666.26,
-    "volume_24h_fp": 16678.89,
-    "volume_fp": 16703.64
+    "open_interest_fp": 16667.26,
+    "volume_24h_fp": 16696.63,
+    "volume_fp": 16704.64
    },
    "ex_stats_first": {
     "open_interest_fp": 16540.91,
@@ -448,9 +614,9 @@
     "volume_fp": 0.55
    },
    "ex_stats_close": {
-    "open_interest_fp": 1157.0900000000001,
-    "volume_24h_fp": 1442.07,
-    "volume_fp": 1507.27
+    "open_interest_fp": 1240.97,
+    "volume_24h_fp": 1525.95,
+    "volume_fp": 1591.15
    },
    "ex_stats_first": {
     "open_interest_fp": 991.97,
@@ -626,9 +792,9 @@
     "volume_fp": 24854.5
    },
    "ex_stats_close": {
-    "open_interest_fp": 104526.20999999999,
-    "volume_24h_fp": 106136.31,
-    "volume_fp": 116198.87000000001
+    "open_interest_fp": 104951.94,
+    "volume_24h_fp": 107542.09000000001,
+    "volume_fp": 116624.6
    },
    "ex_stats_first": {
     "open_interest_fp": 43716.75,
