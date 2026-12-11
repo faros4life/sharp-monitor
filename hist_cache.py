@@ -61,14 +61,21 @@ KEEP = _keep_ids()
 THIN_S = int(os.environ.get("HCACHE_THIN_S", "") or "0")
 
 
-def _thin_ticks(ticks):
-    if not THIN_S or not isinstance(ticks, list) or len(ticks) < 3:
+# Dec 11: READ-time thinning for jobs that only need minute-level prices (Model Lab). Each cached file is thinned to
+# one tick per THIN_READ_S seconds right after it is read, so a game's peak memory is one book, not all of them at full
+# tick resolution (three Model Lab runners died of it). Off unless set; files on disk are never changed by it.
+THIN_READ_S = int(os.environ.get("HCACHE_THIN_READ_S", "") or "0")
+
+
+def _thin_ticks(ticks, step=None):
+    step = step or THIN_S
+    if not step or not isinstance(ticks, list) or len(ticks) < 3:
         return ticks
     out, last_b = [], None
     for t in ticks:
         ts = str((t or {}).get("createdAt") or "")[:19]
         try:
-            b = int(datetime.fromisoformat(ts).timestamp()) // THIN_S
+            b = int(datetime.fromisoformat(ts).timestamp()) // step
         except Exception:
             out.append(t)
             continue
@@ -80,12 +87,12 @@ def _thin_ticks(ticks):
     return out
 
 
-def _thin_markets(markets):
+def _thin_markets(markets, step=None):
     for m in (markets or {}).values():
         for o in ((m or {}).get("outcomes") or {}).values():
             pl = (o or {}).get("players") or {}
             for k in list(pl):
-                pl[k] = _thin_ticks(pl[k])
+                pl[k] = _thin_ticks(pl[k], step)
     return markets
 
 
@@ -171,6 +178,8 @@ def get_hist(fid, books, start=None):
             try:
                 with gzip.open(p, "rt") as fh:
                     d = json.load(fh)
+                if THIN_READ_S and isinstance(d, dict) and isinstance(d.get("markets"), dict):
+                    _thin_markets(d["markets"], THIN_READ_S)
                 if not (FREE_KEY and b in EXCH_BOOKS and _paid_empty(d)):
                     out["bookmakers"][b] = d
                     STATS["hit"] += 1

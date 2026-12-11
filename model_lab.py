@@ -202,6 +202,20 @@ def first_tick(pm, mkmap, sid):
     return min(ts) if ts else None
 
 
+LAB_MAX_GAME_MB = float(os.environ.get("LAB_MAX_GAME_MB", "") or "60")
+_MEM = {"n": 0, "peak": 0}
+
+
+def _mem_note(lg):
+    """Every 25 games: this process's peak memory so far (MB). Counts only."""
+    import resource
+    _MEM["n"] += 1
+    pk = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024
+    if _MEM["n"] % 25 == 0 or pk > _MEM["peak"] + 1024:
+        print(f"model lab: {lg} games loaded {_MEM['n']}, peak memory {pk} MB", flush=True)
+    _MEM["peak"] = max(_MEM["peak"], pk)
+
+
 def run_league(lg, mkmap, st, sigs, why):
     sid = cl.SPORT.get(lg) or (11 if lg == "NCAAB" else None)
     games = espn_games(lg)
@@ -227,7 +241,19 @@ def run_league(lg, mkmap, st, sigs, why):
             continue
         f = fx[fid]
         home_is_1 = bool(tb.toks(f["p1"]) & tb.toks(g["home"]))
+        # Dec 11: three runs died with "runner lost communication" (2 of them before any time box) - resource starvation
+        # on the 7 GB runner. The stored replay history keeps EVERY tick, and one oversized game decompresses to
+        # several GB of Python objects. A game whose stored files are too large is skipped and COUNTED (never silently),
+        # and memory is logged so a repeat shows where.
+        try:
+            gz = sum(os.path.getsize(hc._path(fid, b)) for b in BOOKS if os.path.exists(hc._path(fid, b)))
+        except OSError:
+            gz = 0
+        if gz > LAB_MAX_GAME_MB * 1e6:
+            why[lg]["history too large to load"] = why[lg].get("history too large to load", 0) + 1
+            continue
         hist = hc.get_hist(fid, BOOKS, s0)
+        _mem_note(lg)
         if isinstance(hist, dict) and hist.get("_error"):
             why[lg]["history error"] = why[lg].get("history error", 0) + 1
             continue

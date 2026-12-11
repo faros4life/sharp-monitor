@@ -55,6 +55,8 @@ jobs:
           ODDSPAPI_FREE_KEY2: ${{ secrets.ODDSPAPI_FREE_KEY2 }}  # Dec 10: second free key, exchange downloads alternate (as the replay does)
           LAB_LEAGUES: ${{ inputs.leagues }}
           HCACHE_DIR: frcache
+          HCACHE_THIN_READ_S: "60"    # Dec 11: thin each stored file to 1 tick/min as it is read (memory); disk untouched
+          LAB_MAX_GAME_MB: "150"      # Dec 11: backstop - a game whose stored files exceed this is skipped and counted
           LAB_PRINT: ${{ inputs.print_report }}
         run: python -u model_lab.py
       # Dec 10: the lab downloads (free key) every game the stored history lacks; keep them instead of losing them with
