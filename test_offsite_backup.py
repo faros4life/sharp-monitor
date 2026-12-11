@@ -230,6 +230,23 @@ with mock_aws():
     import tick
     ck("tick.py starts the backup every 30 minutes", tick.JOBS.get("offsite-backup.yml"), 30)
 
+    print("\n6c. SLOT WINDOW COMES FROM THE SLOT NAME (Dec 11)")
+    now11 = datetime(2026, 12, 11, 10, 30, tzinfo=timezone.utc)
+    late = {"state-slot-08.enc": {"name": "state-slot-08.enc", "updated_at": "2026-12-11T04:30:03Z"},
+            "state-slot-09.enc": {"name": "state-slot-09.enc", "updated_at": "2026-12-11T04:58:59Z"},
+            "state-slot-00.enc": {"name": "state-slot-00.enc", "updated_at": "2026-12-11T00:30:02Z"}}
+    wins = {a["name"]: w for w, a in ob.tracker_points(late, now11)}
+    ck("an upload that finishes just past the boundary keeps its own window",
+       wins.get("state-slot-08.enc"), datetime(2026, 12, 11, 4, 0, tzinfo=timezone.utc))
+    ck("so the next slot no longer collides with it", wins.get("state-slot-09.enc"),
+       datetime(2026, 12, 11, 4, 30, tzinfo=timezone.utc))
+    ck("slot 00 finishing past 00:30 stays at midnight", wins.get("state-slot-00.enc"),
+       datetime(2026, 12, 11, 0, 0, tzinfo=timezone.utc))
+    ck("a slot late across midnight goes back to its own day",
+       [w for w, _ in ob.tracker_points({"state-slot-47.enc": {"name": "state-slot-47.enc",
+                                                               "updated_at": "2026-12-11T00:00:04Z"}}, now11)],
+       [datetime(2026, 12, 10, 23, 30, tzinfo=timezone.utc)])
+
     print("\n7. SAFETY")
     src = open("offsite_backup.py").read()
     ck("only the ENCRYPTED history releases leave GitHub", ob.HISTORY_TAGS == ("fr-history-backup", "odds-minutes-backup"))
