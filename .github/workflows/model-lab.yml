@@ -16,6 +16,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 360
     steps:
+      # Dec 11: the Dec 10 run's runner "lost communication with the server" 3 h in (resource starvation - most likely the
+      # disk, with a near-empty stored history the lab downloads every game). Free the preinstalled toolchains first
+      # (about 25 GB) and log the disk so a repeat is visible.
+      - name: Free runner disk
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost || true
+          df -h / | tail -1
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
@@ -60,14 +67,20 @@ jobs:
           TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
           HCACHE_DIR: frcache
         run: python -u frstore.py save
-      # Dec 10 (Peter: "Make sure its daily run actually completes and produces usable results. Alert me if it fails to
-      # complete again"). ntfy only (infrastructure notice). No result, no figures - just that it did not complete.
-      - name: Alert if the lab did not complete
-        if: always() && steps.lab.outcome != 'success'
+
+  # Dec 11: the Dec 10 failure never alerted - the runner itself died, so no step on it ran. This job runs on a SEPARATE
+  # runner after the lab job ends in any way that is not success, so the alert cannot die with the runner.
+  watchdog:
+    needs: run
+    if: always() && needs.run.result != 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Alert - Model Lab did not complete
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: |
           [ -n "$NTFY_TOPIC" ] || { echo "no NTFY_TOPIC"; exit 0; }
           curl -s -o /dev/null -w "ntfy %{http_code}\n" -H "Title: MODEL LAB DID NOT COMPLETE" -H "Tags: warning" \
-            --data "Model Lab run $GITHUB_RUN_ID ended without a usable report (step: ${{ steps.lab.outcome }}). Research only - no betting impact. https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --data "Model Lab run $GITHUB_RUN_ID ended ${{ needs.run.result }} - no usable report. Research only - no betting impact. https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
             "https://ntfy.sh/$NTFY_TOPIC"
