@@ -62,6 +62,11 @@ jobs:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}   # read-only sportsbook prices at alert time (MLB/NCAAB only)
           PROPHETX_ACCESS_KEY: ${{ secrets.PROPHETX_ACCESS_KEY }}   # read-only: login + markets, never orders
           PROPHETX_SECRET_KEY: ${{ secrets.PROPHETX_SECRET_KEY }}
+          # ACCUMULATION (Peter, Dec 11 - APPROVED): keep a copy of the exchange reads this run already makes. Written
+          # outside liquidity-extra/ at exit; stored by the last step. ACCUM_CAPTURE=off is the stop switch.
+          ACCUM_OUT: ${{ runner.temp }}/accum
+          ACCUM_CAPTURE: ${{ vars.ACCUM_CAPTURE }}
+          ACCUM_TAG: extra
         run: python -u liquidity_monitor.py
       - name: Commit state and alerts
         if: always()
@@ -87,3 +92,13 @@ jobs:
               sleep 5
             done
           fi
+      # ACCUMULATION (Peter, Dec 11 - APPROVED): LAST step, after the alerts are committed (and the executor woken).
+      # continue-on-error with its own short timeout: a storage fault loses capture data only, never this job's work.
+      - name: Store the ACCUMULATION capture (research; cannot affect the monitor)
+        if: ${{ always() && vars.ACCUM_CAPTURE != 'off' }}
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: python -u accum_upload.py "$RUNNER_TEMP/accum"

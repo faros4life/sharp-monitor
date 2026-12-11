@@ -257,13 +257,60 @@ def now_utc():
     return datetime.now(timezone.utc)
 
 
+# ---------------------------------------------------------------- ACCUMULATION capture (research; Peter APPROVED Dec 11)
+# A COPY of every raw exchange response this run already reads - no extra call, no change to any rule, price or
+# alert. Only the exchanges' own hosts are kept (never the sportsbook-odds service, whose URL carries a key), and any
+# query parameter named like a key or token is dropped from the stored URL. Written once at exit, to a directory
+# OUTSIDE liquidity/ (so the commit step never sees it), and uploaded by a separate continue-on-error workflow step.
+# Everything here is inside try/except: a capture fault can only lose capture data, never touch the monitor.
+# Off when ACCUM_OUT is unset (local runs, tests) or ACCUM_CAPTURE=off (Peter's stop switch).
+ACCUM_OUT = os.environ.get("ACCUM_OUT", "")
+ACCUM_ON = bool(ACCUM_OUT) and (os.environ.get("ACCUM_CAPTURE") or "on").strip().lower() != "off"
+ACCUM_HOSTS = ("api.elections.kalshi.com", "api.novig.com", "prophetx.co", "polymarket.com")
+_ACCUM = []
+
+
+def _accum(url, params, obj, t_req):
+    if not ACCUM_ON:
+        return
+    try:
+        if not any(h in url for h in ACCUM_HOSTS):
+            return
+        safe = {k: v for k, v in (params or {}).items() if not re.search(r"key|token|secret|auth", str(k), re.I)}
+        _ACCUM.append((url + ("?" + urllib.parse.urlencode(safe) if safe else ""), t_req, time.time(), obj))
+    except Exception:
+        pass
+
+
+def _accum_write():
+    if not ACCUM_ON or not _ACCUM:
+        return
+    try:
+        import gzip
+        os.makedirs(ACCUM_OUT, exist_ok=True)
+        iso = lambda t: datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
+        p = os.path.join(ACCUM_OUT, f"books-{os.environ.get('ACCUM_TAG', 'main')}-"
+                                    f"{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}.jsonl.gz")
+        with gzip.open(p, "wt", compresslevel=6) as fo:
+            for url, t_req, t_cap, obj in list(_ACCUM):
+                ex_ = next((h for h in ("kalshi", "novig", "prophetx", "polymarket") if h in url), "other")
+                fo.write(json.dumps({"kind": "book_read", "ex": ex_, "url": url, "req_utc": iso(t_req),
+                                     "cap_utc": iso(t_cap), "raw": obj}, separators=(",", ":")) + "\n")
+        print(f"ACCUMULATION capture: {len(_ACCUM)} responses written ({os.path.getsize(p) / 1e6:.2f} MB)")
+    except Exception as x:
+        print(f"ACCUMULATION capture not written ({type(x).__name__}) - the monitor is unaffected")
+
+
 def get(url, params=None, tries=3):
     full = url + ("?" + urllib.parse.urlencode(params) if params else "")
     for i in range(tries):
         try:
             req = urllib.request.Request(full, headers={"User-Agent": "liquidity-monitor/1.1", "Accept": "application/json"})
+            t_req = time.time()
             with urllib.request.urlopen(req, timeout=20) as r:
-                return json.loads(r.read().decode())
+                out = json.loads(r.read().decode())
+            _accum(url, params, out, t_req)
+            return out
         except urllib.error.HTTPError as ex:
             if ex.code == 429 and i < tries - 1:
                 time.sleep(3 * (i + 1))
@@ -968,8 +1015,11 @@ def px_call(path, body=None):
                                      headers={"Content-Type": "application/json", "Accept": "application/json",
                                               **({"Authorization": f"Bearer {_PXT['token']}"} if _PXT["token"] else {})})
         try:
+            t_req = time.time()
             with urllib.request.urlopen(req, timeout=25) as r:
                 out = json.loads(r.read().decode())
+            if "auth" not in path:           # never the login exchange (it carries the session token)
+                _accum(PX_BASE + path, None, out, t_req)
             time.sleep(1.1)   # ProphetX rate limit
             return out
         except urllib.error.HTTPError as ex:
@@ -2271,6 +2321,8 @@ def run():
 
 
 if __name__ == "__main__":
+    import atexit
+    atexit.register(_accum_write)    # after everything the run does; a capture fault cannot reach the monitor
     try:
         run()
     except Exception as ex:

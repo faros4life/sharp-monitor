@@ -6,6 +6,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from datetime import datetime, timedelta, timezone
 import executor as ex
 
 OK, BAD = [], []
@@ -52,7 +53,10 @@ def run(lane, alert_dec, plan=(0.51, 203), fair_dec=1.9346, source=None):
     CAP.clear()
     ex.book_live.plan = lambda *a, **k: plan
     p = {"sport": "NFL", "game": "Minnesota Vikings @ New England Patriots", "bet": "Over 39.5 (-110)",
-         "source": source or lane, "start_utc": "2026-12-11T01:15:00Z", "bm1_alert_dec": alert_dec,
+         "source": source or lane,
+         # Dec 11: was the fixed "2026-12-11T01:15:00Z" - once that time passed, the GTT window was negative and the
+         # rest case failed on the clock, not on the rule. A start a day ahead tests the same rule on any date.
+         "start_utc": (datetime.now(timezone.utc) + timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ"), "bm1_alert_dec": alert_dec,
          "bm1_fair_dec": fair_dec}
     r = {"play": p, "entry": {"price_after_fee": -110},
          "live": {"lane": lane, "book": "novig", "ids": {"outcome_id": "o1"}, "px": {"buy": [], "thr": -112},
