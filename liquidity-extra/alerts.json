@@ -1,6 +1,205 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-11T14:30:31Z",
+   "base_depth": 10352,
+   "best_price": 0.78,
+   "best_price_american": -355,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "novig",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.78,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-11",
+   "depth_by_book": {
+    "kalshi": {
+     "heavier_side": true,
+     "label": "Northern Kentucky",
+     "price": 0.78,
+     "this_side": 45988
+    },
+    "novig": {
+     "new_other_side": 4168,
+     "new_this_side": 27189,
+     "other_side": 1688,
+     "other_side_all_levels": 6729,
+     "ratio": 4.2,
+     "this_side": 7099,
+     "this_side_all_levels": 35837
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Northern Kentucky",
+     "price": 0.7849,
+     "this_side": 1818
+    }
+   },
+   "ex_stats_alert": {
+    "openInterest": 90533.0,
+    "volume": 92670.0
+   },
+   "ex_stats_change": {
+    "openInterest": 0.0,
+    "volume": 0.0
+   },
+   "ex_stats_first": {
+    "openInterest": 90533.0,
+    "volume": 92670.0
+   },
+   "fade_price": 0.225,
+   "first_seen_utc": "2026-12-11T14:20:35Z",
+   "game": "South Carolina State @ Northern Kentucky",
+   "game_surge_books": [],
+   "game_x": 1.44,
+   "key": "novig|{\"market_id\": \"01a25832-defe-7983-8284-fda07b87155e\", \"outcome_id\": \"01a25832-defe-7983-8284-fdb93f7afa62\"}",
+   "lead_min": 569,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 27189,
+   "new_x": 14.58,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 17783.45,
+      "volume_24h_fp": 18113.13,
+      "volume_fp": 18139.7
+     },
+     "game_normal": 135632,
+     "game_x": 1.25,
+     "normal": 14910,
+     "now": 169963,
+     "type": "ML",
+     "x": 11.4
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 90533.0,
+      "volume": 92670.0
+     },
+     "game_normal": 24814,
+     "game_x": 1.44,
+     "normal": 1865,
+     "now": 35837,
+     "type": "ML",
+     "x": 19.22
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 2422,
+     "game_x": 0.76,
+     "normal": 2157,
+     "now": 1841,
+     "type": "ML",
+     "x": 0.85
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.78,
+   "price_american": -355,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.78,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -400
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -430
+    },
+    "betopenly": {
+     "point": null,
+     "price": -365
+    },
+    "betrivers": {
+     "point": null,
+     "price": -455
+    },
+    "bovada": {
+     "point": null,
+     "price": -420
+    },
+    "circasports": {
+     "point": null,
+     "price": -395
+    },
+    "draftkings": {
+     "point": null,
+     "price": -383
+    },
+    "fanatics": {
+     "point": null,
+     "price": -400
+    },
+    "fanduel": {
+     "point": null,
+     "price": -385
+    },
+    "kalshi": {
+     "point": null,
+     "price": -355
+    },
+    "lowvig": {
+     "point": null,
+     "price": -430
+    },
+    "novig": {
+     "point": null,
+     "price": -355
+    },
+    "polymarket": {
+     "point": null,
+     "price": -376
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -376
+    },
+    "prophetx": {
+     "point": null,
+     "price": -365
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "market_id": "01a25832-defe-7983-8284-fda07b87155e",
+    "outcome_id": "01a25832-defe-7983-8284-fdb93f7afa62"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "kalshi"
+   ],
+   "second_book_fresh": true,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Northern Kentucky",
+   "side_label": "NKU (0)",
+   "size_x": 19.22,
+   "start_source": "odds",
+   "start_utc": "2026-12-12T00:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig"
+   ],
+   "teams": [
+    "South Carolina State",
+    "Northern Kentucky"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-11T07:30:26Z",
    "base_depth": 2628,
    "best_price": 0.84,
@@ -226,8 +425,8 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 7315.97,
-    "volume_24h_fp": 8180.18,
-    "volume_fp": 8385.15
+    "volume_24h_fp": 8180.370000000001,
+    "volume_fp": 8386.0
    },
    "ex_stats_first": {
     "open_interest_fp": 2528.73,
@@ -441,9 +640,9 @@
     "volume_fp": 47.28
    },
    "ex_stats_close": {
-    "open_interest_fp": 17783.3,
-    "volume_24h_fp": 18112.98,
-    "volume_fp": 18139.55
+    "open_interest_fp": 17783.45,
+    "volume_24h_fp": 18113.13,
+    "volume_fp": 18139.7
    },
    "ex_stats_first": {
     "open_interest_fp": 16540.91,
@@ -621,9 +820,9 @@
     "volume_fp": 0.55
    },
    "ex_stats_close": {
-    "open_interest_fp": 3536.56,
-    "volume_24h_fp": 4095.54,
-    "volume_fp": 4185.7
+    "open_interest_fp": 3536.71,
+    "volume_24h_fp": 4095.69,
+    "volume_fp": 4185.85
    },
    "ex_stats_first": {
     "open_interest_fp": 991.97,
@@ -799,9 +998,9 @@
     "volume_fp": 24854.5
    },
    "ex_stats_close": {
-    "open_interest_fp": 134800.91999999998,
-    "volume_24h_fp": 136641.15,
-    "volume_fp": 148002.85
+    "open_interest_fp": 134790.99,
+    "volume_24h_fp": 137980.66,
+    "volume_fp": 149336.46
    },
    "ex_stats_first": {
     "open_interest_fp": 43716.75,
