@@ -1,6 +1,221 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-11T14:40:27Z",
+   "base_depth": 170585,
+   "best_price": 0.555,
+   "best_price_american": -125,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.55,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-11",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 9832,
+     "new_this_side": 33671,
+     "other_side": 32125,
+     "other_side_all_levels": 143361,
+     "ratio": 2.2,
+     "this_side": 70591,
+     "this_side_all_levels": 199058
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "UTSA (0)",
+     "price": 0.555,
+     "this_side": 7388
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "UTSA",
+     "price": 0.5556,
+     "this_side": 7056
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 185172.45,
+    "volume_24h_fp": 197363.59,
+    "volume_fp": 201441.22999999998
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 3306.36,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 3327.3
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 181866.09,
+    "volume_24h_fp": 197363.59,
+    "volume_fp": 198113.93
+   },
+   "fade_price": 0.46,
+   "first_seen_utc": "2026-12-11T14:30:31Z",
+   "game": "Denver vs UTSA",
+   "game_surge_books": [],
+   "game_x": 1.29,
+   "key": "kalshi|KXNCAAMBGAME-26DEC11DENUTSA|ml|1",
+   "lead_min": 140,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 33671,
+   "new_x": 2.27,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 185172.45,
+      "volume_24h_fp": 197363.59,
+      "volume_fp": 201441.22999999998
+     },
+     "game_normal": 154680,
+     "game_x": 1.29,
+     "normal": 14821,
+     "now": 199058,
+     "type": "ML",
+     "x": 13.43
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 1890011.0,
+      "volume": 2621610.0
+     },
+     "game_normal": 26078,
+     "game_x": 1.31,
+     "normal": 1855,
+     "now": 34110,
+     "type": "ML",
+     "x": 18.39
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 5938,
+     "game_x": 1.57,
+     "normal": 2190,
+     "now": 9320,
+     "type": "ML",
+     "x": 4.26
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.55,
+   "price_american": -122,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.55,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -135
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -128
+    },
+    "betopenly": {
+     "point": null,
+     "price": -118
+    },
+    "betrivers": {
+     "point": null,
+     "price": -136
+    },
+    "betus": {
+     "point": null,
+     "price": -128
+    },
+    "bovada": {
+     "point": null,
+     "price": -130
+    },
+    "circasports": {
+     "point": null,
+     "price": -130
+    },
+    "draftkings": {
+     "point": null,
+     "price": -134
+    },
+    "fanatics": {
+     "point": null,
+     "price": -130
+    },
+    "fanduel": {
+     "point": null,
+     "price": -126
+    },
+    "kalshi": {
+     "point": null,
+     "price": -122
+    },
+    "lowvig": {
+     "point": null,
+     "price": -128
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -137
+    },
+    "novig": {
+     "point": null,
+     "price": -125
+    },
+    "polymarket": {
+     "point": null,
+     "price": -122
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -127
+    },
+    "prophetx": {
+     "point": null,
+     "price": -125
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -125
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC11DENUTSA-UTSA"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [
+    "Denver Pioneers +2.5 (-125)"
+   ],
+   "side": "UTSA",
+   "side_label": "UTSA",
+   "size_x": 13.43,
+   "start_source": "odds",
+   "start_utc": "2026-12-11T17:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "Denver",
+    "UTSA"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-11T14:30:31Z",
    "base_depth": 10352,
    "best_price": 0.78,
@@ -48,6 +263,10 @@
    "ex_stats_change": {
     "openInterest": 0.0,
     "volume": 0.0
+   },
+   "ex_stats_close": {
+    "openInterest": 90533.0,
+    "volume": 92670.0
    },
    "ex_stats_first": {
     "openInterest": 90533.0,
@@ -243,8 +462,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 335650.0,
-    "volume": 374893.0
+    "openInterest": 335885.0,
+    "volume": 375128.0
    },
    "ex_stats_first": {
     "openInterest": 333650.0,
@@ -424,9 +643,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 7315.97,
+    "open_interest_fp": 7348.97,
     "volume_24h_fp": 8180.370000000001,
-    "volume_fp": 8386.0
+    "volume_fp": 8419.0
    },
    "ex_stats_first": {
     "open_interest_fp": 2528.73,
@@ -820,9 +1039,9 @@
     "volume_fp": 0.55
    },
    "ex_stats_close": {
-    "open_interest_fp": 3536.71,
+    "open_interest_fp": 3588.67,
     "volume_24h_fp": 4095.69,
-    "volume_fp": 4185.85
+    "volume_fp": 4237.8099999999995
    },
    "ex_stats_first": {
     "open_interest_fp": 991.97,
@@ -998,9 +1217,9 @@
     "volume_fp": 24854.5
    },
    "ex_stats_close": {
-    "open_interest_fp": 134790.99,
+    "open_interest_fp": 136547.24,
     "volume_24h_fp": 137980.66,
-    "volume_fp": 149336.46
+    "volume_fp": 151140.71
    },
    "ex_stats_first": {
     "open_interest_fp": 43716.75,
