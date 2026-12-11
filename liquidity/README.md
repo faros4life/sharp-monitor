@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 11, 12:35 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 17.
+Updated Fri Dec 11, 12:40 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 14.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 2639-2061 (-62.17u flat) | rule met: 1580-1224
+**Record:** 2640-2063 (-63.19u flat) | rule met: 1581-1224
 
-**Fade (paper, betting against the print):** 1795-2366 (-193.91u flat, after fees)
+**Fade (paper, betting against the print):** 1797-2367 (-190.32u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -29,11 +29,11 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 10 6:05PM | NHL | Calgary vs New York I: Spread | spread: New York I wins by over 1.5 goals | kalshi | $75k | +150 |  |  | +0.0c |  | L |
 | Dec 10 5:54PM | NHL | St. Louis Blues @ Utah Mammoth | moneyline: UTA (0) | novig | $26k | -150 | ✅ kalshi,prophetx |  | +0.5c | yes | W |
 | Dec 10 5:45PM | NBA | Utah vs Los Angeles L: Total Points | total: Over 221.5 points | kalshi | $76k | -117 |  |  | +4.0c |  | pending |
-| Dec 10 5:45PM | NBA | Minnesota vs Sacramento: Total Points | total: Over 217.5 points | kalshi | $70k | +104 |  | ✅ | +1.0c |  | pending |
+| Dec 10 5:45PM | NBA | Minnesota vs Sacramento: Total Points | total: Over 217.5 points | kalshi | $70k | +104 |  | ✅ | +1.0c |  | L |
 | Dec 10 5:45PM | NBA | Denver vs Golden State: Total Points | total: NOT Over 233.5 points | kalshi | $60k | -108 | ✅ novig | ❌ | -3.0c |  | L |
 | Dec 10 5:42PM | NFL | Minnesota Vikings at New England Patriots | total: under 39.5 (39.5) | prophetx | $57k | -101 | ✅ kalshi,novig |  | -0.7c | yes | W |
 | Dec 10 5:25PM | NFL | Minnesota Vikings at New England Patriots | total: over 39.5 (39.5) | prophetx | $53k | -105 |  |  | -0.2c | yes | L |
-| Dec 10 5:15PM | NBA | Minnesota vs Sacramento: Spread | spread: NOT Minnesota wins by over 10.5 points | kalshi | $32k | -104 | ✅ novig,prophetx | ❌ | -1.0c |  | pending |
+| Dec 10 5:15PM | NBA | Minnesota vs Sacramento: Spread | spread: NOT Minnesota wins by over 10.5 points | kalshi | $32k | -104 | ✅ novig,prophetx | ❌ | -1.0c |  | W |
 | Dec 10 5:15PM | NBA | Detroit vs Philadelphia: Spread | spread: NOT Philadelphia wins by over 4.5 points | kalshi | $120k | -100 | ✅ novig,prophetx | ✅ | +0.0c |  | W |
 | Dec 10 5:05PM | NFL | Minnesota Vikings @ New England Patriots | spread: MIN -4.5 (4.5) | novig | $33k | -102 | ✅ kalshi |  | +1.5c | yes | L |
 | Dec 10 4:42PM | NBA | Portland vs Dallas: Total Points | total: Over 226.5 points | kalshi | $40k | -100 |  | ✅ | +3.0c |  | L |
@@ -80,7 +80,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 9 10:12PM | NBA | Minnesota Timberwolves @ Sacramento Kings | moneyline: MIN (0) | novig | $47k | -376 | ✅ kalshi |  | +1.0c | yes | pending |
 | Dec 9 7:30PM | NBA | Detroit Pistons @ Philadelphia 76ers | moneyline: PHI (0) | novig | $43k | -190 | ✅ kalshi |  | -1.0c | yes | L |
 | Dec 9 7:30PM | NBA | Toronto vs Milwaukee | moneyline: Toronto | kalshi | $193k | -257 |  |  | +1.0c |  | W |
-| Dec 9 7:30PM | NBA | Minnesota vs Sacramento | moneyline: Minnesota | kalshi | $229k | -426 |  |  | -1.0c |  | pending |
+| Dec 9 7:30PM | NBA | Minnesota vs Sacramento | moneyline: Minnesota | kalshi | $229k | -426 |  |  | -1.0c |  | L |
 | Dec 9 7:27PM | NFL | Minnesota Vikings @ New England Patriots | moneyline: MIN (0) | novig | $27k | -223 | ✅ kalshi,prophetx |  | +0.0c | yes | W |
 | Dec 9 7:17PM | NBA | Indiana vs Washington | moneyline: Indiana | kalshi | $662k | -194 | ✅ novig |  | -1.0c |  | L |
 | Dec 9 7:10PM | NBA | Indiana Pacers @ Washington Wizards | moneyline: IND (0) | novig | $31k | -186 | ✅ kalshi |  | +0.0c | yes | L |
