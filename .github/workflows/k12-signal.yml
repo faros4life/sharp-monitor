@@ -49,4 +49,5 @@ jobs:
           # +2m entry and the +5m move, and the same guard that made Model Lab complete.
           HCACHE_THIN_READ_S: ${{ inputs.thin || '15' }}
           K12_PARTS: ${{ inputs.parts }}
+          K12_MEM_CAP_GB: "12"
         run: python -u k12_signal.py
