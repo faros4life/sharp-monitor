@@ -33,6 +33,12 @@ Q4 SIZE (added Dec 11 11:28 AM, still before any result: Peter, "is 12k the righ
      ABS $25k / $50k / $100k on EACH of Novig and ProphetX (Kalshi always clears these)
    Read as a DOSE-RESPONSE: if bigger money carries information, Q1's edge over Pinnacle should rise with the bar.
    A single good cell without that pattern is noise, and no cell becomes a rule from this run.
+Q5 PERSISTENCE (added Dec 11 11:31 AM, before any result of this script was read: Peter, "maybe if we look for it
+   posting more than 1 day"). The 12K money STILL POSTED a fixed time after it was first seen - 6h, 12h, 24h (24h is
+   Peter's idea; 6h and 12h are the dose-response). Causal: the decision time is first_seen + N hours, the money must
+   not have been pulled before then, and the game must start at least 1h later. Q1 and E1/E2 are read AT THAT TIME.
+   First such print per matchup, first side only. Expect very small n (16 entries reach 24h before the per-matchup
+   dedupe) - reported for direction only.
 VERDICT on ROI only (Peter, Dec 9). 95% intervals, both chronological halves. n per cell is small (NFL only), so the
 best possible outcome here is a candidate for FORWARD PAPER tracking, never a live change.
 Counts and units only in the log."""
@@ -244,6 +250,40 @@ def evaluate(T, fx_by_lg, mkmap):
     return G, miss
 
 
+def triggers_persist(rows, hrs):
+    taken, out = [], []
+    for x in rows:
+        if str(x.get("league") or "").upper() != "NFL" or not ex.k12_qualifies(x):
+            continue
+        fs, s0 = ex.iso_t(x.get("first_seen_utc")), ex.iso_t(x.get("start_utc"))
+        if not fs or not s0:
+            continue
+        T = fs + timedelta(hours=hrs)
+        pu = ex.iso_t(x.get("pulled_utc")) if x.get("pulled") else None
+        if s0 - T < timedelta(hours=1) or (pu and pu < T):
+            continue
+        if any(ex.k12_same_game(x, t) for t in taken):
+            continue
+        taken.append(x)
+        out.append({"x": x, "at": T, "start": s0, "band": band((s0 - T).total_seconds() / 60)})
+    return out
+
+
+def q5(rows, fx_by_lg, mkmap):
+    print("\n===== Q5 PERSISTENCE - 12K money still posted N hours after first seen (decision at that time) =====")
+    for hrs in (6, 12, 24):
+        G, miss = evaluate(triggers_persist(rows, hrs), fx_by_lg, mkmap)
+        print(f"-- still posted {hrs}h after first seen: evaluable {len(G)} (not evaluable {dict(miss)}); "
+              f"bands {dict(Counter(g['band'] for g in G))}")
+        q1(G, "ml", "   Q1 moneyline")
+        q1(G, "spr", "   Q1 main spread")
+        q2(G, "ml", "   Q2 moneyline move")
+        line_([(g["t"], g["ml"]["res"], g["ml"]["take"][0], g["ml"]["pclose"]) for g in G if "ml" in g and g["ml"]["take"]],
+              "   E1 moneyline TAKEN at T+2m")
+        line_([(g["t"], g["spr"]["res"], g["spr"]["take"][0], g["spr"]["pclose"]) for g in G if "spr" in g and g["spr"]["take"]],
+              "   E2 main spread TAKEN at T+2m")
+
+
 def q4(rows, fx_by_lg, mkmap):
     bars = pct_bars(rows)
     print("\n===== Q4 SIZE - fixed bars by each book's own size (dose-response; no cell is a rule) =====")
@@ -313,6 +353,7 @@ def main():
                   "  E1 moneyline taken, 12K side UNDERDOG (descriptive)")
             print("  E1 venues:", dict(Counter(g["ml"]["take"][1] for g in S if "ml" in g and g["ml"]["take"])))
     q4(rows, fx_by_lg, mkmap)
+    q5(rows, fx_by_lg, mkmap)
 
 
 if __name__ == "__main__":
