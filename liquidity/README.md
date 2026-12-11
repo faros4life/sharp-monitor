@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 11, 12:45 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 14.
+Updated Fri Dec 11, 12:50 AM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 13.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 2640-2063 (-63.19u flat) | rule met: 1581-1224
+**Record:** 2640-2064 (-64.19u flat) | rule met: 1581-1224
 
-**Fade (paper, betting against the print):** 1797-2367 (-190.32u flat, after fees)
+**Fade (paper, betting against the print):** 1798-2367 (-187.36u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -92,7 +92,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 9 5:41PM | NBA | Cleveland vs Miami | moneyline: Miami | kalshi | $26k | -108 |  |  | +4.0c |  | W |
 | Dec 9 4:55PM | NHL | Detroit Red Wings @ New Jersey Devils | moneyline: NJD (0) | novig | $29k | -178 | ✅ prophetx |  | -1.5c | yes | W |
 | Dec 9 4:45PM | NHL | Boston vs Tampa Bay | moneyline: Tampa Bay | kalshi | $26k | -138 |  |  | +3.0c | yes | L |
-| Dec 9 4:11PM | NBA | Utah vs Los Angeles L | moneyline: Los Angeles L | kalshi | $33k | -335 |  |  | -8.0c |  | pending |
+| Dec 9 4:11PM | NBA | Utah vs Los Angeles L | moneyline: Los Angeles L | kalshi | $33k | -335 |  |  | -8.0c |  | L |
 | Dec 9 2:45PM | NFL | Minnesota vs New England: Spread | spread: Minnesota wins by over 4.5 points | kalshi | $104k | -104 | ✅ novig |  | +2.0c | yes | L |
 | Dec 9 1:15PM | NBA | Chicago vs Orlando | moneyline: Orlando | kalshi | $35k | -300 |  |  | +1.0c | yes | L |
 | Dec 9 12:35PM | NHL | Edmonton vs Buffalo | moneyline: Edmonton | kalshi | $28k | -113 |  |  | +1.0c | yes | W |
