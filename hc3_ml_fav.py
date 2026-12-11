@@ -47,8 +47,16 @@ _MK = None
 
 
 def _winit(mk):
+    """Dec 11: the first run (48657470981) lost its runner after 50 min with uncapped workers. Same per-worker memory
+    cap as lone_offer.py, so one heavy game raises MemoryError (counted in the funnel) instead of starving the runner."""
     global _MK
     _MK = mk
+    try:
+        import resource
+        cap = int(float(os.environ.get("LO_WORKER_MEM_GB", "") or "4.0") * 2**30)
+        resource.setrlimit(resource.RLIMIT_AS, (cap, cap))
+    except Exception:
+        pass
 
 
 def net(v, dec, lg):
