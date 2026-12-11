@@ -1,6 +1,127 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-11T12:10:06Z",
+   "base_depth": 58266,
+   "best_price": 0.5175,
+   "best_price_american": -107,
+   "best_price_book": "kalshi",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.5,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 5,
+   "date": "2026-12-12",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 1075,
+     "new_this_side": 27964,
+     "other_side": 1713,
+     "other_side_all_levels": 38339,
+     "ratio": 30.9,
+     "this_side": 52993,
+     "this_side_all_levels": 86598
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "CLE (0)",
+     "price": 0.52,
+     "this_side": 2552
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 28217.050000000003,
+    "volume_24h_fp": 30491.03,
+    "volume_fp": 32616.54
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 8.09,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 8.09
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 28208.96,
+    "volume_24h_fp": 30491.03,
+    "volume_fp": 32608.45
+   },
+   "fade_price": 0.51,
+   "first_seen_utc": "2026-12-11T12:05:16Z",
+   "game": "Golden State vs Cleveland",
+   "game_surge_books": [],
+   "game_x": 1.53,
+   "key": "kalshi|KXNBAGAME-26DEC12GSWCLE|ml|1",
+   "lead_min": 2215,
+   "league": "NBA",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 27964,
+   "new_x": 0.46,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 28217.050000000003,
+      "volume_24h_fp": 30491.03,
+      "volume_fp": 32616.54
+     },
+     "game_normal": 56694,
+     "game_x": 1.53,
+     "normal": 61327,
+     "now": 86598,
+     "type": "ML",
+     "x": 1.41
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 408724.0,
+      "volume": 432475.0
+     },
+     "game_normal": 2247,
+     "game_x": 1.14,
+     "normal": 3459,
+     "now": 2568,
+     "type": "ML",
+     "x": 0.74
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.5,
+   "price_american": -100,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.5,
+   "prices_by_book": {},
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNBAGAME-26DEC12GSWCLE-CLE"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Cleveland",
+   "side_label": "Cleveland",
+   "size_x": 1.41,
+   "start_source": "novig",
+   "start_utc": "2026-12-13T01:05:00Z",
+   "surge_books": [],
+   "teams": [
+    "Golden State",
+    "Cleveland"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-11T10:25:22Z",
    "base_depth": 491956,
    "best_price": 0.46,
@@ -52,9 +173,9 @@
     "volume_fp": 1905.93
    },
    "ex_stats_close": {
-    "open_interest_fp": 515801.94,
+    "open_interest_fp": 517554.28,
     "volume_24h_fp": 569407.23,
-    "volume_fp": 600528.15
+    "volume_fp": 602291.25
    },
    "ex_stats_first": {
     "open_interest_fp": 462544.38,
@@ -272,9 +393,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 15821.09,
+    "open_interest_fp": 16127.0,
     "volume_24h_fp": 14690.48,
-    "volume_fp": 16444.329999999998
+    "volume_fp": 16750.239999999998
    },
    "ex_stats_first": {
     "open_interest_fp": 15012.49,
@@ -487,8 +608,8 @@
     "volume": 117585.0
    },
    "ex_stats_close": {
-    "openInterest": 5923647.0,
-    "volume": 8660454.0
+    "openInterest": 5935320.0,
+    "volume": 8672127.0
    },
    "ex_stats_first": {
     "openInterest": 3910563.0,
@@ -700,9 +821,9 @@
     "volume_fp": 10816.93
    },
    "ex_stats_close": {
-    "open_interest_fp": 515801.94,
+    "open_interest_fp": 517554.28,
     "volume_24h_fp": 569407.23,
-    "volume_fp": 600528.15
+    "volume_fp": 602291.25
    },
    "ex_stats_first": {
     "open_interest_fp": 267562.0,
@@ -1721,9 +1842,9 @@
     "volume_fp": 6.31
    },
    "ex_stats_close": {
-    "open_interest_fp": 45899.44,
+    "open_interest_fp": 46026.67,
     "volume_24h_fp": 68858.38,
-    "volume_fp": 80126.04000000001
+    "volume_fp": 80253.27
    },
    "ex_stats_first": {
     "open_interest_fp": 11598.02,
