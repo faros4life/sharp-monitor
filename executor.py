@@ -1393,7 +1393,11 @@ K12_UNIT = 200.0           # Peter, 28 Nov: "to win 200" - to win $200 at minus,
 #            (k12v2_pnl.json in the private registry, written by k12v2_pnl.py; unreadable or stale = refuse).
 K12_V2 = (os.environ.get("EXEC_12K_V2") or "on").strip().lower() != "off"
 K12_V2_START = "2026-12-11"
-K12_V2_FLAT = (os.environ.get("EXEC_12K_V2_FLAT") or "off").strip().lower() == "on"
+# Dec 11 5:01 PM - verification gate 1 FAILED for the tier gradient: at the moment v2 bets (the first print), money at
+# the tier-2 / tier-3 bars did no better than tier 1 (7 first prints, +13.0% vs +13.7%); the bigger-money edge came
+# from LATER prints, which v2 never adds to. Peter's rule for that case: "launch flat at $100 instead". Tiers are
+# still recorded on every play, so the gradient keeps being measured.
+K12_V2_FLAT = (os.environ.get("EXEC_12K_V2_FLAT") or "on").strip().lower() == "on"
 K12_V2_TAKE_TOL_CENTS = int(os.environ.get("EXEC_12K_V2_TAKE_TOL", "") or "10")
 K12_V2_LOSS_STOP = 1000.0
 K12_V2_PNL_MAX_AGE_H = 3.0
