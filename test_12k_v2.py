@@ -46,9 +46,11 @@ ck("Peter's v2 caps replace the old env values ($1,000 / 6 games; $25k floor)",
 ck("take tolerance 10c", ex.K12_V2_TAKE_TOL_CENTS, 10)
 ck("loss stop $1,000", ex.K12_V2_LOSS_STOP, 1000.0)
 
-print("1. tiers - the highest bar cleared on EVERY book")
-ck("T3 top quarter on all three", ex.k12_tier(trig(5e6, 230e3, 90e3)), (3, 300.0))
-ck("T2 median on all three", ex.k12_tier(trig(3.3e6, 124e3, 46e3)), (2, 200.0))
+print("1. tiers - the highest bar cleared on EVERY book (flat $100 after gate 1 failed; tiers still recorded)")
+ck("FLAT is the default after the gate result", ex.K12_V2_FLAT, True)
+ck("T3 top quarter on all three - recorded as T3, sized flat", ex.k12_tier(trig(5e6, 230e3, 90e3)), (3, 100.0))
+ck("T2 median on all three - recorded as T2, sized flat", ex.k12_tier(trig(3.3e6, 124e3, 46e3)), (2, 100.0))
+ck("the approved tier sizes are kept for a re-test", [u for _, _, u in ex.K12_V2_TIERS], [300.0, 200.0, 100.0])
 ck("T2 bar missed on ONE book -> T1", ex.k12_tier(trig(5e6, 230e3, 45e3)), (1, 100.0))
 ck("T1 $25k on Novig and ProphetX", ex.k12_tier(trig(30e3, 25e3, 25e3)), (1, 100.0))
 ck("under $25k on one book -> no tier", ex.k12_tier(trig(5e6, 24999, 90e3)), (None, None))
@@ -60,7 +62,7 @@ x = sel[0] if sel else {}
 ck("one play", len(sel), 1)
 ck("Pinnacle's main spread at fair", (x.get("market"), x.get("line"), x.get("price_american"), x.get("book")),
    ("spread", -4.5, -102, "pinnacle"))
-ck("v2 tier 3, to win $300", (x.get("k12_v2"), x.get("k12_tier"), x.get("k12_unit")), (True, 3, 300.0))
+ck("v2 tier 3 recorded, to win $100 (flat)", (x.get("k12_v2"), x.get("k12_tier"), x.get("k12_unit")), (True, 3, 100.0))
 SPR = {"alerted_utc": ISO(NOW - timedelta(hours=13)), "league": "NFL", "market": "spread", "book": "novig",
        "game": "Minnesota vs New England", "side": "Minnesota", "teams": ["Minnesota", "New England"], "line": -3.5,
        "start_utc": ISO(START), "price_american": -110}
