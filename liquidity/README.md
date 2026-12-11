@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 11, 3:21 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 8.
+Updated Fri Dec 11, 3:25 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 8.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,13 +10,13 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 11 12:54AM | NBA | San Antonio Spurs @ Boston Celtics | moneyline: SAS (0) | novig | $39k | -125 |  |  | -0.5c |  | pending |
+| Dec 11 12:54AM | NBA | San Antonio Spurs @ Boston Celtics | moneyline: SAS (0) | novig | $39k | -125 |  |  | +0.0c |  | pending |
 | Dec 11 12:54AM | NBA | San Antonio vs Boston | moneyline: San Antonio | kalshi | $43k | -127 | ✅ novig |  | -1.0c |  | pending |
 | Dec 10 9:52PM | NBA | Denver Nuggets @ Golden State Warriors | moneyline: GSW (0) | novig | $29k | +120 |  | ✅ | +0.0c |  | W |
 | Dec 10 7:55PM | NBA | Oklahoma City vs Phoenix: Total Points | total: NOT Over 222.5 points | kalshi | $38k | -100 | ✅ novig | ✅ | +0.0c |  | L |
 | Dec 10 7:45PM | NFL | Minnesota Vikings @ New England Patriots | spread: NE +4.5 (4.5) | novig | $162k | +106 |  |  | +0.0c |  | W |
 | Dec 10 7:15PM | NFL | Minnesota vs New England: Spread | spread: Minnesota wins by over 5.5 points | kalshi | $131k | +104 | ✅ prophetx |  | +0.0c | yes | L |
-| Dec 10 7:15PM | NHL | New York I vs Carolina | moneyline: Carolina | kalshi | $26k | -355 |  |  | +2.0c |  | pending |
+| Dec 10 7:15PM | NHL | New York I vs Carolina | moneyline: Carolina | kalshi | $26k | -355 |  |  | +1.0c |  | pending |
 | Dec 10 7:12PM | NFL | Minnesota Vikings at New England Patriots | spread: Minnesota Vikings -5.5 (-5.5) | prophetx | $56k | +107 | ✅ kalshi |  | +0.0c |  | L |
 | Dec 10 6:51PM | NHL | Boston vs Tampa Bay: Spread | spread: Tampa Bay wins by over 1.5 goals | kalshi | $112k | +163 |  |  | +0.0c |  | L |
 | Dec 10 6:34PM | NBA | Cleveland Cavaliers @ Miami Heat | moneyline: CLE (0) | novig | $62k | +120 | ✅ kalshi,prophetx | ✅ | -1.0c |  | L |
