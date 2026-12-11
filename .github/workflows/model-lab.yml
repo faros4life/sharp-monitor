@@ -57,6 +57,11 @@ jobs:
           HCACHE_DIR: frcache
           HCACHE_THIN_READ_S: "60"    # Dec 11: thin each stored file to 1 tick/min as it is read (memory); disk untouched
           LAB_MAX_GAME_MB: "150"      # Dec 11: backstop - a game whose stored files exceed this is skipped and counted
+          LAB_MEM_CAP_GB: "12"        # Dec 11: hard ceiling - an oversized game raises MemoryError, skipped and counted
+          LAB_CHECKPOINT: "1"         # Dec 11 (Peter: "SAVE EVERY 30 MINUTES"): history stored every 30 min mid-run
+          FRSTORE_CHECKPOINT_MIN: "30"
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
           LAB_PRINT: ${{ inputs.print_report }}
         run: python -u model_lab.py
       # Dec 10: the lab downloads (free key) every game the stored history lacks; keep them instead of losing them with
