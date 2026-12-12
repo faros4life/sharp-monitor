@@ -109,7 +109,8 @@ def study(t, fx_by_lg, mkmap, lg):
                 seen["unsettled" if res not in ("W", "L", "P") else "bad price"] += 1
                 continue
             fair = 1 / p
-            legs[who] = {"p": p, "res": res, "fair": fair,
+            pc = ks.p_at(pm, mkmap, sid, typ, m["mid"], sd, t["start"] - timedelta(minutes=1))   # Dec 12: close, for econ CLV
+            legs[who] = {"p": p, "res": res, "fair": fair, "pclose": pc,
                          "take": ks.best_take(h, m["mid"], oid, T + ks.LAG) if who == "money" else None,
                          "rest_fill": ks.fill_evidence(h, m["mid"], oid, fair, T + ks.LAG, end)}
         if legs:
@@ -145,6 +146,7 @@ def evaluate(T, fx_by_lg, mkmap, lg, lab):
         for key in ("ml", "spr"):
             for who, v in (g.get(key) or {}).items():
                 r[f"{key}_{who}"] = {"p": round(v["p"], 4), "res": v["res"], "fair": round(v["fair"], 4),
+                                     "pclose": None if v.get("pclose") is None else round(v["pclose"], 4),
                                      "take": [round(v["take"][0], 4), v["take"][1], v["take"][2]] if v["take"] else None,
                                      "rest_fill": v["rest_fill"]}
         print("REPROW " + json.dumps(r, separators=(",", ":")))
