@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 11, 11:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 13.
+Updated Fri Dec 11, 11:30 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 12.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 804-455 (-19.42u flat) | rule met: 211-132
+**Record:** 804-456 (-20.42u flat) | rule met: 211-133
 
-**Fade (paper, betting against the print):** 430-769 (+27.89u flat, after fees)
+**Fade (paper, betting against the print):** 431-769 (+30.40u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -18,7 +18,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 11 7:40PM | NCAAB | Tennessee vs Purdue: Spread | spread: NOT Tennessee wins by over 3.5 points | kalshi | $41k | -100 | ✅ novig |  | +0.0c |  | W |
 | Dec 11 7:00PM | NCAAB | Tennessee vs Purdue: Spread | spread: Tennessee wins by over 3.5 points | kalshi | $33k | -104 | ✅ novig |  | +0.0c |  | L |
 | Dec 11 6:50PM | NCAAB | Wyoming vs Colorado St. | moneyline: Wyoming | kalshi | $27k | -113 | ✅ novig,prophetx |  | +0.0c |  | L |
-| Dec 11 6:00PM | NCAAB | Wichita State @ Kansas State | moneyline: Wichita State (0) | novig | $25k | -257 | ✅ kalshi,prophetx | ❌ | +0.0c |  | pending |
+| Dec 11 6:00PM | NCAAB | Wichita State @ Kansas State | moneyline: Wichita State (0) | novig | $25k | -257 | ✅ kalshi,prophetx | ❌ | +0.0c |  | L |
 | Dec 11 5:20PM | NCAAB | Grand Canyon vs Memphis | moneyline: Memphis | kalshi | $44k | -127 | ✅ novig,prophetx |  | -1.0c |  | L |
 | Dec 11 11:50AM | NCAAB | Denver vs UTSA: Point Total | total: NOT Over 144.5 points | kalshi | $29k | +104 |  |  | +0.0c |  | L |
 | Dec 11 11:20AM | NCAAB | Denver vs UTSA: Point Total | total: Over 144.5 points | kalshi | $56k | -113 |  |  | -1.0c |  | W |
