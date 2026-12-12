@@ -34,14 +34,14 @@
    "status": "OPEN",
    "closed_utc": null,
    "plays": 199,
-   "resulted": 193,
+   "resulted": 192,
    "W": 111,
-   "L": 80,
+   "L": 79,
    "P": 2,
-   "units": 15.14,
-   "u_per_play": 0.078,
-   "true_close_value_pct": -1.66,
-   "true_close_n": 187
+   "units": 16.14,
+   "u_per_play": 0.084,
+   "true_close_value_pct": -1.68,
+   "true_close_n": 186
   },
   {
    "id": "hr_routed",
@@ -118,14 +118,14 @@
    "status": "OPEN",
    "closed_utc": null,
    "plays": 281,
-   "resulted": 276,
-   "W": 149,
+   "resulted": 275,
+   "W": 148,
    "L": 124,
    "P": 3,
-   "units": 7.73,
-   "u_per_play": 0.028,
+   "units": 6.86,
+   "u_per_play": 0.025,
    "true_close_value_pct": -0.93,
-   "true_close_n": 272
+   "true_close_n": 271
   },
   {
    "id": "combined",
@@ -138,15 +138,15 @@
    "kill_bar": ">= 30 resulted at <= -0.1u/play -> CLOSED",
    "status": "OPEN",
    "closed_utc": null,
-   "plays": 339,
-   "resulted": 334,
-   "W": 167,
+   "plays": 338,
+   "resulted": 333,
+   "W": 166,
    "L": 164,
    "P": 3,
-   "units": -15.88,
-   "u_per_play": -0.048,
-   "true_close_value_pct": -1.98,
-   "true_close_n": 327
+   "units": -16.75,
+   "u_per_play": -0.05,
+   "true_close_value_pct": -1.99,
+   "true_close_n": 326
   },
   {
    "id": "worse_125",
@@ -201,15 +201,15 @@
    "kill_bar": ">= 30 resulted at <= -0.1u/play -> CLOSED",
    "status": "CLOSED",
    "closed_utc": "2026-11-03T06:00:21Z",
-   "plays": 218,
-   "resulted": 218,
+   "plays": 217,
+   "resulted": 217,
    "W": 119,
-   "L": 99,
+   "L": 98,
    "P": 0,
-   "units": -16.15,
-   "u_per_play": -0.074,
-   "true_close_value_pct": -1.2,
-   "true_close_n": 218
+   "units": -17.24,
+   "u_per_play": -0.079,
+   "true_close_value_pct": -1.21,
+   "true_close_n": 217
   },
   {
    "id": "tier2_core",
@@ -484,7 +484,7 @@
    "kill_bar": ">= 30 resulted at <= -0.1u/play -> CLOSED",
    "status": "OPEN",
    "closed_utc": null,
-   "plays": 813,
+   "plays": 815,
    "resulted": 811,
    "W": 419,
    "L": 392,
@@ -580,7 +580,7 @@
    "kill_bar": ">= 30 resulted at <= -0.1u/play -> CLOSED",
    "status": "CLOSED",
    "closed_utc": "2026-10-28T06:05:10Z",
-   "plays": 887,
+   "plays": 889,
    "resulted": 876,
    "W": 476,
    "L": 400,
@@ -590,7 +590,7 @@
    "true_close_value_pct": null,
    "true_close_n": 0,
    "all_history": {
-    "plays": 992,
+    "plays": 994,
     "resulted": 981,
     "W": 524,
     "L": 457,
@@ -794,7 +794,7 @@
  "prophetx_tripwire": {
   "rule": "next 30 forward ProphetX-priced plays at or below 0.00u/play = PAUSE LIVE and review early",
   "resulted": 30,
-  "u_per_play": -0.076,
+  "u_per_play": -0.013,
   "status": "PAUSE LIVE"
  },
  "gaps": {
@@ -816,5 +816,5 @@
   "liq_evening": 0
  },
  "resulted_rule": "resulted = result W, L or P with a unit value (pushes count as 0u); liquidity artifacts excluded; pending and ungraded plays do not count",
- "updated_utc": "2026-12-12T00:04:46Z"
+ "updated_utc": "2026-12-12T00:09:41Z"
 }
