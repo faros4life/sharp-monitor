@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 11, 8:05 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 38.
+Updated Fri Dec 11, 8:10 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 39.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 11 8:10PM | NBA | Golden State Warriors @ Cleveland Cavaliers | moneyline: CLE (0) | novig | $28k | -125 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 11 7:24PM | NBA | Charlotte vs Washington | moneyline: Charlotte | kalshi | $42k | -100 |  |  | +1.0c |  | pending |
 | Dec 11 7:15PM | NBA | San Antonio vs Boston: Spread | spread: San Antonio wins by over 2.5 points | kalshi | $262k | -100 | ✅ novig |  | +3.0c |  | pending |
 | Dec 11 7:02PM | NCAAF | Navy @ Army | total: Under 37.5 (37.5) | novig | $28k | -106 | ✅ kalshi |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 7 11:10AM | NHL | Colorado vs New York I | moneyline: New York I | kalshi | $62k | +133 | ✅ prophetx |  | -2.0c |  | L |
 | Dec 7 11:05AM | NHL | Columbus vs Tampa Bay | moneyline: Columbus | kalshi | $125k | +117 |  |  | +0.0c |  | W |
 | Dec 7 10:05AM | NFL | Dallas Cowboys @ Seattle Seahawks | moneyline: DAL (0) | novig | $54k | +233 |  |  | +0.5c |  | L |
-| Dec 7 9:55AM | NFL | Dallas Cowboys @ Seattle Seahawks | spread: DAL +6.5 (-6.5) | novig | $163k | -104 | ✅ kalshi |  | +1.0c |  | L |
