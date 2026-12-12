@@ -8410,10 +8410,20 @@ def rest_bid(r):
             why_not.append(f"{BOOK_NAME.get(b, b)}: BM1 rests on Novig only")
             continue
         x = books.get(b) or {}
+        # Dec 12 FIX (Peter: "Fix it asap" - a 12K Las Vegas -3 alert rested on Kalshi's "wins by over 3.5" = -3.5).
+        # The re-read below used to run at the VENUE'S line, x["line"], so a venue that only had -3.5 was re-read at
+        # -3.5, the re-read called that the exact line, and the exact-line gate further down passed a bet on a WORSE
+        # number. Two checks now, both against the ALERT's line: the ladder must already be at the alert line, and
+        # the re-read runs at the alert line, so its own line-moved test refuses any other number.
+        _al_line = e.get("line") if e.get("line") is not None else (x.get("alert_line") if x else None)
+        if x and x.get("status") == "ok" and not x.get("exact_line"):
+            why_not.append(f"{BOOK_NAME.get(b, b)}: has the game at {x.get('line')}, not our {x.get('alert_line')} "
+                           f"- no resting bid at a different number")
+            continue
         # Nov 26 (Task 2): re-read THIS venue before posting. Maker-safe - no depth test - so a
         # legitimate resting bid is never refused for lack of executable liquidity.
         if x:
-            _rok, _rwhy, _fresh = rest_revalidate(r, b, x.get("line", e.get("line")))
+            _rok, _rwhy, _fresh = rest_revalidate(r, b, _al_line if _al_line is not None else x.get("line"))
             if not _rok:
                 why_not.append(_rwhy)
                 continue

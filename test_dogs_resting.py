@@ -191,7 +191,8 @@ finally:
 
 # --- TERM 4: strict resting-order revalidation preserved ---------------------------------------
 ok("TERM 4: every venue is revalidated before pricing, and a failure skips that venue",
-   "_rok, _rwhy, _fresh = rest_revalidate(r, b, x.get(\"line\", e.get(\"line\")))" in RB
+   # Dec 12: re-read at the ALERT's line (the old venue-line call let a -3.5 rest on a -3 alert)
+   "_rok, _rwhy, _fresh = rest_revalidate(r, b, _al_line if _al_line is not None else x.get(\"line\"))" in RB
    and "if not _rok:" in RB and "x = _fresh" in RB)
 ok("TERM 4: revalidation is maker-safe (no depth test) so a legitimate bid is not starved",
    "Maker-safe - no depth test" in RB)
