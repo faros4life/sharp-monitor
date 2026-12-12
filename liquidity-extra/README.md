@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 11, 9:20 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 22.
+Updated Fri Dec 11, 9:30 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 21.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 800-450 (-16.15u flat) | rule met: 208-129
+**Record:** 801-450 (-15.87u flat) | rule met: 208-129
 
-**Fade (paper, betting against the print):** 425-765 (+25.30u flat, after fees)
+**Fade (paper, betting against the print):** 425-766 (+24.30u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -26,7 +26,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 11 9:30AM | NCAAB | South Carolina State @ Northern Kentucky | moneyline: NKU (0) | novig | $27k | -355 | ✅ kalshi |  | +1.5c |  | pending |
 | Dec 11 2:30AM | NCAAB | Army @ Columbia | moneyline: COLU (0) | novig | $28k | -525 | ✅ kalshi |  | +0.5c |  | pending |
 | Dec 11 1:20AM | NCAAB | Wichita St. vs Kansas St. | moneyline: Wichita St. | kalshi | $28k | -285 |  |  | -2.0c |  | pending |
-| Dec 11 1:20AM | NCAAB | South Carolina St. vs Northern Kentucky | moneyline: Northern Kentucky | kalshi | $27k | -355 |  |  | +1.0c |  | pending |
+| Dec 11 1:20AM | NCAAB | South Carolina St. vs Northern Kentucky | moneyline: Northern Kentucky | kalshi | $27k | -355 |  |  | +1.0c |  | W |
 | Dec 11 1:20AM | NCAAB | Army vs Columbia | moneyline: Columbia | kalshi | $35k | -525 |  |  | +1.0c |  | W |
 | Dec 10 11:30PM | NCAAB | Tennessee vs Purdue | moneyline: Tennessee | kalshi | $44k | -127 |  |  | +8.0c |  | pending |
 | Dec 10 6:40PM | NCAAB | Vermont @ Merrimack | moneyline: Merrimack (0) | novig | $27k | -186 | ✅ kalshi |  | -1.5c |  | L |
