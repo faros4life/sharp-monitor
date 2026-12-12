@@ -40,7 +40,7 @@ def odds(fair=(-4.5, -102)):
 
 print("0. switches and caps")
 ck("v2 is the strategy", ex.K12_V2, True)
-ck("the lane is PAUSED in code until activation", (ex.K12_PAUSED, ex.K12_LIVE), (True, False))
+ck("v2 is ACTIVE (not paused); money still needs EXEC_12K_LIVE=on", (ex.K12_PAUSED, ex.K12_LIVE), (False, False))
 ck("Peter's v2 caps replace the old env values ($1,000 / 6 games; $25k floor)",
    (ex.K12_DAILY_RISK, ex.K12_MAX_PLAYS, ex.K12_MIN_MONEY), (1000.0, 6, 25000.0))
 ck("take tolerance 10c", ex.K12_V2_TAKE_TOL_CENTS, 10)
@@ -117,7 +117,7 @@ ex.K12V2_PNL.clear()
 
 print("5. rest only (Peter, Dec 12 5:46 AM: drop the take leg) - ON by default; the lane itself stays PAUSED")
 ck("rest-only is ON by default (Peter, Dec 12)", ex.K12_V2_REST_ONLY, True)
-ck("...and the lane is still PAUSED by default", ex.K12_PAUSED and not ex.K12_LIVE, True)
+ck("...and v2 is no longer paused (Muse VERIFIED, Dec 12)", ex.K12_PAUSED, False)
 ck("rest-only sizes the resting bid on the FULL unit", '_rest_r = live_stake(int(_fair_am), _U if (_rest_only or _ttr) else _U / 2.0)[0]' in SRC, True)
 ck("rest-only charges the day cap the full resting risk", 'g_ok, g_why = k12_gate(_v2x["rest_risk"], lk, k12_league(p))' in SRC, True)
 ck("rest-only never reaches the take block", 'if _rest_only:\n                    pass   # r["live"] already decided' in SRC, True)
@@ -139,7 +139,7 @@ finally:
 import subprocess
 on = subprocess.run(["python3", "-c", "import executor as ex; print(ex.K12_V2_REST_ONLY, ex.K12_PAUSED)"],
                     env=dict(os.environ, EXEC_12K_V2_REST_ONLY="on"), capture_output=True, text=True).stdout.split()
-ck("EXEC_12K_V2_REST_ONLY=on turns it on, and the lane stays PAUSED", on[-2:], ["True", "True"])
+ck("EXEC_12K_V2_REST_ONLY=on turns it on (v2 active, not paused)", on[-2:], ["True", "False"])
 off = subprocess.run(["python3", "-c", "import executor as ex; print(ex.K12_V2_REST_ONLY)"],
                      env=dict(os.environ, EXEC_12K_V2_REST_ONLY="off"), capture_output=True, text=True).stdout.split()
 ck("EXEC_12K_V2_REST_ONLY=off restores the 50/50 take+rest", off[-1:], ["False"])
@@ -208,7 +208,13 @@ finally:
 offn = subprocess.run(["python3", "-c", "import executor as ex; print(ex.K12_NHL, ex.k12_qualifies({'league':'NHL','market':'moneyline','price_american':-120}))"],
                       env=dict(os.environ, EXEC_12K_NHL="off"), capture_output=True, text=True).stdout.split()
 ck("EXEC_12K_NHL=off -> NHL never triggers", offn[-2:], ["False", "False"])
-ck("NHL rides the same pause: the lane is still PAUSED", (ex.K12_PAUSED, ex.K12_LIVE), (True, False))
+ck("NHL rides the same switch: v2 active", ex.K12_PAUSED, False)
+_orig = subprocess.run(["python3", "-c", "import executor as ex; print(ex.K12_PAUSED, ex.K12_LIVE)"],
+                       env=dict(os.environ, EXEC_12K_V2="off", EXEC_12K_LIVE="on"), capture_output=True, text=True).stdout.split()
+ck("the ORIGINAL 12K stays disabled: v2 off -> paused even with EXEC_12K_LIVE=on", _orig[-2:], ["True", "False"])
+_live = subprocess.run(["python3", "-c", "import executor as ex; print(ex.K12_PAUSED, ex.K12_LIVE)"],
+                       env=dict(os.environ, EXEC_12K_LIVE="on"), capture_output=True, text=True).stdout.split()
+ck("v2 with EXEC_12K_LIVE=on (production) -> LIVE", _live[-2:], ["False", "True"])
 
 print("7. fresh Pinnacle quote at the bid (Peter, Dec 12 pre-launch)")
 ck("max quote age at the moment of the bid = 10 minutes", ex.K12_FAIR_MAX_AGE_AT_BID_MIN, 10.0)
