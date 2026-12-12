@@ -81,7 +81,7 @@ def _head(t, key):
 
 
 def put_verified(t, key, path, sha, meta=None, lock_days=None, now=None):
-    """'present' | 'uploaded'. Raises unless the stored object reads back with this size, MD5 and SHA-256."""
+    """'present' | 'uploaded' | 'locked'. Raises unless the stored object reads back with this size, MD5 and SHA-256."""
     name, cl, bucket, lock = t
     h = _head(t, key)
     if h is not None and (h.get("Metadata") or {}).get("sha256") == sha:
@@ -94,8 +94,19 @@ def put_verified(t, key, path, sha, meta=None, lock_days=None, now=None):
     if lock and lock_days:
         kw["ObjectLockMode"] = os.environ.get("B2_LOCK_MODE") or "GOVERNANCE"
         kw["ObjectLockRetainUntilDate"] = (now or datetime.now(timezone.utc)) + timedelta(days=lock_days)
-    with open(path, "rb") as fh:
-        cl.put_object(Body=fh, **kw)
+    try:
+        with open(path, "rb") as fh:
+            cl.put_object(Body=fh, **kw)
+    except Exception as ex:
+        # Dec 12: the 04:30 Dec 11 release point was rewritten AFTER it went off-site (524 -> 523 bets); R2's bucket lock
+        # refuses the overwrite, so every run failed (and paged Peter) for 24 h until the point left the ring. The
+        # earlier copy was verified when written, later points carry the newer state, and no run can ever change a
+        # locked object - so this is its own state ("locked"), counted and keyed in the log, not a failure.
+        code = str(getattr(ex, "response", {}).get("Error", {}).get("Code", ""))
+        if h is not None and code == "ObjectLockedByBucketPolicy":
+            print(f"KEPT {name} {key}: earlier verified copy is locked by the bucket policy; the release copy changed after upload")
+            return "locked"
+        raise
     h = _head(t, key)
     ok = (h is not None and int(h.get("ContentLength", -1)) == size
           and str(h.get("ETag", "")).strip('"') == md5 and (h.get("Metadata") or {}).get("sha256") == sha)

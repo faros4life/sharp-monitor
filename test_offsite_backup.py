@@ -170,6 +170,38 @@ with mock_aws():
         ck("a stored object that reads back wrong is a FAILURE", "read-back" in str(ex))
     cl.head_object = orig
 
+    # Dec 12: a release point rewritten after it went off-site; R2's bucket lock refuses the overwrite
+    from botocore.exceptions import ClientError
+    real_po = cl.put_object
+
+    def locked_po(**kw):
+        raise ClientError({"Error": {"Code": "ObjectLockedByBucketPolicy", "Message": "locked"}}, "PutObject")
+    k_old = "tracker/30min/test/locked.enc"
+    real_po(Bucket="r2b", Key=k_old, Body=b"earlier copy", Metadata={"sha256": "1" * 64})
+    cl.put_object = locked_po
+    try:
+        ck("existing copy locked by the bucket policy: kept, reported as 'locked', not a failure",
+           ob.put_verified(tgt, k_old, p, sha), "locked")
+        try:
+            ob.put_verified(tgt, "tracker/30min/test/never-there.enc", p, sha)
+            ck("the same refusal with NO earlier copy is still a FAILURE", False)
+        except ClientError:
+            ck("the same refusal with NO earlier copy is still a FAILURE", True)
+    finally:
+        cl.put_object = real_po
+
+    def denied_po(**kw):
+        raise ClientError({"Error": {"Code": "AccessDenied", "Message": "no"}}, "PutObject")
+    cl.put_object = denied_po
+    try:
+        ob.put_verified(tgt, k_old, p, sha)
+        ck("any other refusal over an existing copy is still a FAILURE", False)
+    except ClientError:
+        ck("any other refusal over an existing copy is still a FAILURE", True)
+    finally:
+        cl.put_object = real_po
+    cl.delete_object(Bucket="r2b", Key=k_old)
+
     print("\n5. EXPIRY RULES")
     ck("setup succeeds", ob.setup(), 0)
     rules = cl.get_bucket_lifecycle_configuration(Bucket="r2b")["Rules"]
