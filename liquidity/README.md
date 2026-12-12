@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 12, 2:02 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 43.
+Updated Sat Dec 12, 2:09 AM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 44.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 12 2:09AM | NBA | Minnesota vs Phoenix | moneyline: Minnesota | kalshi | $34k | -122 | ✅ novig | ❌ | +0.0c |  | pending |
 | Dec 12 1:42AM | NFL | Indianapolis vs Philadelphia | moneyline: Philadelphia | kalshi | $101k | -150 | ✅ prophetx |  | +0.0c |  | pending |
 | Dec 12 1:33AM | NBA | Denver Nuggets @ Utah Jazz | moneyline: DEN (0) | novig | $30k | -194 | ✅ kalshi |  | +0.5c |  | pending |
 | Dec 12 1:33AM | NBA | Orlando Magic @ Philadelphia 76ers | moneyline: PHI (0) | novig | $26k | -138 |  |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 8 9:45AM | NHL | New York R vs Carolina: Total Goals | total: Over 6.5 goals scored | kalshi | $98k | +108 |  | ✅ | +0.0c |  | L |
 | Dec 8 9:15AM | NBA | Boston vs Atlanta: Spread | spread: NOT Boston wins by over 5.5 points | kalshi | $99k | -108 |  |  | +1.0c |  | L |
 | Dec 8 9:10AM | NBA | Boston vs Atlanta: Total Points | total: Over 216.5 points | kalshi | $47k | -117 |  | ✅ | +1.0c |  | L |
-| Dec 8 8:07AM | NHL | Philadelphia vs Winnipeg | moneyline: Philadelphia | kalshi | $27k | +127 |  |  | +4.0c | yes | L |
