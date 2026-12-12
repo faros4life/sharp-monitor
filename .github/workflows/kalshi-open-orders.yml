@@ -41,17 +41,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python -u kalshi_open_orders.py
-      # Dec 12 (Muse's tracker reconcile): publish Kalshi positions + resting orders to the PRIVATE runner repo
-      # (snapshot/kalshi_positions.json, snapshot/kalshi_open_orders.json) via REGISTRY_TOKEN. GET-only at the venue,
-      # asserted by test_kalshi_snapshot.py first. Runs even if the watch above alerted, and cannot affect it.
-      - name: Prove the snapshot is GET-only at the venue
-        id: snaptest
-        if: always()
-        run: python -u test_kalshi_snapshot.py
-      - name: Kalshi positions + open-orders snapshot (private repo)
-        if: always() && steps.snaptest.outcome == 'success'
-        env:
-          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
-          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
-          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
-        run: python -u kalshi_snapshot.py
+      # Dec 12: the Kalshi positions/open-orders snapshot steps (kalshi_snapshot.py) were REMOVED from here. They wrote
+      # the same snapshot/kalshi_*.json paths as venue-snapshots.yml (venue_snapshots.py) in a different schema
+      # (ok/error/snapshot_utc vs complete/why/updated_utc), so the two jobs overwrote each other every few minutes and
+      # Muse's reconcile - built to venue_snapshots' schema - read the wrong shape half the time. One writer per path.

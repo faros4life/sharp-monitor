@@ -12,6 +12,9 @@ into the PRIVATE runner repo (faros4life/novig-runner) through registry.put_json
 public repo. Venue calls are GET only (test_kalshi_snapshot.py asserts it from the AST). A failed or incomplete venue
 read is written as ok=false with a reason and NO rows: unknown is never "nothing held".
 Public log: counts only.
+
+NOT WIRED (Dec 12): venue_snapshots.py (venue-snapshots.yml) owns snapshot/kalshi_*.json in the complete/why/updated_utc
+schema Muse reconciles against. Do not schedule this file as well - two writers on one path flip the schema.
 """
 import sys
 from datetime import datetime, timezone
