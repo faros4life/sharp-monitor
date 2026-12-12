@@ -72,4 +72,11 @@ ck("Novig at another line with no stored basis is labelled, not guessed", V.buil
 src = open("executor.py").read()
 ck("evaluate() records the gate basis on the take", "grade_basis={f\"{c['book']}|{c['line']}\"" in src, True)
 ck("the ledger row stores it", '"grade_basis": r.get("grade_basis")' in src, True)
+# --- Dec 12: 12K v2 legs reach Muse under their own lane, on the $100 unit -----------------------------------------
+import value_lab_export as _v
+import executor as _exx
+ck("a 12K v2 NFL leg is labelled with its league and tier", _v.lane_of({"k12_v2": True, "key": "12k|NFL|g|s", "k12_tier": 2}), "12K v2 NFL T2")
+ck("a 12K v2 NHL leg is labelled NHL", _v.lane_of({"k12_v2": True, "key": "12k|NHL|g|s"}), "12K v2 NHL")
+ck("the retired 12K keeps its own label", _v.lane_of({"source": "12k", "key": "12k|NFL|g|s"}), "12K")
+ck("12K v2 stakes are in $100 units", _v._units(104, "12K v2 NFL T1", _exx), 1.04)
 print(f"\nPASS {len(OK)}   FAIL {len(BAD)}"); sys.exit(1 if BAD else 0)
