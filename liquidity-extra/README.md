@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 12, 11:00 AM ET. This run: 1 new, 0 not confirmed, 5 pending. Open alerts: 26.
+Updated Sat Dec 12, 11:10 AM ET. This run: 4 new, 1 not confirmed, 0 pending. Open alerts: 30.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,8 +10,12 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 12 11:10AM | NCAAB | Washington St. vs UNLV | moneyline: UNLV | kalshi | $30k | -186 | ✅ novig |  | +0.0c |  | pending |
+| Dec 12 11:10AM | NCAAB | North Florida vs South Dakota | moneyline: South Dakota | kalshi | $26k | -300 |  |  | +0.0c |  | pending |
+| Dec 12 11:10AM | NCAAB | Purdue Fort Wayne vs Buffalo | moneyline: Buffalo | kalshi | $38k | -285 | ✅ novig,prophetx |  | +0.0c |  | pending |
+| Dec 12 11:10AM | NCAAB | Central Michigan vs Eastern Michigan | moneyline: Eastern Michigan | kalshi | $44k | -245 | ✅ novig |  | +0.0c |  | pending |
 | Dec 12 11:00AM | NCAAB | Butler @ Providence | moneyline: PROV (0) | novig | $28k | -355 | ✅ kalshi,prophetx | ✅ | +0.0c |  | pending |
-| Dec 12 10:00AM | NCAAB | Wisconsin vs Villanova | moneyline: Villanova | kalshi | $57k | -186 | ✅ novig,prophetx |  | -3.0c |  | pending |
+| Dec 12 10:00AM | NCAAB | Wisconsin vs Villanova | moneyline: Villanova | kalshi | $57k | -186 | ✅ novig,prophetx |  | -4.0c |  | pending |
 | Dec 12 9:20AM | NCAAB | Miami (OH) vs High Point | moneyline: High Point | kalshi | $31k | -376 |  |  | +0.0c | yes | pending |
 | Dec 12 9:20AM | NCAAB | Hofstra vs Quinnipiac | moneyline: Hofstra | kalshi | $26k | -133 |  |  | -1.0c | yes | pending |
 | Dec 12 8:40AM | NCAAB | Stonehill vs UMass Lowell | moneyline: UMass Lowell | kalshi | $31k | -456 |  |  | +0.0c | yes | pending |
@@ -22,7 +26,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 12 2:40AM | NCAAB | Florida Atlantic @ VCU | moneyline: VCU (0) | novig | $30k | -506 | ✅ kalshi |  | +0.5c |  | pending |
 | Dec 12 2:40AM | NCAAB | Old Dominion @ George Mason | moneyline: George Mason (0) | novig | $36k | -567 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 12 2:10AM | NCAAB | North Carolina A&T vs Furman | moneyline: Furman | kalshi | $27k | -567 |  |  | +0.0c |  | pending |
-| Dec 12 1:40AM | NCAAB | Ohio St. vs Notre Dame | moneyline: Notre Dame | kalshi | $33k | -100 |  | ❌ | +0.0c |  | pending |
+| Dec 12 1:40AM | NCAAB | Ohio St. vs Notre Dame | moneyline: Notre Dame | kalshi | $33k | -100 |  | ❌ | +1.0c |  | pending |
 | Dec 12 1:20AM | NCAAB | Campbell vs Gardner-Webb | moneyline: Campbell | kalshi | $30k | -300 |  |  | -1.0c |  | pending |
 | Dec 11 9:20PM | NCAAB | UIC vs Milwaukee | moneyline: UIC | kalshi | $28k | -203 |  |  | +2.0c |  | pending |
 | Dec 11 8:20PM | NCAAB | VCU vs Florida Atlantic | moneyline: VCU | kalshi | $163k | -456 |  |  | +2.0c |  | pending |
@@ -206,7 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 5 9:40AM | NCAAB | Radford vs East Carolina | moneyline: East Carolina | kalshi | $34k | -138 |  |  | -1.0c | yes | W |
 | Dec 5 8:20AM | NCAAB | Florida Atlantic vs St. Bonaventure | moneyline: St. Bonaventure | kalshi | $40k | -270 |  |  | -2.0c | yes | W |
 | Dec 5 8:10AM | NCAAB | Ohio vs Central Michigan | moneyline: Ohio | kalshi | $33k | -117 | ✅ novig |  | +7.0c |  | W |
-| Dec 5 2:40AM | NCAAB | Virginia Tech @ West Virginia | moneyline: WVU (0) | novig | $28k | -317 |  |  | +0.5c | yes | W |
-| Dec 5 1:40AM | NCAAB | Wright St. vs Green Bay | moneyline: Wright St. | kalshi | $31k | -213 |  |  | -2.0c |  | L |
-| Dec 5 1:40AM | NCAAB | Western Kentucky vs Evansville | moneyline: Western Kentucky | kalshi | $32k | -426 |  |  | +1.0c |  | L |
-| Dec 5 1:40AM | NCAAB | Wisconsin vs Marquette | moneyline: Marquette | kalshi | $32k | -245 |  |  | +1.0c |  | W |
