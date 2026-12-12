@@ -285,7 +285,7 @@ def test_hr1_play_alert_is_short_and_loud():
     i = s.index("if hr1_ok and hr1_first and _push:")
     blk = s[i:s.index("else:", i)]
     for need in ("HR1 BET NOW", "@ HARD ROCK", "anything else = NO BET", "UNVERIFIED", "bet_size(", "live=True",
-                 "rotating_light"):
+                 "rotating_light", 'priority="urgent"'):
         assert need in blk, need
     for gone in ("THIS IS AN ALERT, NOT A BET", "CHECK HARD ROCK LIVE BOARD", "TRIGGER SOURCE"):
         assert gone not in blk, gone
@@ -294,3 +294,14 @@ def test_hr1_play_alert_is_short_and_loud():
 if __name__ == "__main__":
     test_hr1_play_alert_is_short_and_loud()
     print("test_hr1_play_alert_is_short_and_loud ok")
+
+
+def test_only_hr1_is_urgent():
+    s = open("sharp_monitor.py").read()
+    assert s.count('priority="urgent"') == 1          # the HR1 play alert only
+    assert 'priority="high"):' in s                   # every other push keeps the default
+
+
+if __name__ == "__main__":
+    test_only_hr1_is_urgent()
+    print("test_only_hr1_is_urgent ok")
