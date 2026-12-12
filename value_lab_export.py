@@ -43,6 +43,11 @@ _UNIT_KEY = {"LANE 1": "rules", "BOARD V4": "board", "R1": "r1", "NCS": "ncs", "
 
 def _units(stake, lane, ex):
     """A stake in its lane's units (executor.unit_for). Blank when unreadable - never a dollar figure."""
+    if str(lane).startswith("12K v2"):   # Dec 12: the v2 unit is $100 (risk $100 at plus, to win $100 at minus)
+        try:
+            return round(float(stake) / 100.0, 4)
+        except (TypeError, ValueError):
+            return ""
     try:
         return round(float(stake) / ex.unit_for(_UNIT_KEY.get(lane)), 4)
     except (TypeError, ValueError, ZeroDivisionError):
@@ -50,6 +55,12 @@ def _units(stake, lane, ex):
 
 
 def lane_of(row):
+    # Dec 12 (Peter: "Are you not telling muse fills?"): 12K v2 legs were labelled as the retired 12K and sized on
+    # its $200 unit. They carry their own lane name (league, and the NFL tier) and the v2 $100 unit.
+    if row.get("k12_v2"):
+        k = str(row.get("key") or "")
+        lg = "NHL" if "|nhl|" in f"|{k.lower()}|" else "NFL"
+        return "12K v2 NHL" if lg == "NHL" else f"12K v2 NFL T{row.get('k12_tier') or '?'}"
     k = str(row.get("key") or "")
     pre = k.split("|", 1)[0].lower() if "|" in k else ""
     return LANES.get(pre) or LANES.get(str(row.get("source") or "").lower()) or str(row.get("source") or "?")
@@ -259,6 +270,8 @@ def build(rows, legs, days=2, now=None, runner=None):
                 # Exactly the gate's comparison, on the cost that actually filled.
                 slip = round((ecost - basis["credit"] - basis["alert_cost"]) * 100, 2)
                 tol = round(basis["tol"] * 100, 2)
+                if str(lane).startswith("12K v2") and is_rest and "NFL" in lane:
+                    tol = max(tol, float(ex.K12_V2_NFL_BID_CENTS))   # Dec 12: NFL v2 bids rest 1c under fair
                 g = "at or better" if slip <= 1e-6 else ("permitted" if slip <= tol + 1e-6 else "DEFECT")
             elif aline is not None and eline is not None and float(aline) != float(eline):
                 g = "line differs (not graded: row predates the stored gate basis)"
@@ -267,6 +280,9 @@ def build(rows, legs, days=2, now=None, runner=None):
                 slip = round((ecost - a_cost) * 100, 2)
                 t_am = int(tolerance(lane, venue, ex))
                 tol = round((ex.american_to_prob(ex.cents_worse(int(float(alert)), t_am)) - a_cost) * 100, 2)
+                if str(lane).startswith("12K v2"):
+                    # Dec 12: v2 takes at Pinnacle fair or better (0); NFL resting bids 1c under fair (Peter, 10:29 AM)
+                    tol = float(ex.K12_V2_NFL_BID_CENTS) if (is_rest and "NFL" in lane) else 0.0
                 g = "at or better" if slip <= 1e-6 else ("permitted" if slip <= tol + 1e-6 else "DEFECT")
             eaf = ex.lm.american(min(max(ecost, 0.01), 0.99)) if ecost is not None else None
             cap = ex.CAP_LINE if (market == "total" or (market == "side" and aline is not None)) else None
@@ -280,7 +296,7 @@ def build(rows, legs, days=2, now=None, runner=None):
                 "order_ref": oid[-12:],
                 "asked_units": _units(lo.get("asked_stake"), lane, ex),
                 "filled_units": _units(lo.get("filled_stake"), lane, ex),
-                "lane_unit_basis": _UNIT_KEY.get(lane, "rules"),
+                "lane_unit_basis": ("12k_v2 ($100)" if str(lane).startswith("12K v2") else _UNIT_KEY.get(lane, "rules")),
             })
     return out
 
