@@ -1,17 +1,18 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 12, 6:20 PM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 20.
+Updated Sat Dec 12, 6:30 PM ET. This run: 1 new, 1 not confirmed, 0 pending. Open alerts: 19.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 822-465 (-20.16u flat) | rule met: 217-134
+**Record:** 823-466 (-20.62u flat) | rule met: 217-135
 
-**Fade (paper, betting against the print):** 440-787 (+31.64u flat, after fees)
+**Fade (paper, betting against the print):** 441-788 (+31.88u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 12 6:30PM | NCAAB | South Florida vs Dayton | moneyline: Dayton | kalshi | $61k | -127 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 12 6:00PM | NCAAB | Mississippi State @ Marquette | moneyline: Marquette (0) | novig | $29k | -365 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
-| Dec 12 5:40PM | NCAAB | Mississippi St. vs Marquette | moneyline: Marquette | kalshi | $106k | -355 | ✅ novig,prophetx |  | +0.0c |  | pending |
+| Dec 12 5:40PM | NCAAB | Mississippi St. vs Marquette | moneyline: Marquette | kalshi | $106k | -355 | ✅ novig,prophetx |  | +0.0c | yes | pending |
 | Dec 12 5:30PM | NCAAB | UAB vs Western Kentucky | moneyline: Western Kentucky | kalshi | $29k | -300 | ✅ novig | ✅ | +0.0c |  | pending |
 | Dec 12 5:30PM | NCAAB | Siena vs University at Albany | moneyline: Siena vs University | kalshi | $25k | -525 |  | ✅ | +0.0c |  | pending |
 | Dec 12 5:20PM | NCAAB | Kansas vs UConn | moneyline: UConn | kalshi | $151k | -186 |  | ✅ | +0.0c |  | pending |
@@ -24,9 +25,9 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 12 12:50PM | NCAAB | Miami (OH) vs High Point: Spread | spread: High Point wins by over 7.5 points | kalshi | $64k | -108 |  | ❌ | +0.0c |  | W |
 | Dec 12 12:50PM | NCAAB | George Washington vs Boston College | moneyline: Boston College | kalshi | $44k | -426 |  |  | -6.0c | yes | L |
 | Dec 12 12:40PM | NCAAB | Boston University vs Maine: Spread | spread: NOT Boston University wins by over 6.5 points | kalshi | $68k | -113 |  |  | +0.0c |  | L |
-| Dec 12 12:40PM | NCAAB | Louisville vs Kentucky | moneyline: Louisville | kalshi | $62k | -138 | ✅ novig |  | +2.0c | yes | pending |
+| Dec 12 12:40PM | NCAAB | Louisville vs Kentucky | moneyline: Louisville | kalshi | $62k | -138 | ✅ novig |  | +2.0c | yes | L |
 | Dec 12 12:20PM | NCAAB | Miami (OH) vs High Point: Point Total | total: Over 154.5 points | kalshi | $55k | -122 |  |  | +1.0c | yes | W |
-| Dec 12 12:20PM | NCAAB | Norfolk St. vs Hampton | moneyline: Hampton | kalshi | $28k | -178 |  |  | +1.0c |  | pending |
+| Dec 12 12:20PM | NCAAB | Norfolk St. vs Hampton | moneyline: Hampton | kalshi | $28k | -178 |  |  | +1.0c |  | W |
 | Dec 12 11:10AM | NCAAB | Washington St. vs UNLV | moneyline: UNLV | kalshi | $30k | -186 | ✅ novig |  | +0.0c |  | L |
 | Dec 12 11:10AM | NCAAB | North Florida vs South Dakota | moneyline: South Dakota | kalshi | $26k | -300 |  |  | +0.0c | yes | L |
 | Dec 12 11:10AM | NCAAB | Purdue Fort Wayne vs Buffalo | moneyline: Buffalo | kalshi | $38k | -285 | ✅ novig,prophetx |  | +1.0c |  | W |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 5 12:30PM | NCAAB | Stony Brook vs Maine | moneyline: Stony Brook | kalshi | $41k | -245 |  |  | +0.0c |  | W |
 | Dec 5 12:20PM | NCAAB | Stony Brook vs Maine: Point Total | total: Over 133.5 points | kalshi | $25k | -113 |  |  | -2.0c |  | L |
 | Dec 5 12:20PM | NCAAB | Presbyterian vs Morehead St. | moneyline: Presbyterian | kalshi | $26k | -203 |  | ✅ | +1.0c | yes | L |
-| Dec 5 12:00PM | NCAAB | Stony Brook vs Maine: Spread | spread: Stony Brook wins by over 5.5 points | kalshi | $25k | -127 |  |  | +0.0c |  | W |
