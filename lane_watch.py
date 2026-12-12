@@ -470,17 +470,27 @@ def k12_manual(now, odds, rows, holds, sent, k12_select=None):
         # wording: the league is the row's own, the trigger and $100 unit are v2's, and a missing Pinnacle quote is a
         # WAIT, not a manual play - k12_select re-reads every run and the bot bids at fair once Pinnacle posts.
         lg = str(x.get("league") or "NFL").upper()
+        # Dec 12 (Peter, 5:11 PM: "You need to say t1-2-3"): the NFL tier on every 12K message, as the bot's own tags do
+        tier = None
+        if lg == "NFL":
+            try:
+                import executor as _ex
+                tier = _ex.k12_tier(x)[0]
+            except Exception:
+                tier = None
+        lgt = f"{lg} T{tier}" if tier else lg
         trig = ("an NHL moneyline money alert" if lg == "NHL"
-                else "$25k+ of moneyline money on each of Kalshi, Novig and ProphetX")
+                else "$25k+ of moneyline money on each of Kalshi, Novig and ProphetX"
+                + (f" (tier T{tier})" if tier else ""))
         mkt = "puck line" if lg == "NHL" else "spread"
-        body = (f"12K v2 {lg}: {name} ({x.get('game')}, {when}) - {trig}. NO BID YET: "
+        body = (f"12K v2 {lgt}: {name} ({x.get('game')}, {when}) - {trig}. NO BID YET: "
                 f"{x.get('k12_fair_why') or 'no Pinnacle fair'}. The bot keeps checking and bids at Pinnacle fair on its own "
                 f"once Pinnacle posts the {mkt} (until 30 min before start) - nothing to do.\n{mkt.capitalize()} now: "
                 + (" | ".join(quotes) if quotes else "not on the odds screen yet")
                 + (f"\nPinnacle fair: {fair[0]:+g} {int(fair[1]):+d}" if fair else "")
                 + "\n12K v2 unit: $100 (risk $100 at plus money, to win $100 at minus money)."
                 + (f"\nYou already hold: {'; '.join(held)}." if held else ""))
-        msgs.append((f"12K v2 {lg} - WAITING FOR PINNACLE", body))
+        msgs.append((f"12K v2 {lgt} - WAITING FOR PINNACLE", body))
     return msgs, keys[-60:]
 
 
