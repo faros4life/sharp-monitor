@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 12, 3:40 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 31.
+Updated Sat Dec 12, 3:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 31.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -32,7 +32,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 12 8:40AM | NCAAB | Stonehill vs UMass Lowell | moneyline: UMass Lowell | kalshi | $31k | -456 |  |  | +0.0c | yes | pending |
 | Dec 12 8:40AM | NCAAB | St. Bonaventure vs Temple | moneyline: St. Bonaventure | kalshi | $35k | -144 |  |  | -2.0c |  | pending |
 | Dec 12 8:40AM | NCAAB | Princeton vs LIU | moneyline: Princeton | kalshi | $33k | -233 |  |  | +1.0c |  | L |
-| Dec 12 2:40AM | NCAAB | Clemson @ TCU | moneyline: TCU (0) | novig | $32k | -488 |  |  | -1.0c | yes | pending |
+| Dec 12 2:40AM | NCAAB | Clemson @ TCU | moneyline: TCU (0) | novig | $32k | -488 |  |  | -1.5c | yes | pending |
 | Dec 12 2:40AM | NCAAB | North Carolina A&T @ Furman | moneyline: FUR (0) | novig | $33k | -545 | ✅ kalshi |  | -1.0c |  | pending |
 | Dec 12 2:40AM | NCAAB | Florida Atlantic @ VCU | moneyline: VCU (0) | novig | $30k | -506 | ✅ kalshi |  | +0.5c |  | pending |
 | Dec 12 2:40AM | NCAAB | Old Dominion @ George Mason | moneyline: George Mason (0) | novig | $36k | -567 | ✅ kalshi |  | +0.0c |  | W |
