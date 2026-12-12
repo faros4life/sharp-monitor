@@ -28,7 +28,13 @@ VERDICT (fixed), on ROI only, pooled over NBA + NHL + NCAAF, U2:
               ROI above the pooled other-side (control) ROI
   METHOD OPTIMISTIC  the other-side control ROI is > 0 pooled
   NOT REPLICATED  otherwise
-U1 is reported beside it (small n outside the NFL)."""
+U1 is reported beside it (small n outside the NFL).
+
+ADDENDUM, pre-registered Dec 12 8:10 AM ET before any run of it (Peter: "We don't want to give it 2 cents to get more
+fills?"): with REP_BID_CENTS set (e.g. "0,1,2"), the money side's spread resting bid is ALSO tested at fair minus 1c and
+2c - the bid price p + c/100 (worse for us), counted only with fill evidence at that price, graded at that price on
+Peter's sizing (risk $100 at plus money, to win $100 at minus). Reported: fills, record, ROI and halves per offset,
+and the EXTRA fills alone (those filled at -c but not at fair). Paper only; the live rule stays zero tolerance."""
 import json
 import os
 import statistics as st
@@ -47,6 +53,7 @@ LEAGUES = [x.strip().upper() for x in (os.environ.get("REP_LEAGUES") or "NFL,NBA
 # Dec 12 (Peter: add NHL to the 12K v2 engine, paper first): REP_SINCE limits triggers to alerts at or after that UTC
 # time, so the same code becomes the NHL PAPER TRACKER - forward only, nothing from the backtest window counted again.
 REP_SINCE = (os.environ.get("REP_SINCE") or "").strip()
+BID_CENTS = [int(c) for c in (os.environ.get("REP_BID_CENTS") or "").split(",") if c.strip()]
 HEAD = ("4-12h", "12-24h", "24-48h")
 
 
@@ -110,6 +117,13 @@ def study(t, fx_by_lg, mkmap, lg):
                 continue
             fair = 1 / p
             pc = ks.p_at(pm, mkmap, sid, typ, m["mid"], sd, t["start"] - timedelta(minutes=1))   # Dec 12: close, for econ CLV
+            if who == "money" and typ == "spreads" and BID_CENTS:   # Dec 12 addendum: bids c cents worse than fair
+                g["bid_cents"] = {}
+                for c in BID_CENTS:
+                    pb = p + c / 100.0
+                    if 0 < pb < 1:
+                        g["bid_cents"][c] = {"dec": 1 / pb, "res": res,
+                                             "fill": bool(ks.fill_evidence(h, m["mid"], oid, 1 / pb, T + ks.LAG, end))}
             legs[who] = {"p": p, "res": res, "fair": fair, "pclose": pc,
                          "take": ks.best_take(h, m["mid"], oid, T + ks.LAG) if who == "money" else None,
                          "rest_fill": ks.fill_evidence(h, m["mid"], oid, fair, T + ks.LAG, end)}
@@ -149,6 +163,8 @@ def evaluate(T, fx_by_lg, mkmap, lg, lab):
                                      "pclose": None if v.get("pclose") is None else round(v["pclose"], 4),
                                      "take": [round(v["take"][0], 4), v["take"][1], v["take"][2]] if v["take"] else None,
                                      "rest_fill": v["rest_fill"]}
+        if g.get("bid_cents"):
+            r["bid_cents"] = {str(c): {"dec": round(v["dec"], 4), "fill": v["fill"]} for c, v in g["bid_cents"].items()}
         print("REPROW " + json.dumps(r, separators=(",", ":")))
     return G, miss
 
@@ -168,7 +184,40 @@ def line(xs, lab):
     return us
 
 
+def peter_stake(d):
+    return 100.0 if d >= 2.0 else 100.0 / (d - 1)
+
+
+def bid_report(G):
+    """Dec 12 addendum: resting bids at fair minus c cents, on Peter's sizing."""
+    if not BID_CENTS:
+        return
+    for c in BID_CENTS:
+        rows, extra = [], []
+        for g in sorted(G, key=lambda g: g["t"]):
+            v = (g.get("bid_cents") or {}).get(c)
+            if not v or not v["fill"]:
+                continue
+            rows.append((v["res"], v["dec"]))
+            v0 = (g.get("bid_cents") or {}).get(0)
+            if c and not (v0 and v0["fill"]):
+                extra.append((v["res"], v["dec"]))
+        for lab, xs in ((f"spread REST at fair - {c}c", rows), (f"  ...EXTRA fills only (not filled at fair)", extra if c else [])):
+            if not xs:
+                if c or lab.startswith("spread"):
+                    print(f"    {lab:44s} n   0")
+                continue
+            stk = [peter_stake(d) for _, d in xs]
+            pnl = [0.0 if r == "P" else (s * (d - 1) if r == "W" else -s) for (r, d), s in zip(xs, stk)]
+            hh = len(xs) // 2
+            roi = lambda a, b: 100 * sum(a) / sum(b) if sum(b) else float("nan")
+            w, lo = sum(r == "W" for r, _ in xs), sum(r == "L" for r, _ in xs)
+            print(f"    {lab:44s} n {len(xs):3d}  {w}-{lo}  ROI {roi(pnl, stk):+6.1f}% (Peter sizing)"
+                  + (f" | halves {roi(pnl[:hh], stk[:hh]):+.1f}% / {roi(pnl[hh:], stk[hh:]):+.1f}%" if len(xs) >= 10 else ""))
+
+
 def report(G, lab):
+    bid_report(G)
     out = {}
     for key, nm in (("spr", "spread"), ("ml", "moneyline")):
         mo = [g[key]["money"] for g in G if key in g and "money" in g[key]]
