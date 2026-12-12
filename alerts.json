@@ -172,7 +172,7 @@
    "close_fair_prob": null,
    "close_read_mins_before": null,
    "close_value_pct": null,
-   "clv": "+0.5 pts",
+   "clv": "+1 pts",
    "clv_conv_pts": null,
    "clv_pin_line": null,
    "clv_read_utc": null,
@@ -396,6 +396,86 @@
    "sport": "NCAAB",
    "start_utc": "2026-12-13T02:00:00Z",
    "top25": false,
+   "units_flat": null
+  },
+  {
+   "alert_utc": "2026-12-12T11:42:31Z",
+   "beat_close": true,
+   "beat_true_close": null,
+   "bet": "Under 233.5 (-108)",
+   "book": "ProphetX",
+   "book_key": "prophetx",
+   "book_quote_age_s": 13,
+   "close_fair_prob": null,
+   "close_read_mins_before": null,
+   "close_value_pct": null,
+   "clv": "+1 pts",
+   "clv_conv_pts": null,
+   "clv_pin_line": null,
+   "clv_read_utc": null,
+   "clv_skipped": null,
+   "clv_source": null,
+   "clv_verified": null,
+   "confirm": "yes",
+   "confirmed_by": [
+    "BetOnline"
+   ],
+   "edge_pct": -0.4,
+   "executable_book": true,
+   "fade_book": "prophetx",
+   "fade_point": 233.5,
+   "fade_price": 101,
+   "fade_price_after_fee": -101,
+   "fade_units": null,
+   "final": null,
+   "floor_line": 233.0,
+   "game": "Golden State Warriors @ Cleveland Cavaliers",
+   "grade": "B",
+   "hr1_eligible": false,
+   "hr1_first_trigger": null,
+   "hr1_pushed": false,
+   "hr1_verified": null,
+   "hr1_verify_status": null,
+   "hr1_verify_why": null,
+   "kind": "tot",
+   "late": false,
+   "minutes_before_start": 797,
+   "pin_quote_age_s": 13,
+   "point": 233.5,
+   "price": -108,
+   "price_after_fee": -110,
+   "prices_at_alert": {
+    "hardrockbet": {
+     "after_fee": -115,
+     "point": 233.5,
+     "price": -115
+    },
+    "kalshi": {
+     "after_fee": -107.3,
+     "point": 232.5,
+     "price": 100
+    },
+    "novig": {
+     "after_fee": 100,
+     "point": 232.5,
+     "price": 100
+    },
+    "prophetx": {
+     "after_fee": -110.2,
+     "point": 233.5,
+     "price": -108
+    }
+   },
+   "pricing_bettable": true,
+   "quote_book_utc": "2026-12-12T11:42:19Z",
+   "quote_pin_utc": "2026-12-12T11:42:19Z",
+   "quote_recv_utc": "2026-12-12T11:42:31Z",
+   "result": null,
+   "score": 69,
+   "sent_to_phone": true,
+   "sport": "NBA",
+   "start_utc": "2026-12-13T01:00:00Z",
+   "top25": null,
    "units_flat": null
   },
   {
@@ -160166,6 +160246,30 @@
  ],
  "all_alerts": [
   {
+   "alert_text": "Under 233.5 (-108) at ProphetX [-110 after ProphetX fee] (also: Hard Rock)",
+   "bet": "Under 233.5 (-108)",
+   "bet_result": null,
+   "book": "ProphetX",
+   "confirmed_by": [
+    "BetOnline"
+   ],
+   "edge_pct": -0.4,
+   "final": null,
+   "game": "Golden State Warriors @ Cleveland Cavaliers",
+   "grade": "B",
+   "late": false,
+   "minutes_before_start": 797,
+   "price": -108,
+   "price_after_fee": -110,
+   "pushed_to_phone": true,
+   "repeat": false,
+   "score": 69,
+   "sent_et": "2026-12-12 06:42",
+   "sport": "NBA",
+   "start_utc": "2026-12-13T01:00:00Z",
+   "why": "Pinnacle total moved 234 -> 232.5; bet only at 233 or better (confirmed by BetOnline)"
+  },
+  {
    "alert_text": "Western Kentucky Hilltoppers -6.5 (-121) at ProphetX [-123 after ProphetX fee] (also: Hard Rock, Kalshi)",
    "bet": "Western Kentucky Hilltoppers -6.5 (-121)",
    "bet_result": null,
@@ -235961,17 +236065,17 @@
   }
  ],
  "feed_health": {
-  "alerts_sent": 0,
-  "credits_remaining": 4788377,
+  "alerts_sent": 1,
+  "credits_remaining": 4788366,
   "events_seen": 126,
   "fetch_ok": true,
-  "last_fetch_ok_utc": "2026-12-12T11:41:47Z",
+  "last_fetch_ok_utc": "2026-12-12T11:42:32Z",
   "quota_exhausted": false,
   "reason": "",
   "sports_due": 5,
   "sports_polled": 5,
   "state": "HEALTHY",
-  "written_utc": "2026-12-12T11:41:47Z"
+  "written_utc": "2026-12-12T11:42:32Z"
  },
  "note": "alerts = one entry per bet (game/market/side), used for the record; result W/L/P or null. all_alerts = every alert sent, newest first, repeats marked repeat=true (logged from Oct 21). units_flat = 1u risked at the first alert's price, after the book's fee on winnings (ProphetX 2%; price_after_fee). Edge, the -130 cap, best-book choice and CLV all use price_after_fee. fade_* (from Oct 26) = best retail price on the OTHER side at the mirrored number when the alert fired; fade_units = 1u on that side, after fees. close_value_pct = TRUE closing value (from Oct 25): expected profit per 1u of price_after_fee at Pinnacle's no-vig win chance from one final read just before start, at the play's own number; beat_true_close = close_value_pct > 0. close_value_pct is PROVISIONAL, not certified: it comes from a read 20-30 min before start (clv_source, clv_read_utc, close_read_mins_before), and against the certified historical Pinnacle close it runs about 0.61 pt optimistic on average, up to 6.4 pt on one play. clv_verified is True only for a certified historical close; it is False on every live read, including clv_conv_pts == 0, and None where no reading exists. clv_pin_line is Pinnacle's own number and clv_conv_pts the half-point conversion applied (0 = our line); both are null on rows written before Nov 10, where no conversion record was kept. clv_skipped says why a play has no reading. CERTIFIED, MODELED and PROVISIONAL CLV are never combined in one figure. The older beat_close/clv fields beat the close almost by construction (ignore). executable_book = the alert book or an 'also' book is Novig/Kalshi/ProphetX/Polymarket. pushed_to_phone/sent_to_phone = not muted (delivery to the phone is not confirmed)."
 }
