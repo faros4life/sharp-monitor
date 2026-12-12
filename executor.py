@@ -1450,6 +1450,9 @@ K12N = {"risk": 0.0, "keys": set(), "known": False}
 # Dec 12, 12:33 PM (Peter: "Make it 15", after "we should allow more than 10 because most won't be executed"): NHL's
 # play cap is 15 games a day. NFL stays at 6. NHL's $1,000 daily risk limit and $1,000 loss stop are unchanged.
 K12_NHL_MAX_PLAYS = 15
+# Dec 12, 12:42 PM (Peter: "2000 is ok"): NHL's daily RISK limit is $2,000 (resting bids still count at full stake), so
+# the 15-game cap can actually be reached. NFL stays $1,000. NHL's $1,000 cumulative LOSS stop is unchanged.
+K12_NHL_DAILY_RISK = 2000.0
 
 
 def k12_league(x):
@@ -2019,11 +2022,12 @@ def k12_gate(risk, key=None, league="NFL"):
         return False, "12K order risk unreadable - fail closed"
     if risk <= 0:
         return False, "12K order risk is zero - fail closed"
-    if S["risk"] + risk > K12_DAILY_RISK + 1e-9:
+    _lim = K12_NHL_DAILY_RISK if lg == "NHL" else K12_DAILY_RISK   # Dec 12: NHL $2,000, NFL $1,000
+    if S["risk"] + risk > _lim + 1e-9:
         return False, (f"12K {lg} daily risk limit: ${S['risk']:,.2f} already at risk today (ET) + "
-                       f"${risk:,.2f} would exceed ${K12_DAILY_RISK:,.0f}")
+                       f"${risk:,.2f} would exceed ${_lim:,.0f}")
     return True, (f"ok (12K {lg} today: {len(S['keys'])}/{_cap} plays, "
-                  f"${S['risk']:,.2f}/${K12_DAILY_RISK:,.0f} at risk)")
+                  f"${S['risk']:,.2f}/${_lim:,.0f} at risk)")
 
 
 # ---------------------------------------------------------------- BM1 (Board + Move, bot lane)
@@ -3271,7 +3275,7 @@ def lane_report(results):
                                        if store["known"] else "exposure UNKNOWN (fail closed)"))
         out.append(line)
         if lane == "12k" and K12_V2 and K12_NHL:   # Dec 12: NHL has its own caps - show them, never folded into NFL's
-            out.append("  12K v2 NHL caps today: " + (f"{len(K12N['keys'])}/{K12_NHL_MAX_PLAYS} plays, ${K12N['risk']:,.2f}/${lim:,.0f}"
+            out.append("  12K v2 NHL caps today: " + (f"{len(K12N['keys'])}/{K12_NHL_MAX_PLAYS} plays, ${K12N['risk']:,.2f}/${K12_NHL_DAILY_RISK:,.0f}"
                                                       if K12N["known"] else "exposure UNKNOWN (fail closed)"))
     out.append(f"  Global stop (all lanes together): ${px_live.DAILY_STOP:,.0f}; per-order guard "
                f"${px_live.MAX_ORDER:,.0f}. Each lane's own limit applies ON TOP of it.")
