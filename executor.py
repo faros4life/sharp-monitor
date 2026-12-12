@@ -1403,6 +1403,12 @@ K12_V2_TAKE_TOL_CENTS = int(os.environ.get("EXEC_12K_V2_TAKE_TOL", "") or "10")
 # leg - the whole $100-to-win unit rests at Pinnacle fair (Novig / Kalshi, expires T-30), the daily cap is charged the
 # full resting risk up front, every other v2 rule unchanged. The LANE STAYS PAUSED (K12_PAUSED) until Peter says GO.
 K12_V2_REST_ONLY = (os.environ.get("EXEC_12K_V2_REST_ONLY") or "on").strip().lower() == "on"
+# Dec 12, 7:05 AM (Peter): NFL gets take execution back, NHL stays resting-only. NFL v2 = TAKE the whole $100-to-win unit
+# at Pinnacle fair or better AFTER FEES (zero tolerance); whatever the take did not fill RESTS at fair or better - the
+# lane's remainder logic, so take + rest never exceeds the unit and an unknown (runner) fill rests nothing. One position
+# per game; the take and resting legs are separate ledger legs (live_order / live_rest) and graded separately.
+#   take_then_rest (default) | rest_only | split (the Dec 11 50/50, 10c tolerance)
+K12_V2_NFL_MODE = (os.environ.get("EXEC_12K_V2_NFL_MODE") or "take_then_rest").strip().lower()
 K12_V2_LOSS_STOP = 1000.0
 K12_V2_PNL_MAX_AGE_H = 3.0
 K12_V2_TIERS = ((3, {"kalshi": 4881000.0, "novig": 227000.0, "prophetx": 89000.0}, 300.0),
@@ -1895,7 +1901,10 @@ def k12_plays(now):
                      else f"NFL tier {x.get('k12_tier')}, money on every book at or above the tier bar")
             p["rules"] = dict(p["rules"], reason=(f"12K v2 ({_trig}, first print 4-48h out): Pinnacle main spread, to win "
                                                   f"${float(x.get('k12_unit') or 0):,.0f} - "
-                                                  + ("all of it resting at fair (rest-only)" if K12_V2_REST_ONLY else
+                                                  + ("all of it resting at fair (rest-only)"
+                                                     if (str(x.get("league")).upper() == "NHL" or K12_V2_NFL_MODE == "rest_only") else
+                                                     "taken at Pinnacle fair or better after fees, the unfilled balance resting at fair"
+                                                     if K12_V2_NFL_MODE == "take_then_rest" else
                                                      f"half taken at the best exchange price (<= {K12_V2_TAKE_TOL_CENTS}c "
                                                      f"under fair), half resting at fair")))
         if x.get("k12_fair") and not x.get("k12_v2"):
@@ -5791,7 +5800,8 @@ def take_tol_cents(p, b):
     takes NOTHING worse than fair (Peter: "Pinnacle fair or better"); DOGS 2c on every book; otherwise 2c on
     ProphetX / Novig only."""
     if isinstance(p, dict) and p.get("k12_v2"):   # Dec 11: 12K v2 TAKE leg - best price, at most 10c under fair
-        return K12_V2_TAKE_TOL_CENTS
+        # Dec 12 (Peter): take_then_rest takes at Pinnacle fair or better after fees - nothing worse
+        return 0 if K12_V2_NFL_MODE == "take_then_rest" else K12_V2_TAKE_TOL_CENTS
     if isinstance(p, dict) and (p.get("k12_fair") or p.get("source") == "bm1"):   # Dec 10: BM1 too (Peter: "yes")
         return 0
     return DOGS_TOL_CENTS if dogs_strict(p) else (PX_TOL_CENTS if b in TOL_BOOKS else 0)
@@ -7862,8 +7872,10 @@ def rest_wanted(r):
         allo = [o] + list(lv.get("more") or [])
         if o.get("status") != "placed" or any(x.get("status") == "error" for x in allo):
             return False
-        if lv.get("k12_v2"):
+        if lv.get("k12_v2") and not lv.get("k12_ttr"):
             return True   # Dec 11: 12K v2's REST half is its own leg - rested whatever the take half filled
+        # Dec 12: take_then_rest falls through - nothing filled rests the full unit, a partial rests only the unfilled
+        # part, and an unknown (runner) fill counts as filled, so it rests nothing (no duplicate exposure)
         if (o.get("fills_read") is True and not o.get("sent_to_runner") and not (o.get("filled_stake") or 0)
                 and not any(_got(x) > 0 for x in (lv.get("more") or []))):
             return True   # nothing filled anywhere: rest the full unit
@@ -8372,7 +8384,8 @@ def rest_bid(r):
                           f"be applied, so nothing is posted (fail closed)"}
     _lgate = _REST_LANE_GATES[_lane]
     if _lgate is not None:
-        _lok, _lwhy = _lgate(risk, derive_key(p) or (p or {}).get("play_key"))
+        _lok, _lwhy = (_lgate(risk, derive_key(p) or (p or {}).get("play_key"), k12_league(p)) if _lgate is k12_gate
+                       else _lgate(risk, derive_key(p) or (p or {}).get("play_key")))   # Dec 12: 12K caps are per league
         if not _lok:
             registry.release_submission(_rkey, REST_CID)
             return {"status": "refused", "reason": _lwhy}
@@ -10729,20 +10742,28 @@ def main():
                 _U = float(p.get("k12_unit") or K12_UNIT) if _v2 else K12_UNIT
                 _fair_am = ent.get("price_after_fee")
                 _v2x = {}
-                _rest_only = _v2 and K12_V2_REST_ONLY   # Dec 12 switch, OFF unless Peter turns it on
+                # Dec 12: NHL is resting-only; NFL follows K12_V2_NFL_MODE (default take_then_rest)
+                _nhl = k12_league(p) == "NHL"
+                _rest_only = _v2 and ((_nhl and K12_V2_REST_ONLY) or (not _nhl and K12_V2_NFL_MODE == "rest_only"))
+                _ttr = _v2 and not _rest_only and not _nhl and K12_V2_NFL_MODE == "take_then_rest"
+                if _v2 and _nhl and not _rest_only:
+                    why.append("12K v2 NHL is resting-only (EXEC_12K_V2_REST_ONLY is off) - fail closed")
                 if _v2:
                     try:
-                        _rest_r = live_stake(int(_fair_am), _U if _rest_only else _U / 2.0)[0]
+                        _rest_r = live_stake(int(_fair_am), _U if (_rest_only or _ttr) else _U / 2.0)[0]
                         _v2x = {"k12_v2": True, "k12_tier": p.get("k12_tier"), "unit": _U, "rest_risk": _rest_r}
+                        if _ttr:
+                            _v2x["k12_ttr"] = True
                     except Exception:
                         why.append("12K v2: Pinnacle fair unreadable - fail closed")
+                # Dec 12 (Peter): a fresh Pinnacle quote is required at the moment of EVERY v2 order, take or bid
+                _fq = iso_t(p.get("k12_fair_utc"))
+                if _v2 and not why and (not _fq or (datetime.now(timezone.utc) - _fq).total_seconds() / 60.0
+                                        > K12_FAIR_MAX_AGE_AT_BID_MIN):
+                    why.append(f"12K v2: Pinnacle quote older than {K12_FAIR_MAX_AGE_AT_BID_MIN:g} min at the order "
+                               f"(or unreadable) - nothing placed this run, re-priced next run")
                 if _rest_only:
                     # no take leg: the whole unit rests at fair, and the cap is charged the full resting risk now
-                    _fq = iso_t(p.get("k12_fair_utc"))   # Dec 12: fresh Pinnacle quote required at the moment of the bid
-                    if not why and (not _fq or (datetime.now(timezone.utc) - _fq).total_seconds() / 60.0
-                                    > K12_FAIR_MAX_AGE_AT_BID_MIN):
-                        why.append(f"12K v2: Pinnacle quote older than {K12_FAIR_MAX_AGE_AT_BID_MIN:g} min at the bid "
-                                   f"(or unreadable) - no bid this run, re-priced next run")
                     if not why:
                         g_ok, g_why = k12_gate(_v2x["rest_risk"], lk, k12_league(p))
                         if not g_ok:
@@ -10752,8 +10773,10 @@ def main():
                                  if not why else {"go": False, "lane": "12k", "why": why})
                 elif not why and r["verdict"] == "WOULD PLACE" and r.get("lc"):
                     lc = r["lc"]
-                    lr, lw = live_stake(lc["shown"], _U / 2.0 if _v2 else K12_UNIT)   # v2: the take half; else $200
-                    _gate_r = (lr + _v2x["rest_risk"]) if _v2 else lr
+                    lr, lw = live_stake(lc["shown"], (_U if _ttr else _U / 2.0) if _v2 else K12_UNIT)   # v2 ttr: the whole unit
+                    # take_then_rest: the position is never more than ONE unit (take + the remainder resting at fair), so the
+                    # cap is charged the larger of the take risk and the full unit at fair; split: take half + rest half
+                    _gate_r = (max(lr, _v2x["rest_risk"]) if _ttr else (lr + _v2x["rest_risk"])) if _v2 else lr
                     g_ok, g_why = k12_gate(_gate_r, lk, k12_league(p))
                     if not g_ok:
                         why.append(g_why)

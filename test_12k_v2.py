@@ -5,7 +5,7 @@ under fair, 6 games and $1,000 a day, $1,000 cumulative-loss pause (fail closed)
 import os
 from datetime import datetime, timedelta, timezone
 
-for k in ("EXEC_12K_V2", "EXEC_12K_V2_FLAT", "EXEC_12K_V2_REST_ONLY", "EXEC_12K_NHL", "EXEC_12K_PAUSED", "EXEC_12K_DAILY_RISK", "EXEC_12K_MAX_PLAYS",
+for k in ("EXEC_12K_V2", "EXEC_12K_V2_FLAT", "EXEC_12K_V2_REST_ONLY", "EXEC_12K_V2_NFL_MODE", "EXEC_12K_NHL", "EXEC_12K_PAUSED", "EXEC_12K_DAILY_RISK", "EXEC_12K_MAX_PLAYS",
           "EXEC_12K_MIN_MONEY", "EXEC_12K_V2_TAKE_TOL"):
     os.environ.pop(k, None)
 os.environ["EXEC_12K_DAILY_RISK"], os.environ["EXEC_12K_MAX_PLAYS"] = "1200", "5"   # the old workflow values: void in v2
@@ -76,7 +76,11 @@ ck("first print only, first side stays", [s.get("side") for s in sel], ["Minneso
 
 print("3. the play dict and the legs")
 p = {"source": "12k", "k12_v2": True, "k12_tier": 3, "k12_unit": 300.0, "k12_fair": True}
-ck("TAKE leg tolerance: 10c under fair (not the 0c of the retired fair path)", ex.take_tol_cents(p, "novig"), 10)
+ck("TAKE tolerance: 0c - Pinnacle fair or better after fees (Peter, Dec 12 take_then_rest)", ex.take_tol_cents(p, "novig"), 0)
+import subprocess
+_sp = subprocess.run(["python3", "-c", "import executor as ex; print(ex.take_tol_cents({'source':'12k','k12_v2':True}, 'novig'))"],
+                     env=dict(os.environ, EXEC_12K_V2_NFL_MODE="split"), capture_output=True, text=True).stdout.split()
+ck("split mode (the Dec 11 50/50) keeps its 10c tolerance", _sp[-1:], ["10"])
 ck("retired fair path keeps 0c", ex.take_tol_cents({"source": "12k", "k12_fair": True}, "novig"), 0)
 r_take, w_take = ex.live_stake(-104, 150.0)
 r_rest, w_rest = ex.live_stake(-102, 150.0)
@@ -95,7 +99,8 @@ finally:
     ex.REST_BOOKS = _rb
 SRC = open(ex.__file__).read()
 ck("rest_bid budgets the WHOLE position for a v2 play", 'float(_lv_in.get("unit")) if _lv_in.get("k12_v2")' in SRC, True)
-ck("the daily cap is charged take + rest up front", '_gate_r = (lr + _v2x["rest_risk"]) if _v2 else lr' in SRC, True)
+ck("the daily cap is charged the whole position up front (split: take + rest; take_then_rest: one unit)",
+   '_gate_r = (max(lr, _v2x["rest_risk"]) if _ttr else (lr + _v2x["rest_risk"])) if _v2 else lr' in SRC, True)
 
 print("4. the $1,000 cumulative-loss pause - fail closed")
 def loss(doc, now=NOW):
@@ -113,7 +118,7 @@ ex.K12V2_PNL.clear()
 print("5. rest only (Peter, Dec 12 5:46 AM: drop the take leg) - ON by default; the lane itself stays PAUSED")
 ck("rest-only is ON by default (Peter, Dec 12)", ex.K12_V2_REST_ONLY, True)
 ck("...and the lane is still PAUSED by default", ex.K12_PAUSED and not ex.K12_LIVE, True)
-ck("rest-only sizes the resting bid on the FULL unit", '_rest_r = live_stake(int(_fair_am), _U if _rest_only else _U / 2.0)[0]' in SRC, True)
+ck("rest-only sizes the resting bid on the FULL unit", '_rest_r = live_stake(int(_fair_am), _U if (_rest_only or _ttr) else _U / 2.0)[0]' in SRC, True)
 ck("rest-only charges the day cap the full resting risk", 'g_ok, g_why = k12_gate(_v2x["rest_risk"], lk, k12_league(p))' in SRC, True)
 ck("rest-only never reaches the take block", 'if _rest_only:\n                    pass   # r["live"] already decided' in SRC, True)
 ex.px_live.LIVE, _rb = True, ex.REST_BOOKS
@@ -209,9 +214,40 @@ print("7. fresh Pinnacle quote at the bid (Peter, Dec 12 pre-launch)")
 ck("max quote age at the moment of the bid = 10 minutes", ex.K12_FAIR_MAX_AGE_AT_BID_MIN, 10.0)
 ck("the selected play carries when its Pinnacle quote was read", [x.get("k12_fair_utc") for x in nsel], [nodds()["updated_utc"]])
 ck("...and the play dict passes it to the bid", '"k12_fair_utc": x.get("k12_fair_utc")}' in SRC, True)
-ck("the resting branch refuses a quote older than the limit before the gate is asked",
+ck("the quote age is checked before any 12K gate is asked",
    SRC.index("> K12_FAIR_MAX_AGE_AT_BID_MIN") < SRC.index('g_ok, g_why = k12_gate(_v2x["rest_risk"], lk, k12_league(p))'), True)
-ck("an unreadable quote time refuses too", "if not why and (not _fq or" in SRC, True)
+ck("an unreadable quote time refuses too", "if _v2 and not why and (not _fq or" in SRC, True)
+
+print("8. NFL take_then_rest (Peter, Dec 12 7:05 AM) - take at fair or better after fees, rest the unfilled balance")
+ck("NFL mode default = take_then_rest", ex.K12_V2_NFL_MODE, "take_then_rest")
+r_full, w_full = ex.live_stake(-102, 100.0)
+lvt = {"go": True, "k12_v2": True, "k12_ttr": True, "unit": 100.0, "rest_risk": r_full, "risk": r_full}
+ex.px_live.LIVE, _rb = True, ex.REST_BOOKS
+try:
+    ex.REST_BOOKS = ex.REST_BOOKS or ["novig"]
+    full = dict(lvt, order={"status": "placed", "fills_read": True, "filled_stake": r_full})
+    ck("take filled the whole unit -> nothing rests (no duplicate exposure)", ex.rest_wanted({"live": full}), False)
+    none = dict(lvt, order={"status": "placed", "fills_read": True, "filled_stake": 0.0})
+    ck("take filled nothing -> the whole unit rests", ex.rest_wanted({"live": none}), True)
+    part = dict(lvt, order={"status": "placed", "fills_read": True, "filled_stake": 40.0})
+    ck("partial take -> rests", ex.rest_wanted({"live": part}), True)
+    ck("...only the unfilled balance", round(part.get("rest_risk"), 2), round(r_full - 40.0, 2))
+    run = dict(lvt, order={"status": "placed", "sent_to_runner": True, "asked_stake": r_full})
+    ck("take sent to the home runner (fill unknown) -> counted as filled, nothing rests", ex.rest_wanted({"live": run}), False)
+    ck("take errored -> nothing rests", ex.rest_wanted({"live": dict(lvt, order={"status": "error"})}), False)
+    nogo = dict({"go": False, "lane": "12k", "why": ["no live book has the alert number or better"]}, k12_v2=True, k12_ttr=True,
+                unit=100.0, rest_risk=r_full)
+    ck("no book at fair or better -> the whole unit rests at fair", ex.rest_wanted({"live": nogo, "books": {}, "verdict": "WOULD PLACE"}), True)
+finally:
+    ex.REST_BOOKS = _rb
+ck("take_then_rest takes the WHOLE unit, not half", 'live_stake(lc["shown"], (_U if _ttr else _U / 2.0) if _v2 else K12_UNIT)' in SRC, True)
+ck("...and the cap is charged ONE unit (the larger of take risk and the unit at fair), not take + rest",
+   '(max(lr, _v2x["rest_risk"]) if _ttr else (lr + _v2x["rest_risk"]))' in SRC, True)
+ck("NHL stays resting-only whatever the NFL mode", '_rest_only = _v2 and ((_nhl and K12_V2_REST_ONLY) or (not _nhl and K12_V2_NFL_MODE == "rest_only"))' in SRC, True)
+ck("a resting bid checks 12K caps for ITS league (NHL bids were checked on NFL's caps)",
+   '_lgate(risk, derive_key(p) or (p or {}).get("play_key"), k12_league(p)) if _lgate is k12_gate' in SRC, True)
+ck("the fresh-quote rule covers takes as well as bids",
+   SRC.index("at the order \"") > 0 if False else ("nothing placed this run, re-priced next run" in SRC), True)
 
 print(f"\n{len(OK)} passed, {len(BAD)} failed")
 raise SystemExit(1 if BAD else 0)
