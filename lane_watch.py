@@ -484,6 +484,35 @@ def k12_manual(now, odds, rows, holds, sent, k12_select=None):
     return msgs, keys[-60:]
 
 
+K12_PNL_STALE_H = 2.0   # the executor refuses at 3h; warn an hour before (two-in-a-row debounce adds one check)
+
+
+def _read_k12pnl():
+    """health/k12v2_pnl.json from the private registry, or "unreadable". None without a registry token (tests, local
+    runs): no check rather than a false alarm."""
+    if not (os.environ.get("REGISTRY_TOKEN") or "").strip():
+        return None
+    try:
+        import registry as rg
+        d, _why = rg.read_json("health/k12v2_pnl.json")
+        return d if isinstance(d, dict) else "unreadable"
+    except Exception:
+        return "unreadable"
+
+
+def k12_pnl_reasons(now, doc):
+    """Reasons the 12K v2 loss tracker would make the executor refuse every 12K order. Pure."""
+    if doc is None:
+        return []
+    t = tp(doc.get("updated_utc")) if isinstance(doc, dict) else None
+    if t is None:
+        return ["12K v2 loss tracker unreadable - the bot refuses every 12K order until it is read"]
+    age = (now - t).total_seconds() / 3600
+    if age > K12_PNL_STALE_H:
+        return [f"12K v2 loss tracker {age:.1f}h old - the bot refuses every 12K order at 3h until it refreshes"]
+    return []
+
+
 def collect(now, exec_logs=(), reg=None, files=None):
     """Read every input and return (status, conditions). exec_logs: the latest COMPLETED executor run logs, newest
     first. files: optional {name: parsed object} overrides, used by the simulations and tests."""
@@ -493,6 +522,14 @@ def collect(now, exec_logs=(), reg=None, files=None):
     logs = list(exec_logs or [])
     status = lane_status(now, get("odds_screen.json"), liq, get("board_move_status.json"), reg,
                          switches(logs[0] if logs else ""), f.get("_qualifying") if "_qualifying" in f else qualifying_today(now))
+    # Dec 12 (Peter, 4:04 PM "Fix everything"): the 12K v2 loss tracker went 5 hours stale (GitHub skipped its hourly
+    # job), the executor correctly refused every 12K order (Denver -2.5), and NOTHING alerted - the lane looked OK here.
+    # The lane is now UNABLE when the tracker the executor gates on is unreadable or past K12_PNL_STALE_H.
+    if "12K" in status and status["12K"]["state"] != "OFF":
+        r_ = k12_pnl_reasons(now, f["_k12pnl"] if "_k12pnl" in f else _read_k12pnl())
+        if r_:
+            status["12K"]["reasons"] += r_
+            status["12K"]["state"] = "UNABLE"
     lat = [int(x) for x in re.findall(r"BM1 flag-to-order: (-?\d+)s", "\n".join(logs[:2]))]
     if lat and "BM1" in status:   # Dec 10 (Peter, item 6): shown with the lane, measurement only
         status["BM1"]["judged"].append(f"flag-to-order {', '.join(f'{x}s' for x in lat)} (last two executor runs)")

@@ -164,5 +164,18 @@ ck("holding the OTHER side sends nothing (the bot would skip it too)", lw.k12_ma
 ck("a game not on the odds screen still alerts, saying so", "not on the odds screen yet" in
    lw.k12_manual(NOW, {"games": []}, [], [], [], k12_select=sel)[0][0][1], True)
 
+print("8. 12K v2 loss tracker freshness (Dec 12: 5 hours stale, every 12K order refused, nothing alerted)")
+_t = lambda h: (NOW - timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%SZ")
+ck("fresh tracker: no reason", lw.k12_pnl_reasons(NOW, {"updated_utc": _t(0.5)}), [])
+ck("2.5h old: a reason naming the age and the refusal",
+   bool(lw.k12_pnl_reasons(NOW, {"updated_utc": _t(2.5)})) and "2.5h old" in lw.k12_pnl_reasons(NOW, {"updated_utc": _t(2.5)})[0], True)
+ck("unreadable: a reason", bool(lw.k12_pnl_reasons(NOW, "unreadable")), True)
+ck("not checked (no token): no reason", lw.k12_pnl_reasons(NOW, None), [])
+_files = {"odds_screen.json": None, "liquidity/alerts.json": [], "liquidity-extra/alerts.json": [],
+          "board_move_status.json": None, "_qualifying": {}, "_k12pnl": {"updated_utc": _t(4)}}
+_st, _c = lw.collect(NOW, [], {}, files=_files)
+ck("collect: a stale tracker makes 12K UNABLE and raises LANE_UNABLE:12K",
+   (_st["12K"]["state"], any(k == "LANE_UNABLE:12K" and "loss tracker" in v for k, v in _c.items())), ("UNABLE", True))
+
 print(f"\nPASS {len(OK)}   FAIL {len(BAD)}")
 raise SystemExit(1 if BAD else 0)
