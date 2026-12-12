@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 12, 5:24 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 52.
+Updated Sat Dec 12, 5:29 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 52.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -73,7 +73,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 11 9:05AM | NHL | New York R vs Detroit | moneyline: Detroit | kalshi | $80k | -113 | ✅ novig,prophetx |  | +3.0c |  | L |
 | Dec 11 8:20AM | NCAAF | Navy vs Army: Spread | spread: Navy wins by over 2.5 points | kalshi | $36k | -117 |  |  | +0.0c |  | pending |
 | Dec 11 8:05AM | NHL | New York R vs Detroit: Spread | spread: NOT Detroit wins by over 1.5 goals | kalshi | $29k | -233 | ✅ novig |  | -2.0c |  | W |
-| Dec 11 7:11AM | NBA | Golden State vs Cleveland | moneyline: Cleveland | kalshi | $28k | -104 |  |  | +6.0c |  | pending |
+| Dec 11 7:11AM | NBA | Golden State vs Cleveland | moneyline: Cleveland | kalshi | $28k | -104 |  |  | +5.0c |  | pending |
 | Dec 11 5:25AM | NBA | San Antonio vs Boston | moneyline: Boston | kalshi | $216k | +117 |  |  | -4.0c | yes | W |
 | Dec 11 4:54AM | NHL | Calgary vs Philadelphia | moneyline: Philadelphia | kalshi | $28k | -178 |  |  | +3.0c | yes | W |
 | Dec 11 12:54AM | NBA | San Antonio Spurs @ Boston Celtics | moneyline: SAS (0) | novig | $39k | -125 |  |  | +2.5c |  | L |
