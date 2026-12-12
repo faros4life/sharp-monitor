@@ -1373,7 +1373,10 @@ NCS = {"risk": 0.0, "keys": set(), "known": False}
 # Dec 11, 2026 4:28 PM (Peter: "PAUSE 12K"): the original 12K strategy is paused IN CODE, whatever EXEC_12K_LIVE says, so
 # no new 12K order is placed. It stays paused until 12K v2 replaces it (approved 4:26 PM, after its verification gates).
 # EXEC_12K_PAUSED=off is only for the test suite and for v2's activation commit.
-K12_PAUSED = (os.environ.get("EXEC_12K_PAUSED") or "on").strip().lower() != "off"
+# Dec 12 (Peter: "Once Muse verifies, proceed with both leagues as configured" - Muse VERIFIED): 12K v2 is ACTIVE. The
+# ORIGINAL 12K stays disabled: with EXEC_12K_V2=off the lane defaults to PAUSED, so it can never run again by accident.
+_K12_V2_ENV = (os.environ.get("EXEC_12K_V2") or "on").strip().lower() != "off"
+K12_PAUSED = (os.environ.get("EXEC_12K_PAUSED") or ("off" if _K12_V2_ENV else "on")).strip().lower() != "off"
 K12_LIVE = ((os.environ.get("EXEC_12K_LIVE") or "off").strip().lower() == "on") and not K12_PAUSED   # money switch
 K12_UNIT = 200.0           # Peter, 28 Nov: "to win 200" - to win $200 at minus, risk $200 at plus,
                             # which is live_stake(shown, 200.0), the same basis as R1, NCS and Board.
@@ -10728,7 +10731,7 @@ def main():
                 r["entry"] = ent = p.get("k12_entry") or {}
                 trigger_first(r, ent)
                 lk = derive_key(p) or p["play_key"]
-                why = [] if K12_LIVE else ["12K PAUSED by Peter (Dec 11 4:28 PM) - v2 pending" if K12_PAUSED
+                why = [] if K12_LIVE else ["12K PAUSED (the original 12K is disabled; only v2 runs)" if K12_PAUSED
                                            else "12K lane not switched on (EXEC_12K_LIVE)"]
                 if manual_hold(lk):
                     why.append(f"{manual_hold(lk)} with Peter's manual bet (Bets manual note)")
