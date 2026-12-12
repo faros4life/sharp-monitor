@@ -277,3 +277,20 @@ def test_hr1_push_leads_with_minimum():
 if __name__ == "__main__" and "test_hr1_push_leads_with_minimum" not in globals().get("_RAN", ()):
     test_hr1_push_leads_with_minimum()
     print("test_hr1_push_leads_with_minimum ok")
+
+
+def test_hr1_play_alert_is_short_and_loud():
+    """Dec 12 (Peter: "You need to make those stand out. It's too much to read - we said clean up messages")."""
+    s = open("sharp_monitor.py").read()
+    i = s.index("if hr1_ok and hr1_first and _push:")
+    blk = s[i:s.index("else:", i)]
+    for need in ("HR1 BET NOW", "@ HARD ROCK", "anything else = NO BET", "UNVERIFIED", "bet_size(", "live=True",
+                 "rotating_light"):
+        assert need in blk, need
+    for gone in ("THIS IS AN ALERT, NOT A BET", "CHECK HARD ROCK LIVE BOARD", "TRIGGER SOURCE"):
+        assert gone not in blk, gone
+
+
+if __name__ == "__main__":
+    test_hr1_play_alert_is_short_and_loud()
+    print("test_hr1_play_alert_is_short_and_loud ok")
