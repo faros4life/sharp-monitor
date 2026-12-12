@@ -1399,6 +1399,10 @@ K12_V2_START = "2026-12-11"
 # still recorded on every play, so the gradient keeps being measured.
 K12_V2_FLAT = (os.environ.get("EXEC_12K_V2_FLAT") or "on").strip().lower() == "on"
 K12_V2_TAKE_TOL_CENTS = int(os.environ.get("EXEC_12K_V2_TAKE_TOL", "") or "10")
+# Dec 12 - REST-ONLY SWITCH, built on Peter's lean ("We want winning") but NOT his approval: OFF by default, so the
+# approved 50/50 stays in force. On: no take leg - the whole unit rests at Pinnacle fair (Novig / Kalshi, T-30), the
+# daily cap is charged the full resting risk up front, every other v2 rule unchanged. Turning it on needs Peter's yes.
+K12_V2_REST_ONLY = (os.environ.get("EXEC_12K_V2_REST_ONLY") or "off").strip().lower() == "on"
 K12_V2_LOSS_STOP = 1000.0
 K12_V2_PNL_MAX_AGE_H = 3.0
 K12_V2_TIERS = ((3, {"kalshi": 4881000.0, "novig": 227000.0, "prophetx": 89000.0}, 300.0),
@@ -1856,8 +1860,10 @@ def k12_plays(now):
         if x.get("k12_v2"):
             p["rules"] = dict(p["rules"], reason=(f"12K v2 tier {x.get('k12_tier')} (NFL, money on every book at or above "
                                                   f"the tier bar, first print 4-48h out): Pinnacle main spread, to win "
-                                                  f"${float(x.get('k12_unit') or 0):,.0f} - half taken at the best exchange "
-                                                  f"price (<= {K12_V2_TAKE_TOL_CENTS}c under fair), half resting at fair"))
+                                                  f"${float(x.get('k12_unit') or 0):,.0f} - "
+                                                  + ("all of it resting at fair (rest-only)" if K12_V2_REST_ONLY else
+                                                     f"half taken at the best exchange price (<= {K12_V2_TAKE_TOL_CENTS}c "
+                                                     f"under fair), half resting at fair")))
         if x.get("k12_fair") and not x.get("k12_v2"):
             p["rules"] = dict(p["rules"], reason=p["rules"]["reason"] + "; no spread print, so priced at Pinnacle's "
                                                    "no-vig fair - fair or better only, bid at fair if not there")
@@ -7811,6 +7817,9 @@ def rest_wanted(r):
         return False
     if r.get("books") is None:
         return False
+    if lv.get("lane") == "12k" and lv.get("k12_rest_only") is True:   # Dec 12 rest-only switch (OFF by default)
+        return r.get("verdict") == "WOULD PLACE" or (r.get("verdict") == "SKIP"
+                                                     and str(r.get("reason") or "").startswith("price:"))
     if r.get("verdict") == "WOULD PLACE":
         # Dec 6: a BM1 re-post round or late trigger is a bid by rule (its branch sets bm1_rest_only and says why)
         return lv.get("why") == ["no live book has the alert number or better"] or (
@@ -10663,20 +10672,32 @@ def main():
                 _U = float(p.get("k12_unit") or K12_UNIT) if _v2 else K12_UNIT
                 _fair_am = ent.get("price_after_fee")
                 _v2x = {}
+                _rest_only = _v2 and K12_V2_REST_ONLY   # Dec 12 switch, OFF unless Peter turns it on
                 if _v2:
                     try:
-                        _rest_r = live_stake(int(_fair_am), _U / 2.0)[0]
+                        _rest_r = live_stake(int(_fair_am), _U if _rest_only else _U / 2.0)[0]
                         _v2x = {"k12_v2": True, "k12_tier": p.get("k12_tier"), "unit": _U, "rest_risk": _rest_r}
                     except Exception:
                         why.append("12K v2: Pinnacle fair unreadable - fail closed")
-                if not why and r["verdict"] == "WOULD PLACE" and r.get("lc"):
+                if _rest_only:
+                    # no take leg: the whole unit rests at fair, and the cap is charged the full resting risk now
+                    if not why:
+                        g_ok, g_why = k12_gate(_v2x["rest_risk"], lk)
+                        if not g_ok:
+                            why.append(g_why)
+                    r["live"] = (dict({"go": False, "lane": "12k", "k12_rest_only": True,
+                                       "why": ["12K v2 REST ONLY: no take - resting bid at Pinnacle fair, full unit"]}, **_v2x)
+                                 if not why else {"go": False, "lane": "12k", "why": why})
+                elif not why and r["verdict"] == "WOULD PLACE" and r.get("lc"):
                     lc = r["lc"]
                     lr, lw = live_stake(lc["shown"], _U / 2.0 if _v2 else K12_UNIT)   # v2: the take half; else $200
                     _gate_r = (lr + _v2x["rest_risk"]) if _v2 else lr
                     g_ok, g_why = k12_gate(_gate_r, lk)
                     if not g_ok:
                         why.append(g_why)
-                if not why and r["verdict"] == "WOULD PLACE" and r.get("lc"):
+                if _rest_only:
+                    pass   # r["live"] already decided above: a resting bid or a refusal, never a take
+                elif not why and r["verdict"] == "WOULD PLACE" and r.get("lc"):
                     r["live"] = dict({"go": True, "book": lc["book"], "risk": lr, "to_win": lw, "am": lc["am"], "shown": lc["shown"],
                                       "line": lc["line"], "partial": lc["avail"] < lr, "px": lc, "ids": lc.get("ids") or {},
                                       "nfl": True, "lane": "12k", "unit": K12_UNIT}, **_v2x)
