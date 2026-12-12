@@ -1,6 +1,215 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-12T03:14:58Z",
+   "base_depth": 8068,
+   "best_price": 0.54,
+   "best_price_american": -117,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "novig",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.54,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 3,
+   "date": "2026-12-12",
+   "depth_by_book": {
+    "kalshi": {
+     "heavier_side": true,
+     "label": "Portland",
+     "price": 0.54,
+     "this_side": 102419
+    },
+    "novig": {
+     "new_other_side": 7171,
+     "new_this_side": 35110,
+     "other_side": 20867,
+     "other_side_all_levels": 35215,
+     "ratio": 1.1,
+     "this_side": 23701,
+     "this_side_all_levels": 40364
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Portland Trail Blazers",
+     "price": 0.5413,
+     "this_side": 6770
+    }
+   },
+   "ex_stats_alert": {
+    "openInterest": 135601.0,
+    "volume": 146701.0
+   },
+   "ex_stats_change": {
+    "openInterest": 0.0,
+    "volume": 0.0
+   },
+   "ex_stats_first": {
+    "openInterest": 135601.0,
+    "volume": 146701.0
+   },
+   "fade_price": 0.47,
+   "first_seen_utc": "2026-12-12T03:12:01Z",
+   "game": "Atlanta Hawks @ Portland Trail Blazers",
+   "game_surge_books": [
+    "novig"
+   ],
+   "game_x": 4.21,
+   "key": "novig|{\"market_id\": \"01a25df7-c959-7d62-9f4b-ba62e12c4333\", \"outcome_id\": \"01a25df7-c959-7d62-9f4b-ba7bee9ef320\"}",
+   "lead_min": 1425,
+   "league": "NBA",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 35110,
+   "new_x": 3.59,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 7970.879999999999,
+      "volume_24h_fp": 7289.9400000000005,
+      "volume_fp": 8332.14
+     },
+     "game_normal": 272366,
+     "game_x": 1.27,
+     "normal": 149322,
+     "now": 346852,
+     "type": "ML",
+     "x": 2.32
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 135601.0,
+      "volume": 146701.0
+     },
+     "game_normal": 9587,
+     "game_x": 4.21,
+     "normal": 9770,
+     "now": 40364,
+     "type": "ML",
+     "x": 4.13
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 5275,
+     "game_x": 1.29,
+     "normal": 3939,
+     "now": 6790,
+     "type": "ML",
+     "x": 1.72
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.54,
+   "price_american": -117,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.54,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -130
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -125
+    },
+    "betopenly": {
+     "point": null,
+     "price": -126
+    },
+    "betrivers": {
+     "point": null,
+     "price": -130
+    },
+    "bovada": {
+     "point": null,
+     "price": -125
+    },
+    "circasports": {
+     "point": null,
+     "price": -120
+    },
+    "draftkings": {
+     "point": null,
+     "price": -128
+    },
+    "fanatics": {
+     "point": null,
+     "price": -130
+    },
+    "fanduel": {
+     "point": null,
+     "price": -132
+    },
+    "kalshi": {
+     "point": null,
+     "price": -117
+    },
+    "limitless": {
+     "point": null,
+     "price": -127
+    },
+    "lowvig": {
+     "point": null,
+     "price": -123
+    },
+    "novig": {
+     "point": null,
+     "price": -117
+    },
+    "polymarket": {
+     "point": null,
+     "price": -117
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -117
+    },
+    "prophetx": {
+     "point": null,
+     "price": -118
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -129
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "market_id": "01a25df7-c959-7d62-9f4b-ba62e12c4333",
+    "outcome_id": "01a25df7-c959-7d62-9f4b-ba7bee9ef320"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "kalshi"
+   ],
+   "second_book_fresh": true,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Portland Trail Blazers",
+   "side_label": "POR (0)",
+   "size_x": 4.13,
+   "start_source": "odds",
+   "start_utc": "2026-12-13T03:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig"
+   ],
+   "teams": [
+    "Atlanta Hawks",
+    "Portland Trail Blazers"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-12T02:55:02Z",
    "base_depth": 7265,
    "best_price": 0.495,
@@ -175,7 +384,8 @@
      "price": -105
     }
    },
-   "pulled": false,
+   "pulled": true,
+   "pulled_utc": "2026-12-12T03:14:58Z",
    "ref": {
     "market_id": "01a25d53-51a4-7b31-b2c4-ae3b65ce01d4",
     "outcome_id": "01a25d53-51a4-7b31-b2c4-ae5568c6793f"
@@ -220,8 +430,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.64,
-   "clv_cents": 9.0,
+   "close_price": 0.57,
+   "clv_cents": 2.0,
    "confirmed_after_min": 13,
    "date": "2026-12-11",
    "depth_by_book": {
@@ -246,9 +456,9 @@
     "volume_fp": 26024.4
    },
    "ex_stats_close": {
-    "open_interest_fp": 104302.9,
+    "open_interest_fp": 104420.8,
     "volume_24h_fp": 123208.58,
-    "volume_fp": 138832.36
+    "volume_fp": 138950.26
    },
    "ex_stats_first": {
     "open_interest_fp": 74585.14,
@@ -291,7 +501,8 @@
    "price_rule": "fails_cap",
    "price_when_first_seen": 0.54,
    "prices_by_book": {},
-   "pulled": false,
+   "pulled": true,
+   "pulled_utc": "2026-12-12T03:14:58Z",
    "ref": {
     "kalshi_side": "no",
     "market_ticker": "KXNCAAFTOTAL-26DEC11MERMTST-55"
@@ -575,9 +786,9 @@
     "volume_fp": 427.21
    },
    "ex_stats_close": {
-    "open_interest_fp": 14420.45,
+    "open_interest_fp": 14421.939999999999,
     "volume_24h_fp": 15066.59,
-    "volume_fp": 15730.400000000001
+    "volume_fp": 15731.89
    },
    "ex_stats_first": {
     "open_interest_fp": 13223.3,
@@ -791,9 +1002,9 @@
     "volume_fp": 42.23
    },
    "ex_stats_close": {
-    "open_interest_fp": 42762.44,
+    "open_interest_fp": 42799.86,
     "volume_24h_fp": 43688.25,
-    "volume_fp": 47201.3
+    "volume_fp": 47238.72
    },
    "ex_stats_first": {
     "open_interest_fp": 40665.9,
@@ -1007,9 +1218,9 @@
     "volume_fp": 10.25
    },
    "ex_stats_close": {
-    "open_interest_fp": 7986.77,
+    "open_interest_fp": 7970.879999999999,
     "volume_24h_fp": 7289.9400000000005,
-    "volume_fp": 8312.15
+    "volume_fp": 8332.14
    },
    "ex_stats_first": {
     "open_interest_fp": 7549.08,
@@ -1208,8 +1419,8 @@
     "volume": 61295.0
    },
    "ex_stats_close": {
-    "openInterest": 1575096.0,
-    "volume": 1747032.0
+    "openInterest": 1588076.0,
+    "volume": 1760012.0
    },
    "ex_stats_first": {
     "openInterest": 1458572.0,
@@ -1411,9 +1622,9 @@
     "volume_fp": 166.59
    },
    "ex_stats_close": {
-    "open_interest_fp": 14835.11,
+    "open_interest_fp": 14986.77,
     "volume_24h_fp": 15719.82,
-    "volume_fp": 16290.46
+    "volume_fp": 16442.120000000003
    },
    "ex_stats_first": {
     "open_interest_fp": 10572.01,
@@ -1746,7 +1957,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 3,
+   "settle_tries": 4,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "San Antonio",
@@ -2011,9 +2222,9 @@
     "volume_fp": 10000.94
    },
    "ex_stats_close": {
-    "open_interest_fp": 78867.84,
+    "open_interest_fp": 78907.24,
     "volume_24h_fp": 50654.71,
-    "volume_fp": 85590.91
+    "volume_fp": 85630.31
    },
    "ex_stats_first": {
     "open_interest_fp": 52526.89,
@@ -2345,7 +2556,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 3,
+   "settle_tries": 4,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "San Antonio Spurs",
@@ -2607,9 +2818,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 15890.73,
+    "open_interest_fp": 15968.289999999999,
     "volume_24h_fp": 11722.14,
-    "volume_fp": 17160.69
+    "volume_fp": 17268.35
    },
    "ex_stats_first": {
     "open_interest_fp": 12889.08,
@@ -3079,7 +3290,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 3,
+   "settle_tries": 4,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Boston Celtics",
@@ -3288,7 +3499,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 3,
+   "settle_tries": 4,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "San Antonio Spurs",
@@ -3727,8 +3938,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.59,
-   "clv_cents": 0.0,
+   "close_price": 0.58,
+   "clv_cents": -1.0,
    "confirmed_after_min": 3,
    "date": "2026-12-12",
    "depth_by_book": {
@@ -3765,9 +3976,9 @@
     "volume_fp": 111.19
    },
    "ex_stats_close": {
-    "open_interest_fp": 254045.35000000003,
+    "open_interest_fp": 256673.56,
     "volume_24h_fp": 121159.16,
-    "volume_fp": 316752.17000000004
+    "volume_fp": 319546.53
    },
    "ex_stats_first": {
     "open_interest_fp": 203153.89,
@@ -3989,9 +4200,9 @@
     "volume_fp": 433.37
    },
    "ex_stats_close": {
-    "open_interest_fp": 67783.23000000001,
+    "open_interest_fp": 67975.28,
     "volume_24h_fp": 82794.70999999999,
-    "volume_fp": 92948.79999999999
+    "volume_fp": 93172.8
    },
    "ex_stats_first": {
     "open_interest_fp": 39225.36,
@@ -4331,7 +4542,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 3,
+   "settle_tries": 4,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Boston Celtics",
@@ -4758,7 +4969,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 3,
+   "settle_tries": 4,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Boston",
@@ -4792,8 +5003,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.42,
-   "clv_cents": 0.0,
+   "close_price": 0.43,
+   "clv_cents": 1.0,
    "confirmed_after_min": 3,
    "date": "2026-12-12",
    "depth_by_book": {
@@ -4830,9 +5041,9 @@
     "volume_fp": 257.57
    },
    "ex_stats_close": {
-    "open_interest_fp": 254045.35000000003,
+    "open_interest_fp": 256673.56,
     "volume_24h_fp": 121159.16,
-    "volume_fp": 316752.17000000004
+    "volume_fp": 319546.53
    },
    "ex_stats_first": {
     "open_interest_fp": 184781.68,
@@ -5620,9 +5831,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 40934.77,
+    "open_interest_fp": 40952.69,
     "volume_24h_fp": 29225.34,
-    "volume_fp": 46235.89
+    "volume_fp": 46253.81
    },
    "ex_stats_first": {
     "open_interest_fp": 23465.07,
@@ -5823,9 +6034,9 @@
     "volume_fp": 112.62
    },
    "ex_stats_close": {
-    "open_interest_fp": 1738.72,
+    "open_interest_fp": 1779.62,
     "volume_24h_fp": 1732.23,
-    "volume_fp": 1893.52
+    "volume_fp": 1934.42
    },
    "ex_stats_first": {
     "open_interest_fp": 581.78,
@@ -6435,9 +6646,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 40934.77,
+    "open_interest_fp": 40952.69,
     "volume_24h_fp": 29225.34,
-    "volume_fp": 46235.89
+    "volume_fp": 46253.81
    },
    "ex_stats_first": {
     "open_interest_fp": 21403.1,
@@ -6845,9 +7056,9 @@
     "volume_fp": 55.48
    },
    "ex_stats_close": {
-    "open_interest_fp": 166458.94,
+    "open_interest_fp": 166415.99,
     "volume_24h_fp": 179905.26,
-    "volume_fp": 183013.82
+    "volume_fp": 183345.71000000002
    },
    "ex_stats_first": {
     "open_interest_fp": 28208.96,
@@ -7131,7 +7342,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 3,
+   "settle_tries": 4,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Boston",
@@ -7566,7 +7777,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 3,
+   "settle_tries": 4,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "San Antonio Spurs",
@@ -7785,7 +7996,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 3,
+   "settle_tries": 4,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "San Antonio",
