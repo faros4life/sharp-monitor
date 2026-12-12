@@ -5,7 +5,7 @@ under fair, 6 games and $1,000 a day, $1,000 cumulative-loss pause (fail closed)
 import os
 from datetime import datetime, timedelta, timezone
 
-for k in ("EXEC_12K_V2", "EXEC_12K_V2_FLAT", "EXEC_12K_V2_REST_ONLY", "EXEC_12K_PAUSED", "EXEC_12K_DAILY_RISK", "EXEC_12K_MAX_PLAYS",
+for k in ("EXEC_12K_V2", "EXEC_12K_V2_FLAT", "EXEC_12K_V2_REST_ONLY", "EXEC_12K_NHL", "EXEC_12K_PAUSED", "EXEC_12K_DAILY_RISK", "EXEC_12K_MAX_PLAYS",
           "EXEC_12K_MIN_MONEY", "EXEC_12K_V2_TAKE_TOL"):
     os.environ.pop(k, None)
 os.environ["EXEC_12K_DAILY_RISK"], os.environ["EXEC_12K_MAX_PLAYS"] = "1200", "5"   # the old workflow values: void in v2
@@ -114,7 +114,7 @@ print("5. rest only (Peter, Dec 12 5:46 AM: drop the take leg) - ON by default; 
 ck("rest-only is ON by default (Peter, Dec 12)", ex.K12_V2_REST_ONLY, True)
 ck("...and the lane is still PAUSED by default", ex.K12_PAUSED and not ex.K12_LIVE, True)
 ck("rest-only sizes the resting bid on the FULL unit", '_rest_r = live_stake(int(_fair_am), _U if _rest_only else _U / 2.0)[0]' in SRC, True)
-ck("rest-only charges the day cap the full resting risk", 'g_ok, g_why = k12_gate(_v2x["rest_risk"], lk)' in SRC, True)
+ck("rest-only charges the day cap the full resting risk", 'g_ok, g_why = k12_gate(_v2x["rest_risk"], lk, k12_league(p))' in SRC, True)
 ck("rest-only never reaches the take block", 'if _rest_only:\n                    pass   # r["live"] already decided' in SRC, True)
 ex.px_live.LIVE, _rb = True, ex.REST_BOOKS
 try:
@@ -138,6 +138,72 @@ ck("EXEC_12K_V2_REST_ONLY=on turns it on, and the lane stays PAUSED", on[-2:], [
 off = subprocess.run(["python3", "-c", "import executor as ex; print(ex.K12_V2_REST_ONLY)"],
                      env=dict(os.environ, EXEC_12K_V2_REST_ONLY="off"), capture_output=True, text=True).stdout.split()
 ck("EXEC_12K_V2_REST_ONLY=off restores the 50/50 take+rest", off[-1:], ["False"])
+
+print("6. NHL on the same engine (Peter, Dec 12 6:01 AM: 'Add nhl not paper only') - own caps, own loss stop")
+def ntrig(side="Montreal Canadiens", hrs=10, market="moneyline", depth=None):
+    return {"alerted_utc": ISO(NOW - timedelta(hours=hrs)), "league": "NHL", "market": market, "book": "novig",
+            "game": "Montreal Canadiens vs Columbus Blue Jackets", "side": side, "side_label": side,
+            "teams": ["Montreal Canadiens", "Columbus Blue Jackets"], "start_utc": ISO(START), "price_american": -125,
+            "depth_by_book": depth or {"Novig": {"this_side": 4000}}}
+def nodds():
+    g = {"lg": "NHL", "away": "Montreal Canadiens", "home": "Columbus Blue Jackets", "start": ISO(START),
+         "books": {"pinnacle": {"s": {"Montreal Canadiens": [-1.5, 203], "Columbus Blue Jackets": [1.5, -242]}}},
+         "fair": {"s": {"Montreal Canadiens": [-1.5, 214]}}}
+    return {"updated_utc": ISO(NOW - timedelta(minutes=3)), "games": [g]}
+ck("NHL is ON by default", ex.K12_NHL, True)
+ck("any NHL moneyline money alert qualifies (no size bar)", ex.k12_qualifies(ntrig()), True)
+ck("an NHL spread or total print does not trigger", ex.k12_qualifies(ntrig(market="spread")), False)
+ck("NHL has no tier: tier 0, $100 to win", ex.k12_tier(ntrig()), (0, 100.0))
+ck("NFL still needs $25k on every book", ex.k12_qualifies(trig(5e6, 24999, 90e3)), False)
+nsel, _ = ex.k12_select([ntrig()], NOW, nodds())
+ck("NHL play = the money's side of Pinnacle's main puck line at fair",
+   [(x["league"], x["side"], x["market"], x["line"], x["price_american"], x["k12_unit"], x["k12_tier"]) for x in nsel],
+   [("NHL", "Montreal Canadiens", "spread", -1.5, 214, 100.0, 0)])
+nsel2, _ = ex.k12_select([ntrig(), ntrig(side="Columbus Blue Jackets", hrs=9)], NOW, nodds())
+ck("NHL: first alert per game, first side only", len(nsel2), 1)
+ck("NHL first print outside 4-48h is not played", ex.k12_select([ntrig(hrs=-26)], NOW, nodds())[0], [])
+nm, _ = ex.k12_select([ntrig()], NOW, odds())   # an NFL-only screen: no Pinnacle puck line -> a MISS, never a guess
+ck("no Pinnacle puck line on the screen -> no NHL play", nm, [])
+ck("league of a ledger key", (ex.k12_league("12k|NHL|2026-12-13|x"), ex.k12_league("NFL|2026-12-13|x")), ("NHL", "NFL"))
+ck("NHL plays are tagged [12K v2 NHL]", ex.src_tag({"source": "12k", "k12_v2": True, "sport": "NHL"}), "[12K v2 NHL] ")
+_um = ex._unit_ledger_mode
+try:
+    ex._unit_ledger_mode = lambda: "on"
+    ex.K12V2_PNL.clear(); ex.K12V2_PNL["doc"] = {"pnl": 0.0, "pnl_by_league": {"NFL": 0.0, "NHL": 0.0}, "updated_utc": fresh}
+    ex.K12.update(risk=1000.0, keys={f"k{i}" for i in range(6)}, known=True)
+    ex.K12N.update(risk=0.0, keys=set(), known=True)
+    ck("NFL at its caps does not block NHL (separate caps)", (ex.k12_gate(102.0, "n1", "NFL")[0], ex.k12_gate(102.0, "n1", "NHL")[0]), (False, True))
+    ex.K12.update(risk=0.0, keys=set()); ex.K12N.update(risk=950.0, keys={"a"})
+    ck("NHL's own $1,000 day cap", (ex.k12_gate(102.0, "n2", "NHL")[0], ex.k12_gate(102.0, "n2", "NFL")[0]), (False, True))
+    ex.K12N.update(risk=0.0, keys={f"k{i}" for i in range(6)})
+    ck("NHL's own 6-game cap", ex.k12_gate(102.0, "n3", "NHL")[0], False)
+    ex.K12N.update(risk=0.0, keys=set(), known=False)
+    ck("NHL exposure unknown -> NHL refuses", ex.k12_gate(102.0, "n4", "NHL")[0], False)
+    ex.K12N["known"] = True
+    def lossl(doc, lg):
+        ex.K12V2_PNL.clear(); ex.K12V2_PNL["doc"] = doc
+        return ex.k12v2_loss_ok(NOW, lg)[0]
+    ck("NFL down $1,000 stops NFL only", (lossl({"pnl": -1000.0, "pnl_by_league": {"NFL": -1000.0, "NHL": 0.0}, "updated_utc": fresh}, "NFL"),
+                                          lossl({"pnl": -1000.0, "pnl_by_league": {"NFL": -1000.0, "NHL": 0.0}, "updated_utc": fresh}, "NHL")), (False, True))
+    ck("NHL down $1,000 stops NHL only", (lossl({"pnl": -1000.0, "pnl_by_league": {"NFL": 0.0, "NHL": -1000.0}, "updated_utc": fresh}, "NHL"),
+                                          lossl({"pnl": -1000.0, "pnl_by_league": {"NFL": 0.0, "NHL": -1000.0}, "updated_utc": fresh}, "NFL")), (False, True))
+    ck("ledger not split yet -> NHL refuses, NFL reads the total", (lossl({"pnl": 0.0, "updated_utc": fresh}, "NHL"),
+                                                                    lossl({"pnl": 0.0, "updated_utc": fresh}, "NFL")), (False, True))
+    ck("split ledger missing the NHL line -> NHL refuses", lossl({"pnl": 0.0, "pnl_by_league": {"NFL": 0.0}, "updated_utc": fresh}, "NHL"), False)
+    # in-run charging: an NHL play charges NHL's caps, not NFL's
+    ex.K12.update(risk=0.0, keys=set(), known=True); ex.K12N.update(risk=0.0, keys=set(), known=True)
+    _pl = {"source": "12k", "sport": "NHL", "play_key": "12k|NHL|2026-12-13|Montreal Canadiens vs Columbus Blue Jackets|x",
+           "game": "Montreal Canadiens vs Columbus Blue Jackets", "bet": "Montreal Canadiens -1.5 (+214)", "start_utc": ISO(START)}
+    _amt = ex.lane_consume(_pl, {"live": {"rest": {"status": "placed", "asked_stake": 46.73, "book": "novig"}}})
+    ck("an NHL resting bid charges K12N, never K12", (round(ex.K12N["risk"], 2) > 0, ex.K12["risk"]), (True, 0.0))
+finally:
+    ex._unit_ledger_mode = _um
+    ex.K12V2_PNL.clear()
+    ex.K12.update(risk=0.0, keys=set(), known=False); ex.K12N.update(risk=0.0, keys=set(), known=False)
+offn = subprocess.run(["python3", "-c", "import executor as ex; print(ex.K12_NHL, ex.k12_qualifies({'league':'NHL','market':'moneyline','price_american':-120}))"],
+                      env=dict(os.environ, EXEC_12K_NHL="off"), capture_output=True, text=True).stdout.split()
+ck("EXEC_12K_NHL=off -> NHL never triggers", offn[-2:], ["False", "False"])
+ck("NHL rides the same pause: the lane is still PAUSED", (ex.K12_PAUSED, ex.K12_LIVE), (True, False))
 
 print(f"\n{len(OK)} passed, {len(BAD)} failed")
 raise SystemExit(1 if BAD else 0)

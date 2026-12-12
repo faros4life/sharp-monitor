@@ -1427,6 +1427,26 @@ def k12_band(lead_min):
     return "under 4h" if h < 4 else "4-12h" if h < 12 else "12-24h" if h < 24 else "24-48h" if h < 48 else "48h+"
 K12_LEAGUE = "NFL"
 K12 = {"risk": 0.0, "keys": set(), "known": False}
+# Dec 12 (Peter, 6:01 AM: "Add nhl not paper only"): 12K v2 NHL on the same engine. Trigger = ANY NHL moneyline money
+# alert (the $25k bars found 1 NHL game in the backtest); bet = the money's side of Pinnacle's main puck line, resting at
+# fair only, $100 to win. Its OWN caps (6 games, $1,000 risk a day) and its OWN $1,000 loss stop, tracked separately
+# from NFL: K12N is NHL's exposure, filled from the same ledger by the key's league. Rides the same K12_PAUSED switch.
+K12_NHL = (os.environ.get("EXEC_12K_NHL") or "on").strip().lower() == "on"
+K12N = {"risk": 0.0, "keys": set(), "known": False}
+
+
+def k12_league(x):
+    """'NFL' / 'NHL' for a row, play or ledger key; '' otherwise."""
+    if isinstance(x, str):
+        lg = lane_strip(x).split("|")[0] if x else ""
+    else:
+        lg = (x or {}).get("league") or (x or {}).get("sport") or ""
+    return str(lg).strip().upper()
+
+
+def k12_state(league):
+    """The exposure dict a 12K league is capped on: NHL has its own, everything else is NFL's."""
+    return K12N if str(league or "").strip().upper() == "NHL" else K12
 
 
 K12_TRIGGER_BOOKS = ("kalshi", "novig", "prophetx")
@@ -1480,14 +1500,20 @@ def k12_qualifies(x):
     silently matches nothing is the failure that looks like "no plays today"."""
     if not isinstance(x, dict):
         return False
-    return (str(x.get("league") or "").strip().upper() == K12_LEAGUE
+    lg = str(x.get("league") or "").strip().upper()
+    if K12_V2 and K12_NHL and lg == "NHL":   # Dec 12: any NHL moneyline money alert (as backtested, U2)
+        return x.get("market") == "moneyline" and x.get("price_american") is not None
+    return (lg == K12_LEAGUE
             and x.get("price_american") is not None
             and k12_trigger_ok(x))
 
 
 def k12_tier(x):
     """(tier, to_win) for a 12K v2 trigger row: the HIGHEST tier whose bar this print clears on EVERY book, or (None, None).
-    Flat fallback (EXEC_12K_V2_FLAT=on): the tier is still recorded, the size is $100."""
+    Flat fallback (EXEC_12K_V2_FLAT=on): the tier is still recorded, the size is $100.
+    NHL (Dec 12) has no size bar: tier 0, $100 to win."""
+    if str((x or {}).get("league") or "").strip().upper() == "NHL":
+        return 0, 100.0
     for tier, bars, unit in K12_V2_TIERS:
         if all(k12_book_depth(x, b) >= bars[b] for b in K12_TRIGGER_BOOKS):
             return tier, (100.0 if K12_V2_FLAT else unit)
@@ -1681,11 +1707,12 @@ def k12_fair_spread(x, odds, now):
     teams = [t for t in (x.get("teams") or []) if t]
     if not st or len(teams) != 2 or not side:
         return None, "trigger teams or start unreadable"
-    tk = lambda v: lm.toks(str(v or ""), "NFL")
+    lg = str(x.get("league") or "NFL").strip().upper()   # Dec 12: NHL rides the same path (Pinnacle main puck line)
+    tk = lambda v: lm.toks(str(v or ""), lg)
     g = None
     for c in odds.get("games") or []:
         cs = iso_t(c.get("start"))
-        if c.get("lg") != "NFL" or not cs or abs((cs - st).total_seconds()) > 6 * 3600:
+        if c.get("lg") != lg or not cs or abs((cs - st).total_seconds()) > 6 * 3600:
             continue
         names = [c.get("away"), c.get("home")]
         if all(any(tk(t) & tk(n) for n in names) for t in teams):
@@ -1858,8 +1885,9 @@ def k12_plays(now):
              # Dec 11: 12K v2 - tier and the WHOLE position's to-win (take half + rest half)
              "k12_v2": bool(x.get("k12_v2")), "k12_tier": x.get("k12_tier"), "k12_unit": x.get("k12_unit")}
         if x.get("k12_v2"):
-            p["rules"] = dict(p["rules"], reason=(f"12K v2 tier {x.get('k12_tier')} (NFL, money on every book at or above "
-                                                  f"the tier bar, first print 4-48h out): Pinnacle main spread, to win "
+            _trig = ("NHL, any moneyline money alert" if str(x.get("league")).upper() == "NHL"
+                     else f"NFL tier {x.get('k12_tier')}, money on every book at or above the tier bar")
+            p["rules"] = dict(p["rules"], reason=(f"12K v2 ({_trig}, first print 4-48h out): Pinnacle main spread, to win "
                                                   f"${float(x.get('k12_unit') or 0):,.0f} - "
                                                   + ("all of it resting at fair (rest-only)" if K12_V2_REST_ONLY else
                                                      f"half taken at the best exchange price (<= {K12_V2_TAKE_TOL_CENTS}c "
@@ -1890,7 +1918,7 @@ def k12_plays(now):
 K12V2_PNL = {}
 
 
-def k12v2_loss_ok(now=None):
+def k12v2_loss_ok(now=None, league="NFL"):
     """(ok, why): 12K v2's $1,000 cumulative-loss pause (Peter, Dec 11). Read once per run from the private registry's
     health/k12v2_pnl.json (written by k12v2_pnl.py from every graded v2 order). Unreadable, missing or older than
     K12_V2_PNL_MAX_AGE_H refuses - the pause can never be skipped by a broken grader."""
@@ -1902,18 +1930,30 @@ def k12v2_loss_ok(now=None):
         except Exception as ex:
             K12V2_PNL["doc"] = {"_error": type(ex).__name__}
     d = K12V2_PNL["doc"] or {}
+    lg = str(league or "NFL").strip().upper()
     if d.get("_error") or not isinstance(d.get("pnl"), (int, float)):
         return False, "12K v2 loss ledger unreadable - refusing (the $1,000 pause cannot be checked)"
+    # Dec 12: each league has its own $1,000 stop. pnl_by_league is written by k12v2_pnl.py; a league missing from it
+    # refuses (NHL until the grader's first run), except NFL on a pre-split file, where the total WAS NFL.
+    byl = d.get("pnl_by_league")
+    if isinstance(byl, dict):
+        if not isinstance(byl.get(lg), (int, float)):
+            return False, f"12K v2 {lg} loss ledger has no {lg} line - refusing (the $1,000 pause cannot be checked)"
+        pnl_lg = float(byl[lg])
+    elif lg == "NFL":
+        pnl_lg = float(d["pnl"])
+    else:
+        return False, f"12K v2 loss ledger not split by league yet - {lg} refuses (the $1,000 pause cannot be checked)"
     t = iso_t(d.get("updated_utc"))
     if not t or (now - t).total_seconds() > K12_V2_PNL_MAX_AGE_H * 3600:
         return False, "12K v2 loss ledger stale - refusing (the $1,000 pause cannot be checked)"
-    if float(d["pnl"]) <= -K12_V2_LOSS_STOP + 1e-9:
-        return False, (f"12K v2 PAUSED: cumulative result {float(d['pnl']):+,.2f} has reached the "
-                       f"${K12_V2_LOSS_STOP:,.0f} loss stop (Peter, Dec 11)")
+    if pnl_lg <= -K12_V2_LOSS_STOP + 1e-9:
+        return False, (f"12K v2 {lg} PAUSED: cumulative result {pnl_lg:+,.2f} has reached the "
+                       f"${K12_V2_LOSS_STOP:,.0f} loss stop (Peter, Dec 11; per league since Dec 12)")
     return True, "ok"
 
 
-def k12_gate(risk, key=None):
+def k12_gate(risk, key=None, league="NFL"):
     """(ok, why) for ONE 12K order of `risk` dollars. Fail closed, and identical in shape to
     ncs_gate, r1_gate and board_gate: unknown exposure, the play cap, an unreadable or zero risk, or
     the daily risk limit all refuse.
@@ -1934,15 +1974,16 @@ def k12_gate(risk, key=None):
     if _unit_ledger_mode() != "on":
         return False, (f"12K needs the shared unit ledger enforced (EXEC_UNIT_LEDGER is "
                        f"'{_unit_ledger_mode()}', not 'on') - fail closed")
-    if not K12["known"]:
+    S, lg = k12_state(league), str(league or "NFL").strip().upper()   # Dec 12: NHL capped on its own K12N
+    if not S["known"]:
         return False, "12K exposure unknown this run (ledger unreadable) - fail closed"
     if K12_V2:
-        ok, why = k12v2_loss_ok()
+        ok, why = k12v2_loss_ok(league=lg)
         if not ok:
             return False, why
-    n = len(K12["keys"]) + (0 if (key and key in K12["keys"]) else 1)
+    n = len(S["keys"]) + (0 if (key and key in S["keys"]) else 1)
     if n > K12_MAX_PLAYS:
-        return False, (f"12K play cap: {len(K12['keys'])} already submitted or resting today "
+        return False, (f"12K {lg} play cap: {len(S['keys'])} already submitted or resting today "
                        f"(ET), cap {K12_MAX_PLAYS}")
     try:
         risk = float(risk or 0)
@@ -1950,11 +1991,11 @@ def k12_gate(risk, key=None):
         return False, "12K order risk unreadable - fail closed"
     if risk <= 0:
         return False, "12K order risk is zero - fail closed"
-    if K12["risk"] + risk > K12_DAILY_RISK + 1e-9:
-        return False, (f"12K daily risk limit: ${K12['risk']:,.2f} already at risk today (ET) + "
+    if S["risk"] + risk > K12_DAILY_RISK + 1e-9:
+        return False, (f"12K {lg} daily risk limit: ${S['risk']:,.2f} already at risk today (ET) + "
                        f"${risk:,.2f} would exceed ${K12_DAILY_RISK:,.0f}")
-    return True, (f"ok (12K today: {len(K12['keys'])}/{K12_MAX_PLAYS} plays, "
-                  f"${K12['risk']:,.2f}/${K12_DAILY_RISK:,.0f} at risk)")
+    return True, (f"ok (12K {lg} today: {len(S['keys'])}/{K12_MAX_PLAYS} plays, "
+                  f"${S['risk']:,.2f}/${K12_DAILY_RISK:,.0f} at risk)")
 
 
 # ---------------------------------------------------------------- BM1 (Board + Move, bot lane)
@@ -3188,6 +3229,8 @@ def lane_report(results):
             # live and unwatched, which is the condition strategy_registry's own note warns about.
             ("12k", "12K (NFL three-book ML depth)", K12_UNIT, K12_MAX_PLAYS, K12_DAILY_RISK, K12, K12_LIVE),
             ("bm1", "BM1 (Board + Move, fair or better)", BM1_UNIT, BM1_MAX_PLAYS, BM1_DAILY_RISK, BM1, BM1_LIVE)):
+        if lane == "12k" and K12_V2:
+            name = "12K v2 NFL" + (" + NHL (caps shown are NFL's; NHL's are listed below)" if K12_NHL else "")
         rs = [r for r in results if (r.get("play") or {}).get("source") == lane
               or (lane == "rules" and (r.get("play") or {}).get("source") in (None, "muse", "rules"))]
         placed = [r for r in rs if ((r.get("live") or {}).get("order") or {}).get("status") == "placed"]
@@ -3198,6 +3241,9 @@ def lane_report(results):
             line += ("  |  today: " + (f"{len(store['keys'])}/{cap} plays, ${store['risk']:,.2f}/${lim:,.0f}"
                                        if store["known"] else "exposure UNKNOWN (fail closed)"))
         out.append(line)
+        if lane == "12k" and K12_V2 and K12_NHL:   # Dec 12: NHL has its own caps - show them, never folded into NFL's
+            out.append("  12K v2 NHL caps today: " + (f"{len(K12N['keys'])}/{cap} plays, ${K12N['risk']:,.2f}/${lim:,.0f}"
+                                                      if K12N["known"] else "exposure UNKNOWN (fail closed)"))
     out.append(f"  Global stop (all lanes together): ${px_live.DAILY_STOP:,.0f}; per-order guard "
                f"${px_live.MAX_ORDER:,.0f}. Each lane's own limit applies ON TOP of it.")
     return "\n".join(out)
@@ -4776,7 +4822,8 @@ def src_tag(p):
             else "[R1] " if p.get("source") == "r1"
             else "[NCS] " if p.get("source") == "ncs"
             else "[DOGS] " if p.get("source") == "dogs"
-            else (f"[12K v2 T{p.get('k12_tier')}] " if p.get("k12_v2") else "[12K] ") if p.get("source") == "12k"   # Nov 28: absent, a 12K push carried NO lane tag
+            else ((("[12K v2 NHL] " if k12_league(p) == "NHL" else f"[12K v2 T{p.get('k12_tier')}] ") if p.get("k12_v2")
+                   else "[12K] ")) if p.get("source") == "12k"   # Nov 28: absent, a 12K push carried NO lane tag
             else "[BM1] " if p.get("source") == "bm1"
             else "[Lane 2 dry run] " if p.get("source") == "lane2"
             else ("[Muse] " if SOURCE == "both" else ""))
@@ -5288,13 +5335,14 @@ def _account_rows(rows, graded, ids, seen_oids, _intents, _confirmed):
                     NCS["risk"] += (max(float(fs_n or 0), float(lo.get("asked_stake") or 0))
                                     if (is_rest or fs_n is None) else float(fs_n))
             if row.get("source") == "12k" and d_et in (None, datetime.now(lm.ET).date()):   # same rules again
+                _K = k12_state(k12_league(row.get("key") or ""))   # Dec 12: NHL rows count against NHL's own caps
                 if row.get("key"):
-                    K12["keys"].add(row["key"])
-                    K12["keys"].add(lane_strip(row["key"]))
+                    _K["keys"].add(row["key"])
+                    _K["keys"].add(lane_strip(row["key"]))
                 if graded.get(row.get("key")) not in ("W", "P"):
                     fs_a = _acct_fill(lo)
-                    K12["risk"] += (max(float(fs_a or 0), float(lo.get("asked_stake") or 0))
-                                     if (is_rest or fs_a is None) else float(fs_a))
+                    _K["risk"] += (max(float(fs_a or 0), float(lo.get("asked_stake") or 0))
+                                    if (is_rest or fs_a is None) else float(fs_a))
             if row.get("source") == "bm1" and d_et in (None, datetime.now(lm.ET).date()):   # same rules again
                 if row.get("key"):
                     BM1["keys"].add(row["key"])
@@ -5404,6 +5452,8 @@ def lane_consume(p, r):
     if not attr:
         return 0.0            # Lane 1 and any unresolved lane have no lane-specific capacity
     state = globals().get(attr)
+    if lane == "12k":
+        state = k12_state(k12_league(p))   # Dec 12: an NHL 12K play charges NHL's own caps
     if not isinstance(state, dict):
         return 0.0
     legs = [(False, lv.get("order")), (True, lv.get("rest"))]
@@ -5583,6 +5633,7 @@ def _bot_orders_finish(M, ids, _intents, _confirmed, from_store=False):
     NCS["known"] = True     # ...and today's NCS exposure
     DOGS["known"] = True    # ...and today's DOGS exposure
     K12["known"] = True    # ...and today's 12K exposure
+    K12N["known"] = True   # ...NHL's too (Dec 12), read from the same rows
     BM1["known"] = True    # ...and today's BM1 exposure
     return ids
 
@@ -10682,7 +10733,7 @@ def main():
                 if _rest_only:
                     # no take leg: the whole unit rests at fair, and the cap is charged the full resting risk now
                     if not why:
-                        g_ok, g_why = k12_gate(_v2x["rest_risk"], lk)
+                        g_ok, g_why = k12_gate(_v2x["rest_risk"], lk, k12_league(p))
                         if not g_ok:
                             why.append(g_why)
                     r["live"] = (dict({"go": False, "lane": "12k", "k12_rest_only": True,
@@ -10692,7 +10743,7 @@ def main():
                     lc = r["lc"]
                     lr, lw = live_stake(lc["shown"], _U / 2.0 if _v2 else K12_UNIT)   # v2: the take half; else $200
                     _gate_r = (lr + _v2x["rest_risk"]) if _v2 else lr
-                    g_ok, g_why = k12_gate(_gate_r, lk)
+                    g_ok, g_why = k12_gate(_gate_r, lk, k12_league(p))
                     if not g_ok:
                         why.append(g_why)
                 if _rest_only:

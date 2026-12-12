@@ -249,7 +249,8 @@ ok("LANE_STATE maps it, so lane_consume charges it", ex.LANE_STATE.get("12k") ==
 ok("LANE_NAME maps it, so reports and notifications name it", ex.LANE_NAME.get("12k") == "12K")
 ok("unit_for knows it", ex.unit_for("12k") == 200.0)
 ok("the exposure snapshot reads it", 'row.get("source") == "12k"' in SRC and 'K12["known"] = True' in SRC)
-ok("the snapshot stores both key spellings (item 3)", 'K12["keys"].add(lane_strip(row["key"]))' in SRC)
+ok("the snapshot stores both key spellings (item 3)",   # Dec 12: via _K = k12_state(league), so NHL keeps its own set
+   'K12["keys"].add(lane_strip(row["key"]))' in SRC or '_K["keys"].add(lane_strip(row["key"]))' in SRC)
 ok("there is exactly ONE dispatch branch for it", SRC.count('elif p.get("source") == "12k":') == 1)
 _rg = SRC.split("_REST_LANE_GATES = ")[1].split("}")[0]
 ok("RESTS: registered in _REST_LANE_GATES, with its OWN gate",
