@@ -1684,6 +1684,10 @@ K12_MISSES = []   # Dec 9: the trigger rows behind K12_MISS, for the lane watch'
 K12_FAIR_SRC = "Pinnacle fair (no spread print)"
 K12_FAIR_N = [0]
 K12_FAIR_MAX_AGE_MIN = 20.0
+# Dec 12 (Peter, pre-launch: "require a fresh Pinnacle quote before placing each bid"): a 12K v2 resting bid is placed
+# only if the Pinnacle quote its price came from is at most this old AT THE MOMENT OF PLACING (the screen refreshes about
+# every 5 minutes, so 10 allows one missed refresh). Older -> no bid this run; the next run re-prices it.
+K12_FAIR_MAX_AGE_AT_BID_MIN = float(os.environ.get("EXEC_12K_FAIR_AT_BID_MIN") or "10")
 ODDS_SCREEN = os.environ.get("EXEC_ODDS_SCREEN", "") or "odds_screen.json"
 
 
@@ -1734,7 +1738,8 @@ def k12_fair_spread(x, odds, now):
         return None, "fair unreadable"
     if abs(fp) < 100:
         return None, "fair unreadable"
-    return dict(x, market="spread", line=ln, price_american=fp, book="pinnacle", k12_fair=True), None
+    return dict(x, market="spread", line=ln, price_american=fp, book="pinnacle", k12_fair=True,
+                k12_fair_utc=odds.get("updated_utc")), None
 
 
 def k12_select(rows, now, odds=None):
@@ -1883,7 +1888,8 @@ def k12_plays(now):
              # Dec 9: priced at Pinnacle fair because no spread print existed - zero take tolerance (take_tol_cents)
              "k12_fair": bool(x.get("k12_fair")),
              # Dec 11: 12K v2 - tier and the WHOLE position's to-win (take half + rest half)
-             "k12_v2": bool(x.get("k12_v2")), "k12_tier": x.get("k12_tier"), "k12_unit": x.get("k12_unit")}
+             "k12_v2": bool(x.get("k12_v2")), "k12_tier": x.get("k12_tier"), "k12_unit": x.get("k12_unit"),
+             "k12_fair_utc": x.get("k12_fair_utc")}   # Dec 12: when the Pinnacle quote was read - checked again at the bid
         if x.get("k12_v2"):
             _trig = ("NHL, any moneyline money alert" if str(x.get("league")).upper() == "NHL"
                      else f"NFL tier {x.get('k12_tier')}, money on every book at or above the tier bar")
@@ -10732,6 +10738,11 @@ def main():
                         why.append("12K v2: Pinnacle fair unreadable - fail closed")
                 if _rest_only:
                     # no take leg: the whole unit rests at fair, and the cap is charged the full resting risk now
+                    _fq = iso_t(p.get("k12_fair_utc"))   # Dec 12: fresh Pinnacle quote required at the moment of the bid
+                    if not why and (not _fq or (datetime.now(timezone.utc) - _fq).total_seconds() / 60.0
+                                    > K12_FAIR_MAX_AGE_AT_BID_MIN):
+                        why.append(f"12K v2: Pinnacle quote older than {K12_FAIR_MAX_AGE_AT_BID_MIN:g} min at the bid "
+                                   f"(or unreadable) - no bid this run, re-priced next run")
                     if not why:
                         g_ok, g_why = k12_gate(_v2x["rest_risk"], lk, k12_league(p))
                         if not g_ok:
