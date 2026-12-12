@@ -1,6 +1,217 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-12T19:50:22Z",
+   "base_depth": 61419,
+   "best_price": 0.6597,
+   "best_price_american": -194,
+   "best_price_book": "prophetx",
+   "bid_improved": false,
+   "bid_improved_at_pending": true,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.65,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-12",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 28702,
+     "new_this_side": 100433,
+     "other_side": 22181,
+     "other_side_all_levels": 64276,
+     "ratio": 2.2,
+     "this_side": 48006,
+     "this_side_all_levels": 162287
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "CP (0)",
+     "price": 0.66,
+     "this_side": 11114
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Cal Poly",
+     "price": 0.6552,
+     "this_side": 5088
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 15856.27,
+    "volume_24h_fp": 14640.509999999998,
+    "volume_fp": 15856.27
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 7.46,
+    "volume_24h_fp": -1.56,
+    "volume_fp": 7.46
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 15848.81,
+    "volume_24h_fp": 14642.07,
+    "volume_fp": 15848.81
+   },
+   "fade_price": 0.35,
+   "first_seen_utc": "2026-12-12T19:40:27Z",
+   "game": "Montana vs Cal Poly",
+   "game_surge_books": [
+    "kalshi"
+   ],
+   "game_x": 6.27,
+   "key": "kalshi|KXNCAAMBGAME-26DEC12MONTCP|ml|1",
+   "lead_min": 160,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 100433,
+   "new_x": 1.01,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 15856.27,
+      "volume_24h_fp": 14640.509999999998,
+      "volume_fp": 15856.27
+     },
+     "game_normal": 25870,
+     "game_x": 6.27,
+     "normal": 99225,
+     "now": 162287,
+     "type": "ML",
+     "x": 1.64
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 1704128.0,
+      "volume": 1750863.0
+     },
+     "game_normal": 24743,
+     "game_x": 1.14,
+     "normal": 9201,
+     "now": 28087,
+     "type": "ML",
+     "x": 3.05
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 4838,
+     "game_x": 1.14,
+     "normal": 2818,
+     "now": 5508,
+     "type": "ML",
+     "x": 1.95
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.65,
+   "price_american": -186,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.65,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -210
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -205
+    },
+    "betrivers": {
+     "point": null,
+     "price": -230
+    },
+    "betus": {
+     "point": null,
+     "price": -205
+    },
+    "bovada": {
+     "point": null,
+     "price": -195
+    },
+    "circasports": {
+     "point": null,
+     "price": -215
+    },
+    "draftkings": {
+     "point": null,
+     "price": -213
+    },
+    "fanatics": {
+     "point": null,
+     "price": -205
+    },
+    "fanduel": {
+     "point": null,
+     "price": -205
+    },
+    "kalshi": {
+     "point": null,
+     "price": -186
+    },
+    "lowvig": {
+     "point": null,
+     "price": -205
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -218
+    },
+    "novig": {
+     "point": null,
+     "price": -194
+    },
+    "polymarket": {
+     "point": null,
+     "price": -186
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -194
+    },
+    "prophetx": {
+     "point": null,
+     "price": -190
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -205
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC12MONTCP-CP"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "novig"
+   ],
+   "second_book_fresh": false,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Cal Poly",
+   "side_label": "Cal Poly",
+   "size_x": 1.64,
+   "start_source": "odds",
+   "start_utc": "2026-12-12T22:30:00Z",
+   "surge_books": [
+    "novig"
+   ],
+   "teams": [
+    "Montana",
+    "Cal Poly"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-12T18:40:18Z",
    "base_depth": 136094,
    "best_price": 0.3044,
@@ -129,8 +340,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.6,
-   "clv_cents": 0.0,
+   "close_price": 0.59,
+   "clv_cents": -1.0,
    "confirmed_after_min": 10,
    "date": "2026-12-12",
    "depth_by_book": {
@@ -161,9 +372,9 @@
     "volume_fp": 383.47
    },
    "ex_stats_close": {
-    "open_interest_fp": 94120.45,
-    "volume_24h_fp": 85401.59,
-    "volume_fp": 97146.41
+    "open_interest_fp": 102701.27,
+    "volume_24h_fp": 91885.11,
+    "volume_fp": 105828.23
    },
    "ex_stats_first": {
     "open_interest_fp": 48394.58,
@@ -846,9 +1057,9 @@
     "volume_fp": 233.36
    },
    "ex_stats_close": {
-    "open_interest_fp": 86019.37,
-    "volume_24h_fp": 74670.12,
-    "volume_fp": 94075.63
+    "open_interest_fp": 90997.38,
+    "volume_24h_fp": 78670.35,
+    "volume_fp": 99060.64
    },
    "ex_stats_first": {
     "open_interest_fp": 57923.619999999995,
@@ -1243,9 +1454,9 @@
     "volume_fp": 12.94
    },
    "ex_stats_close": {
-    "open_interest_fp": 1832.15,
-    "volume_24h_fp": 2014.31,
-    "volume_fp": 2027.6100000000001
+    "open_interest_fp": 1834.15,
+    "volume_24h_fp": 2006.98,
+    "volume_fp": 2029.6100000000001
    },
    "ex_stats_first": {
     "open_interest_fp": 1105.6,
@@ -1457,9 +1668,9 @@
     "volume_fp": 4.13
    },
    "ex_stats_close": {
-    "open_interest_fp": 29055.66,
-    "volume_24h_fp": 30339.129999999997,
-    "volume_fp": 30622.38
+    "open_interest_fp": 29129.23,
+    "volume_24h_fp": 30596.65,
+    "volume_fp": 30695.95
    },
    "ex_stats_first": {
     "open_interest_fp": 14338.6,
@@ -3717,8 +3928,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 746856.0,
-    "volume": 860294.0
+    "openInterest": 749494.0,
+    "volume": 862932.0
    },
    "ex_stats_first": {
     "openInterest": 312702.0,
@@ -4445,7 +4656,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 2,
+   "settle_tries": 3,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "George Mason",
@@ -4511,9 +4722,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 16726.86,
+    "open_interest_fp": 16730.86,
     "volume_24h_fp": 16728.01,
-    "volume_fp": 16728.02
+    "volume_fp": 16732.02
    },
    "ex_stats_first": {
     "open_interest_fp": 981.13,
@@ -5091,9 +5302,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 3432.55,
-    "volume_24h_fp": 3082.24,
-    "volume_fp": 3433.55
+    "open_interest_fp": 4622.44,
+    "volume_24h_fp": 3426.32,
+    "volume_fp": 4623.44
    },
    "ex_stats_first": {
     "open_interest_fp": 1316.73,
@@ -5605,7 +5816,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 2,
+   "settle_tries": 3,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "George Mason",
