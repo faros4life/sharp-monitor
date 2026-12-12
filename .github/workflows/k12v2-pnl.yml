@@ -8,6 +8,11 @@ name: k12v2-pnl
 on:
   schedule:
     - cron: "23 * * * *"
+  # Dec 12: the hourly cron skipped ~5 hours and stopped 12K v2 (stale ledger). Also run after every executor run;
+  # those runs grade only when the result is 40+ min old (K12PNL_MIN_AGE_MIN below).
+  workflow_run:
+    workflows: ["executor-dry-run"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -30,4 +35,5 @@ jobs:
         env:
           REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
           GH_TOKEN: ${{ github.token }}
+          K12PNL_MIN_AGE_MIN: ${{ github.event_name == 'workflow_run' && '40' || '' }}
         run: python -u k12v2_pnl.py
