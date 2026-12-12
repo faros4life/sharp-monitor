@@ -1,6 +1,220 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-12T22:10:26Z",
+   "base_depth": 250741,
+   "best_price": 0.77,
+   "best_price_american": -335,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.77,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-12",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 30730,
+     "new_this_side": 126585,
+     "other_side": 43881,
+     "other_side_all_levels": 80117,
+     "ratio": 4.3,
+     "this_side": 190730,
+     "this_side_all_levels": 408742
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "RICH (0)",
+     "price": 0.77,
+     "this_side": 17032
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Richmond",
+     "price": 0.7701,
+     "this_side": 17157
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 1699.5,
+    "volume_24h_fp": 1699.5,
+    "volume_fp": 1699.5
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 0.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 1699.5,
+    "volume_24h_fp": 1699.5,
+    "volume_fp": 1699.5
+   },
+   "fade_price": 0.24,
+   "first_seen_utc": "2026-12-12T22:00:34Z",
+   "game": "Elon vs Richmond",
+   "game_surge_books": [
+    "kalshi"
+   ],
+   "game_x": 3.24,
+   "key": "kalshi|KXNCAAMBGAME-26DEC12ELONRICH|ml|1",
+   "lead_min": 50,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 126585,
+   "new_x": 1.12,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 1699.5,
+      "volume_24h_fp": 1699.5,
+      "volume_fp": 1699.5
+     },
+     "game_normal": 126018,
+     "game_x": 3.24,
+     "normal": 113164,
+     "now": 408742,
+     "type": "ML",
+     "x": 3.61
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 44495.0,
+      "volume": 44495.0
+     },
+     "game_normal": 33662,
+     "game_x": 1.29,
+     "normal": 9422,
+     "now": 43332,
+     "type": "ML",
+     "x": 4.6
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 9504,
+     "game_x": 1.84,
+     "normal": 3551,
+     "now": 17471,
+     "type": "ML",
+     "x": 4.92
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.77,
+   "price_american": -335,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.77,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -375
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -375
+    },
+    "betrivers": {
+     "point": null,
+     "price": -455
+    },
+    "betus": {
+     "point": null,
+     "price": -375
+    },
+    "bovada": {
+     "point": null,
+     "price": -400
+    },
+    "circasports": {
+     "point": null,
+     "price": -360
+    },
+    "draftkings": {
+     "point": null,
+     "price": -359
+    },
+    "fanatics": {
+     "point": null,
+     "price": -375
+    },
+    "fanduel": {
+     "point": null,
+     "price": -345
+    },
+    "kalshi": {
+     "point": null,
+     "price": -355
+    },
+    "lowvig": {
+     "point": null,
+     "price": -375
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -380
+    },
+    "novig": {
+     "point": null,
+     "price": -335
+    },
+    "polymarket": {
+     "point": null,
+     "price": -335
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -335
+    },
+    "prophetx": {
+     "point": null,
+     "price": -335
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -355
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC12ELONRICH-RICH"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "novig",
+    "prophetx"
+   ],
+   "second_book_fresh": false,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Richmond",
+   "side_label": "Richmond",
+   "size_x": 3.61,
+   "start_source": "odds",
+   "start_utc": "2026-12-12T23:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "Elon",
+    "Richmond"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-12T20:40:17Z",
    "base_depth": 525482,
    "best_price": 0.82,
@@ -499,9 +713,9 @@
     "volume_fp": 7.46
    },
    "ex_stats_close": {
-    "open_interest_fp": 16187.28,
+    "open_interest_fp": 16187.45,
     "volume_24h_fp": 14978.98,
-    "volume_fp": 16187.28
+    "volume_fp": 16187.45
    },
    "ex_stats_first": {
     "open_interest_fp": 15848.81,
@@ -717,6 +931,7 @@
     "volume_fp": 5795.24
    },
    "fade_price": 0.72,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-12T18:30:33Z",
    "game": "Oklahoma St. vs Oklahoma",
    "game_surge_books": [],
@@ -758,12 +973,13 @@
     "kalshi_side": "no",
     "market_ticker": "KXNCAAMBGAME-26DEC12OKSTOKLA-OKST"
    },
-   "result": null,
+   "result": "W",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 4,
+   "settle_tries": 5,
+   "settled_utc": "2026-12-12T22:10:26Z",
    "sharp_agree": [],
    "sharp_oppose": [
     "Oklahoma Sooners +6.5 (-110)"
@@ -780,7 +996,7 @@
     "Oklahoma"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 2.29
   },
   {
    "alerted_utc": "2026-12-12T18:00:30Z",
@@ -4958,7 +5174,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 4,
+   "settle_tries": 5,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "VCU",
@@ -6131,7 +6347,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 4,
+   "settle_tries": 5,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "VCU",
