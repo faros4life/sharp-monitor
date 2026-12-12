@@ -49,6 +49,10 @@
     "openInterest": 5070.0,
     "volume": 5070.0
    },
+   "ex_stats_close": {
+    "openInterest": 942059.0,
+    "volume": 963369.0
+   },
    "ex_stats_first": {
     "openInterest": 920837.0,
     "volume": 942147.0
@@ -179,7 +183,8 @@
      "price": -420
     }
    },
-   "pulled": false,
+   "pulled": true,
+   "pulled_utc": "2026-12-12T23:10:23Z",
    "ref": {
     "market_id": "01a25d37-b092-7682-82da-17ee57818a43",
     "outcome_id": "01a25d37-b092-7682-82da-17fd1155ad42"
@@ -263,9 +268,9 @@
     "volume_fp": 531.38
    },
    "ex_stats_close": {
-    "open_interest_fp": 26382.940000000002,
+    "open_interest_fp": 27294.66,
     "volume_24h_fp": 24270.58,
-    "volume_fp": 26791.120000000003
+    "volume_fp": 27880.22
    },
    "ex_stats_first": {
     "open_interest_fp": 23945.7,
@@ -485,9 +490,9 @@
     "volume_fp": 3.11
    },
    "ex_stats_close": {
-    "open_interest_fp": 1687.7,
+    "open_interest_fp": 1770.2,
     "volume_24h_fp": 1714.5,
-    "volume_fp": 1716.5
+    "volume_fp": 1799.0
    },
    "ex_stats_first": {
     "open_interest_fp": 1599.5900000000001,
@@ -699,9 +704,9 @@
     "volume_fp": 103.02
    },
    "ex_stats_close": {
-    "open_interest_fp": 3738.42,
+    "open_interest_fp": 3747.1,
     "volume_24h_fp": 3646.5299999999997,
-    "volume_fp": 3742.9
+    "volume_fp": 3751.58
    },
    "ex_stats_first": {
     "open_interest_fp": 3420.54,
@@ -880,9 +885,9 @@
     "volume_fp": 4355.79
    },
    "ex_stats_close": {
-    "open_interest_fp": 165777.96000000002,
+    "open_interest_fp": 169774.24,
     "volume_24h_fp": 157009.04,
-    "volume_fp": 189804.58000000002
+    "volume_fp": 193828.94
    },
    "ex_stats_first": {
     "open_interest_fp": 130020.45,
@@ -1679,7 +1684,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 1,
+   "settle_tries": 2,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Louisville",
@@ -2094,6 +2099,7 @@
     "volume_fp": 50575.92
    },
    "fade_price": 0.41,
+   "fade_units": 1.34,
    "first_seen_utc": "2026-12-12T17:50:27Z",
    "game": "St. John's vs Alabama",
    "game_surge_books": [],
@@ -2217,12 +2223,13 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNCAAMBGAME-26DEC12SJUALA-SJU"
    },
-   "result": null,
+   "result": "L",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 4,
+   "settle_tries": 5,
+   "settled_utc": "2026-12-12T23:10:23Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "St. John's",
@@ -2240,7 +2247,7 @@
     "Alabama"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-12T17:50:27Z",
@@ -2933,7 +2940,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 1,
+   "settle_tries": 2,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Louisville",
@@ -3325,7 +3332,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 1,
+   "settle_tries": 2,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Hampton",
@@ -3407,6 +3414,7 @@
     "volume_fp": 14401.53
    },
    "fade_price": 0.36,
+   "fade_units": 1.66,
    "first_seen_utc": "2026-12-12T16:00:40Z",
    "game": "Washington St. vs UNLV",
    "game_surge_books": [],
@@ -3541,14 +3549,15 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNCAAMBGAME-26DEC12WSUUNLV-UNLV"
    },
-   "result": null,
+   "result": "L",
    "rule_met": true,
    "second_book": [
     "novig"
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 2,
+   "settle_tries": 3,
+   "settled_utc": "2026-12-12T23:10:23Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "UNLV",
@@ -3567,7 +3576,7 @@
     "UNLV"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-12T16:10:17Z",
@@ -6005,7 +6014,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 1,
+   "settle_tries": 2,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Furman",
@@ -6499,6 +6508,7 @@
     "volume_fp": 982.29
    },
    "fade_price": 0.16,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-12T07:00:32Z",
    "game": "North Carolina A&T vs Furman",
    "game_surge_books": [],
@@ -6612,12 +6622,13 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNCAAMBGAME-26DEC12NCATFUR-FUR"
    },
-   "result": null,
+   "result": "W",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 1,
+   "settle_tries": 2,
+   "settled_utc": "2026-12-12T23:10:23Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Furman",
@@ -6635,7 +6646,7 @@
     "Furman"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.18
   },
   {
    "alerted_utc": "2026-12-12T06:40:28Z",
