@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 12, 3:09 PM ET. This run: 0 new, 0 not confirmed, 3 pending. Open alerts: 121.
+Updated Sat Dec 12, 3:12 PM ET. This run: 0 new, 0 not confirmed, 4 pending. Open alerts: 121.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -12,7 +12,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 12 2:55PM | NFL | Los Angeles Rams @ San Francisco 49ers | spread: SF -5.5 (-5.5) | novig | $26k | -104 |  |  | +0.0c |  | pending |
 | Dec 12 2:52PM | NCAAF | Navy @ Army | moneyline: NAVY (0) | novig | $69k | -160 | ✅ kalshi,prophetx |  | -0.5c |  | pending |
-| Dec 12 2:52PM | NHL | Winnipeg vs Minnesota: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $33k | -122 | ✅ novig | ✅ | +2.0c |  | pending |
+| Dec 12 2:52PM | NHL | Winnipeg vs Minnesota: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $33k | -122 | ✅ novig | ✅ | +1.0c |  | pending |
 | Dec 12 2:43PM | NHL | Vancouver vs Los Angeles: Spread | spread: NOT Los Angeles wins by over 1.5 goals | kalshi | $53k | -113 | ✅ novig |  | +0.0c |  | pending |
 | Dec 12 2:32PM | NFL | Kansas City Chiefs @ Cincinnati Bengals | moneyline: KC (0) | novig | $45k | -135 | ✅ prophetx |  | -0.5c | yes | pending |
 | Dec 12 2:32PM | NCAAF | Navy vs Army: Spread | spread: Navy wins by over 3.5 points | kalshi | $110k | +108 | ✅ novig |  | +0.0c | yes | pending |
@@ -40,7 +40,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 12 12:52PM | NHL | Montreal vs Columbus: Spread | spread: Montreal wins by over 1.5 goals | kalshi | $54k | +212 |  |  | +0.0c |  | pending |
 | Dec 12 12:43PM | NFL | Atlanta vs Cleveland: Spread | spread: NOT Cleveland wins by over 3.5 points | kalshi | $110k | -117 | ✅ novig |  | +0.0c |  | pending |
 | Dec 12 12:24PM | NCAAF | Prairie View A&M vs South Carolina St.: Total Points | total: Over 56.5 points | kalshi | $36k | -108 |  |  | +25.0c |  | pending |
-| Dec 12 12:15PM | NCAAF | Navy vs Army: Total Points | total: Over 39.5 points | kalshi | $167k | -104 | ✅ novig | ✅ | +3.0c |  | pending |
+| Dec 12 12:15PM | NCAAF | Navy vs Army: Total Points | total: Over 39.5 points | kalshi | $167k | -104 | ✅ novig | ✅ | +3.0c | yes | pending |
 | Dec 12 11:53AM | NFL | Los Angeles Rams @ San Francisco 49ers | moneyline: SF (0) | novig | $26k | -228 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
 | Dec 12 11:43AM | NHL | Winnipeg vs Minnesota: Spread | spread: NOT Minnesota wins by over 1.5 goals | kalshi | $37k | -133 | ✅ novig |  | +3.0c | yes | pending |
 | Dec 12 11:32AM | NHL | Vegas vs Toronto: Spread | spread: NOT Vegas wins by over 1.5 goals | kalshi | $37k | -203 | ✅ novig |  | +0.0c |  | pending |
@@ -66,7 +66,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 12 9:52AM | NHL | Winnipeg vs Minnesota: Spread | spread: Minnesota wins by over 1.5 goals | kalshi | $28k | +133 |  |  | -2.0c |  | pending |
 | Dec 12 9:52AM | NHL | Washington vs Colorado | moneyline: Washington | kalshi | $83k | +122 | ✅ prophetx |  | +0.0c | yes | pending |
 | Dec 12 9:52AM | NHL | Vegas vs Toronto | moneyline: Toronto | kalshi | $34k | +127 | ✅ novig |  | +1.0c |  | pending |
-| Dec 12 9:12AM | NFL | Atlanta Falcons @ Cleveland Browns | spread: ATL +3.5 (-3.5) | novig | $26k | -117 | ✅ kalshi |  | +0.5c | yes | pending |
+| Dec 12 9:12AM | NFL | Atlanta Falcons @ Cleveland Browns | spread: ATL +3.5 (-3.5) | novig | $26k | -117 | ✅ kalshi |  | +0.0c | yes | pending |
 | Dec 12 8:55AM | NHL | Winnipeg vs Minnesota | moneyline: Minnesota | kalshi | $61k | -194 | ✅ novig,prophetx |  | -2.0c |  | pending |
 | Dec 12 8:55AM | NHL | Pittsburgh vs Tampa Bay | moneyline: Pittsburgh | kalshi | $28k | +138 | ✅ novig,prophetx |  | +2.0c |  | pending |
 | Dec 12 8:42AM | NFL | Buffalo vs Green Bay | moneyline: Buffalo | kalshi | $254k | -133 | ✅ prophetx |  | +0.0c | yes | pending |
