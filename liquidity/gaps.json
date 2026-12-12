@@ -2,36 +2,6 @@
  "note": "PAPER ONLY (Oct 25; persistence added Oct 26): opposite sides of the same game/market/line on two different exchanges whose combined cost after fees is under $1 (Kalshi/Novig/ProphetX; Polymarket here is the global book, excluded). edge_pct = locked profit per $ staked at first sight; max/last_edge_pct while open. size_est = smaller leg's near-price depth (UPPER BOUND). first/last_seen_utc, scans_seen, lifetime_min = how long the gap stayed open (scan-interval resolution; a 1-scan gap may be a feed artifact). scan_sec = seconds from run start to this save, the most the two legs' reads can be apart. Measurement only: never alerted, never bet.",
  "gaps": [
   {
-   "seen_utc": "2026-11-28T19:10:29Z",
-   "league": "NHL",
-   "game": "Utah Mammoth @ Dallas Stars",
-   "market": "moneyline",
-   "line": null,
-   "edge_pct": 0.67,
-   "total_cost": 0.9933,
-   "size_est": 6216,
-   "legs": [
-    {
-     "book": "novig",
-     "side": "UTA (0)",
-     "price": 0.425,
-     "cost_after_fee": 0.425
-    },
-    {
-     "book": "prophetx",
-     "side": "Dallas Stars",
-     "price": 0.5633,
-     "cost_after_fee": 0.5683
-    }
-   ],
-   "first_seen_utc": "2026-11-28T19:10:29Z",
-   "last_seen_utc": "2026-11-28T19:10:29Z",
-   "scans_seen": 1,
-   "max_edge_pct": 0.67,
-   "scan_sec": 197,
-   "lifetime_min": 0
-  },
-  {
    "seen_utc": "2026-11-28T20:50:25Z",
    "league": "NCAAF",
    "game": "UAB vs North Texas: Total Points",
@@ -1232,7 +1202,7 @@
    "lifetime_min": 0
   },
   {
-   "seen_utc": "2026-12-12T19:10:01Z",
+   "seen_utc": "2026-12-12T19:12:21Z",
    "league": "NHL",
    "game": "Vancouver Canucks @ Los Angeles Kings",
    "market": "total",
@@ -1254,11 +1224,11 @@
      "cost_after_fee": 0.5399
     }
    ],
-   "first_seen_utc": "2026-12-12T19:10:01Z",
-   "last_seen_utc": "2026-12-12T19:10:01Z",
+   "first_seen_utc": "2026-12-12T19:12:21Z",
+   "last_seen_utc": "2026-12-12T19:12:21Z",
    "scans_seen": 1,
    "max_edge_pct": 0.51,
-   "scan_sec": 106,
+   "scan_sec": 150,
    "lifetime_min": 0
   }
  ]
