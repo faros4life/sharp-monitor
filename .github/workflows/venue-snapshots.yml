@@ -37,6 +37,8 @@ jobs:
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
           PROPHETX_TRADE_ACCESS_KEY: ${{ secrets.PROPHETX_TRADE_ACCESS_KEY }}
           PROPHETX_TRADE_SECRET_KEY: ${{ secrets.PROPHETX_TRADE_SECRET_KEY }}
+          PMUS_KEY_ID: ${{ secrets.PMUS_KEY_ID }}                   # positions only (GET)
+          PMUS_SECRET_KEY: ${{ secrets.PMUS_SECRET_KEY }}
           REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
           TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
         run: python -u venue_snapshots.py

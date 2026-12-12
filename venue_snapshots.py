@@ -15,7 +15,9 @@ into the PRIVATE registry repo (faros4life/novig-runner):
                                      time (is_taker is what separates a resting fill from a crossing one)
   snapshot/prophetx_positions.json   every OPEN ProphetX bet: id, order id, matched time, odds, stake, fee, status,
                                      strike id, and the game / market / label from the strike cache when known
-ProphetX gets no open-orders file: the bot never rests orders there (REST_BOOKS is Novig and Kalshi only).
+  snapshot/pmus_positions.json       Polymarket US positions (Dec 12), as the venue reports them
+ProphetX and Polymarket US get no open-orders file: no open-orders read is built for either. Each file's "scope" and
+"account_wide" fields say what it can and cannot see (Dec 12: complete means the read finished, not "whole account").
 
 Each file carries "updated_utc" and "complete". A read that fails or does not finish is written as complete=false
 with the reason - an unreadable venue is never published as "nothing held". A file is only rewritten when its content
@@ -35,6 +37,25 @@ def _clean(d):
 
 def now_iso():
     return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+# Dec 12 (Peter: "fix the open-order visibility gap for ALL exchanges"). Novig's open-orders listing proved to see
+# the executor key's orders only - four resting orders Peter placed in the app were absent while the file said
+# complete. complete=true here means "the read finished", NEVER "this is the whole account": each file says what it
+# can see, and account_wide is True only where there is evidence, None where it is unproven, False where disproven.
+SCOPE = {
+    "kalshi_open_orders": "Kalshi GET /portfolio/orders?status=resting is an account (member) level route by the "
+                          "venue's design, so it SHOULD list resting orders Peter places in the app as well as the "
+                          "executor's. UNPROVEN: no app-placed resting order has been seen in this file yet, so "
+                          "account_wide stays null until one is.",
+    "prophetx_positions": "MATCHED bets only, account-wide (get_trades returns Peter's manual bets too - px_live "
+                          "filters them out of the bot's daily stop for that reason). There is NO open-orders read: "
+                          "an UNMATCHED order Peter rests in the ProphetX app is invisible here. The executor's own "
+                          "ProphetX orders are fill-or-kill and never rest.",
+    "pmus_positions": "Polymarket US positions from GET /v1/portfolio/positions. Whether the key sees the whole account "
+                      "is unproven (account_wide null). There is NO open-orders read for this venue: a resting order "
+                      "Peter places in the app is invisible until it fills and shows up as a position.",
+}
 
 
 def kalshi(call=None):
@@ -88,6 +109,7 @@ def kalshi(call=None):
     except Exception as ex:
         orders, why = None, f"orders call failed ({type(ex).__name__})"
     out["kalshi_open_orders"] = {"venue": "kalshi", "complete": orders is not None, "why": why,
+                                 "account_wide": None, "scope": SCOPE["kalshi_open_orders"],
                                  "orders": [_clean(o) for o in (orders or [])]}
 
     try:
@@ -123,7 +145,36 @@ def prophetx():
     for t in open_:
         s = smap.get(str(t.get("strike_id"))) or {}
         bets.append(dict(_clean(t), game=s.get("game"), date=s.get("date"), market=s.get("mtype"), label=s.get("label")))
-    return {"prophetx_positions": {"venue": "prophetx", "complete": True, "why": None, "bets": bets}}
+    return {"prophetx_positions": {"venue": "prophetx", "complete": True, "why": None, "account_wide": True,
+                                   "open_orders_covered": False, "scope": SCOPE["prophetx_positions"], "bets": bets}}
+
+
+def pmus(call=None):
+    """Polymarket US positions (Dec 12, Peter: no PMUS coverage of any kind). One GET of /v1/portfolio/positions -
+    the call balances.py has made in production since October. complete=true only when the body parses AND carries
+    no paging marker: the route's paging is unmeasured, so a page-1-of-N is published as INCOMPLETE, never as all."""
+    import book_live
+    call = call or book_live._pm_call
+    doc = {"venue": "polymarket_us", "complete": False, "why": None, "account_wide": None,
+           "open_orders_covered": False, "scope": SCOPE["pmus_positions"], "positions": []}
+    try:
+        code, d = call("GET", "/v1/portfolio/positions")
+    except Exception as ex:
+        return {"pmus_positions": dict(doc, why=f"positions call failed ({type(ex).__name__})")}
+    items = d.get("positions") if isinstance(d, dict) else d
+    if isinstance(items, dict):
+        items = [dict(v, market_slug=k) if isinstance(v, dict) else {"market_slug": k, "value": v} for k, v in items.items()]
+    if code != 200 or not isinstance(items, list):
+        return {"pmus_positions": dict(doc, why=f"/v1/portfolio/positions unreadable (HTTP {code})")}
+    meta = d if isinstance(d, dict) else {}
+    pager = [k for k, v in meta.items()
+             if (k.lower() in ("cursor", "next", "nextcursor", "next_cursor", "nextpagetoken", "hasmore", "has_more")
+                 and v not in (None, "", False)) or (k.lower() == "eof" and v is False)]
+    rows = [_clean(x) for x in items if isinstance(x, dict)]
+    if pager:
+        return {"pmus_positions": dict(doc, why=f"response carries a paging marker ({pager[0]}); only page 1 read",
+                                       positions=rows)}
+    return {"pmus_positions": dict(doc, complete=True, positions=rows)}
 
 
 def publish(docs):
@@ -153,6 +204,8 @@ def main():
         docs.update(kalshi())
     if os.environ.get("PROPHETX_TRADE_ACCESS_KEY"):
         docs.update(prophetx())
+    if os.environ.get("PMUS_KEY_ID") and os.environ.get("PMUS_SECRET_KEY"):
+        docs.update(pmus())
     for n, d in docs.items():
         rows = d.get("positions", d.get("orders", d.get("fills", d.get("bets", []))))
         print(f"{n}: {'complete' if d['complete'] else 'INCOMPLETE'} - {len(rows)} row(s)"
