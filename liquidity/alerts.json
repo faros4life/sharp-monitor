@@ -14,8 +14,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.55,
-   "clv_cents": 0.0,
+   "close_price": 0.54,
+   "clv_cents": -1.0,
    "confirmed_after_min": 13,
    "date": "2026-12-11",
    "depth_by_book": {
@@ -38,6 +38,11 @@
     "open_interest_fp": 20714.57,
     "volume_24h_fp": 24358.32,
     "volume_fp": 26024.4
+   },
+   "ex_stats_close": {
+    "open_interest_fp": 98162.03,
+    "volume_24h_fp": 100167.29,
+    "volume_fp": 127860.0
    },
    "ex_stats_first": {
     "open_interest_fp": 74585.14,
@@ -147,6 +152,11 @@
     "open_interest_fp": 29915.35,
     "volume_24h_fp": 0.0,
     "volume_fp": 29927.76
+   },
+   "ex_stats_close": {
+    "open_interest_fp": 392918.58999999997,
+    "volume_24h_fp": 327210.67,
+    "volume_fp": 414149.42
    },
    "ex_stats_first": {
     "open_interest_fp": 313562.97,
@@ -351,9 +361,9 @@
     "volume_fp": 427.21
    },
    "ex_stats_close": {
-    "open_interest_fp": 13822.369999999999,
+    "open_interest_fp": 13985.03,
     "volume_24h_fp": 14355.87,
-    "volume_fp": 15002.48
+    "volume_fp": 15166.14
    },
    "ex_stats_first": {
     "open_interest_fp": 13223.3,
@@ -413,6 +423,8 @@
    "norm_ready_books": 3,
    "paper_only": false,
    "price": 0.66,
+   "price_after_15m": 0.665,
+   "price_after_15m_book": "novig",
    "price_american": -194,
    "price_rule": "ml_edge_fail",
    "price_when_first_seen": 0.66,
@@ -501,6 +513,7 @@
    "size_x": 3.33,
    "start_source": "odds",
    "start_utc": "2026-12-13T02:30:00Z",
+   "still_actionable": true,
    "surge_books": [
     "kalshi",
     "novig"
@@ -564,9 +577,9 @@
     "volume_fp": 42.23
    },
    "ex_stats_close": {
-    "open_interest_fp": 40947.770000000004,
+    "open_interest_fp": 40981.71,
     "volume_24h_fp": 42719.14,
-    "volume_fp": 45275.71
+    "volume_fp": 45309.65
    },
    "ex_stats_first": {
     "open_interest_fp": 40665.9,
@@ -780,9 +793,9 @@
     "volume_fp": 10.25
    },
    "ex_stats_close": {
-    "open_interest_fp": 7876.35,
+    "open_interest_fp": 7893.01,
     "volume_24h_fp": 7192.5,
-    "volume_fp": 8201.73
+    "volume_fp": 8218.39
    },
    "ex_stats_first": {
     "open_interest_fp": 7549.08,
@@ -945,8 +958,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.565,
-   "clv_cents": 1.0,
+   "close_price": 0.56,
+   "clv_cents": 0.5,
    "confirmed_after_min": 7,
    "date": "2026-12-12",
    "depth_by_book": {
@@ -1184,9 +1197,9 @@
     "volume_fp": 166.59
    },
    "ex_stats_close": {
-    "open_interest_fp": 13527.37,
+    "open_interest_fp": 13537.8,
     "volume_24h_fp": 14514.55,
-    "volume_fp": 14965.49
+    "volume_fp": 14975.92
    },
    "ex_stats_first": {
     "open_interest_fp": 10572.01,
@@ -1783,9 +1796,9 @@
     "volume_fp": 10000.94
    },
    "ex_stats_close": {
-    "open_interest_fp": 78231.99,
+    "open_interest_fp": 78261.54,
     "volume_24h_fp": 49830.02,
-    "volume_fp": 84775.84
+    "volume_fp": 84898.41
    },
    "ex_stats_first": {
     "open_interest_fp": 52526.89,
@@ -2187,6 +2200,7 @@
     "volume_fp": 15089.33
    },
    "fade_price": 0.68,
+   "fade_units": 0.44,
    "first_seen_utc": "2026-12-11T23:51:53Z",
    "game": "New York R vs Detroit: Spread",
    "game_surge_books": [],
@@ -2306,12 +2320,13 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNHLSPREAD-26DEC11NYRDET-DET2"
    },
-   "result": null,
+   "result": "L",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 10,
+   "settle_tries": 11,
+   "settled_utc": "2026-12-12T02:50:04Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Detroit",
@@ -2328,7 +2343,7 @@
     "Detroit"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-11T23:35:08Z",
@@ -2647,7 +2662,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Carolina Hurricanes",
@@ -3529,9 +3544,9 @@
     "volume_fp": 111.19
    },
    "ex_stats_close": {
-    "open_interest_fp": 244594.75,
+    "open_interest_fp": 245288.0,
     "volume_24h_fp": 110024.07,
-    "volume_fp": 307027.37
+    "volume_fp": 307844.81999999995
    },
    "ex_stats_first": {
     "open_interest_fp": 203153.89,
@@ -3753,9 +3768,9 @@
     "volume_fp": 433.37
    },
    "ex_stats_close": {
-    "open_interest_fp": 66725.15,
+    "open_interest_fp": 66922.76999999999,
     "volume_24h_fp": 80959.24,
-    "volume_fp": 91335.51999999999
+    "volume_fp": 91533.14
    },
    "ex_stats_first": {
     "open_interest_fp": 39225.36,
@@ -4315,7 +4330,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Detroit Red Wings",
@@ -4589,9 +4604,9 @@
     "volume_fp": 257.57
    },
    "ex_stats_close": {
-    "open_interest_fp": 244594.75,
+    "open_interest_fp": 245288.0,
     "volume_24h_fp": 110024.07,
-    "volume_fp": 307027.37
+    "volume_fp": 307844.81999999995
    },
    "ex_stats_first": {
     "open_interest_fp": 184781.68,
@@ -4810,9 +4825,9 @@
     "volume_fp": 83.4
    },
    "ex_stats_close": {
-    "open_interest_fp": 67826.6,
+    "open_interest_fp": 88274.18,
     "volume_24h_fp": 93779.2,
-    "volume_fp": 100979.27
+    "volume_fp": 128253.88
    },
    "ex_stats_first": {
     "open_interest_fp": 8604.05,
@@ -5024,9 +5039,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 2130.18,
+    "open_interest_fp": 2184.18,
     "volume_24h_fp": 2177.77,
-    "volume_fp": 2605.91
+    "volume_fp": 2659.91
    },
    "ex_stats_first": {
     "open_interest_fp": 469.74,
@@ -5188,9 +5203,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 15514.81,
+    "open_interest_fp": 18573.93,
     "volume_24h_fp": 15231.74,
-    "volume_fp": 16395.72
+    "volume_fp": 19454.84
    },
    "ex_stats_first": {
     "open_interest_fp": 1188.78,
@@ -5376,9 +5391,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 39449.2,
+    "open_interest_fp": 39720.9,
     "volume_24h_fp": 27910.8,
-    "volume_fp": 44750.32
+    "volume_fp": 45022.02
    },
    "ex_stats_first": {
     "open_interest_fp": 23465.07,
@@ -5579,9 +5594,9 @@
     "volume_fp": 112.62
    },
    "ex_stats_close": {
-    "open_interest_fp": 1658.1399999999999,
+    "open_interest_fp": 1668.1399999999999,
     "volume_24h_fp": 1723.91,
-    "volume_fp": 1812.94
+    "volume_fp": 1822.94
    },
    "ex_stats_first": {
     "open_interest_fp": 581.78,
@@ -5893,7 +5908,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Carolina Hurricanes",
@@ -5976,6 +5991,7 @@
     "volume_fp": 12093.439999999999
    },
    "fade_price": 0.47,
+   "fade_units": 1.05,
    "first_seen_utc": "2026-12-11T14:01:36Z",
    "game": "New York R vs Detroit",
    "game_surge_books": [
@@ -6112,7 +6128,7 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNHLGAME-26DEC11NYRDET-DET"
    },
-   "result": null,
+   "result": "L",
    "rule_met": true,
    "second_book": [
     "novig",
@@ -6120,7 +6136,8 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 10,
+   "settle_tries": 11,
+   "settled_utc": "2026-12-12T02:50:04Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Detroit",
@@ -6138,7 +6155,7 @@
     "Detroit"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-11T13:20:21Z",
@@ -6186,9 +6203,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 39449.2,
+    "open_interest_fp": 39720.9,
     "volume_24h_fp": 27910.8,
-    "volume_fp": 44750.32
+    "volume_fp": 45022.02
    },
    "ex_stats_first": {
     "open_interest_fp": 21403.1,
@@ -6397,6 +6414,7 @@
     "volume_fp": 235.05
    },
    "fade_price": 0.31,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-11T13:01:14Z",
    "game": "New York R vs Detroit: Spread",
    "game_surge_books": [
@@ -6521,14 +6539,15 @@
     "kalshi_side": "no",
     "market_ticker": "KXNHLSPREAD-26DEC11NYRDET-DET2"
    },
-   "result": null,
+   "result": "W",
    "rule_met": true,
    "second_book": [
     "novig"
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 10,
+   "settle_tries": 11,
+   "settled_utc": "2026-12-12T02:50:04Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "New York R",
@@ -6546,7 +6565,7 @@
     "Detroit"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.43
   },
   {
    "alerted_utc": "2026-12-11T12:11:20Z",
@@ -6562,8 +6581,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.56,
-   "clv_cents": 5.0,
+   "close_price": 0.57,
+   "clv_cents": 6.0,
    "confirmed_after_min": 6,
    "date": "2026-12-12",
    "depth_by_book": {
@@ -6594,9 +6613,9 @@
     "volume_fp": 55.48
    },
    "ex_stats_close": {
-    "open_interest_fp": 163567.08000000002,
+    "open_interest_fp": 164403.83000000002,
     "volume_24h_fp": 174090.84,
-    "volume_fp": 177828.75
+    "volume_fp": 180221.09
    },
    "ex_stats_first": {
     "open_interest_fp": 28208.96,
@@ -8531,7 +8550,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 10,
+   "settle_tries": 11,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Carolina",
