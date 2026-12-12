@@ -3685,6 +3685,93 @@
    "units_flat": null
   },
   {
+   "alert_utc": "2026-12-12T19:25:29Z",
+   "beat_close": true,
+   "beat_true_close": null,
+   "bet": "Winnipeg Jets ML +170",
+   "book": "Novig",
+   "book_key": "novig",
+   "book_quote_age_s": 10,
+   "close_fair_prob": null,
+   "close_read_mins_before": null,
+   "close_value_pct": null,
+   "clv": "+3.2%",
+   "clv_conv_pts": null,
+   "clv_pin_line": null,
+   "clv_read_utc": null,
+   "clv_skipped": null,
+   "clv_source": null,
+   "clv_verified": null,
+   "confirm": "yes",
+   "confirmed_by": [
+    "BetOnline",
+    "Matchbook",
+    "Smarkets"
+   ],
+   "edge_pct": 3.2,
+   "executable_book": true,
+   "fade_book": "novig",
+   "fade_point": null,
+   "fade_price": -174,
+   "fade_price_after_fee": -174,
+   "fade_units": null,
+   "final": null,
+   "floor_line": null,
+   "game": "Winnipeg Jets @ Minnesota Wild",
+   "grade": "B",
+   "hr1_eligible": false,
+   "hr1_first_trigger": null,
+   "hr1_pushed": false,
+   "hr1_verified": null,
+   "hr1_verify_status": null,
+   "hr1_verify_why": null,
+   "kind": "ml",
+   "late": false,
+   "minutes_before_start": 65,
+   "pin_quote_age_s": 14,
+   "point": null,
+   "price": 170,
+   "price_after_fee": 170,
+   "prices_at_alert": {
+    "hardrockbet": {
+     "after_fee": 150,
+     "point": null,
+     "price": 150
+    },
+    "kalshi": {
+     "after_fee": 158.6,
+     "point": null,
+     "price": 170
+    },
+    "novig": {
+     "after_fee": 170,
+     "point": null,
+     "price": 170
+    },
+    "polymarket_us": {
+     "after_fee": 154.8,
+     "point": null,
+     "price": 170
+    },
+    "prophetx": {
+     "after_fee": 162.2,
+     "point": null,
+     "price": 168
+    }
+   },
+   "pricing_bettable": true,
+   "quote_book_utc": "2026-12-12T19:25:20Z",
+   "quote_pin_utc": "2026-12-12T19:25:16Z",
+   "quote_recv_utc": "2026-12-12T19:25:29Z",
+   "result": null,
+   "score": 68,
+   "sent_to_phone": true,
+   "sport": "NHL",
+   "start_utc": "2026-12-12T20:30:00Z",
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alert_utc": "2026-12-12T12:39:28Z",
    "beat_close": false,
    "beat_true_close": null,
@@ -166626,6 +166713,32 @@
  ],
  "all_alerts": [
   {
+   "alert_text": "Winnipeg Jets ML +170 at Novig",
+   "bet": "Winnipeg Jets ML +170",
+   "bet_result": null,
+   "book": "Novig",
+   "confirmed_by": [
+    "BetOnline",
+    "Matchbook",
+    "Smarkets"
+   ],
+   "edge_pct": 3.2,
+   "final": null,
+   "game": "Winnipeg Jets @ Minnesota Wild",
+   "grade": "B",
+   "late": false,
+   "minutes_before_start": 65,
+   "price": 170,
+   "price_after_fee": 170,
+   "pushed_to_phone": true,
+   "repeat": false,
+   "score": 68,
+   "sent_et": "2026-12-12 14:25",
+   "sport": "NHL",
+   "start_utc": "2026-12-12T20:30:00Z",
+   "why": "Pinnacle fair moved +190 -> +162; bet only at +167 or better (confirmed by BetOnline, Matchbook, Smarkets)"
+  },
+  {
    "alert_text": "Tulsa Golden Hurricane -32.5 (-115) at Hard Rock",
    "bet": "Tulsa Golden Hurricane -32.5 (-115)",
    "bet_result": null,
@@ -244805,17 +244918,17 @@
   }
  ],
  "feed_health": {
-  "alerts_sent": 0,
-  "credits_remaining": 4768795,
-  "events_seen": 98,
+  "alerts_sent": 1,
+  "credits_remaining": 4768741,
+  "events_seen": 100,
   "fetch_ok": true,
-  "last_fetch_ok_utc": "2026-12-12T19:24:37Z",
+  "last_fetch_ok_utc": "2026-12-12T19:25:30Z",
   "quota_exhausted": false,
   "reason": "",
   "sports_due": 5,
   "sports_polled": 5,
   "state": "HEALTHY",
-  "written_utc": "2026-12-12T19:24:37Z"
+  "written_utc": "2026-12-12T19:25:30Z"
  },
  "note": "alerts = one entry per bet (game/market/side), used for the record; result W/L/P or null. all_alerts = every alert sent, newest first, repeats marked repeat=true (logged from Oct 21). units_flat = 1u risked at the first alert's price, after the book's fee on winnings (ProphetX 2%; price_after_fee). Edge, the -130 cap, best-book choice and CLV all use price_after_fee. fade_* (from Oct 26) = best retail price on the OTHER side at the mirrored number when the alert fired; fade_units = 1u on that side, after fees. close_value_pct = TRUE closing value (from Oct 25): expected profit per 1u of price_after_fee at Pinnacle's no-vig win chance from one final read just before start, at the play's own number; beat_true_close = close_value_pct > 0. close_value_pct is PROVISIONAL, not certified: it comes from a read 20-30 min before start (clv_source, clv_read_utc, close_read_mins_before), and against the certified historical Pinnacle close it runs about 0.61 pt optimistic on average, up to 6.4 pt on one play. clv_verified is True only for a certified historical close; it is False on every live read, including clv_conv_pts == 0, and None where no reading exists. clv_pin_line is Pinnacle's own number and clv_conv_pts the half-point conversion applied (0 = our line); both are null on rows written before Nov 10, where no conversion record was kept. clv_skipped says why a play has no reading. CERTIFIED, MODELED and PROVISIONAL CLV are never combined in one figure. The older beat_close/clv fields beat the close almost by construction (ignore). executable_book = the alert book or an 'also' book is Novig/Kalshi/ProphetX/Polymarket. pushed_to_phone/sent_to_phone = not muted (delivery to the phone is not confirmed)."
 }
