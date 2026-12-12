@@ -110,8 +110,9 @@ ck("down $1,000 -> PAUSED", loss({"pnl": -1000.0, "updated_utc": fresh}), False)
 ck("up money -> trades", loss({"pnl": 412.5, "updated_utc": fresh}), True)
 ex.K12V2_PNL.clear()
 
-print("5. rest-only switch (Dec 12) - built, OFF by default; the approved 50/50 stays until Peter says yes")
-ck("rest-only is OFF by default", ex.K12_V2_REST_ONLY, False)
+print("5. rest only (Peter, Dec 12 5:46 AM: drop the take leg) - ON by default; the lane itself stays PAUSED")
+ck("rest-only is ON by default (Peter, Dec 12)", ex.K12_V2_REST_ONLY, True)
+ck("...and the lane is still PAUSED by default", ex.K12_PAUSED and not ex.K12_LIVE, True)
 ck("rest-only sizes the resting bid on the FULL unit", '_rest_r = live_stake(int(_fair_am), _U if _rest_only else _U / 2.0)[0]' in SRC, True)
 ck("rest-only charges the day cap the full resting risk", 'g_ok, g_why = k12_gate(_v2x["rest_risk"], lk)' in SRC, True)
 ck("rest-only never reaches the take block", 'if _rest_only:\n                    pass   # r["live"] already decided' in SRC, True)
@@ -134,6 +135,9 @@ import subprocess
 on = subprocess.run(["python3", "-c", "import executor as ex; print(ex.K12_V2_REST_ONLY, ex.K12_PAUSED)"],
                     env=dict(os.environ, EXEC_12K_V2_REST_ONLY="on"), capture_output=True, text=True).stdout.split()
 ck("EXEC_12K_V2_REST_ONLY=on turns it on, and the lane stays PAUSED", on[-2:], ["True", "True"])
+off = subprocess.run(["python3", "-c", "import executor as ex; print(ex.K12_V2_REST_ONLY)"],
+                     env=dict(os.environ, EXEC_12K_V2_REST_ONLY="off"), capture_output=True, text=True).stdout.split()
+ck("EXEC_12K_V2_REST_ONLY=off restores the 50/50 take+rest", off[-1:], ["False"])
 
 print(f"\n{len(OK)} passed, {len(BAD)} failed")
 raise SystemExit(1 if BAD else 0)

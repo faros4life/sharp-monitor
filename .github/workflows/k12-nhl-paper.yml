@@ -1,0 +1,51 @@
+name: k12-nhl-paper
+
+# Dec 12, 2026 (Peter: "Ok add it"). 12K v2 NHL, PAPER ONLY - no order code. The exact NHL rule (any NHL moneyline
+# money alert, first per game, first side, 4-48h; money side of Pinnacle's main puck line; resting bid at Pinnacle
+# fair, $100 to win, Novig or Kalshi, expires T-30) graded forward from Dec 12 with fill evidence, plus the other-side
+# control. Daily. Restores history READ-ONLY (no save step). Counts and units only.
+
+on:
+  schedule:
+    - cron: "37 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: k12-nhl-paper
+  cancel-in-progress: false
+
+jobs:
+  run:
+    if: vars.K12_NHL_PAPER != 'off'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q cryptography ijson
+      - name: Restore the history from permanent storage
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+          HCACHE_DIR: frcache
+        run: python -u frstore.py restore --mode full
+      - name: NHL paper, forward from Dec 12 (counts and units only)
+        timeout-minutes: 90
+        env:
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          ODDSPAPI_FREE_KEY: ${{ secrets.ODDSPAPI_FREE_KEY }}
+          ODDSPAPI_FREE_KEY2: ${{ secrets.ODDSPAPI_FREE_KEY2 }}
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+          HCACHE_DIR: frcache
+          HCACHE_THIN_S: "0"
+          HCACHE_THIN_READ_S: "15"
+          REP_LEAGUES: NHL
+          REP_SINCE: "2026-12-12T00:00"
+          K12_MEM_CAP_GB: "12"
+        run: python -u k12_rest_rep.py

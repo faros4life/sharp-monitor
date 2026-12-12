@@ -340,7 +340,8 @@ import reconcile_live as _rl
 ok("the reconciler labels it (via the upper-case fallback, checked not assumed)",
    _rl.lane_label({"lane": "12k"}) == "12K")
 ok("the spread source is recorded on the entry (it read a pre-rename key and was silently None)",
-   {x["k12_entry"]["k12_spread_source"] for x in _prod} <= {"direct", "mirrored"}
+   # Dec 12: the Dec 9 Pinnacle-fair path (K12_FAIR_SRC) is a valid third source; the check is that the key is RECORDED
+   {x["k12_entry"]["k12_spread_source"] for x in _prod} <= {"direct", "mirrored", ex.K12_FAIR_SRC}
    and None not in {x["k12_entry"]["k12_spread_source"] for x in _prod},
    sorted({str(x["k12_entry"]["k12_spread_source"]) for x in _prod}))
 ok("the bet string names the side and its signed line",
