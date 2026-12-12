@@ -3338,6 +3338,9 @@ def lane_tag(r):
     lane = lane_of(r)
     if lane == "board" and BOARD_V4:
         return "[BOARD V4] "
+    _p = (r or {}).get("play") or {}
+    if lane == "12k" and _p.get("k12_v2"):   # Dec 12 (Peter: "I want to know if it will be t1 t2 t3. On the alert")
+        return "[12K v2 NHL] " if k12_league(_p) == "NHL" else f"[12K v2 NFL T{_p.get('k12_tier')}] "
     return f"[{LANE_NAME.get(lane, 'LANE 1')}] "
 
 
@@ -4840,7 +4843,7 @@ def src_tag(p):
             else "[R1] " if p.get("source") == "r1"
             else "[NCS] " if p.get("source") == "ncs"
             else "[DOGS] " if p.get("source") == "dogs"
-            else ((("[12K v2 NHL] " if k12_league(p) == "NHL" else f"[12K v2 T{p.get('k12_tier')}] ") if p.get("k12_v2")
+            else ((("[12K v2 NHL] " if k12_league(p) == "NHL" else f"[12K v2 NFL T{p.get('k12_tier')}] ") if p.get("k12_v2")
                    else "[12K] ")) if p.get("source") == "12k"   # Nov 28: absent, a 12K push carried NO lane tag
             else "[BM1] " if p.get("source") == "bm1"
             else "[Lane 2 dry run] " if p.get("source") == "lane2"
