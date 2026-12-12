@@ -1,6 +1,416 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-12T14:20:24Z",
+   "base_depth": 142892,
+   "best_price": 0.79,
+   "best_price_american": -376,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": true,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.79,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-12",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 6573,
+     "new_this_side": 30907,
+     "other_side": 4312,
+     "other_side_all_levels": 25688,
+     "ratio": 10.3,
+     "this_side": 44592,
+     "this_side_all_levels": 186352
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "High Point (0)",
+     "price": 0.79,
+     "this_side": 5464
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "High Point",
+     "price": 0.8,
+     "this_side": 2336
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 18792.47,
+    "volume_24h_fp": 18800.82,
+    "volume_fp": 19037.829999999998
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 78.8,
+    "volume_24h_fp": 646.75,
+    "volume_fp": 78.8
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 18713.67,
+    "volume_24h_fp": 18154.07,
+    "volume_fp": 18959.03
+   },
+   "fade_price": 0.22,
+   "first_seen_utc": "2026-12-12T14:10:17Z",
+   "game": "Miami (OH) vs High Point",
+   "game_surge_books": [],
+   "game_x": 1.3,
+   "key": "kalshi|KXNCAAMBGAME-26DEC12MOHHP|ml|1",
+   "lead_min": 220,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 30907,
+   "new_x": 0.49,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 18792.47,
+      "volume_24h_fp": 18800.82,
+      "volume_fp": 19037.829999999998
+     },
+     "game_normal": 143275,
+     "game_x": 1.3,
+     "normal": 63088,
+     "now": 186352,
+     "type": "ML",
+     "x": 2.95
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 144496.0,
+      "volume": 175690.0
+     },
+     "game_normal": 5748,
+     "game_x": 1.36,
+     "normal": 6282,
+     "now": 7845,
+     "type": "ML",
+     "x": 1.25
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 1518,
+     "game_x": 1.54,
+     "normal": 1544,
+     "now": 2336,
+     "type": "ML",
+     "x": 1.51
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.79,
+   "price_american": -376,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.79,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -450
+    },
+    "betopenly": {
+     "point": null,
+     "price": -418
+    },
+    "betrivers": {
+     "point": null,
+     "price": -480
+    },
+    "bovada": {
+     "point": null,
+     "price": -460
+    },
+    "circasports": {
+     "point": null,
+     "price": -435
+    },
+    "draftkings": {
+     "point": null,
+     "price": -424
+    },
+    "fanatics": {
+     "point": null,
+     "price": -425
+    },
+    "fanduel": {
+     "point": null,
+     "price": -480
+    },
+    "kalshi": {
+     "point": null,
+     "price": -376
+    },
+    "novig": {
+     "point": null,
+     "price": -376
+    },
+    "polymarket": {
+     "point": null,
+     "price": -400
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -400
+    },
+    "prophetx": {
+     "point": null,
+     "price": -400
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -440
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC12MOHHP-HP"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "High Point",
+   "side_label": "High Point",
+   "size_x": 2.95,
+   "start_source": "odds",
+   "start_utc": "2026-12-12T18:00:00Z",
+   "surge_books": [
+    "kalshi"
+   ],
+   "teams": [
+    "Miami (OH)",
+    "High Point"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-12-12T14:20:24Z",
+   "base_depth": 215645,
+   "best_price": 0.565,
+   "best_price_american": -130,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.57,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-12",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 3433,
+     "new_this_side": 26074,
+     "other_side": 16975,
+     "other_side_all_levels": 153323,
+     "ratio": 2.7,
+     "this_side": 45036,
+     "this_side_all_levels": 244573
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "HOF (0)",
+     "price": 0.565,
+     "this_side": 6014
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Hofstra",
+     "price": 0.5726,
+     "this_side": 5696
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 88.12,
+    "volume_24h_fp": 85.12,
+    "volume_fp": 88.12
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 3.0,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 3.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 85.12,
+    "volume_24h_fp": 85.12,
+    "volume_fp": 85.12
+   },
+   "fade_price": 0.44,
+   "first_seen_utc": "2026-12-12T14:10:17Z",
+   "game": "Hofstra vs Quinnipiac",
+   "game_surge_books": [
+    "prophetx"
+   ],
+   "game_x": 1.11,
+   "key": "kalshi|KXNCAAMBGAME-26DEC12HOFQUIN|ml|0",
+   "lead_min": 280,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 26074,
+   "new_x": 0.41,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 88.12,
+      "volume_24h_fp": 85.12,
+      "volume_fp": 88.12
+     },
+     "game_normal": 219444,
+     "game_x": 1.11,
+     "normal": 63088,
+     "now": 244573,
+     "type": "ML",
+     "x": 3.88
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 37526.0,
+      "volume": 37526.0
+     },
+     "game_normal": 14022,
+     "game_x": 1.26,
+     "normal": 6282,
+     "now": 17680,
+     "type": "ML",
+     "x": 2.81
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 2549,
+     "game_x": 2.28,
+     "normal": 1544,
+     "now": 5806,
+     "type": "ML",
+     "x": 3.76
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.57,
+   "price_american": -133,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.57,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -140
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -140
+    },
+    "betopenly": {
+     "point": null,
+     "price": -136
+    },
+    "betrivers": {
+     "point": null,
+     "price": -148
+    },
+    "betus": {
+     "point": null,
+     "price": -135
+    },
+    "bovada": {
+     "point": null,
+     "price": -135
+    },
+    "circasports": {
+     "point": null,
+     "price": -145
+    },
+    "draftkings": {
+     "point": null,
+     "price": -139
+    },
+    "fanatics": {
+     "point": null,
+     "price": -140
+    },
+    "fanduel": {
+     "point": null,
+     "price": -130
+    },
+    "kalshi": {
+     "point": null,
+     "price": -133
+    },
+    "lowvig": {
+     "point": null,
+     "price": -140
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -154
+    },
+    "novig": {
+     "point": null,
+     "price": -127
+    },
+    "polymarket": {
+     "point": null,
+     "price": -133
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -133
+    },
+    "prophetx": {
+     "point": null,
+     "price": -134
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -135
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC12HOFQUIN-HOF"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Hofstra",
+   "side_label": "Hofstra",
+   "size_x": 3.88,
+   "start_source": "odds",
+   "start_utc": "2026-12-12T19:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "Hofstra",
+    "Quinnipiac"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-12T13:40:26Z",
    "base_depth": 119382,
    "best_price": 0.8303,
@@ -223,9 +633,9 @@
     "volume_fp": 12.35
    },
    "ex_stats_close": {
-    "open_interest_fp": 11476.23,
-    "volume_24h_fp": 11444.57,
-    "volume_fp": 11529.62
+    "open_interest_fp": 11797.880000000001,
+    "volume_24h_fp": 11464.23,
+    "volume_fp": 11851.27
    },
    "ex_stats_first": {
     "open_interest_fp": 11437.220000000001,
@@ -414,9 +824,9 @@
     "volume_fp": 339.17
    },
    "ex_stats_close": {
-    "open_interest_fp": 4985.58,
-    "volume_24h_fp": 4916.46,
-    "volume_fp": 5007.89
+    "open_interest_fp": 5197.65,
+    "volume_24h_fp": 4910.41,
+    "volume_fp": 5219.96
    },
    "ex_stats_first": {
     "open_interest_fp": 4457.2699999999995,
@@ -741,8 +1151,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.845,
-   "clv_cents": 0.0,
+   "close_price": 0.85,
+   "clv_cents": 0.5,
    "confirmed_after_min": 10,
    "date": "2026-12-12",
    "depth_by_book": {
@@ -1575,9 +1985,9 @@
     "volume_fp": 148.41
    },
    "ex_stats_close": {
-    "open_interest_fp": 33415.06,
-    "volume_24h_fp": 32886.020000000004,
-    "volume_fp": 33483.08
+    "open_interest_fp": 33509.84,
+    "volume_24h_fp": 33322.03,
+    "volume_fp": 33577.86
    },
    "ex_stats_first": {
     "open_interest_fp": 18638.46,
@@ -1775,7 +2185,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 27685.36,
-    "volume_24h_fp": 28309.940000000002,
+    "volume_24h_fp": 28303.75,
     "volume_fp": 28329.570000000003
    },
    "ex_stats_first": {
@@ -2343,7 +2753,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 21129.84,
-    "volume_24h_fp": 20578.789999999997,
+    "volume_24h_fp": 21056.31,
     "volume_fp": 21439.07
    },
    "ex_stats_first": {
@@ -2502,8 +2912,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.75,
-   "clv_cents": -2.0,
+   "close_price": 0.73,
+   "clv_cents": -4.0,
    "confirmed_after_min": 10,
    "date": "2026-12-12",
    "depth_by_book": {
@@ -2540,9 +2950,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 11410.34,
-    "volume_24h_fp": 11009.949999999999,
-    "volume_fp": 11597.53
+    "open_interest_fp": 11411.34,
+    "volume_24h_fp": 11444.699999999999,
+    "volume_fp": 11600.53
    },
    "ex_stats_first": {
     "open_interest_fp": 1697.49,
@@ -2739,7 +3149,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 4870.84,
-    "volume_24h_fp": 4557.64,
+    "volume_24h_fp": 4557.19,
     "volume_fp": 4909.08
    },
    "ex_stats_first": {
