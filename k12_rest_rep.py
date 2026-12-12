@@ -234,8 +234,22 @@ def report(G, lab):
     return out
 
 
+def extra_rows():
+    """Dec 12 (Peter: "Run cbb"): college basketball money alerts are kept apart, in liquidity-extra/ (the main money
+    monitor runs NFL, NCAAF, NBA and NHL only), so ks.feed() has none. Same filters as ks.feed()."""
+    try:
+        xr = json.load(open("liquidity-extra/alerts.json"))["alerts"]
+    except Exception:
+        return []
+    return [x for x in xr if isinstance(x, dict) and str(x.get("league") or "").upper() == "NCAAB"
+            and not x.get("artifact") and not x.get("close_suspect") and ex.iso_t(x.get("alerted_utc"))
+            and str(x.get("book") or "").strip().lower() not in ex.DOGS_NOT_BETTABLE]
+
+
 def main():
     rows = ks.feed()
+    if "NCAAB" in LEAGUES:
+        rows = sorted(rows + extra_rows(), key=lambda x: ex.iso_t(x.get("alerted_utc")))
     fx = fr.fixtures()
     mkmap = json.load(open(cl.MKFILE))["m"]
     sids = {fr.SID[lg] for lg in LEAGUES}
