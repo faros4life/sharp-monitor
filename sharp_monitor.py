@@ -321,14 +321,15 @@ def grade_pushes(g):
     return (g or "") in PUSH_GRADES
 
 
-def notify(title, body, red=False, yellow=False, extra_tags=(), headline=None, live=False):
+def notify(title, body, red=False, yellow=False, extra_tags=(), headline=None, live=False, priority="high"):
     """red = late alert; yellow = an earlier alert already came in on this game (the first alert is the play).
     extra_tags: ntfy emoji tags (Oct 26: white_check_mark = phase-1 candidate, page_facing_up = paper only)."""
     if not NTFY_TOPIC:
         print(f"[dry-run alert] {title}\n{body}\n")
         return
     # Oct 28 (Peter): bold first line on every alert: <game> - <bet with line and price> @ <book> (ntfy Markdown on)
-    hdr = {"Title": title.encode("ascii", "ignore").decode(), "Priority": "high",
+    # Dec 12 (Peter, 11:17 AM "Yes"): HR1 plays push at ntfy "urgent" (max, breaks through Do Not Disturb); all else "high".
+    hdr = {"Title": title.encode("ascii", "ignore").decode(), "Priority": priority if priority in ("high", "urgent") else "high",
            "Tags": ",".join(list(extra_tags) + [t for t, on in (("red_circle", red), ("yellow_circle", yellow), ("moneybag", True)) if on])}
     if headline:
         hdr["Markdown"] = "yes"
@@ -2199,7 +2200,7 @@ def run():
                                    + f"Starts in {lead_text(lead)}" + (" - LATE" if late else ""),
                                    red=late, extra_tags=("rotating_light",),
                                    headline=f"\U0001F6A8 HR1 BET NOW: {_hb} {_hp} @ HARD ROCK",
-                                   live=True)
+                                   live=True, priority="urgent")
                         else:
                           (notify if _push else (lambda *x, **y: print("push muted: paper alert logged only")))(
                                ("LIVE " if p1_ok else ("HR1 MANUAL " if hr1_first else "HR1 PASS ") if hr1_ok else "HR MISPRICE " if hr_ev else "PAPER ") + f"Sharp alert {cfg['label']}" + (" LATE" if late else ""),
