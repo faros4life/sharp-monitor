@@ -87,10 +87,13 @@ def study(t, fx_by_lg, mkmap, lg):
     base = {"fixture": fid, "n1": f.get("n1"), "n2": f.get("n2"), "start_utc": cl.iso(t["start"]), "league": lg}
     g = {"t": cl.iso(T), "band": t["band"], "fixture": fid, "side": side, "game": x.get("game")}
     other = "2" if side == "1" else "1"
+    seen = Counter()   # Dec 12: split the two reasons a game is not evaluable (they have opposite fixes)
     for typ, key in (("moneyline", "ml"), ("spreads", "spr")):
         m = ml.main_of(ml.cands(pm, mkmap, sid, typ, T))
         if not m:
+            seen["no market"] += 1
             continue
+        seen["market"] += 1
         legs = {}
         for who, sd in (("money", side), ("other", other)):
             p = m["pa"] if sd == "1" else 1 - m["pa"]
@@ -98,6 +101,7 @@ def study(t, fx_by_lg, mkmap, lg):
             line = None if typ == "moneyline" else (m["line"] if sd == "1" else -m["line"])
             res = fr.settle(dict(base, side=sd, market=typ, line=line))
             if res not in ("W", "L", "P") or not 0 < p < 1:
+                seen["unsettled" if res not in ("W", "L", "P") else "bad price"] += 1
                 continue
             fair = 1 / p
             legs[who] = {"p": p, "res": res, "fair": fair,
@@ -106,7 +110,9 @@ def study(t, fx_by_lg, mkmap, lg):
         if legs:
             g[key] = legs
     if "ml" not in g and "spr" not in g:
-        return None, "no settled Pinnacle market at the trigger"
+        if not seen["market"]:
+            return None, "no Pinnacle main market at the trigger"
+        return None, "Pinnacle market found but the result lookup failed" if seen["unsettled"] else "unusable price"
     return g, None
 
 
