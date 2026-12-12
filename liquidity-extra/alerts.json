@@ -1,6 +1,220 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-12T22:40:24Z",
+   "base_depth": 518408,
+   "best_price": 0.785,
+   "best_price_american": -365,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.78,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-12",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 30964,
+     "new_this_side": 105907,
+     "other_side": 69282,
+     "other_side_all_levels": 144256,
+     "ratio": 3.9,
+     "this_side": 270926,
+     "this_side_all_levels": 643731
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "Marquette (0)",
+     "price": 0.785,
+     "this_side": 17140
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Marquette",
+     "price": 0.7849,
+     "this_side": 28644
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 24453.41,
+    "volume_24h_fp": 22805.79,
+    "volume_fp": 24861.59
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 507.71,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 531.38
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 23945.7,
+    "volume_24h_fp": 22805.79,
+    "volume_fp": 24330.21
+   },
+   "fade_price": 0.22,
+   "first_seen_utc": "2026-12-12T22:30:26Z",
+   "game": "Mississippi St. vs Marquette",
+   "game_surge_books": [
+    "kalshi"
+   ],
+   "game_x": 2.36,
+   "key": "kalshi|KXNCAAMBGAME-26DEC12MSSTMARQ|ml|1",
+   "lead_min": 50,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 105907,
+   "new_x": 0.93,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 24453.41,
+      "volume_24h_fp": 22805.79,
+      "volume_fp": 24861.59
+     },
+     "game_normal": 273017,
+     "game_x": 2.36,
+     "normal": 113473,
+     "now": 643731,
+     "type": "ML",
+     "x": 5.67
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 920837.0,
+      "volume": 942147.0
+     },
+     "game_normal": 43624,
+     "game_x": 0.77,
+     "normal": 9175,
+     "now": 33498,
+     "type": "ML",
+     "x": 3.65
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 19631,
+     "game_x": 1.47,
+     "normal": 3680,
+     "now": 28954,
+     "type": "ML",
+     "x": 7.87
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.78,
+   "price_american": -355,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.78,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -425
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -400
+    },
+    "betrivers": {
+     "point": null,
+     "price": -480
+    },
+    "betus": {
+     "point": null,
+     "price": -400
+    },
+    "bovada": {
+     "point": null,
+     "price": -415
+    },
+    "circasports": {
+     "point": null,
+     "price": -415
+    },
+    "draftkings": {
+     "point": null,
+     "price": -409
+    },
+    "fanatics": {
+     "point": null,
+     "price": -400
+    },
+    "fanduel": {
+     "point": null,
+     "price": -385
+    },
+    "kalshi": {
+     "point": null,
+     "price": -376
+    },
+    "lowvig": {
+     "point": null,
+     "price": -400
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -420
+    },
+    "novig": {
+     "point": null,
+     "price": -365
+    },
+    "polymarket": {
+     "point": null,
+     "price": -376
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -355
+    },
+    "prophetx": {
+     "point": null,
+     "price": -365
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -420
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC12MSSTMARQ-MARQ"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "novig",
+    "prophetx"
+   ],
+   "second_book_fresh": false,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Marquette",
+   "side_label": "Marquette",
+   "size_x": 5.67,
+   "start_source": "odds",
+   "start_utc": "2026-12-12T23:30:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "Mississippi St.",
+    "Marquette"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-12T22:30:26Z",
    "base_depth": 236692,
    "best_price": 0.755,
@@ -50,6 +264,11 @@
     "open_interest_fp": 3.11,
     "volume_24h_fp": 28.97,
     "volume_fp": 3.11
+   },
+   "ex_stats_close": {
+    "open_interest_fp": 1671.7,
+    "volume_24h_fp": 1623.6999999999998,
+    "volume_fp": 1693.7
    },
    "ex_stats_first": {
     "open_interest_fp": 1599.5900000000001,
@@ -257,6 +476,11 @@
     "volume_24h_fp": 103.02,
     "volume_fp": 103.02
    },
+   "ex_stats_close": {
+    "open_interest_fp": 3618.9800000000005,
+    "volume_24h_fp": 3454.31,
+    "volume_fp": 3623.46
+   },
    "ex_stats_first": {
     "open_interest_fp": 3420.54,
     "volume_24h_fp": 3351.29,
@@ -431,9 +655,9 @@
     "volume_fp": 4355.79
    },
    "ex_stats_close": {
-    "open_interest_fp": 138971.66999999998,
+    "open_interest_fp": 141989.21,
     "volume_24h_fp": 135784.18,
-    "volume_fp": 162876.29
+    "volume_fp": 166015.83000000002
    },
    "ex_stats_first": {
     "open_interest_fp": 130020.45,
@@ -472,6 +696,8 @@
    "norm_ready_books": 1,
    "paper_only": false,
    "price": 0.65,
+   "price_after_15m": 0.6659,
+   "price_after_15m_book": "kalshi",
    "price_american": -186,
    "price_rule": "ml_edge_fail",
    "price_when_first_seen": 0.65,
@@ -568,6 +794,7 @@
    "size_x": 7.67,
    "start_source": "odds",
    "start_utc": "2026-12-13T01:00:00Z",
+   "still_actionable": true,
    "surge_books": [
     "kalshi"
    ],
@@ -1769,7 +1996,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 1,
+   "settle_tries": 2,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "St. John's",
