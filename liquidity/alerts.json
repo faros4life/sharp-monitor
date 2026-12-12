@@ -173,8 +173,7 @@
      "price": -105
     }
    },
-   "pulled": true,
-   "pulled_utc": "2026-12-12T03:00:00Z",
+   "pulled": false,
    "ref": {
     "market_id": "01a25d53-51a4-7b31-b2c4-ae3b65ce01d4",
     "outcome_id": "01a25d53-51a4-7b31-b2c4-ae5568c6793f"
@@ -244,9 +243,9 @@
     "volume_fp": 26024.4
    },
    "ex_stats_close": {
-    "open_interest_fp": 103749.2,
-    "volume_24h_fp": 113397.3,
-    "volume_fp": 134978.53
+    "open_interest_fp": 103827.25,
+    "volume_24h_fp": 119469.23,
+    "volume_fp": 135056.58
    },
    "ex_stats_first": {
     "open_interest_fp": 74585.14,
@@ -283,6 +282,8 @@
    "norm_ready_books": 1,
    "paper_only": false,
    "price": 0.55,
+   "price_after_15m": 0.6952,
+   "price_after_15m_book": "kalshi",
    "price_american": -122,
    "price_rule": "fails_cap",
    "price_when_first_seen": 0.54,
@@ -304,6 +305,7 @@
    "size_x": 1.46,
    "start_source": "kalshi",
    "start_utc": "2026-12-12T05:00:00Z",
+   "still_actionable": false,
    "surge_books": [],
    "teams": [
     "Mercer",
@@ -326,6 +328,7 @@
     "novig",
     "prophetx"
    ],
+   "close_frozen": true,
    "close_price": 0.48,
    "clv_cents": 1.0,
    "confirmed_after_min": 4,
@@ -406,6 +409,8 @@
    "norm_ready_books": 2,
    "paper_only": false,
    "price": 0.47,
+   "price_after_15m": 0.5075,
+   "price_after_15m_book": "kalshi",
    "price_american": 113,
    "price_rule": "ml_edge_fail",
    "price_when_first_seen": 0.47,
@@ -483,7 +488,8 @@
      "price": 113
     }
    },
-   "pulled": false,
+   "pulled": true,
+   "pulled_utc": "2026-12-12T03:01:53Z",
    "ref": {
     "kalshi_side": "yes",
     "market_ticker": "KXNHLGAME-26DEC11LASJ-SJ"
@@ -502,6 +508,7 @@
    "size_x": 9.94,
    "start_source": "odds",
    "start_utc": "2026-12-12T03:00:00Z",
+   "still_actionable": false,
    "surge_books": [
     "kalshi",
     "prophetx"
@@ -565,9 +572,9 @@
     "volume_fp": 427.21
    },
    "ex_stats_close": {
-    "open_interest_fp": 13977.279999999999,
-    "volume_24h_fp": 14648.4,
-    "volume_fp": 15241.23
+    "open_interest_fp": 14144.279999999999,
+    "volume_24h_fp": 14707.49,
+    "volume_fp": 15454.23
    },
    "ex_stats_first": {
     "open_interest_fp": 13223.3,
@@ -781,9 +788,9 @@
     "volume_fp": 42.23
    },
    "ex_stats_close": {
-    "open_interest_fp": 41311.35,
-    "volume_24h_fp": 42795.84,
-    "volume_fp": 45690.95
+    "open_interest_fp": 42642.270000000004,
+    "volume_24h_fp": 43273.729999999996,
+    "volume_fp": 47021.869999999995
    },
    "ex_stats_first": {
     "open_interest_fp": 40665.9,
@@ -997,9 +1004,9 @@
     "volume_fp": 10.25
    },
    "ex_stats_close": {
-    "open_interest_fp": 7950.71,
-    "volume_24h_fp": 7200.91,
-    "volume_fp": 8276.09
+    "open_interest_fp": 7953.71,
+    "volume_24h_fp": 7255.61,
+    "volume_fp": 8279.09
    },
    "ex_stats_first": {
     "open_interest_fp": 7549.08,
@@ -1401,9 +1408,9 @@
     "volume_fp": 166.59
    },
    "ex_stats_close": {
-    "open_interest_fp": 14694.49,
-    "volume_24h_fp": 14483.26,
-    "volume_fp": 16132.61
+    "open_interest_fp": 14789.27,
+    "volume_24h_fp": 15606.82,
+    "volume_fp": 16227.39
    },
    "ex_stats_first": {
     "open_interest_fp": 10572.01,
@@ -2002,7 +2009,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 78511.78,
-    "volume_24h_fp": 49962.21,
+    "volume_24h_fp": 50253.37,
     "volume_fp": 85189.57
    },
    "ex_stats_first": {
@@ -2597,9 +2604,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 15477.33,
-    "volume_24h_fp": 11112.830000000002,
-    "volume_fp": 16732.35
+    "open_interest_fp": 15507.43,
+    "volume_24h_fp": 11315.939999999999,
+    "volume_fp": 16762.45
    },
    "ex_stats_first": {
     "open_interest_fp": 12889.08,
@@ -2871,7 +2878,7 @@
    "second_book_fresh": true,
    "second_book_status": "ok",
    "settle_tries": 13,
-   "settled_utc": "2026-12-12T03:00:00Z",
+   "settled_utc": "2026-12-12T03:01:53Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Carolina Hurricanes",
@@ -3755,9 +3762,9 @@
     "volume_fp": 111.19
    },
    "ex_stats_close": {
-    "open_interest_fp": 250191.62,
-    "volume_24h_fp": 113698.60999999999,
-    "volume_fp": 312748.44
+    "open_interest_fp": 250554.83000000002,
+    "volume_24h_fp": 117761.14,
+    "volume_fp": 313111.65
    },
    "ex_stats_first": {
     "open_interest_fp": 203153.89,
@@ -3979,9 +3986,9 @@
     "volume_fp": 433.37
    },
    "ex_stats_close": {
-    "open_interest_fp": 67276.98,
-    "volume_24h_fp": 81483.93,
-    "volume_fp": 91957.45000000001
+    "open_interest_fp": 67330.67,
+    "volume_24h_fp": 81897.88,
+    "volume_fp": 92011.14
    },
    "ex_stats_first": {
     "open_interest_fp": 39225.36,
@@ -4545,7 +4552,7 @@
    "second_book_fresh": false,
    "second_book_status": "ok",
    "settle_tries": 13,
-   "settled_utc": "2026-12-12T03:00:00Z",
+   "settled_utc": "2026-12-12T03:01:53Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Detroit Red Wings",
@@ -4820,9 +4827,9 @@
     "volume_fp": 257.57
    },
    "ex_stats_close": {
-    "open_interest_fp": 250191.62,
-    "volume_24h_fp": 113698.60999999999,
-    "volume_fp": 312748.44
+    "open_interest_fp": 250554.83000000002,
+    "volume_24h_fp": 117761.14,
+    "volume_fp": 313111.65
    },
    "ex_stats_first": {
     "open_interest_fp": 184781.68,
@@ -5003,6 +5010,7 @@
     "novig",
     "prophetx"
    ],
+   "close_frozen": true,
    "close_price": 0.49,
    "clv_cents": -1.0,
    "confirmed_after_min": 6,
@@ -5256,7 +5264,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 2186.46,
-    "volume_24h_fp": 2231.77,
+    "volume_24h_fp": 2126.35,
     "volume_fp": 2662.19
    },
    "ex_stats_first": {
@@ -5393,6 +5401,7 @@
     "novig",
     "prophetx"
    ],
+   "close_frozen": true,
    "close_price": 0.67,
    "clv_cents": 0.0,
    "confirmed_after_min": 4,
@@ -5607,9 +5616,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 40102.86,
-    "volume_24h_fp": 28341.18,
-    "volume_fp": 45403.98
+    "open_interest_fp": 40201.53,
+    "volume_24h_fp": 28714.01,
+    "volume_fp": 45502.65
    },
    "ex_stats_first": {
     "open_interest_fp": 23465.07,
@@ -5810,9 +5819,9 @@
     "volume_fp": 112.62
    },
    "ex_stats_close": {
-    "open_interest_fp": 1668.1399999999999,
-    "volume_24h_fp": 1733.91,
-    "volume_fp": 1822.94
+    "open_interest_fp": 1697.73,
+    "volume_24h_fp": 1748.26,
+    "volume_fp": 1852.53
    },
    "ex_stats_first": {
     "open_interest_fp": 581.78,
@@ -6127,7 +6136,7 @@
    "second_book_fresh": true,
    "second_book_status": "ok",
    "settle_tries": 13,
-   "settled_utc": "2026-12-12T03:00:00Z",
+   "settled_utc": "2026-12-12T03:01:53Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Carolina Hurricanes",
@@ -6422,9 +6431,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 40102.86,
-    "volume_24h_fp": 28341.18,
-    "volume_fp": 45403.98
+    "open_interest_fp": 40201.53,
+    "volume_24h_fp": 28714.01,
+    "volume_fp": 45502.65
    },
    "ex_stats_first": {
     "open_interest_fp": 21403.1,
@@ -6832,9 +6841,9 @@
     "volume_fp": 55.48
    },
    "ex_stats_close": {
-    "open_interest_fp": 165018.7,
-    "volume_24h_fp": 177258.2,
-    "volume_fp": 181090.44
+    "open_interest_fp": 165525.24,
+    "volume_24h_fp": 178111.82,
+    "volume_fp": 181599.38
    },
    "ex_stats_first": {
     "open_interest_fp": 28208.96,
