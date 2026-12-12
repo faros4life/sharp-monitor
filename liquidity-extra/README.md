@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 12, 12:20 PM ET. This run: 2 new, 0 not confirmed, 0 pending. Open alerts: 32.
+Updated Sat Dec 12, 12:30 PM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 32.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 12 12:20PM | NCAAB | Miami (OH) vs High Point: Point Total | total: Over 154.5 points | kalshi | $55k | -122 |  |  | +0.0c |  | pending |
+| Dec 12 12:20PM | NCAAB | Miami (OH) vs High Point: Point Total | total: Over 154.5 points | kalshi | $55k | -122 |  |  | -1.0c | yes | pending |
 | Dec 12 12:20PM | NCAAB | Norfolk St. vs Hampton | moneyline: Hampton | kalshi | $28k | -178 |  |  | +0.0c |  | pending |
 | Dec 12 11:10AM | NCAAB | Washington St. vs UNLV | moneyline: UNLV | kalshi | $30k | -186 | ✅ novig |  | +0.0c |  | pending |
 | Dec 12 11:10AM | NCAAB | North Florida vs South Dakota | moneyline: South Dakota | kalshi | $26k | -300 |  |  | +0.0c | yes | pending |
@@ -22,7 +22,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 12 9:20AM | NCAAB | Hofstra vs Quinnipiac | moneyline: Hofstra | kalshi | $26k | -133 |  |  | -1.0c | yes | pending |
 | Dec 12 8:40AM | NCAAB | Stonehill vs UMass Lowell | moneyline: UMass Lowell | kalshi | $31k | -456 |  |  | +0.0c | yes | pending |
 | Dec 12 8:40AM | NCAAB | St. Bonaventure vs Temple | moneyline: St. Bonaventure | kalshi | $35k | -144 |  |  | -3.0c |  | pending |
-| Dec 12 8:40AM | NCAAB | Princeton vs LIU | moneyline: Princeton | kalshi | $33k | -233 |  |  | +0.0c |  | pending |
+| Dec 12 8:40AM | NCAAB | Princeton vs LIU | moneyline: Princeton | kalshi | $33k | -233 |  |  | +1.0c |  | pending |
 | Dec 12 2:40AM | NCAAB | Clemson @ TCU | moneyline: TCU (0) | novig | $32k | -488 |  |  | -1.5c | yes | pending |
 | Dec 12 2:40AM | NCAAB | North Carolina A&T @ Furman | moneyline: FUR (0) | novig | $33k | -545 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 12 2:40AM | NCAAB | Florida Atlantic @ VCU | moneyline: VCU (0) | novig | $30k | -506 | ✅ kalshi |  | +0.0c |  | pending |
