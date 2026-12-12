@@ -46,6 +46,25 @@ ck("positions: zero positions dropped, event title added, account id dropped", d
 ck("open orders and fills complete", (d["kalshi_open_orders"]["complete"], d["kalshi_fills"]["complete"]), (True, True))
 ck("fills keep is_taker (resting vs crossing)", d["kalshi_fills"]["fills"][0]["is_taker"], False)
 
+# Dec 12: complete means the read finished, never "the whole account" - every file states its scope
+ck("Kalshi open orders carry an explicit, unproven scope", (d["kalshi_open_orders"]["account_wide"],
+   bool(d["kalshi_open_orders"]["scope"])), (None, True))
+
+# Polymarket US positions (Dec 12): GET only, unreadable is never 'nothing held', a paged reply is never 'all'
+ck("PMUS unreadable is INCOMPLETE", vs.pmus(call=lambda m, p: (500, {}))["pmus_positions"]["complete"], False)
+ck("PMUS raising call is INCOMPLETE", vs.pmus(call=lambda m, p: 1 / 0)["pmus_positions"]["complete"], False)
+pm = vs.pmus(call=lambda m, p: (200, {"positions": {"aec-nfl-lv-kc": {"netPosition": 5, "user_id": "x"}}}))["pmus_positions"]
+ck("PMUS dict positions become rows, account id dropped", (pm["complete"], pm["positions"]),
+   (True, [{"netPosition": 5, "market_slug": "aec-nfl-lv-kc"}]))
+ck("PMUS: no open-orders read, said so", pm["open_orders_covered"], False)
+ck("PMUS list positions complete", vs.pmus(call=lambda m, p: (200, {"positions": [{"a": 1}]}))["pmus_positions"]["complete"], True)
+ck("PMUS reply with a cursor is page 1, not all",
+   vs.pmus(call=lambda m, p: (200, {"positions": [{"a": 1}], "nextCursor": "abc"}))["pmus_positions"]["complete"], False)
+ck("PMUS reply with eof=false is page 1, not all",
+   vs.pmus(call=lambda m, p: (200, {"positions": [], "eof": False}))["pmus_positions"]["complete"], False)
+ck("PMUS reply with eof=true is complete",
+   vs.pmus(call=lambda m, p: (200, {"positions": [], "eof": True}))["pmus_positions"]["complete"], True)
+
 # unchanged content is not rewritten (the registry repo is near its size quota)
 import registry as rg
 _rj, _pj = rg.read_json, rg.put_json
