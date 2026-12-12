@@ -1,6 +1,197 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-12T06:40:28Z",
+   "base_depth": 166840,
+   "best_price": 0.495,
+   "best_price_american": 102,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.5,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-12",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 9443,
+     "new_this_side": 33247,
+     "other_side": 23163,
+     "other_side_all_levels": 181959,
+     "ratio": 1.4,
+     "this_side": 32665,
+     "this_side_all_levels": 198317
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "ND (0)",
+     "price": 0.495,
+     "this_side": 4877
+    },
+    "prophetx": {
+     "heavier_side": false,
+     "label": "Notre Dame",
+     "price": 0.4975,
+     "this_side": 2586
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 18786.87,
+    "volume_24h_fp": 18540.19,
+    "volume_fp": 18794.94
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 148.41,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 148.41
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 18638.46,
+    "volume_24h_fp": 18540.19,
+    "volume_fp": 18646.53
+   },
+   "fade_price": 0.51,
+   "first_seen_utc": "2026-12-12T06:30:29Z",
+   "game": "Ohio St. vs Notre Dame",
+   "game_surge_books": [],
+   "game_x": 1.16,
+   "key": "kalshi|KXNCAAMBGAME-26DEC12OSUND|ml|1",
+   "lead_min": 770,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 33247,
+   "new_x": 1.24,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 18786.87,
+      "volume_24h_fp": 18540.19,
+      "volume_fp": 18794.94
+     },
+     "game_normal": 171024,
+     "game_x": 1.16,
+     "normal": 26734,
+     "now": 198317,
+     "type": "ML",
+     "x": 7.42
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 886508.0,
+      "volume": 1384919.0
+     },
+     "game_normal": 6891,
+     "game_x": 1.09,
+     "normal": 3051,
+     "now": 7541,
+     "type": "ML",
+     "x": 2.47
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 2302,
+     "game_x": 1.12,
+     "normal": 1249,
+     "now": 2586,
+     "type": "ML",
+     "x": 2.07
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.5,
+   "price_american": -100,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.5,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -102
+    },
+    "betopenly": {
+     "point": null,
+     "price": 107
+    },
+    "betrivers": {
+     "point": null,
+     "price": -118
+    },
+    "bovada": {
+     "point": null,
+     "price": -105
+    },
+    "draftkings": {
+     "point": null,
+     "price": -110
+    },
+    "fanatics": {
+     "point": null,
+     "price": -105
+    },
+    "fanduel": {
+     "point": null,
+     "price": -106
+    },
+    "kalshi": {
+     "point": null,
+     "price": 100
+    },
+    "novig": {
+     "point": null,
+     "price": 102
+    },
+    "polymarket": {
+     "point": null,
+     "price": 104
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": 100
+    },
+    "prophetx": {
+     "point": null,
+     "price": 101
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC12OSUND-ND"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [
+    "Ohio State Buckeyes +1.5 (-120)"
+   ],
+   "side": "Notre Dame",
+   "side_label": "Notre Dame",
+   "size_x": 7.42,
+   "start_source": "odds",
+   "start_utc": "2026-12-12T19:30:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "Ohio St.",
+    "Notre Dame"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-12T06:20:23Z",
    "base_depth": 63017,
    "best_price": 0.75,
@@ -14,8 +205,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.75,
-   "clv_cents": 0.0,
+   "close_price": 0.76,
+   "clv_cents": 1.0,
    "confirmed_after_min": 10,
    "date": "2026-12-12",
    "depth_by_book": {
@@ -52,9 +243,9 @@
     "volume_fp": 600.75
    },
    "ex_stats_close": {
-    "open_interest_fp": 11807.289999999999,
-    "volume_24h_fp": 12251.099999999999,
-    "volume_fp": 12435.849999999999
+    "open_interest_fp": 12320.2,
+    "volume_24h_fp": 12429.199999999999,
+    "volume_fp": 12948.76
    },
    "ex_stats_first": {
     "open_interest_fp": 11028.44,
@@ -114,6 +305,8 @@
    "norm_ready_books": 3,
    "paper_only": false,
    "price": 0.75,
+   "price_after_15m": 0.76,
+   "price_after_15m_book": "novig",
    "price_american": -300,
    "price_rule": "ml_edge_fail",
    "price_when_first_seen": 0.75,
@@ -168,6 +361,7 @@
    "size_x": 3.85,
    "start_source": "odds",
    "start_utc": "2026-12-12T18:00:00Z",
+   "still_actionable": false,
    "surge_books": [
     "kalshi",
     "novig"
@@ -431,9 +625,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 6417.65,
+    "open_interest_fp": 6474.43,
     "volume_24h_fp": 927.3199999999999,
-    "volume_fp": 6465.5
+    "volume_fp": 6522.28
    },
    "ex_stats_first": {
     "open_interest_fp": 5564.450000000001,
@@ -579,8 +773,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.86,
-   "clv_cents": 2.0,
+   "close_price": 0.85,
+   "clv_cents": 1.0,
    "confirmed_after_min": 10,
    "date": "2026-12-12",
    "depth_by_book": {
@@ -618,7 +812,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 4033.41,
-    "volume_24h_fp": 4049.19,
+    "volume_24h_fp": 3913.41,
     "volume_fp": 4272.54
    },
    "ex_stats_first": {
@@ -777,8 +971,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.76,
-   "clv_cents": -1.0,
+   "close_price": 0.75,
+   "clv_cents": -2.0,
    "confirmed_after_min": 10,
    "date": "2026-12-12",
    "depth_by_book": {
@@ -815,9 +1009,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 10841.83,
-    "volume_24h_fp": 10797.900000000001,
-    "volume_fp": 10892.050000000001
+    "open_interest_fp": 10940.509999999998,
+    "volume_24h_fp": 10758.39,
+    "volume_fp": 10997.28
    },
    "ex_stats_first": {
     "open_interest_fp": 1697.49,
@@ -1013,9 +1207,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 1923.74,
-    "volume_24h_fp": 1666.18,
-    "volume_fp": 1951.98
+    "open_interest_fp": 1925.06,
+    "volume_24h_fp": 1701.41,
+    "volume_fp": 1953.3
    },
    "ex_stats_first": {
     "open_interest_fp": 1006.47,
