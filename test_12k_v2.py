@@ -184,8 +184,8 @@ try:
     ck("NFL at its caps does not block NHL (separate caps)", (ex.k12_gate(102.0, "n1", "NFL")[0], ex.k12_gate(102.0, "n1", "NHL")[0]), (False, True))
     ex.K12.update(risk=0.0, keys=set()); ex.K12N.update(risk=950.0, keys={"a"})
     ck("NHL's own $1,000 day cap", (ex.k12_gate(102.0, "n2", "NHL")[0], ex.k12_gate(102.0, "n2", "NFL")[0]), (False, True))
-    ex.K12N.update(risk=0.0, keys={f"k{i}" for i in range(6)})
-    ck("NHL's own 6-game cap", ex.k12_gate(102.0, "n3", "NHL")[0], False)
+    ex.K12N.update(risk=0.0, keys={f"k{i}" for i in range(15)})   # Dec 12, 12:33 PM (Peter: "Make it 15")
+    ck("NHL's own 15-game cap", ex.k12_gate(102.0, "n3", "NHL")[0], False)
     ex.K12N.update(risk=0.0, keys=set(), known=False)
     ck("NHL exposure unknown -> NHL refuses", ex.k12_gate(102.0, "n4", "NHL")[0], False)
     ex.K12N["known"] = True
