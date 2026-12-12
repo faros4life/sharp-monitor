@@ -1,0 +1,51 @@
+name: cbb-fair-scan
+
+# Dec 12, 2026 (Peter: "We need to find the edge"). Pre-registered in k12_rest_rep.py: does the resting bid at
+# Pinnacle's fair price win outside the NFL sample? Research only, dispatch only. Restores the stored history
+# READ-ONLY - no save step, so it can never overlap a Model Lab save. Counts and units only.
+
+on:
+  workflow_dispatch:
+    inputs:
+      rep_from: {required: false, type: string, default: "2026-11-03"}
+      rep_max: {required: false, type: string, default: "100000"}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cbb-fair-scan
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q cryptography ijson
+      - name: Restore the history from permanent storage
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+          HCACHE_DIR: frcache
+        run: python -u frstore.py restore --mode full
+      - name: CBB off-line scan, pre-registered Dec 12 (counts, units and percentages only)
+        timeout-minutes: 180
+        env:
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          ODDSPAPI_FREE_KEY: ${{ secrets.ODDSPAPI_FREE_KEY }}
+          ODDSPAPI_FREE_KEY2: ${{ secrets.ODDSPAPI_FREE_KEY2 }}
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+          HCACHE_DIR: frcache
+          HCACHE_THIN_S: "0"
+          HCACHE_THIN_READ_S: "15"
+          REP_FROM: ${{ inputs.rep_from }}
+          REP_MAX: ${{ inputs.rep_max }}
+          REP_BUDGET_MIN: "160"
+          K12_MEM_CAP_GB: "12"
+        run: python -u cbb_fair_scan.py
