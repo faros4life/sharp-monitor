@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 12, 1:10 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 37.
+Updated Sat Dec 12, 1:20 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 37.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -12,11 +12,11 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 12 1:00PM | NCAAB | St. John's vs Alabama | moneyline: St. John's | kalshi | $40k | -150 |  |  | +0.0c |  | pending |
 | Dec 12 12:50PM | NCAAB | Miami (OH) vs High Point: Spread | spread: High Point wins by over 7.5 points | kalshi | $64k | -108 |  | ❌ | +0.0c |  | pending |
-| Dec 12 12:50PM | NCAAB | George Washington vs Boston College | moneyline: Boston College | kalshi | $44k | -426 |  |  | +2.0c |  | pending |
+| Dec 12 12:50PM | NCAAB | George Washington vs Boston College | moneyline: Boston College | kalshi | $44k | -426 |  |  | +9.0c |  | pending |
 | Dec 12 12:40PM | NCAAB | Boston University vs Maine: Spread | spread: NOT Boston University wins by over 6.5 points | kalshi | $68k | -113 |  |  | +0.0c |  | pending |
 | Dec 12 12:40PM | NCAAB | Louisville vs Kentucky | moneyline: Louisville | kalshi | $62k | -138 | ✅ novig |  | +0.0c |  | pending |
 | Dec 12 12:20PM | NCAAB | Miami (OH) vs High Point: Point Total | total: Over 154.5 points | kalshi | $55k | -122 |  |  | +1.0c | yes | pending |
-| Dec 12 12:20PM | NCAAB | Norfolk St. vs Hampton | moneyline: Hampton | kalshi | $28k | -178 |  |  | +0.0c |  | pending |
+| Dec 12 12:20PM | NCAAB | Norfolk St. vs Hampton | moneyline: Hampton | kalshi | $28k | -178 |  |  | +1.0c |  | pending |
 | Dec 12 11:10AM | NCAAB | Washington St. vs UNLV | moneyline: UNLV | kalshi | $30k | -186 | ✅ novig |  | +0.0c |  | pending |
 | Dec 12 11:10AM | NCAAB | North Florida vs South Dakota | moneyline: South Dakota | kalshi | $26k | -300 |  |  | +0.0c | yes | pending |
 | Dec 12 11:10AM | NCAAB | Purdue Fort Wayne vs Buffalo | moneyline: Buffalo | kalshi | $38k | -285 | ✅ novig,prophetx |  | +0.0c |  | pending |
