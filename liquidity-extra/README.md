@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 12, 9:40 AM ET. This run: 0 new, 2 not confirmed, 0 pending. Open alerts: 24.
+Updated Sat Dec 12, 9:50 AM ET. This run: 0 new, 0 not confirmed, 3 pending. Open alerts: 24.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
