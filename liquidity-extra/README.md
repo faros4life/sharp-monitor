@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 11, 8:00 PM ET. This run: 0 new, 0 not confirmed, 3 pending. Open alerts: 18.
+Updated Fri Dec 11, 8:10 PM ET. This run: 3 new, 0 not confirmed, 1 pending. Open alerts: 21.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,9 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 11 8:10PM | NCAAB | Old Dominion vs George Mason | moneyline: George Mason | kalshi | $165k | -525 |  |  | +0.0c |  | pending |
+| Dec 11 8:10PM | NCAAB | Missouri St. vs Tarleton St. | moneyline: Tarleton St. | kalshi | $153k | -335 |  |  | +0.0c |  | pending |
+| Dec 11 8:10PM | NCAAB | Butler vs Providence | moneyline: Providence | kalshi | $141k | -285 |  |  | +0.0c |  | pending |
 | Dec 11 7:40PM | NCAAB | Tennessee vs Purdue: Spread | spread: NOT Tennessee wins by over 3.5 points | kalshi | $41k | -100 | ✅ novig |  | +0.0c |  | pending |
 | Dec 11 7:00PM | NCAAB | Tennessee vs Purdue: Spread | spread: Tennessee wins by over 3.5 points | kalshi | $33k | -104 | ✅ novig |  | +0.0c |  | pending |
 | Dec 11 6:50PM | NCAAB | Wyoming vs Colorado St. | moneyline: Wyoming | kalshi | $27k | -113 | ✅ novig,prophetx |  | +0.0c |  | pending |
@@ -207,6 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 4 6:00PM | NCAAB | Florida A&M @ Norfolk State | moneyline: Norfolk State (0) | novig | $28k | -270 | ✅ kalshi |  | +1.5c |  | W |
 | Dec 4 6:00PM | NCAAB | Bradley @ North Texas | moneyline: UNT (0) | novig | $26k | -355 | ✅ kalshi,prophetx |  | +0.0c |  | W |
 | Dec 4 12:50PM | NCAAB | Sam Houston vs Rice | moneyline: Sam Houston | kalshi | $31k | -104 |  |  | +0.0c |  | L |
-| Dec 4 12:50PM | NCAAB | Mount St. Mary's vs Niagara | moneyline: Mount St. Mary's | kalshi | $47k | +117 |  |  | +1.0c |  | L |
-| Dec 4 11:20AM | NCAAB | Sam Houston vs Rice | moneyline: Rice | kalshi | $27k | -100 | ✅ novig |  | -1.0c |  | W |
-| Dec 4 11:00AM | NCAAB | Manhattan @ Fairfield | moneyline: Fairfield (0) | novig | $26k | -326 | ✅ kalshi |  | +0.0c |  | W |
