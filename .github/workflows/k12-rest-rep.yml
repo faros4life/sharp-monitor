@@ -44,5 +44,6 @@ jobs:
           HCACHE_THIN_S: "0"
           HCACHE_THIN_READ_S: "15"
           REP_LEAGUES: ${{ inputs.leagues }}
+          REP_BID_CENTS: "0,1,2"   # Dec 12 addendum: resting bids at fair, fair -1c, fair -2c (paper)
           K12_MEM_CAP_GB: "12"
         run: python -u k12_rest_rep.py
