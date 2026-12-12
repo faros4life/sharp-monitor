@@ -6731,7 +6731,8 @@ def refuse_untransmitted(r, reason, book=None, **extra):
     void_intent((r.get("live") or {}).get("client_id"),
                 book or (r.get("live") or {}).get("book") or "?", reason,
                 key=_p.get("play_key") or derive_key(_p) or "")
-    return refuse(r, reason, book=book, **extra)
+    # Dec 12 (Peter): marked so a BM1 take refused before anything was sent can fall back to its Novig bid (rest_wanted)
+    return refuse(r, reason, book=book, **dict({"untransmitted": True}, **extra))
 
 
 def watchdog_once(now, plays, rplays, feed):
@@ -7100,7 +7101,7 @@ def ledger_refusal(r, ex, book):
     # refuse(), NOT refuse_untransmitted(): that helper voids the intent itself, and the void is
     # done above where its success or failure can be seen and reported. Voiding twice would be
     # harmless but would hide a failed void behind a second best-effort attempt.
-    return refuse(r, _why)
+    return refuse(r, _why, untransmitted=True)   # Dec 12: nothing was sent (see rest_wanted's BM1 fallback)
 
 
 def _unit_ledger_consume(grant, stake):
@@ -7566,11 +7567,13 @@ def live_order_other(r):
     name = BOOK_NAME.get(book, book)
     limit_cost, count = book_live.plan(lv["px"].get("buy"), lv["px"].get("thr"), lv["risk"],
                                        min_order=MIN_ORDER, slip=BEST_SLIP)   # Nov 11: price-first
+    _bm1_limit_raised = False
     if book == "novig" and limit_cost and lane_of(r) == "bm1":
         _fc = bm1_floor_cost(r)   # Dec 10 (Peter, "GO"): BM1's limit sits at the alert price, never worse
         if _fc and _fc > limit_cost:
             lv["bm1_best_cost"] = limit_cost
             limit_cost = _fc
+            _bm1_limit_raised = True
     stake = round(count * limit_cost, 2) if limit_cost else 0.0
     if not limit_cost or stake < MIN_TAKE - 0.01:
         return refuse_untransmitted(r, f"{name} ladder can't cover ${MIN_TAKE:.0f}+ at the alert number (have ${stake:.2f})", book=book)
@@ -7596,7 +7599,17 @@ def live_order_other(r):
     # actually asked rather than one leg holding the lot. A ladder too thin to reach MIN_TAKE
     # returns above, so a refused order now reserves nothing at all.
     try:
-        _lo = _unit_ledger_guard(r, "live_order_other", book)
+        if _bm1_limit_raised:
+            # Dec 12 (Peter, 4:05 PM - BM1 Nashville ML refused twice: "stake 162.18 exceeds the reserved 156.0"). Since
+            # Dec 10 BM1's Novig limit sits at the ALERT price while the contract count stays as sized at the best
+            # price (Peter's GO), so the order asks count x limit - more than lv["risk"], which is what this guard
+            # reserved, and every BM1 Novig take priced better than its alert was refused before it was sent. The
+            # reservation is now what THIS ORDER ACTUALLY ASKS at its limit (the rule stated above): the stake at the
+            # limit price, against BM1's own unit. Count, limit and every guard check are unchanged.
+            _lo = _unit_ledger_guard(r, "live_order_other", book, stake=stake, shown=int(lm.american(limit_cost)),
+                                     unit=unit_for(lv.get("lane") or lane_of(r)))
+        else:
+            _lo = _unit_ledger_guard(r, "live_order_other", book)
         lv["_ledger_grant"] = _lo        # lets _remainder_cap size the next venue's leg
         _auth = _unit_ledger_consume(_lo, stake)
     except Exception as _lex:
@@ -7893,6 +7906,14 @@ def rest_wanted(r):
     if lv.get("go"):
         o = lv.get("order") or {}
         allo = [o] + list(lv.get("more") or [])
+        # Dec 12 (Peter, 4:05 PM: "The bot should do this itself"): a BM1 take REFUSED BEFORE ANYTHING WAS SENT (no venue
+        # call, no exposure - refuse_untransmitted / ledger_refusal mark it untransmitted) falls back to BM1's normal
+        # Novig bid at bm1_bid_am (fair, never below the alert price). rest_bid makes its own claim through
+        # _unit_ledger_guard and runs every gate again. A refusal from Novig itself carries no such mark and still
+        # never rests; neither does anything after a leg was placed or errored.
+        if (lv.get("lane") == "bm1" and o.get("status") == "refused" and o.get("untransmitted") is True
+                and not any(x.get("status") in ("placed", "error") for x in (lv.get("more") or []))):
+            return True
         if o.get("status") != "placed" or any(x.get("status") == "error" for x in allo):
             return False
         if lv.get("k12_v2") and not lv.get("k12_ttr"):
