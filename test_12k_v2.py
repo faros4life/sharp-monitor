@@ -5,7 +5,7 @@ under fair, 6 games and $1,000 a day, $1,000 cumulative-loss pause (fail closed)
 import os
 from datetime import datetime, timedelta, timezone
 
-for k in ("EXEC_12K_V2", "EXEC_12K_V2_FLAT", "EXEC_12K_PAUSED", "EXEC_12K_DAILY_RISK", "EXEC_12K_MAX_PLAYS",
+for k in ("EXEC_12K_V2", "EXEC_12K_V2_FLAT", "EXEC_12K_V2_REST_ONLY", "EXEC_12K_PAUSED", "EXEC_12K_DAILY_RISK", "EXEC_12K_MAX_PLAYS",
           "EXEC_12K_MIN_MONEY", "EXEC_12K_V2_TAKE_TOL"):
     os.environ.pop(k, None)
 os.environ["EXEC_12K_DAILY_RISK"], os.environ["EXEC_12K_MAX_PLAYS"] = "1200", "5"   # the old workflow values: void in v2
@@ -109,6 +109,31 @@ ck("down $999.99 -> trades", loss({"pnl": -999.99, "updated_utc": fresh}), True)
 ck("down $1,000 -> PAUSED", loss({"pnl": -1000.0, "updated_utc": fresh}), False)
 ck("up money -> trades", loss({"pnl": 412.5, "updated_utc": fresh}), True)
 ex.K12V2_PNL.clear()
+
+print("5. rest-only switch (Dec 12) - built, OFF by default; the approved 50/50 stays until Peter says yes")
+ck("rest-only is OFF by default", ex.K12_V2_REST_ONLY, False)
+ck("rest-only sizes the resting bid on the FULL unit", '_rest_r = live_stake(int(_fair_am), _U if _rest_only else _U / 2.0)[0]' in SRC, True)
+ck("rest-only charges the day cap the full resting risk", 'g_ok, g_why = k12_gate(_v2x["rest_risk"], lk)' in SRC, True)
+ck("rest-only never reaches the take block", 'if _rest_only:\n                    pass   # r["live"] already decided' in SRC, True)
+ex.px_live.LIVE, _rb = True, ex.REST_BOOKS
+try:
+    ex.REST_BOOKS = ex.REST_BOOKS or ["novig"]
+    lvr = {"go": False, "lane": "12k", "k12_rest_only": True, "k12_v2": True, "unit": 100.0, "rest_risk": 102.0,
+           "why": ["12K v2 REST ONLY: no take - resting bid at Pinnacle fair, full unit"]}
+    ck("rest-only play rests when a take price existed", ex.rest_wanted({"live": lvr, "books": {}, "verdict": "WOULD PLACE"}), True)
+    ck("rest-only play rests when no book had the price",
+       ex.rest_wanted({"live": lvr, "books": {}, "verdict": "SKIP", "reason": "price: no book"}), True)
+    ck("a refused rest-only play (cap) never rests",
+       ex.rest_wanted({"live": {"go": False, "lane": "12k", "why": ["12K daily risk cap"]}, "books": {},
+                       "verdict": "WOULD PLACE"}), False)
+    ck("rest-only play with any other skip reason does not rest",
+       ex.rest_wanted({"live": lvr, "books": {}, "verdict": "SKIP", "reason": "conflict"}), False)
+finally:
+    ex.REST_BOOKS = _rb
+import subprocess
+on = subprocess.run(["python3", "-c", "import executor as ex; print(ex.K12_V2_REST_ONLY, ex.K12_PAUSED)"],
+                    env=dict(os.environ, EXEC_12K_V2_REST_ONLY="on"), capture_output=True, text=True).stdout.split()
+ck("EXEC_12K_V2_REST_ONLY=on turns it on, and the lane stays PAUSED", on[-2:], ["True", "True"])
 
 print(f"\n{len(OK)} passed, {len(BAD)} failed")
 raise SystemExit(1 if BAD else 0)
