@@ -145,9 +145,16 @@ OD = {"games": [{"lg": "NFL", "away": "Minnesota Vikings", "home": "New England 
                  "fair": {"s": {"Minnesota Vikings": [-4.5, -102]}}}]}
 sel = lambda rows, now: [MISS]
 m, k = lw.k12_manual(NOW, OD, [], [], [], k12_select=sel)
-ck("a 12K trigger with no spread print sends one MANUAL PLAY", [t for t, _ in m], ["12K MANUAL PLAY"])
-ck("it lists every book's spread for the trigger team and Pinnacle fair",
-   all(x in m[0][1] for x in ("ProphetX -4.5 -101", "Novig -4.5 -102", "Pinnacle fair: -4.5 -102", "$200 to win")), True)
+ck("a 12K trigger with no Pinnacle fair sends one WAITING message (v2 wording, Dec 12)", [t for t, _ in m],
+   ["12K v2 NFL - WAITING FOR PINNACLE"])
+ck("it lists every book's spread for the trigger team, Pinnacle fair and the v2 $100 unit",
+   all(x in m[0][1] for x in ("ProphetX -4.5 -101", "Novig -4.5 -102", "Pinnacle fair: -4.5 -102", "unit: $100",
+                              "bids at Pinnacle fair on its own")), True)
+ck("no old v1 wording", any(x in m[0][1] for x in ("$12k+", "$200 to win", "yours if you want it")), False)
+_nhl = dict(MISS, league="NHL", game="Boston vs Carolina", side="Carolina", teams=["Boston", "Carolina"])
+_m2 = lw.k12_manual(NOW, {"games": []}, [], [], [], k12_select=lambda rows, now: [_nhl])[0]
+ck("an NHL miss is labelled NHL and says puck line (Dec 12: it said NFL)",
+   (_m2[0][0], "puck line" in _m2[0][1], "NFL" in _m2[0][1]), ("12K v2 NHL - WAITING FOR PINNACLE", True, False))
 ck("never repeated for the same trigger", lw.k12_manual(NOW, OD, [], [], k, k12_select=sel)[0], [])
 same = [{"game": "Minnesota Vikings @ New England Patriots", "bet": "Minnesota Vikings -4.5", "book": "Hard Rock"}]
 ck("a same-side hold is named in the message", "You already hold: Minnesota Vikings -4.5 (Hard Rock)" in

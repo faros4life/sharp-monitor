@@ -434,7 +434,7 @@ def k12_manual(now, odds, rows, holds, sent, k12_select=None):
     keys, msgs = list(sent or []), []
     for x in misses:
         k = f"{x.get('alerted_utc')}|{x.get('game')}"
-        if k in keys:
+        if k in keys or x.get("k12_fair_why") == "below tier 1":   # Dec 12: below the v2 bar is not a play at all
             continue
         teams = [t for t in (x.get("teams") or []) if t] or [x.get("side")]
         side = x.get("side") or ""
@@ -466,13 +466,21 @@ def k12_manual(now, odds, rows, holds, sent, k12_select=None):
         else:
             fair = None
         when = st.astimezone(ET).strftime("%a %-I:%M %p ET") if st else "start unknown"
-        body = (f"12K triggered on {name} (NFL {x.get('game')}, {when}): $12k+ of moneyline money on all three exchanges. "
-                f"The bot cannot price the spread (no spread print, and {x.get('k12_fair_why') or 'no Pinnacle fair'}), so it "
-                f"stays out - this one is yours if you want it.\nSpread now: " + (" | ".join(quotes) if quotes else "not on the odds screen yet")
+        # Dec 12 (Peter, 3:35 PM: "Why didn't it bid", on an NHL game this said was "NFL", "$12k+" and "$200"). The v2
+        # wording: the league is the row's own, the trigger and $100 unit are v2's, and a missing Pinnacle quote is a
+        # WAIT, not a manual play - k12_select re-reads every run and the bot bids at fair once Pinnacle posts.
+        lg = str(x.get("league") or "NFL").upper()
+        trig = ("an NHL moneyline money alert" if lg == "NHL"
+                else "$25k+ of moneyline money on each of Kalshi, Novig and ProphetX")
+        mkt = "puck line" if lg == "NHL" else "spread"
+        body = (f"12K v2 {lg}: {name} ({x.get('game')}, {when}) - {trig}. NO BID YET: "
+                f"{x.get('k12_fair_why') or 'no Pinnacle fair'}. The bot keeps checking and bids at Pinnacle fair on its own "
+                f"once Pinnacle posts the {mkt} (until 30 min before start) - nothing to do.\n{mkt.capitalize()} now: "
+                + (" | ".join(quotes) if quotes else "not on the odds screen yet")
                 + (f"\nPinnacle fair: {fair[0]:+g} {int(fair[1]):+d}" if fair else "")
-                + "\n12K unit: $200 to win."
+                + "\n12K v2 unit: $100 (risk $100 at plus money, to win $100 at minus money)."
                 + (f"\nYou already hold: {'; '.join(held)}." if held else ""))
-        msgs.append(("12K MANUAL PLAY", body))
+        msgs.append((f"12K v2 {lg} - WAITING FOR PINNACLE", body))
     return msgs, keys[-60:]
 
 
