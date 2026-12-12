@@ -1399,10 +1399,10 @@ K12_V2_START = "2026-12-11"
 # still recorded on every play, so the gradient keeps being measured.
 K12_V2_FLAT = (os.environ.get("EXEC_12K_V2_FLAT") or "on").strip().lower() == "on"
 K12_V2_TAKE_TOL_CENTS = int(os.environ.get("EXEC_12K_V2_TAKE_TOL", "") or "10")
-# Dec 12 - REST-ONLY SWITCH, built on Peter's lean ("We want winning") but NOT his approval: OFF by default, so the
-# approved 50/50 stays in force. On: no take leg - the whole unit rests at Pinnacle fair (Novig / Kalshi, T-30), the
-# daily cap is charged the full resting risk up front, every other v2 rule unchanged. Turning it on needs Peter's yes.
-K12_V2_REST_ONLY = (os.environ.get("EXEC_12K_V2_REST_ONLY") or "off").strip().lower() == "on"
+# Dec 12 - REST ONLY (Peter, 5:45-5:46 AM: "Add to it, and drop the take leg" -> "Ok add it"). ON by default: no take
+# leg - the whole $100-to-win unit rests at Pinnacle fair (Novig / Kalshi, expires T-30), the daily cap is charged the
+# full resting risk up front, every other v2 rule unchanged. The LANE STAYS PAUSED (K12_PAUSED) until Peter says GO.
+K12_V2_REST_ONLY = (os.environ.get("EXEC_12K_V2_REST_ONLY") or "on").strip().lower() == "on"
 K12_V2_LOSS_STOP = 1000.0
 K12_V2_PNL_MAX_AGE_H = 3.0
 K12_V2_TIERS = ((3, {"kalshi": 4881000.0, "novig": 227000.0, "prophetx": 89000.0}, 300.0),

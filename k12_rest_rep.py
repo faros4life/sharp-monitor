@@ -44,6 +44,9 @@ import model_lab as ml
 import respected as rm
 
 LEAGUES = [x.strip().upper() for x in (os.environ.get("REP_LEAGUES") or "NFL,NBA,NHL,NCAAF").split(",") if x.strip()]
+# Dec 12 (Peter: add NHL to the 12K v2 engine, paper first): REP_SINCE limits triggers to alerts at or after that UTC
+# time, so the same code becomes the NHL PAPER TRACKER - forward only, nothing from the backtest window counted again.
+REP_SINCE = (os.environ.get("REP_SINCE") or "").strip()
 HEAD = ("4-12h", "12-24h", "24-48h")
 
 
@@ -55,6 +58,8 @@ def trig(rows, lg, pred):
     taken, out = [], []
     for x in rows:
         if str(x.get("league") or "").upper() != lg or x.get("market") != "moneyline" or x.get("price_american") is None:
+            continue
+        if REP_SINCE and str(x.get("alerted_utc") or "") < REP_SINCE:
             continue
         if not pred(x) or any(ex.k12_same_game(x, t) for t in taken):
             continue
