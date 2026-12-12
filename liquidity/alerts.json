@@ -1,6 +1,214 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-12T02:14:58Z",
+   "base_depth": 373300,
+   "best_price": 0.56,
+   "best_price_american": -127,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.57,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 3,
+   "date": "2026-12-12",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": -177,
+     "new_this_side": 43611,
+     "other_side": 79671,
+     "other_side_all_levels": 278033,
+     "ratio": 2.2,
+     "this_side": 175405,
+     "this_side_all_levels": 416810
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "MIA (0)",
+     "price": 0.56,
+     "this_side": 22667
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Miami Heat",
+     "price": 0.5614,
+     "this_side": 5244
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 40708.13,
+    "volume_24h_fp": 42391.54,
+    "volume_fp": 44933.45
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 42.23,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 42.23
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 40665.9,
+    "volume_24h_fp": 42391.54,
+    "volume_fp": 44891.22
+   },
+   "fade_price": 0.45,
+   "first_seen_utc": "2026-12-12T02:12:22Z",
+   "game": "New York vs Miami",
+   "game_surge_books": [
+    "novig"
+   ],
+   "game_x": 1.27,
+   "key": "kalshi|KXNBAGAME-26DEC12NYKMIA|ml|1",
+   "lead_min": 1395,
+   "league": "NBA",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 43611,
+   "new_x": 0.36,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 40708.13,
+      "volume_24h_fp": 42391.54,
+      "volume_fp": 44933.45
+     },
+     "game_normal": 327544,
+     "game_x": 1.27,
+     "normal": 121519,
+     "now": 416810,
+     "type": "ML",
+     "x": 3.43
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 19652.0,
+      "volume": 30847.0
+     },
+     "game_normal": 18079,
+     "game_x": 2.03,
+     "normal": 6982,
+     "now": 36726,
+     "type": "ML",
+     "x": 5.26
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 4730,
+     "game_x": 1.23,
+     "normal": 3634,
+     "now": 5840,
+     "type": "ML",
+     "x": 1.61
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.57,
+   "price_american": -133,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.56,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -135
+    },
+    "betopenly": {
+     "point": null,
+     "price": -129
+    },
+    "betrivers": {
+     "point": null,
+     "price": -139
+    },
+    "bovada": {
+     "point": null,
+     "price": -140
+    },
+    "circasports": {
+     "point": null,
+     "price": -135
+    },
+    "draftkings": {
+     "point": null,
+     "price": -136
+    },
+    "fanatics": {
+     "point": null,
+     "price": -140
+    },
+    "fanduel": {
+     "point": null,
+     "price": -134
+    },
+    "kalshi": {
+     "point": null,
+     "price": -133
+    },
+    "limitless": {
+     "point": null,
+     "price": -138
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -139
+    },
+    "novig": {
+     "point": null,
+     "price": -127
+    },
+    "polymarket": {
+     "point": null,
+     "price": -127
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -127
+    },
+    "prophetx": {
+     "point": null,
+     "price": -128
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -137
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNBAGAME-26DEC12NYKMIA-MIA"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "novig"
+   ],
+   "second_book_fresh": false,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Miami",
+   "side_label": "Miami",
+   "size_x": 3.43,
+   "start_source": "odds",
+   "start_utc": "2026-12-13T01:30:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig"
+   ],
+   "teams": [
+    "New York",
+    "Miami"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-12T01:45:05Z",
    "base_depth": 216363,
    "best_price": 0.535,
@@ -52,9 +260,9 @@
     "volume_fp": 10.25
    },
    "ex_stats_close": {
-    "open_interest_fp": 7601.3099999999995,
+    "open_interest_fp": 7673.1,
     "volume_24h_fp": 6929.96,
-    "volume_fp": 7925.849999999999
+    "volume_fp": 7997.64
    },
    "ex_stats_first": {
     "open_interest_fp": 7549.08,
@@ -456,9 +664,9 @@
     "volume_fp": 166.59
    },
    "ex_stats_close": {
-    "open_interest_fp": 12987.94,
+    "open_interest_fp": 13007.26,
     "volume_24h_fp": 13967.7,
-    "volume_fp": 14407.11
+    "volume_fp": 14426.43
    },
    "ex_stats_first": {
     "open_interest_fp": 10572.01,
@@ -1583,7 +1791,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 3,
+   "settle_tries": 4,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Detroit",
@@ -1648,9 +1856,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 14853.27,
+    "open_interest_fp": 14868.210000000001,
     "volume_24h_fp": 10467.85,
-    "volume_fp": 15876.96
+    "volume_fp": 15891.9
    },
    "ex_stats_first": {
     "open_interest_fp": 12889.08,
@@ -1919,7 +2127,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 3,
+   "settle_tries": 4,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Carolina Hurricanes",
@@ -2530,7 +2738,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 3,
+   "settle_tries": 4,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "UNDER",
@@ -2799,9 +3007,9 @@
     "volume_fp": 111.19
    },
    "ex_stats_close": {
-    "open_interest_fp": 235965.31,
+    "open_interest_fp": 236336.53,
     "volume_24h_fp": 104643.41,
-    "volume_fp": 298284.07999999996
+    "volume_fp": 298655.30000000005
    },
    "ex_stats_first": {
     "open_interest_fp": 203153.89,
@@ -3023,9 +3231,9 @@
     "volume_fp": 433.37
    },
    "ex_stats_close": {
-    "open_interest_fp": 65527.82,
+    "open_interest_fp": 65710.84,
     "volume_24h_fp": 78861.02,
-    "volume_fp": 88636.03
+    "volume_fp": 88822.85
    },
    "ex_stats_first": {
     "open_interest_fp": 39225.36,
@@ -3585,7 +3793,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 3,
+   "settle_tries": 4,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Detroit Red Wings",
@@ -3859,9 +4067,9 @@
     "volume_fp": 257.57
    },
    "ex_stats_close": {
-    "open_interest_fp": 235965.31,
+    "open_interest_fp": 236336.53,
     "volume_24h_fp": 104643.41,
-    "volume_fp": 298284.07999999996
+    "volume_fp": 298655.30000000005
    },
    "ex_stats_first": {
     "open_interest_fp": 184781.68,
@@ -4080,9 +4288,9 @@
     "volume_fp": 83.4
    },
    "ex_stats_close": {
-    "open_interest_fp": 43337.77,
+    "open_interest_fp": 43522.35,
     "volume_24h_fp": 61629.92,
-    "volume_fp": 62091.27
+    "volume_fp": 62275.85
    },
    "ex_stats_first": {
     "open_interest_fp": 8604.05,
@@ -5163,7 +5371,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 3,
+   "settle_tries": 4,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Carolina Hurricanes",
@@ -5390,7 +5598,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 3,
+   "settle_tries": 4,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Detroit",
@@ -5798,7 +6006,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 3,
+   "settle_tries": 4,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "New York R",
@@ -5864,9 +6072,9 @@
     "volume_fp": 55.48
    },
    "ex_stats_close": {
-    "open_interest_fp": 160418.64,
+    "open_interest_fp": 160580.15000000002,
     "volume_24h_fp": 170352.2,
-    "volume_fp": 173642.75
+    "volume_fp": 173804.26
    },
    "ex_stats_first": {
     "open_interest_fp": 28208.96,
@@ -6367,7 +6575,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 3,
+   "settle_tries": 4,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Philadelphia",
@@ -7799,7 +8007,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 3,
+   "settle_tries": 4,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Carolina",
