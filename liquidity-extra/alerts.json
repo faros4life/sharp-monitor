@@ -1,6 +1,199 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-12T00:40:26Z",
+   "base_depth": 191222,
+   "best_price": 0.505,
+   "best_price_american": -102,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.5,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-11",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 11529,
+     "new_this_side": 40990,
+     "other_side": 68017,
+     "other_side_all_levels": 242671,
+     "ratio": 1.7,
+     "this_side": 116995,
+     "this_side_all_levels": 254849
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "PUR +3.5 (3.5)",
+     "price": 0.505,
+     "this_side": 14023
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 225648.0,
+    "volume_24h_fp": 315330.94,
+    "volume_fp": 331561.94
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 4356.43,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 12482.27
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 221291.57,
+    "volume_24h_fp": 315330.94,
+    "volume_fp": 319079.67
+   },
+   "fade_price": 0.51,
+   "first_seen_utc": "2026-12-12T00:30:30Z",
+   "game": "Tennessee vs Purdue: Spread",
+   "game_surge_books": [
+    "kalshi"
+   ],
+   "game_x": 2.37,
+   "key": "kalshi|{\"kalshi_side\": \"no\", \"market_ticker\": \"KXNCAAMBSPREAD-26DEC11TENNPUR-TENN4\"}",
+   "lead_min": 20,
+   "league": "NCAAB",
+   "line": 3.5,
+   "market": "spread",
+   "new_money": 40990,
+   "new_x": 4.03,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 225648.0,
+      "volume_24h_fp": 315330.94,
+      "volume_fp": 331561.94
+     },
+     "game_normal": 107470,
+     "game_x": 2.37,
+     "normal": 10159,
+     "now": 254849,
+     "type": "SPREAD",
+     "x": 25.09
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 6332431.0,
+      "volume": 8024489.0
+     },
+     "game_normal": 20145,
+     "game_x": 1.44,
+     "normal": 1065,
+     "now": 28925,
+     "type": "SPREAD",
+     "x": 27.15
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.5,
+   "price_american": -100,
+   "price_rule": "ok",
+   "price_when_first_seen": 0.51,
+   "prices_by_book": {
+    "betmgm": {
+     "point": 3.5,
+     "price": -110
+    },
+    "betonlineag": {
+     "point": 3.0,
+     "price": -105
+    },
+    "betopenly": {
+     "point": 4.5,
+     "price": -125
+    },
+    "betus": {
+     "point": 4.5,
+     "price": -135
+    },
+    "bovada": {
+     "point": 3.5,
+     "price": -110
+    },
+    "circasports": {
+     "point": 3.0,
+     "price": 100
+    },
+    "draftkings": {
+     "point": 3.5,
+     "price": -110
+    },
+    "fanatics": {
+     "point": 3.5,
+     "price": -110
+    },
+    "fanduel": {
+     "point": 3.5,
+     "price": -110
+    },
+    "kalshi": {
+     "point": 3.5,
+     "price": -104
+    },
+    "lowvig": {
+     "point": 3.0,
+     "price": -101
+    },
+    "mybookieag": {
+     "point": 3.0,
+     "price": -110
+    },
+    "novig": {
+     "point": 3.5,
+     "price": -102
+    },
+    "polymarket": {
+     "point": 3.5,
+     "price": -104
+    },
+    "prophetx": {
+     "point": 3.5,
+     "price": -104
+    },
+    "williamhill_us": {
+     "point": 4.0,
+     "price": -110
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "no",
+    "market_ticker": "KXNCAAMBSPREAD-26DEC11TENNPUR-TENN4"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "novig"
+   ],
+   "second_book_fresh": true,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Purdue",
+   "side_label": "NOT Tennessee wins by over 3.5 points",
+   "size_x": 25.09,
+   "start_source": "odds",
+   "start_utc": "2026-12-12T01:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig"
+   ],
+   "teams": [
+    "Tennessee",
+    "Purdue"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-12T00:00:34Z",
    "base_depth": 59574,
    "best_price": 0.5,
@@ -14,8 +207,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.5,
-   "clv_cents": -1.0,
+   "close_price": 0.51,
+   "clv_cents": 0.0,
    "confirmed_after_min": 10,
    "date": "2026-12-11",
    "depth_by_book": {
@@ -46,9 +239,9 @@
     "volume_fp": 11987.57
    },
    "ex_stats_close": {
-    "open_interest_fp": 221291.57,
+    "open_interest_fp": 225648.0,
     "volume_24h_fp": 315330.94,
-    "volume_fp": 319079.67
+    "volume_fp": 331561.94
    },
    "ex_stats_first": {
     "open_interest_fp": 152808.33,
@@ -253,9 +446,9 @@
     "volume_fp": 5030.93
    },
    "ex_stats_close": {
-    "open_interest_fp": 108903.94,
+    "open_interest_fp": 131107.97,
     "volume_24h_fp": 108217.73,
-    "volume_fp": 110549.70999999999
+    "volume_fp": 132753.74
    },
    "ex_stats_first": {
     "open_interest_fp": 89592.32,
@@ -699,9 +892,9 @@
     "volume_fp": 4563.9
    },
    "ex_stats_close": {
-    "open_interest_fp": 216644.37,
+    "open_interest_fp": 221663.16,
     "volume_24h_fp": 241002.45,
-    "volume_fp": 243064.47999999998
+    "volume_fp": 252820.27000000002
    },
    "ex_stats_first": {
     "open_interest_fp": 101822.42000000001,
@@ -1891,9 +2084,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 60065.07,
+    "open_interest_fp": 60908.92,
     "volume_24h_fp": 62108.5,
-    "volume_fp": 64027.21000000001
+    "volume_fp": 64871.06
    },
    "ex_stats_first": {
     "open_interest_fp": 2528.73,
@@ -2427,8 +2620,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.63,
-   "clv_cents": 7.0,
+   "close_price": 0.64,
+   "clv_cents": 8.0,
    "confirmed_after_min": 10,
    "date": "2026-12-11",
    "depth_by_book": {
@@ -2465,9 +2658,9 @@
     "volume_fp": 24854.5
    },
    "ex_stats_close": {
-    "open_interest_fp": 741656.04,
+    "open_interest_fp": 765003.35,
     "volume_24h_fp": 763175.22,
-    "volume_fp": 789708.59
+    "volume_fp": 813215.98
    },
    "ex_stats_first": {
     "open_interest_fp": 43716.75,
