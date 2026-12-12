@@ -65,13 +65,14 @@ def grade(leg):
     if not m or len(teams) != 2:
         return None
     side = m.group("side")
-    tk = lambda v: lm.toks(str(v or ""), "NFL")
+    lg = str(leg.get("league") or "NFL").upper()   # Dec 12: NHL legs grade as NHL
+    tk = lambda v: lm.toks(str(v or ""), lg)
     mine = [t for t in teams if tk(t) & tk(side)]
     if len(mine) != 1:
         return None
     other = [t for t in teams if t != mine[0]][0]
     r = {"fixture": leg.get("key"), "market": "spreads", "side": "1", "n1": mine[0], "n2": other,
-         "line": float(m.group("line")), "start_utc": leg.get("start_utc"), "league": "NFL"}
+         "line": float(m.group("line")), "start_utc": leg.get("start_utc"), "league": lg}
     return fr.settle(r)
 
 
@@ -97,7 +98,8 @@ def main():
             f, asked = filled(kind, lo)
             _m = BET_RE.match(str(row.get("bet") or ""))
             cur = legs.get(oid) or {}
-            cur.update({"key": row.get("key"), "game": row.get("game"), "bet": row.get("bet"),
+            cur.update({"key": row.get("key"), "league": ex.k12_league(row.get("key") or "") or "NFL",
+                        "game": row.get("game"), "bet": row.get("bet"),
                         "start_utc": row.get("start_utc"), "tier": row.get("k12_tier"), "kind": kind,
                         "book": lo.get("book"), "asked": asked, "filled": f if f is not None else cur.get("filled"),
                         "am": lo.get("am") or lo.get("shown") or (_m.group("am") if _m else None)})
@@ -113,6 +115,7 @@ def main():
         except Exception:
             leg["result"] = None
     pnl = 0.0
+    byl = {"NFL": 0.0, "NHL": 0.0}   # Dec 12: each league has its own $1,000 stop
     for leg in legs.values():
         res = leg.get("result")
         if res not in ("W", "L", "P"):
@@ -120,20 +123,25 @@ def main():
             continue
         graded += 1
         f, asked = leg.get("filled"), leg.get("asked") or 0
+        d = 0.0
         if res == "L":
-            pnl -= float(f if f is not None else asked)
+            d = -float(f if f is not None else asked)
         elif res == "W" and f:
             try:
-                pnl += float(f) * (dec_of(leg, leg.get("am")) - 1)
+                d = float(f) * (dec_of(leg, leg.get("am")) - 1)
             except Exception:
-                pass
+                d = 0.0
+        pnl += d
+        lg = str(leg.get("league") or "NFL").upper()
+        byl[lg] = byl.get(lg, 0.0) + d
     registry.put_json(STATE, {"legs": legs, "updated_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ")}, "12K v2 order legs")
-    registry.put_json(OUT, {"pnl": round(pnl, 2), "graded_legs": graded, "open_legs": pend, "since": ex.K12_V2_START,
+    registry.put_json(OUT, {"pnl": round(pnl, 2), "pnl_by_league": {k: round(v, 2) for k, v in byl.items()},
+                            "graded_legs": graded, "open_legs": pend, "since": ex.K12_V2_START,
                             "stop": -ex.K12_V2_LOSS_STOP, "updated_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ")},
                       "12K v2 cumulative result")
-    paused = pnl <= -ex.K12_V2_LOSS_STOP
+    hit = [k for k, v in byl.items() if v <= -ex.K12_V2_LOSS_STOP]
     print(f"K12V2 PNL: legs known {len(legs)} (rows this run {seen}), graded {graded}, open {pend}; "
-          f"loss stop {'REACHED - v2 refuses new orders' if paused else 'not reached'}")
+          f"loss stop {'REACHED for ' + ', '.join(hit) + ' - that league refuses new orders' if hit else 'not reached'}")
     return 0
 
 
