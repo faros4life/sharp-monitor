@@ -54,7 +54,7 @@ ok("at minus money it sizes to WIN $200", round(_w, 2) == 200.0 and round(_r, 2)
 _r, _w = ex.live_stake(140, ex.K12_UNIT)
 ok("at plus money it RISKS $200", round(_r, 2) == 200.0, (_r, _w))
 ok("the branch sizes from K12_UNIT, never another lane's (v2 sizes from its own tier unit, test_12k_v2.py)",
-   "live_stake(lc[\"shown\"], _U / 2.0 if _v2 else K12_UNIT)" in SRC)
+   "live_stake(lc[\"shown\"], (_U if _ttr else _U / 2.0) if _v2 else K12_UNIT)" in SRC)   # Dec 12: v2 take_then_rest = whole unit
 
 # --- 3. the 12K trigger: per-book THIS-SIDE depth, all three books, on the ML entry ------------
 # Peter's registered definition, relayed 28 Nov. It is NOT the row's new_money and NOT a cross-row

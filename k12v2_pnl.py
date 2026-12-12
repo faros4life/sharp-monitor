@@ -116,6 +116,7 @@ def main():
             leg["result"] = None
     pnl = 0.0
     byl = {"NFL": 0.0, "NHL": 0.0}   # Dec 12: each league has its own $1,000 stop
+    byk = {}                         # Dec 12 (Peter): take and resting fills tracked separately, per league
     for leg in legs.values():
         res = leg.get("result")
         if res not in ("W", "L", "P"):
@@ -134,8 +135,15 @@ def main():
         pnl += d
         lg = str(leg.get("league") or "NFL").upper()
         byl[lg] = byl.get(lg, 0.0) + d
+        kk = f"{lg} {leg.get('kind') or '?'}"
+        b = byk.setdefault(kk, {"legs": 0, "W": 0, "L": 0, "P": 0, "pnl": 0.0, "risk": 0.0})
+        b["legs"] += 1
+        b[res] += 1
+        b["pnl"] = round(b["pnl"] + d, 2)
+        b["risk"] = round(b["risk"] + float(f if f is not None else asked or 0), 2)
     registry.put_json(STATE, {"legs": legs, "updated_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ")}, "12K v2 order legs")
     registry.put_json(OUT, {"pnl": round(pnl, 2), "pnl_by_league": {k: round(v, 2) for k, v in byl.items()},
+                            "by_league_leg": byk,
                             "graded_legs": graded, "open_legs": pend, "since": ex.K12_V2_START,
                             "stop": -ex.K12_V2_LOSS_STOP, "updated_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ")},
                       "12K v2 cumulative result")
