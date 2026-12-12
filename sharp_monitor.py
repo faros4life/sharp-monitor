@@ -2180,7 +2180,28 @@ def run():
                         _push = ((PUSH_SHARP or p1_ok) and grade_pushes(grade)) or hr_ev or hr1_ok
                         if (PUSH_SHARP or p1_ok) and not grade_pushes(grade) and not (hr_ev or hr1_ok):
                             print(f"push muted (grade {grade}, paper-only from Dec 4): {a['text']} | {a['game']}")
-                        (notify if _push else (lambda *x, **y: print("push muted: paper alert logged only")))(
+                        if hr1_ok and hr1_first and _push:
+                            # Dec 12 (Peter, 11:08 AM: "I look at telegram. You need to make those stand out. It's too much
+                            # to read - we said clean up messages"). An HR1 play is now SHORT and LOUD, most important
+                            # first: the bet and the book, then game and time, stake, the one rule that matters (exact
+                            # number and price or better, else no bet) and whether another book confirms it. Same text on
+                            # ntfy and Telegram. Eligibility, the quote check and the record are unchanged - wording only.
+                            _hb = a['text'].split(' at ')[0].split(' (')[0]
+                            try:
+                                _hp = f"{int(_q.get('price')):+d}"
+                            except (TypeError, ValueError):
+                                _hp = str(_q.get('price'))
+                            notify(f"{a['game']} - {a['start']}",
+                                   f"{bet_size(a['price'], a['book'])}\n"
+                                   f"ONLY at {_q.get('point')} and {_hp} or better - anything else = NO BET\n"
+                                   + ("\u26a0\ufe0f UNVERIFIED - no other book on this number\n" if _unv
+                                      else (f"Confirmed by {_conf}\n" if _conf else ""))
+                                   + f"Starts in {lead_text(lead)}" + (" - LATE" if late else ""),
+                                   red=late, extra_tags=("rotating_light",),
+                                   headline=f"\U0001F6A8 HR1 BET NOW: {_hb} {_hp} @ HARD ROCK",
+                                   live=True)
+                        else:
+                          (notify if _push else (lambda *x, **y: print("push muted: paper alert logged only")))(
                                ("LIVE " if p1_ok else ("HR1 MANUAL " if hr1_first else "HR1 PASS ") if hr1_ok else "HR MISPRICE " if hr_ev else "PAPER ") + f"Sharp alert {cfg['label']}" + (" LATE" if late else ""),
                                f"{label}\n{a['text']}\n{bet_size(a['price'], a['book'])}{prior_note}\n{a['game']}{tag}, {a['start']}\n{a['why']}\n"
                                f"Grade {grade} ({score}/100) | "

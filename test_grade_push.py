@@ -5,7 +5,9 @@ assert sm.PUSH_GRADES == {"A"} and sm.grade_pushes("A") and not sm.grade_pushes(
 src = open("sharp_monitor.py").read()
 i = src.index("_push = ((PUSH_SHARP or p1_ok) and grade_pushes(grade)) or hr_ev or hr1_ok")
 # the mute reaches BOTH channels: it skips notify() itself, which is what mirrors to Telegram
-assert "notify if _push else" in src[i:i + 600]
+assert "notify if _push else" in src[i:i + 3000]
+# Dec 12: the short HR1 play alert is its own branch and is still gated by the same _push mute
+assert "if hr1_ok and hr1_first and _push:" in src[i:i + 3000]
 # eligibility, export and grading are untouched: grade still rides on the record
 assert 'score=score, grade=grade' in src
 for lane in ("hr1_ok", "hr_ev"):
