@@ -1447,6 +1447,9 @@ K12 = {"risk": 0.0, "keys": set(), "known": False}
 # from NFL: K12N is NHL's exposure, filled from the same ledger by the key's league. Rides the same K12_PAUSED switch.
 K12_NHL = (os.environ.get("EXEC_12K_NHL") or "on").strip().lower() == "on"
 K12N = {"risk": 0.0, "keys": set(), "known": False}
+# Dec 12, 12:33 PM (Peter: "Make it 15", after "we should allow more than 10 because most won't be executed"): NHL's
+# play cap is 15 games a day. NFL stays at 6. NHL's $1,000 daily risk limit and $1,000 loss stop are unchanged.
+K12_NHL_MAX_PLAYS = 15
 
 
 def k12_league(x):
@@ -1998,16 +2001,18 @@ def k12_gate(risk, key=None, league="NFL"):
         return False, (f"12K needs the shared unit ledger enforced (EXEC_UNIT_LEDGER is "
                        f"'{_unit_ledger_mode()}', not 'on') - fail closed")
     S, lg = k12_state(league), str(league or "NFL").strip().upper()   # Dec 12: NHL capped on its own K12N
+    key = lane_strip(key) if key else key   # Dec 12: the cap set holds stripped keys only
     if not S["known"]:
         return False, "12K exposure unknown this run (ledger unreadable) - fail closed"
     if K12_V2:
         ok, why = k12v2_loss_ok(league=lg)
         if not ok:
             return False, why
+    _cap = K12_NHL_MAX_PLAYS if lg == "NHL" else K12_MAX_PLAYS   # Dec 12: NHL 15, NFL 6
     n = len(S["keys"]) + (0 if (key and key in S["keys"]) else 1)
-    if n > K12_MAX_PLAYS:
+    if n > _cap:
         return False, (f"12K {lg} play cap: {len(S['keys'])} already submitted or resting today "
-                       f"(ET), cap {K12_MAX_PLAYS}")
+                       f"(ET), cap {_cap}")
     try:
         risk = float(risk or 0)
     except Exception:
@@ -2017,7 +2022,7 @@ def k12_gate(risk, key=None, league="NFL"):
     if S["risk"] + risk > K12_DAILY_RISK + 1e-9:
         return False, (f"12K {lg} daily risk limit: ${S['risk']:,.2f} already at risk today (ET) + "
                        f"${risk:,.2f} would exceed ${K12_DAILY_RISK:,.0f}")
-    return True, (f"ok (12K {lg} today: {len(S['keys'])}/{K12_MAX_PLAYS} plays, "
+    return True, (f"ok (12K {lg} today: {len(S['keys'])}/{_cap} plays, "
                   f"${S['risk']:,.2f}/${K12_DAILY_RISK:,.0f} at risk)")
 
 
@@ -2354,6 +2359,7 @@ def bm1_gate(risk, key=None):
                        f"'{_unit_ledger_mode()}', not 'on') - fail closed")
     if not BM1["known"]:
         return False, "BM1 exposure unknown this run (ledger unreadable) - fail closed"
+    key = lane_strip(key) if key else key   # Dec 12: the cap set holds stripped keys only
     n = len(BM1["keys"]) + (0 if (key and key in BM1["keys"]) else 1)
     if n > BM1_MAX_PLAYS:
         return False, (f"BM1 play cap: {len(BM1['keys'])} already submitted or resting today "
@@ -3265,7 +3271,7 @@ def lane_report(results):
                                        if store["known"] else "exposure UNKNOWN (fail closed)"))
         out.append(line)
         if lane == "12k" and K12_V2 and K12_NHL:   # Dec 12: NHL has its own caps - show them, never folded into NFL's
-            out.append("  12K v2 NHL caps today: " + (f"{len(K12N['keys'])}/{cap} plays, ${K12N['risk']:,.2f}/${lim:,.0f}"
+            out.append("  12K v2 NHL caps today: " + (f"{len(K12N['keys'])}/{K12_NHL_MAX_PLAYS} plays, ${K12N['risk']:,.2f}/${lim:,.0f}"
                                                       if K12N["known"] else "exposure UNKNOWN (fail closed)"))
     out.append(f"  Global stop (all lanes together): ${px_live.DAILY_STOP:,.0f}; per-order guard "
                f"${px_live.MAX_ORDER:,.0f}. Each lane's own limit applies ON TOP of it.")
@@ -5363,7 +5369,10 @@ def _account_rows(rows, graded, ids, seen_oids, _intents, _confirmed):
             if row.get("source") == "12k" and d_et in (None, datetime.now(lm.ET).date()):   # same rules again
                 _K = k12_state(k12_league(row.get("key") or ""))   # Dec 12: NHL rows count against NHL's own caps
                 if row.get("key"):
-                    _K["keys"].add(row["key"])
+                    # Dec 12 (Peter: "Why am I getting MISSED ALERT ..."): ONE key per play. These sets are COUNTED
+                    # (len = plays today), so adding both "12k|NHL|x" and "NHL|x" made every play count twice: 3 NHL
+                    # plays read as 6/6 and refused Washington, Toronto, Utah and Buffalo. LIVEKEYS keeps both forms
+                    # (membership only); the cap counts the stripped form, the form lane_consume and the gates use.
                     _K["keys"].add(lane_strip(row["key"]))
                 if graded.get(row.get("key")) not in ("W", "P"):
                     fs_a = _acct_fill(lo)
@@ -5371,8 +5380,7 @@ def _account_rows(rows, graded, ids, seen_oids, _intents, _confirmed):
                                     if (is_rest or fs_a is None) else float(fs_a))
             if row.get("source") == "bm1" and d_et in (None, datetime.now(lm.ET).date()):   # same rules again
                 if row.get("key"):
-                    BM1["keys"].add(row["key"])
-                    BM1["keys"].add(lane_strip(row["key"]))
+                    BM1["keys"].add(lane_strip(row["key"]))   # Dec 12: one key per play - same double count as 12K above
                 if graded.get(row.get("key")) not in ("W", "P"):
                     fs_b = _acct_fill(lo)
                     _amt_b = (max(float(fs_b or 0), float(lo.get("asked_stake") or 0))
