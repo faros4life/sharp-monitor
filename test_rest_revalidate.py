@@ -181,5 +181,23 @@ ok("no PMUS order can be placed from the resting path",
 ok("the TAKE path is untouched - takes do not use REST_BOOKS",
    "REST_BOOKS" not in _src[_src.index("def live_order("):_src.index("def live_order(") + 4000])
 
+# --- Dec 12 FIX: a resting bid is re-read at the ALERT's line, never the venue's ---------------------------------
+# Las Vegas -3 alert; Kalshi only had "wins by over 3.5" (-3.5). The re-read ran at the venue's -3.5, called it exact,
+# and a -3.5 bet went on at a -3 price.
+_src12 = open(ex.__file__).read()
+_rb12 = _src12[_src12.index("def rest_bid("):]
+ok("rest_bid re-reads at the ALERT line, not the venue's",
+   "rest_revalidate(r, b, _al_line if _al_line is not None else x.get(\"line\"))" in _rb12
+   and 'rest_revalidate(r, b, x.get("line", e.get("line")))' not in _rb12)
+ok("a ladder at another line is refused before any re-read",
+   _rb12.index('if x and x.get("status") == "ok" and not x.get("exact_line"):') < _rb12.index("rest_revalidate(r, b, _al_line"))
+_o = ex.reread_book
+try:
+    ex.reread_book = lambda b, ln, rv: {"line": -3.5, "alert_line": ln, "kalshi_buy": [{"ticker": "KXNFLSPREAD-LV4", "buy": "yes"}]}
+    okk, why, _ = ex.rest_revalidate({"reval": {"al": {}}}, "kalshi", -3.0)
+    ok("re-read at the alert's -3 finds only -3.5 -> refused", not okk and "-3.0" in why and "-3.5" in why, why)
+finally:
+    ex.reread_book = _o
+
 print(f"\n{len(FAILED)} failed" if FAILED else "\nall passed")
 raise SystemExit(1 if FAILED else 0)
