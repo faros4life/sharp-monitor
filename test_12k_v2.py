@@ -259,5 +259,59 @@ ck("a resting bid checks 12K caps for ITS league (NHL bids were checked on NFL's
 ck("the fresh-quote rule covers takes as well as bids",
    SRC.index("at the order \"") > 0 if False else ("nothing placed this run, re-priced next run" in SRC), True)
 
+print("9. NFL resting bids 1 cent under fair (Peter, Dec 12 10:29 AM 'Give nfl 1 cent'); NHL and the take stay at fair")
+ck("NFL bid offset = 1 cent", ex.K12_V2_NFL_BID_CENTS, 1)
+_posted = {}
+_sv = (ex.registry, ex.committed_risk, ex.live_guards, ex.journal_latch_why, ex.rest_pre_alert, ex.rest_revalidate,
+       ex._unit_ledger_mode, ex._unit_ledger_guard, ex._unit_ledger_consume, dict(ex.K12), dict(ex.K12N),
+       ex.book_live.novig_place, ex.book_live.kalshi_place, ex.tg, ex.push, ex.gmail, ex.px_live.LIVE, ex.REST_BOOKS,
+       ex.k12v2_loss_ok)
+try:
+    ex.px_live.LIVE, ex.REST_BOOKS = True, ("novig",)
+    ex.registry = type("R", (), {"enabled": staticmethod(lambda: True), "submission_held": staticmethod(lambda k: None),
+                                 "claim_submission": staticmethod(lambda k, c: True),
+                                 "release_submission": staticmethod(lambda k, c: True)})
+    ex.committed_risk = lambda k: (0.0, None)
+    ex.live_guards = lambda: (True, "")
+    ex.journal_latch_why = lambda: None
+    ex.rest_pre_alert = lambda *a, **k: True
+    ex._unit_ledger_mode = lambda: "on"
+    ex._unit_ledger_guard = lambda *a, **k: None
+    ex._unit_ledger_consume = lambda *a, **k: None
+    ex.rest_revalidate = lambda r, b, ln: (True, "", (r.get("books") or {}).get(b) or {})
+    ex.k12v2_loss_ok = lambda now=None, league="NFL": (True, "ok")
+    ex.tg = ex.push = ex.gmail = (lambda *a, **k: None)
+    ex.book_live.novig_place = lambda oid, c, q, note, ms, key: (_posted.__setitem__("novig", c), {"status": "placed"})[1]
+    ex.K12.update(known=True, keys=set(), risk=0.0); ex.K12N.update(known=True, keys=set(), risk=0.0)
+    _far = ISO(NOW + timedelta(days=2))
+    _grid = [{"price": round(0.30 + i * 0.005, 3)} for i in range(100)]   # a fine Novig grid, so 1c can show
+    def _bid(sport, am, line):
+        _posted.clear()
+        play = {"source": "12k", "sport": sport, "k12_v2": True, "play_key": f"12k|{sport}|g|s",
+                "game": "A @ B", "bet": f"B {line:+g} ({am:+d})", "start_utc": _far}
+        lv = {"go": False, "lane": "12k", "k12_v2": True, "unit": 100.0, "k12_ttr": sport == "NFL",
+              "k12_rest_only": sport == "NHL", "rest_risk": ex.live_stake(am, 100.0)[0],
+              "why": ["no live book has the alert number or better"]}
+        r = {"play": play, "verdict": "WOULD PLACE", "reason": None, "live": lv,
+             "entry": {"price_after_fee": am, "line": line},
+             "books": {"novig": {"status": "ok", "exact_line": True, "line": line, "alert_line": line, "am": am,
+                                 "outcome_id": "o1", "buy_levels": _grid}}}
+        ex.rest_bid(r)
+        return _posted.get("novig")
+    for am in (-110, -102, 105, 154):
+        pf = ex.american_to_prob(am)
+        cn, ch = _bid("NFL", am, -3.0), _bid("NHL", am, -1.5)
+        ck(f"NFL {am:+d}: bid is 1c under fair - never more", cn is not None and pf < cn <= pf + 0.01 + 1e-9, True)
+        ck(f"NHL {am:+d}: bid stays at fair or better", ch is not None and ch <= pf + 1e-9, True)
+finally:
+    (ex.registry, ex.committed_risk, ex.live_guards, ex.journal_latch_why, ex.rest_pre_alert, ex.rest_revalidate,
+     ex._unit_ledger_mode, ex._unit_ledger_guard, ex._unit_ledger_consume, _k, _kn,
+     ex.book_live.novig_place, ex.book_live.kalshi_place, ex.tg, ex.push, ex.gmail, ex.px_live.LIVE, ex.REST_BOOKS,
+     ex.k12v2_loss_ok) = _sv
+    ex.K12.clear(); ex.K12.update(_k); ex.K12N.clear(); ex.K12N.update(_kn)
+ck("the NFL TAKE keeps zero tolerance", ex.take_tol_cents({"source": "12k", "k12_v2": True, "sport": "NFL"}, "novig"), 0)
+ck("the stake is still sized at fair (the cap was charged at fair)",
+   "risk, _ = live_stake(int(af), _rb_unit)" in SRC, True)
+
 print(f"\n{len(OK)} passed, {len(BAD)} failed")
 raise SystemExit(1 if BAD else 0)

@@ -1412,6 +1412,11 @@ K12_V2_REST_ONLY = (os.environ.get("EXEC_12K_V2_REST_ONLY") or "on").strip().low
 # per game; the take and resting legs are separate ledger legs (live_order / live_rest) and graded separately.
 #   take_then_rest (default) | rest_only | split (the Dec 11 50/50, 10c tolerance)
 K12_V2_NFL_MODE = (os.environ.get("EXEC_12K_V2_NFL_MODE") or "take_then_rest").strip().lower()
+# Dec 12, 10:29 AM (Peter: "Give nfl 1 cent", after the fair / -1c / -2c bid test: NFL fills 34 -> 43, +41.5% -> +41.6%,
+# +14.3u -> +18.7u; NHL got worse and stays at fair). NFL 12K v2 RESTING bids go 1 cent worse than Pinnacle fair
+# (probability + 0.01). The TAKE stays at fair or better; NHL stays at fair. The stake is still sized at fair, so the
+# position never exceeds what the cap was charged (at minus money the to-win comes out a dollar or two under $100).
+K12_V2_NFL_BID_CENTS = int(os.environ.get("EXEC_12K_V2_NFL_BID_CENTS") or "1")
 K12_V2_LOSS_STOP = 1000.0
 K12_V2_PNL_MAX_AGE_H = 3.0
 K12_V2_TIERS = ((3, {"kalshi": 4881000.0, "novig": 227000.0, "prophetx": 89000.0}, 300.0),
@@ -8212,6 +8217,10 @@ def rest_bid(r):
     if af is None:
         return {"status": "refused", "reason": "alert after-fee price unknown (fail closed)"}
     p_star = american_to_prob(int(af))
+    _k12_c = (K12_V2_NFL_BID_CENTS if (_lv_in.get("lane") == "12k" and _lv_in.get("k12_v2")
+                                     and k12_league(p) == "NFL") else 0)
+    if _k12_c:   # Dec 12 (Peter: "Give nfl 1 cent"): the bid itself goes 1c worse than fair; sizing below stays at fair
+        p_star = min(0.99, p_star + _k12_c / 100.0)
     _rb_unit = (float(_lv_in.get("unit")) if _lv_in.get("k12_v2") and _lv_in.get("unit")
                 else unit_for((r.get("live") or {}).get("lane")))   # the SAME unit the stake is sized from
     risk, _ = live_stake(int(af), _rb_unit)
@@ -8583,8 +8592,9 @@ def rest_bid(r):
             # resolved outcome - and until now that was invisible, which read as a routing change.
             _po = (f"\nPassed over: {res.get('passed_over')}" if res.get("passed_over")
                    else f"\n{name} is first in the resting order, so nothing was passed over.")
-            _rb = (f"{lane_tag(r)}RESTING BID {name}: {p.get('bet')} at {lm.american(c):+d} (= the alert's {int(af):+d} after fees), "
-                   f"${risk:,.2f}" + (f"; ${got:,.2f} filled right away" if got else "") + f". Cancels itself at {when}."
+            _rb = (f"{lane_tag(r)}RESTING BID {name}: {p.get('bet')} at {lm.american(c):+d} "
+                   + (f"(Pinnacle fair {int(af):+d} less {_k12_c}c), " if _k12_c else f"(= the alert's {int(af):+d} after fees), ")
+                   + f"${risk:,.2f}" + (f"; ${got:,.2f} filled right away" if got else "") + f". Cancels itself at {when}."
                    + (f" Re-posted at Pinnacle's current fair every {BM1_REST_TTL_MIN:.0f} min until {BM1_REST_STOP_MIN:.0f} min "
                       f"before the start while nothing fills." if _bm1 else "") + "\n"
                    f"{p.get('sport')} {p.get('game')}{_po}\n"
