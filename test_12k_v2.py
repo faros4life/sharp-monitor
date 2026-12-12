@@ -171,6 +171,10 @@ nm, _ = ex.k12_select([ntrig()], NOW, odds())   # an NFL-only screen: no Pinnacl
 ck("no Pinnacle puck line on the screen -> no NHL play", nm, [])
 ck("league of a ledger key", (ex.k12_league("12k|NHL|2026-12-13|x"), ex.k12_league("NFL|2026-12-13|x")), ("NHL", "NFL"))
 ck("NHL plays are tagged [12K v2 NHL]", ex.src_tag({"source": "12k", "k12_v2": True, "sport": "NHL"}), "[12K v2 NHL] ")
+ck("NFL alerts show the tier (Peter, Dec 12)", ex.src_tag({"source": "12k", "k12_v2": True, "sport": "NFL", "k12_tier": 2}), "[12K v2 NFL T2] ")
+_r = {"play": {"source": "12k", "k12_v2": True, "sport": "NFL", "k12_tier": 3, "play_key": "12k|NFL|x"}, "live": {}}
+ck("fill and resting messages show the tier too", ex.lane_tag(_r), "[12K v2 NFL T3] ")
+ck("...and NHL ones say NHL", ex.lane_tag({"play": {"source": "12k", "k12_v2": True, "sport": "NHL", "play_key": "12k|NHL|x"}, "live": {}}), "[12K v2 NHL] ")
 _um = ex._unit_ledger_mode
 try:
     ex._unit_ledger_mode = lambda: "on"
