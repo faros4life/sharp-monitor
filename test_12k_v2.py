@@ -205,5 +205,13 @@ offn = subprocess.run(["python3", "-c", "import executor as ex; print(ex.K12_NHL
 ck("EXEC_12K_NHL=off -> NHL never triggers", offn[-2:], ["False", "False"])
 ck("NHL rides the same pause: the lane is still PAUSED", (ex.K12_PAUSED, ex.K12_LIVE), (True, False))
 
+print("7. fresh Pinnacle quote at the bid (Peter, Dec 12 pre-launch)")
+ck("max quote age at the moment of the bid = 10 minutes", ex.K12_FAIR_MAX_AGE_AT_BID_MIN, 10.0)
+ck("the selected play carries when its Pinnacle quote was read", [x.get("k12_fair_utc") for x in nsel], [nodds()["updated_utc"]])
+ck("...and the play dict passes it to the bid", '"k12_fair_utc": x.get("k12_fair_utc")}' in SRC, True)
+ck("the resting branch refuses a quote older than the limit before the gate is asked",
+   SRC.index("> K12_FAIR_MAX_AGE_AT_BID_MIN") < SRC.index('g_ok, g_why = k12_gate(_v2x["rest_risk"], lk, k12_league(p))'), True)
+ck("an unreadable quote time refuses too", "if not why and (not _fq or" in SRC, True)
+
 print(f"\n{len(OK)} passed, {len(BAD)} failed")
 raise SystemExit(1 if BAD else 0)
