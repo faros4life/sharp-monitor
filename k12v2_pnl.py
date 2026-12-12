@@ -14,6 +14,7 @@ Fills: a TAKE leg counts what the venue filled (executor._acct_fill). A REST leg
 its full ask and a WINNING leg counts nothing - the side that pauses earlier, never later.
 The dollar figures live only in the private registry. The log prints counts only."""
 import json
+import os
 import re
 import sys
 from datetime import datetime, timedelta, timezone
@@ -78,6 +79,20 @@ def grade(leg):
 
 def main():
     now = datetime.now(timezone.utc)
+    # Dec 12 (Peter, 1:53 PM - Denver -2.5 refused "12K v2 loss ledger stale"): GitHub's hourly cron for this job fired
+    # once between 12:53 and 18:27 UTC, the file aged past 3h, and the executor (correctly) refused every v2 order. The
+    # job now also runs after every executor run; K12PNL_MIN_AGE_MIN makes those runs grade only when the result is at
+    # least that many minutes old, so it refreshes about every 40 min instead of on every run. The 3h refusal is unchanged.
+    _min = float(os.environ.get("K12PNL_MIN_AGE_MIN") or 0)
+    if _min > 0:
+        cur, _w = registry.read_json(OUT)
+        try:
+            age = (now - datetime.fromisoformat(str((cur or {}).get("updated_utc")).replace("Z", "+00:00"))).total_seconds() / 60
+        except Exception:
+            age = None
+        if age is not None and age < _min:
+            print(f"K12V2 PNL: result is {age:.0f} min old (under {_min:.0f}) - fresh, nothing to do")
+            return 0
     try:
         ex.VENUE["idx"], ex.VENUE["why"] = ex.nvr.load_venue()
     except Exception:
