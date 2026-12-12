@@ -1,0 +1,42 @@
+name: venue-snapshots
+
+# Peter, Dec 12 2026 (10:44 AM: "Muse has not seen fills. Needs to update tracker from all exchanges"). Publishes READ-ONLY
+# Kalshi and ProphetX position / open-order / fill snapshots into the private registry (novig-runner snapshot/), on the
+# same pattern as the Novig snapshots Muse already reconciles every 30 minutes. GET calls only (the test below proves it
+# from the AST before any key is used). Runs after every executor run (cron barely fires in this repo), cron as backup.
+on:
+  workflow_run:
+    workflows: ["executor-dry-run"]
+    types: [completed]
+  schedule:
+    - cron: "4-59/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: venue-snapshots
+  cancel-in-progress: true
+
+jobs:
+  snap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q cryptography
+      - name: Prove the snapshot has no write path before giving it a key
+        run: python -u test_venue_snapshots.py
+      - name: Publish Kalshi and ProphetX snapshots to the private registry (counts only)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+          PROPHETX_TRADE_ACCESS_KEY: ${{ secrets.PROPHETX_TRADE_ACCESS_KEY }}
+          PROPHETX_TRADE_SECRET_KEY: ${{ secrets.PROPHETX_TRADE_SECRET_KEY }}
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+        run: python -u venue_snapshots.py
