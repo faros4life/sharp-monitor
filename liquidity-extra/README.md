@@ -1,18 +1,18 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 12, 3:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 31.
+Updated Sat Dec 12, 4:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 28.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 812-458 (-18.91u flat) | rule met: 213-133
+**Record:** 814-459 (-19.14u flat) | rule met: 215-133
 
-**Fade (paper, betting against the print):** 433-777 (+25.49u flat, after fees)
+**Fade (paper, betting against the print):** 434-779 (+27.47u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 12 3:40PM | NCAAB | Clemson vs TCU | moneyline: TCU | kalshi | $162k | -456 | ✅ novig,prophetx | ❌ | +0.0c |  | pending |
 | Dec 12 3:30PM | NCAAB | Louisville @ Kentucky | moneyline: LOU (0) | novig | $26k | -141 | ✅ kalshi,prophetx |  | +1.5c |  | pending |
-| Dec 12 2:50PM | NCAAB | Montana vs Cal Poly | moneyline: Cal Poly | kalshi | $100k | -186 | ✅ novig |  | +0.0c |  | pending |
+| Dec 12 2:50PM | NCAAB | Montana vs Cal Poly | moneyline: Cal Poly | kalshi | $100k | -186 | ✅ novig |  | +1.0c |  | pending |
 | Dec 12 1:40PM | NCAAB | Oklahoma St. vs Oklahoma | moneyline: NOT Oklahoma St. | kalshi | $46k | +245 |  | ❌ | +0.0c | yes | pending |
 | Dec 12 1:00PM | NCAAB | St. John's vs Alabama | moneyline: St. John's | kalshi | $40k | -150 |  |  | +0.0c | yes | pending |
 | Dec 12 12:50PM | NCAAB | Miami (OH) vs High Point: Spread | spread: High Point wins by over 7.5 points | kalshi | $64k | -108 |  | ❌ | +0.0c |  | W |
@@ -23,13 +23,13 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 12 12:20PM | NCAAB | Norfolk St. vs Hampton | moneyline: Hampton | kalshi | $28k | -178 |  |  | +1.0c |  | pending |
 | Dec 12 11:10AM | NCAAB | Washington St. vs UNLV | moneyline: UNLV | kalshi | $30k | -186 | ✅ novig |  | +0.0c |  | pending |
 | Dec 12 11:10AM | NCAAB | North Florida vs South Dakota | moneyline: South Dakota | kalshi | $26k | -300 |  |  | +0.0c | yes | pending |
-| Dec 12 11:10AM | NCAAB | Purdue Fort Wayne vs Buffalo | moneyline: Buffalo | kalshi | $38k | -285 | ✅ novig,prophetx |  | +1.0c |  | pending |
-| Dec 12 11:10AM | NCAAB | Central Michigan vs Eastern Michigan | moneyline: Eastern Michigan | kalshi | $44k | -245 | ✅ novig |  | +0.0c |  | pending |
+| Dec 12 11:10AM | NCAAB | Purdue Fort Wayne vs Buffalo | moneyline: Buffalo | kalshi | $38k | -285 | ✅ novig,prophetx |  | +1.0c |  | W |
+| Dec 12 11:10AM | NCAAB | Central Michigan vs Eastern Michigan | moneyline: Eastern Michigan | kalshi | $44k | -245 | ✅ novig |  | +0.0c |  | W |
 | Dec 12 11:00AM | NCAAB | Butler @ Providence | moneyline: PROV (0) | novig | $28k | -355 | ✅ kalshi,prophetx | ✅ | +0.0c | yes | pending |
 | Dec 12 10:00AM | NCAAB | Wisconsin vs Villanova | moneyline: Villanova | kalshi | $57k | -186 | ✅ novig,prophetx |  | -4.0c |  | W |
 | Dec 12 9:20AM | NCAAB | Miami (OH) vs High Point | moneyline: High Point | kalshi | $31k | -376 |  |  | +0.0c | yes | W |
 | Dec 12 9:20AM | NCAAB | Hofstra vs Quinnipiac | moneyline: Hofstra | kalshi | $26k | -133 |  |  | -1.0c | yes | pending |
-| Dec 12 8:40AM | NCAAB | Stonehill vs UMass Lowell | moneyline: UMass Lowell | kalshi | $31k | -456 |  |  | +0.0c | yes | pending |
+| Dec 12 8:40AM | NCAAB | Stonehill vs UMass Lowell | moneyline: UMass Lowell | kalshi | $31k | -456 |  |  | +0.0c | yes | L |
 | Dec 12 8:40AM | NCAAB | St. Bonaventure vs Temple | moneyline: St. Bonaventure | kalshi | $35k | -144 |  |  | -2.0c |  | pending |
 | Dec 12 8:40AM | NCAAB | Princeton vs LIU | moneyline: Princeton | kalshi | $33k | -233 |  |  | +1.0c |  | L |
 | Dec 12 2:40AM | NCAAB | Clemson @ TCU | moneyline: TCU (0) | novig | $32k | -488 |  |  | -1.5c | yes | pending |
