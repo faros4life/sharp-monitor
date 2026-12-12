@@ -147,6 +147,11 @@ sel = lambda rows, now: [MISS]
 m, k = lw.k12_manual(NOW, OD, [], [], [], k12_select=sel)
 ck("a 12K trigger with no Pinnacle fair sends one WAITING message (v2 wording, Dec 12)", [t for t, _ in m],
    ["12K v2 NFL - WAITING FOR PINNACLE"])
+_T2 = dict(MISS, depth_by_book={"kalshi": {"this_side": 3400000}, "novig": {"this_side": 130000},
+                                "prophetx": {"this_side": 50000}}, market="moneyline")
+_m3 = lw.k12_manual(NOW, OD, [], [], [], k12_select=lambda rows, now: [_T2])[0]
+ck("an NFL trigger names its tier in the title and body (Dec 12: 'You need to say t1-2-3')",
+   (_m3[0][0], "12K v2 NFL T2:" in _m3[0][1], "(tier T2)" in _m3[0][1]), ("12K v2 NFL T2 - WAITING FOR PINNACLE", True, True))
 ck("it lists every book's spread for the trigger team, Pinnacle fair and the v2 $100 unit",
    all(x in m[0][1] for x in ("ProphetX -4.5 -101", "Novig -4.5 -102", "Pinnacle fair: -4.5 -102", "unit: $100",
                               "bids at Pinnacle fair on its own")), True)
