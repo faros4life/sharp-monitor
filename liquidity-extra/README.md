@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 12, 2:00 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 14.
+Updated Sat Dec 12, 2:10 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 15.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 12 2:10AM | NCAAB | North Carolina A&T vs Furman | moneyline: Furman | kalshi | $27k | -567 |  |  | +0.0c |  | pending |
 | Dec 12 1:40AM | NCAAB | Ohio St. vs Notre Dame | moneyline: Notre Dame | kalshi | $33k | -100 |  | ❌ | +0.0c |  | pending |
 | Dec 12 1:20AM | NCAAB | Campbell vs Gardner-Webb | moneyline: Campbell | kalshi | $30k | -300 |  |  | +1.0c |  | pending |
 | Dec 11 9:20PM | NCAAB | UIC vs Milwaukee | moneyline: UIC | kalshi | $28k | -203 |  |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 5 1:30AM | NCAAB | Holy Cross vs Stonehill | moneyline: Stonehill | kalshi | $26k | -270 |  |  | +2.0c |  | W |
 | Dec 5 1:30AM | NCAAB | The Citadel vs Western Carolina | moneyline: Western Carolina | kalshi | $29k | -376 |  |  | +1.0c |  | W |
 | Dec 4 8:40PM | NCAAB | Memphis vs Baylor | moneyline: Baylor | kalshi | $35k | -456 |  |  | +0.0c | yes | W |
-| Dec 4 8:22PM | NCAAB | Dayton vs Florida St. | moneyline: Florida St. | kalshi | $26k | -488 |  |  | +1.0c |  | W |
