@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 12, 9:10 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 14.
+Updated Sat Dec 12, 9:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 13.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 829-468 (-21.13u flat) | rule met: 222-137
+**Record:** 830-468 (-20.95u flat) | rule met: 222-137
 
-**Fade (paper, betting against the print):** 443-794 (+28.99u flat, after fees)
+**Fade (paper, betting against the print):** 443-795 (+27.99u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -17,7 +17,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 12 6:00PM | NCAAB | Mississippi State @ Marquette | moneyline: Marquette (0) | novig | $29k | -365 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
 | Dec 12 5:40PM | NCAAB | Mississippi St. vs Marquette | moneyline: Marquette | kalshi | $106k | -355 | ✅ novig,prophetx |  | +0.0c | yes | W |
 | Dec 12 5:30PM | NCAAB | UAB vs Western Kentucky | moneyline: Western Kentucky | kalshi | $29k | -300 | ✅ novig | ✅ | +0.0c |  | W |
-| Dec 12 5:30PM | NCAAB | Siena vs University at Albany | moneyline: Siena vs University | kalshi | $25k | -525 |  | ✅ | +0.0c |  | pending |
+| Dec 12 5:30PM | NCAAB | Siena vs University at Albany | moneyline: Siena vs University | kalshi | $25k | -525 |  | ✅ | +0.0c |  | W |
 | Dec 12 5:20PM | NCAAB | Kansas vs UConn | moneyline: UConn | kalshi | $151k | -186 |  | ✅ | +1.0c |  | pending |
 | Dec 12 5:10PM | NCAAB | Elon vs Richmond | moneyline: Richmond | kalshi | $127k | -335 | ✅ novig,prophetx |  | +0.0c |  | W |
 | Dec 12 3:40PM | NCAAB | Clemson vs TCU | moneyline: TCU | kalshi | $162k | -456 | ✅ novig,prophetx | ❌ | +0.0c |  | W |
