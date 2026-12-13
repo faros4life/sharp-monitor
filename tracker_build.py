@@ -1443,7 +1443,7 @@ const tagOf=b=>{const ln=String(b.lane||'').toLowerCase().trim(),sc=String(b.sou
   if(sc.indexOf('board')>=0)return 'Bot - Board v4';
   if(sc.indexOf('bot')>=0||sc.indexOf('ntfy')>=0)return ln?('Bot - '+b.lane):'Bot - Lane 1';
   return 'Peter';};
-const statOf=b=>b.result==='W'?'WON':b.result==='L'?'LOST':b.result==='P'?'PUSH':'PENDING';
+const statOf=b=>b.result==='W'?'WON':b.result==='L'?'LOST':b.result==='P'?'PUSH':b.expired?'UNGRADED':'PENDING';
 const finalOf=b=>{const t=b.teams;return (t&&t.length===2&&t[0].score!=null&&b.result)?`${t[0].score}-${t[1].score}`:'';};
 const etd=v=>{if(!v)return '';const x=new Date(v);return isNaN(x)?'':x.toLocaleString('en-US',{month:'short',day:'numeric',timeZone:'America/New_York'});};
 /* one game = same game + same side; price and book are deliberately NOT in the key, so split
@@ -1760,6 +1760,33 @@ def publish_open_holds(bets, now):
         return f"failed ({type(e).__name__})"
 
 
+EXPIRE_AFTER_H = 6
+
+
+def expire_open(bets, open_ids, now):
+    """Dec 13 (Peter: "Make sure all expired games are not pending if they past"). An open row whose game started more
+    than EXPIRE_AFTER_H hours ago is not pending: the game is over. It is taken out of the open lists (the pending and
+    live counts, at-risk, and the holds the bot reads) and labelled UNGRADED - never silently dropped, and never given
+    a result it has not earned. A venue that still lists the bet open is left alone (the book is the authority); a
+    manual note has no such authority, so it is always judged here. A later grade clears the flag by setting a result.
+
+    MEASURED Dec 13: 20 open rows on games 4-8 days old, all Hard Rock notes. Their game_start had drifted forward - the
+    grading pass re-pinned an ungraded row to the NEXT game of either team each build once its own game left the ESPN
+    window - so they stayed 'open' against games they were never on. Returns the number newly expired."""
+    n = 0
+    for k, b in bets.items():
+        if b.get("result") or b.get("dup_of") or not b.get("open"):
+            continue
+        if not k.startswith("mn|") and k in open_ids:
+            continue
+        gs = tparse(b.get("game_start"))
+        if gs and gs < now - timedelta(hours=EXPIRE_AFTER_H):
+            b["open"] = False
+            b["expired"] = True
+            n += 1
+    return n
+
+
 def main():
     if not PASS:
         print("Tracker: TRACKER_PASSPHRASE not set; skipped")
@@ -1926,6 +1953,11 @@ def main():
         if b.get("result"):
             continue
         g = match_game(b, games)
+        # Dec 13: a row whose own game is long over is never re-pinned to a LATER game of the same teams - that drift is
+        # what kept finished bets 'open' for days. It stays on its game and is expired below if it cannot be graded.
+        _own, _new = tparse(b.get("game_start")), tparse(g.get("start")) if g else None
+        if g and _own and _new and _own < now - timedelta(hours=EXPIRE_AFTER_H) and _new > _own + timedelta(hours=EXPIRE_AFTER_H):
+            g = None
         nm[0 if g else 1] += 1
         if g:
             b["game_start"] = g["start"]
@@ -2024,6 +2056,8 @@ def main():
     # ledger does not place stays exactly as it was (Peter, 16 Nov: unresolved ownership stays separate).
     LOG["ledger_attr"] = ledger_attribution(bets)
 
+    LOG["expired"] = f"ok {expire_open(bets, open_ids, now)} newly UNGRADED (finished games), " \
+                     f"{sum(1 for b in bets.values() if b.get('expired') and not b.get('result'))} held in all"
     sett = [b for b in bets.values() if b.get("result") in ("W", "L", "P") and not b.get("dup_of")]
     tile = lambda t0: round(sum(b.get("profit") or 0 for b in sett if gdate(b) and gdate(b) >= t0), 2)
     live, up, unm = [], [], []
@@ -2053,8 +2087,9 @@ def main():
             "live": live, "upcoming": up, "settled": week_settled, "unmatched": unm,
             "all": [{k: b.get(k) for k in ("bet", "price", "stake", "to_pay", "book", "source", "result", "profit", "teams",
                                            "game", "league", "g_state", "g_detail", "status", "game_start", "settled",
-                                           "first_seen", "open", "site", "when", "lane")}
-                    for b in group_fills([x for x in state["bets"].values() if not x.get("dup_of")]) if b.get("result") or b.get("open")],
+                                           "first_seen", "open", "site", "when", "lane", "expired")}
+                    for b in group_fills([x for x in state["bets"].values() if not x.get("dup_of")])
+                    if b.get("result") or b.get("open") or b.get("expired")],
             "graded_note": "Novig and manual bets graded from final scores" if any(b.get("site") is False for b in sett) else "",
             "reads": ", ".join(f"{k} {'ok' if str(v).startswith('ok') else 'failed'}" for k, v in LOG.items())}
     if json.dumps(state, sort_keys=True) != before:   # re-encrypt (new IV) only when the bets changed: fewer commits
