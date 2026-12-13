@@ -1,4 +1,4 @@
-# Paper splits (updated 2026-12-13T03:44:57Z)
+# Paper splits (updated 2026-12-13T03:59:42Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
@@ -17,7 +17,7 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 | Tier 2 core (paper) | tier | 2026-10-27 | 33-31-0 | -2.76 | -0.043 | -2.36 | CLOSED |
 | Evening sends, ex-Hard Rock | scan | 2026-10-26 | 38-29-0 | +4.14 | +0.062 | -2.45 | OPEN |
 | Muted midday (11 AM-2 PM ET) | scan | 2026-10-26 | 215-182-0 | +9.38 | +0.024 | -0.86 | OPEN |
-| Liquidity totals, no sharp agree | scan | 2026-10-22 | 423-400-0 | +6.25 | +0.008 |  | OPEN |
+| Liquidity totals, no sharp agree | scan | 2026-10-22 | 424-400-0 | +7.19 | +0.009 |  | OPEN |
 | Liquidity vs sharp (oppose) | scan | 2026-10-22 | 325-282-0 | -4.09 | -0.007 |  | CLOSED |
 | Liquidity spreads | scan | 2026-10-22 | 820-769-0 | -39.22 | -0.025 |  | CLOSED (by decision, 2026-10-27) |
 | Liquidity overnight (12-5 AM ET) | scan | 2026-10-26 | 249-169-0 | -5.73 | -0.014 |  | CLOSED |
@@ -30,7 +30,7 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 | NBA liquidity totals - evacuation | scan | 2026-10-28 | 47-48-0 | -2.52 | -0.027 |  | CLOSED |
 | NBA liquidity, price -129..-105 | scan | 2026-10-28 | 159-154-0 | -10.10 | -0.032 |  | OPEN |
 | DOGS spreads only (paper) | scan | 2026-12-09 | 1-5-0 | -3.67 | -0.612 |  | OPEN |
-| Liquidity overs $25-50k (paper) | scan | 2026-12-09 | 2-8-0 | -5.97 | -0.597 |  | OPEN |
+| Liquidity overs $25-50k (paper) | scan | 2026-12-09 | 3-8-0 | -5.03 | -0.457 |  | OPEN |
 
 **All-history reference (every resulted play in the feed, not forward; read only):** Tier 2 core (paper) 33-31-0, -2.76u (-0.043/play); Evening sends, ex-Hard Rock 38-29-0, +4.14u (+0.062/play); Muted midday (11 AM-2 PM ET) 215-182-0, +9.38u (+0.024/play); Liquidity overnight (12-5 AM ET) 284-190-0, -1.12u (-0.002/play); Liquidity evening (5-8 PM ET) 533-465-0, -55.35u (-0.055/play)
 
