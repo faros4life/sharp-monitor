@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 13, 8:09 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 100.
+Updated Sun Dec 13, 8:12 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 100.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -90,7 +90,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 12 2:32PM | NFL | Kansas City Chiefs @ Cincinnati Bengals | moneyline: KC (0) | novig | $45k | -135 | ✅ prophetx |  | -1.0c | yes | pending |
 | Dec 12 2:32PM | NCAAF | Navy vs Army: Spread | spread: Navy wins by over 3.5 points | kalshi | $110k | +108 | ✅ novig |  | +0.0c | yes | L |
 | Dec 12 2:23PM | NFL | Atlanta Falcons @ Cleveland Browns | total: Under 36.5 (36.5) | novig | $25k | -106 |  |  | -0.5c | yes | pending |
-| Dec 12 2:23PM | NFL | Tennessee Titans @ Detroit Lions | spread: DET -9.5 (-9.5) | novig | $37k | -113 |  |  | -2.5c | yes | pending |
+| Dec 12 2:23PM | NFL | Tennessee Titans @ Detroit Lions | spread: DET -9.5 (-9.5) | novig | $37k | -113 |  |  | -2.0c | yes | pending |
 | Dec 12 2:12PM | NCAAF | Navy vs Army: Total Points | total: NOT Over 40.5 points | kalshi | $89k | -104 | ✅ novig | ❌ | +0.0c | yes | L |
 | Dec 12 2:03PM | NCAAF | Navy @ Army | total: Under 40.5 (40.5) | novig | $54k | -104 | ✅ kalshi,prophetx | ❌ | +0.0c |  | L |
 | Dec 12 1:52PM | NFL | Buffalo Bills @ Green Bay Packers | moneyline: GB (0) | novig | $29k | +130 |  |  | -0.5c | yes | pending |
