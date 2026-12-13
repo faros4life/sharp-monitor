@@ -1,6 +1,206 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-13T15:30:32Z",
+   "base_depth": 135352,
+   "best_price": 0.725,
+   "best_price_american": -264,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.72,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-13",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": -2466,
+     "new_this_side": 29461,
+     "other_side": 17065,
+     "other_side_all_levels": 43044,
+     "ratio": 4.4,
+     "this_side": 75251,
+     "this_side_all_levels": 167529
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "Fairfield (0)",
+     "price": 0.725,
+     "this_side": 8214
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Fairfield",
+     "price": 0.7297,
+     "this_side": 1531
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 2302.04,
+    "volume_24h_fp": 2307.12,
+    "volume_fp": 2310.1299999999997
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 6.57,
+    "volume_24h_fp": 13.57,
+    "volume_fp": 13.57
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 2295.47,
+    "volume_24h_fp": 2293.55,
+    "volume_fp": 2296.56
+   },
+   "fade_price": 0.29,
+   "first_seen_utc": "2026-12-13T15:20:24Z",
+   "game": "Le Moyne vs Fairfield",
+   "game_surge_books": [],
+   "game_x": 1.73,
+   "key": "kalshi|KXNCAAMBGAME-26DEC13LMCFAIR|ml|1",
+   "lead_min": 389,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 29461,
+   "new_x": 0.67,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 2302.04,
+      "volume_24h_fp": 2307.12,
+      "volume_fp": 2310.1299999999997
+     },
+     "game_normal": 96951,
+     "game_x": 1.73,
+     "normal": 44215,
+     "now": 167529,
+     "type": "ML",
+     "x": 3.79
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 535528.0,
+      "volume": 605137.0
+     },
+     "game_normal": 21479,
+     "game_x": 1.63,
+     "normal": 6529,
+     "now": 35021,
+     "type": "ML",
+     "x": 5.36
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 858,
+     "game_x": 1.81,
+     "normal": 1752,
+     "now": 1553,
+     "type": "ML",
+     "x": 0.89
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.72,
+   "price_american": -257,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.72,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -285
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -300
+    },
+    "betrivers": {
+     "point": null,
+     "price": -305
+    },
+    "bovada": {
+     "point": null,
+     "price": -290
+    },
+    "circasports": {
+     "point": null,
+     "price": -290
+    },
+    "draftkings": {
+     "point": null,
+     "price": -278
+    },
+    "fanatics": {
+     "point": null,
+     "price": -285
+    },
+    "fanduel": {
+     "point": null,
+     "price": -265
+    },
+    "kalshi": {
+     "point": null,
+     "price": -270
+    },
+    "lowvig": {
+     "point": null,
+     "price": -300
+    },
+    "novig": {
+     "point": null,
+     "price": -270
+    },
+    "polymarket": {
+     "point": null,
+     "price": -270
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -257
+    },
+    "prophetx": {
+     "point": null,
+     "price": -270
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -285
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC13LMCFAIR-FAIR"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Fairfield",
+   "side_label": "Fairfield",
+   "size_x": 3.79,
+   "start_source": "odds",
+   "start_utc": "2026-12-13T22:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig"
+   ],
+   "teams": [
+    "Le Moyne",
+    "Fairfield"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-13T13:40:33Z",
    "base_depth": 101750,
    "best_price": 0.655,
@@ -52,9 +252,9 @@
     "volume_fp": 1.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 1727.53,
-    "volume_24h_fp": 1913.23,
-    "volume_fp": 1944.24
+    "open_interest_fp": 2052.24,
+    "volume_24h_fp": 2237.94,
+    "volume_fp": 2268.95
    },
    "ex_stats_first": {
     "open_interest_fp": 1123.96,
@@ -251,9 +451,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 7838.94,
-    "volume_24h_fp": 8899.96,
-    "volume_fp": 8909.96
+    "open_interest_fp": 7841.46,
+    "volume_24h_fp": 8902.48,
+    "volume_fp": 8912.48
    },
    "ex_stats_first": {
     "open_interest_fp": 7812.88,
@@ -447,9 +647,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 2212.82,
-    "volume_24h_fp": 1795.53,
-    "volume_fp": 2383.77
+    "open_interest_fp": 2314.38,
+    "volume_24h_fp": 1826.07,
+    "volume_fp": 2485.33
    },
    "ex_stats_first": {
     "open_interest_fp": 1939.42,
@@ -666,8 +866,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 136882.0,
-    "volume": 160414.0
+    "openInterest": 139385.0,
+    "volume": 162917.0
    },
    "ex_stats_first": {
     "openInterest": 49567.0,
@@ -883,8 +1083,8 @@
     "volume": 2429.0
    },
    "ex_stats_close": {
-    "openInterest": 752774.0,
-    "volume": 983417.0
+    "openInterest": 763137.0,
+    "volume": 993780.0
    },
    "ex_stats_first": {
     "openInterest": 525507.0,
@@ -1100,9 +1300,9 @@
     "volume_fp": 1885.33
    },
    "ex_stats_close": {
-    "open_interest_fp": 86878.98000000001,
-    "volume_24h_fp": 82548.4,
-    "volume_fp": 92434.1
+    "open_interest_fp": 87772.46,
+    "volume_24h_fp": 83492.15,
+    "volume_fp": 93405.90999999999
    },
    "ex_stats_first": {
     "open_interest_fp": 37778.81,
