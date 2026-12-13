@@ -49,7 +49,7 @@ ex.push = lambda *a, **k: True
 ex.book_live.novig_place = fake_place
 
 
-def run(lane, alert_dec, plan=(0.51, 203), fair_dec=1.9346, source=None):
+def run(lane, alert_dec, plan=(0.51, 203), fair_dec=1.9346, source=None, levels=({"price": 0.505}, {"price": 0.51})):
     CAP.clear()
     ex.book_live.plan = lambda *a, **k: plan
     p = {"sport": "NFL", "game": "Minnesota Vikings @ New England Patriots", "bet": "Over 39.5 (-110)",
@@ -59,7 +59,7 @@ def run(lane, alert_dec, plan=(0.51, 203), fair_dec=1.9346, source=None):
          "start_utc": (datetime.now(timezone.utc) + timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ"), "bm1_alert_dec": alert_dec,
          "bm1_fair_dec": fair_dec}
     r = {"play": p, "entry": {"price_after_fee": -110},
-         "live": {"lane": lane, "book": "novig", "ids": {"outcome_id": "o1"}, "px": {"buy": [], "thr": -112},
+         "live": {"lane": lane, "book": "novig", "ids": {"outcome_id": "o1"}, "px": {"buy": list(levels), "thr": -112},
                   "risk": 103.6, "line": 39.5}}
     try:
         ex.live_order_other(r)
@@ -70,14 +70,19 @@ def run(lane, alert_dec, plan=(0.51, 203), fair_dec=1.9346, source=None):
 
 try:
     got, r = run("bm1", ex._am_dec(-110))
-    ok("BM1: the limit goes out at the -110 floor (0.523), not -104 (0.51)", got.get("limit_cost") == 0.523, got)
+    # Dec 13: the floor is snapped DOWN to Novig's price grid (0.523 was rejected: INVALID_PRICE, never reached the book)
+    ok("BM1: the limit goes out at the -110 floor snapped to the grid (0.52), not -104 (0.51)", got.get("limit_cost") == 0.52, got)
+    got2, _ = run("bm1", ex._am_dec(-110), levels=())
+    ok("BM1: no book levels to read -> whole-cent grid, still 0.52", got2.get("limit_cost") == 0.52, got2)
+    ok("BM1: the limit is never worse than the alert (0.5238) and sits on the grid",
+       got.get("limit_cost") <= 1 / ex._am_dec(-110) and abs(got.get("limit_cost") / 0.005 - round(got.get("limit_cost") / 0.005)) < 1e-6, got)
     ok("BM1: contract count unchanged (sized at the best price)", got.get("qty") == 203 * 100, got)
     ok("BM1: the best price is kept on the play for the record", r["live"].get("bm1_best_cost") == 0.51, r["live"])
     ok("BM1: floor -110 is worse than fair -107 -> fill-or-kill (a resting part never sits below fair)",
        got.get("ttl_ms") is None, got)
     got, r = run("bm1", ex._am_dec(-104), plan=(0.50, 207), fair_dec=ex._am_dec(-107))
-    ok("BM1: best -100, alert -104 at/above fair -107 -> limit at the -104 floor (0.509), rests GTT",
-       got.get("limit_cost") == 0.509 and bool(got.get("ttl_ms")), got)
+    ok("BM1: best -100, alert -104 at/above fair -107 -> limit at the -104 floor snapped to the grid (0.505), rests GTT",
+       got.get("limit_cost") == 0.505 and bool(got.get("ttl_ms")), got)
     got, r = run("bm1", ex._am_dec(-100), plan=(0.52, 199))
     ok("BM1: the plan's limit already worse than the floor (tolerance zone) -> left as planned",
        got.get("limit_cost") == 0.52, got)

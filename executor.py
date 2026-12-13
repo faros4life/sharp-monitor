@@ -7570,6 +7570,12 @@ def live_order_other(r):
     _bm1_limit_raised = False
     if book == "novig" and limit_cost and lane_of(r) == "bm1":
         _fc = bm1_floor_cost(r)   # Dec 10 (Peter, "GO"): BM1's limit sits at the alert price, never worse
+        if _fc:
+            # Dec 13 (Falcons @ Browns Over 36.5, alert -110 = 0.5238): Novig answered HTTP 400 INVALID_PRICE, "price is
+            # not on the submittable price grid", and the order never reached the book. The 0.001 tick assumed on Dec 10
+            # is wrong - the grid is 0.005 or 0.01. Snap DOWN to the grid seen on the live book: still never worse than
+            # the alert price (the Dec 10 rule), now also a price Novig will accept.
+            _fc = novig_grid_snap(_fc, lv["px"].get("buy") or [])
         if _fc and _fc > limit_cost:
             lv["bm1_best_cost"] = limit_cost
             limit_cost = _fc
@@ -7948,6 +7954,11 @@ def novig_grid_floor(p, levels):
     on = lambda v, st: abs(v / st - round(v / st)) < 1e-6
     step = 0.005 if pr and all(on(v, 0.005) for v in pr) and any(not on(v, 0.01) for v in pr) else 0.01
     return round(math.floor(p / step + 1e-9) * step, 3)
+
+
+def novig_grid_snap(p, levels):
+    """Dec 13: a BM1 take's limit snapped DOWN to Novig's price grid (see live_order_other). Same rule as the resting bid."""
+    return novig_grid_floor(p, levels)
 
 
 def pmus_rest_note(order_id, slug, expire, p, lane="rules"):
