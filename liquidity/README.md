@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 13, 6:19 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 66.
+Updated Sun Dec 13, 6:21 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 66.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -62,7 +62,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 13 9:25AM | NBA | New Orleans vs Sacramento: Total Points | total: NOT Over 231.5 points | kalshi | $26k | -104 |  |  | +1.0c | yes | pending |
 | Dec 13 9:15AM | NBA | Toronto vs Oklahoma City: Total Points | total: NOT Over 222.5 points | kalshi | $38k | -104 |  | ✅ | -1.0c |  | L |
 | Dec 13 8:35AM | NFL | Buffalo Bills @ Green Bay Packers | spread: GB +2.5 (2.5) | novig | $43k | +106 |  |  | -1.0c |  | pending |
-| Dec 13 8:35AM | NFL | Pittsburgh vs Jacksonville: Total Points | total: Over 37.5 points | kalshi | $66k | -104 | ✅ novig,prophetx |  | +0.0c |  | pending |
+| Dec 13 8:35AM | NFL | Pittsburgh vs Jacksonville: Total Points | total: Over 37.5 points | kalshi | $66k | -104 | ✅ novig,prophetx |  | -1.0c |  | pending |
 | Dec 13 8:35AM | NFL | New York G vs Seattle: Spread | spread: Seattle wins by over 9.5 points | kalshi | $246k | +104 | ✅ prophetx |  | +3.0c |  | pending |
 | Dec 13 8:15AM | NFL | Los Angeles R vs San Francisco: Spread | spread: NOT San Francisco wins by over 5.5 points | kalshi | $113k | -104 | ✅ novig |  | +1.0c | yes | pending |
 | Dec 13 6:21AM | NHL | Tampa Bay vs St. Louis | moneyline: Tampa Bay | kalshi | $27k | -117 | ✅ novig |  | +0.0c |  | pending |
