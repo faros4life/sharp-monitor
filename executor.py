@@ -7115,7 +7115,19 @@ def _unit_ledger_consume(grant, stake):
     import review_integration as ri
     import registry as _reg
     import review_store_registry as _rs
-    return ri.authorized_stake(_rs.RegistryStore(_reg), grant, stake)
+    import review_unit_reservation as _R
+    # Dec 13 (Peter, Tampa Bay -1.5 +203, 6:23 AM): the dispatch mark lost the registry's compare-and-swap to an UNRELATED
+    # bookkeeping commit and the play was refused and never bid. Retried here, in the caller, with bounded jittered
+    # pauses. Every attempt goes back through authorized_stake, which RE-READS the store and re-checks the reservation
+    # (including `dispatched`), so a reservation another caller really consumed is still seen and still refused - one
+    # reservation, one order. Only a lost compare-and-swap is retried; every other refusal raises at once.
+    for _a in range(_R._CAS_ATTEMPTS):
+        try:
+            return ri.authorized_stake(_rs.RegistryStore(_reg), grant, stake)
+        except _R.ReservationRefused as _ex:
+            if "compare-and-swap" not in str(_ex) or _a >= _R._CAS_ATTEMPTS - 1:
+                raise
+            _R._cas_pause(_a)
 
 
 def _unit_ledger_sweep(store, registry_module, own_cid, strict):
