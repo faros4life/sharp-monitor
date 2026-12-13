@@ -1,6 +1,202 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-13T00:10:24Z",
+   "base_depth": 277044,
+   "best_price": 0.7598,
+   "best_price_american": -316,
+   "best_price_book": "prophetx",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.76,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-12",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 32731,
+     "new_this_side": 98211,
+     "other_side": 61845,
+     "other_side_all_levels": 110808,
+     "ratio": 2.2,
+     "this_side": 137560,
+     "this_side_all_levels": 374536
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "UC Santa Barbara",
+     "price": 0.7561,
+     "this_side": 12540
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 2411.12,
+    "volume_24h_fp": 2372.74,
+    "volume_fp": 2413.13
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 48.23,
+    "volume_24h_fp": 46.33,
+    "volume_fp": 48.23
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 2362.89,
+    "volume_24h_fp": 2326.41,
+    "volume_fp": 2364.9
+   },
+   "fade_price": 0.25,
+   "first_seen_utc": "2026-12-13T00:00:38Z",
+   "game": "Yale vs UC Santa Barbara",
+   "game_surge_books": [],
+   "game_x": 1.88,
+   "key": "kalshi|KXNCAAMBGAME-26DEC12YALEUCSB|ml|1",
+   "lead_min": 50,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 98211,
+   "new_x": 0.98,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 2411.12,
+      "volume_24h_fp": 2372.74,
+      "volume_fp": 2413.13
+     },
+     "game_normal": 199352,
+     "game_x": 1.88,
+     "normal": 100347,
+     "now": 374536,
+     "type": "ML",
+     "x": 3.73
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 13658,
+     "game_x": 1.42,
+     "normal": 4191,
+     "now": 19327,
+     "type": "ML",
+     "x": 4.61
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.76,
+   "price_american": -317,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.76,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -325
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -330
+    },
+    "betopenly": {
+     "point": null,
+     "price": -298
+    },
+    "betrivers": {
+     "point": null,
+     "price": -385
+    },
+    "betus": {
+     "point": null,
+     "price": -330
+    },
+    "bovada": {
+     "point": null,
+     "price": -330
+    },
+    "circasports": {
+     "point": null,
+     "price": -350
+    },
+    "draftkings": {
+     "point": null,
+     "price": -327
+    },
+    "fanatics": {
+     "point": null,
+     "price": -340
+    },
+    "fanduel": {
+     "point": null,
+     "price": -315
+    },
+    "kalshi": {
+     "point": null,
+     "price": -317
+    },
+    "lowvig": {
+     "point": null,
+     "price": -330
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -350
+    },
+    "novig": {
+     "point": null,
+     "price": -308
+    },
+    "polymarket": {
+     "point": null,
+     "price": -317
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -317
+    },
+    "prophetx": {
+     "point": null,
+     "price": -310
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -335
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC12YALEUCSB-UCSB"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "prophetx"
+   ],
+   "second_book_fresh": false,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "UC Santa Barbara",
+   "side_label": "UC Santa Barbara",
+   "size_x": 3.73,
+   "start_source": "odds",
+   "start_utc": "2026-12-13T01:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "prophetx"
+   ],
+   "teams": [
+    "Yale",
+    "UC Santa Barbara"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-12T23:30:32Z",
    "base_depth": 228383,
    "best_price": 0.56,
@@ -1116,9 +1312,9 @@
     "volume_fp": 4355.79
    },
    "ex_stats_close": {
-    "open_interest_fp": 259789.86,
-    "volume_24h_fp": 257769.96999999997,
-    "volume_fp": 286865.33
+    "open_interest_fp": 270626.3,
+    "volume_24h_fp": 266574.98,
+    "volume_fp": 299654.73
    },
    "ex_stats_first": {
     "open_interest_fp": 130020.45,
@@ -6062,7 +6258,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 4,
+   "settle_tries": 5,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "TCU",
