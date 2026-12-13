@@ -1,6 +1,219 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-13T15:50:25Z",
+   "base_depth": 171156,
+   "best_price": 0.675,
+   "best_price_american": -208,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.68,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-13",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": -5064,
+     "new_this_side": 27820,
+     "other_side": 27272,
+     "other_side_all_levels": 76468,
+     "ratio": 2.2,
+     "this_side": 60581,
+     "this_side_all_levels": 198499
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "APP (0)",
+     "price": 0.675,
+     "this_side": 14318
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Appalachian State",
+     "price": 0.6774,
+     "this_side": 7358
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 30329.29,
+    "volume_24h_fp": 30249.36,
+    "volume_fp": 30436.01
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 186.65,
+    "volume_24h_fp": 1468.17,
+    "volume_fp": 186.65
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 30142.64,
+    "volume_24h_fp": 28781.19,
+    "volume_fp": 30249.36
+   },
+   "fade_price": 0.33,
+   "first_seen_utc": "2026-12-13T15:40:23Z",
+   "game": "East Carolina vs Appalachian St.",
+   "game_surge_books": [],
+   "game_x": 1.3,
+   "key": "kalshi|KXNCAAMBGAME-26DEC13ECUAPP|ml|1",
+   "lead_min": 130,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 27820,
+   "new_x": 0.62,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 30329.29,
+      "volume_24h_fp": 30249.36,
+      "volume_fp": 30436.01
+     },
+     "game_normal": 153177,
+     "game_x": 1.3,
+     "normal": 45009,
+     "now": 198499,
+     "type": "ML",
+     "x": 4.41
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 345049.0,
+      "volume": 405763.0
+     },
+     "game_normal": 31953,
+     "game_x": 1.31,
+     "normal": 6732,
+     "now": 41986,
+     "type": "ML",
+     "x": 6.24
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 4820,
+     "game_x": 1.53,
+     "normal": 1817,
+     "now": 7358,
+     "type": "ML",
+     "x": 4.05
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.68,
+   "price_american": -213,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.68,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -220
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -215
+    },
+    "betrivers": {
+     "point": null,
+     "price": -295
+    },
+    "betus": {
+     "point": null,
+     "price": -215
+    },
+    "bovada": {
+     "point": null,
+     "price": -210
+    },
+    "circasports": {
+     "point": null,
+     "price": -200
+    },
+    "draftkings": {
+     "point": null,
+     "price": -220
+    },
+    "fanatics": {
+     "point": null,
+     "price": -220
+    },
+    "fanduel": {
+     "point": null,
+     "price": -210
+    },
+    "kalshi": {
+     "point": null,
+     "price": -213
+    },
+    "lowvig": {
+     "point": null,
+     "price": -215
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -222
+    },
+    "novig": {
+     "point": null,
+     "price": -208
+    },
+    "polymarket": {
+     "point": null,
+     "price": -213
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -213
+    },
+    "prophetx": {
+     "point": null,
+     "price": -210
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -225
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC13ECUAPP-APP"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "novig"
+   ],
+   "second_book_fresh": false,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [
+    "East Carolina Pirates +5.5 (-111)"
+   ],
+   "side": "Appalachian St.",
+   "side_label": "Appalachian St.",
+   "size_x": 4.41,
+   "start_source": "odds",
+   "start_utc": "2026-12-13T18:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "East Carolina",
+    "Appalachian St."
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-13T15:30:32Z",
    "base_depth": 135352,
    "best_price": 0.725,
@@ -53,7 +266,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 2305.3199999999997,
-    "volume_24h_fp": 2307.12,
+    "volume_24h_fp": 2309.4,
     "volume_fp": 2313.41
    },
    "ex_stats_first": {
@@ -112,6 +325,8 @@
    "norm_ready_books": 3,
    "paper_only": false,
    "price": 0.72,
+   "price_after_15m": 0.73,
+   "price_after_15m_book": "novig",
    "price_american": -257,
    "price_rule": "ml_edge_fail",
    "price_when_first_seen": 0.72,
@@ -194,6 +409,7 @@
    "size_x": 3.79,
    "start_source": "odds",
    "start_utc": "2026-12-13T22:00:00Z",
+   "still_actionable": false,
    "surge_books": [
     "kalshi",
     "novig"
@@ -257,9 +473,9 @@
     "volume_fp": 1.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 2073.21,
-    "volume_24h_fp": 2237.94,
-    "volume_fp": 2289.92
+    "open_interest_fp": 2347.96,
+    "volume_24h_fp": 2258.91,
+    "volume_fp": 2564.67
    },
    "ex_stats_first": {
     "open_interest_fp": 1123.96,
@@ -653,7 +869,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 2327.77,
-    "volume_24h_fp": 1826.07,
+    "volume_24h_fp": 1898.45,
     "volume_fp": 2498.7200000000003
    },
    "ex_stats_first": {
@@ -871,8 +1087,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 139385.0,
-    "volume": 162917.0
+    "openInterest": 890133.0,
+    "volume": 915235.0
    },
    "ex_stats_first": {
     "openInterest": 49567.0,
@@ -1088,8 +1304,8 @@
     "volume": 2429.0
    },
    "ex_stats_close": {
-    "openInterest": 768318.0,
-    "volume": 998961.0
+    "openInterest": 777462.0,
+    "volume": 1008105.0
    },
    "ex_stats_first": {
     "openInterest": 525507.0,
@@ -1305,9 +1521,9 @@
     "volume_fp": 1885.33
    },
    "ex_stats_close": {
-    "open_interest_fp": 87954.09999999999,
-    "volume_24h_fp": 83492.15,
-    "volume_fp": 93587.55
+    "open_interest_fp": 89761.90000000001,
+    "volume_24h_fp": 83760.87000000001,
+    "volume_fp": 95405.35
    },
    "ex_stats_first": {
     "open_interest_fp": 37778.81,
