@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 13, 9:50 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 13.
+Updated Sun Dec 13, 10:00 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 13.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -11,7 +11,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 13 8:40AM | NCAAB | Navy vs West Florida | moneyline: West Florida | kalshi | $30k | -194 |  |  | +0.0c |  | pending |
-| Dec 13 8:30AM | NCAAB | Texas St. vs North Texas | moneyline: Texas St. | kalshi | $26k | -163 |  | ✅ | +0.0c |  | pending |
+| Dec 13 8:30AM | NCAAB | Texas St. vs North Texas | moneyline: Texas St. | kalshi | $26k | -163 |  | ✅ | +1.0c |  | pending |
 | Dec 13 8:20AM | NCAAB | UCLA vs Washington | moneyline: UCLA | kalshi | $48k | -426 | ✅ prophetx |  | +0.0c |  | pending |
 | Dec 13 2:40AM | NCAAB | UCLA @ Washington | moneyline: UCLA (0) | novig | $27k | -413 | ✅ kalshi |  | +0.5c |  | pending |
 | Dec 13 2:40AM | NCAAB | LSU @ Houston | moneyline: HOU (0) | novig | $29k | -545 | ✅ kalshi |  | +0.5c |  | pending |
