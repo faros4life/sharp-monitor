@@ -1,6 +1,210 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-13T00:15:07Z",
+   "base_depth": 38764,
+   "best_price": 0.51,
+   "best_price_american": -104,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "novig",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.51,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 2,
+   "date": "2026-12-13",
+   "depth_by_book": {
+    "kalshi": {
+     "heavier_side": false,
+     "label": "Over 53.5 points",
+     "price": 0.51,
+     "this_side": 368810
+    },
+    "novig": {
+     "new_other_side": -7318,
+     "new_this_side": 26570,
+     "other_side": 24900,
+     "other_side_all_levels": 47798,
+     "ratio": 1.4,
+     "this_side": 34063,
+     "this_side_all_levels": 65333
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "over 53.5 (53.5)",
+     "price": 0.5098,
+     "this_side": 23323
+    }
+   },
+   "ex_stats_alert": {
+    "openInterest": 1136279.0,
+    "volume": 1313621.0
+   },
+   "ex_stats_change": {
+    "openInterest": 0.0,
+    "volume": 0.0
+   },
+   "ex_stats_first": {
+    "openInterest": 1136279.0,
+    "volume": 1313621.0
+   },
+   "fade_price": 0.5,
+   "first_seen_utc": "2026-12-13T00:12:54Z",
+   "game": "Tennessee Titans @ Detroit Lions",
+   "game_surge_books": [],
+   "game_x": 1.02,
+   "key": "novig|{\"market_id\": \"01a23586-718d-7382-802b-6240fa24bb9a\", \"outcome_id\": \"01a23586-718d-7382-802b-625d6e6e9476\"}",
+   "lead_min": 1065,
+   "league": "NFL",
+   "line": 53.5,
+   "market": "total",
+   "new_money": 26570,
+   "new_x": 0.54,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 47328.17,
+      "volume_24h_fp": 4357.65,
+      "volume_fp": 47578.62
+     },
+     "game_normal": 488911,
+     "game_x": 1.04,
+     "normal": 452866,
+     "now": 507690,
+     "type": "OVER",
+     "x": 1.12
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 1136279.0,
+      "volume": 1313621.0
+     },
+     "game_normal": 64082,
+     "game_x": 1.02,
+     "normal": 48783,
+     "now": 65333,
+     "type": "OVER",
+     "x": 1.34
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 18560,
+     "game_x": 1.26,
+     "normal": 20610,
+     "now": 23328,
+     "type": "OVER",
+     "x": 1.13
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.51,
+   "price_american": -104,
+   "price_rule": "ok",
+   "price_when_first_seen": 0.51,
+   "prices_by_book": {
+    "betmgm": {
+     "point": 54.0,
+     "price": -108
+    },
+    "betonlineag": {
+     "point": 53.5,
+     "price": -115
+    },
+    "betopenly": {
+     "point": 54.0,
+     "price": 101
+    },
+    "betrivers": {
+     "point": 53.5,
+     "price": -110
+    },
+    "betus": {
+     "point": 53.5,
+     "price": -115
+    },
+    "bovada": {
+     "point": 53.5,
+     "price": -112
+    },
+    "circasports": {
+     "point": 53.5,
+     "price": -110
+    },
+    "draftkings": {
+     "point": 53.5,
+     "price": -114
+    },
+    "fanatics": {
+     "point": 53.5,
+     "price": -115
+    },
+    "fanduel": {
+     "point": 53.5,
+     "price": -120
+    },
+    "kalshi": {
+     "point": 53.5,
+     "price": -104
+    },
+    "lowvig": {
+     "point": 53.5,
+     "price": -113
+    },
+    "mybookieag": {
+     "point": 53.5,
+     "price": -110
+    },
+    "novig": {
+     "point": 53.5,
+     "price": -104
+    },
+    "polymarket": {
+     "point": 52.5,
+     "price": -117
+    },
+    "prophetx": {
+     "point": 53.5,
+     "price": -104
+    },
+    "williamhill_us": {
+     "point": 53.5,
+     "price": -112
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "market_id": "01a23586-718d-7382-802b-6240fa24bb9a",
+    "outcome_id": "01a23586-718d-7382-802b-625d6e6e9476"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "prophetx"
+   ],
+   "second_book_fresh": true,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "OVER",
+   "side_label": "Over 53.5 (53.5)",
+   "size_x": 1.34,
+   "start_source": "odds",
+   "start_utc": "2026-12-13T18:00:00Z",
+   "surge_books": [],
+   "teams": [
+    "Tennessee Titans",
+    "Detroit Lions"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-13T00:05:11Z",
    "base_depth": 66490,
    "best_price": 0.69,
@@ -185,9 +389,9 @@
     "volume_fp": 19.32
    },
    "ex_stats_close": {
-    "open_interest_fp": 16423.71,
+    "open_interest_fp": 16541.24,
     "volume_24h_fp": 18878.72,
-    "volume_fp": 18889.48
+    "volume_fp": 19007.01
    },
    "ex_stats_first": {
     "open_interest_fp": 16277.63,
@@ -529,7 +733,8 @@
      "price": -250
     }
    },
-   "pulled": false,
+   "pulled": true,
+   "pulled_utc": "2026-12-13T00:15:07Z",
    "ref": {
     "market_id": "01a23586-7548-7961-b0a9-445c3492dcad",
     "outcome_id": "01a23586-7548-7961-b0a9-446331b43a1c"
@@ -1588,9 +1793,9 @@
     "volume_fp": 37.21
    },
    "ex_stats_close": {
-    "open_interest_fp": 85488.09,
+    "open_interest_fp": 90434.94,
     "volume_24h_fp": 89401.53,
-    "volume_fp": 89757.62
+    "volume_fp": 94750.94
    },
    "ex_stats_first": {
     "open_interest_fp": 6313.87,
@@ -4096,9 +4301,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 14423.56,
+    "open_interest_fp": 14429.56,
     "volume_24h_fp": 8466.85,
-    "volume_fp": 16659.31
+    "volume_fp": 16665.31
    },
    "ex_stats_first": {
     "open_interest_fp": 8434.4,
@@ -4301,8 +4506,8 @@
     "volume": 1318.0
    },
    "ex_stats_close": {
-    "openInterest": 9919781.0,
-    "volume": 10910535.0
+    "openInterest": 9940565.0,
+    "volume": 10931319.0
    },
    "ex_stats_first": {
     "openInterest": 6915144.0,
@@ -4659,7 +4864,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 3,
+   "settle_tries": 4,
    "sharp_agree": [
     "Under 226.5 (-110)"
    ],
@@ -4734,9 +4939,9 @@
     "volume_fp": 539.96
    },
    "ex_stats_close": {
-    "open_interest_fp": 415491.77,
+    "open_interest_fp": 415557.87,
     "volume_24h_fp": 50985.07,
-    "volume_fp": 441612.92
+    "volume_fp": 441679.02
    },
    "ex_stats_first": {
     "open_interest_fp": 407066.51,
@@ -6314,9 +6519,9 @@
     "volume_fp": 22.11
    },
    "ex_stats_close": {
-    "open_interest_fp": 11652.47,
+    "open_interest_fp": 11752.97,
     "volume_24h_fp": 12307.32,
-    "volume_fp": 12640.26
+    "volume_fp": 12740.76
    },
    "ex_stats_first": {
     "open_interest_fp": 6184.22,
@@ -8650,8 +8855,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 5387457.0,
-    "volume": 6093061.0
+    "openInterest": 5389117.0,
+    "volume": 6094721.0
    },
    "ex_stats_first": {
     "openInterest": 5167550.0,
@@ -8877,9 +9082,9 @@
     "volume_fp": 43.93
    },
    "ex_stats_close": {
-    "open_interest_fp": 341430.18,
+    "open_interest_fp": 341638.02999999997,
     "volume_24h_fp": 124202.24,
-    "volume_fp": 382667.91
+    "volume_fp": 382875.76
    },
    "ex_stats_first": {
     "open_interest_fp": 296544.23,
@@ -11369,9 +11574,9 @@
     "volume_fp": 97.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 594486.68,
+    "open_interest_fp": 594845.49,
     "volume_24h_fp": 21468.67,
-    "volume_fp": 598233.65
+    "volume_fp": 598592.46
    },
    "ex_stats_first": {
     "open_interest_fp": 582975.45,
@@ -11899,8 +12104,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 2821887.0,
-    "volume": 3029600.0
+    "openInterest": 2823312.0,
+    "volume": 3031025.0
    },
    "ex_stats_first": {
     "openInterest": 2788126.0,
@@ -12523,9 +12728,9 @@
     "volume_fp": 1.82
    },
    "ex_stats_close": {
-    "open_interest_fp": 23591.95,
+    "open_interest_fp": 23743.41,
     "volume_24h_fp": 12641.88,
-    "volume_fp": 24615.15
+    "volume_fp": 24766.61
    },
    "ex_stats_first": {
     "open_interest_fp": 13597.37,
@@ -12715,9 +12920,9 @@
     "volume_fp": 61.44
    },
    "ex_stats_close": {
-    "open_interest_fp": 16402.37,
+    "open_interest_fp": 16556.47,
     "volume_24h_fp": 16618.36,
-    "volume_fp": 16631.34
+    "volume_fp": 16785.44
    },
    "ex_stats_first": {
     "open_interest_fp": 1736.31,
@@ -14168,9 +14373,9 @@
     "volume_fp": 391.85
    },
    "ex_stats_close": {
-    "open_interest_fp": 505221.55000000005,
+    "open_interest_fp": 505412.11,
     "volume_24h_fp": 142566.93,
-    "volume_fp": 554517.69
+    "volume_fp": 554761.08
    },
    "ex_stats_first": {
     "open_interest_fp": 425617.18,
@@ -14997,9 +15202,9 @@
     "volume_fp": 2.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 11552.06,
+    "open_interest_fp": 11769.24,
     "volume_24h_fp": 11477.92,
-    "volume_fp": 11820.84
+    "volume_fp": 12038.02
    },
    "ex_stats_first": {
     "open_interest_fp": 3292.27,
@@ -16654,9 +16859,9 @@
     "volume_fp": 67.13
    },
    "ex_stats_close": {
-    "open_interest_fp": 113185.69,
+    "open_interest_fp": 113218.66,
     "volume_24h_fp": 114686.43,
-    "volume_fp": 116218.60999999999
+    "volume_fp": 116251.58000000002
    },
    "ex_stats_first": {
     "open_interest_fp": 56270.79,
@@ -17748,9 +17953,9 @@
     "volume_fp": 141.07
    },
    "ex_stats_close": {
-    "open_interest_fp": 313590.05,
+    "open_interest_fp": 313579.82999999996,
     "volume_24h_fp": 87140.41,
-    "volume_fp": 331729.65
+    "volume_fp": 331756.89
    },
    "ex_stats_first": {
     "open_interest_fp": 261385.0,
@@ -17972,9 +18177,9 @@
     "volume_fp": 315.98
    },
    "ex_stats_close": {
-    "open_interest_fp": 287257.85,
+    "open_interest_fp": 287312.97,
     "volume_24h_fp": 68693.12,
-    "volume_fp": 319639.24
+    "volume_fp": 319695.78
    },
    "ex_stats_first": {
     "open_interest_fp": 243933.03,
@@ -18193,9 +18398,9 @@
     "volume_fp": 2.09
    },
    "ex_stats_close": {
-    "open_interest_fp": 47550.52,
+    "open_interest_fp": 47915.69,
     "volume_24h_fp": 47244.43,
-    "volume_fp": 48059.29
+    "volume_fp": 48424.46000000001
    },
    "ex_stats_first": {
     "open_interest_fp": 4226.67,
@@ -18618,9 +18823,9 @@
     "volume_fp": 3.5
    },
    "ex_stats_close": {
-    "open_interest_fp": 184020.82,
+    "open_interest_fp": 184789.06,
     "volume_24h_fp": 176225.51,
-    "volume_fp": 189717.72
+    "volume_fp": 190496.72
    },
    "ex_stats_first": {
     "open_interest_fp": 23075.68,
@@ -19260,9 +19465,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 35554.84,
+    "open_interest_fp": 35748.81,
     "volume_24h_fp": 33810.6,
-    "volume_fp": 38135.770000000004
+    "volume_fp": 38329.740000000005
    },
    "ex_stats_first": {
     "open_interest_fp": 5407.57,
@@ -19689,8 +19894,8 @@
     "volume": 4324.0
    },
    "ex_stats_close": {
-    "openInterest": 7517298.0,
-    "volume": 9230062.0
+    "openInterest": 7541679.0,
+    "volume": 9254443.0
    },
    "ex_stats_first": {
     "openInterest": 216845.0,
@@ -20325,9 +20530,9 @@
     "volume_fp": 149.65
    },
    "ex_stats_close": {
-    "open_interest_fp": 732861.46,
+    "open_interest_fp": 742442.71,
     "volume_24h_fp": 716219.65,
-    "volume_fp": 764837.58
+    "volume_fp": 774505.99
    },
    "ex_stats_first": {
     "open_interest_fp": 86752.2,
@@ -20917,9 +21122,9 @@
     "volume_fp": 1071.56
    },
    "ex_stats_close": {
-    "open_interest_fp": 505221.55000000005,
+    "open_interest_fp": 505412.11,
     "volume_24h_fp": 142566.93,
-    "volume_fp": 554517.69
+    "volume_fp": 554761.08
    },
    "ex_stats_first": {
     "open_interest_fp": 407657.71,
@@ -21142,9 +21347,9 @@
     "volume_fp": 23.17
    },
    "ex_stats_close": {
-    "open_interest_fp": 191163.57,
+    "open_interest_fp": 191196.66,
     "volume_24h_fp": 86679.24,
-    "volume_fp": 211391.51
+    "volume_fp": 211424.6
    },
    "ex_stats_first": {
     "open_interest_fp": 118884.14,
@@ -21366,9 +21571,9 @@
     "volume_fp": 140.73
    },
    "ex_stats_close": {
-    "open_interest_fp": 184020.82,
+    "open_interest_fp": 184789.06,
     "volume_24h_fp": 176225.51,
-    "volume_fp": 189717.72
+    "volume_fp": 190496.72
    },
    "ex_stats_first": {
     "open_interest_fp": 21101.04,
@@ -21590,9 +21795,9 @@
     "volume_fp": 1.62
    },
    "ex_stats_close": {
-    "open_interest_fp": 110331.20000000001,
+    "open_interest_fp": 110416.64,
     "volume_24h_fp": 20438.92,
-    "volume_fp": 117309.83
+    "volume_fp": 117399.89
    },
    "ex_stats_first": {
     "open_interest_fp": 95836.14,
@@ -22029,8 +22234,8 @@
     "volume": 17620.0
    },
    "ex_stats_close": {
-    "openInterest": 7446727.0,
-    "volume": 8518820.0
+    "openInterest": 7539425.0,
+    "volume": 8615570.0
    },
    "ex_stats_first": {
     "openInterest": 790403.0,
@@ -22244,9 +22449,9 @@
     "volume_fp": 45.99
    },
    "ex_stats_close": {
-    "open_interest_fp": 99510.86,
+    "open_interest_fp": 99635.68,
     "volume_24h_fp": 28844.079999999998,
-    "volume_fp": 122253.06
+    "volume_fp": 122377.88
    },
    "ex_stats_first": {
     "open_interest_fp": 76937.92,
@@ -22468,9 +22673,9 @@
     "volume_fp": 179.3
    },
    "ex_stats_close": {
-    "open_interest_fp": 633193.65,
+    "open_interest_fp": 633435.6799999999,
     "volume_24h_fp": 152301.26,
-    "volume_fp": 829904.46
+    "volume_fp": 830146.49
    },
    "ex_stats_first": {
     "open_interest_fp": 521133.81999999995,
@@ -22692,9 +22897,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 101279.86,
+    "open_interest_fp": 101503.70999999999,
     "volume_24h_fp": 51579.939999999995,
-    "volume_fp": 106672.85
+    "volume_fp": 106896.70000000001
    },
    "ex_stats_first": {
     "open_interest_fp": 53982.0,
@@ -22911,9 +23116,9 @@
     "volume_fp": 10.79
    },
    "ex_stats_close": {
-    "open_interest_fp": 36178.619999999995,
+    "open_interest_fp": 36206.619999999995,
     "volume_24h_fp": 32382.420000000002,
-    "volume_fp": 45818.83
+    "volume_fp": 45846.83
    },
    "ex_stats_first": {
     "open_interest_fp": 15454.16,
@@ -23042,9 +23247,9 @@
     "volume_fp": 21.5
    },
    "ex_stats_close": {
-    "open_interest_fp": 14730.15,
+    "open_interest_fp": 14795.28,
     "volume_24h_fp": 11276.05,
-    "volume_fp": 17707.33
+    "volume_fp": 17802.34
    },
    "ex_stats_first": {
     "open_interest_fp": 7620.709999999999,
@@ -23173,9 +23378,9 @@
     "volume_fp": 98.87
    },
    "ex_stats_close": {
-    "open_interest_fp": 24255.84,
+    "open_interest_fp": 24232.59,
     "volume_24h_fp": 24684.65,
-    "volume_fp": 41965.33
+    "volume_fp": 42166.94
    },
    "ex_stats_first": {
     "open_interest_fp": 16001.689999999999,
@@ -23531,9 +23736,9 @@
     "volume_fp": 202.35
    },
    "ex_stats_close": {
-    "open_interest_fp": 484427.03,
+    "open_interest_fp": 487421.19,
     "volume_24h_fp": 500508.16000000003,
-    "volume_fp": 528135.1900000001
+    "volume_fp": 531174.0700000001
    },
    "ex_stats_first": {
     "open_interest_fp": 27169.1,
@@ -23679,9 +23884,9 @@
     "volume_fp": 580.43
    },
    "ex_stats_close": {
-    "open_interest_fp": 560601.58,
+    "open_interest_fp": 563160.06,
     "volume_24h_fp": 257186.12,
-    "volume_fp": 585809.85
+    "volume_fp": 588368.33
    },
    "ex_stats_first": {
     "open_interest_fp": 361636.13,
@@ -23903,9 +24108,9 @@
     "volume_fp": 2436.01
    },
    "ex_stats_close": {
-    "open_interest_fp": 747496.3300000001,
+    "open_interest_fp": 747688.17,
     "volume_24h_fp": 247417.22000000003,
-    "volume_fp": 855246.76
+    "volume_fp": 855438.6000000001
    },
    "ex_stats_first": {
     "open_interest_fp": 567244.6699999999,
@@ -25256,8 +25461,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 2073152.0,
-    "volume": 2164654.0
+    "openInterest": 2074188.0,
+    "volume": 2165690.0
    },
    "ex_stats_first": {
     "openInterest": 135601.0,
@@ -26006,9 +26211,9 @@
     "volume_fp": 427.21
    },
    "ex_stats_close": {
-    "open_interest_fp": 82357.87,
+    "open_interest_fp": 83341.02,
     "volume_24h_fp": 84423.26999999999,
-    "volume_fp": 94627.65
+    "volume_fp": 95610.8
    },
    "ex_stats_first": {
     "open_interest_fp": 13223.3,
@@ -26222,9 +26427,9 @@
     "volume_fp": 42.23
    },
    "ex_stats_close": {
-    "open_interest_fp": 356896.01,
+    "open_interest_fp": 360686.63,
     "volume_24h_fp": 344389.25,
-    "volume_fp": 386198.88
+    "volume_fp": 390723.89
    },
    "ex_stats_first": {
     "open_interest_fp": 40665.9,
@@ -26438,9 +26643,9 @@
     "volume_fp": 10.25
    },
    "ex_stats_close": {
-    "open_interest_fp": 76889.42,
+    "open_interest_fp": 77214.70000000001,
     "volume_24h_fp": 76905.57,
-    "volume_fp": 81904.61
+    "volume_fp": 82229.89
    },
    "ex_stats_first": {
     "open_interest_fp": 7549.08,
@@ -26639,8 +26844,8 @@
     "volume": 61295.0
    },
    "ex_stats_close": {
-    "openInterest": 9919781.0,
-    "volume": 10910535.0
+    "openInterest": 9940565.0,
+    "volume": 10931319.0
    },
    "ex_stats_first": {
     "openInterest": 1458572.0,
@@ -29151,7 +29356,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 3,
+   "settle_tries": 4,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Memphis Grizzlies",
@@ -29574,7 +29779,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 3,
+   "settle_tries": 4,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Memphis",
@@ -32338,9 +32543,9 @@
     "volume_fp": 55.48
    },
    "ex_stats_close": {
-    "open_interest_fp": 702061.63,
+    "open_interest_fp": 705388.03,
     "volume_24h_fp": 629687.38,
-    "volume_fp": 790481.4099999999
+    "volume_fp": 793807.81
    },
    "ex_stats_first": {
     "open_interest_fp": 28208.96,
