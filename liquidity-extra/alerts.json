@@ -1,6 +1,430 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-13T07:40:16Z",
+   "base_depth": 8586,
+   "best_price": 0.805,
+   "best_price_american": -413,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "novig",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.805,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-13",
+   "depth_by_book": {
+    "kalshi": {
+     "heavier_side": true,
+     "label": "UCLA",
+     "price": 0.81,
+     "this_side": 51578
+    },
+    "novig": {
+     "new_other_side": 3117,
+     "new_this_side": 27389,
+     "other_side": 1623,
+     "other_side_all_levels": 5020,
+     "ratio": 4.2,
+     "this_side": 6802,
+     "this_side_all_levels": 35517
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "UCLA",
+     "price": 0.8182,
+     "this_side": 4120
+    }
+   },
+   "ex_stats_alert": {
+    "openInterest": 49567.0,
+    "volume": 64076.0
+   },
+   "ex_stats_change": {
+    "openInterest": 0.0,
+    "volume": 0.0
+   },
+   "ex_stats_first": {
+    "openInterest": 49567.0,
+    "volume": 64076.0
+   },
+   "fade_price": 0.2,
+   "first_seen_utc": "2026-12-13T07:30:27Z",
+   "game": "UCLA @ Washington",
+   "game_surge_books": [
+    "novig"
+   ],
+   "game_x": 3.18,
+   "key": "novig|{\"market_id\": \"01a262b3-1d0b-7af0-916b-bca39e344fe2\", \"outcome_id\": \"01a262b3-1d0b-7af0-916b-bcc8eefe4fc2\"}",
+   "lead_min": 1040,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 27389,
+   "new_x": 6.43,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 1492.45,
+      "volume_24h_fp": 1034.14,
+      "volume_fp": 1628.4
+     },
+     "game_normal": 103598,
+     "game_x": 1.42,
+     "normal": 39256,
+     "now": 147403,
+     "type": "ML",
+     "x": 3.75
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 49567.0,
+      "volume": 64076.0
+     },
+     "game_normal": 11154,
+     "game_x": 3.18,
+     "normal": 4257,
+     "now": 35517,
+     "type": "ML",
+     "x": 8.34
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 2601,
+     "game_x": 1.83,
+     "normal": 2126,
+     "now": 4749,
+     "type": "ML",
+     "x": 2.23
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.805,
+   "price_american": -413,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.805,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -475
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -425
+    },
+    "betrivers": {
+     "point": null,
+     "price": -530
+    },
+    "betus": {
+     "point": null,
+     "price": -425
+    },
+    "bovada": {
+     "point": null,
+     "price": -525
+    },
+    "circasports": {
+     "point": null,
+     "price": -460
+    },
+    "draftkings": {
+     "point": null,
+     "price": -460
+    },
+    "fanatics": {
+     "point": null,
+     "price": -450
+    },
+    "fanduel": {
+     "point": null,
+     "price": -430
+    },
+    "kalshi": {
+     "point": null,
+     "price": -456
+    },
+    "lowvig": {
+     "point": null,
+     "price": -425
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -429
+    },
+    "novig": {
+     "point": null,
+     "price": -413
+    },
+    "polymarket": {
+     "point": null,
+     "price": -456
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -456
+    },
+    "prophetx": {
+     "point": null,
+     "price": -450
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -455
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "market_id": "01a262b3-1d0b-7af0-916b-bca39e344fe2",
+    "outcome_id": "01a262b3-1d0b-7af0-916b-bcc8eefe4fc2"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "kalshi"
+   ],
+   "second_book_fresh": true,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "UCLA",
+   "side_label": "UCLA (0)",
+   "size_x": 8.34,
+   "start_source": "odds",
+   "start_utc": "2026-12-14T01:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "UCLA",
+    "Washington"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alerted_utc": "2026-12-13T07:40:16Z",
+   "base_depth": 12361,
+   "best_price": 0.845,
+   "best_price_american": -545,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "novig",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.845,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-13",
+   "depth_by_book": {
+    "kalshi": {
+     "heavier_side": true,
+     "label": "Houston",
+     "price": 0.85,
+     "this_side": 64096
+    },
+    "novig": {
+     "new_other_side": 2098,
+     "new_this_side": 28820,
+     "other_side": 1538,
+     "other_side_all_levels": 3956,
+     "ratio": 5.6,
+     "this_side": 8580,
+     "this_side_all_levels": 43769
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Houston",
+     "price": 0.8485,
+     "this_side": 5335
+    }
+   },
+   "ex_stats_alert": {
+    "openInterest": 527936.0,
+    "volume": 598756.0
+   },
+   "ex_stats_change": {
+    "openInterest": 2429.0,
+    "volume": 2429.0
+   },
+   "ex_stats_first": {
+    "openInterest": 525507.0,
+    "volume": 596327.0
+   },
+   "fade_price": 0.165,
+   "first_seen_utc": "2026-12-13T07:30:27Z",
+   "game": "LSU @ Houston",
+   "game_surge_books": [
+    "novig"
+   ],
+   "game_x": 4.07,
+   "key": "novig|{\"market_id\": \"01a261bc-242d-76d0-9bba-ccd338b10e59\", \"outcome_id\": \"01a261bc-242d-76d0-9bba-ccec7bedab9d\"}",
+   "lead_min": 770,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 28820,
+   "new_x": 6.77,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 42836.69,
+      "volume_24h_fp": 37989.15,
+      "volume_fp": 48267.56
+     },
+     "game_normal": 129289,
+     "game_x": 1.51,
+     "normal": 39256,
+     "now": 194756,
+     "type": "ML",
+     "x": 4.96
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 527936.0,
+      "volume": 598756.0
+     },
+     "game_normal": 10755,
+     "game_x": 4.07,
+     "normal": 4257,
+     "now": 43769,
+     "type": "ML",
+     "x": 10.28
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 4210,
+     "game_x": 1.42,
+     "normal": 2126,
+     "now": 5970,
+     "type": "ML",
+     "x": 2.81
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.845,
+   "price_american": -545,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.845,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -750
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -775
+    },
+    "betopenly": {
+     "point": null,
+     "price": -660
+    },
+    "betrivers": {
+     "point": null,
+     "price": -835
+    },
+    "betus": {
+     "point": null,
+     "price": -775
+    },
+    "bovada": {
+     "point": null,
+     "price": -750
+    },
+    "circasports": {
+     "point": null,
+     "price": -720
+    },
+    "draftkings": {
+     "point": null,
+     "price": -750
+    },
+    "fanatics": {
+     "point": null,
+     "price": -750
+    },
+    "fanduel": {
+     "point": null,
+     "price": -720
+    },
+    "kalshi": {
+     "point": null,
+     "price": -567
+    },
+    "lowvig": {
+     "point": null,
+     "price": -775
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -800
+    },
+    "novig": {
+     "point": null,
+     "price": -545
+    },
+    "polymarket": {
+     "point": null,
+     "price": -567
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -567
+    },
+    "prophetx": {
+     "point": null,
+     "price": -560
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -800
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "market_id": "01a261bc-242d-76d0-9bba-ccd338b10e59",
+    "outcome_id": "01a261bc-242d-76d0-9bba-ccec7bedab9d"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "kalshi"
+   ],
+   "second_book_fresh": true,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Houston",
+   "side_label": "HOU (0)",
+   "size_x": 10.28,
+   "start_source": "odds",
+   "start_utc": "2026-12-13T20:30:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "LSU",
+    "Houston"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-13T06:20:24Z",
    "base_depth": 137805,
    "best_price": 0.845,
@@ -46,9 +470,9 @@
     "volume_fp": 1885.33
    },
    "ex_stats_close": {
-    "open_interest_fp": 42169.85,
+    "open_interest_fp": 42836.69,
     "volume_24h_fp": 37989.15,
-    "volume_fp": 47599.79
+    "volume_fp": 48267.56
    },
    "ex_stats_first": {
     "open_interest_fp": 37778.81,

@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 13, 2:30 AM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 8.
+Updated Sun Dec 13, 2:40 AM ET. This run: 2 new, 0 not confirmed, 0 pending. Open alerts: 10.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 13 2:40AM | NCAAB | UCLA @ Washington | moneyline: UCLA (0) | novig | $27k | -413 | ✅ kalshi |  | +0.0c |  | pending |
+| Dec 13 2:40AM | NCAAB | LSU @ Houston | moneyline: HOU (0) | novig | $29k | -545 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 13 1:20AM | NCAAB | LSU vs Houston | moneyline: Houston | kalshi | $30k | -567 |  |  | +0.0c |  | pending |
 | Dec 12 9:10PM | NCAAB | North Dakota vs Cal State Northridge | moneyline: Cal State Northridge | kalshi | $126k | -525 | ✅ novig,prophetx |  | +0.0c |  | W |
 | Dec 12 7:20PM | NCAAB | UMass vs Kent St. | moneyline: Kent St. | kalshi | $137k | -223 |  |  | +26.0c |  | W |
@@ -208,5 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 5 1:10PM | NCAAB | St. Thomas vs Bucknell: Spread | spread: St. Thomas wins by over 8.5 points | kalshi | $27k | -122 |  |  | +1.0c | yes | L |
 | Dec 5 1:10PM | NCAAB | Oakland vs IU Indy | moneyline: Oakland | kalshi | $46k | -127 | ✅ novig |  | +1.0c | yes | L |
 | Dec 5 1:05PM | NCAAB | Oakland vs IU Indy: Point Total | total: Over 154.5 points | kalshi | $64k | -108 |  |  | +3.0c | yes | W |
-| Dec 5 1:05PM | NCAAB | Illinois St. vs Chicago St.: Spread | spread: NOT Illinois St. wins by over 16.5 points | kalshi | $43k | -122 |  | ❌ | +0.0c | yes | W |
-| Dec 5 12:50PM | NCAAB | Cornell vs Colgate: Point Total | total: Over 157.5 points | kalshi | $62k | -108 |  |  | +0.0c |  | L |
