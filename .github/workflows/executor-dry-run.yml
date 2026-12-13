@@ -175,7 +175,7 @@ jobs:
           # if fair or better in other exchanges"). Off ~6:58-7:30 AM Dec 7 from a misread ruling relayed via Muse.
           # Repo variable EXEC_BM1_LIVE=off turns it off. $100 to win, 10 a day (shared with BM1's manual alerts).
           EXEC_BM1_LIVE: ${{ vars.EXEC_BM1_LIVE || 'on' }}
-          EXEC_BM1_DAILY_RISK: ${{ vars.EXEC_BM1_DAILY_RISK || '1300' }}
+          EXEC_BM1_DAILY_RISK: ${{ vars.EXEC_BM1_DAILY_RISK || '2500' }}
           EXEC_BM1_MAX_PLAYS: ${{ vars.EXEC_BM1_MAX_PLAYS || '10' }}
           # Nov 25: EXEC_DOGS_DAILY_RISK and EXEC_NCS_DAILY_RISK were NOT passed here, so both ran on
           # their code default whatever the repo variable said. Peter set EXEC_DOGS_DAILY_RISK=2400 in

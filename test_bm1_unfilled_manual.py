@@ -31,7 +31,7 @@ run = lambda x=X, head="NOVIG NO FILL", fq=0, now=NOW: ex.bm1_nofill_manual(x, h
 ok("the last bid ended empty -> MANUAL PLAY sent", run() is True and SENT
    and SENT[-1][0].startswith("\U0001F7E2 MANUAL PLAY — ACTION REQUIRED"), SENT[-1:])
 ok("...at the alert price, with the minimum, the size and the minutes left",
-   SENT and all(s in SENT[-1][1] for s in ("MINIMUM PRICE: -115 (the alert price)", "SIZE: $115.00 to win $100.00",
+   SENT and all(s in SENT[-1][1] for s in ("MINIMUM PRICE: -115 (the alert price)", "SIZE: $230.00 to win $200.00",
                                          "the bot's Novig order ended with nothing filled", "Starts in 20 min")), SENT[-1:])
 ok("...and once only (the same manual token the executor uses)", run() is False and len(SENT) == 1)
 ok("the token is the executor's own: the bot will not bet this play later",

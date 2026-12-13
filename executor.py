@@ -2044,8 +2044,8 @@ def k12_gate(risk, key=None, league="NFL"):
 # it in" - Hard Rock-only is his manual play, a bot book at fair or better is the bot's). Briefly off Dec 7 ~7:00 AM
 # from a misread ruling. The repo variable EXEC_BM1_LIVE=off turns it off. Off, the lane logs WOULD PLACE only.
 BM1_LIVE = (os.environ.get("EXEC_BM1_LIVE") or "off").strip().lower() == "on"   # money switch (repo variable; Peter flips it)
-BM1_UNIT = 100.0          # "$100 to win": to win $100 at minus, risk $100 at plus (live_stake, as every lane)
-BM1_DAILY_RISK = float(os.environ.get("EXEC_BM1_DAILY_RISK", "") or "1300")   # 10 plays at the -130 price cap
+BM1_UNIT = 200.0          # Dec 13 (Peter: "200 and 2500"; was 100): to win 200 at minus, risk 200 at plus (live_stake, as every lane)
+BM1_DAILY_RISK = float(os.environ.get("EXEC_BM1_DAILY_RISK", "") or "2500")   # Dec 13 (Peter): 2500 a day; was 1300 at unit 100
 BM1_MAX_PLAYS = int(os.environ.get("EXEC_BM1_MAX_PLAYS", "") or "10")         # Peter: 10 a day
 BM1_FRESH_MIN = 15.0      # a flag's fair price is minutes old at best; older flags are not priced
 BM1_FEED = os.environ.get("BM_PLAYS", "") or "board_move_plays.jsonl"

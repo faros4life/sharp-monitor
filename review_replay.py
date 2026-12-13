@@ -92,7 +92,7 @@ def canonical_registry_key(raw):
 # executor.LIVE_UNIT / R1_UNIT / BOARD_UNIT / NCS_UNIT and a test asserts they still agree;
 # executor itself is not imported, to keep the order paths out of this script's reachable set.
 LANE_UNIT = {"lane1": 300.0, "r1": 200.0, "board": 200.0, "ncs": 200.0, "dogs": 300.0,
-             "12k": 200.0, "bm1": 100.0}   # bm1 100 ("$100 to win"), Peter 6 Dec; dogs 100 -> 300, Peter 25 Nov; k12 200 ("to win 200"), Peter 28 Nov
+             "12k": 200.0, "bm1": 200.0}   # bm1 200 (Peter 13 Dec, was 100); dogs 100 -> 300, Peter 25 Nov; k12 200 ("to win 200"), Peter 28 Nov
 # The two places a row states its lane: the play-key prefix and the row's source.
 PREFIX_LANE = {"rule": "lane1", "rules": "lane1", "board": "board", "r1": "r1", "ncs": "ncs",
                "dogs": "dogs", "12k": "12k", "bm1": "bm1"}   # Nov 28: 12K; Dec 6: BM1

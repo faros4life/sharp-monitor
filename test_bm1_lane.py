@@ -101,7 +101,7 @@ ex.BM1["known"] = True
 ok("a first play passes", ex.bm1_gate(100)[0] is True)
 ex.BM1["keys"] = {f"k{i}" for i in range(10)}
 ok("the 11th play today is refused (10 a day)", ex.bm1_gate(100, "new")[0] is False)
-ex.BM1.update(keys=set(), risk=1250.0)
+ex.BM1.update(keys=set(), risk=2450.0)
 ok("the daily risk limit refuses", ex.bm1_gate(100)[0] is False)
 ex.BM1["risk"] = 0.0
 ok("zero risk refuses", ex.bm1_gate(0)[0] is False)
@@ -111,13 +111,13 @@ ex._unit_ledger_mode = _mode
 ex.BM1.update(risk=0.0, keys=set(), known=False)
 
 # 5 wiring in the executor
-ok("unit $100 to win", ex.BM1_UNIT == 100.0 and ex.unit_for("bm1") == 100.0)
+ok("unit $100 to win", ex.BM1_UNIT == 200.0 and ex.unit_for("bm1") == 200.0)
 ok("ON by Peter's ruling (Dec 6 11:50; again Dec 7 7:25 AM 'I want it in') in both workflows",
    "EXEC_BM1_LIVE: ${{ vars.EXEC_BM1_LIVE || 'on' }}" in open(".github/workflows/executor-dry-run.yml").read()
    and "EXEC_BM1_LIVE: ${{ vars.EXEC_BM1_LIVE || 'on' }}" in open(".github/workflows/board-move.yml").read())
 ok("the code default is still OFF (a run without the workflow places nothing)",
    'BM1_LIVE = (os.environ.get("EXEC_BM1_LIVE") or "off")' in SRC)
-ok("cap 10 and risk 1300 by default", ex.BM1_MAX_PLAYS == 10 and ex.BM1_DAILY_RISK == 1300.0)
+ok("cap 10 and risk 2500 by default", ex.BM1_MAX_PLAYS == 10 and ex.BM1_DAILY_RISK == 2500.0)
 ok("exactly ONE dispatch branch", SRC.count('elif p.get("source") == "bm1":') == 1)
 i = SRC.index('elif p.get("source") == "bm1":')
 br = SRC[i:SRC.index("elif p.get(\"source\") == \"dogs\":", i)]
@@ -159,7 +159,7 @@ ok("MANUAL alert: green ACTION REQUIRED heading, says plainly he must place it",
    and "YOU NEED TO PLACE THIS. The bot is NOT betting it." in sent[-1][1] and "Hard Rock -110" in sent[-1][0], sent[-1:])
 ok("...with book, bet, minimum (the alert price) and the $100-to-win size",
    all(x in sent[-1][1] for x in ("BOOK: Hard Rock", "BET: Under 40", "MINIMUM PRICE: -110 (the alert price)",
-                                  "SIZE: $110.00 to win $100.00", "NO BET")), sent[-1:])
+                                  "SIZE: $220.00 to win $200.00", "NO BET")), sent[-1:])
 ok("...and the four price lines", all(x in sent[-1][1] for x in ("ALERT PRICE:", "FAIR PRICE:", "BEST AVAILABLE:", "STATUS:")))
 ex.bm1_alert(dict(pm, bm1_hr_price=-115), "none", "Novig does not list line 40")
 ok("NO PLAY alert: red DO NOT BET heading, and the reason", sent[-1][0].startswith("\U0001F534 NO PLAY \u2014 DO NOT BET:")
@@ -209,7 +209,7 @@ ok("Bengals case: the exact no-book reason the manual branch keys on (no bot boo
 ok("...and the manual branch no longer requires Hard Rock at fair", 'p.get("bm1_hr_playable") and' not in br2)
 ok("a BM1 bid, where the rules make one, sits at fair -111 here (better than the -115 alert)",
    ex.bm1_bid_am(dict(bp, bm1_fair_dec=ex._am_dec(-111), bm1_alert_dec=ex._am_dec(-115))) == -111)
-ok("...sized $111 to win $100 at -111", ex.live_stake(-111, ex.BM1_UNIT) == (111.0, 100.0))
+ok("...sized $222 to win $200 at -111", ex.live_stake(-111, ex.BM1_UNIT) == (222.0, 200.0))
 px_live.LIVE = _pl
 
 # 9 Dec 7 (Peter, MANDATORY TELEGRAM CLARITY): the bot's own BM1 messages carry the heading and the four lines

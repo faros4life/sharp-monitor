@@ -359,7 +359,7 @@ ok("the lane units mirror executor's constants exactly",
 # been $300 since 25 Nov while it still said $100 - so it now states the units it actually asserts.
 ok("Lane 1 and DOGS are $300; R1, Board, NCS and 12K are $200; BM1 is $100",
    RR.LANE_UNIT == {"lane1": 300.0, "r1": 200.0, "board": 200.0, "ncs": 200.0, "dogs": 300.0,
-                    "12k": 200.0, "bm1": 100.0})
+                    "12k": 200.0, "bm1": 200.0})
 _K = "NFL|MIN @ SF|total|UNDER"
 for _row, _want in (({"key": "rule|" + _K}, ("lane1", 300.0)),
                     ({"key": _K, "source": "rules"}, ("lane1", 300.0)),
