@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 13, 7:22 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 100.
+Updated Sun Dec 13, 7:24 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 100.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -98,7 +98,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 12 1:42PM | NFL | Los Angeles Chargers @ Las Vegas Raiders | moneyline: LV (0) | novig | $50k | -156 | ✅ kalshi,prophetx |  | +0.5c | yes | pending |
 | Dec 12 1:32PM | NCAAF | Youngstown St. vs South Dakota St.: Spread | spread: South Dakota St. wins by over 17.5 points | kalshi | $32k | +104 |  |  | -27.0c | yes | L |
 | Dec 12 1:24PM | NHL | Winnipeg Jets @ Minnesota Wild | moneyline: MIN (0) | novig | $33k | -199 | ✅ kalshi,prophetx |  | -3.0c | yes | W |
-| Dec 12 1:24PM | NFL | Denver Broncos @ New York Jets | moneyline: DEN (0) | novig | $65k | -147 | ✅ kalshi,prophetx |  | +1.5c | yes | pending |
+| Dec 12 1:24PM | NFL | Denver Broncos @ New York Jets | moneyline: DEN (0) | novig | $65k | -147 | ✅ kalshi,prophetx |  | +2.0c | yes | pending |
 | Dec 12 1:24PM | NFL | Denver vs New York J | moneyline: Denver | kalshi | $188k | -150 | ✅ novig,prophetx |  | +1.0c | yes | pending |
 | Dec 12 1:22PM | NHL | Utah vs Chicago: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $32k | -117 | ✅ novig,prophetx |  | +0.0c |  | L |
 | Dec 12 1:12PM | NHL | Edmonton Oilers @ Ottawa Senators | moneyline: OTT (0) | novig | $32k | -130 | ✅ kalshi,prophetx |  | +0.5c |  | L |
