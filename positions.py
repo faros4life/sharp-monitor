@@ -412,10 +412,36 @@ def tracker_positions():
             WHY["tracker_partial"] = f"{len(d['rows'])} open, export {age:.0f}h old" + (" - STALE" if age > 30 else "")
         except Exception:
             WHY["tracker_partial"] = f"{len(d['rows'])} open, export age unknown"
-        return tracker_rows_to_positions(d["rows"])
+        out = tracker_rows_to_positions(d["rows"])
+        out += claude_tracker_positions()
+        return out
     except Exception as ex:
         WHY["tracker"] = f"{type(ex).__name__}: {str(ex)[:60]}"
         return None
+
+
+CLAUDE_HOLDS_PATH = "holds/claude_open.json"
+
+
+def claude_tracker_positions():
+    """Dec 12 (Peter: "Muse tracker needs to be updated always" / "You have to update it"): the open bets of Claude's
+    own Bet Tracker (rebuilt every few minutes from every exchange and the manual notes), read ALONGSIDE Muse's export.
+    A union only ever adds holds; an unreadable file adds nothing and Muse's export still governs, exactly as before."""
+    try:
+        import registry
+        d, _why = registry.read_json(CLAUDE_HOLDS_PATH)
+        if not isinstance(d, dict) or not isinstance(d.get("rows"), list):
+            WHY["tracker_partial"] = (WHY.get("tracker_partial") or "") + "; Claude tracker holds unreadable"
+            return []
+        try:
+            t = datetime.fromisoformat(str(d.get("written_utc")).replace("Z", "+00:00"))
+            age = (datetime.now(t.tzinfo) - t).total_seconds() / 3600
+            WHY["tracker_partial"] = (WHY.get("tracker_partial") or "") + f"; Claude tracker {len(d['rows'])} open, {age:.1f}h old"
+        except Exception:
+            pass
+        return tracker_rows_to_positions(d["rows"])
+    except Exception:
+        return []
 
 
 def conflict(al, mtype, side, teams, held_by_book):
