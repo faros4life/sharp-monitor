@@ -1,20 +1,20 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 12, 9:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 13.
+Updated Sat Dec 12, 9:30 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 11.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 830-468 (-20.95u flat) | rule met: 222-137
+**Record:** 831-469 (-21.68u flat) | rule met: 223-138
 
-**Fade (paper, betting against the print):** 443-795 (+27.99u flat, after fees)
+**Fade (paper, betting against the print):** 444-796 (+28.13u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 12 9:10PM | NCAAB | North Dakota vs Cal State Northridge | moneyline: Cal State Northridge | kalshi | $126k | -525 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 12 7:20PM | NCAAB | UMass vs Kent St. | moneyline: Kent St. | kalshi | $137k | -223 |  |  | +26.0c |  | pending |
 | Dec 12 7:10PM | NCAAB | Yale vs UC Santa Barbara | moneyline: UC Santa Barbara | kalshi | $98k | -317 | ✅ prophetx |  | +0.0c |  | pending |
-| Dec 12 6:30PM | NCAAB | South Florida vs Dayton | moneyline: Dayton | kalshi | $61k | -127 | ✅ novig,prophetx |  | +1.0c |  | pending |
-| Dec 12 6:00PM | NCAAB | Mississippi State @ Marquette | moneyline: Marquette (0) | novig | $29k | -365 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
+| Dec 12 6:30PM | NCAAB | South Florida vs Dayton | moneyline: Dayton | kalshi | $61k | -127 | ✅ novig,prophetx |  | +1.0c |  | L |
+| Dec 12 6:00PM | NCAAB | Mississippi State @ Marquette | moneyline: Marquette (0) | novig | $29k | -365 | ✅ kalshi,prophetx |  | +0.0c | yes | W |
 | Dec 12 5:40PM | NCAAB | Mississippi St. vs Marquette | moneyline: Marquette | kalshi | $106k | -355 | ✅ novig,prophetx |  | +0.0c | yes | W |
 | Dec 12 5:30PM | NCAAB | UAB vs Western Kentucky | moneyline: Western Kentucky | kalshi | $29k | -300 | ✅ novig | ✅ | +0.0c |  | W |
 | Dec 12 5:30PM | NCAAB | Siena vs University at Albany | moneyline: Siena vs University | kalshi | $25k | -525 |  | ✅ | +0.0c |  | W |
