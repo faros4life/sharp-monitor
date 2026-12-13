@@ -1,6 +1,219 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-13T13:20:36Z",
+   "base_depth": 120577,
+   "best_price": 0.805,
+   "best_price_american": -413,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.81,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-13",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 12925,
+     "new_this_side": 47780,
+     "other_side": 21963,
+     "other_side_all_levels": 34553,
+     "ratio": 5.1,
+     "this_side": 112092,
+     "this_side_all_levels": 174071
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "UCLA (0)",
+     "price": 0.805,
+     "this_side": 5346
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "UCLA",
+     "price": 0.8165,
+     "this_side": 11275
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 1939.42,
+    "volume_24h_fp": 1487.1299999999999,
+    "volume_fp": 2075.37
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 0.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 1939.42,
+    "volume_24h_fp": 1487.1299999999999,
+    "volume_fp": 2075.37
+   },
+   "fade_price": 0.2,
+   "first_seen_utc": "2026-12-13T13:10:30Z",
+   "game": "UCLA vs Washington",
+   "game_surge_books": [
+    "prophetx"
+   ],
+   "game_x": 1.19,
+   "key": "kalshi|KXNCAAMBGAME-26DEC13UCLAWASH|ml|0",
+   "lead_min": 699,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 47780,
+   "new_x": 1.19,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 1939.42,
+      "volume_24h_fp": 1487.1299999999999,
+      "volume_fp": 2075.37
+     },
+     "game_normal": 146183,
+     "game_x": 1.19,
+     "normal": 40027,
+     "now": 174071,
+     "type": "ML",
+     "x": 4.35
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 70921.0,
+      "volume": 85430.0
+     },
+     "game_normal": 30960,
+     "game_x": 0.6,
+     "normal": 5661,
+     "now": 18615,
+     "type": "ML",
+     "x": 3.29
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 5361,
+     "game_x": 2.11,
+     "normal": 1447,
+     "now": 11297,
+     "type": "ML",
+     "x": 7.81
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.81,
+   "price_american": -426,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.81,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -475
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -500
+    },
+    "betrivers": {
+     "point": null,
+     "price": -560
+    },
+    "betus": {
+     "point": null,
+     "price": -500
+    },
+    "bovada": {
+     "point": null,
+     "price": -510
+    },
+    "circasports": {
+     "point": null,
+     "price": -485
+    },
+    "draftkings": {
+     "point": null,
+     "price": -485
+    },
+    "fanatics": {
+     "point": null,
+     "price": -475
+    },
+    "fanduel": {
+     "point": null,
+     "price": -430
+    },
+    "kalshi": {
+     "point": null,
+     "price": -426
+    },
+    "lowvig": {
+     "point": null,
+     "price": -500
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -490
+    },
+    "novig": {
+     "point": null,
+     "price": -413
+    },
+    "polymarket": {
+     "point": null,
+     "price": -456
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -456
+    },
+    "prophetx": {
+     "point": null,
+     "price": -445
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -480
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC13UCLAWASH-UCLA"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "prophetx"
+   ],
+   "second_book_fresh": false,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "UCLA",
+   "side_label": "UCLA",
+   "size_x": 4.35,
+   "start_source": "odds",
+   "start_utc": "2026-12-14T01:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "UCLA",
+    "Washington"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-13T07:40:16Z",
    "base_depth": 8586,
    "best_price": 0.805,
@@ -267,8 +480,8 @@
     "volume": 2429.0
    },
    "ex_stats_close": {
-    "openInterest": 559010.0,
-    "volume": 646682.0
+    "openInterest": 559127.0,
+    "volume": 646799.0
    },
    "ex_stats_first": {
     "openInterest": 525507.0,
@@ -484,9 +697,9 @@
     "volume_fp": 1885.33
    },
    "ex_stats_close": {
-    "open_interest_fp": 72826.42,
-    "volume_24h_fp": 68217.9,
-    "volume_fp": 78362.68
+    "open_interest_fp": 73383.56,
+    "volume_24h_fp": 68593.49,
+    "volume_fp": 78919.81999999999
    },
    "ex_stats_first": {
     "open_interest_fp": 37778.81,
