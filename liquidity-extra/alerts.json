@@ -1,6 +1,109 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-13T00:20:25Z",
+   "base_depth": 54164,
+   "best_price": 0.705,
+   "best_price_american": -239,
+   "best_price_book": "kalshi",
+   "bid_improved": false,
+   "bid_improved_at_pending": true,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.69,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-12",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 32594,
+     "new_this_side": 136509,
+     "other_side": 20074,
+     "other_side_all_levels": 73301,
+     "ratio": 0.9,
+     "this_side": 18526,
+     "this_side_all_levels": 165792
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 7268.08,
+    "volume_24h_fp": 5681.58,
+    "volume_fp": 7450.28
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 1463.26,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 1541.0
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 5804.82,
+    "volume_24h_fp": 5681.58,
+    "volume_fp": 5909.280000000001
+   },
+   "fade_price": 0.32,
+   "first_seen_utc": "2026-12-13T00:10:24Z",
+   "game": "UMass vs Kent St.",
+   "game_surge_books": [],
+   "game_x": 1.02,
+   "key": "kalshi|KXNCAAMBGAME-26DEC12MASSKENT|ml|1",
+   "lead_min": 160,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 136509,
+   "new_x": 1.41,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 7268.08,
+      "volume_24h_fp": 5681.58,
+      "volume_fp": 7450.28
+     },
+     "game_normal": 162672,
+     "game_x": 1.02,
+     "normal": 96836,
+     "now": 165792,
+     "type": "ML",
+     "x": 1.71
+    }
+   },
+   "norm_ready_books": 1,
+   "paper_only": false,
+   "price": 0.69,
+   "price_american": -223,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.72,
+   "prices_by_book": {},
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC12MASSKENT-KENT"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "no_match",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Kent St.",
+   "side_label": "Kent St.",
+   "size_x": 1.71,
+   "start_source": "kalshi",
+   "start_utc": "2026-12-13T03:00:00Z",
+   "surge_books": [],
+   "teams": [
+    "UMass",
+    "Kent St."
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-13T00:10:24Z",
    "base_depth": 277044,
    "best_price": 0.7598,
@@ -44,6 +147,11 @@
     "open_interest_fp": 48.23,
     "volume_24h_fp": 46.33,
     "volume_fp": 48.23
+   },
+   "ex_stats_close": {
+    "open_interest_fp": 2795.52,
+    "volume_24h_fp": 2372.74,
+    "volume_fp": 2797.5299999999997
    },
    "ex_stats_first": {
     "open_interest_fp": 2362.89,
@@ -1286,8 +1394,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.65,
-   "clv_cents": 0.0,
+   "close_price": 0.66,
+   "clv_cents": 1.0,
    "confirmed_after_min": 10,
    "date": "2026-12-12",
    "depth_by_book": {
@@ -1312,9 +1420,9 @@
     "volume_fp": 4355.79
    },
    "ex_stats_close": {
-    "open_interest_fp": 270626.3,
+    "open_interest_fp": 285735.92,
     "volume_24h_fp": 266574.98,
-    "volume_fp": 299654.73
+    "volume_fp": 326821.10000000003
    },
    "ex_stats_first": {
     "open_interest_fp": 130020.45,
@@ -6258,7 +6366,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 5,
+   "settle_tries": 6,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "TCU",
