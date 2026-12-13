@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 13, 1:10 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 7.
+Updated Sun Dec 13, 1:20 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 8.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 13 1:20AM | NCAAB | LSU vs Houston | moneyline: Houston | kalshi | $30k | -567 |  |  | +0.0c |  | pending |
 | Dec 12 9:10PM | NCAAB | North Dakota vs Cal State Northridge | moneyline: Cal State Northridge | kalshi | $126k | -525 | ✅ novig,prophetx |  | +0.0c |  | W |
 | Dec 12 7:20PM | NCAAB | UMass vs Kent St. | moneyline: Kent St. | kalshi | $137k | -223 |  |  | +26.0c |  | W |
 | Dec 12 7:10PM | NCAAB | Yale vs UC Santa Barbara | moneyline: UC Santa Barbara | kalshi | $98k | -317 | ✅ prophetx |  | +0.0c |  | W |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 5 1:05PM | NCAAB | Oakland vs IU Indy: Point Total | total: Over 154.5 points | kalshi | $64k | -108 |  |  | +3.0c | yes | W |
 | Dec 5 1:05PM | NCAAB | Illinois St. vs Chicago St.: Spread | spread: NOT Illinois St. wins by over 16.5 points | kalshi | $43k | -122 |  | ❌ | +0.0c | yes | W |
 | Dec 5 12:50PM | NCAAB | Cornell vs Colgate: Point Total | total: Over 157.5 points | kalshi | $62k | -108 |  |  | +0.0c |  | L |
-| Dec 5 12:30PM | NCAAB | East Tennessee St. vs VMI: Spread | spread: NOT East Tennessee St. wins by over 3.5 points | kalshi | $28k | -100 |  |  | +0.0c |  | W |

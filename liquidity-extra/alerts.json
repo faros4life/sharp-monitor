@@ -1,6 +1,205 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-13T06:20:24Z",
+   "base_depth": 137805,
+   "best_price": 0.845,
+   "best_price_american": -545,
+   "best_price_book": "novig",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.85,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-13",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 0,
+     "new_this_side": 29783,
+     "other_side": 10789,
+     "other_side_all_levels": 22768,
+     "ratio": 4.3,
+     "this_side": 46844,
+     "this_side_all_levels": 162127
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "HOU (0)",
+     "price": 0.845,
+     "this_side": 7692
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 39664.14,
+    "volume_24h_fp": 33512.76,
+    "volume_fp": 44814.0
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 1885.33,
+    "volume_24h_fp": 233.84,
+    "volume_fp": 1885.33
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 37778.81,
+    "volume_24h_fp": 33278.92,
+    "volume_fp": 42928.67
+   },
+   "fade_price": 0.16,
+   "first_seen_utc": "2026-12-13T06:10:27Z",
+   "game": "LSU vs Houston",
+   "game_surge_books": [
+    "novig"
+   ],
+   "game_x": 1.96,
+   "key": "kalshi|KXNCAAMBGAME-26DEC13LSUHOU|ml|1",
+   "lead_min": 850,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 29783,
+   "new_x": 0.7,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 39664.14,
+      "volume_24h_fp": 33512.76,
+      "volume_fp": 44814.0
+     },
+     "game_normal": 82807,
+     "game_x": 1.96,
+     "normal": 42650,
+     "now": 162127,
+     "type": "ML",
+     "x": 3.8
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 463547.0,
+      "volume": 534367.0
+     },
+     "game_normal": 6942,
+     "game_x": 2.15,
+     "normal": 4511,
+     "now": 14921,
+     "type": "ML",
+     "x": 3.31
+    }
+   },
+   "norm_ready_books": 2,
+   "paper_only": false,
+   "price": 0.85,
+   "price_american": -567,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.85,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -750
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -775
+    },
+    "betopenly": {
+     "point": null,
+     "price": -660
+    },
+    "betrivers": {
+     "point": null,
+     "price": -835
+    },
+    "betus": {
+     "point": null,
+     "price": -775
+    },
+    "bovada": {
+     "point": null,
+     "price": -750
+    },
+    "circasports": {
+     "point": null,
+     "price": -720
+    },
+    "draftkings": {
+     "point": null,
+     "price": -750
+    },
+    "fanatics": {
+     "point": null,
+     "price": -750
+    },
+    "fanduel": {
+     "point": null,
+     "price": -720
+    },
+    "kalshi": {
+     "point": null,
+     "price": -567
+    },
+    "lowvig": {
+     "point": null,
+     "price": -775
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -800
+    },
+    "novig": {
+     "point": null,
+     "price": -545
+    },
+    "polymarket": {
+     "point": null,
+     "price": -567
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -567
+    },
+    "prophetx": {
+     "point": null,
+     "price": -570
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -800
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC13LSUHOU-HOU"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "none_10k",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Houston",
+   "side_label": "Houston",
+   "size_x": 3.8,
+   "start_source": "odds",
+   "start_utc": "2026-12-13T20:30:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig"
+   ],
+   "teams": [
+    "LSU",
+    "Houston"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-13T02:10:25Z",
    "base_depth": 509330,
    "best_price": 0.83,
