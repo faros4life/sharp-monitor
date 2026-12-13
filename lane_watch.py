@@ -100,6 +100,13 @@ def sharp_reasons(odds, now, need, horizon_h=SHARP_HORIZON_H, min_games=SHARP_MI
             have = sum(1 for q in soon if b in q)
             judged.append(f"{lg} {b} {have}/{len(soon)}")
             if have < min_share * len(soon):
+                # Dec 13 (Peter: "We need to keep working even if no Pinnacle"): Pinnacle simply not posting some games'
+                # totals (late tips, small games) is not an outage. It is an outage only when Pinnacle quotes NO total
+                # for this league anywhere in the feed - the Dec 8-9 shape.
+                if b == "pinnacle" and any(isinstance(g.get("books"), dict) and isinstance(g["books"].get(b), dict)
+                                           and g["books"][b].get(mk) for g in games if g.get("lg") == lg):
+                    judged.append(f"{lg} {b} partial coverage - not an outage (quotes elsewhere in the feed)")
+                    continue
                 out.append(f"{b} quotes {have} of {len(soon)} {lg} {'totals' if mk == 't' else mk} starting within "
                            f"{horizon_h}h that other books hang")
     return out, judged

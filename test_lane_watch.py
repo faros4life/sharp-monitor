@@ -29,6 +29,15 @@ def odds(drop=(), age_min=2):
     return {"updated_utc": ISO(NOW - timedelta(minutes=age_min)), "games": gs}
 
 
+def _partial_pin():
+    o = odds()
+    ncaab = [g for g in o["games"] if g["lg"] == "NCAAB"]
+    for g in ncaab[:2]:
+        g["books"].pop("pinnacle", None)          # two of three soon games have no Pinnacle total
+    o["games"].append(game("NCAAB", 20))          # a later game Pinnacle does post
+    return o
+
+
 def liq(drop=(), n=8):
     rows = []
     for i in range(n):
@@ -77,6 +86,7 @@ cases = [
     ("sharp feed stale (30 min)", files(o=odds(age_min=30)), {"LANE_UNABLE:LANE 1", "LANE_UNABLE:HR1"}),
     ("Hard Rock gone from the odds feed", files(o=odds(drop=("hardrockbet",))), {"LANE_UNABLE:HR1"}),
     ("Pinnacle gone from the odds feed", files(o=odds(drop=("pinnacle",))), {"LANE_UNABLE:LANE 1", "LANE_UNABLE:HR1"}),
+    ("Pinnacle missing 2 of 3 soon NCAAB games but posting others: NOT an outage", files(o=_partial_pin()), set()),
     ("ProphetX gone from the odds feed", files(o=odds(drop=("prophetx",))), {"LANE_UNABLE:LANE 1"}),
     ("ProphetX gone from the order-book reads", files(l=liq(drop=("prophetx",))), {"LANE_UNABLE:BOARD V4", "LANE_UNABLE:12K"}),
     ("Novig gone from the order-book reads", files(l=liq(drop=("novig",))), {"LANE_UNABLE:BOARD V4", "LANE_UNABLE:12K"}),
