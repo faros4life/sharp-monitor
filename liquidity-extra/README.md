@@ -1,19 +1,19 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 13, 3:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 18.
+Updated Sun Dec 13, 3:10 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 16.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 835-469 (-20.24u flat) | rule met: 225-138
+**Record:** 837-469 (-18.85u flat) | rule met: 226-138
 
-**Fade (paper, betting against the print):** 444-800 (+24.13u flat, after fees)
+**Fade (paper, betting against the print):** 444-802 (+22.13u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 13 12:40PM | NCAAB | Radford vs Virginia Tech: Point Total | total: NOT Over 141.5 points | kalshi | $60k | -113 |  | ✅ | +0.0c |  | pending |
+| Dec 13 12:40PM | NCAAB | Radford vs Virginia Tech: Point Total | total: NOT Over 141.5 points | kalshi | $60k | -113 |  | ✅ | +0.0c |  | W |
 | Dec 13 12:30PM | NCAAB | Pepperdine vs Sacramento St. | moneyline: Pepperdine | kalshi | $51k | -163 |  | ❌ | +0.0c |  | pending |
 | Dec 13 12:20PM | NCAAB | USC vs Texas Tech | moneyline: Texas Tech | kalshi | $51k | -233 | ✅ novig |  | +1.0c |  | pending |
-| Dec 13 10:50AM | NCAAB | East Carolina vs Appalachian St. | moneyline: Appalachian St. | kalshi | $28k | -213 | ✅ novig | ❌ | +0.0c |  | pending |
+| Dec 13 10:50AM | NCAAB | East Carolina vs Appalachian St. | moneyline: Appalachian St. | kalshi | $28k | -213 | ✅ novig | ❌ | +0.0c |  | W |
 | Dec 13 10:30AM | NCAAB | Le Moyne vs Fairfield | moneyline: Fairfield | kalshi | $29k | -257 |  |  | +0.0c |  | pending |
 | Dec 13 8:40AM | NCAAB | Navy vs West Florida | moneyline: West Florida | kalshi | $30k | -194 |  |  | -1.0c |  | pending |
 | Dec 13 8:30AM | NCAAB | Texas St. vs North Texas | moneyline: Texas St. | kalshi | $26k | -163 |  | ✅ | +1.0c |  | pending |
