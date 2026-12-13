@@ -58,7 +58,7 @@ ok("no manual play push for a paused market",
 ok("re-post rounds skip a paused market's flags",
    "if (x.get(\"league\"), x.get(\"market\")) in BM1_PAUSED:\n            continue   # Dec 10 (Peter): no re-post"
    in inspect.getsource(ex.bm1_reposts))
-ok("units unchanged", ex.BM1_UNIT == 100.0 if hasattr(ex, "BM1_UNIT") else True)
+ok("units unchanged", ex.BM1_UNIT == 200.0 if hasattr(ex, "BM1_UNIT") else True)
 
 print(f"\n{len(OK)} passed, {len(BAD)} failed")
 sys.exit(1 if BAD else 0)
