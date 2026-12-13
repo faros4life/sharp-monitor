@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 12, 8:00 PM ET. This run: 0 new, 0 not confirmed, 3 pending. Open alerts: 116.
+Updated Sat Dec 12, 8:03 PM ET. This run: 0 new, 0 not confirmed, 5 pending. Open alerts: 116.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -12,12 +12,12 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 12 7:44PM | NHL | Nashville Predators @ Seattle Kraken | moneyline: NSH (0) | novig | $26k | -163 | ✅ kalshi,prophetx | ✅ | +0.0c |  | pending |
 | Dec 12 7:44PM | NFL | Houston Texans @ Washington Commanders | spread: HOU -3.5 (3.5) | novig | $39k | +117 |  |  | +0.0c |  | pending |
-| Dec 12 7:44PM | NFL | Chicago vs Miami: Total Points | total: NOT Over 40.5 points | kalshi | $142k | -104 | ✅ novig,prophetx |  | +0.0c |  | pending |
+| Dec 12 7:44PM | NFL | Chicago vs Miami: Total Points | total: NOT Over 40.5 points | kalshi | $142k | -104 | ✅ novig,prophetx |  | -1.0c |  | pending |
 | Dec 12 7:44PM | NBA | Toronto vs Oklahoma City | moneyline: Oklahoma City | kalshi | $62k | -178 |  |  | +0.0c |  | pending |
 | Dec 12 7:25PM | NFL | New Orleans Saints at Carolina Panthers | spread: Carolina Panthers -5.5 (-5.5) | prophetx | $36k | -102 |  |  | +0.0c | yes | pending |
-| Dec 12 7:25PM | NBA | New York vs Miami: Total Points | total: NOT Over 221.5 points | kalshi | $88k | -104 |  | ✅ | +0.0c |  | pending |
+| Dec 12 7:25PM | NBA | New York vs Miami: Total Points | total: NOT Over 221.5 points | kalshi | $88k | -104 |  | ✅ | +1.0c |  | pending |
 | Dec 12 7:21PM | NFL | Tampa Bay Buccaneers @ Baltimore Ravens | moneyline: TB (0) | novig | $32k | +127 | ✅ prophetx |  | +0.0c |  | pending |
-| Dec 12 7:15PM | NFL | Tennessee Titans @ Detroit Lions | total: Over 53.5 (53.5) | novig | $27k | -104 | ✅ prophetx |  | -0.5c | yes | pending |
+| Dec 12 7:15PM | NFL | Tennessee Titans @ Detroit Lions | total: Over 53.5 (53.5) | novig | $27k | -104 | ✅ prophetx |  | -0.5c |  | pending |
 | Dec 12 7:05PM | NCAAF | South Dakota @ Tarleton State | moneyline: TAR (0) | novig | $27k | -223 | ✅ kalshi |  | +1.0c | yes | pending |
 | Dec 12 7:05PM | NBA | Minnesota vs Phoenix: Spread | spread: NOT Minnesota wins by over 1.5 points | kalshi | $26k | -100 |  | ✅ | +0.0c |  | pending |
 | Dec 12 6:52PM | NFL | New Orleans Saints @ Carolina Panthers | moneyline: CAR (0) | novig | $70k | -239 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
