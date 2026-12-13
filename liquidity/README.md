@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 13, 1:40 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 143.
+Updated Sun Dec 13, 1:42 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 143.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -11,7 +11,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 13 1:20PM | NFL | Los Angeles Rams @ San Francisco 49ers | total: Under 46.5 (46.5) | novig | $26k | -106 | ✅ kalshi |  | +0.0c |  | pending |
-| Dec 13 1:00PM | NFL | Los Angeles Rams at San Francisco 49ers | spread: Los Angeles Rams +5 (+5) | prophetx | $60k | -101 |  |  | +0.0c |  | pending |
+| Dec 13 1:00PM | NFL | Los Angeles Rams at San Francisco 49ers | spread: Los Angeles Rams +5 (+5) | prophetx | $60k | -101 |  |  | +0.3c |  | pending |
 | Dec 13 12:50PM | NFL | Tennessee Titans at Detroit Lions | total: under 53.5 (53.5) | prophetx | $30k | -101 | ✅ kalshi |  | -0.2c | yes | pending |
 | Dec 13 12:50PM | NFL | New Orleans Saints at Carolina Panthers | moneyline: Carolina Panthers | prophetx | $62k | -255 | ✅ kalshi,novig |  | +0.0c |  | pending |
 | Dec 13 12:37PM | NFL | New Orleans Saints at Carolina Panthers | spread: New Orleans Saints +6 (+6) | prophetx | $27k | -102 |  |  | -0.8c | yes | pending |
@@ -39,7 +39,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 13 10:12AM | NFL | Buffalo Bills @ Green Bay Packers | total: Over 51.5 (51.5) | novig | $25k | -100 |  |  | +0.0c | yes | pending |
 | Dec 13 10:05AM | NHL | Boston Bruins @ Carolina Hurricanes | moneyline: CAR (0) | novig | $25k | -388 | ✅ kalshi,prophetx |  | +1.5c |  | pending |
 | Dec 13 10:05AM | NHL | Tampa Bay vs St. Louis: Spread | spread: NOT Tampa Bay wins by over 1.5 goals | kalshi | $45k | -213 | ✅ novig |  | +0.0c |  | pending |
-| Dec 13 10:05AM | NHL | Columbus vs New York R: Spread | spread: NOT New York R wins by over 1.5 goals | kalshi | $63k | -203 | ✅ novig |  | +0.0c |  | pending |
+| Dec 13 10:05AM | NHL | Columbus vs New York R: Spread | spread: NOT New York R wins by over 1.5 goals | kalshi | $63k | -203 | ✅ novig |  | +1.0c |  | pending |
 | Dec 13 10:05AM | NHL | Anaheim vs Toronto | moneyline: Toronto | kalshi | $109k | -117 | ✅ novig |  | +1.0c |  | pending |
 | Dec 13 10:02AM | NFL | New Orleans Saints @ Carolina Panthers | spread: NO +5.5 (-5.5) | novig | $32k | +104 |  |  | -1.0c |  | pending |
 | Dec 13 9:55AM | NBA | New Orleans Pelicans @ Sacramento Kings | moneyline: NOP (0) | novig | $28k | -163 | ✅ kalshi | ✅ | +0.0c | yes | pending |
