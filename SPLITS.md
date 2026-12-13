@@ -1,4 +1,4 @@
-# Paper splits (updated 2026-12-13T00:04:45Z)
+# Paper splits (updated 2026-12-13T00:14:38Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
@@ -6,14 +6,14 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 |---|---|---|---|---|---|---|---|
 | Phase-1 live filter (paper view) | a-priori | 2026-10-26 | 46-47-0 | -7.33 | -0.079 | -2.03 | CLOSED |
 | Phase-1 control group | control | 2026-10-26 | 110-80-2 | +14.29 | +0.074 | -1.76 | OPEN |
-| Hard Rock-priced, routed | a-priori | 2026-10-26 | 145-136-0 | -6.41 | -0.023 | -0.98 | OPEN |
-| Fade Hard Rock-priced | scan | 2026-10-26 | 145-136-0 | -6.61 | -0.024 | -0.98 | CLOSED |
+| Hard Rock-priced, routed | a-priori | 2026-10-26 | 144-136-0 | -7.28 | -0.026 | -0.95 | OPEN |
+| Fade Hard Rock-priced | scan | 2026-10-26 | 144-136-0 | -5.61 | -0.020 | -0.95 | CLOSED |
 | PM-global-priced, routed | a-priori | 2026-10-26 | 0-0-0 | +0.00 |  |  | OPEN |
-| Unders only | scan | 2026-10-26 | 147-122-3 | +7.87 | +0.029 | -0.91 | OPEN |
-| Combined filter | scan | 2026-10-26 | 165-165-3 | -18.89 | -0.057 | -1.94 | OPEN |
+| Unders only | scan | 2026-10-26 | 147-120-3 | +9.87 | +0.037 | -0.87 | OPEN |
+| Combined filter | scan | 2026-10-26 | 165-163-3 | -16.89 | -0.051 | -1.91 | OPEN |
 | Priced -125 or worse | scan | 2026-10-26 | 24-31-1 | -11.98 | -0.214 | -3.05 | CLOSED |
 | College basketball | scan | 2026-10-26 | 809-699-0 | +12.49 | +0.008 | -1.29 | OPEN |
-| Fade alerts sent 12-24h out | scan | 2026-10-26 | 115-97-0 | -13.97 | -0.066 | -1.43 | CLOSED |
+| Fade alerts sent 12-24h out | scan | 2026-10-26 | 114-97-0 | -12.97 | -0.061 | -1.40 | CLOSED |
 | Tier 2 core (paper) | tier | 2026-10-27 | 33-31-0 | -2.76 | -0.043 | -2.36 | CLOSED |
 | Evening sends, ex-Hard Rock | scan | 2026-10-26 | 37-29-0 | +3.31 | +0.050 | -2.34 | OPEN |
 | Muted midday (11 AM-2 PM ET) | scan | 2026-10-26 | 215-179-0 | +12.38 | +0.031 | -0.86 | OPEN |
