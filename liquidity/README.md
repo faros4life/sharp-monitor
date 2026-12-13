@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 12, 7:30 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 114.
+Updated Sat Dec 12, 7:32 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 114.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -122,16 +122,16 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 12 2:22AM | NFL | Houston vs Washington | moneyline: Houston | kalshi | $769k | -156 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 12 2:12AM | NBA | Minnesota vs Phoenix | moneyline: Minnesota | kalshi | $34k | -122 | ✅ novig | ❌ | -1.0c | yes | pending |
 | Dec 12 1:42AM | NFL | Indianapolis vs Philadelphia | moneyline: Philadelphia | kalshi | $101k | -150 | ✅ prophetx |  | +0.0c |  | pending |
-| Dec 12 1:33AM | NBA | Denver Nuggets @ Utah Jazz | moneyline: DEN (0) | novig | $30k | -194 | ✅ kalshi |  | +1.0c |  | pending |
+| Dec 12 1:33AM | NBA | Denver Nuggets @ Utah Jazz | moneyline: DEN (0) | novig | $30k | -194 | ✅ kalshi |  | +1.5c |  | pending |
 | Dec 12 1:33AM | NBA | Orlando Magic @ Philadelphia 76ers | moneyline: PHI (0) | novig | $26k | -138 |  |  | -5.0c | yes | pending |
 | Dec 12 1:33AM | NFL | Tampa Bay vs Baltimore | moneyline: Baltimore | kalshi | $100k | -133 | ✅ novig |  | -1.0c | yes | pending |
 | Dec 12 1:15AM | NFL | Tennessee vs Detroit | moneyline: Detroit | kalshi | $328k | -426 | ✅ novig,prophetx |  | +1.0c |  | pending |
 | Dec 12 1:15AM | NFL | New Orleans vs Carolina | moneyline: Carolina | kalshi | $382k | -245 | ✅ novig,prophetx |  | -1.0c | yes | pending |
-| Dec 12 1:12AM | NBA | Los Angeles C vs San Antonio | moneyline: San Antonio | kalshi | $256k | -456 |  |  | -16.0c |  | pending |
+| Dec 12 1:12AM | NBA | Los Angeles C vs San Antonio | moneyline: San Antonio | kalshi | $256k | -456 |  |  | -17.0c |  | pending |
 | Dec 12 1:12AM | NBA | Houston vs Chicago | moneyline: Houston | kalshi | $203k | -317 |  |  | +0.0c |  | pending |
 | Dec 12 1:12AM | NBA | Boston vs Brooklyn | moneyline: Boston | kalshi | $209k | -300 |  |  | +0.0c |  | pending |
 | Dec 12 1:02AM | NHL | Montreal vs Columbus | moneyline: Montreal | kalshi | $51k | -117 | ✅ novig |  | +1.0c |  | W |
-| Dec 12 1:02AM | NCAAF | South Dakota vs Tarleton St. | moneyline: Tarleton St. | kalshi | $194k | -233 | ✅ novig |  | -1.0c |  | pending |
+| Dec 12 1:02AM | NCAAF | South Dakota vs Tarleton St. | moneyline: Tarleton St. | kalshi | $194k | -233 | ✅ novig |  | +0.0c |  | pending |
 | Dec 12 12:52AM | NFL | New York G vs Seattle | moneyline: Seattle | kalshi | $310k | -400 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 12 12:52AM | NFL | Los Angeles R vs San Francisco | moneyline: San Francisco | kalshi | $231k | -233 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 12 12:52AM | NCAAF | Prairie View A&M vs South Carolina St. | moneyline: South Carolina St. | kalshi | $88k | -245 |  |  | +0.0c | yes | L |
@@ -147,7 +147,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 11 9:35PM | NBA | Denver vs Utah | moneyline: Denver | kalshi | $69k | -194 | ✅ novig |  | +2.0c |  | pending |
 | Dec 11 9:14PM | NBA | New York vs Miami | moneyline: Miami | kalshi | $44k | -133 | ✅ novig |  | -4.0c |  | pending |
 | Dec 11 8:45PM | NBA | Atlanta vs Portland | moneyline: Portland | kalshi | $59k | -117 |  |  | -1.0c |  | pending |
-| Dec 11 8:11PM | NBA | Golden State Warriors @ Cleveland Cavaliers | moneyline: CLE (0) | novig | $28k | -125 | ✅ kalshi |  | +1.5c | yes | pending |
+| Dec 11 8:11PM | NBA | Golden State Warriors @ Cleveland Cavaliers | moneyline: CLE (0) | novig | $28k | -125 | ✅ kalshi |  | +1.0c | yes | pending |
 | Dec 11 7:24PM | NBA | Charlotte vs Washington | moneyline: Charlotte | kalshi | $42k | -100 |  |  | +3.0c |  | pending |
 | Dec 11 7:15PM | NBA | San Antonio vs Boston: Spread | spread: San Antonio wins by over 2.5 points | kalshi | $262k | -100 | ✅ novig |  | +3.0c |  | L |
 | Dec 11 7:02PM | NCAAF | Navy @ Army | total: Under 37.5 (37.5) | novig | $28k | -106 | ✅ kalshi |  | +1.0c |  | L |
