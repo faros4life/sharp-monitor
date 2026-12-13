@@ -1718,6 +1718,48 @@ def assign_lane_src(b, index, lane_of):
     return b["lane_src"]
 
 
+CLAUDE_HOLDS = "holds/claude_open.json"
+
+
+def open_hold_rows(bets):
+    """Peter's open bets, games and sides only - no stakes, prices or payouts - in holds/tracker_pending.json's shape."""
+    rows = []
+    for b in bets:
+        # Peter's own bets only: the bot's exposure is already held by the shared unit ledger, and listing its own
+        # fills here would make its next pass (a BM1 re-post, a resting remainder) read its own bet as Peter's.
+        if str(b.get("source") or "").strip().lower() == "bot":
+            continue
+        bet = str(b.get("bet") or "").strip()
+        game = str(b.get("game") or "").strip() or " @ ".join(b.get("teams") or [])
+        if not bet or not game:
+            continue
+        st = tparse(b.get("game_start"))
+        rows.append({"bet": bet, "game": game, "event_et": st.astimezone(ET).strftime("%Y-%m-%d") if st else "",
+                     "book": b.get("book") or "", "source": b.get("source") or ""})
+    return sorted(rows, key=lambda r: (r["event_et"], r["game"], r["bet"], r["book"]))
+
+
+def publish_open_holds(bets, now):
+    """Dec 12 (Peter, 11:24-11:25 PM: "Muse tracker needs to be updated always" / "You have to update it"). Muse's
+    export is nightly and did not arrive tonight, so the bot's guard against betting the other side of an open bet was
+    a day old. This tracker rebuilds every few minutes from Novig, Kalshi, ProphetX, Polymarket US and the manual notes,
+    so its open bets are written to the private store for positions.tracker_positions to read ALONGSIDE Muse's export -
+    a union, so it can only add holds. Written only when the rows change (the store is near its quota). Counts only."""
+    try:
+        import registry as _rg
+        if not _rg.enabled():
+            return "skipped (no registry token)"
+        rows = open_hold_rows(bets)
+        old, _w = _rg.read_json(CLAUDE_HOLDS)
+        if isinstance(old, dict) and old.get("rows") == rows:
+            return f"ok {len(rows)} open (unchanged)"
+        _rg.put_json(CLAUDE_HOLDS, {"written_utc": iso(now), "source": "Claude Bet Tracker open bets "
+                                    "(games and sides only)", "rows": rows}, message="holds: claude tracker open bets")
+        return f"ok {len(rows)} open (written)"
+    except Exception as e:
+        return f"failed ({type(e).__name__})"
+
+
 def main():
     if not PASS:
         print("Tracker: TRACKER_PASSPHRASE not set; skipped")
@@ -1997,6 +2039,7 @@ def main():
         else:
             up.append(b)
     up.sort(key=lambda b: b.get("game_start") or "")
+    LOG["holds"] = publish_open_holds(live + up + unm, now)
     week_settled = sorted(group_fills([b for b in sett if gdate(b) and gdate(b) >= week0]), key=lambda b: b.get("settled") or "", reverse=True)
     # keep 45 days of history in the state
     cut = iso(now - timedelta(days=45))

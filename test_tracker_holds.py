@@ -65,7 +65,9 @@ import registry
 real = registry.read_json
 registry.read_json = lambda path, timeout=15: (None, "HTTP 404")
 ck("reader: unreadable file -> None (fail closed)", positions.tracker_positions(), None)
-registry.read_json = lambda path, timeout=15: ({"export_sent_utc": "2026-12-06T00:28:03Z", "rows": rows}, None)
+# Dec 12: the reader also reads holds/claude_open.json (Claude's tracker, a union) - this stub answers Muse's path only
+registry.read_json = lambda path, timeout=15: (({"export_sent_utc": "2026-12-06T00:28:03Z", "rows": rows}, None)
+                                               if path == positions.TRACKER_PATH else (None, "HTTP 404"))
 ck("reader: rows -> positions", len(positions.tracker_positions() or []), 3)
 registry.read_json = lambda path, timeout=15: ({"export_sent_utc": "2026-12-06T00:28:03Z"}, None)
 ck("reader: a file with no rows list is unreadable, not empty", positions.tracker_positions(), None)
