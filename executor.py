@@ -2424,6 +2424,7 @@ def bm1_alert(p, kind, why="", r=None, status=None):
             f"BET: {nm} - this exact line only",
             f"MINIMUM PRICE: {int(hr):+d} (the alert price). A worse number or a worse price = NO BET.",
             f"SIZE: ${_risk:,.2f} to win ${_tw:,.2f}",
+            "SENT: " + datetime.now(timezone.utc).astimezone(lm.ET).strftime("%-I:%M:%S %p") + " ET",   # Dec 13 (Peter: lines keep moving before he can enter): send time, to measure lateness
             game, when, "Tell Claude placed (price) or passed."]
     elif kind == "held":
         title = f"{BM1_HEAD['none']}: BM1 {nm} (bot held)"
