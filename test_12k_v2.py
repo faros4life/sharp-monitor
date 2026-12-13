@@ -178,7 +178,10 @@ ck("...and NHL ones say NHL", ex.lane_tag({"play": {"source": "12k", "k12_v2": T
 _um = ex._unit_ledger_mode
 try:
     ex._unit_ledger_mode = lambda: "on"
-    ex.K12V2_PNL.clear(); ex.K12V2_PNL["doc"] = {"pnl": 0.0, "pnl_by_league": {"NFL": 0.0, "NHL": 0.0}, "updated_utc": fresh}
+    # k12_gate checks the loss tracker against the REAL clock, so its fixture is stamped from the real clock too
+    # (stamped from the fixed NOW it read 8h stale after 11 PM ET and the gate correctly refused - the test, not the code)
+    _real_fresh = ISO(datetime.now(timezone.utc) - timedelta(minutes=30))
+    ex.K12V2_PNL.clear(); ex.K12V2_PNL["doc"] = {"pnl": 0.0, "pnl_by_league": {"NFL": 0.0, "NHL": 0.0}, "updated_utc": _real_fresh}
     ex.K12.update(risk=1000.0, keys={f"k{i}" for i in range(6)}, known=True)
     ex.K12N.update(risk=0.0, keys=set(), known=True)
     ck("NFL at its caps does not block NHL (separate caps)", (ex.k12_gate(102.0, "n1", "NFL")[0], ex.k12_gate(102.0, "n1", "NHL")[0]), (False, True))
