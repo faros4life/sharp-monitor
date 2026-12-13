@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 13, 1:09 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 87.
+Updated Sun Dec 13, 1:12 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 87.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -164,7 +164,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 12 12:52AM | NCAAF | Prairie View A&M vs South Carolina St. | moneyline: South Carolina St. | kalshi | $88k | -245 |  |  | +0.0c | yes | L |
 | Dec 12 12:52AM | NCAAF | Austin Peay vs Stephen F. Austin | moneyline: Stephen F. Austin | kalshi | $75k | -426 | ✅ novig |  | +0.0c | yes | W |
 | Dec 12 12:42AM | NFL | New York Giants @ Seattle Seahawks | moneyline: SEA (0) | novig | $37k | -400 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
-| Dec 12 12:15AM | NFL | Denver Broncos @ New York Jets | spread: DEN -2.5 (2.5) | novig | $47k | -117 |  |  | +0.0c | yes | pending |
+| Dec 12 12:15AM | NFL | Denver Broncos @ New York Jets | spread: DEN -2.5 (2.5) | novig | $47k | -117 |  |  | -0.5c | yes | pending |
 | Dec 12 12:05AM | NHL | New Jersey vs Boston | moneyline: New Jersey | kalshi | $74k | -144 | ✅ novig |  | +0.0c |  | W |
 | Dec 11 11:25PM | NHL | Nashville vs Seattle | moneyline: Nashville | kalshi | $26k | -144 | ✅ novig |  | +4.0c | yes | W |
 | Dec 11 10:14PM | NBA | Atlanta Hawks @ Portland Trail Blazers | moneyline: POR (0) | novig | $35k | -117 | ✅ kalshi |  | -1.5c | yes | L |
