@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 13, 3:43 PM ET. This run: 0 new, 1 not confirmed, 0 pending. Open alerts: 145.
+Updated Sun Dec 13, 3:50 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 145.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 13 3:32PM | NBA | Detroit Pistons @ Indiana Pacers | moneyline: DET (0) | novig | $29k | -104 | ✅ kalshi,prophetx | ✅ | +0.5c |  | pending |
+| Dec 13 3:32PM | NBA | Detroit Pistons @ Indiana Pacers | moneyline: DET (0) | novig | $29k | -104 | ✅ kalshi,prophetx | ✅ | +1.0c |  | pending |
 | Dec 13 3:23PM | NFL | New York Giants @ Seattle Seahawks | total: Over 40.5 (40.5) | novig | $39k | +108 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 13 2:54PM | NFL | New York Giants @ Seattle Seahawks | total: Under 40.5 (40.5) | novig | $30k | -111 | ✅ kalshi |  | +0.0c | yes | pending |
 | Dec 13 2:54PM | NBA | Boston vs Brooklyn: Spread | spread: NOT Boston wins by over 7.5 points | kalshi | $35k | +104 |  | ✅ | +0.0c |  | pending |
@@ -41,7 +41,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 13 11:24AM | NFL | Tennessee Titans @ Detroit Lions | spread: TEN +9.5 (-9.5) | novig | $44k | -102 |  | ✅ | -1.5c | yes | pending |
 | Dec 13 10:55AM | NFL | Kansas City Chiefs @ Cincinnati Bengals | moneyline: CIN (0) | novig | $48k | +122 | ✅ kalshi,prophetx |  | +1.0c | yes | pending |
 | Dec 13 10:45AM | NFL | Tampa Bay Buccaneers at Baltimore Ravens | moneyline: Baltimore Ravens | prophetx | $39k | -126 | ✅ kalshi,novig |  | +0.0c | yes | pending |
-| Dec 13 10:45AM | NFL | New York Giants at Seattle Seahawks | moneyline: Seattle Seahawks | prophetx | $31k | -390 | ✅ kalshi,novig |  | +0.4c | yes | pending |
+| Dec 13 10:45AM | NFL | New York Giants at Seattle Seahawks | moneyline: Seattle Seahawks | prophetx | $31k | -390 | ✅ kalshi,novig |  | +0.2c | yes | pending |
 | Dec 13 10:32AM | NFL | Tennessee vs Detroit: Total Points | total: NOT Over 53.5 points | kalshi | $150k | -100 |  |  | +0.0c | yes | pending |
 | Dec 13 10:15AM | NFL | Tennessee Titans at Detroit Lions | spread: Tennessee Titans +9.5 (+9.5) | prophetx | $60k | +102 |  | ✅ | +0.0c | yes | pending |
 | Dec 13 10:15AM | NFL | Houston Texans @ Washington Commanders | moneyline: WSH (0) | novig | $40k | +150 |  |  | +0.0c | yes | pending |
@@ -55,7 +55,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 13 9:52AM | NFL | Atlanta Falcons at Cleveland Browns | moneyline: Cleveland Browns | prophetx | $27k | -162 | ✅ kalshi,novig |  | +1.1c | yes | pending |
 | Dec 13 9:45AM | NFL | New Orleans vs Carolina: Total Points | total: Over 45.5 points | kalshi | $157k | -100 | ✅ novig,prophetx |  | +0.0c | yes | W |
 | Dec 13 9:42AM | NFL | Kansas City Chiefs @ Cincinnati Bengals | total: Over 49.5 (49.5) | novig | $29k | -104 | ✅ kalshi | ✅ | +1.0c | yes | pending |
-| Dec 13 9:25AM | NBA | Detroit Pistons @ Indiana Pacers | moneyline: IND (0) | novig | $33k | -113 |  |  | -4.0c | yes | pending |
+| Dec 13 9:25AM | NBA | Detroit Pistons @ Indiana Pacers | moneyline: IND (0) | novig | $33k | -113 |  |  | -4.5c | yes | pending |
 | Dec 13 9:25AM | NBA | New Orleans vs Sacramento: Total Points | total: NOT Over 231.5 points | kalshi | $26k | -104 |  |  | +2.0c | yes | pending |
 | Dec 13 9:15AM | NBA | Toronto vs Oklahoma City: Total Points | total: NOT Over 222.5 points | kalshi | $38k | -104 |  | ✅ | -1.0c |  | pending |
 | Dec 13 8:35AM | NFL | Buffalo Bills @ Green Bay Packers | spread: GB +2.5 (2.5) | novig | $43k | +106 |  |  | +0.0c |  | pending |
@@ -71,14 +71,14 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 13 2:35AM | NFL | Tampa Bay vs Baltimore: Total Points | total: NOT Over 43.5 points | kalshi | $35k | -100 | ✅ novig |  | +0.0c |  | L |
 | Dec 13 2:11AM | NFL | New York Giants @ Seattle Seahawks | spread: SEA -9.5 (-9.5) | novig | $34k | +102 | ✅ kalshi,prophetx |  | -0.5c |  | pending |
 | Dec 13 2:11AM | NFL | Chicago vs Miami: Spread | spread: Chicago wins by over 16.5 points | kalshi | $152k | -113 | ✅ novig |  | -2.0c | yes | pending |
-| Dec 13 2:04AM | NFL | New York Giants at Seattle Seahawks | spread: New York Giants +9.5 (+9.5) | prophetx | $37k | -104 |  |  | +0.2c | yes | pending |
+| Dec 13 2:04AM | NFL | New York Giants at Seattle Seahawks | spread: New York Giants +9.5 (+9.5) | prophetx | $37k | -104 |  |  | +0.7c | yes | pending |
 | Dec 13 1:34AM | NBA | Houston Rockets @ Chicago Bulls | moneyline: HOU (0) | novig | $27k | -413 | ✅ kalshi |  | -2.0c | yes | pending |
 | Dec 13 1:31AM | NFL | New York G vs Seattle: Spread | spread: NOT Seattle wins by over 9.5 points | kalshi | $107k | -108 |  |  | +0.0c | yes | pending |
 | Dec 13 1:24AM | NBA | Toronto Raptors @ Oklahoma City Thunder | moneyline: OKC (0) | novig | $45k | -167 | ✅ kalshi |  | -3.0c |  | pending |
 | Dec 13 1:02AM | NFL | Pittsburgh Steelers @ Jacksonville Jaguars | spread: JAX -6.5 (-6.5) | novig | $28k | -104 |  |  | +0.0c | yes | pending |
 | Dec 13 12:55AM | NFL | New York Giants @ Seattle Seahawks | spread: NYG +9.5 (-9.5) | novig | $37k | -104 | ✅ kalshi |  | +0.5c | yes | pending |
 | Dec 13 12:32AM | NBA | Los Angeles Clippers @ San Antonio Spurs | moneyline: SAS (0) | novig | $32k | -233 | ✅ kalshi |  | +1.5c | yes | pending |
-| Dec 13 12:15AM | NFL | Los Angeles C vs Las Vegas: Spread | spread: NOT Las Vegas wins by over 3.5 points | kalshi | $95k | -122 | ✅ novig |  | +1.0c |  | pending |
+| Dec 13 12:15AM | NFL | Los Angeles C vs Las Vegas: Spread | spread: NOT Las Vegas wins by over 3.5 points | kalshi | $95k | -122 | ✅ novig |  | +0.0c |  | pending |
 | Dec 13 12:05AM | NFL | Buffalo Bills @ Green Bay Packers | moneyline: BUF (0) | novig | $50k | -135 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
 | Dec 12 11:55PM | NFL | Tampa Bay Buccaneers @ Baltimore Ravens | spread: TB +2.5 (-2.5) | novig | $47k | -102 | ✅ kalshi |  | +0.0c | yes | pending |
 | Dec 12 11:52PM | NFL | Kansas City Chiefs @ Cincinnati Bengals | spread: KC -2.5 (2.5) | novig | $26k | -104 |  |  | -2.5c | yes | pending |
@@ -111,13 +111,13 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 12 6:52PM | NFL | New Orleans Saints @ Carolina Panthers | moneyline: CAR (0) | novig | $70k | -239 | ✅ kalshi,prophetx |  | +0.5c | yes | pending |
 | Dec 12 6:44PM | NHL | Utah Mammoth @ Chicago Blackhawks | moneyline: UTA (0) | novig | $31k | -199 | ✅ kalshi,prophetx |  | +0.0c |  | W |
 | Dec 12 6:44PM | NFL | Buffalo Bills @ Green Bay Packers | spread: BUF -2.5 (2.5) | novig | $44k | -106 | ✅ kalshi |  | +0.5c | yes | pending |
-| Dec 12 6:44PM | NBA | Detroit vs Indiana | moneyline: Detroit | kalshi | $33k | -104 |  |  | +0.0c |  | pending |
+| Dec 12 6:44PM | NBA | Detroit vs Indiana | moneyline: Detroit | kalshi | $33k | -104 |  |  | +1.0c |  | pending |
 | Dec 12 6:42PM | NHL | Anaheim vs Buffalo: Spread | spread: Buffalo wins by over 1.5 goals | kalshi | $33k | +194 | ✅ novig |  | +0.0c |  | L |
 | Dec 12 6:23PM | NHL | Vegas vs Toronto: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $54k | -113 |  |  | +0.0c | yes | L |
 | Dec 12 6:23PM | NBA | Golden State vs Cleveland: Total Points | total: NOT Over 234.5 points | kalshi | $28k | -108 |  | ✅ | -3.0c | yes | W |
 | Dec 12 6:13PM | NFL | Houston Texans @ Washington Commanders | spread: WSH +3.5 (3.5) | novig | $42k | -122 | ✅ kalshi |  | +0.0c | yes | pending |
 | Dec 12 6:04PM | NFL | Tampa Bay Buccaneers @ Baltimore Ravens | spread: BAL -2.5 (-2.5) | novig | $36k | -104 |  |  | -1.0c | yes | pending |
-| Dec 12 5:14PM | NBA | Detroit vs Indiana | moneyline: Indiana | kalshi | $45k | +104 |  |  | +1.0c |  | pending |
+| Dec 12 5:14PM | NBA | Detroit vs Indiana | moneyline: Indiana | kalshi | $45k | +104 |  |  | +0.0c |  | pending |
 | Dec 12 5:12PM | NFL | Indianapolis vs Philadelphia: Spread | spread: Philadelphia wins by over 2.5 points | kalshi | $101k | -113 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 12 5:05PM | NFL | Indianapolis Colts @ Philadelphia Eagles | moneyline: PHI (0) | novig | $36k | -144 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
 | Dec 12 5:05PM | NFL | Atlanta vs Cleveland: Total Points | total: Over 35.5 points | kalshi | $127k | -108 |  |  | +4.0c | yes | pending |
