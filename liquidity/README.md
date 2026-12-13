@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 13, 1:59 AM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 90.
+Updated Sun Dec 13, 2:01 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 90.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -15,7 +15,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 13 1:24AM | NBA | Toronto Raptors @ Oklahoma City Thunder | moneyline: OKC (0) | novig | $45k | -167 | ✅ kalshi |  | +0.5c |  | pending |
 | Dec 13 1:02AM | NFL | Pittsburgh Steelers @ Jacksonville Jaguars | spread: JAX -6.5 (-6.5) | novig | $28k | -104 |  |  | +0.0c |  | pending |
 | Dec 13 12:55AM | NFL | New York Giants @ Seattle Seahawks | spread: NYG +9.5 (-9.5) | novig | $37k | -104 | ✅ kalshi |  | +0.0c |  | pending |
-| Dec 13 12:32AM | NBA | Los Angeles Clippers @ San Antonio Spurs | moneyline: SAS (0) | novig | $32k | -233 | ✅ kalshi |  | +0.0c | yes | pending |
+| Dec 13 12:32AM | NBA | Los Angeles Clippers @ San Antonio Spurs | moneyline: SAS (0) | novig | $32k | -233 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 13 12:15AM | NFL | Los Angeles C vs Las Vegas: Spread | spread: NOT Las Vegas wins by over 3.5 points | kalshi | $95k | -122 | ✅ novig |  | +0.0c |  | pending |
 | Dec 13 12:05AM | NFL | Buffalo Bills @ Green Bay Packers | moneyline: BUF (0) | novig | $50k | -135 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
 | Dec 12 11:55PM | NFL | Tampa Bay Buccaneers @ Baltimore Ravens | spread: TB +2.5 (-2.5) | novig | $47k | -102 | ✅ kalshi |  | +0.0c | yes | pending |
