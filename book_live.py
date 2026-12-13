@@ -562,6 +562,12 @@ def novig_place(outcome_id, limit_cost, qty, label="", ttl_ms=None, key=""):
         return {"status": "refused", "reason": "no dispatch credential for the home runner (NOVIG_DISPATCH_TOKEN)"}
     if not outcome_id or qty < 1 or not (0.02 <= limit_cost <= 0.98):
         return {"status": "refused", "reason": "bad Novig order inputs"}
+    # Dec 13 (Falcons @ Browns Over 36.5): a price off Novig's grid (0.523) got HTTP 400 INVALID_PRICE from the venue AFTER
+    # dispatch, which the runner must record as UNKNOWN (it cannot prove a 400 left no order), so the play was lost and
+    # no fallback bid followed. Checked HERE, before anything is sent: a refusal at this point is provably untransmitted,
+    # so BM1's fall-back to a resting bid and every lane's own refusal path work. Novig's grid is 0.005 (0.01 is a subset).
+    if abs(limit_cost / 0.005 - round(limit_cost / 0.005)) > 1e-6:
+        return {"status": "refused", "reason": f"price {limit_cost:.3f} is not on Novig's 0.005 price grid - not sent"}
     if ttl_ms is not None and ttl_ms < 300000:
         return {"status": "refused", "reason": "too close to the start to rest a bid"}
     cid = str(uuid.uuid4())
