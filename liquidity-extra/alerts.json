@@ -1,6 +1,221 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-13T17:20:25Z",
+   "base_depth": 244735,
+   "best_price": 0.705,
+   "best_price_american": -239,
+   "best_price_book": "novig",
+   "bid_improved": true,
+   "bid_improved_at_pending": true,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.7,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-13",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 6797,
+     "new_this_side": 50575,
+     "other_side": 36597,
+     "other_side_all_levels": 117627,
+     "ratio": 2.6,
+     "this_side": 96184,
+     "this_side_all_levels": 316927
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "TTU (0)",
+     "price": 0.705,
+     "this_side": 15930
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Texas Tech",
+     "price": 0.7015,
+     "this_side": 6636
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 116263.2,
+    "volume_24h_fp": 114471.99,
+    "volume_fp": 117962.32
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 2564.8,
+    "volume_24h_fp": 2533.6,
+    "volume_fp": 2739.06
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 113698.4,
+    "volume_24h_fp": 111938.39,
+    "volume_fp": 115223.26
+   },
+   "fade_price": 0.3,
+   "first_seen_utc": "2026-12-13T17:10:28Z",
+   "game": "USC vs Texas Tech",
+   "game_surge_books": [],
+   "game_x": 1.49,
+   "key": "kalshi|KXNCAAMBGAME-26DEC13USCTTU|ml|1",
+   "lead_min": 100,
+   "league": "NCAAB",
+   "line": null,
+   "market": "moneyline",
+   "new_money": 50575,
+   "new_x": 1.03,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 116263.2,
+      "volume_24h_fp": 114471.99,
+      "volume_fp": 117962.32
+     },
+     "game_normal": 212454,
+     "game_x": 1.49,
+     "normal": 49130,
+     "now": 316927,
+     "type": "ML",
+     "x": 6.45
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 862291.0,
+      "volume": 944943.0
+     },
+     "game_normal": 38715,
+     "game_x": 1.25,
+     "normal": 7738,
+     "now": 48561,
+     "type": "ML",
+     "x": 6.28
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 7986,
+     "game_x": 0.91,
+     "normal": 2081,
+     "now": 7252,
+     "type": "ML",
+     "x": 3.48
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.7,
+   "price_american": -233,
+   "price_rule": "ml_edge_fail",
+   "price_when_first_seen": 0.68,
+   "prices_by_book": {
+    "betmgm": {
+     "point": null,
+     "price": -275
+    },
+    "betonlineag": {
+     "point": null,
+     "price": -260
+    },
+    "betopenly": {
+     "point": null,
+     "price": -235
+    },
+    "betrivers": {
+     "point": null,
+     "price": -335
+    },
+    "betus": {
+     "point": null,
+     "price": -260
+    },
+    "bovada": {
+     "point": null,
+     "price": -275
+    },
+    "circasports": {
+     "point": null,
+     "price": -270
+    },
+    "draftkings": {
+     "point": null,
+     "price": -261
+    },
+    "fanatics": {
+     "point": null,
+     "price": -260
+    },
+    "fanduel": {
+     "point": null,
+     "price": -265
+    },
+    "kalshi": {
+     "point": null,
+     "price": -233
+    },
+    "lowvig": {
+     "point": null,
+     "price": -260
+    },
+    "mybookieag": {
+     "point": null,
+     "price": -280
+    },
+    "novig": {
+     "point": null,
+     "price": -245
+    },
+    "polymarket": {
+     "point": null,
+     "price": -233
+    },
+    "polymarket_us": {
+     "point": null,
+     "price": -245
+    },
+    "prophetx": {
+     "point": null,
+     "price": -245
+    },
+    "williamhill_us": {
+     "point": null,
+     "price": -278
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-26DEC13USCTTU-TTU"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "novig"
+   ],
+   "second_book_fresh": false,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Texas Tech",
+   "side_label": "Texas Tech",
+   "size_x": 6.45,
+   "start_source": "odds",
+   "start_utc": "2026-12-13T19:00:00Z",
+   "surge_books": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "teams": [
+    "USC",
+    "Texas Tech"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-13T15:50:25Z",
    "base_depth": 171156,
    "best_price": 0.675,
@@ -52,9 +267,9 @@
     "volume_fp": 186.65
    },
    "ex_stats_close": {
-    "open_interest_fp": 35912.31,
-    "volume_24h_fp": 35778.8,
-    "volume_fp": 36019.03
+    "open_interest_fp": 36035.64,
+    "volume_24h_fp": 35971.31,
+    "volume_fp": 36185.51
    },
    "ex_stats_first": {
     "open_interest_fp": 30142.64,
@@ -273,9 +488,9 @@
     "volume_fp": 13.57
    },
    "ex_stats_close": {
-    "open_interest_fp": 2522.4700000000003,
-    "volume_24h_fp": 2469.68,
-    "volume_fp": 2530.56
+    "open_interest_fp": 2525.4700000000003,
+    "volume_24h_fp": 2526.5499999999997,
+    "volume_fp": 2533.56
    },
    "ex_stats_first": {
     "open_interest_fp": 2295.47,
@@ -481,9 +696,9 @@
     "volume_fp": 1.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 2775.9700000000003,
-    "volume_24h_fp": 2877.8,
-    "volume_fp": 2992.6800000000003
+    "open_interest_fp": 2921.55,
+    "volume_24h_fp": 2961.67,
+    "volume_fp": 3138.26
    },
    "ex_stats_first": {
     "open_interest_fp": 1123.96,
@@ -680,9 +895,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 7931.9,
-    "volume_24h_fp": 8991.03,
-    "volume_fp": 9002.92
+    "open_interest_fp": 7933.9,
+    "volume_24h_fp": 8992.92,
+    "volume_fp": 9004.92
    },
    "ex_stats_first": {
     "open_interest_fp": 7812.88,
@@ -876,9 +1091,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 3253.62,
-    "volume_24h_fp": 2780.03,
-    "volume_fp": 3424.5699999999997
+    "open_interest_fp": 3257.8,
+    "volume_24h_fp": 2824.3,
+    "volume_fp": 3428.75
    },
    "ex_stats_first": {
     "open_interest_fp": 1939.42,
@@ -1095,8 +1310,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 937427.0,
-    "volume": 962779.0
+    "openInterest": 974254.0,
+    "volume": 999606.0
    },
    "ex_stats_first": {
     "openInterest": 49567.0,
@@ -1276,8 +1491,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.845,
-   "clv_cents": 0.0,
+   "close_price": 0.85,
+   "clv_cents": 0.5,
    "confirmed_after_min": 10,
    "date": "2026-12-13",
    "depth_by_book": {
@@ -1312,8 +1527,8 @@
     "volume": 2429.0
    },
    "ex_stats_close": {
-    "openInterest": 1751856.0,
-    "volume": 2102487.0
+    "openInterest": 1800957.0,
+    "volume": 2174190.0
    },
    "ex_stats_first": {
     "openInterest": 525507.0,
@@ -1529,9 +1744,9 @@
     "volume_fp": 1885.33
    },
    "ex_stats_close": {
-    "open_interest_fp": 107931.74,
-    "volume_24h_fp": 101465.5,
-    "volume_fp": 114204.17000000001
+    "open_interest_fp": 109479.57,
+    "volume_24h_fp": 104191.31000000001,
+    "volume_fp": 116382.45
    },
    "ex_stats_first": {
     "open_interest_fp": 37778.81,
