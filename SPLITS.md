@@ -1,19 +1,19 @@
-# Paper splits (updated 2026-12-13T03:59:42Z)
+# Paper splits (updated 2026-12-13T04:04:29Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
 | Split | Type | Start | W-L-P | Units | u/play | True close % | Status |
 |---|---|---|---|---|---|---|---|
 | Phase-1 live filter (paper view) | a-priori | 2026-10-26 | 45-48-0 | -9.28 | -0.100 | -2.01 | CLOSED |
-| Phase-1 control group | control | 2026-10-26 | 113-80-2 | +16.80 | +0.086 | -1.72 | OPEN |
-| Hard Rock-priced, routed | a-priori | 2026-10-26 | 144-136-0 | -7.28 | -0.026 | -0.98 | OPEN |
-| Fade Hard Rock-priced | scan | 2026-10-26 | 144-136-0 | -5.77 | -0.021 | -0.98 | CLOSED |
+| Phase-1 control group | control | 2026-10-26 | 114-80-2 | +17.71 | +0.090 | -1.74 | OPEN |
+| Hard Rock-priced, routed | a-priori | 2026-10-26 | 145-137-0 | -7.41 | -0.026 | -0.96 | OPEN |
+| Fade Hard Rock-priced | scan | 2026-10-26 | 145-137-0 | -5.80 | -0.021 | -0.96 | CLOSED |
 | PM-global-priced, routed | a-priori | 2026-10-26 | 0-0-0 | +0.00 |  |  | OPEN |
-| Unders only | scan | 2026-10-26 | 148-122-3 | +8.62 | +0.032 | -0.84 | OPEN |
+| Unders only | scan | 2026-10-26 | 149-123-3 | +8.53 | +0.031 | -0.85 | OPEN |
 | Combined filter | scan | 2026-10-26 | 165-162-3 | -16.11 | -0.049 | -1.87 | OPEN |
 | Priced -125 or worse | scan | 2026-10-26 | 24-30-1 | -10.98 | -0.200 | -3.16 | CLOSED |
-| College basketball | scan | 2026-10-26 | 822-712-0 | +10.67 | +0.007 | -1.28 | OPEN |
-| Fade alerts sent 12-24h out | scan | 2026-10-26 | 115-98-0 | -13.15 | -0.062 | -1.48 | CLOSED |
+| College basketball | scan | 2026-10-26 | 823-715-0 | +8.54 | +0.006 | -1.28 | OPEN |
+| Fade alerts sent 12-24h out | scan | 2026-10-26 | 116-98-0 | -14.15 | -0.066 | -1.50 | CLOSED |
 | Tier 2 core (paper) | tier | 2026-10-27 | 33-31-0 | -2.76 | -0.043 | -2.36 | CLOSED |
 | Evening sends, ex-Hard Rock | scan | 2026-10-26 | 38-29-0 | +4.14 | +0.062 | -2.45 | OPEN |
 | Muted midday (11 AM-2 PM ET) | scan | 2026-10-26 | 215-182-0 | +9.38 | +0.024 | -0.86 | OPEN |
