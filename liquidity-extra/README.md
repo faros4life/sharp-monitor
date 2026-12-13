@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 13, 12:20 PM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 16.
+Updated Sun Dec 13, 12:30 PM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 17.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 13 12:20PM | NCAAB | USC vs Texas Tech | moneyline: Texas Tech | kalshi | $51k | -233 | ✅ novig |  | +0.0c |  | pending |
+| Dec 13 12:30PM | NCAAB | Pepperdine vs Sacramento St. | moneyline: Pepperdine | kalshi | $51k | -163 |  | ❌ | +0.0c |  | pending |
+| Dec 13 12:20PM | NCAAB | USC vs Texas Tech | moneyline: Texas Tech | kalshi | $51k | -233 | ✅ novig |  | +1.0c |  | pending |
 | Dec 13 10:50AM | NCAAB | East Carolina vs Appalachian St. | moneyline: Appalachian St. | kalshi | $28k | -213 | ✅ novig | ❌ | -1.0c |  | pending |
 | Dec 13 10:30AM | NCAAB | Le Moyne vs Fairfield | moneyline: Fairfield | kalshi | $29k | -257 |  |  | +0.0c |  | pending |
 | Dec 13 8:40AM | NCAAB | Navy vs West Florida | moneyline: West Florida | kalshi | $30k | -194 |  |  | -1.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 5 2:20PM | NCAAB | Sacramento St. vs Utah Valley | moneyline: Utah Valley | kalshi | $43k | -317 |  |  | -1.0c |  | W |
 | Dec 5 1:50PM | NCAAB | Georgia St. vs Louisiana-Monroe: Point Total | total: Over 151.5 points | kalshi | $57k | -108 |  |  | +27.0c | yes | W |
 | Dec 5 1:40PM | NCAAB | Wisconsin vs Marquette: Spread | spread: NOT Marquette wins by over 6.5 points | kalshi | $26k | +104 |  |  | +0.0c |  | L |
-| Dec 5 1:30PM | NCAAB | Saint Mary's vs Oklahoma St. | moneyline: Oklahoma St. | kalshi | $25k | -285 |  |  | +0.0c | yes | W |
