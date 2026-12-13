@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 13, 1:53 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 90.
+Updated Sun Dec 13, 1:59 AM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 90.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -12,15 +12,15 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 13 1:34AM | NBA | Houston Rockets @ Chicago Bulls | moneyline: HOU (0) | novig | $27k | -413 | ✅ kalshi |  | -0.5c | yes | pending |
 | Dec 13 1:31AM | NFL | New York G vs Seattle: Spread | spread: NOT Seattle wins by over 9.5 points | kalshi | $107k | -108 |  |  | +0.0c |  | pending |
-| Dec 13 1:24AM | NBA | Toronto Raptors @ Oklahoma City Thunder | moneyline: OKC (0) | novig | $45k | -167 | ✅ kalshi |  | +0.0c |  | pending |
+| Dec 13 1:24AM | NBA | Toronto Raptors @ Oklahoma City Thunder | moneyline: OKC (0) | novig | $45k | -167 | ✅ kalshi |  | +0.5c |  | pending |
 | Dec 13 1:02AM | NFL | Pittsburgh Steelers @ Jacksonville Jaguars | spread: JAX -6.5 (-6.5) | novig | $28k | -104 |  |  | +0.0c |  | pending |
 | Dec 13 12:55AM | NFL | New York Giants @ Seattle Seahawks | spread: NYG +9.5 (-9.5) | novig | $37k | -104 | ✅ kalshi |  | +0.0c |  | pending |
-| Dec 13 12:32AM | NBA | Los Angeles Clippers @ San Antonio Spurs | moneyline: SAS (0) | novig | $32k | -233 | ✅ kalshi |  | +0.0c |  | pending |
+| Dec 13 12:32AM | NBA | Los Angeles Clippers @ San Antonio Spurs | moneyline: SAS (0) | novig | $32k | -233 | ✅ kalshi |  | +0.0c | yes | pending |
 | Dec 13 12:15AM | NFL | Los Angeles C vs Las Vegas: Spread | spread: NOT Las Vegas wins by over 3.5 points | kalshi | $95k | -122 | ✅ novig |  | +0.0c |  | pending |
 | Dec 13 12:05AM | NFL | Buffalo Bills @ Green Bay Packers | moneyline: BUF (0) | novig | $50k | -135 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
 | Dec 12 11:55PM | NFL | Tampa Bay Buccaneers @ Baltimore Ravens | spread: TB +2.5 (-2.5) | novig | $47k | -102 | ✅ kalshi |  | +0.0c | yes | pending |
 | Dec 12 11:52PM | NFL | Kansas City Chiefs @ Cincinnati Bengals | spread: KC -2.5 (2.5) | novig | $26k | -104 |  |  | -0.5c | yes | pending |
-| Dec 12 11:44PM | NFL | Chicago Bears @ Miami Dolphins | spread: CHI -16.5 (16.5) | novig | $28k | -111 | ✅ kalshi |  | +0.0c | yes | pending |
+| Dec 12 11:44PM | NFL | Chicago Bears @ Miami Dolphins | spread: CHI -16.5 (16.5) | novig | $28k | -111 | ✅ kalshi |  | -0.5c | yes | pending |
 | Dec 12 11:42PM | NFL | Denver Broncos @ New York Jets | spread: NYJ +2.5 (2.5) | novig | $39k | +115 | ✅ kalshi | ❌ | +0.0c |  | pending |
 | Dec 12 11:15PM | NFL | Los Angeles Rams at San Francisco 49ers | spread: Los Angeles Rams +5.5 (+5.5) | prophetx | $36k | -103 | ✅ kalshi |  | +0.5c |  | pending |
 | Dec 12 11:12PM | NHL | Columbus vs New York R | moneyline: New York R | kalshi | $30k | -138 |  |  | +0.0c | yes | pending |
@@ -32,7 +32,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 12 9:02PM | NFL | Chicago Bears @ Miami Dolphins | total: Under 39.5 (39.5) | novig | $31k | +106 |  | ✅ | -0.5c | yes | pending |
 | Dec 12 9:02PM | NFL | Kansas City vs Cincinnati: Spread | spread: NOT Kansas City wins by over 2.5 points | kalshi | $169k | -100 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 12 9:02PM | NBA | New Orleans vs Sacramento | moneyline: New Orleans | kalshi | $35k | -150 |  |  | +0.0c |  | pending |
-| Dec 12 8:35PM | NFL | Denver Broncos @ New York Jets | moneyline: NYJ (0) | novig | $35k | +144 |  |  | -0.5c | yes | pending |
+| Dec 12 8:35PM | NFL | Denver Broncos @ New York Jets | moneyline: NYJ (0) | novig | $35k | +144 |  |  | -1.5c | yes | pending |
 | Dec 12 8:22PM | NFL | Chicago Bears @ Miami Dolphins | total: Under 40.5 (40.5) | novig | $26k | -100 | ✅ kalshi,prophetx |  | -0.5c |  | pending |
 | Dec 12 8:12PM | NBA | New York Knicks @ Miami Heat | spread: NYK +1.5 (-1.5) | novig | $33k | -100 |  |  | +0.5c |  | L |
 | Dec 12 8:12PM | NCAAF | South Dakota vs Tarleton St.: Total Points | total: Over 65.5 points | kalshi | $84k | -117 |  |  | +27.0c | yes | W |
@@ -40,7 +40,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 12 7:44PM | NFL | Houston Texans @ Washington Commanders | spread: HOU -3.5 (3.5) | novig | $39k | +117 |  |  | -1.0c | yes | pending |
 | Dec 12 7:44PM | NFL | Chicago vs Miami: Total Points | total: NOT Over 40.5 points | kalshi | $142k | -104 | ✅ novig,prophetx |  | +1.0c | yes | pending |
 | Dec 12 7:44PM | NBA | Toronto vs Oklahoma City | moneyline: Oklahoma City | kalshi | $62k | -178 |  |  | -1.0c |  | pending |
-| Dec 12 7:25PM | NFL | New Orleans Saints at Carolina Panthers | spread: Carolina Panthers -5.5 (-5.5) | prophetx | $36k | -102 |  |  | +1.0c | yes | pending |
+| Dec 12 7:25PM | NFL | New Orleans Saints at Carolina Panthers | spread: Carolina Panthers -5.5 (-5.5) | prophetx | $36k | -102 |  |  | +1.2c | yes | pending |
 | Dec 12 7:25PM | NBA | New York vs Miami: Total Points | total: NOT Over 221.5 points | kalshi | $88k | -104 |  | ✅ | +2.0c |  | W |
 | Dec 12 7:21PM | NFL | Tampa Bay Buccaneers @ Baltimore Ravens | moneyline: TB (0) | novig | $32k | +127 | ✅ prophetx |  | +1.0c | yes | pending |
 | Dec 12 7:15PM | NFL | Tennessee Titans @ Detroit Lions | total: Over 53.5 (53.5) | novig | $27k | -104 | ✅ prophetx |  | +0.0c | yes | pending |
@@ -88,7 +88,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 12 1:42PM | NFL | Los Angeles Chargers @ Las Vegas Raiders | moneyline: LV (0) | novig | $50k | -156 | ✅ kalshi,prophetx |  | +0.5c | yes | pending |
 | Dec 12 1:32PM | NCAAF | Youngstown St. vs South Dakota St.: Spread | spread: South Dakota St. wins by over 17.5 points | kalshi | $32k | +104 |  |  | -27.0c | yes | L |
 | Dec 12 1:24PM | NHL | Winnipeg Jets @ Minnesota Wild | moneyline: MIN (0) | novig | $33k | -199 | ✅ kalshi,prophetx |  | -3.0c | yes | W |
-| Dec 12 1:24PM | NFL | Denver Broncos @ New York Jets | moneyline: DEN (0) | novig | $65k | -147 | ✅ kalshi,prophetx |  | +0.5c | yes | pending |
+| Dec 12 1:24PM | NFL | Denver Broncos @ New York Jets | moneyline: DEN (0) | novig | $65k | -147 | ✅ kalshi,prophetx |  | +1.5c | yes | pending |
 | Dec 12 1:24PM | NFL | Denver vs New York J | moneyline: Denver | kalshi | $188k | -150 | ✅ novig,prophetx |  | +0.0c | yes | pending |
 | Dec 12 1:22PM | NHL | Utah vs Chicago: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $32k | -117 | ✅ novig,prophetx |  | +0.0c |  | L |
 | Dec 12 1:12PM | NHL | Edmonton Oilers @ Ottawa Senators | moneyline: OTT (0) | novig | $32k | -130 | ✅ kalshi,prophetx |  | +0.5c |  | L |
@@ -167,7 +167,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 12 12:52AM | NCAAF | Prairie View A&M vs South Carolina St. | moneyline: South Carolina St. | kalshi | $88k | -245 |  |  | +0.0c | yes | L |
 | Dec 12 12:52AM | NCAAF | Austin Peay vs Stephen F. Austin | moneyline: Stephen F. Austin | kalshi | $75k | -426 | ✅ novig |  | +0.0c | yes | W |
 | Dec 12 12:42AM | NFL | New York Giants @ Seattle Seahawks | moneyline: SEA (0) | novig | $37k | -400 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
-| Dec 12 12:15AM | NFL | Denver Broncos @ New York Jets | spread: DEN -2.5 (2.5) | novig | $47k | -117 |  |  | +0.0c | yes | pending |
+| Dec 12 12:15AM | NFL | Denver Broncos @ New York Jets | spread: DEN -2.5 (2.5) | novig | $47k | -117 |  |  | +0.5c | yes | pending |
 | Dec 12 12:05AM | NHL | New Jersey vs Boston | moneyline: New Jersey | kalshi | $74k | -144 | ✅ novig |  | +0.0c |  | W |
 | Dec 11 11:25PM | NHL | Nashville vs Seattle | moneyline: Nashville | kalshi | $26k | -144 | ✅ novig |  | +4.0c | yes | W |
 | Dec 11 10:14PM | NBA | Atlanta Hawks @ Portland Trail Blazers | moneyline: POR (0) | novig | $35k | -117 | ✅ kalshi |  | -1.5c | yes | L |
