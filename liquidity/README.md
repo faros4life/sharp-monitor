@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 13, 6:54 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 100.
+Updated Sun Dec 13, 6:59 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 100.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -59,7 +59,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 12 6:52PM | NFL | New Orleans Saints @ Carolina Panthers | moneyline: CAR (0) | novig | $70k | -239 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
 | Dec 12 6:44PM | NHL | Utah Mammoth @ Chicago Blackhawks | moneyline: UTA (0) | novig | $31k | -199 | ✅ kalshi,prophetx |  | +0.0c |  | W |
 | Dec 12 6:44PM | NFL | Buffalo Bills @ Green Bay Packers | spread: BUF -2.5 (2.5) | novig | $44k | -106 | ✅ kalshi |  | +0.0c | yes | pending |
-| Dec 12 6:44PM | NBA | Detroit vs Indiana | moneyline: Detroit | kalshi | $33k | -104 |  |  | -2.0c |  | pending |
+| Dec 12 6:44PM | NBA | Detroit vs Indiana | moneyline: Detroit | kalshi | $33k | -104 |  |  | -3.0c |  | pending |
 | Dec 12 6:42PM | NHL | Anaheim vs Buffalo: Spread | spread: Buffalo wins by over 1.5 goals | kalshi | $33k | +194 | ✅ novig |  | +0.0c |  | L |
 | Dec 12 6:23PM | NHL | Vegas vs Toronto: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $54k | -113 |  |  | +0.0c | yes | L |
 | Dec 12 6:23PM | NBA | Golden State vs Cleveland: Total Points | total: NOT Over 234.5 points | kalshi | $28k | -108 |  | ✅ | -3.0c | yes | W |
