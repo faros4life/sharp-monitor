@@ -10151,7 +10151,10 @@ def void_intent(cid, book, why, key=None):
              "LEDGER (machine-readable, one row per play)\n" + json.dumps([row]))
     except Exception as ex:
         LOG.append(f"intent void email failed {cid}: {str(ex)[:50]}")
-    LOG.append(f"intent {cid} VOIDED (never transmitted): {str(why)[:80]}")
+    # Dec 13: the public Actions log is counts only. Ledger refusals carry dollar stakes ("stake 162.18 exceeds the
+    # reserved 156.0", "have $41.20"), which reached the log verbatim on Dec 12. The email above keeps the full text.
+    _pub = re.sub(r"(\$\s?|\bstake |\breserved )\d[\d,]*(\.\d+)?", r"\1<amt>", str(why))
+    LOG.append(f"intent {cid} VOIDED (never transmitted): {_pub[:80]}")
     _release_claim(key, cid, "voided - never transmitted")
     return ok
 
