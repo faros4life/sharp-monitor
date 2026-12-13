@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 13, 8:10 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 10.
+Updated Sun Dec 13, 8:20 AM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 11.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 13 8:20AM | NCAAB | UCLA vs Washington | moneyline: UCLA | kalshi | $48k | -426 | ✅ prophetx |  | +0.0c |  | pending |
 | Dec 13 2:40AM | NCAAB | UCLA @ Washington | moneyline: UCLA (0) | novig | $27k | -413 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 13 2:40AM | NCAAB | LSU @ Houston | moneyline: HOU (0) | novig | $29k | -545 | ✅ kalshi |  | +0.5c |  | pending |
 | Dec 13 1:20AM | NCAAB | LSU vs Houston | moneyline: Houston | kalshi | $30k | -567 |  |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 5 1:10PM | NCAAB | Monmouth vs Lehigh: Point Total | total: Over 144.5 points | kalshi | $29k | -100 |  | ✅ | +0.0c | yes | W |
 | Dec 5 1:10PM | NCAAB | St. Thomas vs Bucknell: Spread | spread: St. Thomas wins by over 8.5 points | kalshi | $27k | -122 |  |  | +1.0c | yes | L |
 | Dec 5 1:10PM | NCAAB | Oakland vs IU Indy | moneyline: Oakland | kalshi | $46k | -127 | ✅ novig |  | +1.0c | yes | L |
-| Dec 5 1:05PM | NCAAB | Oakland vs IU Indy: Point Total | total: Over 154.5 points | kalshi | $64k | -108 |  |  | +3.0c | yes | W |
