@@ -37,6 +37,11 @@ import fair_replay as fr
 import hist_cache as hc
 
 FROM = datetime.fromisoformat(os.environ.get("REP_FROM", "") or "2026-11-03").replace(tzinfo=timezone.utc)
+# Dec 12 (Peter, 11:01 PM "Yes" - run more games): REP_TO bounds a batch so several batches can cover different date
+# windows; each entry is also printed as one CBBROW line (no stakes, no money) so the batches can be pooled. The method,
+# cells, cuts and the pre-registered bar are unchanged.
+TO = (datetime.fromisoformat(os.environ["REP_TO"]).replace(tzinfo=timezone.utc)
+      if (os.environ.get("REP_TO") or "").strip() else None)
 BUDGET_MIN = float(os.environ.get("REP_BUDGET_MIN", "") or "150")
 MAX_GAMES = int(os.environ.get("REP_MAX", "") or "100000")
 CUTS = (">=+1%", ">=+2%", ">=+3%")
@@ -85,7 +90,8 @@ def main():
     fx = fr.fixtures()
     todo = sorted(((cl.tp(f["start"]), fid, f) for fid, f in fx.items()
                    if f.get("lg") == "NCAAB" and cl.tp(f.get("start"))
-                   and FROM <= cl.tp(f["start"]) <= now - hc.FINAL_AFTER), key=lambda x: x[0], reverse=True)[:MAX_GAMES]
+                   and FROM <= cl.tp(f["start"]) <= min(now - hc.FINAL_AFTER, TO or now)),
+                  key=lambda x: x[0], reverse=True)[:MAX_GAMES]
     print(f"CBB OFF-LINE SCAN (pre-registered Dec 12): {len(todo)} finished NCAAB games from {FROM:%Y-%m-%d}; "
           f"budget {BUDGET_MIN:.0f} min")
     books = ["pinnacle"] + list(fr.VENUES)
@@ -111,6 +117,10 @@ def main():
             if x["view"] == "cut1" and x["cell"] in CUTS and (x.get("lead_min") or 0) >= MIN_LEAD:
                 x["result"] = fr.settle(x)
                 rows.append(x)
+                print("CBBROW " + json.dumps({k: x.get(k) for k in ("venue", "market", "cell", "entry_dec_after_fee",
+                                                                    "result", "close_fair", "clv_pct", "start_utc",
+                                                                    "fair_basis", "lead_min", "fixture", "side", "line",
+                                                                    "entry_am_after_fee", "edge_entry_pts")}, default=str))
         if (i + 1) % 50 == 0:
             print(f"  ... {i + 1} games read, {len(done)} with Pinnacle, {len(rows)} entries, "
                   f"{(datetime.now(timezone.utc) - now).total_seconds() / 60:.0f} min")

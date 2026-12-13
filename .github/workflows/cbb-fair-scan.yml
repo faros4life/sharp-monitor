@@ -9,12 +9,13 @@ on:
     inputs:
       rep_from: {required: false, type: string, default: "2026-11-03"}
       rep_max: {required: false, type: string, default: "100000"}
+      rep_to: {required: false, type: string, default: ""}
 
 permissions:
   contents: read
 
 concurrency:
-  group: cbb-fair-scan
+  group: cbb-fair-scan-${{ inputs.rep_to }}
   cancel-in-progress: false
 
 jobs:
@@ -46,6 +47,7 @@ jobs:
           HCACHE_THIN_READ_S: "15"
           REP_FROM: ${{ inputs.rep_from }}
           REP_MAX: ${{ inputs.rep_max }}
+          REP_TO: ${{ inputs.rep_to }}
           REP_BUDGET_MIN: "160"
           K12_MEM_CAP_GB: "12"
         run: python -u cbb_fair_scan.py
