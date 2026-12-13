@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 13, 9:22 AM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 105.
+Updated Sun Dec 13, 9:25 AM ET. This run: 2 new, 0 not confirmed, 1 pending. Open alerts: 107.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 13 9:25AM | NBA | Detroit Pistons @ Indiana Pacers | moneyline: IND (0) | novig | $33k | -113 |  |  | +0.0c |  | pending |
+| Dec 13 9:25AM | NBA | New Orleans vs Sacramento: Total Points | total: NOT Over 231.5 points | kalshi | $26k | -104 |  |  | +0.0c |  | pending |
 | Dec 13 9:15AM | NBA | Toronto vs Oklahoma City: Total Points | total: NOT Over 222.5 points | kalshi | $38k | -104 |  | ✅ | +0.0c |  | pending |
 | Dec 13 8:35AM | NFL | Buffalo Bills @ Green Bay Packers | spread: GB +2.5 (2.5) | novig | $43k | +106 |  |  | +0.0c |  | pending |
 | Dec 13 8:35AM | NFL | Pittsburgh vs Jacksonville: Total Points | total: Over 37.5 points | kalshi | $66k | -104 | ✅ novig,prophetx |  | +0.0c |  | pending |
@@ -35,11 +37,11 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 13 12:05AM | NFL | Buffalo Bills @ Green Bay Packers | moneyline: BUF (0) | novig | $50k | -135 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
 | Dec 12 11:55PM | NFL | Tampa Bay Buccaneers @ Baltimore Ravens | spread: TB +2.5 (-2.5) | novig | $47k | -102 | ✅ kalshi |  | +0.5c | yes | pending |
 | Dec 12 11:52PM | NFL | Kansas City Chiefs @ Cincinnati Bengals | spread: KC -2.5 (2.5) | novig | $26k | -104 |  |  | -0.5c | yes | pending |
-| Dec 12 11:44PM | NFL | Chicago Bears @ Miami Dolphins | spread: CHI -16.5 (16.5) | novig | $28k | -111 | ✅ kalshi |  | +0.0c | yes | pending |
+| Dec 12 11:44PM | NFL | Chicago Bears @ Miami Dolphins | spread: CHI -16.5 (16.5) | novig | $28k | -111 | ✅ kalshi |  | -0.5c | yes | pending |
 | Dec 12 11:42PM | NFL | Denver Broncos @ New York Jets | spread: NYJ +2.5 (2.5) | novig | $39k | +115 | ✅ kalshi | ❌ | -1.0c |  | pending |
 | Dec 12 11:15PM | NFL | Los Angeles Rams at San Francisco 49ers | spread: Los Angeles Rams +5.5 (+5.5) | prophetx | $36k | -103 | ✅ kalshi |  | +0.5c | yes | pending |
 | Dec 12 11:12PM | NHL | Columbus vs New York R | moneyline: New York R | kalshi | $30k | -138 |  |  | -2.0c | yes | pending |
-| Dec 12 10:30PM | NFL | Atlanta Falcons at Cleveland Browns | moneyline: Atlanta Falcons | prophetx | $25k | +154 |  |  | -0.9c | yes | pending |
+| Dec 12 10:30PM | NFL | Atlanta Falcons at Cleveland Browns | moneyline: Atlanta Falcons | prophetx | $25k | +154 |  |  | -0.6c | yes | pending |
 | Dec 12 10:30PM | NCAAF | South Dakota vs Tarleton St. | moneyline: South Dakota | kalshi | $70k | -163 |  |  | +1.0c | yes | W |
 | Dec 12 9:23PM | NFL | New Orleans vs Carolina: Spread | spread: Carolina wins by over 5.5 points | kalshi | $113k | -108 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 12 9:13PM | NHL | Vancouver vs Los Angeles: Spread | spread: Los Angeles wins by over 1.5 goals | kalshi | $50k | +108 |  |  | +0.0c | yes | L |
@@ -208,5 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 11 4:25PM | NCAAF | Navy vs Army | moneyline: Navy | kalshi | $105k | -144 | ✅ novig,prophetx |  | +2.0c |  | L |
 | Dec 11 4:05PM | NBA | Milwaukee vs Memphis | moneyline: Memphis | kalshi | $31k | -317 |  |  | -1.0c | yes | W |
 | Dec 11 3:25PM | NBA | San Antonio Spurs @ Boston Celtics | moneyline: BOS (0) | novig | $42k | +115 | ✅ kalshi,prophetx |  | -4.0c | yes | W |
-| Dec 11 2:34PM | NHL | New York Rangers @ Detroit Red Wings | moneyline: DET (0) | novig | $39k | -120 | ✅ kalshi,prophetx |  | +1.0c |  | L |
-| Dec 11 2:01PM | NBA | San Antonio vs Boston: Spread | spread: NOT San Antonio wins by over 2.5 points | kalshi | $59k | -104 | ✅ novig |  | -2.0c |  | W |
