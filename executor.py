@@ -2414,6 +2414,31 @@ def hr_snap_better(am):
     return -((-am) // 5) * 5 if am >= 0 else -((-am) // 5) * 5
 
 
+BM1_DECISIONS = "health/bm1_decisions.json"
+
+
+def bm1_decision(p, kind, why=""):
+    """Dec 14 (Peter: every BM1 alert ends in a play or a recorded valid reason; Muse's ruling): one line per BM1 outcome that
+    leaves NO order behind (manual / none / held), written at decision time to the private registry. Game, side, kind and the
+    reason only - no stakes, no balances. Never raises and never delays or blocks an alert."""
+    try:
+        k = derive_key(p)
+        if not k or not registry.enabled():
+            return False
+        cur, why_r = registry.read_json(BM1_DECISIONS)
+        if cur is None and why_r != "http 404":
+            return False                       # unreadable: never write over what we cannot see
+        items = (cur or {}).get("items") if isinstance((cur or {}).get("items"), dict) else {}
+        now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        items[k] = {"kind": kind, "why": str(why or "")[:140], "utc": now, "start_utc": p.get("start_utc") or ""}
+        if len(items) > 300:
+            for old in sorted(items, key=lambda x: items[x].get("utc", ""))[:len(items) - 300]:
+                items.pop(old, None)
+        return registry.put_json(BM1_DECISIONS, {"items": items, "updated_utc": now}, "BM1 decision")
+    except Exception:
+        return False
+
+
 def bm1_alert(p, kind, why="", r=None, status=None):
     """Peter, Dec 6 11:56: "alert me no matter what but make it clear when I need to manual play". Dec 7: every BM1
     alert leads with ALERT PRICE / FAIR PRICE / BEST AVAILABLE / STATUS (bm1_block)."""
@@ -2425,6 +2450,7 @@ def bm1_alert(p, kind, why="", r=None, status=None):
         p = dict(p, bm1_hr_price=hr)
     nm = str(p.get("bet") or "").split(" (")[0]
     game = f"{p.get('sport') or ''} {p.get('game') or ''}".strip()
+    bm1_decision(p, kind, why or str(status or ""))
     if kind in ("none", "held"):
         # Dec 13 (Peter "3": alert me with live plays no matter what, not ones I'm not supposed to play): a NO PLAY / bot-held
         # message asks nothing of him. Logged and counted (the caller's once-token is already spent), not pushed.
