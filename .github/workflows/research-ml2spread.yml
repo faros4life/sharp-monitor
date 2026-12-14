@@ -1,0 +1,35 @@
+name: research-ml2spread
+# Dec 14 research: CBB moneyline money -> spread on the shared R2 history. Units and counts only.
+on:
+  workflow_dispatch:
+    inputs:
+      from: {required: false, type: string, default: "2024-11-15"}
+      to: {required: false, type: string, default: "2025-02-14"}
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q boto3 cryptography
+      - run: python3 -u research_ml2spread.py
+        env:
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          BC_FROM: ${{ inputs.from }}
+          BC_TO: ${{ inputs.to }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ml2spread-${{ github.run_id }}
+          path: research/
+          if-no-files-found: ignore
