@@ -113,16 +113,20 @@ def play_units(am, res):
     return (win if res == "W" else -risk if res == "L" else 0.0), risk
 
 
+def pin_has_total(h, start, tmids):
+    """True if Pinnacle has ANY totals market with a tick before the start (the game is then out of the population)."""
+    pin = cl.book_markets(h, "pinnacle")
+    for mid, hcap, outs in tmids:
+        for o in ((pin.get(mid) or {}).get("outcomes") or {}).values():
+            if any(x[0] < start for x in fr.series(o)):
+                return True
+    return False
+
+
 def evaluate(fid, f, h, tmids, top25_alert, poll):
     """None (dropped, reason string) or a bet dict."""
     start = cl.tp(f["start"])
-    pin = cl.book_markets(h, "pinnacle")
-    pin_tot = False
-    for mid, hcap, outs in tmids:
-        if mid in pin and any(fr.series(o) for o in ((pin.get(mid) or {}).get("outcomes") or {}).values()):
-            if any(x[0] < start for o in ((pin.get(mid) or {}).get("outcomes") or {}).values() for x in fr.series(o)):
-                pin_tot = True
-    if pin_tot:
+    if pin_has_total(h, start, tmids):
         return "pinnacle_has_total"
     hrb = cl.book_markets(h, HR)
     if not any(mid in hrb for mid, _, _ in tmids):
@@ -267,9 +271,19 @@ def main():
     print(f"NCAAB finished games listed: {len(games)}; Top 25 poll available: {bool(poll)}")
     drop, bets = {}, []
     books = ["pinnacle", HR] + list(OTHERS)
-    for s, fid, f in games:
+    t_end = now + timedelta(minutes=float(os.environ.get("HR1NP_BUDGET_MIN", "") or "140"))
+    stopped, done = False, 0
+    for s_, fid, f in games:
+        if datetime.now(timezone.utc) > t_end:
+            stopped = True
+            break
         try:
-            h = hc.get_hist(fid, books, s)
+            h = hc.get_hist(fid, ["pinnacle"], s_)      # stage 1: one call; Pinnacle quoting a total ends it
+            if isinstance(h, dict) and not h.get("_error") and pin_has_total(h, s_, tmids):
+                drop["pinnacle_has_total"] = drop.get("pinnacle_has_total", 0) + 1
+                done += 1
+                continue
+            h = hc.get_hist(fid, books, s_)
         except Exception:
             drop["history_error"] = drop.get("history_error", 0) + 1
             continue
@@ -278,10 +292,20 @@ def main():
             continue
         tag = tags.get(f"{f.get('n2')} @ {f.get('n1')}".lower(), tags.get(f"{f.get('n1')} @ {f.get('n2')}".lower()))
         r = evaluate(fid, f, h, tmids, tag, poll)
+        done += 1
         if isinstance(r, str):
             drop[r] = drop.get(r, 0) + 1
         else:
             bets.append(r)
+        if done % 100 == 0:
+            print(f"progress: {done}/{len(games)} games, qualified {len(bets)}, minutes "
+                  f"{(datetime.now(timezone.utc) - now).total_seconds() / 60:.0f}", flush=True)
+    print(f"stage done: {done}/{len(games)} games, stopped_at_budget {stopped}", flush=True)
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+            fh.write(f"more={'1' if stopped else '0'}\n")
+    if stopped:
+        return 0        # the next chained run resumes from the saved cache; nothing is reported on a partial pass
     graded, ungraded = [], 0
     for b in bets:
         res = grade(b)

@@ -7,7 +7,8 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write   # frstore's encrypted backup release
+  actions: write    # chain the next run
 
 concurrency:
   group: hr1-nopin-test
@@ -31,6 +32,7 @@ jobs:
           HCACHE_DIR: frcache
         run: python -u frstore.py restore --mode full
       - name: HR1 without Pinnacle (private email)
+        id: rep
         env:
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
@@ -41,4 +43,20 @@ jobs:
           TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
           HCACHE_DIR: frcache
           HCACHE_THIN_S: "0"
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          FRSTORE: "1"
+          HR1NP_BUDGET_MIN: "130"
         run: python -u hr1_nopin_test.py
+      - name: Save to permanent storage, even if the run was stopped
+        if: always()
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+          HCACHE_DIR: frcache
+        run: python -u frstore.py save
+      - name: Start the next run (only if games remain)
+        if: success() && steps.rep.outputs.more == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run hr1-nopin-test.yml --repo "${{ github.repository }}" --ref main
