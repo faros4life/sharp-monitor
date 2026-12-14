@@ -249,6 +249,9 @@ try:
     for _st in ("to_bot", "held_same_side", "held_other_side", "holds_unreadable", "cap", "below_fair"):
         _sent.clear()
         bm.push(_r, _st)
+        if bm.NOTE[_st][0] == "none":   # Dec 13 (Peter): NO PLAY asks nothing of him - logged, not pushed
+            ck(f"{_st}: NO PLAY is not pushed", len(_sent), 0)
+            continue
         ck(f"{_st}: one phone alert, live, headline names the game and leads with the status heading",
            (len(_sent), _sent[0][3], _r["game"] in _sent[0][1], _sent[0][1].startswith(bm.HEAD[bm.NOTE[_st][0]])),
            (1, True, True, True))
