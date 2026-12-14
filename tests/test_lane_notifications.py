@@ -147,8 +147,8 @@ for store, gate, lim, nm in ((ex.BOARD, ex.board_gate, ex.BOARD_DAILY_RISK, "Boa
     store.update(risk=lim - 0.01, keys=set(), known=True)
     ck(f"{nm} allows the last cent of headroom", gate(0.01, "k")[0] is True)
     store.update(risk=0.0, keys=set(), known=False)
-ck("units: Phase 1 $300, Board v3 $200, R1 $200",
-   (ex.LIVE_UNIT, ex.BOARD_UNIT, ex.R1_UNIT) == (300.0, 200.0, 200.0))
+ck("units: Phase 1 $100 (Dec 14), Board v3 $200, R1 $200",
+   (ex.LIVE_UNIT, ex.BOARD_UNIT, ex.R1_UNIT) == (100.0, 200.0, 200.0))
 ck("caps: 10 plays each for the new lanes", ex.BOARD_MAX_PLAYS == 10 and ex.R1_MAX_PLAYS == 10)
 ck("both new lanes default OFF", ex.BOARD_LIVE is False and ex.R1_LIVE is False)
 

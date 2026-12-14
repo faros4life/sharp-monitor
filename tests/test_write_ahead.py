@@ -222,7 +222,7 @@ ck("5. the intent resolution uses a subject-only IMAP search, not a paid API",
 
 # ---------------------------------------------------------------- unchanged rules and sizing
 ex.send, ex.tg, ex.intent_readable = _send, _tg, _rb
-ck("unit still $200 board / $300 lane 1", ex.BOARD_UNIT == 200.0 and ex.LIVE_UNIT == 300.0)
+ck("unit $200 board / $100 lane 1 (Dec 14)", ex.BOARD_UNIT == 200.0 and ex.LIVE_UNIT == 100.0)
 ck("10 plays, $2,000, 15 min", ex.BOARD_MAX_PLAYS == 10 and ex.BOARD_DAILY_RISK == 2000.0
    and ex.BOARD_CONFIRM_MIN == 15)
 ck("prophetx+novig 2c", ex.TOL_BOOKS == ("prophetx", "novig") and ex.PX_TOL_CENTS == 2)

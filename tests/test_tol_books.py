@@ -146,7 +146,7 @@ ck("resting orders carry no worse-price allowance",
 ck("the board unit is still 200", ex.BOARD_UNIT == 200.0, repr(ex.BOARD_UNIT))
 ck("the board daily risk limit is still 2000", ex.BOARD_DAILY_RISK == 2000.0, repr(ex.BOARD_DAILY_RISK))
 ck("the board play cap is still 10", ex.BOARD_MAX_PLAYS == 10, repr(ex.BOARD_MAX_PLAYS))
-ck("Lane 1's unit is untouched", ex.LIVE_UNIT == 300.0, repr(ex.LIVE_UNIT))
+ck("Lane 1's unit is untouched", ex.LIVE_UNIT == 100.0, repr(ex.LIVE_UNIT))
 ck("the SKIP reason names the tolerated books, not just ProphetX",
    "'/'.join(TOL_BOOKS)" in src)
 

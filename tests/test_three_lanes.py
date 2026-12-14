@@ -31,7 +31,7 @@ ck("the switches are distinct env vars",
    "EXEC_R1_LIVE" in inspect.getsource(ex) and "EXEC_BOARD_LIVE" in inspect.getsource(ex))
 ck("R1 unit is $200", ex.R1_UNIT == 200.0)
 ck("Board v3 unit is $200", ex.BOARD_UNIT == 200.0)
-ck("Phase 1 unit is still $300", ex.LIVE_UNIT == 300.0)
+ck("Phase 1 unit is $100 (Dec 14)", ex.LIVE_UNIT == 100.0)
 ck("R1 cap is 10 plays/day", ex.R1_MAX_PLAYS == 10)
 ck("R1 daily risk limit is $2,000", ex.R1_DAILY_RISK == 2000.0)
 ck("Board v3 cap and limit unchanged", ex.BOARD_MAX_PLAYS == 10 and ex.BOARD_DAILY_RISK == 2000.0)
@@ -42,10 +42,10 @@ for store, nm in ((ex.R1, "R1"), (ex.BOARD, "Board v3")):
 # ---------------------------------------------------------------- sizing is per lane
 ck("unit_for routes r1 to $200", ex.unit_for("r1") == 200.0)
 ck("unit_for routes board to $200", ex.unit_for("board") == 200.0)
-ck("unit_for routes everything else to $300", ex.unit_for(None) == 300.0 and ex.unit_for("rules") == 300.0)
+ck("unit_for routes everything else to $100", ex.unit_for(None) == 100.0 and ex.unit_for("rules") == 100.0)
 ck("R1 $200-to-win at -110 risks $220", ex.live_stake(-110, ex.R1_UNIT) == (220.0, 200.0))
 ck("R1 risks $200 at +140", ex.live_stake(140, ex.R1_UNIT) == (200.0, 280.0))
-ck("Phase 1 sizing is untouched by the new lane", ex.live_stake(-110, ex.LIVE_UNIT) == (330.0, 300.0))
+ck("Phase 1 sizing is untouched by the new lane", ex.live_stake(-110, ex.LIVE_UNIT) == (110.0, 100.0))
 
 # ---------------------------------------------------------------- each lane's own gate fails closed
 ex.R1.update(risk=0.0, keys=set(), known=False)

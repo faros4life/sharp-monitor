@@ -98,7 +98,7 @@ ck("the cache is cleared BEFORE any play is evaluated",
    mb.index('MD["c"].clear()') < mb.index("evaluate(p, now"))
 
 # ---------------------------------------------------------------- nothing about betting moved
-ck("units unchanged", (ex.LIVE_UNIT, ex.BOARD_UNIT, ex.R1_UNIT) == (300.0, 200.0, 200.0))
+ck("units unchanged", (ex.LIVE_UNIT, ex.BOARD_UNIT, ex.R1_UNIT) == (100.0, 200.0, 200.0))
 ck("tolerance unchanged", ex.TOL_BOOKS == ("prophetx", "novig") and ex.PX_TOL_CENTS == 2)
 ck("cap unchanged", ex.CAP_LINE == -130)
 ck("limits unchanged", ex.BOARD_DAILY_RISK == 2000.0 and ex.R1_DAILY_RISK == 2000.0
