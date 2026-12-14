@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 14, 4:30 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 11.
+Updated Mon Dec 14, 4:40 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 11.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -11,11 +11,11 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 14 10:30AM | NCAAB | Queens University vs Sacred Heart: Spread | spread: NOT Queens University wins by over 7.5 points | kalshi | $38k | -122 |  |  | +1.0c |  | W |
-| Dec 14 9:30AM | NCAAB | Northwestern State @ UT Martin | moneyline: UTM (0) | novig | $26k | -413 |  |  | +0.0c |  | pending |
+| Dec 14 9:30AM | NCAAB | Northwestern State @ UT Martin | moneyline: UTM (0) | novig | $26k | -413 |  |  | +0.5c |  | pending |
 | Dec 14 9:30AM | NCAAB | Queens University @ Sacred Heart | moneyline: QUOC (0) | novig | $31k | -239 |  |  | +1.5c |  | W |
 | Dec 14 1:20AM | NCAAB | Northwestern St. vs Tennessee-Martin | moneyline: Tennessee | kalshi | $28k | -426 |  |  | -1.0c |  | pending |
-| Dec 14 1:20AM | NCAAB | McNeese vs Santa Clara | moneyline: Santa Clara | kalshi | $32k | -178 |  |  | -3.0c |  | pending |
-| Dec 14 1:20AM | NCAAB | California Baptist vs UC Davis | moneyline: UC Davis | kalshi | $29k | -150 |  |  | -2.0c |  | pending |
+| Dec 14 1:20AM | NCAAB | McNeese vs Santa Clara | moneyline: Santa Clara | kalshi | $32k | -178 |  |  | -4.0c |  | pending |
+| Dec 14 1:20AM | NCAAB | California Baptist vs UC Davis | moneyline: UC Davis | kalshi | $29k | -150 |  |  | -1.0c |  | pending |
 | Dec 13 3:40PM | NCAAB | Texas St. vs North Texas | moneyline: NOT Texas St. | kalshi | $52k | +163 |  | ❌ | +0.0c |  | L |
 | Dec 13 12:40PM | NCAAB | Radford vs Virginia Tech: Point Total | total: NOT Over 141.5 points | kalshi | $60k | -113 |  | ✅ | +0.0c |  | W |
 | Dec 13 12:30PM | NCAAB | Pepperdine vs Sacramento St. | moneyline: Pepperdine | kalshi | $51k | -163 |  | ❌ | +0.0c |  | W |
