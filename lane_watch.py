@@ -490,14 +490,21 @@ def k12_manual(now, odds, rows, holds, sent, k12_select=None):
                 else "$25k+ of moneyline money on each of Kalshi, Novig and ProphetX"
                 + (f" (tier T{tier})" if tier else ""))
         mkt = "puck line" if lg == "NHL" else "spread"
-        body = (f"12K v2 {lgt}: {name} ({x.get('game')}, {when}) - {trig}. NO BID YET: "
+        ver = "v3" if x.get("k12_v3") else "v2"   # Dec 14: v3 is live for NFL
+        if x.get("k12_v3"):
+            try:
+                import executor as _ex3
+                trig += f"; v3 top-third money: {_ex3.k12_v3_label(x.get('k12_v3_ranks'))}"
+            except Exception:
+                pass
+        body = (f"12K {ver} {lgt}: {name} ({x.get('game')}, {when}) - {trig}. NO BID YET: "
                 f"{x.get('k12_fair_why') or 'no Pinnacle fair'}. The bot keeps checking and bids at Pinnacle fair on its own "
                 f"once Pinnacle posts the {mkt} (until 30 min before start) - nothing to do.\n{mkt.capitalize()} now: "
                 + (" | ".join(quotes) if quotes else "not on the odds screen yet")
                 + (f"\nPinnacle fair: {fair[0]:+g} {int(fair[1]):+d}" if fair else "")
-                + "\n12K v2 unit: $100 (risk $100 at plus money, to win $100 at minus money)."
+                + f"\n12K {ver} unit: $100 (risk $100 at plus money, to win $100 at minus money)."
                 + (f"\nYou already hold: {'; '.join(held)}." if held else ""))
-        msgs.append((f"12K v2 {lgt} - WAITING FOR PINNACLE", body))
+        msgs.append((f"12K {ver} {lgt} - WAITING FOR PINNACLE", body))
     return msgs, keys[-60:]
 
 

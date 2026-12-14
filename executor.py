@@ -1466,6 +1466,13 @@ def k12_v3_ranks(x, prior):
     return False, "v3: no exchange's money in its own top third", ranks
 
 
+def k12_v3_label(ranks):
+    """'Kalshi top 21%' style text for the books in their own top third (Telegram/reason wording, Dec 14)."""
+    nm = {"kalshi": "Kalshi", "novig": "Novig", "prophetx": "ProphetX"}
+    r = {b: v for b, v in (ranks or {}).items() if v is not None and v >= K12_V3_TOP - 1e-9}
+    return ", ".join(f"{nm.get(b, b)} top {max(1, round(100 * (1 - v)))}%" for b, v in sorted(r.items(), key=lambda kv: -kv[1])) or "-"
+
+
 def k12_band(lead_min):
     """The band a first print's lead falls in, for band-by-band grading (Dec 6 ruling)."""
     h = (lead_min or 0) / 60.0
@@ -1845,7 +1852,8 @@ def k12_select(rows, now, odds=None):
             if tier is None or fr is None:
                 skipped += 1
                 K12_SKIPS[K12_MISS] += 1
-                K12_MISSES.append(dict(x, k12_fair_why=fwhy if fr is None else "below tier 1"))
+                K12_MISSES.append(dict(x, k12_fair_why=fwhy if fr is None else "below tier 1",
+                                       **({"k12_v3": True, "k12_v3_ranks": ranks3} if ranks3 is not None else {})))
                 continue
             out.append(dict(fr, k12_lead_min=round(lead, 1), k12_trigger_utc=x.get("alerted_utc"),
                             k12_spread_source="Pinnacle main spread (12K v2)", k12_v2=True, k12_tier=tier,
@@ -1950,10 +1958,13 @@ def k12_plays(now):
              # Dec 11: 12K v2 - tier and the WHOLE position's to-win (take half + rest half)
              "k12_v2": bool(x.get("k12_v2")), "k12_tier": x.get("k12_tier"), "k12_unit": x.get("k12_unit"),
              "k12_fair_utc": x.get("k12_fair_utc")}   # Dec 12: when the Pinnacle quote was read - checked again at the bid
+        if x.get("k12_v3"):   # Dec 14: v3 on the Telegram tag and reason
+            p.update(k12_v3=True, k12_v3_ranks=x.get("k12_v3_ranks"))
         if x.get("k12_v2"):
             _trig = ("NHL, any moneyline money alert" if str(x.get("league")).upper() == "NHL"
-                     else f"NFL tier {x.get('k12_tier')}, money on every book at or above the tier bar")
-            p["rules"] = dict(p["rules"], reason=(f"12K v2 ({_trig}, first print 4-48h out): Pinnacle main spread, to win "
+                     else f"NFL tier {x.get('k12_tier')}, money on every book at or above the tier bar"
+                     + (f"; v3 top-third money: {k12_v3_label(x.get('k12_v3_ranks'))}" if x.get("k12_v3") else ""))
+            p["rules"] = dict(p["rules"], reason=(f"12K {'v3' if x.get('k12_v3') else 'v2'} ({_trig}, first print 4-48h out): Pinnacle main spread, to win "
                                                   f"${float(x.get('k12_unit') or 0):,.0f} - "
                                                   + ("all of it resting at fair (rest-only)"
                                                      if (str(x.get("league")).upper() == "NHL" or K12_V2_NFL_MODE == "rest_only") else
@@ -3365,7 +3376,7 @@ def lane_report(results):
             ("12k", "12K (NFL three-book ML depth)", K12_UNIT, K12_MAX_PLAYS, K12_DAILY_RISK, K12, K12_LIVE),
             ("bm1", "BM1 (Board + Move, fair or better)", BM1_UNIT, BM1_MAX_PLAYS, BM1_DAILY_RISK, BM1, BM1_LIVE)):
         if lane == "12k" and K12_V2:
-            name = "12K v2 NFL" + (" + NHL (caps shown are NFL's; NHL's are listed below)" if K12_NHL else "")
+            name = ("12K v3 NFL" if K12_V3 else "12K v2 NFL") + (" + NHL (caps shown are NFL's; NHL's are listed below)" if K12_NHL else "")
         rs = [r for r in results if (r.get("play") or {}).get("source") == lane
               or (lane == "rules" and (r.get("play") or {}).get("source") in (None, "muse", "rules"))]
         placed = [r for r in rs if ((r.get("live") or {}).get("order") or {}).get("status") == "placed"]
@@ -3457,7 +3468,7 @@ def lane_tag(r):
         return "[BOARD V4] "
     _p = (r or {}).get("play") or {}
     if lane == "12k" and _p.get("k12_v2"):   # Dec 12 (Peter: "I want to know if it will be t1 t2 t3. On the alert")
-        return "[12K v2 NHL] " if k12_league(_p) == "NHL" else f"[12K v2 NFL T{_p.get('k12_tier')}] "
+        return "[12K v2 NHL] " if k12_league(_p) == "NHL" else f"[12K {'v3' if _p.get('k12_v3') else 'v2'} NFL T{_p.get('k12_tier')}] "
     return f"[{LANE_NAME.get(lane, 'LANE 1')}] "
 
 
@@ -4983,7 +4994,7 @@ def src_tag(p):
             else "[R1] " if p.get("source") == "r1"
             else "[NCS] " if p.get("source") == "ncs"
             else "[DOGS] " if p.get("source") == "dogs"
-            else ((("[12K v2 NHL] " if k12_league(p) == "NHL" else f"[12K v2 NFL T{p.get('k12_tier')}] ") if p.get("k12_v2")
+            else ((("[12K v2 NHL] " if k12_league(p) == "NHL" else f"[12K {'v3' if p.get('k12_v3') else 'v2'} NFL T{p.get('k12_tier')}] ") if p.get("k12_v2")
                    else "[12K] ")) if p.get("source") == "12k"   # Nov 28: absent, a 12K push carried NO lane tag
             else "[BM1] " if p.get("source") == "bm1"
             else "[Lane 2 dry run] " if p.get("source") == "lane2"
