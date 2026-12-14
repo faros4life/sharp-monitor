@@ -1,6 +1,93 @@
 {
  "moves": [
   {
+   "alerted_utc": "2026-12-14T03:00:25Z",
+   "bar": false,
+   "best_price": 0.5148,
+   "best_price_book": "prophetx",
+   "book": "prophetx",
+   "close_price": 0.5098,
+   "clv_cents": 0.0,
+   "date": "2026-12-14",
+   "dir": "RAISE",
+   "ex_stats": null,
+   "first_play": false,
+   "game": "Queens University at Sacred Heart",
+   "key": "prophetx|{\"line\": 8.5, \"px_event\": 1704871286, \"px_market\": 223, \"side\": \"0\"}",
+   "lead_min": 780,
+   "league": "NCAAB",
+   "league_x": 0.04,
+   "line": -8.5,
+   "market": "spread",
+   "normal_4h": 14,
+   "now": 31,
+   "other_side_now": 32,
+   "paper_only": true,
+   "price": 0.5098,
+   "price_american": -104,
+   "ref": {
+    "line": 8.5,
+    "px_event": 1704871286,
+    "px_market": 223,
+    "side": "0"
+   },
+   "result": null,
+   "side": "Queens University",
+   "side_label": "Queens University -8.5 (-8.5)",
+   "side_raw": 0,
+   "start_utc": "2026-12-14T16:00:00Z",
+   "teams": [
+    "Queens University",
+    "Sacred Heart"
+   ],
+   "units_flat": null,
+   "x": 2.31
+  },
+  {
+   "alerted_utc": "2026-12-14T03:00:25Z",
+   "bar": false,
+   "best_price": 0.52,
+   "best_price_book": "novig",
+   "book": "novig",
+   "close_price": 0.52,
+   "clv_cents": 0.0,
+   "date": "2026-12-14",
+   "dir": "RAISE",
+   "ex_stats": {
+    "openInterest": 975.0,
+    "volume": 975.0
+   },
+   "first_play": true,
+   "game": "Denver @ Utah Tech",
+   "key": "novig|{\"market_id\": \"01a2717d-b790-7df1-b8cc-9aed38ca4416\", \"outcome_id\": \"01a2717d-b790-7df1-b8cc-9b0e646d2c51\"}",
+   "lead_min": 1380,
+   "league": "NCAAB",
+   "league_x": 1.6,
+   "line": 146.5,
+   "market": "total",
+   "normal_4h": 759,
+   "now": 1694,
+   "other_side_now": 1267,
+   "paper_only": true,
+   "price": 0.52,
+   "price_american": -108,
+   "ref": {
+    "market_id": "01a2717d-b790-7df1-b8cc-9aed38ca4416",
+    "outcome_id": "01a2717d-b790-7df1-b8cc-9b0e646d2c51"
+   },
+   "result": null,
+   "side": "UNDER",
+   "side_label": "Under 146.5 (146.5)",
+   "side_raw": "UNDER",
+   "start_utc": "2026-12-15T02:00:00Z",
+   "teams": [
+    "Denver",
+    "Utah Tech"
+   ],
+   "units_flat": null,
+   "x": 2.23
+  },
+  {
    "alerted_utc": "2026-12-14T02:50:17Z",
    "bar": true,
    "best_price": 0.5,
@@ -11,6 +98,10 @@
    "date": "2026-12-14",
    "dir": "DROP",
    "ex_stats": {
+    "openInterest": 200.0,
+    "volume": 200.0
+   },
+   "ex_stats_close": {
     "openInterest": 200.0,
     "volume": 200.0
    },
@@ -68,6 +159,8 @@
    "other_side_now": 660,
    "paper_only": true,
    "price": 0.5434,
+   "price_after_15m": 0.5375,
+   "price_after_15m_book": "kalshi",
    "price_american": -119,
    "ref": {
     "line": 165.5,
@@ -80,6 +173,7 @@
    "side_label": "over 165.5 (165.5)",
    "side_raw": "OVER",
    "start_utc": "2026-12-14T16:00:00Z",
+   "still_actionable": true,
    "teams": [
     "Queens University",
     "Sacred Heart"
@@ -93,8 +187,8 @@
    "best_price": 0.5001,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.495,
-   "clv_cents": 0.0,
+   "close_price": 0.4926,
+   "clv_cents": -0.2,
    "date": "2026-12-14",
    "dir": "RAISE",
    "ex_stats": null,
@@ -111,6 +205,8 @@
    "other_side_now": 858,
    "paper_only": true,
    "price": 0.495,
+   "price_after_15m": 0.4977,
+   "price_after_15m_book": "prophetx",
    "price_american": 102,
    "ref": {
     "line": 165.5,
@@ -123,6 +219,7 @@
    "side_label": "under 165.5 (165.5)",
    "side_raw": "UNDER",
    "start_utc": "2026-12-14T16:00:00Z",
+   "still_actionable": true,
    "teams": [
     "Queens University",
     "Sacred Heart"
@@ -163,6 +260,8 @@
    "other_side_now": 29519,
    "paper_only": true,
    "price": 0.6,
+   "price_after_15m": 0.608,
+   "price_after_15m_book": "prophetx",
    "price_american": -150,
    "ref": {
     "kalshi_side": "yes",
@@ -173,6 +272,7 @@
    "side_label": "UC Davis",
    "side_raw": 1,
    "start_utc": "2026-12-15T02:00:00Z",
+   "still_actionable": false,
    "teams": [
     "California Baptist",
     "UC Davis"
@@ -634,8 +734,8 @@
    "best_price": 0.43,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.43,
-   "clv_cents": 0.0,
+   "close_price": 0.435,
+   "clv_cents": 0.5,
    "date": "2026-12-14",
    "dir": "RAISE",
    "ex_stats": {
@@ -643,8 +743,8 @@
     "volume": 85574.0
    },
    "ex_stats_close": {
-    "openInterest": 828916.0,
-    "volume": 864431.0
+    "openInterest": 859816.0,
+    "volume": 895331.0
    },
    "first_play": false,
    "game": "Denver @ Utah Tech",
@@ -729,8 +829,8 @@
    "best_price": 0.39,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.455,
-   "clv_cents": -5.5,
+   "close_price": 0.46,
+   "clv_cents": -5.0,
    "date": "2026-12-14",
    "dir": "RAISE",
    "ex_stats": {
@@ -882,8 +982,8 @@
    "best_price": 0.515,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.515,
-   "clv_cents": 0.0,
+   "close_price": 0.525,
+   "clv_cents": 1.0,
    "date": "2026-12-14",
    "dir": "RAISE",
    "ex_stats": {
@@ -1241,8 +1341,8 @@
    "best_price": 0.5772,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.56,
-   "clv_cents": 0.0,
+   "close_price": 0.55,
+   "clv_cents": -1.0,
    "date": "2026-12-14",
    "dir": "RAISE",
    "ex_stats": {
@@ -1648,8 +1748,8 @@
    "best_price": 0.575,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.575,
-   "clv_cents": 0.0,
+   "close_price": 0.57,
+   "clv_cents": -0.5,
    "date": "2026-12-14",
    "dir": "RAISE",
    "ex_stats": {
@@ -1811,9 +1911,9 @@
     "volume_fp": 185.33999999999997
    },
    "ex_stats_close": {
-    "open_interest_fp": 2255.44,
+    "open_interest_fp": 3348.44,
     "volume_24h_fp": 2158.75,
-    "volume_fp": 2268.75
+    "volume_fp": 3361.75
    },
    "first_play": false,
    "game": "Towson vs Howard",
@@ -1854,8 +1954,8 @@
    "best_price": 0.58,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.58,
-   "clv_cents": 0.0,
+   "close_price": 0.575,
+   "clv_cents": -0.5,
    "date": "2026-12-14",
    "dir": "RAISE",
    "ex_stats": {
@@ -1863,8 +1963,8 @@
     "volume": 60249.0
    },
    "ex_stats_close": {
-    "openInterest": 828916.0,
-    "volume": 864431.0
+    "openInterest": 859816.0,
+    "volume": 895331.0
    },
    "first_play": true,
    "game": "Denver @ Utah Tech",
@@ -2263,8 +2363,8 @@
    "best_price": 0.795,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.8,
-   "clv_cents": 0.5,
+   "close_price": 0.795,
+   "clv_cents": 0.0,
    "date": "2026-12-14",
    "dir": "RAISE",
    "ex_stats": {
@@ -2314,8 +2414,8 @@
    "best_price": 0.435,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.435,
-   "clv_cents": 0.0,
+   "close_price": 0.43,
+   "clv_cents": -0.5,
    "date": "2026-12-14",
    "dir": "RAISE",
    "ex_stats": {
@@ -2581,7 +2681,7 @@
    },
    "ex_stats_close": {
     "openInterest": 612906.0,
-    "volume": 656898.0
+    "volume": 664584.0
    },
    "first_play": false,
    "game": "Charleston @ Belmont",
@@ -2673,8 +2773,8 @@
    "best_price": 0.55,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.555,
-   "clv_cents": 0.5,
+   "close_price": 0.565,
+   "clv_cents": 1.5,
    "date": "2026-12-14",
    "dir": "RAISE",
    "ex_stats": {
@@ -3193,8 +3293,8 @@
    "best_price": 0.365,
    "best_price_book": "novig",
    "book": "kalshi",
-   "close_price": 0.35,
-   "clv_cents": 0.0,
+   "close_price": 0.36,
+   "clv_cents": 1.0,
    "date": "2026-12-14",
    "dir": "RAISE",
    "ex_stats": {
@@ -3613,7 +3713,7 @@
    },
    "ex_stats_close": {
     "openInterest": 612906.0,
-    "volume": 656898.0
+    "volume": 664584.0
    },
    "first_play": true,
    "game": "Charleston @ Belmont",
@@ -3804,8 +3904,8 @@
    "best_price": 0.465,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.43,
-   "clv_cents": -3.5,
+   "close_price": 0.435,
+   "clv_cents": -3.0,
    "date": "2026-12-14",
    "dir": "DROP",
    "ex_stats": {
@@ -3813,8 +3913,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 828916.0,
-    "volume": 864431.0
+    "openInterest": 859816.0,
+    "volume": 895331.0
    },
    "first_play": true,
    "game": "Denver @ Utah Tech",
@@ -4008,8 +4108,8 @@
    "best_price": 0.4874,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.35,
-   "clv_cents": -12.0,
+   "close_price": 0.29,
+   "clv_cents": -18.0,
    "date": "2026-12-14",
    "dir": "RAISE",
    "ex_stats": {
@@ -4417,8 +4517,8 @@
    "best_price": 0.56,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.545,
-   "clv_cents": -1.5,
+   "close_price": 0.535,
+   "clv_cents": -2.5,
    "date": "2026-12-14",
    "dir": "RAISE",
    "ex_stats": {
@@ -4519,8 +4619,8 @@
    "best_price": 0.565,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.58,
-   "clv_cents": 1.5,
+   "close_price": 0.575,
+   "clv_cents": 1.0,
    "date": "2026-12-14",
    "dir": "DROP",
    "ex_stats": {
@@ -4528,8 +4628,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 828916.0,
-    "volume": 864431.0
+    "openInterest": 859816.0,
+    "volume": 895331.0
    },
    "first_play": true,
    "game": "Denver @ Utah Tech",
@@ -4637,6 +4737,7 @@
    },
    "first_play": false,
    "game": "McNeese @ Loyola Marymount",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a26c40-278b-7121-b7f9-e7e0b5c1796f\", \"outcome_id\": \"01a26c40-278b-7121-b7f9-e803ec1c978c\"}",
    "lead_min": 250,
    "league": "NCAAB",
@@ -4655,8 +4756,9 @@
     "market_id": "01a26c40-278b-7121-b7f9-e7e0b5c1796f",
     "outcome_id": "01a26c40-278b-7121-b7f9-e803ec1c978c"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-14T03:00:25Z",
    "side": "McNeese",
    "side_label": "MCN -3.5 (3.5)",
    "side_raw": 0,
@@ -4666,7 +4768,7 @@
     "McNeese",
     "Loyola Marymount"
    ],
-   "units_flat": null,
+   "units_flat": 0.96,
    "x": 0.41
   },
   {
@@ -4685,9 +4787,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 789.74,
+    "open_interest_fp": 804.04,
     "volume_24h_fp": 871.42,
-    "volume_fp": 871.42
+    "volume_fp": 885.72
    },
    "first_play": true,
    "game": "Queens University vs Sacred Heart: Spread",
@@ -4738,9 +4840,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 789.74,
+    "open_interest_fp": 804.04,
     "volume_24h_fp": 871.42,
-    "volume_fp": 871.42
+    "volume_fp": 885.72
    },
    "first_play": true,
    "game": "Queens University vs Sacred Heart: Spread",
@@ -4868,6 +4970,7 @@
     "market_ticker": "KXNCAAMBTOTAL-26DEC13UCLAWASH-145"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "NOT Over 144.5 points",
    "side_raw": "UNDER",
@@ -4922,6 +5025,7 @@
     "market_ticker": "KXNCAAMBTOTAL-26DEC13UCLAWASH-145"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 144.5 points",
    "side_raw": "OVER",
@@ -5160,7 +5264,7 @@
    },
    "ex_stats_close": {
     "openInterest": 612906.0,
-    "volume": 656898.0
+    "volume": 664584.0
    },
    "first_play": true,
    "game": "Charleston @ Belmont",
@@ -5201,8 +5305,8 @@
    "best_price": 0.555,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.545,
-   "clv_cents": -1.0,
+   "close_price": 0.535,
+   "clv_cents": -2.0,
    "date": "2026-12-14",
    "dir": "DROP",
    "ex_stats": {
@@ -5280,6 +5384,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Washington",
    "side_label": "Washington",
    "side_raw": 1,
@@ -5356,6 +5461,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "McNeese at Loyola Marymount",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 4.0, \"px_event\": 1704870690, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 390,
    "league": "NCAAB",
@@ -5376,8 +5482,9 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-14T03:00:25Z",
    "side": "McNeese",
    "side_label": "McNeese -4 (-4)",
    "side_raw": 0,
@@ -5387,7 +5494,7 @@
     "McNeese",
     "Loyola Marymount"
    ],
-   "units_flat": null,
+   "units_flat": 0.95,
    "x": 4.41
   },
   {
@@ -5403,6 +5510,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "McNeese at Loyola Marymount",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 4.0, \"px_event\": 1704870690, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 390,
    "league": "NCAAB",
@@ -5423,8 +5531,9 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-14T03:00:25Z",
    "side": "Loyola Marymount",
    "side_label": "Loyola Marymount +4 (+4)",
    "side_raw": 1,
@@ -5434,7 +5543,7 @@
     "McNeese",
     "Loyola Marymount"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 3.68
   },
   {
@@ -5604,6 +5713,7 @@
    },
    "first_play": false,
    "game": "McNeese @ Loyola Marymount",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a26c40-278b-7121-b7f9-e8171c05b18e\", \"outcome_id\": \"01a26c40-278b-7121-b7f9-e839c8865f9a\"}",
    "lead_min": 400,
    "league": "NCAAB",
@@ -5620,8 +5730,9 @@
     "market_id": "01a26c40-278b-7121-b7f9-e8171c05b18e",
     "outcome_id": "01a26c40-278b-7121-b7f9-e839c8865f9a"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-14T03:00:25Z",
    "side": "McNeese",
    "side_label": "MCN -4.5 (4.5)",
    "side_raw": 0,
@@ -5630,7 +5741,7 @@
     "McNeese",
     "Loyola Marymount"
    ],
-   "units_flat": null,
+   "units_flat": 1.06,
    "x": 2.52
   },
   {
@@ -5649,6 +5760,7 @@
    },
    "first_play": false,
    "game": "McNeese @ Loyola Marymount",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a26c40-278b-7121-b7f9-e8171c05b18e\", \"outcome_id\": \"01a26c40-278b-7121-b7f9-e82f8e937cf1\"}",
    "lead_min": 400,
    "league": "NCAAB",
@@ -5665,8 +5777,9 @@
     "market_id": "01a26c40-278b-7121-b7f9-e8171c05b18e",
     "outcome_id": "01a26c40-278b-7121-b7f9-e82f8e937cf1"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-14T03:00:25Z",
    "side": "Loyola Marymount",
    "side_label": "Loyola Marymount +4.5 (4.5)",
    "side_raw": 1,
@@ -5675,7 +5788,7 @@
     "McNeese",
     "Loyola Marymount"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.72
   },
   {
@@ -6130,6 +6243,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UCLA",
    "side_label": "UCLA -9.5 (-9.5)",
    "side_raw": 0,
@@ -6176,6 +6290,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Washington",
    "side_label": "Washington +9.5 (+9.5)",
    "side_raw": 1,
@@ -6660,8 +6775,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 11525.0,
-    "volume": 11625.0
+    "openInterest": 15018.0,
+    "volume": 15118.0
    },
    "first_play": true,
    "game": "Kunanan Pantaratorn @ Jesse Delaney Qualification",
@@ -6763,7 +6878,7 @@
    },
    "ex_stats_close": {
     "openInterest": 612906.0,
-    "volume": 656898.0
+    "volume": 664584.0
    },
    "first_play": true,
    "game": "Charleston @ Belmont",
@@ -6962,6 +7077,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "McNeese at Loyola Marymount",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 144.5, \"px_event\": 1704870690, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 480,
    "league": "NCAAB",
@@ -6982,8 +7098,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-14T03:00:25Z",
    "side": "UNDER",
    "side_label": "under 144.5 (144.5)",
    "side_raw": "UNDER",
@@ -6993,7 +7110,7 @@
     "McNeese",
     "Loyola Marymount"
    ],
-   "units_flat": null,
+   "units_flat": 1.02,
    "x": 15.76
   },
   {
@@ -7374,6 +7491,7 @@
    },
    "first_play": false,
    "game": "McNeese @ Loyola Marymount",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a26c40-278b-7121-b7f9-e8dff2a90bcd\", \"outcome_id\": \"01a26c40-278b-7121-b7f9-e8e9c0d9e1e8\"}",
    "lead_min": 500,
    "league": "NCAAB",
@@ -7392,8 +7510,9 @@
     "market_id": "01a26c40-278b-7121-b7f9-e8dff2a90bcd",
     "outcome_id": "01a26c40-278b-7121-b7f9-e8e9c0d9e1e8"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-14T03:00:25Z",
    "side": "OVER",
    "side_label": "Over 144.5 (144.5)",
    "side_raw": "OVER",
@@ -7403,7 +7522,7 @@
     "McNeese",
     "Loyola Marymount"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.05
   },
   {
@@ -8305,6 +8424,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Washington",
    "side_label": "Washington",
    "side_raw": 1,
@@ -9027,7 +9147,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 30,
+   "settle_tries": 31,
    "side": "Grambling",
    "side_label": "Grambling -5 (-5)",
    "side_raw": 1,
@@ -9053,6 +9173,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "McNeese at Loyola Marymount",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 145.5, \"px_event\": 1704870690, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 580,
    "league": "NCAAB",
@@ -9073,8 +9194,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-14T03:00:25Z",
    "side": "OVER",
    "side_label": "over 145.5 (145.5)",
    "side_raw": "OVER",
@@ -9084,7 +9206,7 @@
     "McNeese",
     "Loyola Marymount"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.35
   },
   {
@@ -9281,6 +9403,7 @@
     "market_ticker": "KXNCAAMBSPREAD-26DEC13UCLAWASH-UCLA10"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UCLA",
    "side_label": "UCLA wins by over 9.5 points",
    "side_raw": 0,
@@ -9361,6 +9484,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "McNeese at Loyola Marymount",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704870690, \"px_market\": 219, \"side\": \"1\"}",
    "lead_min": 580,
    "league": "NCAAB",
@@ -9381,8 +9505,9 @@
     "px_market": 219,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-14T03:00:25Z",
    "side": "Loyola Marymount",
    "side_label": "Loyola Marymount",
    "side_raw": 1,
@@ -9392,7 +9517,7 @@
     "McNeese",
     "Loyola Marymount"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.0
   },
   {
@@ -9459,6 +9584,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "McNeese at Loyola Marymount",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 145.5, \"px_event\": 1704870690, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 590,
    "league": "NCAAB",
@@ -9479,8 +9605,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-14T03:00:25Z",
    "side": "UNDER",
    "side_label": "under 145.5 (145.5)",
    "side_raw": "UNDER",
@@ -9490,7 +9617,7 @@
     "McNeese",
     "Loyola Marymount"
    ],
-   "units_flat": null,
+   "units_flat": 0.92,
    "x": 0.32
   },
   {
@@ -9772,7 +9899,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 30,
+   "settle_tries": 31,
    "side": "OVER",
    "side_label": "over 146.5 (146.5)",
    "side_raw": "OVER",
@@ -10084,7 +10211,7 @@
     "outcome_id": "01a26d77-d210-78f0-b776-4c4664a48afa"
    },
    "result": null,
-   "settle_tries": 30,
+   "settle_tries": 31,
    "side": "New Orleans",
    "side_label": "New Orleans +4.5 (-4.5)",
    "side_raw": 0,
@@ -10136,7 +10263,7 @@
     "outcome_id": "01a26d77-d210-78f0-b776-4c3e240be35f"
    },
    "result": null,
-   "settle_tries": 30,
+   "settle_tries": 31,
    "side": "Grambling",
    "side_label": "GRAM -4.5 (-4.5)",
    "side_raw": 1,
@@ -10365,6 +10492,7 @@
    },
    "first_play": false,
    "game": "McNeese @ Loyola Marymount",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a26c40-278b-7121-b7f9-e7e0b5c1796f\", \"outcome_id\": \"01a26c40-278b-7121-b7f9-e803ec1c978c\"}",
    "lead_min": 600,
    "league": "NCAAB",
@@ -10383,8 +10511,9 @@
     "market_id": "01a26c40-278b-7121-b7f9-e7e0b5c1796f",
     "outcome_id": "01a26c40-278b-7121-b7f9-e803ec1c978c"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-14T03:00:25Z",
    "side": "McNeese",
    "side_label": "MCN -3.5 (3.5)",
    "side_raw": 0,
@@ -10394,7 +10523,7 @@
     "McNeese",
     "Loyola Marymount"
    ],
-   "units_flat": null,
+   "units_flat": 0.9,
    "x": 7.22
   },
   {
@@ -11252,7 +11381,7 @@
     "outcome_id": "01a26bae-3fcc-7391-bcd6-a176a44c5d69"
    },
    "result": null,
-   "settle_tries": 36,
+   "settle_tries": 37,
    "side": "OVER",
    "side_label": "Over 131.5 (131.5)",
    "side_raw": "OVER",
@@ -11397,7 +11526,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 30,
+   "settle_tries": 31,
    "side": "New Orleans",
    "side_label": "New Orleans +5 (+5)",
    "side_raw": 0,
@@ -12944,7 +13073,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 36,
+   "settle_tries": 37,
    "side": "OVER",
    "side_label": "over 128.5 (128.5)",
    "side_raw": "OVER",
@@ -12991,7 +13120,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 36,
+   "settle_tries": 37,
    "side": "UNDER",
    "side_label": "under 128.5 (128.5)",
    "side_raw": "UNDER",
@@ -13494,6 +13623,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UCLA",
    "side_label": "UCLA",
    "side_raw": 0,
@@ -13687,7 +13817,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 30,
+   "settle_tries": 31,
    "side": "New Orleans",
    "side_label": "New Orleans",
    "side_raw": 0,
@@ -13734,7 +13864,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 30,
+   "settle_tries": 31,
    "side": "Grambling",
    "side_label": "Grambling",
    "side_raw": 1,
@@ -13958,6 +14088,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "McNeese at Loyola Marymount",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 3.0, \"px_event\": 1704870690, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 660,
    "league": "NCAAB",
@@ -13978,8 +14109,9 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-14T03:00:25Z",
    "side": "McNeese",
    "side_label": "McNeese -3 (-3)",
    "side_raw": 0,
@@ -13989,7 +14121,7 @@
     "McNeese",
     "Loyola Marymount"
    ],
-   "units_flat": null,
+   "units_flat": 0.64,
    "x": 2.57
   },
   {
@@ -14178,6 +14310,7 @@
     "outcome_id": "01a26c3a-b75b-7160-b364-774827303d59"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 145.5 (145.5)",
    "side_raw": "OVER",
@@ -14626,8 +14759,8 @@
    "best_price": 0.3761,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.37,
-   "clv_cents": -3.5,
+   "close_price": 0.365,
+   "clv_cents": -4.0,
    "date": "2026-12-14",
    "dir": "RAISE",
    "ex_stats": {
@@ -14684,6 +14817,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "McNeese at Loyola Marymount",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 142.5, \"px_event\": 1704870690, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 670,
    "league": "NCAAB",
@@ -14704,8 +14838,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-14T03:00:25Z",
    "side": "OVER",
    "side_label": "over 142.5 (142.5)",
    "side_raw": "OVER",
@@ -14715,7 +14850,7 @@
     "McNeese",
     "Loyola Marymount"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.04
   },
   {
@@ -14731,6 +14866,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "McNeese at Loyola Marymount",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 3.0, \"px_event\": 1704870690, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 670,
    "league": "NCAAB",
@@ -14751,8 +14887,9 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-14T03:00:25Z",
    "side": "Loyola Marymount",
    "side_label": "Loyola Marymount +3 (+3)",
    "side_raw": 1,
@@ -14762,7 +14899,7 @@
     "McNeese",
     "Loyola Marymount"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.02
   },
   {
@@ -14997,7 +15134,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 36,
+   "settle_tries": 37,
    "side": "American University",
    "side_label": "American University -12.5 (-12.5)",
    "side_raw": 0,
@@ -15044,7 +15181,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 36,
+   "settle_tries": 37,
    "side": "Maryland-Eastern Shore",
    "side_label": "Maryland-Eastern Shore +12.5 (+12.5)",
    "side_raw": 1,
@@ -15150,7 +15287,7 @@
     "outcome_id": "01a26d42-ca8e-7882-983b-1b091dc0572d"
    },
    "result": null,
-   "settle_tries": 36,
+   "settle_tries": 37,
    "side": "OVER",
    "side_label": "Over 136.5 (136.5)",
    "side_raw": "OVER",
@@ -15197,6 +15334,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UCLA",
    "side_label": "UCLA -9 (-9)",
    "side_raw": 0,
@@ -15648,7 +15786,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 36,
+   "settle_tries": 37,
    "side": "OVER",
    "side_label": "over 128.5 (128.5)",
    "side_raw": "OVER",
@@ -15749,7 +15887,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 36,
+   "settle_tries": 37,
    "side": "Maryland-Eastern Shore",
    "side_label": "Maryland-Eastern Shore +11.5 (+11.5)",
    "side_raw": 1,
@@ -15909,7 +16047,7 @@
     "outcome_id": "01a26be2-ac45-7bc2-8c3b-1ec40324f8ac"
    },
    "result": null,
-   "settle_tries": 30,
+   "settle_tries": 31,
    "side": "UNDER",
    "side_label": "Under 148.5 (148.5)",
    "side_raw": "UNDER",
@@ -16318,7 +16456,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 36,
+   "settle_tries": 37,
    "side": "American University",
    "side_label": "American University -11.5 (-11.5)",
    "side_raw": 0,
@@ -16365,7 +16503,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 36,
+   "settle_tries": 37,
    "side": "Maryland-Eastern Shore",
    "side_label": "Maryland-Eastern Shore +11.5 (+11.5)",
    "side_raw": 1,
@@ -16438,6 +16576,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "McNeese at Loyola Marymount",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 3.0, \"px_event\": 1704870690, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 770,
    "league": "NCAAB",
@@ -16458,8 +16597,9 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-14T03:00:25Z",
    "side": "Loyola Marymount",
    "side_label": "Loyola Marymount +3 (+3)",
    "side_raw": 1,
@@ -16469,7 +16609,7 @@
     "McNeese",
     "Loyola Marymount"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.13
   },
   {
@@ -16614,7 +16754,7 @@
     "outcome_id": "01a26bae-3fcc-7391-bcd6-a187863670d6"
    },
    "result": null,
-   "settle_tries": 36,
+   "settle_tries": 37,
    "side": "UNDER",
    "side_label": "Under 131.5 (131.5)",
    "side_raw": "UNDER",
@@ -16666,7 +16806,7 @@
     "outcome_id": "01a26bae-3fcc-7391-bcd6-a176a44c5d69"
    },
    "result": null,
-   "settle_tries": 36,
+   "settle_tries": 37,
    "side": "OVER",
    "side_label": "Over 131.5 (131.5)",
    "side_raw": "OVER",
@@ -17096,8 +17236,8 @@
    "best_price": 0.62,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.65,
-   "clv_cents": 3.0,
+   "close_price": 0.645,
+   "clv_cents": 2.5,
    "date": "2026-12-14",
    "dir": "RAISE",
    "ex_stats": {
@@ -17775,6 +17915,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "McNeese at Loyola Marymount",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 3.0, \"px_event\": 1704870690, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 800,
    "league": "NCAAB",
@@ -17795,8 +17936,9 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-14T03:00:25Z",
    "side": "McNeese",
    "side_label": "McNeese -3 (-3)",
    "side_raw": 0,
@@ -17806,7 +17948,7 @@
     "McNeese",
     "Loyola Marymount"
    ],
-   "units_flat": null,
+   "units_flat": 1.12,
    "x": 0.13
   },
   {
@@ -18041,6 +18183,7 @@
     "side": "OVER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "over 145.5 (145.5)",
    "side_raw": "OVER",
@@ -18087,6 +18230,7 @@
     "side": "UNDER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "under 145.5 (145.5)",
    "side_raw": "UNDER",
@@ -18133,6 +18277,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Washington",
    "side_label": "Washington +9 (+9)",
    "side_raw": 1,
@@ -18729,7 +18874,7 @@
     "outcome_id": "01a26e1b-6aab-7370-b36b-cb4702b5a672"
    },
    "result": null,
-   "settle_tries": 53,
+   "settle_tries": 54,
    "side": "Vitor Cunha 1st Qualifying Round",
    "side_label": "V. Cunha (0)",
    "side_raw": 1,
@@ -18755,6 +18900,7 @@
    "ex_stats": null,
    "first_play": true,
    "game": "McNeese at Loyola Marymount",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 142.5, \"px_event\": 1704870690, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 830,
    "league": "NCAAB",
@@ -18775,8 +18921,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-14T03:00:25Z",
    "side": "UNDER",
    "side_label": "under 142.5 (142.5)",
    "side_raw": "UNDER",
@@ -18786,7 +18933,7 @@
     "McNeese",
     "Loyola Marymount"
    ],
-   "units_flat": null,
+   "units_flat": 0.97,
    "x": 0.27
   },
   {
@@ -18823,7 +18970,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 36,
+   "settle_tries": 37,
    "side": "UNDER",
    "side_label": "under 128.5 (128.5)",
    "side_raw": "UNDER",
@@ -19269,6 +19416,7 @@
    },
    "first_play": false,
    "game": "McNeese @ Loyola Marymount",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a26c40-278b-7121-b7f9-e90019993c4f\", \"outcome_id\": \"01a26c40-278b-7121-b7f9-e92cfdb50bc2\"}",
    "lead_min": 850,
    "league": "NCAAB",
@@ -19287,8 +19435,9 @@
     "market_id": "01a26c40-278b-7121-b7f9-e90019993c4f",
     "outcome_id": "01a26c40-278b-7121-b7f9-e92cfdb50bc2"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-14T03:00:25Z",
    "side": "UNDER",
    "side_label": "Under 145.5 (145.5)",
    "side_raw": "UNDER",
@@ -19298,7 +19447,7 @@
     "McNeese",
     "Loyola Marymount"
    ],
-   "units_flat": null,
+   "units_flat": 0.85,
    "x": 3.2
   },
   {
@@ -19314,6 +19463,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "McNeese at Loyola Marymount",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704870690, \"px_market\": 219, \"side\": \"0\"}",
    "lead_min": 850,
    "league": "NCAAB",
@@ -19334,8 +19484,9 @@
     "px_market": 219,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-14T03:00:25Z",
    "side": "McNeese",
    "side_label": "McNeese",
    "side_raw": 0,
@@ -19345,7 +19496,7 @@
     "McNeese",
     "Loyola Marymount"
    ],
-   "units_flat": null,
+   "units_flat": 0.69,
    "x": 2.06
   },
   {
@@ -19733,7 +19884,7 @@
     "outcome_id": "01a26dc9-2bc2-78d0-952f-9fe535ead1cd"
    },
    "result": null,
-   "settle_tries": 55,
+   "settle_tries": 56,
    "side": "Lawrence Bataljin",
    "side_label": "L. Bataljin (0)",
    "side_raw": 0,
@@ -19785,7 +19936,7 @@
     "outcome_id": "01a26dc9-2a2c-7cb0-a3de-eb9b238750dc"
    },
    "result": null,
-   "settle_tries": 62,
+   "settle_tries": 63,
    "side": "Francisco Fontes D Amorim",
    "side_label": "F. Fontes D Amorim (0)",
    "side_raw": 0,
@@ -19837,7 +19988,7 @@
     "outcome_id": "01a26dc9-2a2c-7cb0-a3de-eb8b747e7adf"
    },
    "result": null,
-   "settle_tries": 62,
+   "settle_tries": 63,
    "side": "Victor Braga 1st Qualifying Round",
    "side_label": "V. Braga (0)",
    "side_raw": 1,
@@ -19889,7 +20040,7 @@
     "outcome_id": "01a26dc9-284e-7d51-bfaf-a7233595c42e"
    },
    "result": null,
-   "settle_tries": 69,
+   "settle_tries": 70,
    "side": "Glauco Pinheiro Da Cruz Junior",
    "side_label": "G. Pinheiro Da Cruz Junior (0)",
    "side_raw": 0,
@@ -19941,7 +20092,7 @@
     "outcome_id": "01a26dc9-284e-7d51-bfaf-a7125945843f"
    },
    "result": null,
-   "settle_tries": 69,
+   "settle_tries": 70,
    "side": "Bruno Malacarne 1st Qualifying Round",
    "side_label": "B. Malacarne (0)",
    "side_raw": 1,
@@ -19967,6 +20118,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "McNeese at Loyola Marymount",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 142.5, \"px_event\": 1704870690, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 890,
    "league": "NCAAB",
@@ -19987,8 +20139,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-14T03:00:25Z",
    "side": "UNDER",
    "side_label": "under 142.5 (142.5)",
    "side_raw": "UNDER",
@@ -19998,7 +20151,7 @@
     "McNeese",
     "Loyola Marymount"
    ],
-   "units_flat": null,
+   "units_flat": 0.98,
    "x": 3.77
   },
   {
@@ -20084,7 +20237,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 30,
+   "settle_tries": 31,
    "side": "UNDER",
    "side_label": "under 145.5 (145.5)",
    "side_raw": "UNDER",
@@ -20242,7 +20395,7 @@
     "outcome_id": "01a26e00-1821-7f03-aed9-69610d85d170"
    },
    "result": null,
-   "settle_tries": 50,
+   "settle_tries": 51,
    "side": "Pedro Liborio",
    "side_label": "P. Liborio (0)",
    "side_raw": 0,
@@ -20295,7 +20448,7 @@
     "outcome_id": "01a26e00-1821-7f03-aed9-695e95c50657"
    },
    "result": null,
-   "settle_tries": 50,
+   "settle_tries": 51,
    "side": "Santiago Lora 1st Qualifying Round",
    "side_label": "S. Lora (0)",
    "side_raw": 1,
@@ -20815,7 +20968,7 @@
     "outcome_id": "01a26dc9-2971-7893-a536-28b9421a5107"
    },
    "result": null,
-   "settle_tries": 62,
+   "settle_tries": 63,
    "side": "Kaue Noatto",
    "side_label": "K. Noatto (0)",
    "side_raw": 0,
@@ -20868,7 +21021,7 @@
     "outcome_id": "01a26dc9-2971-7893-a536-28a6ac8aced9"
    },
    "result": null,
-   "settle_tries": 62,
+   "settle_tries": 63,
    "side": "Vitor Costa Goncalves 1st Qualifying Round",
    "side_label": "V. Costa Goncalves (0)",
    "side_raw": 1,
@@ -21588,6 +21741,7 @@
    },
    "first_play": false,
    "game": "McNeese @ Loyola Marymount",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a26c40-278b-7121-b7f9-e7e0b5c1796f\", \"outcome_id\": \"01a26c40-278b-7121-b7f9-e7f7fa47e6a1\"}",
    "lead_min": 940,
    "league": "NCAAB",
@@ -21606,8 +21760,9 @@
     "market_id": "01a26c40-278b-7121-b7f9-e7e0b5c1796f",
     "outcome_id": "01a26c40-278b-7121-b7f9-e7f7fa47e6a1"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-14T03:00:25Z",
    "side": "Loyola Marymount",
    "side_label": "Loyola Marymount +3.5 (3.5)",
    "side_raw": 1,
@@ -21617,7 +21772,7 @@
     "McNeese",
     "Loyola Marymount"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.02
   },
   {
@@ -21713,7 +21868,7 @@
     "outcome_id": "01a26bae-45db-7b11-a684-288191962de1"
    },
    "result": null,
-   "settle_tries": 36,
+   "settle_tries": 37,
    "side": "UMES +9.5 (9.5)",
    "side_label": "UMES +9.5 (9.5)",
    "side_raw": null,
@@ -22039,7 +22194,7 @@
     "outcome_id": "01a26dc9-2bc2-78d0-952f-9fde1bfd8d3c"
    },
    "result": null,
-   "settle_tries": 55,
+   "settle_tries": 56,
    "side": "Breno Braga 1st Qualifying Round",
    "side_label": "B. Braga (0)",
    "side_raw": 1,
@@ -22091,7 +22246,7 @@
     "outcome_id": "01a26dc9-1c5a-7771-b9be-e7c50e961581"
    },
    "result": null,
-   "settle_tries": 69,
+   "settle_tries": 70,
    "side": "Davi Oliveira Da Silva 1st Qualifying Round",
    "side_label": "D. Oliveira Da Silva (0)",
    "side_raw": 1,
@@ -22173,6 +22328,7 @@
    },
    "first_play": false,
    "game": "McNeese @ Loyola Marymount",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a26c40-278b-7121-b7f9-e90019993c4f\", \"outcome_id\": \"01a26c40-278b-7121-b7f9-e91e963c6fa0\"}",
    "lead_min": 950,
    "league": "NCAAB",
@@ -22191,8 +22347,9 @@
     "market_id": "01a26c40-278b-7121-b7f9-e90019993c4f",
     "outcome_id": "01a26c40-278b-7121-b7f9-e91e963c6fa0"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-14T03:00:25Z",
    "side": "OVER",
    "side_label": "Over 145.5 (145.5)",
    "side_raw": "OVER",
@@ -22202,7 +22359,7 @@
     "McNeese",
     "Loyola Marymount"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 4.03
   },
   {
@@ -23716,7 +23873,7 @@
     "outcome_id": "01a26bb5-c47f-7ed3-b25f-1245732e795f"
    },
    "result": null,
-   "settle_tries": 66,
+   "settle_tries": 67,
    "side": "Arthur Cazaux Finals",
    "side_label": "A. Cazaux (0)",
    "side_raw": 1,
@@ -23763,6 +23920,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UCLA",
    "side_label": "UCLA -9 (-9)",
    "side_raw": 0,
@@ -23809,6 +23967,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Washington",
    "side_label": "Washington +9 (+9)",
    "side_raw": 1,
@@ -24375,7 +24534,7 @@
     "outcome_id": "01a26be2-ac45-7bc2-8c3b-1e909b5e2a41"
    },
    "result": null,
-   "settle_tries": 30,
+   "settle_tries": 31,
    "side": "UNDER",
    "side_label": "Under 147.5 (147.5)",
    "side_raw": "UNDER",
@@ -24427,7 +24586,7 @@
     "outcome_id": "01a26be2-ac45-7bc2-8c3b-1e8cecfcf594"
    },
    "result": null,
-   "settle_tries": 30,
+   "settle_tries": 31,
    "side": "OVER",
    "side_label": "Over 147.5 (147.5)",
    "side_raw": "OVER",
@@ -24855,6 +25014,7 @@
     "side": "OVER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "over 145 (145)",
    "side_raw": "OVER",
@@ -24901,6 +25061,7 @@
     "side": "UNDER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "under 145 (145)",
    "side_raw": "UNDER",
@@ -26724,6 +26885,7 @@
    },
    "first_play": false,
    "game": "McNeese @ Loyola Marymount",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a26c40-278b-7121-b7f9-e7b8a6c76968\", \"outcome_id\": \"01a26c40-278b-7121-b7f9-e7c06b51f20e\"}",
    "lead_min": 1010,
    "league": "NCAAB",
@@ -26740,8 +26902,9 @@
     "market_id": "01a26c40-278b-7121-b7f9-e7b8a6c76968",
     "outcome_id": "01a26c40-278b-7121-b7f9-e7c06b51f20e"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-14T03:00:25Z",
    "side": "Loyola Marymount",
    "side_label": "Loyola Marymount +1.5 (1.5)",
    "side_raw": 1,
@@ -26750,7 +26913,7 @@
     "McNeese",
     "Loyola Marymount"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.24
   },
   {
@@ -27377,6 +27540,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "McNeese at Loyola Marymount",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704870690, \"px_market\": 219, \"side\": \"0\"}",
    "lead_min": 1020,
    "league": "NCAAB",
@@ -27397,8 +27561,9 @@
     "px_market": 219,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-14T03:00:25Z",
    "side": "McNeese",
    "side_label": "McNeese",
    "side_raw": 0,
@@ -27408,7 +27573,7 @@
     "McNeese",
     "Loyola Marymount"
    ],
-   "units_flat": null,
+   "units_flat": 0.69,
    "x": 0.49
   },
   {
@@ -28196,7 +28361,7 @@
     "outcome_id": "01a26d5b-0edd-7911-b4b9-f50ae57c9c50"
    },
    "result": null,
-   "settle_tries": 57,
+   "settle_tries": 58,
    "side": "Luis Carlos Alvarez Finals",
    "side_label": "L. Alvarez (0)",
    "side_raw": 1,
@@ -28249,7 +28414,7 @@
     "outcome_id": "01a26c91-c1aa-7c21-bfe8-4cf7862c50b7"
    },
    "result": null,
-   "settle_tries": 68,
+   "settle_tries": 69,
    "side": "Andrea Colombo 1st Qualifying Round",
    "side_label": "A. Colombo (0)",
    "side_raw": 1,
@@ -28681,7 +28846,7 @@
     "outcome_id": "01a26bae-45db-7b11-a684-285e67ff6126"
    },
    "result": null,
-   "settle_tries": 36,
+   "settle_tries": 37,
    "side": "UMES +12.5 (12.5)",
    "side_label": "UMES +12.5 (12.5)",
    "side_raw": null,
@@ -29779,7 +29944,7 @@
     "outcome_id": "01a26c91-bfe4-7ef0-805f-7d7f15bb1d8d"
    },
    "result": null,
-   "settle_tries": 82,
+   "settle_tries": 83,
    "side": "Arthur Bouquier",
    "side_label": "A. Bouquier (0)",
    "side_raw": 0,
@@ -29808,6 +29973,7 @@
    },
    "first_play": false,
    "game": "McNeese @ Loyola Marymount",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a26d27-c8d7-7ad1-8a6f-195718bd1c08\", \"outcome_id\": \"01a26d27-c8d7-7ad1-8a6f-197d1bde1963\"}",
    "lead_min": 1070,
    "league": "NCAAB",
@@ -29824,8 +29990,9 @@
     "market_id": "01a26d27-c8d7-7ad1-8a6f-195718bd1c08",
     "outcome_id": "01a26d27-c8d7-7ad1-8a6f-197d1bde1963"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-14T03:00:25Z",
    "side": "UNDER",
    "side_label": "Under 142.5 (142.5)",
    "side_raw": "UNDER",
@@ -29834,7 +30001,7 @@
     "McNeese",
     "Loyola Marymount"
    ],
-   "units_flat": null,
+   "units_flat": 0.98,
    "x": 2.06
   },
   {
@@ -29853,6 +30020,7 @@
    },
    "first_play": false,
    "game": "McNeese @ Loyola Marymount",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a26d27-c8d7-7ad1-8a6f-195718bd1c08\", \"outcome_id\": \"01a26d27-c8d7-7ad1-8a6f-19664eb3dea3\"}",
    "lead_min": 1070,
    "league": "NCAAB",
@@ -29869,8 +30037,9 @@
     "market_id": "01a26d27-c8d7-7ad1-8a6f-195718bd1c08",
     "outcome_id": "01a26d27-c8d7-7ad1-8a6f-19664eb3dea3"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-14T03:00:25Z",
    "side": "OVER",
    "side_label": "Over 142.5 (142.5)",
    "side_raw": "OVER",
@@ -29879,7 +30048,7 @@
     "McNeese",
     "Loyola Marymount"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.36
   },
   {
@@ -30252,7 +30421,7 @@
     "outcome_id": "01a26c91-c374-7262-b2a1-16798c758e13"
    },
    "result": null,
-   "settle_tries": 61,
+   "settle_tries": 62,
    "side": "Rocco Piatti",
    "side_label": "R. Piatti (0)",
    "side_raw": 0,
@@ -30305,7 +30474,7 @@
     "outcome_id": "01a26c91-c374-7262-b2a1-1661f8d1fc89"
    },
    "result": null,
-   "settle_tries": 61,
+   "settle_tries": 62,
    "side": "Yanaki Milev 1st Qualifying Round",
    "side_label": "Y. Milev (0)",
    "side_raw": 1,
@@ -30358,7 +30527,7 @@
     "outcome_id": "01a26c91-c3e4-7a81-b38a-440a1a758dd5"
    },
    "result": null,
-   "settle_tries": 61,
+   "settle_tries": 62,
    "side": "Giulio Perego",
    "side_label": "G. Perego (0)",
    "side_raw": 0,
@@ -30411,7 +30580,7 @@
     "outcome_id": "01a26c91-c3e4-7a81-b38a-43fb51386026"
    },
    "result": null,
-   "settle_tries": 61,
+   "settle_tries": 62,
    "side": "Cem Ilkel 1st Qualifying Round",
    "side_label": "C. Ilkel (0)",
    "side_raw": 1,
@@ -30464,7 +30633,7 @@
     "outcome_id": "01a26c91-c1aa-7c21-bfe8-4d042924283d"
    },
    "result": null,
-   "settle_tries": 68,
+   "settle_tries": 69,
    "side": "Benjamin Pietri",
    "side_label": "B. Pietri (0)",
    "side_raw": 0,
@@ -30517,7 +30686,7 @@
     "outcome_id": "01a26c91-c1e0-7f33-a228-ff5d416d9e1c"
    },
    "result": null,
-   "settle_tries": 68,
+   "settle_tries": 69,
    "side": "Aidan McHugh",
    "side_label": "A. McHugh (0)",
    "side_raw": 0,
@@ -30570,7 +30739,7 @@
     "outcome_id": "01a26c91-c1e0-7f33-a228-ff47b1180696"
    },
    "result": null,
-   "settle_tries": 68,
+   "settle_tries": 69,
    "side": "Oliver Bonding 1st Qualifying Round",
    "side_label": "O. Bonding (0)",
    "side_raw": 1,
@@ -30623,7 +30792,7 @@
     "outcome_id": "01a26c91-c05c-78d1-af10-e987dcfaacb2"
    },
    "result": null,
-   "settle_tries": 75,
+   "settle_tries": 76,
    "side": "Imanol Lopez Morillo",
    "side_label": "I. Lopez Morillo (0)",
    "side_raw": 0,
@@ -30676,7 +30845,7 @@
     "outcome_id": "01a26c91-c05c-78d1-af10-e972c74a6775"
    },
    "result": null,
-   "settle_tries": 75,
+   "settle_tries": 76,
    "side": "Loann Massard 1st Qualifying Round",
    "side_label": "L. Massard (0)",
    "side_raw": 1,
@@ -30729,7 +30898,7 @@
     "outcome_id": "01a26c91-c095-7170-ab33-b49564b8ba42"
    },
    "result": null,
-   "settle_tries": 75,
+   "settle_tries": 76,
    "side": "Matteo Sciahbasi",
    "side_label": "M. Sciahbasi (0)",
    "side_raw": 0,
@@ -30782,7 +30951,7 @@
     "outcome_id": "01a26c91-bfe4-7ef0-805f-7d6ec1fd3b48"
    },
    "result": null,
-   "settle_tries": 82,
+   "settle_tries": 83,
    "side": "Theo Papamalamis 1st Qualifying Round",
    "side_label": "T. Papamalamis (0)",
    "side_raw": 1,
@@ -30835,7 +31004,7 @@
     "outcome_id": "01a26c91-c01c-7ce0-94c9-c045eac3c66b"
    },
    "result": null,
-   "settle_tries": 82,
+   "settle_tries": 83,
    "side": "Jelle Sels 1st Qualifying Round",
    "side_label": "J. Sels (0)",
    "side_raw": 1,
@@ -31479,7 +31648,7 @@
     "outcome_id": "01a26c91-c01c-7ce0-94c9-c05586ba3223"
    },
    "result": null,
-   "settle_tries": 82,
+   "settle_tries": 83,
    "side": "Kai Wehnelt",
    "side_label": "K. Wehnelt (0)",
    "side_raw": 0,
@@ -31586,7 +31755,7 @@
     "outcome_id": "01a26d1a-c34c-7a90-95b1-b30a2a71f0ad"
    },
    "result": null,
-   "settle_tries": 86,
+   "settle_tries": 87,
    "side": "Liv Boulard",
    "side_label": "L. Boulard (0)",
    "side_raw": 0,
@@ -31619,6 +31788,7 @@
    },
    "first_play": false,
    "game": "McNeese @ Loyola Marymount",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a26c40-278b-7121-b7f9-e90019993c4f\", \"outcome_id\": \"01a26c40-278b-7121-b7f9-e91e963c6fa0\"}",
    "lead_min": 1140,
    "league": "NCAAB",
@@ -31637,8 +31807,9 @@
     "market_id": "01a26c40-278b-7121-b7f9-e90019993c4f",
     "outcome_id": "01a26c40-278b-7121-b7f9-e91e963c6fa0"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-14T03:00:25Z",
    "side": "OVER",
    "side_label": "Over 145.5 (145.5)",
    "side_raw": "OVER",
@@ -31648,7 +31819,7 @@
     "McNeese",
     "Loyola Marymount"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.3
   },
   {
@@ -31799,7 +31970,7 @@
     "outcome_id": "01a26c91-c095-7170-ab33-b48d181bba93"
    },
    "result": null,
-   "settle_tries": 75,
+   "settle_tries": 76,
    "side": "Leonardo Rossi 1st Qualifying Round",
    "side_label": "L. Rossi (0)",
    "side_raw": 1,
@@ -31959,7 +32130,7 @@
     "outcome_id": "01a261a0-8f1e-7b42-b797-4b8ddd0cf7ad"
    },
    "result": null,
-   "settle_tries": 30,
+   "settle_tries": 31,
    "side": "New Orleans",
    "side_label": "New Orleans (0)",
    "side_raw": 0,
@@ -32011,6 +32182,7 @@
     "outcome_id": "01a26c3a-b75b-7160-b364-789706263601"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Washington",
    "side_label": "WASH +9.5 (9.5)",
    "side_raw": 1,
@@ -32116,7 +32288,7 @@
     "outcome_id": "01a26bd1-4df9-72c0-a14c-3c05e4cccc7e"
    },
    "result": null,
-   "settle_tries": 66,
+   "settle_tries": 67,
    "side": "Oriol Roca",
    "side_label": "O. Roca-Batalla (0)",
    "side_raw": 1,
@@ -32168,7 +32340,7 @@
     "outcome_id": "01a26c91-be35-74f2-80c5-105ccae7eb93"
    },
    "result": null,
-   "settle_tries": 96,
+   "settle_tries": 97,
    "side": "Federico Iannaccone 1st Qualifying Round",
    "side_label": "F. Iannaccone (0)",
    "side_raw": 1,
@@ -32220,7 +32392,7 @@
     "outcome_id": "01a26bae-45db-7b11-a684-286e24b36aa7"
    },
    "result": null,
-   "settle_tries": 36,
+   "settle_tries": 37,
    "side": "American University",
    "side_label": "AMER -12.5 (12.5)",
    "side_raw": 0,
@@ -32429,7 +32601,7 @@
     "outcome_id": "01a26bb5-c47f-7ed3-b25f-125184c9be10"
    },
    "result": null,
-   "settle_tries": 66,
+   "settle_tries": 67,
    "side": "Johannus Monday",
    "side_label": "J. Monday (0)",
    "side_raw": 0,
@@ -32481,7 +32653,7 @@
     "outcome_id": "01a26bb5-c47f-7ed3-b25f-1245732e795f"
    },
    "result": null,
-   "settle_tries": 66,
+   "settle_tries": 67,
    "side": "Arthur Cazaux Finals",
    "side_label": "A. Cazaux (0)",
    "side_raw": 1,
@@ -32726,6 +32898,7 @@
    },
    "first_play": true,
    "game": "McNeese @ Loyola Marymount",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a26c40-278b-7121-b7f9-e8716d1ebd98\", \"outcome_id\": \"01a26c40-278b-7121-b7f9-e889a87bf4ce\"}",
    "lead_min": 1180,
    "league": "NCAAB",
@@ -32742,8 +32915,9 @@
     "market_id": "01a26c40-278b-7121-b7f9-e8716d1ebd98",
     "outcome_id": "01a26c40-278b-7121-b7f9-e889a87bf4ce"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-14T03:00:25Z",
    "side": "OVER",
    "side_label": "Over 146.5 (146.5)",
    "side_raw": "OVER",
@@ -32752,7 +32926,7 @@
     "McNeese",
     "Loyola Marymount"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.25
   },
   {
@@ -33180,6 +33354,7 @@
     "market_ticker": "KXNCAAMBGAME-26DEC13UCLAWASH-UCLA"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UCLA",
    "side_label": "UCLA",
    "side_raw": 0,
@@ -33322,6 +33497,7 @@
    },
    "first_play": true,
    "game": "McNeese @ Loyola Marymount",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a26c40-278b-7121-b7f9-e8716d1ebd98\", \"outcome_id\": \"01a26c40-278b-7121-b7f9-e889a87bf4ce\"}",
    "lead_min": 1220,
    "league": "NCAAB",
@@ -33340,8 +33516,9 @@
     "market_id": "01a26c40-278b-7121-b7f9-e8716d1ebd98",
     "outcome_id": "01a26c40-278b-7121-b7f9-e889a87bf4ce"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-14T03:00:25Z",
    "side": "OVER",
    "side_label": "Over 146.5 (146.5)",
    "side_raw": "OVER",
@@ -33351,7 +33528,7 @@
     "McNeese",
     "Loyola Marymount"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 18.97
   },
   {
@@ -33887,6 +34064,7 @@
     "outcome_id": "01a26c3a-b75b-7160-b364-78aa53d706ae"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UCLA",
    "side_label": "UCLA -9.5 (9.5)",
    "side_raw": 0,
@@ -34537,6 +34715,7 @@
     "outcome_id": "01a26c3a-b75b-7160-b364-7759e2a49776"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 145.5 (145.5)",
    "side_raw": "UNDER",
@@ -34588,6 +34767,7 @@
     "outcome_id": "01a26c3a-b75b-7160-b364-774827303d59"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 145.5 (145.5)",
    "side_raw": "OVER",
@@ -35186,7 +35366,7 @@
     "outcome_id": "01a26c91-c05c-78d1-af10-e972c74a6775"
    },
    "result": null,
-   "settle_tries": 75,
+   "settle_tries": 76,
    "side": "Loann Massard 1st Qualifying Round",
    "side_label": "L. Massard (0)",
    "side_raw": 1,
@@ -35219,6 +35399,7 @@
    },
    "first_play": false,
    "game": "McNeese @ Loyola Marymount",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a26c40-278b-7121-b7f9-e78e50125844\", \"outcome_id\": \"01a26c40-278b-7121-b7f9-e7a3c04dfd33\"}",
    "lead_min": 1260,
    "league": "NCAAB",
@@ -35237,8 +35418,9 @@
     "market_id": "01a26c40-278b-7121-b7f9-e78e50125844",
     "outcome_id": "01a26c40-278b-7121-b7f9-e7a3c04dfd33"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-14T03:00:25Z",
    "side": "McNeese",
    "side_label": "MCN -2.5 (2.5)",
    "side_raw": 0,
@@ -35248,7 +35430,7 @@
     "McNeese",
     "Loyola Marymount"
    ],
-   "units_flat": null,
+   "units_flat": 0.8,
    "x": 2.1
   },
   {
@@ -36081,7 +36263,7 @@
     "outcome_id": "01a26c91-c374-7262-b2a1-16798c758e13"
    },
    "result": null,
-   "settle_tries": 61,
+   "settle_tries": 62,
    "side": "Rocco Piatti",
    "side_label": "R. Piatti (0)",
    "side_raw": 0,
@@ -36134,7 +36316,7 @@
     "outcome_id": "01a26c91-c374-7262-b2a1-1661f8d1fc89"
    },
    "result": null,
-   "settle_tries": 61,
+   "settle_tries": 62,
    "side": "Yanaki Milev 1st Qualifying Round",
    "side_label": "Y. Milev (0)",
    "side_raw": 1,
@@ -36187,7 +36369,7 @@
     "outcome_id": "01a26c91-c3e4-7a81-b38a-440a1a758dd5"
    },
    "result": null,
-   "settle_tries": 61,
+   "settle_tries": 62,
    "side": "Giulio Perego",
    "side_label": "G. Perego (0)",
    "side_raw": 0,
@@ -36240,7 +36422,7 @@
     "outcome_id": "01a26c91-c3e4-7a81-b38a-43fb51386026"
    },
    "result": null,
-   "settle_tries": 61,
+   "settle_tries": 62,
    "side": "Cem Ilkel 1st Qualifying Round",
    "side_label": "C. Ilkel (0)",
    "side_raw": 1,
@@ -36292,7 +36474,7 @@
     "outcome_id": "01a26bb5-c47f-7ed3-b25f-125184c9be10"
    },
    "result": null,
-   "settle_tries": 66,
+   "settle_tries": 67,
    "side": "Johannus Monday",
    "side_label": "J. Monday (0)",
    "side_raw": 0,
@@ -36345,7 +36527,7 @@
     "outcome_id": "01a26c91-c1aa-7c21-bfe8-4d042924283d"
    },
    "result": null,
-   "settle_tries": 68,
+   "settle_tries": 69,
    "side": "Benjamin Pietri",
    "side_label": "B. Pietri (0)",
    "side_raw": 0,
@@ -36398,7 +36580,7 @@
     "outcome_id": "01a26c91-c1aa-7c21-bfe8-4cf7862c50b7"
    },
    "result": null,
-   "settle_tries": 68,
+   "settle_tries": 69,
    "side": "Andrea Colombo 1st Qualifying Round",
    "side_label": "A. Colombo (0)",
    "side_raw": 1,
@@ -36451,7 +36633,7 @@
     "outcome_id": "01a26c91-c1e0-7f33-a228-ff5d416d9e1c"
    },
    "result": null,
-   "settle_tries": 68,
+   "settle_tries": 69,
    "side": "Aidan McHugh",
    "side_label": "A. McHugh (0)",
    "side_raw": 0,
@@ -36504,7 +36686,7 @@
     "outcome_id": "01a26c91-c1e0-7f33-a228-ff47b1180696"
    },
    "result": null,
-   "settle_tries": 68,
+   "settle_tries": 69,
    "side": "Oliver Bonding 1st Qualifying Round",
    "side_label": "O. Bonding (0)",
    "side_raw": 1,
@@ -36557,7 +36739,7 @@
     "outcome_id": "01a26c91-c05c-78d1-af10-e987dcfaacb2"
    },
    "result": null,
-   "settle_tries": 75,
+   "settle_tries": 76,
    "side": "Imanol Lopez Morillo",
    "side_label": "I. Lopez Morillo (0)",
    "side_raw": 0,
@@ -36610,7 +36792,7 @@
     "outcome_id": "01a26c91-c095-7170-ab33-b49564b8ba42"
    },
    "result": null,
-   "settle_tries": 75,
+   "settle_tries": 76,
    "side": "Matteo Sciahbasi",
    "side_label": "M. Sciahbasi (0)",
    "side_raw": 0,
@@ -36663,7 +36845,7 @@
     "outcome_id": "01a26c91-c095-7170-ab33-b48d181bba93"
    },
    "result": null,
-   "settle_tries": 75,
+   "settle_tries": 76,
    "side": "Leonardo Rossi 1st Qualifying Round",
    "side_label": "L. Rossi (0)",
    "side_raw": 1,
@@ -36716,7 +36898,7 @@
     "outcome_id": "01a26c91-bfe4-7ef0-805f-7d7f15bb1d8d"
    },
    "result": null,
-   "settle_tries": 82,
+   "settle_tries": 83,
    "side": "Arthur Bouquier",
    "side_label": "A. Bouquier (0)",
    "side_raw": 0,
@@ -36769,7 +36951,7 @@
     "outcome_id": "01a26c91-c01c-7ce0-94c9-c05586ba3223"
    },
    "result": null,
-   "settle_tries": 82,
+   "settle_tries": 83,
    "side": "Kai Wehnelt",
    "side_label": "K. Wehnelt (0)",
    "side_raw": 0,
@@ -36822,7 +37004,7 @@
     "outcome_id": "01a26c91-c01c-7ce0-94c9-c045eac3c66b"
    },
    "result": null,
-   "settle_tries": 82,
+   "settle_tries": 83,
    "side": "Jelle Sels 1st Qualifying Round",
    "side_label": "J. Sels (0)",
    "side_raw": 1,
@@ -36874,7 +37056,7 @@
     "outcome_id": "01a26c91-bee5-78b1-b562-e2b813aee67d"
    },
    "result": null,
-   "settle_tries": 89,
+   "settle_tries": 90,
    "side": "William Mirarchi 1st Qualifying Round",
    "side_label": "W. Mirarchi (0)",
    "side_raw": 1,
@@ -36926,7 +37108,7 @@
     "outcome_id": "01a26c91-be35-74f2-80c5-1061744d6e95"
    },
    "result": null,
-   "settle_tries": 96,
+   "settle_tries": 97,
    "side": "Lorenzo Rottoli",
    "side_label": "L. Rottoli (0)",
    "side_raw": 0,
@@ -36978,7 +37160,7 @@
     "outcome_id": "01a26c91-be35-74f2-80c5-105ccae7eb93"
    },
    "result": null,
-   "settle_tries": 96,
+   "settle_tries": 97,
    "side": "Federico Iannaccone 1st Qualifying Round",
    "side_label": "F. Iannaccone (0)",
    "side_raw": 1,
@@ -37030,6 +37212,7 @@
     "outcome_id": "01a262b3-1d0b-7af0-916b-bcb95973026b"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Washington",
    "side_label": "WASH (0)",
    "side_raw": 1,
@@ -37402,7 +37585,7 @@
     "outcome_id": "01a26c91-bfe4-7ef0-805f-7d6ec1fd3b48"
    },
    "result": null,
-   "settle_tries": 82,
+   "settle_tries": 83,
    "side": "Theo Papamalamis 1st Qualifying Round",
    "side_label": "T. Papamalamis (0)",
    "side_raw": 1,
@@ -39356,7 +39539,7 @@
     "outcome_id": "01a26bb6-1bc3-7de1-920c-91b1ff428463"
    },
    "result": null,
-   "settle_tries": 36,
+   "settle_tries": 37,
    "side": "OVER",
    "side_label": "Over 137.5 (137.5)",
    "side_raw": "OVER",
@@ -39792,7 +39975,7 @@
     "outcome_id": "01a26847-a285-7c23-912e-710e02d7a106"
    },
    "result": null,
-   "settle_tries": 120,
+   "settle_tries": 121,
    "side": "SELA +11.5 (-11.5)",
    "side_label": "SELA +11.5 (-11.5)",
    "side_raw": null,
@@ -39844,7 +40027,7 @@
     "outcome_id": "01a26abe-af30-7593-af08-0294cf3600a5"
    },
    "result": null,
-   "settle_tries": 90,
+   "settle_tries": 91,
    "side": "Lui Maxted",
    "side_label": "L. Maxted (0)",
    "side_raw": 0,
@@ -39896,7 +40079,7 @@
     "outcome_id": "01a26abe-af30-7593-af08-0288ca79e27e"
    },
    "result": null,
-   "settle_tries": 90,
+   "settle_tries": 91,
    "side": "Milos Karol Finals",
    "side_label": "M. Karol (0)",
    "side_raw": 1,
@@ -39948,7 +40131,7 @@
     "outcome_id": "01a26af5-a713-78d0-af4a-789011dff528"
    },
    "result": null,
-   "settle_tries": 117,
+   "settle_tries": 118,
    "side": "Denis Klok",
    "side_label": "D. Klok (0)",
    "side_raw": 0,
@@ -40000,7 +40183,7 @@
     "outcome_id": "01a26af5-a713-78d0-af4a-7886e444ae89"
    },
    "result": null,
-   "settle_tries": 117,
+   "settle_tries": 118,
    "side": "Kunanan Pantaratorn 1st Qualifying Round",
    "side_label": "K. Pantaratorn (0)",
    "side_raw": 1,
@@ -40053,7 +40236,7 @@
     "outcome_id": "01a26af5-a670-7340-8319-4e4ec54b0b85"
    },
    "result": null,
-   "settle_tries": 125,
+   "settle_tries": 126,
    "side": "Tai Leonard Sach 1st Qualifying Round",
    "side_label": "T. Leonard Sach (0)",
    "side_raw": 1,
@@ -40194,6 +40377,7 @@
    },
    "first_play": true,
    "game": "McNeese @ Loyola Marymount",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2627c-41d5-7582-836c-e3c960f61f9b\", \"outcome_id\": \"01a2627c-41d5-7582-836c-e3dba8c66899\"}",
    "lead_min": 1480,
    "league": "NCAAB",
@@ -40212,8 +40396,9 @@
     "market_id": "01a2627c-41d5-7582-836c-e3c960f61f9b",
     "outcome_id": "01a2627c-41d5-7582-836c-e3dba8c66899"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-14T03:00:25Z",
    "side": "Loyola Marymount",
    "side_label": "Loyola Marymount (0)",
    "side_raw": 1,
@@ -40223,7 +40408,7 @@
     "McNeese",
     "Loyola Marymount"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.57
   },
   {
@@ -40427,7 +40612,7 @@
     "outcome_id": "01a26bd1-4df9-72c0-a14c-3c19b043968b"
    },
    "result": null,
-   "settle_tries": 66,
+   "settle_tries": 67,
    "side": "Gonzalo Villanueva",
    "side_label": "G. Villanueva (0)",
    "side_raw": 0,
@@ -40479,6 +40664,7 @@
     "outcome_id": "01a262b3-1d0b-7af0-916b-bcc8eefe4fc2"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UCLA",
    "side_label": "UCLA (0)",
    "side_raw": 0,
@@ -40619,6 +40805,7 @@
    },
    "first_play": true,
    "game": "McNeese @ Loyola Marymount",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2627c-41d5-7582-836c-e3c960f61f9b\", \"outcome_id\": \"01a2627c-41d5-7582-836c-e3dba8c66899\"}",
    "lead_min": 1510,
    "league": "NCAAB",
@@ -40637,8 +40824,9 @@
     "market_id": "01a2627c-41d5-7582-836c-e3c960f61f9b",
     "outcome_id": "01a2627c-41d5-7582-836c-e3dba8c66899"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-14T03:00:25Z",
    "side": "Loyola Marymount",
    "side_label": "Loyola Marymount (0)",
    "side_raw": 1,
@@ -40648,7 +40836,7 @@
     "McNeese",
     "Loyola Marymount"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.19
   },
   {
@@ -40935,7 +41123,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 120,
+   "settle_tries": 121,
    "side": "UNDER",
    "side_label": "under 136 (136)",
    "side_raw": "UNDER",
@@ -40988,7 +41176,7 @@
     "outcome_id": "01a26af5-a6da-7552-8d0a-871317a4f9e7"
    },
    "result": null,
-   "settle_tries": 117,
+   "settle_tries": 118,
    "side": "Christopher Papa 1st Qualifying Round",
    "side_label": "C. Papa (0)",
    "side_raw": 1,
@@ -41251,7 +41439,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 120,
+   "settle_tries": 121,
    "side": "OVER",
    "side_label": "over 136 (136)",
    "side_raw": "OVER",
@@ -41615,7 +41803,7 @@
     "outcome_id": "01a26abe-af6f-7c51-b38d-90ad9d1e8325"
    },
    "result": null,
-   "settle_tries": 84,
+   "settle_tries": 85,
    "side": "Felix Balshaw Finals",
    "side_label": "F. Balshaw (0)",
    "side_raw": 1,
@@ -41667,6 +41855,7 @@
     "outcome_id": "01a262b3-1d0b-7af0-916b-bcb95973026b"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Washington",
    "side_label": "WASH (0)",
    "side_raw": 1,
@@ -41719,7 +41908,7 @@
     "outcome_id": "01a26b63-4759-7470-b7bc-b05537e03336"
    },
    "result": null,
-   "settle_tries": 72,
+   "settle_tries": 73,
    "side": "Tina Nadine Smith",
    "side_label": "T. Smith (0)",
    "side_raw": 0,
@@ -41821,7 +42010,7 @@
     "outcome_id": "01a26b63-4759-7470-b7bc-b0411cdcb0bf"
    },
    "result": null,
-   "settle_tries": 72,
+   "settle_tries": 73,
    "side": "Diana Martynov 1st Qualifying Round",
    "side_label": "D. Martynov (0)",
    "side_raw": 1,
@@ -41874,7 +42063,7 @@
     "outcome_id": "01a26b63-4526-76a2-9837-f4db6853c5cc"
    },
    "result": null,
-   "settle_tries": 79,
+   "settle_tries": 80,
    "side": "Ekaterina Kazionova",
    "side_label": "E. Kazionova (0)",
    "side_raw": 0,
@@ -41927,7 +42116,7 @@
     "outcome_id": "01a26b63-4526-76a2-9837-f4c3c20335fd"
    },
    "result": null,
-   "settle_tries": 79,
+   "settle_tries": 80,
    "side": "Aneta Laboutkova 1st Qualifying Round",
    "side_label": "A. Laboutkova (0)",
    "side_raw": 1,
@@ -42126,7 +42315,7 @@
     "outcome_id": "01a26af5-a7be-7fa0-b479-c36057476d52"
    },
    "result": null,
-   "settle_tries": 110,
+   "settle_tries": 111,
    "side": "Jesse Delaney",
    "side_label": "J. Delaney (0)",
    "side_raw": 0,
@@ -42178,7 +42367,7 @@
     "outcome_id": "01a261a0-8f1e-7b42-b797-4b720657f6e2"
    },
    "result": null,
-   "settle_tries": 30,
+   "settle_tries": 31,
    "side": "Grambling",
    "side_label": "GRAM (0)",
    "side_raw": 1,
@@ -42339,7 +42528,7 @@
     "outcome_id": "01a26af5-a82b-7860-be83-047c4a531c65"
    },
    "result": null,
-   "settle_tries": 103,
+   "settle_tries": 104,
    "side": "Daniil Sarksian",
    "side_label": "D. Sarksian (0)",
    "side_raw": 0,
@@ -42392,7 +42581,7 @@
     "outcome_id": "01a26af5-a670-7340-8319-4e58410d6d8e"
    },
    "result": null,
-   "settle_tries": 125,
+   "settle_tries": 126,
    "side": "Aryan Lakshmanan",
    "side_label": "A. Lakshmanan (0)",
    "side_raw": 0,
@@ -42542,7 +42731,7 @@
     "outcome_id": "01a26abe-af6f-7c51-b38d-90bce888b896"
    },
    "result": null,
-   "settle_tries": 84,
+   "settle_tries": 85,
    "side": "Roberto Carballes Baena",
    "side_label": "R. Carballes Baena (0)",
    "side_raw": 0,
@@ -42594,7 +42783,7 @@
     "outcome_id": "01a26abe-af6f-7c51-b38d-90ad9d1e8325"
    },
    "result": null,
-   "settle_tries": 84,
+   "settle_tries": 85,
    "side": "Felix Balshaw Finals",
    "side_label": "F. Balshaw (0)",
    "side_raw": 1,
@@ -42744,7 +42933,7 @@
     "outcome_id": "01a26abe-af6f-7c51-b38d-90bce888b896"
    },
    "result": null,
-   "settle_tries": 84,
+   "settle_tries": 85,
    "side": "Roberto Carballes Baena",
    "side_label": "R. Carballes Baena (0)",
    "side_raw": 0,
@@ -42796,7 +42985,7 @@
     "outcome_id": "01a2693e-2bf0-7860-82a9-63a53af5731d"
    },
    "result": null,
-   "settle_tries": 126,
+   "settle_tries": 127,
    "side": "Matthew Dellavedova Finals",
    "side_label": "M. Dellavedova (0)",
    "side_raw": 1,
@@ -42902,7 +43091,7 @@
     "outcome_id": "01a26abe-af30-7593-af08-0288ca79e27e"
    },
    "result": null,
-   "settle_tries": 90,
+   "settle_tries": 91,
    "side": "Milos Karol Finals",
    "side_label": "M. Karol (0)",
    "side_raw": 1,
@@ -42954,7 +43143,7 @@
     "outcome_id": "01a26af5-a713-78d0-af4a-7886e444ae89"
    },
    "result": null,
-   "settle_tries": 117,
+   "settle_tries": 118,
    "side": "Kunanan Pantaratorn 1st Qualifying Round",
    "side_label": "K. Pantaratorn (0)",
    "side_raw": 1,
@@ -43209,7 +43398,7 @@
     "outcome_id": "01a26af5-a82b-7860-be83-0461de0ab806"
    },
    "result": null,
-   "settle_tries": 103,
+   "settle_tries": 104,
    "side": "Volodymyr Iakubenko 1st Qualifying Round",
    "side_label": "V. Iakubenko (0)",
    "side_raw": 1,
@@ -43261,7 +43450,7 @@
     "outcome_id": "01a26af5-a7be-7fa0-b479-c36057476d52"
    },
    "result": null,
-   "settle_tries": 110,
+   "settle_tries": 111,
    "side": "Jesse Delaney",
    "side_label": "J. Delaney (0)",
    "side_raw": 0,
@@ -43314,7 +43503,7 @@
     "outcome_id": "01a26af5-a6da-7552-8d0a-8722d42ec7c8"
    },
    "result": null,
-   "settle_tries": 117,
+   "settle_tries": 118,
    "side": "Josip Simundza",
    "side_label": "J. Simundza (0)",
    "side_raw": 0,
@@ -43367,7 +43556,7 @@
     "outcome_id": "01a26af5-a6da-7552-8d0a-871317a4f9e7"
    },
    "result": null,
-   "settle_tries": 117,
+   "settle_tries": 118,
    "side": "Christopher Papa 1st Qualifying Round",
    "side_label": "C. Papa (0)",
    "side_raw": 1,
@@ -43419,7 +43608,7 @@
     "outcome_id": "01a26af5-a713-78d0-af4a-789011dff528"
    },
    "result": null,
-   "settle_tries": 117,
+   "settle_tries": 118,
    "side": "Denis Klok",
    "side_label": "D. Klok (0)",
    "side_raw": 0,
@@ -43471,7 +43660,7 @@
     "outcome_id": "01a26af5-a753-7221-aabc-343b574b044d"
    },
    "result": null,
-   "settle_tries": 117,
+   "settle_tries": 118,
    "side": "Ali Habib",
    "side_label": "A. Habib (0)",
    "side_raw": 0,
@@ -43523,7 +43712,7 @@
     "outcome_id": "01a26af5-a602-7f03-9e51-fd8371b74fd3"
    },
    "result": null,
-   "settle_tries": 132,
+   "settle_tries": 133,
    "side": "Penn Charusorn",
    "side_label": "P. Charusorn (0)",
    "side_raw": 0,
@@ -44999,7 +45188,7 @@
     "outcome_id": "01a261a0-8f1e-7b42-b797-4b8ddd0cf7ad"
    },
    "result": null,
-   "settle_tries": 30,
+   "settle_tries": 31,
    "side": "New Orleans",
    "side_label": "New Orleans (0)",
    "side_raw": 0,
@@ -47208,7 +47397,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 174,
+   "settle_tries": 175,
    "side": "Eastern Illinois",
    "side_label": "Eastern Illinois -13.5 (-13.5)",
    "side_raw": 1,
@@ -48280,7 +48469,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 174,
+   "settle_tries": 175,
    "side": "OVER",
    "side_label": "over 168 (168)",
    "side_raw": "OVER",
@@ -48327,7 +48516,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 174,
+   "settle_tries": 175,
    "side": "UNDER",
    "side_label": "under 168 (168)",
    "side_raw": "UNDER",
@@ -48742,7 +48931,7 @@
     "outcome_id": "01a2693e-2bf0-7860-82a9-63a53af5731d"
    },
    "result": null,
-   "settle_tries": 126,
+   "settle_tries": 127,
    "side": "Matthew Dellavedova Finals",
    "side_label": "M. Dellavedova (0)",
    "side_raw": 1,
@@ -49103,7 +49292,7 @@
     "outcome_id": "01a26743-f5f3-7bf3-afad-ee6632425f91"
    },
    "result": null,
-   "settle_tries": 120,
+   "settle_tries": 121,
    "side": "Murray State",
    "side_label": "MUR -4.5 (4.5)",
    "side_raw": 0,
@@ -49204,7 +49393,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 120,
+   "settle_tries": 121,
    "side": "Murray State",
    "side_label": "Murray State -4 (-4)",
    "side_raw": 0,
@@ -49648,7 +49837,7 @@
     "outcome_id": "01a26743-f5f3-7bf3-afad-ee5be4ce931b"
    },
    "result": null,
-   "settle_tries": 120,
+   "settle_tries": 121,
    "side": "Santa Clara",
    "side_label": "Santa Clara +4.5 (4.5)",
    "side_raw": 1,
@@ -50250,7 +50439,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 174,
+   "settle_tries": 175,
    "side": "Arkansas State",
    "side_label": "Arkansas State +2 (+2)",
    "side_raw": 0,
@@ -50297,7 +50486,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 174,
+   "settle_tries": 175,
    "side": "St. Thomas-Minnesota",
    "side_label": "St. Thomas-Minnesota -2 (-2)",
    "side_raw": 1,
@@ -51427,7 +51616,7 @@
     "outcome_id": "01a266be-8305-7640-be6f-babf27c39e1b"
    },
    "result": null,
-   "settle_tries": 174,
+   "settle_tries": 175,
    "side": "UNDER",
    "side_label": "Under 142.5 (142.5)",
    "side_raw": "UNDER",
@@ -51472,7 +51661,7 @@
     "outcome_id": "01a266be-8305-7640-be6f-baaae691bb75"
    },
    "result": null,
-   "settle_tries": 174,
+   "settle_tries": 175,
    "side": "OVER",
    "side_label": "Over 142.5 (142.5)",
    "side_raw": "OVER",
@@ -51577,7 +51766,7 @@
     "outcome_id": "01a25e65-e78c-79d2-8752-e372c4095204"
    },
    "result": null,
-   "settle_tries": 120,
+   "settle_tries": 121,
    "side": "Santa Clara",
    "side_label": "Santa Clara (0)",
    "side_raw": 1,
@@ -51624,7 +51813,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 120,
+   "settle_tries": 121,
    "side": "Santa Clara",
    "side_label": "Santa Clara +4 (+4)",
    "side_raw": 1,
@@ -52465,7 +52654,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 120,
+   "settle_tries": 121,
    "side": "Santa Clara",
    "side_label": "Santa Clara",
    "side_raw": 1,
@@ -52762,7 +52951,7 @@
     "outcome_id": "01a26847-a285-7c23-912e-6fbdde17df75"
    },
    "result": null,
-   "settle_tries": 120,
+   "settle_tries": 121,
    "side": "UNDER",
    "side_label": "Under 136.5 (136.5)",
    "side_raw": "UNDER",
@@ -52814,7 +53003,7 @@
     "outcome_id": "01a26847-a285-7c23-912e-6fa9c0592ccc"
    },
    "result": null,
-   "settle_tries": 120,
+   "settle_tries": 121,
    "side": "OVER",
    "side_label": "Over 136.5 (136.5)",
    "side_raw": "OVER",
@@ -53494,7 +53683,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 120,
+   "settle_tries": 121,
    "side": "UNDER",
    "side_label": "under 166.5 (166.5)",
    "side_raw": "UNDER",
@@ -54459,7 +54648,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 120,
+   "settle_tries": 121,
    "side": "Southeastern Louisiana",
    "side_label": "Southeastern Louisiana +11.5 (+11.5)",
    "side_raw": 0,
@@ -54800,7 +54989,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 174,
+   "settle_tries": 175,
    "side": "OVER",
    "side_label": "over 168.5 (168.5)",
    "side_raw": "OVER",
@@ -55097,7 +55286,7 @@
     "outcome_id": "01a26847-a285-7c23-912e-710e02d7a106"
    },
    "result": null,
-   "settle_tries": 120,
+   "settle_tries": 121,
    "side": "SELA +11.5 (-11.5)",
    "side_label": "SELA +11.5 (-11.5)",
    "side_raw": null,
@@ -55515,7 +55704,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 120,
+   "settle_tries": 121,
    "side": "Murray State",
    "side_label": "Murray State",
    "side_raw": 0,
@@ -55807,7 +55996,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 186,
+   "settle_tries": 187,
    "side": "High Point",
    "side_label": "High Point -9.5 (-9.5)",
    "side_raw": 1,
@@ -56507,7 +56696,7 @@
     "outcome_id": "01a2664c-170c-7621-afb8-6aef4e526b90"
    },
    "result": null,
-   "settle_tries": 186,
+   "settle_tries": 187,
    "side": "Campbell",
    "side_label": "CAM -6.5 (6.5)",
    "side_raw": 0,
@@ -56806,7 +56995,7 @@
     "outcome_id": "01a2673f-d6de-7483-a2a0-7ae820a1e1b5"
    },
    "result": null,
-   "settle_tries": 120,
+   "settle_tries": 121,
    "side": "UNDER",
    "side_label": "Under 166.5 (166.5)",
    "side_raw": "UNDER",
@@ -57280,7 +57469,7 @@
     "outcome_id": "01a2664c-173e-7611-8002-1e8a2320bd82"
    },
    "result": null,
-   "settle_tries": 186,
+   "settle_tries": 187,
    "side": "UNDER",
    "side_label": "Under 148.5 (148.5)",
    "side_raw": "UNDER",
@@ -57332,7 +57521,7 @@
     "outcome_id": "01a2664c-173e-7611-8002-1e7b84475d9b"
    },
    "result": null,
-   "settle_tries": 186,
+   "settle_tries": 187,
    "side": "OVER",
    "side_label": "Over 148.5 (148.5)",
    "side_raw": "OVER",
@@ -57694,7 +57883,7 @@
     "outcome_id": "01a266bc-b581-7a70-a162-cc4151832a92"
    },
    "result": null,
-   "settle_tries": 174,
+   "settle_tries": 175,
    "side": "Arkansas Pine Bluff",
    "side_label": "UAPB +14.5 (-14.5)",
    "side_raw": 0,
@@ -57746,7 +57935,7 @@
     "outcome_id": "01a2664c-170c-7621-afb8-6ad061a58886"
    },
    "result": null,
-   "settle_tries": 186,
+   "settle_tries": 187,
    "side": "GWEB +6.5 (6.5)",
    "side_label": "GWEB +6.5 (6.5)",
    "side_raw": null,
@@ -58774,7 +58963,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 174,
+   "settle_tries": 175,
    "side": "Arkansas Pine Bluff",
    "side_label": "Arkansas Pine Bluff +11.5 (+11.5)",
    "side_raw": 0,
@@ -59488,7 +59677,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 120,
+   "settle_tries": 121,
    "side": "Hawaii",
    "side_label": "Hawaii -11.5 (-11.5)",
    "side_raw": 1,
@@ -59732,6 +59921,7 @@
    },
    "first_play": true,
    "game": "McNeese @ Loyola Marymount",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2627c-41d5-7582-836c-e3c960f61f9b\", \"outcome_id\": \"01a2627c-41d5-7582-836c-e3ec74717048\"}",
    "lead_min": 2110,
    "league": "NCAAB",
@@ -59750,8 +59940,9 @@
     "market_id": "01a2627c-41d5-7582-836c-e3c960f61f9b",
     "outcome_id": "01a2627c-41d5-7582-836c-e3ec74717048"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-14T03:00:25Z",
    "side": "McNeese",
    "side_label": "MCN (0)",
    "side_raw": 0,
@@ -59761,7 +59952,7 @@
     "McNeese",
     "Loyola Marymount"
    ],
-   "units_flat": null,
+   "units_flat": 0.59,
    "x": 2.9
   },
   {
@@ -60009,7 +60200,7 @@
     "outcome_id": "01a2664c-5079-77b2-8852-d387124970f6"
    },
    "result": null,
-   "settle_tries": 186,
+   "settle_tries": 187,
    "side": "High Point",
    "side_label": "High Point -9.5 (-9.5)",
    "side_raw": 1,
@@ -60110,7 +60301,7 @@
     "outcome_id": "01a26847-a285-7c23-912e-70f862d58669"
    },
    "result": null,
-   "settle_tries": 120,
+   "settle_tries": 121,
    "side": "Hawaii",
    "side_label": "HAW -11.5 (-11.5)",
    "side_raw": 1,
@@ -60162,7 +60353,7 @@
     "outcome_id": "01a26677-7ad6-7420-90eb-cf45f73a4692"
    },
    "result": null,
-   "settle_tries": 186,
+   "settle_tries": 187,
    "side": "UNDER",
    "side_label": "Under 152.5 (152.5)",
    "side_raw": "UNDER",
@@ -60214,7 +60405,7 @@
     "outcome_id": "01a26677-7ad6-7420-90eb-cf3fef06711b"
    },
    "result": null,
-   "settle_tries": 186,
+   "settle_tries": 187,
    "side": "OVER",
    "side_label": "Over 152.5 (152.5)",
    "side_raw": "OVER",
@@ -60364,7 +60555,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 120,
+   "settle_tries": 121,
    "side": "OVER",
    "side_label": "over 136.5 (136.5)",
    "side_raw": "OVER",
@@ -60515,7 +60706,7 @@
     "outcome_id": "01a2664c-173e-7611-8002-1e8a2320bd82"
    },
    "result": null,
-   "settle_tries": 186,
+   "settle_tries": 187,
    "side": "UNDER",
    "side_label": "Under 148.5 (148.5)",
    "side_raw": "UNDER",
@@ -60611,7 +60802,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 120,
+   "settle_tries": 121,
    "side": "UNDER",
    "side_label": "under 136.5 (136.5)",
    "side_raw": "UNDER",
@@ -60958,7 +61149,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 120,
+   "settle_tries": 121,
    "side": "Southeastern Louisiana",
    "side_label": "Southeastern Louisiana",
    "side_raw": 0,
@@ -63216,7 +63407,7 @@
     "outcome_id": "01a26847-a285-7c23-912e-70f862d58669"
    },
    "result": null,
-   "settle_tries": 120,
+   "settle_tries": 121,
    "side": "Hawaii",
    "side_label": "HAW -11.5 (-11.5)",
    "side_raw": 1,
@@ -63479,7 +63670,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 120,
+   "settle_tries": 121,
    "side": "OVER",
    "side_label": "over 136.5 (136.5)",
    "side_raw": "OVER",
@@ -63624,7 +63815,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 120,
+   "settle_tries": 121,
    "side": "UNDER",
    "side_label": "under 136.5 (136.5)",
    "side_raw": "UNDER",
@@ -63671,7 +63862,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 120,
+   "settle_tries": 121,
    "side": "Southeastern Louisiana",
    "side_label": "Southeastern Louisiana +11.5 (+11.5)",
    "side_raw": 0,
@@ -63718,7 +63909,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 120,
+   "settle_tries": 121,
    "side": "Hawaii",
    "side_label": "Hawaii -11.5 (-11.5)",
    "side_raw": 1,
@@ -63765,7 +63956,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 186,
+   "settle_tries": 187,
    "side": "OVER",
    "side_label": "over 156.5 (156.5)",
    "side_raw": "OVER",
@@ -63812,7 +64003,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 186,
+   "settle_tries": 187,
    "side": "UNDER",
    "side_label": "under 156.5 (156.5)",
    "side_raw": "UNDER",
@@ -64384,7 +64575,7 @@
     "outcome_id": "01a261a0-8f1e-7b42-b797-4b720657f6e2"
    },
    "result": null,
-   "settle_tries": 30,
+   "settle_tries": 31,
    "side": "Grambling",
    "side_label": "GRAM (0)",
    "side_raw": 1,
@@ -65043,6 +65234,7 @@
    },
    "first_play": true,
    "game": "McNeese @ Loyola Marymount",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2627c-41d5-7582-836c-e3c960f61f9b\", \"outcome_id\": \"01a2627c-41d5-7582-836c-e3ec74717048\"}",
    "lead_min": 2319,
    "league": "NCAAB",
@@ -65061,8 +65253,9 @@
     "market_id": "01a2627c-41d5-7582-836c-e3c960f61f9b",
     "outcome_id": "01a2627c-41d5-7582-836c-e3ec74717048"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-14T03:00:25Z",
    "side": "McNeese",
    "side_label": "MCN (0)",
    "side_raw": 0,
@@ -65072,7 +65265,7 @@
     "McNeese",
     "Loyola Marymount"
    ],
-   "units_flat": null,
+   "units_flat": 0.42,
    "x": 0.16
   },
   {
@@ -65720,7 +65913,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 120,
+   "settle_tries": 121,
    "side": "Murray State",
    "side_label": "Murray State -4 (-4)",
    "side_raw": 0,
@@ -65767,7 +65960,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 120,
+   "settle_tries": 121,
    "side": "Santa Clara",
    "side_label": "Santa Clara +4 (+4)",
    "side_raw": 1,
@@ -66270,7 +66463,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 120,
+   "settle_tries": 121,
    "side": "Murray State",
    "side_label": "Murray State",
    "side_raw": 0,
@@ -66317,7 +66510,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 120,
+   "settle_tries": 121,
    "side": "Santa Clara",
    "side_label": "Santa Clara",
    "side_raw": 1,
@@ -67509,7 +67702,7 @@
     "outcome_id": "01a266bc-b581-7a70-a162-cc6136e2f231"
    },
    "result": null,
-   "settle_tries": 174,
+   "settle_tries": 175,
    "side": "Eastern Illinois",
    "side_label": "EIU -13.5 (-13.5)",
    "side_raw": 1,
@@ -67704,7 +67897,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 186,
+   "settle_tries": 187,
    "side": "Miami Ohio",
    "side_label": "Miami Ohio",
    "side_raw": 0,
@@ -67908,7 +68101,7 @@
     "outcome_id": "01a266bc-b581-7a70-a162-ccdf54bbac04"
    },
    "result": null,
-   "settle_tries": 174,
+   "settle_tries": 175,
    "side": "Arkansas Pine Bluff",
    "side_label": "UAPB +10.5 (-10.5)",
    "side_raw": 0,
@@ -68338,7 +68531,7 @@
     "outcome_id": "01a25e65-e78c-79d2-8752-e38da2d529e9"
    },
    "result": null,
-   "settle_tries": 120,
+   "settle_tries": 121,
    "side": "Murray State",
    "side_label": "MUR (0)",
    "side_raw": 0,
@@ -68390,7 +68583,7 @@
     "outcome_id": "01a25e65-e78c-79d2-8752-e372c4095204"
    },
    "result": null,
-   "settle_tries": 120,
+   "settle_tries": 121,
    "side": "Santa Clara",
    "side_label": "Santa Clara (0)",
    "side_raw": 1,
@@ -69014,7 +69207,7 @@
     "outcome_id": "01a267d8-bda9-7151-aac5-adf121b514df"
    },
    "result": null,
-   "settle_tries": 177,
+   "settle_tries": 178,
    "side": "Darwin Blanch",
    "side_label": "D. Blanch (0)",
    "side_raw": 0,
@@ -70670,7 +70863,7 @@
     "outcome_id": "01a267d8-bda9-7151-aac5-ade84c00c536"
    },
    "result": null,
-   "settle_tries": 177,
+   "settle_tries": 178,
    "side": "Jan Kumstat Semifinals",
    "side_label": "J. Kumstat (0)",
    "side_raw": 1,
@@ -70869,7 +71062,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 174,
+   "settle_tries": 175,
    "side": "UNDER",
    "side_label": "under 140.5 (140.5)",
    "side_raw": "UNDER",
@@ -71906,7 +72099,7 @@
     "outcome_id": "01a267a1-f084-7671-86b6-cb7ceb81a36d"
    },
    "result": null,
-   "settle_tries": 186,
+   "settle_tries": 187,
    "side": "Rei Sakamoto",
    "side_label": "R. Sakamoto (0)",
    "side_raw": 0,
@@ -73809,7 +74002,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 174,
+   "settle_tries": 175,
    "side": "OVER",
    "side_label": "over 146.5 (146.5)",
    "side_raw": "OVER",
@@ -73856,7 +74049,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 174,
+   "settle_tries": 175,
    "side": "Arkansas Pine Bluff",
    "side_label": "Arkansas Pine Bluff +12.5 (+12.5)",
    "side_raw": 0,
@@ -75222,7 +75415,7 @@
     "outcome_id": "01a267a1-f084-7671-86b6-cb65828efd76"
    },
    "result": null,
-   "settle_tries": 186,
+   "settle_tries": 187,
    "side": "Martin Landaluce Semifinals",
    "side_label": "M. Landaluce (0)",
    "side_raw": 1,
@@ -75318,7 +75511,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 174,
+   "settle_tries": 175,
    "side": "OVER",
    "side_label": "over 140.5 (140.5)",
    "side_raw": "OVER",
@@ -76081,7 +76274,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 174,
+   "settle_tries": 175,
    "side": "UNDER",
    "side_label": "under 146.5 (146.5)",
    "side_raw": "UNDER",
@@ -77032,7 +77225,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 186,
+   "settle_tries": 187,
    "side": "High Point",
    "side_label": "High Point",
    "side_raw": 1,
@@ -79044,7 +79237,7 @@
     "outcome_id": "01a2664c-5079-77b2-8852-d2c43bca90a0"
    },
    "result": null,
-   "settle_tries": 186,
+   "settle_tries": 187,
    "side": "High Point",
    "side_label": "High Point -10.5 (-10.5)",
    "side_raw": 1,
@@ -80087,7 +80280,7 @@
     "outcome_id": "01a265cf-3e46-7111-818c-623a9f90cf61"
    },
    "result": null,
-   "settle_tries": 227,
+   "settle_tries": 228,
    "side": "Lui Maxted",
    "side_label": "L. Maxted (0)",
    "side_raw": 0,
@@ -83015,7 +83208,7 @@
     "outcome_id": "01a266be-7cf9-72b1-b6d8-2f1e893f3733"
    },
    "result": null,
-   "settle_tries": 174,
+   "settle_tries": 175,
    "side": "OVER",
    "side_label": "Over 144.5 (144.5)",
    "side_raw": "OVER",
@@ -83416,7 +83609,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 174,
+   "settle_tries": 175,
    "side": "OVER",
    "side_label": "over 167.5 (167.5)",
    "side_raw": "OVER",
@@ -83463,7 +83656,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 174,
+   "settle_tries": 175,
    "side": "UNDER",
    "side_label": "under 167.5 (167.5)",
    "side_raw": "UNDER",
@@ -84925,7 +85118,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 174,
+   "settle_tries": 175,
    "side": "St. Thomas-Minnesota",
    "side_label": "St. Thomas-Minnesota -3 (-3)",
    "side_raw": 1,
@@ -87736,7 +87929,7 @@
     "outcome_id": "01a266bc-b581-7a70-a162-cbef87d1750a"
    },
    "result": null,
-   "settle_tries": 174,
+   "settle_tries": 175,
    "side": "Arkansas Pine Bluff",
    "side_label": "UAPB +12.5 (-12.5)",
    "side_raw": 0,
@@ -94034,7 +94227,7 @@
     "outcome_id": "01a2664c-170c-7621-afb8-6a5e737b687e"
    },
    "result": null,
-   "settle_tries": 186,
+   "settle_tries": 187,
    "side": "Campbell",
    "side_label": "CAM -7.5 (7.5)",
    "side_raw": 0,
@@ -94973,7 +95166,7 @@
     "outcome_id": "01a26786-ae1c-7191-8c84-f807276c1bf4"
    },
    "result": null,
-   "settle_tries": 203,
+   "settle_tries": 204,
    "side": "Oriol Roca",
    "side_label": "O. Roca-Batalla (0)",
    "side_raw": 1,
@@ -95860,7 +96053,7 @@
     "outcome_id": "01a2664c-5079-77b2-8852-d3e6bdea1ff1"
    },
    "result": null,
-   "settle_tries": 186,
+   "settle_tries": 187,
    "side": "High Point",
    "side_label": "High Point -7.5 (-7.5)",
    "side_raw": 1,
@@ -96159,7 +96352,7 @@
     "outcome_id": "01a26786-ae1c-7191-8c84-f816135bf744"
    },
    "result": null,
-   "settle_tries": 203,
+   "settle_tries": 204,
    "side": "Leonardo Storck Franca",
    "side_label": "L. Storck Franca (0)",
    "side_raw": 0,
@@ -96353,7 +96546,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 174,
+   "settle_tries": 175,
    "side": "Arkansas State",
    "side_label": "Arkansas State +3 (+3)",
    "side_raw": 0,
@@ -97707,7 +97900,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 174,
+   "settle_tries": 175,
    "side": "St. Thomas-Minnesota",
    "side_label": "St. Thomas-Minnesota",
    "side_raw": 1,
@@ -100779,7 +100972,7 @@
     "outcome_id": "01a2676b-7a18-7fb0-b627-0b9a8c5468e6"
    },
    "result": null,
-   "settle_tries": 210,
+   "settle_tries": 211,
    "side": "Federico Agustin Gomez",
    "side_label": "F. Gomez (0)",
    "side_raw": 0,
@@ -100831,7 +101024,7 @@
     "outcome_id": "01a2676b-7a18-7fb0-b627-0b82a737d2e2"
    },
    "result": null,
-   "settle_tries": 210,
+   "settle_tries": 211,
    "side": "Gonzalo Villanueva Semifinals",
    "side_label": "G. Villanueva (0)",
    "side_raw": 1,
@@ -105982,7 +106175,7 @@
     "outcome_id": "01a2674f-d5dd-73f2-ab16-8cbfe8c6ae4b"
    },
    "result": null,
-   "settle_tries": 191,
+   "settle_tries": 192,
    "side": "Luciano Emanuel Ambrogi",
    "side_label": "L. Ambrogi (0)",
    "side_raw": 0,
@@ -106035,7 +106228,7 @@
     "outcome_id": "01a2668f-7971-7df2-8f45-2ebdf49a679d"
    },
    "result": null,
-   "settle_tries": 213,
+   "settle_tries": 214,
    "side": "Buvaysar Gadamauri",
    "side_label": "B. Gadamauri (0)",
    "side_raw": 0,
@@ -107785,7 +107978,7 @@
     "outcome_id": "01a26658-b248-7f40-9896-9fad38b03988"
    },
    "result": null,
-   "settle_tries": 186,
+   "settle_tries": 187,
    "side": "UNDER",
    "side_label": "Under 141.5 (141.5)",
    "side_raw": "UNDER",
@@ -108614,7 +108807,7 @@
     "outcome_id": "01a2664c-170c-7621-afb8-6b7e1787835b"
    },
    "result": null,
-   "settle_tries": 186,
+   "settle_tries": 187,
    "side": "Campbell",
    "side_label": "CAM -10.5 (10.5)",
    "side_raw": 0,
@@ -109211,7 +109404,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 174,
+   "settle_tries": 175,
    "side": "Arkansas State",
    "side_label": "Arkansas State",
    "side_raw": 0,
@@ -112183,7 +112376,7 @@
     "outcome_id": "01a26718-a8d4-76e0-bf38-2ec905c6eb1b"
    },
    "result": null,
-   "settle_tries": 198,
+   "settle_tries": 199,
    "side": "Luis Carlos Alvarez",
    "side_label": "L. Alvarez (0)",
    "side_raw": 0,
@@ -112236,7 +112429,7 @@
     "outcome_id": "01a26718-a8d4-76e0-bf38-2ebadd5fb8da"
    },
    "result": null,
-   "settle_tries": 198,
+   "settle_tries": 199,
    "side": "Mateus De Carvalho Cardoso Alves Semifinals",
    "side_label": "M. De Carvalho Cardoso Alves (0)",
    "side_raw": 1,
@@ -112747,7 +112940,7 @@
     "outcome_id": "01a26658-b248-7f40-9896-9fad38b03988"
    },
    "result": null,
-   "settle_tries": 186,
+   "settle_tries": 187,
    "side": "UNDER",
    "side_label": "Under 141.5 (141.5)",
    "side_raw": "UNDER",
@@ -118441,7 +118634,7 @@
     "outcome_id": "01a26621-b8db-7bb1-99c7-6d1ced6b303f"
    },
    "result": null,
-   "settle_tries": 225,
+   "settle_tries": 226,
    "side": "Johannus Monday",
    "side_label": "J. Monday (0)",
    "side_raw": 0,
@@ -119079,7 +119272,7 @@
     "outcome_id": "01a266bc-b581-7a70-a162-cc0b9b4fee3e"
    },
    "result": null,
-   "settle_tries": 144,
+   "settle_tries": 145,
    "side": "Eastern Illinois",
    "side_label": "EIU -15.5 (-15.5)",
    "side_raw": 1,
@@ -127995,7 +128188,7 @@
     "outcome_id": "01a26621-b8db-7bb1-99c7-6d078c83586b"
    },
    "result": null,
-   "settle_tries": 225,
+   "settle_tries": 226,
    "side": "Daniel Rincon Semifinals",
    "side_label": "D. Rincon (0)",
    "side_raw": 1,
@@ -128314,7 +128507,7 @@
     "outcome_id": "01a265cf-3e04-7031-9fd0-597e15b89884"
    },
    "result": null,
-   "settle_tries": 227,
+   "settle_tries": 228,
    "side": "Felix Balshaw Semifinals",
    "side_label": "F. Balshaw (0)",
    "side_raw": 1,
@@ -128366,7 +128559,7 @@
     "outcome_id": "01a26545-c7cd-78e0-b43b-d8d0f489c573"
    },
    "result": null,
-   "settle_tries": 234,
+   "settle_tries": 235,
    "side": "Milos Karol",
    "side_label": "M. Karol (0)",
    "side_raw": 0,
@@ -128418,7 +128611,7 @@
     "outcome_id": "01a26545-c7cd-78e0-b43b-d8c233b2695e"
    },
    "result": null,
-   "settle_tries": 234,
+   "settle_tries": 235,
    "side": "Ivan Ivanov Semifinals",
    "side_label": "I. Ivanov (0)",
    "side_raw": 1,
@@ -128846,7 +129039,7 @@
     "outcome_id": "01a265cf-3e46-7111-818c-623a9f90cf61"
    },
    "result": null,
-   "settle_tries": 227,
+   "settle_tries": 228,
    "side": "Lui Maxted",
    "side_label": "L. Maxted (0)",
    "side_raw": 0,
@@ -128899,7 +129092,7 @@
     "outcome_id": "01a265cf-3e46-7111-818c-6224acc525e5"
    },
    "result": null,
-   "settle_tries": 227,
+   "settle_tries": 228,
    "side": "Max Wiskandt Semifinals",
    "side_label": "M. Wiskandt (0)",
    "side_raw": 1,
@@ -129169,7 +129362,7 @@
     "outcome_id": "01a265cf-3e04-7031-9fd0-5980aa1743f9"
    },
    "result": null,
-   "settle_tries": 227,
+   "settle_tries": 228,
    "side": "Pavel Lagutin",
    "side_label": "P. Lagutin (0)",
    "side_raw": 0,
@@ -129221,7 +129414,7 @@
     "outcome_id": "01a26545-c7cd-78e0-b43b-d8c233b2695e"
    },
    "result": null,
-   "settle_tries": 234,
+   "settle_tries": 235,
    "side": "Ivan Ivanov Semifinals",
    "side_label": "I. Ivanov (0)",
    "side_raw": 1,
@@ -129273,7 +129466,7 @@
     "outcome_id": "01a265cf-3cbe-7253-9899-9289635d62fb"
    },
    "result": null,
-   "settle_tries": 234,
+   "settle_tries": 235,
    "side": "Roberto Carballes Baena",
    "side_label": "R. Carballes Baena (0)",
    "side_raw": 0,
@@ -129325,7 +129518,7 @@
     "outcome_id": "01a265cf-3cbe-7253-9899-9274fe0bf400"
    },
    "result": null,
-   "settle_tries": 234,
+   "settle_tries": 235,
    "side": "Karim Bennani Semifinals",
    "side_label": "K. Bennani (0)",
    "side_raw": 1,
@@ -129914,7 +130107,7 @@
     "outcome_id": "01a25c09-8bb5-7970-8617-0bac66dbfd09"
    },
    "result": null,
-   "settle_tries": 186,
+   "settle_tries": 187,
    "side": "Campbell",
    "side_label": "CAM (0)",
    "side_raw": 0,
@@ -130074,7 +130267,7 @@
     "outcome_id": "01a25c09-8bb5-7970-8617-0b910ac2c16f"
    },
    "result": null,
-   "settle_tries": 186,
+   "settle_tries": 187,
    "side": "GWEB (0)",
    "side_label": "GWEB (0)",
    "side_raw": null,
@@ -130229,7 +130422,7 @@
     "outcome_id": "01a25c09-8a07-7ef0-bc4c-34b0d7d7d67c"
    },
    "result": null,
-   "settle_tries": 186,
+   "settle_tries": 187,
    "side": "M-OH (0)",
    "side_label": "M-OH (0)",
    "side_raw": null,
@@ -130281,7 +130474,7 @@
     "outcome_id": "01a25c09-8a07-7ef0-bc4c-34accb6077eb"
    },
    "result": null,
-   "settle_tries": 186,
+   "settle_tries": 187,
    "side": "High Point",
    "side_label": "High Point (0)",
    "side_raw": 1,
@@ -135288,7 +135481,7 @@
     "outcome_id": "01a25c77-561c-77a2-9106-38381d293959"
    },
    "result": null,
-   "settle_tries": 174,
+   "settle_tries": 175,
    "side": "Eastern Illinois",
    "side_label": "EIU (0)",
    "side_raw": 1,
@@ -136690,7 +136883,7 @@
     "outcome_id": "01a25c09-8bb5-7970-8617-0bac66dbfd09"
    },
    "result": null,
-   "settle_tries": 186,
+   "settle_tries": 187,
    "side": "Campbell",
    "side_label": "CAM (0)",
    "side_raw": 0,
@@ -136742,7 +136935,7 @@
     "outcome_id": "01a25c09-8bb5-7970-8617-0b910ac2c16f"
    },
    "result": null,
-   "settle_tries": 186,
+   "settle_tries": 187,
    "side": "GWEB (0)",
    "side_label": "GWEB (0)",
    "side_raw": null,
@@ -141957,7 +142150,7 @@
     "outcome_id": "01a25c77-561c-77a2-9106-38446517e92d"
    },
    "result": null,
-   "settle_tries": 174,
+   "settle_tries": 175,
    "side": "Arkansas Pine Bluff",
    "side_label": "UAPB (0)",
    "side_raw": 0,
@@ -145048,7 +145241,7 @@
     "outcome_id": "01a25c09-8a07-7ef0-bc4c-34b0d7d7d67c"
    },
    "result": null,
-   "settle_tries": 186,
+   "settle_tries": 187,
    "side": "M-OH (0)",
    "side_label": "M-OH (0)",
    "side_raw": null,
@@ -145100,7 +145293,7 @@
     "outcome_id": "01a25c09-8a07-7ef0-bc4c-34accb6077eb"
    },
    "result": null,
-   "settle_tries": 186,
+   "settle_tries": 187,
    "side": "High Point",
    "side_label": "High Point (0)",
    "side_raw": 1,
