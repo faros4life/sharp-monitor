@@ -5,25 +5,18 @@ exist for one event with both Pinnacle and Hard Rock. Spreads/totals only - no m
 import json, os, urllib.parse, urllib.request
 from datetime import datetime
 KEY = os.environ["ODDS_API_KEY"]
-BOOKS = "pinnacle,hardrockbet,novig,kalshi,prophetx,polymarket_us"
-CASES = [  # (label, sport key, in-season snapshot time UTC)
-    ("MLB", "baseball_mlb", "2025-07-15T22:00:00Z"),
-    ("WNBA", "basketball_wnba", "2025-07-15T22:00:00Z"),
-    ("ATP US Open", "tennis_atp_us_open", "2025-09-01T14:00:00Z"),
-    ("WTA US Open", "tennis_wta_us_open", "2025-09-01T14:00:00Z"),
-    ("EPL", "soccer_epl", "2025-11-08T11:00:00Z"),
-    ("La Liga", "soccer_spain_la_liga", "2025-11-08T11:00:00Z"),
-    ("Serie A", "soccer_italy_serie_a", "2025-11-08T11:00:00Z"),
-    ("Bundesliga", "soccer_germany_bundesliga", "2025-11-08T11:00:00Z"),
-    ("Ligue 1", "soccer_france_ligue_one", "2025-11-08T11:00:00Z"),
-    ("UFC", "mma_mixed_martial_arts", "2025-11-15T20:00:00Z"),
-    ("Euroleague", "basketball_euroleague", "2025-11-13T15:00:00Z"),
-    ("College baseball", "baseball_ncaa", "2025-04-12T15:00:00Z"),
-    ("NCAAB", "basketball_ncaab", "2025-12-13T15:00:00Z"),
-    ("NBA", "basketball_nba", "2025-12-15T22:00:00Z"),
-    ("NHL", "icehockey_nhl", "2025-12-15T22:00:00Z"),
-    ("NFL", "americanfootball_nfl", "2025-12-14T15:00:00Z"),
-]
+BOOKS = "pinnacle,hardrockbet,fanduel,draftkings,betmgm,williamhill_us,espnbet,fanatics,novig,prophetx"
+Y = lambda key, md, hh, yrs: [(key, f"{y}-{md}T{hh}:00:00Z") for y in yrs]
+CASES = ([("MLB", *c) for c in Y("baseball_mlb", "07-15", "22", (2023, 2024, 2025, 2026))]
+         + [("ATP Wimbledon", *c) for c in Y("tennis_atp_wimbledon", "07-03", "10", (2023, 2024, 2025, 2026))]
+         + [("WTA Wimbledon", *c) for c in Y("tennis_wta_wimbledon", "07-03", "10", (2024, 2026))]
+         + [("ATP US Open", *c) for c in Y("tennis_atp_us_open", "09-01", "14", (2023, 2024))]
+         + [("EPL", *c) for c in Y("soccer_epl", "11-09", "11", (2024,))] + [("EPL", "soccer_epl", "2026-11-07T11:00:00Z"), ("EPL", "soccer_epl", "2023-11-11T11:00:00Z")]
+         + [("UFC", "mma_mixed_martial_arts", "2024-11-16T20:00:00Z"), ("UFC", "mma_mixed_martial_arts", "2026-11-14T20:00:00Z")]
+         + [("WNBA", *c) for c in Y("basketball_wnba", "07-15", "22", (2024, 2026))]
+         + [("NCAAB", "basketball_ncaab", "2023-12-16T15:00:00Z"), ("NCAAB", "basketball_ncaab", "2024-12-14T15:00:00Z")]
+         + [("Euroleague", "basketball_euroleague", "2026-11-12T15:00:00Z")]
+         + [("College baseball", "baseball_ncaa", "2026-04-11T15:00:00Z")])
 spent = 0
 def get(path, **p):
     global spent
@@ -33,6 +26,7 @@ def get(path, **p):
         return json.loads(r.read().decode()), c, r.headers.get("x-requests-remaining")
 T = lambda s: datetime.fromisoformat(s.replace("Z", "+00:00"))
 rem = None
+ALT = False
 for lab, key, when in CASES:
     try:
         b, c, rem = get(f"/historical/sports/{key}/odds", date=when, bookmakers=BOOKS, markets="spreads,totals", oddsFormat="decimal")
@@ -48,10 +42,10 @@ for lab, key, when in CASES:
             for m in bk.get("markets") or []:
                 cnt[(bk["key"], m["key"])] = cnt.get((bk["key"], m["key"]), 0) + 1
     both = [e for e in evs if {x["key"] for x in e.get("bookmakers") or []} >= {"pinnacle", "hardrockbet"}]
-    cov = " ".join(f"{bk[:4]}:{cnt.get((bk, 'spreads'), 0)}s/{cnt.get((bk, 'totals'), 0)}t"
-                   for bk in ("pinnacle", "hardrockbet", "novig", "kalshi", "prophetx", "polymarket_us"))
+    cov = " ".join(f"{bk[:5]}:{cnt.get((bk, 'spreads'), 0)}/{cnt.get((bk, 'totals'), 0)}"
+                   for bk in BOOKS.split(","))
     alt = "-"
-    if both:
+    if both and ALT:
         e = both[0]
         try:
             ab, ac, rem = get(f"/historical/sports/{key}/events/{e['id']}/odds", date=when, bookmakers="pinnacle,hardrockbet",
@@ -63,5 +57,5 @@ for lab, key, when in CASES:
             alt = f"{n} cost {ac}"
         except Exception as ex:
             alt = f"ERROR {getattr(ex, 'code', type(ex).__name__)}"
-    print(f"{lab:16s} snap {b.get('timestamp', '')[:16]} interval {gap:7s} events {len(evs):3d} both-PIN+HR {len(both):3d} cost {c} | {cov} | alt: {alt}")
+    print(f"{lab:14s} {when[:4]} snap {b.get('timestamp', '')[:16]} interval {gap:7s} events {len(evs):3d} both-PIN+HR {len(both):3d} cost {c} | {cov} | alt: {alt}")
 print(f"TOTAL credits spent: {spent}; remaining after: {rem}")
