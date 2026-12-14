@@ -348,6 +348,11 @@ def check_once(now, prev):
                                             (hd or {}).get("rows") or [], prev.get("_k12_sent"))
             for t, b in kmsgs:
                 send_(t, b)
+                try:   # Dec 14 (Peter: "Anything manual goes there"): copy to the Manual Alerts chat
+                    import manual_chat
+                    manual_chat.send(f"{t}\n{b}")
+                except Exception:
+                    pass
             if kmsgs:
                 print(f"  12K manual-play message(s) sent: {len(kmsgs)}")
         except Exception as e:

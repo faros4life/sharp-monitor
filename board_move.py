@@ -665,6 +665,11 @@ def push(row, status=None):
     sm.notify(f"{HEAD['manual']}: {LANE} {nm}", body,
               headline=f"{HEAD['manual']}: {row['game']} - {nm} @ Hard Rock | min {row['hr_price']:+d}",
               extra_tags=("mag",), live=True)
+    try:   # Dec 14 (Peter: "Anything manual goes there"): copy to the Manual Alerts chat
+        import manual_chat
+        manual_chat.send(f"{HEAD['manual']}: {row['game']} - {nm} @ Hard Rock | min {row['hr_price']:+d}\n{body}")
+    except Exception:
+        pass
 
 
 # ------------------------------------------------------------------ watcher

@@ -2201,6 +2201,17 @@ def run():
                                    red=late, extra_tags=("rotating_light",),
                                    headline=f"\U0001F6A8 HR1 BET NOW: {_hb} {_hp} @ HARD ROCK",
                                    live=True, priority="urgent")
+                            # Dec 14 (Peter: "Anything manual goes there"): copy to the Manual Alerts chat
+                            try:
+                                import manual_chat
+                                manual_chat.send(f"\U0001F6A8 HR1 BET NOW: {_hb} {_hp} @ HARD ROCK\n{a['game']} - {a['start']}\n"
+                                                 f"{bet_size(a['price'], a['book'])}\n"
+                                                 f"ONLY at {_q.get('point')} and {_hp} or better - anything else = NO BET\n"
+                                                 + ("\u26a0\ufe0f UNVERIFIED - no other book on this number\n" if _unv
+                                                    else (f"Confirmed by {_conf}\n" if _conf else ""))
+                                                 + f"Starts in {lead_text(lead)}" + (" - LATE" if late else ""))
+                            except Exception:
+                                pass
                         else:
                           (notify if _push else (lambda *x, **y: print("push muted: paper alert logged only")))(
                                ("LIVE " if p1_ok else ("HR1 MANUAL " if hr1_first else "HR1 PASS ") if hr1_ok else "HR MISPRICE " if hr_ev else "PAPER ") + f"Sharp alert {cfg['label']}" + (" LATE" if late else ""),
@@ -2213,6 +2224,13 @@ def run():
                                         + (hr1_minimum(a['text'].split(' at ')[0].split(' (')[0], a.get('price'))[1]
                                            if (hr1_ok and hr1_first) else ""),
                                live=p1_ok or hr1_ok)   # Nov 17: HR1 mirrors to Telegram (Peter asked); mirror flag only
+                        if _push and hr_ev and not hr1_ok:   # Dec 14 (Peter: "Anything manual goes there"): HR MISPRICE manual bet
+                            try:
+                                import manual_chat
+                                manual_chat.send(f"HR MISPRICE - MANUAL BET: {a['game']} \u2014 {a['text'].split(' at ')[0]} @ Hard Rock\n"
+                                                 f"{label}\n{bet_size(a['price'], a['book'])}\nstarts in {lead_text(lead)}")
+                            except Exception:
+                                pass
                     st["alerted"][a["id"]] = time.time()
                     e = {k: a[k] for k in ("id", "ev", "game", "kind", "side", "pt", "price", "book", "conf", "nconf", "cby", "evp", "fade", "prices")}
                     e.update({k: a.get(k) for k in ("q_recv", "q_pin_lu", "q_book_lu") if a.get(k)})
