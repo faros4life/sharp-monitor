@@ -10,6 +10,7 @@ for k in ("EXEC_12K_V2", "EXEC_12K_V2_FLAT", "EXEC_12K_V2_REST_ONLY", "EXEC_12K_
     os.environ.pop(k, None)
 os.environ["EXEC_12K_DAILY_RISK"], os.environ["EXEC_12K_MAX_PLAYS"] = "1200", "5"   # the old workflow values: void in v2
 import executor as ex
+ex.K12_V3 = False   # Dec 14: these pin v2's selection; v3's extra size filter has its own test (test_12k_v3.py)
 
 NOW = datetime(2026, 12, 12, 20, 0, tzinfo=timezone.utc)
 ISO = lambda t: t.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -268,7 +269,7 @@ ck("the fresh-quote rule covers takes as well as bids",
    SRC.index("at the order \"") > 0 if False else ("nothing placed this run, re-priced next run" in SRC), True)
 
 print("9. NFL resting bids 1 cent under fair (Peter, Dec 12 10:29 AM 'Give nfl 1 cent'); NHL and the take stay at fair")
-ck("NFL bid offset = 1 cent", ex.K12_V2_NFL_BID_CENTS, 1)
+ck("NFL bid offset = 0 cents (Dec 14, 12K v3: rest at exactly fair)", ex.K12_V2_NFL_BID_CENTS, 0)
 _posted = {}
 _sv = (ex.registry, ex.committed_risk, ex.live_guards, ex.journal_latch_why, ex.rest_pre_alert, ex.rest_revalidate,
        ex._unit_ledger_mode, ex._unit_ledger_guard, ex._unit_ledger_consume, dict(ex.K12), dict(ex.K12N),
@@ -291,7 +292,7 @@ try:
     ex.tg = ex.push = ex.gmail = (lambda *a, **k: None)
     ex.book_live.novig_place = lambda oid, c, q, note, ms, key: (_posted.__setitem__("novig", c), {"status": "placed"})[1]
     ex.K12.update(known=True, keys=set(), risk=0.0); ex.K12N.update(known=True, keys=set(), risk=0.0)
-    _far = ISO(NOW + timedelta(days=2))
+    _far = ISO(datetime.now(timezone.utc) + timedelta(days=2))   # Dec 14: was NOW+2d = a fixed Dec 14 20:00 start - a time bomb that expired today
     _grid = [{"price": round(0.30 + i * 0.005, 3)} for i in range(100)]   # a fine Novig grid, so 1c can show
     def _bid(sport, am, line):
         _posted.clear()
@@ -309,7 +310,7 @@ try:
     for am in (-110, -102, 105, 154):
         pf = ex.american_to_prob(am)
         cn, ch = _bid("NFL", am, -3.0), _bid("NHL", am, -1.5)
-        ck(f"NFL {am:+d}: bid is 1c under fair - never more", cn is not None and pf < cn <= pf + 0.01 + 1e-9, True)
+        ck(f"NFL {am:+d}: bid at fair or better (Dec 14: 0c)", cn is not None and cn <= pf + 1e-9, True)
         ck(f"NHL {am:+d}: bid stays at fair or better", ch is not None and ch <= pf + 1e-9, True)
 finally:
     (ex.registry, ex.committed_risk, ex.live_guards, ex.journal_latch_why, ex.rest_pre_alert, ex.rest_revalidate,
