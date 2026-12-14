@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 13, 10:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 8.
+Updated Sun Dec 13, 11:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 7.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 841-474 (-22.02u flat) | rule met: 227-140
+**Record:** 842-474 (-21.78u flat) | rule met: 228-140
 
-**Fade (paper, betting against the print):** 449-806 (+32.55u flat, after fees)
+**Fade (paper, betting against the print):** 449-807 (+31.55u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -19,7 +19,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 13 8:40AM | NCAAB | Navy vs West Florida | moneyline: West Florida | kalshi | $30k | -194 |  |  | -1.0c |  | L |
 | Dec 13 8:30AM | NCAAB | Texas St. vs North Texas | moneyline: Texas St. | kalshi | $26k | -163 |  | ✅ | +1.0c |  | W |
 | Dec 13 8:20AM | NCAAB | UCLA vs Washington | moneyline: UCLA | kalshi | $48k | -426 | ✅ prophetx |  | +0.0c |  | W |
-| Dec 13 2:40AM | NCAAB | UCLA @ Washington | moneyline: UCLA (0) | novig | $27k | -413 | ✅ kalshi |  | +0.5c |  | pending |
+| Dec 13 2:40AM | NCAAB | UCLA @ Washington | moneyline: UCLA (0) | novig | $27k | -413 | ✅ kalshi |  | +0.5c |  | W |
 | Dec 13 2:40AM | NCAAB | LSU @ Houston | moneyline: HOU (0) | novig | $29k | -545 | ✅ kalshi |  | +0.0c |  | L |
 | Dec 13 1:20AM | NCAAB | LSU vs Houston | moneyline: Houston | kalshi | $30k | -567 |  |  | -1.0c |  | L |
 | Dec 12 9:10PM | NCAAB | North Dakota vs Cal State Northridge | moneyline: Cal State Northridge | kalshi | $126k | -525 | ✅ novig,prophetx |  | +0.0c |  | W |
