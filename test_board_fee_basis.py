@@ -87,7 +87,7 @@ def t_nothing_else_changed():
             os.environ["EXEC_BOARD_FEE_BASIS"] = val
             m = importlib.reload(ex)
             assert m.BOARD_V4_MIN == 10000.0 and m.BOARD_CONFIRM_MIN == 15
-            assert m.BOARD_UNIT == 300.0 and m.BOARD_MAX_PLAYS == 10 and m.BOARD_DAILY_RISK == 2000.0
+            assert m.BOARD_UNIT == 200.0 and m.BOARD_MAX_PLAYS == 10 and m.BOARD_DAILY_RISK == 2000.0
             assert m.board_v4({"rule_met": True, "second_book_status": "ok", "second_book": ["novig"], "line": 224.5,
                                "book": "kalshi", "depth_by_book": {"novig": {"this_side": 15000, "label": "Under 224.5",
                                                                              "price": 0.51, "heavier_side": True}}})[0]

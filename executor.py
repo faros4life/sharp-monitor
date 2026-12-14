@@ -3132,7 +3132,7 @@ PREFETCH_WORKERS = max(1, min(8, int(os.environ.get("EXEC_PREFETCH_WORKERS") or 
 # is untouched at $300. Same to-win/risk asymmetry as Lane 1: minus money sizes to WIN the unit,
 # plus money RISKS it. Every sizing helper below takes `unit` and DEFAULTS TO LIVE_UNIT, so every
 # pre-existing Lane 1 call site is byte-for-byte unchanged in behaviour.
-BOARD_UNIT = 300.0   # Dec 14 (Peter: Board V4 200 -> 300)
+BOARD_UNIT = 200.0   # Dec 14 (Peter): Board V4 back to 200 (300 not yet earned, n=25)
 
 
 def bm1_unit(p):

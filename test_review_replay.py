@@ -20,14 +20,14 @@ def ok(label, cond, got=""):
 FLAT = {"key": "NBA|LAL @ BOS|total|UNDER", "order_id": "top-1", "status": "open"}
 NESTED = {"key": "board|NBA|LAL @ BOS|total|UNDER",
           "live_order": {"order_id": "c1", "client_id": "c1", "book": "novig", "status": "open",
-                         "asked_stake": 220.0, "american": -110, "unit": 300.0},
+                         "asked_stake": 220.0, "american": -110, "unit": 200.0},
           "live_rest": {"order_id": "a2", "client_id": "c2", "book": "kalshi", "status": "open",
-                        "asked_stake": 100.0, "american": 120, "unit": 300.0},
+                        "asked_stake": 100.0, "american": 120, "unit": 200.0},
           "live_more": [{"order_id": "a3", "client_id": "c3", "book": "kalshi",
                          "status": "filled", "asked_stake": 90.0, "american": -110,
-                         "unit": 300.0},
+                         "unit": 200.0},
                         {"order_id": "a4", "client_id": "c4", "book": "polymarket_us",
-                         "status": "open", "asked_stake": 50.0, "american": -105, "unit": 300.0}]}
+                         "status": "open", "asked_stake": 50.0, "american": -105, "unit": 200.0}]}
 
 ok("live_more is read as a LIST, not dict-accessed", len(RR.legs_from(NESTED)) == 4,
    str(len(RR.legs_from(NESTED))))
@@ -357,14 +357,14 @@ ok("the lane units mirror executor's constants exactly",
                     "12k": _const("K12_UNIT"), "bm1": _const("BM1_UNIT")}, str(RR.LANE_UNIT))
 # Nov 28: 12K added at $200 ("to win 200", Peter). The label below was already stale - DOGS has
 # been $300 since 25 Nov while it still said $100 - so it now states the units it actually asserts.
-ok("Dec 14: Lane 1 100; Board and BM1 300; DOGS 300; R1, NCS and 12K 200",
-   RR.LANE_UNIT == {"lane1": 100.0, "r1": 200.0, "board": 300.0, "ncs": 200.0, "dogs": 300.0,
+ok("Dec 14: Lane 1 100; Board 200; BM1 300; DOGS 300; R1, NCS and 12K 200",
+   RR.LANE_UNIT == {"lane1": 100.0, "r1": 200.0, "board": 200.0, "ncs": 200.0, "dogs": 300.0,
                     "12k": 200.0, "bm1": 300.0})
 _K = "NFL|MIN @ SF|total|UNDER"
 for _row, _want in (({"key": "rule|" + _K}, ("lane1", 100.0)),
                     ({"key": _K, "source": "rules"}, ("lane1", 100.0)),
                     ({"key": "r1|" + _K}, ("r1", 200.0)),
-                    ({"key": "board|" + _K, "source": "board"}, ("board", 300.0)),
+                    ({"key": "board|" + _K, "source": "board"}, ("board", 200.0)),
                     ({"key": _K, "source": "ncs"}, ("ncs", 200.0))):
     ok(f"unit derived from lane metadata: {_row}", RR.lane_unit(_row)[:2] == _want,
        str(RR.lane_unit(_row)))
