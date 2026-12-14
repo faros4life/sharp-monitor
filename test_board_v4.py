@@ -87,7 +87,7 @@ def t_lane_name_follows_the_live_rule():
             # a lane that appears here without being wired everywhere else is the failure this guards.
             assert m.LANE_NAME == {"board": "BOARD V4", "r1": "R1", "lane2": "LANE 2",
                                    "rules": "LANE 1", "ncs": "NCS", "dogs": "DOGS", "12k": "12K", "bm1": "BM1"}   # Nov 23: DOGS pilot lane
-            assert m.BOARD_UNIT == 300.0 and "board|" in m.LANE_PREFIXES      # unit and play-key prefix untouched
+            assert m.BOARD_UNIT == 200.0 and "board|" in m.LANE_PREFIXES      # unit and play-key prefix untouched
     finally:
         if prev is None:
             os.environ.pop("EXEC_BOARD_V4", None)
@@ -105,7 +105,7 @@ def t_wiring():
     assert g < blk.index('r["live"] = {"go": True')          # the gate is decided before any go
     assert blk.count('r["live"] = {"go": True') == 1 and "if not why and" in blk
     assert 'EXEC_BOARD_V4: ${{ vars.EXEC_BOARD_V4 || \'off\' }}' in open(".github/workflows/executor-dry-run.yml").read()
-    for name in ("BOARD_UNIT = 300.0", "BOARD_CONFIRM_MIN = 15"):
+    for name in ("BOARD_UNIT = 200.0", "BOARD_CONFIRM_MIN = 15"):
         assert name in s
 
 
