@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 13, 7:00 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 67.
+Updated Sun Dec 13, 7:01 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 67.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -51,7 +51,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 13 10:32AM | NFL | Tennessee vs Detroit: Total Points | total: NOT Over 53.5 points | kalshi | $150k | -100 |  |  | +0.0c | yes | L |
 | Dec 13 10:15AM | NFL | Tennessee Titans at Detroit Lions | spread: Tennessee Titans +9.5 (+9.5) | prophetx | $60k | +102 |  | ✅ | +0.0c | yes | W |
 | Dec 13 10:15AM | NFL | Houston Texans @ Washington Commanders | moneyline: WSH (0) | novig | $40k | +150 |  |  | +0.0c | yes | W |
-| Dec 13 10:12AM | NFL | Buffalo Bills @ Green Bay Packers | total: Over 51.5 (51.5) | novig | $25k | -100 |  |  | +0.0c | yes | pending |
+| Dec 13 10:12AM | NFL | Buffalo Bills @ Green Bay Packers | total: Over 51.5 (51.5) | novig | $25k | -100 |  |  | +0.5c | yes | pending |
 | Dec 13 10:05AM | NHL | Boston Bruins @ Carolina Hurricanes | moneyline: CAR (0) | novig | $25k | -388 | ✅ kalshi,prophetx |  | +1.5c |  | W |
 | Dec 13 10:05AM | NHL | Tampa Bay vs St. Louis: Spread | spread: NOT Tampa Bay wins by over 1.5 goals | kalshi | $45k | -213 | ✅ novig |  | +1.0c |  | pending |
 | Dec 13 10:05AM | NHL | Columbus vs New York R: Spread | spread: NOT New York R wins by over 1.5 goals | kalshi | $63k | -203 | ✅ novig |  | +1.0c |  | pending |
