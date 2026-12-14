@@ -22,10 +22,10 @@ def age(v):
 for name, fid in FX.items():
     q = urllib.parse.urlencode({"fixtureId": fid, "bookmakers": "pinnacle", "apiKey": KEY})
     try:
-        req = urllib.request.Request(f"https://api.oddspapi.io/v4/historical-odds?{q}", headers={"Accept": "application/json"})
+        req = urllib.request.Request(f"https://api.oddspapi.io/v4/historical-odds?{q}", headers={"Accept": "application/json", "User-Agent": "sharp-monitor-clv"})
         d = json.loads(urllib.request.urlopen(req, timeout=40).read().decode())
     except Exception as e:
         print(name, "ERROR", type(e).__name__, str(getattr(e, "code", ""))); continue
     ts = []; walk(d, ts); ages = [a for a in map(age, ts) if a is not None]
     print(f"{name}: {len(ts)} ticks, newest {min(ages):.0f} min old" if ages else f"{name}: {len(ts)} ticks, no timestamps; keys {list(d)[:5] if isinstance(d, dict) else type(d).__name__}")
-    time.sleep(1.5)
+    time.sleep(8)

@@ -15,6 +15,7 @@ jobs:
             pin_probe.py
             pin_probe2.py
       - run: python3 -u pin_probe.py
+        if: false
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
       - run: python3 -u pin_probe2.py
