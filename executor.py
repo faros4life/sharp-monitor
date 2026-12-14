@@ -148,6 +148,20 @@ def _qbucket(dollars, unit):
         return "unit?"
 
 
+def _qstat_q(b, r):
+    """Dec 14: the price Q2 compares - the same fallback evaluate() and revalidate() use. Only the Kalshi/PM US
+    ladder (bc.ladder_result) carries best_price_american_qual; px_check and Novig's check_alert never did, so from
+    Nov 18 every ProphetX and Novig quote was counted "no priced level" and neither could ever win "best net price"
+    or appear in "vs novig". The gate itself was never affected - it falls back to qual_price(). Measurement only."""
+    r = r or {}
+    if str(r.get("status") or "") != "ok":
+        return None
+    q = r.get("best_price_american_qual")
+    if q is None and b != "polymarket_us":   # PM US keeps failing closed, as in the gate
+        q = qual_price(r.get("best_price_american"), b)
+    return q
+
+
 def qstat_record(res, mtype, price, unit=None):
     """Record Q1-Q3 for one alert across all four venues. MEASUREMENT ONLY.
 
@@ -163,7 +177,7 @@ def qstat_record(res, mtype, price, unit=None):
                 QSTAT[(b, "match", f"no-market ({st[:18]})")] += 1
                 continue
             QSTAT[(b, "match", f"{mtype}: " + ("exact line" if (r or {}).get("exact_line") else "off our line"))] += 1
-            q = (r or {}).get("best_price_american_qual")
+            q = _qstat_q(b, r)
             if q is None:
                 QSTAT[(b, "price", "no priced level")] += 1
                 continue
@@ -175,11 +189,11 @@ def qstat_record(res, mtype, price, unit=None):
                 best, bestv = q, b
         if bestv:
             QSTAT[(bestv, "best net price", "won the comparison")] += 1
-        nq = ((res or {}).get("novig") or {}).get("best_price_american_qual")
+        nq = _qstat_q("novig", (res or {}).get("novig"))
         for b, r in (res or {}).items():
             if b == "novig":
                 continue
-            q = (r or {}).get("best_price_american_qual")
+            q = _qstat_q(b, r)
             if q is None:
                 continue
             if nq is None:
