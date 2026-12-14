@@ -1,0 +1,17 @@
+name: research-coverage
+# Dec 14 research step 2: coverage + cost check (~600 credits). Counts only.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research_coverage.py
+      - run: python3 -u research_coverage.py
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
