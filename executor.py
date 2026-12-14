@@ -2478,6 +2478,8 @@ def bm1_alert(p, kind, why="", r=None, status=None):
         title = f"{BM1_HEAD['none']}: BM1 {nm}"
         body = bm1_block(p, r, "NO PLAY") + [f"REASON: {why or 'not stated'}", game, when]
     push(title, "\n".join(x for x in body if x))
+    if kind == "manual":   # Dec 14 (Peter: "make ntfy only those manual alerts"): a copy in the manual-only Telegram chat
+        push_manual(title, "\n".join(x for x in body if x))
 
 
 def bm1_last_round(x, flags=None):
@@ -3753,7 +3755,29 @@ def push(title, body, mirror=True):
     return ok
 
 
-def tg(text):
+def push_manual(title, body):
+    """Dec 14 (Peter: "Make sure I get the alerts fast" / "Let's do the telegram" / "Manual alert chat"): every Hard
+    Rock MANUAL PLAY also goes to a SEPARATE Telegram chat, TELEGRAM_MANUAL_CHAT_ID (same bot token). Nothing else is
+    ever sent there, so that chat rings only when he must place a bet. Not configured -> counted, nothing sent.
+    Never raises; returns True only when Telegram confirmed delivery."""
+    chat = (os.environ.get("TELEGRAM_MANUAL_CHAT_ID") or "").strip()
+    if not chat:   # linked once by manual-chat-setup into the private registry
+        try:
+            import registry
+            _d, _ = registry.read_json("health/manual_chat.json")
+            chat = str((_d or {}).get("chat_id") or "").strip()
+        except Exception:
+            chat = ""
+    if not chat:
+        NOTIFY[("telegram-manual", "NOT CONFIGURED")] += 1
+        LOG.append("MANUAL ALERT CHAT NOT CONFIGURED: TELEGRAM_MANUAL_CHAT_ID unset - main chat only")
+        return False
+    ok = tg(f"{title}\n{body}", chat=chat)
+    NOTIFY[("telegram-manual", "delivered" if ok else "FAILED")] += 1
+    return ok
+
+
+def tg(text, chat=None):
     """Message to Peter's Telegram. Returns True ONLY on a delivery Telegram itself confirmed.
 
     Nov 13 (Peter): "Telegram API success is verified before marking a notification delivered" and
@@ -3770,7 +3794,7 @@ def tg(text):
          visible in the run LOG that every run now prints.
 
     Still never raises: a notification must not break an order path. The VERDICT is the product."""
-    tok, chat = (os.environ.get("TELEGRAM_BOT_TOKEN") or "").strip(), (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
+    tok, chat = (os.environ.get("TELEGRAM_BOT_TOKEN") or "").strip(), (chat or os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
     if not tok or not chat:
         NOTIFY[("telegram", "NOT CONFIGURED")] += 1
         LOG.append("TELEGRAM NOT CONFIGURED: no bot token or chat id - no Telegram alert was sent")
