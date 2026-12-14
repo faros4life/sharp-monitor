@@ -25,7 +25,8 @@ import statistics as st
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 
-SPORTS = {"basketball_nba": "NBA", "icehockey_nhl": "NHL", "americanfootball_nfl": "NFL"}
+SPORTS = {"basketball_nba": "NBA", "icehockey_nhl": "NHL", "americanfootball_nfl": "NFL", "basketball_ncaab": "NCAAB"}
+MTAG = {"basketball_ncaab": "totals+spreads"}   # NCAAB: a NEW-sport test of the core (BM1 live excludes college)
 FROM, TO = date.fromisoformat(os.environ.get("BC_FROM") or "2024-11-15"), date.fromisoformat(os.environ.get("BC_TO") or "2025-02-14")
 GRID = os.environ.get("BC_GRID") or "g10"
 MOVE, LAG, WIN_MIN = 1.5, 1.5, 30
@@ -63,7 +64,7 @@ def load_days(cl, bucket, sport):
     out = []
     day = FROM
     while day <= TO:
-        key = f"research/oddsapi/v1/{sport}/totals/{GRID}/{day.isoformat()}.json.gz"
+        key = f"research/oddsapi/v1/{sport}/{MTAG.get(sport, 'totals')}/{GRID}/{day.isoformat()}.json.gz"
         try:
             out.append(json.loads(gzip.decompress(cl.get_object(Bucket=bucket, Key=key)["Body"].read()).decode()))
         except Exception:
