@@ -1604,7 +1604,8 @@ def write_alerts_file(st, n):
                     "pricing_bettable": e.get("book") != "polymarket",
                     # Oct 31 (Muse): the alert's "bet only at X or better" LINE, for spreads/totals - a hard floor for
                     # the executor (no fill at a worse line, whatever the converted price).
-                    "floor_line": floor_line(e.get("kind"), first_why.get((e["ev"], e["kind"], e["side"])))})
+                    "floor_line": floor_line(e.get("kind"), first_why.get((e["ev"], e["kind"], e["side"]))),
+                    "pin_drop": e.get("pin_drop")})
     try:   # Nov 17: the rule's verdict on the stored row (needs the row's own price_after_fee / top25 / late fields)
         import agree_rules as _ar
         for row in out:
@@ -1988,10 +1989,15 @@ def run():
                         # hr1_eligible on every stored row above - keeps defining the FULL graded pool.
                         # "point" is passed because this dict never carried it: without it the dead zone
                         # would read None on every total and cut nothing while logging as if it had.
+                        # Dec 14 (Peter: "yes lets make that hr1"): Pinnacle's total drop that triggered this alert,
+                        # in points (mag is the drop in units of the league's total threshold). Kept on the alert row
+                        # too, so the tightened rule can be graded forward.
+                        if a.get("kind") == "tot":
+                            a["pin_drop"] = round((a.get("mag") or 0) * (cfg.get("total") or 0), 2)
                         hr1_ok = (not repeat) and _ar.hr1_flag(
                             {"sport": cfg["label"], "book_key": a.get("book"), "kind": a.get("kind"),
                              "bet": f"{a.get('side')} ", "top25": is_t25, "late": late,
-                             "point": a.get("pt"),
+                             "point": a.get("pt"), "pin_drop": a.get("pin_drop"),
                              "price_after_fee": net(a["price"], a["book"], cfg["label"]),
                              # a["start"] is a DISPLAY string ("Tue 7:00 PM ET", line ~582). lead_min cannot parse
                              # it, returned None, and hr1 then failed every alert on "under 60 min before tip" with
@@ -2229,6 +2235,7 @@ def run():
                                live=p1_ok or hr1_ok)   # Nov 17: HR1 mirrors to Telegram (Peter asked); mirror flag only
                     st["alerted"][a["id"]] = time.time()
                     e = {k: a[k] for k in ("id", "ev", "game", "kind", "side", "pt", "price", "book", "conf", "nconf", "cby", "evp", "fade", "prices")}
+                    e["pin_drop"] = a.get("pin_drop")   # Dec 14: HR1 tightened to Pinnacle drops >= 2.5 - graded forward
                     e.update({k: a.get(k) for k in ("q_recv", "q_pin_lu", "q_book_lu") if a.get(k)})
                     # Nov 18: this projection is a FIXED key list, so a field set on the live alert dict is dropped
                     # unless it is named here. That is why the Navy row exported hr1_verified: None after the gate

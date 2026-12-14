@@ -27,7 +27,8 @@ def play(**kw):
     """An otherwise-eligible HR1 play: non-Top-25 NCAAB, Hard Rock, -110 after fee, 6 hours out."""
     a = {"sport": "NCAAB", "book_key": "hardrockbet", "kind": "spr", "bet": "HOME -3.5 ",
          "top25": False, "late": False, "price_after_fee": -110.0,
-         "alert_utc": "2026-11-24T18:00:00Z", "start_utc": "2026-11-25T00:00:00Z", "point": -3.5}
+         "alert_utc": "2026-11-24T18:00:00Z", "start_utc": "2026-11-25T00:00:00Z", "point": -3.5,
+         "pin_drop": 3.0}   # Dec 14: flagged totals need Pinnacle's drop >= 2.5
     a.update(kw)
     return a
 
@@ -118,6 +119,15 @@ ok("Dec 7: ...and says why", any("spreads off" in w for w in ar.hr1_flag(play())
 ok("Dec 7: the spread stays in the graded pool", ar.hr1(play())[0] is True)
 ok("Dec 7: a total under outside the dead zone is still flagged",
    ar.hr1_flag(play(kind="tot", bet="UNDER 160.5 ", point=160.5))[0] is True)
+
+
+# --- Dec 14 (Peter: "yes lets make that hr1"): Pinnacle drop >= 2.5 ---------------------------------
+ok("Dec 14: total under with a 2.5 drop is flagged", ar.hr1_flag(play(kind="tot", bet="UNDER 160.5 ", point=160.5, pin_drop=2.5))[0] is True)
+ok("Dec 14: mag rounding (2.49) still counts as 2.5", ar.hr1_flag(play(kind="tot", bet="UNDER 160.5 ", point=160.5, pin_drop=2.49))[0] is True)
+ok("Dec 14: a 1.5 drop is NOT flagged", ar.hr1_flag(play(kind="tot", bet="UNDER 160.5 ", point=160.5, pin_drop=1.5))[0] is False)
+ok("Dec 14: unknown drop fails closed", ar.hr1_flag(play(kind="tot", bet="UNDER 160.5 ", point=160.5, pin_drop=None))[0] is False)
+ok("Dec 14: the cut is flag-only - a 1.5 drop stays in hr1()'s graded pool",
+   ar.hr1(play(kind="tot", bet="UNDER 160.5 ", point=160.5, pin_drop=1.5))[0] is True)
 
 print(f"\n{len(FAILED)} failed" if FAILED else "\nall passed")
 raise SystemExit(1 if FAILED else 0)
