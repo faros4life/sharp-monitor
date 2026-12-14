@@ -34,6 +34,11 @@ _cache = {}
 _fx = None
 _mk = None
 _last_call = [0.0]
+# Dec 14 1:10 PM (FEED_GAP): with Pinnacle down everywhere, the odds screen asked the backup for every game on every
+# monitor pass at ~1 call / 3 s and the sharp-monitor run grew from ~5 to ~10 min. The backup must never slow the feed:
+BUDGET_S = float(os.environ.get("PIN_BACKUP_BUDGET_S") or 20)   # total seconds per process spent fetching
+_spent = [0.0]
+_frozen = [False]      # set when a fetched fixture has NO fresh tick: the backup itself is down -> stop for this process
 
 
 def _key():
@@ -108,13 +113,24 @@ def fetch(fid):
     c = _cache.get(fid)
     if c and time.time() - c[0] < CACHE_S:
         return c[1]
+    if _frozen[0] or _spent[0] >= BUDGET_S:
+        STATS["skipped (budget/frozen)"] += 1
+        return None
     if not _key():
         STATS["no key"] += 1
         return None
     q = urllib.parse.urlencode({"fixtureId": fid, "bookmakers": BOOK, "apiKey": _key()})
     req = urllib.request.Request(f"{BASE}/historical-odds?{q}",
                                  headers={"Accept": "application/json", "User-Agent": "sharp-monitor-clv"})
-    for attempt in range(3):
+    t0 = time.time()
+    try:
+        return _fetch(fid, req)
+    finally:
+        _spent[0] += time.time() - t0
+
+
+def _fetch(fid, req):
+    for attempt in range(2):
         gap = 3.2 - (time.time() - _last_call[0])      # the endpoint rate-limits at ~1 call / 3 s
         if gap > 0:
             time.sleep(gap)
@@ -132,9 +148,9 @@ def fetch(fid):
                 body = e.read().decode()[:300]
             except Exception:
                 pass
-            if e.code == 429 and attempt < 2:
+            if e.code == 429 and attempt < 1:
                 w = re.search(r"wait ([0-9.]+)", body)
-                time.sleep(min(10.0, float(w.group(1)) + 0.5 if w else 4.0))
+                time.sleep(min(4.0, float(w.group(1)) + 0.5 if w else 3.0))
                 continue
             STATS[f"http {e.code}"] += 1
             return None
@@ -228,6 +244,8 @@ def bookmaker(lg, home, away, start, fmt="decimal", alts=False, now=None):
                                  {"name": "Under", "price": px(u2[0]), "point": h2})]})
         if not mkts:
             STATS["no fresh lines"] += 1
+            if newest is None:
+                _frozen[0] = True      # nothing fresh on a whole fixture: treat the backup as down for this run
             return None
         STATS["served"] += 1
         return {"key": "pinnacle", "title": "Pinnacle (backup: OddsPapi +30)", "backup": True,
@@ -237,11 +255,11 @@ def bookmaker(lg, home, away, start, fmt="decimal", alts=False, now=None):
         return None
 
 
-def fill(event, lg, fmt="decimal", alts=False):
+def fill(event, lg, fmt="decimal", alts=False, now=None):
     """Append the backup to an Odds-API event in place when it has no Pinnacle. True when added."""
     if not isinstance(event, dict) or any(b.get("key") == "pinnacle" for b in event.get("bookmakers") or []):
         return False
-    bk = bookmaker(lg, event.get("home_team"), event.get("away_team"), event.get("commence_time"), fmt=fmt, alts=alts)
+    bk = bookmaker(lg, event.get("home_team"), event.get("away_team"), event.get("commence_time"), fmt=fmt, alts=alts, now=now)
     if bk:
         event.setdefault("bookmakers", []).append(bk)
         return True

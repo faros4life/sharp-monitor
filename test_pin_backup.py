@@ -41,12 +41,16 @@ ok("american format", {o["name"]: o["price"] for o in am["markets"][0]["outcomes
 ok("unknown game -> None", pb.bookmaker("NFL", "Dallas Cowboys", "Los Angeles Rams", S, now=NOW) is None)
 ok("league outside the backup -> None", pb.bookmaker("NCAAB", H, A, S, now=NOW) is None)
 ev = {"home_team": H, "away_team": A, "commence_time": S, "bookmakers": [{"key": "pinnacle", "markets": []}]}
-ok("fill leaves an event that already has Pinnacle alone", pb.fill(ev, "NFL") is False and len(ev["bookmakers"]) == 1)
+ok("fill leaves an event that already has Pinnacle alone", pb.fill(ev, "NFL", now=NOW) is False and len(ev["bookmakers"]) == 1)
 ev = {"home_team": H, "away_team": A, "commence_time": S, "bookmakers": [{"key": "hardrockbet", "markets": []}]}
-ok("fill adds Pinnacle when missing", pb.fill(ev, "NFL") is True and ev["bookmakers"][-1]["key"] == "pinnacle")
+ok("fill adds Pinnacle when missing", pb.fill(ev, "NFL", now=NOW) is True and ev["bookmakers"][-1]["key"] == "pinnacle")
+pb._frozen[0] = False
 pb.fetch = lambda fid: (_ for _ in ()).throw(RuntimeError("boom"))
 ok("a failing source never raises", pb.bookmaker("NFL", H, A, S, now=NOW) is None)
 import board_move, odds_screen
 ok("BM1 watcher fills the backup after each odds call", "pin_backup.fill(d, lg, fmt=\"decimal\", alts=True)" in open("board_move.py").read())
 ok("odds screen uses the backup and labels the source", "pin_src" in open("odds_screen.py").read())
-print(f"{15 - fails} passed, {fails} failed"); sys.exit(1 if fails else 0)
+import time as _t
+pb._cache.clear(); pb._spent[0] = 999; pb.fetch = pb.__dict__["fetch"]
+ok("time budget spent -> no further backup calls", pb.bookmaker("NFL", H, A, S, now=NOW) is None)
+print(f"{16 - fails} passed, {fails} failed"); sys.exit(1 if fails else 0)
