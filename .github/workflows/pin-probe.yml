@@ -11,10 +11,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
             pin_probe.py
             pin_probe2.py
             pin_probe3.py
+            pin_backup.py
+            liquidity_monitor.py
+            oddspapi/fixtures.json
+            clv/markets.json
       - run: python3 -u pin_probe3.py
         env:
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}

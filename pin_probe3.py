@@ -1,20 +1,13 @@
-"""Dec 14: structure of OddsPapi /historical-odds (pinnacle+30) - keys and shapes only, plus the newest tick per market."""
-import json, os, urllib.parse, urllib.request
-KEY = os.environ["ODDSPAPI_KEY"].strip()
-q = urllib.parse.urlencode({"fixtureId": "id1400003171516140", "bookmakers": "pinnacle+30", "apiKey": KEY})
-d = json.loads(urllib.request.urlopen(urllib.request.Request(f"https://api.oddspapi.io/v4/historical-odds?{q}",
-    headers={"Accept": "application/json", "User-Agent": "sharp-monitor-clv"}), timeout=40).read().decode())
-def skel(o, depth=0, maxd=7):
-    pad = "  " * depth
-    if depth > maxd: return
-    if isinstance(o, dict):
-        ks = list(o)
-        print(pad + f"dict {len(ks)} keys: {ks[:6]}")
-        for k in ks[:3]:
-            print(pad + f" [{k}]"); skel(o[k], depth + 1)
-    elif isinstance(o, list):
-        print(pad + f"list {len(o)}"); 
-        if o: skel(o[-1], depth + 1)
-    else:
-        print(pad + repr(o)[:60])
-skel(d)
+"""Dec 14: pin_backup on REAL OddsPapi data - main lines only (public odds), counts in the summary."""
+import pin_backup as pb
+for lg, h, a, s in (("NFL", "Jacksonville Jaguars", "Pittsburgh Steelers", "2026-12-15T01:15:00Z"),
+                    ("NHL", "Ottawa Senators", "Buffalo Sabres", "2026-12-14T19:00:00Z"),
+                    ("NBA", "Philadelphia 76ers", "Orlando Magic", "2026-12-15T00:00:00Z")):
+    bk = pb.bookmaker(lg, h, a, s, fmt="american", alts=True)
+    if not bk:
+        print(lg, "NO BACKUP", pb.summary()); continue
+    for m in bk["markets"]:
+        if m["key"] == "alternate_totals":
+            print(lg, "alt totals:", len(m["outcomes"]) // 2, "lines"); continue
+        print(lg, m["key"], m["last_update"], [(o["name"].split()[-1], o.get("point"), o["price"]) for o in m["outcomes"]])
+print("summary:", pb.summary())
