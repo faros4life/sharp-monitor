@@ -47,7 +47,7 @@ ck("missing price refused (fail closed)", not AR.r1(dict(base, price_after_fee=N
 ck("muted alert is still eligible (sent_to_phone ignored)", AR.r1(dict(base, sent_to_phone=False))[0])
 
 print("\nB. Lane 1 and the board are untouched")
-ck("Lane 1 unit 300", X.LIVE_UNIT == 300.0 and X.unit_for(None) == 300.0 and X.unit_for("rules") == 300.0)
+ck("Lane 1 unit 100 (Dec 14)", X.LIVE_UNIT == 100.0 and X.unit_for(None) == 100.0 and X.unit_for("rules") == 100.0)
 ck("board unit 200", X.unit_for("board") == 200.0)
 ck("R1 unit 200", X.R1_UNIT == 200.0 and X.unit_for("r1") == 200.0)
 ck("R1 -110 risks 220 to win 200", X.live_stake(-110, X.R1_UNIT) == (220.0, 200.0))

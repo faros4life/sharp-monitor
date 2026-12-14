@@ -31,17 +31,17 @@ def near(a, b, tol=0.01):
 
 
 print("A. SEPARATE BET SIZING")
-ck("Lane 1 unit is still 300", X.LIVE_UNIT == 300.0, str(X.LIVE_UNIT))
+ck("Lane 1 unit is 100 (Dec 14, Peter)", X.LIVE_UNIT == 100.0, str(X.LIVE_UNIT))
 ck("board pilot unit is 200", X.BOARD_UNIT == 200.0, str(X.BOARD_UNIT))
 ck("unit_for('board') is 200", X.unit_for("board") == 200.0)
 for lane in (None, "", "rules", "lane2", "phase1"):
-    ck(f"unit_for({lane!r}) is Lane 1's 300", X.unit_for(lane) == 300.0)
+    ck(f"unit_for({lane!r}) is Lane 1's 100", X.unit_for(lane) == 100.0)
 
-# Lane 1, unchanged by default: -110 risks 330 to win 300; +150 risks 300 to win 450
+# Lane 1 (Dec 14: 100): -110 risks 110 to win 100; +150 risks 100 to win 150
 r, w = X.live_stake(-110)
-ck("DEFAULT -110 -> risk 330 / win 300 (Lane 1 untouched)", near(r, 330.0) and near(w, 300.0), f"{r}/{w}")
+ck("DEFAULT -110 -> risk 110 / win 100 (Lane 1)", near(r, 110.0) and near(w, 100.0), f"{r}/{w}")
 r, w = X.live_stake(150)
-ck("DEFAULT +150 -> risk 300 / win 450 (Lane 1 untouched)", near(r, 300.0) and near(w, 450.0), f"{r}/{w}")
+ck("DEFAULT +150 -> risk 100 / win 150 (Lane 1)", near(r, 100.0) and near(w, 150.0), f"{r}/{w}")
 
 # Board pilot: $200 to win on minus money, $200 risked on plus money
 r, w = X.live_stake(-110, X.BOARD_UNIT)
@@ -57,15 +57,15 @@ ck("the to-win/risk asymmetry is preserved at the board unit",
 
 print("\nA2. ACCOUNTING DIVISOR TRAVELS WITH THE LANE")
 # A full-size play must score exactly 1.0 unit in its OWN lane
-ck("Lane 1 full-size -110 order scores 1.0 unit", near(X._cap_units(330.0, -110), 1.0),
-   str(X._cap_units(330.0, -110)))
+ck("Lane 1 full-size -110 order scores 1.0 unit", near(X._cap_units(110.0, -110), 1.0),
+   str(X._cap_units(110.0, -110)))
 ck("board full-size -110 order scores 1.0 unit at the board unit",
    near(X._cap_units(220.0, -110, X.BOARD_UNIT), 1.0), str(X._cap_units(220.0, -110, X.BOARD_UNIT)))
-ck("the OLD constant divisor would have under-counted a board play as 0.67",
-   near(X._cap_units(220.0, -110), 0.667, 0.01), str(X._cap_units(220.0, -110)))
-ck("Lane 1 plus-money full size scores 1.0", near(X._cap_units(300.0, 150), 1.0))
+ck("scored at the Lane 1 divisor, a board play would mis-count as 2.0",
+   near(X._cap_units(220.0, -110), 2.0, 0.01), str(X._cap_units(220.0, -110)))
+ck("Lane 1 plus-money full size scores 1.0", near(X._cap_units(100.0, 150), 1.0))
 ck("board plus-money full size scores 1.0", near(X._cap_units(200.0, 150, X.BOARD_UNIT), 1.0))
-ck("_cap_units defaults to Lane 1 when no unit is given", X._cap_units(330.0, -110) == X._cap_units(330.0, -110, 300.0))
+ck("_cap_units defaults to Lane 1 when no unit is given", X._cap_units(110.0, -110) == X._cap_units(110.0, -110, 100.0))
 ck("_cap_units is 0 on a non-order", X._cap_units(0, -110, 200.0) == 0.0 and X._cap_units(220, 0, 200.0) == 0.0)
 
 print("\nLANE 1 REGRESSION: pre-existing behaviour unchanged")

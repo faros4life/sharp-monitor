@@ -156,7 +156,7 @@ ck("derive_key is the canonical key for board plays", "derive_key(p) or p[\"play
 
 # ======================================================== 5. Board v3 controls, together
 ck("unit: $200 to win", ex.BOARD_UNIT == 200.0, str(ex.BOARD_UNIT))
-ck("Lane 1 unit untouched at $300", ex.LIVE_UNIT == 300.0, str(ex.LIVE_UNIT))
+ck("Lane 1 unit $100 (Dec 14)", ex.LIVE_UNIT == 100.0, str(ex.LIVE_UNIT))
 ck("plays per day: 10", ex.BOARD_MAX_PLAYS == 10, str(ex.BOARD_MAX_PLAYS))
 ck("daily risk limit: $2,000", ex.BOARD_DAILY_RISK == 2000.0, str(ex.BOARD_DAILY_RISK))
 ck("confirmation: 15 minutes", ex.BOARD_CONFIRM_MIN == 15, str(ex.BOARD_CONFIRM_MIN))

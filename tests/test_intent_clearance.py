@@ -352,7 +352,7 @@ ck("no stale 'intentdone' instruction survives anywhere", "intentdone" not in sr
 
 # ======================================================== settings unchanged
 ex.send, ex.tg, ex.intent_readable, ex.imap_open, ex.imap_close = _send, _tg, _rb, _io, _ic
-ck("units 200/300", ex.BOARD_UNIT == 200.0 and ex.LIVE_UNIT == 300.0)
+ck("units 200/100 (Dec 14)", ex.BOARD_UNIT == 200.0 and ex.LIVE_UNIT == 100.0)
 ck("10 plays / 2000 / 15 min", ex.BOARD_MAX_PLAYS == 10 and ex.BOARD_DAILY_RISK == 2000.0
    and ex.BOARD_CONFIRM_MIN == 15)
 ck("prophetx+novig 2c", ex.TOL_BOOKS == ("prophetx", "novig") and ex.PX_TOL_CENTS == 2)

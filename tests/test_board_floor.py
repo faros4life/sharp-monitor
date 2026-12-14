@@ -84,7 +84,7 @@ ck("-130 cap unchanged", ex.CAP_LINE == -130)
 ck("board unit still 200", ex.BOARD_UNIT == 200.0)
 ck("board play cap still 10", ex.BOARD_MAX_PLAYS == 10)
 ck("board daily risk still 2000", ex.BOARD_DAILY_RISK == 2000.0)
-ck("Lane 1 unit still 300", ex.LIVE_UNIT == 300.0)
+ck("Lane 1 unit 100 (Dec 14)", ex.LIVE_UNIT == 100.0)
 
 print(f"PASS {len(OK)}   FAIL {len(BAD)}")
 for b in BAD:
