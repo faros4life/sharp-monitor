@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 14, 12:35 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 23.
+Updated Mon Dec 14, 12:40 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 23.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -11,7 +11,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 14 12:25AM | NBA | New York Knicks @ Houston Rockets | moneyline: HOU (0) | novig | $26k | -167 | ✅ kalshi |  | +0.5c |  | pending |
-| Dec 14 12:22AM | NBA | Milwaukee Bucks @ Dallas Mavericks | moneyline: DAL (0) | novig | $25k | -277 | ✅ kalshi |  | -0.5c |  | pending |
+| Dec 14 12:22AM | NBA | Milwaukee Bucks @ Dallas Mavericks | moneyline: DAL (0) | novig | $25k | -277 | ✅ kalshi |  | -1.0c |  | pending |
 | Dec 14 12:05AM | NBA | Miami Heat @ Chicago Bulls | moneyline: MIA (0) | novig | $52k | -264 | ✅ kalshi |  | +0.5c |  | pending |
 | Dec 14 12:01AM | NBA | Brooklyn vs Detroit | moneyline: Detroit | kalshi | $92k | -270 | ✅ novig |  | +1.0c |  | pending |
 | Dec 13 10:55PM | NBA | Washington Wizards @ Boston Celtics | moneyline: BOS (0) | novig | $44k | -413 | ✅ kalshi |  | -1.0c | yes | pending |
