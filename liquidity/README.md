@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 14, 2:43 PM ET. This run: 1 new, 1 not confirmed, 2 pending. Open alerts: 47.
+Updated Mon Dec 14, 2:48 PM ET. This run: 1 new, 0 not confirmed, 2 pending. Open alerts: 48.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,12 +10,13 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 14 2:48PM | NFL | Pittsburgh Steelers @ Jacksonville Jaguars | spread: PIT +5.5 (-5.5) | novig | $29k | +106 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 14 2:43PM | NHL | Vancouver vs San Jose | moneyline: San Jose | kalshi | $56k | -194 | ✅ prophetx |  | +0.0c |  | pending |
 | Dec 14 2:38PM | NHL | Florida vs Philadelphia: Total Goals | total: NOT Over 5.5 goals scored | kalshi | $29k | +113 | ✅ novig | ✅ | +0.0c |  | pending |
 | Dec 14 2:33PM | NHL | Edmonton vs Montreal | moneyline: Montreal | kalshi | $100k | -108 | ✅ novig |  | +0.0c |  | pending |
 | Dec 14 2:13PM | NBA | New York vs Houston | moneyline: Houston | kalshi | $104k | -138 | ✅ novig |  | +0.0c |  | pending |
 | Dec 14 1:50PM | NBA | Toronto vs Charlotte | moneyline: Toronto | kalshi | $119k | -100 | ✅ novig,prophetx | ❌ | +0.0c |  | pending |
-| Dec 14 1:40PM | NBA | Brooklyn vs Detroit: Spread | spread: Detroit wins by over 8.5 points | kalshi | $34k | -108 | ✅ novig |  | +0.0c |  | pending |
+| Dec 14 1:40PM | NBA | Brooklyn vs Detroit: Spread | spread: Detroit wins by over 8.5 points | kalshi | $34k | -108 | ✅ novig |  | +1.0c |  | pending |
 | Dec 14 1:20PM | NBA | Brooklyn Nets @ Detroit Pistons | spread: DET -8.5 (-8.5) | novig | $32k | -106 | ✅ kalshi |  | -0.5c | yes | pending |
 | Dec 14 12:40PM | NCAAF | Kennesaw St. vs Tulsa | moneyline: Tulsa | kalshi | $101k | -213 |  |  | +0.0c | yes | pending |
 | Dec 14 12:20PM | NCAAF | North Texas vs Buffalo | moneyline: North Texas | kalshi | $154k | -376 | ✅ novig |  | +0.0c |  | pending |
@@ -35,7 +36,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 14 1:54AM | NBA | Brooklyn Nets @ Detroit Pistons | moneyline: DET (0) | novig | $27k | -285 | ✅ kalshi |  | +2.5c | yes | pending |
 | Dec 14 1:45AM | NBA | Philadelphia vs Orlando | moneyline: Orlando | kalshi | $111k | +122 |  |  | +2.0c |  | pending |
 | Dec 14 12:25AM | NBA | New York Knicks @ Houston Rockets | moneyline: HOU (0) | novig | $26k | -167 | ✅ kalshi |  | -4.5c | yes | pending |
-| Dec 14 12:22AM | NBA | Milwaukee Bucks @ Dallas Mavericks | moneyline: DAL (0) | novig | $25k | -277 | ✅ kalshi |  | -0.5c | yes | pending |
+| Dec 14 12:22AM | NBA | Milwaukee Bucks @ Dallas Mavericks | moneyline: DAL (0) | novig | $25k | -277 | ✅ kalshi |  | -1.0c | yes | pending |
 | Dec 14 12:05AM | NBA | Miami Heat @ Chicago Bulls | moneyline: MIA (0) | novig | $52k | -264 | ✅ kalshi |  | +2.0c | yes | pending |
 | Dec 14 12:01AM | NBA | Brooklyn vs Detroit | moneyline: Detroit | kalshi | $92k | -270 | ✅ novig |  | +4.0c |  | pending |
 | Dec 13 10:55PM | NBA | Washington Wizards @ Boston Celtics | moneyline: BOS (0) | novig | $44k | -413 | ✅ kalshi |  | -8.0c | yes | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 12 12:52PM | NFL | New Orleans Saints @ Carolina Panthers | spread: CAR -5.5 (-5.5) | novig | $43k | -102 |  |  | +2.0c | yes | W |
 | Dec 12 12:52PM | NHL | Montreal vs Columbus: Spread | spread: Montreal wins by over 1.5 goals | kalshi | $54k | +212 |  |  | +0.0c |  | W |
 | Dec 12 12:43PM | NFL | Atlanta vs Cleveland: Spread | spread: NOT Cleveland wins by over 3.5 points | kalshi | $110k | -117 | ✅ novig |  | -1.0c | yes | L |
-| Dec 12 12:24PM | NCAAF | Prairie View A&M vs South Carolina St.: Total Points | total: Over 56.5 points | kalshi | $36k | -108 |  |  | +25.0c |  | W |
