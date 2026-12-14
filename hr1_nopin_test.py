@@ -298,9 +298,9 @@ def main():
         else:
             bets.append(r)
         if done % 100 == 0:
-            print(f"progress: {done}/{len(games)} games, qualified {len(bets)}, minutes "
+            print(f"progress: {done}/{len(games)} games, qualified {len(bets)}, drops {dict(sorted(drop.items()))}, minutes "
                   f"{(datetime.now(timezone.utc) - now).total_seconds() / 60:.0f}", flush=True)
-    print(f"stage done: {done}/{len(games)} games, stopped_at_budget {stopped}", flush=True)
+    print(f"stage done: {done}/{len(games)} games, stopped_at_budget {stopped}, qualified {len(bets)}, drops {dict(sorted(drop.items()))}", flush=True)
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
             fh.write(f"more={'1' if stopped else '0'}\n")
