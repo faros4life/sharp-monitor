@@ -141,7 +141,7 @@ def summarize(rows, key):
     games = len({r["eid"] for r in rs})
     return (f"n {n} ({games} games) {w}-{l}-{p} win {100 * w / max(1, w + l):.1f}% units {sum(u):+.2f} ROI {100 * roi:+.1f}% "
             f"[95% {100 * (roi - 1.96 * se):+.1f}..{100 * (roi + 1.96 * se):+.1f}] halves {100 * half(h1):+.1f}% / "
-            f"{100 * half(h2):+.1f}% | econ CLV {100 * st.mean(clv):+.2f}% ({len(clv)} of {n} priced) | {n / weeks:.1f}/week")
+            f"{100 * half(h2):+.1f}% | econ CLV {(100 * st.mean(clv)) if clv else float('nan'):+.2f}% ({len(clv)} of {n} priced) | {n / weeks:.1f}/week")
 
 
 def main():
