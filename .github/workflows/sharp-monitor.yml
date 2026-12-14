@@ -35,6 +35,7 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}   # Oct 27: every ntfy push mirrored to Telegram
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}   # Dec 14: reads the Manual Alerts chat id
           SPORTS: ${{ vars.SPORTS }}
           RETAIL_BOOKS: ${{ vars.RETAIL_BOOKS }}
           CONFIRM_BOOK: ${{ vars.CONFIRM_BOOK }}
