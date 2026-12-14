@@ -15,14 +15,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
-          sparse-checkout: |
-            research_bm1core.py
-            finals.py
-            sharp_monitor.py
-            liquidity_monitor.py
-            odds_screen.py
-            hr_scanner.py
-            tg_format.py
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
