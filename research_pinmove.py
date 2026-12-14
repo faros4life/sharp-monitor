@@ -122,6 +122,11 @@ def plays(x, mk):
 
 def grade(lg, x, mk, r):
     import finals
+    if lg in ("ATP", "WTA"):
+        import tennis_finals
+        side = r["side"]
+        line = r["line"] if (mk == "totals" or side == x["h"]) else -r["line"]   # spreads: stored line is the home player's
+        return tennis_finals.result(lg.lower(), x["h"], x["a"], x["st"], mk, side, line)
     if mk == "totals":
         return finals.result({"league": lg, "game": f"{x['a']} vs {x['h']}", "start": x["st"], "type": "totals",
                               "side": r["side"], "line": r["line"]})
