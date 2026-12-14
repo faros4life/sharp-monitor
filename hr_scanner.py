@@ -29,7 +29,7 @@ from datetime import timedelta
 
 FILE = "hrscan.json"
 MIN_EV = float(os.environ.get("HRSCAN_MIN_EV", "") or "2.0")
-FLAG = (os.environ.get("HRSCAN_FLAG") or "on").strip().lower() == "on"
+FLAG = (os.environ.get("HRSCAN_FLAG") or "off").strip().lower() == "on"   # Dec 14 (Peter: "HR edge off"; 33-48, -17.5% ROI): pings OFF, the log keeps running
 HR_BOOKS = ("hardrockbet_fl", "hardrockbet")
 LEAGUES = ("NBA", "NFL", "NCAAF", "NHL", "NCAAB", "MLB")   # Nov 4 12:29 (Peter): all six paid sports, 0 extra credits
 # Nov 5 ~6:54 AM (Peter, reversing the earlier restriction): "don't limit the pushes, let's see how many I get and
@@ -381,12 +381,6 @@ def scan(sm, ev, cfg, lines, is_t25, d, now):
                               f"{game}, starts in {sm.lead_text(lead)}\n"
                               "Bet only if this price is still there; check the max bet it allows. Paper lane - your call.",
                               extra_tags=("mag",), headline=f"{game} — {bet} @ Hard Rock")
-                    try:   # Dec 14 (Peter: "Anything manual goes there"): copy to the Manual Alerts chat
-                        import manual_chat
-                        manual_chat.send(f"HR EDGE {label} {evp:+.1f}% - MANUAL BET\n{bet} at Hard Rock\n{game}, starts in "
-                                         f"{sm.lead_text(lead)}\nBet only if this price is still there. Paper lane - your call.")
-                    except Exception:
-                        pass
                     s["flag"] = True
                     flags += 1
                     # the scanner is same-line by construction: conv 0. Nov 5 (Peter): pass the identifiers too,
