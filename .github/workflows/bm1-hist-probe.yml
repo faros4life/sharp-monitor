@@ -1,0 +1,17 @@
+name: bm1-hist-probe
+# Dec 14: one-off - Odds API history depth for Pinnacle + Hard Rock totals (~140 credits). Counts only.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: bm1_hist_probe.py
+      - run: python3 -u bm1_hist_probe.py
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
