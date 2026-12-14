@@ -1,0 +1,38 @@
+name: oddsapi-hist
+# Dec 14 research: download Odds API history ONCE into R2 for all research (oddsapi_hist.py). Budget-gated; counts only.
+on:
+  workflow_dispatch:
+    inputs:
+      sport: {required: true, type: string, default: "basketball_nba"}
+      from: {required: true, type: string}
+      to: {required: true, type: string}
+      markets: {required: false, type: string, default: "totals,spreads"}
+      grid_min: {required: false, type: string, default: "5"}
+      run_cap: {required: false, type: string, default: "150000"}
+permissions:
+  contents: read
+concurrency:
+  group: oddsapi-hist-${{ inputs.sport }}-${{ inputs.from }}
+  cancel-in-progress: false
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: oddsapi_hist.py
+      - run: pip install -q boto3
+      - run: python3 -u oddsapi_hist.py
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          OH_SPORT: ${{ inputs.sport }}
+          OH_FROM: ${{ inputs.from }}
+          OH_TO: ${{ inputs.to }}
+          OH_MARKETS: ${{ inputs.markets }}
+          OH_GRID_MIN: ${{ inputs.grid_min }}
+          OH_RUN_CAP: ${{ inputs.run_cap }}
