@@ -201,6 +201,28 @@ ok("reach and routing are separate dimensions, never merged",
 ok("the printer emits the reach dimension too",
    '"reach"' in open("executor.py").read().split("for _dim in")[1][:120])
 
+# ---------------------------------------------------------------- Dec 14: ProphetX and Novig were invisible to Q2
+# px_check and Novig's check_alert carry best_price_american (after fee) but NO best_price_american_qual, so every
+# ProphetX and Novig quote was counted "no priced level" in every public log from Nov 18 to Dec 14. Measured on 160
+# sampled runs: never once a ProphetX or Novig "best net price" or "vs novig" row. The gate falls back to qual_price().
+fresh()
+_px = {"status": "ok", "exact_line": True, "best_price_american": -106, "dollars_at_alert_price_or_better": 600}
+_nv = {"status": "ok", "exact_line": True, "best_price_american": -108, "dollars_at_alert_price_or_better": 600}
+ex.qstat_record({"novig": _nv, "prophetx": _px}, "spread", -110, unit=300.0)
+ok("a ProphetX quote with no _qual field is priced, not 'no priced level'",
+   "no priced level" not in keys("price", "prophetx") and "beats our number" in keys("price", "prophetx"),
+   keys("price", "prophetx"))
+ok("a Novig quote with no _qual field is priced too", "beats our number" in keys("price", "novig"), keys("price", "novig"))
+ok("ProphetX at a better after-fee price than Novig wins 'best net price'",
+   keys("best net price", "prophetx").get("won the comparison") == 1, keys("best net price"))
+ok("ProphetX vs Novig is compared, not 'novig had no price'",
+   keys("vs novig", "prophetx") == {"better": 1}, keys("vs novig", "prophetx"))
+fresh()
+ex.qstat_record({"polymarket_us": {"status": "ok", "exact_line": True, "best_price_american": -105}}, "spread", -110,
+                unit=300.0)
+ok("Polymarket US with no frozen price still fails closed (no fallback)",
+   keys("price", "polymarket_us") == {"no priced level": 1}, keys("price", "polymarket_us"))
+
 print(("FAILED: " + ", ".join(FAILED)) if FAILED else "ALL PASS")
 print(f"{TOTAL - len(FAILED)} passed, {len(FAILED)} failed")
 raise SystemExit(1 if FAILED else 0)
