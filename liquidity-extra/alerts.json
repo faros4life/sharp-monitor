@@ -1,6 +1,174 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-14T15:30:31Z",
+   "base_depth": 111192,
+   "best_price": 0.5673,
+   "best_price_american": -131,
+   "best_price_book": "kalshi",
+   "bid_improved": false,
+   "bid_improved_at_pending": true,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.55,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 10,
+   "date": "2026-12-14",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 6147,
+     "new_this_side": 37691,
+     "other_side": 9292,
+     "other_side_all_levels": 93229,
+     "ratio": 5.7,
+     "this_side": 52753,
+     "this_side_all_levels": 150376
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 36654.09,
+    "volume_24h_fp": 52157.84,
+    "volume_fp": 52318.73
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 1821.97,
+    "volume_24h_fp": 2920.62,
+    "volume_fp": 3081.51
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 34832.12,
+    "volume_24h_fp": 49237.22,
+    "volume_fp": 49237.22
+   },
+   "fade_price": 0.46,
+   "first_seen_utc": "2026-12-14T15:20:29Z",
+   "game": "Queens University vs Sacred Heart: Spread",
+   "game_surge_books": [
+    "kalshi"
+   ],
+   "game_x": 2.67,
+   "key": "kalshi|{\"kalshi_side\": \"no\", \"market_ticker\": \"KXNCAAMBSPREAD-26DEC14QUCSHU-QUC8\"}",
+   "lead_min": 29,
+   "league": "NCAAB",
+   "line": 7.5,
+   "market": "spread",
+   "new_money": 37691,
+   "new_x": 2.1,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 36654.09,
+      "volume_24h_fp": 52157.84,
+      "volume_fp": 52318.73
+     },
+     "game_normal": 56365,
+     "game_x": 2.67,
+     "normal": 17926,
+     "now": 150376,
+     "type": "SPREAD",
+     "x": 8.39
+    }
+   },
+   "norm_ready_books": 1,
+   "paper_only": false,
+   "price": 0.55,
+   "price_american": -122,
+   "price_rule": "fails_cap",
+   "price_when_first_seen": 0.55,
+   "prices_by_book": {
+    "betmgm": {
+     "point": 6.5,
+     "price": -110
+    },
+    "betonlineag": {
+     "point": 6.5,
+     "price": -110
+    },
+    "betopenly": {
+     "point": 6.5,
+     "price": 100
+    },
+    "betrivers": {
+     "point": 7.5,
+     "price": -110
+    },
+    "bovada": {
+     "point": 6.5,
+     "price": -110
+    },
+    "circasports": {
+     "point": 6.0,
+     "price": -110
+    },
+    "draftkings": {
+     "point": 6.5,
+     "price": -110
+    },
+    "fanatics": {
+     "point": 6.5,
+     "price": -110
+    },
+    "fanduel": {
+     "point": 6.5,
+     "price": -110
+    },
+    "kalshi": {
+     "point": 7.5,
+     "price": -122
+    },
+    "lowvig": {
+     "point": 6.5,
+     "price": -106
+    },
+    "novig": {
+     "point": -19.5,
+     "price": -2532
+    },
+    "polymarket": {
+     "point": -26.5,
+     "price": -9900
+    },
+    "prophetx": {
+     "point": 6.5,
+     "price": -105
+    },
+    "williamhill_us": {
+     "point": 6.5,
+     "price": -110
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "no",
+    "market_ticker": "KXNCAAMBSPREAD-26DEC14QUCSHU-QUC8"
+   },
+   "result": null,
+   "rule_met": false,
+   "second_book": [],
+   "second_book_fresh": false,
+   "second_book_status": "no_match",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Sacred Heart",
+   "side_label": "NOT Queens University wins by over 7.5 points",
+   "size_x": 8.39,
+   "start_source": "odds",
+   "start_utc": "2026-12-14T16:00:00Z",
+   "surge_books": [
+    "kalshi"
+   ],
+   "teams": [
+    "Queens University",
+    "Sacred Heart"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-14T14:30:33Z",
    "base_depth": 5783,
    "best_price": 0.805,
@@ -14,8 +182,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.805,
-   "clv_cents": 0.0,
+   "close_price": 0.8,
+   "clv_cents": -0.5,
    "confirmed_after_min": 10,
    "date": "2026-12-14",
    "depth_by_book": {
@@ -122,8 +290,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.71,
-   "clv_cents": 0.5,
+   "close_price": 0.715,
+   "clv_cents": 1.0,
    "confirmed_after_min": 10,
    "date": "2026-12-14",
    "depth_by_book": {
@@ -146,8 +314,8 @@
     "volume": 122242.0
    },
    "ex_stats_close": {
-    "openInterest": 3136393.0,
-    "volume": 3531150.0
+    "openInterest": 4959885.0,
+    "volume": 5764603.0
    },
    "ex_stats_first": {
     "openInterest": 2532184.0,
@@ -256,9 +424,9 @@
     "volume_fp": 85.28
    },
    "ex_stats_close": {
-    "open_interest_fp": 7310.92,
-    "volume_24h_fp": 7572.54,
-    "volume_fp": 7572.54
+    "open_interest_fp": 7327.92,
+    "volume_24h_fp": 7589.54,
+    "volume_fp": 7589.54
    },
    "ex_stats_first": {
     "open_interest_fp": 1904.47,
@@ -376,7 +544,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 2246.84,
-    "volume_24h_fp": 1815.3799999999999,
+    "volume_24h_fp": 2230.12,
     "volume_fp": 2254.84
    },
    "ex_stats_first": {
@@ -557,9 +725,9 @@
     "volume_fp": 1491.88
    },
    "ex_stats_close": {
-    "open_interest_fp": 33745.340000000004,
-    "volume_24h_fp": 30597.26,
-    "volume_fp": 33791.58
+    "open_interest_fp": 35485.6,
+    "volume_24h_fp": 35473.520000000004,
+    "volume_fp": 35531.840000000004
    },
    "ex_stats_first": {
     "open_interest_fp": 13353.42,
