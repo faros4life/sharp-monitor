@@ -1,0 +1,17 @@
+name: pinnodds-probe
+# Dec 14: one-off coverage/freshness test of the pinnodds free key. ~12 requests.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: pinnodds_probe.py
+      - run: python3 -u pinnodds_probe.py
+        env:
+          PINNODDS_KEY: ${{ secrets.PINNODDS_KEY }}
