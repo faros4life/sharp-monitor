@@ -113,8 +113,11 @@ def test():
     allrows = []
     print(f"HIGH-CONVICTION ALT LINES | executable 1.35-1.60 dec at >= 2% over Pinnacle fair at the same alt line | "
           f"{FROM}..{TO} | holdout 2025-26 untouched")
+    import collections
     for sport, lg, mtag in CASES:
         rows = []
+        D = collections.Counter()
+        edges = []
         for eid, x in games(cl, bucket, sport, mtag).items():
             st_ = T(x["st"])
             try:
@@ -122,14 +125,24 @@ def test():
             except Exception:
                 continue
             if d.get("missing"):
+                D["missing"] += 1
                 continue
+            D["files"] += 1
+            D["books:" + ",".join(sorted((d.get("b") or {}).keys()))[:60]] += 1
+            for bkk, mm in (d.get("b") or {}).items():
+                for mkk in mm:
+                    D[f"mkt {bkk}.{mkk}"] += 1
             for mk, typ in (("alternate_totals", "totals"), ("alternate_spreads", "spreads")):
                 pin = ladder(d.get("b"), "pinnacle", mk, x["h"])
                 best = None
                 for bk in EXEC:
                     for (L, side), dec in ladder(d.get("b"), bk, mk, x["h"]).items():
-                        if not LO <= dec <= HI or (L, side) not in pin:
+                        if not LO <= dec <= HI:
                             continue
+                        D["cand in price band"] += 1
+                        if (L, side) not in pin:
+                            continue
+                        D["pin has same line+side"] += 1
                         if typ == "totals":
                             other = ("Under" if side == "Over" else "Over", L)
                             ok = (L, other[0]) in pin
@@ -143,6 +156,8 @@ def test():
                         a, b = 1 / pin[(L, side)], 1 / po
                         fair = a / (a + b)
                         edge = dec * fair
+                        D["priced vs fair"] += 1
+                        edges.append(edge)
                         if edge >= EDGE and (best is None or edge > best["edge"]):
                             best = {"book": bk, "line": L, "side": side, "dec": dec, "fair": fair, "edge": edge, "typ": typ}
                 if not best:
@@ -156,6 +171,8 @@ def test():
                     res = finals.result({"league": lg, "game": f"{x['a']} vs {x['h']}", "start": x["st"], "type": "spreads",
                                          "side": side, "line": p1line})
                 rows.append(dict(best, eid=eid, t=st_, res=res, lg=lg))
+        q = sorted(edges)
+        print(f"  {lg} DIAG: {dict(D.most_common(14))}; edge p50 {q[len(q)//2] if q else None} p90 {q[int(.9*len(q))] if q else None} max {q[-1] if q else None}")
         for typ in ("totals", "spreads"):
             rs = [r for r in rows if r["typ"] == typ and r["res"] in ("W", "L", "P")]
             if rs:
