@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 14, 12:20 PM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 39.
+Updated Mon Dec 14, 12:27 PM ET. This run: 0 new, 1 not confirmed, 0 pending. Open alerts: 39.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -12,9 +12,9 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 14 12:20PM | NCAAF | North Texas vs Buffalo | moneyline: North Texas | kalshi | $154k | -376 | ✅ novig |  | +0.0c |  | pending |
 | Dec 14 11:05AM | NHL | Edmonton vs Montreal | moneyline: Edmonton | kalshi | $27k | +104 |  |  | +0.0c |  | pending |
-| Dec 14 10:44AM | NHL | Florida vs Philadelphia: Spread | spread: NOT Florida wins by over 1.5 goals | kalshi | $25k | -213 | ✅ novig |  | +0.0c |  | pending |
-| Dec 14 10:44AM | NHL | Florida vs Philadelphia | moneyline: Philadelphia | kalshi | $41k | +127 | ✅ novig |  | +1.0c |  | pending |
-| Dec 14 10:14AM | NHL | Florida vs Philadelphia | moneyline: Florida | kalshi | $27k | -133 |  |  | -1.0c |  | pending |
+| Dec 14 10:44AM | NHL | Florida vs Philadelphia: Spread | spread: NOT Florida wins by over 1.5 goals | kalshi | $25k | -213 | ✅ novig |  | +1.0c |  | pending |
+| Dec 14 10:44AM | NHL | Florida vs Philadelphia | moneyline: Philadelphia | kalshi | $41k | +127 | ✅ novig |  | +2.0c |  | pending |
+| Dec 14 10:14AM | NHL | Florida vs Philadelphia | moneyline: Florida | kalshi | $27k | -133 |  |  | -2.0c |  | pending |
 | Dec 14 8:55AM | NBA | Atlanta Hawks @ Phoenix Suns | moneyline: PHX (0) | novig | $32k | -113 |  |  | -0.5c | yes | pending |
 | Dec 14 5:55AM | NBA | Toronto Raptors @ Charlotte Hornets | moneyline: CHA (0) | novig | $31k | +104 | ✅ kalshi |  | +1.0c | yes | pending |
 | Dec 14 5:35AM | NBA | Toronto Raptors @ Charlotte Hornets | moneyline: TOR (0) | novig | $27k | -108 |  |  | -1.5c | yes | pending |
