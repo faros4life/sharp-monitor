@@ -2044,7 +2044,8 @@ def k12_gate(risk, key=None, league="NFL"):
 # it in" - Hard Rock-only is his manual play, a bot book at fair or better is the bot's). Briefly off Dec 7 ~7:00 AM
 # from a misread ruling. The repo variable EXEC_BM1_LIVE=off turns it off. Off, the lane logs WOULD PLACE only.
 BM1_LIVE = (os.environ.get("EXEC_BM1_LIVE") or "off").strip().lower() == "on"   # money switch (repo variable; Peter flips it)
-BM1_UNIT = 200.0          # Dec 13 (Peter: "200 and 2500"; was 100): to win 200 at minus, risk 200 at plus (live_stake, as every lane)
+BM1_UNIT = 300.0          # Dec 14 (Peter: "Adjust them"; was 200, Dec 13; 100 before): BM1 totals, to win 300 at minus, risk 300 at plus
+BM1_NHL_ML_UNIT = 100.0   # Dec 14 (Peter): BM1 NHL moneylines, to win 100 (3-5 so far)
 BM1_DAILY_RISK = float(os.environ.get("EXEC_BM1_DAILY_RISK", "") or "2500")   # Dec 13 (Peter): 2500 a day; was 1300 at unit 100
 BM1_MAX_PLAYS = int(os.environ.get("EXEC_BM1_MAX_PLAYS", "") or "10")         # Peter: 10 a day
 BM1_FRESH_MIN = 15.0      # a flag's fair price is minutes old at best; older flags are not priced
@@ -2457,7 +2458,7 @@ def bm1_alert(p, kind, why="", r=None, status=None):
         print(f"BM1 {kind}: not pushed (nothing to act on)")
         return
     if kind == "manual":
-        _risk, _tw = live_stake(int(hr), BM1_UNIT)
+        _risk, _tw = live_stake(int(hr), bm1_unit(p))
         title = f"{BM1_HEAD['manual']}: BM1 {nm} @ Hard Rock {int(hr):+d}"
         body = ["YOU NEED TO PLACE THIS. The bot is NOT betting it."] + bm1_block(
             p, r, status or ("MANUAL PLAY - no bot venue has the alert price or better, so only Hard Rock qualifies. "
@@ -3089,7 +3090,7 @@ def iso_t(x):
         return None
 
 
-LIVE_UNIT = 300.0   # phase-1 live unit, to win (Oct 28, Peter: $50 -> $200; Nov 9, Peter: $200 -> $300. Same basis:
+LIVE_UNIT = 100.0   # Dec 14 (Peter: Lane 1 300 -> 100, a decaying lane kept live at a third of the size). Was 300: phase-1 live unit, to win (Oct 28, Peter: $50 -> $200; Nov 9, Peter: $200 -> $300. Same basis:
                     # to-win on minus, risk on plus. The $415 per-order cap and $2,250 daily stop moved with it - at
                     # $300 to win, -130 risks $390, which the old $275 cap would have refused on every minus-money order.
 MIN_ORDER = 50.0    # Oct 28: smallest order / routing remainder worth placing (was $5)
@@ -3131,7 +3132,23 @@ PREFETCH_WORKERS = max(1, min(8, int(os.environ.get("EXEC_PREFETCH_WORKERS") or 
 # is untouched at $300. Same to-win/risk asymmetry as Lane 1: minus money sizes to WIN the unit,
 # plus money RISKS it. Every sizing helper below takes `unit` and DEFAULTS TO LIVE_UNIT, so every
 # pre-existing Lane 1 call site is byte-for-byte unchanged in behaviour.
-BOARD_UNIT = 200.0
+BOARD_UNIT = 300.0   # Dec 14 (Peter: Board V4 200 -> 300)
+
+
+def bm1_unit(p):
+    """Dec 14 (Peter): BM1 totals size at BM1_UNIT, NHL moneylines at BM1_NHL_ML_UNIT."""
+    try:
+        k = (derive_key(p or {}) or "").split("|")
+        return BM1_NHL_ML_UNIT if (p.get("sport") or "").upper() == "NHL" and len(k) > 2 and k[2] == "side" else BM1_UNIT
+    except Exception:
+        return BM1_UNIT
+
+
+def live_unit(lv, lane):
+    """The unit a live order was sized from: a BM1 order carries its own (market-specific) unit; every other lane is its lane unit."""
+    if (lv or {}).get("lane") == "bm1" and (lv or {}).get("unit"):
+        return float(lv["unit"])
+    return unit_for(lane)
 
 
 def unit_for(lane):
@@ -4769,7 +4786,8 @@ def evaluate(p, now, evs_by, mks_by_event, pos, taken=None, held=None):
     # Same dropped name, same tuple: without "12k" this asked unit_for(None) = Lane 1's $300 for a
     # 12K play instead of K12_UNIT $200, overstating the availability a candidate needs to count as
     # full. Conservative in direction, wrong in fact, and fixed in the same edit as the floor.
-    _u = unit_for(p.get("source") if p.get("source") in ("board", "r1", "ncs", "dogs", "12k", "bm1") else None)
+    _u = (bm1_unit(p) if p.get("source") == "bm1" else
+          unit_for(p.get("source") if p.get("source") in ("board", "r1", "ncs", "dogs", "12k") else None))
     lfull = [c for c in lcs if c["avail"] >= live_stake(c["shown"], _u)[0]]
     lc = (lfull or lcs)[0] if lcs else None
     return dict(out, verdict="WOULD PLACE", book=pick["book"], american=pick["am"], shown=pick["shown"], take_line=pick["line"],
@@ -7668,7 +7686,7 @@ def live_order_other(r):
             # reservation is now what THIS ORDER ACTUALLY ASKS at its limit (the rule stated above): the stake at the
             # limit price, against BM1's own unit. Count, limit and every guard check are unchanged.
             _lo = _unit_ledger_guard(r, "live_order_other", book, stake=stake, shown=int(lm.american(limit_cost)),
-                                     unit=unit_for(lv.get("lane") or lane_of(r)))
+                                     unit=live_unit(lv, lv.get("lane") or lane_of(r)))
         else:
             _lo = _unit_ledger_guard(r, "live_order_other", book)
         lv["_ledger_grant"] = _lo        # lets _remainder_cap size the next venue's leg
@@ -8321,7 +8339,7 @@ def rest_bid(r):
     if _k12_c:   # Dec 12 (Peter: "Give nfl 1 cent"): the bid itself goes 1c worse than fair; sizing below stays at fair
         p_star = min(0.99, p_star + _k12_c / 100.0)
     _rb_unit = (float(_lv_in.get("unit")) if _lv_in.get("k12_v2") and _lv_in.get("unit")
-                else unit_for((r.get("live") or {}).get("lane")))   # the SAME unit the stake is sized from
+                else live_unit(r.get("live"), (r.get("live") or {}).get("lane")))   # the SAME unit the stake is sized from
     risk, _ = live_stake(int(af), _rb_unit)
     _unit_risk = risk            # the INTENDED total for one unit, before any remainder trim.
     # Nov 20 (Peter caught this in review): the cross-venue remainder below must be measured from
@@ -9681,7 +9699,7 @@ def stack_cap_report(r):
             if not o or any(w in str(o.get("status") or "").lower() for w in bad):
                 continue
             units += _cap_units(o.get("asked_stake"), o.get("limit") or o.get("avg_price"),
-                                unit_for((r.get("live") or {}).get("lane")))
+                                live_unit(r.get("live"), (r.get("live") or {}).get("lane")))
         if units <= 0:
             return None
         return {"order_units": round(units, 3), "held_units_before": 0.0,
@@ -10948,14 +10966,14 @@ def main():
                     why.append("CONFLICT: the other side of this game was already bet (first side stays)")
                 if not why and r["verdict"] == "WOULD PLACE" and r.get("lc") and not _rest_only:
                     lc = r["lc"]
-                    lr, lw = live_stake(lc["shown"], BM1_UNIT)   # to win $100; $100 risked at plus
+                    lr, lw = live_stake(lc["shown"], bm1_unit(p))   # to win the BM1 unit (300 totals, 100 NHL ML); the unit risked at plus
                     g_ok, g_why = bm1_gate(lr, lk)
                     if not g_ok:
                         why.append(g_why)
                 if not why and r["verdict"] == "WOULD PLACE" and r.get("lc") and not _rest_only:
                     r["live"] = {"go": True, "book": lc["book"], "risk": lr, "to_win": lw, "am": lc["am"], "shown": lc["shown"],
                                  "line": lc["line"], "partial": lc["avail"] < lr, "px": lc, "ids": lc.get("ids") or {},
-                                 "nfl": p.get("sport") == "NFL", "lane": "bm1", "unit": BM1_UNIT,
+                                 "nfl": p.get("sport") == "NFL", "lane": "bm1", "unit": bm1_unit(p),
                                  "bm1_tier": bm1_tier(_am_dec(lc["am"]), p)}   # Dec 7: which side of fair
                 elif not why and r["verdict"] == "WOULD PLACE" and _rest_only:
                     # its own reason, never "no live book has it": a bot book MAY be at fair here; the rule bids instead

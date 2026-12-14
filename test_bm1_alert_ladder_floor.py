@@ -16,7 +16,7 @@ p = {"bet": "Over 49.5 (-141)", "bm1_hr_price": -141, "bm1_fair": -141, "bm1_fla
      "game": "Buffalo Bills @ Green Bay Packers", "start_utc": "2030-01-01T18:00:00Z"}
 ex.bm1_alert(p, "manual", r={})
 ok("manual alert quotes a bettable price and minimum", sent and "ALERT PRICE: Over 49.5 -140" in sent[-1][1] and "MINIMUM PRICE: -140" in sent[-1][1], sent)
-ok("manual alert size is for the snapped price", sent and "SIZE: $280.00 to win $200.00" in sent[-1][1], sent[-1:] )
+ok("manual alert size is for the snapped price", sent and "SIZE: $420.00 to win $300.00" in sent[-1][1], sent[-1:] )
 k = len(sent)
 ex.bm1_alert(p, "none", "no fill - blocked by bet-only-at floor (222)", r={})
 ex.bm1_alert(p, "held", "blind run", r={})

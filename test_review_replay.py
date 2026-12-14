@@ -20,14 +20,14 @@ def ok(label, cond, got=""):
 FLAT = {"key": "NBA|LAL @ BOS|total|UNDER", "order_id": "top-1", "status": "open"}
 NESTED = {"key": "board|NBA|LAL @ BOS|total|UNDER",
           "live_order": {"order_id": "c1", "client_id": "c1", "book": "novig", "status": "open",
-                         "asked_stake": 220.0, "american": -110, "unit": 200.0},
+                         "asked_stake": 220.0, "american": -110, "unit": 300.0},
           "live_rest": {"order_id": "a2", "client_id": "c2", "book": "kalshi", "status": "open",
-                        "asked_stake": 100.0, "american": 120, "unit": 200.0},
+                        "asked_stake": 100.0, "american": 120, "unit": 300.0},
           "live_more": [{"order_id": "a3", "client_id": "c3", "book": "kalshi",
                          "status": "filled", "asked_stake": 90.0, "american": -110,
-                         "unit": 200.0},
+                         "unit": 300.0},
                         {"order_id": "a4", "client_id": "c4", "book": "polymarket_us",
-                         "status": "open", "asked_stake": 50.0, "american": -105, "unit": 200.0}]}
+                         "status": "open", "asked_stake": 50.0, "american": -105, "unit": 300.0}]}
 
 ok("live_more is read as a LIST, not dict-accessed", len(RR.legs_from(NESTED)) == 4,
    str(len(RR.legs_from(NESTED))))
@@ -118,14 +118,14 @@ ok("a book with no read-back path is NO READER, not quietly proven",
    counts.get(RR.NO_READER) == 1, str(counts))
 
 # ProphetX: trades ARE the fill evidence, and absence of one proves nothing
-_g, _c = RR.venue_evidence([{"key": "k", "book": "prophetx", "order_id": "px-1", "unit": 300.0}],
+_g, _c = RR.venue_evidence([{"key": "k", "book": "prophetx", "order_id": "px-1", "unit": 100.0}],
                            novig=novig_ok, kalshi=kalshi_ok, pmus=pmus_ok, px=px_ok)
 ok("a ProphetX order with a trade record is PROVEN filled", _c.get(RR.PROVEN) == 1, str(_c))
-_g, _c = RR.venue_evidence([{"key": "k", "book": "prophetx", "order_id": "px-9", "unit": 300.0}],
+_g, _c = RR.venue_evidence([{"key": "k", "book": "prophetx", "order_id": "px-9", "unit": 100.0}],
                            novig=novig_ok, kalshi=kalshi_ok, pmus=pmus_ok, px=px_ok)
 ok("a ProphetX order with NO trade is NO VENUE RECORD, never a proven zero",
    _c.get(RR.NO_RECORD) == 1, str(_c))
-_g, _c = RR.venue_evidence([{"key": "k", "book": "prophetx", "order_id": "px-1", "unit": 300.0}],
+_g, _c = RR.venue_evidence([{"key": "k", "book": "prophetx", "order_id": "px-1", "unit": 100.0}],
                            novig=novig_ok, kalshi=kalshi_ok, pmus=pmus_ok, px=px_dead)
 ok("an unreadable ProphetX trade list is UNREADABLE, never zero exposure",
    _c.get(RR.UNREADABLE) == 1, str(_c))
@@ -234,9 +234,9 @@ ok("and never reads or writes the ledger flag", "EXEC_UNIT_LEDGER" not in src.re
 # ---------------------------------------------------------------- 7. the incident report
 INC = {"key": "rule|NFL|MIN @ SF|total|UNDER", "live_order": {"order_id": "c1", "client_id": "c1", "book": "novig",
                                        "status": "open", "asked_stake": 110.0, "american": -110,
-                                       "unit": 300.0},
+                                       "unit": 100.0},
        "live_more": [{"order_id": "px-1", "book": "prophetx", "status": "filled",
-                      "asked_stake": 300.0, "american": -110, "unit": 300.0}]}
+                      "asked_stake": 300.0, "american": -110, "unit": 100.0}]}
 ilegs, _iu, _it = RR.backfill_candidates([INC])
 ilegs, _ic = RR.venue_evidence(ilegs, novig=novig_ok, kalshi=kalshi_ok, pmus=pmus_ok, px=px_ok)
 rep, units, disc = RR.incident_exposure([INC], "MIN @ SF", ilegs)
@@ -357,14 +357,14 @@ ok("the lane units mirror executor's constants exactly",
                     "12k": _const("K12_UNIT"), "bm1": _const("BM1_UNIT")}, str(RR.LANE_UNIT))
 # Nov 28: 12K added at $200 ("to win 200", Peter). The label below was already stale - DOGS has
 # been $300 since 25 Nov while it still said $100 - so it now states the units it actually asserts.
-ok("Lane 1 and DOGS are $300; R1, Board, NCS and 12K are $200; BM1 is $100",
-   RR.LANE_UNIT == {"lane1": 300.0, "r1": 200.0, "board": 200.0, "ncs": 200.0, "dogs": 300.0,
-                    "12k": 200.0, "bm1": 200.0})
+ok("Dec 14: Lane 1 100; Board and BM1 300; DOGS 300; R1, NCS and 12K 200",
+   RR.LANE_UNIT == {"lane1": 100.0, "r1": 200.0, "board": 300.0, "ncs": 200.0, "dogs": 300.0,
+                    "12k": 200.0, "bm1": 300.0})
 _K = "NFL|MIN @ SF|total|UNDER"
-for _row, _want in (({"key": "rule|" + _K}, ("lane1", 300.0)),
-                    ({"key": _K, "source": "rules"}, ("lane1", 300.0)),
+for _row, _want in (({"key": "rule|" + _K}, ("lane1", 100.0)),
+                    ({"key": _K, "source": "rules"}, ("lane1", 100.0)),
                     ({"key": "r1|" + _K}, ("r1", 200.0)),
-                    ({"key": "board|" + _K, "source": "board"}, ("board", 200.0)),
+                    ({"key": "board|" + _K, "source": "board"}, ("board", 300.0)),
                     ({"key": _K, "source": "ncs"}, ("ncs", 200.0))):
     ok(f"unit derived from lane metadata: {_row}", RR.lane_unit(_row)[:2] == _want,
        str(RR.lane_unit(_row)))

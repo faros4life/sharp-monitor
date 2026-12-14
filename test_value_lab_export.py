@@ -35,7 +35,7 @@ ck("different line WITH the stored gate basis is graded on it", o2["grade"], "at
 o3 = g([row("NBA|IND @ CHI|total|UNDER", "rules", -118, -125, line=231.5, px_line=232.5)])["IND @ CHI"]
 ck("different line WITHOUT a basis is labelled, never guessed", o3["grade"].startswith("line differs"), True)
 ck("an unfilled leg is 'no fill'", g([row("NFL|K @ L|total|OVER", "rules", -110, None, filled_stake=None, status="refused")])["K @ L"]["grade"], "no fill")
-ck("Lane 1 stake 300 of a 300 unit is 1.0u", out["TEN @ JAX"]["asked_units"], 1.0)
+ck("Lane 1 stake 300 of a 100 unit (Dec 14) is 3.0u", out["TEN @ JAX"]["asked_units"], 3.0)
 ck("12K stake 300 of a 200 unit is 1.5u", out["G @ H"]["asked_units"], 1.5)
 ck("no dollar stake column exists", [c for c in V.COLS if "stake" in c], [])
 ck("an older day is excluded", V.build([dict(row("NFL|X @ Y|total|UNDER", "rules", -122, -120), decided_utc="2026-11-20T16:00:00Z")], [], now=now), [])

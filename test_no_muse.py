@@ -91,8 +91,8 @@ for f in sorted(os.listdir(HERE)):
 ck("no non-order-path phase1 caller can place a bet", others, [])
 
 print("\n6. the other lanes are untouched by this change")
-ck("Phase 1 unit", ex.LIVE_UNIT, 300.0)
-ck("Board v3 unit", ex.BOARD_UNIT, 200.0)
+ck("Phase 1 unit", ex.LIVE_UNIT, 100.0)
+ck("Board v3 unit", ex.BOARD_UNIT, 300.0)
 ck("R1 unit", ex.R1_UNIT, 200.0)
 ck("Lane 2 is still dry-run only",
    bool(re.search(r"Lane 2 is dry-run only", src)), True)

@@ -86,7 +86,7 @@ check("one dispatch for every lane", 'r["live"]["order"] = live_order(r)' in mb)
 check("one remainder path for every lane", 'r["live"]["more"] = live_remainder(r)' in mb)
 check("one resting path for every lane", "if rest_wanted(r):" in mb)
 check("the stake per lane still comes from unit_for(lane) - strategy untouched",
-      'unit_for((r.get("live") or {}).get("lane"))' in rb)
+      'live_unit(r.get("live"), (r.get("live") or {}).get("lane"))' in rb)
 
 print("\n7. Duplicate remainders cannot be posted by overlapping runs (rule 9)")
 check("each placed order and resting bid reaches LIVEKEYS",
