@@ -10,7 +10,8 @@ def skel(o, depth=0, maxd=7):
     if isinstance(o, dict):
         ks = list(o)
         print(pad + f"dict {len(ks)} keys: {ks[:6]}")
-        if ks: skel(o[ks[0]], depth + 1)
+        for k in ks[:3]:
+            print(pad + f" [{k}]"); skel(o[k], depth + 1)
     elif isinstance(o, list):
         print(pad + f"list {len(o)}"); 
         if o: skel(o[-1], depth + 1)
