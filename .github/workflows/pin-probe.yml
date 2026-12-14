@@ -14,6 +14,6 @@ jobs:
           sparse-checkout: |
             pin_probe.py
             pin_probe2.py
-      - run: python3 -u pin_probe.py
+      - run: python3 -u pin_probe2.py
         env:
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}

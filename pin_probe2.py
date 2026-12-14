@@ -20,7 +20,7 @@ def age(v):
         except Exception: return None
     return (now - t) / 60
 for name, fid in FX.items():
-    q = urllib.parse.urlencode({"fixtureId": fid, "bookmakers": "pinnacle", "apiKey": KEY})
+    q = urllib.parse.urlencode({"fixtureId": fid, "bookmakers": "pinnacle+30", "apiKey": KEY})
     try:
         req = urllib.request.Request(f"https://api.oddspapi.io/v4/historical-odds?{q}", headers={"Accept": "application/json", "User-Agent": "sharp-monitor-clv"})
         d = json.loads(urllib.request.urlopen(req, timeout=40).read().decode())
