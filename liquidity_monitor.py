@@ -368,10 +368,14 @@ def update_alert_times(alerts, n):
     save(path, doc)
 
 
-def save(path, obj):
+def save(path, obj, compact=False):
+    """compact=True (Dec 14, Peter: "compact", repo size): same JSON, no spacing - every reader parses it identically."""
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
-        json.dump(obj, f, indent=1, sort_keys=True)
+        if compact:
+            json.dump(obj, f, separators=(",", ":"), sort_keys=True)
+        else:
+            json.dump(obj, f, indent=1, sort_keys=True)
 
 
 # Pro team nickname -> city word, so 'Charlotte' (Kalshi), 'Hornets' (Polymarket), 'Charlotte Hornets' (Novig) all match.
@@ -2304,7 +2308,7 @@ def run():
         "plus MLB and NCAAB (added Oct 23, same rules; read after the original leagues with leftover capacity) and TENNIS "
         "(ATP/WTA match winner, paper_only = true: data collection only, never pushed, not a betting lane; graded only from "
         "Kalshi/Polymarket settlement)." % (PRIMARY_MIN, NEAR * 100, RATIO, SECOND_MIN)),
-        "v": STATE_VERSION, "alerts": alerts})
+        "v": STATE_VERSION, "alerts": alerts}, compact=True)
     save(MOVES_FILE, {"note": (
         "Unusual exchange size moves, PAPER / SILENT (Nov 4, 2026): every pregame main-line side, only 4h+ before tip, vs that "
         "side's own size over the previous 4 hours. RAISE >= %gx, DROP <= %gx (logged), bar = 3x / one-third (Peter). x = now / "
