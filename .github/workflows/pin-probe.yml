@@ -20,6 +20,9 @@ jobs:
             liquidity_monitor.py
             oddspapi/fixtures.json
             clv/markets.json
+      - run: python3 -u pin_probe.py
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
       - run: python3 -u pin_probe3.py
         env:
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
