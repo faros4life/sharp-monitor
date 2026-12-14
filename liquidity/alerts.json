@@ -52,9 +52,9 @@
     "volume_fp": 1596.1
    },
    "ex_stats_close": {
-    "open_interest_fp": 59043.97,
+    "open_interest_fp": 59082.4,
     "volume_24h_fp": 68022.02,
-    "volume_fp": 69558.64
+    "volume_fp": 69605.81
    },
    "ex_stats_first": {
     "open_interest_fp": 57410.33,
@@ -207,8 +207,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.47,
-   "clv_cents": -2.0,
+   "close_price": 0.48,
+   "clv_cents": -1.0,
    "confirmed_after_min": 4,
    "date": "2026-12-13",
    "depth_by_book": {
@@ -239,9 +239,9 @@
     "volume_fp": 83.58
    },
    "ex_stats_close": {
-    "open_interest_fp": 20233.53,
+    "open_interest_fp": 20288.2,
     "volume_24h_fp": 21116.67,
-    "volume_fp": 21154.34
+    "volume_fp": 21209.01
    },
    "ex_stats_first": {
     "open_interest_fp": 16462.71,
@@ -1169,9 +1169,9 @@
     "volume_fp": 7894.27
    },
    "ex_stats_close": {
-    "open_interest_fp": 905058.07,
+    "open_interest_fp": 968369.34,
     "volume_24h_fp": 858835.85,
-    "volume_fp": 965986.28
+    "volume_fp": 1029976.15
    },
    "ex_stats_first": {
     "open_interest_fp": 177636.07,
@@ -1516,7 +1516,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 11,
+   "settle_tries": 12,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "San Francisco 49ers",
@@ -1733,7 +1733,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 5,
+   "settle_tries": 6,
    "sharp_agree": [
     "Detroit Pistons +1.5 (-119)"
    ],
@@ -1936,7 +1936,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 12,
+   "settle_tries": 13,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "OVER",
@@ -2134,7 +2134,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 12,
+   "settle_tries": 13,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "UNDER",
@@ -3424,10 +3424,12 @@
     "volume": 4221636.0
    },
    "fade_price": 0.49,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-13T18:15:52Z",
    "game": "Los Angeles Rams @ San Francisco 49ers",
    "game_surge_books": [],
    "game_x": 1.17,
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a23586-776f-7142-af13-d62a7d986d10\", \"outcome_id\": \"01a23586-776f-7142-af13-d6456f9a4076\"}",
    "lead_min": 185,
    "league": "NFL",
@@ -3546,14 +3548,15 @@
     "market_id": "01a23586-776f-7142-af13-d62a7d986d10",
     "outcome_id": "01a23586-776f-7142-af13-d6456f9a4076"
    },
-   "result": null,
+   "result": "W",
    "rule_met": true,
    "second_book": [
     "kalshi"
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 12,
+   "settle_tries": 13,
+   "settled_utc": "2026-12-14T00:25:13Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "UNDER",
@@ -3570,7 +3573,7 @@
     "San Francisco 49ers"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.94
   },
   {
    "alerted_utc": "2026-12-13T18:00:27Z",
@@ -3605,10 +3608,12 @@
    "ex_stats_change": null,
    "ex_stats_first": null,
    "fade_price": 0.5074,
+   "fade_units": 0.95,
    "first_seen_utc": "2026-12-13T17:56:21Z",
    "game": "Los Angeles Rams at San Francisco 49ers",
    "game_surge_books": [],
    "game_x": 1.75,
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 5.0, \"px_event\": 1700060546, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 205,
    "league": "NFL",
@@ -3712,12 +3717,13 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
+   "result": "L",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "no_match",
-   "settle_tries": 12,
+   "settle_tries": 13,
+   "settled_utc": "2026-12-14T00:25:13Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Los Angeles Rams",
@@ -3734,7 +3740,7 @@
     "San Francisco 49ers"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-13T17:50:20Z",
@@ -4371,8 +4377,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 7105180.0,
-    "volume": 8250589.0
+    "openInterest": 7786861.0,
+    "volume": 9138073.0
    },
    "ex_stats_first": {
     "openInterest": 1465129.0,
@@ -4592,10 +4598,12 @@
     "volume": 4018089.0
    },
    "fade_price": 0.515,
+   "fade_units": 0.94,
    "first_seen_utc": "2026-12-13T17:27:28Z",
    "game": "Los Angeles Rams @ San Francisco 49ers",
    "game_surge_books": [],
    "game_x": 1.26,
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a23586-776f-7142-af13-d62a7d986d10\", \"outcome_id\": \"01a23586-776f-7142-af13-d6339681fecf\"}",
    "lead_min": 235,
    "league": "NFL",
@@ -4723,14 +4731,15 @@
     "market_id": "01a23586-776f-7142-af13-d62a7d986d10",
     "outcome_id": "01a23586-776f-7142-af13-d6339681fecf"
    },
-   "result": null,
+   "result": "L",
    "rule_met": true,
    "second_book": [
     "prophetx"
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 12,
+   "settle_tries": 13,
+   "settled_utc": "2026-12-14T00:25:13Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "OVER",
@@ -4747,7 +4756,7 @@
     "San Francisco 49ers"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-13T17:30:22Z",
@@ -8179,7 +8188,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 12,
+   "settle_tries": 13,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Seattle Seahawks",
@@ -8880,8 +8889,8 @@
     "volume": 6089.0
    },
    "ex_stats_close": {
-    "openInterest": 7105180.0,
-    "volume": 8250589.0
+    "openInterest": 7786861.0,
+    "volume": 9138073.0
    },
    "ex_stats_first": {
     "openInterest": 1147363.0,
@@ -9312,9 +9321,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 4700.95,
+    "open_interest_fp": 4764.95,
     "volume_24h_fp": 4844.03,
-    "volume_fp": 4844.03
+    "volume_fp": 4908.03
    },
    "ex_stats_first": {
     "open_interest_fp": 2868.74,
@@ -10108,8 +10117,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.635,
-   "clv_cents": 1.5,
+   "close_price": 0.64,
+   "clv_cents": 2.0,
    "confirmed_after_min": 3,
    "date": "2026-12-13",
    "depth_by_book": {
@@ -10144,8 +10153,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 1679701.0,
-    "volume": 2321266.0
+    "openInterest": 2107962.0,
+    "volume": 2753680.0
    },
    "ex_stats_first": {
     "openInterest": 274238.0,
@@ -11153,7 +11162,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 5,
+   "settle_tries": 6,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Indiana Pacers",
@@ -11218,9 +11227,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 9404.86,
+    "open_interest_fp": 9537.87,
     "volume_24h_fp": 12425.03,
-    "volume_fp": 12433.03
+    "volume_fp": 12581.04
    },
    "ex_stats_first": {
     "open_interest_fp": 785.45,
@@ -11627,8 +11636,8 @@
     "volume": 6781.0
    },
    "ex_stats_close": {
-    "openInterest": 32572655.0,
-    "volume": 38690989.0
+    "openInterest": 33272998.0,
+    "volume": 39434689.0
    },
    "ex_stats_first": {
     "openInterest": 7909924.0,
@@ -12192,7 +12201,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 12,
+   "settle_tries": 13,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Seattle",
@@ -12274,6 +12283,7 @@
     "volume_fp": 579324.07
    },
    "fade_price": 0.5,
+   "fade_units": 0.93,
    "first_seen_utc": "2026-12-13T13:12:11Z",
    "game": "Los Angeles R vs San Francisco: Spread",
    "game_surge_books": [],
@@ -12405,14 +12415,15 @@
     "kalshi_side": "no",
     "market_ticker": "KXNFLSPREAD-26DEC13LARSF-SF6"
    },
-   "result": null,
+   "result": "L",
    "rule_met": true,
    "second_book": [
     "novig"
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 12,
+   "settle_tries": 13,
+   "settled_utc": "2026-12-14T00:25:13Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Los Angeles R",
@@ -12427,7 +12438,7 @@
     "San Francisco"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-13T11:21:55Z",
@@ -12481,9 +12492,9 @@
     "volume_fp": 11.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 64401.39,
+    "open_interest_fp": 65756.49,
     "volume_24h_fp": 64051.44,
-    "volume_fp": 65368.65
+    "volume_fp": 66723.75
    },
    "ex_stats_first": {
     "open_interest_fp": 4139.46,
@@ -12917,7 +12928,7 @@
    },
    "ex_stats_close": {
     "openInterest": 1670251.0,
-    "volume": 2246931.0
+    "volume": 2248357.0
    },
    "ex_stats_first": {
     "openInterest": 589532.0,
@@ -13139,9 +13150,9 @@
     "volume_fp": 223.01
    },
    "ex_stats_close": {
-    "open_interest_fp": 578478.0399999999,
+    "open_interest_fp": 581172.9199999999,
     "volume_24h_fp": 296728.08,
-    "volume_fp": 638109.41
+    "volume_fp": 641193.81
    },
    "ex_stats_first": {
     "open_interest_fp": 355186.58,
@@ -14137,7 +14148,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 12,
+   "settle_tries": 13,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Seattle Seahawks",
@@ -14545,7 +14556,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 12,
+   "settle_tries": 13,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "New York Giants",
@@ -14981,7 +14992,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 12,
+   "settle_tries": 13,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "New York G",
@@ -15625,7 +15636,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 12,
+   "settle_tries": 13,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "New York Giants",
@@ -16109,8 +16120,8 @@
     "volume": 2384.0
    },
    "ex_stats_close": {
-    "openInterest": 33004078.0,
-    "volume": 40662739.0
+    "openInterest": 33496528.0,
+    "volume": 41642897.0
    },
    "ex_stats_first": {
     "openInterest": 3679888.0,
@@ -17134,10 +17145,12 @@
    "ex_stats_change": null,
    "ex_stats_first": null,
    "fade_price": 0.5,
+   "fade_units": 0.98,
    "first_seen_utc": "2026-12-13T04:12:33Z",
    "game": "Los Angeles Rams at San Francisco 49ers",
    "game_surge_books": [],
    "game_x": 1.19,
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 5.5, \"px_event\": 1700060546, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 1030,
    "league": "NFL",
@@ -17267,14 +17280,15 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
+   "result": "L",
    "rule_met": true,
    "second_book": [
     "kalshi"
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 12,
+   "settle_tries": 13,
+   "settled_utc": "2026-12-14T00:25:13Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Los Angeles Rams",
@@ -17291,7 +17305,7 @@
     "San Francisco 49ers"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-13T04:12:33Z",
@@ -18876,9 +18890,9 @@
     "volume_fp": 1.62
    },
    "ex_stats_close": {
-    "open_interest_fp": 71037.04000000001,
+    "open_interest_fp": 73215.4,
     "volume_24h_fp": 71445.19,
-    "volume_fp": 78977.3
+    "volume_fp": 81431.79000000001
    },
    "ex_stats_first": {
     "open_interest_fp": 7375.92,
@@ -22270,8 +22284,8 @@
     "volume": 956.0
    },
    "ex_stats_close": {
-    "openInterest": 32572655.0,
-    "volume": 38690989.0
+    "openInterest": 33272998.0,
+    "volume": 39434689.0
    },
    "ex_stats_first": {
     "openInterest": 5969684.0,
@@ -22565,7 +22579,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 5,
+   "settle_tries": 6,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Detroit",
@@ -23704,7 +23718,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 4,
+   "settle_tries": 5,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Indiana",
@@ -24960,6 +24974,7 @@
     "volume_fp": 9362.0
    },
    "fade_price": 0.51,
+   "fade_units": 0.9,
    "first_seen_utc": "2026-12-12T21:25:04Z",
    "game": "Los Angeles R vs San Francisco: Total Points",
    "game_surge_books": [],
@@ -25091,14 +25106,15 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNFLTOTAL-26DEC13LARSF-47"
    },
-   "result": null,
+   "result": "L",
    "rule_met": true,
    "second_book": [
     "prophetx"
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 12,
+   "settle_tries": 13,
+   "settled_utc": "2026-12-14T00:25:13Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "OVER",
@@ -25113,7 +25129,7 @@
     "San Francisco"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-12T21:25:04Z",
@@ -27212,10 +27228,12 @@
     "volume": 1612704.0
    },
    "fade_price": 0.5,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-12T19:52:25Z",
    "game": "Los Angeles Rams @ San Francisco 49ers",
    "game_surge_books": [],
    "game_x": 1.16,
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a23586-776e-7fe3-b201-4ebac1655fb1\", \"outcome_id\": \"01a23586-776e-7fe3-b201-4ec193002eea\"}",
    "lead_min": 1530,
    "league": "NFL",
@@ -27343,12 +27361,13 @@
     "market_id": "01a23586-776e-7fe3-b201-4ebac1655fb1",
     "outcome_id": "01a23586-776e-7fe3-b201-4ec193002eea"
    },
-   "result": null,
+   "result": "W",
    "rule_met": false,
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
-   "settle_tries": 12,
+   "settle_tries": 13,
+   "settled_utc": "2026-12-14T00:25:13Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "San Francisco 49ers",
@@ -27365,7 +27384,7 @@
     "San Francisco 49ers"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.96
   },
   {
    "alerted_utc": "2026-12-12T19:52:25Z",
@@ -29305,8 +29324,8 @@
     "volume": 3338.0
    },
    "ex_stats_close": {
-    "openInterest": 33004078.0,
-    "volume": 40662739.0
+    "openInterest": 33496528.0,
+    "volume": 41642897.0
    },
    "ex_stats_first": {
     "openInterest": 3080419.0,
@@ -31732,10 +31751,12 @@
     "volume": 1483397.0
    },
    "fade_price": 0.51,
+   "fade_units": 0.96,
    "first_seen_utc": "2026-12-12T17:52:32Z",
    "game": "Los Angeles Rams @ San Francisco 49ers",
    "game_surge_books": [],
    "game_x": 1.62,
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a23586-776e-7fe3-b201-4ebac1655fb1\", \"outcome_id\": \"01a23586-776e-7fe3-b201-4ed37c980dca\"}",
    "lead_min": 1642,
    "league": "NFL",
@@ -31863,7 +31884,7 @@
     "market_id": "01a23586-776e-7fe3-b201-4ebac1655fb1",
     "outcome_id": "01a23586-776e-7fe3-b201-4ed37c980dca"
    },
-   "result": null,
+   "result": "L",
    "rule_met": true,
    "second_book": [
     "kalshi",
@@ -31871,7 +31892,8 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 12,
+   "settle_tries": 13,
+   "settled_utc": "2026-12-14T00:25:13Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Los Angeles Rams",
@@ -31888,7 +31910,7 @@
     "San Francisco 49ers"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alerted_utc": "2026-12-12T17:52:32Z",
@@ -33498,10 +33520,12 @@
     "volume": 2995104.0
    },
    "fade_price": 0.31,
+   "fade_units": -1.0,
    "first_seen_utc": "2026-12-12T16:43:10Z",
    "game": "Los Angeles Rams @ San Francisco 49ers",
    "game_surge_books": [],
    "game_x": 1.58,
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a23586-776e-7fe3-b201-4c76b0f87102\", \"outcome_id\": \"01a23586-776e-7fe3-b201-4c89c2b2058f\"}",
    "lead_min": 1712,
    "league": "NFL",
@@ -33637,7 +33661,7 @@
     "market_id": "01a23586-776e-7fe3-b201-4c76b0f87102",
     "outcome_id": "01a23586-776e-7fe3-b201-4c89c2b2058f"
    },
-   "result": null,
+   "result": "W",
    "rule_met": true,
    "second_book": [
     "kalshi",
@@ -33645,7 +33669,8 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 12,
+   "settle_tries": 13,
+   "settled_utc": "2026-12-14T00:25:13Z",
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "San Francisco 49ers",
@@ -33660,7 +33685,7 @@
     "San Francisco 49ers"
    ],
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.44
   },
   {
    "alerted_utc": "2026-12-12T16:43:10Z",
@@ -39414,9 +39439,9 @@
     "volume_fp": 141.07
    },
    "ex_stats_close": {
-    "open_interest_fp": 3772738.23,
+    "open_interest_fp": 3999364.56,
     "volume_24h_fp": 3459742.04,
-    "volume_fp": 3868806.25
+    "volume_fp": 4102980.64
    },
    "ex_stats_first": {
     "open_interest_fp": 261385.0,
@@ -45588,7 +45613,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 12,
+   "settle_tries": 13,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Seattle",
@@ -46324,7 +46349,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
-   "settle_tries": 12,
+   "settle_tries": 13,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Seattle Seahawks",
