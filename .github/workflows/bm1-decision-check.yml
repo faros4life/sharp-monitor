@@ -1,0 +1,30 @@
+name: bm1-decision-check
+
+# Dec 14 (Peter; Muse's ruling): every BM1 alert ends in a play or a recorded reason. Daily 3:40 AM ET: lists flags handed to
+# the bot whose game has started with neither an order nor a decision line. Read-mostly; counts in the log; no money.
+
+on:
+  schedule:
+    - cron: "40 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q cryptography
+      - name: BM1 alerts with no recorded outcome
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python -u bm1_decision_check.py
