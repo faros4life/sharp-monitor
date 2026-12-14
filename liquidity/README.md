@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 14, 6:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 58.
+Updated Mon Dec 14, 6:25 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 58.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -15,7 +15,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 14 5:55PM | NBA | Milwaukee Bucks @ Dallas Mavericks | spread: DAL -7.5 (-7.5) | novig | $28k | +106 |  |  | +0.0c |  | pending |
 | Dec 14 5:25PM | NBA | Miami vs Chicago: Spread | spread: NOT Miami wins by over 8.5 points | kalshi | $30k | -100 | ✅ prophetx | ❌ | +0.0c |  | pending |
 | Dec 14 5:15PM | NFL | Pittsburgh Steelers at Jacksonville Jaguars | total: over 37.5 (37.5) | prophetx | $30k | -104 | ✅ kalshi |  | -0.7c | yes | pending |
-| Dec 14 4:55PM | NBA | New Orleans Pelicans at Los Angeles Lakers | spread: New Orleans Pelicans +7.5 (+7.5) | prophetx | $32k | -104 |  | ❌ | -0.2c |  | pending |
+| Dec 14 4:55PM | NBA | New Orleans Pelicans at Los Angeles Lakers | spread: New Orleans Pelicans +7.5 (+7.5) | prophetx | $32k | -104 |  | ❌ | -0.7c |  | pending |
 | Dec 14 4:25PM | NBA | Washington vs Boston: Spread | spread: Boston wins by over 8.5 points | kalshi | $39k | +104 |  | ❌ | +1.0c |  | pending |
 | Dec 14 4:00PM | NFL | Pittsburgh Steelers @ Jacksonville Jaguars | total: Under 37.5 (37.5) | novig | $32k | -100 | ✅ prophetx |  | +0.0c | yes | pending |
 | Dec 14 4:00PM | NBA | Toronto vs Charlotte | moneyline: Charlotte | kalshi | $247k | -100 |  | ✅ | +0.0c |  | pending |
