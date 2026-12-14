@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 14, 10:21 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 35.
+Updated Mon Dec 14, 10:24 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 35.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -12,7 +12,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 14 10:14AM | NHL | Florida vs Philadelphia | moneyline: Florida | kalshi | $27k | -133 |  |  | +0.0c |  | pending |
 | Dec 14 8:55AM | NBA | Atlanta Hawks @ Phoenix Suns | moneyline: PHX (0) | novig | $32k | -113 |  |  | +0.0c | yes | pending |
-| Dec 14 5:55AM | NBA | Toronto Raptors @ Charlotte Hornets | moneyline: CHA (0) | novig | $31k | +104 | ✅ kalshi |  | +1.0c | yes | pending |
+| Dec 14 5:55AM | NBA | Toronto Raptors @ Charlotte Hornets | moneyline: CHA (0) | novig | $31k | +104 | ✅ kalshi |  | +0.5c | yes | pending |
 | Dec 14 5:35AM | NBA | Toronto Raptors @ Charlotte Hornets | moneyline: TOR (0) | novig | $27k | -108 |  |  | -1.0c | yes | pending |
 | Dec 14 5:15AM | NHL | Buffalo vs Ottawa | moneyline: Ottawa | kalshi | $40k | -178 |  |  | +0.0c |  | pending |
 | Dec 14 3:25AM | NBA | Golden State Warriors @ Memphis Grizzlies | moneyline: GSW (0) | novig | $32k | -111 |  |  | +0.0c | yes | pending |
