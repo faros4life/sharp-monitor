@@ -1,16 +1,16 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 13, 7:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 62.
+Updated Sun Dec 13, 7:21 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 61.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 2767-2158 (-56.78u flat) | rule met: 1665-1283
+**Record:** 2768-2158 (-56.35u flat) | rule met: 1666-1283
 
-**Fade (paper, betting against the print):** 1892-2494 (-203.04u flat, after fees)
+**Fade (paper, betting against the print):** 1892-2495 (-204.04u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 13 7:11PM | NBA | Philadelphia vs Orlando | moneyline: Philadelphia | kalshi | $46k | -133 | ✅ novig |  | -1.0c |  | pending |
+| Dec 13 7:11PM | NBA | Philadelphia vs Orlando | moneyline: Philadelphia | kalshi | $46k | -133 | ✅ novig |  | +0.0c |  | pending |
 | Dec 13 7:05PM | NBA | New Orleans vs Sacramento: Spread | spread: NOT New Orleans wins by over 4.5 points | kalshi | $44k | +104 |  | ❌ | -2.0c |  | pending |
 | Dec 13 6:35PM | NBA | Los Angeles C vs San Antonio: Total Points | total: NOT Over 219.5 points | kalshi | $55k | -108 |  | ✅ | +2.0c |  | pending |
 | Dec 13 6:35PM | NBA | Milwaukee vs Dallas | moneyline: Dallas | kalshi | $26k | -257 |  |  | +0.0c |  | pending |
