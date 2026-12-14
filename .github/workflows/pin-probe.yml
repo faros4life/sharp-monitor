@@ -1,0 +1,17 @@
+name: pin-probe
+# Dec 14: one-off - is Pinnacle missing upstream for today's games? Counts only.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: pin_probe.py
+      - run: python3 -u pin_probe.py
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
