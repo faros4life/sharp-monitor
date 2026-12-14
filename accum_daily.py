@@ -213,7 +213,10 @@ def main():
                 summ = do_day(day, td)
             except Exception as x:
                 failed.append(f"{day:%Y-%m-%d}: {str(x)[:140]}")
-                print(f"  DAY {day:%Y-%m-%d} NOT STORED ({type(x).__name__}) - run files kept for the next attempt")
+                # Dec 14: the message, not just the class - Dec 13's failure printed "(RuntimeError)" and nothing else,
+                # so the log could not say which step failed. Counts, tags and file names only (frstore._gh never
+                # carries a token and truncates stderr).
+                print(f"  DAY {day:%Y-%m-%d} NOT STORED ({type(x).__name__}: {str(x)[:200]}) - run files kept for the next attempt")
                 continue
             if summ is None:
                 continue
