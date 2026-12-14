@@ -39,6 +39,27 @@ def _fair(two):
 
 def add(label, event, lines, rank_info, show_books, sharp):
     """Record one game. lines = sharp_monitor.book_lines(event); rank_info = list of (team, rank) for Top 25 teams."""
+    pin_src = None
+    if sharp == "pinnacle" and not lines.get(sharp):   # Dec 14 (Peter: "add the backup to odds screen")
+        try:
+            import pin_backup
+            from datetime import datetime, timezone
+            st = pin_backup._t(event.get("commence_time"))
+            if label in pin_backup.LEAGUES and st and (st - datetime.now(timezone.utc)).total_seconds() < 36 * 3600:
+                bk = pin_backup.bookmaker(label, event.get("home_team"), event.get("away_team"),
+                                          event.get("commence_time"), fmt="american")
+                if bk:
+                    d = {}
+                    for m in bk["markets"]:
+                        for x in m["outcomes"]:
+                            if m["key"] == "h2h":
+                                d.setdefault("h2h", {})[x["name"]] = x["price"]
+                            elif m["key"] in ("spreads", "totals"):
+                                d.setdefault(m["key"], {})[x["name"]] = (x["point"], x["price"])
+                    lines = dict(lines, **{sharp: d})
+                    pin_src = "OddsPapi pinnacle+30 (backup)"
+        except Exception:
+            pass
     books = {}
     for bk in list(show_books) + [sharp]:
         d = lines.get(bk)
@@ -86,7 +107,8 @@ def add(label, event, lines, rank_info, show_books, sharp):
     _new.setdefault(label, []).append({
         "id": event["id"], "lg": label, "start": event["commence_time"],
         "away": event["away_team"], "home": event["home_team"],
-        "t25": [[t, r] for t, r in (rank_info or [])], "books": books, "fair": fair, "links": links})
+        "t25": [[t, r] for t, r in (rank_info or [])], "books": books, "fair": fair, "links": links,
+        **({"pin_src": pin_src} if pin_src else {})})
 
 
 def save(retail, sharp, names, remaining=None):

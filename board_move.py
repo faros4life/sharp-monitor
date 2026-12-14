@@ -803,6 +803,11 @@ def run(minutes):
                 continue
             calls += 1
             credits += cost or 0
+            try:   # Dec 14 (Peter: "Let's fix this"): main feed has no Pinnacle -> same book from OddsPapi pinnacle+30
+                import pin_backup
+                pin_backup.fill(d, lg, fmt="decimal", alts=True)
+            except Exception:
+                pass
             try:                                   # Dec 6: keep it - Pinnacle + Hard Rock alternate lines, minute by minute
                 import sharp_monitor as _sm
                 _sm.archive_snapshot(f"bm1_{SPORT[lg]}_{eid}", iso(now), [d] if d else [])

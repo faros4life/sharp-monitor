@@ -32,6 +32,7 @@ jobs:
           # The board EXECUTION FLOOR is pinned to the strict basis either way and cannot loosen.
           PMUS_FEE_MODEL: ${{ vars.PMUS_FEE_MODEL || 'legacy' }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}   # Dec 14: Pinnacle backup (pin_backup.py)
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}   # Oct 27: every ntfy push mirrored to Telegram
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -65,6 +66,7 @@ jobs:
         continue-on-error: true
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}   # Dec 14: Pinnacle backup (pin_backup.py)
           SPORTS: ${{ vars.SPORTS }}
           RETAIL_BOOKS: ${{ vars.RETAIL_BOOKS }}
           CONFIRM_BOOK: ${{ vars.CONFIRM_BOOK }}
