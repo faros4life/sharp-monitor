@@ -9,6 +9,7 @@ on:
       markets: {required: false, type: string, default: "totals,spreads"}
       grid_min: {required: false, type: string, default: "5"}
       run_cap: {required: false, type: string, default: "150000"}
+      dow: {required: false, type: string, default: ""}
 permissions:
   contents: read
 concurrency:
@@ -36,3 +37,4 @@ jobs:
           OH_MARKETS: ${{ inputs.markets }}
           OH_GRID_MIN: ${{ inputs.grid_min }}
           OH_RUN_CAP: ${{ inputs.run_cap }}
+          OH_DOW: ${{ inputs.dow }}

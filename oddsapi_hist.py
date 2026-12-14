@@ -155,7 +155,11 @@ def main():
     stop = ""
     day = d0
     while day <= d1 and not stop:
-        key = f"{PREFIX}/{sport}/{mk_tag}/{day.isoformat()}.json.gz"
+        dows = env("OH_DOW", "")
+        if dows and str(day.weekday()) not in dows.split(","):     # e.g. NFL game days only
+            day += timedelta(days=1)
+            continue
+        key = f"{PREFIX}/{sport}/{mk_tag}/g{step}/{day.isoformat()}.json.gz"
         if r2_has(cl, bucket, key):
             stats["days_skipped_existing"] += 1
             day += timedelta(days=1)
