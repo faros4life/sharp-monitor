@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 13, 8:40 PM ET. This run: 1 new, 1 not confirmed, 0 pending. Open alerts: 41.
+Updated Sun Dec 13, 8:41 PM ET. This run: 1 new, 1 not confirmed, 0 pending. Open alerts: 41.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 13 8:40PM | NBA | Washington vs Boston | moneyline: Boston | kalshi | $51k | -376 | ✅ novig |  | +0.0c |  | pending |
+| Dec 13 8:41PM | NBA | Washington vs Boston | moneyline: Boston | kalshi | $51k | -376 | ✅ novig |  | +0.0c |  | pending |
 | Dec 13 8:25PM | NBA | Philadelphia 76ers @ Orlando Magic | moneyline: PHI (0) | novig | $46k | -127 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 13 8:05PM | NFL | Buffalo Bills at Green Bay Packers | total: under 51.5 (51.5) | prophetx | $45k | -102 | ✅ kalshi,novig |  | +0.0c |  | pending |
 | Dec 13 7:51PM | NBA | New Orleans vs Los Angeles L | moneyline: Los Angeles L | kalshi | $66k | -335 |  |  | -9.0c |  | pending |
