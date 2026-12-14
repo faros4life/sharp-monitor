@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 14, 9:20 AM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 10.
+Updated Mon Dec 14, 9:30 AM ET. This run: 2 new, 0 not confirmed, 0 pending. Open alerts: 12.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 14 9:30AM | NCAAB | Northwestern State @ UT Martin | moneyline: UTM (0) | novig | $26k | -413 |  |  | +0.0c |  | pending |
+| Dec 14 9:30AM | NCAAB | Queens University @ Sacred Heart | moneyline: QUOC (0) | novig | $31k | -239 |  |  | +0.0c |  | pending |
 | Dec 14 1:20AM | NCAAB | Northwestern St. vs Tennessee-Martin | moneyline: Tennessee | kalshi | $28k | -426 |  |  | +0.0c |  | pending |
 | Dec 14 1:20AM | NCAAB | McNeese vs Santa Clara | moneyline: Santa Clara | kalshi | $32k | -178 |  |  | +1.0c |  | pending |
 | Dec 14 1:20AM | NCAAB | California Baptist vs UC Davis | moneyline: UC Davis | kalshi | $29k | -150 |  |  | -1.0c |  | pending |
@@ -208,5 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 5 3:40PM | NCAAB | Idaho vs Portland St. | moneyline: Portland St. | kalshi | $104k | -270 |  | ✅ | +1.0c |  | W |
 | Dec 5 3:40PM | NCAAB | Houston Christian vs McNeese | moneyline: McNeese | kalshi | $117k | -400 |  |  | +0.0c |  | W |
 | Dec 5 3:10PM | NCAAB | Virginia Tech vs West Virginia | moneyline: West Virginia | kalshi | $96k | -335 | ✅ novig,prophetx |  | +0.0c |  | W |
-| Dec 5 3:10PM | NCAAB | UNLV vs San Diego St. | moneyline: San Diego St. | kalshi | $98k | -376 | ✅ novig,prophetx |  | -1.0c |  | W |
-| Dec 5 3:10PM | NCAAB | New Hampshire vs Boston University | moneyline: Boston University | kalshi | $82k | -376 | ✅ novig |  | +0.0c |  | W |
