@@ -20,9 +20,10 @@ import os
 import statistics as st
 from datetime import date, datetime, timedelta
 
-CASES = [("basketball_ncaab", "NCAAB", "totals+spreads"), ("basketball_nba", "NBA", "totals"),
-         ("icehockey_nhl", "NHL", "totals"), ("americanfootball_nfl", "NFL", "totals")]
 FROM, TO = date.fromisoformat(os.environ.get("PM_FROM") or "2024-11-15"), date.fromisoformat(os.environ.get("PM_TO") or "2025-02-14")
+# PM_CASES "sport:LG:mtag[:from:to];..." - per-case windows (depth runs, new sports). Default: the 3-month breadth sample.
+CASES = [tuple(c.split(":")) for c in (os.environ.get("PM_CASES") or
+         "basketball_ncaab:NCAAB:totals+spreads;basketball_nba:NBA:totals;icehockey_nhl:NHL:totals;americanfootball_nfl:NFL:totals").split(";") if c]
 GRID = os.environ.get("PM_GRID") or "g10"
 EXEC = ("hardrockbet", "novig", "prophetx", "kalshi", "polymarket_us")
 MOVE, WIN = 3.0, timedelta(minutes=60)
@@ -57,10 +58,10 @@ def nvA(decs):
     return 100 * a / (a + b)
 
 
-def events(cl, bucket, sport, mtag):
+def events(cl, bucket, sport, mtag, d0=None, d1=None):
     ev = {}
-    day = FROM
-    while day <= TO:
+    day = d0 or FROM
+    while day <= (d1 or TO):
         key = f"research/oddsapi/v1/{sport}/{mtag}/{GRID}/{day.isoformat()}.json.gz"
         try:
             d = json.loads(gzip.decompress(cl.get_object(Bucket=bucket, Key=key)["Body"].read()).decode())
@@ -156,8 +157,11 @@ def main():
     bucket = os.environ["R2_BUCKET"]
     tests = 0
     print(f"PINNACLE CONTINUATION / REVERSAL | {FROM}..{TO} | {GRID} | holdout 2025-26 untouched | no exchange fee model")
-    for sport, lg, mtag in CASES:
-        ev = events(cl, bucket, sport, mtag)
+    for case in CASES:
+        sport, lg, mtag = case[:3]
+        d0, d1 = (date.fromisoformat(case[3]), date.fromisoformat(case[4])) if len(case) == 5 else (FROM, TO)
+        ev = events(cl, bucket, sport, mtag, d0, d1)
+        print(f"\n[{lg} window {d0}..{d1}]")
         for mk in mtag.split("+"):
             rows = []
             for eid, x in ev.items():
