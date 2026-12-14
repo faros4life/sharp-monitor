@@ -19,7 +19,8 @@ h = get("/health")
 print("health:", {k: v for k, v in (h.items() if isinstance(h, dict) else []) if "age" in k or k in ("_error", "_body", "status")},
       "prematch:", {k: v for k, v in ((h or {}).get("prematch") or {}).items() if "age" in k} if isinstance(h, dict) else "")
 now = datetime.now(timezone.utc)
-for sid in range(1, 11):
+import collections
+for sid in [int(x) for x in (os.environ.get("SIDS") or "1,2,3,4,5,6,7,8,9,10").split(",")]:
     d = get("/kit/v1/prematch/fixtures", sport_id=sid)
     if not isinstance(d, dict) or d.get("_error"):
         print(f"sport {sid}: ERROR {d}"); continue
@@ -27,7 +28,8 @@ for sid in range(1, 11):
     name = d.get("sport_name") or (evs[0].get("sport_name") if evs else "")
     today = [e for e in evs if str(e.get("starts") or "")[:10] in (now.strftime("%Y-%m-%d"), "2026-12-15")]
     print(f"sport {sid} {name}: {len(evs)} events, {len(today)} today/tonight; keys {list(d)[:6]}")
-    for e in today[:4]:
+    print("   leagues:", collections.Counter(e.get("league_name") for e in evs).most_common(8))
+    for e in [e for e in today if "NBA" in str(e.get("league_name")) or "NFL" in str(e.get("league_name"))][:4] or today[:2]:
         p0 = ((e.get("periods") or {}).get("num_0")) or {}
         sp = p0.get("spreads") or {}; to = p0.get("totals") or {}
         main = lambda dd, f: max(dd.values(), key=lambda x: x.get("max") or 0) if dd else {}

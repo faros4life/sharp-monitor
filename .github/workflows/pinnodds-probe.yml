@@ -15,3 +15,4 @@ jobs:
       - run: python3 -u pinnodds_probe.py
         env:
           PINNODDS_KEY: ${{ secrets.PINNODDS_KEY }}
+          SIDS: "3,4"
