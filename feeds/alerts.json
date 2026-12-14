@@ -3731,17 +3731,49 @@
    "result": null,
    "side": "Ottawa",
    "start_utc": "2026-12-14T19:00:00Z"
+  },
+  {
+   "alert_price": -131,
+   "alert_utc": "2026-12-14T15:14:11Z",
+   "game": "Florida vs Philadelphia",
+   "id": "12K-ebec710a9882",
+   "lane": "12K",
+   "league": "NHL",
+   "line": -1.5,
+   "market": "spread",
+   "note": "trigger book pinnacle",
+   "outcome": null,
+   "result": null,
+   "side": "Florida",
+   "start_utc": "2026-12-15T00:00:00Z"
+  },
+  {
+   "alert_price": -100,
+   "alert_utc": "2026-12-14T16:05:21Z",
+   "game": "Edmonton vs Montreal",
+   "id": "12K-c2a66ab9f745",
+   "lane": "12K",
+   "league": "NHL",
+   "line": 1.5,
+   "market": "spread",
+   "note": "trigger book pinnacle",
+   "outcome": null,
+   "result": null,
+   "side": "Edmonton",
+   "start_utc": "2026-12-15T00:30:00Z"
   }
  ],
  "counts": {
-  "12K": 34,
+  "12K": 36,
   "BM1": 31,
   "BOARD V4": 55,
   "HR1": 72,
   "LANE 1": 50
  },
- "lane_errors_this_run": {},
+ "lane_errors_this_run": {
+  "BM1 watcher": "feed: watching 2 games but 0 Pinnacle lines in the last 5-minute window"
+ },
  "note": "Cumulative: entries are never removed. No amounts or stakes (public repo); bot fills are in the executor ledger email. 12K is forward-only from the feed's first run.",
- "updated_utc": "2026-12-14T16:18:27Z",
+ "updated_utc": "2026-12-14T16:24:01Z",
  "v": 1
 }
