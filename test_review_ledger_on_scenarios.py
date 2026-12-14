@@ -264,14 +264,14 @@ if _calls:
 # And the consequence, behaviourally: if a placed play is NOT charged, the next gate in the pass is
 # measured on the stale figure and admits money the cap should have refused. This is what the wiring
 # above prevents, so it is asserted rather than assumed.
-reset(lane="board", lane_risk=ex.BOARD_DAILY_RISK - 250.0)
+reset(lane="board", lane_risk=ex.BOARD_DAILY_RISK - 350.0)
 _p_a = play("board", key="board|NBA|W1 @ L1|side|A", game="W1 @ L1")
 _res_a, _ = bid(_p_a)
-ok("a first board bid posts with $250 of headroom", (_res_a or {}).get("status") == "placed",
+ok("a first board bid posts with $350 of headroom", (_res_a or {}).get("status") == "placed",
    str(_res_a)[:70])
 _charged = ex.lane_consume(_p_a, {"live": {"lane": "board",
                                            "rest": {"status": "placed", "asked_stake": 200.0}}})
-ok("charging it consumes the headroom", _charged == 200.0 and ex.BOARD["risk"] == ex.BOARD_DAILY_RISK - 50.0,
+ok("charging it consumes the headroom", _charged == 200.0 and ex.BOARD["risk"] == ex.BOARD_DAILY_RISK - 150.0,
    (_charged, ex.BOARD["risk"]))
 _p_b = play("board", key="board|NBA|W2 @ L2|side|A", game="W2 @ L2")
 _res_b, _ = bid(_p_b)

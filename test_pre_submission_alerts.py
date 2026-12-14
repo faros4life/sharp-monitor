@@ -102,7 +102,7 @@ check("rest_wanted/rest_bid are not lane-specific",
       "lane" not in inspect.getsource(ex.rest_wanted).split("def ")[0][:0] + "")
 check("the resting branch is lane-agnostic in main", "if rest_wanted(r):" in msrc)
 check("unit_for(lane) supplies each lane's own stake, unchanged",
-      "unit_for((r.get(\"live\") or {}).get(\"lane\"))" in inspect.getsource(ex.rest_bid))
+      "live_unit(r.get(\"live\"), (r.get(\"live\") or {}).get(\"lane\"))" in inspect.getsource(ex.rest_bid))
 
 print("\n7. Post-submission reporting is unchanged (item 4) and nothing is called filled early")
 nr = open("executor.py").read()

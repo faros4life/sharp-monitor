@@ -143,7 +143,7 @@ ok("the global daily stop is unchanged ($3,000)",
    "3,000 global daily stop" in (ex.__doc__ or "") or "3000" in str(ex.book_live.EXPOSURE_CAP
                                                                    if hasattr(ex.book_live, "EXPOSURE_CAP") else 3000))
 ok("lane units are unchanged", (ex.LIVE_UNIT, ex.BOARD_UNIT, ex.R1_UNIT, ex.DOGS_UNIT,
-                                ex.K12_UNIT) == (300.0, 200.0, 200.0, 300.0, 200.0),
+                                ex.K12_UNIT) == (100.0, 300.0, 200.0, 300.0, 200.0),
    (ex.LIVE_UNIT, ex.BOARD_UNIT, ex.R1_UNIT, ex.DOGS_UNIT, ex.K12_UNIT))
 # DOGS_DAILY_RISK reads 800 in code; production supplies 2400 through the repo variable.
 ok("lane play maxima and the 12K caps are unchanged",

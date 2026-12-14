@@ -111,7 +111,7 @@ ex._unit_ledger_mode = _mode
 ex.BM1.update(risk=0.0, keys=set(), known=False)
 
 # 5 wiring in the executor
-ok("unit $100 to win", ex.BM1_UNIT == 200.0 and ex.unit_for("bm1") == 200.0)
+ok("Dec 14: BM1 totals 300 to win, NHL moneylines 100", ex.BM1_UNIT == 300.0 and ex.unit_for("bm1") == 300.0 and ex.BM1_NHL_ML_UNIT == 100.0)
 ok("ON by Peter's ruling (Dec 6 11:50; again Dec 7 7:25 AM 'I want it in') in both workflows",
    "EXEC_BM1_LIVE: ${{ vars.EXEC_BM1_LIVE || 'on' }}" in open(".github/workflows/executor-dry-run.yml").read()
    and "EXEC_BM1_LIVE: ${{ vars.EXEC_BM1_LIVE || 'on' }}" in open(".github/workflows/board-move.yml").read())
@@ -123,7 +123,7 @@ i = SRC.index('elif p.get("source") == "bm1":')
 br = SRC[i:SRC.index("elif p.get(\"source\") == \"dogs\":", i)]
 for need, label in (('p.get("bm1_entry")', "reads its own entry"), ("BM1_LIVE else", "its own switch"),
                     ("manual_hold(lk)", "manual holds"), ("opp_bet(lk, k)", "first side stays"),
-                    ("bm1_gate(lr, lk)", "its own gate"), ("live_stake(lc[\"shown\"], BM1_UNIT)", "its own unit"),
+                    ("bm1_gate(lr, lk)", "its own gate"), ("live_stake(lc[\"shown\"], bm1_unit(p))", "its own unit"),
                     ('"lane": "bm1"', "labels the lane"), ("trigger_first(r, ent)", "trigger venue first")):
     ok(f"branch: {label}", need in br)
 ok("candidates join the shared path", "+ k12plays + bm1plays + l2plays" in SRC)
@@ -159,7 +159,7 @@ ok("MANUAL alert: green ACTION REQUIRED heading, says plainly he must place it",
    and "YOU NEED TO PLACE THIS. The bot is NOT betting it." in sent[-1][1] and "Hard Rock -110" in sent[-1][0], sent[-1:])
 ok("...with book, bet, minimum (the alert price) and the $100-to-win size",
    all(x in sent[-1][1] for x in ("BOOK: Hard Rock", "BET: Under 40", "MINIMUM PRICE: -110 (the alert price)",
-                                  "SIZE: $220.00 to win $200.00", "NO BET")), sent[-1:])
+                                  "SIZE: $330.00 to win $300.00", "NO BET")), sent[-1:])
 ok("...and the four price lines", all(x in sent[-1][1] for x in ("ALERT PRICE:", "FAIR PRICE:", "BEST AVAILABLE:", "STATUS:")))
 _k = len(sent)
 ex.bm1_alert(dict(pm, bm1_hr_price=-115), "none", "Novig does not list line 40")
@@ -207,7 +207,7 @@ ok("Bengals case: the exact no-book reason the manual branch keys on (no bot boo
 ok("...and the manual branch no longer requires Hard Rock at fair", 'p.get("bm1_hr_playable") and' not in br2)
 ok("a BM1 bid, where the rules make one, sits at fair -111 here (better than the -115 alert)",
    ex.bm1_bid_am(dict(bp, bm1_fair_dec=ex._am_dec(-111), bm1_alert_dec=ex._am_dec(-115))) == -111)
-ok("...sized $222 to win $200 at -111", ex.live_stake(-111, ex.BM1_UNIT) == (222.0, 200.0))
+ok("...sized $333 to win $300 at -111", ex.live_stake(-111, ex.BM1_UNIT) == (333.0, 300.0))
 px_live.LIVE = _pl
 
 # 9 Dec 7 (Peter, MANDATORY TELEGRAM CLARITY): the bot's own BM1 messages carry the heading and the four lines
