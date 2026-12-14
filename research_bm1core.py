@@ -47,6 +47,7 @@ def tot(ev, book):
     m = ((ev.get("b") or {}).get(book) or {}).get("totals")
     if not m:
         return None
+    lu = m.get("lu")
     d = {}
     for name, pt, px in m.get("o") or []:
         if pt is not None and px:
@@ -55,7 +56,7 @@ def tot(ev, book):
     if len(lines) != 1:
         return None
     L, v = lines[0]
-    return L, v["Over"], v["Under"]
+    return L, v["Over"], v["Under"], lu
 
 
 def load_days(cl, bucket, sport):
@@ -119,8 +120,11 @@ def triggers(x):
                         c = nv(q[1], q[2])
                         close = (c / 100 if side == "Over" else 1 - c / 100) if c is not None else None
                     break
+            hr_age = (t - T(h[3])).total_seconds() / 60 if h[3] else None
+            pin_age = (t - T(p[3])).total_seconds() / 60 if p[3] else None
             out.append({"t": t, "side": side, "line": L, "fair_p": fair, "dec_a": dec_a, "dec_b": dec_b, "close_p": close,
-                        "lead_min": (start - t).total_seconds() / 60})
+                        "lead_min": (start - t).total_seconds() / 60, "opp_a": h[2] if side == "Over" else h[1],
+                        "hr_age": hr_age, "pin_age": pin_age, "pp": pp, "hp": hp})
     return out
 
 
@@ -168,6 +172,24 @@ def main():
             fg = [r for r in graded if r.get(k) and r[k] >= 1 / r["fair_p"]]
             print(f"  {lab[:2]} + fair gate          : {summarize(fg, k)}")
         allrows += graded
+    print("\nDIAGNOSTICS (instrument check before any conclusion)")
+    flip = [dict(r, dec_o=r["opp_a"], res=("L" if r["res"] == "W" else "W" if r["res"] == "L" else "P")) for r in allrows]
+    print(f"  opposite side at Hard Rock (reversal): {summarize(flip, 'dec_o')}")
+    for sd in ("Over", "Under"):
+        print(f"  A {sd}s only: {summarize([r for r in allrows if r['side'] == sd], 'dec_a')}")
+    ages = sorted(r["hr_age"] for r in allrows if r.get("hr_age") is not None)
+    pages = sorted(r["pin_age"] for r in allrows if r.get("pin_age") is not None)
+    if ages:
+        q = lambda a, f: a[min(len(a) - 1, int(f * len(a)))]
+        print(f"  Hard Rock quote age at trigger (min): median {q(ages, .5):.0f}, p75 {q(ages, .75):.0f}, p90 {q(ages, .9):.0f}")
+        print(f"  Pinnacle quote age at trigger (min): median {q(pages, .5):.0f}, p75 {q(pages, .75):.0f}")
+        fresh = [r for r in allrows if r.get("hr_age") is not None and r["hr_age"] <= 10]
+        stale = [r for r in allrows if r.get("hr_age") is not None and r["hr_age"] > 10]
+        print(f"  A, Hard Rock quote <= 10 min old: {summarize(fresh, 'dec_a')}")
+        print(f"  A, Hard Rock quote  > 10 min old: {summarize(stale, 'dec_a')}")
+    for r in allrows[:6]:
+        print(f"  sample {r['lg']} {r['t'].isoformat()[:16]} {r['side']} {r['line']} HR {r['dec_a']} pin%{r['pp']:.1f} hr%{r['hp']:.1f} "
+              f"lead {r['lead_min']:.0f}m res {r['res']}")
     print("\nALL LEAGUES")
     for k, lab in (("dec_a", "A"), ("dec_b", "B")):
         print(f"  {lab}: {summarize(allrows, k)}")
