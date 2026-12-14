@@ -22,7 +22,7 @@ jobs:
   daily:
     if: ${{ vars.ACCUM_CAPTURE != 'off' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 180   # Dec 14: a full day is ~3.4 GB stored as parts to two releases and read back; daily, so no collision
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

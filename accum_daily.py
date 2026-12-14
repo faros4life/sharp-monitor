@@ -5,7 +5,8 @@ indefinitely; "The collector reports its own coverage daily: markets and interva
 For every finished UTC day that still has an accum-run-YYYYMMDD release (normally yesterday):
   1. download every run file of that day (books from the two monitor runs, Novig trade prints);
   2. merge them per kind into one file (gzip members concatenated - a valid gzip stream) and READ IT BACK to the last
-     line (a cut file fails here);
+     line (a cut file fails here); a day over ACCUM_PART_BYTES (1.5 GB) is split into -p1, -p2 ... parts, since GitHub
+     refuses a release asset of 2 GiB or more (Dec 12's books were ~3.4 GB and every upload failed with HTTP 422);
   3. store the merged files in the primary release accum-day-YYYYMM and an AES-256-GCM encrypted copy in the backup
      release accum-backup-YYYYMM (frstore's cipher and key), then download BOTH back and compare sha256 (the backup
      after decrypting) - only a verified day deletes its run release;
@@ -31,6 +32,7 @@ import accum_store as st
 import frstore as fs
 
 RETAIN_BOOK_DAYS = int(os.environ.get("ACCUM_RETAIN_DAYS", "") or "90")
+PART_MAX = int(float(os.environ.get("ACCUM_PART_BYTES", "") or "1.5e9"))   # GitHub's release-asset limit is 2 GiB
 COVERAGE_ALERT = float(os.environ.get("ACCUM_COVERAGE_ALERT", "") or "0.9")
 REPO = os.environ.get("GITHUB_REPOSITORY", "faros4life/sharp-monitor")
 
@@ -107,6 +109,27 @@ def summarize(merged):
     return s
 
 
+def plan_parts(sizes, cap):
+    """Group run files (in order) into parts whose summed size stays under cap. Dec 14: Dec 12's merged books file was
+    ~3.4 GB and GitHub refuses any release asset of 2 GiB or more (HTTP 422 on upload), so a full day can never be
+    stored as one file. A single file larger than cap still gets a part of its own. Pure."""
+    parts, cur, tot = [], [], 0
+    for i, n in enumerate(sizes):
+        if cur and tot + n > cap:
+            parts.append(cur)
+            cur, tot = [], 0
+        cur.append(i)
+        tot += n
+    if cur:
+        parts.append(cur)
+    return parts
+
+
+def part_name(kind, day, k, n):
+    """One part keeps the old name (books-YYYYMMDD.jsonl.gz); several are -p1, -p2 ... (retention reads n[6:14])."""
+    return f"{kind}-{day:%Y%m%d}.jsonl.gz" if n == 1 else f"{kind}-{day:%Y%m%d}-p{k}.jsonl.gz"
+
+
 def do_day(day, td):
     tag = f"accum-run-{day:%Y%m%d}"
     names = [a["name"] for a in st.assets(st.PRIMARY_REPO, tag)]
@@ -122,42 +145,57 @@ def do_day(day, td):
     merged, info = {}, {}
     for kind, ps in groups.items():
         if not ps:
-            merged[kind] = None
             continue
-        out = os.path.join(td, f"{kind}-{day:%Y%m%d}.jsonl.gz")
-        with open(out, "wb") as fo:
-            for p in sorted(ps):
-                with open(p, "rb") as fi:
-                    shutil.copyfileobj(fi, fo)
-        n_in = sum(lines(p) for p in ps)
-        n_out = lines(out)
-        if n_in != n_out:
-            raise RuntimeError(f"{kind} {day}: merged {n_out} lines, run files hold {n_in}")
-        merged[kind] = out
-        info[kind] = {"files": len(ps), "lines": n_out, "bytes": os.path.getsize(out), "sha256": sha(out)}
-    summ = summarize(merged)
+        ps = sorted(ps)
+        plan = plan_parts([os.path.getsize(p) for p in ps], PART_MAX)
+        outs, n_lines = [], 0
+        for k, idx in enumerate(plan, 1):
+            out = os.path.join(td, part_name(kind, day, k, len(plan)))
+            with open(out, "wb") as fo:
+                for i in idx:
+                    with open(ps[i], "rb") as fi:
+                        shutil.copyfileobj(fi, fo)
+            n_in = sum(lines(ps[i]) for i in idx)
+            n_out = lines(out)
+            if n_in != n_out:
+                raise RuntimeError(f"{kind} {day} part {k}: merged {n_out} lines, run files hold {n_in}")
+            for i in idx:
+                os.remove(ps[i])   # counted into the part; the run release still holds it until the day verifies
+            outs.append(out)
+            n_lines += n_out
+        merged[kind] = outs
+        info[kind] = {"files": len(ps), "parts": len(outs), "lines": n_lines,
+                      "bytes": sum(os.path.getsize(o) for o in outs),
+                      "sha256": {os.path.basename(o): sha(o) for o in outs}}
+    summ = summarize({f"{k}#{i}": p for k, ps in merged.items() for i, p in enumerate(ps)})
     summ.update(day=f"{day:%Y-%m-%d}", files=info)
     sp = os.path.join(td, f"summary-{day:%Y%m%d}.json")
     json.dump(summ, open(sp, "w"), separators=(",", ":"))
     month = f"{day:%Y%m}"
-    up = [p for p in list(merged.values()) + [sp] if p]
+    up = [p for ps in merged.values() for p in ps] + [sp]
+    vd = os.path.join(td, "verify")
+    os.makedirs(vd, exist_ok=True)
+    # store and verify both copies, one file at a time so the runner's disk holds one part's copies, not the day's
     for p in up:
+        n = os.path.basename(p)
+        h = sha(p)
         st.upload(st.PRIMARY_REPO, f"accum-day-{month}", p)
         fs.encrypt_file(p, p + ".enc")
         st.upload(st.BACKUP_REPO, f"accum-backup-{month}", p + ".enc")
-    # verify both copies before the run release may go
-    vd = os.path.join(td, "verify")
-    os.makedirs(vd, exist_ok=True)
-    for p in up:
-        n = os.path.basename(p)
+        os.remove(p + ".enc")
         a = st.download(st.PRIMARY_REPO, f"accum-day-{month}", n, vd)
-        b = st.download(st.BACKUP_REPO, f"accum-backup-{month}", n + ".enc", vd)
-        if not a or sha(a) != sha(p):
+        if not a or sha(a) != h:
             raise RuntimeError(f"primary copy of {n} did not verify")
+        os.remove(a)
+        b = st.download(st.BACKUP_REPO, f"accum-backup-{month}", n + ".enc", vd)
+        if not b:
+            raise RuntimeError(f"backup copy of {n} did not download")
         dec = os.path.join(vd, n + ".dec")
         fs.decrypt_file(b, dec)
-        if sha(dec) != sha(p):
+        os.remove(b)
+        if sha(dec) != h:
             raise RuntimeError(f"backup copy of {n} did not verify")
+        os.remove(dec)
     st.delete_release(st.PRIMARY_REPO, tag)
     return summ
 
@@ -221,7 +259,7 @@ def main():
             if summ is None:
                 continue
             print(f"  DAY {day:%Y-%m-%d} stored and verified on both copies: "
-                  + ", ".join(f"{k} {v['files']} files {v['lines']} lines {v['bytes'] / 1e6:.1f} MB" for k, v in summ["files"].items()))
+                  + ", ".join(f"{k} {v['files']} files in {v['parts']} part(s) {v['lines']} lines {v['bytes'] / 1e6:.1f} MB" for k, v in summ["files"].items()))
             coverage(day, summ)
             for p in glob.glob(os.path.join(td, "*")):
                 (shutil.rmtree if os.path.isdir(p) else os.remove)(p)
