@@ -329,6 +329,12 @@ HR1_FLAG_TOTAL_DEAD = (145.0, 155.0)    # inclusive: no flag on a total in this 
 # Basis: his placed HR1 fills, 35 games - -111..-119 went 4-10, -110 or better 13-9.
 HR1_FLAG_PRICE = (-110.0, -101.0)       # inclusive, after fee
 HR1_FLAG_SPREADS_OFF = True             # Dec 7 (Peter): HR1 pushes totals UNDERS only; spreads graded, never flagged
+# Dec 14 (Peter: "yes lets make that hr1"): flag only when Pinnacle's total has DROPPED >= 2.5 points (the trigger's
+# own move). Basis: 2024-25 NCAAB replay (Odds API history, approximation) - HR1 rule all drops n360 -1.7%; drop 1.5-2.5
+# n263 -5.1%; drop 2.5-4 n92 51-38 +9.3% (halves +8.0/+10.5); "Pinnacle down >= 2.5 from open" n331 +2.9%. Chosen
+# AFTER seeing the split, so it is unproven; the locked 2025-26 season is the one-shot check. Flag-only like every cut
+# here: hr1() still defines the graded pool, so the cut cell keeps grading.
+HR1_FLAG_MIN_DROP = 2.5
 
 
 def hr1_flag(a):
@@ -398,6 +404,14 @@ def hr1_flag(a):
     except (TypeError, ValueError):
         why.append(f"after-fee price {_p} unreadable - not flagged (fails closed)")
     if a.get("kind") == "tot":
+        _d = a.get("pin_drop")
+        try:
+            if _d is None:
+                why.append("Pinnacle drop unknown - not flagged (fails closed)")
+            elif float(_d) < HR1_FLAG_MIN_DROP - 0.02:      # mag is rounded to 0.01 of 1.5 points
+                why.append(f"Pinnacle drop {float(_d):g} under {HR1_FLAG_MIN_DROP:g} pts (Peter, Dec 14) - not flagged")
+        except (TypeError, ValueError):
+            why.append(f"Pinnacle drop {_d} unreadable - not flagged (fails closed)")
         pt = a.get("point") if a.get("point") is not None else a.get("pt")
         lo, hi = HR1_FLAG_TOTAL_DEAD
         try:
