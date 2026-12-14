@@ -10,6 +10,8 @@ on:
       grid_min: {required: false, type: string, default: "5"}
       run_cap: {required: false, type: string, default: "150000"}
       dow: {required: false, type: string, default: ""}
+      start_et: {required: false, type: string, default: "9"}
+      end_et: {required: false, type: string, default: "24.5"}
 permissions:
   contents: read
 concurrency:
@@ -38,3 +40,5 @@ jobs:
           OH_GRID_MIN: ${{ inputs.grid_min }}
           OH_RUN_CAP: ${{ inputs.run_cap }}
           OH_DOW: ${{ inputs.dow }}
+          OH_START_ET: ${{ inputs.start_et }}
+          OH_END_ET: ${{ inputs.end_et }}
