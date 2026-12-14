@@ -17,7 +17,7 @@ PM = {"10": {"outcomes": {"11": tick(1.36, 5000, 3), "12": tick(3.30, 5000, 3)}}
       "20": {"outcomes": {"21": tick(1.95, 10000, 2), "22": tick(1.92, 10000, 2)}},
       "30": {"outcomes": {"31": tick(2.20, 2000, 2), "32": tick(1.72, 2000, 2)}},
       "40": {"outcomes": {"41": tick(1.93, 8000, 4), "42": tick(1.94, 8000, 4)}},
-      "50": {"outcomes": {"51": tick(2.40, 1500, 200), "52": tick(1.60, 1500, 200)}}}   # stale alt: dropped
+      "50": {"outcomes": {"51": tick(2.40, 1500, 25), "52": tick(1.60, 1500, 25)}}}   # 25 min old: dropped
 pb.fetch = lambda fid: PM if fid == "idNFL1" else None
 fails = 0
 def ok(n, c):
@@ -32,7 +32,7 @@ ok("main spread = the biggest-limit line, team 1 carries hcap, team 2 the opposi
    sp == {H: (-6.5, 1.95), A: (6.5, 1.92)})
 ok("moneyline mapped to team names", {o["name"]: o["price"] for o in mk["h2h"]["outcomes"]} == {H: 1.36, A: 3.3})
 ok("main total 41.5", {o["name"]: o["point"] for o in mk["totals"]["outcomes"]} == {"Over": 41.5, "Under": 41.5})
-ok("a total last ticked 200 min ago is not served", mk["alternate_totals"]["outcomes"] == [])
+ok("a total last ticked 25 min ago is not served (frozen feed = missing)", mk["alternate_totals"]["outcomes"] == [])
 ok("last tick wins, not the earlier one", 9.9 not in [o["price"] for m in bk["markets"] for o in m["outcomes"]])
 ok("home/away swapped in the event still maps teams by name",
    {o["name"]: o["point"] for o in pb.bookmaker("NFL", A, H, S, now=NOW)["markets"][1]["outcomes"]} == {H: -6.5, A: 6.5})
