@@ -1,19 +1,19 @@
-# Paper splits (updated 2026-12-13T23:59:42Z)
+# Paper splits (updated 2026-12-14T00:04:43Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
 | Split | Type | Start | W-L-P | Units | u/play | True close % | Status |
 |---|---|---|---|---|---|---|---|
 | Phase-1 live filter (paper view) | a-priori | 2026-10-26 | 46-49-0 | -9.42 | -0.099 | -2.05 | CLOSED |
-| Phase-1 control group | control | 2026-10-26 | 116-83-2 | +16.34 | +0.081 | -1.73 | OPEN |
+| Phase-1 control group | control | 2026-10-26 | 116-82-2 | +17.34 | +0.087 | -1.75 | OPEN |
 | Hard Rock-priced, routed | a-priori | 2026-10-26 | 149-137-0 | -3.85 | -0.013 | -0.98 | OPEN |
 | Fade Hard Rock-priced | scan | 2026-10-26 | 149-137-0 | -9.80 | -0.034 | -0.98 | CLOSED |
 | PM-global-priced, routed | a-priori | 2026-10-26 | 0-0-0 | +0.00 |  |  | OPEN |
-| Unders only | scan | 2026-10-26 | 153-128-3 | +7.21 | +0.025 | -0.89 | OPEN |
+| Unders only | scan | 2026-10-26 | 153-127-3 | +8.21 | +0.029 | -0.90 | OPEN |
 | Combined filter | scan | 2026-10-26 | 171-164-3 | -12.91 | -0.038 | -1.88 | OPEN |
 | Priced -125 or worse | scan | 2026-10-26 | 26-31-1 | -10.56 | -0.182 | -2.92 | CLOSED |
-| College basketball | scan | 2026-10-26 | 833-724-0 | +8.09 | +0.005 | -1.28 | OPEN |
-| Fade alerts sent 12-24h out | scan | 2026-10-26 | 119-104-0 | -10.72 | -0.048 | -1.43 | CLOSED |
+| College basketball | scan | 2026-10-26 | 836-725-0 | +9.74 | +0.006 | -1.27 | OPEN |
+| Fade alerts sent 12-24h out | scan | 2026-10-26 | 119-103-0 | -11.76 | -0.053 | -1.46 | CLOSED |
 | Tier 2 core (paper) | tier | 2026-10-27 | 34-31-0 | -1.90 | -0.029 | -2.49 | CLOSED |
 | Evening sends, ex-Hard Rock | scan | 2026-10-26 | 39-33-0 | +0.92 | +0.013 | -2.08 | OPEN |
 | Muted midday (11 AM-2 PM ET) | scan | 2026-10-26 | 217-182-0 | +11.02 | +0.028 | -0.88 | OPEN |
@@ -48,7 +48,7 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 
 **Closed by decision:** Liquidity spreads: Closed by Peter, Oct 27, on Muse's complete-log read: 191 resulted, -32.15u (-0.17/play), negative in every time block and every lead window.
 
-**ProphetX tripwire:** 30/30 resulted, -0.201u/play - PAUSE LIVE.
+**ProphetX tripwire:** 30/30 resulted, -0.139u/play - PAUSE LIVE.
 
 **Price gaps (measurement only):** {"gaps": 39, "per_day": 3.5, "edge_pct_median": 0.63, "edge_pct_p90": 1.55, "size_est_median_upper_bound": 5303, "seen_once_share": 0.59, "lifetime_min_median": 0, "lived_10min_plus": 13, "with_200_both_legs_upper_bound": 27, "scan_sec_median": 85}
 
