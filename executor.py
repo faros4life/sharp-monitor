@@ -1416,7 +1416,20 @@ K12_V2_NFL_MODE = (os.environ.get("EXEC_12K_V2_NFL_MODE") or "take_then_rest").s
 # +14.3u -> +18.7u; NHL got worse and stays at fair). NFL 12K v2 RESTING bids go 1 cent worse than Pinnacle fair
 # (probability + 0.01). The TAKE stays at fair or better; NHL stays at fair. The stake is still sized at fair, so the
 # position never exceeds what the cap was charged (at minus money the to-win comes out a dollar or two under $100).
-K12_V2_NFL_BID_CENTS = int(os.environ.get("EXEC_12K_V2_NFL_BID_CENTS") or "1")
+# Dec 14 (Peter, "Do it" - 12K v3): NFL resting bids go back to EXACTLY Pinnacle fair. Research: rest at fair with fill
+# evidence +31.8% n32, CLV +0.68% - the only 12K variant with positive CLV; the 1c-under bid fills mostly on losers.
+K12_V2_NFL_BID_CENTS = int(os.environ.get("EXEC_12K_V2_NFL_BID_CENTS") or "0")
+# ------------------------------------------------------------------ 12K v3 (Peter, Dec 14 2:43 PM: "Do it")
+# NFL only, on top of every v2 rule: the first qualifying print must ALSO have at least one exchange whose this-side money is
+# in ITS OWN top third, ranked against the earlier NFL 12K first prints in the feed (past only - causal). Fewer than
+# K12_V3_MIN_PAST earlier prints to rank against = no play (fails closed).
+# Basis (Dec 14, 84 NFL 12K prints Oct 23 - Dec 6, causal ranks): any exchange top third, spread taken 20-7 +45.7%
+# [95% +13..+78], halves +65.5/+27.2; rest at fair 11-2 +69.3%; no exchange top third 30-25 +7.9%. The cut was chosen after
+# seeing the per-exchange split - expect less live. Stop rule (Peter, Dec 14): after 20 v3 plays, stop if ROI < -10%
+# (reviewed by Claude and reported), plus the existing $1,000 loss stop.
+K12_V3 = (os.environ.get("EXEC_12K_V3") or "on").strip().lower() != "off"
+K12_V3_TOP = 2.0 / 3.0
+K12_V3_MIN_PAST = 8
 K12_V2_LOSS_STOP = 1000.0
 K12_V2_PNL_MAX_AGE_H = 3.0
 K12_V2_TIERS = ((3, {"kalshi": 4881000.0, "novig": 227000.0, "prophetx": 89000.0}, 300.0),
@@ -1433,6 +1446,24 @@ else:
 # test admitted exactly 1440 (24h on the nose). Written to the spec, and the test now pins 1439 in
 # and 1440 OUT. One minute, one play, so it is worth the correction rather than the assumption.
 K12_LEAD_LO, K12_LEAD_HI = 240.0, 2880.0   # Dec 6 (Peter): 4h <= lead < 48h (was 720/1440); high end still EXCLUSIVE
+
+
+def k12_v3_ranks(x, prior):
+    """(ok, why, ranks): 12K v3's size test. ranks = {book: share of EARLIER NFL 12K first prints with this-side money at or
+    below this print's, on that book}. ok when any book is in its own top third. Pure; fails closed."""
+    ranks = {}
+    for b in K12_TRIGGER_BOOKS:
+        past = [k12_book_depth(p, b) for p in prior]
+        past = [v for v in past if v and v > 0]
+        here = k12_book_depth(x, b)
+        if len(past) < K12_V3_MIN_PAST or not here:
+            continue
+        ranks[b] = round(sum(v <= here for v in past) / len(past), 3)
+    if not ranks:
+        return False, f"v3: fewer than {K12_V3_MIN_PAST} earlier 12K prints to rank the money against", ranks
+    if any(r >= K12_V3_TOP - 1e-9 for r in ranks.values()):
+        return True, "ok", ranks
+    return False, "v3: no exchange's money in its own top third", ranks
 
 
 def k12_band(lead_min):
@@ -1800,7 +1831,15 @@ def k12_select(rows, now, odds=None):
             continue
         if K12_V2:
             # v2: Pinnacle's main spread at this moment, always - the spread-print path is the retired strategy
+            prior = [t for t in taken if str(t.get("league") or "").strip().upper() == "NFL"]
             taken.append(x)
+            ranks3 = None
+            if K12_V3 and str(x.get("league") or "").strip().upper() == "NFL":
+                ok3, why3, ranks3 = k12_v3_ranks(x, prior)
+                if not ok3:
+                    skipped += 1
+                    K12_SKIPS[why3[:60]] += 1
+                    continue
             tier, unit = k12_tier(x)
             fr, fwhy = k12_fair_spread(x, odds, now) if odds is not None else (None, "no odds screen passed")
             if tier is None or fr is None:
@@ -1810,7 +1849,8 @@ def k12_select(rows, now, odds=None):
                 continue
             out.append(dict(fr, k12_lead_min=round(lead, 1), k12_trigger_utc=x.get("alerted_utc"),
                             k12_spread_source="Pinnacle main spread (12K v2)", k12_v2=True, k12_tier=tier,
-                            k12_unit=unit, k12_trigger_depth={b: k12_book_depth(x, b) for b in K12_TRIGGER_BOOKS}))
+                            k12_unit=unit, k12_trigger_depth={b: k12_book_depth(x, b) for b in K12_TRIGGER_BOOKS},
+                            **({"k12_v3": True, "k12_v3_ranks": ranks3} if ranks3 is not None else {})))
             K12_FAIR_N[0] += 1
             continue
         spr, note = k12_spread_play(elig, x)
