@@ -644,6 +644,11 @@ def push(row, status=None):
            f"Hard Rock {side_pct(row, row['hr_p']):.1f}% ({row['behind_pts']:.1f} pts behind).")
     if status in NOTE:
         kind, txt = NOTE[status]
+        if kind == "none":
+            # Dec 13 (Peter: "alert me with live plays no matter what, not ones that I'm not supposed to play"): a NO PLAY
+            # asks nothing of him - held side, cap, below fair. Logged here and counted by the caller, not pushed.
+            print(f"BM1 flag {status}: not pushed (nothing to act on)")
+            return
         best = (f"Hard Rock {row['hr_price']:+d} - the bot's venues are being checked now" if status == "to_bot"
                 else f"Hard Rock {row['hr_price']:+d} (the bot's venues were not checked)")
         body = (f"{lines4(row, best, txt)}\n{why}\n{row['league']} {row['game']}, {ln}. Starts {s:%-I:%M %p} ET.")
