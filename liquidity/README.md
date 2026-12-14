@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 13, 7:50 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 41.
+Updated Sun Dec 13, 7:51 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 41.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 13 7:50PM | NBA | New Orleans vs Los Angeles L | moneyline: Los Angeles L | kalshi | $66k | -335 |  |  | +0.0c |  | pending |
+| Dec 13 7:51PM | NBA | New Orleans vs Los Angeles L | moneyline: Los Angeles L | kalshi | $66k | -335 |  |  | +0.0c |  | pending |
 | Dec 13 7:31PM | NFL | Buffalo Bills at Green Bay Packers | moneyline: Buffalo Bills | prophetx | $35k | -140 | ✅ kalshi,novig |  | +0.0c |  | pending |
 | Dec 13 7:11PM | NBA | Philadelphia vs Orlando | moneyline: Philadelphia | kalshi | $46k | -133 | ✅ novig |  | -1.0c |  | pending |
 | Dec 13 7:05PM | NBA | New Orleans vs Sacramento: Spread | spread: NOT New Orleans wins by over 4.5 points | kalshi | $44k | +104 |  | ❌ | -1.0c |  | pending |
