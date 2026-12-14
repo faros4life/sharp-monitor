@@ -2089,6 +2089,9 @@ def run():
                         if hr_ev and manual_quiet():   # Dec 8: a manual Hard Rock ping, held to 6 AM-midnight
                             hr_ev = False
                             print("HR edge ping held overnight (manual Hard Rock alerts 6 AM-midnight ET)")
+                        if hr_ev and not hr_scanner.FLAG:   # Dec 14 (Peter: "HR edge off"; 33-48, -17.5% ROI): no HR edge ping
+                            hr_ev = False
+                            print("HR edge ping off (Peter, Dec 14) - logged only")
                         if hr_ev:   # Nov 4 9:09 (Peter "fix double ping"): one Hard Rock ping per game / market / side
                             _hk = f"{a.get('ev')}|{'totals' if a.get('kind') == 'tot' else 'spreads'}|{a.get('side')}"
                             if hr_scanner.pinged(HRS, _hk):
@@ -2224,13 +2227,6 @@ def run():
                                         + (hr1_minimum(a['text'].split(' at ')[0].split(' (')[0], a.get('price'))[1]
                                            if (hr1_ok and hr1_first) else ""),
                                live=p1_ok or hr1_ok)   # Nov 17: HR1 mirrors to Telegram (Peter asked); mirror flag only
-                        if _push and hr_ev and not hr1_ok:   # Dec 14 (Peter: "Anything manual goes there"): HR MISPRICE manual bet
-                            try:
-                                import manual_chat
-                                manual_chat.send(f"HR MISPRICE - MANUAL BET: {a['game']} \u2014 {a['text'].split(' at ')[0]} @ Hard Rock\n"
-                                                 f"{label}\n{bet_size(a['price'], a['book'])}\nstarts in {lead_text(lead)}")
-                            except Exception:
-                                pass
                     st["alerted"][a["id"]] = time.time()
                     e = {k: a[k] for k in ("id", "ev", "game", "kind", "side", "pt", "price", "book", "conf", "nconf", "cby", "evp", "fade", "prices")}
                     e.update({k: a.get(k) for k in ("q_recv", "q_pin_lu", "q_book_lu") if a.get(k)})
