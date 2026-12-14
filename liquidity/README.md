@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 13, 8:15 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 40.
+Updated Sun Dec 13, 8:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 40.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -19,7 +19,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 13 6:35PM | NBA | Milwaukee vs Dallas | moneyline: Dallas | kalshi | $26k | -257 |  |  | +0.0c |  | pending |
 | Dec 13 6:25PM | NBA | Los Angeles Clippers at San Antonio Spurs | moneyline: San Antonio Spurs | prophetx | $36k | -385 | ✅ kalshi,novig | ❌ | -0.2c |  | pending |
 | Dec 13 4:45PM | NHL | Columbus vs New York R: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $44k | -122 | ✅ novig |  | +0.0c |  | pending |
-| Dec 13 4:41PM | NFL | Buffalo vs Green Bay: Spread | spread: Buffalo wins by over 2.5 points | kalshi | $112k | -108 | ✅ novig |  | +1.0c |  | pending |
+| Dec 13 4:41PM | NFL | Buffalo vs Green Bay: Spread | spread: Buffalo wins by over 2.5 points | kalshi | $112k | -108 | ✅ novig |  | +1.0c | yes | pending |
 | Dec 13 4:21PM | NFL | Los Angeles Rams at San Francisco 49ers | moneyline: San Francisco 49ers | prophetx | $73k | -225 | ✅ kalshi,novig |  | +0.0c |  | W |
 | Dec 13 3:32PM | NBA | Detroit Pistons @ Indiana Pacers | moneyline: DET (0) | novig | $29k | -104 | ✅ kalshi,prophetx | ✅ | +1.5c | yes | L |
 | Dec 13 3:23PM | NFL | New York Giants @ Seattle Seahawks | total: Over 40.5 (40.5) | novig | $39k | +108 | ✅ kalshi |  | +0.5c |  | W |
