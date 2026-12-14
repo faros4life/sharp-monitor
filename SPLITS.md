@@ -1,11 +1,11 @@
-# Paper splits (updated 2026-12-14T21:35:06Z)
+# Paper splits (updated 2026-12-14T22:04:53Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
 | Split | Type | Start | W-L-P | Units | u/play | True close % | Status |
 |---|---|---|---|---|---|---|---|
 | Phase-1 live filter (paper view) | a-priori | 2026-10-26 | 46-51-0 | -11.42 | -0.118 | -1.95 | CLOSED |
-| Phase-1 control group | control | 2026-10-26 | 118-82-2 | +19.00 | +0.094 | -1.71 | OPEN |
+| Phase-1 control group | control | 2026-10-26 | 119-82-2 | +19.89 | +0.098 | -1.70 | OPEN |
 | Hard Rock-priced, routed | a-priori | 2026-10-26 | 148-139-0 | -6.80 | -0.024 | -0.98 | OPEN |
 | Fade Hard Rock-priced | scan | 2026-10-26 | 148-139-0 | -6.69 | -0.023 | -0.98 | CLOSED |
 | PM-global-priced, routed | a-priori | 2026-10-26 | 0-0-0 | +0.00 |  |  | OPEN |
