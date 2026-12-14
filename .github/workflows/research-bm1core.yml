@@ -1,0 +1,43 @@
+name: research-bm1core
+# Dec 14 research: BM1 CORE (no Board money) replay on the shared R2 history. Units and counts only.
+on:
+  workflow_dispatch:
+    inputs:
+      from: {required: false, type: string, default: "2024-11-15"}
+      to: {required: false, type: string, default: "2025-02-14"}
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            research_bm1core.py
+            finals.py
+            sharp_monitor.py
+            liquidity_monitor.py
+            odds_screen.py
+            hr_scanner.py
+            tg_format.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q boto3 cryptography
+      - run: python3 -u research_bm1core.py
+        env:
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          BC_FROM: ${{ inputs.from }}
+          BC_TO: ${{ inputs.to }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bm1core-rows-${{ github.run_id }}
+          path: research/
+          if-no-files-found: ignore
