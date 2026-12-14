@@ -161,13 +161,11 @@ ok("...with book, bet, minimum (the alert price) and the $100-to-win size",
    all(x in sent[-1][1] for x in ("BOOK: Hard Rock", "BET: Under 40", "MINIMUM PRICE: -110 (the alert price)",
                                   "SIZE: $220.00 to win $200.00", "NO BET")), sent[-1:])
 ok("...and the four price lines", all(x in sent[-1][1] for x in ("ALERT PRICE:", "FAIR PRICE:", "BEST AVAILABLE:", "STATUS:")))
+_k = len(sent)
 ex.bm1_alert(dict(pm, bm1_hr_price=-115), "none", "Novig does not list line 40")
-ok("NO PLAY alert: red DO NOT BET heading, and the reason", sent[-1][0].startswith("\U0001F534 NO PLAY \u2014 DO NOT BET:")
-   and "REASON: Novig does not list line 40" in sent[-1][1] and "ALERT PRICE:" in sent[-1][1], sent[-1:])
 ex.bm1_alert(pm, "held", "USER STOP is active")
-ok("a held play is told too (red, DO NOT BET, with the reason and that it may still change)",
-   sent[-1][0].startswith("\U0001F534 NO PLAY \u2014 DO NOT BET:") and "REASON: USER STOP is active" in sent[-1][1]
-   and "sends a new alert if that changes" in sent[-1][1], sent[-1:])
+ok("Dec 13 (Peter: alert live plays, not ones he is not supposed to play): NO PLAY and held are logged, not pushed",
+   len(sent) == _k, sent[_k:])
 ex.push = _push
 ok("the bot's own LIVE PLAY alert says nothing to do", '"BOT IS BETTING THIS - nothing for you to do."' in SRC)
 ok("the bot's resting alert says nothing to do and names Novig only",
