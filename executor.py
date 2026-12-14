@@ -2406,14 +2406,30 @@ def bm1_manual_sent(p):
         return False
 
 
+def hr_snap_better(am):
+    """Dec 13 (Peter: "hr line odds are only 5 ... make sure I can play it"): Hard Rock quotes American odds in steps of 5.
+    The alert price and the minimum are snapped to that ladder on the bettor's side (-141 -> -140, +112 -> +115), so the
+    floor given is a number he can actually bet and never worse than the computed price."""
+    am = int(am)
+    return -((-am) // 5) * 5 if am >= 0 else -((-am) // 5) * 5
+
+
 def bm1_alert(p, kind, why="", r=None, status=None):
     """Peter, Dec 6 11:56: "alert me no matter what but make it clear when I need to manual play". Dec 7: every BM1
     alert leads with ALERT PRICE / FAIR PRICE / BEST AVAILABLE / STATUS (bm1_block)."""
     s_ = iso_t(p.get("start_utc"))
     when = f"Starts {s_.astimezone(lm.ET).strftime('%-I:%M %p')} ET." if s_ else ""
     hr = p.get("bm1_hr_price")
+    if hr is not None:
+        hr = hr_snap_better(hr)
+        p = dict(p, bm1_hr_price=hr)
     nm = str(p.get("bet") or "").split(" (")[0]
     game = f"{p.get('sport') or ''} {p.get('game') or ''}".strip()
+    if kind in ("none", "held"):
+        # Dec 13 (Peter "3": alert me with live plays no matter what, not ones I'm not supposed to play): a NO PLAY / bot-held
+        # message asks nothing of him. Logged and counted (the caller's once-token is already spent), not pushed.
+        print(f"BM1 {kind}: not pushed (nothing to act on)")
+        return
     if kind == "manual":
         _risk, _tw = live_stake(int(hr), BM1_UNIT)
         title = f"{BM1_HEAD['manual']}: BM1 {nm} @ Hard Rock {int(hr):+d}"
@@ -10719,7 +10735,9 @@ def main():
                 results.append({"play": p, "pid": pid(p["play_key"]), "verdict": "SKIP",
                                 "reason": f"rules gate {d['gate']}: {d['reason']}"})
                 continue
-            if ent.get("floor_line") is not None and p.get("floor_line") is None:
+            if ent.get("floor_line") is not None and p.get("floor_line") is None and p.get("source") != "bm1":
+                # Dec 13 (Peter "2 yes", Muse: LAC@SAS Under 220.5 carried floor 222 from an EARLIER alert on the game): a BM1
+                # play's floor is its OWN flag line (the Nov 11 rule in evaluate), never another alert's.
                 p = dict(p, floor_line=ent["floor_line"])   # Oct 31: the alert's bet-only-at line (hard floor)
             with perf("evaluate (per play)", rollup=True):
                 r = evaluate(p, now, evs_by, mks_by_event, pos, None if p.get("source") in ("rules", "lane2") else taken, held)
