@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 14, 10:40 AM ET. This run: 0 new, 1 not confirmed, 0 pending. Open alerts: 13.
+Updated Mon Dec 14, 10:50 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 13.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 14 10:30AM | NCAAB | Queens University vs Sacred Heart: Spread | spread: NOT Queens University wins by over 7.5 points | kalshi | $38k | -122 |  |  | +0.0c |  | pending |
+| Dec 14 10:30AM | NCAAB | Queens University vs Sacred Heart: Spread | spread: NOT Queens University wins by over 7.5 points | kalshi | $38k | -122 |  |  | +1.0c |  | pending |
 | Dec 14 9:30AM | NCAAB | Northwestern State @ UT Martin | moneyline: UTM (0) | novig | $26k | -413 |  |  | +0.0c |  | pending |
 | Dec 14 9:30AM | NCAAB | Queens University @ Sacred Heart | moneyline: QUOC (0) | novig | $31k | -239 |  |  | +1.5c |  | pending |
 | Dec 14 1:20AM | NCAAB | Northwestern St. vs Tennessee-Martin | moneyline: Tennessee | kalshi | $28k | -426 |  |  | -1.0c |  | pending |
