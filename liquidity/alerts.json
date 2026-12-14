@@ -1,6 +1,210 @@
 {
  "alerts": [
   {
+   "alerted_utc": "2026-12-14T03:20:03Z",
+   "base_depth": 1329328,
+   "best_price": 0.5148,
+   "best_price_american": -106,
+   "best_price_book": "prophetx",
+   "bid_improved": false,
+   "bid_improved_at_pending": false,
+   "book": "kalshi",
+   "books_live": [
+    "kalshi",
+    "novig",
+    "prophetx"
+   ],
+   "close_price": 0.52,
+   "clv_cents": 0.0,
+   "confirmed_after_min": 5,
+   "date": "2026-12-14",
+   "depth_by_book": {
+    "kalshi": {
+     "new_other_side": 18826,
+     "new_this_side": 247690,
+     "other_side": 665494,
+     "other_side_all_levels": 931457,
+     "ratio": 1.8,
+     "this_side": 1203741,
+     "this_side_all_levels": 1617247
+    },
+    "novig": {
+     "heavier_side": true,
+     "label": "PIT +6.5 (-6.5)",
+     "price": 0.515,
+     "this_side": 89376
+    },
+    "prophetx": {
+     "heavier_side": true,
+     "label": "Pittsburgh Steelers +6.5 (+6.5)",
+     "price": 0.5098,
+     "this_side": 75087
+    }
+   },
+   "ex_stats_alert": {
+    "open_interest_fp": 720140.18,
+    "volume_24h_fp": 658104.18,
+    "volume_fp": 743802.03
+   },
+   "ex_stats_change": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 278.8
+   },
+   "ex_stats_first": {
+    "open_interest_fp": 720140.18,
+    "volume_24h_fp": 658104.18,
+    "volume_fp": 743523.23
+   },
+   "fade_price": 0.49,
+   "first_seen_utc": "2026-12-14T03:15:13Z",
+   "game": "Pittsburgh vs Jacksonville: Spread",
+   "game_surge_books": [],
+   "game_x": 1.03,
+   "key": "kalshi|{\"kalshi_side\": \"no\", \"market_ticker\": \"KXNFLSPREAD-26DEC14PITJAC-JAC7\"}",
+   "lead_min": 1315,
+   "league": "NFL",
+   "line": 6.5,
+   "market": "spread",
+   "new_money": 247690,
+   "new_x": 0.13,
+   "norm_by_book": {
+    "kalshi": {
+     "ex_stats": {
+      "open_interest_fp": 720140.18,
+      "volume_24h_fp": 658104.18,
+      "volume_fp": 743802.03
+     },
+     "game_normal": 1576216,
+     "game_x": 1.03,
+     "normal": 1902365,
+     "now": 1617247,
+     "type": "SPREAD",
+     "x": 0.85
+    },
+    "novig": {
+     "ex_stats": {
+      "openInterest": 8792567.0,
+      "volume": 9718968.0
+     },
+     "game_normal": 94103,
+     "game_x": 0.96,
+     "normal": 164969,
+     "now": 90026,
+     "type": "SPREAD",
+     "x": 0.55
+    },
+    "prophetx": {
+     "ex_stats": null,
+     "game_normal": 73178,
+     "game_x": 1.03,
+     "normal": 59668,
+     "now": 75087,
+     "type": "SPREAD",
+     "x": 1.26
+    }
+   },
+   "norm_ready_books": 3,
+   "paper_only": false,
+   "price": 0.52,
+   "price_american": -108,
+   "price_rule": "ok",
+   "price_when_first_seen": 0.52,
+   "prices_by_book": {
+    "betmgm": {
+     "point": 6.5,
+     "price": -110
+    },
+    "betonlineag": {
+     "point": 6.0,
+     "price": -104
+    },
+    "betopenly": {
+     "point": 6.5,
+     "price": 100
+    },
+    "betrivers": {
+     "point": 6.5,
+     "price": -110
+    },
+    "betus": {
+     "point": 6.5,
+     "price": -110
+    },
+    "bovada": {
+     "point": 6.5,
+     "price": -112
+    },
+    "circasports": {
+     "point": 6.5,
+     "price": -110
+    },
+    "draftkings": {
+     "point": 6.5,
+     "price": -111
+    },
+    "fanatics": {
+     "point": 6.5,
+     "price": -110
+    },
+    "fanduel": {
+     "point": 6.5,
+     "price": -110
+    },
+    "kalshi": {
+     "point": 6.5,
+     "price": -108
+    },
+    "lowvig": {
+     "point": 6.0,
+     "price": 101
+    },
+    "mybookieag": {
+     "point": 6.5,
+     "price": -115
+    },
+    "novig": {
+     "point": 6.5,
+     "price": -106
+    },
+    "polymarket": {
+     "point": 6.5,
+     "price": -108
+    },
+    "williamhill_us": {
+     "point": 6.5,
+     "price": -113
+    }
+   },
+   "pulled": false,
+   "ref": {
+    "kalshi_side": "no",
+    "market_ticker": "KXNFLSPREAD-26DEC14PITJAC-JAC7"
+   },
+   "result": null,
+   "rule_met": true,
+   "second_book": [
+    "novig",
+    "prophetx"
+   ],
+   "second_book_fresh": false,
+   "second_book_status": "ok",
+   "sharp_agree": [],
+   "sharp_oppose": [],
+   "side": "Pittsburgh",
+   "side_label": "NOT Jacksonville wins by over 6.5 points",
+   "size_x": 0.85,
+   "start_source": "odds",
+   "start_utc": "2026-12-15T01:15:00Z",
+   "surge_books": [],
+   "teams": [
+    "Pittsburgh",
+    "Jacksonville"
+   ],
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alerted_utc": "2026-12-14T01:50:22Z",
    "base_depth": 257738,
    "best_price": 0.74,
@@ -46,9 +250,9 @@
     "volume_fp": 319.29
    },
    "ex_stats_close": {
-    "open_interest_fp": 6336.65,
+    "open_interest_fp": 6410.110000000001,
     "volume_24h_fp": 6484.9400000000005,
-    "volume_fp": 7134.66
+    "volume_fp": 7208.12
    },
    "ex_stats_first": {
     "open_interest_fp": 4683.43,
@@ -148,8 +352,8 @@
     "novig",
     "prophetx"
    ],
-   "close_price": 0.79,
-   "clv_cents": 0.0,
+   "close_price": 0.8,
+   "clv_cents": 1.0,
    "confirmed_after_min": 6,
    "date": "2026-12-14",
    "depth_by_book": {
@@ -180,9 +384,9 @@
     "volume_fp": 117.43
    },
    "ex_stats_close": {
-    "open_interest_fp": 17064.3,
+    "open_interest_fp": 18370.910000000003,
     "volume_24h_fp": 16569.5,
-    "volume_fp": 19873.86
+    "volume_fp": 21218.370000000003
    },
    "ex_stats_first": {
     "open_interest_fp": 10962.93,
@@ -318,8 +522,8 @@
     "volume": 221.0
    },
    "ex_stats_close": {
-    "openInterest": 1129674.0,
-    "volume": 1247597.0
+    "openInterest": 1159871.0,
+    "volume": 1277794.0
    },
    "ex_stats_first": {
     "openInterest": 1103182.0,
@@ -646,6 +850,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "UNDER",
@@ -710,9 +915,9 @@
     "volume_fp": 99.12
    },
    "ex_stats_close": {
-    "open_interest_fp": 22401.87,
+    "open_interest_fp": 22477.82,
     "volume_24h_fp": 20033.39,
-    "volume_fp": 29915.96
+    "volume_fp": 30090.32
    },
    "ex_stats_first": {
     "open_interest_fp": 19167.38,
@@ -987,6 +1192,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Buffalo Bills",
@@ -1058,9 +1264,9 @@
     "volume_fp": 1596.1
    },
    "ex_stats_close": {
-    "open_interest_fp": 70792.77,
+    "open_interest_fp": 71384.01000000001,
     "volume_24h_fp": 78367.81,
-    "volume_fp": 86169.7
+    "volume_fp": 86760.94
    },
    "ex_stats_first": {
     "open_interest_fp": 57410.33,
@@ -1637,9 +1843,9 @@
     "volume_fp": 43.5
    },
    "ex_stats_close": {
-    "open_interest_fp": 10135.939999999999,
+    "open_interest_fp": 10496.96,
     "volume_24h_fp": 9747.380000000001,
-    "volume_fp": 12098.630000000001
+    "volume_fp": 12459.65
    },
    "ex_stats_first": {
     "open_interest_fp": 7082.280000000001,
@@ -2328,6 +2534,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Buffalo",
@@ -5557,6 +5764,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "UNDER",
@@ -7791,8 +7999,8 @@
     "volume": 790.0
    },
    "ex_stats_close": {
-    "openInterest": 8791562.0,
-    "volume": 9717963.0
+    "openInterest": 8792567.0,
+    "volume": 9718968.0
    },
    "ex_stats_first": {
     "openInterest": 5305269.0,
@@ -10072,6 +10280,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "OVER",
@@ -10500,7 +10709,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 4,
+   "settle_tries": 5,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "St. Louis",
@@ -12819,6 +13028,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Green Bay Packers",
@@ -12887,9 +13097,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 15933.07,
+    "open_interest_fp": 15989.83,
     "volume_24h_fp": 12761.68,
-    "volume_fp": 17111.56
+    "volume_fp": 17168.32
    },
    "ex_stats_first": {
     "open_interest_fp": 4696.45,
@@ -13691,7 +13901,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
-   "settle_tries": 4,
+   "settle_tries": 5,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Tampa Bay",
@@ -14203,9 +14413,9 @@
     "volume_fp": 223.01
    },
    "ex_stats_close": {
-    "open_interest_fp": 736263.4099999999,
+    "open_interest_fp": 737825.11,
     "volume_24h_fp": 459614.57,
-    "volume_fp": 816786.99
+    "volume_fp": 818829.4500000001
    },
    "ex_stats_first": {
     "open_interest_fp": 355186.58,
@@ -16344,8 +16554,8 @@
     "volume": 25697.0
    },
    "ex_stats_close": {
-    "openInterest": 8791562.0,
-    "volume": 9717963.0
+    "openInterest": 8792567.0,
+    "volume": 9718968.0
    },
    "ex_stats_first": {
     "openInterest": 4810760.0,
@@ -17348,6 +17558,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Buffalo Bills",
@@ -23497,6 +23708,7 @@
    ],
    "second_book_fresh": true,
    "second_book_status": "ok",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Buffalo Bills",
@@ -30556,6 +30768,7 @@
    "second_book": [],
    "second_book_fresh": false,
    "second_book_status": "none_10k",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Green Bay Packers",
@@ -40676,6 +40889,7 @@
    ],
    "second_book_fresh": false,
    "second_book_status": "ok",
+   "settle_tries": 1,
    "sharp_agree": [],
    "sharp_oppose": [],
    "side": "Buffalo",
