@@ -97,6 +97,8 @@ class Budget:
         reset = date.fromisoformat(env("OH_RESET", "2026-12-26"))
         days = max(0, (reset - datetime.now(ET).date()).days)
         self.floor = RESERVE + int(env("OH_LIVE_PER_DAY", "40000")) * days
+        # Dec 15: parallel research jobs share one approved total - an absolute account floor caps them together
+        self.floor = max(self.floor, int(env("OH_FLOOR_ABS", "0") or 0))
 
     def ok(self, next_cost):
         if self.spent + next_cost > self.cap:

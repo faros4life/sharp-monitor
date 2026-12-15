@@ -203,6 +203,11 @@ def mode_snap():
     ev = selections(load_markets(cl, bk))
     occ, _ = occurrences(ev)
     need = sorted(needed_snaps(ev, occ), key=lambda x: (0 if x[1] >= T("2026-10-22T00:00:00Z") else 1, x[1]))
+    if os.environ.get("SNAP_SPORTS"):      # Dec 15: parallel helper jobs take disjoint sports, newest first
+        keep = set(os.environ["SNAP_SPORTS"].split(","))
+        need = [n for n in need if n[0] in keep]
+    if os.environ.get("SNAP_ORDER") == "desc":
+        need = sorted(need, key=lambda x: -x[1])
     bud = OH.Budget()
     have = fetched = 0
     print(f"snapshots needed {len(need)} (x30 credits each if all missing)")
