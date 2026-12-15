@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 14, 7:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 15.
+Updated Mon Dec 14, 8:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 15.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -11,7 +11,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 14 6:30PM | NCAAB | Charleston vs Belmont | moneyline: Charleston | kalshi | $56k | -108 |  |  | +0.0c |  | pending |
-| Dec 14 6:10PM | NCAAB | Arizona St. vs Oregon St.: Point Total | total: NOT Over 156.5 points | kalshi | $27k | -104 |  | ❌ | +0.0c |  | pending |
+| Dec 14 6:10PM | NCAAB | Arizona St. vs Oregon St.: Point Total | total: NOT Over 156.5 points | kalshi | $27k | -104 |  | ❌ | -1.0c |  | pending |
 | Dec 14 6:00PM | NCAAB | Towson vs Howard | moneyline: Howard | kalshi | $32k | -100 |  |  | +0.0c |  | pending |
 | Dec 14 6:00PM | NCAAB | Arizona St. vs Oregon St. | moneyline: Oregon St. | kalshi | $30k | +104 | ✅ prophetx |  | +0.0c |  | pending |
 | Dec 14 10:30AM | NCAAB | Queens University vs Sacred Heart: Spread | spread: NOT Queens University wins by over 7.5 points | kalshi | $38k | -122 |  |  | +1.0c |  | W |
