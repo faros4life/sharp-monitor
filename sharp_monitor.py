@@ -2006,6 +2006,13 @@ def run():
                              "alert_utc": now_utc().strftime("%Y-%m-%dT%H:%M:%SZ"), "start_utc": a["commence"]})[0]
                     except Exception as _x:
                         print(f"hr1 check skipped: {str(_x)[:60]}")
+                    # Dec 15 (Peter: "Ok pause it"): HR1 failed the 2025-26 locked-season check (live >=2.5 rule
+                    # -23.2% n55; fluid walk-forward -9.8%/-2.8%). BET NOW pushes stop; the would-flag verdict is kept
+                    # on the row so the forward record still grades. HR1_PAUSED=0 restores pushes.
+                    if hr1_ok and os.environ.get("HR1_PAUSED", "1") != "0":
+                        a["hr1_would_flag"] = True
+                        print(f"HR1 PAUSED (not pushed): {a.get('text')} | {a.get('game')}")
+                        hr1_ok = False
                     # Nov 18 (Peter): VERIFY THE QUOTE before handing it over as actionable. Eligibility above is
                     # unchanged - this decides only whether the alert is PUSHED, so the record still separates "did
                     # not qualify" from "qualified but could not be verified". Fails safe: anything unreadable,
