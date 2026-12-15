@@ -86,11 +86,8 @@ def kalshi_market(teams, start, side_team, point):
     """(ticker, our_side 'yes'/'no', result) for the +/-1.5 market matching this bet."""
     fav = side_team if point < 0 else [t for t in teams if t != side_team][0]
     for m in kmk:
-        et = ev_teams.get(m["ev"])
-        st0 = RM.T(m.get("start"))
-        if not et or st0 is None or abs(st0 - start) > 6 * 3600:
-            continue
-        if not (LM.team_side(teams[0], et, "NHL") is not None and LM.team_side(teams[1], et, "NHL") is not None):
+        st0 = RM.T(m.get("start"))          # Kalshi's field here is the expected EXPIRATION (after the game)
+        if st0 is None or not (0 <= st0 - start <= 8 * 3600):
             continue
         if float(m.get("strike") or 0) != 1.5:
             continue
