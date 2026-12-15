@@ -41,8 +41,8 @@ def main():
         return 1
     reg = registry.load() or {}
     rows = {str((r.get("live_rest") or {}).get("order_id")): r for r in reg.get("orders") or [] if r.get("live_rest")}
-    fills = reg.get("fills") or {}
-    fills = fills if isinstance(fills, dict) else {str(x.get("order_id") or x.get("client_id")): x for x in fills}
+    import book_live
+    nv = {str(x.get("client_id")): x for x in (book_live.novig_results() or [])}   # home runner's Novig order results
     prev, _ = registry.read_json(OUT)
     prev = prev or {}
     snaps = {}
@@ -85,9 +85,11 @@ def main():
         start = ex.iso_t(leg.get("start_utc"))
         row = rows.get(oid) or {}
         lr = row.get("live_rest") or {}
-        fl = fills.get(oid) or fills.get(str(lr.get("client_id") or "")) or {}
-        placed = ex.iso_t(row.get("decided_utc"))
-        filled_ts = ex.iso_t(fl.get("ts")) if str(fl.get("state") or "").upper() in ("FILLED", "PARTIAL") else None
+        fl = nv.get(oid) or {}
+        placed = ex.iso_t(row.get("decided_utc") or fl.get("placed_utc"))
+        # Novig: the runner's last update on a FILLED/PARTIAL order = when the fill was read (minutes after the match).
+        # Kalshi rests: no fill time here -> fair at fill stays unknown (never guessed).
+        filled_ts = ex.iso_t(fl.get("updated_utc")) if str(fl.get("status") or "").upper() in ("FILLED", "PARTIAL", "PARTIALLY_FILLED") else None
         did_fill = bool(leg.get("filled")) and float(leg.get("filled") or 0) > 0
         s0 = start.timestamp() if start else None
         f_place = fair_at(placed.timestamp() if placed else None, teams, s0, side, line)
@@ -95,7 +97,7 @@ def main():
         f_close = fair_at(s0 - 300, teams, s0, side, line) if s0 and datetime.now(timezone.utc).timestamp() > s0 else None
         entry = 1 + (int(m.group("am")) / 100 if int(m.group("am")) > 0 else 100 / -int(m.group("am")))
         out.append({"oid": oid, "kind": kind, "bet": leg.get("bet"), "game": parts[1], "start_utc": leg.get("start_utc"),
-                    "placed_utc": row.get("decided_utc"), "fill_seen_utc": fl.get("ts") if filled_ts else None,
+                    "placed_utc": row.get("decided_utc"), "fill_seen_utc": fl.get("updated_utc") if filled_ts else None,
                     "filled": did_fill, "result": leg.get("result"),
                     "fair_place": f_place, "fair_fill": f_fill, "fair_close": f_close,
                     "fair_place_am": round(am(f_place)) if f_place else None,
