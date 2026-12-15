@@ -102,6 +102,7 @@ def kalshi_market(teams, start, side_team, point):
 
 
 if os.environ.get("DBG"):
+    print("DBG sizes kmk", len(kmk), "kgame", len(kgame))
     for m in kmk[:4]:
         print("DBG kmk", m["t"], m["ev"], repr(m.get("label")), m.get("strike"), m.get("start"), repr(m.get("title")), m.get("result"))
     print("DBG ev_teams", list(ev_teams.items())[:3], "n", len(ev_teams))
@@ -197,9 +198,7 @@ vals = []
 for d, team, line, price in act:
     line, price = float(line), float(price)
     g = [x for x in ml if any(LM.team_side(team, (t, "zzz"), "NHL") == 0 for t in (x.get("teams") or []))
-         and str(x.get("start_utc"))[:10] in (d, (datetime.fromisoformat(d) .replace(tzinfo=timezone.utc).date()).isoformat())]
-    g = g or [x for x in ml if any(LM.team_side(team, (t, "zzz"), "NHL") == 0 for t in (x.get("teams") or []))
-              and abs((ex.iso_t(x["start_utc"]).date() - datetime.fromisoformat(d).date()).days) <= 1]
+         and ex.iso_t(x["start_utc"]).astimezone(LM.ET).date().isoformat() == d]   # tracker date is the ET game date
     if not g:
         print(f"  {d} {team} {line:+g} {price:+g}: game not found - CLV unknown"); continue
     x = g[0]
