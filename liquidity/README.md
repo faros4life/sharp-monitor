@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 15, 3:46 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 46.
+Updated Tue Dec 15, 3:50 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 47.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,10 +10,11 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 15 3:50PM | NHL | Toronto vs Minnesota: Total Goals | total: Over 5.5 goals scored | kalshi | $30k | -122 | ✅ novig |  | +0.0c |  | pending |
 | Dec 15 3:40PM | NHL | Calgary vs Buffalo: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $40k | -104 | ✅ novig,prophetx |  | +0.0c |  | pending |
-| Dec 15 3:15PM | NCAAF | Kennesaw St. vs Tulsa: Total Points | total: NOT Over 55.5 points | kalshi | $70k | -104 | ✅ prophetx | ✅ | +0.0c |  | pending |
+| Dec 15 3:15PM | NCAAF | Kennesaw St. vs Tulsa: Total Points | total: NOT Over 55.5 points | kalshi | $70k | -104 | ✅ prophetx | ✅ | -1.0c |  | pending |
 | Dec 15 3:05PM | NHL | Winnipeg vs St. Louis | moneyline: Winnipeg | kalshi | $77k | +108 | ✅ prophetx |  | +0.0c |  | pending |
-| Dec 15 3:05PM | NBA | Washington vs Boston | moneyline: Boston | kalshi | $44k | -456 |  |  | +0.0c |  | pending |
+| Dec 15 3:05PM | NBA | Washington vs Boston | moneyline: Boston | kalshi | $44k | -456 |  |  | +1.0c |  | pending |
 | Dec 15 2:51PM | NCAAF | Kennesaw St. vs Tulsa: Total Points | total: Over 55.5 points | kalshi | $34k | -100 |  | ✅ | +1.0c | yes | pending |
 | Dec 15 2:24PM | NBA | Denver vs Portland: Spread | spread: NOT Denver wins by over 2.5 points | kalshi | $31k | -108 | ✅ novig |  | +0.0c |  | pending |
 | Dec 15 1:53PM | NHL | Toronto vs Minnesota | moneyline: Minnesota | kalshi | $62k | -163 | ✅ novig |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 12 7:44PM | NBA | Toronto vs Oklahoma City | moneyline: Oklahoma City | kalshi | $62k | -178 |  |  | -4.0c |  | W |
 | Dec 12 7:25PM | NFL | New Orleans Saints at Carolina Panthers | spread: Carolina Panthers -5.5 (-5.5) | prophetx | $36k | -102 |  |  | +2.5c | yes | W |
 | Dec 12 7:25PM | NBA | New York vs Miami: Total Points | total: NOT Over 221.5 points | kalshi | $88k | -104 |  | ✅ | +2.0c |  | W |
-| Dec 12 7:21PM | NFL | Tampa Bay Buccaneers @ Baltimore Ravens | moneyline: TB (0) | novig | $32k | +127 | ✅ prophetx |  | +1.0c | yes | W |
