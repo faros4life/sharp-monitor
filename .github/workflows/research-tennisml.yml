@@ -6,6 +6,7 @@ on:
       from: {required: false, type: string, default: "2024-11-15"}
       to: {required: false, type: string, default: "2025-02-14"}
       cases: {required: false, type: string, default: ""}
+      debug: {required: false, type: string, default: ""}
 permissions:
   contents: read
 jobs:
@@ -29,6 +30,7 @@ jobs:
           PM_FROM: ${{ inputs.from }}
           PM_TO: ${{ inputs.to }}
           TM_CASES: ${{ inputs.cases }}
+          TM_DEBUG: ${{ inputs.debug }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
