@@ -12,7 +12,7 @@
    },
    "bet": "Over 6 (-114)",
    "book": "novig",
-   "checked_utc": "2026-12-15T08:40:23Z",
+   "checked_utc": "2026-12-15T08:50:14Z",
    "first": {
     "alert_line": 6.0,
     "alert_price": -114,
@@ -99,7 +99,7 @@
     "status": "no_odds_key"
    },
    "hardrock_latest": {
-    "checked_utc": "2026-12-15T08:10:25Z",
+    "checked_utc": "2026-12-15T08:50:14Z",
     "status": "no_odds_key"
    },
    "kalshi_first": {
@@ -130,8 +130,8 @@
      },
      {
       "american": -147,
-      "contracts": 75400,
-      "dollars": 449,
+      "contracts": 77967,
+      "dollars": 464,
       "price": 0.595
      },
      {
@@ -184,10 +184,10 @@
     "novig_label": "Over 5.5",
     "novig_line": 5.5,
     "outcome_id": "01a27590-a78b-7723-b666-c15ef0e0b52f",
-    "resting_bids_on_this_side_dollars": 4233,
+    "resting_bids_on_this_side_dollars": 4247,
     "status": "ok"
    },
-   "lead_min_now": 920,
+   "lead_min_now": 910,
    "polymarket_first": {
     "checked_utc": "2026-12-15T06:30:30Z",
     "status": "game_not_on_polymarket"
@@ -302,18 +302,11 @@
       "to_win": 756
      },
      {
-      "american": -121,
-      "american_after_fee": -123,
-      "dollars": 661,
-      "strike_id": "9401145f67097d03eb9f32d8f1eac8f3",
-      "to_win": 546
-     },
-     {
       "american": -122,
       "american_after_fee": -124,
-      "dollars": 36,
+      "dollars": 1237,
       "strike_id": "9401145f67097d03eb9f32d8f1eac8f3",
-      "to_win": 30
+      "to_win": 1014
      },
      {
       "american": -140,
@@ -375,7 +368,7 @@
    },
    "bet": "Over 229.5 (-127)",
    "book": "novig",
-   "checked_utc": "2026-12-15T08:40:23Z",
+   "checked_utc": "2026-12-15T08:50:14Z",
    "first": {
     "checked_utc": "2026-12-15T05:00:38Z",
     "status": "game_not_on_novig"
@@ -387,7 +380,7 @@
     "status": "no_odds_key"
    },
    "hardrock_latest": {
-    "checked_utc": "2026-12-15T08:10:25Z",
+    "checked_utc": "2026-12-15T08:50:14Z",
     "status": "no_odds_key"
    },
    "kalshi_first": {
@@ -519,7 +512,7 @@
       "american": -148,
       "american_after_fee_qual": -148,
       "american_displayed": -138,
-      "dollars": 244,
+      "dollars": 265,
       "price": 0.58,
       "price_after_fee": 0.5971,
       "price_after_fee_qual": 0.5971
@@ -528,7 +521,7 @@
       "american": -154,
       "american_after_fee_qual": -154,
       "american_displayed": -144,
-      "dollars": 584,
+      "dollars": 631,
       "price": 0.59,
       "price_after_fee": 0.6069,
       "price_after_fee_qual": 0.6069
@@ -537,7 +530,7 @@
       "american": -161,
       "american_after_fee_qual": -161,
       "american_displayed": -150,
-      "dollars": 1189,
+      "dollars": 2433,
       "price": 0.6,
       "price_after_fee": 0.6168,
       "price_after_fee_qual": 0.6168
@@ -546,7 +539,7 @@
       "american": -168,
       "american_after_fee_qual": -168,
       "american_displayed": -156,
-      "dollars": 830,
+      "dollars": 546,
       "price": 0.61,
       "price_after_fee": 0.6267,
       "price_after_fee_qual": 0.6267
@@ -607,7 +600,7 @@
      }
     ],
     "dollars_at_alert_price_or_better": 0,
-    "dollars_at_best": 244,
+    "dollars_at_best": 265,
     "exact_line": false,
     "kalshi_buy": [
      {
@@ -626,7 +619,7 @@
    "latest": {
     "status": "game_not_on_novig"
    },
-   "lead_min_now": 1160,
+   "lead_min_now": 1150,
    "polymarket_first": {
     "checked_utc": "2026-12-15T05:00:38Z",
     "status": "game_not_on_polymarket"
@@ -13388,5 +13381,5 @@
   }
  ],
  "note": "Exchange book check (FLAG ONLY) for sharp-monitor phone alerts with 2h+ lead. latest/first = Novig (public order books, no key); prophetx_latest/prophetx_first = ProphetX (read-only key; prices are AFTER its 2%% fee on winnings, displayed price kept as best_price_american_displayed): best_price_american, dollars_at_best and dollars_at_alert_price_or_better = amount you could bet at the alert price or better, buy_levels = the ladder. kalshi_latest/_first and polymarket_latest/_first: same fields (public books, no key), prices AFTER taker fees (Kalshi 0.07, Polymarket global 0.03 x P x (1-P) per contract unless gamma marks the market zero-fee; displayed price kept as best_price_american_displayed). Novig pregame: no fee. hardrock_latest/_first: Hard Rock sportsbook price and line via The Odds API (no order book; refreshed every 30 min). best_now = best gettable price across the books, plus total dollars at the alert price or better on books with the exact line. Novig fields: best_price = cheapest cost to BUY the alert side now (0-1, with American); dollars_at_alert_price_or_better = dollars you could buy at the alert's price or better on the same line; exact_line=false means Novig had no market at the alert's line and the nearest line is shown. resting_bids_on_this_side_dollars = others bidding the same side. 'first' = first check after the alert, 'latest' = this run. Novig orders are bids (verified Oct 21).",
- "updated_utc": "2026-12-15T08:40:23Z"
+ "updated_utc": "2026-12-15T08:50:14Z"
 }
