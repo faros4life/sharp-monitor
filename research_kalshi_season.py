@@ -61,7 +61,7 @@ def paged(path, key, **q):
 
 
 def kind_of(series):
-    for k in ("GAME", "SPREAD", "TOTAL", "MATCH", "SSPREAD"):
+    for k in ("SSPREAD", "GAME", "SPREAD", "TOTAL", "MATCH"):
         if series.endswith(k):
             return {"GAME": "moneyline", "MATCH": "moneyline", "SPREAD": "spread", "SSPREAD": "set_spread", "TOTAL": "total"}[k]
     return "other"
