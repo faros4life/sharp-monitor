@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 14, 7:20 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 64.
+Updated Mon Dec 14, 7:21 PM ET. This run: 0 new, 1 not confirmed, 1 pending. Open alerts: 63.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,6 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 14 7:20PM | NBA | Minnesota vs Utah | moneyline: Minnesota | kalshi | $186k | -186 | ✅ novig,prophetx | ✅ | +0.0c |  | pending |
 | Dec 14 7:15PM | NFL | Pittsburgh vs Jacksonville: Total Points | total: NOT Over 37.5 points | kalshi | $139k | -104 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 14 6:55PM | NBA | Milwaukee Bucks @ Dallas Mavericks | total: Under 231.5 (231.5) | novig | $31k | +104 |  |  | +0.5c | yes | pending |
 | Dec 14 6:55PM | NHL | Edmonton vs Montreal: Spread | spread: NOT Montreal wins by over 1.5 goals | kalshi | $70k | -223 | ✅ novig |  | +0.0c |  | pending |
@@ -210,3 +209,4 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 12 2:03PM | NCAAF | Navy @ Army | total: Under 40.5 (40.5) | novig | $54k | -104 | ✅ kalshi,prophetx | ❌ | +0.0c |  | L |
 | Dec 12 1:52PM | NFL | Buffalo Bills @ Green Bay Packers | moneyline: GB (0) | novig | $29k | +130 |  |  | -1.5c | yes | L |
 | Dec 12 1:52PM | NCAAF | Prairie View A&M vs South Carolina St. | moneyline: Prairie View A&M | kalshi | $111k | -213 |  |  | +24.0c |  | W |
+| Dec 12 1:42PM | NFL | Los Angeles Chargers @ Las Vegas Raiders | moneyline: LV (0) | novig | $50k | -156 | ✅ kalshi,prophetx |  | +0.0c | yes | L |
