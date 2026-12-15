@@ -65,3 +65,14 @@ Otherwise PAPER TEST / WATCH / REJECT. Muse reproduces any live candidate. Nothi
 
 ## Not repeated (already failed): BM1 core expansion, alt lines, Board spread/total walk-forward, HR1 bands and HR1
 walk-forward, Pinnacle reversal, MLB stale totals, tennis stale ML, CBB ML->spread on Board alerts, NBA/CBB 12K.
+
+## Amendment 1 (Dec 15 09:50 ET, still before any data read) - items from the 09:41 review not yet listed
+- Period roles, stated plainly: 2025-26 is DISCOVERY + WALK-FORWARD; Oct 22-Dec 14 2026 is the INDEPENDENT VALIDATION.
+  Reason: the 2026 alerts/depth were used for 12K v3, the Board walk-forward and the NHL paper rule, but Kalshi EXECUTED
+  trades in 2026 have never been used to choose any rule, so the 2026 trade-based tests are untouched. Any 2026 rule that
+  leans on displayed depth (H3) is labelled "validation influenced" and capped at PAPER TEST.
+- H8 tennis adds GAME spread where Odds API history exists (2025 Wimbledon/US Open spreads already in R2), exchange prices only.
+- H10 Lead/follow: for every qualifying executed occurrence, minutes until Pinnacle moves >= 0.5 pt / 2pp toward it, and
+  share of occurrences that come AFTER Pinnacle already moved (descriptive; not a betting rule on its own).
+- Novig executed trades exist only from Dec 11 2026: exploratory, reported separately, never used to choose rules.
+- Credits approved: 450-650K (Peter 09:45). Spend tracked per stage; 1M reserve floor enforced by oddsapi_hist.
