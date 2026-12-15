@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 15, 4:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 47.
+Updated Tue Dec 15, 4:06 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 47.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -18,7 +18,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 15 2:51PM | NCAAF | Kennesaw St. vs Tulsa: Total Points | total: Over 55.5 points | kalshi | $34k | -100 |  | ✅ | +1.0c | yes | pending |
 | Dec 15 2:24PM | NBA | Denver vs Portland: Spread | spread: NOT Denver wins by over 2.5 points | kalshi | $31k | -108 | ✅ novig |  | +0.0c |  | pending |
 | Dec 15 1:53PM | NHL | Toronto vs Minnesota | moneyline: Minnesota | kalshi | $62k | -163 | ✅ novig |  | +0.0c |  | pending |
-| Dec 15 1:24PM | NCAAF | Kennesaw State @ Tulsa | moneyline: TLSA (0) | novig | $26k | -178 |  | ❌ | -0.5c | yes | pending |
+| Dec 15 1:24PM | NCAAF | Kennesaw State @ Tulsa | moneyline: TLSA (0) | novig | $26k | -178 |  | ❌ | -1.0c | yes | pending |
 | Dec 15 1:14PM | NHL | Carolina Hurricanes @ Columbus Blue Jackets | moneyline: CAR (0) | novig | $35k | -239 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
 | Dec 15 12:54PM | NHL | Tampa Bay vs Pittsburgh: Total Goals | total: NOT Over 5.5 goals scored | kalshi | $25k | +113 | ✅ novig | ✅ | +0.0c |  | pending |
 | Dec 15 12:54PM | NHL | Tampa Bay vs Pittsburgh | moneyline: Tampa Bay | kalshi | $46k | -127 | ✅ novig,prophetx |  | +0.0c |  | pending |
@@ -39,7 +39,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 15 11:58AM | NHL | New York I vs Utah | moneyline: New York I | kalshi | $146k | +104 | ✅ novig,prophetx |  | +1.0c |  | pending |
 | Dec 15 11:58AM | NHL | Los Angeles vs Detroit | moneyline: Detroit | kalshi | $92k | -104 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 15 11:44AM | NHL | Washington vs Dallas: Spread | spread: NOT Dallas wins by over 1.5 goals | kalshi | $26k | -223 | ✅ novig |  | +0.0c |  | pending |
-| Dec 15 11:38AM | NCAAF | Kennesaw St. vs Tulsa: Spread | spread: NOT Tulsa wins by over 4.5 points | kalshi | $36k | -108 | ✅ novig | ✅ | +2.0c |  | pending |
+| Dec 15 11:38AM | NCAAF | Kennesaw St. vs Tulsa: Spread | spread: NOT Tulsa wins by over 4.5 points | kalshi | $36k | -108 | ✅ novig | ✅ | +1.0c |  | pending |
 | Dec 15 11:23AM | NHL | Carolina vs Columbus | moneyline: Carolina | kalshi | $31k | -245 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 15 11:14AM | NCAAF | Kennesaw St. vs Tulsa: Spread | spread: Tulsa wins by over 4.5 points | kalshi | $34k | +104 |  | ✅ | -1.0c |  | pending |
 | Dec 15 11:14AM | NHL | Winnipeg vs St. Louis | moneyline: St. Louis | kalshi | $35k | -122 | ✅ novig,prophetx |  | -3.0c |  | pending |
@@ -78,7 +78,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 14 1:50PM | NBA | Toronto vs Charlotte | moneyline: Toronto | kalshi | $119k | -100 | ✅ novig,prophetx | ❌ | +0.0c |  | L |
 | Dec 14 1:40PM | NBA | Brooklyn vs Detroit: Spread | spread: Detroit wins by over 8.5 points | kalshi | $34k | -108 | ✅ novig |  | +0.0c | yes | L |
 | Dec 14 1:20PM | NBA | Brooklyn Nets @ Detroit Pistons | spread: DET -8.5 (-8.5) | novig | $32k | -106 | ✅ kalshi |  | +0.0c | yes | L |
-| Dec 14 12:40PM | NCAAF | Kennesaw St. vs Tulsa | moneyline: Tulsa | kalshi | $101k | -213 |  |  | -4.0c | yes | pending |
+| Dec 14 12:40PM | NCAAF | Kennesaw St. vs Tulsa | moneyline: Tulsa | kalshi | $101k | -213 |  |  | -5.0c | yes | pending |
 | Dec 14 12:20PM | NCAAF | North Texas vs Buffalo | moneyline: North Texas | kalshi | $154k | -376 | ✅ novig |  | +2.0c |  | pending |
 | Dec 14 11:05AM | NHL | Edmonton vs Montreal | moneyline: Edmonton | kalshi | $27k | +104 |  |  | -1.0c |  | L |
 | Dec 14 10:44AM | NHL | Florida vs Philadelphia: Spread | spread: NOT Florida wins by over 1.5 goals | kalshi | $25k | -213 | ✅ novig |  | +0.0c |  | W |
