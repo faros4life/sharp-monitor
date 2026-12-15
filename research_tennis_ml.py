@@ -16,6 +16,7 @@ Rules fixed before any tennis moneyline data was downloaded or read (Dec 15, 3:5
   pass    sample: ROI > 0 AND econ CLV > 0; holdout: ROI > 0. ROI decides (Peter, Dec 9).
 Cases via TM_CASES "sport:LG:from:to;..." (R2 store research/oddsapi/v1/<sport>/h2h/g10/). Counts and units only.
 """
+import json
 import math
 import os
 import statistics as st
@@ -83,6 +84,32 @@ def plays(x):
     return []
 
 
+def kalshi_grader(cl, bucket, key):
+    """Dec 15: winners from Kalshi's settled singles match markets (ESPN's tennis feed was unreliable)."""
+    import tennis_finals as tf
+    rows = json.loads(cl.get_object(Bucket=bucket, Key=key)["Body"].read())
+    ev = {}
+    for r in rows:
+        ev.setdefault(r["event"], []).append(r)
+    ev = [v for v in ev.values() if len(v) == 2 and sorted(x["result"] for x in v) == ["no", "yes"]]
+    def grade(lg, h, a, st_iso, side):
+        st0 = pm.T(st_iso)
+        for v in ev:
+            if not v[0]["series"].startswith("KX" + lg.upper()):
+                continue
+            c = pm.T(v[0]["close"])
+            if not (st0 - timedelta(hours=6) <= c <= st0 + timedelta(days=3)):
+                continue
+            ps = [x["player"] for x in v]
+            if not ((tf._same(ps[0], h) and tf._same(ps[1], a)) or (tf._same(ps[0], a) and tf._same(ps[1], h))):
+                continue
+            me = next(x for x in v if tf._same(x["player"], side))
+            return "W" if me["result"] == "yes" else "L"
+        return None
+    print(f"  Kalshi results: {len(ev)} settled matches loaded")
+    return grade
+
+
 def main():
     import boto3
     import tennis_finals
@@ -90,6 +117,7 @@ def main():
                       aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"], region_name="auto")
     bucket = os.environ["R2_BUCKET"]
     cases = [tuple(c.split(":")) for c in (os.environ.get("TM_CASES") or "").split(";") if c]
+    kg = kalshi_grader(cl, bucket, os.environ.get("TM_RESULTS", "research/kalshi/tennis_results/2025-06-28_2025-09-08.json"))
     print("TENNIS MONEYLINE | stale exchange price >= 3% over Pinnacle fair AFTER FEES, confirmed 10 min later | no fav < -150")
     allrows = {}
     for sport, lg, f, t in cases:
@@ -97,7 +125,7 @@ def main():
         n_ok = 0
         for eid, x in ev.items():
             for r in plays(x):
-                r["res"] = tennis_finals.result(lg.lower(), x["h"], x["a"], x["st"], "h2h", r["side"], 0.0)
+                r["res"] = kg(lg, x["h"], x["a"], x["st"], r["side"])   # Dec 15: Kalshi settlement, not ESPN
                 r["eid"], r["case"] = eid, sport
                 if os.environ.get("TM_DEBUG") and n_ok < 4:   # Dec 15: 1-114 is a reader bug, not a result - show the grader's inputs
                     import json as _j
