@@ -406,11 +406,12 @@ def mode_analyze():
     occ, by = occurrences(ev)
     # Stage 0 coverage
     cov = {}
+    occ_keys = {o["key"] for o in occ}            # O(n): the per-event scan was O(events x occurrences)
     for key, e in ev.items():
         c = cov.setdefault((key[0], key[1]), [0, 0, 0])
         c[0] += 1
         c[1] += bool(e.get("sels"))
-        c[2] += sum(1 for o in occ if o["key"] == key) and 1
+        c[2] += key in occ_keys
     print("STAGE 0 COVERAGE (period, league): events / with pre-game executed money / with a qualifying occurrence")
     for k in sorted(cov):
         print(f"  {k}: {cov[k][0]} / {cov[k][1]} / {cov[k][2]}{'  THIN' if cov[k][2] < 50 else ''}")
