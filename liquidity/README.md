@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 15, 12:40 PM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 32.
+Updated Tue Dec 15, 12:43 PM ET. This run: 2 new, 0 not confirmed, 1 pending. Open alerts: 34.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,9 +10,11 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 15 12:43PM | NHL | Washington vs Dallas: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $61k | -127 | ✅ novig |  | +0.0c |  | pending |
+| Dec 15 12:43PM | NHL | Seattle vs Nashville | moneyline: Nashville | kalshi | $35k | -213 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 15 12:38PM | NHL | New York R vs New Jersey: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $28k | -104 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 15 12:33PM | NHL | Florida vs Boston: Spread | spread: NOT Florida wins by over 1.5 goals | kalshi | $34k | -213 | ✅ novig |  | +0.0c |  | pending |
-| Dec 15 12:18PM | NCAAF | Kennesaw St. vs Tulsa: Total Points | total: Over 52.5 points | kalshi | $26k | -104 |  | ❌ | +2.0c |  | pending |
+| Dec 15 12:18PM | NCAAF | Kennesaw St. vs Tulsa: Total Points | total: Over 52.5 points | kalshi | $26k | -104 |  | ❌ | +3.0c |  | pending |
 | Dec 15 12:18PM | NHL | Calgary vs Buffalo | moneyline: Buffalo | kalshi | $55k | -144 | ✅ novig |  | +0.0c |  | pending |
 | Dec 15 12:03PM | NHL | Carolina vs Columbus: Spread | spread: NOT Carolina wins by over 1.5 goals | kalshi | $42k | -108 | ✅ novig |  | +1.0c |  | pending |
 | Dec 15 11:58AM | NHL | Los Angeles Kings @ Detroit Red Wings | spread: DET +1.5 (1.5) | novig | $31k | -233 |  |  | +0.0c |  | pending |
@@ -30,7 +32,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 15 11:14AM | NHL | Winnipeg vs St. Louis | moneyline: St. Louis | kalshi | $35k | -122 | ✅ novig,prophetx |  | -4.0c |  | pending |
 | Dec 15 11:10AM | NHL | New York R vs New Jersey | moneyline: New Jersey | kalshi | $40k | -223 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 15 2:20AM | NCAAF | North Texas @ Buffalo | moneyline: UNT (0) | novig | $26k | -413 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
-| Dec 15 1:14AM | NBA | San Antonio vs Cleveland: Spread | spread: NOT San Antonio wins by over 5.5 points | kalshi | $39k | -108 |  |  | +0.0c |  | pending |
+| Dec 15 1:14AM | NBA | San Antonio vs Cleveland: Spread | spread: NOT San Antonio wins by over 5.5 points | kalshi | $39k | -108 |  |  | -1.0c |  | pending |
 | Dec 15 12:55AM | NBA | San Antonio Spurs @ Cleveland Cavaliers | moneyline: SAS (0) | novig | $34k | -186 | ✅ kalshi |  | -0.5c | yes | pending |
 | Dec 14 10:45PM | NBA | Denver vs Portland | moneyline: Portland | kalshi | $28k | +108 |  |  | -2.0c |  | pending |
 | Dec 14 8:25PM | NBA | San Antonio vs Cleveland | moneyline: San Antonio | kalshi | $43k | -203 |  |  | -2.0c |  | pending |
@@ -208,5 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 12 6:23PM | NBA | Golden State vs Cleveland: Total Points | total: NOT Over 234.5 points | kalshi | $28k | -108 |  | ✅ | -3.0c | yes | W |
 | Dec 12 6:13PM | NFL | Houston Texans @ Washington Commanders | spread: WSH +3.5 (3.5) | novig | $42k | -122 | ✅ kalshi |  | +0.0c | yes | W |
 | Dec 12 6:04PM | NFL | Tampa Bay Buccaneers @ Baltimore Ravens | spread: BAL -2.5 (-2.5) | novig | $36k | -104 |  |  | -1.0c | yes | L |
-| Dec 12 5:14PM | NBA | Detroit vs Indiana | moneyline: Indiana | kalshi | $45k | +104 |  |  | -1.0c |  | W |
-| Dec 12 5:12PM | NFL | Indianapolis vs Philadelphia: Spread | spread: Philadelphia wins by over 2.5 points | kalshi | $101k | -113 | ✅ novig |  | +0.0c | yes | L |
