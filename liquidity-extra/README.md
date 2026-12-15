@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 14, 11:10 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 11.
+Updated Mon Dec 14, 11:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 10.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 846-476 (-21.74u flat) | rule met: 228-140
+**Record:** 846-477 (-22.74u flat) | rule met: 228-140
 
-**Fade (paper, betting against the print):** 451-811 (+29.42u flat, after fees)
+**Fade (paper, betting against the print):** 452-811 (+31.15u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -18,7 +18,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 14 9:30AM | NCAAB | Northwestern State @ UT Martin | moneyline: UTM (0) | novig | $26k | -413 |  |  | +0.0c |  | W |
 | Dec 14 9:30AM | NCAAB | Queens University @ Sacred Heart | moneyline: QUOC (0) | novig | $31k | -239 |  |  | +1.5c |  | W |
 | Dec 14 1:20AM | NCAAB | Northwestern St. vs Tennessee-Martin | moneyline: Tennessee | kalshi | $28k | -426 |  |  | -54.0c | yes | pending |
-| Dec 14 1:20AM | NCAAB | McNeese vs Santa Clara | moneyline: Santa Clara | kalshi | $32k | -178 |  |  | -4.0c |  | pending |
+| Dec 14 1:20AM | NCAAB | McNeese vs Santa Clara | moneyline: Santa Clara | kalshi | $32k | -178 |  |  | -4.0c |  | L |
 | Dec 14 1:20AM | NCAAB | California Baptist vs UC Davis | moneyline: UC Davis | kalshi | $29k | -150 |  |  | -4.0c |  | W |
 | Dec 13 3:40PM | NCAAB | Texas St. vs North Texas | moneyline: NOT Texas St. | kalshi | $52k | +163 |  | ❌ | +0.0c |  | L |
 | Dec 13 12:40PM | NCAAB | Radford vs Virginia Tech: Point Total | total: NOT Over 141.5 points | kalshi | $60k | -113 |  | ✅ | +0.0c |  | W |
