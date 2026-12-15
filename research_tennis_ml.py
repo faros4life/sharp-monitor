@@ -99,6 +99,12 @@ def main():
             for r in plays(x):
                 r["res"] = tennis_finals.result(lg.lower(), x["h"], x["a"], x["st"], "h2h", r["side"], 0.0)
                 r["eid"], r["case"] = eid, sport
+                if os.environ.get("TM_DEBUG") and n_ok < 4:   # Dec 15: 1-114 is a reader bug, not a result - show the grader's inputs
+                    import json as _j
+                    st0 = pm.T(x["st"]); dd = [(st0 + timedelta(days=o)).strftime("%Y-%m-%d") for o in (0, 1, -1)]
+                    raw = [(k[2], v) for k, v in tennis_finals._WIN.items() if k[1] in dd and (tennis_finals._same(k[2], x["h"]) or tennis_finals._same(k[2], x["a"]))]
+                    print("DEBUG", r["side"], "| h", x["h"], "| a", x["a"], "| res", r["res"], "| winflags", raw,
+                          "| games", [m for d in dd for m in tennis_finals._matches(lg.lower(), d) if any(tennis_finals._same(n, x["h"]) for n, _ in m)][:1])
                 allrows.setdefault(lg, []).append(r)
                 n_ok += 1
         print(f"  {sport} {f}..{t}: {len(ev)} matches, {n_ok} plays")
