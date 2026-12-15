@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 15, 3:15 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 45.
+Updated Tue Dec 15, 3:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 45.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -13,7 +13,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 15 3:15PM | NCAAF | Kennesaw St. vs Tulsa: Total Points | total: NOT Over 55.5 points | kalshi | $70k | -104 | ✅ prophetx | ✅ | +0.0c |  | pending |
 | Dec 15 3:05PM | NHL | Winnipeg vs St. Louis | moneyline: Winnipeg | kalshi | $77k | +108 | ✅ prophetx |  | +0.0c |  | pending |
 | Dec 15 3:05PM | NBA | Washington vs Boston | moneyline: Boston | kalshi | $44k | -456 |  |  | +0.0c |  | pending |
-| Dec 15 2:51PM | NCAAF | Kennesaw St. vs Tulsa: Total Points | total: Over 55.5 points | kalshi | $34k | -100 |  | ✅ | +0.0c |  | pending |
+| Dec 15 2:51PM | NCAAF | Kennesaw St. vs Tulsa: Total Points | total: Over 55.5 points | kalshi | $34k | -100 |  | ✅ | +0.0c | yes | pending |
 | Dec 15 2:24PM | NBA | Denver vs Portland: Spread | spread: NOT Denver wins by over 2.5 points | kalshi | $31k | -108 | ✅ novig |  | +0.0c |  | pending |
 | Dec 15 1:53PM | NHL | Toronto vs Minnesota | moneyline: Minnesota | kalshi | $62k | -163 | ✅ novig |  | +0.0c |  | pending |
 | Dec 15 1:24PM | NCAAF | Kennesaw State @ Tulsa | moneyline: TLSA (0) | novig | $26k | -178 |  | ❌ | -0.5c | yes | pending |
