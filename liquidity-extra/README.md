@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 14, 9:50 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 13.
+Updated Mon Dec 14, 10:00 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 12.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 844-476 (-22.60u flat) | rule met: 228-140
+**Record:** 845-476 (-22.36u flat) | rule met: 228-140
 
-**Fade (paper, betting against the print):** 451-809 (+31.42u flat, after fees)
+**Fade (paper, betting against the print):** 451-810 (+30.42u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -15,7 +15,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 14 6:00PM | NCAAB | Towson vs Howard | moneyline: Howard | kalshi | $32k | -100 |  |  | +0.0c |  | L |
 | Dec 14 6:00PM | NCAAB | Arizona St. vs Oregon St. | moneyline: Oregon St. | kalshi | $30k | +104 | ✅ prophetx |  | +0.0c |  | pending |
 | Dec 14 10:30AM | NCAAB | Queens University vs Sacred Heart: Spread | spread: NOT Queens University wins by over 7.5 points | kalshi | $38k | -122 |  |  | +1.0c |  | W |
-| Dec 14 9:30AM | NCAAB | Northwestern State @ UT Martin | moneyline: UTM (0) | novig | $26k | -413 |  |  | +0.0c |  | pending |
+| Dec 14 9:30AM | NCAAB | Northwestern State @ UT Martin | moneyline: UTM (0) | novig | $26k | -413 |  |  | +0.0c |  | W |
 | Dec 14 9:30AM | NCAAB | Queens University @ Sacred Heart | moneyline: QUOC (0) | novig | $31k | -239 |  |  | +1.5c |  | W |
 | Dec 14 1:20AM | NCAAB | Northwestern St. vs Tennessee-Martin | moneyline: Tennessee | kalshi | $28k | -426 |  |  | -54.0c | yes | pending |
 | Dec 14 1:20AM | NCAAB | McNeese vs Santa Clara | moneyline: Santa Clara | kalshi | $32k | -178 |  |  | -4.0c |  | pending |
