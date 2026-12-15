@@ -28,7 +28,7 @@ for x in sorted(ml, key=lambda x: x["alerted_utc"]):
         continue
     taken.append(x)
     s = [y for y in sp if y.get("side") == x.get("side") and set(y.get("teams") or []) == set(x.get("teams") or [])
-         and ex.iso_t(y.get("start_utc")) == s0]
+         and ex.iso_t(y.get("start_utc")) == s0 and abs(float(y.get("line") or 0)) == 1.5]   # production bets the +/-1.5 puck line only
     if s:
         y = min(s, key=lambda y: abs((ex.iso_t(y["alerted_utc"]) - at).total_seconds()))
         plays.append((x, y))
@@ -62,7 +62,7 @@ def pin_close(y):
     if not xx:
         return None
     side = y.get("side")
-    i = int(side) - 1 if str(side) in ("1", "2") else None
+    i = teams.index(side) if side in teams else None          # feed side is the team NAME (reader fix)
     nm = names.get(i) if i is not None else None
     line = y.get("line")
     if nm is None or line is None:
