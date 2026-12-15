@@ -1,4 +1,4 @@
-"""Dec 14 research: tennis results from ESPN's free scoreboard, for total-games and game-handicap grading.
+"""Dec 14 research: tennis results from ESPN's free scoreboard, for total-games, game-handicap and (Dec 15) match-winner grading.
 result(tour, home, away, start_iso, mtype, side_name_or_OverUnder, line) -> 'W'/'L'/'P'/None. Never raises."""
 import json
 import re
@@ -8,6 +8,7 @@ import urllib.request
 from datetime import datetime, timedelta
 
 _DAY = {}
+_WIN = {}   # (tour, day, name) -> True when ESPN marks that player the match winner (Dec 15: moneyline grading)
 
 
 def _n(s):
@@ -40,6 +41,8 @@ def _matches(tour, day):
                         nm = (cp.get("athlete") or {}).get("displayName") or (cp.get("team") or {}).get("displayName")
                         games = sum(int(float(x.get("value") or 0)) for x in cp.get("linescores") or [])
                         ps.append((nm, games))
+                        if cp.get("winner") is not None:
+                            _WIN[(tour, day, nm)] = bool(cp.get("winner"))
                     note = json.dumps(c.get("notes") or "") + json.dumps((c.get("status") or {}).get("type") or {})
                     if len(ps) == 2 and not re.search(r"retir|walkover|w/o|default", note, re.I):
                         out.append(ps)
@@ -61,6 +64,9 @@ def result(tour, home, away, start_iso, mtype, side, line):
                     gh, ga = g2, g1
                 else:
                     continue
+                if mtype == "h2h":   # Dec 15: match winner from ESPN's winner flag (retirements/walkovers already dropped)
+                    w = _WIN.get((tour, day, n1 if _same(n1, side) else n2))
+                    return None if w is None else ("W" if w else "L")
                 if mtype == "totals":
                     d = (gh + ga - line) if str(side).startswith("Over") else (line - gh - ga)
                 else:

@@ -8,7 +8,7 @@ A day already in R2 is never downloaded again. Progress is flushed to R2 at leas
 and a run resumes from it, so a stopped run loses at most 15 minutes of calls.
 
 Measured Dec 14 (research_coverage.py): snapshots every 5 minutes; cost 10 credits per market per snapshot for up to 10
-bookmakers (one region). Spreads + totals only - no moneylines (Peter, Dec 14).
+bookmakers (one region). Spreads + totals; h2h only for tennis moneylines (Peter, Dec 15: "I don't mind moneylines especially dogs").
 
 BUDGET GATE (fail closed): before every call, the account's remaining credits must stay above
     RESERVE (1,000,000)  +  LIVE_PER_DAY x days until the cycle resets
