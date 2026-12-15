@@ -242,9 +242,20 @@ def snap(cl, bk, sport, t):
     return _SNAP[k]
 
 
+_MATCH = {}
+
+
 def match_event(sn, e, lg):
+    """Cached per (snapshot, event): the uncached scan ran team_side over every event of every snapshot for every row."""
     if not sn:
         return None, None
+    mk = (id(sn), e.get("teams"), e.get("start"), lg)
+    if mk not in _MATCH:
+        _MATCH[mk] = _match_event(sn, e, lg)
+    return _MATCH[mk]
+
+
+def _match_event(sn, e, lg):
     best = None
     for x in sn.get("data") or []:
         st0 = T(x.get("st"))
