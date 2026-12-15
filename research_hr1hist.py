@@ -20,7 +20,7 @@ import os
 import statistics as st
 from datetime import date, datetime, timedelta
 
-FROM, TO = date(2024, 11, 15), date(2025, 4, 7)
+FROM, TO = (date.fromisoformat(os.environ["BC_FROM"]) if os.environ.get("BC_FROM_ON") else date(2024, 11, 15)), (date.fromisoformat(os.environ["BC_TO"]) if os.environ.get("BC_FROM_ON") else date(2025, 4, 7))   # Dec 15: locked-season window via env
 RETAIL = ("hardrockbet", "novig", "prophetx", "kalshi", "polymarket_us")
 AP25 = ["Auburn", "Duke", "Houston", "Florida", "Alabama", "Tennessee", "Michigan State", "Texas Tech", "St. John's",
         "Iowa State", "Wisconsin", "Clemson", "Kentucky", "Texas A&M", "Purdue", "Arizona", "Maryland", "Missouri",
@@ -62,7 +62,7 @@ def main():
     day = FROM
     while day <= TO:
         try:
-            d = json.loads(gzip.decompress(cl.get_object(Bucket=bucket, Key=f"research/oddsapi/v1/basketball_ncaab/totals+spreads/g10/{day.isoformat()}.json.gz")["Body"].read()).decode())
+            d = json.loads(gzip.decompress(cl.get_object(Bucket=bucket, Key=f"research/oddsapi/v1/basketball_ncaab/{os.environ.get('STORE_MK', 'totals+spreads')}/g10/{day.isoformat()}.json.gz")["Body"].read()).decode())
             for s in d.get("snaps") or []:
                 t = T(s.get("ts") or s["req"])
                 for e in s.get("ev") or []:
@@ -123,7 +123,7 @@ def main():
         return (f"n {n} {w}-{l} win {100 * w / max(1, w + l):.1f}% units {sum(u):+.2f} ROI {100 * roi:+.1f}% "
                 f"[95% {100 * (roi - 1.96 * se):+.1f}..{100 * (roi + 1.96 * se):+.1f}] halves {100 * sum(u[:h]) / max(1, h):+.1f}%/"
                 f"{100 * sum(u[h:]) / max(1, n - h):+.1f}% | econ CLV {100 * st.mean(clv) if clv else float('nan'):+.2f}% ({len(clv)}/{n}) | {n / wk:.1f}/wk")
-    print("HR1 HISTORY REPLAY (APPROXIMATION) | NCAAB 2024-11-15..2025-04-07 | 10-min Odds API history | unders")
+    print(f"HR1 HISTORY REPLAY (APPROXIMATION) | NCAAB {FROM}..{TO} | 10-min Odds API history | unders")
     print(f"  games {len(ev)}, Pinnacle-drop triggers {len(rows)}, graded {len(graded)}")
     print(f"  HR1 rule, ALL games            : {S([r for r in graded if r['hr1']])}")
     print(f"  HR1 rule, non-Top-25 proxy     : {S([r for r in graded if r['hr1'] and not r['t25']])}")
@@ -131,6 +131,7 @@ def main():
     print(f"  Hard Rock best, any price/lead : {S([r for r in graded if r['book'] == 'hardrockbet'])}")
     for lo, hi in ((1.5, 2.5), (2.5, 4.0), (4.0, 99)):
         print(f"  HR1, Pinnacle drop {lo}-{hi} pts : {S([r for r in graded if r['hr1'] and lo <= r['drop'] < hi])}")
+    print(f"  HR1, Pinnacle drop >= 2.5 pts (LIVE RULE) : {S([r for r in graded if r['hr1'] and r['drop'] >= 2.48])}")
 
 
 if __name__ == "__main__":
