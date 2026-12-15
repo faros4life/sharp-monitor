@@ -59,6 +59,18 @@ def dec_of(lo, am_txt):
     return 1 + (a / 100.0 if a > 0 else 100.0 / abs(a))
 
 
+KALSHI_SHORT = {"Los Angeles C": "Los Angeles Chargers", "Los Angeles R": "Los Angeles Rams", "New York G": "New York Giants",
+                "New York J": "New York Jets", "New York R": "New York Rangers", "New York I": "New York Islanders"}
+
+
+def _full(name):
+    """Kalshi's one-letter city suffixes are ambiguous on a day both city teams play (LA Chargers + Rams, Dec 13)."""
+    for k, v in KALSHI_SHORT.items():
+        if name.strip() == k:
+            return v
+    return name
+
+
 def row_bet_game(row):
     """(bet text, game) for a ledger row. Dec 15 defect: the registry stores ledger rows, which carry NO "bet"/"game"
     text, so every v2 leg had bet=None, grade() returned None and the $1,000 stop graded 0 of 9 legs (blind).
@@ -68,10 +80,10 @@ def row_bet_game(row):
     if parts and parts[0].lower() in ("12k", "rules", "board", "r1", "lane2", "bm1"):
         parts = parts[1:]
     if not game and len(parts) >= 2:
-        game = parts[1]
+        game = " vs ".join(_full(t) for t in re.split(r" @ | vs\.? | at ", parts[1]))
     if not bet and len(parts) >= 4 and parts[2] == "side":
         try:
-            bet = f"{parts[3]} {float(row.get('alert_line')):+g} ({int(round(float(row.get('alert_price_after_fee')))):+d})"
+            bet = f"{_full(parts[3])} {float(row.get('alert_line')):+g} ({int(round(float(row.get('alert_price_after_fee')))):+d})"
         except (TypeError, ValueError):
             bet = None
     return bet, game
