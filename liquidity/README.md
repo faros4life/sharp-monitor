@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 15, 2:51 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 42.
+Updated Tue Dec 15, 2:55 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 42.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -22,8 +22,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 15 12:43PM | NHL | Seattle vs Nashville | moneyline: Nashville | kalshi | $35k | -213 | ✅ novig,prophetx |  | -1.0c | yes | pending |
 | Dec 15 12:38PM | NHL | New York R vs New Jersey: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $28k | -104 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 15 12:33PM | NHL | Florida vs Boston: Spread | spread: NOT Florida wins by over 1.5 goals | kalshi | $34k | -213 | ✅ novig |  | +0.0c |  | pending |
-| Dec 15 12:18PM | NCAAF | Kennesaw St. vs Tulsa: Total Points | total: Over 52.5 points | kalshi | $26k | -104 |  | ❌ | +7.0c | yes | pending |
-| Dec 15 12:18PM | NHL | Calgary vs Buffalo | moneyline: Buffalo | kalshi | $55k | -144 | ✅ novig |  | +0.0c |  | pending |
+| Dec 15 12:18PM | NCAAF | Kennesaw St. vs Tulsa: Total Points | total: Over 52.5 points | kalshi | $26k | -104 |  | ❌ | +8.0c | yes | pending |
+| Dec 15 12:18PM | NHL | Calgary vs Buffalo | moneyline: Buffalo | kalshi | $55k | -144 | ✅ novig |  | -1.0c |  | pending |
 | Dec 15 12:03PM | NHL | Carolina vs Columbus: Spread | spread: NOT Carolina wins by over 1.5 goals | kalshi | $42k | -108 | ✅ novig |  | +0.0c |  | pending |
 | Dec 15 11:58AM | NHL | Los Angeles Kings @ Detroit Red Wings | spread: DET +1.5 (1.5) | novig | $31k | -233 |  |  | +0.0c |  | pending |
 | Dec 15 11:58AM | NCAAF | North Texas vs Buffalo: Spread | spread: North Texas wins by over 13.5 points | kalshi | $46k | +104 | ✅ novig |  | +1.0c |  | pending |
