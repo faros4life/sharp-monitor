@@ -89,6 +89,7 @@ def main():
                 continue
             offers = [(tot(e, b), b) for b in RETAIL if tot(e, b)]
             offers = [(q[0], q[2], b) for q, b in offers]          # (number, under decimal, book)
+            offers = [o for o in offers if o[1] and o[1] > 1.01]   # Dec 15: drop junk quotes (decimal 1.0 crashed the 2025-26 run)
             if not offers:
                 continue
             pt, dec, bk = max(offers, key=lambda o: (o[0], o[1]))
