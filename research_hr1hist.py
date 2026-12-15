@@ -133,6 +133,31 @@ def main():
     for lo, hi in ((1.5, 2.5), (2.5, 4.0), (4.0, 99)):
         print(f"  HR1, Pinnacle drop {lo}-{hi} pts : {S([r for r in graded if r['hr1'] and lo <= r['drop'] < hi])}")
     print(f"  HR1, Pinnacle drop >= 2.5 pts (LIVE RULE) : {S([r for r in graded if r['hr1'] and r['drop'] >= 2.48])}")
+    # Dec 15 (Peter: "we are fluid. Pro style system"): WALK-FORWARD band choice, fixed before this run.
+    # Each week, bet only the HR1 drop bands whose TRAILING record (strictly earlier weeks) is ROI > 0 on >= 20 plays.
+    # Two pre-named lookbacks: last 6 weeks, and season to date. Bands: 1.5-2.5, 2.5-4, 4+. Week 1-2 bet nothing.
+    from datetime import timedelta as _td
+    BANDS = ((1.5, 2.5), (2.5, 4.0), (4.0, 99))
+    hr = sorted([r for r in graded if r["hr1"]], key=lambda r: r["t"])
+    def U(r):
+        return (r["dec"] - 1) if r["res"] == "W" else (-1.0 if r["res"] == "L" else 0.0)
+    def wk(r):
+        return (r["t"].date() - _td(days=r["t"].weekday())).isoformat()
+    weeks = sorted({wk(r) for r in hr})
+    for name, look in (("last 6 weeks", 6), ("season to date", 999)):
+        picked, log = [], []
+        for i, w in enumerate(weeks):
+            prior = [r for r in hr if wk(r) in weeks[max(0, i - look):i]]
+            on = []
+            for lo, hi in BANDS:
+                b = [U(r) for r in prior if lo <= r["drop"] < hi]
+                if len(b) >= 20 and sum(b) > 0:
+                    on.append((lo, hi))
+            now = [r for r in hr if wk(r) == w and any(lo <= r["drop"] < hi for lo, hi in on)]
+            picked += now
+            log.append(f"{w}:{'+'.join(f'{lo:g}' for lo, _ in on) or '-'}({len(now)})")
+        print(f"  WALK-FORWARD HR1 bands, lookback {name:14s}: {S(picked)}")
+        print(f"     weekly bands chosen: {' '.join(log)}")
 
 
 if __name__ == "__main__":
