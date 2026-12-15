@@ -5,6 +5,7 @@ on:
     inputs:
       from: {required: false, type: string, default: "2024-11-15"}
       to: {required: false, type: string, default: "2025-02-14"}
+      store_mk: {required: false, type: string, default: "totals+spreads"}
 permissions:
   contents: read
 jobs:
@@ -27,6 +28,8 @@ jobs:
           R2_BUCKET: ${{ secrets.R2_BUCKET }}
           BC_FROM: ${{ inputs.from }}
           BC_TO: ${{ inputs.to }}
+          STORE_MK: ${{ inputs.store_mk }}
+          BC_FROM_ON: ${{ inputs.store_mk != 'totals+spreads' && '1' || '' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

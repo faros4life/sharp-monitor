@@ -20,7 +20,7 @@ def main():
     ev, day = {}, H.FROM
     while day <= H.TO:
         try:
-            d = json.loads(gzip.decompress(cl.get_object(Bucket=b, Key=f"research/oddsapi/v1/basketball_ncaab/totals+spreads/g10/{day.isoformat()}.json.gz")["Body"].read()).decode())
+            d = json.loads(gzip.decompress(cl.get_object(Bucket=b, Key=f"research/oddsapi/v1/basketball_ncaab/{os.environ.get('STORE_MK', 'totals+spreads')}/g10/{day.isoformat()}.json.gz")["Body"].read()).decode())
             for s in d.get("snaps") or []:
                 t = H.T(s.get("ts") or s["req"])
                 for e in s.get("ev") or []:
