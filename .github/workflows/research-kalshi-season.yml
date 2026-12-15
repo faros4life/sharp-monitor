@@ -1,0 +1,36 @@
+name: research-kalshi-season
+# Money research collector (registration Dec 15): Kalshi executed trades -> 15-min taker buckets -> R2. Public data only.
+on:
+  workflow_dispatch:
+    inputs:
+      series: {required: true, type: string}
+      league: {required: true, type: string}
+      from: {required: true, type: string}
+      to: {required: true, type: string}
+permissions:
+  contents: read
+concurrency:
+  group: kseason-${{ inputs.series }}-${{ inputs.from }}
+  cancel-in-progress: false
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q boto3
+      - run: python3 -u research_kalshi_season.py
+        env:
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          KS_SERIES: ${{ inputs.series }}
+          KS_LEAGUE: ${{ inputs.league }}
+          KS_FROM: ${{ inputs.from }}
+          KS_TO: ${{ inputs.to }}
