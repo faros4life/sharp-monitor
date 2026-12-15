@@ -1781,8 +1781,8 @@
    "best_price": 0.46,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.465,
-   "clv_cents": 0.5,
+   "close_price": 0.46,
+   "clv_cents": 0.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -1841,8 +1841,8 @@
     "volume": 89937.0
    },
    "ex_stats_close": {
-    "openInterest": 95241.0,
-    "volume": 95241.0
+    "openInterest": 96080.0,
+    "volume": 96080.0
    },
    "first_play": false,
    "game": "New York Rangers @ New Jersey Devils",
@@ -2657,8 +2657,8 @@
     "volume": 82427.0
    },
    "ex_stats_close": {
-    "openInterest": 95241.0,
-    "volume": 95241.0
+    "openInterest": 96080.0,
+    "volume": 96080.0
    },
    "first_play": true,
    "game": "New York Rangers @ New Jersey Devils",
@@ -2852,8 +2852,8 @@
    "best_price": 0.66,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.645,
-   "clv_cents": -1.5,
+   "close_price": 0.65,
+   "clv_cents": -1.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -4748,6 +4748,7 @@
     "outcome_id": "01a27296-6de5-7063-97a3-2a7f7ef584b5"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 233.5 (233.5)",
    "side_raw": "UNDER",
@@ -4799,6 +4800,7 @@
     "outcome_id": "01a27296-6de5-7063-97a3-2a60f41368a3"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 233.5 (233.5)",
    "side_raw": "OVER",
@@ -4845,6 +4847,7 @@
     "side": "UNDER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "under 231.5 (231.5)",
    "side_raw": "UNDER",
@@ -4870,6 +4873,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Toronto Raptors at Charlotte Hornets",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 211.5, \"px_event\": 1704871349, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 252,
    "league": "NBA",
@@ -4890,8 +4894,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "UNDER",
    "side_label": "under 211.5 (211.5)",
    "side_raw": "UNDER",
@@ -4901,7 +4906,7 @@
     "Toronto Raptors",
     "Charlotte Hornets"
    ],
-   "units_flat": null,
+   "units_flat": 0.9,
    "x": 0.44
   },
   {
@@ -4943,6 +4948,7 @@
     "outcome_id": "01a27208-a827-7a53-bec9-972b5abc6a7c"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Golden State Warriors",
    "side_label": "GSW +1.5 (-1.5)",
    "side_raw": 0,
@@ -5244,6 +5250,7 @@
     "outcome_id": "01a27208-a827-7a53-bec9-971074625770"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Memphis Grizzlies",
    "side_label": "MEM -1.5 (-1.5)",
    "side_raw": 1,
@@ -5320,6 +5327,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Brooklyn Nets at Detroit Pistons",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 9.0, \"px_event\": 1704871362, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 266,
    "league": "NBA",
@@ -5340,8 +5348,9 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Brooklyn Nets",
    "side_label": "Brooklyn Nets +9 (+9)",
    "side_raw": 0,
@@ -5351,7 +5360,7 @@
     "Brooklyn Nets",
     "Detroit Pistons"
    ],
-   "units_flat": null,
+   "units_flat": 0.98,
    "x": 3.75
   },
   {
@@ -5367,6 +5376,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Brooklyn Nets at Detroit Pistons",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 9.0, \"px_event\": 1704871362, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 266,
    "league": "NBA",
@@ -5387,8 +5397,9 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Detroit Pistons",
    "side_label": "Detroit Pistons -9 (-9)",
    "side_raw": 1,
@@ -5398,7 +5409,7 @@
     "Brooklyn Nets",
     "Detroit Pistons"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 3.51
   },
   {
@@ -5442,7 +5453,7 @@
     "market_ticker": "KXNBAGAME-26DEC14WASBOS-BOS"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Boston",
    "side_label": "Boston",
    "side_raw": 1,
@@ -5494,6 +5505,7 @@
     "outcome_id": "01a27296-6de5-7063-97a3-2a436027485f"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 232.5 (232.5)",
    "side_raw": "UNDER",
@@ -5545,6 +5557,7 @@
     "outcome_id": "01a27296-6de5-7063-97a3-2a3110816b44"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 232.5 (232.5)",
    "side_raw": "OVER",
@@ -5596,7 +5609,7 @@
     "outcome_id": "01a267bd-b0cb-78d2-bf5d-41984cd3c085"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Edmonton Oilers",
    "side_label": "EDM +1.5 (-1.5)",
    "side_raw": 0,
@@ -5735,6 +5748,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Memphis Grizzlies",
    "side_label": "Memphis Grizzlies +0.5 (+0.5)",
    "side_raw": 1,
@@ -5786,6 +5800,7 @@
     "outcome_id": "01a27207-fb4d-7413-88d1-bdd3c8bb5c8f"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 225.5 (225.5)",
    "side_raw": "UNDER",
@@ -5818,6 +5833,7 @@
    },
    "first_play": false,
    "game": "Philadelphia 76ers @ Orlando Magic",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a271b6-4668-7f53-85f3-622be8cff567\", \"outcome_id\": \"01a271b6-4668-7f53-85f3-624f1a47c153\"}",
    "lead_min": 279,
    "league": "NBA",
@@ -5836,8 +5852,9 @@
     "market_id": "01a271b6-4668-7f53-85f3-622be8cff567",
     "outcome_id": "01a271b6-4668-7f53-85f3-624f1a47c153"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "UNDER",
    "side_label": "Under 210.5 (210.5)",
    "side_raw": "UNDER",
@@ -5847,7 +5864,7 @@
     "Philadelphia 76ers",
     "Orlando Magic"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.01
   },
   {
@@ -5909,6 +5926,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Philadelphia 76ers at Orlando Magic",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 210.5, \"px_event\": 1704871300, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 290,
    "league": "NBA",
@@ -5929,8 +5947,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "OVER",
    "side_label": "over 210.5 (210.5)",
    "side_raw": "OVER",
@@ -5940,7 +5959,7 @@
     "Philadelphia 76ers",
     "Orlando Magic"
    ],
-   "units_flat": null,
+   "units_flat": 0.96,
    "x": 3.0
   },
   {
@@ -5956,6 +5975,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Philadelphia 76ers at Orlando Magic",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 210.5, \"px_event\": 1704871300, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 290,
    "league": "NBA",
@@ -5976,8 +5996,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "UNDER",
    "side_label": "under 210.5 (210.5)",
    "side_raw": "UNDER",
@@ -5987,7 +6008,7 @@
     "Philadelphia 76ers",
     "Orlando Magic"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 3.48
   },
   {
@@ -6029,6 +6050,7 @@
     "outcome_id": "01a2728d-bb8b-7252-bb37-ea3086241833"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 232.5 (232.5)",
    "side_raw": "UNDER",
@@ -6080,6 +6102,7 @@
     "outcome_id": "01a2728d-bb8b-7252-bb37-ea2c38968302"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 232.5 (232.5)",
    "side_raw": "OVER",
@@ -6112,6 +6135,7 @@
    },
    "first_play": false,
    "game": "Philadelphia 76ers @ Orlando Magic",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a271b6-4669-7140-8f88-e17f7ab466fc\", \"outcome_id\": \"01a271b6-4669-7140-8f88-e18e22d38f42\"}",
    "lead_min": 290,
    "league": "NBA",
@@ -6130,8 +6154,9 @@
     "market_id": "01a271b6-4669-7140-8f88-e17f7ab466fc",
     "outcome_id": "01a271b6-4669-7140-8f88-e18e22d38f42"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Orlando Magic",
    "side_label": "ORL +1.5 (1.5)",
    "side_raw": 1,
@@ -6141,7 +6166,7 @@
     "Philadelphia 76ers",
     "Orlando Magic"
    ],
-   "units_flat": null,
+   "units_flat": 1.06,
    "x": 2.17
   },
   {
@@ -6164,6 +6189,7 @@
    },
    "first_play": false,
    "game": "Philadelphia 76ers @ Orlando Magic",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a271b6-4668-7f53-85f3-622be8cff567\", \"outcome_id\": \"01a271b6-4668-7f53-85f3-6235523596af\"}",
    "lead_min": 290,
    "league": "NBA",
@@ -6182,8 +6208,9 @@
     "market_id": "01a271b6-4668-7f53-85f3-622be8cff567",
     "outcome_id": "01a271b6-4668-7f53-85f3-6235523596af"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "OVER",
    "side_label": "Over 210.5 (210.5)",
    "side_raw": "OVER",
@@ -6193,7 +6220,7 @@
     "Philadelphia 76ers",
     "Orlando Magic"
    ],
-   "units_flat": null,
+   "units_flat": 0.96,
    "x": 2.75
   },
   {
@@ -6281,6 +6308,7 @@
     "outcome_id": "01a27207-fb4d-7413-88d1-bcb7871e82e3"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 224.5 (224.5)",
    "side_raw": "UNDER",
@@ -6332,6 +6360,7 @@
     "outcome_id": "01a2728d-bb8b-7252-bb37-ea3086241833"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 232.5 (232.5)",
    "side_raw": "UNDER",
@@ -6562,6 +6591,7 @@
     "side": "OVER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "over 232 (232)",
    "side_raw": "OVER",
@@ -6608,6 +6638,7 @@
     "side": "UNDER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "under 232 (232)",
    "side_raw": "UNDER",
@@ -6626,8 +6657,8 @@
    "best_price": 0.5076,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.4926,
-   "clv_cents": -1.0,
+   "close_price": 0.5192,
+   "clv_cents": 1.7,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": null,
@@ -6672,8 +6703,8 @@
    "best_price": 0.5219,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5169,
-   "clv_cents": 0.0,
+   "close_price": 0.5305,
+   "clv_cents": 1.4,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": null,
@@ -6838,6 +6869,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Golden State Warriors",
    "side_label": "Golden State Warriors -0.5 (-0.5)",
    "side_raw": 0,
@@ -6972,6 +7004,7 @@
    },
    "first_play": false,
    "game": "Toronto Raptors @ Charlotte Hornets",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a27264-e865-7823-89a7-73c6ec349d71\", \"outcome_id\": \"01a27264-e865-7823-89a7-73e5bfa2ca27\"}",
    "lead_min": 312,
    "league": "NBA",
@@ -6990,8 +7023,9 @@
     "market_id": "01a27264-e865-7823-89a7-73c6ec349d71",
     "outcome_id": "01a27264-e865-7823-89a7-73e5bfa2ca27"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Toronto Raptors",
    "side_label": "TOR +1.5 (-1.5)",
    "side_raw": 0,
@@ -7001,7 +7035,7 @@
     "Toronto Raptors",
     "Charlotte Hornets"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.22
   },
   {
@@ -7024,6 +7058,7 @@
    },
    "first_play": false,
    "game": "Brooklyn Nets @ Detroit Pistons",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a272e6-c627-7bb1-817a-55d4562f5e1c\", \"outcome_id\": \"01a272e6-c627-7bb1-817a-55f56e082f55\"}",
    "lead_min": 323,
    "league": "NBA",
@@ -7042,8 +7077,9 @@
     "market_id": "01a272e6-c627-7bb1-817a-55d4562f5e1c",
     "outcome_id": "01a272e6-c627-7bb1-817a-55f56e082f55"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "UNDER",
    "side_label": "Under 212.5 (212.5)",
    "side_raw": "UNDER",
@@ -7053,7 +7089,7 @@
     "Brooklyn Nets",
     "Detroit Pistons"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.49
   },
   {
@@ -7122,6 +7158,7 @@
    },
    "first_play": false,
    "game": "Toronto Raptors @ Charlotte Hornets",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a27264-e865-7823-89a7-73c6ec349d71\", \"outcome_id\": \"01a27264-e865-7823-89a7-73d8079a4fba\"}",
    "lead_min": 334,
    "league": "NBA",
@@ -7140,8 +7177,9 @@
     "market_id": "01a27264-e865-7823-89a7-73c6ec349d71",
     "outcome_id": "01a27264-e865-7823-89a7-73d8079a4fba"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Charlotte Hornets",
    "side_label": "CHA -1.5 (-1.5)",
    "side_raw": 1,
@@ -7151,7 +7189,7 @@
     "Toronto Raptors",
     "Charlotte Hornets"
    ],
-   "units_flat": null,
+   "units_flat": 1.06,
    "x": 2.08
   },
   {
@@ -7174,6 +7212,7 @@
    },
    "first_play": false,
    "game": "Brooklyn Nets @ Detroit Pistons",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a272e6-c626-77a1-bcf1-35a3071f291a\", \"outcome_id\": \"01a272e6-c626-77a1-bcf1-35ce2284c36a\"}",
    "lead_min": 340,
    "league": "NBA",
@@ -7192,8 +7231,9 @@
     "market_id": "01a272e6-c626-77a1-bcf1-35a3071f291a",
     "outcome_id": "01a272e6-c626-77a1-bcf1-35ce2284c36a"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Brooklyn Nets",
    "side_label": "BKN +8.5 (-8.5)",
    "side_raw": 0,
@@ -7203,7 +7243,7 @@
     "Brooklyn Nets",
     "Detroit Pistons"
    ],
-   "units_flat": null,
+   "units_flat": 1.04,
    "x": 2.07
   },
   {
@@ -7219,6 +7259,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Toronto Raptors at Charlotte Hornets",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704871349, \"px_market\": 219, \"side\": \"0\"}",
    "lead_min": 340,
    "league": "NBA",
@@ -7239,8 +7280,9 @@
     "px_market": 219,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Toronto Raptors",
    "side_label": "Toronto Raptors",
    "side_raw": 0,
@@ -7250,7 +7292,7 @@
     "Toronto Raptors",
     "Charlotte Hornets"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.5
   },
   {
@@ -7273,6 +7315,7 @@
    },
    "first_play": false,
    "game": "Brooklyn Nets @ Detroit Pistons",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a272e6-c626-77a1-bcf1-35a3071f291a\", \"outcome_id\": \"01a272e6-c626-77a1-bcf1-35b4725fb9ad\"}",
    "lead_min": 344,
    "league": "NBA",
@@ -7291,8 +7334,9 @@
     "market_id": "01a272e6-c626-77a1-bcf1-35a3071f291a",
     "outcome_id": "01a272e6-c626-77a1-bcf1-35b4725fb9ad"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Detroit Pistons",
    "side_label": "DET -8.5 (-8.5)",
    "side_raw": 1,
@@ -7302,7 +7346,7 @@
     "Brooklyn Nets",
     "Detroit Pistons"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 6.96
   },
   {
@@ -7318,6 +7362,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Toronto Raptors at Charlotte Hornets",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704871349, \"px_market\": 219, \"side\": \"1\"}",
    "lead_min": 344,
    "league": "NBA",
@@ -7338,8 +7383,9 @@
     "px_market": 219,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Charlotte Hornets",
    "side_label": "Charlotte Hornets",
    "side_raw": 1,
@@ -7349,7 +7395,7 @@
     "Toronto Raptors",
     "Charlotte Hornets"
    ],
-   "units_flat": null,
+   "units_flat": 0.96,
    "x": 2.44
   },
   {
@@ -7391,7 +7437,7 @@
     "outcome_id": "01a27294-83a9-7840-a883-c569884a9c8f"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "UNDER",
    "side_label": "Under 213.5 (213.5)",
    "side_raw": "UNDER",
@@ -7445,7 +7491,7 @@
     "market_ticker": "KXNBAGAME-26DEC14WASBOS-WAS"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Washington",
    "side_label": "Washington",
    "side_raw": 0,
@@ -7471,6 +7517,7 @@
    "ex_stats": null,
    "first_play": true,
    "game": "Philadelphia 76ers at Orlando Magic",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 211.0, \"px_event\": 1704871300, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 355,
    "league": "NBA",
@@ -7491,8 +7538,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "OVER",
    "side_label": "over 211 (211)",
    "side_raw": "OVER",
@@ -7502,7 +7550,7 @@
     "Philadelphia 76ers",
     "Orlando Magic"
    ],
-   "units_flat": null,
+   "units_flat": 0.95,
    "x": 6.15
   },
   {
@@ -7518,6 +7566,7 @@
    "ex_stats": null,
    "first_play": true,
    "game": "Philadelphia 76ers at Orlando Magic",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 211.0, \"px_event\": 1704871300, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 355,
    "league": "NBA",
@@ -7538,8 +7587,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "UNDER",
    "side_label": "under 211 (211)",
    "side_raw": "UNDER",
@@ -7549,7 +7599,7 @@
     "Philadelphia 76ers",
     "Orlando Magic"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 8.5
   },
   {
@@ -7568,6 +7618,7 @@
    },
    "first_play": false,
    "game": "Brooklyn Nets @ Detroit Pistons",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a272e6-c627-7bb1-817a-563164e52273\", \"outcome_id\": \"01a272e6-c627-7bb1-817a-564f7b80be34\"}",
    "lead_min": 358,
    "league": "NBA",
@@ -7584,8 +7635,9 @@
     "market_id": "01a272e6-c627-7bb1-817a-563164e52273",
     "outcome_id": "01a272e6-c627-7bb1-817a-564f7b80be34"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "OVER",
    "side_label": "Over 214.5 (214.5)",
    "side_raw": "OVER",
@@ -7594,7 +7646,7 @@
     "Brooklyn Nets",
     "Detroit Pistons"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.06
   },
   {
@@ -7603,8 +7655,8 @@
    "best_price": 0.795,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.802,
-   "clv_cents": 0.6,
+   "close_price": 0.8039,
+   "clv_cents": 0.8,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": null,
@@ -7649,8 +7701,8 @@
    "best_price": 0.215,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.2105,
-   "clv_cents": -0.2,
+   "close_price": 0.2083,
+   "clv_cents": -0.4,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": null,
@@ -7702,6 +7754,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Brooklyn Nets at Detroit Pistons",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704871362, \"px_market\": 219, \"side\": \"0\"}",
    "lead_min": 358,
    "league": "NBA",
@@ -7722,8 +7775,9 @@
     "px_market": 219,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Brooklyn Nets",
    "side_label": "Brooklyn Nets",
    "side_raw": 0,
@@ -7733,7 +7787,7 @@
     "Brooklyn Nets",
     "Detroit Pistons"
    ],
-   "units_flat": null,
+   "units_flat": 3.0,
    "x": 0.18
   },
   {
@@ -7749,6 +7803,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Brooklyn Nets at Detroit Pistons",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704871362, \"px_market\": 219, \"side\": \"1\"}",
    "lead_min": 358,
    "league": "NBA",
@@ -7769,8 +7824,9 @@
     "px_market": 219,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Detroit Pistons",
    "side_label": "Detroit Pistons",
    "side_raw": 1,
@@ -7780,7 +7836,7 @@
     "Brooklyn Nets",
     "Detroit Pistons"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.34
   },
   {
@@ -7822,6 +7878,7 @@
     "outcome_id": "01a27296-6e17-7833-9647-d80946e7e3d7"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Chicago Bulls",
    "side_label": "CHI +8.5 (8.5)",
    "side_raw": 1,
@@ -7873,6 +7930,7 @@
     "outcome_id": "01a27296-6e17-7833-9647-d81e1c92b76e"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Miami Heat",
    "side_label": "MIA -8.5 (8.5)",
    "side_raw": 0,
@@ -7937,8 +7995,8 @@
    "best_price": 0.5,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.495,
-   "clv_cents": -0.5,
+   "close_price": 0.4902,
+   "clv_cents": -1.0,
    "date": "2026-12-15",
    "dir": "DROP",
    "ex_stats": null,
@@ -7990,6 +8048,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Toronto Raptors at Charlotte Hornets",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 210.5, \"px_event\": 1704871349, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 376,
    "league": "NBA",
@@ -8010,8 +8069,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "OVER",
    "side_label": "over 210.5 (210.5)",
    "side_raw": "OVER",
@@ -8021,7 +8081,7 @@
     "Toronto Raptors",
     "Charlotte Hornets"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 10.77
   },
   {
@@ -8037,6 +8097,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Toronto Raptors at Charlotte Hornets",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 210.5, \"px_event\": 1704871349, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 376,
    "league": "NBA",
@@ -8057,8 +8118,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "UNDER",
    "side_label": "under 210.5 (210.5)",
    "side_raw": "UNDER",
@@ -8068,7 +8130,7 @@
     "Toronto Raptors",
     "Charlotte Hornets"
    ],
-   "units_flat": null,
+   "units_flat": 0.99,
    "x": 5.68
   },
   {
@@ -8110,6 +8172,7 @@
     "outcome_id": "01a27207-fb4d-7413-88d1-bdc5a1d08a8e"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 225.5 (225.5)",
    "side_raw": "OVER",
@@ -8135,6 +8198,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Philadelphia 76ers at Orlando Magic",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 8.5, \"px_event\": 1704871300, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 380,
    "league": "NBA",
@@ -8155,8 +8219,9 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Philadelphia 76ers",
    "side_label": "Philadelphia 76ers -8.5 (-8.5)",
    "side_raw": 0,
@@ -8166,7 +8231,7 @@
     "Philadelphia 76ers",
     "Orlando Magic"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.71
   },
   {
@@ -8182,6 +8247,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Philadelphia 76ers at Orlando Magic",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704871300, \"px_market\": 219, \"side\": \"1\"}",
    "lead_min": 380,
    "league": "NBA",
@@ -8202,8 +8268,9 @@
     "px_market": 219,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Orlando Magic",
    "side_label": "Orlando Magic",
    "side_raw": 1,
@@ -8213,7 +8280,7 @@
     "Philadelphia 76ers",
     "Orlando Magic"
    ],
-   "units_flat": null,
+   "units_flat": 1.17,
    "x": 2.14
   },
   {
@@ -8229,6 +8296,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Brooklyn Nets at Detroit Pistons",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 212.0, \"px_event\": 1704871362, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 382,
    "league": "NBA",
@@ -8249,8 +8317,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "OVER",
    "side_label": "over 212 (212)",
    "side_raw": "OVER",
@@ -8260,7 +8329,7 @@
     "Brooklyn Nets",
     "Detroit Pistons"
    ],
-   "units_flat": null,
+   "units_flat": 0.88,
    "x": 2.72
   },
   {
@@ -8276,6 +8345,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Brooklyn Nets at Detroit Pistons",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 212.0, \"px_event\": 1704871362, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 382,
    "league": "NBA",
@@ -8296,8 +8366,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "UNDER",
    "side_label": "under 212 (212)",
    "side_raw": "UNDER",
@@ -8307,7 +8378,7 @@
     "Brooklyn Nets",
     "Detroit Pistons"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.67
   },
   {
@@ -8349,7 +8420,7 @@
     "outcome_id": "01a27294-83a9-7840-a883-c55262c4605c"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "OVER",
    "side_label": "Over 213.5 (213.5)",
    "side_raw": "OVER",
@@ -8382,6 +8453,7 @@
    },
    "first_play": false,
    "game": "Toronto Raptors @ Charlotte Hornets",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a27264-e82d-7c22-976d-b3c1294b701c\", \"outcome_id\": \"01a27264-e82d-7c22-976d-b3ddf8afdc2b\"}",
    "lead_min": 382,
    "league": "NBA",
@@ -8400,8 +8472,9 @@
     "market_id": "01a27264-e82d-7c22-976d-b3c1294b701c",
     "outcome_id": "01a27264-e82d-7c22-976d-b3ddf8afdc2b"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "OVER",
    "side_label": "Over 211.5 (211.5)",
    "side_raw": "OVER",
@@ -8411,7 +8484,7 @@
     "Toronto Raptors",
     "Charlotte Hornets"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.12
   },
   {
@@ -8456,7 +8529,7 @@
     "market_ticker": "KXNHLGAME-26DEC14EDMMTL-MTL"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Montreal",
    "side_label": "Montreal",
    "side_raw": 1,
@@ -8503,6 +8576,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Chicago Bulls",
    "side_label": "Chicago Bulls",
    "side_raw": 1,
@@ -8521,8 +8595,8 @@
    "best_price": 0.495,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.5192,
-   "clv_cents": 1.2,
+   "close_price": 0.5238,
+   "clv_cents": 1.6,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": null,
@@ -8740,8 +8814,9 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNHLGAME-26DEC14FLAPHI-FLA"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Florida",
    "side_label": "Florida",
    "side_raw": 0,
@@ -8751,7 +8826,7 @@
     "Florida",
     "Philadelphia"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.1
   },
   {
@@ -8880,6 +8955,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Golden State Warriors",
    "side_label": "Golden State Warriors",
    "side_raw": 0,
@@ -8926,6 +9002,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Memphis Grizzlies",
    "side_label": "Memphis Grizzlies",
    "side_raw": 1,
@@ -8951,6 +9028,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Philadelphia 76ers at Orlando Magic",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704871300, \"px_market\": 219, \"side\": \"0\"}",
    "lead_min": 403,
    "league": "NBA",
@@ -8971,8 +9049,9 @@
     "px_market": 219,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Philadelphia 76ers",
    "side_label": "Philadelphia 76ers",
    "side_raw": 0,
@@ -8982,7 +9061,7 @@
     "Philadelphia 76ers",
     "Orlando Magic"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.88
   },
   {
@@ -9019,7 +9098,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "OVER",
    "side_label": "over 215 (215)",
    "side_raw": "OVER",
@@ -9066,7 +9145,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "UNDER",
    "side_label": "under 215 (215)",
    "side_raw": "UNDER",
@@ -9205,6 +9284,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Dallas Mavericks",
    "side_label": "Dallas Mavericks",
    "side_raw": 1,
@@ -9251,6 +9331,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Miami Heat",
    "side_label": "Miami Heat -8.5 (-8.5)",
    "side_raw": 0,
@@ -9297,6 +9378,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Chicago Bulls",
    "side_label": "Chicago Bulls +8.5 (+8.5)",
    "side_raw": 1,
@@ -9351,7 +9433,7 @@
     "market_ticker": "KXNHLGAME-26DEC14EDMMTL-EDM"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Edmonton",
    "side_label": "Edmonton",
    "side_raw": 0,
@@ -9377,6 +9459,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Brooklyn Nets at Detroit Pistons",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704871362, \"px_market\": 219, \"side\": \"1\"}",
    "lead_min": 423,
    "league": "NBA",
@@ -9397,8 +9480,9 @@
     "px_market": 219,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Detroit Pistons",
    "side_label": "Detroit Pistons",
    "side_raw": 1,
@@ -9408,7 +9492,7 @@
     "Brooklyn Nets",
     "Detroit Pistons"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.03
   },
   {
@@ -9431,6 +9515,7 @@
    },
    "first_play": false,
    "game": "Brooklyn Nets @ Detroit Pistons",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a272e6-c627-7bb1-817a-563164e52273\", \"outcome_id\": \"01a272e6-c627-7bb1-817a-565c694fd3a8\"}",
    "lead_min": 430,
    "league": "NBA",
@@ -9449,8 +9534,9 @@
     "market_id": "01a272e6-c627-7bb1-817a-563164e52273",
     "outcome_id": "01a272e6-c627-7bb1-817a-565c694fd3a8"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "UNDER",
    "side_label": "Under 214.5 (214.5)",
    "side_raw": "UNDER",
@@ -9460,7 +9546,7 @@
     "Brooklyn Nets",
     "Detroit Pistons"
    ],
-   "units_flat": null,
+   "units_flat": 0.77,
    "x": 0.38
   },
   {
@@ -9522,6 +9608,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Brooklyn Nets at Detroit Pistons",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 213.0, \"px_event\": 1704871362, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 433,
    "league": "NBA",
@@ -9542,8 +9629,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "OVER",
    "side_label": "over 213 (213)",
    "side_raw": "OVER",
@@ -9553,7 +9641,7 @@
     "Brooklyn Nets",
     "Detroit Pistons"
    ],
-   "units_flat": null,
+   "units_flat": 0.97,
    "x": 7.42
   },
   {
@@ -9569,6 +9657,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Brooklyn Nets at Detroit Pistons",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 213.0, \"px_event\": 1704871362, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 433,
    "league": "NBA",
@@ -9589,8 +9678,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "UNDER",
    "side_label": "under 213 (213)",
    "side_raw": "UNDER",
@@ -9600,7 +9690,7 @@
     "Brooklyn Nets",
     "Detroit Pistons"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 12.96
   },
   {
@@ -9708,6 +9798,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Brooklyn Nets at Detroit Pistons",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 8.5, \"px_event\": 1704871362, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 443,
    "league": "NBA",
@@ -9728,8 +9819,9 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Brooklyn Nets",
    "side_label": "Brooklyn Nets +8.5 (+8.5)",
    "side_raw": 0,
@@ -9739,7 +9831,7 @@
     "Brooklyn Nets",
     "Detroit Pistons"
    ],
-   "units_flat": null,
+   "units_flat": 0.94,
    "x": 8.06
   },
   {
@@ -9755,6 +9847,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Brooklyn Nets at Detroit Pistons",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 8.5, \"px_event\": 1704871362, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 443,
    "league": "NBA",
@@ -9775,8 +9868,9 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Detroit Pistons",
    "side_label": "Detroit Pistons -8.5 (-8.5)",
    "side_raw": 1,
@@ -9786,7 +9880,7 @@
     "Brooklyn Nets",
     "Detroit Pistons"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 3.98
   },
   {
@@ -9879,6 +9973,7 @@
     "outcome_id": "01a27290-070b-78e1-b8e7-002a0b4eaf93"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Milwaukee Bucks",
    "side_label": "MIL +7.5 (-7.5)",
    "side_raw": 0,
@@ -9911,6 +10006,7 @@
    },
    "first_play": false,
    "game": "Toronto Raptors @ Charlotte Hornets",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a27264-e82d-7c22-976d-b3c1294b701c\", \"outcome_id\": \"01a27264-e82d-7c22-976d-b3e463452be8\"}",
    "lead_min": 443,
    "league": "NBA",
@@ -9929,8 +10025,9 @@
     "market_id": "01a27264-e82d-7c22-976d-b3c1294b701c",
     "outcome_id": "01a27264-e82d-7c22-976d-b3e463452be8"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "UNDER",
    "side_label": "Under 211.5 (211.5)",
    "side_raw": "UNDER",
@@ -9940,7 +10037,7 @@
     "Toronto Raptors",
     "Charlotte Hornets"
    ],
-   "units_flat": null,
+   "units_flat": 0.98,
    "x": 2.22
   },
   {
@@ -10023,6 +10120,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Miami Heat",
    "side_label": "Miami Heat",
    "side_raw": 0,
@@ -10041,8 +10139,8 @@
    "best_price": 0.5172,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.495,
-   "clv_cents": -1.7,
+   "close_price": 0.4902,
+   "clv_cents": -2.2,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": null,
@@ -10299,7 +10397,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "OVER",
    "side_label": "over 213.5 (213.5)",
    "side_raw": "OVER",
@@ -10346,7 +10444,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "UNDER",
    "side_label": "under 213.5 (213.5)",
    "side_raw": "UNDER",
@@ -10728,6 +10826,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Miami Heat",
    "side_label": "Miami Heat -7.5 (-7.5)",
    "side_raw": 0,
@@ -10774,6 +10873,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Chicago Bulls",
    "side_label": "Chicago Bulls +7.5 (+7.5)",
    "side_raw": 1,
@@ -10820,7 +10920,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "OVER",
    "side_label": "over 215 (215)",
    "side_raw": "OVER",
@@ -10867,7 +10967,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "UNDER",
    "side_label": "under 215 (215)",
    "side_raw": "UNDER",
@@ -11225,6 +11325,7 @@
     "outcome_id": "01a27296-6e16-7ad0-8113-ef7f189e174a"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Chicago Bulls",
    "side_label": "CHI +7.5 (7.5)",
    "side_raw": 1,
@@ -11363,7 +11464,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Boston Celtics",
    "side_label": "Boston Celtics",
    "side_raw": 1,
@@ -11389,6 +11490,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Florida Panthers at Philadelphia Flyers",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704871144, \"px_market\": 406, \"side\": \"0\"}",
    "lead_min": 453,
    "league": "NHL",
@@ -11409,8 +11511,9 @@
     "px_market": 406,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Florida Panthers",
    "side_label": "Florida Panthers",
    "side_raw": 0,
@@ -11420,7 +11523,7 @@
     "Florida Panthers",
     "Philadelphia Flyers"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.22
   },
   {
@@ -11595,7 +11698,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Montreal Canadiens",
    "side_label": "Montreal Canadiens",
    "side_raw": 1,
@@ -11621,6 +11724,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Florida Panthers at Philadelphia Flyers",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704871144, \"px_market\": 406, \"side\": \"1\"}",
    "lead_min": 460,
    "league": "NHL",
@@ -11641,8 +11745,9 @@
     "px_market": 406,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Philadelphia Flyers",
    "side_label": "Philadelphia Flyers",
    "side_raw": 1,
@@ -11652,7 +11757,7 @@
     "Florida Panthers",
     "Philadelphia Flyers"
    ],
-   "units_flat": null,
+   "units_flat": 1.25,
    "x": 3.04
   },
   {
@@ -11694,7 +11799,7 @@
     "outcome_id": "01a27294-83a9-7840-a883-c5cae6e80ed2"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "UNDER",
    "side_label": "Under 215.5 (215.5)",
    "side_raw": "UNDER",
@@ -11746,7 +11851,7 @@
     "outcome_id": "01a27294-83a9-7840-a883-c5beec10d0cc"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "OVER",
    "side_label": "Over 215.5 (215.5)",
    "side_raw": "OVER",
@@ -11844,6 +11949,7 @@
     "side": "OVER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "over 233.5 (233.5)",
    "side_raw": "OVER",
@@ -11890,6 +11996,7 @@
     "side": "UNDER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "under 233.5 (233.5)",
    "side_raw": "UNDER",
@@ -12102,8 +12209,8 @@
    "best_price": 0.5219,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5146,
-   "clv_cents": -0.2,
+   "close_price": 0.5122,
+   "clv_cents": -0.5,
    "date": "2026-12-15",
    "dir": "DROP",
    "ex_stats": null,
@@ -12268,6 +12375,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Milwaukee Bucks",
    "side_label": "Milwaukee Bucks +8 (+8)",
    "side_raw": 0,
@@ -12314,6 +12422,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Dallas Mavericks",
    "side_label": "Dallas Mavericks -8 (-8)",
    "side_raw": 1,
@@ -12516,8 +12625,8 @@
    "best_price": 0.5377,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5327,
-   "clv_cents": 0.0,
+   "close_price": 0.5495,
+   "clv_cents": 1.7,
    "date": "2026-12-15",
    "dir": "DROP",
    "ex_stats": null,
@@ -12562,8 +12671,8 @@
    "best_price": 0.5076,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.4878,
-   "clv_cents": -1.5,
+   "close_price": 0.4854,
+   "clv_cents": -1.7,
    "date": "2026-12-15",
    "dir": "DROP",
    "ex_stats": null,
@@ -12622,6 +12731,7 @@
    },
    "first_play": false,
    "game": "Toronto Raptors @ Charlotte Hornets",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a27264-e82d-7c22-976d-b42b567eb027\", \"outcome_id\": \"01a27264-e82d-7c22-976d-b440a7793f03\"}",
    "lead_min": 509,
    "league": "NBA",
@@ -12640,8 +12750,9 @@
     "market_id": "01a27264-e82d-7c22-976d-b42b567eb027",
     "outcome_id": "01a27264-e82d-7c22-976d-b440a7793f03"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "UNDER",
    "side_label": "Under 213.5 (213.5)",
    "side_raw": "UNDER",
@@ -12651,7 +12762,7 @@
     "Toronto Raptors",
     "Charlotte Hornets"
    ],
-   "units_flat": null,
+   "units_flat": 0.77,
    "x": 0.36
   },
   {
@@ -12674,6 +12785,7 @@
    },
    "first_play": false,
    "game": "Toronto Raptors @ Charlotte Hornets",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a27264-e82d-7c22-976d-b42b567eb027\", \"outcome_id\": \"01a27264-e82d-7c22-976d-b43a6cfb14f4\"}",
    "lead_min": 509,
    "league": "NBA",
@@ -12692,8 +12804,9 @@
     "market_id": "01a27264-e82d-7c22-976d-b42b567eb027",
     "outcome_id": "01a27264-e82d-7c22-976d-b43a6cfb14f4"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "OVER",
    "side_label": "Over 213.5 (213.5)",
    "side_raw": "OVER",
@@ -12703,7 +12816,7 @@
     "Toronto Raptors",
     "Charlotte Hornets"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.41
   },
   {
@@ -12878,6 +12991,7 @@
     "side": "OVER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "over 232 (232)",
    "side_raw": "OVER",
@@ -12924,6 +13038,7 @@
     "side": "UNDER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "under 232 (232)",
    "side_raw": "UNDER",
@@ -12970,6 +13085,7 @@
     "side": "OVER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "over 234 (234)",
    "side_raw": "OVER",
@@ -13016,6 +13132,7 @@
     "side": "UNDER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "under 234 (234)",
    "side_raw": "UNDER",
@@ -13154,7 +13271,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "OVER",
    "side_label": "over 213.5 (213.5)",
    "side_raw": "OVER",
@@ -13279,6 +13396,7 @@
    },
    "first_play": true,
    "game": "Brooklyn Nets @ Detroit Pistons",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a272e6-c627-7bb1-817a-55d4562f5e1c\", \"outcome_id\": \"01a272e6-c627-7bb1-817a-55e5afe303da\"}",
    "lead_min": 552,
    "league": "NBA",
@@ -13297,8 +13415,9 @@
     "market_id": "01a272e6-c627-7bb1-817a-55d4562f5e1c",
     "outcome_id": "01a272e6-c627-7bb1-817a-55e5afe303da"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "OVER",
    "side_label": "Over 212.5 (212.5)",
    "side_raw": "OVER",
@@ -13308,7 +13427,7 @@
     "Brooklyn Nets",
     "Detroit Pistons"
    ],
-   "units_flat": null,
+   "units_flat": 0.94,
    "x": 0.46
   },
   {
@@ -13529,7 +13648,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Washington Wizards",
    "side_label": "Washington Wizards",
    "side_raw": 0,
@@ -13608,6 +13727,7 @@
    },
    "first_play": true,
    "game": "Brooklyn Nets @ Detroit Pistons",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a272e6-c627-7bb1-817a-55d4562f5e1c\", \"outcome_id\": \"01a272e6-c627-7bb1-817a-55f56e082f55\"}",
    "lead_min": 598,
    "league": "NBA",
@@ -13626,8 +13746,9 @@
     "market_id": "01a272e6-c627-7bb1-817a-55d4562f5e1c",
     "outcome_id": "01a272e6-c627-7bb1-817a-55f56e082f55"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "UNDER",
    "side_label": "Under 212.5 (212.5)",
    "side_raw": "UNDER",
@@ -13637,7 +13758,7 @@
     "Brooklyn Nets",
     "Detroit Pistons"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.48
   },
   {
@@ -13730,6 +13851,7 @@
     "outcome_id": "01a2728d-bb8b-7252-bb37-e91c3a57c515"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 231.5 (231.5)",
    "side_raw": "UNDER",
@@ -13781,6 +13903,7 @@
     "outcome_id": "01a2728d-bb8b-7252-bb37-e90842f53f09"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 231.5 (231.5)",
    "side_raw": "OVER",
@@ -13827,7 +13950,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Edmonton Oilers",
    "side_label": "Edmonton Oilers",
    "side_raw": 0,
@@ -14114,7 +14237,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "OVER",
    "side_label": "over 214.5 (214.5)",
    "side_raw": "OVER",
@@ -14161,7 +14284,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "UNDER",
    "side_label": "under 214.5 (214.5)",
    "side_raw": "UNDER",
@@ -14678,6 +14801,7 @@
     "side": "OVER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "over 234.5 (234.5)",
    "side_raw": "OVER",
@@ -14724,6 +14848,7 @@
     "side": "UNDER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "under 234.5 (234.5)",
    "side_raw": "UNDER",
@@ -14775,6 +14900,7 @@
     "outcome_id": "01a27296-6de5-7063-97a3-2a9b9e35b027"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 234.5 (234.5)",
    "side_raw": "OVER",
@@ -14867,6 +14993,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Miami Heat",
    "side_label": "Miami Heat -7.5 (-7.5)",
    "side_raw": 0,
@@ -14913,6 +15040,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Chicago Bulls",
    "side_label": "Chicago Bulls +7.5 (+7.5)",
    "side_raw": 1,
@@ -15189,6 +15317,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Milwaukee Bucks",
    "side_label": "Milwaukee Bucks +7 (+7)",
    "side_raw": 0,
@@ -15235,6 +15364,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Dallas Mavericks",
    "side_label": "Dallas Mavericks -7 (-7)",
    "side_raw": 1,
@@ -15281,7 +15411,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Washington Wizards",
    "side_label": "Washington Wizards +10.5 (+10.5)",
    "side_raw": 0,
@@ -15328,7 +15458,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Boston Celtics",
    "side_label": "Boston Celtics -10.5 (-10.5)",
    "side_raw": 1,
@@ -15354,6 +15484,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Brooklyn Nets at Detroit Pistons",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 8.0, \"px_event\": 1704871362, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 675,
    "league": "NBA",
@@ -15374,8 +15505,9 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Brooklyn Nets",
    "side_label": "Brooklyn Nets +8 (+8)",
    "side_raw": 0,
@@ -15385,7 +15517,7 @@
     "Brooklyn Nets",
     "Detroit Pistons"
    ],
-   "units_flat": null,
+   "units_flat": 0.97,
    "x": 0.26
   },
   {
@@ -15401,6 +15533,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Brooklyn Nets at Detroit Pistons",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 8.0, \"px_event\": 1704871362, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 675,
    "league": "NBA",
@@ -15421,8 +15554,9 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Detroit Pistons",
    "side_label": "Detroit Pistons -8 (-8)",
    "side_raw": 1,
@@ -15432,7 +15566,7 @@
     "Brooklyn Nets",
     "Detroit Pistons"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.05
   },
   {
@@ -15653,7 +15787,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Montreal Canadiens",
    "side_label": "Montreal Canadiens",
    "side_raw": 1,
@@ -15721,8 +15855,8 @@
    "best_price": 0.505,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.445,
-   "clv_cents": -6.0,
+   "close_price": 0.45,
+   "clv_cents": -5.5,
    "date": "2026-12-15",
    "dir": "DROP",
    "ex_stats": {
@@ -15800,7 +15934,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Washington Wizards",
    "side_label": "Washington Wizards",
    "side_raw": 0,
@@ -15847,7 +15981,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Boston Celtics",
    "side_label": "Boston Celtics",
    "side_raw": 1,
@@ -15899,7 +16033,7 @@
     "outcome_id": "01a27294-83a9-7840-a883-c34d4c21be82"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Boston Celtics",
    "side_label": "BOS -10.5 (-10.5)",
    "side_raw": 1,
@@ -16320,6 +16454,7 @@
    },
    "first_play": true,
    "game": "Toronto Raptors @ Charlotte Hornets",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a27264-e82d-7c22-976d-b3c1294b701c\", \"outcome_id\": \"01a27264-e82d-7c22-976d-b3ddf8afdc2b\"}",
    "lead_min": 735,
    "league": "NBA",
@@ -16338,8 +16473,9 @@
     "market_id": "01a27264-e82d-7c22-976d-b3c1294b701c",
     "outcome_id": "01a27264-e82d-7c22-976d-b3ddf8afdc2b"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "OVER",
    "side_label": "Over 211.5 (211.5)",
    "side_raw": "OVER",
@@ -16349,7 +16485,7 @@
     "Toronto Raptors",
     "Charlotte Hornets"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.31
   },
   {
@@ -16432,6 +16568,7 @@
     "side": "OVER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "over 231 (231)",
    "side_raw": "OVER",
@@ -16478,6 +16615,7 @@
     "side": "UNDER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "under 231 (231)",
    "side_raw": "UNDER",
@@ -16524,7 +16662,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "OVER",
    "side_label": "over 6 (6)",
    "side_raw": "OVER",
@@ -16571,7 +16709,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "UNDER",
    "side_label": "under 6 (6)",
    "side_raw": "UNDER",
@@ -16597,6 +16735,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Brooklyn Nets at Detroit Pistons",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 212.5, \"px_event\": 1704871362, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 738,
    "league": "NBA",
@@ -16617,8 +16756,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "OVER",
    "side_label": "over 212.5 (212.5)",
    "side_raw": "OVER",
@@ -16628,7 +16768,7 @@
     "Brooklyn Nets",
     "Detroit Pistons"
    ],
-   "units_flat": null,
+   "units_flat": 0.98,
    "x": 2.18
   },
   {
@@ -16644,6 +16784,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Brooklyn Nets at Detroit Pistons",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 212.5, \"px_event\": 1704871362, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 738,
    "league": "NBA",
@@ -16664,8 +16805,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "UNDER",
    "side_label": "under 212.5 (212.5)",
    "side_raw": "UNDER",
@@ -16675,7 +16817,7 @@
     "Brooklyn Nets",
     "Detroit Pistons"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.19
   },
   {
@@ -16835,6 +16977,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Brooklyn Nets at Detroit Pistons",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704871362, \"px_market\": 219, \"side\": \"0\"}",
    "lead_min": 738,
    "league": "NBA",
@@ -16855,8 +16998,9 @@
     "px_market": 219,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Brooklyn Nets",
    "side_label": "Brooklyn Nets",
    "side_raw": 0,
@@ -16866,7 +17010,7 @@
     "Brooklyn Nets",
     "Detroit Pistons"
    ],
-   "units_flat": null,
+   "units_flat": 2.77,
    "x": 2.0
   },
   {
@@ -16903,6 +17047,7 @@
     "side": "OVER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "over 234 (234)",
    "side_raw": "OVER",
@@ -16949,6 +17094,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Miami Heat",
    "side_label": "Miami Heat -8 (-8)",
    "side_raw": 0,
@@ -16995,6 +17141,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Chicago Bulls",
    "side_label": "Chicago Bulls +8 (+8)",
    "side_raw": 1,
@@ -17041,6 +17188,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Milwaukee Bucks",
    "side_label": "Milwaukee Bucks",
    "side_raw": 0,
@@ -17066,6 +17214,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Brooklyn Nets at Detroit Pistons",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 8.0, \"px_event\": 1704871362, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 748,
    "league": "NBA",
@@ -17086,8 +17235,9 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Brooklyn Nets",
    "side_label": "Brooklyn Nets +8 (+8)",
    "side_raw": 0,
@@ -17097,7 +17247,7 @@
     "Brooklyn Nets",
     "Detroit Pistons"
    ],
-   "units_flat": null,
+   "units_flat": 0.98,
    "x": 3.87
   },
   {
@@ -17113,6 +17263,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Brooklyn Nets at Detroit Pistons",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 8.0, \"px_event\": 1704871362, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 748,
    "league": "NBA",
@@ -17133,8 +17284,9 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Detroit Pistons",
    "side_label": "Detroit Pistons -8 (-8)",
    "side_raw": 1,
@@ -17144,7 +17296,7 @@
     "Brooklyn Nets",
     "Detroit Pistons"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 4.95
   },
   {
@@ -17218,6 +17370,7 @@
    },
    "first_play": false,
    "game": "Brooklyn Nets @ Detroit Pistons",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a272e6-c627-7bb1-817a-55d4562f5e1c\", \"outcome_id\": \"01a272e6-c627-7bb1-817a-55e5afe303da\"}",
    "lead_min": 768,
    "league": "NBA",
@@ -17236,8 +17389,9 @@
     "market_id": "01a272e6-c627-7bb1-817a-55d4562f5e1c",
     "outcome_id": "01a272e6-c627-7bb1-817a-55e5afe303da"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "OVER",
    "side_label": "Over 212.5 (212.5)",
    "side_raw": "OVER",
@@ -17247,7 +17401,7 @@
     "Brooklyn Nets",
     "Detroit Pistons"
    ],
-   "units_flat": null,
+   "units_flat": 1.0,
    "x": 2.03
   },
   {
@@ -17362,8 +17516,8 @@
     "volume": 204284.0
    },
    "ex_stats_close": {
-    "openInterest": 431303.0,
-    "volume": 448499.0
+    "openInterest": 440172.0,
+    "volume": 457368.0
    },
    "first_play": true,
    "game": "North Texas @ Buffalo",
@@ -17539,6 +17693,7 @@
     "outcome_id": "01a27296-6e16-7ad0-8113-ef81be601368"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Miami Heat",
    "side_label": "MIA -7.5 (7.5)",
    "side_raw": 0,
@@ -17590,6 +17745,7 @@
     "outcome_id": "01a27296-6e16-7ad0-8113-ef7f189e174a"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Chicago Bulls",
    "side_label": "CHI +7.5 (7.5)",
    "side_raw": 1,
@@ -17641,6 +17797,7 @@
     "outcome_id": "01a27296-6de5-7063-97a3-2aa529cd3d42"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 234.5 (234.5)",
    "side_raw": "UNDER",
@@ -17673,6 +17830,7 @@
    },
    "first_play": false,
    "game": "Toronto Raptors @ Charlotte Hornets",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a27264-e864-7003-a09c-f7fcba4688bc\", \"outcome_id\": \"01a27264-e864-7003-a09c-f8022f6275e4\"}",
    "lead_min": 825,
    "league": "NBA",
@@ -17691,8 +17849,9 @@
     "market_id": "01a27264-e864-7003-a09c-f7fcba4688bc",
     "outcome_id": "01a27264-e864-7003-a09c-f8022f6275e4"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Charlotte Hornets",
    "side_label": "CHA +1.5 (1.5)",
    "side_raw": 1,
@@ -17702,7 +17861,7 @@
     "Toronto Raptors",
     "Charlotte Hornets"
    ],
-   "units_flat": null,
+   "units_flat": 0.92,
    "x": 0.41
   },
   {
@@ -17725,6 +17884,7 @@
    },
    "first_play": true,
    "game": "Toronto Raptors @ Charlotte Hornets",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a27264-e82d-7c22-976d-b3c1294b701c\", \"outcome_id\": \"01a27264-e82d-7c22-976d-b3e463452be8\"}",
    "lead_min": 825,
    "league": "NBA",
@@ -17743,8 +17903,9 @@
     "market_id": "01a27264-e82d-7c22-976d-b3c1294b701c",
     "outcome_id": "01a27264-e82d-7c22-976d-b3e463452be8"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "UNDER",
    "side_label": "Under 211.5 (211.5)",
    "side_raw": "UNDER",
@@ -17754,7 +17915,7 @@
     "Toronto Raptors",
     "Charlotte Hornets"
    ],
-   "units_flat": null,
+   "units_flat": 0.96,
    "x": 0.48
   },
   {
@@ -17777,6 +17938,7 @@
    },
    "first_play": false,
    "game": "Brooklyn Nets @ Detroit Pistons",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a272e6-c626-77a1-bcf1-35a3071f291a\", \"outcome_id\": \"01a272e6-c626-77a1-bcf1-35ce2284c36a\"}",
    "lead_min": 825,
    "league": "NBA",
@@ -17795,8 +17957,9 @@
     "market_id": "01a272e6-c626-77a1-bcf1-35a3071f291a",
     "outcome_id": "01a272e6-c626-77a1-bcf1-35ce2284c36a"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Brooklyn Nets",
    "side_label": "BKN +8.5 (-8.5)",
    "side_raw": 0,
@@ -17806,7 +17969,7 @@
     "Brooklyn Nets",
     "Detroit Pistons"
    ],
-   "units_flat": null,
+   "units_flat": 0.92,
    "x": 0.47
   },
   {
@@ -17950,6 +18113,7 @@
     "outcome_id": "01a27290-070b-78e1-b8e7-002a0b4eaf93"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Milwaukee Bucks",
    "side_label": "MIL +7.5 (-7.5)",
    "side_raw": 0,
@@ -18022,8 +18186,8 @@
    "best_price": 0.685,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.645,
-   "clv_cents": -4.0,
+   "close_price": 0.65,
+   "clv_cents": -3.5,
    "date": "2026-12-15",
    "dir": "DROP",
    "ex_stats": {
@@ -18203,7 +18367,7 @@
     "outcome_id": "01a27294-83a9-7840-a883-c5947b98ee38"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "UNDER",
    "side_label": "Under 214.5 (214.5)",
    "side_raw": "UNDER",
@@ -18255,7 +18419,7 @@
     "outcome_id": "01a27294-83a9-7840-a883-c589c6bdaade"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "OVER",
    "side_label": "Over 214.5 (214.5)",
    "side_raw": "OVER",
@@ -18288,6 +18452,7 @@
    },
    "first_play": false,
    "game": "Toronto Raptors @ Charlotte Hornets",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a27264-e864-7003-a09c-f7fcba4688bc\", \"outcome_id\": \"01a27264-e864-7003-a09c-f81cfb661aa8\"}",
    "lead_min": 885,
    "league": "NBA",
@@ -18306,8 +18471,9 @@
     "market_id": "01a27264-e864-7003-a09c-f7fcba4688bc",
     "outcome_id": "01a27264-e864-7003-a09c-f81cfb661aa8"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Toronto Raptors",
    "side_label": "TOR -1.5 (1.5)",
    "side_raw": 0,
@@ -18317,7 +18483,7 @@
     "Toronto Raptors",
     "Charlotte Hornets"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.46
   },
   {
@@ -18359,7 +18525,7 @@
     "outcome_id": "01a27294-83a9-7840-a883-c34d4c21be82"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Boston Celtics",
    "side_label": "BOS -10.5 (-10.5)",
    "side_raw": 1,
@@ -18406,6 +18572,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Milwaukee Bucks",
    "side_label": "Milwaukee Bucks +7 (+7)",
    "side_raw": 0,
@@ -18452,6 +18619,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Dallas Mavericks",
    "side_label": "Dallas Mavericks -7 (-7)",
    "side_raw": 1,
@@ -18609,7 +18777,7 @@
     "outcome_id": "01a27294-83a9-7840-a883-c5947b98ee38"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "UNDER",
    "side_label": "Under 214.5 (214.5)",
    "side_raw": "UNDER",
@@ -18661,7 +18829,7 @@
     "outcome_id": "01a27294-83a9-7840-a883-c589c6bdaade"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "OVER",
    "side_label": "Over 214.5 (214.5)",
    "side_raw": "OVER",
@@ -19131,7 +19299,7 @@
     "market_ticker": "KXNBASPREAD-26DEC14WASBOS-BOS11"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Washington",
    "side_label": "NOT Boston wins by over 10.5 points",
    "side_raw": 0,
@@ -19185,7 +19353,7 @@
     "market_ticker": "KXNBASPREAD-26DEC14WASBOS-BOS11"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Boston",
    "side_label": "Boston wins by over 10.5 points",
    "side_raw": 1,
@@ -19457,6 +19625,7 @@
     "market_ticker": "KXNBATOTAL-26DEC14MIACHI-236"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "NOT Over 235.5 points",
    "side_raw": "UNDER",
@@ -19510,6 +19679,7 @@
     "market_ticker": "KXNBATOTAL-26DEC14MIACHI-236"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 235.5 points",
    "side_raw": "OVER",
@@ -19607,7 +19777,7 @@
     "outcome_id": "01a27294-83a9-7840-a883-c353c2845946"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Washington Wizards",
    "side_label": "WAS +10.5 (-10.5)",
    "side_raw": 0,
@@ -20021,6 +20191,7 @@
     "market_ticker": "KXNBATOTAL-26DEC14MILDAL-232"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "NOT Over 231.5 points",
    "side_raw": "UNDER",
@@ -20075,6 +20246,7 @@
     "market_ticker": "KXNBATOTAL-26DEC14MILDAL-232"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 231.5 points",
    "side_raw": "OVER",
@@ -20128,6 +20300,7 @@
     "market_ticker": "KXNBATOTAL-26DEC14MIACHI-234"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "NOT Over 233.5 points",
    "side_raw": "UNDER",
@@ -20181,6 +20354,7 @@
     "market_ticker": "KXNBATOTAL-26DEC14MIACHI-234"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 233.5 points",
    "side_raw": "OVER",
@@ -20235,6 +20409,7 @@
     "market_ticker": "KXNBASPREAD-26DEC14MILDAL-DAL8"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Milwaukee",
    "side_label": "NOT Dallas wins by over 7.5 points",
    "side_raw": 0,
@@ -20289,6 +20464,7 @@
     "market_ticker": "KXNBASPREAD-26DEC14MILDAL-DAL8"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Dallas",
    "side_label": "Dallas wins by over 7.5 points",
    "side_raw": 1,
@@ -20342,6 +20518,7 @@
     "market_ticker": "KXNBASPREAD-26DEC14MIACHI-MIA8"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Chicago",
    "side_label": "NOT Miami wins by over 7.5 points",
    "side_raw": 1,
@@ -20395,6 +20572,7 @@
     "market_ticker": "KXNBASPREAD-26DEC14MIACHI-MIA8"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Miami",
    "side_label": "Miami wins by over 7.5 points",
    "side_raw": 0,
@@ -20536,6 +20714,7 @@
    },
    "first_play": false,
    "game": "Toronto Raptors @ Charlotte Hornets",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a27264-e864-7003-a09c-f7fcba4688bc\", \"outcome_id\": \"01a27264-e864-7003-a09c-f81cfb661aa8\"}",
    "lead_min": 1084,
    "league": "NBA",
@@ -20554,8 +20733,9 @@
     "market_id": "01a27264-e864-7003-a09c-f7fcba4688bc",
     "outcome_id": "01a27264-e864-7003-a09c-f81cfb661aa8"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Toronto Raptors",
    "side_label": "TOR -1.5 (1.5)",
    "side_raw": 0,
@@ -20565,7 +20745,7 @@
     "Toronto Raptors",
     "Charlotte Hornets"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 5.78
   },
   {
@@ -20588,6 +20768,7 @@
    },
    "first_play": false,
    "game": "Toronto Raptors @ Charlotte Hornets",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a27264-e864-7003-a09c-f7fcba4688bc\", \"outcome_id\": \"01a27264-e864-7003-a09c-f8022f6275e4\"}",
    "lead_min": 1084,
    "league": "NBA",
@@ -20606,8 +20787,9 @@
     "market_id": "01a27264-e864-7003-a09c-f7fcba4688bc",
     "outcome_id": "01a27264-e864-7003-a09c-f8022f6275e4"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Charlotte Hornets",
    "side_label": "CHA +1.5 (1.5)",
    "side_raw": 1,
@@ -20617,7 +20799,7 @@
     "Toronto Raptors",
     "Charlotte Hornets"
    ],
-   "units_flat": null,
+   "units_flat": 1.0,
    "x": 4.94
   },
   {
@@ -20640,6 +20822,7 @@
    },
    "first_play": true,
    "game": "Toronto Raptors @ Charlotte Hornets",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a27264-e82d-7c22-976d-b39e34b46b64\", \"outcome_id\": \"01a27264-e82d-7c22-976d-b3bb69b2c0a3\"}",
    "lead_min": 1089,
    "league": "NBA",
@@ -20658,8 +20841,9 @@
     "market_id": "01a27264-e82d-7c22-976d-b39e34b46b64",
     "outcome_id": "01a27264-e82d-7c22-976d-b3bb69b2c0a3"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "UNDER",
    "side_label": "Under 210.5 (210.5)",
    "side_raw": "UNDER",
@@ -20669,7 +20853,7 @@
     "Toronto Raptors",
     "Charlotte Hornets"
    ],
-   "units_flat": null,
+   "units_flat": 1.0,
    "x": 4.84
   },
   {
@@ -20692,6 +20876,7 @@
    },
    "first_play": true,
    "game": "Toronto Raptors @ Charlotte Hornets",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a27264-e82d-7c22-976d-b39e34b46b64\", \"outcome_id\": \"01a27264-e82d-7c22-976d-b3a5c776aca0\"}",
    "lead_min": 1089,
    "league": "NBA",
@@ -20710,8 +20895,9 @@
     "market_id": "01a27264-e82d-7c22-976d-b39e34b46b64",
     "outcome_id": "01a27264-e82d-7c22-976d-b3a5c776aca0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "OVER",
    "side_label": "Over 210.5 (210.5)",
    "side_raw": "OVER",
@@ -20721,7 +20907,7 @@
     "Toronto Raptors",
     "Charlotte Hornets"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 7.26
   },
   {
@@ -20758,7 +20944,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Edmonton Oilers",
    "side_label": "Edmonton Oilers",
    "side_raw": 0,
@@ -20784,6 +20970,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Florida Panthers at Philadelphia Flyers",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 6.0, \"px_event\": 1704871144, \"px_market\": 412, \"side\": \"OVER\"}",
    "lead_min": 1129,
    "league": "NHL",
@@ -20804,8 +20991,9 @@
     "px_market": 412,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "P",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "OVER",
    "side_label": "over 6 (6)",
    "side_raw": "OVER",
@@ -20815,7 +21003,7 @@
     "Florida Panthers",
     "Philadelphia Flyers"
    ],
-   "units_flat": null,
+   "units_flat": 0.0,
    "x": 2.58
   },
   {
@@ -20831,6 +21019,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Florida Panthers at Philadelphia Flyers",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 6.0, \"px_event\": 1704871144, \"px_market\": 412, \"side\": \"UNDER\"}",
    "lead_min": 1129,
    "league": "NHL",
@@ -20851,8 +21040,9 @@
     "px_market": 412,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "P",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "UNDER",
    "side_label": "under 6 (6)",
    "side_raw": "UNDER",
@@ -20862,7 +21052,7 @@
     "Florida Panthers",
     "Philadelphia Flyers"
    ],
-   "units_flat": null,
+   "units_flat": 0.0,
    "x": 2.52
   },
   {
@@ -20907,6 +21097,7 @@
     "market_ticker": "KXNBAGAME-26DEC14MILDAL-MIL"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Milwaukee",
    "side_label": "Milwaukee",
    "side_raw": 0,
@@ -20990,6 +21181,7 @@
    },
    "first_play": true,
    "game": "Philadelphia 76ers @ Orlando Magic",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a271b6-4668-7f53-85f3-622be8cff567\", \"outcome_id\": \"01a271b6-4668-7f53-85f3-6235523596af\"}",
    "lead_min": 1168,
    "league": "NBA",
@@ -21008,8 +21200,9 @@
     "market_id": "01a271b6-4668-7f53-85f3-622be8cff567",
     "outcome_id": "01a271b6-4668-7f53-85f3-6235523596af"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "OVER",
    "side_label": "Over 210.5 (210.5)",
    "side_raw": "OVER",
@@ -21019,7 +21212,7 @@
     "Philadelphia 76ers",
     "Orlando Magic"
    ],
-   "units_flat": null,
+   "units_flat": 0.98,
    "x": 0.36
   },
   {
@@ -21061,6 +21254,7 @@
     "outcome_id": "01a27208-a827-7a53-bec9-9686b5a4db91"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Memphis Grizzlies",
    "side_label": "MEM +1.5 (1.5)",
    "side_raw": 1,
@@ -21112,6 +21306,7 @@
     "outcome_id": "01a27207-fb4d-7413-88d1-bcb7871e82e3"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 224.5 (224.5)",
    "side_raw": "UNDER",
@@ -21163,6 +21358,7 @@
     "outcome_id": "01a27207-fb4d-7413-88d1-bcaebf55c2d7"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 224.5 (224.5)",
    "side_raw": "OVER",
@@ -21214,6 +21410,7 @@
     "outcome_id": "01a27208-a827-7a53-bec9-9690a751cdb2"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Golden State Warriors",
    "side_label": "GSW -1.5 (1.5)",
    "side_raw": 0,
@@ -21265,7 +21462,7 @@
     "outcome_id": "01a267bd-b0cb-78d2-bf5d-41f3c4ddd685"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "UNDER",
    "side_label": "Under 6.5 (6.5)",
    "side_raw": "UNDER",
@@ -21317,7 +21514,7 @@
     "outcome_id": "01a267bd-b0cb-78d2-bf5d-41e25754c37e"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "OVER",
    "side_label": "Over 6.5 (6.5)",
    "side_raw": "OVER",
@@ -21350,6 +21547,7 @@
    },
    "first_play": false,
    "game": "Philadelphia 76ers @ Orlando Magic",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a271b6-4669-7140-8f88-e0e87a66a7fb\", \"outcome_id\": \"01a271b6-4669-7140-8f88-e10cfb601a4e\"}",
    "lead_min": 1179,
    "league": "NBA",
@@ -21368,8 +21566,9 @@
     "market_id": "01a271b6-4669-7140-8f88-e0e87a66a7fb",
     "outcome_id": "01a271b6-4669-7140-8f88-e10cfb601a4e"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Philadelphia 76ers",
    "side_label": "PHI -2.5 (2.5)",
    "side_raw": 0,
@@ -21379,7 +21578,7 @@
     "Philadelphia 76ers",
     "Orlando Magic"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.34
   },
   {
@@ -21402,6 +21601,7 @@
    },
    "first_play": false,
    "game": "Philadelphia 76ers @ Orlando Magic",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a271b6-4669-7140-8f88-e0e87a66a7fb\", \"outcome_id\": \"01a271b6-4669-7140-8f88-e0f1e5597a31\"}",
    "lead_min": 1179,
    "league": "NBA",
@@ -21420,8 +21620,9 @@
     "market_id": "01a271b6-4669-7140-8f88-e0e87a66a7fb",
     "outcome_id": "01a271b6-4669-7140-8f88-e0f1e5597a31"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Orlando Magic",
    "side_label": "ORL +2.5 (2.5)",
    "side_raw": 1,
@@ -21431,7 +21632,7 @@
     "Philadelphia 76ers",
     "Orlando Magic"
    ],
-   "units_flat": null,
+   "units_flat": 0.94,
    "x": 0.39
   },
   {
@@ -21454,6 +21655,7 @@
    },
    "first_play": true,
    "game": "Philadelphia 76ers @ Orlando Magic",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a271b6-4668-7f53-85f3-622be8cff567\", \"outcome_id\": \"01a271b6-4668-7f53-85f3-624f1a47c153\"}",
    "lead_min": 1179,
    "league": "NBA",
@@ -21472,8 +21674,9 @@
     "market_id": "01a271b6-4668-7f53-85f3-622be8cff567",
     "outcome_id": "01a271b6-4668-7f53-85f3-624f1a47c153"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "UNDER",
    "side_label": "Under 210.5 (210.5)",
    "side_raw": "UNDER",
@@ -21483,7 +21686,7 @@
     "Philadelphia 76ers",
     "Orlando Magic"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.32
   },
   {
@@ -21614,6 +21817,7 @@
    },
    "first_play": false,
    "game": "Florida Panthers @ Philadelphia Flyers",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a267a2-2dab-7a02-88f7-210031171614\", \"outcome_id\": \"01a267a2-2dab-7a02-88f7-21126e196c24\"}",
    "lead_min": 1189,
    "league": "NHL",
@@ -21632,8 +21836,9 @@
     "market_id": "01a267a2-2dab-7a02-88f7-210031171614",
     "outcome_id": "01a267a2-2dab-7a02-88f7-21126e196c24"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Philadelphia Flyers",
    "side_label": "PHI +1.5 (1.5)",
    "side_raw": 1,
@@ -21643,7 +21848,7 @@
     "Florida Panthers",
     "Philadelphia Flyers"
    ],
-   "units_flat": null,
+   "units_flat": 0.48,
    "x": 0.48
   },
   {
@@ -21687,6 +21892,7 @@
     "market_ticker": "KXNBASPREAD-26DEC14GSWMEM-GSW2"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Memphis",
    "side_label": "NOT Golden State wins by over 1.5 points",
    "side_raw": 1,
@@ -21740,6 +21946,7 @@
     "market_ticker": "KXNBASPREAD-26DEC14GSWMEM-GSW2"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Golden State",
    "side_label": "Golden State wins by over 1.5 points",
    "side_raw": 0,
@@ -21793,6 +22000,7 @@
     "market_ticker": "KXNBATOTAL-26DEC14GSWMEM-225"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "NOT Over 224.5 points",
    "side_raw": "UNDER",
@@ -21846,6 +22054,7 @@
     "market_ticker": "KXNBATOTAL-26DEC14GSWMEM-225"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 224.5 points",
    "side_raw": "OVER",
@@ -21946,7 +22155,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "OVER",
    "side_label": "over 6 (6)",
    "side_raw": "OVER",
@@ -21993,7 +22202,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "UNDER",
    "side_label": "under 6 (6)",
    "side_raw": "UNDER",
@@ -22138,7 +22347,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "OVER",
    "side_label": "over 6.5 (6.5)",
    "side_raw": "OVER",
@@ -22185,7 +22394,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "UNDER",
    "side_label": "under 6.5 (6.5)",
    "side_raw": "UNDER",
@@ -22211,6 +22420,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Florida Panthers at Philadelphia Flyers",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 5.5, \"px_event\": 1704871144, \"px_market\": 412, \"side\": \"OVER\"}",
    "lead_min": 1228,
    "league": "NHL",
@@ -22231,8 +22441,9 @@
     "px_market": 412,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "OVER",
    "side_label": "over 5.5 (5.5)",
    "side_raw": "OVER",
@@ -22242,7 +22453,7 @@
     "Florida Panthers",
     "Philadelphia Flyers"
    ],
-   "units_flat": null,
+   "units_flat": 0.85,
    "x": 25.13
   },
   {
@@ -22258,6 +22469,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Florida Panthers at Philadelphia Flyers",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 5.5, \"px_event\": 1704871144, \"px_market\": 412, \"side\": \"UNDER\"}",
    "lead_min": 1228,
    "league": "NHL",
@@ -22278,8 +22490,9 @@
     "px_market": 412,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "UNDER",
    "side_label": "under 5.5 (5.5)",
    "side_raw": "UNDER",
@@ -22289,7 +22502,7 @@
     "Florida Panthers",
     "Philadelphia Flyers"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 19.47
   },
   {
@@ -22305,6 +22518,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Florida Panthers at Philadelphia Flyers",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704871144, \"px_market\": 406, \"side\": \"0\"}",
    "lead_min": 1228,
    "league": "NHL",
@@ -22325,8 +22539,9 @@
     "px_market": 406,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Florida Panthers",
    "side_label": "Florida Panthers",
    "side_raw": 0,
@@ -22336,7 +22551,7 @@
     "Florida Panthers",
     "Philadelphia Flyers"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.28
   },
   {
@@ -22352,6 +22567,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Florida Panthers at Philadelphia Flyers",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704871144, \"px_market\": 406, \"side\": \"1\"}",
    "lead_min": 1228,
    "league": "NHL",
@@ -22372,8 +22588,9 @@
     "px_market": 406,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Philadelphia Flyers",
    "side_label": "Philadelphia Flyers",
    "side_raw": 1,
@@ -22383,7 +22600,7 @@
     "Florida Panthers",
     "Philadelphia Flyers"
    ],
-   "units_flat": null,
+   "units_flat": 1.27,
    "x": 0.26
   },
   {
@@ -22494,6 +22711,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Florida Panthers at Philadelphia Flyers",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 6.0, \"px_event\": 1704871144, \"px_market\": 412, \"side\": \"OVER\"}",
    "lead_min": 1235,
    "league": "NHL",
@@ -22514,8 +22732,9 @@
     "px_market": 412,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "P",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "OVER",
    "side_label": "over 6 (6)",
    "side_raw": "OVER",
@@ -22525,7 +22744,7 @@
     "Florida Panthers",
     "Philadelphia Flyers"
    ],
-   "units_flat": null,
+   "units_flat": 0.0,
    "x": 0.26
   },
   {
@@ -22541,6 +22760,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Florida Panthers at Philadelphia Flyers",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 6.0, \"px_event\": 1704871144, \"px_market\": 412, \"side\": \"UNDER\"}",
    "lead_min": 1235,
    "league": "NHL",
@@ -22561,8 +22781,9 @@
     "px_market": 412,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "P",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "UNDER",
    "side_label": "under 6 (6)",
    "side_raw": "UNDER",
@@ -22572,7 +22793,7 @@
     "Florida Panthers",
     "Philadelphia Flyers"
    ],
-   "units_flat": null,
+   "units_flat": 0.0,
    "x": 0.4
   },
   {
@@ -22588,6 +22809,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Philadelphia 76ers at Orlando Magic",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704871300, \"px_market\": 219, \"side\": \"0\"}",
    "lead_min": 1238,
    "league": "NBA",
@@ -22608,8 +22830,9 @@
     "px_market": 219,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Philadelphia 76ers",
    "side_label": "Philadelphia 76ers",
    "side_raw": 0,
@@ -22619,7 +22842,7 @@
     "Philadelphia 76ers",
     "Orlando Magic"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.41
   },
   {
@@ -23025,6 +23248,7 @@
     "market_ticker": "KXNBAGAME-26DEC14GSWMEM-GSW"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Golden State",
    "side_label": "Golden State",
    "side_raw": 0,
@@ -23232,7 +23456,7 @@
     "market_ticker": "KXNHLSPREAD-26DEC14EDMMTL-MTL2"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Edmonton",
    "side_label": "NOT Montreal wins by over 1.5 goals",
    "side_raw": 0,
@@ -23287,7 +23511,7 @@
     "market_ticker": "KXNHLSPREAD-26DEC14EDMMTL-MTL2"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Montreal",
    "side_label": "Montreal wins by over 1.5 goals",
    "side_raw": 1,
@@ -23339,7 +23563,7 @@
     "outcome_id": "01a267bd-e86a-7141-ae1a-5b0a647de96a"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Washington Wizards",
    "side_label": "WAS (0)",
    "side_raw": 0,
@@ -23391,7 +23615,7 @@
     "outcome_id": "01a267a2-4046-7982-8f82-b78d0998b1a8"
    },
    "result": null,
-   "settle_tries": 11,
+   "settle_tries": 12,
    "side": "Brooklyn Nets",
    "side_label": "BKN (0)",
    "side_raw": 0,
@@ -23443,7 +23667,7 @@
     "outcome_id": "01a267a2-40e5-7570-bde5-d8fb3e822b1e"
    },
    "result": null,
-   "settle_tries": 11,
+   "settle_tries": 12,
    "side": "Toronto Raptors",
    "side_label": "TOR (0)",
    "side_raw": 0,
@@ -23476,6 +23700,7 @@
    },
    "first_play": true,
    "game": "Philadelphia 76ers @ Orlando Magic",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a267a2-409b-71f3-a41d-c8aeb2e74b48\", \"outcome_id\": \"01a267a2-409b-71f3-a41d-c8b7adec12c0\"}",
    "lead_min": 1465,
    "league": "NBA",
@@ -23494,8 +23719,9 @@
     "market_id": "01a267a2-409b-71f3-a41d-c8aeb2e74b48",
     "outcome_id": "01a267a2-409b-71f3-a41d-c8b7adec12c0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Orlando Magic",
    "side_label": "ORL (0)",
    "side_raw": 1,
@@ -23505,7 +23731,7 @@
     "Philadelphia 76ers",
     "Orlando Magic"
    ],
-   "units_flat": null,
+   "units_flat": 1.27,
    "x": 2.1
   },
   {
@@ -23528,6 +23754,7 @@
    },
    "first_play": true,
    "game": "Philadelphia 76ers @ Orlando Magic",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a267a2-409b-71f3-a41d-c8aeb2e74b48\", \"outcome_id\": \"01a267a2-409b-71f3-a41d-c8cee2acb8e1\"}",
    "lead_min": 1478,
    "league": "NBA",
@@ -23546,8 +23773,9 @@
     "market_id": "01a267a2-409b-71f3-a41d-c8aeb2e74b48",
     "outcome_id": "01a267a2-409b-71f3-a41d-c8cee2acb8e1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Philadelphia 76ers",
    "side_label": "PHI (0)",
    "side_raw": 0,
@@ -23557,7 +23785,7 @@
     "Philadelphia 76ers",
     "Orlando Magic"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.1
   },
   {
@@ -24188,7 +24416,7 @@
     "market_ticker": "KXNHLTOTAL-26DEC14EDMMTL-7"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "OVER",
    "side_label": "Over 6.5 goals scored",
    "side_raw": "OVER",
@@ -24243,7 +24471,7 @@
     "market_ticker": "KXNHLTOTAL-26DEC14EDMMTL-7"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "UNDER",
    "side_label": "NOT Over 6.5 goals scored",
    "side_raw": "UNDER",
@@ -24816,8 +25044,9 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNHLGAME-26DEC14FLAPHI-PHI"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Philadelphia",
    "side_label": "Philadelphia",
    "side_raw": 1,
@@ -24827,7 +25056,7 @@
     "Florida",
     "Philadelphia"
    ],
-   "units_flat": null,
+   "units_flat": 1.27,
    "x": 2.0
   },
   {
@@ -24871,8 +25100,9 @@
     "kalshi_side": "no",
     "market_ticker": "KXNHLTOTAL-26DEC14FLAPHI-6"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "UNDER",
    "side_label": "NOT Over 5.5 goals scored",
    "side_raw": "UNDER",
@@ -24882,7 +25112,7 @@
     "Florida",
     "Philadelphia"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.35
   },
   {
@@ -24926,8 +25156,9 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNHLTOTAL-26DEC14FLAPHI-6"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "OVER",
    "side_label": "Over 5.5 goals scored",
    "side_raw": "OVER",
@@ -24937,7 +25168,7 @@
     "Florida",
     "Philadelphia"
    ],
-   "units_flat": null,
+   "units_flat": 0.85,
    "x": 2.45
   },
   {
@@ -26504,7 +26735,7 @@
     "outcome_id": "01a267bd-b0cb-78d2-bf5d-41f3c4ddd685"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "UNDER",
    "side_label": "Under 6.5 (6.5)",
    "side_raw": "UNDER",
@@ -26556,7 +26787,7 @@
     "outcome_id": "01a267bd-b0cb-78d2-bf5d-41e25754c37e"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "OVER",
    "side_label": "Over 6.5 (6.5)",
    "side_raw": "OVER",
@@ -26663,8 +26894,9 @@
     "kalshi_side": "no",
     "market_ticker": "KXNHLSPREAD-26DEC14FLAPHI-FLA2"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Philadelphia",
    "side_label": "NOT Florida wins by over 1.5 goals",
    "side_raw": 1,
@@ -26674,7 +26906,7 @@
     "Florida",
     "Philadelphia"
    ],
-   "units_flat": null,
+   "units_flat": 0.47,
    "x": 2.25
   },
   {
@@ -26984,8 +27216,9 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNHLSPREAD-26DEC14FLAPHI-FLA2"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Florida",
    "side_label": "Florida wins by over 1.5 goals",
    "side_raw": 0,
@@ -26995,7 +27228,7 @@
     "Florida",
     "Philadelphia"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.9
   },
   {
@@ -27589,7 +27822,7 @@
     "outcome_id": "01a267bd-b0cb-78d2-bf5d-44c79b42c41f"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "UNDER",
    "side_label": "Under 5.5 (5.5)",
    "side_raw": "UNDER",
@@ -27641,7 +27874,7 @@
     "outcome_id": "01a267bd-b0cb-78d2-bf5d-44bb0f896b10"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "OVER",
    "side_label": "Over 5.5 (5.5)",
    "side_raw": "OVER",
@@ -27796,7 +28029,7 @@
     "outcome_id": "01a267bd-e86a-7141-ae1a-5af2542c75d7"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Boston Celtics",
    "side_label": "BOS (0)",
    "side_raw": 1,
@@ -27948,7 +28181,7 @@
     "outcome_id": "01a267a2-4046-7982-8f82-b7700372e480"
    },
    "result": null,
-   "settle_tries": 11,
+   "settle_tries": 12,
    "side": "Detroit Pistons",
    "side_label": "DET (0)",
    "side_raw": 1,
@@ -28300,7 +28533,7 @@
     "outcome_id": "01a267bd-b0cb-78d2-bf5d-418931cd1598"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Montreal Canadiens",
    "side_label": "MTL -1.5 (-1.5)",
    "side_raw": 1,
@@ -28333,6 +28566,7 @@
    },
    "first_play": false,
    "game": "Florida Panthers @ Philadelphia Flyers",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a267a2-2dab-7a02-88f7-210031171614\", \"outcome_id\": \"01a267a2-2dab-7a02-88f7-21126e196c24\"}",
    "lead_min": 1937,
    "league": "NHL",
@@ -28351,8 +28585,9 @@
     "market_id": "01a267a2-2dab-7a02-88f7-210031171614",
     "outcome_id": "01a267a2-2dab-7a02-88f7-21126e196c24"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Philadelphia Flyers",
    "side_label": "PHI +1.5 (1.5)",
    "side_raw": 1,
@@ -28362,7 +28597,7 @@
     "Florida Panthers",
     "Philadelphia Flyers"
    ],
-   "units_flat": null,
+   "units_flat": 0.48,
    "x": 7.2
   },
   {
@@ -28385,6 +28620,7 @@
    },
    "first_play": false,
    "game": "Florida Panthers @ Philadelphia Flyers",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a267a2-2dab-7a02-88f7-2130e614959f\", \"outcome_id\": \"01a267a2-2dab-7a02-88f7-2156d1549ded\"}",
    "lead_min": 1937,
    "league": "NHL",
@@ -28403,8 +28639,9 @@
     "market_id": "01a267a2-2dab-7a02-88f7-2130e614959f",
     "outcome_id": "01a267a2-2dab-7a02-88f7-2156d1549ded"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "UNDER",
    "side_label": "Under 5.5 (5.5)",
    "side_raw": "UNDER",
@@ -28414,7 +28651,7 @@
     "Florida Panthers",
     "Philadelphia Flyers"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 3.47
   },
   {
@@ -28672,7 +28909,7 @@
     "outcome_id": "01a267bd-b0cb-78d2-bf5d-418931cd1598"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Montreal Canadiens",
    "side_label": "MTL -1.5 (-1.5)",
    "side_raw": 1,
@@ -28906,6 +29143,7 @@
    },
    "first_play": true,
    "game": "Florida Panthers @ Philadelphia Flyers",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a267a2-2dab-7a02-88f7-2130e614959f\", \"outcome_id\": \"01a267a2-2dab-7a02-88f7-2147da0a65ff\"}",
    "lead_min": 1968,
    "league": "NHL",
@@ -28924,8 +29162,9 @@
     "market_id": "01a267a2-2dab-7a02-88f7-2130e614959f",
     "outcome_id": "01a267a2-2dab-7a02-88f7-2147da0a65ff"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "OVER",
    "side_label": "Over 5.5 (5.5)",
    "side_raw": "OVER",
@@ -28935,7 +29174,7 @@
     "Florida Panthers",
     "Philadelphia Flyers"
    ],
-   "units_flat": null,
+   "units_flat": 0.82,
    "x": 2.68
   },
   {
@@ -30194,6 +30433,7 @@
    },
    "first_play": false,
    "game": "Florida Panthers @ Philadelphia Flyers",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a267a2-2dab-7a02-88f7-210031171614\", \"outcome_id\": \"01a267a2-2dab-7a02-88f7-2126cb9a36ff\"}",
    "lead_min": 2015,
    "league": "NHL",
@@ -30212,8 +30452,9 @@
     "market_id": "01a267a2-2dab-7a02-88f7-210031171614",
     "outcome_id": "01a267a2-2dab-7a02-88f7-2126cb9a36ff"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Florida Panthers",
    "side_label": "FLA -1.5 (1.5)",
    "side_raw": 0,
@@ -30223,7 +30464,7 @@
     "Florida Panthers",
     "Philadelphia Flyers"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.23
   },
   {
@@ -30246,6 +30487,7 @@
    },
    "first_play": false,
    "game": "Florida Panthers @ Philadelphia Flyers",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a267a2-2dab-7a02-88f7-2160fa88c9ec\", \"outcome_id\": \"01a267a2-2dab-7a02-88f7-21877030516b\"}",
    "lead_min": 2015,
    "league": "NHL",
@@ -30264,8 +30506,9 @@
     "market_id": "01a267a2-2dab-7a02-88f7-2160fa88c9ec",
     "outcome_id": "01a267a2-2dab-7a02-88f7-21877030516b"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Florida Panthers",
    "side_label": "FLA (0)",
    "side_raw": 0,
@@ -30275,7 +30518,7 @@
     "Florida Panthers",
     "Philadelphia Flyers"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.43
   },
   {
@@ -32498,7 +32741,7 @@
     "outcome_id": "01a267bd-e86a-7141-ae1a-5b0a647de96a"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Washington Wizards",
    "side_label": "WAS (0)",
    "side_raw": 0,
@@ -32550,7 +32793,7 @@
     "outcome_id": "01a267bd-e86a-7141-ae1a-5af2542c75d7"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Boston Celtics",
    "side_label": "BOS (0)",
    "side_raw": 1,
@@ -32602,7 +32845,7 @@
     "outcome_id": "01a267a2-4046-7982-8f82-b78d0998b1a8"
    },
    "result": null,
-   "settle_tries": 11,
+   "settle_tries": 12,
    "side": "Brooklyn Nets",
    "side_label": "BKN (0)",
    "side_raw": 0,
@@ -32654,7 +32897,7 @@
     "outcome_id": "01a267a2-4046-7982-8f82-b7700372e480"
    },
    "result": null,
-   "settle_tries": 11,
+   "settle_tries": 12,
    "side": "Detroit Pistons",
    "side_label": "DET (0)",
    "side_raw": 1,
@@ -32706,7 +32949,7 @@
     "outcome_id": "01a267a2-40e5-7570-bde5-d8fb3e822b1e"
    },
    "result": null,
-   "settle_tries": 11,
+   "settle_tries": 12,
    "side": "Toronto Raptors",
    "side_label": "TOR (0)",
    "side_raw": 0,
@@ -32758,7 +33001,7 @@
     "outcome_id": "01a267a2-40e5-7570-bde5-d8e1ed07f5ee"
    },
    "result": null,
-   "settle_tries": 11,
+   "settle_tries": 12,
    "side": "Charlotte Hornets",
    "side_label": "CHA (0)",
    "side_raw": 1,
@@ -32791,6 +33034,7 @@
    },
    "first_play": true,
    "game": "Florida Panthers @ Philadelphia Flyers",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a267a2-2dab-7a02-88f7-210031171614\", \"outcome_id\": \"01a267a2-2dab-7a02-88f7-2126cb9a36ff\"}",
    "lead_min": 2098,
    "league": "NHL",
@@ -32809,8 +33053,9 @@
     "market_id": "01a267a2-2dab-7a02-88f7-210031171614",
     "outcome_id": "01a267a2-2dab-7a02-88f7-2126cb9a36ff"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Florida Panthers",
    "side_label": "FLA -1.5 (1.5)",
    "side_raw": 0,
@@ -32820,7 +33065,7 @@
     "Florida Panthers",
     "Philadelphia Flyers"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.28
   },
   {
@@ -32843,6 +33088,7 @@
    },
    "first_play": true,
    "game": "Florida Panthers @ Philadelphia Flyers",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a267a2-2dab-7a02-88f7-2130e614959f\", \"outcome_id\": \"01a267a2-2dab-7a02-88f7-2147da0a65ff\"}",
    "lead_min": 2098,
    "league": "NHL",
@@ -32861,8 +33107,9 @@
     "market_id": "01a267a2-2dab-7a02-88f7-2130e614959f",
     "outcome_id": "01a267a2-2dab-7a02-88f7-2147da0a65ff"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "OVER",
    "side_label": "Over 5.5 (5.5)",
    "side_raw": "OVER",
@@ -32872,7 +33119,7 @@
     "Florida Panthers",
     "Philadelphia Flyers"
    ],
-   "units_flat": null,
+   "units_flat": 0.82,
    "x": 0.29
   },
   {
@@ -33346,7 +33593,7 @@
     "outcome_id": "01a267a2-409b-71f3-a41d-c8b7adec12c0"
    },
    "result": null,
-   "settle_tries": 11,
+   "settle_tries": 12,
    "side": "Orlando Magic",
    "side_label": "ORL (0)",
    "side_raw": 1,
@@ -33398,7 +33645,7 @@
     "outcome_id": "01a267bd-b0cb-78d2-bf5d-44c79b42c41f"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "UNDER",
    "side_label": "Under 5.5 (5.5)",
    "side_raw": "UNDER",
@@ -33450,7 +33697,7 @@
     "outcome_id": "01a267bd-b0cb-78d2-bf5d-44bb0f896b10"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "OVER",
    "side_label": "Over 5.5 (5.5)",
    "side_raw": "OVER",
@@ -33607,7 +33854,7 @@
     "outcome_id": "01a267a2-409b-71f3-a41d-c8cee2acb8e1"
    },
    "result": null,
-   "settle_tries": 11,
+   "settle_tries": 12,
    "side": "Philadelphia 76ers",
    "side_label": "PHI (0)",
    "side_raw": 0,
@@ -33748,6 +33995,7 @@
    },
    "first_play": true,
    "game": "Florida Panthers @ Philadelphia Flyers",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a267a2-2dab-7a02-88f7-2130e614959f\", \"outcome_id\": \"01a267a2-2dab-7a02-88f7-2156d1549ded\"}",
    "lead_min": 2158,
    "league": "NHL",
@@ -33766,8 +34014,9 @@
     "market_id": "01a267a2-2dab-7a02-88f7-2130e614959f",
     "outcome_id": "01a267a2-2dab-7a02-88f7-2156d1549ded"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "UNDER",
    "side_label": "Under 5.5 (5.5)",
    "side_raw": "UNDER",
@@ -33777,7 +34026,7 @@
     "Florida Panthers",
     "Philadelphia Flyers"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.31
   },
   {
@@ -34278,7 +34527,7 @@
     "outcome_id": "01a267bd-b0cb-78d2-bf5d-41c026a7ec0e"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Edmonton Oilers",
    "side_label": "EDM (0)",
    "side_raw": 0,
@@ -34311,6 +34560,7 @@
    },
    "first_play": true,
    "game": "Florida Panthers @ Philadelphia Flyers",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a267a2-2dab-7a02-88f7-2160fa88c9ec\", \"outcome_id\": \"01a267a2-2dab-7a02-88f7-21877030516b\"}",
    "lead_min": 2208,
    "league": "NHL",
@@ -34329,8 +34579,9 @@
     "market_id": "01a267a2-2dab-7a02-88f7-2160fa88c9ec",
     "outcome_id": "01a267a2-2dab-7a02-88f7-21877030516b"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Florida Panthers",
    "side_label": "FLA (0)",
    "side_raw": 0,
@@ -34340,7 +34591,7 @@
     "Florida Panthers",
     "Philadelphia Flyers"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.13
   },
   {
@@ -34538,7 +34789,7 @@
     "outcome_id": "01a267bd-b0cb-78d2-bf5d-41bd2392243e"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Montreal Canadiens",
    "side_label": "MTL (0)",
    "side_raw": 1,
@@ -34571,6 +34822,7 @@
    },
    "first_play": true,
    "game": "Florida Panthers @ Philadelphia Flyers",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a267a2-2dab-7a02-88f7-2160fa88c9ec\", \"outcome_id\": \"01a267a2-2dab-7a02-88f7-217118db8de8\"}",
    "lead_min": 2238,
    "league": "NHL",
@@ -34589,8 +34841,9 @@
     "market_id": "01a267a2-2dab-7a02-88f7-2160fa88c9ec",
     "outcome_id": "01a267a2-2dab-7a02-88f7-217118db8de8"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Philadelphia Flyers",
    "side_label": "PHI (0)",
    "side_raw": 1,
@@ -34600,7 +34853,7 @@
     "Florida Panthers",
     "Philadelphia Flyers"
    ],
-   "units_flat": null,
+   "units_flat": 1.25,
    "x": 2.41
   },
   {
@@ -34791,7 +35044,7 @@
     "outcome_id": "01a267bd-b0cb-78d2-bf5d-41bd2392243e"
    },
    "result": null,
-   "settle_tries": 6,
+   "settle_tries": 7,
    "side": "Montreal Canadiens",
    "side_label": "MTL (0)",
    "side_raw": 1,
@@ -34824,6 +35077,7 @@
    },
    "first_play": true,
    "game": "Florida Panthers @ Philadelphia Flyers",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a267a2-2dab-7a02-88f7-2160fa88c9ec\", \"outcome_id\": \"01a267a2-2dab-7a02-88f7-217118db8de8\"}",
    "lead_min": 2265,
    "league": "NHL",
@@ -34842,8 +35096,9 @@
     "market_id": "01a267a2-2dab-7a02-88f7-2160fa88c9ec",
     "outcome_id": "01a267a2-2dab-7a02-88f7-217118db8de8"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "Philadelphia Flyers",
    "side_label": "PHI (0)",
    "side_raw": 1,
@@ -34853,7 +35108,7 @@
     "Florida Panthers",
     "Philadelphia Flyers"
    ],
-   "units_flat": null,
+   "units_flat": 1.24,
    "x": 0.49
   },
   {
@@ -36160,7 +36415,7 @@
     "outcome_id": "01a267a2-40e5-7570-bde5-d8e1ed07f5ee"
    },
    "result": null,
-   "settle_tries": 11,
+   "settle_tries": 12,
    "side": "Charlotte Hornets",
    "side_label": "CHA (0)",
    "side_raw": 1,
@@ -36444,6 +36699,7 @@
    },
    "first_play": true,
    "game": "Florida Panthers @ Philadelphia Flyers",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a267a2-2dab-7a02-88f7-234b24f242e2\", \"outcome_id\": \"01a267a2-2dab-7a02-88f7-236e58362364\"}",
    "lead_min": 2395,
    "league": "NHL",
@@ -36462,8 +36718,9 @@
     "market_id": "01a267a2-2dab-7a02-88f7-234b24f242e2",
     "outcome_id": "01a267a2-2dab-7a02-88f7-236e58362364"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-15T03:00:05Z",
    "side": "UNDER",
    "side_label": "Under 6.5 (6.5)",
    "side_raw": "UNDER",
@@ -36473,7 +36730,7 @@
     "Florida Panthers",
     "Philadelphia Flyers"
    ],
-   "units_flat": null,
+   "units_flat": 0.62,
    "x": 2.01
   },
   {
