@@ -1,19 +1,19 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 15, 12:10 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 9.
+Updated Tue Dec 15, 12:20 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 7.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 846-478 (-23.74u flat) | rule met: 228-140
+**Record:** 847-479 (-23.73u flat) | rule met: 229-140
 
-**Fade (paper, betting against the print):** 453-811 (+34.88u flat, after fees)
+**Fade (paper, betting against the print):** 454-812 (+34.81u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 14 6:30PM | NCAAB | Charleston vs Belmont | moneyline: Charleston | kalshi | $56k | -108 |  |  | +0.0c |  | L |
-| Dec 14 6:10PM | NCAAB | Arizona St. vs Oregon St.: Point Total | total: NOT Over 156.5 points | kalshi | $27k | -104 |  | ❌ | -3.0c |  | pending |
+| Dec 14 6:10PM | NCAAB | Arizona St. vs Oregon St.: Point Total | total: NOT Over 156.5 points | kalshi | $27k | -104 |  | ❌ | -3.0c |  | L |
 | Dec 14 6:00PM | NCAAB | Towson vs Howard | moneyline: Howard | kalshi | $32k | -100 |  |  | +0.0c |  | L |
-| Dec 14 6:00PM | NCAAB | Arizona St. vs Oregon St. | moneyline: Oregon St. | kalshi | $30k | +104 | ✅ prophetx |  | +0.0c |  | pending |
+| Dec 14 6:00PM | NCAAB | Arizona St. vs Oregon St. | moneyline: Oregon St. | kalshi | $30k | +104 | ✅ prophetx |  | +0.0c |  | W |
 | Dec 14 10:30AM | NCAAB | Queens University vs Sacred Heart: Spread | spread: NOT Queens University wins by over 7.5 points | kalshi | $38k | -122 |  |  | +1.0c |  | W |
 | Dec 14 9:30AM | NCAAB | Northwestern State @ UT Martin | moneyline: UTM (0) | novig | $26k | -413 |  |  | +0.0c |  | W |
 | Dec 14 9:30AM | NCAAB | Queens University @ Sacred Heart | moneyline: QUOC (0) | novig | $31k | -239 |  |  | +1.5c |  | W |
