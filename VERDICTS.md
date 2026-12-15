@@ -1,6 +1,6 @@
 # VERDICTS
 
-Official weekly review, 2026-12-15 10:58 UTC. Units only - no dollars in this repo. Rules: the approved Nov 29 specification with Peter's Dec 9 amendment - ROI decides, economic CLV is reported three ways (vs Pinnacle's close, venue-adjusted, vs the exchange's close) and blocks nothing (verdict_core.py).
+Official weekly review, 2026-12-15 11:23 UTC. Units only - no dollars in this repo. Rules: the approved Nov 29 specification with Peter's Dec 9 amendment - ROI decides, economic CLV is reported three ways (vs Pinnacle's close, venue-adjusted, vs the exchange's close) and blocks nothing (verdict_core.py).
 
 ```
 VERDICTS - approved Nov 29 specification, Dec 9 amendment: ROI decides (OFFICIAL, Monday review)
