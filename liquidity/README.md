@@ -1,39 +1,39 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 14, 11:11 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 30.
+Updated Mon Dec 14, 11:15 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 20.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 2816-2202 (-65.32u flat) | rule met: 1699-1311
+**Record:** 2822-2206 (-64.60u flat) | rule met: 1703-1315
 
-**Fade (paper, betting against the print):** 1936-2543 (-198.31u flat, after fees)
+**Fade (paper, betting against the print):** 1940-2549 (-200.46u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 14 10:45PM | NBA | Denver vs Portland | moneyline: Portland | kalshi | $28k | +108 |  |  | +0.0c |  | pending |
 | Dec 14 8:25PM | NBA | San Antonio vs Cleveland | moneyline: San Antonio | kalshi | $43k | -203 |  |  | -2.0c |  | pending |
-| Dec 14 7:55PM | NFL | Pittsburgh Steelers at Jacksonville Jaguars | spread: Pittsburgh Steelers +5.5 (+5.5) | prophetx | $39k | -100 | ✅ kalshi |  | +0.0c | yes | pending |
+| Dec 14 7:55PM | NFL | Pittsburgh Steelers at Jacksonville Jaguars | spread: Pittsburgh Steelers +5.5 (+5.5) | prophetx | $39k | -100 | ✅ kalshi |  | +0.0c | yes | L |
 | Dec 14 7:50PM | NBA | New York vs Houston: Total Points | total: NOT Over 215.5 points | kalshi | $47k | -104 | ✅ novig,prophetx | ❌ | +1.0c |  | L |
 | Dec 14 7:50PM | NBA | Minnesota vs Utah | moneyline: Minnesota | kalshi | $171k | -213 | ✅ novig,prophetx | ✅ | -2.0c | yes | pending |
-| Dec 14 7:32PM | NFL | Pittsburgh Steelers @ Jacksonville Jaguars | spread: JAX -5.5 (-5.5) | novig | $43k | -104 |  |  | +0.0c |  | pending |
+| Dec 14 7:32PM | NFL | Pittsburgh Steelers @ Jacksonville Jaguars | spread: JAX -5.5 (-5.5) | novig | $43k | -104 |  |  | +0.0c |  | W |
 | Dec 14 7:25PM | NBA | Washington Wizards at Boston Celtics | spread: Washington Wizards +7.5 (+7.5) | prophetx | $47k | -100 |  | ✅ | +0.0c |  | L |
 | Dec 14 7:15PM | NFL | Pittsburgh vs Jacksonville: Total Points | total: NOT Over 37.5 points | kalshi | $139k | -104 | ✅ novig,prophetx |  | +1.0c | yes | W |
 | Dec 14 6:55PM | NBA | Milwaukee Bucks @ Dallas Mavericks | total: Under 231.5 (231.5) | novig | $31k | +104 |  |  | +1.0c | yes | W |
 | Dec 14 6:55PM | NHL | Edmonton vs Montreal: Spread | spread: NOT Montreal wins by over 1.5 goals | kalshi | $70k | -223 | ✅ novig |  | +0.0c | yes | L |
 | Dec 14 6:42PM | NHL | Florida Panthers @ Philadelphia Flyers | moneyline: FLA (0) | novig | $26k | -117 |  |  | +0.5c |  | L |
 | Dec 14 6:42PM | NHL | Edmonton vs Montreal: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $34k | -127 | ✅ novig |  | +4.0c | yes | W |
-| Dec 14 6:05PM | NFL | Pittsburgh Steelers at Jacksonville Jaguars | total: under 37.5 (37.5) | prophetx | $115k | -101 | ✅ kalshi,novig |  | +1.9c |  | pending |
-| Dec 14 6:05PM | NFL | Pittsburgh Steelers at Jacksonville Jaguars | moneyline: Jacksonville Jaguars | prophetx | $172k | -240 | ✅ kalshi,novig |  | -0.4c |  | pending |
+| Dec 14 6:05PM | NFL | Pittsburgh Steelers at Jacksonville Jaguars | total: under 37.5 (37.5) | prophetx | $115k | -101 | ✅ kalshi,novig |  | +1.9c |  | W |
+| Dec 14 6:05PM | NFL | Pittsburgh Steelers at Jacksonville Jaguars | moneyline: Jacksonville Jaguars | prophetx | $172k | -240 | ✅ kalshi,novig |  | -0.4c |  | W |
 | Dec 14 5:55PM | NBA | Milwaukee Bucks @ Dallas Mavericks | spread: DAL -7.5 (-7.5) | novig | $28k | +106 |  |  | +1.0c | yes | W |
 | Dec 14 5:25PM | NBA | Miami vs Chicago: Spread | spread: NOT Miami wins by over 8.5 points | kalshi | $30k | -100 | ✅ prophetx | ❌ | +0.0c |  | W |
-| Dec 14 5:15PM | NFL | Pittsburgh Steelers at Jacksonville Jaguars | total: over 37.5 (37.5) | prophetx | $30k | -104 | ✅ kalshi |  | -2.7c | yes | pending |
+| Dec 14 5:15PM | NFL | Pittsburgh Steelers at Jacksonville Jaguars | total: over 37.5 (37.5) | prophetx | $30k | -104 | ✅ kalshi |  | -2.7c | yes | L |
 | Dec 14 4:55PM | NBA | New Orleans Pelicans at Los Angeles Lakers | spread: New Orleans Pelicans +7.5 (+7.5) | prophetx | $32k | -104 |  | ❌ | +0.0c | yes | pending |
 | Dec 14 4:25PM | NBA | Washington vs Boston: Spread | spread: Boston wins by over 8.5 points | kalshi | $39k | +104 |  | ❌ | -1.0c |  | W |
-| Dec 14 4:00PM | NFL | Pittsburgh Steelers @ Jacksonville Jaguars | total: Under 37.5 (37.5) | novig | $32k | -100 | ✅ prophetx |  | +2.0c | yes | pending |
+| Dec 14 4:00PM | NFL | Pittsburgh Steelers @ Jacksonville Jaguars | total: Under 37.5 (37.5) | novig | $32k | -100 | ✅ prophetx |  | +2.0c | yes | W |
 | Dec 14 4:00PM | NBA | Toronto vs Charlotte | moneyline: Charlotte | kalshi | $247k | -100 |  | ✅ | +1.0c |  | W |
 | Dec 14 3:10PM | NHL | Vancouver vs San Jose: Total Goals | total: Over 6.5 goals scored | kalshi | $28k | -138 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 14 2:50PM | NFL | Pittsburgh vs Jacksonville: Spread | spread: NOT Jacksonville wins by over 5.5 points | kalshi | $625k | +104 | ✅ novig |  | +1.0c | yes | L |
-| Dec 14 2:48PM | NFL | Pittsburgh Steelers @ Jacksonville Jaguars | spread: PIT +5.5 (-5.5) | novig | $29k | +106 | ✅ kalshi |  | +1.0c | yes | pending |
+| Dec 14 2:48PM | NFL | Pittsburgh Steelers @ Jacksonville Jaguars | spread: PIT +5.5 (-5.5) | novig | $29k | +106 | ✅ kalshi |  | +1.0c | yes | L |
 | Dec 14 2:43PM | NHL | Vancouver vs San Jose | moneyline: San Jose | kalshi | $56k | -194 | ✅ prophetx |  | +0.0c | yes | pending |
 | Dec 14 2:38PM | NHL | Florida vs Philadelphia: Total Goals | total: NOT Over 5.5 goals scored | kalshi | $29k | +113 | ✅ novig | ✅ | -1.0c | yes | L |
 | Dec 14 2:33PM | NHL | Edmonton vs Montreal | moneyline: Montreal | kalshi | $100k | -108 | ✅ novig |  | +1.0c | yes | W |
@@ -104,7 +104,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 13 12:17PM | NHL | Boston vs Carolina: Spread | spread: Carolina wins by over 2.5 goals | kalshi | $26k | +117 |  |  | +1.0c |  | W |
 | Dec 13 12:17PM | NFL | Tennessee vs Detroit: Spread | spread: Detroit wins by over 9.5 points | kalshi | $111k | -104 | ✅ novig,prophetx | ❌ | +1.0c | yes | L |
 | Dec 13 12:11PM | NFL | Chicago Bears at Miami Dolphins | spread: Miami Dolphins +16.5 (+16.5) | prophetx | $58k | +101 | ✅ kalshi |  | +0.3c | yes | W |
-| Dec 13 12:11PM | NFL | Pittsburgh Steelers @ Jacksonville Jaguars | spread: PIT +6.5 (-6.5) | novig | $38k | +102 | ✅ kalshi,prophetx |  | +3.0c | yes | pending |
+| Dec 13 12:11PM | NFL | Pittsburgh Steelers @ Jacksonville Jaguars | spread: PIT +6.5 (-6.5) | novig | $38k | +102 | ✅ kalshi,prophetx |  | +3.0c | yes | L |
 | Dec 13 11:51AM | NFL | Denver Broncos at New York Jets | moneyline: Denver Broncos | prophetx | $48k | -162 | ✅ kalshi,novig | ✅ | +0.6c |  | W |
 | Dec 13 11:31AM | NFL | Indianapolis Colts @ Philadelphia Eagles | total: Over 41.5 (41.5) | novig | $30k | -106 |  |  | -1.5c |  | L |
 | Dec 13 11:24AM | NFL | Tennessee Titans @ Detroit Lions | spread: TEN +9.5 (-9.5) | novig | $44k | -102 |  | ✅ | -1.5c | yes | W |
@@ -133,7 +133,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 13 8:15AM | NFL | Los Angeles R vs San Francisco: Spread | spread: NOT San Francisco wins by over 5.5 points | kalshi | $113k | -104 | ✅ novig |  | +1.0c | yes | L |
 | Dec 13 6:21AM | NHL | Tampa Bay vs St. Louis | moneyline: Tampa Bay | kalshi | $27k | -117 | ✅ novig |  | +1.0c |  | W |
 | Dec 13 5:45AM | NFL | Tampa Bay vs Baltimore: Total Points | total: Over 43.5 points | kalshi | $42k | -104 | ✅ prophetx |  | +0.0c |  | W |
-| Dec 13 5:11AM | NFL | Pittsburgh Steelers @ Jacksonville Jaguars | moneyline: JAX (0) | novig | $33k | -270 | ✅ kalshi,prophetx |  | -3.0c | yes | pending |
+| Dec 13 5:11AM | NFL | Pittsburgh Steelers @ Jacksonville Jaguars | moneyline: JAX (0) | novig | $33k | -270 | ✅ kalshi,prophetx |  | -3.0c | yes | W |
 | Dec 13 3:53AM | NFL | Pittsburgh vs Jacksonville | moneyline: Jacksonville | kalshi | $230k | -270 | ✅ novig,prophetx |  | -3.0c | yes | W |
 | Dec 13 3:34AM | NFL | Chicago Bears @ Miami Dolphins | spread: MIA +16.5 (16.5) | novig | $31k | +106 |  |  | +1.5c | yes | W |
 | Dec 13 3:11AM | NFL | Kansas City Chiefs at Cincinnati Bengals | moneyline: Cincinnati Bengals | prophetx | $30k | +127 |  |  | +2.0c | yes | W |
@@ -144,7 +144,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 13 1:34AM | NBA | Houston Rockets @ Chicago Bulls | moneyline: HOU (0) | novig | $27k | -413 | ✅ kalshi |  | -2.0c | yes | L |
 | Dec 13 1:31AM | NFL | New York G vs Seattle: Spread | spread: NOT Seattle wins by over 9.5 points | kalshi | $107k | -108 |  |  | -3.0c | yes | L |
 | Dec 13 1:24AM | NBA | Toronto Raptors @ Oklahoma City Thunder | moneyline: OKC (0) | novig | $45k | -167 | ✅ kalshi |  | -3.0c |  | W |
-| Dec 13 1:02AM | NFL | Pittsburgh Steelers @ Jacksonville Jaguars | spread: JAX -6.5 (-6.5) | novig | $28k | -104 |  |  | -3.0c | yes | pending |
+| Dec 13 1:02AM | NFL | Pittsburgh Steelers @ Jacksonville Jaguars | spread: JAX -6.5 (-6.5) | novig | $28k | -104 |  |  | -3.0c | yes | W |
 | Dec 13 12:55AM | NFL | New York Giants @ Seattle Seahawks | spread: NYG +9.5 (-9.5) | novig | $37k | -104 | ✅ kalshi |  | -1.5c | yes | L |
 | Dec 13 12:32AM | NBA | Los Angeles Clippers @ San Antonio Spurs | moneyline: SAS (0) | novig | $32k | -233 | ✅ kalshi |  | +9.5c | yes | W |
 | Dec 13 12:15AM | NFL | Los Angeles C vs Las Vegas: Spread | spread: NOT Las Vegas wins by over 3.5 points | kalshi | $95k | -122 | ✅ novig |  | +0.0c |  | W |
