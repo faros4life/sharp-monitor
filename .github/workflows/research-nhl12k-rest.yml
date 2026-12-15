@@ -27,6 +27,7 @@ jobs:
         env:
           MODE: ${{ inputs.mode }}
           ACTUAL: ${{ inputs.actual }}
+          DBG: "1"
           OH_RUN_CAP: ${{ inputs.run_cap }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}

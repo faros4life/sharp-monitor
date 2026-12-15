@@ -101,6 +101,10 @@ def kalshi_market(teams, start, side_team, point):
     return None, None, None
 
 
+if os.environ.get("DBG"):
+    for m in kmk[:4]:
+        print("DBG kmk", m["t"], m["ev"], repr(m.get("label")), m.get("strike"), m.get("start"), repr(m.get("title")), m.get("result"))
+    print("DBG ev_teams", list(ev_teams.items())[:3], "n", len(ev_teams))
 rows = K.feed()
 ml = sorted([x for x in rows if str(x.get("league")).upper() == "NHL" and x.get("market") == "moneyline"],
             key=lambda x: x["alerted_utc"])
@@ -199,6 +203,8 @@ for d, team, line, price in act:
     if not g:
         print(f"  {d} {team} {line:+g} {price:+g}: game not found - CLV unknown"); continue
     x = g[0]
+    if os.environ.get("DBG"):
+        print("DBG actual", team, d, "->", x.get("game"), x.get("teams"), x.get("start_utc"))
     s0 = ex.iso_t(x["start_utc"]).timestamp()
     sn = snap_at(int((s0 - 300) // 600 * 600))
     xx, names = RM.match_event(sn, {"teams": tuple(x["teams"]), "start": s0}, "NHL")
