@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 14, 8:05 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 68.
+Updated Mon Dec 14, 8:10 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 68.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,8 +10,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 14 7:55PM | NFL | Pittsburgh Steelers at Jacksonville Jaguars | spread: Pittsburgh Steelers +5.5 (+5.5) | prophetx | $39k | -100 | ✅ kalshi |  | -0.3c | yes | pending |
-| Dec 14 7:50PM | NBA | New York vs Houston: Total Points | total: NOT Over 215.5 points | kalshi | $47k | -104 | ✅ novig,prophetx | ❌ | +0.0c |  | pending |
+| Dec 14 7:55PM | NFL | Pittsburgh Steelers at Jacksonville Jaguars | spread: Pittsburgh Steelers +5.5 (+5.5) | prophetx | $39k | -100 | ✅ kalshi |  | +0.0c | yes | pending |
+| Dec 14 7:50PM | NBA | New York vs Houston: Total Points | total: NOT Over 215.5 points | kalshi | $47k | -104 | ✅ novig,prophetx | ❌ | +1.0c |  | pending |
 | Dec 14 7:50PM | NBA | Minnesota vs Utah | moneyline: Minnesota | kalshi | $171k | -213 | ✅ novig,prophetx | ✅ | +0.0c | yes | pending |
 | Dec 14 7:32PM | NFL | Pittsburgh Steelers @ Jacksonville Jaguars | spread: JAX -5.5 (-5.5) | novig | $43k | -104 |  |  | +0.0c |  | pending |
 | Dec 14 7:25PM | NBA | Washington Wizards at Boston Celtics | spread: Washington Wizards +7.5 (+7.5) | prophetx | $47k | -100 |  | ✅ | +0.0c |  | pending |
@@ -20,11 +20,11 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 14 6:55PM | NHL | Edmonton vs Montreal: Spread | spread: NOT Montreal wins by over 1.5 goals | kalshi | $70k | -223 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 14 6:42PM | NHL | Florida Panthers @ Philadelphia Flyers | moneyline: FLA (0) | novig | $26k | -117 |  |  | +0.5c |  | pending |
 | Dec 14 6:42PM | NHL | Edmonton vs Montreal: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $34k | -127 | ✅ novig |  | +4.0c | yes | pending |
-| Dec 14 6:05PM | NFL | Pittsburgh Steelers at Jacksonville Jaguars | total: under 37.5 (37.5) | prophetx | $115k | -101 | ✅ kalshi,novig |  | +1.7c |  | pending |
+| Dec 14 6:05PM | NFL | Pittsburgh Steelers at Jacksonville Jaguars | total: under 37.5 (37.5) | prophetx | $115k | -101 | ✅ kalshi,novig |  | +1.9c |  | pending |
 | Dec 14 6:05PM | NFL | Pittsburgh Steelers at Jacksonville Jaguars | moneyline: Jacksonville Jaguars | prophetx | $172k | -240 | ✅ kalshi,novig |  | -0.4c |  | pending |
 | Dec 14 5:55PM | NBA | Milwaukee Bucks @ Dallas Mavericks | spread: DAL -7.5 (-7.5) | novig | $28k | +106 |  |  | +1.0c | yes | pending |
-| Dec 14 5:25PM | NBA | Miami vs Chicago: Spread | spread: NOT Miami wins by over 8.5 points | kalshi | $30k | -100 | ✅ prophetx | ❌ | +0.0c |  | pending |
-| Dec 14 5:15PM | NFL | Pittsburgh Steelers at Jacksonville Jaguars | total: over 37.5 (37.5) | prophetx | $30k | -104 | ✅ kalshi |  | -2.4c | yes | pending |
+| Dec 14 5:25PM | NBA | Miami vs Chicago: Spread | spread: NOT Miami wins by over 8.5 points | kalshi | $30k | -100 | ✅ prophetx | ❌ | +0.0c | yes | pending |
+| Dec 14 5:15PM | NFL | Pittsburgh Steelers at Jacksonville Jaguars | total: over 37.5 (37.5) | prophetx | $30k | -104 | ✅ kalshi |  | -2.7c | yes | pending |
 | Dec 14 4:55PM | NBA | New Orleans Pelicans at Los Angeles Lakers | spread: New Orleans Pelicans +7.5 (+7.5) | prophetx | $32k | -104 |  | ❌ | -1.0c |  | pending |
 | Dec 14 4:25PM | NBA | Washington vs Boston: Spread | spread: Boston wins by over 8.5 points | kalshi | $39k | +104 |  | ❌ | -1.0c |  | pending |
 | Dec 14 4:00PM | NFL | Pittsburgh Steelers @ Jacksonville Jaguars | total: Under 37.5 (37.5) | novig | $32k | -100 | ✅ prophetx |  | +2.0c | yes | pending |
