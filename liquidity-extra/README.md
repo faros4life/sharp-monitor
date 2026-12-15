@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 15, 1:10 AM ET. This run: 0 new, 0 not confirmed, 3 pending. Open alerts: 7.
+Updated Tue Dec 15, 1:20 AM ET. This run: 3 new, 0 not confirmed, 1 pending. Open alerts: 10.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,9 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 15 1:20AM | NCAAB | Siena vs Monmouth | moneyline: Siena | kalshi | $28k | -245 |  |  | +0.0c |  | pending |
+| Dec 15 1:20AM | NCAAB | Northern Kentucky vs East Tennessee St. | moneyline: East Tennessee St. | kalshi | $27k | -300 |  |  | +0.0c |  | pending |
+| Dec 15 1:20AM | NCAAB | Delaware vs Duquesne | moneyline: Duquesne | kalshi | $28k | -335 |  |  | +0.0c |  | pending |
 | Dec 14 6:30PM | NCAAB | Charleston vs Belmont | moneyline: Charleston | kalshi | $56k | -108 |  |  | +0.0c |  | L |
 | Dec 14 6:10PM | NCAAB | Arizona St. vs Oregon St.: Point Total | total: NOT Over 156.5 points | kalshi | $27k | -104 |  | ❌ | -3.0c |  | L |
 | Dec 14 6:00PM | NCAAB | Towson vs Howard | moneyline: Howard | kalshi | $32k | -100 |  |  | +0.0c |  | L |
@@ -207,6 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 5 5:00PM | NCAAB | Boise St. vs Wichita St. | moneyline: Wichita St. | kalshi | $52k | -186 | ✅ novig | ❌ | +1.0c |  | W |
 | Dec 5 4:10PM | NCAAB | UT Rio Grande Valley vs New Orleans | moneyline: UT Rio Grande Valley | kalshi | $32k | -144 |  |  | +0.0c |  | W |
 | Dec 5 4:10PM | NCAAB | SMU vs DePaul | moneyline: DePaul | kalshi | $143k | -285 | ✅ novig |  | +0.0c |  | L |
-| Dec 5 4:10PM | NCAAB | South Dakota vs San Francisco | moneyline: San Francisco | kalshi | $43k | -355 | ✅ novig |  | +0.0c |  | W |
-| Dec 5 4:10PM | NCAAB | Long Beach St. vs Cal State Fullerton | moneyline: Cal State Fullerton | kalshi | $54k | -335 | ✅ novig |  | +0.0c |  | L |
-| Dec 5 4:10PM | NCAAB | Bethune-Cookman vs Marshall | moneyline: Marshall | kalshi | $31k | -257 |  |  | +1.0c |  | W |
