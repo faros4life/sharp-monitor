@@ -1,6 +1,51 @@
 {
  "moves": [
   {
+   "alerted_utc": "2026-12-15T22:40:20Z",
+   "bar": true,
+   "best_price": 0.5175,
+   "best_price_book": "kalshi",
+   "book": "kalshi",
+   "close_price": 0.5,
+   "clv_cents": 0.0,
+   "date": "2026-12-16",
+   "dir": "RAISE",
+   "ex_stats": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 0.0
+   },
+   "first_play": true,
+   "game": "Reinhardt vs Jacksonville St.: Spread",
+   "key": "kalshi|{\"kalshi_side\": \"no\", \"market_ticker\": \"KXNCAAMBSPREAD-26DEC16REINJVST-JVST41\"}",
+   "lead_min": 1280,
+   "league": "NCAAB",
+   "league_x": 0.04,
+   "line": 40.5,
+   "market": "spread",
+   "normal_4h": 95,
+   "now": 1138,
+   "other_side_now": 504,
+   "paper_only": true,
+   "price": 0.5,
+   "price_american": -100,
+   "ref": {
+    "kalshi_side": "no",
+    "market_ticker": "KXNCAAMBSPREAD-26DEC16REINJVST-JVST41"
+   },
+   "result": null,
+   "side": "Reinhardt",
+   "side_label": "NOT Jacksonville St. wins by over 40.5 points",
+   "side_raw": 0,
+   "start_utc": "2026-12-16T20:00:00Z",
+   "teams": [
+    "Reinhardt",
+    "Jacksonville St."
+   ],
+   "units_flat": null,
+   "x": 11.98
+  },
+  {
    "alerted_utc": "2026-12-15T22:30:37Z",
    "bar": false,
    "best_price": 0.52,
@@ -11,6 +56,10 @@
    "date": "2026-12-16",
    "dir": "RAISE",
    "ex_stats": {
+    "openInterest": 466.0,
+    "volume": 466.0
+   },
+   "ex_stats_close": {
     "openInterest": 466.0,
     "volume": 466.0
    },
@@ -58,6 +107,10 @@
     "openInterest": 985.0,
     "volume": 985.0
    },
+   "ex_stats_close": {
+    "openInterest": 985.0,
+    "volume": 985.0
+   },
    "first_play": false,
    "game": "Akron @ Buffalo",
    "key": "novig|{\"market_id\": \"01a27b0c-c70d-7f12-bb76-37b9d895ca47\", \"outcome_id\": \"01a27b0c-c70d-7f12-bb76-37deebca9086\"}",
@@ -102,6 +155,10 @@
     "openInterest": 985.0,
     "volume": 985.0
    },
+   "ex_stats_close": {
+    "openInterest": 985.0,
+    "volume": 985.0
+   },
    "first_play": false,
    "game": "Akron @ Buffalo",
    "key": "novig|{\"market_id\": \"01a27b0c-c70d-7f12-bb76-37b9d895ca47\", \"outcome_id\": \"01a27b0c-c70d-7f12-bb76-37ceb3785057\"}",
@@ -138,11 +195,15 @@
    "best_price": 0.5075,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.52,
-   "clv_cents": 0.0,
+   "close_price": 0.51,
+   "clv_cents": -1.0,
    "date": "2026-12-16",
    "dir": "RAISE",
    "ex_stats": {
+    "openInterest": 42098.0,
+    "volume": 42098.0
+   },
+   "ex_stats_close": {
     "openInterest": 42098.0,
     "volume": 42098.0
    },
@@ -187,6 +248,10 @@
    "date": "2026-12-16",
    "dir": "RAISE",
    "ex_stats": {
+    "openInterest": 2379.0,
+    "volume": 2379.0
+   },
+   "ex_stats_close": {
     "openInterest": 2379.0,
     "volume": 2379.0
    },
@@ -301,6 +366,8 @@
    "other_side_now": 865,
    "paper_only": true,
    "price": 0.45,
+   "price_after_15m": 0.4673,
+   "price_after_15m_book": "kalshi",
    "price_american": 122,
    "ref": {
     "kalshi_side": "no",
@@ -311,6 +378,7 @@
    "side_label": "NOT Arkansas-Pine Bluff wins by over 45.5 points",
    "side_raw": 0,
    "start_utc": "2026-12-16T20:00:00Z",
+   "still_actionable": true,
    "teams": [
     "Ecclesia",
     "Arkansas"
@@ -351,6 +419,8 @@
    "other_side_now": 253,
    "paper_only": true,
    "price": 0.56,
+   "price_after_15m": 0.5772,
+   "price_after_15m_book": "kalshi",
    "price_american": -127,
    "ref": {
     "kalshi_side": "yes",
@@ -361,6 +431,7 @@
    "side_label": "Arkansas-Pine Bluff wins by over 45.5 points",
    "side_raw": 1,
    "start_utc": "2026-12-16T20:00:00Z",
+   "still_actionable": true,
    "teams": [
     "Ecclesia",
     "Arkansas"
@@ -679,8 +750,8 @@
    "best_price": 0.645,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.625,
-   "clv_cents": -2.0,
+   "close_price": 0.63,
+   "clv_cents": -1.5,
    "date": "2026-12-16",
    "dir": "RAISE",
    "ex_stats": {
@@ -781,8 +852,8 @@
    "best_price": 0.305,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.305,
-   "clv_cents": 0.0,
+   "close_price": 0.3,
+   "clv_cents": -0.5,
    "date": "2026-12-16",
    "dir": "RAISE",
    "ex_stats": {
@@ -832,8 +903,8 @@
    "best_price": 0.705,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.705,
-   "clv_cents": 0.0,
+   "close_price": 0.715,
+   "clv_cents": 1.0,
    "date": "2026-12-16",
    "dir": "RAISE",
    "ex_stats": {
@@ -1454,8 +1525,8 @@
    "best_price": 0.5075,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.43,
-   "clv_cents": -6.0,
+   "close_price": 0.54,
+   "clv_cents": 5.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -1464,9 +1535,9 @@
     "volume_fp": 2259.16
    },
    "ex_stats_close": {
-    "open_interest_fp": 9149.37,
-    "volume_24h_fp": 9992.46,
-    "volume_fp": 12255.75
+    "open_interest_fp": 8961.56,
+    "volume_24h_fp": 12815.3,
+    "volume_fp": 12836.89
    },
    "first_play": false,
    "game": "Texas College vs Prairie View A&M: Spread",
@@ -1518,7 +1589,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 707.12,
-    "volume_24h_fp": 550.71,
+    "volume_24h_fp": 551.71,
     "volume_fp": 940.56
    },
    "first_play": true,
@@ -1662,8 +1733,8 @@
    "best_price": 0.4874,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.43,
-   "clv_cents": -4.0,
+   "close_price": 0.54,
+   "clv_cents": 7.0,
    "date": "2026-12-15",
    "dir": "DROP",
    "ex_stats": {
@@ -1672,9 +1743,9 @@
     "volume_fp": 1706.53
    },
    "ex_stats_close": {
-    "open_interest_fp": 9149.37,
-    "volume_24h_fp": 9992.46,
-    "volume_fp": 12255.75
+    "open_interest_fp": 8961.56,
+    "volume_24h_fp": 12815.3,
+    "volume_fp": 12836.89
    },
    "first_play": false,
    "game": "Texas College vs Prairie View A&M: Spread",
@@ -1916,8 +1987,8 @@
    "best_price": 0.4673,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.47,
-   "clv_cents": 2.0,
+   "close_price": 0.57,
+   "clv_cents": 12.0,
    "date": "2026-12-15",
    "dir": "DROP",
    "ex_stats": {
@@ -2332,8 +2403,8 @@
     "volume": 840.0
    },
    "ex_stats_close": {
-    "openInterest": 73824.0,
-    "volume": 73824.0
+    "openInterest": 83274.0,
+    "volume": 83274.0
    },
    "first_play": true,
    "game": "Bellarmine @ Southern Indiana",
@@ -2522,8 +2593,8 @@
    "best_price": 0.5474,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.57,
-   "clv_cents": 4.0,
+   "close_price": 0.5,
+   "clv_cents": -3.0,
    "date": "2026-12-15",
    "dir": "DROP",
    "ex_stats": {
@@ -2575,8 +2646,8 @@
    "best_price": 0.5673,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.81,
-   "clv_cents": 26.0,
+   "close_price": 0.58,
+   "clv_cents": 3.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -2585,9 +2656,9 @@
     "volume_fp": 580.95
    },
    "ex_stats_close": {
-    "open_interest_fp": 9149.37,
-    "volume_24h_fp": 9992.46,
-    "volume_fp": 12255.75
+    "open_interest_fp": 8961.56,
+    "volume_24h_fp": 12815.3,
+    "volume_fp": 12836.89
    },
    "first_play": false,
    "game": "Texas College vs Prairie View A&M: Spread",
@@ -2829,8 +2900,8 @@
    "best_price": 0.505,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.5261,
-   "clv_cents": 1.9,
+   "close_price": 0.5169,
+   "clv_cents": 1.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": null,
@@ -2933,9 +3004,9 @@
     "volume_fp": 306.98
    },
    "ex_stats_close": {
-    "open_interest_fp": 2270.85,
-    "volume_24h_fp": 2417.18,
-    "volume_fp": 2422.85
+    "open_interest_fp": 2582.7200000000003,
+    "volume_24h_fp": 2730.05,
+    "volume_fp": 2734.7200000000003
    },
    "first_play": true,
    "game": "Georgia St. vs James Madison",
@@ -2986,9 +3057,9 @@
     "volume_fp": 306.98
    },
    "ex_stats_close": {
-    "open_interest_fp": 2270.85,
-    "volume_24h_fp": 2417.18,
-    "volume_fp": 2422.85
+    "open_interest_fp": 2582.7200000000003,
+    "volume_24h_fp": 2730.05,
+    "volume_fp": 2734.7200000000003
    },
    "first_play": true,
    "game": "Georgia St. vs James Madison",
@@ -3337,8 +3408,8 @@
    "best_price": 0.5076,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5,
-   "clv_cents": -0.2,
+   "close_price": 0.5025,
+   "clv_cents": 0.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": null,
@@ -3383,8 +3454,8 @@
    "best_price": 0.5265,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5349,
-   "clv_cents": 1.3,
+   "close_price": 0.537,
+   "clv_cents": 1.6,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": null,
@@ -3438,8 +3509,8 @@
     "volume": 92797.0
    },
    "ex_stats_close": {
-    "openInterest": 343106.0,
-    "volume": 349506.0
+    "openInterest": 345136.0,
+    "volume": 351536.0
    },
    "first_play": true,
    "game": "UC San Diego @ St. Thomas-Minnesota",
@@ -3491,7 +3562,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 164.98000000000002,
-    "volume_24h_fp": 82.53999999999999,
+    "volume_24h_fp": 83.53999999999999,
     "volume_fp": 164.98000000000002
    },
    "first_play": true,
@@ -3533,8 +3604,8 @@
    "best_price": 0.5399,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5283,
-   "clv_cents": -0.7,
+   "close_price": 0.5349,
+   "clv_cents": 0.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": null,
@@ -3787,8 +3858,8 @@
     "volume": 134653.0
    },
    "ex_stats_close": {
-    "openInterest": 127592.0,
-    "volume": 220862.0
+    "openInterest": 264499.0,
+    "volume": 357769.0
    },
    "first_play": false,
    "game": "Indiana State @ UIC",
@@ -3829,8 +3900,8 @@
    "best_price": 0.5275,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.57,
-   "clv_cents": 6.0,
+   "close_price": 0.5,
+   "clv_cents": -1.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -3892,9 +3963,9 @@
     "volume_fp": 507.15999999999997
    },
    "ex_stats_close": {
-    "open_interest_fp": 868.1600000000001,
-    "volume_24h_fp": 836.97,
-    "volume_fp": 918.1600000000001
+    "open_interest_fp": 898.4100000000001,
+    "volume_24h_fp": 868.22,
+    "volume_fp": 948.4100000000001
    },
    "first_play": true,
    "game": "Tennessee-Martin vs Penn St.",
@@ -3988,8 +4059,8 @@
    "best_price": 0.69,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.625,
-   "clv_cents": -6.5,
+   "close_price": 0.63,
+   "clv_cents": -6.0,
    "date": "2026-12-16",
    "dir": "DROP",
    "ex_stats": {
@@ -4203,7 +4274,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 707.12,
-    "volume_24h_fp": 550.71,
+    "volume_24h_fp": 551.71,
     "volume_fp": 940.56
    },
    "first_play": true,
@@ -4393,8 +4464,8 @@
    "best_price": 0.315,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.305,
-   "clv_cents": -1.0,
+   "close_price": 0.3,
+   "clv_cents": -1.5,
    "date": "2026-12-16",
    "dir": "DROP",
    "ex_stats": {
@@ -4444,8 +4515,8 @@
    "best_price": 0.505,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.495,
-   "clv_cents": -1.0,
+   "close_price": 0.49,
+   "clv_cents": -1.5,
    "date": "2026-12-16",
    "dir": "RAISE",
    "ex_stats": {
@@ -4541,8 +4612,8 @@
    "best_price": 0.67,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.705,
-   "clv_cents": 3.5,
+   "close_price": 0.715,
+   "clv_cents": 4.5,
    "date": "2026-12-16",
    "dir": "DROP",
    "ex_stats": {
@@ -4643,8 +4714,8 @@
    "best_price": 0.5051,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.4926,
-   "clv_cents": -0.7,
+   "close_price": 0.495,
+   "clv_cents": -0.5,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": null,
@@ -4980,8 +5051,8 @@
    "best_price": 0.5,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.5169,
-   "clv_cents": 1.4,
+   "close_price": 0.5122,
+   "clv_cents": 1.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": null,
@@ -5026,8 +5097,8 @@
    "best_price": 0.515,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.5098,
-   "clv_cents": -0.7,
+   "close_price": 0.5146,
+   "clv_cents": -0.2,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": null,
@@ -5072,8 +5143,8 @@
    "best_price": 0.49,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.5,
-   "clv_cents": 0.7,
+   "close_price": 0.4926,
+   "clv_cents": 0.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": null,
@@ -5321,8 +5392,8 @@
     "volume": 169486.0
    },
    "ex_stats_close": {
-    "openInterest": 250477.0,
-    "volume": 265006.0
+    "openInterest": 253629.0,
+    "volume": 268946.0
    },
    "first_play": false,
    "game": "Central Connecticut @ VCU",
@@ -5649,8 +5720,8 @@
    "best_price": 0.425,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.42,
-   "clv_cents": -0.5,
+   "close_price": 0.425,
+   "clv_cents": 0.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -5792,8 +5863,8 @@
    "best_price": 0.5242,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.569,
-   "clv_cents": 5.0,
+   "close_price": 0.5726,
+   "clv_cents": 5.3,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": null,
@@ -5976,8 +6047,8 @@
    "best_price": 0.4977,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.4762,
-   "clv_cents": -1.6,
+   "close_price": 0.4739,
+   "clv_cents": -1.9,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": null,
@@ -6165,8 +6236,8 @@
    "best_price": 0.515,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.505,
-   "clv_cents": -1.0,
+   "close_price": 0.5,
+   "clv_cents": -1.5,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -6400,8 +6471,8 @@
    "best_price": 0.5001,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.505,
-   "clv_cents": 1.0,
+   "close_price": 0.5098,
+   "clv_cents": 1.5,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": null,
@@ -6630,8 +6701,8 @@
    "best_price": 0.5242,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5238,
-   "clv_cents": 0.5,
+   "close_price": 0.5349,
+   "clv_cents": 1.6,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": null,
@@ -6814,8 +6885,8 @@
    "best_price": 0.5026,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5098,
-   "clv_cents": 1.2,
+   "close_price": 0.5074,
+   "clv_cents": 1.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": null,
@@ -6860,8 +6931,8 @@
    "best_price": 0.5265,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5146,
-   "clv_cents": -0.7,
+   "close_price": 0.5122,
+   "clv_cents": -0.9,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": null,
@@ -6906,8 +6977,8 @@
    "best_price": 0.51,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.505,
-   "clv_cents": -0.5,
+   "close_price": 0.5,
+   "clv_cents": -1.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -7045,8 +7116,8 @@
    "best_price": 0.5,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.525,
-   "clv_cents": 2.5,
+   "close_price": 0.52,
+   "clv_cents": 2.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -7055,7 +7126,7 @@
    },
    "ex_stats_close": {
     "openInterest": 1650785.0,
-    "volume": 2344891.0
+    "volume": 2400741.0
    },
    "first_play": false,
    "game": "Milwaukee @ Little Rock",
@@ -7202,8 +7273,8 @@
     "volume": 249492.0
    },
    "ex_stats_close": {
-    "openInterest": 453239.0,
-    "volume": 595797.0
+    "openInterest": 454063.0,
+    "volume": 599328.0
    },
    "first_play": false,
    "game": "Middle Tennessee @ Auburn",
@@ -7244,8 +7315,8 @@
    "best_price": 0.51,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.51,
-   "clv_cents": 0.0,
+   "close_price": 0.515,
+   "clv_cents": 0.5,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -7253,8 +7324,8 @@
     "volume": 174683.0
    },
    "ex_stats_close": {
-    "openInterest": 547926.0,
-    "volume": 660272.0
+    "openInterest": 552634.0,
+    "volume": 671015.0
    },
    "first_play": false,
    "game": "Youngstown State @ Ole Miss",
@@ -7438,8 +7509,8 @@
    "best_price": 0.515,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.5098,
-   "clv_cents": -0.2,
+   "close_price": 0.495,
+   "clv_cents": -1.7,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": null,
@@ -7782,8 +7853,8 @@
    "best_price": 0.5051,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5261,
-   "clv_cents": 2.6,
+   "close_price": 0.5305,
+   "clv_cents": 3.0,
    "date": "2026-12-15",
    "dir": "DROP",
    "ex_stats": null,
@@ -7874,8 +7945,8 @@
    "best_price": 0.495,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.505,
-   "clv_cents": 0.3,
+   "close_price": 0.5098,
+   "clv_cents": 0.7,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": null,
@@ -8026,8 +8097,8 @@
     "volume": 4200.0
    },
    "ex_stats_close": {
-    "openInterest": 120855.0,
-    "volume": 153094.0
+    "openInterest": 124719.0,
+    "volume": 156958.0
    },
    "first_play": true,
    "game": "East Texas A&M @ Central Arkansas",
@@ -8170,8 +8241,8 @@
    "best_price": 0.5275,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.47,
-   "clv_cents": -4.0,
+   "close_price": 0.57,
+   "clv_cents": 6.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -8473,8 +8544,8 @@
    "best_price": 0.2335,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.2326,
-   "clv_cents": 0.3,
+   "close_price": 0.2299,
+   "clv_cents": 0.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": null,
@@ -9004,8 +9075,8 @@
    "best_price": 0.51,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.515,
-   "clv_cents": 0.5,
+   "close_price": 0.52,
+   "clv_cents": 1.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -9167,9 +9238,9 @@
     "volume_fp": 1367.89
    },
    "ex_stats_close": {
-    "open_interest_fp": 5795.84,
-    "volume_24h_fp": 5955.4,
-    "volume_fp": 5965.4
+    "open_interest_fp": 5804.84,
+    "volume_24h_fp": 6008.7,
+    "volume_fp": 6008.7
    },
    "first_play": false,
    "game": "UNC Greensboro vs Seton Hall: Point Total",
@@ -9353,8 +9424,8 @@
    "best_price": 0.515,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.525,
-   "clv_cents": 1.0,
+   "close_price": 0.535,
+   "clv_cents": 2.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -9807,8 +9878,8 @@
    "best_price": 0.5076,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.4785,
-   "clv_cents": -2.4,
+   "close_price": 0.4762,
+   "clv_cents": -2.6,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": null,
@@ -10209,8 +10280,8 @@
    "best_price": 0.505,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.4975,
-   "clv_cents": -1.0,
+   "close_price": 0.4902,
+   "clv_cents": -1.7,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": null,
@@ -10694,8 +10765,8 @@
    "best_price": 0.49,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.48,
-   "clv_cents": -1.0,
+   "close_price": 0.485,
+   "clv_cents": -0.5,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -10703,8 +10774,8 @@
     "volume": 179646.0
    },
    "ex_stats_close": {
-    "openInterest": 2242655.0,
-    "volume": 2780198.0
+    "openInterest": 2296685.0,
+    "volume": 2840590.0
    },
    "first_play": false,
    "game": "Delaware @ Duquesne",
@@ -10847,8 +10918,8 @@
    "best_price": 0.515,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.51,
-   "clv_cents": -0.5,
+   "close_price": 0.505,
+   "clv_cents": -1.0,
    "date": "2026-12-15",
    "dir": "DROP",
    "ex_stats": {
@@ -10958,8 +11029,8 @@
     "volume": 81974.0
    },
    "ex_stats_close": {
-    "openInterest": 252403.0,
-    "volume": 344268.0
+    "openInterest": 254865.0,
+    "volume": 346730.0
    },
    "first_play": false,
    "game": "UT Rio Grande Valley @ Dayton",
@@ -11244,8 +11315,8 @@
     "volume": 10500.0
    },
    "ex_stats_close": {
-    "openInterest": 252403.0,
-    "volume": 344268.0
+    "openInterest": 254865.0,
+    "volume": 346730.0
    },
    "first_play": true,
    "game": "UT Rio Grande Valley @ Dayton",
@@ -11337,8 +11408,8 @@
    "best_price": 0.505,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.495,
-   "clv_cents": -1.0,
+   "close_price": 0.49,
+   "clv_cents": -1.5,
    "date": "2026-12-16",
    "dir": "DROP",
    "ex_stats": {
@@ -11540,8 +11611,8 @@
     "volume": 632217.0
    },
    "ex_stats_close": {
-    "openInterest": 794514.0,
-    "volume": 982272.0
+    "openInterest": 796114.0,
+    "volume": 986065.0
    },
    "first_play": false,
    "game": "Cal Poly @ Colorado",
@@ -11582,8 +11653,8 @@
    "best_price": 0.48,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.525,
-   "clv_cents": 4.5,
+   "close_price": 0.52,
+   "clv_cents": 4.0,
    "date": "2026-12-15",
    "dir": "DROP",
    "ex_stats": {
@@ -11592,7 +11663,7 @@
    },
    "ex_stats_close": {
     "openInterest": 1650785.0,
-    "volume": 2344891.0
+    "volume": 2400741.0
    },
    "first_play": false,
    "game": "Milwaukee @ Little Rock",
@@ -11781,8 +11852,8 @@
    "best_price": 0.5124,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5261,
-   "clv_cents": 1.9,
+   "close_price": 0.5305,
+   "clv_cents": 2.3,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": null,
@@ -11939,7 +12010,7 @@
    },
    "ex_stats_close": {
     "openInterest": 523912.0,
-    "volume": 735895.0
+    "volume": 740401.0
    },
    "first_play": false,
    "game": "Iona @ Charlotte",
@@ -12086,8 +12157,8 @@
    "best_price": 0.5288,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5261,
-   "clv_cents": 0.2,
+   "close_price": 0.5238,
+   "clv_cents": 0.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": null,
@@ -12142,7 +12213,7 @@
    },
    "ex_stats_close": {
     "openInterest": 523912.0,
-    "volume": 735895.0
+    "volume": 740401.0
    },
    "first_play": true,
    "game": "Iona @ Charlotte",
@@ -12234,8 +12305,8 @@
    "best_price": 0.405,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.425,
-   "clv_cents": 2.0,
+   "close_price": 0.42,
+   "clv_cents": 1.5,
    "date": "2026-12-16",
    "dir": "RAISE",
    "ex_stats": {
@@ -12243,8 +12314,8 @@
     "volume": 19785.0
    },
    "ex_stats_close": {
-    "openInterest": 57867.0,
-    "volume": 62367.0
+    "openInterest": 58677.0,
+    "volume": 63177.0
    },
    "first_play": true,
    "game": "Andrea Colombo @ Juan Cruz Martin Manzano Round of 32",
@@ -12285,8 +12356,8 @@
    "best_price": 0.4874,
    "best_price_book": "kalshi",
    "book": "prophetx",
-   "close_price": 0.463,
-   "clv_cents": -3.0,
+   "close_price": 0.4608,
+   "clv_cents": -3.2,
    "date": "2026-12-15",
    "dir": "DROP",
    "ex_stats": null,
@@ -12377,8 +12448,8 @@
    "best_price": 0.495,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.52,
-   "clv_cents": 2.5,
+   "close_price": 0.525,
+   "clv_cents": 3.0,
    "date": "2026-12-15",
    "dir": "DROP",
    "ex_stats": {
@@ -12386,8 +12457,8 @@
     "volume": 525973.0
    },
    "ex_stats_close": {
-    "openInterest": 794514.0,
-    "volume": 982272.0
+    "openInterest": 796114.0,
+    "volume": 986065.0
    },
    "first_play": true,
    "game": "Cal Poly @ Colorado",
@@ -12783,8 +12854,8 @@
    "best_price": 0.665,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.68,
-   "clv_cents": 1.5,
+   "close_price": 0.685,
+   "clv_cents": 2.0,
    "date": "2026-12-16",
    "dir": "RAISE",
    "ex_stats": {
@@ -12868,7 +12939,7 @@
     "outcome_id": "01a27703-7ce0-7eb1-ae0f-194d306bfad0"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Adhithya Ganesan",
    "side_label": "A. Ganesan (0)",
    "side_raw": 0,
@@ -13042,8 +13113,8 @@
    "best_price": 0.655,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.63,
-   "clv_cents": -2.5,
+   "close_price": 0.625,
+   "clv_cents": -3.0,
    "date": "2026-12-16",
    "dir": "RAISE",
    "ex_stats": {
@@ -13754,8 +13825,8 @@
    "best_price": 0.5,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.51,
-   "clv_cents": 1.0,
+   "close_price": 0.505,
+   "clv_cents": 0.5,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -13764,7 +13835,7 @@
    },
    "ex_stats_close": {
     "openInterest": 1814462.0,
-    "volume": 1998943.0
+    "volume": 2010678.0
    },
    "first_play": false,
    "game": "Stony Brook @ Ohio State",
@@ -13860,8 +13931,8 @@
    "best_price": 0.5051,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5169,
-   "clv_cents": 1.7,
+   "close_price": 0.5238,
+   "clv_cents": 2.4,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": null,
@@ -13906,8 +13977,8 @@
    "best_price": 0.5288,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5261,
-   "clv_cents": 0.2,
+   "close_price": 0.5238,
+   "clv_cents": 0.0,
    "date": "2026-12-15",
    "dir": "DROP",
    "ex_stats": null,
@@ -14575,8 +14646,8 @@
    "best_price": 0.525,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.51,
-   "clv_cents": -1.5,
+   "close_price": 0.505,
+   "clv_cents": -2.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -14977,8 +15048,8 @@
     "volume": 79339.0
    },
    "ex_stats_close": {
-    "openInterest": 453239.0,
-    "volume": 595797.0
+    "openInterest": 454063.0,
+    "volume": 599328.0
    },
    "first_play": false,
    "game": "Middle Tennessee @ Auburn",
@@ -15265,7 +15336,7 @@
     "outcome_id": "01a277a7-f3a5-7230-8417-76f58ea75886"
    },
    "result": null,
-   "settle_tries": 11,
+   "settle_tries": 12,
    "side": "Henrique Ortenblad Nogueira Round of 32",
    "side_label": "H. Ortenblad Nogueira (0)",
    "side_raw": 1,
@@ -15400,9 +15471,9 @@
     "volume_fp": 7044.32
    },
    "ex_stats_close": {
-    "open_interest_fp": 72858.42,
-    "volume_24h_fp": 60238.240000000005,
-    "volume_fp": 75898.39
+    "open_interest_fp": 73482.20999999999,
+    "volume_24h_fp": 72473.19,
+    "volume_fp": 76531.76999999999
    },
    "first_play": false,
    "game": "Clemson vs South Carolina",
@@ -15443,8 +15514,8 @@
    "best_price": 0.665,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.68,
-   "clv_cents": 1.5,
+   "close_price": 0.685,
+   "clv_cents": 2.0,
    "date": "2026-12-16",
    "dir": "DROP",
    "ex_stats": {
@@ -15601,9 +15672,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 851.39,
-    "volume_24h_fp": 845.35,
-    "volume_fp": 855.41
+    "open_interest_fp": 903.55,
+    "volume_24h_fp": 907.57,
+    "volume_fp": 907.57
    },
    "first_play": false,
    "game": "North Carolina Central vs High Point: Point Total",
@@ -15653,8 +15724,8 @@
     "volume": 11899.0
    },
    "ex_stats_close": {
-    "openInterest": 89794.0,
-    "volume": 104026.0
+    "openInterest": 91726.0,
+    "volume": 105958.0
    },
    "first_play": false,
    "game": "Mississippi Valley State @ Mississippi State",
@@ -15877,7 +15948,7 @@
     "outcome_id": "01a277a7-f27a-7052-9fff-ac0f01229d26"
    },
    "result": null,
-   "settle_tries": 18,
+   "settle_tries": 19,
    "side": "Santiago De la Fuente",
    "side_label": "S. De la Fuente (0)",
    "side_raw": 0,
@@ -15930,7 +16001,7 @@
     "outcome_id": "01a277a7-f27a-7052-9fff-abf2db764e1e"
    },
    "result": null,
-   "settle_tries": 18,
+   "settle_tries": 19,
    "side": "Joao Vitor Goncalves Ceolin Round of 32",
    "side_label": "J. Vitor Goncalves Ceolin (0)",
    "side_raw": 1,
@@ -16000,8 +16071,8 @@
    "best_price": 0.5375,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.515,
-   "clv_cents": -2.5,
+   "close_price": 0.52,
+   "clv_cents": -2.0,
    "date": "2026-12-16",
    "dir": "DROP",
    "ex_stats": {
@@ -16255,8 +16326,8 @@
    "best_price": 0.315,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.315,
-   "clv_cents": 0.0,
+   "close_price": 0.31,
+   "clv_cents": -0.5,
    "date": "2026-12-16",
    "dir": "DROP",
    "ex_stats": {
@@ -16306,8 +16377,8 @@
    "best_price": 0.75,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.725,
-   "clv_cents": -2.5,
+   "close_price": 0.72,
+   "clv_cents": -3.0,
    "date": "2026-12-16",
    "dir": "DROP",
    "ex_stats": {
@@ -16366,8 +16437,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 73824.0,
-    "volume": 73824.0
+    "openInterest": 83274.0,
+    "volume": 83274.0
    },
    "first_play": true,
    "game": "Bellarmine @ Southern Indiana",
@@ -16417,8 +16488,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 73824.0,
-    "volume": 73824.0
+    "openInterest": 83274.0,
+    "volume": 83274.0
    },
    "first_play": true,
    "game": "Bellarmine @ Southern Indiana",
@@ -17693,9 +17764,9 @@
     "volume_fp": 264.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 8682.1,
-    "volume_24h_fp": 11573.89,
-    "volume_fp": 11782.89
+    "open_interest_fp": 9320.26,
+    "volume_24h_fp": 12237.89,
+    "volume_fp": 12532.89
    },
    "first_play": false,
    "game": "Delaware St. vs UConn: Point Total",
@@ -17746,9 +17817,9 @@
     "volume_fp": 264.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 8682.1,
-    "volume_24h_fp": 11573.89,
-    "volume_fp": 11782.89
+    "open_interest_fp": 9320.26,
+    "volume_24h_fp": 12237.89,
+    "volume_fp": 12532.89
    },
    "first_play": false,
    "game": "Delaware St. vs UConn: Point Total",
@@ -17789,8 +17860,8 @@
    "best_price": 0.6017,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.6,
-   "clv_cents": 0.3,
+   "close_price": 0.6063,
+   "clv_cents": 0.9,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": null,
@@ -17915,7 +17986,7 @@
     "outcome_id": "01a2773a-1ef0-7d53-a94a-50cd35e52921"
    },
    "result": null,
-   "settle_tries": 8,
+   "settle_tries": 9,
    "side": "Manuel Mouilleron Salvo",
    "side_label": "M. Mouilleron Salvo (0)",
    "side_raw": 0,
@@ -17968,7 +18039,7 @@
     "outcome_id": "01a2773a-1ef0-7d53-a94a-50b4777d96e0"
    },
    "result": null,
-   "settle_tries": 8,
+   "settle_tries": 9,
    "side": "Brandon Perez Round of 32",
    "side_label": "B. Perez (0)",
    "side_raw": 1,
@@ -18021,7 +18092,7 @@
     "outcome_id": "01a27703-7ca4-7ec2-a094-b7201ff07201"
    },
    "result": null,
-   "settle_tries": 34,
+   "settle_tries": 35,
    "side": "Matteo Covato Round of 32",
    "side_label": "M. Covato (0)",
    "side_raw": 1,
@@ -18193,8 +18264,8 @@
    "best_price": 0.5474,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.5,
-   "clv_cents": -3.0,
+   "close_price": 0.58,
+   "clv_cents": 5.0,
    "date": "2026-12-15",
    "dir": "DROP",
    "ex_stats": {
@@ -18366,9 +18437,9 @@
     "volume_fp": 339.35
    },
    "ex_stats_close": {
-    "open_interest_fp": 4938.0199999999995,
-    "volume_24h_fp": 4996.87,
-    "volume_fp": 5002.87
+    "open_interest_fp": 4950.96,
+    "volume_24h_fp": 5015.98,
+    "volume_fp": 5021.98
    },
    "first_play": false,
    "game": "Milwaukee vs Little Rock",
@@ -18409,8 +18480,8 @@
    "best_price": 0.31,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.3,
-   "clv_cents": -1.0,
+   "close_price": 0.295,
+   "clv_cents": -1.5,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -18418,8 +18489,8 @@
     "volume": 151944.0
    },
    "ex_stats_close": {
-    "openInterest": 432367.0,
-    "volume": 440672.0
+    "openInterest": 434077.0,
+    "volume": 442382.0
    },
    "first_play": false,
    "game": "UC San Diego @ St. Thomas-Minnesota",
@@ -18811,8 +18882,8 @@
    "best_price": 0.52,
    "best_price_book": "novig",
    "book": "kalshi",
-   "close_price": 0.57,
-   "clv_cents": 5.0,
+   "close_price": 0.56,
+   "clv_cents": 4.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -18874,9 +18945,9 @@
     "volume_fp": 12106.48
    },
    "ex_stats_close": {
-    "open_interest_fp": 18884.89,
-    "volume_24h_fp": 20618.120000000003,
-    "volume_fp": 21991.72
+    "open_interest_fp": 18950.620000000003,
+    "volume_24h_fp": 19729.78,
+    "volume_fp": 22057.45
    },
    "first_play": false,
    "game": "Delaware vs Duquesne",
@@ -18926,8 +18997,8 @@
     "volume": 605655.0
    },
    "ex_stats_close": {
-    "openInterest": 1964634.0,
-    "volume": 2168478.0
+    "openInterest": 2089340.0,
+    "volume": 2293434.0
    },
    "first_play": false,
    "game": "Pacific @ New Mexico State",
@@ -19167,8 +19238,8 @@
    "best_price": 0.5172,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5261,
-   "clv_cents": 1.4,
+   "close_price": 0.5283,
+   "clv_cents": 1.6,
    "date": "2026-12-15",
    "dir": "DROP",
    "ex_stats": null,
@@ -19564,8 +19635,8 @@
    "best_price": 0.515,
    "best_price_book": "novig",
    "book": "kalshi",
-   "close_price": 0.57,
-   "clv_cents": 6.0,
+   "close_price": 0.55,
+   "clv_cents": 4.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -19574,9 +19645,9 @@
     "volume_fp": 170.6
    },
    "ex_stats_close": {
-    "open_interest_fp": 4304.7,
-    "volume_24h_fp": 4362.7,
-    "volume_fp": 4362.7
+    "open_interest_fp": 5185.68,
+    "volume_24h_fp": 5243.68,
+    "volume_fp": 5243.68
    },
    "first_play": false,
    "game": "Mercer vs New Mexico: Point Total",
@@ -19627,9 +19698,9 @@
     "volume_fp": 35.13
    },
    "ex_stats_close": {
-    "open_interest_fp": 4455.57,
-    "volume_24h_fp": 4484.28,
-    "volume_fp": 4484.28
+    "open_interest_fp": 4476.08,
+    "volume_24h_fp": 4504.79,
+    "volume_fp": 4504.79
    },
    "first_play": true,
    "game": "Mercer vs New Mexico: Spread",
@@ -19670,8 +19741,8 @@
    "best_price": 0.5971,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.86,
-   "clv_cents": 28.0,
+   "close_price": 0.94,
+   "clv_cents": 36.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -20181,7 +20252,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 13009.7,
-    "volume_24h_fp": 12900.15,
+    "volume_24h_fp": 13933.15,
     "volume_fp": 13933.15
    },
    "first_play": false,
@@ -20233,9 +20304,9 @@
     "volume_fp": 100.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 3221.93,
-    "volume_24h_fp": 3176.93,
-    "volume_fp": 3221.93
+    "open_interest_fp": 3276.53,
+    "volume_24h_fp": 3276.53,
+    "volume_fp": 3276.53
    },
    "first_play": false,
    "game": "Milwaukee vs Little Rock: Point Total",
@@ -20287,7 +20358,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 33972.94,
-    "volume_24h_fp": 35838.38,
+    "volume_24h_fp": 35852.04,
     "volume_fp": 35908.16
    },
    "first_play": true,
@@ -20340,7 +20411,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 20117.9,
-    "volume_24h_fp": 20017.65,
+    "volume_24h_fp": 20200.31,
     "volume_fp": 20200.31
    },
    "first_play": false,
@@ -20439,7 +20510,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 14698.14,
-    "volume_24h_fp": 10962.27,
+    "volume_24h_fp": 14966.25,
     "volume_fp": 15047.03
    },
    "first_play": false,
@@ -20491,9 +20562,9 @@
     "volume_fp": 166.39000000000001
    },
    "ex_stats_close": {
-    "open_interest_fp": 4938.0199999999995,
-    "volume_24h_fp": 4996.87,
-    "volume_fp": 5002.87
+    "open_interest_fp": 4950.96,
+    "volume_24h_fp": 5015.98,
+    "volume_fp": 5021.98
    },
    "first_play": false,
    "game": "Milwaukee vs Little Rock",
@@ -20589,8 +20660,8 @@
     "volume": 3980.0
    },
    "ex_stats_close": {
-    "openInterest": 351354.0,
-    "volume": 449721.0
+    "openInterest": 355491.0,
+    "volume": 453858.0
    },
    "first_play": false,
    "game": "UC San Diego @ St. Thomas-Minnesota",
@@ -20640,8 +20711,8 @@
     "volume": 3980.0
    },
    "ex_stats_close": {
-    "openInterest": 351354.0,
-    "volume": 449721.0
+    "openInterest": 355491.0,
+    "volume": 453858.0
    },
    "first_play": false,
    "game": "UC San Diego @ St. Thomas-Minnesota",
@@ -20682,8 +20753,8 @@
    "best_price": 0.515,
    "best_price_book": "novig",
    "book": "kalshi",
-   "close_price": 0.51,
-   "clv_cents": -1.0,
+   "close_price": 0.53,
+   "clv_cents": 1.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -20692,9 +20763,9 @@
     "volume_fp": 204.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 6864.76,
-    "volume_24h_fp": 9163.51,
-    "volume_fp": 9163.51
+    "open_interest_fp": 6943.25,
+    "volume_24h_fp": 9243.0,
+    "volume_fp": 9243.0
    },
    "first_play": false,
    "game": "Austin Peay vs Seattle: Point Total",
@@ -20746,7 +20817,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 9663.45,
-    "volume_24h_fp": 9597.37,
+    "volume_24h_fp": 9948.64,
     "volume_fp": 9978.84
    },
    "first_play": false,
@@ -20799,7 +20870,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 9663.45,
-    "volume_24h_fp": 9597.37,
+    "volume_24h_fp": 9948.64,
     "volume_fp": 9978.84
    },
    "first_play": false,
@@ -20851,9 +20922,9 @@
     "volume_fp": 140.47
    },
    "ex_stats_close": {
-    "open_interest_fp": 537.94,
-    "volume_24h_fp": 522.07,
-    "volume_fp": 640.16
+    "open_interest_fp": 1930.54,
+    "volume_24h_fp": 2048.76,
+    "volume_fp": 2048.76
    },
    "first_play": false,
    "game": "Weber St. vs BYU: Point Total",
@@ -21063,9 +21134,9 @@
     "volume_fp": 59.05
    },
    "ex_stats_close": {
-    "open_interest_fp": 4846.75,
-    "volume_24h_fp": 5654.98,
-    "volume_fp": 6005.34
+    "open_interest_fp": 4897.7,
+    "volume_24h_fp": 6052.21,
+    "volume_fp": 6056.29
    },
    "first_play": false,
    "game": "Weber St. vs BYU: Spread",
@@ -21106,8 +21177,8 @@
    "best_price": 0.5075,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.52,
-   "clv_cents": 3.0,
+   "close_price": 0.53,
+   "clv_cents": 4.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -21116,9 +21187,9 @@
     "volume_fp": 18.01
    },
    "ex_stats_close": {
-    "open_interest_fp": 16195.21,
-    "volume_24h_fp": 18393.24,
-    "volume_fp": 18404.95
+    "open_interest_fp": 17022.46,
+    "volume_24h_fp": 18404.95,
+    "volume_fp": 20223.87
    },
    "first_play": false,
    "game": "Gardner-Webb vs Wake Forest: Spread",
@@ -21169,9 +21240,9 @@
     "volume_fp": 4427.25
    },
    "ex_stats_close": {
-    "open_interest_fp": 64405.0,
-    "volume_24h_fp": 86977.92,
-    "volume_fp": 87858.45
+    "open_interest_fp": 65197.83,
+    "volume_24h_fp": 87776.22,
+    "volume_fp": 88655.28
    },
    "first_play": false,
    "game": "Clemson vs South Carolina: Spread",
@@ -21222,9 +21293,9 @@
     "volume_fp": 4427.25
    },
    "ex_stats_close": {
-    "open_interest_fp": 64405.0,
-    "volume_24h_fp": 86977.92,
-    "volume_fp": 87858.45
+    "open_interest_fp": 65197.83,
+    "volume_24h_fp": 87776.22,
+    "volume_fp": 88655.28
    },
    "first_play": false,
    "game": "Clemson vs South Carolina: Spread",
@@ -21276,7 +21347,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 3733.88,
-    "volume_24h_fp": 4856.5,
+    "volume_24h_fp": 4913.97,
     "volume_fp": 4914.57
    },
    "first_play": false,
@@ -21318,8 +21389,8 @@
    "best_price": 0.51,
    "best_price_book": "novig",
    "book": "kalshi",
-   "close_price": 0.62,
-   "clv_cents": 12.0,
+   "close_price": 0.61,
+   "clv_cents": 11.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -21477,8 +21548,8 @@
    "best_price": 0.5196,
    "best_price_book": "prophetx",
    "book": "kalshi",
-   "close_price": 0.49,
-   "clv_cents": -2.0,
+   "close_price": 0.5,
+   "clv_cents": -1.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -21487,9 +21558,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 321.98,
-    "volume_24h_fp": 321.98,
-    "volume_fp": 321.98
+    "open_interest_fp": 358.98,
+    "volume_24h_fp": 358.98,
+    "volume_fp": 358.98
    },
    "first_play": false,
    "game": "Morgan St. vs Maryland: Point Total",
@@ -21540,9 +21611,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 321.98,
-    "volume_24h_fp": 321.98,
-    "volume_fp": 321.98
+    "open_interest_fp": 358.98,
+    "volume_24h_fp": 358.98,
+    "volume_fp": 358.98
    },
    "first_play": false,
    "game": "Morgan St. vs Maryland: Point Total",
@@ -21594,7 +21665,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 4551.32,
-    "volume_24h_fp": 4564.06,
+    "volume_24h_fp": 4602.7,
     "volume_fp": 4734.7
    },
    "first_play": false,
@@ -21647,7 +21718,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 4551.32,
-    "volume_24h_fp": 4564.06,
+    "volume_24h_fp": 4602.7,
     "volume_fp": 4734.7
    },
    "first_play": false,
@@ -21699,9 +21770,9 @@
     "volume_fp": 565.7
    },
    "ex_stats_close": {
-    "open_interest_fp": 6547.3,
-    "volume_24h_fp": 6593.76,
-    "volume_fp": 6598.86
+    "open_interest_fp": 7460.64,
+    "volume_24h_fp": 7507.1,
+    "volume_fp": 7512.2
    },
    "first_play": false,
    "game": "Drake vs Evansville: Point Total",
@@ -21752,9 +21823,9 @@
     "volume_fp": 62.09
    },
    "ex_stats_close": {
-    "open_interest_fp": 5222.36,
-    "volume_24h_fp": 5277.63,
-    "volume_fp": 5470.2
+    "open_interest_fp": 5322.36,
+    "volume_24h_fp": 5736.57,
+    "volume_fp": 5790.56
    },
    "first_play": false,
    "game": "Middle Tennessee vs Auburn: Spread",
@@ -21805,9 +21876,9 @@
     "volume_fp": 62.09
    },
    "ex_stats_close": {
-    "open_interest_fp": 5222.36,
-    "volume_24h_fp": 5277.63,
-    "volume_fp": 5470.2
+    "open_interest_fp": 5322.36,
+    "volume_24h_fp": 5736.57,
+    "volume_fp": 5790.56
    },
    "first_play": false,
    "game": "Middle Tennessee vs Auburn: Spread",
@@ -21859,7 +21930,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 14698.14,
-    "volume_24h_fp": 10962.27,
+    "volume_24h_fp": 14966.25,
     "volume_fp": 15047.03
    },
    "first_play": false,
@@ -21901,8 +21972,8 @@
    "best_price": 0.5275,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.44,
-   "clv_cents": -7.0,
+   "close_price": 0.43,
+   "clv_cents": -8.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -21911,9 +21982,9 @@
     "volume_fp": 294.03
    },
    "ex_stats_close": {
-    "open_interest_fp": 7369.12,
-    "volume_24h_fp": 7701.45,
-    "volume_fp": 7966.31
+    "open_interest_fp": 7532.41,
+    "volume_24h_fp": 7864.74,
+    "volume_fp": 8129.6
    },
    "first_play": true,
    "game": "Jackson St. vs Tulsa: Spread",
@@ -21964,9 +22035,9 @@
     "volume_fp": 87.72
    },
    "ex_stats_close": {
-    "open_interest_fp": 14831.58,
-    "volume_24h_fp": 15641.09,
-    "volume_fp": 15688.09
+    "open_interest_fp": 15024.58,
+    "volume_24h_fp": 15834.09,
+    "volume_fp": 15881.09
    },
    "first_play": false,
    "game": "Florida A&M vs Saint Louis: Spread",
@@ -22017,9 +22088,9 @@
     "volume_fp": 380.83
    },
    "ex_stats_close": {
-    "open_interest_fp": 33044.43,
-    "volume_24h_fp": 42045.43,
-    "volume_fp": 43091.97
+    "open_interest_fp": 34727.51,
+    "volume_24h_fp": 45568.22,
+    "volume_fp": 45572.78
    },
    "first_play": false,
    "game": "Drake vs Evansville: Spread",
@@ -22071,7 +22142,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 6534.68,
-    "volume_24h_fp": 6554.34,
+    "volume_24h_fp": 6580.77,
     "volume_fp": 6580.77
    },
    "first_play": true,
@@ -22230,7 +22301,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 33972.94,
-    "volume_24h_fp": 35838.38,
+    "volume_24h_fp": 35852.04,
     "volume_fp": 35908.16
    },
    "first_play": true,
@@ -22283,7 +22354,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 5380.45,
-    "volume_24h_fp": 5625.06,
+    "volume_24h_fp": 5730.7,
     "volume_fp": 5907.31
    },
    "first_play": false,
@@ -22336,7 +22407,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 5380.45,
-    "volume_24h_fp": 5625.06,
+    "volume_24h_fp": 5730.7,
     "volume_fp": 5907.31
    },
    "first_play": false,
@@ -22389,7 +22460,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 5061.78,
-    "volume_24h_fp": 5142.8,
+    "volume_24h_fp": 5135.8,
     "volume_fp": 5284.78
    },
    "first_play": true,
@@ -22442,7 +22513,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 5061.78,
-    "volume_24h_fp": 5142.8,
+    "volume_24h_fp": 5135.8,
     "volume_fp": 5284.78
    },
    "first_play": true,
@@ -22495,8 +22566,8 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 11949.23,
-    "volume_24h_fp": 12708.23,
-    "volume_fp": 14061.23
+    "volume_24h_fp": 14720.23,
+    "volume_fp": 14720.23
    },
    "first_play": true,
    "game": "Delaware St. vs UConn: Point Total",
@@ -22537,8 +22608,8 @@
    "best_price": 0.5772,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.55,
-   "clv_cents": -1.0,
+   "close_price": 0.56,
+   "clv_cents": 0.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -22548,8 +22619,8 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 11949.23,
-    "volume_24h_fp": 12708.23,
-    "volume_fp": 14061.23
+    "volume_24h_fp": 14720.23,
+    "volume_fp": 14720.23
    },
    "first_play": true,
    "game": "Delaware St. vs UConn: Point Total",
@@ -22600,9 +22671,9 @@
     "volume_fp": 102.77
    },
    "ex_stats_close": {
-    "open_interest_fp": 5118.39,
-    "volume_24h_fp": 5436.12,
-    "volume_fp": 5551.91
+    "open_interest_fp": 5615.57,
+    "volume_24h_fp": 6046.59,
+    "volume_fp": 6075.02
    },
    "first_play": false,
    "game": "Youngstown St. vs Ole Miss: Spread",
@@ -22653,9 +22724,9 @@
     "volume_fp": 2206.93
    },
    "ex_stats_close": {
-    "open_interest_fp": 19682.52,
-    "volume_24h_fp": 22551.79,
-    "volume_fp": 23713.82
+    "open_interest_fp": 21268.78,
+    "volume_24h_fp": 25021.51,
+    "volume_fp": 25300.08
    },
    "first_play": false,
    "game": "Delaware vs Duquesne: Spread",
@@ -22706,9 +22777,9 @@
     "volume_fp": 2167.73
    },
    "ex_stats_close": {
-    "open_interest_fp": 4645.57,
-    "volume_24h_fp": 4298.68,
-    "volume_fp": 4733.02
+    "open_interest_fp": 4651.78,
+    "volume_24h_fp": 4306.23,
+    "volume_fp": 4739.23
    },
    "first_play": false,
    "game": "UC San Diego vs St. Thomas",
@@ -22959,7 +23030,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 3686.38,
-    "volume_24h_fp": 2752.19,
+    "volume_24h_fp": 3686.38,
     "volume_fp": 3686.38
    },
    "first_play": true,
@@ -23001,8 +23072,8 @@
    "best_price": 0.5275,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.52,
-   "clv_cents": 1.0,
+   "close_price": 0.51,
+   "clv_cents": 0.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -23012,7 +23083,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 3686.38,
-    "volume_24h_fp": 2752.19,
+    "volume_24h_fp": 3686.38,
     "volume_fp": 3686.38
    },
    "first_play": true,
@@ -23064,9 +23135,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 22051.08,
-    "volume_24h_fp": 32274.71,
-    "volume_fp": 32349.71
+    "open_interest_fp": 22087.08,
+    "volume_24h_fp": 32385.71,
+    "volume_fp": 32385.71
    },
    "first_play": false,
    "game": "Northern Kentucky vs East Tennessee St.: Point Total",
@@ -23117,9 +23188,9 @@
     "volume_fp": 22.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 5904.23,
-    "volume_24h_fp": 6078.37,
-    "volume_fp": 6078.37
+    "open_interest_fp": 5916.23,
+    "volume_24h_fp": 6121.67,
+    "volume_fp": 6121.67
    },
    "first_play": false,
    "game": "North Carolina Central vs High Point: Point Total",
@@ -23170,9 +23241,9 @@
     "volume_fp": 22.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 5904.23,
-    "volume_24h_fp": 6078.37,
-    "volume_fp": 6078.37
+    "open_interest_fp": 5916.23,
+    "volume_24h_fp": 6121.67,
+    "volume_fp": 6121.67
    },
    "first_play": false,
    "game": "North Carolina Central vs High Point: Point Total",
@@ -23224,7 +23295,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 12740.16,
-    "volume_24h_fp": 14016.17,
+    "volume_24h_fp": 14022.17,
     "volume_fp": 14022.17
    },
    "first_play": true,
@@ -23276,9 +23347,9 @@
     "volume_fp": 3.85
    },
    "ex_stats_close": {
-    "open_interest_fp": 17159.09,
-    "volume_24h_fp": 17480.89,
-    "volume_fp": 17686.31
+    "open_interest_fp": 17203.09,
+    "volume_24h_fp": 17730.31,
+    "volume_fp": 17741.31
    },
    "first_play": false,
    "game": "Indiana St. vs UIC: Point Total",
@@ -23329,9 +23400,9 @@
     "volume_fp": 3.85
    },
    "ex_stats_close": {
-    "open_interest_fp": 17159.09,
-    "volume_24h_fp": 17480.89,
-    "volume_fp": 17686.31
+    "open_interest_fp": 17203.09,
+    "volume_24h_fp": 17730.31,
+    "volume_fp": 17741.31
    },
    "first_play": false,
    "game": "Indiana St. vs UIC: Point Total",
@@ -23383,7 +23454,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 1052.57,
-    "volume_24h_fp": 986.0,
+    "volume_24h_fp": 1175.57,
     "volume_fp": 1175.57
    },
    "first_play": false,
@@ -23435,9 +23506,9 @@
     "volume_fp": 795.12
    },
    "ex_stats_close": {
-    "open_interest_fp": 4500.04,
-    "volume_24h_fp": 6610.62,
-    "volume_fp": 6658.92
+    "open_interest_fp": 4509.74,
+    "volume_24h_fp": 6747.41,
+    "volume_fp": 6747.41
    },
    "first_play": false,
    "game": "Campbell vs Duke: Point Total",
@@ -23488,9 +23559,9 @@
     "volume_fp": 102.77
    },
    "ex_stats_close": {
-    "open_interest_fp": 5118.39,
-    "volume_24h_fp": 5436.12,
-    "volume_fp": 5551.91
+    "open_interest_fp": 5615.57,
+    "volume_24h_fp": 6046.59,
+    "volume_fp": 6075.02
    },
    "first_play": false,
    "game": "Youngstown St. vs Ole Miss: Spread",
@@ -23584,8 +23655,8 @@
    "best_price": 0.4767,
    "best_price_book": "prophetx",
    "book": "kalshi",
-   "close_price": 0.43,
-   "clv_cents": -3.0,
+   "close_price": 0.42,
+   "clv_cents": -4.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -23594,9 +23665,9 @@
     "volume_fp": 8.94
    },
    "ex_stats_close": {
-    "open_interest_fp": 2577.47,
-    "volume_24h_fp": 2990.13,
-    "volume_fp": 3006.87
+    "open_interest_fp": 2598.51,
+    "volume_24h_fp": 3027.91,
+    "volume_fp": 3027.91
    },
    "first_play": false,
    "game": "UNC Greensboro vs Seton Hall: Spread",
@@ -23647,9 +23718,9 @@
     "volume_fp": 1710.57
    },
    "ex_stats_close": {
-    "open_interest_fp": 5230.34,
-    "volume_24h_fp": 5676.88,
-    "volume_fp": 5718.07
+    "open_interest_fp": 5280.81,
+    "volume_24h_fp": 5768.54,
+    "volume_fp": 5768.54
    },
    "first_play": false,
    "game": "Northern Kentucky vs East Tennessee St.: Spread",
@@ -23700,9 +23771,9 @@
     "volume_fp": 1710.57
    },
    "ex_stats_close": {
-    "open_interest_fp": 5230.34,
-    "volume_24h_fp": 5676.88,
-    "volume_fp": 5718.07
+    "open_interest_fp": 5280.81,
+    "volume_24h_fp": 5768.54,
+    "volume_fp": 5768.54
    },
    "first_play": false,
    "game": "Northern Kentucky vs East Tennessee St.: Spread",
@@ -23753,9 +23824,9 @@
     "volume_fp": 145.47
    },
    "ex_stats_close": {
-    "open_interest_fp": 2042.67,
-    "volume_24h_fp": 2322.05,
-    "volume_fp": 2323.87
+    "open_interest_fp": 2316.67,
+    "volume_24h_fp": 2597.87,
+    "volume_fp": 2597.87
    },
    "first_play": false,
    "game": "North Carolina Central vs High Point: Spread",
@@ -23806,9 +23877,9 @@
     "volume_fp": 105.4
    },
    "ex_stats_close": {
-    "open_interest_fp": 20384.14,
-    "volume_24h_fp": 23779.62,
-    "volume_fp": 23779.62
+    "open_interest_fp": 20413.69,
+    "volume_24h_fp": 23809.17,
+    "volume_fp": 23809.17
    },
    "first_play": true,
    "game": "Iona vs Charlotte: Spread",
@@ -23859,9 +23930,9 @@
     "volume_fp": 539.93
    },
    "ex_stats_close": {
-    "open_interest_fp": 8860.76,
-    "volume_24h_fp": 11471.75,
-    "volume_fp": 11866.39
+    "open_interest_fp": 9057.8,
+    "volume_24h_fp": 11668.79,
+    "volume_fp": 12063.43
    },
    "first_play": false,
    "game": "Indiana St. vs UIC: Spread",
@@ -23912,9 +23983,9 @@
     "volume_fp": 539.93
    },
    "ex_stats_close": {
-    "open_interest_fp": 8860.76,
-    "volume_24h_fp": 11471.75,
-    "volume_fp": 11866.39
+    "open_interest_fp": 9057.8,
+    "volume_24h_fp": 11668.79,
+    "volume_fp": 12063.43
    },
    "first_play": false,
    "game": "Indiana St. vs UIC: Spread",
@@ -23965,9 +24036,9 @@
     "volume_fp": 575.54
    },
    "ex_stats_close": {
-    "open_interest_fp": 10574.15,
-    "volume_24h_fp": 10931.14,
-    "volume_fp": 11081.35
+    "open_interest_fp": 10583.81,
+    "volume_24h_fp": 11091.01,
+    "volume_fp": 11091.01
    },
    "first_play": false,
    "game": "Drexel vs Pittsburgh: Spread",
@@ -24018,9 +24089,9 @@
     "volume_fp": 100.18
    },
    "ex_stats_close": {
-    "open_interest_fp": 12442.42,
-    "volume_24h_fp": 13799.94,
-    "volume_fp": 13848.24
+    "open_interest_fp": 12501.35,
+    "volume_24h_fp": 13907.17,
+    "volume_fp": 13907.17
    },
    "first_play": false,
    "game": "Central Connecticut St. vs VCU: Spread",
@@ -24071,9 +24142,9 @@
     "volume_fp": 3519.9
    },
    "ex_stats_close": {
-    "open_interest_fp": 85929.82,
-    "volume_24h_fp": 79570.16,
-    "volume_fp": 101974.38
+    "open_interest_fp": 86148.94,
+    "volume_24h_fp": 102230.99,
+    "volume_fp": 102230.99
    },
    "first_play": false,
    "game": "Campbell vs Duke: Spread",
@@ -24124,9 +24195,9 @@
     "volume_fp": 3519.9
    },
    "ex_stats_close": {
-    "open_interest_fp": 85929.82,
-    "volume_24h_fp": 79570.16,
-    "volume_fp": 101974.38
+    "open_interest_fp": 86148.94,
+    "volume_24h_fp": 102230.99,
+    "volume_fp": 102230.99
    },
    "first_play": false,
    "game": "Campbell vs Duke: Spread",
@@ -24177,9 +24248,9 @@
     "volume_fp": 8.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 9455.84,
-    "volume_24h_fp": 11040.51,
-    "volume_fp": 11405.31
+    "open_interest_fp": 10923.03,
+    "volume_24h_fp": 12864.5,
+    "volume_fp": 12872.5
    },
    "first_play": false,
    "game": "Stony Brook vs Ohio St.: Point Total",
@@ -24230,9 +24301,9 @@
     "volume_fp": 446.76
    },
    "ex_stats_close": {
-    "open_interest_fp": 11930.62,
-    "volume_24h_fp": 11528.17,
-    "volume_fp": 13619.08
+    "open_interest_fp": 14204.44,
+    "volume_24h_fp": 15311.99,
+    "volume_fp": 15892.9
    },
    "first_play": false,
    "game": "Stony Brook vs Ohio St.: Spread",
@@ -24466,7 +24537,7 @@
     "outcome_id": "01a27755-866b-7cc1-ada0-a926ac9bb213"
    },
    "result": null,
-   "settle_tries": 25,
+   "settle_tries": 26,
    "side": "Joao Victor Couto Loureiro",
    "side_label": "J. Victor Couto Loureiro (0)",
    "side_raw": 0,
@@ -24519,7 +24590,7 @@
     "outcome_id": "01a2760b-fced-7ec2-a646-2d80ca0bb4e2"
    },
    "result": null,
-   "settle_tries": 41,
+   "settle_tries": 42,
    "side": "Alec Deckers Round of 32",
    "side_label": "A. Deckers (0)",
    "side_raw": 1,
@@ -24548,9 +24619,9 @@
     "volume_fp": 80.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 17290.13,
-    "volume_24h_fp": 18175.04,
-    "volume_fp": 18684.96
+    "open_interest_fp": 18015.35,
+    "volume_24h_fp": 19410.18,
+    "volume_fp": 19410.18
    },
    "first_play": false,
    "game": "NC St. vs North Carolina: Point Total",
@@ -24808,9 +24879,9 @@
     "volume_fp": 15.88
    },
    "ex_stats_close": {
-    "open_interest_fp": 13116.0,
-    "volume_24h_fp": 11246.49,
-    "volume_fp": 13125.0
+    "open_interest_fp": 13185.0,
+    "volume_24h_fp": 13149.0,
+    "volume_fp": 13194.0
    },
    "first_play": false,
    "game": "Morgan St. vs Maryland: Spread",
@@ -24861,9 +24932,9 @@
     "volume_fp": 15.88
    },
    "ex_stats_close": {
-    "open_interest_fp": 13116.0,
-    "volume_24h_fp": 11246.49,
-    "volume_fp": 13125.0
+    "open_interest_fp": 13185.0,
+    "volume_24h_fp": 13149.0,
+    "volume_fp": 13194.0
    },
    "first_play": true,
    "game": "Morgan St. vs Maryland: Spread",
@@ -24914,9 +24985,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 22051.08,
-    "volume_24h_fp": 32274.71,
-    "volume_fp": 32349.71
+    "open_interest_fp": 22087.08,
+    "volume_24h_fp": 32385.71,
+    "volume_fp": 32385.71
    },
    "first_play": false,
    "game": "Northern Kentucky vs East Tennessee St.: Point Total",
@@ -25203,8 +25274,8 @@
    "best_price": 0.535,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.525,
-   "clv_cents": -1.0,
+   "close_price": 0.52,
+   "clv_cents": -1.5,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -25212,8 +25283,8 @@
     "volume": 89933.0
    },
    "ex_stats_close": {
-    "openInterest": 2242655.0,
-    "volume": 2780198.0
+    "openInterest": 2296685.0,
+    "volume": 2840590.0
    },
    "first_play": false,
    "game": "Delaware @ Duquesne",
@@ -25265,7 +25336,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 4416.92,
-    "volume_24h_fp": 4141.23,
+    "volume_24h_fp": 4535.92,
     "volume_fp": 4535.92
    },
    "first_play": false,
@@ -25318,7 +25389,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 4416.92,
-    "volume_24h_fp": 4141.23,
+    "volume_24h_fp": 4535.92,
     "volume_fp": 4535.92
    },
    "first_play": false,
@@ -25370,9 +25441,9 @@
     "volume_fp": 17.32
    },
    "ex_stats_close": {
-    "open_interest_fp": 3159.51,
-    "volume_24h_fp": 3161.51,
-    "volume_fp": 3161.51
+    "open_interest_fp": 3193.51,
+    "volume_24h_fp": 3195.51,
+    "volume_fp": 3195.51
    },
    "first_play": false,
    "game": "Cal Poly vs Colorado: Spread",
@@ -25424,7 +25495,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 3733.88,
-    "volume_24h_fp": 4856.5,
+    "volume_24h_fp": 4913.97,
     "volume_fp": 4914.57
    },
    "first_play": false,
@@ -25476,9 +25547,9 @@
     "volume_fp": 670.45
    },
    "ex_stats_close": {
-    "open_interest_fp": 4888.65,
-    "volume_24h_fp": 6013.03,
-    "volume_fp": 6013.03
+    "open_interest_fp": 4925.65,
+    "volume_24h_fp": 6050.03,
+    "volume_fp": 6050.03
    },
    "first_play": false,
    "game": "UC San Diego vs St. Thomas: Spread",
@@ -25530,7 +25601,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 10572.63,
-    "volume_24h_fp": 11162.68,
+    "volume_24h_fp": 11263.14,
     "volume_fp": 11263.14
    },
    "first_play": false,
@@ -25572,8 +25643,8 @@
    "best_price": 0.5772,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.58,
-   "clv_cents": 2.0,
+   "close_price": 0.59,
+   "clv_cents": 3.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -25582,9 +25653,9 @@
     "volume_fp": 8.94
    },
    "ex_stats_close": {
-    "open_interest_fp": 2577.47,
-    "volume_24h_fp": 2990.13,
-    "volume_fp": 3006.87
+    "open_interest_fp": 2598.51,
+    "volume_24h_fp": 3027.91,
+    "volume_fp": 3027.91
    },
    "first_play": false,
    "game": "UNC Greensboro vs Seton Hall: Spread",
@@ -25635,9 +25706,9 @@
     "volume_fp": 2181.93
    },
    "ex_stats_close": {
-    "open_interest_fp": 19682.52,
-    "volume_24h_fp": 22551.79,
-    "volume_fp": 23713.82
+    "open_interest_fp": 21268.78,
+    "volume_24h_fp": 25021.51,
+    "volume_fp": 25300.08
    },
    "first_play": false,
    "game": "Delaware vs Duquesne: Spread",
@@ -25767,7 +25838,7 @@
     "outcome_id": "01a27755-866b-7cc1-ada0-a91ed6bd6fbd"
    },
    "result": null,
-   "settle_tries": 25,
+   "settle_tries": 26,
    "side": "Gabriel Schenekenberg Round of 32",
    "side_label": "G. Schenekenberg (0)",
    "side_raw": 1,
@@ -26181,9 +26252,9 @@
     "volume_fp": 87.72
    },
    "ex_stats_close": {
-    "open_interest_fp": 14831.58,
-    "volume_24h_fp": 15641.09,
-    "volume_fp": 15688.09
+    "open_interest_fp": 15024.58,
+    "volume_24h_fp": 15834.09,
+    "volume_fp": 15881.09
    },
    "first_play": false,
    "game": "Florida A&M vs Saint Louis: Spread",
@@ -26234,9 +26305,9 @@
     "volume_fp": 190.31
    },
    "ex_stats_close": {
-    "open_interest_fp": 33044.43,
-    "volume_24h_fp": 42045.43,
-    "volume_fp": 43091.97
+    "open_interest_fp": 34727.51,
+    "volume_24h_fp": 45568.22,
+    "volume_fp": 45572.78
    },
    "first_play": false,
    "game": "Drake vs Evansville: Spread",
@@ -26287,9 +26358,9 @@
     "volume_fp": 127.69
    },
    "ex_stats_close": {
-    "open_interest_fp": 10770.66,
-    "volume_24h_fp": 19063.94,
-    "volume_fp": 19319.0
+    "open_interest_fp": 10870.67,
+    "volume_24h_fp": 19319.01,
+    "volume_fp": 19419.01
    },
    "first_play": true,
    "game": "Delaware St. vs UConn: Spread",
@@ -26595,9 +26666,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 851.39,
-    "volume_24h_fp": 845.35,
-    "volume_fp": 855.41
+    "open_interest_fp": 903.55,
+    "volume_24h_fp": 907.57,
+    "volume_fp": 907.57
    },
    "first_play": false,
    "game": "North Carolina Central vs High Point: Point Total",
@@ -26701,9 +26772,9 @@
     "volume_fp": 287.48
    },
    "ex_stats_close": {
-    "open_interest_fp": 44844.38,
-    "volume_24h_fp": 50819.31,
-    "volume_fp": 55432.06
+    "open_interest_fp": 45043.96,
+    "volume_24h_fp": 55643.26,
+    "volume_fp": 55673.48
    },
    "first_play": false,
    "game": "NC St. vs North Carolina: Spread",
@@ -26846,9 +26917,9 @@
     "volume_fp": 309.49
    },
    "ex_stats_close": {
-    "open_interest_fp": 11930.62,
-    "volume_24h_fp": 11528.17,
-    "volume_fp": 13619.08
+    "open_interest_fp": 14204.44,
+    "volume_24h_fp": 15311.99,
+    "volume_fp": 15892.9
    },
    "first_play": true,
    "game": "Stony Brook vs Ohio St.: Spread",
@@ -27227,8 +27298,8 @@
     "volume": 587479.0
    },
    "ex_stats_close": {
-    "openInterest": 5796275.0,
-    "volume": 7075456.0
+    "openInterest": 5802736.0,
+    "volume": 7091095.0
    },
    "first_play": false,
    "game": "Clemson @ South Carolina",
@@ -27313,8 +27384,8 @@
    "best_price": 0.4928,
    "best_price_book": "prophetx",
    "book": "kalshi",
-   "close_price": 0.5,
-   "clv_cents": 0.0,
+   "close_price": 0.48,
+   "clv_cents": -2.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -27323,9 +27394,9 @@
     "volume_fp": 204.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 6864.76,
-    "volume_24h_fp": 9163.51,
-    "volume_fp": 9163.51
+    "open_interest_fp": 6943.25,
+    "volume_24h_fp": 9243.0,
+    "volume_fp": 9243.0
    },
    "first_play": false,
    "game": "Austin Peay vs Seattle: Point Total",
@@ -27429,9 +27500,9 @@
     "volume_fp": 294.03
    },
    "ex_stats_close": {
-    "open_interest_fp": 7369.12,
-    "volume_24h_fp": 7701.45,
-    "volume_fp": 7966.31
+    "open_interest_fp": 7532.41,
+    "volume_24h_fp": 7864.74,
+    "volume_fp": 8129.6
    },
    "first_play": true,
    "game": "Jackson St. vs Tulsa: Spread",
@@ -27483,7 +27554,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 6534.68,
-    "volume_24h_fp": 6554.34,
+    "volume_24h_fp": 6580.77,
     "volume_fp": 6580.77
    },
    "first_play": false,
@@ -27535,9 +27606,9 @@
     "volume_fp": 8.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 9455.84,
-    "volume_24h_fp": 11040.51,
-    "volume_fp": 11405.31
+    "open_interest_fp": 10923.03,
+    "volume_24h_fp": 12864.5,
+    "volume_fp": 12872.5
    },
    "first_play": false,
    "game": "Stony Brook vs Ohio St.: Point Total",
@@ -27631,8 +27702,8 @@
    "best_price": 0.4774,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.5,
-   "clv_cents": 4.0,
+   "close_price": 0.58,
+   "clv_cents": 12.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -27694,9 +27765,9 @@
     "volume_fp": 1124.53
    },
    "ex_stats_close": {
-    "open_interest_fp": 31196.1,
-    "volume_24h_fp": 30856.95,
-    "volume_fp": 31342.44
+    "open_interest_fp": 31280.85,
+    "volume_24h_fp": 31056.649999999998,
+    "volume_fp": 31427.190000000002
    },
    "first_play": false,
    "game": "Drake vs Evansville",
@@ -28028,9 +28099,9 @@
     "volume_fp": 100.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 3221.93,
-    "volume_24h_fp": 3176.93,
-    "volume_fp": 3221.93
+    "open_interest_fp": 3276.53,
+    "volume_24h_fp": 3276.53,
+    "volume_fp": 3276.53
    },
    "first_play": false,
    "game": "Milwaukee vs Little Rock: Point Total",
@@ -28081,9 +28152,9 @@
     "volume_fp": 80.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 17290.13,
-    "volume_24h_fp": 18175.04,
-    "volume_fp": 18684.96
+    "open_interest_fp": 18015.35,
+    "volume_24h_fp": 19410.18,
+    "volume_fp": 19410.18
    },
    "first_play": false,
    "game": "NC St. vs North Carolina: Point Total",
@@ -28134,9 +28205,9 @@
     "volume_fp": 231.74
    },
    "ex_stats_close": {
-    "open_interest_fp": 44844.38,
-    "volume_24h_fp": 50819.31,
-    "volume_fp": 55432.06
+    "open_interest_fp": 45043.96,
+    "volume_24h_fp": 55643.26,
+    "volume_fp": 55673.48
    },
    "first_play": false,
    "game": "NC St. vs North Carolina: Spread",
@@ -28230,8 +28301,8 @@
    "best_price": 0.4881,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.4444,
-   "clv_cents": -3.9,
+   "close_price": 0.4386,
+   "clv_cents": -4.4,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": null,
@@ -28276,8 +28347,8 @@
    "best_price": 0.515,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.569,
-   "clv_cents": 3.6,
+   "close_price": 0.5726,
+   "clv_cents": 4.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": null,
@@ -28674,9 +28745,9 @@
     "volume_fp": 17.42
    },
    "ex_stats_close": {
-    "open_interest_fp": 16195.21,
-    "volume_24h_fp": 18393.24,
-    "volume_fp": 18404.95
+    "open_interest_fp": 17022.46,
+    "volume_24h_fp": 18404.95,
+    "volume_fp": 20223.87
    },
    "first_play": true,
    "game": "Gardner-Webb vs Wake Forest: Spread",
@@ -28727,9 +28798,9 @@
     "volume_fp": 348.18
    },
    "ex_stats_close": {
-    "open_interest_fp": 4888.65,
-    "volume_24h_fp": 6013.03,
-    "volume_fp": 6013.03
+    "open_interest_fp": 4925.65,
+    "volume_24h_fp": 6050.03,
+    "volume_fp": 6050.03
    },
    "first_play": false,
    "game": "UC San Diego vs St. Thomas: Spread",
@@ -29274,9 +29345,9 @@
     "volume_fp": 17.32
    },
    "ex_stats_close": {
-    "open_interest_fp": 3159.51,
-    "volume_24h_fp": 3161.51,
-    "volume_fp": 3161.51
+    "open_interest_fp": 3193.51,
+    "volume_24h_fp": 3195.51,
+    "volume_fp": 3195.51
    },
    "first_play": true,
    "game": "Cal Poly vs Colorado: Spread",
@@ -29608,8 +29679,8 @@
    "best_price": 0.515,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.505,
-   "clv_cents": -1.0,
+   "close_price": 0.5,
+   "clv_cents": -1.5,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -29617,8 +29688,8 @@
     "volume": 31124.0
    },
    "ex_stats_close": {
-    "openInterest": 1829669.0,
-    "volume": 2066893.0
+    "openInterest": 1841450.0,
+    "volume": 2086328.0
    },
    "first_play": false,
    "game": "Drake @ Evansville",
@@ -29971,8 +30042,8 @@
     "volume": 5211.0
    },
    "ex_stats_close": {
-    "openInterest": 603591.0,
-    "volume": 708422.0
+    "openInterest": 608864.0,
+    "volume": 715706.0
    },
    "first_play": false,
    "game": "Delaware State @ Connecticut",
@@ -30022,8 +30093,8 @@
     "volume": 5211.0
    },
    "ex_stats_close": {
-    "openInterest": 603591.0,
-    "volume": 708422.0
+    "openInterest": 608864.0,
+    "volume": 715706.0
    },
    "first_play": false,
    "game": "Delaware State @ Connecticut",
@@ -30064,8 +30135,8 @@
    "best_price": 0.505,
    "best_price_book": "novig",
    "book": "kalshi",
-   "close_price": 0.52,
-   "clv_cents": 1.0,
+   "close_price": 0.53,
+   "clv_cents": 2.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -30074,9 +30145,9 @@
     "volume_fp": 59.05
    },
    "ex_stats_close": {
-    "open_interest_fp": 4846.75,
-    "volume_24h_fp": 5654.98,
-    "volume_fp": 6005.34
+    "open_interest_fp": 4897.7,
+    "volume_24h_fp": 6052.21,
+    "volume_fp": 6056.29
    },
    "first_play": true,
    "game": "Weber St. vs BYU: Spread",
@@ -30286,9 +30357,9 @@
     "volume_fp": 384.76000000000005
    },
    "ex_stats_close": {
-    "open_interest_fp": 8582.58,
-    "volume_24h_fp": 8518.8,
-    "volume_fp": 8604.48
+    "open_interest_fp": 8673.89,
+    "volume_24h_fp": 8648.439999999999,
+    "volume_fp": 8695.79
    },
    "first_play": false,
    "game": "Northern Kentucky vs East Tennessee St.",
@@ -30339,9 +30410,9 @@
     "volume_fp": 2098.38
    },
    "ex_stats_close": {
-    "open_interest_fp": 5814.66,
-    "volume_24h_fp": 4503.34,
-    "volume_fp": 6406.09
+    "open_interest_fp": 5939.51,
+    "volume_24h_fp": 4640.91,
+    "volume_fp": 6530.9400000000005
    },
    "first_play": true,
    "game": "Indiana St. vs UIC",
@@ -30677,8 +30748,8 @@
     "volume": 31124.0
    },
    "ex_stats_close": {
-    "openInterest": 1829669.0,
-    "volume": 2066893.0
+    "openInterest": 1841450.0,
+    "volume": 2086328.0
    },
    "first_play": true,
    "game": "Drake @ Evansville",
@@ -30985,7 +31056,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 13009.7,
-    "volume_24h_fp": 12900.15,
+    "volume_24h_fp": 13933.15,
     "volume_fp": 13933.15
    },
    "first_play": true,
@@ -31037,9 +31108,9 @@
     "volume_fp": 48.85
    },
    "ex_stats_close": {
-    "open_interest_fp": 2042.67,
-    "volume_24h_fp": 2322.05,
-    "volume_fp": 2323.87
+    "open_interest_fp": 2316.67,
+    "volume_24h_fp": 2597.87,
+    "volume_fp": 2597.87
    },
    "first_play": true,
    "game": "North Carolina Central vs High Point: Spread",
@@ -31133,8 +31204,8 @@
    "best_price": 0.31,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.2985,
-   "clv_cents": -1.4,
+   "close_price": 0.2857,
+   "clv_cents": -2.7,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": null,
@@ -31271,8 +31342,8 @@
    "best_price": 0.415,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.3906,
-   "clv_cents": -2.6,
+   "close_price": 0.3937,
+   "clv_cents": -2.3,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": null,
@@ -31516,9 +31587,9 @@
     "volume_fp": 81.08
    },
    "ex_stats_close": {
-    "open_interest_fp": 6963.41,
-    "volume_24h_fp": 6965.14,
-    "volume_fp": 6965.14
+    "open_interest_fp": 6993.41,
+    "volume_24h_fp": 6995.14,
+    "volume_fp": 6995.14
    },
    "first_play": false,
    "game": "UNC Greensboro vs Seton Hall: Point Total",
@@ -31671,9 +31742,9 @@
     "volume_fp": 144.1
    },
    "ex_stats_close": {
-    "open_interest_fp": 6547.3,
-    "volume_24h_fp": 6593.76,
-    "volume_fp": 6598.86
+    "open_interest_fp": 7460.64,
+    "volume_24h_fp": 7507.1,
+    "volume_fp": 7512.2
    },
    "first_play": false,
    "game": "Drake vs Evansville: Point Total",
@@ -32380,7 +32451,7 @@
    },
    "ex_stats_close": {
     "openInterest": 171815.0,
-    "volume": 172122.0
+    "volume": 172747.0
    },
    "first_play": true,
    "game": "Drake @ Evansville",
@@ -32583,8 +32654,8 @@
     "volume": 206944.0
    },
    "ex_stats_close": {
-    "openInterest": 1186054.0,
-    "volume": 1234724.0
+    "openInterest": 1266092.0,
+    "volume": 1321125.0
    },
    "first_play": false,
    "game": "Indiana State @ UIC",
@@ -34253,8 +34324,8 @@
    "best_price": 0.595,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.51,
-   "clv_cents": -8.5,
+   "close_price": 0.515,
+   "clv_cents": -8.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -34262,8 +34333,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 120855.0,
-    "volume": 153094.0
+    "openInterest": 124719.0,
+    "volume": 156958.0
    },
    "first_play": true,
    "game": "East Texas A&M @ Central Arkansas",
@@ -34415,8 +34486,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 1234507.0,
-    "volume": 1524266.0
+    "openInterest": 1250442.0,
+    "volume": 1540201.0
    },
    "first_play": false,
    "game": "North Carolina @ North Carolina State",
@@ -34466,8 +34537,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 1234507.0,
-    "volume": 1524266.0
+    "openInterest": 1250442.0,
+    "volume": 1540201.0
    },
    "first_play": true,
    "game": "North Carolina @ North Carolina State",
@@ -34811,7 +34882,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 11513.53,
-    "volume_24h_fp": 10855.33,
+    "volume_24h_fp": 10969.33,
     "volume_fp": 11673.98
    },
    "first_play": false,
@@ -34916,9 +34987,9 @@
     "volume_fp": 81.08
    },
    "ex_stats_close": {
-    "open_interest_fp": 6963.41,
-    "volume_24h_fp": 6965.14,
-    "volume_fp": 6965.14
+    "open_interest_fp": 6993.41,
+    "volume_24h_fp": 6995.14,
+    "volume_fp": 6995.14
    },
    "first_play": false,
    "game": "UNC Greensboro vs Seton Hall: Point Total",
@@ -34969,9 +35040,9 @@
     "volume_fp": 58.56
    },
    "ex_stats_close": {
-    "open_interest_fp": 20384.14,
-    "volume_24h_fp": 23779.62,
-    "volume_fp": 23779.62
+    "open_interest_fp": 20413.69,
+    "volume_24h_fp": 23809.17,
+    "volume_fp": 23809.17
    },
    "first_play": false,
    "game": "Iona vs Charlotte: Spread",
@@ -35022,9 +35093,9 @@
     "volume_fp": 46.51
    },
    "ex_stats_close": {
-    "open_interest_fp": 12442.42,
-    "volume_24h_fp": 13799.94,
-    "volume_fp": 13848.24
+    "open_interest_fp": 12501.35,
+    "volume_24h_fp": 13907.17,
+    "volume_fp": 13907.17
    },
    "first_play": true,
    "game": "Central Connecticut St. vs VCU: Spread",
@@ -35290,7 +35361,7 @@
     "outcome_id": "01a27703-7ce0-7eb1-ae0f-193dea55e9d7"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Santiago Lora Round of 32",
    "side_label": "S. Lora (0)",
    "side_raw": 1,
@@ -36171,7 +36242,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 1052.57,
-    "volume_24h_fp": 986.0,
+    "volume_24h_fp": 1175.57,
     "volume_fp": 1175.57
    },
    "first_play": true,
@@ -36621,8 +36692,8 @@
    "best_price": 0.4975,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.495,
-   "clv_cents": -0.5,
+   "close_price": 0.5,
+   "clv_cents": 0.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -36879,7 +36950,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 10572.63,
-    "volume_24h_fp": 11162.68,
+    "volume_24h_fp": 11263.14,
     "volume_fp": 11263.14
    },
    "first_play": true,
@@ -36921,8 +36992,8 @@
    "best_price": 0.5333,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5455,
-   "clv_cents": 1.7,
+   "close_price": 0.5434,
+   "clv_cents": 1.5,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": null,
@@ -37377,8 +37448,8 @@
    "best_price": 0.5375,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.54,
-   "clv_cents": 2.0,
+   "close_price": 0.53,
+   "clv_cents": 1.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -37388,7 +37459,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 6969.88,
-    "volume_24h_fp": 5749.65,
+    "volume_24h_fp": 9465.25,
     "volume_fp": 9465.25
    },
    "first_play": true,
@@ -37587,8 +37658,8 @@
     "volume": 252952.0
    },
    "ex_stats_close": {
-    "openInterest": 5796275.0,
-    "volume": 7075456.0
+    "openInterest": 5802736.0,
+    "volume": 7091095.0
    },
    "first_play": false,
    "game": "Clemson @ South Carolina",
@@ -38077,9 +38148,9 @@
     "volume_fp": 50.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 14831.58,
-    "volume_24h_fp": 15641.09,
-    "volume_fp": 15688.09
+    "open_interest_fp": 15024.58,
+    "volume_24h_fp": 15834.09,
+    "volume_fp": 15881.09
    },
    "first_play": true,
    "game": "Florida A&M vs Saint Louis: Spread",
@@ -38171,8 +38242,8 @@
    "best_price": 0.5,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.485,
-   "clv_cents": -1.5,
+   "close_price": 0.495,
+   "clv_cents": -0.5,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -38181,7 +38252,7 @@
    },
    "ex_stats_close": {
     "openInterest": 171815.0,
-    "volume": 172122.0
+    "volume": 172747.0
    },
    "first_play": true,
    "game": "Drake @ Evansville",
@@ -38683,8 +38754,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 1536387.0,
-    "volume": 1838810.0
+    "openInterest": 1538533.0,
+    "volume": 1840956.0
    },
    "first_play": true,
    "game": "Stony Brook @ Ohio State",
@@ -38734,8 +38805,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 1536387.0,
-    "volume": 1838810.0
+    "openInterest": 1538533.0,
+    "volume": 1840956.0
    },
    "first_play": true,
    "game": "Stony Brook @ Ohio State",
@@ -38810,7 +38881,7 @@
     "outcome_id": "01a2760b-fb5c-72e1-b955-8fcf1eff384c"
    },
    "result": null,
-   "settle_tries": 61,
+   "settle_tries": 62,
    "side": "Giulio Perego",
    "side_label": "G. Perego (0)",
    "side_raw": 0,
@@ -38943,9 +39014,9 @@
     "volume_fp": 81.83
    },
    "ex_stats_close": {
-    "open_interest_fp": 10770.66,
-    "volume_24h_fp": 19063.94,
-    "volume_fp": 19319.0
+    "open_interest_fp": 10870.67,
+    "volume_24h_fp": 19319.01,
+    "volume_fp": 19419.01
    },
    "first_play": true,
    "game": "Delaware St. vs UConn: Spread",
@@ -38996,9 +39067,9 @@
     "volume_fp": 222.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 10574.15,
-    "volume_24h_fp": 10931.14,
-    "volume_fp": 11081.35
+    "open_interest_fp": 10583.81,
+    "volume_24h_fp": 11091.01,
+    "volume_fp": 11091.01
    },
    "first_play": true,
    "game": "Drexel vs Pittsburgh: Spread",
@@ -39189,8 +39260,8 @@
    "best_price": 0.5,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.485,
-   "clv_cents": -1.5,
+   "close_price": 0.495,
+   "clv_cents": -0.5,
    "date": "2026-12-15",
    "dir": "DROP",
    "ex_stats": {
@@ -39199,7 +39270,7 @@
    },
    "ex_stats_close": {
     "openInterest": 171815.0,
-    "volume": 172122.0
+    "volume": 172747.0
    },
    "first_play": true,
    "game": "Drake @ Evansville",
@@ -39792,8 +39863,8 @@
    "best_price": 0.515,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.555,
-   "clv_cents": 4.0,
+   "close_price": 0.545,
+   "clv_cents": 3.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -39801,8 +39872,8 @@
     "volume": 166862.0
    },
    "ex_stats_close": {
-    "openInterest": 3835082.0,
-    "volume": 4937095.0
+    "openInterest": 3953064.0,
+    "volume": 5191037.0
    },
    "first_play": true,
    "game": "North Carolina @ North Carolina State",
@@ -40129,7 +40200,7 @@
     "outcome_id": "01a2760b-fb9c-75b2-83a7-312c93597f65"
    },
    "result": null,
-   "settle_tries": 61,
+   "settle_tries": 62,
    "side": "Gabriel Debru",
    "side_label": "G. Debru (0)",
    "side_raw": 0,
@@ -40182,7 +40253,7 @@
     "outcome_id": "01a2760b-fb9c-75b2-83a7-311a17b8f623"
    },
    "result": null,
-   "settle_tries": 61,
+   "settle_tries": 62,
    "side": "Yanaki Milev Round of 32",
    "side_label": "Y. Milev (0)",
    "side_raw": 1,
@@ -40201,8 +40272,8 @@
    "best_price": 0.52,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.57,
-   "clv_cents": 5.0,
+   "close_price": 0.575,
+   "clv_cents": 5.5,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -40210,8 +40281,8 @@
     "volume": 227896.0
    },
    "ex_stats_close": {
-    "openInterest": 1964634.0,
-    "volume": 2168478.0
+    "openInterest": 2089340.0,
+    "volume": 2293434.0
    },
    "first_play": false,
    "game": "Pacific @ New Mexico State",
@@ -40262,9 +40333,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 873.94,
-    "volume_24h_fp": 873.94,
-    "volume_fp": 873.94
+    "open_interest_fp": 993.94,
+    "volume_24h_fp": 993.94,
+    "volume_fp": 993.94
    },
    "first_play": true,
    "game": "Incarnate Word vs Texas Tech: Point Total",
@@ -40497,7 +40568,7 @@
     "outcome_id": "01a2760b-fa45-7940-aba8-b5c086253324"
    },
    "result": null,
-   "settle_tries": 67,
+   "settle_tries": 68,
    "side": "Loann Massard",
    "side_label": "L. Massard (0)",
    "side_raw": 0,
@@ -40525,8 +40596,8 @@
     "volume": 79229.0
    },
    "ex_stats_close": {
-    "openInterest": 861680.0,
-    "volume": 887330.0
+    "openInterest": 876141.0,
+    "volume": 901791.0
    },
    "first_play": false,
    "game": "Sam Houston State @ Omaha",
@@ -40616,8 +40687,8 @@
    "best_price": 0.395,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.39,
-   "clv_cents": -0.5,
+   "close_price": 0.395,
+   "clv_cents": 0.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -40625,8 +40696,8 @@
     "volume": 24768.0
    },
    "ex_stats_close": {
-    "openInterest": 2008369.0,
-    "volume": 2473049.0
+    "openInterest": 2011715.0,
+    "volume": 2476395.0
    },
    "first_play": false,
    "game": "Clemson @ South Carolina",
@@ -41105,7 +41176,7 @@
     "outcome_id": "01a27009-fc01-7002-9e41-26df1adc3914"
    },
    "result": null,
-   "settle_tries": 44,
+   "settle_tries": 45,
    "side": "Vladyslav Orlov Round of 32",
    "side_label": "V. Orlov (0)",
    "side_raw": 1,
@@ -41134,9 +41205,9 @@
     "volume_fp": 188.36
    },
    "ex_stats_close": {
-    "open_interest_fp": 61875.66,
-    "volume_24h_fp": 63116.44,
-    "volume_fp": 63844.91
+    "open_interest_fp": 62409.28,
+    "volume_24h_fp": 64116.64,
+    "volume_fp": 64382.39
    },
    "first_play": true,
    "game": "Pacific vs New Mexico St.",
@@ -41339,8 +41410,8 @@
     "volume": 79229.0
    },
    "ex_stats_close": {
-    "openInterest": 861680.0,
-    "volume": 887330.0
+    "openInterest": 876141.0,
+    "volume": 901791.0
    },
    "first_play": false,
    "game": "Sam Houston State @ Omaha",
@@ -41574,7 +41645,7 @@
     "outcome_id": "01a271c1-4906-7ef0-ab8c-9662b40fe8fc"
    },
    "result": null,
-   "settle_tries": 82,
+   "settle_tries": 83,
    "side": "Moerani Bouzige",
    "side_label": "M. Bouzige (0)",
    "side_raw": 0,
@@ -42156,9 +42227,9 @@
     "volume_fp": 16.07
    },
    "ex_stats_close": {
-    "open_interest_fp": 8582.58,
-    "volume_24h_fp": 8518.8,
-    "volume_fp": 8604.48
+    "open_interest_fp": 8673.89,
+    "volume_24h_fp": 8648.439999999999,
+    "volume_fp": 8695.79
    },
    "first_play": true,
    "game": "Northern Kentucky vs East Tennessee St.",
@@ -42209,9 +42280,9 @@
     "volume_fp": 1259.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 5814.66,
-    "volume_24h_fp": 4503.34,
-    "volume_fp": 6406.09
+    "open_interest_fp": 5939.51,
+    "volume_24h_fp": 4640.91,
+    "volume_fp": 6530.9400000000005
    },
    "first_play": false,
    "game": "Indiana St. vs UIC",
@@ -42472,9 +42543,9 @@
     "volume_fp": 137.97
    },
    "ex_stats_close": {
-    "open_interest_fp": 22038.190000000002,
-    "volume_24h_fp": 22711.14,
-    "volume_fp": 22909.68
+    "open_interest_fp": 23609.79,
+    "volume_24h_fp": 23819.31,
+    "volume_fp": 24481.28
    },
    "first_play": true,
    "game": "Sam Houston vs Omaha",
@@ -42525,9 +42596,9 @@
     "volume_fp": 137.97
    },
    "ex_stats_close": {
-    "open_interest_fp": 22038.190000000002,
-    "volume_24h_fp": 22711.14,
-    "volume_fp": 22909.68
+    "open_interest_fp": 23609.79,
+    "volume_24h_fp": 23819.31,
+    "volume_fp": 24481.28
    },
    "first_play": true,
    "game": "Sam Houston vs Omaha",
@@ -42578,9 +42649,9 @@
     "volume_fp": 76.31
    },
    "ex_stats_close": {
-    "open_interest_fp": 10505.7,
-    "volume_24h_fp": 10484.49,
-    "volume_fp": 10888.98
+    "open_interest_fp": 10694.35,
+    "volume_24h_fp": 11001.32,
+    "volume_fp": 11077.630000000001
    },
    "first_play": true,
    "game": "UT Rio Grande Valley vs Dayton",
@@ -42630,8 +42701,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 432367.0,
-    "volume": 440672.0
+    "openInterest": 434077.0,
+    "volume": 442382.0
    },
    "first_play": true,
    "game": "UC San Diego @ St. Thomas-Minnesota",
@@ -42757,7 +42828,7 @@
     "outcome_id": "01a26f65-17d3-7c83-80c6-e33aa67ff40c"
    },
    "result": null,
-   "settle_tries": 90,
+   "settle_tries": 91,
    "side": "Max Purcell Round of 32",
    "side_label": "M. Purcell (0)",
    "side_raw": 1,
@@ -42997,9 +43068,9 @@
     "volume_fp": 3933.7599999999998
    },
    "ex_stats_close": {
-    "open_interest_fp": 150632.25,
-    "volume_24h_fp": 142655.51,
-    "volume_fp": 162925.45
+    "open_interest_fp": 167838.01,
+    "volume_24h_fp": 175572.98,
+    "volume_fp": 180704.90999999997
    },
    "first_play": true,
    "game": "NC St. vs North Carolina",
@@ -43127,7 +43198,7 @@
     "outcome_id": "01a26f80-a21c-7fb0-94bf-923b336ee3f2"
    },
    "result": null,
-   "settle_tries": 7,
+   "settle_tries": 8,
    "side": "Pedro Boscardin Dias Round of 32",
    "side_label": "P. Boscardin Dias (0)",
    "side_raw": 1,
@@ -43381,7 +43452,7 @@
     "outcome_id": "01a27438-f8b3-79d1-ba57-788702513ca4"
    },
    "result": null,
-   "settle_tries": 97,
+   "settle_tries": 98,
    "side": "Luca Castelnuovo",
    "side_label": "L. Castelnuovo (0)",
    "side_raw": 0,
@@ -43434,7 +43505,7 @@
     "outcome_id": "01a27438-f8b3-79d1-ba57-787f9831ac9c"
    },
    "result": null,
-   "settle_tries": 97,
+   "settle_tries": 98,
    "side": "Pierre Delage Round of 32",
    "side_label": "P. Delage (0)",
    "side_raw": 1,
@@ -43487,7 +43558,7 @@
     "outcome_id": "01a27438-f8f2-7873-85dd-1bd940e017fb"
    },
    "result": null,
-   "settle_tries": 97,
+   "settle_tries": 98,
    "side": "S D Prajwal Dev Round of 32",
    "side_label": "S. Dev (0)",
    "side_raw": 1,
@@ -43539,7 +43610,7 @@
     "outcome_id": "01a2746f-c272-7662-8482-c774e7053525"
    },
    "result": null,
-   "settle_tries": 104,
+   "settle_tries": 105,
    "side": "Naoya Honda",
    "side_label": "N. Honda (0)",
    "side_raw": 0,
@@ -43802,7 +43873,7 @@
     "outcome_id": "01a26f80-a21c-7fb0-94bf-92440185e048"
    },
    "result": null,
-   "settle_tries": 7,
+   "settle_tries": 8,
    "side": "Rafael Tosetto",
    "side_label": "R. Tosetto (0)",
    "side_raw": 0,
@@ -43855,7 +43926,7 @@
     "outcome_id": "01a27438-f8f2-7873-85dd-1bec3aa2de9f"
    },
    "result": null,
-   "settle_tries": 97,
+   "settle_tries": 98,
    "side": "Jake Delaney",
    "side_label": "J. Delaney (0)",
    "side_raw": 0,
@@ -44103,7 +44174,7 @@
     "outcome_id": "01a27438-f822-79d1-acea-106de6aaca74"
    },
    "result": null,
-   "settle_tries": 104,
+   "settle_tries": 105,
    "side": "S. Hong (0)",
    "side_label": "S. Hong (0)",
    "side_raw": null,
@@ -44181,9 +44252,9 @@
     "volume_fp": 3760.29
    },
    "ex_stats_close": {
-    "open_interest_fp": 72858.42,
-    "volume_24h_fp": 60238.240000000005,
-    "volume_fp": 75898.39
+    "open_interest_fp": 73482.20999999999,
+    "volume_24h_fp": 72473.19,
+    "volume_fp": 76531.76999999999
    },
    "first_play": true,
    "game": "Clemson vs South Carolina",
@@ -44234,9 +44305,9 @@
     "volume_fp": 3760.29
    },
    "ex_stats_close": {
-    "open_interest_fp": 72858.42,
-    "volume_24h_fp": 60238.240000000005,
-    "volume_fp": 75898.39
+    "open_interest_fp": 73482.20999999999,
+    "volume_24h_fp": 72473.19,
+    "volume_fp": 76531.76999999999
    },
    "first_play": false,
    "game": "Clemson vs South Carolina",
@@ -44287,9 +44358,9 @@
     "volume_fp": 3847.27
    },
    "ex_stats_close": {
-    "open_interest_fp": 150632.25,
-    "volume_24h_fp": 142655.51,
-    "volume_fp": 162925.45
+    "open_interest_fp": 167838.01,
+    "volume_24h_fp": 175572.98,
+    "volume_fp": 180704.90999999997
    },
    "first_play": false,
    "game": "NC St. vs North Carolina",
@@ -44379,8 +44450,8 @@
    "best_price": 0.65,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.62,
-   "clv_cents": -3.0,
+   "close_price": 0.615,
+   "clv_cents": -3.5,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -44388,8 +44459,8 @@
     "volume": 11618.0
    },
    "ex_stats_close": {
-    "openInterest": 2008369.0,
-    "volume": 2473049.0
+    "openInterest": 2011715.0,
+    "volume": 2476395.0
    },
    "first_play": true,
    "game": "Clemson @ South Carolina",
@@ -44713,7 +44784,7 @@
     "outcome_id": "01a27009-fc01-7002-9e41-26e3fd63cf4b"
    },
    "result": null,
-   "settle_tries": 16,
+   "settle_tries": 17,
    "side": "Fermin Tenti",
    "side_label": "F. Tenti (0)",
    "side_raw": 0,
@@ -44732,8 +44803,8 @@
    "best_price": 0.53,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.455,
-   "clv_cents": -7.5,
+   "close_price": 0.46,
+   "clv_cents": -7.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -44741,8 +44812,8 @@
     "volume": 6454.0
    },
    "ex_stats_close": {
-    "openInterest": 3835082.0,
-    "volume": 4937095.0
+    "openInterest": 3953064.0,
+    "volume": 5191037.0
    },
    "first_play": true,
    "game": "North Carolina @ North Carolina State",
@@ -45366,7 +45437,7 @@
     "outcome_id": "01a27438-fa66-7271-acfa-12d504baf81a"
    },
    "result": null,
-   "settle_tries": 75,
+   "settle_tries": 76,
    "side": "Billy Harris Round of 32",
    "side_label": "B. Harris (0)",
    "side_raw": 1,
@@ -45385,8 +45456,8 @@
    "best_price": 0.5872,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.56,
-   "clv_cents": -1.0,
+   "close_price": 0.57,
+   "clv_cents": 0.0,
    "date": "2026-12-15",
    "dir": "RAISE",
    "ex_stats": {
@@ -45395,9 +45466,9 @@
     "volume_fp": 75.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 61875.66,
-    "volume_24h_fp": 63116.44,
-    "volume_fp": 63844.91
+    "open_interest_fp": 62409.28,
+    "volume_24h_fp": 64116.64,
+    "volume_fp": 64382.39
    },
    "first_play": true,
    "game": "Pacific vs New Mexico St.",
@@ -45471,7 +45542,7 @@
     "outcome_id": "01a27378-cc20-7bf3-a67b-113944e4200f"
    },
    "result": null,
-   "settle_tries": 34,
+   "settle_tries": 35,
    "side": "Boris Arias",
    "side_label": "B. Arias (0)",
    "side_raw": 0,
@@ -45524,7 +45595,7 @@
     "outcome_id": "01a270e5-5ced-7132-822a-60bce7f44832"
    },
    "result": null,
-   "settle_tries": 67,
+   "settle_tries": 68,
    "side": "Vendula Valdmannova",
    "side_label": "V. Valdmannova (0)",
    "side_raw": 0,
@@ -46052,7 +46123,7 @@
     "outcome_id": "01a272ef-6729-7793-ae66-543e96cd7f70"
    },
    "result": null,
-   "settle_tries": 67,
+   "settle_tries": 68,
    "side": "Elsa Jacquemot",
    "side_label": "E. Jacquemot (0)",
    "side_raw": 0,
@@ -46320,7 +46391,7 @@
     "outcome_id": "01a27438-f822-79d1-acea-1078e49392e9"
    },
    "result": null,
-   "settle_tries": 104,
+   "settle_tries": 105,
    "side": "Spencer Johnson",
    "side_label": "S. Johnson (0)",
    "side_raw": 0,
@@ -46525,7 +46596,7 @@
     "outcome_id": "01a270e5-5ced-7132-822a-60a4c3cd52ca"
    },
    "result": null,
-   "settle_tries": 67,
+   "settle_tries": 68,
    "side": "Tina Nadine Smith Round of 32",
    "side_label": "T. Smith (0)",
    "side_raw": 1,
@@ -46578,7 +46649,7 @@
     "outcome_id": "01a27438-fa66-7271-acfa-12e83fd71fc1"
    },
    "result": null,
-   "settle_tries": 75,
+   "settle_tries": 76,
    "side": "Josip Simundza",
    "side_label": "J. Simundza (0)",
    "side_raw": 0,
@@ -46630,7 +46701,7 @@
     "outcome_id": "01a27438-f822-79d1-acea-106de6aaca74"
    },
    "result": null,
-   "settle_tries": 104,
+   "settle_tries": 105,
    "side": "S. Hong (0)",
    "side_label": "S. Hong (0)",
    "side_raw": null,
@@ -46682,7 +46753,7 @@
     "outcome_id": "01a2746f-c272-7662-8482-c774e7053525"
    },
    "result": null,
-   "settle_tries": 104,
+   "settle_tries": 105,
    "side": "Naoya Honda",
    "side_label": "N. Honda (0)",
    "side_raw": 0,
@@ -46734,7 +46805,7 @@
     "outcome_id": "01a2746f-c272-7662-8482-c765e3a758b7"
    },
    "result": null,
-   "settle_tries": 104,
+   "settle_tries": 105,
    "side": "Yaroslav Demin Round of 32",
    "side_label": "Y. Demin (0)",
    "side_raw": 1,
@@ -47250,9 +47321,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 61875.66,
-    "volume_24h_fp": 63116.44,
-    "volume_fp": 63844.91
+    "open_interest_fp": 62409.28,
+    "volume_24h_fp": 64116.64,
+    "volume_fp": 64382.39
    },
    "first_play": false,
    "game": "Pacific vs New Mexico St.",
@@ -47293,8 +47364,8 @@
    "best_price": 0.58,
    "best_price_book": "novig",
    "book": "kalshi",
-   "close_price": 0.56,
-   "clv_cents": -1.0,
+   "close_price": 0.57,
+   "clv_cents": 0.0,
    "date": "2026-12-15",
    "dir": "DROP",
    "ex_stats": {
@@ -47303,9 +47374,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 61875.66,
-    "volume_24h_fp": 63116.44,
-    "volume_fp": 63844.91
+    "open_interest_fp": 62409.28,
+    "volume_24h_fp": 64116.64,
+    "volume_fp": 64382.39
    },
    "first_play": false,
    "game": "Pacific vs New Mexico St.",
@@ -47356,9 +47427,9 @@
     "volume_fp": 3772.7700000000004
    },
    "ex_stats_close": {
-    "open_interest_fp": 150632.25,
-    "volume_24h_fp": 142655.51,
-    "volume_fp": 162925.45
+    "open_interest_fp": 167838.01,
+    "volume_24h_fp": 175572.98,
+    "volume_fp": 180704.90999999997
    },
    "first_play": false,
    "game": "NC St. vs North Carolina",
@@ -47409,9 +47480,9 @@
     "volume_fp": 70.02
    },
    "ex_stats_close": {
-    "open_interest_fp": 10505.7,
-    "volume_24h_fp": 10484.49,
-    "volume_fp": 10888.98
+    "open_interest_fp": 10694.35,
+    "volume_24h_fp": 11001.32,
+    "volume_fp": 11077.630000000001
    },
    "first_play": true,
    "game": "UT Rio Grande Valley vs Dayton",
@@ -47462,9 +47533,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 5814.66,
-    "volume_24h_fp": 4503.34,
-    "volume_fp": 6406.09
+    "open_interest_fp": 5939.51,
+    "volume_24h_fp": 4640.91,
+    "volume_fp": 6530.9400000000005
    },
    "first_play": true,
    "game": "Indiana St. vs UIC",
@@ -47515,9 +47586,9 @@
     "volume_fp": 1194.6399999999999
    },
    "ex_stats_close": {
-    "open_interest_fp": 18884.89,
-    "volume_24h_fp": 20618.120000000003,
-    "volume_fp": 21991.72
+    "open_interest_fp": 18950.620000000003,
+    "volume_24h_fp": 19729.78,
+    "volume_fp": 22057.45
    },
    "first_play": false,
    "game": "Delaware vs Duquesne",
@@ -47689,7 +47760,7 @@
     "outcome_id": "01a27378-cc64-7961-9302-f4ab4cbea2f4"
    },
    "result": null,
-   "settle_tries": 34,
+   "settle_tries": 35,
    "side": "Ryan Dickerson",
    "side_label": "R. Dickerson (0)",
    "side_raw": 0,
@@ -47742,7 +47813,7 @@
     "outcome_id": "01a27101-17eb-7df3-857e-77b6de0067e7"
    },
    "result": null,
-   "settle_tries": 40,
+   "settle_tries": 41,
    "side": "Nicolas Oliveira",
    "side_label": "N. Oliveira (0)",
    "side_raw": 0,
@@ -47795,7 +47866,7 @@
     "outcome_id": "01a26f80-a0ef-7e72-a974-5fed3044e99d"
    },
    "result": null,
-   "settle_tries": 40,
+   "settle_tries": 41,
    "side": "Daniel Dutra da Silva Round of 32",
    "side_label": "D. Dutra da Silva (0)",
    "side_raw": 1,
@@ -48059,7 +48130,7 @@
     "outcome_id": "01a271c1-4906-7ef0-ab8c-9662b40fe8fc"
    },
    "result": null,
-   "settle_tries": 82,
+   "settle_tries": 83,
    "side": "Moerani Bouzige",
    "side_label": "M. Bouzige (0)",
    "side_raw": 0,
@@ -48111,7 +48182,7 @@
     "outcome_id": "01a27378-cc64-7961-9302-f4ab4cbea2f4"
    },
    "result": null,
-   "settle_tries": 34,
+   "settle_tries": 35,
    "side": "Ryan Dickerson",
    "side_label": "R. Dickerson (0)",
    "side_raw": 0,
@@ -48164,7 +48235,7 @@
     "outcome_id": "01a27138-1700-7cb3-8c52-285727e12b2a"
    },
    "result": null,
-   "settle_tries": 34,
+   "settle_tries": 35,
    "side": "Luciano Emanuel Ambrogi",
    "side_label": "L. Ambrogi (0)",
    "side_raw": 0,
@@ -48217,7 +48288,7 @@
     "outcome_id": "01a26f65-17d4-7bb2-ba66-3f92a79014be"
    },
    "result": null,
-   "settle_tries": 90,
+   "settle_tries": 91,
    "side": "Oleg Prihodko",
    "side_label": "O. Prihodko (0)",
    "side_raw": 0,
@@ -48270,7 +48341,7 @@
     "outcome_id": "01a26dc9-33bf-7b52-86bd-ee6d52315790"
    },
    "result": null,
-   "settle_tries": 67,
+   "settle_tries": 68,
    "side": "Alejo Sanchez Quilez",
    "side_label": "A. Sanchez Quilez (0)",
    "side_raw": 0,
@@ -48323,7 +48394,7 @@
     "outcome_id": "01a26dc9-33bf-7b52-86bd-ee5341865594"
    },
    "result": null,
-   "settle_tries": 67,
+   "settle_tries": 68,
    "side": "Izan Almazan Valiente Round of 32",
    "side_label": "I. Almazan Valiente (0)",
    "side_raw": 1,
@@ -48376,7 +48447,7 @@
     "outcome_id": "01a271dc-b904-74f1-b5c0-1a2b47c81427"
    },
    "result": null,
-   "settle_tries": 162,
+   "settle_tries": 163,
    "side": "Santiago Lora",
    "side_label": "S. Lora (0)",
    "side_raw": 0,
@@ -48429,7 +48500,7 @@
     "outcome_id": "01a27153-602a-7850-95e2-d7c8feac6ba0"
    },
    "result": null,
-   "settle_tries": 34,
+   "settle_tries": 35,
    "side": "Alan Magadan",
    "side_label": "A. Magadan (0)",
    "side_raw": 0,
@@ -48482,7 +48553,7 @@
     "outcome_id": "01a27153-602a-7850-95e2-d7bbb76a67d2"
    },
    "result": null,
-   "settle_tries": 34,
+   "settle_tries": 35,
    "side": "Radu David Turcanu Round of 32",
    "side_label": "R. Turcanu (0)",
    "side_raw": 1,
@@ -48535,7 +48606,7 @@
     "outcome_id": "01a26f80-a0ef-7e72-a974-5fff8356ca92"
    },
    "result": null,
-   "settle_tries": 40,
+   "settle_tries": 41,
    "side": "Santiago Rodriguez Taverna",
    "side_label": "S. Rodriguez Taverna (0)",
    "side_raw": 0,
@@ -48588,7 +48659,7 @@
     "outcome_id": "01a26ce3-b18e-7772-b0f1-4cbfa7c7b209"
    },
    "result": null,
-   "settle_tries": 67,
+   "settle_tries": 68,
    "side": "Jessika Ponchet",
    "side_label": "J. Ponchet (0)",
    "side_raw": 0,
@@ -48640,7 +48711,7 @@
     "outcome_id": "01a26ce3-b2af-7512-9a00-42274fce08a4"
    },
    "result": null,
-   "settle_tries": 67,
+   "settle_tries": 68,
    "side": "Polina Iatcenko",
    "side_label": "P. Iatcenko (0)",
    "side_raw": 0,
@@ -48693,7 +48764,7 @@
     "outcome_id": "01a26ce3-b32b-7f11-a610-a4a6acfe8c1f"
    },
    "result": null,
-   "settle_tries": 67,
+   "settle_tries": 68,
    "side": "Shuai Zhang Round of 32",
    "side_label": "S. Zhang (0)",
    "side_raw": 1,
@@ -48746,7 +48817,7 @@
     "outcome_id": "01a26ce3-b44c-7b50-af86-508f24311314"
    },
    "result": null,
-   "settle_tries": 67,
+   "settle_tries": 68,
    "side": "Ekaterine Gorgodze",
    "side_label": "E. Gorgodze (0)",
    "side_raw": 0,
@@ -48799,7 +48870,7 @@
     "outcome_id": "01a26dc9-3218-77b3-8e66-6b686587b850"
    },
    "result": null,
-   "settle_tries": 67,
+   "settle_tries": 68,
    "side": "Daniel Rincon",
    "side_label": "D. Rincon (0)",
    "side_raw": 0,
@@ -48852,7 +48923,7 @@
     "outcome_id": "01a26dc9-3218-77b3-8e66-6b54eb490fc6"
    },
    "result": null,
-   "settle_tries": 67,
+   "settle_tries": 68,
    "side": "Oleksii Krutykh Round of 32",
    "side_label": "O. Krutykh (0)",
    "side_raw": 1,
@@ -48905,7 +48976,7 @@
     "outcome_id": "01a26f65-1798-78c1-a6f5-5c6166dacce6"
    },
    "result": null,
-   "settle_tries": 82,
+   "settle_tries": 83,
    "side": "Jie Cui Round of 32",
    "side_label": "J. Cui (0)",
    "side_raw": 1,
@@ -48958,7 +49029,7 @@
     "outcome_id": "01a271c1-4906-7ef0-ab8c-965db30449f6"
    },
    "result": null,
-   "settle_tries": 82,
+   "settle_tries": 83,
    "side": "Ognjen Milic Round of 32",
    "side_label": "O. Milic (0)",
    "side_raw": 1,
@@ -49011,7 +49082,7 @@
     "outcome_id": "01a26f65-17d3-7c83-80c6-e33aa67ff40c"
    },
    "result": null,
-   "settle_tries": 90,
+   "settle_tries": 91,
    "side": "Max Purcell Round of 32",
    "side_label": "M. Purcell (0)",
    "side_raw": 1,
@@ -49064,7 +49135,7 @@
     "outcome_id": "01a26f65-1810-7cf0-b210-99b3602cc44f"
    },
    "result": null,
-   "settle_tries": 90,
+   "settle_tries": 91,
    "side": "Pawit Sornlaksup",
    "side_label": "P. Sornlaksup (0)",
    "side_raw": 0,
@@ -49117,7 +49188,7 @@
     "outcome_id": "01a26f65-1810-7cf0-b210-99a95d402d34"
    },
    "result": null,
-   "settle_tries": 90,
+   "settle_tries": 91,
    "side": "Mitsuki Wei Kang Leong Round of 32",
    "side_label": "M. Leong (0)",
    "side_raw": 1,
@@ -49169,7 +49240,7 @@
     "outcome_id": "01a26f65-1724-7533-bbf9-c1ca71c80404"
    },
    "result": null,
-   "settle_tries": 97,
+   "settle_tries": 98,
    "side": "Maximus Jones",
    "side_label": "M. Jones (0)",
    "side_raw": 0,
@@ -49221,7 +49292,7 @@
     "outcome_id": "01a26f65-1724-7533-bbf9-c1b10bce7220"
    },
    "result": null,
-   "settle_tries": 97,
+   "settle_tries": 98,
    "side": "Hiroki Moriya Round of 32",
    "side_label": "H. Moriya (0)",
    "side_raw": 1,
@@ -49274,7 +49345,7 @@
     "outcome_id": "01a27153-58ff-78a1-a359-a12620388536"
    },
    "result": null,
-   "settle_tries": 151,
+   "settle_tries": 152,
    "side": "Bruno Fernandez Round of 32",
    "side_label": "B. Fernandez (0)",
    "side_raw": 1,
@@ -49327,7 +49398,7 @@
     "outcome_id": "01a272ef-6729-7793-ae66-543e96cd7f70"
    },
    "result": null,
-   "settle_tries": 67,
+   "settle_tries": 68,
    "side": "Elsa Jacquemot",
    "side_label": "E. Jacquemot (0)",
    "side_raw": 0,
@@ -49431,7 +49502,7 @@
     "outcome_id": "01a26f80-a022-7a23-8cfa-f1cc491c99d0"
    },
    "result": null,
-   "settle_tries": 40,
+   "settle_tries": 41,
    "side": "Juan Estevez",
    "side_label": "J. Estevez (0)",
    "side_raw": 0,
@@ -49535,7 +49606,7 @@
     "outcome_id": "01a26f80-a022-7a23-8cfa-f1bd5aab72dd"
    },
    "result": null,
-   "settle_tries": 40,
+   "settle_tries": 41,
    "side": "Federico Aguilar Cardozo Round of 32",
    "side_label": "F. Aguilar Cardozo (0)",
    "side_raw": 1,
@@ -49588,7 +49659,7 @@
     "outcome_id": "01a272ef-6729-7793-ae66-542381d21fdd"
    },
    "result": null,
-   "settle_tries": 67,
+   "settle_tries": 68,
    "side": "Sara Sorribes Tormo Round of 32",
    "side_label": "Sorribes Tormo (0)",
    "side_raw": 1,
@@ -49641,7 +49712,7 @@
     "outcome_id": "01a2711c-985e-79f3-b6b3-96c3732321ec"
    },
    "result": null,
-   "settle_tries": 40,
+   "settle_tries": 41,
    "side": "Nicolas Zanellato",
    "side_label": "N. Zanellato (0)",
    "side_raw": 0,
@@ -49693,7 +49764,7 @@
     "outcome_id": "01a27378-cc20-7bf3-a67b-113944e4200f"
    },
    "result": null,
-   "settle_tries": 34,
+   "settle_tries": 35,
    "side": "Boris Arias",
    "side_label": "B. Arias (0)",
    "side_raw": 0,
@@ -49766,8 +49837,8 @@
    "best_price": 0.3761,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.39,
-   "clv_cents": 1.0,
+   "close_price": 0.395,
+   "clv_cents": 1.5,
    "date": "2026-12-15",
    "dir": "DROP",
    "ex_stats": {
@@ -49775,8 +49846,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 2008369.0,
-    "volume": 2473049.0
+    "openInterest": 2011715.0,
+    "volume": 2476395.0
    },
    "first_play": true,
    "game": "Clemson @ South Carolina",
@@ -49817,8 +49888,8 @@
    "best_price": 0.67,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.62,
-   "clv_cents": -5.0,
+   "close_price": 0.615,
+   "clv_cents": -5.5,
    "date": "2026-12-15",
    "dir": "DROP",
    "ex_stats": {
@@ -49826,8 +49897,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 2008369.0,
-    "volume": 2473049.0
+    "openInterest": 2011715.0,
+    "volume": 2476395.0
    },
    "first_play": true,
    "game": "Clemson @ South Carolina",
@@ -49877,8 +49948,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 861680.0,
-    "volume": 887330.0
+    "openInterest": 876141.0,
+    "volume": 901791.0
    },
    "first_play": true,
    "game": "Sam Houston State @ Omaha",
@@ -49928,8 +49999,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 861680.0,
-    "volume": 887330.0
+    "openInterest": 876141.0,
+    "volume": 901791.0
    },
    "first_play": true,
    "game": "Sam Houston State @ Omaha",
@@ -49979,8 +50050,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 1964634.0,
-    "volume": 2168478.0
+    "openInterest": 2089340.0,
+    "volume": 2293434.0
    },
    "first_play": true,
    "game": "Pacific @ New Mexico State",
@@ -50021,8 +50092,8 @@
    "best_price": 0.565,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.57,
-   "clv_cents": 0.5,
+   "close_price": 0.575,
+   "clv_cents": 1.0,
    "date": "2026-12-15",
    "dir": "DROP",
    "ex_stats": {
@@ -50030,8 +50101,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 1964634.0,
-    "volume": 2168478.0
+    "openInterest": 2089340.0,
+    "volume": 2293434.0
    },
    "first_play": true,
    "game": "Pacific @ New Mexico State",
@@ -50072,8 +50143,8 @@
    "best_price": 0.3659,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.3,
-   "clv_cents": -7.5,
+   "close_price": 0.295,
+   "clv_cents": -8.0,
    "date": "2026-12-15",
    "dir": "DROP",
    "ex_stats": {
@@ -50081,8 +50152,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 432367.0,
-    "volume": 440672.0
+    "openInterest": 434077.0,
+    "volume": 442382.0
    },
    "first_play": true,
    "game": "UC San Diego @ St. Thomas-Minnesota",
@@ -50132,8 +50203,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 432367.0,
-    "volume": 440672.0
+    "openInterest": 434077.0,
+    "volume": 442382.0
    },
    "first_play": true,
    "game": "UC San Diego @ St. Thomas-Minnesota",
@@ -50531,8 +50602,8 @@
    "best_price": 0.5375,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.455,
-   "clv_cents": -9.5,
+   "close_price": 0.46,
+   "clv_cents": -9.0,
    "date": "2026-12-15",
    "dir": "DROP",
    "ex_stats": {
@@ -50540,8 +50611,8 @@
     "volume": 4594.0
    },
    "ex_stats_close": {
-    "openInterest": 3835082.0,
-    "volume": 4937095.0
+    "openInterest": 3953064.0,
+    "volume": 5191037.0
    },
    "first_play": true,
    "game": "North Carolina @ North Carolina State",
@@ -50582,8 +50653,8 @@
    "best_price": 0.505,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.555,
-   "clv_cents": 5.0,
+   "close_price": 0.545,
+   "clv_cents": 4.0,
    "date": "2026-12-15",
    "dir": "DROP",
    "ex_stats": {
@@ -50591,8 +50662,8 @@
     "volume": 4594.0
    },
    "ex_stats_close": {
-    "openInterest": 3835082.0,
-    "volume": 4937095.0
+    "openInterest": 3953064.0,
+    "volume": 5191037.0
    },
    "first_play": true,
    "game": "North Carolina @ North Carolina State",
@@ -51041,7 +51112,7 @@
     "outcome_id": "01a26f80-a1e8-7bc1-8afa-a3d6de0aae65"
    },
    "result": null,
-   "settle_tries": 157,
+   "settle_tries": 158,
    "side": "Lorenzo Joaquin Rodriguez",
    "side_label": "L. Rodriguez (0)",
    "side_raw": 0,
@@ -51094,7 +51165,7 @@
     "outcome_id": "01a270e5-5ced-7132-822a-60bce7f44832"
    },
    "result": null,
-   "settle_tries": 67,
+   "settle_tries": 68,
    "side": "Vendula Valdmannova",
    "side_label": "V. Valdmannova (0)",
    "side_raw": 0,
@@ -51147,7 +51218,7 @@
     "outcome_id": "01a270e5-5ced-7132-822a-60a4c3cd52ca"
    },
    "result": null,
-   "settle_tries": 67,
+   "settle_tries": 68,
    "side": "Tina Nadine Smith Round of 32",
    "side_label": "T. Smith (0)",
    "side_raw": 1,
@@ -51200,7 +51271,7 @@
     "outcome_id": "01a26f80-a1e8-7bc1-8afa-a3c8eca9d5f9"
    },
    "result": null,
-   "settle_tries": 157,
+   "settle_tries": 158,
    "side": "Joaquin Aguilar Cardozo Round of 32",
    "side_label": "J. Aguilar Cardozo (0)",
    "side_raw": 1,
@@ -51465,7 +51536,7 @@
     "outcome_id": "01a27138-1608-7990-91f2-ea2f7e1dd3e5"
    },
    "result": null,
-   "settle_tries": 34,
+   "settle_tries": 35,
    "side": "Alex Hernandez",
    "side_label": "A. Hernandez (0)",
    "side_raw": 0,
@@ -51517,7 +51588,7 @@
     "outcome_id": "01a27138-1608-7990-91f2-ea1cc146d5b7"
    },
    "result": null,
-   "settle_tries": 34,
+   "settle_tries": 35,
    "side": "Franco Agamenone Round of 32",
    "side_label": "F. Agamenone (0)",
    "side_raw": 1,
@@ -51570,7 +51641,7 @@
     "outcome_id": "01a27138-1700-7cb3-8c52-285727e12b2a"
    },
    "result": null,
-   "settle_tries": 34,
+   "settle_tries": 35,
    "side": "Luciano Emanuel Ambrogi",
    "side_label": "L. Ambrogi (0)",
    "side_raw": 0,
@@ -51623,7 +51694,7 @@
     "outcome_id": "01a27138-1700-7cb3-8c52-284180f25659"
    },
    "result": null,
-   "settle_tries": 34,
+   "settle_tries": 35,
    "side": "Murkel Dellien Round of 32",
    "side_label": "M. Dellien (0)",
    "side_raw": 1,
@@ -51676,7 +51747,7 @@
     "outcome_id": "01a27153-602a-7850-95e2-d7c8feac6ba0"
    },
    "result": null,
-   "settle_tries": 34,
+   "settle_tries": 35,
    "side": "Alan Magadan",
    "side_label": "A. Magadan (0)",
    "side_raw": 0,
@@ -51729,7 +51800,7 @@
     "outcome_id": "01a27153-602a-7850-95e2-d7bbb76a67d2"
    },
    "result": null,
-   "settle_tries": 34,
+   "settle_tries": 35,
    "side": "Radu David Turcanu Round of 32",
    "side_label": "R. Turcanu (0)",
    "side_raw": 1,
@@ -51782,7 +51853,7 @@
     "outcome_id": "01a27101-17eb-7df3-857e-77b6de0067e7"
    },
    "result": null,
-   "settle_tries": 40,
+   "settle_tries": 41,
    "side": "Nicolas Oliveira",
    "side_label": "N. Oliveira (0)",
    "side_raw": 0,
@@ -51835,7 +51906,7 @@
     "outcome_id": "01a26dc9-3357-74f2-9fbf-d3cafc4d9057"
    },
    "result": null,
-   "settle_tries": 67,
+   "settle_tries": 68,
    "side": "Kenta Miyoshi",
    "side_label": "K. Miyoshi (0)",
    "side_raw": 0,
@@ -51888,7 +51959,7 @@
     "outcome_id": "01a271dc-ba38-7581-9288-eeb3cb0d305e"
    },
    "result": null,
-   "settle_tries": 146,
+   "settle_tries": 147,
    "side": "Agustin Eduardo Cuellar Lorberg",
    "side_label": "A. Eduardo Cuellar Lorberg (0)",
    "side_raw": 0,
@@ -52050,7 +52121,7 @@
     "outcome_id": "01a26f65-175d-79e1-81a3-26eb9f7948d2"
    },
    "result": null,
-   "settle_tries": 104,
+   "settle_tries": 105,
    "side": "Matthew Dellavedova",
    "side_label": "M. Dellavedova (0)",
    "side_raw": 0,
@@ -52102,7 +52173,7 @@
     "outcome_id": "01a26f65-175d-79e1-81a3-26d0ce645cb5"
    },
    "result": null,
-   "settle_tries": 104,
+   "settle_tries": 105,
    "side": "Yaroslav Demin Round of 32",
    "side_label": "Y. Demin (0)",
    "side_raw": 1,
@@ -52422,7 +52493,7 @@
     "outcome_id": "01a271dc-b985-7332-a011-c26b947a3d3a"
    },
    "result": null,
-   "settle_tries": 158,
+   "settle_tries": 159,
    "side": "Juan Sebastian Gomez",
    "side_label": "J. Gomez (0)",
    "side_raw": 0,
@@ -54714,7 +54785,7 @@
     "outcome_id": "01a271dc-b947-7690-8784-052d6a82837e"
    },
    "result": null,
-   "settle_tries": 158,
+   "settle_tries": 159,
    "side": "Preston Brown",
    "side_label": "P. Brown (0)",
    "side_raw": 0,
@@ -54981,7 +55052,7 @@
     "outcome_id": "01a27101-11b9-74b1-895b-50b241948daa"
    },
    "result": null,
-   "settle_tries": 175,
+   "settle_tries": 176,
    "side": "Ignacio Carou",
    "side_label": "I. Carou (0)",
    "side_raw": 0,
@@ -55034,7 +55105,7 @@
     "outcome_id": "01a27101-11b9-74b1-895b-50a465d37955"
    },
    "result": null,
-   "settle_tries": 175,
+   "settle_tries": 176,
    "side": "Gabriel Schenekenberg Qualification",
    "side_label": "G. Schenekenberg (0)",
    "side_raw": 1,
@@ -55086,7 +55157,7 @@
     "outcome_id": "01a2716e-d25d-7e82-a7a7-78a103fa1c78"
    },
    "result": null,
-   "settle_tries": 176,
+   "settle_tries": 177,
    "side": "Brandon Perez",
    "side_label": "B. Perez (0)",
    "side_raw": 0,
@@ -55138,7 +55209,7 @@
     "outcome_id": "01a2716e-d25d-7e82-a7a7-789706fe8aa5"
    },
    "result": null,
-   "settle_tries": 176,
+   "settle_tries": 177,
    "side": "Felipe de Dios Qualification",
    "side_label": "F. de Dios (0)",
    "side_raw": 1,
@@ -55190,7 +55261,7 @@
     "outcome_id": "01a271dc-b6d1-77c0-b985-4f8204189512"
    },
    "result": null,
-   "settle_tries": 176,
+   "settle_tries": 177,
    "side": "Valentin Basel Qualification",
    "side_label": "V. Basel (0)",
    "side_raw": 1,
@@ -55243,7 +55314,7 @@
     "outcome_id": "01a270e5-a1e0-7a50-b318-39175243100f"
    },
    "result": null,
-   "settle_tries": 182,
+   "settle_tries": 183,
    "side": "Bruno Malacarne",
    "side_label": "B. Malacarne (0)",
    "side_raw": 0,
@@ -56044,7 +56115,7 @@
     "outcome_id": "01a27138-0c17-72d2-9344-2684854f669b"
    },
    "result": null,
-   "settle_tries": 184,
+   "settle_tries": 185,
    "side": "Fausto Tabacco",
    "side_label": "F. Tabacco (0)",
    "side_raw": 0,
@@ -56254,7 +56325,7 @@
     "outcome_id": "01a27138-0c17-72d2-9344-267df77cf348"
    },
    "result": null,
-   "settle_tries": 184,
+   "settle_tries": 185,
    "side": "Svyatoslav Gulin Round of 32",
    "side_label": "S. Gulin (0)",
    "side_raw": 1,
@@ -57048,7 +57119,7 @@
     "outcome_id": "01a26f65-175d-79e1-81a3-26d0ce645cb5"
    },
    "result": null,
-   "settle_tries": 104,
+   "settle_tries": 105,
    "side": "Yaroslav Demin Round of 32",
    "side_label": "Y. Demin (0)",
    "side_raw": 1,
@@ -57100,7 +57171,7 @@
     "outcome_id": "01a271dc-b6d1-77c0-b985-4f98214f6849"
    },
    "result": null,
-   "settle_tries": 176,
+   "settle_tries": 177,
    "side": "Nicolas Hollender",
    "side_label": "N. Hollender (0)",
    "side_raw": 0,
@@ -58111,7 +58182,7 @@
     "outcome_id": "01a2718a-6e63-7fc1-b674-1a5b3ca21f88"
    },
    "result": null,
-   "settle_tries": 175,
+   "settle_tries": 176,
    "side": "Mateus Goncalves Dos Santos",
    "side_label": "M. Goncalves Dos Santos (0)",
    "side_raw": 0,
@@ -58435,7 +58506,7 @@
     "outcome_id": "01a2718a-6e63-7fc1-b674-1a49816c68a5"
    },
    "result": null,
-   "settle_tries": 175,
+   "settle_tries": 176,
    "side": "Lawrence Bataljin Qualification",
    "side_label": "L. Bataljin (0)",
    "side_raw": 1,
@@ -59031,7 +59102,7 @@
     "outcome_id": "01a27153-58ff-78a1-a359-a13f6a0916e0"
    },
    "result": null,
-   "settle_tries": 151,
+   "settle_tries": 152,
    "side": "Tomas Farjat",
    "side_label": "T. Farjat (0)",
    "side_raw": 0,
@@ -59084,7 +59155,7 @@
     "outcome_id": "01a27153-58ff-78a1-a359-a12620388536"
    },
    "result": null,
-   "settle_tries": 151,
+   "settle_tries": 152,
    "side": "Bruno Fernandez Round of 32",
    "side_label": "B. Fernandez (0)",
    "side_raw": 1,
@@ -59731,7 +59802,7 @@
     "outcome_id": "01a2711c-89ee-78d3-9b33-6fb24d7ac2b9"
    },
    "result": null,
-   "settle_tries": 198,
+   "settle_tries": 199,
    "side": "Oliver Bonding Qualification",
    "side_label": "O. Bonding (0)",
    "side_raw": 1,
@@ -59784,7 +59855,7 @@
     "outcome_id": "01a27138-0a4e-7f73-aca6-66e41fd18697"
    },
    "result": null,
-   "settle_tries": 198,
+   "settle_tries": 199,
    "side": "Giulio Perego",
    "side_label": "G. Perego (0)",
    "side_raw": 0,
@@ -59837,7 +59908,7 @@
     "outcome_id": "01a27138-0a4e-7f73-aca6-66d24f568d8c"
    },
    "result": null,
-   "settle_tries": 198,
+   "settle_tries": 199,
    "side": "Yanaki Milev Qualification",
    "side_label": "Y. Milev (0)",
    "side_raw": 1,
@@ -59999,7 +60070,7 @@
     "outcome_id": "01a270e5-9f9a-7012-9d45-aed03237d93b"
    },
    "result": null,
-   "settle_tries": 205,
+   "settle_tries": 206,
    "side": "Leonardo Rossi Qualification",
    "side_label": "L. Rossi (0)",
    "side_raw": 1,
@@ -60160,7 +60231,7 @@
     "outcome_id": "01a26f65-1724-7533-bbf9-c1ca71c80404"
    },
    "result": null,
-   "settle_tries": 104,
+   "settle_tries": 105,
    "side": "Maximus Jones",
    "side_label": "M. Jones (0)",
    "side_raw": 0,
@@ -60213,7 +60284,7 @@
     "outcome_id": "01a26f65-1798-78c1-a6f5-5c7709d20a32"
    },
    "result": null,
-   "settle_tries": 104,
+   "settle_tries": 105,
    "side": "Kasidit Samrej",
    "side_label": "K. Samrej (0)",
    "side_raw": 0,
@@ -60266,7 +60337,7 @@
     "outcome_id": "01a26f65-1798-78c1-a6f5-5c6166dacce6"
    },
    "result": null,
-   "settle_tries": 104,
+   "settle_tries": 105,
    "side": "Jie Cui Round of 32",
    "side_label": "J. Cui (0)",
    "side_raw": 1,
@@ -60319,7 +60390,7 @@
     "outcome_id": "01a2711c-89ee-78d3-9b33-6fc73613faa0"
    },
    "result": null,
-   "settle_tries": 198,
+   "settle_tries": 199,
    "side": "Andrea Colombo",
    "side_label": "A. Colombo (0)",
    "side_raw": 0,
@@ -60648,7 +60719,7 @@
     "outcome_id": "01a27009-fc01-7002-9e41-26e3fd63cf4b"
    },
    "result": null,
-   "settle_tries": 164,
+   "settle_tries": 165,
    "side": "Fermin Tenti",
    "side_label": "F. Tenti (0)",
    "side_raw": 0,
@@ -60810,7 +60881,7 @@
     "outcome_id": "01a26f80-a1e8-7bc1-8afa-a3d6de0aae65"
    },
    "result": null,
-   "settle_tries": 157,
+   "settle_tries": 158,
    "side": "Lorenzo Joaquin Rodriguez",
    "side_label": "L. Rodriguez (0)",
    "side_raw": 0,
@@ -60863,7 +60934,7 @@
     "outcome_id": "01a26f80-a1e8-7bc1-8afa-a3c8eca9d5f9"
    },
    "result": null,
-   "settle_tries": 157,
+   "settle_tries": 158,
    "side": "Joaquin Aguilar Cardozo Round of 32",
    "side_label": "J. Aguilar Cardozo (0)",
    "side_raw": 1,
@@ -60916,7 +60987,7 @@
     "outcome_id": "01a270ae-cf58-7ee3-9a8f-dc42b00d68d1"
    },
    "result": null,
-   "settle_tries": 177,
+   "settle_tries": 178,
    "side": "Aneta Kucmova",
    "side_label": "A. Kucmova (0)",
    "side_raw": 0,
@@ -60969,7 +61040,7 @@
     "outcome_id": "01a270ae-cf58-7ee3-9a8f-dc3c8d460c8e"
    },
    "result": null,
-   "settle_tries": 177,
+   "settle_tries": 178,
    "side": "Berfu Cengiz Round of 32",
    "side_label": "B. Cengiz (0)",
    "side_raw": 1,
@@ -61022,7 +61093,7 @@
     "outcome_id": "01a270ae-cf12-70c3-b774-f1ba69118131"
    },
    "result": null,
-   "settle_tries": 177,
+   "settle_tries": 178,
    "side": "Aneta Laboutkova",
    "side_label": "A. Laboutkova (0)",
    "side_raw": 0,
@@ -61075,7 +61146,7 @@
     "outcome_id": "01a270ae-cf12-70c3-b774-f1a81e4c3aa6"
    },
    "result": null,
-   "settle_tries": 177,
+   "settle_tries": 178,
    "side": "Lisa Pigato Round of 32",
    "side_label": "L. Pigato (0)",
    "side_raw": 1,
@@ -61233,7 +61304,7 @@
     "outcome_id": "01a270ae-cf58-7ee3-9a8f-dc3c8d460c8e"
    },
    "result": null,
-   "settle_tries": 177,
+   "settle_tries": 178,
    "side": "Berfu Cengiz Round of 32",
    "side_label": "B. Cengiz (0)",
    "side_raw": 1,
@@ -61502,7 +61573,7 @@
     "outcome_id": "01a270ae-cf58-7ee3-9a8f-dc42b00d68d1"
    },
    "result": null,
-   "settle_tries": 177,
+   "settle_tries": 178,
    "side": "Aneta Kucmova",
    "side_label": "A. Kucmova (0)",
    "side_raw": 0,
@@ -61719,7 +61790,7 @@
     "outcome_id": "01a26dc9-324d-7c50-bf3c-74e6c9940f41"
    },
    "result": null,
-   "settle_tries": 191,
+   "settle_tries": 192,
    "side": "Millen Hurrion",
    "side_label": "M. Hurrion (0)",
    "side_raw": 0,
@@ -61772,7 +61843,7 @@
     "outcome_id": "01a26dc9-32b6-7f53-b552-bddb21d40856"
    },
    "result": null,
-   "settle_tries": 191,
+   "settle_tries": 192,
    "side": "Benjamin Willwerth",
    "side_label": "B. Willwerth (0)",
    "side_raw": 0,
@@ -61822,7 +61893,7 @@
     "outcome_id": "01a27077-ea2d-7981-889f-cbdfb09c34f8"
    },
    "result": null,
-   "settle_tries": 182,
+   "settle_tries": 183,
    "side": "Enrique Bogo",
    "side_label": "E. Bogo (0)",
    "side_raw": 0,
@@ -61874,7 +61945,7 @@
     "outcome_id": "01a27077-e8bf-70e1-be30-bdcc718a2f2a"
    },
    "result": null,
-   "settle_tries": 205,
+   "settle_tries": 206,
    "side": "Kai Wehnelt",
    "side_label": "K. Wehnelt (0)",
    "side_raw": 0,
@@ -61927,7 +61998,7 @@
     "outcome_id": "01a27077-e8bf-70e1-be30-bdbbc81b6d6e"
    },
    "result": null,
-   "settle_tries": 205,
+   "settle_tries": 206,
    "side": "Theo Papamalamis Qualification",
    "side_label": "T. Papamalamis (0)",
    "side_raw": 1,
@@ -61979,7 +62050,7 @@
     "outcome_id": "01a26fb7-60ca-78f1-8eb9-5ebfe53de21d"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "Alec Deckers",
    "side_label": "A. Deckers (0)",
    "side_raw": 0,
@@ -62359,7 +62430,7 @@
     "outcome_id": "01a26ef7-42f5-7652-adcb-a5c0e0a0c8d7"
    },
    "result": null,
-   "settle_tries": 233,
+   "settle_tries": 234,
    "side": "Amit Vales",
    "side_label": "A. Vales (0)",
    "side_raw": 0,
@@ -62683,7 +62754,7 @@
     "outcome_id": "01a26ce3-b152-7220-9b6c-4e9606bd7438"
    },
    "result": null,
-   "settle_tries": 198,
+   "settle_tries": 199,
    "side": "Jenny Lim Round of 32",
    "side_label": "J. Lim (0)",
    "side_raw": 1,
@@ -62789,7 +62860,7 @@
     "outcome_id": "01a26fb7-60ca-78f1-8eb9-5ebfe53de21d"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "Alec Deckers",
    "side_label": "A. Deckers (0)",
    "side_raw": 0,
@@ -62891,7 +62962,7 @@
     "outcome_id": "01a26f12-baca-7f93-bb2b-de60a79cfdfd"
    },
    "result": null,
-   "settle_tries": 240,
+   "settle_tries": 241,
    "side": "Parth Aggarwal Qualification",
    "side_label": "P. Aggarwal (0)",
    "side_raw": 1,
@@ -63042,7 +63113,7 @@
     "outcome_id": "01a26ce3-b2af-7512-9a00-42106ae43c5e"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "Mia Ristic Round of 32",
    "side_label": "M. Ristic (0)",
    "side_raw": 1,
@@ -63094,7 +63165,7 @@
     "outcome_id": "01a26fb7-60ca-78f1-8eb9-5ea32f26d30d"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "Robin Catry Qualification",
    "side_label": "R. Catry (0)",
    "side_raw": 1,
@@ -63344,7 +63415,7 @@
     "outcome_id": "01a26ce3-b236-7df3-96ce-e18f58c0ae7a"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "Tamara Korpatsch",
    "side_label": "T. Korpatsch (0)",
    "side_raw": 0,
@@ -63397,7 +63468,7 @@
     "outcome_id": "01a26ce3-b44c-7b50-af86-507f4f12043e"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "Samira de Stefano Round of 32",
    "side_label": "S. de Stefano (0)",
    "side_raw": 1,
@@ -63813,7 +63884,7 @@
     "outcome_id": "01a26f80-a022-7a23-8cfa-f1bd5aab72dd"
    },
    "result": null,
-   "settle_tries": 185,
+   "settle_tries": 186,
    "side": "Federico Aguilar Cardozo Round of 32",
    "side_label": "F. Aguilar Cardozo (0)",
    "side_raw": 1,
@@ -63866,7 +63937,7 @@
     "outcome_id": "01a26f80-a21c-7fb0-94bf-92440185e048"
    },
    "result": null,
-   "settle_tries": 185,
+   "settle_tries": 186,
    "side": "Rafael Tosetto",
    "side_label": "R. Tosetto (0)",
    "side_raw": 0,
@@ -63968,7 +64039,7 @@
     "outcome_id": "01a26f65-17d4-7bb2-ba66-3f92a79014be"
    },
    "result": null,
-   "settle_tries": 104,
+   "settle_tries": 105,
    "side": "Oleg Prihodko",
    "side_label": "O. Prihodko (0)",
    "side_raw": 0,
@@ -64021,7 +64092,7 @@
     "outcome_id": "01a26f80-a022-7a23-8cfa-f1cc491c99d0"
    },
    "result": null,
-   "settle_tries": 185,
+   "settle_tries": 186,
    "side": "Juan Estevez",
    "side_label": "J. Estevez (0)",
    "side_raw": 0,
@@ -64074,7 +64145,7 @@
     "outcome_id": "01a26f80-a0ef-7e72-a974-5fff8356ca92"
    },
    "result": null,
-   "settle_tries": 185,
+   "settle_tries": 186,
    "side": "Santiago Rodriguez Taverna",
    "side_label": "S. Rodriguez Taverna (0)",
    "side_raw": 0,
@@ -64127,7 +64198,7 @@
     "outcome_id": "01a26f80-a0ef-7e72-a974-5fed3044e99d"
    },
    "result": null,
-   "settle_tries": 185,
+   "settle_tries": 186,
    "side": "Daniel Dutra da Silva Round of 32",
    "side_label": "D. Dutra da Silva (0)",
    "side_raw": 1,
@@ -64180,7 +64251,7 @@
     "outcome_id": "01a26ce3-b236-7df3-96ce-e17b65786206"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "A. Friedsam (0)",
    "side_label": "A. Friedsam (0)",
    "side_raw": null,
@@ -64233,7 +64304,7 @@
     "outcome_id": "01a26ce3-b32b-7f11-a610-a4be2f9daee0"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "Julia Avdeeva",
    "side_label": "J. Avdeeva (0)",
    "side_raw": 0,
@@ -64286,7 +64357,7 @@
     "outcome_id": "01a26f80-9a25-7e33-8e39-b03b06407126"
    },
    "result": null,
-   "settle_tries": 240,
+   "settle_tries": 241,
    "side": "Kunanan Pantaratorn",
    "side_label": "K. Pantaratorn (0)",
    "side_raw": 0,
@@ -64338,7 +64409,7 @@
     "outcome_id": "01a26e1b-6f16-7fe2-a646-6e84f29eb04e"
    },
    "result": null,
-   "settle_tries": 249,
+   "settle_tries": 250,
    "side": "Julien De Cuyper",
    "side_label": "J. De Cuyper (0)",
    "side_raw": 0,
@@ -64494,7 +64565,7 @@
     "outcome_id": "01a26ce3-b18e-7772-b0f1-4ca9d4776797"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "Amandine Monnot Round of 32",
    "side_label": "A. Monnot (0)",
    "side_raw": 1,
@@ -64546,7 +64617,7 @@
     "outcome_id": "01a26ce3-b2f1-75a1-a4ee-82c4e89da785"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "Emma Lene Round of 32",
    "side_label": "E. Lene (0)",
    "side_raw": 1,
@@ -65109,7 +65180,7 @@
     "outcome_id": "01a26f65-1724-7533-bbf9-c1b10bce7220"
    },
    "result": null,
-   "settle_tries": 104,
+   "settle_tries": 105,
    "side": "Hiroki Moriya Round of 32",
    "side_label": "H. Moriya (0)",
    "side_raw": 1,
@@ -65161,7 +65232,7 @@
     "outcome_id": "01a26f65-175d-79e1-81a3-26eb9f7948d2"
    },
    "result": null,
-   "settle_tries": 104,
+   "settle_tries": 105,
    "side": "Matthew Dellavedova",
    "side_label": "M. Dellavedova (0)",
    "side_raw": 0,
@@ -65214,7 +65285,7 @@
     "outcome_id": "01a26f65-1810-7cf0-b210-99b3602cc44f"
    },
    "result": null,
-   "settle_tries": 104,
+   "settle_tries": 105,
    "side": "Pawit Sornlaksup",
    "side_label": "P. Sornlaksup (0)",
    "side_raw": 0,
@@ -65267,7 +65338,7 @@
     "outcome_id": "01a26f65-1810-7cf0-b210-99a95d402d34"
    },
    "result": null,
-   "settle_tries": 104,
+   "settle_tries": 105,
    "side": "Mitsuki Wei Kang Leong Round of 32",
    "side_label": "M. Leong (0)",
    "side_raw": 1,
@@ -65320,7 +65391,7 @@
     "outcome_id": "01a26e6d-f1d4-7bd1-bdfc-ece83eac92f2"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "Alice Tubello Round of 32",
    "side_label": "A. Tubello (0)",
    "side_raw": 1,
@@ -66558,7 +66629,7 @@
     "outcome_id": "01a26dc9-31ae-7fc0-917f-b9711a6f4262"
    },
    "result": null,
-   "settle_tries": 184,
+   "settle_tries": 185,
    "side": "Leonid Sheyngezikht Round of 32",
    "side_label": "L. Sheyngezikht (0)",
    "side_raw": 1,
@@ -67068,7 +67139,7 @@
     "outcome_id": "01a26dc9-32b6-7f53-b552-bdc67cf5c3a5"
    },
    "result": null,
-   "settle_tries": 191,
+   "settle_tries": 192,
    "side": "Federico Arnaboldi Round of 32",
    "side_label": "F. Arnaboldi (0)",
    "side_raw": 1,
@@ -69450,7 +69521,7 @@
     "outcome_id": "01a26ce3-b236-7df3-96ce-e18f58c0ae7a"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "Tamara Korpatsch",
    "side_label": "T. Korpatsch (0)",
    "side_raw": 0,
@@ -71580,7 +71651,7 @@
     "outcome_id": "01a26ce3-b2f1-75a1-a4ee-82c4e89da785"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "Emma Lene Round of 32",
    "side_label": "E. Lene (0)",
    "side_raw": 1,
@@ -72262,7 +72333,7 @@
     "outcome_id": "01a26e6d-f1d4-7bd1-bdfc-ecfb3496593d"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "Jil Teichmann",
    "side_label": "J. Teichmann (0)",
    "side_raw": 0,
@@ -72966,7 +73037,7 @@
     "outcome_id": "01a26ce3-b18e-7772-b0f1-4cbfa7c7b209"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "Jessika Ponchet",
    "side_label": "J. Ponchet (0)",
    "side_raw": 0,
@@ -73019,7 +73090,7 @@
     "outcome_id": "01a26ce3-b18e-7772-b0f1-4ca9d4776797"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "Amandine Monnot Round of 32",
    "side_label": "A. Monnot (0)",
    "side_raw": 1,
@@ -73226,7 +73297,7 @@
     "outcome_id": "01a26ce3-b152-7220-9b6c-4e9606bd7438"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "Jenny Lim Round of 32",
    "side_label": "J. Lim (0)",
    "side_raw": 1,
@@ -73746,7 +73817,7 @@
     "outcome_id": "01a26ce3-b2af-7512-9a00-42274fce08a4"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "Polina Iatcenko",
    "side_label": "P. Iatcenko (0)",
    "side_raw": 0,
@@ -73799,7 +73870,7 @@
     "outcome_id": "01a26dc9-31e3-7a41-b329-e313f4e51855"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "Antoine Ghibaudo",
    "side_label": "A. Ghibaudo (0)",
    "side_raw": 0,
@@ -73852,7 +73923,7 @@
     "outcome_id": "01a26dc9-3218-77b3-8e66-6b686587b850"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "Daniel Rincon",
    "side_label": "D. Rincon (0)",
    "side_raw": 0,
@@ -73905,7 +73976,7 @@
     "outcome_id": "01a26dc9-33bf-7b52-86bd-ee6d52315790"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "Alejo Sanchez Quilez",
    "side_label": "A. Sanchez Quilez (0)",
    "side_raw": 0,
@@ -73957,7 +74028,7 @@
     "outcome_id": "01a26e89-5cf7-7441-bbbe-4b28e4e5df59"
    },
    "result": null,
-   "settle_tries": 249,
+   "settle_tries": 250,
    "side": "Tai Leonard Sach Qualification",
    "side_label": "T. Leonard Sach (0)",
    "side_raw": 1,
@@ -74461,7 +74532,7 @@
     "outcome_id": "01a26ce3-b236-7df3-96ce-e17b65786206"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "A. Friedsam (0)",
    "side_label": "A. Friedsam (0)",
    "side_raw": null,
@@ -74514,7 +74585,7 @@
     "outcome_id": "01a26ce3-b2af-7512-9a00-42106ae43c5e"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "Mia Ristic Round of 32",
    "side_label": "M. Ristic (0)",
    "side_raw": 1,
@@ -74567,7 +74638,7 @@
     "outcome_id": "01a26ce3-b32b-7f11-a610-a4be2f9daee0"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "Julia Avdeeva",
    "side_label": "J. Avdeeva (0)",
    "side_raw": 0,
@@ -74620,7 +74691,7 @@
     "outcome_id": "01a26ce3-b44c-7b50-af86-508f24311314"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "Ekaterine Gorgodze",
    "side_label": "E. Gorgodze (0)",
    "side_raw": 0,
@@ -74673,7 +74744,7 @@
     "outcome_id": "01a26ce3-b44c-7b50-af86-507f4f12043e"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "Samira de Stefano Round of 32",
    "side_label": "S. de Stefano (0)",
    "side_raw": 1,
@@ -74726,7 +74797,7 @@
     "outcome_id": "01a26dc9-31e3-7a41-b329-e304399b50ab"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "Vadym Ursu Round of 32",
    "side_label": "V. Ursu (0)",
    "side_raw": 1,
@@ -74779,7 +74850,7 @@
     "outcome_id": "01a26dc9-3218-77b3-8e66-6b54eb490fc6"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "Oleksii Krutykh Round of 32",
    "side_label": "O. Krutykh (0)",
    "side_raw": 1,
@@ -74832,7 +74903,7 @@
     "outcome_id": "01a26dc9-324d-7c50-bf3c-74d02aa7b0d2"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "Matisse Bobichon Round of 32",
    "side_label": "M. Bobichon (0)",
    "side_raw": 1,
@@ -74884,7 +74955,7 @@
     "outcome_id": "01a26dc9-327e-7c83-b1c5-20923e71a867"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "Francesco Forti Round of 32",
    "side_label": "F. Forti (0)",
    "side_raw": 1,
@@ -74937,7 +75008,7 @@
     "outcome_id": "01a26dc9-32b6-7f53-b552-bdc67cf5c3a5"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "Federico Arnaboldi Round of 32",
    "side_label": "F. Arnaboldi (0)",
    "side_raw": 1,
@@ -74990,7 +75061,7 @@
     "outcome_id": "01a26dc9-3357-74f2-9fbf-d3ba53313b27"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "Stefano Travaglia Round of 32",
    "side_label": "S. Travaglia (0)",
    "side_raw": 1,
@@ -75043,7 +75114,7 @@
     "outcome_id": "01a26dc9-33bf-7b52-86bd-ee5341865594"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "Izan Almazan Valiente Round of 32",
    "side_label": "I. Almazan Valiente (0)",
    "side_raw": 1,
@@ -75096,7 +75167,7 @@
     "outcome_id": "01a26e6d-f1d4-7bd1-bdfc-ecfb3496593d"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "Jil Teichmann",
    "side_label": "J. Teichmann (0)",
    "side_raw": 0,
@@ -75149,7 +75220,7 @@
     "outcome_id": "01a26e6d-f1d4-7bd1-bdfc-ece83eac92f2"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "Alice Tubello Round of 32",
    "side_label": "A. Tubello (0)",
    "side_raw": 1,
@@ -77120,7 +77191,7 @@
     "outcome_id": "01a26dc9-3357-74f2-9fbf-d3cafc4d9057"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "Kenta Miyoshi",
    "side_label": "K. Miyoshi (0)",
    "side_raw": 0,
@@ -77927,7 +77998,7 @@
     "outcome_id": "01a26dc9-32ef-7360-9c39-b668117b2a7c"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "Ivan Marrero Curbelo Round of 32",
    "side_label": "I. Marrero Curbelo (0)",
    "side_raw": 1,
@@ -79294,7 +79365,7 @@
     "outcome_id": "01a26dc9-31ae-7fc0-917f-b9711a6f4262"
    },
    "result": null,
-   "settle_tries": 212,
+   "settle_tries": 213,
    "side": "Leonid Sheyngezikht Round of 32",
    "side_label": "L. Sheyngezikht (0)",
    "side_raw": 1,
