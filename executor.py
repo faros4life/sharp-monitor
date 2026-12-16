@@ -7777,7 +7777,12 @@ def live_order_other(r):
             _lo = _unit_ledger_guard(r, "live_order_other", book, stake=stake, shown=int(lm.american(limit_cost)),
                                      unit=live_unit(lv, lv.get("lane") or lane_of(r)))
         else:
-            _lo = _unit_ledger_guard(r, "live_order_other", book)
+            # Dec 16 (Peter, "fix it" - Lane 1 Cavaliers @ Magic Under): this branch still reserved lv["risk"], the
+            # WHOLE unit, though the order asked only `stake` (Novig had $9.90 at the number). The leg was written
+            # asked_stake 100 / dispatched 9.90, so the remainder's resting bid was refused "0.0000u free". The
+            # reservation is what THIS ORDER ACTUALLY ASKS, as the rule above and the BM1 branch already do. Price
+            # and unit are read from lv exactly as before, so the ledger identity is unchanged.
+            _lo = _unit_ledger_guard(r, "live_order_other", book, stake=stake)
         lv["_ledger_grant"] = _lo        # lets _remainder_cap size the next venue's leg
         _auth = _unit_ledger_consume(_lo, stake)
     except Exception as _lex:

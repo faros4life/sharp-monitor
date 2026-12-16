@@ -103,9 +103,13 @@ ok("2c. ...and within one unit by the ledger's own rule (gross win at minus mone
    GRD["stake"] * 100 / abs(GRD["shown"]) / GRD["unit"] <= 1.0, GRD)
 ok("2d. contract count unchanged (Dec 10 GO)", CAP.get("qty") == 256 * 100, CAP)
 run("bm1", -150, (0.609, 256))     # best -156 is WORSE than the alert floor: no bump, the old call
-ok("2e. without a floor bump the guard is called exactly as before (no explicit stake)", GRD.get("stake") is None, GRD)
+# Dec 16 (Peter, "fix it"): without a floor bump the guard now reserves the stake the order asks (count x limit), not
+# lv risk - the whole-unit reservation blocked Lane 1 Cavaliers @ Magic's remainder. Price and unit still come from lv.
+_asked2 = round(256 * CAP["limit_cost"], 2)
+ok("2e. without a floor bump the guard reserves the order's own stake (price and unit from lv)",
+   GRD.get("stake") is not None and abs(GRD["stake"] - _asked2) < 0.02 and GRD.get("shown") is None and GRD.get("unit") is None, GRD)
 run("rules", -175, (0.609, 256))
-ok("2f. other lanes unchanged", GRD.get("stake") is None, GRD)
+ok("2f. other lanes reserve the order's own stake too", GRD.get("stake") is not None and GRD.get("shown") is None, GRD)
 
 ex.px_live.LIVE = _orig_live
 ex.REST_BOOKS = _orig_rb

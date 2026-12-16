@@ -48,7 +48,7 @@ _lo_other_branch = SRC_LO.split('!= "prophetx"', 1)[-1].split("return live_order
 ok("live_order no longer reserves before dispatching to another venue",
    "_unit_ledger_guard" not in _lo_other_branch, _lo_other_branch.strip()[:120])
 ok("live_order_other reserves, after the ladder has sized the order",
-   "_unit_ledger_guard(r, \"live_order_other\", book)" in SRC_OTH
+   "_unit_ledger_guard(r, \"live_order_other\", book, stake=stake)" in SRC_OTH   # Dec 16: the order's own stake
    and SRC_OTH.index("book_live.plan") < SRC_OTH.index("_unit_ledger_guard"))
 ok("...and it stores the grant so the next venue's leg can be sized",
    '_ledger_grant"] = _lo' in SRC_OTH)
