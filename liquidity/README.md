@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 15, 7:59 PM ET. This run: 0 new, 1 not confirmed, 3 pending. Open alerts: 62.
+Updated Tue Dec 15, 8:00 PM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 62.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -19,7 +19,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 15 7:07PM | NHL | Seattle vs Nashville: Total Goals | total: Over 6.5 goals scored | kalshi | $27k | +104 |  |  | +0.0c |  | pending |
 | Dec 15 6:26PM | NHL | New York Rangers @ New Jersey Devils | moneyline: NJD (0) | novig | $29k | -228 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
 | Dec 15 5:41PM | NHL | Tampa Bay vs Pittsburgh: Total Goals | total: Over 5.5 goals scored | kalshi | $31k | -117 | ✅ novig | ✅ | +0.0c |  | pending |
-| Dec 15 5:10PM | NBA | San Antonio vs Cleveland: Spread | spread: San Antonio wins by over 5.5 points | kalshi | $28k | -108 | ✅ novig |  | -8.0c | yes | pending |
+| Dec 15 5:10PM | NBA | San Antonio vs Cleveland: Spread | spread: San Antonio wins by over 5.5 points | kalshi | $28k | -108 | ✅ novig |  | -9.0c | yes | pending |
 | Dec 15 5:10PM | NHL | New York R vs New Jersey: Spread | spread: NOT New Jersey wins by over 1.5 goals | kalshi | $43k | -108 |  |  | -1.0c | yes | pending |
 | Dec 15 4:57PM | NBA | Denver vs Portland | moneyline: Denver | kalshi | $132k | -122 | ✅ novig,prophetx |  | +0.0c | yes | pending |
 | Dec 15 4:40PM | NCAAF | Kennesaw St. vs Tulsa: Spread | spread: NOT Tulsa wins by over 3.5 points | kalshi | $59k | -104 | ✅ novig | ✅ | +1.0c | yes | pending |
@@ -47,7 +47,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 15 12:03PM | NHL | Carolina vs Columbus: Spread | spread: NOT Carolina wins by over 1.5 goals | kalshi | $42k | -108 | ✅ novig |  | -1.0c |  | pending |
 | Dec 15 11:58AM | NHL | Los Angeles Kings @ Detroit Red Wings | spread: DET +1.5 (1.5) | novig | $31k | -233 |  |  | +0.0c |  | pending |
 | Dec 15 11:58AM | NCAAF | North Texas vs Buffalo: Spread | spread: North Texas wins by over 13.5 points | kalshi | $46k | +104 | ✅ novig |  | +3.0c |  | pending |
-| Dec 15 11:58AM | NHL | Winnipeg vs St. Louis: Spread | spread: NOT St. Louis wins by over 1.5 goals | kalshi | $53k | -213 | ✅ novig |  | +1.0c |  | pending |
+| Dec 15 11:58AM | NHL | Winnipeg vs St. Louis: Spread | spread: NOT St. Louis wins by over 1.5 goals | kalshi | $53k | -213 | ✅ novig |  | +2.0c |  | pending |
 | Dec 15 11:58AM | NHL | Tampa Bay vs Pittsburgh: Spread | spread: NOT Tampa Bay wins by over 1.5 goals | kalshi | $30k | -213 | ✅ novig |  | -1.0c |  | pending |
 | Dec 15 11:58AM | NHL | New York I vs Utah: Spread | spread: NOT Utah wins by over 1.5 goals | kalshi | $95k | -233 |  |  | +1.0c |  | pending |
 | Dec 15 11:58AM | NHL | Washington vs Dallas | moneyline: Washington | kalshi | $103k | +108 | ✅ prophetx |  | -1.0c |  | pending |
@@ -60,8 +60,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 15 11:14AM | NHL | Winnipeg vs St. Louis | moneyline: St. Louis | kalshi | $35k | -122 | ✅ novig,prophetx |  | -3.0c |  | pending |
 | Dec 15 11:10AM | NHL | New York R vs New Jersey | moneyline: New Jersey | kalshi | $40k | -223 | ✅ novig,prophetx |  | +1.0c |  | pending |
 | Dec 15 2:20AM | NCAAF | North Texas @ Buffalo | moneyline: UNT (0) | novig | $26k | -413 | ✅ kalshi,prophetx |  | +1.5c | yes | pending |
-| Dec 15 1:14AM | NBA | San Antonio vs Cleveland: Spread | spread: NOT San Antonio wins by over 5.5 points | kalshi | $39k | -108 |  |  | +5.0c | yes | pending |
-| Dec 15 12:55AM | NBA | San Antonio Spurs @ Cleveland Cavaliers | moneyline: SAS (0) | novig | $34k | -186 | ✅ kalshi |  | -6.5c | yes | pending |
+| Dec 15 1:14AM | NBA | San Antonio vs Cleveland: Spread | spread: NOT San Antonio wins by over 5.5 points | kalshi | $39k | -108 |  |  | +6.0c | yes | pending |
+| Dec 15 12:55AM | NBA | San Antonio Spurs @ Cleveland Cavaliers | moneyline: SAS (0) | novig | $34k | -186 | ✅ kalshi |  | -7.0c | yes | pending |
 | Dec 14 10:45PM | NBA | Denver vs Portland | moneyline: Portland | kalshi | $28k | +108 |  |  | -2.0c |  | pending |
 | Dec 14 8:25PM | NBA | San Antonio vs Cleveland | moneyline: San Antonio | kalshi | $43k | -203 |  |  | -9.0c |  | pending |
 | Dec 14 7:55PM | NFL | Pittsburgh Steelers at Jacksonville Jaguars | spread: Pittsburgh Steelers +5.5 (+5.5) | prophetx | $39k | -100 | ✅ kalshi |  | +0.0c | yes | L |
