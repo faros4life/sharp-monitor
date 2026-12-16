@@ -75,6 +75,24 @@ def results(body):
     return out
 
 
+ALL_PATH = "holds/tracker_all_settled.json"
+
+
+def all_settled(body):
+    """Dec 16 (certified-CLV match): EVERY settled row of Muse's export, all sources - odds taken and result only (no stake,
+    payout or profit), so the nightly certified-CLV export can flag fills missing from her tracker and vice versa."""
+    out = []
+    for r in parse(body):
+        stt = (r.get("status") or "").strip().upper()
+        if stt not in SETTLED:
+            continue
+        out.append({"source": (r.get("source") or "").strip(), "placed": (r.get("date_placed") or "").strip(),
+                    "event_et": (r.get("event_date_et") or "").strip(), "sport": (r.get("sport") or "").strip().upper(),
+                    "game": (r.get("game") or "").strip(), "bet": (r.get("bet") or "").strip(),
+                    "book": (r.get("book") or "").strip(), "price": (r.get("price") or "").strip(), "status": stt})
+    return out
+
+
 def pending(body):
     """(open rows, total rows). Raises ValueError when the CSV is not the tracker export."""
     rows = parse(body)
@@ -155,7 +173,10 @@ def main():
     old, _ = current()
     if old and str(old.get("export_sent_utc") or "") > sent:
         sys.exit(f"refused: stored export {old['export_sent_utc']} is newer than {sent}")
-    if not push({PATH: doc, RESULTS_PATH: rdoc}, f"tracker holds: {len(rows)} open, {len(res)} settled (export {sent})"):
+    adoc = {"export_sent_utc": sent, "written_utc": now, "source": "Muse tracker export, ALL settled rows (odds and result "
+            "only; no stakes, payouts or profit)", "rows": all_settled(body)}
+    if not push({PATH: doc, RESULTS_PATH: rdoc, ALL_PATH: adoc},
+                f"tracker holds: {len(rows)} open, {len(res)} settled (export {sent})"):
         sys.exit("FAILED: holds file not written")
     chk, _ = current()
     rchk, _ = current(RESULTS_PATH)
