@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Dec 16 (Peter: "Confirm the additional $1.27 ProphetX fee before applying it"). READ-ONLY: login + GET /v4/mm/get_trades
+(all pages) on both ProphetX keys. Finds the settled trades of named bets and sends EVERY field ProphetX returns for them
+(fee, profit, stake, price, status) to the private address, so the fee is read from ProphetX's own settled record, not
+inferred. Public log: counts only. Places, cancels and modifies nothing."""
+import json
+import os
+import sys
+
+import tracker_build as tb
+
+TARGETS = [t.strip().lower() for t in (os.environ.get("PXF_MATCH") or "titans|lions,cavaliers|heat").split(",") if t.strip()]
+
+
+def clients():
+    out = []
+    try:
+        import liquidity_monitor as lm
+        d = lm.px_call("/auth/login", {"access_key": lm.PX_ACCESS, "secret_key": lm.PX_SECRET})
+        lm._PXT["token"] = (d.get("data") or {}).get("access_token")
+        if lm._PXT["token"]:
+            out.append(("read key", lambda p: lm.px_call(p)))
+    except Exception as e:
+        print(f"read key unavailable ({type(e).__name__})")
+    try:
+        import px_live
+        if px_live.login():
+            out.append(("trading key", px_live._call))
+    except Exception as e:
+        print(f"trading key unavailable ({type(e).__name__})")
+    return out
+
+
+def main():
+    found, lines = 0, []
+    for name, call in clients():
+        trades, pages, complete = tb.px_all_trades(call)
+        print(f"{name}: {len(trades)} trades over {pages} page(s), complete {complete}")
+        for t in trades:
+            blob = json.dumps(t).lower()
+            for tg in TARGETS:
+                if all(w in blob for w in tg.split("|")):
+                    found += 1
+                    lines.append(f"[{name}] match '{tg}':\n" + json.dumps(t, indent=1, sort_keys=True, default=str))
+    print(f"matching trades: {found} (all fields sent privately)")
+    body = ("PROPHETX SETTLED TRADES - every field as ProphetX returns it (read-only).\n"
+            "Fee check: does a separate venue fee apply on top of 2% of winnings? Read 'fee' and 'profit' below.\n\n"
+            + ("\n\n".join(lines) if lines else "No matching trade found on either key."))
+    import executor as ex
+    ex.send("Bets PROPHETX SETTLED FEE CHECK", body)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
