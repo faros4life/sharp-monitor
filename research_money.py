@@ -717,7 +717,10 @@ GAME_H = {"NFL": 4.0, "NCAAF": 4.5, "NBA": 3.0, "NCAAB": 3.0, "NHL": 3.5, "TENNI
 def known_t(r):
     """Dec 16 (Peter, audit item 3): a bet's result is known after its GAME ends - bet time + lead to start + game
     length + 1h - never a fixed 6h after placement (a bet 3 days early is not graded 6h later)."""
-    return r["t"] + max(0.0, float(r.get("lead_h") or 0)) * 3600 + (GAME_H.get(r.get("lg"), 4.0) + 1) * 3600
+    # Dec 16 (Peter: actual settlement where available, no estimated game lengths): known_time.py
+    import known_time as KT
+    start = (r["t"] + max(0.0, float(r["lead_h"])) * 3600) if r.get("lead_h") is not None else None
+    return KT.known_epoch(r.get("settled"), start, r.get("lg"))
 
 
 def rotation(rows, cells):
