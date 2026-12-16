@@ -38,3 +38,15 @@ trigs = [("rules", "2026-12-16T15:00:00Z", "A @ B", "Under", "2026-12-17T00:00:0
 bad, judged = C.unexplained(trigs, items, ['{"game": "g @ h"}'], now, since)
 assert judged == 5 and sorted(b["game"] for b in bad) == ["E @ F", "O @ P"], (judged, bad)
 print("test_lane_decisions: OK")
+# pregame: alerted 20 min ago, game in 2 h, nothing recorded -> missed; one with a decision -> fine; 5-min-old -> not yet
+now2 = datetime(2026, 12, 16, 22, tzinfo=timezone.utc)
+pt = [("rules", "2026-12-16T21:40:00Z", "Q @ R", "Over", "2026-12-17T00:00:00Z"),
+      ("rules", "2026-12-16T15:00:00Z", "A @ B", "Under", "2026-12-17T00:00:00Z"),
+      ("board", "2026-12-16T21:55:00Z", "S @ T", None, "2026-12-17T00:00:00Z"),
+      ("rules", "2026-12-16T20:00:00Z", "U @ V", "Over", "2026-12-16T21:00:00Z")]   # already started: the 2-hourly audit's job
+m = C.pregame_missed(pt, items, [], now2, since)
+assert [b["game"] for b in m] == ["Q @ R"] and m[0]["start_utc"] == "2026-12-17T00:00:00Z", m
+import feed_watch as FW
+t_, b_ = FW.warn_text("MISSED:rules|2026-12-16T21:40:00Z|Q @ R", "Q @ R | Over", now2)
+assert t_ == "MISSED TRIGGER: LANE 1" and "Q @ R" in b_
+print("test_lane_decisions pregame: OK")

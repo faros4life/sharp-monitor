@@ -6,6 +6,8 @@ on:
   schedule:
     - cron: "52 */2 * * *"
   workflow_dispatch:
+    inputs:
+      test: {required: false, type: string, default: "0"}   # "1" = send one TEST alert and report delivery
 
 permissions:
   contents: read
@@ -30,4 +32,5 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          LDC_TEST: ${{ inputs.test }}
         run: python -u lane_decision_check.py

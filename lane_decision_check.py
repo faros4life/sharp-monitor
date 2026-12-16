@@ -98,9 +98,48 @@ def unexplained(trigs, decisions, order_keys, now, since):
     return bad, judged
 
 
+WINDOW_MIN = 15   # an executor run every ~5 min: a qualifying trigger with no outcome 15 min after its alert is missed
+
+
+def pregame_missed(trigs, decisions, order_keys, now, since, window_min=WINDOW_MIN):
+    """Dec 16 (Peter: alert immediately, before the game): qualifying triggers alerted >= window_min ago whose game has NOT
+    started, with no order and no recorded outcome. Same evidence rules as the 2-hourly audit (unexplained)."""
+    pre = []
+    for t in trigs:
+        st, a_t = iso(t[4]), iso(t[1])
+        if st and a_t and st > now and a_t <= now - timedelta(minutes=window_min):
+            # unexplained() judges started games only - present this one as if it had started, keeping its key
+            pre.append(t[:4] + (iso_str(now - timedelta(minutes=GRACE_MIN + 1)),) + t[5:])
+    bad, _ = unexplained(pre, decisions, order_keys, now, since)
+    starts = {(t[0], t[1], t[2]): t[4] for t in trigs}
+    return [dict(b, start_utc=starts.get((b["lane"], b["alert_utc"], b["game"]))) for b in bad]
+
+
+def iso_str(d):
+    return d.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def snapshot(now):
+    """(triggers, decisions, order keys, since) from the live records, or None when any store is unreadable."""
+    import registry
+    dec, why = registry.read_json(DECISIONS)
+    rows = registry.rows()
+    if rows is None or (dec is None and why != "http 404"):
+        return None
+    items = (dec or {}).get("items") or {}
+    first = min((iso(d.get("utc")) for d in items.values() if iso(d.get("utc"))), default=None)
+    since = max(first or now, now - timedelta(hours=LOOKBACK_H))
+    return triggers(), items, [json.dumps(o).lower() for o in rows], since
+
+
 def main():
     import registry
     now = datetime.now(timezone.utc)
+    if os.environ.get("LDC_TEST") == "1":   # Dec 16: prove the Telegram path end to end, reporting the delivery verdict
+        import executor as ex
+        t, n = ex.tg_push("TEST - missed-trigger alerts", "TEST: the missed-trigger / no-outcome alert path. No real problem.")
+        print(f"lane decision check TEST: Telegram delivered {t}, ntfy delivered {n}")
+        return 0 if t else 1
     dec, why = registry.read_json(DECISIONS)
     rows = registry.rows()
     if rows is None or (dec is None and why != "http 404"):
@@ -120,10 +159,11 @@ def main():
         try:
             import executor as ex
             nm = {"rules": "LANE 1", "board": "BOARD V4", "12k": "12K", "hr1": "HR1"}
-            ex.tg_push(f"{len(new)} TRIGGER(S) WITH NO RECORDED OUTCOME",
+            _d = ex.tg_push(f"{len(new)} TRIGGER(S) WITH NO RECORDED OUTCOME",
                        f"{len(new)} TRIGGER(S) WITH NO RECORDED OUTCOME - no order and no reason on record:\n"
                        + "\n".join(f"{nm.get(b['lane'], b['lane'])}: {b['game']}" + (f" | {b['bet']}" if b.get('bet') else "")
                                    for b in new[:10]) + "\nA defect until explained.")
+            print(f"lane decision check: alert delivered Telegram {_d[0]}, ntfy {_d[1]}")
         except Exception as e:
             print(f"lane decision check: notify failed ({type(e).__name__})")
     registry.put_json(OUT, {"unexplained": bad, "told": sorted(told | {kid(b) for b in bad}),
