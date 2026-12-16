@@ -611,5 +611,20 @@ def report(rows, occ):
           f"30-60m: {sum(1 for r in lead if r.get('pin') == 3600)}, not within 60m: {sum(1 for r in lead if not r.get('pin'))}")
 
 
+def mode_debug():
+    """Reader check (Dec 15): what start/close times do the stored markets carry vs their trade buckets?"""
+    cl, bk = r2()
+    for key in ("research/kalshi_season/KXNBAGAME_2026-10-22_2026-12-14.jsonl.gz",
+                "research/kalshi_season/KXNBAGAME_2025-08-20_2026-06-30.jsonl.gz",
+                "research/kalshi_season/KXNFLGAME_2025-09-01_2026-02-15.jsonl.gz"):
+        ms = [json.loads(l) for l in gzip.decompress(cl.get_object(Bucket=bk, Key=key)["Body"].read()).decode().splitlines() if l][:4]
+        for m in ms:
+            b = m.get("b") or []
+            iso = lambda e: datetime.fromtimestamp(e, timezone.utc).strftime("%m-%d %H:%M") if e else None
+            print("DEBUG", key.split("/")[-1][:30], m["t"], "| start", m.get("start"), "| close", m.get("close"),
+                  "| buckets", len(b), "first", iso(b[0][0]) if b else None, "last", iso(b[-1][0]) if b else None,
+                  "| title", (m.get("title") or "")[:50])
+
+
 if __name__ == "__main__":
-    {"snap": mode_snap, "analyze": mode_analyze}[os.environ.get("MODE", "analyze")]()
+    {"snap": mode_snap, "analyze": mode_analyze, "debug": mode_debug}[os.environ.get("MODE", "analyze")]()
