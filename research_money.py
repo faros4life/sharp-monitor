@@ -585,6 +585,47 @@ def first_per(rs, keyf):
     return out
 
 
+H11_STATS = {"hits": 0, "priced": 0, "no_trade": 0}
+
+
+def h11_entry(e, side, t0):
+    """First executable price for our side at or after t0: a taker BUY of YES on our team's moneyline market (the ask it
+    lifted), else a taker BUY of NO on the other team's market (its no price). None if nothing traded within 2h."""
+    import research_kalshi_season as KS
+    end = min(e["start"], t0 + 7200) if e.get("start") else t0 + 7200
+    if end <= t0:
+        return None
+    best = None
+    for m in e["mk"]:
+        if m["kind"] != "moneyline":
+            continue
+        i = LM.team_side(m.get("label") or "", e["teams"], None if m.get("lg") != "TENNIS" else "TENNIS") if e.get("teams") else None
+        if i is None:
+            continue
+        want = "yes" if i == side else "no"
+        for path in ("/markets/trades", "/historical/trades"):
+            got = False
+            for x in KS.paged(path, "trades", ticker=m["t"], limit=1000, min_ts=int(t0), max_ts=int(end)):
+                got = True
+                ts = KS.iso(x.get("created_time"))
+                if ts is None or ts < t0 or ts >= end or x.get("taker_side") != want:
+                    continue
+                p = KS.px(x, want)
+                if p is not None and (best is None or ts < best[0]):
+                    best = (ts, p)
+            if got:
+                break
+    return None if best is None else best[1]
+
+
+def mode_h11():
+    cl, bk = r2()
+    ev = selections(load_markets(cl, bk), load_starts(cl, bk))
+    snap_index(cl, bk, sorted(set(SPORT.values())))
+    h11(ev, cl, bk)
+    print(f"H11 exact pricing: {H11_STATS}")
+
+
 def h11(ev, cl, bk):
     """AMENDMENT 2 (Peter, Dec 15 21:37 ET, registered before any analysis output was read): "Money that appears top 1/3
     3 days in a row, tennis and all leagues". Executed Kalshi money; a qualifying day = an ET day with at least one 15-min
@@ -630,10 +671,18 @@ def h11(ev, cl, bk):
             if not hit:
                 continue
             k = days[hit]
-            kp = e.get("kpx") or {}
-            lp = kp.get((s, k))
-            if lp is None and kp.get((f"ML{1 - side}", k)) is not None:
-                lp = 1 - kp[(f"ML{1 - side}", k)]
+            if os.environ.get("MODE") == "h11":
+                # Dec 16 (Peter): exact trade prices and timestamps. The 15-min bucket's LAST print can be a sweep's
+                # extreme, so the entry is the first REAL taker-buy of our side after the burst bucket closes + 60s
+                # (within 2h, before the start): YES lifted on our team's market, or NO lifted on the other team's.
+                lp = h11_entry(e, side, k + BUCKET + 60)
+                H11_STATS["hits"] += 1
+                H11_STATS["priced" if lp is not None else "no_trade"] += 1
+            else:
+                kp = e.get("kpx") or {}
+                lp = kp.get((s, k))
+                if lp is None and kp.get((f"ML{1 - side}", k)) is not None:
+                    lp = 1 - kp[(f"ML{1 - side}", k)]
             if lp is None or not (0.02 < lp < 0.98):
                 continue
             dec = after_fee(1 / lp, "kalshi")
@@ -648,7 +697,8 @@ def h11(ev, cl, bk):
                     clv = dec * cf - 1 if cf else None
             rows.append({"per": key[0], "lg": key[1], "tag": tag, "t": k + BUCKET, "game": f"{key[0]}|{key[2]}",
                          "sel": s, "dec": dec, "res": res, "clv": clv})
-    print("\nH11 (AMENDMENT 2) MONEY IN ITS LEAGUE'S TOP THIRD ON CONSECUTIVE DAYS - Kalshi moneyline, Kalshi price after fee, -150 or longer")
+    print("\nH11 (AMENDMENT 2) MONEY IN ITS LEAGUE'S TOP THIRD ON CONSECUTIVE DAYS - Kalshi moneyline, Kalshi price after fee, -150 or longer"
+          + (" - EXACT: first real taker-buy of our side >= 60s after the burst" if os.environ.get("MODE") == "h11" else ""))
     for tag in ("2 days in a row", "3 days in a row", "3+ days (any)"):
         for lg in ("NFL", "NCAAF", "NBA", "NHL", "NCAAB", "TENNIS"):
             for per, lab in (("DISC", "2025-26"), ("VAL", "2026 validation")):
@@ -1015,4 +1065,4 @@ def mode_debug():
 
 
 if __name__ == "__main__":
-    {"snap": mode_snap, "analyze": mode_analyze, "rotation": mode_analyze, "hybrid": mode_analyze, "debug": mode_debug, "events": mode_events}[os.environ.get("MODE", "analyze")]()
+    {"snap": mode_snap, "analyze": mode_analyze, "rotation": mode_analyze, "hybrid": mode_analyze, "h11": mode_h11, "debug": mode_debug, "events": mode_events}[os.environ.get("MODE", "analyze")]()
