@@ -17,6 +17,7 @@ between); RECOVERED only when the lane is VERIFIED WORKING again (actual functio
 the problem stopped showing. Monitoring only: nothing here changes a strategy, price, size, limit or order.
 Public log: states, counts and minutes only - no stakes, balances or bets.
 """
+import os
 import re
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
@@ -231,6 +232,9 @@ def assess(lane, ev, now):
             return dict(res, state=OFF, why_off="your STOP brake is on")
         if stop in ("auto", "unknown"):
             res["causes"].append(C("fail", f"the bot is paused ({stop} STOP) - no orders can go out", code="stop"))
+    if lane == "HR1" and os.environ.get("HR1_PAUSED", "1") != "0":
+        # Dec 16: HR1 was paused Dec 15 (sharp_monitor HR1_PAUSED, default on) but this still reported it VERIFIED WORKING
+        return dict(res, state=OFF, why_off="paused since Dec 15 (Peter) - BET NOW pushes off; would-flags still recorded")
     if lane == "HR1":
         h = now.astimezone(ET).hour
         if not (HR1_HOURS_ET[0] <= h < HR1_HOURS_ET[1]):

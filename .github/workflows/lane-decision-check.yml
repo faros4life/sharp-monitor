@@ -1,0 +1,33 @@
+name: lane-decision-check
+
+# Dec 16 (Peter: every qualifying trigger accounted for). Lane 1 / Board V4 / 12K / HR1: every qualifying trigger whose game
+# started has an order or a recorded outcome; one with neither goes to Telegram. Every 2 hours. Counts only in the log.
+on:
+  schedule:
+    - cron: "52 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lane-decision-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q cryptography
+      - name: Triggers with no recorded outcome
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python -u lane_decision_check.py

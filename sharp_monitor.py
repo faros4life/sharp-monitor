@@ -2247,7 +2247,9 @@ def run():
                     # Nov 18: this projection is a FIXED key list, so a field set on the live alert dict is dropped
                     # unless it is named here. That is why the Navy row exported hr1_verified: None after the gate
                     # had already blocked it and printed the reason - the verdict never reached the record.
-                    for _k in ("hr1_verified", "hr1_verify_status", "hr1_verify_why"):
+                    # Dec 16: hr1_would_flag added - the Dec 15 pause set it on the live dict only, so the paused HR1 forward
+                    # record it promised ("the would-flag verdict is kept on the row") was never saved.
+                    for _k in ("hr1_verified", "hr1_verify_status", "hr1_verify_why", "hr1_would_flag"):
                         if _k in a:
                             e[_k] = a[_k]
                     e.update(sport=cfg["label"], start=a["commence"], t=time.time(), lead=round(lead), late=late,
