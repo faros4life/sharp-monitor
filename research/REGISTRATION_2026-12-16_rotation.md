@@ -15,3 +15,10 @@ A first run of an earlier 18-design draft was cancelled UNREAD and replaced by t
 - Early exit tested separately on the chosen design: skip a rule's bet the day its last 25 known games are negative.
 - Baselines on 2026: keep the same rules (positive all 2025-26 with both halves) and every rule always on.
 - Report: ROI, max drawdown, turnover, both halves, economic CLV, per league, and what it would pick today. No production change.
+
+## Amendment R1 (Dec 16 09:57 ET, Peter, before any rotation result was read) - HYBRID, kept separate
+Monday re-pick (weekly). Eligible only with >= 50 distinct known games inside the last 12 calendar weeks (fewer =
+ineligible, still tracked on paper); picked when ROI > 0 over those last 50 games. Daily monitoring: a picked rule's
+bet is skipped the day its last 25 known games are negative. One bet per game + market + side. Run on 2025-26 and on
+2026 (a SECOND look at 2026 - labelled not clean). The clean verdict for both the 30-design winner and the hybrid is
+FORWARD paper tracking under these locked rules.

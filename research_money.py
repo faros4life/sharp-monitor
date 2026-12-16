@@ -563,7 +563,7 @@ def mode_analyze():
             r["res"] = None
     print(f"bet rows {len(rows)}, graded {sum(1 for r in rows if r.get('res') in ('W', 'L', 'P'))}")
     report(rows, occ)
-    if os.environ.get("MODE") != "rotation":
+    if os.environ.get("MODE") not in ("rotation", "hybrid"):
         h11(ev, cl, bk)
 
 
@@ -733,6 +733,8 @@ def rotation(rows, cells):
                 played.append(r)
         return played, now, (sum(npk) / max(1, len(npk))), (sum(turn) / max(1, len(turn)))
 
+    if os.environ.get("MODE") == "hybrid":
+        return hybrid(byname, known, weeks, roi, window)
     results = []
     for rb in ROT_REBAL:
         for look in ROT_LOOK:
@@ -777,6 +779,59 @@ def rotation(rows, cells):
     print("    " + card(static, "KEEP SAME RULES (positive all 2025-26, both halves)", 1))
     print("    " + card(allon, "EVERY RULE ALWAYS ON", 1))
     print(f"  Rules the chosen design would play TODAY ({len(now)}): " + ("; ".join(now[:40]) if now else "none qualify"))
+    hybrid(byname, known, weeks, roi, window)
+
+
+def hybrid(byname, known, weeks, roi, window):
+    """Peter's HYBRID (Dec 16 09:54-09:57 ET), registered before it ran, kept separate from the 30-design result.
+    Re-pick every Monday (weekly). Eligible: >= 50 distinct games known inside the last 12 CALENDAR weeks, and ROI > 0
+    over its last 50 of them. A rule with < 50 games in 12 weeks is ineligible (still tracked on paper). Daily
+    monitoring: a picked rule's bet is skipped the day its last 25 known games are negative. One bet per game+market+side."""
+    import bisect as _b
+    ids = {n: {id(r) for r in rs} for n, rs in byname.items()}
+
+    def last_games(name, cut, n, max_age):
+        out, gm = [], []
+        for r in reversed(byname[name][:_b.bisect_left(known[name], cut)]):
+            if r["t"] < cut - max_age:
+                break
+            if r["game"] not in gm:
+                if len(gm) >= n:
+                    break
+                gm.append(r["game"])
+            out.append(r)
+        return out, len(gm)
+    played, seen, npk, now, eligible_n = [], set(), [], [], []
+    for i in range(1, len(weeks)):
+        cut = weeks[i] * 604800 + 4 * 86400                  # epoch weeks start Thursday; Monday 00:00 UTC = +4 days
+        picks, elig = set(), 0
+        for n in byname:
+            w, ng = last_games(n, cut, 50, 12 * 604800)
+            if ng >= 50:
+                elig += 1
+                if roi(w) > 0:
+                    picks.add(n)
+        npk.append(len(picks))
+        eligible_n.append(elig)
+        if i == len(weeks) - 1:
+            now = sorted(picks)
+        cand = sorted((r for n in picks for r in byname[n] if cut <= r["t"] < cut + 604800), key=lambda r: r["t"])
+        for r in cand:
+            k = (r["game"], r["mk"], r.get("side"), r["sel"])
+            if k in seen:
+                continue
+            names = [n for n in picks if id(r) in ids[n]]
+            if all(roi(last_games(n, r["t"], 25, 10 ** 12)[0]) < 0 for n in names):
+                continue
+            seen.add(k)
+            played.append(r)
+    print("\nHYBRID (Peter): Monday re-pick, last 50 games inside 12 weeks, ROI > 0, daily 25-game deterioration exit")
+    print(f"  avg rules eligible {sum(eligible_n) / max(1, len(eligible_n)):.1f}, avg picked {sum(npk) / max(1, len(npk)):.1f}")
+    print("  " + card([r for r in played if r["per"] == "DISC"], "2025-26", 1))
+    print("  " + card([r for r in played if r["per"] == "VAL"], "2026 (second look at 2026 - not clean)", 1))
+    for lg in ("NFL", "NCAAF", "NBA", "NHL", "NCAAB"):
+        print("    " + card([r for r in played if r["per"] == "VAL" and r["lg"] == lg], f"2026 {lg}", 1))
+    print(f"  Rules the hybrid would play TODAY ({len(now)}): " + ("; ".join(now[:40]) if now else "none qualify"))
 
 
 def report(rows, occ):
@@ -823,7 +878,7 @@ def report(rows, occ):
                     cell(f"C  HR {lg} {tag} money + HR>=fair+2%",
                          lambda r, lg=lg, tag=tag: r["venue"] == "HR" and r["lg"] == lg and r["tag"] == tag and r["n"] == 1 and (r.get("hrlag") or -1) >= 0.02)
     K = len(cells)
-    if os.environ.get("MODE") == "rotation":
+    if os.environ.get("MODE") in ("rotation", "hybrid"):
         return rotation(rows, cells)
     print(f"\nREGISTERED CELLS COMPUTED: {K} (Holm over all of them)")
     # Discovery + walk-forward
@@ -960,4 +1015,4 @@ def mode_debug():
 
 
 if __name__ == "__main__":
-    {"snap": mode_snap, "analyze": mode_analyze, "rotation": mode_analyze, "debug": mode_debug, "events": mode_events}[os.environ.get("MODE", "analyze")]()
+    {"snap": mode_snap, "analyze": mode_analyze, "rotation": mode_analyze, "hybrid": mode_analyze, "debug": mode_debug, "events": mode_events}[os.environ.get("MODE", "analyze")]()
