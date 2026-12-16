@@ -87,8 +87,15 @@ def parse(ev, want_odds=False):
         except (TypeError, ValueError):
             continue
         det = str(o.get("details") or "")
-        if det and det.split(" ")[0] == side["away"][0] and s < 0:
-            s = -s                                    # details name the favourite: guard the sign
+        fav = det.split(" ")[0] if det else None
+        hf = (o.get("homeTeamOdds") or {}).get("favorite")
+        if hf is True or fav == side["home"][0]:
+            s = -abs(s)                               # home spread: negative when the home team is favoured
+        elif hf is False or fav == side["away"][0]:
+            s = abs(s)
+        else:
+            DIAG["sign_unknown"] = DIAG.get("sign_unknown", 0) + 1
+            continue
         sp = s
         break
     if sp is None and want_odds:
