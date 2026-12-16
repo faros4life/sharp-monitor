@@ -1,0 +1,36 @@
+name: pin-early-forward
+# Dec 16 (Peter: complete NCAAB early-move forward tracking): the frozen #5 rule on games from Dec 16 on, read from the
+# minute odds the live monitor already stores (minstore; 0 API credits). Paper only - places nothing. Daily, after the
+# odds-minutes-store copy. Units and counts only.
+on:
+  schedule:
+    - cron: "43 10 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pin-early-forward
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q cryptography
+      - name: Restore stored minute odds
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          GH_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+        run: python -u minstore.py restore odds_restore
+      - name: Forward paper ledger (fails if it read no archive files)
+        run: python -u pin_early_forward.py odds_restore
+      - name: Save the ledger
+        run: |
+          if [ -n "$(git status --porcelain research/forward)" ]; then
+            git config user.name "research-bot"; git config user.email "research-bot@users.noreply.github.com"
+            git add research/forward && git commit -qm "pin-early forward paper ledger" && for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; done
+          fi

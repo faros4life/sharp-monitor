@@ -105,6 +105,46 @@ def grade(x, lg, mk, side, point):
                           "side": s1, "line": point if s1 == "1" else -point})
 
 
+def event_bet(x, mk, lg, min_gap_s=0):
+    """The frozen #5 rule on one event -> (bet row or None, outcome). Shared by the research run and the forward paper
+    tracker (pin_early_forward.py, Dec 16) so the two can never drift. min_gap_s: the bet snapshot must be at least this
+    long after the trigger (the 10-minute stores need 0; minute data uses 600)."""
+    start = T(x["st"])
+    snaps = sorted((t, e) for t, e in x["s"].items() if t < start)
+    pin = [(t, line(e, "pinnacle", mk), e) for t, e in snaps]
+    pin = [q for q in pin if q[1]]
+    early = [q for q in pin if (start - q[0]).total_seconds() > 24 * 3600]
+    if len(early) < 2:
+        return None, "no_early"
+    base = early[0][1]
+    for t, now, e in early[1:]:
+        side = moved_to(base, now, mk)
+        if not side:
+            continue
+        nxt = [q for q in pin if (q[0] - t).total_seconds() > max(0, min_gap_s - 1) and q[0] > t]
+        if not nxt:
+            return None, "no_next"
+        tb, pn, eb = nxt[0]
+        if side not in pn:
+            return None, "no_next"
+        pt = pn[side][0]
+        best = None
+        for b in RETAIL:
+            q = line(eb, b, mk)
+            d_ = after_fee(q[side][1], b) if q and side in q else None
+            if q and side in q and abs(q[side][0] - pt) < 1e-9 and d_ and d_ > 1.01:
+                if best is None or d_ > best[1]:
+                    best = (b, d_)
+        if not best:
+            return None, "no_book"
+        close = pin[-1][1]
+        cf = fair(close, side) if side in close and abs(close[side][0] - pt) < 1e-9 else None
+        return ({"t": tb, "dec": best[1], "book": best[0], "res": grade(x, lg, mk, side, pt),
+                 "clv": (best[1] * cf - 1) if cf else None, "game": f"{x['a']} vs {x['h']}", "side": side,
+                 "pt": pt, "lead_h": (start - tb).total_seconds() / 3600, "trig_t": t, "start": start}, "bet")
+    return None, "no_trigger"
+
+
 def card(rs, label):
     rs = sorted([r for r in rs if r["res"] in ("W", "L", "P")], key=lambda r: r["t"])
     if not rs:
@@ -142,42 +182,11 @@ def main():
         ev = cache[ck]
         rows, trig, nobook = [], 0, 0
         for eid, x in ev.items():
-            start = T(x["st"])
-            snaps = sorted((t, e) for t, e in x["s"].items() if t < start)
-            pin = [(t, line(e, "pinnacle", mk), e) for t, e in snaps]
-            pin = [q for q in pin if q[1]]
-            early = [q for q in pin if (start - q[0]).total_seconds() > 24 * 3600]
-            if len(early) < 2:
-                continue
-            base = early[0][1]
-            for i, (t, now, e) in enumerate(early[1:], 1):
-                side = moved_to(base, now, mk)
-                if not side:
-                    continue
-                trig += 1
-                nxt = [q for q in pin if q[0] > t]
-                if not nxt:
-                    break
-                tb, pn, eb = nxt[0]
-                if side not in pn:
-                    break
-                pt = pn[side][0]
-                best = None
-                for b in RETAIL:
-                    q = line(eb, b, mk)
-                    d_ = after_fee(q[side][1], b) if q and side in q else None
-                    if q and side in q and abs(q[side][0] - pt) < 1e-9 and d_ and d_ > 1.01:
-                        if best is None or d_ > best[1]:
-                            best = (b, d_)
-                if not best:
-                    nobook += 1
-                    break
-                close = pin[-1][1]
-                cf = fair(close, side) if side in close and abs(close[side][0] - pt) < 1e-9 else None
-                rows.append({"t": tb, "dec": best[1], "book": best[0], "res": grade(x, lg, mk, side, pt),
-                             "clv": (best[1] * cf - 1) if cf else None, "game": f"{x['a']} vs {x['h']}", "side": side,
-                             "pt": pt, "lead_h": (start - tb).total_seconds() / 3600})
-                break
+            r, why = event_bet(x, mk, lg)
+            trig += why in ("bet", "no_book", "no_next")
+            nobook += why == "no_book"
+            if r:
+                rows.append(r)
         res.setdefault(lab, {})[per] = rows
         print(f"{lab} {per}: events {len(ev)}, triggers {trig}, no retail on the number {nobook}, bets {len(rows)}", flush=True)
     print("\n#5 PINNACLE EARLY MOVES (>24h before start) -> bet the moved-to side at the NEXT snapshot, best retail price")
