@@ -1,4 +1,4 @@
-# Paper splits (updated 2026-12-16T00:22:32Z)
+# Paper splits (updated 2026-12-16T00:32:35Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
@@ -6,11 +6,11 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 |---|---|---|---|---|---|---|---|
 | Phase-1 live filter (paper view) | a-priori | 2026-10-26 | 43-49-0 | -11.84 | -0.129 | -2.15 | CLOSED |
 | Phase-1 control group | control | 2026-10-26 | 117-80-3 | +20.17 | +0.101 | -1.64 | OPEN |
-| Hard Rock-priced, routed | a-priori | 2026-10-26 | 144-131-0 | -2.36 | -0.009 | -0.96 | OPEN |
-| Fade Hard Rock-priced | scan | 2026-10-26 | 144-131-0 | -10.86 | -0.039 | -0.96 | CLOSED |
+| Hard Rock-priced, routed | a-priori | 2026-10-26 | 143-131-0 | -3.23 | -0.012 | -0.94 | OPEN |
+| Fade Hard Rock-priced | scan | 2026-10-26 | 143-131-0 | -9.86 | -0.036 | -0.94 | CLOSED |
 | PM-global-priced, routed | a-priori | 2026-10-26 | 0-0-0 | +0.00 |  |  | OPEN |
 | Unders only | scan | 2026-10-26 | 147-125-4 | +4.73 | +0.017 | -0.89 | OPEN |
-| Combined filter | scan | 2026-10-26 | 162-162-4 | -18.88 | -0.058 | -1.95 | OPEN |
+| Combined filter | scan | 2026-10-26 | 162-161-4 | -17.88 | -0.055 | -1.95 | OPEN |
 | Priced -125 or worse | scan | 2026-10-26 | 25-30-1 | -10.36 | -0.185 | -3.03 | CLOSED |
 | College basketball | scan | 2026-10-26 | 843-732-0 | +8.77 | +0.006 | -1.26 | OPEN |
 | Fade alerts sent 12-24h out | scan | 2026-10-26 | 118-101-0 | -12.82 | -0.059 | -1.37 | CLOSED |
