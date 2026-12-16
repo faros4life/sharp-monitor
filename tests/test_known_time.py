@@ -26,3 +26,7 @@ assert RL.known_at({"league": "NHL"}, t) == K.NEVER
 assert RM.known_t({"t": t.timestamp(), "lg": "NBA"}) == float("inf")
 assert abs(RM.known_t({"t": t.timestamp(), "lead_h": 2, "lg": "NBA"}) - (s + timedelta(hours=4.3)).timestamp()) < 1e-6
 print("test_known_time: OK")
+import last50_report as L5
+assert L5._lead_min("2026-12-15T22:00:00Z", "2026-12-16T01:00:00Z") == 180
+assert L5._lead_min("x", None, 45) == 45.0 and L5._lead_min(None, None) is None
+print("test_known_time lead: OK")

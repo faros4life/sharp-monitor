@@ -218,6 +218,19 @@ def paper_certified(rows, path="paper/clv_certified.json"):
     return liq_certified(rows, path, field="pid", keep=True)
 
 
+def _lead_min(at, start, given=None):
+    """Dec 16: minutes from the alert to the start, so a walk-forward test knows when the result could exist
+    (known_time.py). None when neither the start nor a stored lead is available - then the row is never 'known'."""
+    try:
+        return (datetime.fromisoformat(str(start).replace("Z", "+00:00"))
+                - datetime.fromisoformat(str(at).replace("Z", "+00:00"))).total_seconds() / 60
+    except Exception:
+        try:
+            return float(given)
+        except (TypeError, ValueError):
+            return None
+
+
 def sharp_rows():
     S = load("alerts.json") or []
     rows = []
@@ -233,6 +246,7 @@ def sharp_rows():
                      "pclv_src": PROV_ALERT, "sent": bool(x.get("sent_to_phone")),
                      "pid": f"sharp|{x.get('alert_utc')}|{x.get('game')}|{x.get('bet')}|{x.get('book_key')}",
                      "lg": x.get("sport"), "kind": x.get("kind"), "bet": str(x.get("bet") or ""),
+                     "lead_min": _lead_min(x.get("alert_utc"), x.get("start_utc"), x.get("minutes_before_start")),
                      "key": (str(x.get("alert_utc") or "")[:10], g, str(x.get("kind")), str(x.get("bet") or ""))})
     return rows
 
@@ -335,7 +349,7 @@ def lane_rows(name):
         if not isinstance(x, dict) or x.get("result") not in ("W", "L", "P") or not x.get("entered"):
             continue
         am = am_from_prob(x.get("price"))
-        rows.append({"ts": str(x.get("snapshot_utc") or x.get("detected_utc") or ""), "game": x.get("game") or "",
+        rows.append({"lead_min": _lead_min(x.get("snapshot_utc") or x.get("detected_utc"), x.get("start_utc"), x.get("minutes_before_start")), "ts": str(x.get("snapshot_utc") or x.get("detected_utc") or ""), "game": x.get("game") or "",
                      "am": am, "res": x["result"], "clv": None, "pid": f"lane:{name}|{k}",
                      "key": (str(x.get("start_utc") or "")[:10], frozenset(sc.toks(x.get("game"))),
                              x.get("market"), x.get("side") or x.get("pulled_side"))})
@@ -431,7 +445,7 @@ def hr1_alert_rows():
         am = x.get("price_after_fee")
         c = sc.std_clv(x.get("close_fair_prob"), am, x.get("book_key"))
         cert = x.get("clv_verified") is True
-        rows.append({"ts": str(x.get("alert_utc") or ""), "game": x.get("game") or "", "am": am, "res": x["result"],
+        rows.append({"lead_min": _lead_min(x.get("alert_utc"), x.get("start_utc"), x.get("minutes_before_start")), "ts": str(x.get("alert_utc") or ""), "game": x.get("game") or "", "am": am, "res": x["result"],
                      "clv": c if cert else None, "pclv": None if cert else c, "pclv_src": PROV_ALERT,
                      "pid": f"sharp|{x.get('alert_utc')}|{x.get('game')}|{x.get('bet')}|{x.get('book_key')}", "key": k})
     return paper_certified(rows)
@@ -538,6 +552,8 @@ def board_rows(field="call"):
         _a = _feed.get(k) or {}
         _pc = sc.std_clv(_a.get("close_price"), x.get("price"), _a.get("book")) if _a.get("close_price") is not None else None
         rows.append({"ts": str(x.get("at") or ""), "game": x.get("game") or "", "am": x.get("price"),
+                     "lead_min": _lead_min(x.get("at"), _a.get("start_utc"), _a.get("lead_min")),
+                     "settled": _a.get("settled_utc"),
                      "pclv": _pc, "pclv_src": PROV_VENUE if _pc is not None else None,
                      "res": x["result"], "clv": None, "aid": k,   # aid = the source liquidity alert id (key|alerted_utc)
                      "key": (x.get("day"), frozenset(sc.toks(x.get("game"))), x.get("mk"), x.get("side"))})
@@ -568,7 +584,7 @@ def misprice_rows():
         am = x.get("price_after_fee") if x.get("price_after_fee") is not None else x.get("price")
         c_ = sc.std_clv(x.get("close_fair_prob"), am, x.get("book_key"))
         cert = x.get("clv_verified") is True
-        rows.append({"ts": str(x.get("alert_utc") or ""), "game": x.get("game") or "", "am": am, "res": x["result"],
+        rows.append({"lead_min": _lead_min(x.get("alert_utc"), x.get("start_utc"), x.get("minutes_before_start")), "ts": str(x.get("alert_utc") or ""), "game": x.get("game") or "", "am": am, "res": x["result"],
                      "clv": c_ if cert else None, "pclv": None if cert else c_, "pclv_src": PROV_ALERT,
                      "pid": f"sharp|{x.get('alert_utc')}|{x.get('game')}|{x.get('bet')}|{x.get('book_key')}",
                      "key": (str(x.get("alert_utc") or "")[:10], frozenset(sc.toks(x.get("game"))),
@@ -761,7 +777,8 @@ def slowhr_rows(dog_band=False):
             continue
         cf = x.get("close_fair")
         clv = None if cf is None or not x.get("hr_price") else 100 * (float(cf) * float(x["hr_price"]) - 1)
-        rows.append({"ts": str(x.get("t_confirm") or x.get("t_move") or ""), "game": f"{x.get('game')} - {x.get('team')}",
+        rows.append({"lead_min": _lead_min(x.get("t_confirm") or x.get("t_move"), x.get("start")),
+                     "ts": str(x.get("t_confirm") or x.get("t_move") or ""), "game": f"{x.get('game')} - {x.get('team')}",
                      "am": x["hr_am"], "res": res, "clv": None, "pclv": clv,   # 16 Nov: no certification record
                      "pclv_src": "SLOW-HR close_fair: no certification record", "key": k})
     return rows
