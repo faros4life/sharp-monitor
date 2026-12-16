@@ -215,6 +215,13 @@ if LAB_MEM_CAP_GB > 0:
     _cap = int(LAB_MEM_CAP_GB * 2**30)
     resource.setrlimit(resource.RLIMIT_AS, (_cap, _cap))
 _MEM = {"n": 0, "peak": 0}
+# Dec 16 (audit): five straight runs (Dec 11-15) hit the 320-minute step timeout and sent NOTHING - NBA alone took ~1h
+# for 325 games and NHL reached 12 GB. A wall-clock budget now stops STARTING new games so the run always reaches its
+# report and email; each league gets an equal share of what is left, and games not reached are COUNTED, never hidden.
+import time as _time
+LAB_BUDGET_MIN = float(os.environ.get("LAB_BUDGET_MIN", "") or "260")
+_T0 = _time.time()
+_DEADLINE = {"league": None}
 
 
 def _mem_note(lg):
@@ -241,7 +248,11 @@ def run_league(lg, mkmap, st, sigs, why):
     fx = {k: v for k, v in (st.get("fixtures") or {}).items() if v.get("lg") == lg}
     graded = [g for g in games if LO <= etd(g["start"]) <= HI]
     why[lg] = {"espn games": len(games), "in window": len(graded)}
-    for g in sorted(graded, key=lambda x: x["start"]):
+    for gi, g in enumerate(sorted(graded, key=lambda x: x["start"])):
+        if _DEADLINE["league"] is not None and _time.time() > _DEADLINE["league"]:
+            why[lg]["not reached (time budget)"] = len(graded) - gi
+            print(f"model lab: {lg} time budget reached after {gi} of {len(graded)} games", flush=True)
+            break
         prior = [x for x in games if etd(x["start"]) < etd(g["start"])]
         r = ratings(prior, lg) if lg not in ("NBA", "NCAAB") else {"drift": True}
         s0 = datetime.fromisoformat(g["start"].replace("Z", "+00:00"))
@@ -424,12 +435,17 @@ def main():
         print(f"fixture cache: unavailable ({type(_e).__name__}) - fixtures will be fetched")
     mkmap = cl.load_markets(st, NOW)
     sigs, why = [], {}
-    for lg in LEAGUES:
+    _todo = [lg for lg in LEAGUES if lg in ESPN and (lg in cl.SPORT or lg == "NCAAB")]
+    for _i, lg in enumerate(LEAGUES):
         if lg in ESPN and (lg in cl.SPORT or lg == "NCAAB"):
+            _left = max(0.0, _T0 + LAB_BUDGET_MIN * 60 - _time.time())
+            _DEADLINE["league"] = _time.time() + _left / max(1, len(_todo) - _todo.index(lg))
+            _lt = _time.time()
             try:
                 run_league(lg, mkmap, st, sigs, why)
             except Exception as e:
                 why.setdefault(lg, {})["crashed"] = type(e).__name__
+            print(f"model lab: {lg} took {(_time.time() - _lt) / 60:.1f} min", flush=True)
     days = sorted({s["day"] for s in sigs})
     mid = days[(len(days) - 1) // 2] if days else ""
     L = [f"MODEL LAB - HYPOTHESIS ONLY | games {LO} to {HI} | opener vs model, graded on Pinnacle close | FIT <= {mid} < CHECK",
