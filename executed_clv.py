@@ -74,6 +74,9 @@ ACCT, LEDGER_LANE = None, {}
 DAYS = int(os.environ.get("XC_DAYS", "") or "30")
 UNIT = float(os.environ.get("EXEC_UNIT", "") or "200")
 CACHE_ONLY = (os.environ.get("XC_CACHE_ONLY", "") or "1") != "0"
+# Dec 16 (Peter: recover certified CLV): /historical-odds is a FREE path (credit_gate.FREE_PATHS), so with XC_HIST_FREE=1 a
+# missing Pinnacle history is downloaded instead of excluded. The market map is still read off disk (load_markets bills).
+HIST_FREE = (os.environ.get("XC_HIST_FREE") or "0") == "1"
 TOL = 1e-9
 
 # How each venue's stored price relates to a NET price. See the docstring: this follows from how
@@ -215,7 +218,7 @@ def muse_match(R, excl):
     of. Matched on placement day (+-1), book and >= 2 shared game words and the bet's line/side words."""
     try:
         import registry
-        d, why = registry.read_json("holds/tracker_results.json")
+        d, why = registry.read_json("holds/tracker_all_settled.json")   # Dec 16: every settled row, all sources
     except Exception as e:
         d, why = None, type(e).__name__
     if not isinstance(d, dict):
@@ -520,7 +523,7 @@ def main():
             if now - start < hc.FINAL_AFTER:
                 drop("game not final yet")
                 continue
-            if CACHE_ONLY and not os.path.exists(hc._path(fid, "pinnacle")):
+            if CACHE_ONLY and not HIST_FREE and not os.path.exists(hc._path(fid, "pinnacle")):
                 c = _toa()
                 if not c:
                     drop("Pinnacle close not in cache (not bought)")

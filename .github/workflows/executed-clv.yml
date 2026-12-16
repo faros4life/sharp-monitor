@@ -62,6 +62,13 @@ jobs:
       # The Pinnacle history cache is a GitHub ACTIONS cache, not a committed directory. Omitting
       # this step is what made clv-report return n=0 twice on 6 Nov: the report was correct, it
       # simply had nothing to read. Restore-only - this job never writes the cache back.
+      - name: Restore the Pinnacle history from permanent storage (Dec 16)
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+          HCACHE_DIR: frcache
+        run: python -u frstore.py restore --mode full
       - name: Restore shared OddsPapi history cache (read only)
         uses: actions/cache/restore@v4
         with:
@@ -88,6 +95,9 @@ jobs:
           # are comparable. bot_live_export reads EXPORT_SINCE with the identical default.
           XC_SINCE: ${{ inputs.since || vars.REPORT_SINCE_ET || '2026-11-12' }}
           XC_SOURCES: ${{ inputs.sources || 'all' }}
+          XC_HIST_FREE: "1"          # Dec 16: missing Pinnacle history downloaded on the FREE /historical-odds path
+          HCACHE_DIR: frcache        # the permanent history store restored above
+          ODDSPAPI_FREE_KEY: ${{ secrets.ODDSPAPI_FREE_KEY }}
           REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}   # Dec 16: reads Muse's settled-row copy for the match
         run: python -u executed_clv.py
       # Placement reconciliation (Peter, Nov 10). Runs even when the step above fails, because the
