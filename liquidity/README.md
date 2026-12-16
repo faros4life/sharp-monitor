@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 15, 11:31 PM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 37.
+Updated Tue Dec 15, 11:34 PM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 38.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 15 11:34PM | NBA | Dallas vs Brooklyn | moneyline: Dallas | kalshi | $41k | -150 | ✅ novig |  | +0.0c |  | pending |
 | Dec 15 11:00PM | NBA | Los Angeles L vs Minnesota | moneyline: Minnesota | kalshi | $37k | -133 | ✅ novig |  | +0.0c |  | pending |
 | Dec 15 10:50PM | NHL | New York I vs Colorado | moneyline: Colorado | kalshi | $33k | -223 | ✅ novig |  | +0.0c |  | pending |
 | Dec 15 10:40PM | NBA | Miami vs Memphis | moneyline: Miami | kalshi | $43k | -127 | ✅ novig |  | +0.0c | yes | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 13 2:04AM | NFL | New York Giants at Seattle Seahawks | spread: New York Giants +9.5 (+9.5) | prophetx | $37k | -104 |  |  | -1.2c | yes | L |
 | Dec 13 1:34AM | NBA | Houston Rockets @ Chicago Bulls | moneyline: HOU (0) | novig | $27k | -413 | ✅ kalshi |  | -2.0c | yes | L |
 | Dec 13 1:31AM | NFL | New York G vs Seattle: Spread | spread: NOT Seattle wins by over 9.5 points | kalshi | $107k | -108 |  |  | -3.0c | yes | L |
-| Dec 13 1:24AM | NBA | Toronto Raptors @ Oklahoma City Thunder | moneyline: OKC (0) | novig | $45k | -167 | ✅ kalshi |  | -3.0c |  | W |
