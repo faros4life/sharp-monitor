@@ -29,6 +29,17 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -q cryptography
+      # Dec 16 (Peter: never discover another five-day outage): the job watch reads novig-runner's workflow list too.
+      # If this checkout fails the watch reports novig-runner UNWATCHED on Telegram - never silently skips it.
+      - name: novig-runner workflow definitions (for the all-jobs watch)
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          repository: faros4life/novig-runner
+          token: ${{ secrets.REGISTRY_TOKEN }}
+          path: novig-wf
+          sparse-checkout: .github/workflows
+          fetch-depth: 1
       - name: Restore watch state
         uses: actions/cache/restore@v4
         with:
@@ -45,6 +56,8 @@ jobs:
           REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}   # Dec 9: outages, guard blocks; Dec 10: BM1 window, Novig snapshot, heartbeat
           FW_LOOP_MIN: ${{ inputs.test == '1' && '0' || '320' }}   # Dec 10: a check every 5 minutes; the next queued run takes over
           HC_WATCH_URL: ${{ secrets.HC_WATCH_URL }}
+          WW_REPOS: "faros4life/sharp-monitor=.github/workflows,faros4life/novig-runner=novig-wf/.github/workflows"
+          WW_TOKEN_NOVIG_RUNNER: ${{ secrets.REGISTRY_TOKEN }}   # read-only use: the run list of novig-runner
         run: python -u feed_watch.py
       - name: External dead-man ping (Healthchecks.io; skipped until Peter adds the HC_WATCH_URL secret)
         if: success()

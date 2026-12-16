@@ -67,6 +67,19 @@ def main():
             and (now - t(done[0]["updated_at"])).total_seconds() < 15 * 60 and et.minute < 15:
         alert("EXECUTOR FAILING", "The executor's last 3 runs all failed. Live bets can't go out. Check GitHub Actions.")
 
+    # Dec 16: the all-jobs watch lives inside feed-watch, so feed-watch itself needs a watcher that is not feed-watch.
+    try:
+        fw = gh(f"https://api.github.com/repos/{REPO}/actions/workflows/feed-watch.yml/runs?per_page=10").get("workflow_runs") or []
+        live = [r for r in fw if r.get("status") == "in_progress"]
+        ok = [t(r["updated_at"]) for r in fw if r.get("status") == "completed" and r.get("conclusion") == "success"]
+        quiet = (now - max(ok)).total_seconds() / 60 if ok else 9999
+        print(f"feed-watch: {len(live)} in progress; last success {quiet:.0f} min ago")
+        if not live and quiet >= 30 and et.minute < 15:
+            alert("JOB WATCH DOWN", f"feed-watch (the job watch for every workflow) is not running - last good finish "
+                  f"{quiet:.0f} min ago. Failures elsewhere will NOT be escalated until it is back.")
+    except Exception as e:
+        print(f"feed-watch check unavailable ({type(e).__name__})")
+
 
 if __name__ == "__main__":
     main()
