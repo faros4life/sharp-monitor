@@ -63,6 +63,9 @@ def triggers():
             why["time unreadable"] += 1
             continue
         lead = (s0 - at).total_seconds() / 60
+        # Dec 16 (12K v3 keep/skip, Muse item 6): the live v3 test, ranked against the EARLIER first prints only (causal)
+        v3ok, v3why, _r = ex.k12_v3_ranks(x, list(taken))
+        v3 = "unrankable" if "fewer than" in v3why else ("keep" if v3ok else "skip")
         taken.append(x)
         if not (ex.K12_LEAD_LO <= lead < ex.K12_LEAD_HI):
             why["first print outside 4-48h"] += 1
@@ -70,7 +73,7 @@ def triggers():
         seen = [r for r in nfl if ex.iso_t(r.get("alerted_utc")) <= at + SPREAD_LAG]
         spr, note = ex.k12_spread_play(seen, x)
         out.append({"x": x, "at": at, "start": s0, "lead": lead, "spr": spr, "note": note,
-                    "band": "4-12h" if lead < 720 else ("12-24h" if lead < 1440 else "24-48h")})
+                    "band": "4-12h" if lead < 720 else ("12-24h" if lead < 1440 else "24-48h"), "v3": v3})
     return out, why, len(taken)
 
 
@@ -185,7 +188,7 @@ def main():
             if g is None:
                 miss["B: " + w] += 1
                 continue
-        g.update(t=cl.iso(t["at"]), band=t["band"])
+        g.update(t=cl.iso(t["at"]), band=t["band"], v3=t["v3"])
         G.append(g)
         x = t["x"]   # Dec 11: one ROW per play, so the live rule can be compared with other methods on identical games
         print("ROW " + json.dumps({"level": "LIVE RULE", "key": str(x.get("key") or x.get("game")), "game": x.get("game"),
@@ -219,6 +222,11 @@ def main():
     line_([g for g in allp if g["t"] < "2026-11-28T20"], "  before 12K went live (Nov 28)")
     line_([g for g in allp if g["t"] >= "2026-11-28T20"], "  since 12K went live")
     print("  takes by venue:", dict(Counter(g.get("venue") for g in head if g["path"].startswith("B"))))
+    print("12K v3 SPLIT (Dec 16) - the live v3 money test, causal ranks; same graded plays as above")
+    for lab, gs in (("placed (A + B taken)", head), ("with evidenced fills", allp)):
+        for v in ("keep", "skip", "unrankable"):
+            line_([g for g in gs if g.get("v3") == v], f"  {lab:22s} v3 {v}")
+    print("  v3 counts over all evaluable first prints:", dict(Counter(t["v3"] for t in T)))
 
 
 if __name__ == "__main__":
