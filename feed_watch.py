@@ -143,6 +143,11 @@ def transitions(prev, now_bad):
 
 
 def warn_text(k, v, now_et, still=False):
+    if str(k).startswith("MISSED:"):   # Dec 16: most important first - the play
+        lane = {"rules": "LANE 1", "board": "BOARD V4", "12k": "12K", "hr1": "HR1"}.get(k[7:].split("|")[0], "LANE")
+        return f"MISSED TRIGGER: {lane}", f"MISSED TRIGGER ({lane}): {v}.\nChecked {now_et:%-I:%M %p} ET by the feed watch."
+    if k == "MISSED_CHECK_BLIND":
+        return "MISSED-TRIGGER CHECK BLIND", f"MISSED-TRIGGER CHECK BLIND: {v}.\nChecked {now_et:%-I:%M %p} ET."
     if str(k).startswith("WF_"):   # Dec 16: most important first - which job, what is wrong
         kind, _, name = k.partition(":")
         word = {"WF_FAIL": "FAILING", "WF_STALE": "NOT RUNNING", "WF_STUCK": "STUCK", "WF_UNREADABLE": "UNWATCHED",
@@ -161,6 +166,8 @@ def warn_text(k, v, now_et, still=False):
 
 
 def recover_text(k, was, now_et):
+    if str(k).startswith("MISSED:"):
+        return "TRIGGER ACCOUNTED FOR", f"TRIGGER ACCOUNTED FOR as of {now_et:%-I:%M %p} ET (was: {was})."
     if str(k).startswith("WF_"):
         job = (k.partition(":")[2].split("/")[-1].rsplit(".", 1)[0] or "jobs").upper()
         return f"RECOVERED: {job}", f"RECOVERED: {job} as of {now_et:%-I:%M %p} ET (was: {was})."
@@ -370,6 +377,21 @@ def check_once(now, prev):
     except Exception as e:
         bad["LANE_HEALTH_ERROR"] = (f"the lane-health check could not run ({type(e).__name__}) - every lane is "
                                     f"UNVERIFIED until it does")
+    # Dec 16 (Peter): PREGAME missed-trigger check, every loop (5 min). A qualifying Lane 1 / Board V4 / 12K / HR1 trigger
+    # 15+ min old whose game has not started, with no order and no recorded outcome, alerts once (RECOVERED when it gets one).
+    try:
+        import lane_decision_check as ldc
+        snap = ldc.snapshot(now)
+        if snap is None:
+            bad["MISSED_CHECK_BLIND"] = "decision records unreadable - missed triggers cannot be checked"
+        else:
+            for b in ldc.pregame_missed(*snap[:3], now, snap[3]):
+                bad[f"MISSED:{b['lane']}|{b['alert_utc']}|{b['game']}"] = (
+                    f"{b['game']}" + (f" | {b['bet']}" if b.get("bet") else "")
+                    + f" - alert {round((now - tp(b['alert_utc'])).total_seconds() / 60)} min ago, no order and no recorded"
+                    f" outcome" + (f"; starts {(tp(b['start_utc']) + ET_OFF):%-I:%M %p} ET" if b.get("start_utc") else ""))
+    except Exception as e:
+        bad["MISSED_CHECK_BLIND"] = f"the missed-trigger check could not run ({type(e).__name__})"
     # Dec 16 (Peter: "I should never discover another five-day outage myself"): every scheduled job in both repos.
     # Checked every WW_EVERY_MIN; between checks the open WF_* conditions carry forward so they never "recover" falsely.
     ww_at = tp(prev.get("_ww_at"))
