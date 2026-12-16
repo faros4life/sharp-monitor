@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 16, 2:34 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 53.
+Updated Wed Dec 16, 2:39 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 53.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -13,11 +13,11 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 16 2:14PM | NBA | Washington Wizards at Boston Celtics | moneyline: Boston Celtics | prophetx | $41k | -495 | ✅ kalshi,novig |  | +0.1c |  | pending |
 | Dec 16 1:40PM | NBA | Cleveland vs Orlando | moneyline: Cleveland | kalshi | $89k | +133 | ✅ prophetx | ❌ | +1.0c | yes | pending |
 | Dec 16 1:36PM | NHL | New York I vs Colorado: Total Goals | total: Over 6.5 goals scored | kalshi | $25k | +108 | ✅ novig |  | +0.0c | yes | pending |
-| Dec 16 1:20PM | NBA | Los Angeles C vs Charlotte: Total Points | total: Over 211.5 points | kalshi | $95k | +104 | ✅ novig | ❌ | +0.0c | yes | pending |
+| Dec 16 1:20PM | NBA | Los Angeles C vs Charlotte: Total Points | total: Over 211.5 points | kalshi | $95k | +104 | ✅ novig | ❌ | +1.0c | yes | pending |
 | Dec 16 1:06PM | NHL | Vancouver Canucks @ Anaheim Ducks | moneyline: ANA (0) | novig | $29k | -239 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
 | Dec 16 1:06PM | NBA | San Antonio vs Toronto: Spread | spread: Toronto wins by over 1.5 points | kalshi | $145k | -108 |  | ✅ | +7.0c | yes | pending |
 | Dec 16 12:44PM | NBA | Phoenix vs Detroit: Total Points | total: NOT Over 215.5 points | kalshi | $86k | -108 |  |  | +0.0c | yes | pending |
-| Dec 16 12:21PM | NCAAF | Fresno State @ South Alabama | moneyline: FRES (0) | novig | $52k | -156 | ✅ kalshi,prophetx | ❌ | +0.0c |  | pending |
+| Dec 16 12:21PM | NCAAF | Fresno State @ South Alabama | moneyline: FRES (0) | novig | $52k | -156 | ✅ kalshi,prophetx | ❌ | -0.5c |  | pending |
 | Dec 16 12:21PM | NHL | New York R vs Philadelphia: Spread | spread: NOT Philadelphia wins by over 1.5 goals | kalshi | $28k | -178 | ✅ novig |  | +0.0c |  | pending |
 | Dec 16 11:30AM | NHL | Vancouver vs Anaheim: Spread | spread: NOT Anaheim wins by over 1.5 goals | kalshi | $28k | -104 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 16 10:52AM | NHL | New York R vs Philadelphia | moneyline: Philadelphia | kalshi | $115k | -150 | ✅ novig |  | +0.0c |  | pending |
