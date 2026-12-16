@@ -144,7 +144,7 @@ def transitions(prev, now_bad):
 
 def warn_text(k, v, now_et, still=False):
     if str(k).startswith("MISSED:"):   # Dec 16: most important first - the play
-        lane = {"rules": "LANE 1", "board": "BOARD V4", "12k": "12K", "hr1": "HR1"}.get(k[7:].split("|")[0], "LANE")
+        lane = {"rules": "LANE 1", "board": "BOARD V4", "12k": "12K", "hr1": "HR1", "bm1": "BM1"}.get(k[7:].split("|")[0], "LANE")
         return f"MISSED TRIGGER: {lane}", f"MISSED TRIGGER ({lane}): {v}.\nChecked {now_et:%-I:%M %p} ET by the feed watch."
     if k == "MISSED_CHECK_BLIND":
         return "MISSED-TRIGGER CHECK BLIND", f"MISSED-TRIGGER CHECK BLIND: {v}.\nChecked {now_et:%-I:%M %p} ET."
@@ -385,7 +385,7 @@ def check_once(now, prev):
         if snap is None:
             bad["MISSED_CHECK_BLIND"] = "decision records unreadable - missed triggers cannot be checked"
         else:
-            for b in ldc.pregame_missed(*snap[:3], now, snap[3]):
+            for b in ldc.pregame_missed(*snap[:3], now, snap[3], runs=exe):
                 bad[f"MISSED:{b['lane']}|{b['alert_utc']}|{b['game']}"] = (
                     f"{b['game']}" + (f" | {b['bet']}" if b.get("bet") else "")
                     + f" - alert {round((now - tp(b['alert_utc'])).total_seconds() / 60)} min ago, no order and no recorded"
