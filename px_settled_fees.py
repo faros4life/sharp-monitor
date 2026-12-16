@@ -64,6 +64,42 @@ def stats(trades):
               f"(p10 {q(.1):5.2f}, p90 {q(.9):5.2f})" + (f" | fee % of winnings median {st.median(g['win']):5.2f}" if g["win"] else ""))
 
 
+def send_trades_csv(trades):
+    import csv
+    import io
+    import smtplib
+    from email import encoders
+    from email.mime.base import MIMEBase
+    from email.mime.multipart import MIMEMultipart
+    from email.mime.text import MIMEText
+    import executor as ex
+    cols = ["id", "order_id", "matched_at", "status", "winning_status", "price", "quantity", "profit", "fee", "strike", "strike_id"]
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=cols, extrasaction="ignore")
+    w.writeheader()
+    for t in sorted(trades, key=lambda t: str(t.get("matched_at") or "")):
+        w.writerow(t)
+    user, pw, to = ex.gmail()
+    m = MIMEMultipart()
+    m["Subject"], m["From"], m["To"] = "Bets VALUE LAB - ProphetX ALL settled trades (fees from ProphetX's own record)", user, to
+    m.attach(MIMEText(
+        "Muse - every ProphetX trade on the account (read key and trading key, deduplicated by trade id), as ProphetX\n"
+        "returns it: trade id, order id, matched time, status, outcome, price, stake (quantity), profit, fee, strike.\n"
+        "fee is ProphetX's own charge on that trade - it is charged on losses too, so it is not 2% of winnings.\n"
+        "Wallet-level adjustments: ProphetX's transactions endpoint is not available on this account's API version (404),\n"
+        "so only per-trade fees can be supplied. Please reconcile your ProphetX rows against this file.\n\n"
+        "Epaminondas Goranites\nSent by Claude", "plain", "utf-8"))
+    part = MIMEBase("text", "csv")
+    part.set_payload(buf.getvalue().encode("utf-8"))
+    encoders.encode_base64(part)
+    part.add_header("Content-Disposition", "attachment", filename="prophetx_all_trades.csv")
+    m.attach(part)
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=60) as sv:
+        sv.login(user, pw)
+        sv.sendmail(user, [to], m.as_string())
+    print(f"all-trades CSV sent: {len(trades)} trades")
+
+
 def main():
     found, lines = 0, []
     for name, call in clients():
@@ -95,6 +131,9 @@ def main():
                 seen.add(t.get("id"))
                 allt.append(t)
     stats(allt)
+    # Dec 16 (Peter: supply Muse with ALL ProphetX settled trades): every trade, every field ProphetX returns, as a CSV on
+    # the private Bets address Muse reads. Trade id, order id, price, stake (quantity), profit, fee, status, outcome.
+    send_trades_csv(allt)
     body = ("PROPHETX SETTLED TRADES - every field as ProphetX returns it (read-only).\n"
             "Fee check: does a separate venue fee apply on top of 2% of winnings? Read 'fee' and 'profit' below.\n\n"
             + ("\n\n".join(lines) if lines else "No matching trade found on either key."))
