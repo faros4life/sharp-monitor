@@ -20,6 +20,7 @@ import random
 from datetime import date, datetime, timedelta
 
 import finals
+from research_money import after_fee
 
 WINDOWS = {"DISC": ("totals+spreads", date(2024, 11, 15), date(2025, 4, 7)),
            "VAL": ("spreads", date(2026, 10, 23), date(2026, 12, 14))}
@@ -142,9 +143,10 @@ def main():
             best = None
             for b in RETAIL:
                 q = spread(eb, b)
-                if q and team in q and abs(q[team][0] - pt) < 1e-9 and q[team][1] > 1.01:
-                    if best is None or q[team][1] > best[1]:
-                        best = (b, q[team][1])
+                d_ = after_fee(q[team][1], b) if q and team in q else None
+                if q and team in q and abs(q[team][0] - pt) < 1e-9 and d_ and d_ > 1.01:
+                    if best is None or d_ > best[1]:
+                        best = (b, d_)
             res = grade(x, team, pt)
             cf = fair_at(close, team, pt)
             for venue, dec in (("PINNACLE", now[team][1]), ("RETAIL", best[1] if best else None)):
