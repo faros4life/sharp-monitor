@@ -31,6 +31,39 @@ def clients():
     return out
 
 
+def _f(x):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return None
+
+
+def stats(trades):
+    """Fee as % of STAKE (quantity) and as % of winnings, by outcome, settlement path and order origin. Ratios only."""
+    import statistics as st
+    groups = {}
+    for t in trades:
+        fee, q, prof = _f(t.get("fee")), _f(t.get("quantity")), _f(t.get("profit"))
+        if fee is None or not q:
+            continue
+        ws = str(t.get("winning_status") or "?")
+        origin = "api order (partner_)" if str(t.get("order_id") or "").startswith("partner_") else "other order"
+        for key in (("ALL",), ("outcome", ws), ("settlement", str(t.get("status") or "?")), ("origin", origin),
+                    ("outcome x origin", ws, origin), ("price sign", "minus" if (_f(t.get("price")) or 0) < 0 else "plus")):
+            g = groups.setdefault(key, {"stake": [], "win": [], "zero": 0, "n": 0})
+            g["n"] += 1
+            g["zero"] += fee == 0
+            g["stake"].append(100 * fee / q)
+            if ws == "profit" and prof and prof > 0:
+                g["win"].append(100 * fee / prof)
+    print("PROPHETX FEE STRUCTURE (all settled trades, both keys, deduplicated by trade id) - ratios only")
+    for key, g in sorted(groups.items(), key=lambda kv: (len(kv[0]), kv[0])):
+        sv = sorted(g["stake"])
+        q = lambda p_: sv[min(len(sv) - 1, int(p_ * len(sv)))]
+        print(f"  {' / '.join(key):42s} n {g['n']:4d} | fee = 0 on {g['zero']:3d} | fee % of stake median {st.median(sv):5.2f} "
+              f"(p10 {q(.1):5.2f}, p90 {q(.9):5.2f})" + (f" | fee % of winnings median {st.median(g['win']):5.2f}" if g["win"] else ""))
+
+
 def main():
     found, lines = 0, []
     for name, call in clients():
@@ -54,6 +87,14 @@ def main():
         if trades:
             print(f"{name}: trade fields {sorted(trades[0].keys())}")
     print(f"matching trades: {found} (all fields sent privately)")
+    # Dec 16 (Peter: verify the fee structure across ALL settled trades). Ratios and counts only in the public log.
+    seen, allt = set(), []
+    for name, call in clients():
+        for t in tb.px_all_trades(call)[0]:
+            if t.get("id") not in seen:
+                seen.add(t.get("id"))
+                allt.append(t)
+    stats(allt)
     body = ("PROPHETX SETTLED TRADES - every field as ProphetX returns it (read-only).\n"
             "Fee check: does a separate venue fee apply on top of 2% of winnings? Read 'fee' and 'profit' below.\n\n"
             + ("\n\n".join(lines) if lines else "No matching trade found on either key."))
