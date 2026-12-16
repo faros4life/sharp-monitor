@@ -418,6 +418,24 @@ def px_all_trades(call, max_pages=30):
     return out, pages, cur is None
 
 
+def px_settled_profit(t, stake, placed_day):
+    """Dec 16 (Muse's ProphetX audit vs this tracker): the venue's ACTUAL schedule, the same dates as
+    executed_clv.px_actual_net. Before PX_FEE_FROM the per-trade fee field is 0 because the 2% of gains was debited as
+    separate wallet "Fees" rows, so 2% of a win stays. From PX_FEE_FROM: ProphetX's own per-trade fee, win or lose
+    (net = profit - fee; reproduces the three settled samples to the cent). A trade with no fee field keeps 2%."""
+    from executed_clv import PX_FEE_FROM
+    st = str(t.get("winning_status") or "").lower()
+    fee = t.get("fee")
+    actual = bool(placed_day) and placed_day >= PX_FEE_FROM and fee not in (None, "")
+    fee = abs(float(fee)) if actual else 0.0
+    if st in ("profit", "win", "won"):
+        g = abs(float(t.get("profit") or 0))
+        return round(g - fee if actual else g * 0.98, 2)
+    if st in ("loss", "lose", "lost"):
+        return -round(stake + fee, 2)
+    return -round(fee, 2)
+
+
 def read_prophetx():
     """(open bets, settled bets) from ProphetX trades (trading key)."""
     import px_live
@@ -465,12 +483,14 @@ def read_prophetx():
             when = tparse(t.get(k))
             if when:
                 break
+        _pd = iso(tparse(t.get("created_at")) or tparse(t.get("matched_at")))
+        _net = px_settled_profit(t, stake, (_pd or "")[:10])
         if st in ("profit", "win", "won"):
-            se.append({**b, "result": "W", "profit": round(abs(float(t.get("profit") or 0)) * 0.98, 2), "settled": iso(when), "site": True})
+            se.append({**b, "result": "W", "profit": _net, "to_pay": round(stake + _net, 2), "settled": iso(when), "site": True})
         elif st in ("loss", "lose", "lost"):
-            se.append({**b, "result": "L", "profit": -round(stake, 2), "settled": iso(when), "site": True})
+            se.append({**b, "result": "L", "profit": _net, "settled": iso(when), "site": True})
         elif st in ("push", "void", "refund", "cancel", "cancelled"):
-            se.append({**b, "result": "P", "profit": 0.0, "settled": iso(when), "site": True})
+            se.append({**b, "result": "P", "profit": _net, "settled": iso(when), "site": True})
         else:
             op.append(b)
     LOG["prophetx"] = (f"ok {len(op)} open {len(se)} settled (pages {_pages}"
