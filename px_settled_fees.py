@@ -39,7 +39,13 @@ def main():
         lo, hi = os.environ.get("PXF_FROM") or "2026-12-09", os.environ.get("PXF_TO") or "2026-12-15"
         for t in trades:
             blob = json.dumps(t).lower()
-            when = str(t.get("created_at") or t.get("updated_at") or "")[:10]
+            m = t.get("matched_at") or t.get("created_at") or ""
+            try:
+                from datetime import datetime, timezone
+                mv = float(m)
+                when = datetime.fromtimestamp(mv / 1000 if mv > 1e11 else mv, timezone.utc).strftime("%Y-%m-%d")
+            except (TypeError, ValueError):
+                when = str(m)[:10]
             # Dec 16: trades carry no team names (only ids), so name matching found 0 - every trade in the date window
             # is sent instead; the reader identifies the two bets by line, price and stake
             if any(all(w in blob for w in tg.split("|")) for tg in TARGETS) or (lo <= when <= hi):
