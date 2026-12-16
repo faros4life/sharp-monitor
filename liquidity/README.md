@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 15, 11:41 PM ET. This run: 0 new, 1 not confirmed, 1 pending. Open alerts: 38.
+Updated Tue Dec 15, 11:45 PM ET. This run: 0 new, 1 not confirmed, 0 pending. Open alerts: 38.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,8 +10,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 15 11:34PM | NBA | Dallas vs Brooklyn | moneyline: Dallas | kalshi | $41k | -150 | ✅ novig |  | +0.0c |  | pending |
-| Dec 15 11:00PM | NBA | Los Angeles L vs Minnesota | moneyline: Minnesota | kalshi | $37k | -133 | ✅ novig |  | +0.0c |  | pending |
+| Dec 15 11:34PM | NBA | Dallas vs Brooklyn | moneyline: Dallas | kalshi | $41k | -150 | ✅ novig |  | +0.0c | yes | pending |
+| Dec 15 11:00PM | NBA | Los Angeles L vs Minnesota | moneyline: Minnesota | kalshi | $37k | -133 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 15 10:50PM | NHL | New York I vs Colorado | moneyline: Colorado | kalshi | $33k | -223 | ✅ novig |  | +0.0c |  | pending |
 | Dec 15 10:40PM | NBA | Miami vs Memphis | moneyline: Miami | kalshi | $43k | -127 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 15 10:20PM | NBA | Denver vs Portland: Total Points | total: NOT Over 234.5 points | kalshi | $44k | -100 | ✅ novig | ❌ | +0.0c |  | pending |
