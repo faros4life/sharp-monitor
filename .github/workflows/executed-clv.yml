@@ -16,9 +16,13 @@ name: executed-clv
 # TRACKER_PASSPHRASE is required to decrypt the fill records; without it the run reports that and
 # stops rather than producing a partial number.
 #
-# Dispatch only, no cron, no commit step. The repo is public, so the Actions log gets counts only -
+# Nightly (Dec 16) and on dispatch; no commit step. The repo is public, so the Actions log gets counts only -
 # every dollar figure goes to the private address.
 on:
+  # Dec 16 (Peter): nightly - certified executed CLV for every settled fill (automated and manual apart), with order id,
+  # fill price, venue fee, exact Pinnacle close line and no-vig fair, matched to Muse's tracker; unmatched rows flagged.
+  schedule:
+    - cron: "41 7 * * *"   # 2:41 AM ET, after the night's games settle
   workflow_dispatch:
     inputs:
       days:
@@ -78,12 +82,13 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
-          XC_DAYS: ${{ inputs.days }}
-          XC_CACHE_ONLY: ${{ inputs.cache_only }}
+          XC_DAYS: ${{ inputs.days || '45' }}
+          XC_CACHE_ONLY: ${{ inputs.cache_only || '1' }}
           # Nov 27 (Peter): both reports pinned to the SAME ET day, so their strategy-level figures
           # are comparable. bot_live_export reads EXPORT_SINCE with the identical default.
           XC_SINCE: ${{ inputs.since || vars.REPORT_SINCE_ET || '2026-11-12' }}
-          XC_SOURCES: ${{ inputs.sources }}
+          XC_SOURCES: ${{ inputs.sources || 'all' }}
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}   # Dec 16: reads Muse's settled-row copy for the match
         run: python -u executed_clv.py
       # Placement reconciliation (Peter, Nov 10). Runs even when the step above fails, because the
       # question it answers - does our record of what we placed match the books' - is exactly the

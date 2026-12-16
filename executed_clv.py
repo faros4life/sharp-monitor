@@ -96,8 +96,9 @@ MONEY = re.compile(r"\$\s*[+-]?[\d,]+(?:\.\d+)?")
 # NO STAKES, NO DOLLARS, NO BALANCES, NO ACCOUNT DATA, NO KEYS. Peter's export rule, and it is why
 # stake/profit are deliberately absent from these columns even though the rows carry them: an
 # export leaves here and the figures that matter for grading are prices and closes, not size.
-XCOLS = ["day", "placed", "fill_type", "tracker_source", "lane", "close_source", "league", "game", "bet", "venue", "fee_basis", "in_headline",
-         "fill_american", "fill_net_decimal", "pin_close_novig_prob",
+XCOLS = ["day", "placed", "fill_type", "tracker_source", "lane", "order_id", "close_source", "league", "game", "bet", "venue",
+         "fee_basis", "in_headline", "fill_american", "fill_raw_decimal", "fill_net_decimal", "venue_fee_decimal",
+         "pin_close_line", "pin_close_novig_prob", "pin_fair_american", "muse_tracker_match",
          "executed_clv_pct", "executed_clv_pct_alt_basis", "beat_close", "result",
          "included", "exclusion_reason", "fee_model"]
 
@@ -183,6 +184,66 @@ SOURCES = tuple(x.strip().lower() for x in (os.environ.get("XC_SOURCES") or "bot
 UNGRADED = (os.environ.get("XC_UNGRADED") or "") == "1"
 # Nov 27 (Peter): default window = the live ledger's start, so this report and last50 cover the same plays.
 SINCE_ET = (os.environ.get("XC_SINCE") or "2026-11-12").strip()      # YYYY-MM-DD, ET day, inclusive
+
+
+def bet_line(bet):
+    m = re.search(r"([+-]?\d+(?:\.\d+)?)\s*(?:\(|$)", str(bet or "").strip())
+    return float(m.group(1)) if m else None
+
+
+def p_to_am(p):
+    if not p or p <= 0 or p >= 1:
+        return ""
+    return round(-100 * p / (1 - p)) if p >= 0.5 else round(100 * (1 - p) / p)
+
+
+def _tok(s):
+    return {w for w in re.findall(r"[a-z]+", str(s or "").lower()) if len(w) > 2}
+
+
+def muse_match(R, excl):
+    """Tag each row with its Muse tracker row (or MISSING FROM MUSE) and list Muse rows in the window we have no record
+    of. Matched on placement day (+-1), book and >= 2 shared game words and the bet's line/side words."""
+    try:
+        import registry
+        d, why = registry.read_json("holds/tracker_results.json")
+    except Exception as e:
+        d, why = None, type(e).__name__
+    if not isinstance(d, dict):
+        return [f"Muse tracker copy unreadable ({why}) - no record flagged either way"]
+    mrows = [m for m in (d.get("rows") or []) if str(m.get("placed") or "")[:10] >= SINCE_ET]
+    used, ours_missing = set(), 0
+    bk = lambda b: cs.canon(b) if b else ""
+    for r in list(R) + list(excl):
+        day = r.get("placed") or r.get("day") or ""
+        hit = None
+        for i, m in enumerate(mrows):
+            if i in used:
+                continue
+            try:
+                if abs((datetime.fromisoformat(str(m.get("placed"))[:10]) - datetime.fromisoformat(str(day)[:10])).days) > 1:
+                    continue
+            except ValueError:
+                continue
+            mb = bk(m.get("book")) if m.get("book") and "+" not in str(m.get("book")) else ""
+            if mb and bk(r.get("book") or r.get("venue")) and mb != bk(r.get("book") or r.get("venue")):
+                continue
+            if len(_tok(m.get("game")) & _tok(r.get("game"))) >= 2 and _tok(m.get("bet")) & _tok(r.get("bet")):
+                hit = i
+                break
+        if hit is None:
+            r["muse"] = r["muse_tracker_match"] = "MISSING FROM MUSE TRACKER"
+            ours_missing += 1
+        else:
+            used.add(hit)
+            r["muse"] = r["muse_tracker_match"] = f"matched ({mrows[hit].get('source') or ''})"
+    unmatched_muse = [m for i, m in enumerate(mrows) if i not in used]
+    out = [f"{len(R) + len(excl) - ours_missing} of {len(R) + len(excl)} of our rows matched a Muse row; "
+           f"{ours_missing} of ours missing from Muse; {len(unmatched_muse)} Muse settled rows since {SINCE_ET} with no "
+           f"fill record of ours (manual bets on books we do not read, e.g. Hard Rock, land here)"]
+    for m in unmatched_muse[:80]:
+        out.append(f"    MUSE ONLY: {m.get('placed')} | {m.get('book')} | {m.get('source')} | {m.get('game')} | {m.get('bet')}")
+    return out
 
 
 def fill_type(b):
@@ -419,6 +480,7 @@ def main():
             # one place for both, so the Guard 2 counts and the exported rows can never disagree
             miss[reason] += 1
             excl.append({"day": str(b.get("game_start") or "")[:10], "placed": str(b.get("placed") or "")[:10],
+                         "order_id": str(b.get("order_ref") or b.get("order_id") or ""), "book": b.get("book"),
                          "fill_type": fill_type(b), "tracker_source": b.get("source") or "",
                          "lane": LEDGER_LANE.get(b.get("_id")) or "UNATTRIBUTED", "league": lg,
                          "game": b.get("game"), "bet": b.get("bet"),
@@ -469,6 +531,12 @@ def main():
         if not c:
             drop(f"no verified same-line close ({str(why)[:28]})")
             continue
+        # Dec 16 (Peter: "No placeholders or modelled conversions in certified results"). close_for returns a half-point
+        # CONVERSION ("main X moved to Y") when Pinnacle did not hang our number at the close; this report took it as a
+        # close. Only a verified same-line close (clv_std.close_verified: "own line" / "moneyline") is certified now.
+        if not cs.close_verified(c.get("how")):
+            drop(f"modelled close, not certified ({str(c.get('how'))[:30]})")
+            continue
 
         bk = cs.canon(b.get("book"))
         am = num(b.get("price"))
@@ -495,6 +563,9 @@ def main():
             # Dec 16 (Peter): automated vs manual fills kept apart; placement date and tracker source for the Muse match
             "placed": str(b.get("placed") or b.get("first_seen") or "")[:10], "tsrc": b.get("source") or "",
             "fill_type": fill_type(b),
+            # Dec 16 (Peter: every nightly export carries these): the venue's order id, the exact close line and fair
+            "oid": str(b.get("order_ref") or b.get("order_id") or ""), "raw_dec": raw,
+            "line": c.get("our_line") if c.get("our_line") is not None else bet_line(b.get("bet")),
         })
 
     say()
@@ -645,6 +716,13 @@ def main():
     say("Actual filled-bet profitability remains the ultimate measure. Positive CLV is evidence of")
     say("pricing value, not proof of realised profitability.")
 
+    # Dec 16 (Peter: automatically flag missing or unmatched records): match every certified/excluded row to Muse's
+    # official tracker (her settled rows, copied nightly into the private registry as holds/tracker_results.json).
+    muse_flags = muse_match(R, excl)
+    for ln_ in muse_flags:
+        priv(ln_)
+    say(f"  MUSE TRACKER MATCH: {muse_flags[0] if muse_flags else 'not run'}")
+
     # CLV-WORKS per-row export: one row per graded bot fill, INCLUDING the excluded ones with their
     # reason, so the population can be audited rather than trusted. No stakes, no dollars, no
     # account data, no keys - Peter's export rule.
@@ -654,8 +732,11 @@ def main():
         "Pinnacle exact line (The Odds API store)", "league": r["lg"], "game": r["game"], "bet": r["bet"],
         "venue": r["book"], "fee_basis": BASIS.get(r["book"], ""),
         "in_headline": 0 if r["book"] in AMBIG else 1,
-        "fill_american": r["am"], "fill_net_decimal": round(r["net_dec"], 6),
-        "pin_close_novig_prob": round(r["pin_p"], 6),
+        "fill_american": r["am"], "fill_raw_decimal": round(r["raw_dec"], 6), "fill_net_decimal": round(r["net_dec"], 6),
+        "venue_fee_decimal": round(r["raw_dec"] - r["net_dec"], 6), "order_id": r["oid"],
+        "pin_close_line": r["line"] if r["line"] is not None else "",
+        "pin_close_novig_prob": round(r["pin_p"], 6), "pin_fair_american": p_to_am(r["pin_p"]),
+        "muse_tracker_match": r.get("muse", ""),
         "executed_clv_pct": round(r["clv"], 4),
         "executed_clv_pct_alt_basis": (round(r["clv_alt"], 4) if r["clv_alt"] is not None else ""),
         "beat_close": int(bool(r["beat"])), "result": r["res"],
