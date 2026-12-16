@@ -304,7 +304,7 @@ def mode_verify():
         groups.setdefault((m["per"], m["ev"], m["kind"]), []).append((m, fz))
 
     def replay(X, fresh, size):
-        fills = []
+        fills, quoted = [], {}
         for gk, ms in groups.items():
             ev_ = []
             for m, fz in ms:
@@ -314,6 +314,8 @@ def mode_verify():
                     nxt = reads[j + 1][0] + LATENCY if j + 1 < len(reads) else m["start"] - LATENCY
                     quotes.append((tr + LATENCY, min(nxt, tr + fresh, m["start"] - LATENCY), f))
                 close = reads[-1][1][0] if reads else None
+                if any(q[1] > q[0] for q in quotes):
+                    quoted[gk] = (m["per"], m["lg"], min(q[0] for q in quotes if q[1] > q[0]))
                 for ts, side, yp, c, tid in m["trades"]:
                     q = next((q for q in quotes if q[0] <= ts < q[1]), None)
                     if q:
@@ -336,12 +338,12 @@ def mode_verify():
                 pl = (n * (1 - cost) if win else -n * cost) - fee
                 fills.append({"t": ts, "per": m["per"], "lg": m["lg"], "game": gk, "stake": n * cost, "pl": pl,
                               "clv": None if held_close is None else held_close / cost - 1})
-        return fills
+        return fills, quoted
 
-    def line(fl, lab):
+    def line(fl, lab, quoted=None, size=None):
         fl = sorted(fl, key=lambda r: r["t"])
         if not fl:
-            return f"{lab}: no fills"
+            return f"{lab}: no fills" + (f" (games quoted {len(quoted)})" if quoted is not None else "")
         pnl = [r["pl"] for r in fl]
         cap = sum(r["stake"] for r in fl)
         cum = peak = dd = 0.0
@@ -354,24 +356,33 @@ def mode_verify():
         clv = [r["clv"] for r in fl if r["clv"] is not None]
         games = len({r["game"] for r in fl})
         wk = max(1.0, (fl[-1]["t"] - fl[0]["t"]) / 604800)
+        extra = ""
+        if quoted is not None and size:
+            nq = max(1, len(quoted))
+            committed = size * nq
+            extra = (f" | games quoted {len(quoted)}, filled {games} (fill rate {100 * games / nq:.0f}% of games, "
+                     f"{100 * cap / committed:.1f}% of committed $), filled ${cap / max(1, games):,.0f}/game, "
+                     f"return on committed {100 * sum(pnl) / committed:+.2f}%, ${sum(pnl) / wk:+,.0f}/wk")
         return (f"{lab}: games {games} ({games / wk:.1f}/wk), fills {len(fl)}, capital ${cap:,.0f}, P&L ${sum(pnl):+,.0f}, "
-                f"ROI {100 * sum(pnl) / max(1, cap):+.1f}% (halves {100 * sum(pnl[:h]) / max(1, hc1):+.1f}%/{100 * sum(pnl[h:]) / max(1, hc2):+.1f}%), "
-                f"econ CLV {(100 * sum(clv) / len(clv)) if clv else float('nan'):+.1f}%, maxDD ${dd:,.0f}")
+                f"ROI on filled {100 * sum(pnl) / max(1, cap):+.1f}% (halves {100 * sum(pnl[:h]) / max(1, hc1):+.1f}%/{100 * sum(pnl[h:]) / max(1, hc2):+.1f}%), "
+                f"econ CLV {(100 * sum(clv) / len(clv)) if clv else float('nan'):+.1f}%, maxDD ${dd:,.0f}" + extra)
 
     print("\nRESTING-ORDER REPLAY (latency 60s, cancel/replace on every Pinnacle read, withdrawn when the read is older than"
           " the freshness limit; trade-through fills only; capital shared across a game's strikes and both directions)")
     for fresh in (300, 900, 1800):
         for X in (0.05, 0.10, 0.15):
             for size in sizes:
-                fl = replay(X, fresh, size)
+                fl, qd = replay(X, fresh, size)
                 for per in ("DISC", "VAL"):
                     print("  " + line([r for r in fl if r["per"] == per],
-                                      f"fresh<={fresh // 60:>2}m quote fair+/-{100 * X:.0f}c ${size} {'2025-26' if per == 'DISC' else '2026   '}"))
-    fl = replay(0.10, 900, 300)
+                                      f"fresh<={fresh // 60:>2}m quote fair+/-{100 * X:.0f}c ${size} {'2025-26' if per == 'DISC' else '2026   '}",
+                                      {g: v for g, v in qd.items() if v[0] == per}, size))
+    fl, qd = replay(0.10, 900, 300)
     print("\n  by league (fresh<=15m, fair+/-10c, $300):")
     for per in ("DISC", "VAL"):
         for lg in LEAGUES:
-            print("    " + line([r for r in fl if r["per"] == per and r["lg"] == lg], f"{lg} {'2025-26' if per == 'DISC' else '2026'}"))
+            print("    " + line([r for r in fl if r["per"] == per and r["lg"] == lg], f"{lg} {'2025-26' if per == 'DISC' else '2026'}",
+                                 {g: v for g, v in qd.items() if v[0] == per and v[1] == lg}, 300))
 
 def T0(s):
     try:
