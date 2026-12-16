@@ -100,7 +100,7 @@ def path_a(t):
                 ln = spr.get("line")
                 if side in ("1", "2") and ln is not None:
                     line = float(ln) if note != "mirrored" else -float(ln)
-                    h = hc.get_hist(fid, BOOKS, t["start"])
+                    h = hc.get_hist(fid, ["pinnacle"], t["start"])   # Pinnacle only: all books per game blew the runner's memory
                     pm = cl.book_markets(h, "pinnacle") if not (isinstance(h, dict) and h.get("_error")) else None
                     if pm:
                         cc = ml.cands(pm, FXREF["mkmap"], fr.SID["NFL"], "spreads", t["start"] - timedelta(minutes=1))
