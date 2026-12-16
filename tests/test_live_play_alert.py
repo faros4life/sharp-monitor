@@ -93,7 +93,13 @@ for _n in _ast.walk(_t):
     if isinstance(_n, (_ast.FunctionDef, _ast.Module)) and _ast.get_docstring(_n):
         _n.body = _n.body[1:]
 _code = _ast.unparse(_t)
-ck("one push per play (push mirrors once to Telegram)", _code.count("push(") == 1, str(_code.count("push(")))
+# Dec 16: Dec 7 gave BM1 its own heading, so there are two push() calls - in the two arms of ONE if/else on the
+# source. The invariant is one push per play on every path: exactly one push in each arm, none anywhere else.
+_pushes = [n for n in _ast.walk(_t) if isinstance(n, _ast.Call) and getattr(n.func, "id", None) == "push"]
+_arms = [n for n in _ast.walk(_t) if isinstance(n, _ast.If) and n.orelse
+         and sum(isinstance(c, _ast.Call) and getattr(c.func, "id", None) == "push" for b in n.body for c in _ast.walk(b)) == 1
+         and sum(isinstance(c, _ast.Call) and getattr(c.func, "id", None) == "push" for b in n.orelse for c in _ast.walk(b)) == 1]
+ck("one push per play (push mirrors once to Telegram)", len(_pushes) == 2 and len(_arms) == 1, f"{len(_pushes)} pushes, {len(_arms)} if/else")
 ck("the play alert does not also call tg() directly", "tg(" not in _code)
 # Nov 12: already_handled is registry-first (a dict lookup against handled_pids()) and falls back
 # to a DATE-BOUNDED pid search, so the call reads gsearch_strict(M, f"newer_than:...{pid(k)}").
@@ -103,8 +109,12 @@ ck("cross-run dedupe: a play is processed once (by pid, registry first then Gmai
    "pid(k)" in _ah and "gsearch_strict(M," in _ah and "seen.get(pid(k)" in _ah)
 # The namespace rule now lives in handled_keys(), which calls itself "the ONLY place that rule
 # lives" - rules/lane2 keep their own namespace, every other lane also dedupes on derive_key.
+# Dec 16: checked by behaviour, not by the tuple's spelling (BM1 joined rules/lane2 on Dec 6).
+_r1p = {"source": "r1", "play_key": "r1|NCAAF|A @ B|total|UNDER", "sport": "NCAAF", "game": "A @ B", "bet": "Under 48.5 (-110)"}
+_hk = ex.handled_keys(_r1p)
 ck("R1 plays use the game+side key namespace, so a re-sent alert never re-alerts",
-   '("rules", "lane2")' in inspect.getsource(ex.handled_keys))
+   _r1p["play_key"] in _hk and ex.derive_key(_r1p) in _hk and ex.derive_key(_r1p) != _r1p["play_key"])
+ck("rules / lane2 keep their own namespace", ex.handled_keys({"source": "rules", "play_key": "k1"}) == {"k1"})
 ck("the outcome notes are separate events, still sent",
    'lane_note(r, "FILLED"' in inspect.getsource(ex.live_order))
 

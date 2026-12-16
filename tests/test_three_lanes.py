@@ -103,7 +103,7 @@ r1_blk = r1_blk[:r1_blk.index("elif ent and")]
 ck("R1 is off unless its switch is on", "R1_LIVE" in r1_blk)
 ck("R1 blocks a bet already live in another lane", "LIVEKEYS" in r1_blk and "same_bet(lk, k)" in r1_blk)
 ck("R1 blocks the opposite side across lanes", "opp_bet(lk, k)" in r1_blk)
-ck("R1 respects Peter's manual positions", "MANUAL_HELD" in r1_blk)
+ck("R1 respects Peter's manual positions", "manual_hold(lk)" in r1_blk)   # Dec 16: guard is manual_hold() since Dec 7
 ck("R1 sizes on its own unit", "R1_UNIT" in r1_blk)
 ck("R1 passes its own gate", "r1_gate(" in r1_blk)
 ck("R1 marks its lane", '"lane": "r1"' in r1_blk)

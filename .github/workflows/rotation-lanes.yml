@@ -32,6 +32,7 @@ jobs:
       - name: Save forward picks
         run: |
           if [ -d rotation/forward ] && [ -n "$(git status --porcelain rotation/forward)" ]; then
+            git checkout -- tracker/state.enc 2>/dev/null || true   # the review step swapped in the newest tracker copy: never commit or rebase it
             git config user.name "rotation-bot"; git config user.email "rotation-bot@users.noreply.github.com"
             git add rotation/forward && git commit -qm "rotation: forward paper picks" && for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; done
           fi

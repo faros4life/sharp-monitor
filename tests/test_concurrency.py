@@ -30,7 +30,7 @@ def text(f):
 
 
 ex_wf = [f for f in sorted(os.listdir(WF)) if f.endswith(".yml") and "executor.py" in text(f)]
-ck("the executor-running workflows are known", set(ex_wf) == {"executor-dry-run.yml", "pmus-slugs.yml"},
+ck("the executor-running workflows are known", set(ex_wf) == {"executor-dry-run.yml", "pmus-slugs.yml", "other-sports.yml"},
    str(ex_wf))
 
 # ---------------------------------------------------------------- the real executor
@@ -55,6 +55,13 @@ ck("pmus-slugs only MENTIONS executor.py in a comment",
    all(l.lstrip().startswith("#") for l in p.splitlines() if "executor.py" in l))
 ck("pmus-slugs does not run the executor", re.search(r"python\s+-u\s+executor\.py", p) is None)
 ck("pmus-slugs is given no EXEC_LIVE, so its code could not place anyway", "EXEC_LIVE" not in p)
+# Dec 16: other-sports.yml (research) names executor.py in a header comment only. It gets the SAME three checks as
+# pmus-slugs - a comment-only mention, no executor run, no live switch - so it is known, not exempted.
+o = text("other-sports.yml")
+ck("other-sports only MENTIONS executor.py in a comment",
+   all(l.lstrip().startswith("#") for l in o.splitlines() if "executor.py" in l))
+ck("other-sports does not run the executor", re.search(r"python\s+-u\s+executor\.py", o) is None)
+ck("other-sports is given no EXEC_LIVE, so its code could not place anyway", "EXEC_LIVE" not in o)
 
 # ---------------------------------------------------------------- nothing else can reach order code
 order_mods = ("px_live.py", "book_live.py")
