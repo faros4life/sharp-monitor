@@ -597,6 +597,10 @@ Closed - do not reopen or re-tune:
   Includes H11 money top third 2-3 days in a row (all leagues), Hard Rock lag with exchange money (H5/H6), ML<->spread.
 - #3 news lag (stale number / stale price, final 3h), #8 NBA back-to-back fatigue, #9 CBB big favorites/dogs,
   #10 CBB big line moves, #5 early Pinnacle moves EXCEPT NCAAB totals, #6 fade Kalshi spikes (untestable, rare).
-Still open: #1 Kalshi maker vs taker (exact-trade re-run in progress; first bucket-priced run VOID);
+#1 Kalshi maker vs taker - CLOSED Dec 16 on Muse's independent verification: 649 of 700 fills priced off a MODELLED
+  strike fair (+26.0%); exact-strike fills -51.9% (8 games), exact-only replay -17.7% (10 games); top 5 games = 91% of
+  profit (ex-top-10 -7.6%); config picked from the 27-cell grid after 2026 was seen. Engine mechanics verified correct;
+  the edge was the strike model, not real mispricing.
+Still open:
 #5 NCAAB totals early moves -> PAPER TEST only (Peter, Dec 16); NCAAB big money -> ML (2026 +31.2% n227) shown to be
 driven by three longshot wins (ex-top3 -33.8%) - closed.
