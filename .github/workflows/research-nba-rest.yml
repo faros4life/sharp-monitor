@@ -1,0 +1,13 @@
+name: research-nba-rest
+# Pro-systems #8 NBA fatigue (registration Dec 15). ESPN scoreboards only, 0 Odds API credits.
+on: {workflow_dispatch: {}}
+permissions: {contents: read}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python3 -u research_nba_rest.py
