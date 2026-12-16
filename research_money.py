@@ -657,77 +657,126 @@ def h11(ev, cl, bk):
                     print("   " + card(rs, f"{tag:16s} {lg:6s} {lab}{' (tennis: expiry-8h cutoff)' if lg == 'TENNIS' else ''}", 36))
 
 
-ROT_REBAL = (1, 2, 4)        # weeks between re-picks (1 week, 2 weeks, ~1 month)
-ROT_LOOK = (4, 8, 12)        # lookback in ACTIVE weeks (weeks with any graded bet; off-season skipped)
-ROT_THR = (0.0, 0.05)        # pick a rule if its lookback ROI is above this
+ROT_REBAL = (1, 2, 4)                                                  # re-pick every 1 week, 2 weeks, ~1 month
+ROT_LOOK = (("wk", 4), ("wk", 8), ("wk", 12), ("g", 25), ("g", 50))    # rolling weeks, or rolling distinct games
+ROT_SEL = ("ROI", "ROI+CLV")                                           # ROI > 0; or ROI > 0 AND econ CLV > 0 (>= 10 measured)
 ROT_MIN_GAMES = 20
+GRADED_AFTER = 6 * 3600                                                # a bet counts as known 6h after it is placed
 
 
 def rotation(rows, cells):
-    """Registration research/REGISTRATION_2026-12-16_rotation.md (frozen before any result). Peter, Dec 16: "we adjust as
-    we go ... we play till it doesnt work". Every re-pick uses only bets graded BEFORE it; picked rules are played blind
-    until the next re-pick; one bet per game + market + side however many picked rules hold it. The design is chosen on
-    2025-26 ROI alone; it passes only if the same design is positive on 2026 (read once)."""
-    g = [dict(r, wk=int(r["t"] // 604800)) for r in rows if U(r) is not None]
+    """Registration research/REGISTRATION_2026-12-16_rotation.md (frozen before any result). The test is of the
+    RE-PICKING METHOD. Every re-pick uses only bets graded before it; picked rules are played blind until the next
+    re-pick; a period may pick nothing; one bet per game + market + side however many picked rules hold it. Design
+    chosen on 2025-26 ROI alone; PASS only if the same design is positive on 2026 (read once)."""
+    import bisect as _b
+    g = sorted([dict(r, wk=int(r["t"] // 604800)) for r in rows if U(r) is not None], key=lambda r: r["t"])
     byname = {}
     for name, f in cells.items():
         rs = first_per([r for r in g if f(r)], lambda r: name)
         if rs:
-            byname[name] = rs
+            byname[name] = sorted(rs, key=lambda r: r["t"])
+    known = {n: [r["t"] + GRADED_AFTER for r in rs] for n, rs in byname.items()}
+    tl = {n: [r["t"] for r in rs] for n, rs in byname.items()}
+    ids = {n: {id(r) for r in rs} for n, rs in byname.items()}
     weeks = sorted({r["wk"] for r in g})
-    wk_stats = {}
-    for name, rs in byname.items():
-        d = {}
-        for r in rs:
-            x = d.setdefault(r["wk"], [0.0, 0, set()])
-            x[0] += U(r)
-            x[1] += 1
-            x[2].add(r["game"])
-        wk_stats[name] = d
-    print(f"\nROTATION: {len(cells)} rules, {len(byname)} with graded bets, {len(weeks)} active weeks")
+    print(f"\nROTATION: {len(cells)} rules, {len(byname)} with graded bets, {len(weeks)} active weeks, "
+          f"{len(ROT_REBAL) * len(ROT_LOOK) * len(ROT_SEL)} designs")
     roi = lambda rs: sum(U(r) for r in rs) / len(rs) if rs else float("nan")
+
+    def window(name, cut, look):
+        """Bets of a rule known before `cut`, inside the lookback."""
+        end = _b.bisect_left(known[name], cut)
+        if look[0] == "wk":
+            lo = weeks[max(0, _b.bisect_left(weeks, int(cut // 604800)) - look[1])]
+            return byname[name][_b.bisect_left(tl[name], lo * 604800):end]
+        out, gm = [], []
+        for r in reversed(byname[name][:end]):
+            if r["game"] not in gm:
+                if len(gm) >= look[1]:
+                    break
+                gm.append(r["game"])
+            out.append(r)
+        return out
+
+    def eligible(name, cut, look, sel):
+        w = window(name, cut, look)
+        if len({r["game"] for r in w}) < (ROT_MIN_GAMES if look[0] == "wk" else look[1]) or roi(w) <= 0:
+            return False
+        if sel == "ROI+CLV":
+            c = [r["clv"] for r in w if r.get("clv") is not None]
+            return len(c) >= 10 and sum(c) / len(c) > 0
+        return True
+
+    def run(rb, look, sel, early_exit=False):
+        played, seen, prev, turn, npk, now = [], set(), set(), [], [], []
+        for i in range(1, len(weeks), rb):
+            cut = weeks[i] * 604800
+            picks = {n for n in byname if eligible(n, cut, look, sel)}
+            npk.append(len(picks))
+            if prev or picks:
+                turn.append(len(picks ^ prev) / max(1, len(picks | prev)))
+            prev = picks
+            if i + rb >= len(weeks):
+                now = sorted(picks)
+            nxt = set(weeks[i:i + rb])
+            cand = sorted((r for n in picks for r in byname[n] if r["wk"] in nxt), key=lambda r: r["t"])
+            for r in cand:
+                k = (r["game"], r["mk"], r.get("side"), r["sel"])
+                if k in seen:
+                    continue
+                if early_exit:                       # daily deterioration check: rule's last 25 games known before this bet
+                    names = [n for n in picks if id(r) in ids[n]]
+                    if all(roi(window(n, r["t"], ("g", 25))) < 0 for n in names):
+                        continue
+                seen.add(k)
+                played.append(r)
+        return played, now, (sum(npk) / max(1, len(npk))), (sum(turn) / max(1, len(turn)))
+
     results = []
     for rb in ROT_REBAL:
-        for lb in ROT_LOOK:
-            for thr in ROT_THR:
-                played, seen, picks_now = [], set(), []
-                for i in range(lb, len(weeks), rb):
-                    look = weeks[i - lb:i]
-                    nxt = set(weeks[i:i + rb])
-                    picks = []
-                    for name, d in wk_stats.items():
-                        u = n = 0
-                        gm = set()
-                        for w in look:
-                            if w in d:
-                                u += d[w][0]
-                                n += d[w][1]
-                                gm |= d[w][2]
-                        if len(gm) >= ROT_MIN_GAMES and u / n > thr:
-                            picks.append(name)
-                    if i + rb >= len(weeks):
-                        picks_now = picks
-                    for name in picks:
-                        for r in byname[name]:
-                            if r["wk"] in nxt:
-                                k = (r["game"], r["mk"], r.get("side"), r["sel"])
-                                if k not in seen:
-                                    seen.add(k)
-                                    played.append(dict(r, cell=name))
-                d_ = [r for r in played if r["per"] == "DISC"]
-                v_ = [r for r in played if r["per"] == "VAL"]
-                results.append((rb, lb, thr, d_, v_, picks_now))
-                print(f"  re-pick every {rb}w | lookback {lb:>2} active wks | ROI > {100 * thr:.0f}% | 2025-26 n {len(d_):>5} ROI {100 * roi(d_):+6.1f}% | "
-                      f"2026 n {len(v_):>5} ROI {100 * roi(v_):+6.1f}%", flush=True)
+        for look in ROT_LOOK:
+            for sel in ROT_SEL:
+                pl, now, avg_pk, to = run(rb, look, sel)
+                d_ = [r for r in pl if r["per"] == "DISC"]
+                v_ = [r for r in pl if r["per"] == "VAL"]
+                results.append((rb, look, sel, d_, v_, now, avg_pk, to))
+                print(f"  every {rb}w | look {look[1]:>2}{'wk' if look[0] == 'wk' else 'g '} | {sel:7s} | 2025-26 n {len(d_):>5} ROI {100 * roi(d_):+6.1f}% | "
+                      f"2026 n {len(v_):>5} ROI {100 * roi(v_):+6.1f}% | avg rules picked {avg_pk:5.1f} | turnover {100 * to:3.0f}%", flush=True)
+    K = len(results)
     best = max(results, key=lambda x: roi(x[3]) if x[3] else -9)
-    rb, lb, thr, d_, v_, now = best
-    print(f"\nCHOSEN ON 2025-26 ALONE: re-pick every {rb}w, lookback {lb} active weeks, ROI > {100 * thr:.0f}%")
-    print("  " + card(d_, "2025-26 (selection season)", len(results)))
+    rb, look, sel, d_, v_, now, avg_pk, to = best
+    lab = f"every {rb}w, lookback {look[1]} {'weeks' if look[0] == 'wk' else 'games'}, {sel}"
+    print(f"\nCHOSEN ON 2025-26 ALONE: {lab}")
+    print("  " + card(d_, "2025-26 (selection season)", K))
     print("  " + card(v_, "2026 (validation, read once)", 1))
     print(f"  VERDICT: {'PASS - positive on 2026' if v_ and sum(U(r) for r in v_) > 0 else 'FAIL - not positive on 2026'}")
-    print(f"  Rules it would play NOW ({len(now)}): " + "; ".join(sorted(now)[:40]))
     for lg in ("NFL", "NCAAF", "NBA", "NHL", "NCAAB"):
-        print("  " + card([r for r in v_ if r["lg"] == lg], f"2026 {lg}", 1))
+        print("    " + card([r for r in v_ if r["lg"] == lg], f"2026 {lg}", 1))
+    pl, _, _, _ = run(rb, look, sel, early_exit=True)
+    print("  EARLY EXIT (tested separately, same design + drop a rule the day its last 25 games turn negative):")
+    print("    " + card([r for r in pl if r["per"] == "DISC"], "2025-26", 1))
+    print("    " + card([r for r in pl if r["per"] == "VAL"], "2026", 1))
+    # baselines
+    static, allon, seen1, seen2 = [], [], set(), set()
+    for n, rs in byname.items():
+        d = [r for r in rs if r["per"] == "DISC"]
+        h = len(d) // 2
+        keep = len({r["game"] for r in d}) >= 40 and roi(d) > 0 and roi(d[:h]) > 0 and roi(d[h:]) > 0
+        for r in rs:
+            if r["per"] != "VAL":
+                continue
+            k = (r["game"], r["mk"], r.get("side"), r["sel"])
+            if keep and k not in seen1:
+                seen1.add(k)
+                static.append(r)
+            if k not in seen2:
+                seen2.add(k)
+                allon.append(r)
+    print("  BASELINES on 2026:")
+    print("    " + card(static, "KEEP SAME RULES (positive all 2025-26, both halves)", 1))
+    print("    " + card(allon, "EVERY RULE ALWAYS ON", 1))
+    print(f"  Rules the chosen design would play TODAY ({len(now)}): " + ("; ".join(now[:40]) if now else "none qualify"))
 
 
 def report(rows, occ):
