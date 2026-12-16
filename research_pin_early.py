@@ -18,6 +18,7 @@ import random
 from datetime import date, datetime, timedelta
 
 import finals
+from research_money import after_fee   # Dec 16: retail prices after fees (ProphetX 2% of winnings, Kalshi/Polymarket US taker)
 
 RETAIL = ("hardrockbet", "novig", "prophetx", "kalshi", "polymarket_us")
 # (label, sport key, store tag, from, to, period, markets, league)
@@ -164,21 +165,29 @@ def main():
                 best = None
                 for b in RETAIL:
                     q = line(eb, b, mk)
-                    if q and side in q and abs(q[side][0] - pt) < 1e-9 and q[side][1] > 1.01:
-                        if best is None or q[side][1] > best[1]:
-                            best = (b, q[side][1])
+                    d_ = after_fee(q[side][1], b) if q and side in q else None
+                    if q and side in q and abs(q[side][0] - pt) < 1e-9 and d_ and d_ > 1.01:
+                        if best is None or d_ > best[1]:
+                            best = (b, d_)
                 if not best:
                     nobook += 1
                     break
                 close = pin[-1][1]
                 cf = fair(close, side) if side in close and abs(close[side][0] - pt) < 1e-9 else None
                 rows.append({"t": tb, "dec": best[1], "book": best[0], "res": grade(x, lg, mk, side, pt),
-                             "clv": (best[1] * cf - 1) if cf else None})
+                             "clv": (best[1] * cf - 1) if cf else None, "game": f"{x['a']} vs {x['h']}", "side": side,
+                             "pt": pt, "lead_h": (start - tb).total_seconds() / 3600})
                 break
         res.setdefault(lab, {})[per] = rows
         print(f"{lab} {per}: events {len(ev)}, triggers {trig}, no retail on the number {nobook}, bets {len(rows)}", flush=True)
     print("\n#5 PINNACLE EARLY MOVES (>24h before start) -> bet the moved-to side at the NEXT snapshot, best retail price")
     print(f"Holm bar {0.05 / len(res):.2g} (k={len(res)} markets). DISC -> VAL read once; EXPL = one period only.")
+    am = lambda d: f"{(d - 1) * 100:+.0f}" if d >= 2 else f"{-100 / (d - 1):+.0f}"
+    for per in ("DISC", "VAL"):
+        print(f"\nNCAAB TOTALS {per} - every bet (executable after-fee price at the next snapshot):")
+        for r in sorted(res.get("NCAAB totals", {}).get(per, []), key=lambda r: r["t"]):
+            print(f"  {r['t']:%Y-%m-%d %H:%M}Z | {r['game'][:44]:44s} | {r['side']} {r['pt']} | {r['book']:11s} {am(r['dec'])} "
+                  f"| lead {r['lead_h']:.0f}h | {r['res']} | CLV {'' if r['clv'] is None else f'{100 * r['clv']:+.1f}%'}")
     for lab, d in res.items():
         print(f" {lab}")
         for per in ("DISC", "VAL", "EXPL"):

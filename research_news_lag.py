@@ -16,6 +16,7 @@ import os
 from datetime import timedelta
 
 import research_pin_early as P
+from research_money import after_fee
 
 RETAIL = P.RETAIL
 
@@ -59,7 +60,9 @@ def main():
                     q = P.line(e1, bk_, mk)
                     if not q or side not in q or q[side][1] <= 1.01:
                         continue
-                    pt, dec = q[side]
+                    pt, dec = q[side][0], after_fee(q[side][1], bk_)
+                    if not dec or dec <= 1.01:
+                        continue
                     if abs(pt - old_pt) < 1e-9 and abs(old_pt - new_pt) > 1e-9:
                         cands.append(("STALE-NUMBER", bk_, pt, dec, None))
                     elif abs(pt - new_pt) < 1e-9 and dec * f_new - 1 > 0:
