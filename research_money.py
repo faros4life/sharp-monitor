@@ -632,17 +632,26 @@ def h11_entry(e, side, t0):
         if i is None:
             continue
         want = "yes" if i == side else "no"
-        for path in ("/markets/trades", "/historical/trades"):
-            got = False
-            for x in KS.paged(path, "trades", ticker=m["t"], limit=1000, min_ts=int(t0), max_ts=int(end)):
-                got = True
-                ts = KS.iso(x.get("created_time"))
-                if ts is None or ts < t0 or ts >= end or x.get("taker_side") != want:
-                    continue
-                p = KS.px(x, want)
-                if p is not None and (best is None or ts < best[0]):
-                    best = (ts, p)
-            if got:
+        # Dec 16 (speed): nested windows from t0 (10 min, 1 h, then the full 2 h). The earliest qualifying trade of the
+        # full window is in the first window that holds any, so the answer is unchanged; busy markets no longer page
+        # through two hours of trades for a print that came in the first minutes.
+        for w_end in sorted({min(end, t0 + 600), min(end, t0 + 3600), end}):
+            mb = None
+            for path in ("/markets/trades", "/historical/trades"):
+                got = False
+                for x in KS.paged(path, "trades", ticker=m["t"], limit=1000, min_ts=int(t0), max_ts=int(w_end)):
+                    got = True
+                    ts = KS.iso(x.get("created_time"))
+                    if ts is None or ts < t0 or ts >= w_end or x.get("taker_side") != want:
+                        continue
+                    p = KS.px(x, want)
+                    if p is not None and (mb is None or ts < mb[0]):
+                        mb = (ts, p)
+                if got:
+                    break
+            if mb is not None:
+                if best is None or mb[0] < best[0]:
+                    best = mb
                 break
     return None if best is None else best[1]
 
