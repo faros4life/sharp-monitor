@@ -142,7 +142,14 @@ def transitions(prev, now_bad):
     return started, cleared
 
 
-def warn_text(k, v, now_et):
+def warn_text(k, v, now_et, still=False):
+    if str(k).startswith("WF_"):   # Dec 16: most important first - which job, what is wrong
+        kind, _, name = k.partition(":")
+        word = {"WF_FAIL": "FAILING", "WF_STALE": "NOT RUNNING", "WF_STUCK": "STUCK", "WF_UNREADABLE": "UNWATCHED",
+                "WF_WATCH_ERROR": "UNWATCHED"}.get(kind, "PROBLEM")
+        job = (name.split("/")[-1].rsplit(".", 1)[0] if name else "all jobs").upper()
+        head = f"{'STILL ' if still else ''}{word}: {job}"
+        return head, f"{head}\n{v}.\nChecked {now_et:%-I:%M %p} ET by the job watch. Repeats every 6 h until it clears."
     if k.startswith("LANE_UNABLE:") or k in ("NOTIFY_FAIL", "TRIGGER_EVAL_ERROR"):
         import lane_watch as lw
         return lw.warning_text(k, v, now_et)
@@ -154,6 +161,9 @@ def warn_text(k, v, now_et):
 
 
 def recover_text(k, was, now_et):
+    if str(k).startswith("WF_"):
+        job = (k.partition(":")[2].split("/")[-1].rsplit(".", 1)[0] or "jobs").upper()
+        return f"RECOVERED: {job}", f"RECOVERED: {job} as of {now_et:%-I:%M %p} ET (was: {was})."
     if k.startswith("LANE_UNABLE:") or k in ("NOTIFY_FAIL", "TRIGGER_EVAL_ERROR"):
         import lane_watch as lw
         return lw.recovered_text(k, was, now_et)
@@ -360,6 +370,19 @@ def check_once(now, prev):
     except Exception as e:
         bad["LANE_HEALTH_ERROR"] = (f"the lane-health check could not run ({type(e).__name__}) - every lane is "
                                     f"UNVERIFIED until it does")
+    # Dec 16 (Peter: "I should never discover another five-day outage myself"): every scheduled job in both repos.
+    # Checked every WW_EVERY_MIN; between checks the open WF_* conditions carry forward so they never "recover" falsely.
+    ww_at = tp(prev.get("_ww_at"))
+    if ww_at is None or now - ww_at >= timedelta(minutes=int(os.environ.get("WW_EVERY_MIN") or "15")):
+        try:
+            import workflow_watch as ww
+            bad.update(ww.check(now, ww.repos_from_env()))
+            ww_at = now
+        except Exception as e:
+            bad["WF_WATCH_ERROR"] = f"the all-jobs watch could not run ({type(e).__name__}) - jobs are UNWATCHED"
+    else:
+        bad.update({k: v for k, v in prev.items() if str(k).startswith(("WF_FAIL:", "WF_STALE:", "WF_STUCK:",
+                                                                          "WF_UNREADABLE:", "WF_WATCH_ERROR"))})
     started, cleared = transitions(prev, bad)
     # Dec 10: the old two-state lane conditions are superseded by lane health - closed silently, never "recovered"
     cleared = [k for k in cleared if not (str(k).startswith("LANE_UNABLE:") or k in ("NOTIFY_FAIL", "TRIGGER_EVAL_ERROR",
@@ -368,7 +391,20 @@ def check_once(now, prev):
         send_(*warn_text(k, v, now + ET_OFF))
     for k in cleared:
         send_(*recover_text(k, prev[k], now + ET_OFF))
-    state = dict(bad, _health=hst, _k12_sent=k12_sent or [])
+    # Dec 16: a job outage that stays open is re-sent every WW_REMIND_H hours (active hours) until it clears
+    sent = {k: v for k, v in (prev.get("_ww_sent") or {}).items() if k in bad}
+    for k in started:
+        if str(k).startswith("WF_"):
+            sent[k] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    remind_h = float(os.environ.get("WW_REMIND_H") or "6")
+    for k, v in bad.items():
+        if str(k).startswith("WF_") and k not in started and active(now):
+            last = tp(sent.get(k))
+            if last is None or now - last >= timedelta(hours=remind_h):
+                send_(*warn_text(k, v, now + ET_OFF, still=True))
+                sent[k] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    state = dict(bad, _health=hst, _k12_sent=k12_sent or [], _ww_sent=sent,
+                 _ww_at=ww_at.strftime("%Y-%m-%dT%H:%M:%SZ") if ww_at else None)
     if not dry:
         os.makedirs(os.path.dirname(STATE) or ".", exist_ok=True)
         json.dump(state, open(STATE, "w"))
