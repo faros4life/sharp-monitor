@@ -112,6 +112,10 @@ def _is_nhl(league):
     return str(league or "").strip().lower() in ("nhl", "icehockey_nhl", "hockey", "ice hockey")
 
 
+PX_FEE_MODEL = (os.environ.get("EXEC_PX_FEE_MODEL") or "gains2").strip().lower()   # "gains2" = current; "actual" = proposal
+PX_ACTUAL_COEF = 0.025
+
+
 def eff(book, dec, maker=False, live=False, league=None, coef=None):
     """After-fee decimal: what $1 staked pays back.
 
@@ -121,6 +125,12 @@ def eff(book, dec, maker=False, live=False, league=None, coef=None):
     maker=True prices us as the resting side - which is Peter's actual strategy, and on Polymarket
     US it pays a rebate, so eff() can come back ABOVE the raw price. live=True switches Novig to its
     in-game taker schedule. Both default False, so every existing caller keeps its old answer."""
+    if book == "prophetx" and PX_FEE_MODEL == "actual":
+        # Dec 16 PROPOSAL (Peter's approval needed - EXEC_PX_FEE_MODEL=actual turns it on): ProphetX's own settled record
+        # shows a per-trade fee of 0.025 x contracts x p x (1-p), win or lose, on every trade since Dec 10; before that the
+        # fee was 2% of gains as wallet rows (PX_WIN_FEE below). Standard form.
+        p = 1 / dec
+        return 1 / (p * (1 + PX_ACTUAL_COEF * (1 - p)))
     if book == "prophetx" and not _is_nhl(league):
         return 1 + (dec - 1) * (1 - PX_WIN_FEE)    # on gains, so the same whichever side we are on
     if book == "prophetx":                         # NHL only: a real maker/taker scale

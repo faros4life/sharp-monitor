@@ -195,11 +195,14 @@ PX_FEE_COEF = 0.025          # fee = coef x contracts x p x (1-p): 0.0251 / 0.02
 
 
 def px_actual_net(raw_dec, placed_day):
-    """Net decimal on ProphetX's ACTUAL schedule: no fee before PX_FEE_FROM; the standard per-contract form after."""
+    """Net decimal on ProphetX's ACTUAL schedule. Before PX_FEE_FROM: 2% of net gains, charged as separate wallet "Fees"
+    rows (verified Nov 6 from 8 wallet rows; the per-trade fee field is 0 on those 400 trades because the charge is not on
+    the trade). From PX_FEE_FROM: the per-trade fee, 0.025 x contracts x p x (1-p), win or lose - and the Dec 7-13 balance
+    tie-out shows no separate 2% debit alongside it."""
     if raw_dec is None or raw_dec <= 1:
         return None
     if not placed_day or placed_day < PX_FEE_FROM:
-        return float(raw_dec)
+        return 1 + (float(raw_dec) - 1) * 0.98
     p = 1 / float(raw_dec)
     return 1 / (p * (1 + PX_FEE_COEF * (1 - p)))
 
@@ -574,8 +577,8 @@ def main():
         try:
             nd = net_of(bk, raw, lg, False)
             if bk == "prophetx":
-                # Dec 16 (Peter): ProphetX's OWN settled record, not the 2%-of-gains model. 400 trades before Dec 10 carry
-                # fee 0; the 3 since carry exactly 0.025 x contracts x p x (1-p), charged win or lose (px_settled_fees).
+                # Dec 16 (Peter): ProphetX's ACTUAL schedule by date - 2% of gains (wallet Fees rows) before Dec 10, the
+                # per-trade 0.025 x contracts x p x (1-p) since (px_settled_fees, three trades to the cent).
                 nd = px_actual_net(raw, str(b.get("placed") or b.get("first_seen") or "")[:10])
         except cs.UnknownVenue:
             drop("venue not in the registry")
