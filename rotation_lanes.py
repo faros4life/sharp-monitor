@@ -12,7 +12,7 @@ Locked designs (unchanged from phase 1):
   ALL-ON   the same lanes left continuously active (baseline).
 A bet is known 6h after it is placed. One bet per play key however many picked lanes hold it.
 Forward paper: FORWARD_FROM onward is reported apart, and each Monday's picks are written to rotation/forward/.
-Counts and units only - no dollars."""
+Counts and units only - no dollars. Economic CLV in these rows is already a percentage."""
 import json
 import math
 import os
@@ -60,7 +60,7 @@ def stats(ps):
     wk = max(1.0, (ps[-1]["t"] - ps[0]["t"]).total_seconds() / 604800)
     return (f"n {n} | games {len(byg)} | units {sum(u):+.2f} | ROI {100 * roi:+.1f}% [95% {100 * bs[10]:+.1f}..{100 * bs[389]:+.1f}] | "
             f"halves {100 * sum(u[:h]) / max(1, h):+.1f}%/{100 * sum(u[h:]) / max(1, n - h):+.1f}% | econCLV "
-            f"{(100 * sum(clv) / len(clv)) if clv else float('nan'):+.2f}% (cov {len(clv)}/{n}) | maxDD {dd:.1f}u | {n / wk:.1f}/wk")
+            f"{(sum(clv) / len(clv)) if clv else float('nan'):+.2f}% (cov {len(clv)}/{n}) | maxDD {dd:.1f}u | {n / wk:.1f}/wk")
 
 
 def main(path):
