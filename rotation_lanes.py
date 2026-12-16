@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""ROTATION PHASE 2 (Peter, Dec 16 10:12 ET: "GO on Phase 2"), registration research/REGISTRATION_2026-12-16_rotation.md
+amendment R2. Pool = every lane / trigger family the weekly review grades - live, paused and failed versions alike (no
+survivorship) - from last50_report's own rows (ROTATION_EXPORT), alert basis, graded at the alert price after fees (Peter
+Nov 23: the bot always gets the alert price or better). Live-fill records are shown separately and never rotated.
+
+Locked designs (unchanged from phase 1):
+  HYBRID   Monday re-pick; eligible only with >= 50 distinct games known inside the last 12 weeks; picked when ROI > 0
+           over its last 50 games; daily exit: a bet is skipped when the lane's last 25 known games are negative.
+  W30      the phase-1 winner: re-pick every 4 weeks, lookback 12 weeks, ROI > 0 AND economic CLV > 0 (>= 10 measured),
+           >= 20 games.
+  ALL-ON   the same lanes left continuously active (baseline).
+A bet is known 6h after it is placed. One bet per play key however many picked lanes hold it.
+Forward paper: FORWARD_FROM onward is reported apart, and each Monday's picks are written to rotation/forward/.
+Counts and units only - no dollars."""
+import json
+import math
+import os
+import random
+import sys
+from datetime import datetime, timedelta, timezone
+
+KNOWN = timedelta(hours=6)
+FORWARD_FROM = "2026-12-21"            # first Monday after registration: forward paper picks are made from here
+
+
+def T(s):
+    try:
+        return datetime.fromisoformat(str(s).replace("Z", "+00:00")).astimezone(timezone.utc)
+    except Exception:
+        return None
+
+
+def mondays(t0, t1):
+    d = (t0 - timedelta(days=t0.weekday())).replace(hour=13, minute=0, second=0, microsecond=0)   # 8 AM ET
+    while d <= t1:
+        yield d
+        d += timedelta(days=7)
+
+
+def stats(ps):
+    ps = sorted(ps, key=lambda p: p["t"])
+    if not ps:
+        return "n 0"
+    u = [p["units"] for p in ps]
+    n, h = len(u), len(u) // 2
+    roi = sum(u) / n
+    random.seed(4)
+    byg = {}
+    for p in ps:
+        byg.setdefault(p["game"], []).append(p["units"])
+    gl = list(byg.values())
+    bs = sorted(sum(sum(g) for g in s) / sum(len(g) for g in s) for s in ([gl[random.randrange(len(gl))] for _ in gl] for _ in range(400)))
+    cum = peak = dd = 0.0
+    for x in u:
+        cum += x
+        peak = max(peak, cum)
+        dd = min(dd, cum - peak)
+    clv = [p["clv"] for p in ps if p.get("clv") is not None]
+    wk = max(1.0, (ps[-1]["t"] - ps[0]["t"]).total_seconds() / 604800)
+    return (f"n {n} | games {len(byg)} | units {sum(u):+.2f} | ROI {100 * roi:+.1f}% [95% {100 * bs[10]:+.1f}..{100 * bs[389]:+.1f}] | "
+            f"halves {100 * sum(u[:h]) / max(1, h):+.1f}%/{100 * sum(u[h:]) / max(1, n - h):+.1f}% | econCLV "
+            f"{(100 * sum(clv) / len(clv)) if clv else float('nan'):+.2f}% (cov {len(clv)}/{n}) | maxDD {dd:.1f}u | {n / wk:.1f}/wk")
+
+
+def main(path):
+    recs = json.load(open(path))
+    lanes, fills = {}, {}
+    for r in recs:
+        ps = []
+        for p in r["plays"]:
+            t = T(p.get("ts"))
+            if t is None:
+                continue
+            ps.append(dict(p, t=t, known=t + KNOWN, clv=(None if p.get("clv") is None else float(p["clv"]))))
+        ps.sort(key=lambda p: p["t"])
+        (fills if r["basis"] == "fill" else lanes)[r["label"]] = ps
+    allp = [p for v in lanes.values() for p in v]
+    if not allp:
+        print("no graded plays")
+        return
+    t0, t1 = min(p["t"] for p in allp), max(p["t"] for p in allp)
+    print(f"PHASE 2 POOL: {len(lanes)} lane/trigger records (alert basis, live + paused + failed), {len(allp)} graded plays, "
+          f"{t0:%Y-%m-%d} .. {t1:%Y-%m-%d}; {len(fills)} live-fill records shown apart")
+
+    def last_games(ps, cut, n, max_age):
+        out, gm = [], []
+        for p in reversed([p for p in ps if p["known"] <= cut]):
+            if max_age and p["t"] < cut - max_age:
+                break
+            if p["game"] not in gm:
+                if len(gm) >= n:
+                    break
+                gm.append(p["game"])
+            out.append(p)
+        return out, len(gm)
+
+    roi = lambda ps: sum(p["units"] for p in ps) / len(ps) if ps else float("nan")
+
+    def hybrid_pick(cut):
+        pick, thin, drop = [], [], []
+        for lab, ps in lanes.items():
+            w, ng = last_games(ps, cut, 50, timedelta(weeks=12))
+            if ng < 50:
+                thin.append((lab, ng))
+            elif roi(w) > 0:
+                pick.append((lab, roi(w)))
+            else:
+                drop.append((lab, roi(w)))
+        return pick, thin, drop
+
+    def w30_pick(cut):
+        pick = []
+        for lab, ps in lanes.items():
+            w = [p for p in ps if p["known"] <= cut and p["t"] >= cut - timedelta(weeks=12)]
+            if len({p["game"] for p in w}) >= 20 and roi(w) > 0:
+                c = [p["clv"] for p in w if p.get("clv") is not None]
+                if len(c) >= 10 and sum(c) / len(c) > 0:
+                    pick.append((lab, roi(w)))
+        return pick
+
+    def play(picker, step_weeks, exit25):
+        seen, out = set(), []
+        cuts = list(mondays(t0, t1))[::step_weeks]
+        for i, cut in enumerate(cuts):
+            end = cuts[i + 1] if i + 1 < len(cuts) else t1 + timedelta(days=1)
+            names = [x[0] for x in picker(cut)]
+            for lab in names:
+                for p in lanes[lab]:
+                    if not (cut <= p["t"] < end):
+                        continue
+                    if exit25 and roi(last_games(lanes[lab], p["t"], 25, None)[0] or [{"units": 0.0}]) < 0:
+                        continue
+                    if p["game"] in seen:
+                        continue
+                    seen.add(p["game"])
+                    out.append(dict(p, lane=lab))
+        return out
+
+    hyb = play(lambda c: hybrid_pick(c)[0], 1, True)
+    w30 = play(w30_pick, 4, False)
+    seen, allon = set(), []
+    for lab, ps in lanes.items():
+        for p in ps:
+            if p["game"] not in seen:
+                seen.add(p["game"])
+                allon.append(dict(p, lane=lab))
+    fwd = T(FORWARD_FROM + "T00:00:00Z")
+    for name, ps in (("HYBRID (Peter: Monday, 50 games in 12 weeks, ROI>0, 25-game daily exit)", hyb),
+                     ("W30 (phase-1 winner: every 4w, 12 weeks, ROI>0 + CLV>0)", w30),
+                     ("ALL-ON (same lanes always active)", allon)):
+        print(f"\n{name}")
+        print("  history : " + stats([p for p in ps if p["t"] < fwd]))
+        print("  FORWARD : " + stats([p for p in ps if p["t"] >= fwd]) + f"  (paper, from {FORWARD_FROM})")
+        lanes_used = {}
+        for p in ps:
+            lanes_used[p["lane"]] = lanes_used.get(p["lane"], 0) + 1
+        print("  plays by lane: " + "; ".join(f"{k} {v}" for k, v in sorted(lanes_used.items(), key=lambda x: -x[1])[:12]))
+    now = datetime.now(timezone.utc)
+    pick, thin, drop = hybrid_pick(now)
+    print(f"\nTODAY ({now:%Y-%m-%d}) - HYBRID")
+    print("  QUALIFY : " + ("; ".join(f"{l} ({100 * r:+.1f}% last 50)" for l, r in sorted(pick, key=lambda x: -x[1])) or "none"))
+    print("  DROPPED : " + ("; ".join(f"{l} ({100 * r:+.1f}% last 50)" for l, r in sorted(drop, key=lambda x: x[1])) or "none"))
+    print("  NOT ENOUGH HISTORY (< 50 games in 12 weeks; tracked on paper): "
+          + ("; ".join(f"{l} ({n})" for l, n in sorted(thin, key=lambda x: -x[1])) or "none"))
+    wp = w30_pick(now)
+    print("  W30 would pick: " + ("; ".join(f"{l} ({100 * r:+.1f}%)" for l, r in wp) or "none"))
+    print("\nLIVE FILLS (not rotated; real money record):")
+    for lab, ps in fills.items():
+        if ps:
+            print(f"  {lab}: " + stats(ps))
+    if os.environ.get("ROTATION_WRITE_PICKS") == "1" and now.weekday() == 0:
+        os.makedirs("rotation/forward", exist_ok=True)
+        json.dump({"date": f"{now:%Y-%m-%d}", "hybrid_qualify": [l for l, _ in pick], "hybrid_dropped": [l for l, _ in drop],
+                   "hybrid_thin": [l for l, _ in thin], "w30": [l for l, _ in wp]},
+                  open(f"rotation/forward/picks_{now:%Y-%m-%d}.json", "w"), indent=1)
+        print("forward picks written")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else "/tmp/rotation_input.json")
