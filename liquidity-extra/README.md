@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 15, 11:10 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 9.
+Updated Tue Dec 15, 11:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 7.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 856-485 (-24.54u flat) | rule met: 230-142
+**Record:** 857-486 (-24.72u flat) | rule met: 230-143
 
-**Fade (paper, betting against the print):** 460-821 (+36.41u flat, after fees)
+**Fade (paper, betting against the print):** 461-822 (+36.87u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -19,8 +19,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 15 6:00PM | NCAAB | Sam Houston vs Omaha | moneyline: Sam Houston | kalshi | $38k | -245 | ✅ novig | ✅ | +2.0c |  | W |
 | Dec 15 5:30PM | NCAAB | Stony Brook vs Ohio St.: Spread | spread: NOT Ohio St. wins by over 20.5 points | kalshi | $46k | -127 |  |  | +0.0c |  | L |
 | Dec 15 4:20PM | NCAAB | Siena vs Monmouth: Spread | spread: Siena wins by over 6.5 points | kalshi | $65k | -122 |  | ✅ | -2.0c |  | L |
-| Dec 15 3:00PM | NCAAB | Clemson vs South Carolina | moneyline: South Carolina | kalshi | $25k | -163 | ✅ novig,prophetx | ❌ | +2.0c |  | pending |
-| Dec 15 11:20AM | NCAAB | Pacific vs New Mexico St. | moneyline: New Mexico St. | kalshi | $33k | -122 |  |  | +3.0c |  | pending |
+| Dec 15 3:00PM | NCAAB | Clemson vs South Carolina | moneyline: South Carolina | kalshi | $25k | -163 | ✅ novig,prophetx | ❌ | +2.0c |  | L |
+| Dec 15 11:20AM | NCAAB | Pacific vs New Mexico St. | moneyline: New Mexico St. | kalshi | $33k | -122 |  |  | +3.0c |  | W |
 | Dec 15 9:30AM | NCAAB | Drake vs Evansville | moneyline: Drake | kalshi | $50k | -156 |  |  | +0.0c |  | W |
 | Dec 15 8:50AM | NCAAB | Milwaukee vs Little Rock | moneyline: Little Rock | kalshi | $27k | -170 |  |  | +1.0c |  | W |
 | Dec 15 1:30AM | NCAAB | UC San Diego vs St. Thomas | moneyline: St. Thomas | kalshi | $34k | -223 |  |  | +2.0c |  | W |
