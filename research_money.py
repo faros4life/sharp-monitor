@@ -563,7 +563,8 @@ def mode_analyze():
             r["res"] = None
     print(f"bet rows {len(rows)}, graded {sum(1 for r in rows if r.get('res') in ('W', 'L', 'P'))}")
     report(rows, occ)
-    h11(ev, cl, bk)
+    if os.environ.get("MODE") != "rotation":
+        h11(ev, cl, bk)
 
 
 def opp_before(by, o):
@@ -656,6 +657,79 @@ def h11(ev, cl, bk):
                     print("   " + card(rs, f"{tag:16s} {lg:6s} {lab}{' (tennis: expiry-8h cutoff)' if lg == 'TENNIS' else ''}", 36))
 
 
+ROT_REBAL = (1, 2, 4)        # weeks between re-picks (1 week, 2 weeks, ~1 month)
+ROT_LOOK = (4, 8, 12)        # lookback in ACTIVE weeks (weeks with any graded bet; off-season skipped)
+ROT_THR = (0.0, 0.05)        # pick a rule if its lookback ROI is above this
+ROT_MIN_GAMES = 20
+
+
+def rotation(rows, cells):
+    """Registration research/REGISTRATION_2026-12-16_rotation.md (frozen before any result). Peter, Dec 16: "we adjust as
+    we go ... we play till it doesnt work". Every re-pick uses only bets graded BEFORE it; picked rules are played blind
+    until the next re-pick; one bet per game + market + side however many picked rules hold it. The design is chosen on
+    2025-26 ROI alone; it passes only if the same design is positive on 2026 (read once)."""
+    g = [dict(r, wk=int(r["t"] // 604800)) for r in rows if U(r) is not None]
+    byname = {}
+    for name, f in cells.items():
+        rs = first_per([r for r in g if f(r)], lambda r: name)
+        if rs:
+            byname[name] = rs
+    weeks = sorted({r["wk"] for r in g})
+    wk_stats = {}
+    for name, rs in byname.items():
+        d = {}
+        for r in rs:
+            x = d.setdefault(r["wk"], [0.0, 0, set()])
+            x[0] += U(r)
+            x[1] += 1
+            x[2].add(r["game"])
+        wk_stats[name] = d
+    print(f"\nROTATION: {len(cells)} rules, {len(byname)} with graded bets, {len(weeks)} active weeks")
+    roi = lambda rs: sum(U(r) for r in rs) / len(rs) if rs else float("nan")
+    results = []
+    for rb in ROT_REBAL:
+        for lb in ROT_LOOK:
+            for thr in ROT_THR:
+                played, seen, picks_now = [], set(), []
+                for i in range(lb, len(weeks), rb):
+                    look = weeks[i - lb:i]
+                    nxt = set(weeks[i:i + rb])
+                    picks = []
+                    for name, d in wk_stats.items():
+                        u = n = 0
+                        gm = set()
+                        for w in look:
+                            if w in d:
+                                u += d[w][0]
+                                n += d[w][1]
+                                gm |= d[w][2]
+                        if len(gm) >= ROT_MIN_GAMES and u / n > thr:
+                            picks.append(name)
+                    if i + rb >= len(weeks):
+                        picks_now = picks
+                    for name in picks:
+                        for r in byname[name]:
+                            if r["wk"] in nxt:
+                                k = (r["game"], r["mk"], r.get("side"), r["sel"])
+                                if k not in seen:
+                                    seen.add(k)
+                                    played.append(dict(r, cell=name))
+                d_ = [r for r in played if r["per"] == "DISC"]
+                v_ = [r for r in played if r["per"] == "VAL"]
+                results.append((rb, lb, thr, d_, v_, picks_now))
+                print(f"  re-pick every {rb}w | lookback {lb:>2} active wks | ROI > {100 * thr:.0f}% | 2025-26 n {len(d_):>5} ROI {100 * roi(d_):+6.1f}% | "
+                      f"2026 n {len(v_):>5} ROI {100 * roi(v_):+6.1f}%", flush=True)
+    best = max(results, key=lambda x: roi(x[3]) if x[3] else -9)
+    rb, lb, thr, d_, v_, now = best
+    print(f"\nCHOSEN ON 2025-26 ALONE: re-pick every {rb}w, lookback {lb} active weeks, ROI > {100 * thr:.0f}%")
+    print("  " + card(d_, "2025-26 (selection season)", len(results)))
+    print("  " + card(v_, "2026 (validation, read once)", 1))
+    print(f"  VERDICT: {'PASS - positive on 2026' if v_ and sum(U(r) for r in v_) > 0 else 'FAIL - not positive on 2026'}")
+    print(f"  Rules it would play NOW ({len(now)}): " + "; ".join(sorted(now)[:40]))
+    for lg in ("NFL", "NCAAF", "NBA", "NHL", "NCAAB"):
+        print("  " + card([r for r in v_ if r["lg"] == lg], f"2026 {lg}", 1))
+
+
 def report(rows, occ):
     prev = {}
     for r in sorted(rows, key=lambda r: r["t"]):
@@ -700,6 +774,8 @@ def report(rows, occ):
                     cell(f"C  HR {lg} {tag} money + HR>=fair+2%",
                          lambda r, lg=lg, tag=tag: r["venue"] == "HR" and r["lg"] == lg and r["tag"] == tag and r["n"] == 1 and (r.get("hrlag") or -1) >= 0.02)
     K = len(cells)
+    if os.environ.get("MODE") == "rotation":
+        return rotation(rows, cells)
     print(f"\nREGISTERED CELLS COMPUTED: {K} (Holm over all of them)")
     # Discovery + walk-forward
     weeks = sorted({int(r["t"] // 604800) for r in D})
@@ -835,4 +911,4 @@ def mode_debug():
 
 
 if __name__ == "__main__":
-    {"snap": mode_snap, "analyze": mode_analyze, "debug": mode_debug, "events": mode_events}[os.environ.get("MODE", "analyze")]()
+    {"snap": mode_snap, "analyze": mode_analyze, "rotation": mode_analyze, "debug": mode_debug, "events": mode_events}[os.environ.get("MODE", "analyze")]()
