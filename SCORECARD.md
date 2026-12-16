@@ -589,3 +589,14 @@ behaviour changes. Needs separate authorization.
 
 **O3.** Proposed final-verdict wording for entry 21:
 > `| 21 | **EV TRIGGER B / B-TOTALS** | EV study sightings. **FINAL READ 11 Nov 2026: FAIL.** B Pinnacle ≥3% EV: 144 graded, 65-79, −6.23u, −4.3%; consensus CLV −0.87%; certified same-line Pinnacle CLV +1.06% on 33% coverage; both halves negative on units. Pre-registered J1-J4 all negative. A, A-qualifying and M also fail their gate. B-TOTALS was never added to the study's locked judged list (locked 31 Oct, before the 3 Nov proposal), so totals and unders remain descriptive. **No promotion.** |`
+
+## ARCHIVED Dec 16, 2026 (Peter: "Archive failed hypotheses. No further broad parameter searches or production changes.")
+Registrations: research/REGISTRATION_2026-12-15_money_research.md, research/REGISTRATION_2026-12-15_pro_systems.md.
+Closed - do not reopen or re-tune:
+- Money research (Kalshi executed money, 480 registered cells, H1-H11): walk-forward -4.0% n4,425; no frozen cell held on 2026.
+  Includes H11 money top third 2-3 days in a row (all leagues), Hard Rock lag with exchange money (H5/H6), ML<->spread.
+- #3 news lag (stale number / stale price, final 3h), #8 NBA back-to-back fatigue, #9 CBB big favorites/dogs,
+  #10 CBB big line moves, #5 early Pinnacle moves EXCEPT NCAAB totals, #6 fade Kalshi spikes (untestable, rare).
+Still open: #1 Kalshi maker vs taker (exact-trade re-run in progress; first bucket-priced run VOID);
+#5 NCAAB totals early moves -> PAPER TEST only (Peter, Dec 16); NCAAB big money -> ML (2026 +31.2% n227) shown to be
+driven by three longshot wins (ex-top3 -33.8%) - closed.
