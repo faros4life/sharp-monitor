@@ -1,6 +1,159 @@
 {
  "alerts": [
   {
+   "alert_utc": "2026-12-16T04:00:10Z",
+   "beat_close": true,
+   "beat_true_close": null,
+   "bet": "Over 225.5 (-102)",
+   "book": "Novig",
+   "book_key": "novig",
+   "book_quote_age_s": 16,
+   "close_fair_prob": null,
+   "close_read_mins_before": null,
+   "close_value_pct": null,
+   "clv": "+0.5 pts",
+   "clv_conv_pts": null,
+   "clv_pin_line": null,
+   "clv_read_utc": null,
+   "clv_skipped": null,
+   "clv_source": null,
+   "clv_verified": null,
+   "confirm": "yes",
+   "confirmed_by": [
+    "BetOnline",
+    "Matchbook"
+   ],
+   "edge_pct": 0.8,
+   "executable_book": true,
+   "fade_book": "novig",
+   "fade_point": 225.5,
+   "fade_price": -104,
+   "fade_price_after_fee": -104,
+   "fade_units": null,
+   "final": null,
+   "floor_line": 225.5,
+   "game": "Los Angeles Lakers @ Minnesota Timberwolves",
+   "grade": "A",
+   "hr1_eligible": false,
+   "hr1_first_trigger": null,
+   "hr1_pushed": false,
+   "hr1_verified": null,
+   "hr1_verify_status": null,
+   "hr1_verify_why": null,
+   "kind": "tot",
+   "late": false,
+   "minutes_before_start": 1350,
+   "pin_drop": 1.5,
+   "pin_quote_age_s": 10,
+   "point": 225.5,
+   "price": -102,
+   "price_after_fee": -102,
+   "prices_at_alert": {
+    "hardrockbet": {
+     "after_fee": -110,
+     "point": 225.5,
+     "price": -110
+    },
+    "kalshi": {
+     "after_fee": -111.5,
+     "point": 225.5,
+     "price": -104
+    },
+    "novig": {
+     "after_fee": -102,
+     "point": 225.5,
+     "price": -102
+    }
+   },
+   "pricing_bettable": true,
+   "quote_book_utc": "2026-12-16T03:59:54Z",
+   "quote_pin_utc": "2026-12-16T04:00:00Z",
+   "quote_recv_utc": "2026-12-16T04:00:10Z",
+   "result": null,
+   "score": 79,
+   "sent_to_phone": true,
+   "sport": "NBA",
+   "start_utc": "2026-12-17T02:30:00Z",
+   "top25": null,
+   "units_flat": null
+  },
+  {
+   "alert_utc": "2026-12-16T04:00:10Z",
+   "beat_close": true,
+   "beat_true_close": null,
+   "bet": "Under 229.5 (-110)",
+   "book": "Hard Rock",
+   "book_key": "hardrockbet",
+   "book_quote_age_s": 19,
+   "close_fair_prob": null,
+   "close_read_mins_before": null,
+   "close_value_pct": null,
+   "clv": "+1 pts",
+   "clv_conv_pts": null,
+   "clv_pin_line": null,
+   "clv_read_utc": null,
+   "clv_skipped": null,
+   "clv_source": null,
+   "clv_verified": null,
+   "confirm": "yes",
+   "confirmed_by": [
+    "Matchbook"
+   ],
+   "edge_pct": -0.3,
+   "executable_book": false,
+   "fade_book": "hardrockbet",
+   "fade_point": 229.5,
+   "fade_price": -110,
+   "fade_price_after_fee": -110,
+   "fade_units": null,
+   "final": null,
+   "floor_line": 229.0,
+   "game": "Miami Heat @ Memphis Grizzlies",
+   "grade": "B",
+   "hr1_eligible": false,
+   "hr1_first_trigger": null,
+   "hr1_pushed": false,
+   "hr1_verified": null,
+   "hr1_verify_status": null,
+   "hr1_verify_why": null,
+   "kind": "tot",
+   "late": false,
+   "minutes_before_start": 1260,
+   "pin_drop": 1.5,
+   "pin_quote_age_s": 10,
+   "point": 229.5,
+   "price": -110,
+   "price_after_fee": -110,
+   "prices_at_alert": {
+    "hardrockbet": {
+     "after_fee": -110,
+     "point": 229.5,
+     "price": -110
+    },
+    "kalshi": {
+     "after_fee": -111.5,
+     "point": 228.5,
+     "price": -104
+    },
+    "novig": {
+     "after_fee": -104,
+     "point": 228.5,
+     "price": -104
+    }
+   },
+   "pricing_bettable": true,
+   "quote_book_utc": "2026-12-16T03:59:51Z",
+   "quote_pin_utc": "2026-12-16T04:00:00Z",
+   "quote_recv_utc": "2026-12-16T04:00:10Z",
+   "result": null,
+   "score": 69,
+   "sent_to_phone": true,
+   "sport": "NBA",
+   "start_utc": "2026-12-17T01:00:00Z",
+   "top25": null,
+   "units_flat": null
+  },
+  {
    "alert_utc": "2026-12-16T03:30:12Z",
    "beat_close": true,
    "beat_true_close": null,
@@ -315,7 +468,7 @@
    "close_fair_prob": 0.523,
    "close_read_mins_before": 29,
    "close_value_pct": -2.2,
-   "clv": "+1 pts",
+   "clv": "+0.5 pts",
    "clv_conv_pts": 1.0,
    "clv_pin_line": -2.5,
    "clv_read_utc": "2026-12-16T03:30:58Z",
@@ -1865,8 +2018,8 @@
    "fade_point": -31.5,
    "fade_price": 111,
    "fade_price_after_fee": 109,
-   "fade_units": null,
-   "final": null,
+   "fade_units": 1.09,
+   "final": "MSM 53, CREI 85",
    "floor_line": 31.5,
    "game": "Mt. St. Mary's Mountaineers @ Creighton Bluejays",
    "grade": "A",
@@ -1905,13 +2058,13 @@
    "quote_book_utc": "2026-12-15T14:24:22Z",
    "quote_pin_utc": "2026-12-15T14:25:27Z",
    "quote_recv_utc": "2026-12-15T14:25:28Z",
-   "result": null,
+   "result": "L",
    "score": 75,
    "sent_to_phone": false,
    "sport": "NCAAB",
    "start_utc": "2026-12-16T01:00:00Z",
    "top25": false,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alert_utc": "2026-12-15T20:12:07Z",
@@ -1941,8 +2094,8 @@
    "fade_point": 143.5,
    "fade_price": 105,
    "fade_price_after_fee": 103,
-   "fade_units": null,
-   "final": null,
+   "fade_units": -1.0,
+   "final": "DRKE 79, EVAN 74",
    "floor_line": 144.0,
    "game": "Drake Bulldogs @ Evansville Purple Aces",
    "grade": "A",
@@ -1986,13 +2139,13 @@
    "quote_book_utc": "2026-12-15T20:12:05Z",
    "quote_pin_utc": "2026-12-15T20:12:05Z",
    "quote_recv_utc": "2026-12-15T20:12:06Z",
-   "result": null,
+   "result": "W",
    "score": 88,
    "sent_to_phone": false,
    "sport": "NCAAB",
    "start_utc": "2026-12-16T01:00:00Z",
    "top25": false,
-   "units_flat": null
+   "units_flat": 0.91
   },
   {
    "alert_utc": "2026-12-15T20:18:06Z",
@@ -2022,8 +2175,8 @@
    "fade_point": 5.5,
    "fade_price": 113,
    "fade_price_after_fee": 105,
-   "fade_units": null,
-   "final": null,
+   "fade_units": -1.0,
+   "final": "UCSD 63, STMN 81",
    "floor_line": -6.0,
    "game": "UC San Diego Tritons @ St. Thomas (MN) Tommies",
    "grade": "B",
@@ -2062,13 +2215,13 @@
    "quote_book_utc": "2026-12-15T20:17:58Z",
    "quote_pin_utc": "2026-12-15T20:17:57Z",
    "quote_recv_utc": "2026-12-15T20:18:06Z",
-   "result": null,
+   "result": "W",
    "score": 60,
    "sent_to_phone": false,
    "sport": "NCAAB",
    "start_utc": "2026-12-16T01:00:00Z",
    "top25": false,
-   "units_flat": null
+   "units_flat": 0.8
   },
   {
    "alert_utc": "2026-12-15T23:58:44Z",
@@ -2098,8 +2251,8 @@
    "fade_point": -39.5,
    "fade_price": 108,
    "fade_price_after_fee": 106,
-   "fade_units": null,
-   "final": null,
+   "fade_units": 1.06,
+   "final": "FAMU 51, SLU 93",
    "floor_line": 39.0,
    "game": "Florida A&M Rattlers @ Saint Louis Billikens",
    "grade": "B",
@@ -2138,13 +2291,13 @@
    "quote_book_utc": "2026-12-15T23:58:35Z",
    "quote_pin_utc": "2026-12-15T23:58:35Z",
    "quote_recv_utc": "2026-12-15T23:58:44Z",
-   "result": null,
+   "result": "L",
    "score": 63,
    "sent_to_phone": false,
    "sport": "NCAAB",
    "start_utc": "2026-12-16T01:00:00Z",
    "top25": false,
-   "units_flat": null
+   "units_flat": -1.0
   },
   {
    "alert_utc": "2026-12-16T00:59:25Z",
@@ -2174,8 +2327,8 @@
    "fade_point": 155.5,
    "fade_price": 115,
    "fade_price_after_fee": 113,
-   "fade_units": null,
-   "final": null,
+   "fade_units": -1.0,
+   "final": "UCSD 63, STMN 81",
    "floor_line": 154.5,
    "game": "UC San Diego Tritons @ St. Thomas (MN) Tommies",
    "grade": "B",
@@ -2214,13 +2367,13 @@
    "quote_book_utc": "2026-12-16T00:59:24Z",
    "quote_pin_utc": "2026-12-16T00:59:07Z",
    "quote_recv_utc": "2026-12-16T00:59:25Z",
-   "result": null,
+   "result": "W",
    "score": 63,
    "sent_to_phone": false,
    "sport": "NCAAB",
    "start_utc": "2026-12-16T01:00:00Z",
    "top25": false,
-   "units_flat": null
+   "units_flat": 0.8
   },
   {
    "alert_utc": "2026-12-15T15:44:30Z",
@@ -174285,6 +174438,55 @@
  ],
  "all_alerts": [
   {
+   "alert_text": "Over 225.5 (-102) at Novig (also: Hard Rock, Kalshi)",
+   "bet": "Over 225.5 (-102)",
+   "bet_result": null,
+   "book": "Novig",
+   "confirmed_by": [
+    "BetOnline",
+    "Matchbook"
+   ],
+   "edge_pct": 0.8,
+   "final": null,
+   "game": "Los Angeles Lakers @ Minnesota Timberwolves",
+   "grade": "A",
+   "late": false,
+   "minutes_before_start": 1350,
+   "price": -102,
+   "price_after_fee": -102,
+   "pushed_to_phone": true,
+   "repeat": false,
+   "score": 79,
+   "sent_et": "2026-12-15 23:00",
+   "sport": "NBA",
+   "start_utc": "2026-12-17T02:30:00Z",
+   "why": "Pinnacle total moved 224.5 -> 226; bet only at 225.5 or better (confirmed by BetOnline, Matchbook)"
+  },
+  {
+   "alert_text": "Under 229.5 (-110) at Hard Rock",
+   "bet": "Under 229.5 (-110)",
+   "bet_result": null,
+   "book": "Hard Rock",
+   "confirmed_by": [
+    "Matchbook"
+   ],
+   "edge_pct": -0.3,
+   "final": null,
+   "game": "Miami Heat @ Memphis Grizzlies",
+   "grade": "B",
+   "late": false,
+   "minutes_before_start": 1260,
+   "price": -110,
+   "price_after_fee": -110,
+   "pushed_to_phone": true,
+   "repeat": false,
+   "score": 69,
+   "sent_et": "2026-12-15 23:00",
+   "sport": "NBA",
+   "start_utc": "2026-12-17T01:00:00Z",
+   "why": "Pinnacle total moved 230 -> 228.5; bet only at 229 or better (confirmed by Matchbook)"
+  },
+  {
    "alert_text": "Saint Peter's Peacocks +24.5 (-125) at Hard Rock (also: Novig)",
    "bet": "Saint Peter's Peacocks +24.5 (-125)",
    "bet_result": null,
@@ -174431,13 +174633,13 @@
   {
    "alert_text": "Under 155.5 (-123) at ProphetX [-126 after ProphetX fee] (also: Kalshi)",
    "bet": "Under 155.5 (-123)",
-   "bet_result": null,
+   "bet_result": "W",
    "book": "ProphetX",
    "confirmed_by": [
     "BetOnline"
    ],
    "edge_pct": -3.5,
-   "final": null,
+   "final": "UCSD 63, STMN 81",
    "game": "UC San Diego Tritons @ St. Thomas (MN) Tommies",
    "grade": "B",
    "late": true,
@@ -174578,13 +174780,13 @@
   {
    "alert_text": "Florida A&M Rattlers +39.5 (-119) at ProphetX [-121 after ProphetX fee] (also: Hard Rock)",
    "bet": "Florida A&M Rattlers +39.5 (-119)",
-   "bet_result": null,
+   "bet_result": "L",
    "book": "ProphetX",
    "confirmed_by": [
     "BetOnline"
    ],
    "edge_pct": -6.9,
-   "final": null,
+   "final": "FAMU 51, SLU 93",
    "game": "Florida A&M Rattlers @ Saint Louis Billikens",
    "grade": "B",
    "late": false,
@@ -174987,13 +175189,13 @@
   {
    "alert_text": "St. Thomas (MN) Tommies -5.5 (-117) at Kalshi [-126 after Kalshi fee]",
    "bet": "St. Thomas (MN) Tommies -5.5 (-117)",
-   "bet_result": null,
+   "bet_result": "W",
    "book": "Kalshi",
    "confirmed_by": [
     "BetOnline"
    ],
    "edge_pct": -6.8,
-   "final": null,
+   "final": "UCSD 63, STMN 81",
    "game": "UC San Diego Tritons @ St. Thomas (MN) Tommies",
    "grade": "B",
    "late": false,
@@ -175035,13 +175237,13 @@
   {
    "alert_text": "Over 143.5 (-110) at Hard Rock (also: ProphetX, Kalshi)",
    "bet": "Over 143.5 (-110)",
-   "bet_result": null,
+   "bet_result": "W",
    "book": "Hard Rock",
    "confirmed_by": [
     "BetOnline"
    ],
    "edge_pct": -1.4,
-   "final": null,
+   "final": "DRKE 79, EVAN 74",
    "game": "Drake Bulldogs @ Evansville Purple Aces",
    "grade": "A",
    "late": false,
@@ -175613,13 +175815,13 @@
   {
    "alert_text": "Mt. St. Mary's Mountaineers +31.5 (-110) at Hard Rock (also: ProphetX)",
    "bet": "Mt. St. Mary's Mountaineers +31.5 (-110)",
-   "bet_result": null,
+   "bet_result": "L",
    "book": "Hard Rock",
    "confirmed_by": [
     "BetOnline"
    ],
    "edge_pct": -0.9,
-   "final": null,
+   "final": "MSM 53, CREI 85",
    "game": "Mt. St. Mary's Mountaineers @ Creighton Bluejays",
    "grade": "A",
    "late": false,
@@ -253854,17 +254056,17 @@
   }
  ],
  "feed_health": {
-  "alerts_sent": 0,
-  "credits_remaining": 2470142,
+  "alerts_sent": 2,
+  "credits_remaining": 2464689,
   "events_seen": 62,
   "fetch_ok": true,
-  "last_fetch_ok_utc": "2026-12-16T03:56:26Z",
+  "last_fetch_ok_utc": "2026-12-16T04:00:14Z",
   "quota_exhausted": false,
   "reason": "",
   "sports_due": 5,
   "sports_polled": 5,
   "state": "HEALTHY",
-  "written_utc": "2026-12-16T03:56:26Z"
+  "written_utc": "2026-12-16T04:00:14Z"
  },
  "note": "alerts = one entry per bet (game/market/side), used for the record; result W/L/P or null. all_alerts = every alert sent, newest first, repeats marked repeat=true (logged from Oct 21). units_flat = 1u risked at the first alert's price, after the book's fee on winnings (ProphetX 2%; price_after_fee). Edge, the -130 cap, best-book choice and CLV all use price_after_fee. fade_* (from Oct 26) = best retail price on the OTHER side at the mirrored number when the alert fired; fade_units = 1u on that side, after fees. close_value_pct = TRUE closing value (from Oct 25): expected profit per 1u of price_after_fee at Pinnacle's no-vig win chance from one final read just before start, at the play's own number; beat_true_close = close_value_pct > 0. close_value_pct is PROVISIONAL, not certified: it comes from a read 20-30 min before start (clv_source, clv_read_utc, close_read_mins_before), and against the certified historical Pinnacle close it runs about 0.61 pt optimistic on average, up to 6.4 pt on one play. clv_verified is True only for a certified historical close; it is False on every live read, including clv_conv_pts == 0, and None where no reading exists. clv_pin_line is Pinnacle's own number and clv_conv_pts the half-point conversion applied (0 = our line); both are null on rows written before Nov 10, where no conversion record was kept. clv_skipped says why a play has no reading. CERTIFIED, MODELED and PROVISIONAL CLV are never combined in one figure. The older beat_close/clv fields beat the close almost by construction (ignore). executable_book = the alert book or an 'also' book is Novig/Kalshi/ProphetX/Polymarket. pushed_to_phone/sent_to_phone = not muted (delivery to the phone is not confirmed)."
 }
