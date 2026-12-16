@@ -62,3 +62,9 @@ price if still available at trigger + 1 min. Report lag distribution and ROI.
   number >= 2pp no-vig; entry at the next snapshot, best retail on Pinnacle's number.
 - #1 first run VOID: bucket last-price approximation books whole sweeps at the sweep's extreme price (fake maker edges).
   Re-pulled exact pre-game trades (research_kalshi_hist.py); #1 is decided only on that data.
+
+## Amendment A3 (Dec 16, before any #3 result) - #3 first on stored data
+Peter Dec 16 08:18 ET: "Run everything don't wait". #3 runs first on the stored 10-minute history (0 credits): trigger
+= Pinnacle line >= 1 point or same-number >= 3pp between consecutive snapshots in the final 3h; bet the best retail book
+still on the OLD number (STALE-NUMBER) or on the new number with EV > 0 vs new Pinnacle no-vig (STALE-PRICE), at the
+trigger snapshot's quote. The ~100K-credit finer-grid download is only proposed if this shows a lead.
