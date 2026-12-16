@@ -31,6 +31,7 @@ jobs:
       - name: Save the ledger
         run: |
           if [ -n "$(git status --porcelain research/forward)" ]; then
+            git checkout -- tracker/state.enc 2>/dev/null || true   # never commit or rebase a swapped-in tracker copy
             git config user.name "research-bot"; git config user.email "research-bot@users.noreply.github.com"
             git add research/forward && git commit -qm "pin-early forward paper ledger" && for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; done
           fi
