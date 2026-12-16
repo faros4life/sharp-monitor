@@ -26,6 +26,16 @@ on:
         required: false
         type: string
         default: "30"
+      sources:
+        description: "tracker sources to include: bot (default) | all (Dec 16: manual + automated, kept apart)"
+        required: false
+        type: string
+        default: "bot"
+      since:
+        description: "first placement day (ET, YYYY-MM-DD); blank = REPORT_SINCE_ET"
+        required: false
+        type: string
+        default: ""
       cache_only:
         description: "1 = buy nothing (default). 0 = allow OddsPapi purchases - needs Peter's OK on the count first"
         required: false
@@ -72,7 +82,8 @@ jobs:
           XC_CACHE_ONLY: ${{ inputs.cache_only }}
           # Nov 27 (Peter): both reports pinned to the SAME ET day, so their strategy-level figures
           # are comparable. bot_live_export reads EXPORT_SINCE with the identical default.
-          XC_SINCE: ${{ vars.REPORT_SINCE_ET || '2026-11-12' }}
+          XC_SINCE: ${{ inputs.since || vars.REPORT_SINCE_ET || '2026-11-12' }}
+          XC_SOURCES: ${{ inputs.sources }}
         run: python -u executed_clv.py
       # Placement reconciliation (Peter, Nov 10). Runs even when the step above fails, because the
       # question it answers - does our record of what we placed match the books' - is exactly the

@@ -96,7 +96,7 @@ MONEY = re.compile(r"\$\s*[+-]?[\d,]+(?:\.\d+)?")
 # NO STAKES, NO DOLLARS, NO BALANCES, NO ACCOUNT DATA, NO KEYS. Peter's export rule, and it is why
 # stake/profit are deliberately absent from these columns even though the rows carry them: an
 # export leaves here and the figures that matter for grading are prices and closes, not size.
-XCOLS = ["day", "league", "game", "bet", "venue", "fee_basis", "in_headline",
+XCOLS = ["day", "placed", "fill_type", "tracker_source", "lane", "close_source", "league", "game", "bet", "venue", "fee_basis", "in_headline",
          "fill_american", "fill_net_decimal", "pin_close_novig_prob",
          "executed_clv_pct", "executed_clv_pct_alt_basis", "beat_close", "result",
          "included", "exclusion_reason", "fee_model"]
@@ -183,6 +183,11 @@ SOURCES = tuple(x.strip().lower() for x in (os.environ.get("XC_SOURCES") or "bot
 UNGRADED = (os.environ.get("XC_UNGRADED") or "") == "1"
 # Nov 27 (Peter): default window = the live ledger's start, so this report and last50 cover the same plays.
 SINCE_ET = (os.environ.get("XC_SINCE") or "2026-11-12").strip()      # YYYY-MM-DD, ET day, inclusive
+
+
+def fill_type(b):
+    """AUTOMATED = the bot's fill (tracker source 'bot', or an order the bot's ledger proves); everything else MANUAL."""
+    return "AUTOMATED" if (str(b.get("source") or "").lower() == "bot" or b.get("_id") in LEDGER_LANE) else "MANUAL"
 
 
 def fill_rows():
@@ -413,7 +418,9 @@ def main():
         def drop(reason):
             # one place for both, so the Guard 2 counts and the exported rows can never disagree
             miss[reason] += 1
-            excl.append({"day": str(b.get("game_start") or "")[:10], "league": lg,
+            excl.append({"day": str(b.get("game_start") or "")[:10], "placed": str(b.get("placed") or "")[:10],
+                         "fill_type": fill_type(b), "tracker_source": b.get("source") or "",
+                         "lane": LEDGER_LANE.get(b.get("_id")) or "UNATTRIBUTED", "league": lg,
                          "game": b.get("game"), "bet": b.get("bet"),
                          "venue": cs.canon(b.get("book")) if b.get("book") else "",
                          "fee_basis": BASIS.get(cs.canon(b.get("book")) if b.get("book") else "", ""),
@@ -485,6 +492,9 @@ def main():
             # Nov 27 (Peter): the lane comes ONLY from the bot's own order rows (live_ledger), never the tracker's display
             # label; a fill the ledger cannot place is UNATTRIBUTED and counts for no strategy.
             "lane": LEDGER_LANE.get(b.get("_id")) or "UNATTRIBUTED", "src": c.get("src") or "oddspapi",
+            # Dec 16 (Peter): automated vs manual fills kept apart; placement date and tracker source for the Muse match
+            "placed": str(b.get("placed") or b.get("first_seen") or "")[:10], "tsrc": b.get("source") or "",
+            "fill_type": fill_type(b),
         })
 
     say()
@@ -495,6 +505,20 @@ def main():
     for k, n in miss.most_common():
         say(f"    excluded, {k:44s} {n:4d}")
     say(f"  verified same-line sample          {len(R)}  (closes from The Odds API store: {TOA_N[0]})")
+    # Dec 16 (Peter): certified CLV by fill type and strategy - AUTOMATED and MANUAL never pooled. Headline venues only
+    # (the Kalshi / Polymarket US fee bracket stays out, as everywhere in this report). Coverage = certified / considered.
+    say()
+    say("  CERTIFIED EXECUTED CLV BY FILL TYPE AND STRATEGY (exact-line Pinnacle no-vig close; no modelled closes)")
+    _cons = Counter((fill_type(b), LEDGER_LANE.get(b.get("_id")) or str(b.get("source") or "?")) for b in F)
+    _grp = {}
+    for r in R:
+        if r["book"] in AMBIG:
+            continue
+        _grp.setdefault((r["fill_type"], r["lane"] if r["lane"] != "UNATTRIBUTED" else (r["tsrc"] or "?")), []).append(r)
+    for (ft_, ln_), rs in sorted(_grp.items(), key=lambda kv: (kv[0][0], -len(kv[1]))):
+        cv = [r["clv"] for r in rs]
+        say(f"    {ft_:9s} {str(ln_)[:24]:24s} n {len(rs):3d} of {_cons.get((ft_, ln_), 0):3d} considered | "
+            f"CLV {sum(cv) / len(cv):+6.2f}% | beat close {sum(r['beat'] for r in rs)}/{len(rs)}")
     if F:
         say(f"  coverage                           {100 * len(R) / len(F):.1f}% of graded bot fills")
 
@@ -625,7 +649,9 @@ def main():
     # reason, so the population can be audited rather than trusted. No stakes, no dollars, no
     # account data, no keys - Peter's export rule.
     xrows = [{
-        "day": r["day"], "league": r["lg"], "game": r["game"], "bet": r["bet"],
+        "day": r["day"], "placed": r["placed"], "fill_type": r["fill_type"], "tracker_source": r["tsrc"],
+        "lane": r["lane"], "close_source": "Pinnacle exact line (OddsPapi)" if r["src"] == "oddspapi" else
+        "Pinnacle exact line (The Odds API store)", "league": r["lg"], "game": r["game"], "bet": r["bet"],
         "venue": r["book"], "fee_basis": BASIS.get(r["book"], ""),
         "in_headline": 0 if r["book"] in AMBIG else 1,
         "fill_american": r["am"], "fill_net_decimal": round(r["net_dec"], 6),
