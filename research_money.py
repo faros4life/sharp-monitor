@@ -711,7 +711,13 @@ ROT_REBAL = (1, 2, 4)                                                  # re-pick
 ROT_LOOK = (("wk", 4), ("wk", 8), ("wk", 12), ("g", 25), ("g", 50))    # rolling weeks, or rolling distinct games
 ROT_SEL = ("ROI", "ROI+CLV")                                           # ROI > 0; or ROI > 0 AND econ CLV > 0 (>= 10 measured)
 ROT_MIN_GAMES = 20
-GRADED_AFTER = 6 * 3600                                                # a bet counts as known 6h after it is placed
+GAME_H = {"NFL": 4.0, "NCAAF": 4.5, "NBA": 3.0, "NCAAB": 3.0, "NHL": 3.5, "TENNIS": 4.0}
+
+
+def known_t(r):
+    """Dec 16 (Peter, audit item 3): a bet's result is known after its GAME ends - bet time + lead to start + game
+    length + 1h - never a fixed 6h after placement (a bet 3 days early is not graded 6h later)."""
+    return r["t"] + max(0.0, float(r.get("lead_h") or 0)) * 3600 + (GAME_H.get(r.get("lg"), 4.0) + 1) * 3600
 
 
 def rotation(rows, cells):
@@ -725,8 +731,8 @@ def rotation(rows, cells):
     for name, f in cells.items():
         rs = first_per([r for r in g if f(r)], lambda r: name)
         if rs:
-            byname[name] = sorted(rs, key=lambda r: r["t"])
-    known = {n: [r["t"] + GRADED_AFTER for r in rs] for n, rs in byname.items()}
+            byname[name] = sorted(rs, key=known_t)                      # ordered by when each result became known
+    known = {n: [known_t(r) for r in rs] for n, rs in byname.items()}
     tl = {n: [r["t"] for r in rs] for n, rs in byname.items()}
     ids = {n: {id(r) for r in rs} for n, rs in byname.items()}
     weeks = sorted({r["wk"] for r in g})
@@ -739,7 +745,7 @@ def rotation(rows, cells):
         end = _b.bisect_left(known[name], cut)
         if look[0] == "wk":
             lo = weeks[max(0, _b.bisect_left(weeks, int(cut // 604800)) - look[1])]
-            return byname[name][_b.bisect_left(tl[name], lo * 604800):end]
+            return byname[name][_b.bisect_left(known[name], lo * 604800):end]     # known inside the lookback
         out, gm = [], []
         for r in reversed(byname[name][:end]):
             if r["game"] not in gm:
@@ -939,7 +945,7 @@ def report(rows, occ):
         if len(rs) < 40:
             continue
         for w in weeks:
-            prior = [r for r in rs if int(r["t"] // 604800) < w and U(r) is not None]
+            prior = [r for r in rs if known_t(r) < w * 604800 and U(r) is not None]   # Dec 16: known before the week
             if len({r["game"] for r in prior}) >= 40 and sum(U(r) for r in prior) > 0:
                 picked_wf += [dict(r, cell=name) for r in rs if int(r["t"] // 604800) == w]
         g = [r for r in rs if U(r) is not None]

@@ -31,6 +31,8 @@ jobs:
         run: python -u rotation_lanes.py /tmp/rotation_input.json
       - name: Save forward picks
         run: |
+          # Saved Monday picks are immutable: a run that CHANGED an existing picks file fails here (audit item 4).
+          if ! git diff --quiet -- rotation/forward; then echo "a saved picks file was modified - refusing"; exit 1; fi
           if [ -d rotation/forward ] && [ -n "$(git status --porcelain rotation/forward)" ]; then
             git checkout -- tracker/state.enc 2>/dev/null || true   # the review step swapped in the newest tracker copy: never commit or rebase it
             git config user.name "rotation-bot"; git config user.email "rotation-bot@users.noreply.github.com"

@@ -20,7 +20,19 @@ import random
 import sys
 from datetime import datetime, timedelta, timezone
 
-KNOWN = timedelta(hours=6)
+# Dec 16 (Peter, audit item 3): a result is known only after the GAME ends, not 6h after the bet. Known = bet time +
+# its lead to the start + the sport's game length + 1h for the final to post. A play with no lead is treated as
+# unknown for 3 days (conservative), never as known early.
+GAME_H = {"NFL": 4.0, "NCAAF": 4.5, "NBA": 3.0, "NCAAB": 3.0, "WNBA": 3.0, "NHL": 3.5, "MLB": 4.0}
+NO_LEAD = timedelta(days=3)
+
+
+def known_at(p, t):
+    try:
+        lead = float(p.get("lead_min"))
+    except (TypeError, ValueError):
+        return t + NO_LEAD
+    return t + timedelta(minutes=max(0.0, lead)) + timedelta(hours=GAME_H.get(str(p.get("league") or "").upper(), 4.0) + 1)
 FORWARD_FROM = "2026-12-21"            # first Monday after registration: forward paper picks are made from here
 
 
@@ -72,7 +84,7 @@ def main(path):
             t = T(p.get("ts"))
             if t is None:
                 continue
-            ps.append(dict(p, t=t, known=t + KNOWN, clv=(None if p.get("clv") is None else float(p["clv"]))))
+            ps.append(dict(p, t=t, known=known_at(p, t), clv=(None if p.get("clv") is None else float(p["clv"]))))
         ps.sort(key=lambda p: p["t"])
         (fills if r["basis"] == "fill" else lanes)[r["label"]] = ps
     allp = [p for v in lanes.values() for p in v]
@@ -156,6 +168,24 @@ def main(path):
         for p in ps:
             lanes_used[p["lane"]] = lanes_used.get(p["lane"], 0) + 1
         print("  plays by lane: " + "; ".join(f"{k} {v}" for k, v in sorted(lanes_used.items(), key=lambda x: -x[1])[:12]))
+    # FORWARD (audit item 4): graded ONLY from the picks saved on each Monday, never re-derived from later data.
+    fdir = "rotation/forward"
+    saved = sorted(f for f in (os.listdir(fdir) if os.path.isdir(fdir) else []) if f.startswith("picks_") and f.endswith(".json"))
+    print("\nFORWARD PAPER - graded from the SAVED Monday picks only:")
+    if not saved:
+        print("  no saved picks yet (first Monday pick: " + FORWARD_FROM + ")")
+    for i, f in enumerate(saved):
+        sp = json.load(open(os.path.join(fdir, f)))
+        w0 = T(sp["date"] + "T00:00:00Z")
+        w1 = T(saved[i + 1][6:16] + "T00:00:00Z") if i + 1 < len(saved) else w0 + timedelta(days=7)
+        for tag, key in (("HYBRID", "hybrid_qualify"), ("W30", "w30")):
+            seen_f, got = set(), []
+            for lab in sp.get(key) or []:
+                for p in lanes.get(lab, []):
+                    if w0 <= p["t"] < w1 and p["game"] not in seen_f:
+                        seen_f.add(p["game"])
+                        got.append(dict(p, lane=lab))
+            print(f"  week of {sp['date']} {tag}: picks {len(sp.get(key) or [])} | " + stats(got))
     now = datetime.now(timezone.utc)
     pick, thin, drop = hybrid_pick(now)
     print(f"\nTODAY ({now:%Y-%m-%d}) - HYBRID")
@@ -169,11 +199,14 @@ def main(path):
     for lab, ps in fills.items():
         if ps:
             print(f"  {lab}: " + stats(ps))
-    if os.environ.get("ROTATION_WRITE_PICKS") == "1" and now.weekday() == 0:
+    out_f = f"rotation/forward/picks_{now:%Y-%m-%d}.json"
+    if os.environ.get("ROTATION_WRITE_PICKS") == "1" and now.weekday() == 0 and os.path.exists(out_f):
+        print(f"forward picks for {now:%Y-%m-%d} already saved - never overwritten")
+    elif os.environ.get("ROTATION_WRITE_PICKS") == "1" and now.weekday() == 0 and f"{now:%Y-%m-%d}" >= FORWARD_FROM:
         os.makedirs("rotation/forward", exist_ok=True)
         json.dump({"date": f"{now:%Y-%m-%d}", "hybrid_qualify": [l for l, _ in pick], "hybrid_dropped": [l for l, _ in drop],
                    "hybrid_thin": [l for l, _ in thin], "w30": [l for l, _ in wp]},
-                  open(f"rotation/forward/picks_{now:%Y-%m-%d}.json", "w"), indent=1)
+                  open(out_f, "x"), indent=1)          # "x": fails rather than overwrite
         print("forward picks written")
 
 
