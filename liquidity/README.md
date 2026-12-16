@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 16, 1:29 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 30.
+Updated Wed Dec 16, 1:31 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 30.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 16 1:29AM | NFL | San Francisco vs Los Angeles C | moneyline: San Francisco | kalshi | $571k | -567 |  |  | +0.0c |  | pending |
+| Dec 16 1:31AM | NFL | San Francisco vs Los Angeles C | moneyline: San Francisco | kalshi | $571k | -567 |  |  | +0.0c |  | pending |
 | Dec 16 12:40AM | NBA | Miami vs Memphis | moneyline: Memphis | kalshi | $35k | +122 |  |  | +0.0c |  | pending |
 | Dec 16 12:21AM | NBA | New York vs New Orleans | moneyline: New York | kalshi | $38k | -223 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 15 11:34PM | NBA | Dallas vs Brooklyn | moneyline: Dallas | kalshi | $41k | -150 | ✅ novig |  | +0.0c | yes | pending |
