@@ -24,7 +24,7 @@ import json
 import os
 import random
 import re
-from datetime import timedelta
+from datetime import datetime, timedelta
 import statistics as st
 import sys
 from collections import Counter
@@ -274,6 +274,57 @@ def liq_rows():
                      "key": (str(x.get("alerted_utc") or "")[:10], frozenset(sc.toks(x.get("game"))),
                              x.get("market"), x.get("side"))})
     return rows
+
+
+def bm1_trigger_rows(path="board_move_plays.jsonl", res_path="board_move_results.json"):
+    """Dec 16 (Peter, audit item 6): EVERY BM1 trigger the watcher logged - pushed, bot-bet, held, switch-off or skipped
+    alike - graded at the Hard Rock price in the trigger, so unfilled and skipped opportunities are tracked too."""
+    res = load(res_path) or {}
+    out, seen = [], set()
+    try:
+        lines = open(path).read().splitlines()
+    except OSError:
+        return out
+    for l in lines:
+        try:
+            x = json.loads(l)
+        except ValueError:
+            continue
+        k = "|".join(str(v) for v in (x.get("gd") or []))
+        if not k or k in seen or res.get(k) not in ("W", "L", "P"):
+            continue
+        seen.add(k)
+        try:
+            lead = (datetime.fromisoformat(str(x["start_utc"]).replace("Z", "+00:00"))
+                    - datetime.fromisoformat(str(x["utc"]).replace("Z", "+00:00"))).total_seconds() / 60
+        except Exception:
+            lead = None
+        out.append({"ts": str(x.get("utc") or ""), "game": x.get("game") or "", "am": x.get("hr_price"), "res": res[k],
+                    "clv": None, "pid": f"bm1trig|{k}", "lg": x.get("league"), "kind": x.get("market"),
+                    "book": "hardrockbet", "lead_min": lead,
+                    "key": (str(x.get("start_utc") or "")[:10], frozenset(sc.toks(x.get("game"))), x.get("market"), x.get("side"))})
+    return out
+
+
+def k12_trigger_rows():
+    """Dec 16 (audit item 6): EVERY registered NFL 12K trigger (executor.k12_qualifies, first print per matchup, first
+    side) from the liquidity feed and its archive, filled or not, graded at the print's own moneyline price. The live
+    lane bets the spread; this is the signal's prospective record, labelled as moneyline."""
+    try:
+        import k12_signal as K
+        trig = K.triggers()
+    except Exception:
+        return []
+    out = []
+    for t in trig:
+        x = t["x"]
+        if x.get("result") not in ("W", "L", "P") or x.get("price_american") is None:
+            continue
+        out.append({"ts": str(x.get("alerted_utc") or ""), "game": x.get("game") or "", "am": x.get("price_american"),
+                    "res": x["result"], "clv": None, "pid": f"k12trig|{x.get('key')}", "lg": "NFL", "kind": "moneyline",
+                    "book": x.get("book"), "lead_min": (t["start"] - t["at"]).total_seconds() / 60,
+                    "key": (str(x.get("alerted_utc") or "")[:10], frozenset(sc.toks(x.get("game"))), "moneyline", x.get("side"))})
+    return out
 
 
 def lane_rows(name):
@@ -1058,6 +1109,10 @@ def main():
     S = sharp_rows()
     Q = liq_rows()
     paper = [
+        (None, "BM1 - ALL TRIGGERS (Hard Rock trigger price; bet, held or skipped)", bm1_trigger_rows(),
+         "every logged BM1 trigger, not only the plays the bot or Peter placed"),
+        (None, "12K NFL - ALL TRIGGERS (moneyline print price; filled or not)", k12_trigger_rows(),
+         "every registered 12K print; the lane bets the spread - this is the signal's record"),
         (6, "STEAM (reg 6) - sharp alerts, all graded", paper_certified(S), "the whole Steam alert feed; not any one lane"),
         (None, "SHARP ALERTS - sent to phone", paper_certified([r for r in S if r["sent"]]), ""),
         (None, "SHARP ALERTS - NBA unders", paper_certified([r for r in S if r["lg"] == "NBA" and "under" in r["bet"].lower()]),
