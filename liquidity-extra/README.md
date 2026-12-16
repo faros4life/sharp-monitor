@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 16, 5:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 25.
+Updated Wed Dec 16, 6:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 25.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -14,8 +14,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 16 5:20PM | NCAAB | Louisiana Tech vs Troy | moneyline: Louisiana Tech | kalshi | $38k | -150 | ✅ novig |  | +0.0c |  | pending |
 | Dec 16 2:20PM | NCAAB | Coastal Carolina vs Georgia Southern | moneyline: Georgia Southern | kalshi | $25k | -133 |  |  | -1.0c | yes | pending |
 | Dec 16 9:30AM | NCAAB | Portland @ Utah | moneyline: UTAH (0) | novig | $26k | -545 | ✅ kalshi |  | +0.5c |  | pending |
-| Dec 16 9:30AM | NCAAB | San Francisco @ Texas State | moneyline: TXST (0) | novig | $26k | -365 |  |  | +0.5c |  | pending |
-| Dec 16 9:30AM | NCAAB | UT Martin @ Penn State | moneyline: PSU (0) | novig | $30k | -388 | ✅ kalshi |  | +1.5c |  | pending |
+| Dec 16 9:30AM | NCAAB | San Francisco @ Texas State | moneyline: TXST (0) | novig | $26k | -365 |  |  | +0.0c |  | pending |
+| Dec 16 9:30AM | NCAAB | UT Martin @ Penn State | moneyline: PSU (0) | novig | $30k | -388 | ✅ kalshi |  | +1.0c |  | pending |
 | Dec 16 9:30AM | NCAAB | Dartmouth @ Temple | moneyline: TEM (0) | novig | $31k | -506 | ✅ kalshi |  | +1.0c |  | pending |
 | Dec 16 9:30AM | NCAAB | Norfolk State @ Columbia | moneyline: COLU (0) | novig | $31k | -545 | ✅ kalshi |  | +0.5c |  | pending |
 | Dec 16 8:30AM | NCAAB | Norfolk St. vs Columbia | moneyline: Columbia | kalshi | $34k | -567 |  |  | +0.0c |  | pending |
