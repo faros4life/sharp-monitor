@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 16, 3:45 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 34.
+Updated Wed Dec 16, 3:49 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 34.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 16 3:35AM | NBA | Sacramento Kings @ Oklahoma City Thunder | moneyline: OKC (0) | novig | $48k | -545 | ✅ kalshi | ❌ | +0.0c |  | pending |
+| Dec 16 3:35AM | NBA | Sacramento Kings @ Oklahoma City Thunder | moneyline: OKC (0) | novig | $48k | -545 | ✅ kalshi | ❌ | +0.5c |  | pending |
 | Dec 16 3:25AM | NBA | Los Angeles Clippers @ Charlotte Hornets | moneyline: CHA (0) | novig | $30k | -138 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 16 3:25AM | NBA | Cleveland Cavaliers @ Orlando Magic | moneyline: ORL (0) | novig | $38k | -147 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 16 3:15AM | NBA | Utah vs Chicago | moneyline: Utah | kalshi | $30k | +108 | ✅ novig | ✅ | +0.0c |  | pending |
@@ -44,7 +44,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 15 7:18PM | NHL | Seattle Kraken @ Nashville Predators | moneyline: NSH (0) | novig | $29k | -208 | ✅ kalshi,prophetx |  | +0.5c | yes | L |
 | Dec 15 7:18PM | NBA | Cleveland vs Orlando | moneyline: Orlando | kalshi | $37k | -138 |  |  | +1.0c |  | pending |
 | Dec 15 7:10PM | NBA | Washington Wizards @ Boston Celtics | moneyline: BOS (0) | novig | $46k | -471 | ✅ kalshi |  | +1.5c | yes | pending |
-| Dec 15 7:10PM | NBA | San Antonio vs Toronto | moneyline: Toronto | kalshi | $50k | +104 |  |  | +0.0c |  | pending |
+| Dec 15 7:10PM | NBA | San Antonio vs Toronto | moneyline: Toronto | kalshi | $50k | +104 |  |  | -1.0c |  | pending |
 | Dec 15 7:10PM | NBA | Los Angeles C vs Charlotte | moneyline: Charlotte | kalshi | $44k | -138 | ✅ novig |  | +1.0c |  | pending |
 | Dec 15 7:07PM | NHL | Seattle vs Nashville: Total Goals | total: Over 6.5 goals scored | kalshi | $27k | +104 |  |  | +0.0c |  | W |
 | Dec 15 6:26PM | NHL | New York Rangers @ New Jersey Devils | moneyline: NJD (0) | novig | $29k | -228 | ✅ kalshi,prophetx |  | +0.0c | yes | L |
