@@ -81,7 +81,7 @@ def load_markets(cl, bk):
     return out
 
 
-def selections(ms):
+def selections(ms, starts=None):
     """-> {(per, lg, ev): {"teams", "start", "sels": {sel: {bucket: dollars}}, "ml_res": {0/1: W/L}, "kalshi": {...}}}.
     sel: ML0/ML1 (team index), SP0/SP1 (team side of spread money), OVER/UNDER. Teams from the moneyline markets."""
     ev = {}
@@ -92,16 +92,19 @@ def selections(ms):
         lg = key[1]
         mls = [m for m in e["mk"] if m["kind"] == "moneyline"]
         if lg == "TENNIS":
-            names = [m.get("label") for m in mls if m.get("label")]
-            e["teams"] = tuple(names[:2]) if len(names) >= 2 else None
-        else:
-            for m in mls:
-                t = LM.split_teams((m.get("title") or "").replace(" Winner?", "").replace("?", ""))
-                if t and t[0] and t[1]:
-                    e["teams"] = tuple(t)
-                    break
-        st0 = [T(m.get("start")) for m in e["mk"] if m.get("start")]
-        e["start"] = min([x for x in st0 if x] or [None]) if any(st0) else None
+            e["teams"], e["start"], e["sels"] = None, None, {}     # Dec 15: no reliable match start -> not testable
+            continue
+        for m in mls:
+            t = LM.split_teams((m.get("title") or "").replace(" Winner?", "").replace("?", "").split(": ", 1)[-1])
+            if t and t[0] and t[1]:
+                e["teams"] = tuple(t)
+                break
+        if not e["teams"]:                         # 2026 titles read "Phoenix wins": take the two markets' labels
+            names = sorted({m.get("label") for m in mls if m.get("label")})
+            e["teams"] = tuple(names[:2]) if len(names) == 2 else None
+        exp = [T(m.get("start")) for m in e["mk"] if m.get("start")]
+        exp = max([x for x in exp if x] or [0]) or None    # Kalshi 'start' here is the market EXPIRY
+        e["start"] = true_start(starts or {}, lg, e["teams"], exp) if e["teams"] else None
         sels, res, last = {}, {}, {}
         if not e["teams"] or not e["start"]:
             e["sels"] = {}
@@ -185,7 +188,7 @@ def needed_snaps(ev, occ):
     need = set()
     for o in occ:
         lg = o["key"][1]
-        if lg not in SPORT:
+        if lg not in SPORT or (os.environ.get("SNAP_ORDER") == "B" and o["key"][0] != "VAL"):
             continue
         g = grid_up(o["t"])
         for dt in (0, 1800, 3600):
@@ -200,7 +203,7 @@ def needed_snaps(ev, occ):
 def mode_snap():
     import oddsapi_hist as OH
     cl, bk = r2()
-    ev = selections(load_markets(cl, bk))
+    ev = selections(load_markets(cl, bk), load_starts(cl, bk))
     occ, _ = occurrences(ev)
     need = sorted(needed_snaps(ev, occ), key=lambda x: (0 if x[1] >= T("2026-10-22T00:00:00Z") else 1, x[1]))
     if os.environ.get("SNAP_SPORTS"):      # Dec 15: parallel helper jobs take disjoint sports, newest first
@@ -413,7 +416,7 @@ def card(rs, label, k_tests=1):
 def mode_analyze():
     cl, bk = r2()
     ms = load_markets(cl, bk)
-    ev = selections(ms)
+    ev = selections(ms, load_starts(cl, bk))
     occ, by = occurrences(ev)
     # Stage 0 coverage
     cov = {}
@@ -611,6 +614,80 @@ def report(rows, occ):
           f"30-60m: {sum(1 for r in lead if r.get('pin') == 3600)}, not within 60m: {sum(1 for r in lead if not r.get('pin'))}")
 
 
+EVENTS_KEY = "research/oddsapi/events_index/{sport}.json.gz"
+
+
+def mode_events():
+    """Dec 15 fix: real game start times. Kalshi's stored 'start' is the market EXPIRY (about the game's end), which let
+    in-game trading count as pre-game money. One Odds API historical events call per sport per day (1 credit each)."""
+    import oddsapi_hist as OH
+    import urllib.parse
+    import urllib.request
+    cl, bk = r2()
+    bud = OH.Budget()
+    days = []
+    for a, b in (("2025-08-20", "2026-06-30"), ("2026-10-20", "2026-12-15")):
+        d = datetime.fromisoformat(a)
+        while d <= datetime.fromisoformat(b):
+            days.append(d)
+            d += timedelta(days=1)
+    for sport in SPORT.values():
+        key = EVENTS_KEY.format(sport=sport)
+        try:
+            idx = json.loads(gzip.decompress(cl.get_object(Bucket=bk, Key=key)["Body"].read()))
+        except Exception:
+            idx = {}
+        for d in days:
+            ds = d.strftime("%Y-%m-%d")
+            if ds in idx:
+                continue
+            ok, why = bud.ok(1)
+            if not ok:
+                print("STOP:", why)
+                break
+            q = urllib.parse.urlencode({"apiKey": os.environ["ODDS_API_KEY"], "date": ds + "T10:00:00Z"})
+            try:
+                with urllib.request.urlopen(f"{OH.API}/historical/sports/{sport}/events?{q}", timeout=60) as r:
+                    bud.spent += int(float(r.headers.get("x-requests-last") or 0))
+                    body = json.loads(r.read().decode())
+                idx[ds] = [[e.get("home_team"), e.get("away_team"), e.get("commence_time")] for e in body.get("data") or []]
+            except Exception as e:
+                idx[ds] = []
+        cl.put_object(Bucket=bk, Key=key, Body=gzip.compress(json.dumps(idx).encode()))
+        print(f"{sport}: {len(idx)} days indexed, {sum(len(v) for v in idx.values())} event rows")
+    print(f"EVENTS DONE: credits this run {bud.spent}, account remaining {bud.remaining}")
+
+
+def load_starts(cl, bk):
+    out = {}
+    for lg, sport in SPORT.items():
+        try:
+            idx = json.loads(gzip.decompress(cl.get_object(Bucket=bk, Key=EVENTS_KEY.format(sport=sport))["Body"].read()))
+        except Exception:
+            idx = {}
+        seen = {}
+        for rows in idx.values():
+            for h, a, c in rows:
+                if h and a and c:
+                    seen[(h, a, c)] = (h, a, T(c))
+        out[lg] = list(seen.values())
+    print("start index:", {k: len(v) for k, v in out.items()})
+    return out
+
+
+def true_start(starts, lg, teams, expiry):
+    """Odds API commence time for this Kalshi event: both teams match and it starts 0-8h before the market expiry."""
+    best = None
+    for h, a, c in starts.get(lg, []):
+        if c is None or expiry is None or not (0 <= expiry - c <= 8 * 3600):
+            continue
+        i0, i1 = LM.team_side(teams[0], (a, h), lg), LM.team_side(teams[1], (a, h), lg)
+        if i0 is not None and i1 is not None and i0 != i1:
+            if best is None or c > best:
+                best = c
+    return best
+
+
 def mode_debug():
     """Reader check (Dec 15): what start/close times do the stored markets carry vs their trade buckets?"""
     cl, bk = r2()
@@ -627,4 +704,4 @@ def mode_debug():
 
 
 if __name__ == "__main__":
-    {"snap": mode_snap, "analyze": mode_analyze, "debug": mode_debug}[os.environ.get("MODE", "analyze")]()
+    {"snap": mode_snap, "analyze": mode_analyze, "debug": mode_debug, "events": mode_events}[os.environ.get("MODE", "analyze")]()
