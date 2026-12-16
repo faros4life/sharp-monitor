@@ -1,19 +1,19 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 15, 10:27 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 48.
+Updated Tue Dec 15, 10:30 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 47.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 2843-2220 (-64.62u flat) | rule met: 1717-1325
+**Record:** 2844-2220 (-64.19u flat) | rule met: 1717-1325
 
-**Fade (paper, betting against the print):** 1954-2570 (-204.35u flat, after fees)
+**Fade (paper, betting against the print):** 1954-2571 (-205.35u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 15 10:20PM | NBA | Denver vs Portland: Total Points | total: NOT Over 234.5 points | kalshi | $44k | -100 | ✅ novig | ❌ | +0.0c |  | pending |
 | Dec 15 10:03PM | NBA | Denver Nuggets @ Portland Trail Blazers | spread: POR +2.5 (2.5) | novig | $42k | -106 | ✅ kalshi | ❌ | +0.0c |  | pending |
 | Dec 15 10:03PM | NBA | Denver Nuggets @ Portland Trail Blazers | moneyline: POR (0) | novig | $51k | +122 |  | ❌ | +1.0c |  | pending |
-| Dec 15 9:30PM | NBA | Denver Nuggets at Portland Trail Blazers | total: under 235 (235) | prophetx | $35k | -102 |  | ❌ | +1.0c | yes | pending |
+| Dec 15 9:30PM | NBA | Denver Nuggets at Portland Trail Blazers | total: under 235 (235) | prophetx | $35k | -102 |  | ❌ | +2.5c | yes | pending |
 | Dec 15 9:20PM | NHL | Washington Capitals @ Dallas Stars | spread: WSH +1.5 (-1.5) | novig | $27k | -233 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 15 8:40PM | NBA | New York Knicks @ New Orleans Pelicans | moneyline: NYK (0) | novig | $27k | -223 | ✅ kalshi |  | +0.0c | yes | pending |
 | Dec 15 8:40PM | NBA | Golden State vs Indiana | moneyline: Indiana | kalshi | $52k | -108 | ✅ novig |  | +1.0c |  | pending |
@@ -56,7 +56,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 15 12:18PM | NCAAF | Kennesaw St. vs Tulsa: Total Points | total: Over 52.5 points | kalshi | $26k | -104 |  | ❌ | +9.0c | yes | L |
 | Dec 15 12:18PM | NHL | Calgary vs Buffalo | moneyline: Buffalo | kalshi | $55k | -144 | ✅ novig |  | -2.0c |  | W |
 | Dec 15 12:03PM | NHL | Carolina vs Columbus: Spread | spread: NOT Carolina wins by over 1.5 goals | kalshi | $42k | -108 | ✅ novig |  | -1.0c |  | L |
-| Dec 15 11:58AM | NHL | Los Angeles Kings @ Detroit Red Wings | spread: DET +1.5 (1.5) | novig | $31k | -233 |  |  | +0.0c |  | pending |
+| Dec 15 11:58AM | NHL | Los Angeles Kings @ Detroit Red Wings | spread: DET +1.5 (1.5) | novig | $31k | -233 |  |  | +0.0c |  | W |
 | Dec 15 11:58AM | NCAAF | North Texas vs Buffalo: Spread | spread: North Texas wins by over 13.5 points | kalshi | $46k | +104 | ✅ novig |  | +3.0c | yes | pending |
 | Dec 15 11:58AM | NHL | Winnipeg vs St. Louis: Spread | spread: NOT St. Louis wins by over 1.5 goals | kalshi | $53k | -213 | ✅ novig |  | +2.0c |  | pending |
 | Dec 15 11:58AM | NHL | Tampa Bay vs Pittsburgh: Spread | spread: NOT Tampa Bay wins by over 1.5 goals | kalshi | $30k | -213 | ✅ novig |  | -1.0c |  | W |
