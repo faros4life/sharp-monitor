@@ -36,12 +36,17 @@ def main():
     for name, call in clients():
         trades, pages, complete = tb.px_all_trades(call)
         print(f"{name}: {len(trades)} trades over {pages} page(s), complete {complete}")
+        lo, hi = os.environ.get("PXF_FROM") or "2026-12-09", os.environ.get("PXF_TO") or "2026-12-15"
         for t in trades:
             blob = json.dumps(t).lower()
-            for tg in TARGETS:
-                if all(w in blob for w in tg.split("|")):
-                    found += 1
-                    lines.append(f"[{name}] match '{tg}':\n" + json.dumps(t, indent=1, sort_keys=True, default=str))
+            when = str(t.get("created_at") or t.get("updated_at") or "")[:10]
+            # Dec 16: trades carry no team names (only ids), so name matching found 0 - every trade in the date window
+            # is sent instead; the reader identifies the two bets by line, price and stake
+            if any(all(w in blob for w in tg.split("|")) for tg in TARGETS) or (lo <= when <= hi):
+                found += 1
+                lines.append(f"[{name}] {when}:\n" + json.dumps(t, indent=1, sort_keys=True, default=str))
+        if trades:
+            print(f"{name}: trade fields {sorted(trades[0].keys())}")
     print(f"matching trades: {found} (all fields sent privately)")
     body = ("PROPHETX SETTLED TRADES - every field as ProphetX returns it (read-only).\n"
             "Fee check: does a separate venue fee apply on top of 2% of winnings? Read 'fee' and 'profit' below.\n\n"
