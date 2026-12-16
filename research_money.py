@@ -91,9 +91,13 @@ def selections(ms, starts=None):
     for key, e in ev.items():
         lg = key[1]
         mls = [m for m in e["mk"] if m["kind"] == "moneyline"]
-        if lg == "TENNIS":
-            e["teams"], e["start"], e["sels"] = None, None, {}     # Dec 15: no reliable match start -> not testable
-            continue
+        if lg == "TENNIS":     # no reliable match start: H11 only, with a conservative cutoff (expiry - 8h), labelled
+            names = sorted({m.get("label") for m in mls if m.get("label")})
+            e["teams"] = tuple(names[:2]) if len(names) == 2 else None
+            exp = [T(m.get("start")) for m in e["mk"] if m.get("start")]
+            exp = max([x for x in exp if x] or [0]) or None
+            e["start"] = (exp - 8 * 3600) if exp else None
+            e["tennis_cutoff"] = True
         for m in mls:
             t = LM.split_teams((m.get("title") or "").replace(" Winner?", "").replace("?", "").split(": ", 1)[-1])
             if t and t[0] and t[1]:
@@ -139,6 +143,8 @@ def occurrences(ev):
     fam = lambda s: "ML" if s.startswith("ML") else ("SP" if s.startswith("SP") else ("SS" if s.startswith("SS") else "TOT"))
     stream = []
     for key, e in ev.items():
+        if e.get("tennis_cutoff"):
+            continue                       # tennis: H11 only (no reliable match start)
         for s, bs in (e.get("sels") or {}).items():
             for k, d in bs.items():
                 if d > 0:
@@ -505,6 +511,7 @@ def mode_analyze():
             r["res"] = None
     print(f"bet rows {len(rows)}, graded {sum(1 for r in rows if r.get('res') in ('W', 'L', 'P'))}")
     report(rows, occ)
+    h11(ev, cl, bk)
 
 
 def opp_before(by, o):
@@ -523,6 +530,78 @@ def first_per(rs, keyf):
         seen.add(k)
         out.append(r)
     return out
+
+
+def h11(ev, cl, bk):
+    """AMENDMENT 2 (Peter, Dec 15 21:37 ET, registered before any analysis output was read): "Money that appears top 1/3
+    3 days in a row, tennis and all leagues". Executed Kalshi money; a qualifying day = an ET day with at least one 15-min
+    burst at/above the rolling 2/3 rank of EARLIER bursts in the same league+market family (>= 200 earlier). Bet at the
+    first qualifying burst of the 3rd CONSECUTIVE qualifying day (also reported: 2 in a row; 3+ days not consecutive),
+    moneyline only, at Kalshi's own traded price after the taker fee, -150 or longer; graded on Kalshi's settlement;
+    econ CLV vs Pinnacle's same-market close where a close snapshot exists. Tennis uses a conservative cutoff
+    (market expiry - 8h) because no match start exists - labelled."""
+    stream = []
+    for key, e in ev.items():
+        for s, bs in (e.get("sels") or {}).items():
+            if not s.startswith("ML"):
+                continue
+            for k, d in bs.items():
+                if d > 0:
+                    stream.append((k, key, s, d))
+    stream.sort(key=lambda x: x[0])
+    hist, qual = {}, {}
+    for k, key, s, d in stream:
+        h = hist.setdefault(key[1], [])
+        if len(h) >= MIN_HIST and bisect.bisect_right(h, d) / len(h) >= 2 / 3:
+            qual.setdefault((key, s), []).append(k)
+        bisect.insort(h, d)
+    rows = []
+    for (key, s), ks in qual.items():
+        e = ev[key]
+        side = int(s[2])
+        days = {}
+        for k in sorted(ks):
+            dd = datetime.fromtimestamp(k, timezone.utc).astimezone(LM.ET).date()
+            days.setdefault(dd, k)
+        ds = sorted(days)
+        for need, consec, tag in ((2, True, "2 days in a row"), (3, True, "3 days in a row"), (3, False, "3+ days (any)")):
+            hit = None
+            for i in range(len(ds)):
+                if consec:
+                    if i >= need - 1 and all((ds[i - j] - ds[i - j - 1]).days == 1 for j in range(need - 1)):
+                        hit = ds[i]
+                        break
+                elif i >= need - 1:
+                    hit = ds[i]
+                    break
+            if not hit:
+                continue
+            k = days[hit]
+            kp = e.get("kpx") or {}
+            lp = kp.get((s, k))
+            if lp is None and kp.get((f"ML{1 - side}", k)) is not None:
+                lp = 1 - kp[(f"ML{1 - side}", k)]
+            if lp is None or not (0.02 < lp < 0.98):
+                continue
+            dec = after_fee(1 / lp, "kalshi")
+            if dec is None or dec < ML_MIN_DEC:
+                continue
+            res = (e.get("ml_res") or {}).get(side)
+            clv = None
+            if key[1] in SPORT and not e.get("tennis_cutoff"):
+                xc, names = match_event(snap(cl, bk, SPORT[key[1]], int((e["start"] - 300) // 600 * 600)), e, key[1])
+                if xc:
+                    cf = fair(xc, "h2h", names[side], None)
+                    clv = dec * cf - 1 if cf else None
+            rows.append({"per": key[0], "lg": key[1], "tag": tag, "t": k + BUCKET, "game": f"{key[0]}|{key[2]}",
+                         "sel": s, "dec": dec, "res": res, "clv": clv})
+    print("\nH11 (AMENDMENT 2) MONEY IN ITS LEAGUE'S TOP THIRD ON CONSECUTIVE DAYS - Kalshi moneyline, Kalshi price after fee, -150 or longer")
+    for tag in ("2 days in a row", "3 days in a row", "3+ days (any)"):
+        for lg in ("NFL", "NCAAF", "NBA", "NHL", "NCAAB", "TENNIS"):
+            for per, lab in (("DISC", "2025-26"), ("VAL", "2026 validation")):
+                rs = [r for r in rows if r["tag"] == tag and r["lg"] == lg and r["per"] == per]
+                if rs:
+                    print("   " + card(rs, f"{tag:16s} {lg:6s} {lab}{' (tennis: expiry-8h cutoff)' if lg == 'TENNIS' else ''}", 36))
 
 
 def report(rows, occ):

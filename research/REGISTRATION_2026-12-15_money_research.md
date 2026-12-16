@@ -76,3 +76,12 @@ walk-forward, Pinnacle reversal, MLB stale totals, tennis stale ML, CBB ML->spre
   share of occurrences that come AFTER Pinnacle already moved (descriptive; not a betting rule on its own).
 - Novig executed trades exist only from Dec 11 2026: exploratory, reported separately, never used to choose rules.
 - Credits approved: 450-650K (Peter 09:45). Spend tracked per stage; 1M reserve floor enforced by oddsapi_hist.
+
+## Amendment 2 (Dec 15 21:40 ET, before any corrected analysis output exists) - Peter 21:37: "Money that appears top 1/3 3 days in a row, tennis and all leagues"
+H11: executed Kalshi moneyline money. Qualifying ET day = at least one 15-min burst at/above the rolling 2/3 rank of EARLIER
+bursts in the same league + market family (>= 200 earlier). Bet at the first qualifying burst of the 3rd CONSECUTIVE qualifying
+day; also reported: 2 days in a row, 3+ days not consecutive. Kalshi's own traded price after the taker fee, -150 or longer,
+graded on Kalshi settlement, econ CLV vs Pinnacle close where available. 36 cells (3 rules x 6 leagues x 2 periods), Holm k=36.
+Tennis: no match start exists, so a conservative cutoff (market expiry - 8h) is used and labelled; tennis stays out of H1-H10.
+Also fixed before running (Dec 15 21:05): real game start from Odds API events (Kalshi 'start' = market expiry let in-game
+money count as pre-game - the first analysis run is VOID), 2026 team labels.
