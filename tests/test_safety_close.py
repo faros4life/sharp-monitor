@@ -151,7 +151,16 @@ mb = inspect.getsource(ex.main)
 ck("board checks LIVEKEYS for an existing order", "lk in LIVEKEYS" in mb)
 ck("board checks same_bet across lanes", "same_bet(lk, k)" in mb)
 ck("board checks opp_bet for the other side", "opp_bet(lk, k)" in mb)
-ck("board checks Peter's manual positions", "MANUAL_HELD" in mb)
+# Dec 16: the guard moved behind manual_hold(lk) on Dec 7 (exact key, then the same team-name match as same_bet), so the
+# literal "MANUAL_HELD" left main. Checked by call AND by behaviour - it must still refuse Peter's own play and its spellings.
+ck("board checks Peter's manual positions", "manual_hold(lk)" in mb)
+_saved = dict(ex.MANUAL_HELD)
+ex.MANUAL_HELD.clear()
+ex.MANUAL_HELD[K] = "duplicate"
+ck("manual_hold refuses the exact held play", ex.manual_hold(K) == "duplicate")
+ck("manual_hold refuses nothing that is not held", ex.manual_hold(None) is None)
+ex.MANUAL_HELD.clear()
+ex.MANUAL_HELD.update(_saved)
 ck("derive_key is the canonical key for board plays", "derive_key(p) or p[\"play_key\"]" in mb)
 
 # ======================================================== 5. Board v3 controls, together

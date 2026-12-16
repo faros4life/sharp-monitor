@@ -10,6 +10,11 @@ on:
 permissions:
   contents: read
 
+# It reads the live switch (to report uptime), so like every non-executor workflow that does, it runs one at a time.
+concurrency:
+  group: lane-uptime
+  cancel-in-progress: false
+
 jobs:
   report:
     runs-on: ubuntu-latest
