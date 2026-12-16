@@ -160,7 +160,7 @@ SRC = __import__("inspect").getsource(ex.live_order)
 # handler that voids the write-ahead intent and refuses.
 SRC_OTHER = __import__("inspect").getsource(ex.live_order_other)
 ok("the ledger call on the NON-ProphetX path is inside a handler, in live_order_other",
-   '_unit_ledger_guard(r, "live_order_other", book)' in SRC_OTHER
+   '_unit_ledger_guard(r, "live_order_other", book, stake=stake)' in SRC_OTHER   # Dec 16: reserves the order's own stake
    and "ledger_refusal(r, _lex, book)" in SRC_OTHER)
 ok("the ledger call on the ProphetX path is inside the handler too",
    SRC.count("ledger_refusal(r, _lex") == 1, SRC.count("ledger_refusal(r, _lex"))
