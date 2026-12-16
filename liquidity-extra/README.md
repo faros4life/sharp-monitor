@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 15, 8:10 PM ET. This run: 0 new, 1 not confirmed, 0 pending. Open alerts: 21.
+Updated Tue Dec 15, 8:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 21.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -19,7 +19,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 15 6:00PM | NCAAB | Sam Houston vs Omaha | moneyline: Sam Houston | kalshi | $38k | -245 | ✅ novig | ✅ | +2.0c |  | pending |
 | Dec 15 5:30PM | NCAAB | Stony Brook vs Ohio St.: Spread | spread: NOT Ohio St. wins by over 20.5 points | kalshi | $46k | -127 |  |  | +0.0c |  | L |
 | Dec 15 4:20PM | NCAAB | Siena vs Monmouth: Spread | spread: Siena wins by over 6.5 points | kalshi | $65k | -122 |  | ✅ | -2.0c |  | L |
-| Dec 15 3:00PM | NCAAB | Clemson vs South Carolina | moneyline: South Carolina | kalshi | $25k | -163 | ✅ novig,prophetx | ❌ | +1.0c |  | pending |
+| Dec 15 3:00PM | NCAAB | Clemson vs South Carolina | moneyline: South Carolina | kalshi | $25k | -163 | ✅ novig,prophetx | ❌ | +2.0c |  | pending |
 | Dec 15 11:20AM | NCAAB | Pacific vs New Mexico St. | moneyline: New Mexico St. | kalshi | $33k | -122 |  |  | +3.0c |  | pending |
 | Dec 15 9:30AM | NCAAB | Drake vs Evansville | moneyline: Drake | kalshi | $50k | -156 |  |  | +0.0c |  | pending |
 | Dec 15 8:50AM | NCAAB | Milwaukee vs Little Rock | moneyline: Little Rock | kalshi | $27k | -170 |  |  | +1.0c |  | pending |
