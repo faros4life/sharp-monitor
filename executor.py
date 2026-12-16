@@ -2483,6 +2483,23 @@ def hr_snap_better(am):
 BM1_DECISIONS = "health/bm1_decisions.json"
 
 
+BM1_DEC_PENDING = {}   # Dec 16: BM1 decision lines whose write failed - retried at the end of the run, never inline
+
+
+def _bm1_decision_write(new):
+    """Merge {key: line} into the BM1 decision file. True only on a confirmed write."""
+    cur, why_r = registry.read_json(BM1_DECISIONS)
+    if cur is None and why_r != "http 404":
+        return False                       # unreadable: never write over what we cannot see
+    items = (cur or {}).get("items") if isinstance((cur or {}).get("items"), dict) else {}
+    items.update(new)
+    if len(items) > 300:
+        for old in sorted(items, key=lambda x: items[x].get("utc", ""))[:len(items) - 300]:
+            items.pop(old, None)
+    return registry.put_json(BM1_DECISIONS, {"items": items, "updated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")},
+                             "BM1 decision")
+
+
 def bm1_decision(p, kind, why=""):
     """Dec 14 (Peter: every BM1 alert ends in a play or a recorded valid reason; Muse's ruling): one line per BM1 outcome that
     leaves NO order behind (manual / none / held), written at decision time to the private registry. Game, side, kind and the
@@ -2491,16 +2508,12 @@ def bm1_decision(p, kind, why=""):
         k = derive_key(p)
         if not k or not registry.enabled():
             return False
-        cur, why_r = registry.read_json(BM1_DECISIONS)
-        if cur is None and why_r != "http 404":
-            return False                       # unreadable: never write over what we cannot see
-        items = (cur or {}).get("items") if isinstance((cur or {}).get("items"), dict) else {}
         now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-        items[k] = {"kind": kind, "why": str(why or "")[:140], "utc": now, "start_utc": p.get("start_utc") or ""}
-        if len(items) > 300:
-            for old in sorted(items, key=lambda x: items[x].get("utc", ""))[:len(items) - 300]:
-                items.pop(old, None)
-        return registry.put_json(BM1_DECISIONS, {"items": items, "updated_utc": now}, "BM1 decision")
+        line = {"kind": kind, "why": str(why or "")[:140], "utc": now, "start_utc": p.get("start_utc") or ""}
+        if _bm1_decision_write({k: line}):
+            return True
+        BM1_DEC_PENDING[k] = line          # Dec 16: retried at the end of the run (lane_decisions_record)
+        return False
     except Exception:
         return False
 
@@ -2549,19 +2562,39 @@ def lane_decisions_record(results, now=None):
             k = f"{lane}|{p.get('alert_utc') or ''}|{p.get('game') or ''}|{p.get('bet') or ''}"
             new[k] = {"lane": lane, "kind": kind, "why": why[:140], "utc": ts, "alert_utc": p.get("alert_utc") or "",
                       "start_utc": p.get("start_utc") or "", "game": p.get("game") or "", "bet": p.get("bet") or ""}
-        if not new:
-            return True
-        cur, why_r = registry.read_json(LANE_DECISIONS)
-        if cur is None and why_r != "http 404":
-            return False                       # unreadable: never write over what we cannot see
-        items = (cur or {}).get("items") if isinstance((cur or {}).get("items"), dict) else {}
-        items.update(new)
-        if len(items) > 1500:
-            for old in sorted(items, key=lambda x: items[x].get("utc", ""))[:len(items) - 1500]:
-                items.pop(old, None)
-        return registry.put_json(LANE_DECISIONS, {"items": items, "updated_utc": ts}, "lane decisions")
+        ok = True
+        if new:
+            ok = False
+            # Dec 16 (Peter: failed decision writes retried automatically): re-read and merge each attempt, so a lost race
+            # or a brief registry outage costs a few seconds after the orders, never the record. Runs after every order.
+            for wait in DECISION_RETRY_S:
+                if wait:
+                    time.sleep(wait)
+                cur, why_r = registry.read_json(LANE_DECISIONS)
+                if cur is None and why_r != "http 404":
+                    continue                   # unreadable: never write over what we cannot see - try again
+                items = (cur or {}).get("items") if isinstance((cur or {}).get("items"), dict) else {}
+                items.update(new)
+                if len(items) > 1500:
+                    for old in sorted(items, key=lambda x: items[x].get("utc", ""))[:len(items) - 1500]:
+                        items.pop(old, None)
+                if registry.put_json(LANE_DECISIONS, {"items": items, "updated_utc": ts}, "lane decisions"):
+                    ok = True
+                    break
+        if BM1_DEC_PENDING:                    # BM1 lines that failed inline get the same retries here
+            for wait in DECISION_RETRY_S:
+                if wait:
+                    time.sleep(wait)
+                if _bm1_decision_write(dict(BM1_DEC_PENDING)):
+                    BM1_DEC_PENDING.clear()
+                    break
+            ok = ok and not BM1_DEC_PENDING
+        return ok
     except Exception:
         return False
+
+
+DECISION_RETRY_S = (0, 2, 5, 10, 20)   # 5 attempts over ~37 s, all after the run's orders
 
 
 def bm1_alert(p, kind, why="", r=None, status=None):

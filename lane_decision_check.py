@@ -60,6 +60,14 @@ def triggers():
             out.append(("12k", x.get("alerted_utc"), x.get("game"), None, x.get("start_utc")))
     except Exception as e:
         print(f"lane decision check: Board/12K triggers unreadable ({type(e).__name__}) - those lanes NOT judged")
+    try:   # Dec 16: BM1 flags handed to the bot (its own decision file, keyed like bm1_decision_check)
+        import bm1_decision_check as bdc
+        for line in open("board_move_plays.jsonl"):
+            r = json.loads(line) if line.strip() else {}
+            if r.get("status") == "to_bot":
+                out.append(("bm1", r.get("utc"), r.get("game"), r.get("bet"), r.get("start_utc"), bdc.flag_key(r)))
+    except (OSError, ValueError) as e:
+        print(f"lane decision check: BM1 flags unreadable ({type(e).__name__}) - BM1 NOT judged")
     return out
 
 
@@ -82,7 +90,11 @@ def unexplained(trigs, decisions, order_keys, now, since):
             continue
         seen.add(key)
         judged += 1
-        if lane == "hr1":
+        if lane == "bm1":
+            k = t[5]
+            if k in (BM1_ITEMS or {}) or any(str(k).lower() in o for o in okeys):
+                continue
+        elif lane == "hr1":
             a = t[5]
             if a.get("hr1_pushed") or a.get("hr1_verify_status") or a.get("hr1_verify_why") or a.get("hr1_would_flag"):
                 continue
@@ -98,16 +110,33 @@ def unexplained(trigs, decisions, order_keys, now, since):
     return bad, judged
 
 
+BM1_ITEMS = {}    # health/bm1_decisions.json items, loaded by snapshot()
 WINDOW_MIN = 15   # an executor run every ~5 min: a qualifying trigger with no outcome 15 min after its alert is missed
 
 
-def pregame_missed(trigs, decisions, order_keys, now, since, window_min=WINDOW_MIN):
-    """Dec 16 (Peter: alert immediately, before the game): qualifying triggers alerted >= window_min ago whose game has NOT
-    started, with no order and no recorded outcome. Same evidence rules as the 2-hourly audit (unexplained)."""
+CYCLE_LAG_S = 180   # the alert must be committed before a run can see it: a run counts only if it STARTED 3+ min after it
+
+
+def due(a_t, now, runs, window_min=WINDOW_MIN):
+    """A trigger is due once ONE executor run that started CYCLE_LAG_S+ after it has COMPLETED (it had its chance and left
+    no outcome) - or window_min after the alert if no such run is known. Dropped/cancelled runs never count."""
+    if a_t <= now - timedelta(minutes=window_min):
+        return True
+    for r in runs or []:
+        c = iso(r.get("createdAt") or r.get("created_at"))
+        if (r.get("status") == "completed" and r.get("conclusion") == "success" and c
+                and c >= a_t + timedelta(seconds=CYCLE_LAG_S)):
+            return True
+    return False
+
+
+def pregame_missed(trigs, decisions, order_keys, now, since, window_min=WINDOW_MIN, runs=None):
+    """Dec 16 (Peter: alert immediately, before the game): qualifying triggers whose game has NOT started, due (see due()),
+    with no order and no recorded outcome. Same evidence rules as the 2-hourly audit (unexplained)."""
     pre = []
     for t in trigs:
         st, a_t = iso(t[4]), iso(t[1])
-        if st and a_t and st > now and a_t <= now - timedelta(minutes=window_min):
+        if st and a_t and st > now and due(a_t, now, runs, window_min):
             # unexplained() judges started games only - present this one as if it had started, keeping its key
             pre.append(t[:4] + (iso_str(now - timedelta(minutes=GRACE_MIN + 1)),) + t[5:])
     bad, _ = unexplained(pre, decisions, order_keys, now, since)
@@ -127,6 +156,11 @@ def snapshot(now):
     if rows is None or (dec is None and why != "http 404"):
         return None
     items = (dec or {}).get("items") or {}
+    bdec, bwhy = registry.read_json("health/bm1_decisions.json")
+    if bdec is None and bwhy != "http 404":
+        return None
+    BM1_ITEMS.clear()
+    BM1_ITEMS.update((bdec or {}).get("items") or {})
     first = min((iso(d.get("utc")) for d in items.values() if iso(d.get("utc"))), default=None)
     since = max(first or now, now - timedelta(hours=LOOKBACK_H))
     return triggers(), items, [json.dumps(o).lower() for o in rows], since
@@ -140,25 +174,22 @@ def main():
         t, n = ex.tg_push("TEST - missed-trigger alerts", "TEST: the missed-trigger / no-outcome alert path. No real problem.")
         print(f"lane decision check TEST: Telegram delivered {t}, ntfy delivered {n}")
         return 0 if t else 1
-    dec, why = registry.read_json(DECISIONS)
-    rows = registry.rows()
-    if rows is None or (dec is None and why != "http 404"):
-        print(f"lane decision check: store unreadable ({why}) - nothing judged")
+    snap = snapshot(now)
+    if snap is None:
+        print("lane decision check: store unreadable - nothing judged")
         return 1
-    items = (dec or {}).get("items") or {}
-    first = min((iso(d.get("utc")) for d in items.values() if iso(d.get("utc"))), default=None)
-    since = max(first or now, now - timedelta(hours=LOOKBACK_H))   # judge only what happened after logging began
-    bad, judged = unexplained(triggers(), items, [json.dumps(o).lower() for o in rows], now, since)
+    trigs, items, okeys, since = snap
+    bad, judged = unexplained(trigs, items, okeys, now, since)
     prev, _w = registry.read_json(OUT)
     told = set((prev or {}).get("told") or [])
     kid = lambda b: f"{b['lane']}|{b['alert_utc']}|{b['game']}"
     new = [b for b in bad if kid(b) not in told]
-    print(f"lane decision check: {len(items)} decisions on record (since {since:%Y-%m-%d %H:%M}Z), {judged} triggers judged, "
+    print(f"lane decision check: {len(items)} lane + {len(BM1_ITEMS)} BM1 decisions on record (since {since:%Y-%m-%d %H:%M}Z), {judged} triggers judged, "
           f"{len(bad)} unexplained ({len(new)} new)")
     if new:
         try:
             import executor as ex
-            nm = {"rules": "LANE 1", "board": "BOARD V4", "12k": "12K", "hr1": "HR1"}
+            nm = {"rules": "LANE 1", "board": "BOARD V4", "12k": "12K", "hr1": "HR1", "bm1": "BM1"}
             _d = ex.tg_push(f"{len(new)} TRIGGER(S) WITH NO RECORDED OUTCOME",
                        f"{len(new)} TRIGGER(S) WITH NO RECORDED OUTCOME - no order and no reason on record:\n"
                        + "\n".join(f"{nm.get(b['lane'], b['lane'])}: {b['game']}" + (f" | {b['bet']}" if b.get('bet') else "")
