@@ -45,3 +45,10 @@ executable price, not at Pinnacle.
 Pinnacle no-vig move >= 3pp within 10 min in the final 3h before start (proxy for news). Measure
 minutes until Hard Rock / Novig / Kalshi move half the distance; bet the lagging book at its stale
 price if still available at trigger + 1 min. Report lag distribution and ROI.
+
+## Amendment A1 (Dec 16, before any #9/#10/#1 result was seen) - data windows
+- #9 / #10: no NCAAB spreads are stored for 2025-26. DISCOVERY = 2024-25 (Pinnacle 10-min history, Nov 15 - Apr 7),
+  VALIDATION = 2026-10-23 .. 2026-12-14. #10 bets at Pinnacle's price at the trigger snapshot and, separately, at the best
+  retail price on the same number when posted.
+- #1: priced on the money-research 15-min Kalshi buckets (bucket last price), pre-game only; cells with |edge| < 1.5c a
+  contract are flagged as needing an exact per-trade re-pull before belief. Cells split by market family (ML / spread+total).
