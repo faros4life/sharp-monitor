@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 16, 6:31 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 36.
+Updated Wed Dec 16, 6:35 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 36.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,8 +10,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 16 6:25AM | NBA | Golden State Warriors @ Indiana Pacers | moneyline: IND (0) | novig | $26k | -108 | ✅ kalshi |  | +0.0c |  | pending |
-| Dec 16 5:21AM | NHL | New York R vs Philadelphia: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $28k | -127 | ✅ novig |  | +0.0c |  | pending |
+| Dec 16 6:25AM | NBA | Golden State Warriors @ Indiana Pacers | moneyline: IND (0) | novig | $26k | -108 | ✅ kalshi |  | +0.0c | yes | pending |
+| Dec 16 5:21AM | NHL | New York R vs Philadelphia: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $28k | -127 | ✅ novig |  | +1.0c |  | pending |
 | Dec 16 3:35AM | NBA | Sacramento Kings @ Oklahoma City Thunder | moneyline: OKC (0) | novig | $48k | -545 | ✅ kalshi | ❌ | +0.5c | yes | pending |
 | Dec 16 3:25AM | NBA | Los Angeles Clippers @ Charlotte Hornets | moneyline: CHA (0) | novig | $30k | -138 | ✅ kalshi |  | +0.0c | yes | pending |
 | Dec 16 3:25AM | NBA | Cleveland Cavaliers @ Orlando Magic | moneyline: ORL (0) | novig | $38k | -147 | ✅ kalshi |  | +0.0c | yes | pending |
