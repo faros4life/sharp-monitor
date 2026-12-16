@@ -81,6 +81,12 @@ def sweep(store, rows, exclude_cid=None, write=True, attempts=3):
         legs = list(state.get("legs") or [])
         have_ids = {str(l.get("order_id")) for l in legs} | set(state.get(EXCLUDED) or [])
         have_cids = {(_book_of(l), str(l.get("intent_cid"))) for l in legs if l.get("intent_cid")}
+        # Dec 16 (Peter, "fix"): a reservation that was DISPATCHED records the venue's order id in claimed_by, but its
+        # order_id is the ledger's own path|play id. The sweep looked only at order_id and intent_cid, so the same Novig
+        # order was added a second time ("sweep|novig|<id>") - Calgary/Buffalo, Denver/Portland - and a play read twice
+        # its real exposure, refusing a legitimate remainder. An order is now also represented by the leg that claimed it.
+        have_claimed = {(_book_of(l), str(l.get("claimed_by"))) for l in legs
+                        if l.get("claimed_by") and str(l.get("claimed_by")) != "sweep"}
         refused = set(state.get(REFUSED) or [])
         counts = {"rows": len(rows or []), "legs": len(cand), "unkeyable": len(unreadable),
                   "never_submitted": 0, "represented_by_order_id": 0,
@@ -100,6 +106,9 @@ def sweep(store, rows, exclude_cid=None, write=True, attempts=3):
                 continue
             if cid and (book, cid) in have_cids:
                 counts["represented_by_client_id"] += 1
+                continue
+            if oid and (book, oid) in have_claimed:
+                counts["represented_by_claim"] = counts.get("represented_by_claim", 0) + 1
                 continue
             if cid and cid in refused:
                 counts["refused_unsent"] += 1
