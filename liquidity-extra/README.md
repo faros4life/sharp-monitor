@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 15, 9:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 17.
+Updated Tue Dec 15, 9:30 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 16.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 851-482 (-24.35u flat) | rule met: 229-140
+**Record:** 851-483 (-25.35u flat) | rule met: 229-141
 
-**Fade (paper, betting against the print):** 457-816 (+36.00u flat, after fees)
+**Fade (paper, betting against the print):** 458-816 (+37.09u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -14,7 +14,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 15 6:50PM | NCAAB | Campbell vs Duke: Spread | spread: NOT Duke wins by over 32.5 points | kalshi | $29k | -127 |  | ✅ | +0.0c |  | W |
 | Dec 15 6:20PM | NCAAB | Campbell vs Duke: Point Total | total: NOT Over 150.5 points | kalshi | $29k | -113 |  |  | +1.0c |  | W |
 | Dec 15 6:10PM | NCAAB | North Carolina @ North Carolina State | moneyline: NCSU (0) | novig | $25k | -122 |  | ❌ | -0.5c | yes | pending |
-| Dec 15 6:10PM | NCAAB | NC St. vs North Carolina | moneyline: NC St. | kalshi | $65k | -122 | ✅ prophetx | ✅ | +0.0c | yes | pending |
+| Dec 15 6:10PM | NCAAB | NC St. vs North Carolina | moneyline: NC St. | kalshi | $65k | -122 | ✅ prophetx | ✅ | +0.0c | yes | L |
 | Dec 15 6:00PM | NCAAB | Delaware @ Duquesne | moneyline: DUQ (0) | novig | $28k | -344 | ✅ kalshi,prophetx | ✅ | -0.5c |  | pending |
 | Dec 15 6:00PM | NCAAB | Sam Houston vs Omaha | moneyline: Sam Houston | kalshi | $38k | -245 | ✅ novig | ✅ | +2.0c |  | pending |
 | Dec 15 5:30PM | NCAAB | Stony Brook vs Ohio St.: Spread | spread: NOT Ohio St. wins by over 20.5 points | kalshi | $46k | -127 |  |  | +0.0c |  | L |
