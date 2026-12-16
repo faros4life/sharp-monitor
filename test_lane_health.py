@@ -13,6 +13,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import board_move as bm
 import executor as ex
 import feed_watch as fw
+import os
+os.environ["HR1_PAUSED"] = "0"   # Dec 16: these scenarios test a LIVE HR1; the paused state is tested at the end
 import lane_health as lh
 import registry as rg
 
@@ -392,5 +394,10 @@ wf = open(".github/workflows/feed-watch.yml").read()
 ok("the monitor job loops every 5 minutes (FW_LOOP_MIN) inside a long timeout", "FW_LOOP_MIN" in wf
    and "timeout-minutes: 345" in wf and "time.sleep(max(30.0, 300 - (time.time() - t0)))" in open("feed_watch.py").read())
 
+# Dec 16: HR1 is paused by default (HR1_PAUSED, Peter Dec 15) - it must read OFF with the reason, never VERIFIED WORKING
+os.environ["HR1_PAUSED"] = "1"
+_hp = lh.assess_all(good(), NOW)["HR1"]
+ok("HR1 paused: OFF with the pause named, not VERIFIED WORKING", _hp["state"] == "OFF" and "paused" in (_hp.get("why_off") or ""))
+os.environ["HR1_PAUSED"] = "0"
 print(f"\n{len(OK)} passed, {len(BAD)} failed")
 sys.exit(1 if BAD else 0)

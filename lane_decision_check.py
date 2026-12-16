@@ -1,0 +1,135 @@
+"""Dec 16 (Peter: "We need every qualifying trigger accounted for"; open since Dec 14). The BM1 no-silent-no-plays check,
+extended to Lane 1, Board V4, 12K and HR1. Daily: every qualifying trigger whose game started 30+ minutes ago (within 72h,
+and after decision logging began) must carry an outcome:
+
+  Lane 1 / Board V4 / 12K  a decision line the executor wrote at decision time (health/lane_decisions.json: placed,
+                           rested, refused, skip, held, not_live, would_place), or an order in the private registry
+  HR1 (manual only)        the alert's own record of what happened to it: pushed to Peter, or a verify status / reason
+
+A trigger with neither is UNEXPLAINED - a defect until explained - and goes to Telegram. Qualifying = the same rules the
+lane-health counts use (lane_watch.qualifying_today). Game, bet and outcome only; no money."""
+import json
+import os
+import sys
+from datetime import datetime, timedelta, timezone
+
+OUT = "health/lane_unexplained.json"
+DECISIONS = "health/lane_decisions.json"
+GRACE_MIN = 30
+LOOKBACK_H = 72
+
+
+def iso(x):
+    try:
+        d = datetime.fromisoformat(str(x or "").replace("Z", "+00:00"))
+        return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+    except Exception:
+        return None
+
+
+def _load(path, key=None):
+    try:
+        d = json.load(open(path))
+    except (OSError, ValueError):
+        return None
+    return d.get(key) if (key and isinstance(d, dict)) else d
+
+
+def triggers():
+    """[(lane, alert_utc, game, bet, start_utc)] - every qualifying trigger the lanes saw, by the lane-health rules."""
+    import agree_rules as ar
+    out = []
+    al = _load("alerts.json", "alerts") or []
+    for a in al:
+        if a.get("sent_to_phone") and ar.phase1(a, True)[0]:
+            out.append(("rules", a.get("alert_utc"), a.get("game"), a.get("bet"), a.get("start_utc")))
+        if ar.hr1(a)[0]:
+            out.append(("hr1", a.get("alert_utc"), a.get("game"), a.get("bet"), a.get("start_utc"), a))
+    try:
+        import executor as ex
+        import board_build as bb
+        feed = {f"{a.get('key')}|{a.get('alerted_utc')}": a for a in bb.load()}
+        calls = (_load("board/calls.json") or {}).get("calls") or {}
+        for k, e in calls.items():
+            x = feed.get(k)
+            if e.get("call") == "PLAY" and x and ex.board_v4(x)[0]:
+                out.append(("board", x.get("alerted_utc"), x.get("game"), None, x.get("start_utc")))
+        import k12_signal as K
+        for t in K.triggers():
+            x = t["x"]
+            out.append(("12k", x.get("alerted_utc"), x.get("game"), None, x.get("start_utc")))
+    except Exception as e:
+        print(f"lane decision check: Board/12K triggers unreadable ({type(e).__name__}) - those lanes NOT judged")
+    return out
+
+
+def unexplained(trigs, decisions, order_keys, now, since):
+    """Triggers judged (started GRACE_MIN+ ago, within LOOKBACK_H, at/after `since`) with no outcome on record."""
+    by = {}
+    for d in decisions.values():
+        by.setdefault((d.get("lane"), d.get("game")), []).append(d)
+    okeys = [str(k).lower() for k in order_keys]
+    bad, seen, judged = [], set(), 0
+    for t in trigs:
+        lane, at, game, bet, start = t[:5]
+        st, a_t = iso(start), iso(at)
+        if not st or not a_t or st > now - timedelta(minutes=GRACE_MIN) or st < now - timedelta(hours=LOOKBACK_H):
+            continue
+        if a_t < since:
+            continue
+        key = (lane, at, game)
+        if key in seen:
+            continue
+        seen.add(key)
+        judged += 1
+        if lane == "hr1":
+            a = t[5]
+            if a.get("hr1_pushed") or a.get("hr1_verify_status") or a.get("hr1_verify_why") or a.get("hr1_would_flag"):
+                continue
+        else:
+            ds = by.get((lane, game)) or []
+            # 12K's play alert time is its trigger time (k12_trigger_utc) - matched on the game for 12K, exact time else
+            if any(d.get("alert_utc") == at for d in ds) or (lane == "12k" and ds):
+                continue
+            g = str(game or "").lower()
+            if g and any(g in o for o in okeys):
+                continue
+        bad.append({"lane": lane, "alert_utc": at, "game": game, "bet": bet, "start_utc": start})
+    return bad, judged
+
+
+def main():
+    import registry
+    now = datetime.now(timezone.utc)
+    dec, why = registry.read_json(DECISIONS)
+    rows = registry.rows()
+    if rows is None or (dec is None and why != "http 404"):
+        print(f"lane decision check: store unreadable ({why}) - nothing judged")
+        return 1
+    items = (dec or {}).get("items") or {}
+    first = min((iso(d.get("utc")) for d in items.values() if iso(d.get("utc"))), default=None)
+    since = max(first or now, now - timedelta(hours=LOOKBACK_H))   # judge only what happened after logging began
+    bad, judged = unexplained(triggers(), items, [json.dumps(o).lower() for o in rows], now, since)
+    prev, _w = registry.read_json(OUT)
+    told = set((prev or {}).get("told") or [])
+    kid = lambda b: f"{b['lane']}|{b['alert_utc']}|{b['game']}"
+    new = [b for b in bad if kid(b) not in told]
+    print(f"lane decision check: {len(items)} decisions on record (since {since:%Y-%m-%d %H:%M}Z), {judged} triggers judged, "
+          f"{len(bad)} unexplained ({len(new)} new)")
+    if new:
+        try:
+            import executor as ex
+            nm = {"rules": "LANE 1", "board": "BOARD V4", "12k": "12K", "hr1": "HR1"}
+            ex.tg_push(f"{len(new)} TRIGGER(S) WITH NO RECORDED OUTCOME",
+                       f"{len(new)} TRIGGER(S) WITH NO RECORDED OUTCOME - no order and no reason on record:\n"
+                       + "\n".join(f"{nm.get(b['lane'], b['lane'])}: {b['game']}" + (f" | {b['bet']}" if b.get('bet') else "")
+                                   for b in new[:10]) + "\nA defect until explained.")
+        except Exception as e:
+            print(f"lane decision check: notify failed ({type(e).__name__})")
+    registry.put_json(OUT, {"unexplained": bad, "told": sorted(told | {kid(b) for b in bad}),
+                            "checked_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ")}, "lane unexplained triggers")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

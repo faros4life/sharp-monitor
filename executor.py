@@ -2505,6 +2505,65 @@ def bm1_decision(p, kind, why=""):
         return False
 
 
+LANE_DECISIONS = "health/lane_decisions.json"
+DECISION_LANES = ("rules", "board", "12k", "r1", "dogs", "ncs")   # BM1 keeps its own file (bm1_decision); the manual Hard Rock lane is judged from its alert rows
+
+
+def lane_decision_kind(r):
+    """(kind, why) for one executor result: placed / rested / refused / skip / held / would_place (dry or not live)."""
+    lv = r.get("live") or {}
+    o, rs = lv.get("order") or {}, lv.get("rest") or {}
+    if o.get("status") == "placed":
+        return "placed", f"order {o.get('order_id') or ''}".strip()
+    if rs.get("status") == "placed":
+        return "rested", "resting bid placed"
+    if o.get("status") and o.get("status") != "dry":
+        return "refused", f"{o.get('status')}: {o.get('reason') or ''}"
+    if rs.get("status") and rs.get("status") != "dry":
+        return "refused", f"rest {rs.get('status')}: {rs.get('reason') or ''}"
+    if r.get("verdict") == "HELD":
+        return "held", str(r.get("reason") or "")
+    if r.get("verdict") == "SKIP":
+        return "skip", str(r.get("reason") or "")
+    if lv and not lv.get("go"):
+        return "not_live", "; ".join(str(w) for w in (lv.get("why") or []))
+    return "would_place", "dry run / no live path"
+
+
+def lane_decisions_record(results, now=None):
+    """Dec 16 (Peter: "every qualifying trigger accounted for"): ONE registry write per run with the outcome of every
+    Lane 1 / R1 / Board / 12K / Dogs / NCS play this run evaluated - the same no-silent-no-plays record BM1 has had since
+    Dec 14. Keyed lane|alert_utc|game|bet; the newest outcome wins. Game, bet, outcome, reason only - no stakes, no
+    balances. Never raises, never delays or blocks an order (it runs after the run's decisions)."""
+    try:
+        if not registry.enabled():
+            return False
+        new = {}
+        ts = (now or datetime.now(timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        for r in results or []:
+            p = r.get("play") or {}
+            lane = p.get("source") if p.get("source") in DECISION_LANES else ("rules" if p.get("source") in (None, "muse") else None)
+            if not lane:
+                continue
+            kind, why = lane_decision_kind(r)
+            k = f"{lane}|{p.get('alert_utc') or ''}|{p.get('game') or ''}|{p.get('bet') or ''}"
+            new[k] = {"lane": lane, "kind": kind, "why": why[:140], "utc": ts, "alert_utc": p.get("alert_utc") or "",
+                      "start_utc": p.get("start_utc") or "", "game": p.get("game") or "", "bet": p.get("bet") or ""}
+        if not new:
+            return True
+        cur, why_r = registry.read_json(LANE_DECISIONS)
+        if cur is None and why_r != "http 404":
+            return False                       # unreadable: never write over what we cannot see
+        items = (cur or {}).get("items") if isinstance((cur or {}).get("items"), dict) else {}
+        items.update(new)
+        if len(items) > 1500:
+            for old in sorted(items, key=lambda x: items[x].get("utc", ""))[:len(items) - 1500]:
+                items.pop(old, None)
+        return registry.put_json(LANE_DECISIONS, {"items": items, "updated_utc": ts}, "lane decisions")
+    except Exception:
+        return False
+
+
 def bm1_alert(p, kind, why="", r=None, status=None):
     """Peter, Dec 6 11:56: "alert me no matter what but make it clear when I need to manual play". Dec 7: every BM1
     alert leads with ALERT PRICE / FAIR PRICE / BEST AVAILABLE / STATUS (bm1_block)."""
@@ -11292,6 +11351,8 @@ def main():
               flush=True)
     imap_close(M2)
     _phase("imap2 close")
+    if not lane_decisions_record(results, now):   # Dec 16: counts only in the log
+        print("lane decisions: NOT recorded this run (registry unreadable or write failed)")
     nw = sum(1 for r in results if r["verdict"] == "WOULD PLACE")
     when = now.astimezone(lm.ET).strftime('%a %b %d %I:%M %p ET')
     # Nov 18 (Peter): this header was a HARDCODED string - "LIVE ON for phase 1 ...; everything else is a
