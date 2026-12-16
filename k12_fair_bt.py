@@ -87,7 +87,36 @@ def path_a(t):
     bk = VEN.get(str(spr.get("book") or "").strip().lower())
     d = am2dec(spr.get("price_american"))
     d = cs.net_dec(bk, d, maker=False, league="NFL") if bk else d
-    return {"path": "A spread print", "res": res, "dec": d, "econ": None, "mm": None}
+    g = {"path": "A spread print", "res": res, "dec": d, "econ": None, "mm": None, "econ_src": None}
+    # Dec 16 (Peter: economic CLV on the kept fills): Pinnacle's no-vig close on the SAME line the print was bet at.
+    # VERIFIED only when Pinnacle quoted that exact line at the close; otherwise it is left out (never modelled here).
+    try:
+        if FXREF:
+            x = t["x"]
+            hit = rm.fixture_for(x, FXREF["fx"])
+            if hit:
+                fid, f = hit
+                side = rm.side_of(x, f)
+                ln = spr.get("line")
+                if side in ("1", "2") and ln is not None:
+                    line = float(ln) if note != "mirrored" else -float(ln)
+                    h = hc.get_hist(fid, BOOKS, t["start"])
+                    pm = cl.book_markets(h, "pinnacle") if not (isinstance(h, dict) and h.get("_error")) else None
+                    if pm:
+                        cc = ml.cands(pm, FXREF["mkmap"], fr.SID["NFL"], "spreads", t["start"] - timedelta(minutes=1))
+                        want = line if side == "1" else -line          # cands lines are team 1's handicap
+                        ex_ = next((c for c in cc if abs(c["line"] - want) < 1e-9), None)
+                        if ex_:
+                            pc = ex_["pa"] if side == "1" else 1 - ex_["pa"]
+                            g.update(econ=100 * (pc * d - 1), econ_src="verified", pclose=pc)
+                        else:
+                            g["econ_src"] = "no exact-line Pinnacle close"
+    except Exception as e_:
+        g["econ_src"] = f"close unreadable ({type(e_).__name__})"
+    return g
+
+
+FXREF = {}
 
 
 def path_b(t, fx_by_lg, mkmap):
@@ -117,6 +146,7 @@ def path_b(t, fx_by_lg, mkmap):
     exb = ml.ex_best(h, mkmap, m["mid"], oid, t["at"] + EXEC_LAG)
     cc = ml.cands(pm, mkmap, sid, "spreads", t["start"] - timedelta(minutes=1))
     pc = ml.close_p(cc, "spreads", m["line"], side == "1", "NFL")
+    pc_src = ml.CLOSE_SRC[0] if pc is not None else None   # Dec 16: "exact" (verified) or "modelled" close
     r = {"fixture": fid, "market": "spreads", "side": side, "line": line, "n1": f.get("n1"), "n2": f.get("n2"),
          "start_utc": cl.iso(t["start"]), "league": "NFL"}
     res = fr.settle(r)
@@ -145,7 +175,8 @@ def path_b(t, fx_by_lg, mkmap):
     path = "B fair - TAKEN" if took else ("B fair - RESTED, fill evidenced" if filled else "B fair - RESTED, no fill evidence")
     return {"path": path, "res": res, "dec": d,
             "venue": exb[1] if took else None, "econ": None if pc is None else 100 * (pc * d - 1),
-            "mm": None if pc is None else 100 * (pc / p - 1), "line": line}, None
+            "mm": None if pc is None else 100 * (pc / p - 1), "line": line,
+            "econ_src": {"exact": "verified", "modelled": "MODELLED"}.get(pc_src), "pclose": pc}, None
 
 
 def u(g):
@@ -176,6 +207,7 @@ def main():
     fx = fr.fixtures()
     fx_by_lg = {"NFL": [(k, v) for k, v in fx.items() if v.get("lg") == "NFL"]}
     mkmap = json.load(open(cl.MKFILE))["m"]
+    FXREF.update(fx=fx_by_lg, mkmap=mkmap)
     G, miss = [], Counter()
     for t in T:
         if t["spr"] is not None:
@@ -194,7 +226,8 @@ def main():
         print("ROW " + json.dumps({"level": "LIVE RULE", "key": str(x.get("key") or x.get("game")), "game": x.get("game"),
                                    "start": x.get("start_utc"), "t": g["t"], "band": g["band"], "path": g.get("path"),
                                    "res": g.get("res"), "dec": g.get("dec"), "venue": g.get("venue"),
-                                   "pclose": g.get("pclose")}, separators=(",", ":"), default=str))
+                                   "pclose": g.get("pclose"), "econ": g.get("econ"), "econ_src": g.get("econ_src") or ("verified" if g.get("econ") is not None else None),
+                                   "v3": t.get("v3")}, separators=(",", ":"), default=str))
     G.sort(key=lambda g: g["t"])
     print(f"12K EXACT LIVE RULE: {nfirst} qualifying first prints; in the 4-48h band {len(T)}; skipped {dict(why)}")
     print(f"  not evaluable: {dict(miss)} | history cache hits {hc.STATS.get('hit')}, downloads {hc.STATS.get('miss')}")
