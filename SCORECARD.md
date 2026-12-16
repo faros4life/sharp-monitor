@@ -595,6 +595,9 @@ Registrations: research/REGISTRATION_2026-12-15_money_research.md, research/REGI
 Closed - do not reopen or re-tune:
 - Money research (Kalshi executed money, 480 registered cells, H1-H11): walk-forward -4.0% n4,425; no frozen cell held on 2026.
   Includes H11 money top third 2-3 days in a row (all leagues), Hard Rock lag with exchange money (H5/H6), ML<->spread.
+  H11 re-run Dec 16 at EXACT trade prices (first real taker-buy >= 60s after the burst; 24,798 of 27,131 priced): every
+  league and tag negative in 2025-26 discovery; NCAAB 3+ days 2026 +30.4% n99 is not supported (discovery -18.2%,
+  p 0.051 vs Holm bar 0.001). ARCHIVED - not reopened.
 - #3 news lag (stale number / stale price, final 3h), #8 NBA back-to-back fatigue, #9 CBB big favorites/dogs,
   #10 CBB big line moves, #5 early Pinnacle moves EXCEPT NCAAB totals, #6 fade Kalshi spikes (untestable, rare).
 #1 Kalshi maker vs taker - CLOSED Dec 16 on Muse's independent verification: 649 of 700 fills priced off a MODELLED
