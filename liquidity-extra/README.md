@@ -1,16 +1,16 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 15, 10:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 14.
+Updated Tue Dec 15, 10:10 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 10.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 852-484 (-25.53u flat) | rule met: 229-142
+**Record:** 855-485 (-24.93u flat) | rule met: 229-142
 
-**Fade (paper, betting against the print):** 459-817 (+39.44u flat, after fees)
+**Fade (paper, betting against the print):** 460-820 (+37.41u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 15 7:20PM | NCAAB | Florida A&M vs Saint Louis: Point Total | total: Over 158.5 points | kalshi | $30k | -108 |  |  | +1.0c |  | pending |
+| Dec 15 7:20PM | NCAAB | Florida A&M vs Saint Louis: Point Total | total: Over 158.5 points | kalshi | $30k | -108 |  |  | +1.0c |  | L |
 | Dec 15 6:50PM | NCAAB | Campbell vs Duke: Spread | spread: NOT Duke wins by over 32.5 points | kalshi | $29k | -127 |  | ✅ | +0.0c |  | W |
 | Dec 15 6:20PM | NCAAB | Campbell vs Duke: Point Total | total: NOT Over 150.5 points | kalshi | $29k | -113 |  |  | +1.0c |  | W |
 | Dec 15 6:10PM | NCAAB | North Carolina @ North Carolina State | moneyline: NCSU (0) | novig | $25k | -122 |  | ❌ | -0.5c | yes | W |
@@ -21,9 +21,9 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 15 4:20PM | NCAAB | Siena vs Monmouth: Spread | spread: Siena wins by over 6.5 points | kalshi | $65k | -122 |  | ✅ | -2.0c |  | L |
 | Dec 15 3:00PM | NCAAB | Clemson vs South Carolina | moneyline: South Carolina | kalshi | $25k | -163 | ✅ novig,prophetx | ❌ | +2.0c |  | pending |
 | Dec 15 11:20AM | NCAAB | Pacific vs New Mexico St. | moneyline: New Mexico St. | kalshi | $33k | -122 |  |  | +3.0c |  | pending |
-| Dec 15 9:30AM | NCAAB | Drake vs Evansville | moneyline: Drake | kalshi | $50k | -156 |  |  | +0.0c |  | pending |
-| Dec 15 8:50AM | NCAAB | Milwaukee vs Little Rock | moneyline: Little Rock | kalshi | $27k | -170 |  |  | +1.0c |  | pending |
-| Dec 15 1:30AM | NCAAB | UC San Diego vs St. Thomas | moneyline: St. Thomas | kalshi | $34k | -223 |  |  | +2.0c |  | pending |
+| Dec 15 9:30AM | NCAAB | Drake vs Evansville | moneyline: Drake | kalshi | $50k | -156 |  |  | +0.0c |  | W |
+| Dec 15 8:50AM | NCAAB | Milwaukee vs Little Rock | moneyline: Little Rock | kalshi | $27k | -170 |  |  | +1.0c |  | W |
+| Dec 15 1:30AM | NCAAB | UC San Diego vs St. Thomas | moneyline: St. Thomas | kalshi | $34k | -223 |  |  | +2.0c |  | W |
 | Dec 15 1:20AM | NCAAB | Siena vs Monmouth | moneyline: Siena | kalshi | $28k | -245 |  |  | +3.0c |  | W |
 | Dec 15 1:20AM | NCAAB | Northern Kentucky vs East Tennessee St. | moneyline: East Tennessee St. | kalshi | $27k | -300 |  |  | +3.0c |  | W |
 | Dec 15 1:20AM | NCAAB | Delaware vs Duquesne | moneyline: Duquesne | kalshi | $28k | -335 |  |  | +0.0c | yes | L |
