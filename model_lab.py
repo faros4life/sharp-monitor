@@ -160,7 +160,9 @@ def close_p(c, typ, line, side_a, lg):
     """No-vig close chance for side A ('Over' / team 1) or B at that line."""
     ex_ = next((x for x in c if abs(x["line"] - line) < 1e-9), None)
     if ex_:
+        CLOSE_SRC[0] = "exact"
         return ex_["pa"] if side_a else 1 - ex_["pa"]
+    CLOSE_SRC[0] = None
     if typ == "moneyline" or (typ == "spreads" and lg == "NHL"):
         return None
     m = main_of(c)
@@ -174,7 +176,12 @@ def close_p(c, typ, line, side_a, lg):
         mine, want = (m["line"], line) if side_a else (-m["line"], -line)
         v = sm.half_point_value(lg, "spr", mine, want, mine)
         better = want > mine
+    CLOSE_SRC[0] = "modelled"   # Dec 16: half-point conversion from the main line - NOT a verified market price
     return min(max(p + (v if better else -v), .01), .99)
+
+
+# Dec 16 (Peter): every grade says whether its close is Pinnacle's EXACT quoted line or MODELLED from the main line.
+CLOSE_SRC = [None]
 
 
 def ex_best(hist, mkmap, mid, oid, t):
@@ -317,6 +324,7 @@ def run_league(lg, mkmap, st, sigs, why):
                 sigs.append({"lg": lg, "typ": "all-unders" if not side_a else "all-overs", "day": etd(g["start"]), "edge": 99.0,
                              "game": f"{g['away']} @ {g['home']}", "side": "Over" if side_a else "Under", "line": m["line"], "dec": dec,
                              "res": res, "clv": None if pc is None else round(100 * (pc * dec - 1), 2),
+                             "close_src": CLOSE_SRC[0] if pc is not None else None,
                              "clv_x": None if (pc is None or not exb) else round(100 * (pc * exb[0] - 1), 2),
                              "clv_hr": None if (pc is None or not hrd) else round(100 * (pc * hrd - 1), 2),
                              "move": None if pc is None else round(100 * (pc - (m["pa"] if side_a else 1 - m["pa"])), 2),
@@ -371,6 +379,8 @@ def run_league(lg, mkmap, st, sigs, why):
                              "side": ("Over" if side_a else "Under") if typ == "totals" else ("team1" if side_a else "team2"),
                              "line": line, "dec": dec, "res": res,
                              "clv": None if pc is None else round(100 * (pc * dec - 1), 2),
+                             "close_src": CLOSE_SRC[0] if pc is not None else None,
+                             "pick_src": "normal-curve model (SD table)" if lg in SD else "Poisson model",
                              "clv_x": None if (pc is None or not exb) else round(100 * (pc * exb[0] - 1), 2),
                              "xbook": exb[1] if exb else None,
                              "u": 0.0 if res == "P" else (dec - 1 if res == "W" else -1.0),
@@ -393,6 +403,22 @@ def _u(res, dec):
     if not dec or res not in ("W", "L", "P"):
         return None
     return 0.0 if res == "P" else (float(dec) - 1 if res == "W" else -1.0)
+
+
+def price_basis(sigs):
+    """Dec 16 (Peter: separate verified market prices from modelled ones in every report). Results and units are always
+    real final scores at real open prices; what can be modelled is (a) the PICK (NFL/NCAAF use a normal curve, NHL a
+    Poisson model) and (b) the CLOSE used for CLV when Pinnacle closed on a different number."""
+    out = ["PRICE BASIS (verified = Pinnacle's own quote at that exact line; modelled = converted from the main line):"]
+    for grp, f in (("model picks", lambda s: not s["typ"].startswith("all-")), ("no-model baselines", lambda s: s["typ"].startswith("all-"))):
+        S = [s for s in sigs if f(s)]
+        ex_ = [s for s in S if s.get("close_src") == "exact"]
+        mo = [s for s in S if s.get("close_src") == "modelled"]
+        out.append(f"  {grp}: {len(S)} | close VERIFIED {len(ex_)} - {stats(ex_)} | close MODELLED {len(mo)} - {stats(mo)}"
+                   f" | no close {len(S) - len(ex_) - len(mo)}")
+    out.append(f"  picks chosen by the normal-curve model (NFL/NCAAF): {sum(1 for s in sigs if str(s.get('pick_src', '')).startswith('normal'))}; "
+               f"Poisson (NHL): {sum(1 for s in sigs if s.get('pick_src') == 'Poisson model')}; baselines use no model")
+    return out + [""]
 
 
 def roi(S, key):
@@ -452,7 +478,7 @@ def main():
          "Models fixed in advance (see header of model_lab.py). Sighting = model chance - Pinnacle no-vig chance at the OPEN >= edge.",
          "CLV % = Pinnacle no-vig close at that line x decimal - 1; 'exch' = best after-fee exchange price at the open.", "",
          "Coverage: " + "; ".join(f"{k}: " + ", ".join(f"{a} {b}" for a, b in v.items()) for k, v in why.items()),
-         f"History cache hits {hc.STATS['hit']}, downloads {hc.STATS['miss']}", ""]
+         f"History cache hits {hc.STATS['hit']}, downloads {hc.STATS['miss']}", ""] + price_basis(sigs)
     for lg_, typ in [(l_, t_) for l_ in LEAGUES for t_ in ("all-unders", "all-overs")]:
         S = [s for s in sigs if s["typ"] == typ and s["lg"] == lg_]
         if S:
