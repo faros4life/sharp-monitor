@@ -230,7 +230,7 @@ def mode_verify():
         g.setdefault(int(T0(ev.get("st")) // 86400) if T0(ev.get("st")) else 0, []).append((ts, ev))
     # --- 3. fair value at each trade and at the close
     band_stats = {}
-    sims = {X: [] for X in (0.05, 0.10, 0.15)}
+    prepared = []
     recon_pool = []
     matched = nofair = 0
     for m in rows:
@@ -245,14 +245,16 @@ def mode_verify():
         close = fz[-1][1][0]
         res_yes = m["result"] == "yes"
         for ts, side, yp, c, tid in m["trades"]:
-            i = bisect.bisect_right(ft, ts) - 1
-            if i < 0 or ts - ft[i] > 6 * 3600:
+            i = bisect.bisect_right(ft, ts) - 1                      # latest read AT OR BEFORE the trade - never a future quote
+            if i < 0 or ts - ft[i] > 30 * 60:
                 continue
+            age = ts - ft[i]
+            fb = 5 if age <= 300 else (15 if age <= 900 else 30)
             f, how = fz[i][1]
             tp = yp if side == "y" else 1 - yp                       # taker's price for the side it took
             tf = f if side == "y" else 1 - f                         # fair of the taker's side
             twon = res_yes if side == "y" else not res_yes
-            b = (m["lg"], int(tp * 20) * 5)
+            b = (fb, m["lg"], int(tp * 20) * 5)
             s_ = band_stats.setdefault(b, [0.0, 0.0, 0.0, 0.0])
             s_[0] += c
             s_[1] += c * tp
@@ -260,40 +262,15 @@ def mode_verify():
             s_[3] += c * twon
             if tp >= 0.70 and tid:
                 recon_pool.append((m, ts, side, yp, c, tid, f, how, close, not twon))
-        # --- 4. our resting orders: post at the first fair read >= 1h before tip, live to tip
-        first = [(t, f) for t, f in fz if t <= m["start"] - 3600]
-        if not first:
-            continue
-        t0, (f0, how0) = first[0]
-        for X in sims:
-            for our in ("sell_yes", "buy_yes"):
-                P = f0 + X if our == "sell_yes" else f0 - X
-                if not (0.02 < P < 0.98):
-                    continue
-                filled = 0.0
-                for ts, side, yp, c, tid in m["trades"]:
-                    if ts < t0:
-                        continue
-                    # through our price: a taker BUYING yes above our ask, or SELLING yes (taker no) below our bid
-                    if our == "sell_yes" and side == "y" and yp > P + 1e-9:
-                        filled += c
-                    if our == "buy_yes" and side == "n" and yp < P - 1e-9:
-                        filled += c
-                if filled <= 0:
-                    continue
-                cost = (1 - P) if our == "sell_yes" else P                # capital per contract for the side we hold
-                win = (not res_yes) if our == "sell_yes" else res_yes
-                fee = MAKER * P * (1 - P)
-                clv = ((1 - close) if our == "sell_yes" else close) / cost - 1
-                sims[X].append({"per": m["per"], "lg": m["lg"], "kind": m["kind"], "t": t0, "game": m["ev"], "cost": cost,
-                                "fee": fee, "win": win, "avail": filled, "clv": clv, "how": how0})
+        prepared.append((m, fz))
     print(f"markets with a Pinnacle fair {matched}, without {nofair}")
-    print("\nTAKER PRICE vs PINNACLE FAIR vs RESULT (contract-weighted, pre-game, fair <= 6h old)")
-    print("  league band | contracts | taker paid | Pinnacle fair of that side | actual win")
+    print("\nTAKER PRICE vs PINNACLE FAIR vs RESULT (contract-weighted, pre-game). Fair = latest Pinnacle read at or before")
+    print("the trade; quote age bucket <=5 / <=15 / <=30 minutes; older reads are NOT used.")
+    print("  age  league band | contracts | taker paid | Pinnacle fair of that side | actual win")
     for b in sorted(band_stats):
         s_ = band_stats[b]
         if s_[0] >= 2000:
-            print(f"  {b[0]:5s} {b[1]:>2}-{b[1] + 5:<3}c | {s_[0]:>11,.0f} | {100 * s_[1] / s_[0]:5.1f}% | {100 * s_[2] / s_[0]:5.1f}% | {100 * s_[3] / s_[0]:5.1f}%")
+            print(f"  <={b[0]:>2}m {b[1]:5s} {b[2]:>2}-{b[2] + 5:<3}c | {s_[0]:>11,.0f} | {100 * s_[1] / s_[0]:5.1f}% | {100 * s_[2] / s_[0]:5.1f}% | {100 * s_[3] / s_[0]:5.1f}%")
     # --- 2. reconcile 20 trades against Kalshi directly
     random.seed(16)
     wins = [z for z in recon_pool if z[9]]
@@ -316,44 +293,85 @@ def mode_verify():
               f"yes {100 * yp:.0f}c x{c:g} | api: taker {(live or {}).get('taker_side')} yes {(100 * KS.px(live, 'yes')) if live else float('nan'):.0f}c | "
               f"result stored {m['result']} api {mk.get('result')} | '{(mk.get('title') or '')[:42]}' | Pinnacle fair YES {100 * f:.0f}% ({how}), "
               f"close {100 * close:.0f}% | maker {'WON' if mwin else 'LOST'}")
-    # --- 6. report
+    # --- 4. resting-order replay. Our quote follows Pinnacle: each fair read at tr puts a quote LIVE at tr + LATENCY
+    # (cancel/replace of the previous one at the same moment); a quote is withdrawn once its read is older than FRESH and
+    # at tip - LATENCY. Fills ONLY from later taker trades that went THROUGH our price, in time order, at our price,
+    # never beyond the capital left for that game + market family (every strike and both directions share it).
+    LATENCY = 60
     sizes = (100, 300, 500)
-    for X, rs in sims.items():
-        print(f"\nSIMULATED RESTING ORDER at Pinnacle fair {'+/-'}{100 * X:.0f}c (one per market and side; fills only from volume "
-              f"traded THROUGH our price; maker fee; Kalshi settlement)")
-        for per in ("DISC", "VAL"):
-            for lg in LEAGUES + ("ALL",):
-                g_ = sorted([r for r in rs if r["per"] == per and (lg == "ALL" or r["lg"] == lg)], key=lambda r: r["t"])
-                if not g_:
-                    continue
-                out = []
-                for size in sizes:
-                    pnl, cap, curve = [], 0.0, []
-                    for r in g_:
-                        n = min(r["avail"], size / r["cost"])
-                        if n <= 0:
-                            continue
-                        stake = n * r["cost"]
-                        pl = (n * (1 - r["cost"]) if r["win"] else -stake) - n * r["fee"]
-                        pnl.append(pl)
-                        cap += stake
-                    cum = peak = dd = 0.0
-                    for x in pnl:
-                        cum += x
-                        peak = max(peak, cum)
-                        dd = min(dd, cum - peak)
-                    h = len(pnl) // 2
-                    out.append(f"${size}: fills {len(pnl)}, capital ${cap:,.0f}, P&L ${sum(pnl):+,.0f}, ROI {100 * sum(pnl) / max(1, cap):+.1f}% "
-                               f"(halves ${sum(pnl[:h]):+,.0f}/${sum(pnl[h:]):+,.0f}), maxDD ${dd:,.0f}")
-                wr = sum(r["win"] for r in g_) / len(g_)
-                clv = sum(r["clv"] for r in g_) / len(g_)
-                exact = sum(r["how"] == "exact" for r in g_)
-                wk = max(1.0, (g_[-1]["t"] - g_[0]["t"]) / 604800)
-                print(f"  {'2025-26' if per == 'DISC' else '2026   '} {lg:5s} markets filled {len(g_)} ({len(g_) / wk:.1f}/wk, fair exact on {exact}) | "
-                      f"maker win {100 * wr:.1f}% | econ CLV vs Pinnacle close {100 * clv:+.1f}%")
-                for o in out:
-                    print("      " + o)
+    groups = {}
+    for m, fz in prepared:
+        groups.setdefault((m["per"], m["ev"], m["kind"]), []).append((m, fz))
 
+    def replay(X, fresh, size):
+        fills = []
+        for gk, ms in groups.items():
+            ev_ = []
+            for m, fz in ms:
+                quotes = []                                       # (live_from, live_to, fair)
+                reads = [(t, f) for t, f in fz if t < m["start"]]
+                for j, (tr, (f, how)) in enumerate(reads):
+                    nxt = reads[j + 1][0] + LATENCY if j + 1 < len(reads) else m["start"] - LATENCY
+                    quotes.append((tr + LATENCY, min(nxt, tr + fresh, m["start"] - LATENCY), f))
+                close = reads[-1][1][0] if reads else None
+                for ts, side, yp, c, tid in m["trades"]:
+                    q = next((q for q in quotes if q[0] <= ts < q[1]), None)
+                    if q:
+                        ev_.append((ts, m, side, yp, c, q[2], close))
+            ev_.sort(key=lambda z: z[0])
+            used = 0.0
+            for ts, m, side, yp, c, f, close in ev_:
+                res_yes = m["result"] == "yes"
+                if side == "y" and yp > f + X + 1e-9:            # taker bought YES through our ask: we sold YES at f + X
+                    P, cost, win, held_close = f + X, 1 - (f + X), not res_yes, (None if close is None else 1 - close)
+                elif side == "n" and yp < f - X - 1e-9:          # taker sold YES through our bid: we bought YES at f - X
+                    P, cost, win, held_close = f - X, f - X, res_yes, close
+                else:
+                    continue
+                if not (0.02 < P < 0.98) or used >= size - 1e-9:
+                    continue
+                n = min(c, (size - used) / cost)
+                used += n * cost
+                fee = MAKER * P * (1 - P) * n
+                pl = (n * (1 - cost) if win else -n * cost) - fee
+                fills.append({"t": ts, "per": m["per"], "lg": m["lg"], "game": gk, "stake": n * cost, "pl": pl,
+                              "clv": None if held_close is None else held_close / cost - 1})
+        return fills
+
+    def line(fl, lab):
+        fl = sorted(fl, key=lambda r: r["t"])
+        if not fl:
+            return f"{lab}: no fills"
+        pnl = [r["pl"] for r in fl]
+        cap = sum(r["stake"] for r in fl)
+        cum = peak = dd = 0.0
+        for x in pnl:
+            cum += x
+            peak = max(peak, cum)
+            dd = min(dd, cum - peak)
+        h = len(fl) // 2
+        hc1, hc2 = sum(r["stake"] for r in fl[:h]), sum(r["stake"] for r in fl[h:])
+        clv = [r["clv"] for r in fl if r["clv"] is not None]
+        games = len({r["game"] for r in fl})
+        wk = max(1.0, (fl[-1]["t"] - fl[0]["t"]) / 604800)
+        return (f"{lab}: games {games} ({games / wk:.1f}/wk), fills {len(fl)}, capital ${cap:,.0f}, P&L ${sum(pnl):+,.0f}, "
+                f"ROI {100 * sum(pnl) / max(1, cap):+.1f}% (halves {100 * sum(pnl[:h]) / max(1, hc1):+.1f}%/{100 * sum(pnl[h:]) / max(1, hc2):+.1f}%), "
+                f"econ CLV {(100 * sum(clv) / len(clv)) if clv else float('nan'):+.1f}%, maxDD ${dd:,.0f}")
+
+    print("\nRESTING-ORDER REPLAY (latency 60s, cancel/replace on every Pinnacle read, withdrawn when the read is older than"
+          " the freshness limit; trade-through fills only; capital shared across a game's strikes and both directions)")
+    for fresh in (300, 900, 1800):
+        for X in (0.05, 0.10, 0.15):
+            for size in sizes:
+                fl = replay(X, fresh, size)
+                for per in ("DISC", "VAL"):
+                    print("  " + line([r for r in fl if r["per"] == per],
+                                      f"fresh<={fresh // 60:>2}m quote fair+/-{100 * X:.0f}c ${size} {'2025-26' if per == 'DISC' else '2026   '}"))
+    fl = replay(0.10, 900, 300)
+    print("\n  by league (fresh<=15m, fair+/-10c, $300):")
+    for per in ("DISC", "VAL"):
+        for lg in LEAGUES:
+            print("    " + line([r for r in fl if r["per"] == per and r["lg"] == lg], f"{lg} {'2025-26' if per == 'DISC' else '2026'}"))
 
 def T0(s):
     try:
