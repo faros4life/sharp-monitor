@@ -22,3 +22,10 @@ ineligible, still tracked on paper); picked when ROI > 0 over those last 50 game
 bet is skipped the day its last 25 known games are negative. One bet per game + market + side. Run on 2025-26 and on
 2026 (a SECOND look at 2026 - labelled not clean). The clean verdict for both the 30-design winner and the hybrid is
 FORWARD paper tracking under these locked rules.
+
+## Amendment R2 (Dec 16 10:12 ET, Peter "GO on Phase 2", before any phase-2 result) - live lane families
+Pool = every lane/trigger record the weekly review grades (last50_report rows, alert basis at the alert price after
+fees), live, paused and failed alike. Same locked HYBRID and W30 rules; ALL-ON baseline. Known 6h after placement; one
+bet per play key across lanes (cross-lane keys of different feeds may not match - stated limit). Live-fill records shown
+apart, never rotated. Forward paper from Monday 2026-12-21: each Monday's picks are written to rotation/forward/ before
+the week is played (workflow rotation-lanes.yml).

@@ -1,0 +1,37 @@
+name: rotation-lanes
+# Rotation phase 2 (Peter, Dec 16): locked HYBRID / W30 / ALL-ON over every graded lane record. Reporting only: places
+# nothing, changes no rule. Mondays it also writes that week's forward paper picks (lane names only) to rotation/forward/.
+on:
+  schedule:
+    - cron: "17 13 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: rotation-lanes
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q cryptography
+      - name: Export the review's own graded rows (no email)
+        env:
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          ROTATION_EXPORT: /tmp/rotation_input.json
+        run: python -u last50_report.py
+      - name: Rotation
+        env:
+          ROTATION_WRITE_PICKS: "1"
+        run: python -u rotation_lanes.py /tmp/rotation_input.json
+      - name: Save forward picks
+        run: |
+          if [ -d rotation/forward ] && [ -n "$(git status --porcelain rotation/forward)" ]; then
+            git config user.name "rotation-bot"; git config user.email "rotation-bot@users.noreply.github.com"
+            git add rotation/forward && git commit -qm "rotation: forward paper picks" && for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; done
+          fi

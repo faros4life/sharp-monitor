@@ -820,6 +820,7 @@ WHY_NOT = {
 # be built from different data. Units only. Daily runs print them UNOFFICIAL; the Monday 9 AM ET review
 # (VERDICT_REVIEW=1) writes VERDICTS.md, the one place labels change.
 VERDICTS = []
+ROT_EXPORT = []
 # Bonferroni families come from REGISTRY.md's machine-readable block (approved by Peter, Nov 29) and
 # nowhere else. Longest matching prefix wins; no match -> m = 1, flagged "family unregistered".
 def load_families(path="REGISTRY.md"):
@@ -961,6 +962,8 @@ def main():
         csv_rows.extend(o)
         basis = "fill" if "live fill" in label.lower() else "alert"
         fam, m = family_for(label, FAMILIES)
+        if os.environ.get("ROTATION_EXPORT"):        # Dec 16 (Peter, Phase 2 rotation): same rows the verdicts use
+            ROT_EXPORT.append({"label": label, "basis": basis, "family": fam, "plays": to_plays(bettable(rows))})
         if fam != "no_verdict":
             v = VC.verdict(to_plays(bettable(rows)), m=m or 1)
             v["not_bettable"] = len(rows or []) - len(bettable(rows))
@@ -1138,6 +1141,10 @@ def main():
     say("  3. #15 / #16 / #20 definitions and start dates; #17 / #19 documented rules (see above).")
     say("  4. Circa close not included; Pinnacle only.")
     say("")
+    if os.environ.get("ROTATION_EXPORT"):
+        json.dump(ROT_EXPORT, open(os.environ["ROTATION_EXPORT"], "w"))
+        print(f"rotation export: {len(ROT_EXPORT)} records")
+        return 0
     official = os.environ.get("VERDICT_REVIEW") == "1"
     _vl = verdict_lines(official)
     say("")
