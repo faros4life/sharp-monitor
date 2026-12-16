@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 15, 11:06 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 39.
+Updated Tue Dec 15, 11:10 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 39.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -19,7 +19,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 15 9:30PM | NBA | Denver Nuggets at Portland Trail Blazers | total: under 235 (235) | prophetx | $35k | -102 |  | ❌ | +0.0c | yes | pending |
 | Dec 15 9:20PM | NHL | Washington Capitals @ Dallas Stars | spread: WSH +1.5 (-1.5) | novig | $27k | -233 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 15 8:40PM | NBA | New York Knicks @ New Orleans Pelicans | moneyline: NYK (0) | novig | $27k | -223 | ✅ kalshi |  | +0.0c | yes | pending |
-| Dec 15 8:40PM | NBA | Golden State vs Indiana | moneyline: Indiana | kalshi | $52k | -108 | ✅ novig |  | +1.0c |  | pending |
+| Dec 15 8:40PM | NBA | Golden State vs Indiana | moneyline: Indiana | kalshi | $52k | -108 | ✅ novig |  | +0.0c |  | pending |
 | Dec 15 8:25PM | NHL | Washington vs Dallas: Total Goals | total: Over 5.5 goals scored | kalshi | $78k | -113 | ✅ novig,prophetx | ❌ | +1.0c | yes | pending |
 | Dec 15 8:25PM | NBA | San Antonio vs Toronto | moneyline: San Antonio | kalshi | $41k | -108 | ✅ novig |  | +1.0c | yes | pending |
 | Dec 15 8:25PM | NBA | Phoenix vs Detroit | moneyline: Detroit | kalshi | $91k | -178 | ✅ novig |  | +1.0c |  | pending |
