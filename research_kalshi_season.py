@@ -39,7 +39,13 @@ def get(path, **q):
             time.sleep(2 * (i + 1) if e.code == 429 else 1 + i)
         except Exception:
             time.sleep(1 + i)
+    FAILS[0] += 1   # Dec 16: a read that failed after every retry - callers must not read it as "no data"
+    _TL.n = getattr(_TL, "n", 0) + 1   # per thread, so a parallel caller can attribute its own failures
     return None
+
+
+FAILS = [0]
+_TL = __import__("threading").local()
 
 
 def iso(v):
