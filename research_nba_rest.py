@@ -36,11 +36,33 @@ def board(day):
     return None
 
 
-def parse(ev):
+DIAG = {"events": 0, "not_done": 0, "not_regular": 0, "no_scoreboard_odds": 0, "core_odds": 0, "no_odds": 0}
+
+
+def core_spread(ev):
+    """Fallback when the scoreboard carries no odds for a finished game: ESPN core odds (first provider)."""
+    try:
+        eid = ev["id"]
+        cid = (ev.get("competitions") or [{}])[0].get("id", eid)
+        u = f"https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/events/{eid}/competitions/{cid}/odds"
+        with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=20) as r:
+            items = json.loads(r.read()).get("items") or []
+        for o in items:
+            if o.get("spread") is not None:
+                return o
+    except Exception:
+        pass
+    return None
+
+
+def parse(ev, want_odds=False):
+    DIAG["events"] += 1
     comp = (ev.get("competitions") or [{}])[0]
     if not (comp.get("status") or {}).get("type", {}).get("completed"):
+        DIAG["not_done"] += 1
         return None
     if (ev.get("season") or {}).get("type") not in (2, None):       # regular season only
+        DIAG["not_regular"] += 1
         return None
     side = {}
     for c in comp.get("competitors", []):
@@ -51,7 +73,15 @@ def parse(ev):
     if "home" not in side or "away" not in side:
         return None
     sp = None
-    for o in comp.get("odds") or []:
+    odds = comp.get("odds") or []
+    if not odds:
+        DIAG["no_scoreboard_odds"] += 1
+        if want_odds:
+            o = core_spread(ev)
+            if o:
+                DIAG["core_odds"] += 1
+                odds = [o]
+    for o in odds:
         try:
             s = float(o.get("spread"))                # home team's spread (negative = home favored)
         except (TypeError, ValueError):
@@ -61,7 +91,9 @@ def parse(ev):
             s = -s                                    # details name the favourite: guard the sign
         sp = s
         break
-    return {"home": side["home"][0], "away": side["away"][0], "hs": side["home"][1], "as": side["away"][1], "spread": sp}
+    if sp is None and want_odds:
+        DIAG["no_odds"] += 1
+    return {"ev": ev, "home": side["home"][0], "away": side["away"][0], "hs": side["home"][1], "as": side["away"][1], "spread": sp}
 
 
 def card(rs, label):
@@ -95,6 +127,12 @@ def main():
                 miss += 1
             games = [g for g in (parse(e) for e in evs or []) if g]
             for g in games:
+                hl, al = last.get(g["home"]), last.get(g["away"])
+                if hl is not None and (d - hl[0]).days == 1 and (al is None or (d - al[0]).days >= 2) and g["spread"] is None:
+                    g2 = parse(g["ev"], want_odds=True)
+                    if g2:
+                        g["spread"] = g2["spread"]
+            for g in games:
                 h, a = g["home"], g["away"]
                 hl, al = last.get(h), last.get(a)
                 b2b_home = hl is not None and (d - hl[0]).days == 1
@@ -109,7 +147,7 @@ def main():
                 last[g["away"]] = (d, TZ.get(g["home"]))
             d += timedelta(days=1)
         out[per] = rows
-        print(f"{per}: {days} days ({miss} unreadable), spots {len(rows)}")
+        print(f"{per}: {days} days ({miss} unreadable), spots {len(rows)}, reader counts {DIAG}")
     print("\n#8 NBA FATIGUE: home on 2nd night of back-to-back vs rested visitor -> VISITOR ATS at -110 (ESPN line)")
     print("Holm bar 0.025 (k=2: all spots, travelled-east sub-cell). DISCOVERY = 2025-26, VALIDATION = 2026-27 to date.")
     for lab, f in (("ALL SPOTS", lambda r: True), ("HOME TRAVELLED EAST", lambda r: r["east"])):
