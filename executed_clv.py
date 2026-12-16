@@ -186,6 +186,15 @@ UNGRADED = (os.environ.get("XC_UNGRADED") or "") == "1"
 SINCE_ET = (os.environ.get("XC_SINCE") or "2026-11-12").strip()      # YYYY-MM-DD, ET day, inclusive
 
 
+def _canon(book):
+    """cs.canon, but a venue outside the fee registry (FanDuel, a manual-only book) is returned as 'unregistered:<name>'
+    instead of crashing the whole report (Dec 16: all-sources run died on FanDuel); its rows are excluded with that reason."""
+    try:
+        return cs.canon(book)
+    except cs.UnknownVenue:
+        return f"unregistered:{str(book).strip().lower()}"
+
+
 def bet_line(bet):
     m = re.search(r"([+-]?\d+(?:\.\d+)?)\s*(?:\(|$)", str(bet or "").strip())
     return float(m.group(1)) if m else None
@@ -213,7 +222,7 @@ def muse_match(R, excl):
         return [f"Muse tracker copy unreadable ({why}) - no record flagged either way"]
     mrows = [m for m in (d.get("rows") or []) if str(m.get("placed") or "")[:10] >= SINCE_ET]
     used, ours_missing = set(), 0
-    bk = lambda b: cs.canon(b) if b else ""
+    bk = lambda b: _canon(b) if b else ""
     for r in list(R) + list(excl):
         day = r.get("placed") or r.get("day") or ""
         hit = None
@@ -410,7 +419,7 @@ def main():
         print(f"executed clv: rows {total}, graded bot fills 0")
         return 0
 
-    bybook = Counter(cs.canon(b.get("book")) if b.get("book") else "(none)" for b in F)
+    bybook = Counter(_canon(b.get("book")) if b.get("book") else "(none)" for b in F)
     say()
     say("  by venue, with the basis its stored price is on:")
     for bk, n in bybook.most_common():
@@ -484,8 +493,8 @@ def main():
                          "fill_type": fill_type(b), "tracker_source": b.get("source") or "",
                          "lane": LEDGER_LANE.get(b.get("_id")) or "UNATTRIBUTED", "league": lg,
                          "game": b.get("game"), "bet": b.get("bet"),
-                         "venue": cs.canon(b.get("book")) if b.get("book") else "",
-                         "fee_basis": BASIS.get(cs.canon(b.get("book")) if b.get("book") else "", ""),
+                         "venue": _canon(b.get("book")) if b.get("book") else "",
+                         "fee_basis": BASIS.get(_canon(b.get("book")) if b.get("book") else "", ""),
                          "fill_american": num(b.get("price")), "result": b.get("result"),
                          "included": 0, "exclusion_reason": reason, "fee_model": cs.FEE_MODEL})
         # Nov 26 (Peter): where OddsPapi has no fixture or no cached history, the SAME exact-line Pinnacle no-vig
@@ -538,7 +547,10 @@ def main():
             drop(f"modelled close, not certified ({str(c.get('how'))[:30]})")
             continue
 
-        bk = cs.canon(b.get("book"))
+        bk = _canon(b.get("book"))
+        if bk.startswith("unregistered:"):
+            drop("venue not in the fee registry (no certified fee basis)")
+            continue
         am = num(b.get("price"))
         raw = cl.am_to_dec(am)
         try:
