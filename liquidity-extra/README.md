@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 16, 12:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 22.
+Updated Wed Dec 16, 12:30 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 22.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -14,8 +14,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 16 9:30AM | NCAAB | San Francisco @ Texas State | moneyline: TXST (0) | novig | $26k | -365 |  |  | +0.5c |  | pending |
 | Dec 16 9:30AM | NCAAB | UT Martin @ Penn State | moneyline: PSU (0) | novig | $30k | -388 | ✅ kalshi |  | +0.5c |  | pending |
 | Dec 16 9:30AM | NCAAB | Dartmouth @ Temple | moneyline: TEM (0) | novig | $31k | -506 | ✅ kalshi |  | +0.0c |  | pending |
-| Dec 16 9:30AM | NCAAB | Norfolk State @ Columbia | moneyline: COLU (0) | novig | $31k | -545 | ✅ kalshi |  | +0.0c |  | pending |
-| Dec 16 8:30AM | NCAAB | Norfolk St. vs Columbia | moneyline: Columbia | kalshi | $34k | -567 |  |  | +0.0c |  | pending |
+| Dec 16 9:30AM | NCAAB | Norfolk State @ Columbia | moneyline: COLU (0) | novig | $31k | -545 | ✅ kalshi |  | -0.5c |  | pending |
+| Dec 16 8:30AM | NCAAB | Norfolk St. vs Columbia | moneyline: Columbia | kalshi | $34k | -567 |  |  | -1.0c |  | pending |
 | Dec 16 2:30AM | NCAAB | South Alabama vs Arkansas St. | moneyline: Arkansas St. | kalshi | $27k | -270 |  |  | +2.0c |  | pending |
 | Dec 16 2:30AM | NCAAB | UNC Asheville vs Queens University | moneyline: Queens University | kalshi | $25k | -400 |  |  | +0.0c |  | pending |
 | Dec 16 2:30AM | NCAAB | San Francisco vs Texas St. | moneyline: Texas St. | kalshi | $30k | -376 |  |  | +0.0c |  | pending |
@@ -23,7 +23,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 16 2:30AM | NCAAB | Georgia St. vs James Madison | moneyline: James Madison | kalshi | $28k | -317 |  | ❌ | -1.0c |  | pending |
 | Dec 16 2:30AM | NCAAB | Alabama vs South Florida | moneyline: Alabama | kalshi | $34k | -285 |  |  | +1.0c | yes | pending |
 | Dec 16 2:00AM | NCAAB | Longwood vs Elon | moneyline: Elon | kalshi | $26k | -203 |  |  | -3.0c |  | pending |
-| Dec 16 1:50AM | NCAAB | Tennessee-Martin vs Penn St. | moneyline: Penn St. | kalshi | $29k | -335 |  |  | +2.0c |  | pending |
+| Dec 16 1:50AM | NCAAB | Tennessee-Martin vs Penn St. | moneyline: Penn St. | kalshi | $29k | -335 |  |  | +3.0c |  | pending |
 | Dec 16 1:50AM | NCAAB | Dartmouth vs Temple | moneyline: Temple | kalshi | $26k | -525 |  |  | +0.0c |  | pending |
 | Dec 15 7:20PM | NCAAB | Florida A&M vs Saint Louis: Point Total | total: Over 158.5 points | kalshi | $30k | -108 |  |  | +1.0c |  | L |
 | Dec 15 6:50PM | NCAAB | Campbell vs Duke: Spread | spread: NOT Duke wins by over 32.5 points | kalshi | $29k | -127 |  | ✅ | +0.0c |  | W |
