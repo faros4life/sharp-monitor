@@ -1,0 +1,36 @@
+name: certified-clv-export
+
+# Dec 16 (Peter: certified and indicative CLV kept as separate columns; Muse asked for the certified CLV of every
+# tracker row so the tracker's certified column can be populated and reconciled). READ-ONLY: reads the tracker and
+# clv_ledger's stored state, fetches nothing, writes nothing. CSV attachment to the private address; counts-only log.
+# Nightly after the 4:23 UTC clv-ledger pass, so each new settled row's certified CLV lands the same night.
+on:
+  schedule:
+    - cron: "52 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: certified-clv-export
+  cancel-in-progress: false
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q cryptography
+      - name: Certified CLV per tracker row (private email; counts in this log)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+        run: python -u certified_clv_export.py
