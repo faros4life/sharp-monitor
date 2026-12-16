@@ -239,13 +239,57 @@ def mode_snap():
 
 # ----------------------------------------------------------------------------------------------------- analysis
 _SNAP = {}
+_HAVE = None          # Dec 16: set of snapshot keys that exist in R2 (listed once) - a missing key costs no GET
+_SNAPDIR = "/tmp/snapcache"
+_SNAP_MAX = 400       # Dec 16: bounded parsed-snapshot cache; the unbounded one ran the runner out of memory
+
+
+def snap_index(cl, bk, sports):
+    """List existing snapshot keys once, then download them all to local disk in parallel (bytes, not parsed)."""
+    global _HAVE
+    from concurrent.futures import ThreadPoolExecutor
+    _HAVE = set()
+    for sp in sports:
+        tok = None
+        while True:
+            kw = {"Bucket": bk, "Prefix": f"research/oddsapi/snap10/{sp}/"}
+            if tok:
+                kw["ContinuationToken"] = tok
+            r = cl.list_objects_v2(**kw)
+            _HAVE.update(o["Key"] for o in r.get("Contents", []))
+            if not r.get("IsTruncated"):
+                break
+            tok = r["NextContinuationToken"]
+    os.makedirs(_SNAPDIR, exist_ok=True)
+    todo = [k for k in _HAVE if not os.path.exists(os.path.join(_SNAPDIR, k.replace("/", "_")))]
+    print(f"snapshots in R2: {len(_HAVE)}; downloading {len(todo)} to disk", flush=True)
+
+    def get(k):
+        try:
+            b = cl.get_object(Bucket=bk, Key=k)["Body"].read()
+            with open(os.path.join(_SNAPDIR, k.replace("/", "_")), "wb") as f:
+                f.write(b)
+        except Exception:
+            pass
+    done = 0
+    with ThreadPoolExecutor(32) as ex:
+        for _ in ex.map(get, todo):
+            done += 1
+            if done % 2000 == 0:
+                print(f"  downloaded {done}/{len(todo)}", flush=True)
 
 
 def snap(cl, bk, sport, t):
     k = snap_key(sport, t)
+    if _HAVE is not None and k not in _HAVE:
+        return None
     if k not in _SNAP:
+        if len(_SNAP) >= _SNAP_MAX:
+            _SNAP.pop(next(iter(_SNAP)))
         try:
-            _SNAP[k] = json.loads(gzip.decompress(cl.get_object(Bucket=bk, Key=k)["Body"].read()))
+            fp = os.path.join(_SNAPDIR, k.replace("/", "_"))
+            raw = open(fp, "rb").read() if os.path.exists(fp) else cl.get_object(Bucket=bk, Key=k)["Body"].read()
+            _SNAP[k] = json.loads(gzip.decompress(raw))
         except Exception:
             _SNAP[k] = None
     return _SNAP[k]
@@ -254,14 +298,21 @@ def snap(cl, bk, sport, t):
 _MATCH = {}
 
 
+def match_at(cl, bk, sport, t, e, lg):
+    """(event, names) in the snapshot at t, cached by snapshot KEY (not id(): the bounded cache reuses ids)."""
+    k = snap_key(sport, t)
+    if _HAVE is not None and k not in _HAVE:
+        return None, None
+    mk = (k, e.get("teams"), e.get("start"), lg)
+    if mk not in _MATCH:
+        _MATCH[mk] = _match_event(snap(cl, bk, sport, t), e, lg) if snap(cl, bk, sport, t) else (None, None)
+    return _MATCH[mk]
+
+
 def match_event(sn, e, lg):
-    """Cached per (snapshot, event): the uncached scan ran team_side over every event of every snapshot for every row."""
     if not sn:
         return None, None
-    mk = (id(sn), e.get("teams"), e.get("start"), lg)
-    if mk not in _MATCH:
-        _MATCH[mk] = _match_event(sn, e, lg)
-    return _MATCH[mk]
+    return _match_event(sn, e, lg)
 
 
 def _match_event(sn, e, lg):
@@ -435,9 +486,12 @@ def mode_analyze():
     print("STAGE 0 COVERAGE (period, league): events / with pre-game executed money / with a qualifying occurrence")
     for k in sorted(cov):
         print(f"  {k}: {cov[k][0]} / {cov[k][1]} / {cov[k][2]}{'  THIN' if cov[k][2] < 50 else ''}")
-    # money-size curve thresholds (dollars) at end of discovery
+    snap_index(cl, bk, sorted(set(SPORT.values())))
     rows = []
-    for o in occ:
+    occ = sorted(occ, key=lambda o: o["t"])          # time order keeps the bounded snapshot cache warm
+    for oi, o in enumerate(occ):
+        if oi % 20000 == 0:
+            print(f"  rows: occurrence {oi}/{len(occ)}, bet rows {len(rows)}, parsed cache {len(_SNAP)}", flush=True)
         key = o["key"]
         lg, e = key[1], ev[key]
         for tag, mk, side in bet_specs(o["sel"]):
@@ -459,14 +513,12 @@ def mode_analyze():
                 rows.append(dict(base, venue="EXCH", dec=dec, res=(e.get("ml_res") or {}).get(side), clv=None, hrlag=None, pin=None))
                 continue
             sp = SPORT[lg]
-            sn = snap(cl, bk, sp, grid_up(o["t"]))
-            x, names = match_event(sn, e, lg)
+            x, names = match_at(cl, bk, sp, grid_up(o["t"]), e, lg)
             if not x:
                 continue
             q = price_bet(x, names, mk, side)
-            close = snap(cl, bk, sp, int((e["start"] - 300) // 600 * 600))
-            xc, _ = match_event(close, e, lg)
-            later = {dt: match_event(snap(cl, bk, sp, grid_up(o["t"]) + dt), e, lg)[0] for dt in (1800, 3600)}
+            xc, _ = match_at(cl, bk, sp, int((e["start"] - 300) // 600 * 600), e, lg)
+            later = {dt: match_at(cl, bk, sp, grid_up(o["t"]) + dt, e, lg)[0] for dt in (1800, 3600)}
             for venue, b in q.items():
                 cf = fair(xc, mk, b["name"], b["point"]) if xc else None
                 pin_now = fair(x, mk, b["name"], b["point"])
@@ -589,7 +641,7 @@ def h11(ev, cl, bk):
             res = (e.get("ml_res") or {}).get(side)
             clv = None
             if key[1] in SPORT and not e.get("tennis_cutoff"):
-                xc, names = match_event(snap(cl, bk, SPORT[key[1]], int((e["start"] - 300) // 600 * 600)), e, key[1])
+                xc, names = match_at(cl, bk, SPORT[key[1]], int((e["start"] - 300) // 600 * 600), e, key[1])
                 if xc:
                     cf = fair(xc, "h2h", names[side], None)
                     clv = dec * cf - 1 if cf else None
