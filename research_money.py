@@ -585,7 +585,36 @@ def first_per(rs, keyf):
     return out
 
 
-H11_STATS = {"hits": 0, "priced": 0, "no_trade": 0}
+H11_STATS = {"hits": 0, "priced": 0, "no_trade": 0, "read_failed": 0}
+
+
+_H11_CACHE = {}
+
+
+def h11_prefetch(jobs, workers=8):
+    """Dec 16 (Peter: "When things are slow fix it"): the exact-entry lookups are independent API reads, one per
+    (event, side, time) - run them 8 at a time, each once (the 2-day / 3-day / any tags often share an entry time).
+    A lookup whose reads failed after every retry is counted apart from 'no trade', never merged into it."""
+    import research_kalshi_season as KS
+    from concurrent.futures import ThreadPoolExecutor
+    todo = [j for j in dict.fromkeys(jobs) if j not in _H11_CACHE]
+    print(f"H11 exact entry: {len(todo)} distinct lookups, {workers} at a time", flush=True)
+
+    def one(j):
+        key, side, t0, e = j[0], j[1], j[2], EVREF[j[0]]
+        f0 = getattr(KS._TL, "n", 0)
+        p = h11_entry(e, side, t0)
+        return j, p, getattr(KS._TL, "n", 0) > f0
+    done = 0
+    with ThreadPoolExecutor(workers) as ex:
+        for j, p, failed in ex.map(one, todo):
+            _H11_CACHE[j] = (p, failed)
+            done += 1
+            if done % 250 == 0:
+                print(f"  H11 lookups {done}/{len(todo)}", flush=True)
+
+
+EVREF = {}
 
 
 def h11_entry(e, side, t0):
@@ -626,6 +655,26 @@ def mode_h11():
     print(f"H11 exact pricing: {H11_STATS}")
 
 
+def h11_hits(ks):
+    """[(tag, burst time)] for one selection's qualifying bursts: the first burst of the day that completes 2 / 3
+    consecutive qualifying ET days, and of the 3rd qualifying day (any). Unchanged rule, factored out Dec 16."""
+    days = {}
+    for k in sorted(ks):
+        days.setdefault(datetime.fromtimestamp(k, timezone.utc).astimezone(LM.ET).date(), k)
+    ds = sorted(days)
+    out = []
+    for need, consec, tag in ((2, True, "2 days in a row"), (3, True, "3 days in a row"), (3, False, "3+ days (any)")):
+        for i in range(len(ds)):
+            if consec:
+                if i >= need - 1 and all((ds[i - j] - ds[i - j - 1]).days == 1 for j in range(need - 1)):
+                    out.append((tag, days[ds[i]]))
+                    break
+            elif i >= need - 1:
+                out.append((tag, days[ds[i]]))
+                break
+    return out
+
+
 def h11(ev, cl, bk):
     """AMENDMENT 2 (Peter, Dec 15 21:37 ET, registered before any analysis output was read): "Money that appears top 1/3
     3 days in a row, tennis and all leagues". Executed Kalshi money; a qualifying day = an ET day with at least one 15-min
@@ -650,34 +699,27 @@ def h11(ev, cl, bk):
             qual.setdefault((key, s), []).append(k)
         bisect.insort(h, d)
     rows = []
+    if os.environ.get("MODE") == "h11":
+        jobs = []
+        for (key, s), ks in qual.items():
+            EVREF[key] = ev[key]
+            jobs += [(key, int(s[2]), k + BUCKET + 60) for _tag, k in h11_hits(ks)]
+        h11_prefetch(jobs)
     for (key, s), ks in qual.items():
         e = ev[key]
         side = int(s[2])
-        days = {}
-        for k in sorted(ks):
-            dd = datetime.fromtimestamp(k, timezone.utc).astimezone(LM.ET).date()
-            days.setdefault(dd, k)
-        ds = sorted(days)
-        for need, consec, tag in ((2, True, "2 days in a row"), (3, True, "3 days in a row"), (3, False, "3+ days (any)")):
-            hit = None
-            for i in range(len(ds)):
-                if consec:
-                    if i >= need - 1 and all((ds[i - j] - ds[i - j - 1]).days == 1 for j in range(need - 1)):
-                        hit = ds[i]
-                        break
-                elif i >= need - 1:
-                    hit = ds[i]
-                    break
-            if not hit:
-                continue
-            k = days[hit]
+        for tag, k in h11_hits(ks):
             if os.environ.get("MODE") == "h11":
                 # Dec 16 (Peter): exact trade prices and timestamps. The 15-min bucket's LAST print can be a sweep's
                 # extreme, so the entry is the first REAL taker-buy of our side after the burst bucket closes + 60s
                 # (within 2h, before the start): YES lifted on our team's market, or NO lifted on the other team's.
-                lp = h11_entry(e, side, k + BUCKET + 60)
+                j = (key, side, k + BUCKET + 60)
+                if j not in _H11_CACHE:
+                    EVREF[key] = e
+                    h11_prefetch([j], workers=1)
+                lp, failed = _H11_CACHE[j]
                 H11_STATS["hits"] += 1
-                H11_STATS["priced" if lp is not None else "no_trade"] += 1
+                H11_STATS["priced" if lp is not None else ("read_failed" if failed else "no_trade")] += 1
             else:
                 kp = e.get("kpx") or {}
                 lp = kp.get((s, k))
