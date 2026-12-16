@@ -192,13 +192,25 @@ def g10_index(cl, bk):
     for tag, d0, d1 in (("totals", date(2025, 11, 15), date(2026, 4, 6)), ("spreads", date(2026, 10, 23), date(2026, 12, 14))):
         for eid, x in P.load(cl, bk, "basketball_ncaab", tag, d0, d1).items():
             for t, e in x["s"].items():
-                out.append((t.timestamp(), dict(e, st=x["st"], a=x["a"], h=x["h"])))
+                out.append((t.timestamp(), dict(e, st=x["st"], a=x["a"], h=x["h"], _eid=eid)))
     print(f"g10 NCAAB snapshot-events: {len(out)}")
     return out
 
 
+_TL = {}
+
+
 def timeline(cl, bk, m, g10):
-    """Sorted [(t, x, names)] of Pinnacle reads for this market's game, from snap10 and (NCAAB) g10."""
+    """Sorted [(t, x, names)] of Pinnacle reads for this market's game, from snap10 and (NCAAB) g10. Cached per game:
+    every strike of a game shares one timeline, and the g10 game is matched ONCE per stored event, not per snapshot."""
+    ck = (m["per"], m["lg"], m["ev"])
+    if ck in _TL:
+        return _TL[ck]
+    _TL[ck] = _timeline(cl, bk, m, g10)
+    return _TL[ck]
+
+
+def _timeline(cl, bk, m, g10):
     sp = RM.SPORT[m["lg"]]
     e = {"teams": tuple(m["teams"]), "start": m["start"]}
     out = []
@@ -209,11 +221,15 @@ def timeline(cl, bk, m, g10):
             out.append((t, x, names))
         t += 600
     if m["lg"] == "NCAAB" and g10 is not None:
-        for ts, ev in g10.get(int(m["start"] // 86400), []):
-            if ts < m["start"]:
-                x, names = RM.match_event({"data": [ev]}, e, m["lg"])
-                if x:
-                    out.append((ts, x, names))
+        byeid = g10.get(int(m["start"] // 86400), {})
+        for eid, snaps in byeid.items():
+            x0, names = RM.match_event({"data": [snaps[0][1]]}, e, m["lg"])
+            if not x0:
+                continue
+            for ts, ev in snaps:
+                if ts < m["start"]:
+                    out.append((ts, ev, names))
+            break
     return sorted(out, key=lambda z: z[0])
 
 
@@ -227,13 +243,19 @@ def mode_verify():
     RM.snap_index(cl, bk, sorted({RM.SPORT[l] for l in LEAGUES}))
     g = {}
     for ts, ev in g10_index(cl, bk):
-        g.setdefault(int(T0(ev.get("st")) // 86400) if T0(ev.get("st")) else 0, []).append((ts, ev))
+        d_ = int(T0(ev.get("st")) // 86400) if T0(ev.get("st")) else 0
+        g.setdefault(d_, {}).setdefault(ev["_eid"], []).append((ts, ev))
+    for d_ in g.values():
+        for v in d_.values():
+            v.sort(key=lambda z: z[0])
     # --- 3. fair value at each trade and at the close
     band_stats = {}
     prepared = []
     recon_pool = []
     matched = nofair = 0
-    for m in rows:
+    for mi, m in enumerate(rows):
+        if mi % 5000 == 0:
+            print(f"  fair values: market {mi}/{len(rows)}", flush=True)
         tl = timeline(cl, bk, m, g)
         fz = [(t, fair_yes(m, x, names)) for t, x, names in tl]
         fz = [(t, f) for t, f in fz if f]
