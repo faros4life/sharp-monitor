@@ -1,0 +1,32 @@
+name: research-kalshi-hist
+# Pro-systems #1 exact data: Kalshi pre-game trades -> per-price histograms -> R2. Public data, 0 Odds API credits.
+on:
+  workflow_dispatch:
+    inputs:
+      shard: {required: true, type: string}
+      nshard: {required: true, type: string, default: "3"}
+permissions:
+  contents: read
+concurrency:
+  group: kalshi-hist-${{ inputs.shard }}-${{ inputs.nshard }}
+  cancel-in-progress: false
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q boto3
+      - run: python3 -u research_kalshi_hist.py
+        env:
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          KH_SHARD: ${{ inputs.shard }}
+          KH_NSHARD: ${{ inputs.nshard }}
