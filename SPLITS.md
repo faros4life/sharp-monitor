@@ -1,21 +1,21 @@
-# Paper splits (updated 2026-12-16T17:54:12Z)
+# Paper splits (updated 2026-12-16T18:04:45Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
 | Split | Type | Start | W-L-P | Units | u/play | True close % | Status |
 |---|---|---|---|---|---|---|---|
-| Phase-1 live filter (paper view) | a-priori | 2026-10-26 | 43-49-0 | -11.84 | -0.129 | -2.15 | CLOSED |
-| Phase-1 control group | control | 2026-10-26 | 121-81-3 | +22.47 | +0.110 | -1.58 | OPEN |
+| Phase-1 live filter (paper view) | a-priori | 2026-10-26 | 43-48-0 | -10.84 | -0.119 | -2.15 | CLOSED |
+| Phase-1 control group | control | 2026-10-26 | 120-80-3 | +22.57 | +0.111 | -1.58 | OPEN |
 | Hard Rock-priced, routed | a-priori | 2026-10-26 | 144-130-0 | -1.36 | -0.005 | -0.94 | OPEN |
 | Fade Hard Rock-priced | scan | 2026-10-26 | 144-130-0 | -11.90 | -0.043 | -0.94 | CLOSED |
 | PM-global-priced, routed | a-priori | 2026-10-26 | 0-0-0 | +0.00 |  |  | OPEN |
-| Unders only | scan | 2026-10-26 | 149-126-4 | +5.36 | +0.019 | -0.80 | OPEN |
-| Combined filter | scan | 2026-10-26 | 165-162-4 | -16.32 | -0.049 | -1.90 | OPEN |
+| Unders only | scan | 2026-10-26 | 149-124-4 | +7.36 | +0.027 | -0.78 | OPEN |
+| Combined filter | scan | 2026-10-26 | 165-159-4 | -13.32 | -0.041 | -1.93 | OPEN |
 | Priced -125 or worse | scan | 2026-10-26 | 27-30-1 | -8.79 | -0.152 | -2.73 | CLOSED |
 | College basketball | scan | 2026-10-26 | 864-750-0 | +9.22 | +0.006 | -1.26 | OPEN |
-| Fade alerts sent 12-24h out | scan | 2026-10-26 | 120-102-0 | -13.72 | -0.062 | -1.33 | CLOSED |
+| Fade alerts sent 12-24h out | scan | 2026-10-26 | 119-101-0 | -13.76 | -0.063 | -1.32 | CLOSED |
 | Tier 2 core (paper) | tier | 2026-10-27 | 32-32-0 | -4.52 | -0.071 | -2.61 | CLOSED |
-| Evening sends, ex-Hard Rock | scan | 2026-10-26 | 38-32-0 | +0.84 | +0.012 | -1.91 | OPEN |
+| Evening sends, ex-Hard Rock | scan | 2026-10-26 | 37-31-0 | +0.94 | +0.014 | -1.88 | OPEN |
 | Muted midday (11 AM-2 PM ET) | scan | 2026-10-26 | 221-184-0 | +12.67 | +0.031 | -0.77 | OPEN |
 | Liquidity totals, no sharp agree | scan | 2026-10-22 | 449-424-0 | +6.86 | +0.008 |  | OPEN |
 | Liquidity vs sharp (oppose) | scan | 2026-10-22 | 340-299-0 | -8.50 | -0.013 |  | CLOSED |
@@ -32,7 +32,7 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 | DOGS spreads only (paper) | scan | 2026-12-09 | 8-14-0 | -5.07 | -0.230 |  | OPEN |
 | Liquidity overs $25-50k (paper) | scan | 2026-12-09 | 13-15-0 | -2.44 | -0.087 |  | OPEN |
 
-**All-history reference (every resulted play in the feed, not forward; read only):** Tier 2 core (paper) 32-32-0, -4.52u (-0.071/play); Evening sends, ex-Hard Rock 38-32-0, +0.84u (+0.012/play); Muted midday (11 AM-2 PM ET) 221-184-0, +12.67u (+0.031/play); Liquidity overnight (12-5 AM ET) 313-208-0, -0.45u (-0.001/play); Liquidity evening (5-8 PM ET) 562-484-0, -50.75u (-0.049/play)
+**All-history reference (every resulted play in the feed, not forward; read only):** Tier 2 core (paper) 32-32-0, -4.52u (-0.071/play); Evening sends, ex-Hard Rock 37-31-0, +0.94u (+0.014/play); Muted midday (11 AM-2 PM ET) 221-184-0, +12.67u (+0.031/play); Liquidity overnight (12-5 AM ET) 313-208-0, -0.45u (-0.001/play); Liquidity evening (5-8 PM ET) 562-484-0, -50.75u (-0.049/play)
 
 **Muted midday (11 AM-2 PM ET): breakdowns** (resulted plays only)
 
@@ -48,7 +48,7 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 
 **Closed by decision:** Liquidity spreads: Closed by Peter, Oct 27, on Muse's complete-log read: 191 resulted, -32.15u (-0.17/play), negative in every time block and every lead window.
 
-**ProphetX tripwire:** 30/30 resulted, -0.291u/play - PAUSE LIVE.
+**ProphetX tripwire:** 30/30 resulted, -0.165u/play - PAUSE LIVE.
 
 **Price gaps (measurement only):** {"gaps": 38, "per_day": 3.2, "edge_pct_median": 0.6799999999999999, "edge_pct_p90": 1.68, "size_est_median_upper_bound": 5427.0, "seen_once_share": 0.63, "lifetime_min_median": 0.0, "lived_10min_plus": 11, "with_200_both_legs_upper_bound": 28, "scan_sec_median": 86.0}
 
