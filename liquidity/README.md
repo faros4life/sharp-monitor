@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 16, 6:30 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 71.
+Updated Wed Dec 16, 6:31 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 71.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -18,7 +18,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 16 5:42PM | NBA | Utah vs Chicago: Total Points | total: NOT Over 236.5 points | kalshi | $53k | -100 |  | ❌ | +0.0c |  | pending |
 | Dec 16 5:25PM | NHL | New York I vs Colorado: Spread | spread: NOT Colorado wins by over 1.5 goals | kalshi | $42k | -104 |  |  | -1.0c |  | pending |
 | Dec 16 5:14PM | NHL | San Jose vs Vegas: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $57k | +122 | ✅ prophetx |  | +0.0c |  | pending |
-| Dec 16 5:11PM | NBA | San Antonio Spurs @ Toronto Raptors | moneyline: TOR (0) | novig | $29k | -156 | ✅ kalshi,prophetx | ✅ | -12.5c | yes | pending |
+| Dec 16 5:11PM | NBA | San Antonio Spurs @ Toronto Raptors | moneyline: TOR (0) | novig | $29k | -156 | ✅ kalshi,prophetx | ✅ | -13.0c | yes | pending |
 | Dec 16 5:05PM | NCAAF | Fresno State @ South Alabama | spread: USA +3.5 (3.5) | novig | $53k | -117 | ✅ kalshi | ✅ | +0.5c |  | pending |
 | Dec 16 4:52PM | NCAAF | South Alabama vs Fresno St.: Total Points | total: NOT Over 55.5 points | kalshi | $37k | -100 |  | ✅ | -2.0c |  | pending |
 | Dec 16 3:40PM | NBA | Los Angeles L vs Minnesota | moneyline: Los Angeles L | kalshi | $61k | +138 | ✅ novig | ❌ | +1.0c | yes | pending |
@@ -62,7 +62,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 16 1:31AM | NFL | San Francisco vs Los Angeles C | moneyline: San Francisco | kalshi | $571k | -567 |  |  | +0.0c |  | pending |
 | Dec 16 12:40AM | NBA | Miami vs Memphis | moneyline: Memphis | kalshi | $35k | +122 |  |  | +2.0c |  | pending |
 | Dec 16 12:21AM | NBA | New York vs New Orleans | moneyline: New York | kalshi | $38k | -223 | ✅ novig |  | +0.0c | yes | pending |
-| Dec 15 11:34PM | NBA | Dallas vs Brooklyn | moneyline: Dallas | kalshi | $41k | -150 | ✅ novig |  | +3.0c | yes | pending |
+| Dec 15 11:34PM | NBA | Dallas vs Brooklyn | moneyline: Dallas | kalshi | $41k | -150 | ✅ novig |  | +4.0c | yes | pending |
 | Dec 15 11:00PM | NBA | Los Angeles L vs Minnesota | moneyline: Minnesota | kalshi | $37k | -133 | ✅ novig |  | +1.0c | yes | pending |
 | Dec 15 10:50PM | NHL | New York I vs Colorado | moneyline: Colorado | kalshi | $33k | -223 | ✅ novig |  | +2.0c |  | pending |
 | Dec 15 10:40PM | NBA | Miami vs Memphis | moneyline: Miami | kalshi | $43k | -127 | ✅ novig |  | -2.0c | yes | pending |
@@ -72,7 +72,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 15 9:30PM | NBA | Denver Nuggets at Portland Trail Blazers | total: under 235 (235) | prophetx | $35k | -102 |  | ❌ | +0.0c | yes | W |
 | Dec 15 9:20PM | NHL | Washington Capitals @ Dallas Stars | spread: WSH +1.5 (-1.5) | novig | $27k | -233 | ✅ kalshi |  | +0.0c |  | W |
 | Dec 15 8:40PM | NBA | New York Knicks @ New Orleans Pelicans | moneyline: NYK (0) | novig | $27k | -223 | ✅ kalshi |  | +0.5c | yes | pending |
-| Dec 15 8:40PM | NBA | Golden State vs Indiana | moneyline: Indiana | kalshi | $52k | -108 | ✅ novig |  | +18.0c | yes | pending |
+| Dec 15 8:40PM | NBA | Golden State vs Indiana | moneyline: Indiana | kalshi | $52k | -108 | ✅ novig |  | +17.0c | yes | pending |
 | Dec 15 8:25PM | NHL | Washington vs Dallas: Total Goals | total: Over 5.5 goals scored | kalshi | $78k | -113 | ✅ novig,prophetx | ❌ | +1.0c | yes | L |
 | Dec 15 8:25PM | NBA | San Antonio vs Toronto | moneyline: San Antonio | kalshi | $41k | -108 | ✅ novig |  | +1.0c | yes | pending |
 | Dec 15 8:25PM | NBA | Phoenix vs Detroit | moneyline: Detroit | kalshi | $91k | -178 | ✅ novig |  | +0.0c | yes | pending |
