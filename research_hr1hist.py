@@ -147,10 +147,10 @@ def main():
     for name, look in (("last 6 weeks", 6), ("season to date", 999)):
         picked, log = [], []
         for i, w in enumerate(weeks):
-            # Dec 16 (audit item 3): only bets whose GAME had ended (bet + lead + 3h + 1h) before this week began
+            # Dec 16: only bets KNOWN before this week began (known_time.py: start + measured max NCAAB lag + 1h)
             _w0 = datetime.fromisoformat(w + "T00:00:00+00:00")
             prior = [r for r in hr if wk(r) in weeks[max(0, i - look):i]
-                     and r["t"] + _td(minutes=r["lead"]) + _td(hours=4) <= _w0]
+                     and __import__("known_time").known_at(None, r["t"] + _td(minutes=r["lead"]), "NCAAB") <= _w0]
             on = []
             for lo, hi in BANDS:
                 b = [U(r) for r in prior if lo <= r["drop"] < hi]

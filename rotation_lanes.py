@@ -10,7 +10,7 @@ Locked designs (unchanged from phase 1):
   W30      the phase-1 winner: re-pick every 4 weeks, lookback 12 weeks, ROI > 0 AND economic CLV > 0 (>= 10 measured),
            >= 20 games.
   ALL-ON   the same lanes left continuously active (baseline).
-A bet is known 6h after it is placed. One bet per play key however many picked lanes hold it.
+A bet is known at its actual settlement time, else start + the measured max settle lag + 1h (known_time.py). One bet per play key however many picked lanes hold it.
 Forward paper: FORWARD_FROM onward is reported apart, and each Monday's picks are written to rotation/forward/.
 Counts and units only - no dollars. Economic CLV in these rows is already a percentage."""
 import json
@@ -20,19 +20,20 @@ import random
 import sys
 from datetime import datetime, timedelta, timezone
 
-# Dec 16 (Peter, audit item 3): a result is known only after the GAME ends, not 6h after the bet. Known = bet time +
-# its lead to the start + the sport's game length + 1h for the final to post. A play with no lead is treated as
-# unknown for 3 days (conservative), never as known early.
+# Dec 16 (Peter): superseded by known_time.py - actual settlement times; GAME_H / NO_LEAD below are no longer used.
 GAME_H = {"NFL": 4.0, "NCAAF": 4.5, "NBA": 3.0, "NCAAB": 3.0, "WNBA": 3.0, "NHL": 3.5, "MLB": 4.0}
 NO_LEAD = timedelta(days=3)
 
 
 def known_at(p, t):
+    """Dec 16 (Peter): actual settlement time where the play carries one; else start + the longest settle lag measured
+    for its league + 1 h (known_time.py); no start and no settlement -> never known, so never in a prior."""
+    import known_time as KT
     try:
-        lead = float(p.get("lead_min"))
+        start = t + timedelta(minutes=max(0.0, float(p.get("lead_min"))))
     except (TypeError, ValueError):
-        return t + NO_LEAD
-    return t + timedelta(minutes=max(0.0, lead)) + timedelta(hours=GAME_H.get(str(p.get("league") or "").upper(), 4.0) + 1)
+        start = None
+    return KT.known_at(p.get("settled_utc"), start, p.get("league"))
 FORWARD_FROM = "2026-12-21"            # first Monday after registration: forward paper picks are made from here
 
 

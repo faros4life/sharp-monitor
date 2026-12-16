@@ -269,7 +269,8 @@ def liq_rows():
                      "aid": f"{x.get('key')}|{x.get('alerted_utc')}",
                      "pid": f"liq|{x.get('key')}|{x.get('alerted_utc')}",
                      "lg": x.get("league"), "mk": x.get("market"),
-                     "side": x.get("side"), "book": x.get("book"), "lead": x.get("lead_min"),
+                     "side": x.get("side"), "book": x.get("book"), "lead": x.get("lead_min"), "lead_min": x.get("lead_min"),
+                     "settled": x.get("settled_utc"),
                      "nm": x.get("new_money"),
                      "key": (str(x.get("alerted_utc") or "")[:10], frozenset(sc.toks(x.get("game"))),
                              x.get("market"), x.get("side"))})
@@ -915,7 +916,8 @@ def to_plays(rows):
         out.append({"game": str(r.get("key") or r.get("game") or ""), "ts": str(r.get("ts") or ""),
                     "day_et": _day_et(r.get("ts")), "units": 0.0 if u is None else float(u),
                     "clv": r.get("clv"), "league": r.get("lg"), "market": r.get("kind"),
-                    "venue": r.get("book"), "lead_min": r.get("lead_min"),
+                    "venue": r.get("book"), "lead_min": r.get("lead_min") if r.get("lead_min") is not None else r.get("lead"),
+                    "settled_utc": r.get("settled"),   # Dec 16: actual settlement time where the source has one
                     # Dec 9 (Peter): the exchange close is reported beside Pinnacle; only a venue-close source counts
                     "xclv": r.get("pclv") if r.get("pclv_src") == PROV_VENUE else None})
     return out
