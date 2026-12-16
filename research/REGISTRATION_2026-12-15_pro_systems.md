@@ -52,3 +52,13 @@ price if still available at trigger + 1 min. Report lag distribution and ROI.
   retail price on the same number when posted.
 - #1: priced on the money-research 15-min Kalshi buckets (bucket last price), pre-game only; cells with |edge| < 1.5c a
   contract are flagged as needing an exact per-trade re-pull before belief. Cells split by market family (ML / spread+total).
+
+## Amendment A2 (Dec 16, before any #5/#6 result was seen) - data availability
+- #6: Pinnacle is stored only at money-research snapshot times, so "Pinnacle moved < 1.5pp over the same window" becomes
+  "Kalshi's spiked side sits >= 3pp above Pinnacle no-vig at the next snapshot". Entry = first Kalshi bucket at/after that
+  snapshot (not the spike bucket) + 1c slippage + taker fee. ML only, Kalshi settlement.
+- #5: Pinnacle 10-min history stores: NCAAB spreads 2024-25 -> 2026, NCAAB totals 2024-25 -> 2025-26 (discovery ->
+  validation); NBA/NHL/NFL totals 2024-25 and MLB totals 2026 exploratory (one period). Move = line >= 1 point or same
+  number >= 2pp no-vig; entry at the next snapshot, best retail on Pinnacle's number.
+- #1 first run VOID: bucket last-price approximation books whole sweeps at the sweep's extreme price (fake maker edges).
+  Re-pulled exact pre-game trades (research_kalshi_hist.py); #1 is decided only on that data.
