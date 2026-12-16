@@ -23,3 +23,23 @@ ts = [datetime(2026, 1, d, 18, tzinfo=timezone.utc).timestamp() for d in (5, 6, 
 h = RM.h11_hits(ts)
 assert h == [("2 days in a row", ts[1]), ("3 days in a row", ts[2]), ("3+ days (any)", ts[2])], h
 print("test_h11_prefetch: OK")
+# nested windows return the same earliest trade as one full-window scan, and stop early
+import importlib
+RM2 = importlib.reload(RM)
+class M: pass
+trades = [(1000 + 3000, "yes", 0.41), (1000 + 5000, "yes", 0.39), (1000 + 300, "no", 0.5)]
+seen = []
+def paged(path, key, **q):
+    seen.append(q["max_ts"])
+    if path != "/markets/trades":
+        return
+    for ts, side, p in trades:
+        if q["min_ts"] <= ts <= q["max_ts"]:
+            yield {"created_time": datetime.fromtimestamp(ts, timezone.utc).isoformat(), "taker_side": side, "yes_price_dollars": p, "p": p}
+KS.paged = paged
+KS.px = lambda x, w: x["p"]
+RM2.LM.team_side = lambda *a, **k: 0
+e = {"start": 1000 + 7200 + 500, "teams": ["A", "B"], "mk": [{"kind": "moneyline", "t": "T", "label": "A"}]}
+assert RM2.h11_entry(e, 0, 1000) == 0.41, "earliest YES lift in the full window"
+assert seen[0] == 1600 and 8200 not in seen, seen   # stopped at the 1 h window
+print("test_h11_prefetch windows: OK")
