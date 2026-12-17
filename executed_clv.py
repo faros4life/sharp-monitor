@@ -85,10 +85,13 @@ TOL = 1e-9
 #   "money"  the price is already real-dollars-in / real-dollars-out, so it IS the net price
 #   "quote"  the price is a displayed quote, so the venue's fee still has to come off
 # Dec 16: ProphetX rows are netted on ProphetX's ACTUAL fee schedule (px_actual_net), not the 2%-of-gains model.
-BASIS = {"novig.us": "money", "polymarket.us": "money", "kalshi": "money",
+# Dec 17 (Peter: resolve the Kalshi fees): tracker_build prices a Kalshi row from market_exposure / contracts, and the
+# settled row takes fee_cost off SEPARATELY (profit = revenue - cost - fee) - so the stored price EXCLUDES Kalshi's fee.
+# Kalshi is a "quote" venue: its fee comes off here (taker schedule - conservative for a resting fill).
+BASIS = {"novig.us": "money", "polymarket.us": "money", "kalshi": "quote",
          "prophetx": "quote", "hardrockbet": "money"}
 # Venues where that reading is not established, so they are bracketed and kept out of the headline.
-AMBIG = ("kalshi", "polymarket.us")
+AMBIG = ("polymarket.us",)
 L = []
 
 
