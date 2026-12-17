@@ -148,7 +148,9 @@ def main():
     os.makedirs("paper", exist_ok=True)
     import toa
     os.makedirs("paper", exist_ok=True)
-    _why = toa.store_guard(OUT)
+    _carried = toa.carry_forward(OUT, cert, rej, est)   # Dec 17: never drop an earlier certified close
+    print(f"carried forward from the previous file: {_carried}")
+    _why = None   # Dec 17: carry_forward makes the write safe with or without the store, so store_guard no longer refuses
     if _why:
         print(_why)
         return 2

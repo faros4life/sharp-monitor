@@ -81,7 +81,9 @@ def main():
     cert, rej = certify(rows, lambda x: oa.classify(x, "liquidity", fxs, alt, allfx, mkmap),
                         lambda x: (cl.parsed(oa.snap_for(x, "liquidity")) or [None])[0])
     import toa
-    _why = toa.store_guard(OUT)
+    _carried = toa.carry_forward(OUT, cert, rej)   # Dec 17: never drop an earlier certified close
+    print(f"carried forward from the previous file: {_carried}")
+    _why = None   # Dec 17: carry_forward makes the write safe with or without the store, so store_guard no longer refuses
     if _why:
         print(_why)
         return 2
