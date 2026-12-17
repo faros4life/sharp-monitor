@@ -23,6 +23,9 @@ on:
   # fill price, venue fee, exact Pinnacle close line and no-vig fair, matched to Muse's tracker; unmatched rows flagged.
   schedule:
     - cron: "41 7 * * *"   # 2:41 AM ET, after the night's games settle
+  workflow_run:            # Dec 17 backstop: GitHub's cron skips runs here; see backstop_due.py
+    workflows: [deadman]
+    types: [completed]
   workflow_dispatch:
     inputs:
       days:
@@ -47,10 +50,25 @@ on:
         default: "1"
 
 permissions:
+  actions: read      # the backstop gate reads this workflow's own run list
   contents: read
 
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      due: ${{ steps.g.outputs.due }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: g
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_run" ]; then python3 backstop_due.py executed-clv.yml 7; else echo "due=true" >> "$GITHUB_OUTPUT"; fi
   run:
+    needs: gate
+    if: needs.gate.outputs.due == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

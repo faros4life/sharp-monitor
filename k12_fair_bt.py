@@ -99,7 +99,10 @@ def path_a(t):
                 side = rm.side_of(x, f)
                 ln = spr.get("line")
                 if side in ("1", "2") and ln is not None:
-                    line = float(ln) if note != "mirrored" else -float(ln)
+                    # mirrored = "NOT <team> wins by over L": the bet is <team> -L, exactly as executor.k12_spread_play
+                    # prices it (line = -abs(L)). Dec 17: negating the stored line instead flipped it to +L, which looked
+                    # up the wrong alternate and produced the +42% CLV on Carolina vs Green Bay.
+                    line = float(ln) if note != "mirrored" else -abs(float(ln))
                     h = hc.get_hist(fid, ["pinnacle"], t["start"])   # Pinnacle only: all books per game blew the runner's memory
                     pm = cl.book_markets(h, "pinnacle") if not (isinstance(h, dict) and h.get("_error")) else None
                     if pm:
