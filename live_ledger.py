@@ -245,8 +245,39 @@ def leg_fill(lo, fills, vmap):
     return False, None, 0.0, st or str(lo.get("status") or "no fill record")
 
 
+_NV_FILLS = {}
+
+
+def novig_fill_clients():
+    """{Novig outcomeId: {clientId, ...}} from the home runner's fill snapshot (snapshot/novig_fills.json, private
+    registry). Dec 17 (Peter: "Fix the Novig order ID and lane attribution defect ... Do not guess"): a Novig tracker row
+    is keyed nv|<marketId>|<outcomeId> - it never carries an order id - so the only ORDER-LEVEL link from that row to a
+    bot order is Novig's own fill record, which names the outcome AND the bot's clientId. A fill with no clientId
+    (placed in the Novig app) maps to "" so the row stays unattributed. Unreadable -> {} (no new matches; nothing
+    changes)."""
+    if "idx" in _NV_FILLS:
+        return _NV_FILLS["idx"]
+    idx = {}
+    try:
+        import registry
+        d, _why = registry.read_json("snapshot/novig_fills.json")
+        for f in (d or {}).get("fills") or []:
+            if f.get("outcomeId"):
+                idx.setdefault(str(f["outcomeId"]), set()).add(str(f.get("clientId") or ""))
+    except Exception:
+        idx = {}
+    _NV_FILLS["idx"] = idx
+    return idx
+
+
+def novig_outcome(row_id):
+    """The outcomeId of a Novig tracker row id (nv|<marketId>|<outcomeId>), else None."""
+    p = str(row_id or "").split("|")
+    return p[2] if len(p) >= 3 and p[0] == "nv" else None
+
+
 # ------------------------------------------------------------------ main accounting
-def account(L, bets, clv=None, alerts=None, start=START_UTC):
+def account(L, bets, clv=None, alerts=None, start=START_UTC, nv_fills=None):
     """Returns {"plays": [...], "excluded": [...], "unresolved": [...], "manual": [...]} - every row self-describing."""
     import clv_scorecard as sc
     cur = latest(L)
@@ -265,7 +296,8 @@ def account(L, bets, clv=None, alerts=None, start=START_UTC):
             continue
         lane = row_lane(o)
         key = strip_key(o.get("key"))
-        p = P.setdefault(key, {"key": key, "lanes": set(), "t": t, "legs": {}, "order_ids": set(), "voided": 0})
+        p = P.setdefault(key, {"key": key, "lanes": set(), "t": t, "legs": {}, "order_ids": set(), "voided": 0,
+                               "client_ids": set()})
         if o.get("voided"):
             p["voided"] += 1
             p["lanes"].add(lane)
@@ -286,12 +318,16 @@ def account(L, bets, clv=None, alerts=None, start=START_UTC):
                                   "fee_coef": lo.get("fee_coef"), "fee_model": lo.get("fee_model"),
                                   "fee_maker": bool(lo.get("fee_maker"))}
             p["order_ids"].add(norm_ref(lo.get("order_id")))
+            if lo.get("client_id"):
+                p["client_ids"].add(str(lo["client_id"]))
 
     # 2. tracker rows: index for joins
     tr = [(i, b) for i, b in bets.items() if str(b.get("first_seen") or b.get("game_start") or "") >= start
           or str(b.get("game_start") or "") >= start]
     used = set()
     plays, unresolved = [], []
+    nvf = novig_fill_clients() if nv_fills is None else nv_fills
+    e2_used = set()
 
     def row_res(b):
         return RES.get(str(b.get("result") or "").upper())
@@ -360,6 +396,13 @@ def account(L, bets, clv=None, alerts=None, start=START_UTC):
         lane_name = LANES.get(next(iter(lanes)), next(iter(lanes))) if len(lanes) == 1 else None
         # tracker rows for this play
         e1 = [(i, b) for i, b in tr if norm_ref(b.get("order_ref")) and norm_ref(b.get("order_ref")) in p["order_ids"]]
+        if not e1 and p["client_ids"]:
+            # Dec 17: E2 - Novig's fill record ties the row's outcome to THIS play's own clientId. Only when every fill
+            # on that outcome carries a clientId of this play (no app-placed fill, no other bot order mixed in).
+            e1 = [(i, b) for i, b in tr if b.get("source") == "bot" and novig_outcome(i)
+                  and nvf.get(novig_outcome(i)) and nvf[novig_outcome(i)] <= p["client_ids"]]
+            if e1:
+                e2_used.update(i for i, _b in e1)
         e3 = []
         if not e1:
             cand = [(i, b) for i, b in tr if b.get("source") == "bot" and same_game(game, b.get("game")) and near(lg, p["t"], b)
@@ -368,7 +411,8 @@ def account(L, bets, clv=None, alerts=None, start=START_UTC):
                      or (mk == "side" and toks(side) & toks(b.get("bet")))]
             e3 = exact or (cand if len(cand) == 1 else [])
         rows = e1 or e3
-        ev = "E1 order-id" if e1 else ("E3 bot-wallet" if e3 else None)
+        ev = (("E2 Novig fill clientId" if all(i in e2_used for i, _b in e1) else "E1 order-id") if e1
+              else ("E3 bot-wallet" if e3 else None))
         manual_same = [(i, b) for i, b in tr if b.get("source") != "bot" and (i, b) not in rows
                        and same_game(game, b.get("game")) and near(lg, p["t"], b) and market_of_bet(b.get("bet")) == mk
                        and ((mk == "total" and side_word(b.get("bet")) == side)
