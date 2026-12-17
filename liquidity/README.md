@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 17, 9:30 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 32.
+Updated Thu Dec 17, 9:35 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 32.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -14,7 +14,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 17 9:21AM | NCAAF | Cincinnati @ Alabama | moneyline: ALA (0) | novig | $32k | -567 | ✅ kalshi |  | +0.0c | yes | pending |
 | Dec 17 8:25AM | NBA | Atlanta Hawks @ Denver Nuggets | moneyline: DEN (0) | novig | $26k | -167 | ✅ kalshi,prophetx | ❌ | +0.0c |  | pending |
 | Dec 17 8:25AM | NHL | Los Angeles vs Pittsburgh | moneyline: Pittsburgh | kalshi | $28k | -113 | ✅ prophetx |  | +0.0c |  | pending |
-| Dec 17 7:41AM | NCAAF | Indiana vs BYU: Spread | spread: Indiana wins by over 1.5 points | kalshi | $45k | +108 |  |  | +0.0c |  | pending |
+| Dec 17 7:41AM | NCAAF | Indiana vs BYU: Spread | spread: Indiana wins by over 1.5 points | kalshi | $45k | +108 |  |  | +1.0c |  | pending |
 | Dec 17 6:54AM | NHL | St. Louis vs Boston | moneyline: Boston | kalshi | $26k | -117 | ✅ prophetx |  | +0.0c | yes | pending |
 | Dec 17 5:30AM | NHL | Detroit vs Washington: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $29k | -117 |  |  | +0.0c |  | pending |
 | Dec 17 5:10AM | NBA | Utah vs Boston | moneyline: Boston | kalshi | $35k | -488 |  |  | +0.0c |  | pending |
