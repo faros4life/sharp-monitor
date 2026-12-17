@@ -56,6 +56,7 @@ off = subprocess.run([sys.executable, "-c", "import executor as ex; print(ex.K12
                      env=dict(os.environ, EXEC_12K_NHL_PAPER="off"), capture_output=True, text=True).stdout.split()
 ck("only EXEC_12K_NHL_PAPER=off re-arms", off[-1:], ["False"])
 
+ck("NHL paper is recorded when the master switch is the only refusal", "if why and not _pw and _v2x:" in src, True)
 wf = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".github/workflows/executor-dry-run.yml")).read()
 ck("executor workflow wires the independent NHL switch, defaulting to paper",
    "EXEC_12K_NHL_PAPER: ${{ vars.EXEC_12K_NHL_PAPER || 'on' }}" in wf, True)

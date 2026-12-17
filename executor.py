@@ -11191,8 +11191,22 @@ def main():
                                  if not why else {"go": False, "lane": "12k", "why": why})
                     if _nhl and K12_NHL_PAPER:
                         # Dec 17 (Peter): every production rule above ran unchanged; a play that would have rested
-                        # becomes a PAPER bid (recorded + notified once), and nothing can reach a venue.
-                        if r["live"].get("k12_rest_only") and not r["live"].get("why", [""])[0].startswith("12K v2 NHL PAUSED"):
+                        # becomes a PAPER bid (recorded, no notification), and nothing can reach a venue. Paper must not
+                        # depend on the master switch: if the ONLY refusal is EXEC_12K_LIVE being off, the same remaining
+                        # gates (fresh Pinnacle quote, caps, loss stop) are applied here and the bid is recorded as paper.
+                        _master = {"12K PAUSED (the original 12K is disabled; only v2 runs)",
+                                   "12K lane not switched on (EXEC_12K_LIVE)"}
+                        _pw = [w for w in why if w not in _master]
+                        if why and not _pw and _v2x:
+                            if (not _fq or (datetime.now(timezone.utc) - _fq).total_seconds() / 60.0
+                                    > K12_FAIR_MAX_AGE_AT_BID_MIN):
+                                _pw.append("stale Pinnacle quote")
+                            else:
+                                _g_ok, _g_why = k12_gate(_v2x["rest_risk"], lk, k12_league(p))
+                                if not _g_ok:
+                                    _pw.append(_g_why)
+                        if (r["live"].get("k12_rest_only") or (why and not _pw and _v2x)) \
+                                and not r["live"].get("why", [""])[0].startswith("12K v2 NHL PAUSED"):
                             k12_nhl_paper_record(r, lk, _v2x)
                         r["live"] = dict({"go": False, "lane": "12k", "k12_paper": True,
                                           "why": [K12_NHL_PAPER_WHY] + [w for w in (r["live"].get("why") or [])
