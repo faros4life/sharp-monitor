@@ -5,6 +5,8 @@ on:
   schedule:
     - cron: "17 13 * * 1"
   workflow_dispatch:
+    inputs:
+      partial: {required: false, type: string, default: "0"}   # Dec 17: "1" saves a mid-week partial pick
 permissions:
   contents: write
 concurrency:
@@ -28,6 +30,7 @@ jobs:
       - name: Rotation
         env:
           ROTATION_WRITE_PICKS: "1"
+          ROTATION_PARTIAL: ${{ inputs.partial }}
         run: python -u rotation_lanes.py /tmp/rotation_input.json
       - name: Save forward picks
         run: |
