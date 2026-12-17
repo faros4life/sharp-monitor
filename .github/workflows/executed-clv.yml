@@ -23,8 +23,8 @@ on:
   # fill price, venue fee, exact Pinnacle close line and no-vig fair, matched to Muse's tracker; unmatched rows flagged.
   schedule:
     - cron: "41 7 * * *"   # 2:41 AM ET, after the night's games settle
-  workflow_run:            # Dec 17 backstop: GitHub's cron skips runs here; see backstop_due.py
-    workflows: [deadman]
+  workflow_run:            # Dec 17 backstop: cron skips runs; follows the executor (deadman completions never fired workflow_run)
+    workflows: ["executor-dry-run"]
     types: [completed]
   workflow_dispatch:
     inputs:
