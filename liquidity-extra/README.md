@@ -1,18 +1,18 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 16, 9:10 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 19.
+Updated Wed Dec 16, 9:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 16.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 863-486 (-23.32u flat) | rule met: 231-143
+**Record:** 865-487 (-22.23u flat) | rule met: 231-143
 
-**Fade (paper, betting against the print):** 461-828 (+30.87u flat, after fees)
+**Fade (paper, betting against the print):** 462-830 (+30.06u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 16 5:20PM | NCAAB | Louisiana-Monroe vs Louisiana | moneyline: Louisiana | kalshi | $44k | -456 |  |  | +1.0c |  | pending |
 | Dec 16 5:20PM | NCAAB | Louisiana Tech vs Troy | moneyline: Louisiana Tech | kalshi | $38k | -150 | ✅ novig |  | +0.0c |  | pending |
-| Dec 16 2:20PM | NCAAB | Coastal Carolina vs Georgia Southern | moneyline: Georgia Southern | kalshi | $25k | -133 |  |  | -1.0c | yes | pending |
+| Dec 16 2:20PM | NCAAB | Coastal Carolina vs Georgia Southern | moneyline: Georgia Southern | kalshi | $25k | -133 |  |  | -1.0c | yes | L |
 | Dec 16 9:30AM | NCAAB | Portland @ Utah | moneyline: UTAH (0) | novig | $26k | -545 | ✅ kalshi |  | +0.5c | yes | pending |
 | Dec 16 9:30AM | NCAAB | San Francisco @ Texas State | moneyline: TXST (0) | novig | $26k | -365 |  |  | +0.0c |  | pending |
 | Dec 16 9:30AM | NCAAB | UT Martin @ Penn State | moneyline: PSU (0) | novig | $30k | -388 | ✅ kalshi |  | +1.5c |  | pending |
@@ -24,8 +24,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 16 2:30AM | NCAAB | San Francisco vs Texas St. | moneyline: Texas St. | kalshi | $30k | -376 |  |  | +0.0c |  | pending |
 | Dec 16 2:30AM | NCAAB | Portland vs Utah | moneyline: Utah | kalshi | $33k | -567 |  |  | +1.0c | yes | pending |
 | Dec 16 2:30AM | NCAAB | Georgia St. vs James Madison | moneyline: James Madison | kalshi | $28k | -317 |  | ❌ | +0.0c |  | W |
-| Dec 16 2:30AM | NCAAB | Alabama vs South Florida | moneyline: Alabama | kalshi | $34k | -285 |  |  | +2.0c | yes | pending |
-| Dec 16 2:00AM | NCAAB | Longwood vs Elon | moneyline: Elon | kalshi | $26k | -203 |  |  | +0.0c |  | pending |
+| Dec 16 2:30AM | NCAAB | Alabama vs South Florida | moneyline: Alabama | kalshi | $34k | -285 |  |  | +2.0c | yes | W |
+| Dec 16 2:00AM | NCAAB | Longwood vs Elon | moneyline: Elon | kalshi | $26k | -203 |  |  | +0.0c |  | W |
 | Dec 16 1:50AM | NCAAB | Tennessee-Martin vs Penn St. | moneyline: Penn St. | kalshi | $29k | -335 |  |  | +3.0c |  | W |
 | Dec 16 1:50AM | NCAAB | Dartmouth vs Temple | moneyline: Temple | kalshi | $26k | -525 |  |  | -1.0c |  | W |
 | Dec 15 7:20PM | NCAAB | Florida A&M vs Saint Louis: Point Total | total: Over 158.5 points | kalshi | $30k | -108 |  |  | +1.0c |  | L |
