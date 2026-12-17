@@ -262,8 +262,29 @@ def team_hit(bet, game, other_bet):
     ab = a[0]
     words = [w for w in re.findall(r"[a-z]+", str(other_bet).lower())]
     init = "".join(w[0] for w in words)
-    return bool(b & toks(bet)) or any(w.startswith(ab[:3]) for w in words) or init.startswith(ab[:2]) or (len(ab) <= 4 and ab in init)
+    if bool(b & toks(bet)) or any(w.startswith(ab[:3]) for w in words) or init.startswith(ab[:2]) or (len(ab) <= 4 and ab in init):
+        return True
+    # Dec 17: venue codes that are not prefixes - NSH/Nashville, FLA/Florida, WSH/Washington, STL/St. Louis. The code's
+    # letters appear in order in the team's name, starting with its first letter.
+    name = "".join(w for w in words if w not in ("ml", "moneyline"))
+    it = iter(name)
+    return len(ab) >= 2 and bool(name) and name[0] == ab[0] and all(ch in it for ch in ab)
+KALSHI_SPREAD = re.compile(r"^\s*(NOT\s+)?(.+?)\s+wins by over\s+([\d.]+)", re.I)
+KALSHI_NOT_TOTAL = re.compile(r"^\s*NOT\s+(over|under)\s+([\d.]+)", re.I)
 def same_bet(our_bet, mu_bet, game):
+    # Dec 17: Kalshi phrases bets as contracts. "X wins by over L" is X -L; "NOT X wins by over L" is the other team +L;
+    # "NOT Over T" is Under T. Muse writes them the ordinary way.
+    k = KALSHI_NOT_TOTAL.match(str(our_bet or ""))
+    if k:
+        our_bet = ("under " if k.group(1).lower() == "over" else "over ") + k.group(2)
+    k = KALSHI_SPREAD.match(str(our_bet or ""))
+    if k:
+        team, ln = k.group(2), float(k.group(3))
+        if not k.group(1):
+            our_bet = f"{team} -{ln}"
+        else:
+            lm = line_of(mu_bet)
+            return kind(mu_bet) == "side" and lm is not None and abs(lm - ln) < 1e-9 and not team_hit(team, game, mu_bet)
     ko, km = kind(our_bet), kind(mu_bet)
     if {ko, km} <= {"over", "under"}:
         return ko == km and line_of(our_bet) == line_of(mu_bet)
@@ -272,23 +293,44 @@ def same_bet(our_bet, mu_bet, game):
     lo, lm = line_of(our_bet), line_of(mu_bet)
     if ko == "side" and km == "side" and lo is not None and lm is not None and abs(lo - lm) > 1e-9:
         return False
+    # Dec 17: on one game, a spread at the same signed, non-zero line is the same team (the other side is the opposite
+    # sign) - this catches codes with no letters in common with the name (UNM/New Mexico, UMES/Maryland-Eastern Shore).
+    if ko == "side" and km == "side" and lo is not None and lm is not None and lo != 0 and abs(lo - lm) < 1e-9:
+        return True
     return team_hit(our_bet, game, mu_bet)
 def day(s):
     try: return datetime.fromisoformat(str(s)[:10])
     except ValueError: return None
 def _match(ours, muse):
+    """Dec 17: one Muse row per bet. Fills of the same order go to the same row; otherwise an unused row is preferred,
+    so a manual bet and a bot bet on the same game land on their own rows instead of both on the first."""
     out = {}
+    used, by_order = set(), {}
     for i, r in enumerate(ours):
+        oid = r.get("order_id")
+        if oid and oid in by_order:
+            out[i] = by_order[oid]
+            continue
         d = day(r.get("day")) or day(r.get("placed"))
-        hit = None
+        hits = []
         for j, m in enumerate(muse):
+            # Dec 17: +-7 days, closest first. Muse dates the GAME; our rows carry the day the bet was placed or logged -
+            # Street Value NFL is bet up to a week ahead and Hard Rock notes were logged days late, which left whole
+            # batches unmatched at +-1. Same book, same game words and the same bet are still required.
             md = day(m.get("event_et")) or day(m.get("placed"))
-            if d is None or md is None or abs((d - md).days) > 1: continue
+            if d is None or md is None or abs((d - md).days) > 7: continue
             mb = mbook(m.get("book"))
             if mb and obook(r.get("venue") or r.get("book")) not in mb: continue
             if len(toks(m.get("game")) & toks(r.get("game"))) < 2: continue
             if not same_bet(r.get("bet"), m.get("bet"), r.get("game")): continue
-            hit = j; break
+            hits.append(j)
+        hits.sort(key=lambda j: abs((d - (day(muse[j].get("event_et")) or day(muse[j].get("placed")))).days))
+        free = [j for j in hits if j not in used]
+        hit = (free or hits or [None])[0]
+        if hit is not None:
+            used.add(hit)
+            if oid:
+                by_order[oid] = hit
         out[i] = hit
     return out
 
@@ -305,7 +347,7 @@ def muse_match(R, excl):
     first = min((str(r.get("day") or r.get("placed") or "")[:10] for r in rows if (r.get("day") or r.get("placed"))), default=SINCE_ET)
     mrows = [m for m in (d.get("rows") or []) if str(m.get("placed") or "")[:10] >= SINCE_ET]
     ours = [{"day": r.get("day"), "placed": r.get("placed"), "venue": r.get("book") or r.get("venue"),
-             "game": r.get("game"), "bet": r.get("bet")} for r in rows]
+             "game": r.get("game"), "bet": r.get("bet"), "order_id": r.get("order_id")} for r in rows]
     res = _match(ours, mrows)
     for i, r in enumerate(rows):
         j = res.get(i)
