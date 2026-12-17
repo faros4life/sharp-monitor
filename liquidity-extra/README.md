@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 16, 9:54 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 14.
+Updated Wed Dec 16, 10:01 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 13.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 867-487 (-21.77u flat) | rule met: 233-143
+**Record:** 868-487 (-21.43u flat) | rule met: 233-143
 
-**Fade (paper, betting against the print):** 462-832 (+28.06u flat, after fees)
+**Fade (paper, betting against the print):** 462-833 (+27.06u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -19,7 +19,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 16 9:30AM | NCAAB | Dartmouth @ Temple | moneyline: TEM (0) | novig | $31k | -506 | ✅ kalshi |  | +0.0c |  | W |
 | Dec 16 9:30AM | NCAAB | Norfolk State @ Columbia | moneyline: COLU (0) | novig | $31k | -545 | ✅ kalshi |  | +0.5c |  | W |
 | Dec 16 8:30AM | NCAAB | Norfolk St. vs Columbia | moneyline: Columbia | kalshi | $34k | -567 |  |  | +0.0c |  | W |
-| Dec 16 2:30AM | NCAAB | South Alabama vs Arkansas St. | moneyline: Arkansas St. | kalshi | $27k | -270 |  |  | +2.0c |  | pending |
+| Dec 16 2:30AM | NCAAB | South Alabama vs Arkansas St. | moneyline: Arkansas St. | kalshi | $27k | -270 |  |  | +2.0c |  | W |
 | Dec 16 2:30AM | NCAAB | UNC Asheville vs Queens University | moneyline: Queens University | kalshi | $25k | -400 |  |  | -4.0c |  | W |
 | Dec 16 2:30AM | NCAAB | San Francisco vs Texas St. | moneyline: Texas St. | kalshi | $30k | -376 |  |  | +0.0c |  | pending |
 | Dec 16 2:30AM | NCAAB | Portland vs Utah | moneyline: Utah | kalshi | $33k | -567 |  |  | +1.0c | yes | pending |
