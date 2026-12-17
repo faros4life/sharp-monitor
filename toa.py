@@ -256,6 +256,26 @@ def close_for_row(snap, lg):
     return (c, fid) if c else (None, why)
 
 
+def carry_forward(path, cert, rej, est=None):
+    """Dec 17: a re-certification never DROPS a close certified earlier. The sources shrink (Actions caches are evicted, the
+    store artifact is a partial copy), so a close that cannot be re-derived today keeps its earlier certified value, under
+    the same basis. Mutates cert/rej (and est); returns how many were carried."""
+    try:
+        prior = json.load(open(path)) or {}
+    except (OSError, ValueError):
+        return 0
+    n = 0
+    for i, r in (prior.get("certified") or {}).items():
+        if i in cert or not isinstance(r, dict) or r.get("clv_pct") is None:
+            continue
+        cert[i] = dict(r, carried=True)
+        rej.pop(i, None)
+        if est is not None:
+            est.pop(i, None)
+        n += 1
+    return n
+
+
 def store_guard(path):
     """Nov 26: the store lives in an Actions cache, and GitHub evicts it when the 7.6 GB OddsPapi history cache is
     re-saved (repo limit 10 GB). A certify run without it would rewrite `path` and silently DROP every close certified
