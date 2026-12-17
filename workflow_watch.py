@@ -142,20 +142,45 @@ def evaluate(now, repo, runs_by_wf, meta):
 
 
 def fetch_runs(repo, wf, n=12):
+    if wf in GATED:
+        n = 30   # most are gate-only passes, dropped below
     """Newest n runs of one workflow via gh (GH_TOKEN for this repo, WW_TOKEN_<OWNER_REPO> for another). None = unreadable."""
     env = dict(os.environ)
     alt = os.environ.get("WW_TOKEN_" + re.sub(r"\W", "_", repo.split("/")[-1]).upper())
     if alt:
         env["GH_TOKEN"] = alt
     p = subprocess.run(["gh", "api", f"repos/{repo}/actions/workflows/{wf}/runs?per_page={n}",
-                        "--jq", "[.workflow_runs[]|{created_at,run_started_at,updated_at,status,conclusion,event}]"],
+                        "--jq", "[.workflow_runs[]|{id,created_at,run_started_at,updated_at,status,conclusion,event}]"],
                        capture_output=True, text=True, timeout=60, env=env)
     if p.returncode:
         return None
     try:
-        return json.loads(p.stdout or "[]")
+        runs = json.loads(p.stdout or "[]")
     except ValueError:
         return None
+    return drop_gate_only(repo, runs, env) if wf in GATED else runs
+
+
+# Dec 17: these run on every deadman completion and do work only when due (backstop_due.py). A pass whose work job was
+# skipped is not a run at all for this watch - it would otherwise count as a success and shrink the learned gap.
+GATED = {"executed-clv.yml", "pin-early-forward.yml", "lane-decision-check.yml"}
+
+
+def drop_gate_only(repo, runs, env=None):
+    out = []
+    for r in runs[:30]:
+        if r.get("event") == "workflow_run" and r.get("status") == "completed":
+            p = subprocess.run(["gh", "api", f"repos/{repo}/actions/runs/{r.get('id')}/jobs",
+                                "--jq", "[.jobs[]|select(.name!=\"gate\")|.conclusion]"],
+                               capture_output=True, text=True, timeout=60, env=env)
+            try:
+                concl = json.loads(p.stdout or "[]")
+            except ValueError:
+                concl = []
+            if p.returncode == 0 and concl and all(c == "skipped" for c in concl):
+                continue
+        out.append(r)
+    return out
 
 
 def check(now, repos):

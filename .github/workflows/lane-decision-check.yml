@@ -5,11 +5,15 @@ name: lane-decision-check
 on:
   schedule:
     - cron: "52 */2 * * *"
+  workflow_run:            # Dec 17 backstop: GitHub's cron skips runs here; see backstop_due.py
+    workflows: [deadman]
+    types: [completed]
   workflow_dispatch:
     inputs:
       test: {required: false, type: string, default: "0"}   # "1" = send one TEST alert and report delivery
 
 permissions:
+  actions: read      # the backstop gate reads this workflow's own run list
   contents: read
 
 concurrency:
@@ -17,7 +21,21 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      due: ${{ steps.g.outputs.due }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: g
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_run" ]; then python3 backstop_due.py lane-decision-check.yml 0,2,4,6,8,10,12,14,16,18,20,22; else echo "due=true" >> "$GITHUB_OUTPUT"; fi
   check:
+    needs: gate
+    if: needs.gate.outputs.due == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

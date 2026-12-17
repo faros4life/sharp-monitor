@@ -5,14 +5,32 @@ name: pin-early-forward
 on:
   schedule:
     - cron: "43 10 * * *"
+  workflow_run:            # Dec 17 backstop: GitHub's cron skips runs here; see backstop_due.py
+    workflows: [deadman]
+    types: [completed]
   workflow_dispatch:
 permissions:
+  actions: read      # the backstop gate reads this workflow's own run list
   contents: write
 concurrency:
   group: pin-early-forward
   cancel-in-progress: false
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      due: ${{ steps.g.outputs.due }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: g
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_run" ]; then python3 backstop_due.py pin-early-forward.yml 10; else echo "due=true" >> "$GITHUB_OUTPUT"; fi
   run:
+    needs: gate
+    if: needs.gate.outputs.due == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

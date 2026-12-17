@@ -227,52 +227,102 @@ def p_to_am(p):
     return round(-100 * p / (1 - p)) if p >= 0.5 else round(100 * (1 - p) / p)
 
 
-def _tok(s):
-    return {w for w in re.findall(r"[a-z]+", str(s or "").lower()) if len(w) > 2}
+# Dec 17 (Peter "Fix it": only 239 of 495 rows matched Muse). Muse's rows name teams in full ("Boston Celtics -5.5") where
+# ours carry venue codes ("BOS -5.5"), her book names differ from venue keys, and one Muse bet is often several of our
+# fills (ProphetX splits a bet into many trades). Match on game day +-1, book, >= 2 shared game words, and the SAME bet:
+# over/under and total, or the same team and handicap. Many of our fills may match one Muse row.
+BOOKMAP = {"novig": "novig.us", "hard rock": "hardrockbet", "prophetx": "prophetx", "fanduel": "fanduel",
+           "kalshi": "kalshi", "polymarket us": "polymarket.us"}
+def mbook(b):
+    b = str(b or "").lower()
+    return {BOOKMAP[k] for k in BOOKMAP if k in b}
+def obook(v):
+    v = str(v or "").lower().replace("unregistered:", "")
+    return v
+def toks(s): return {w for w in re.findall(r"[a-z]+", str(s or "").lower()) if len(w) > 2}
+def nums(s): return [float(x) for x in re.findall(r"[+-]?\d+(?:\.\d+)?", re.sub(r"\([^)]*\)", "", str(s or "")))]
+def kind(s):
+    s = str(s or "").lower()
+    if "over" in s: return "over"
+    if "under" in s: return "under"
+    if " ml" in s or s.endswith("ml") or "moneyline" in s: return "ml"
+    return "side"
+def line_of(s):
+    n = nums(s)
+    k = kind(s)
+    if k in ("over", "under"):
+        return abs(n[0]) if n else None
+    if k == "ml": return None
+    return n[0] if n else None
+def team_hit(bet, game, other_bet):
+    """our side bet 'BOS -5.5' vs Muse 'Boston Celtics -5.5': same team if the abbreviation/prefix fits the named team."""
+    a = re.sub(r"[^a-z ]", "", str(bet).lower()).split()
+    b = toks(other_bet)
+    if not a: return False
+    ab = a[0]
+    words = [w for w in re.findall(r"[a-z]+", str(other_bet).lower())]
+    init = "".join(w[0] for w in words)
+    return bool(b & toks(bet)) or any(w.startswith(ab[:3]) for w in words) or init.startswith(ab[:2]) or (len(ab) <= 4 and ab in init)
+def same_bet(our_bet, mu_bet, game):
+    ko, km = kind(our_bet), kind(mu_bet)
+    if {ko, km} <= {"over", "under"}:
+        return ko == km and line_of(our_bet) == line_of(mu_bet)
+    if ko != km and not ({ko, km} <= {"side", "ml"}):
+        return False
+    lo, lm = line_of(our_bet), line_of(mu_bet)
+    if ko == "side" and km == "side" and lo is not None and lm is not None and abs(lo - lm) > 1e-9:
+        return False
+    return team_hit(our_bet, game, mu_bet)
+def day(s):
+    try: return datetime.fromisoformat(str(s)[:10])
+    except ValueError: return None
+def _match(ours, muse):
+    out = {}
+    for i, r in enumerate(ours):
+        d = day(r.get("day")) or day(r.get("placed"))
+        hit = None
+        for j, m in enumerate(muse):
+            md = day(m.get("event_et")) or day(m.get("placed"))
+            if d is None or md is None or abs((d - md).days) > 1: continue
+            mb = mbook(m.get("book"))
+            if mb and obook(r.get("venue") or r.get("book")) not in mb: continue
+            if len(toks(m.get("game")) & toks(r.get("game"))) < 2: continue
+            if not same_bet(r.get("bet"), m.get("bet"), r.get("game")): continue
+            hit = j; break
+        out[i] = hit
+    return out
 
 
 def muse_match(R, excl):
-    """Tag each row with its Muse tracker row (or MISSING FROM MUSE) and list Muse rows in the window we have no record
-    of. Matched on placement day (+-1), book and >= 2 shared game words and the bet's line/side words."""
     try:
         import registry
-        d, why = registry.read_json("holds/tracker_all_settled.json")   # Dec 16: every settled row, all sources
+        d, why = registry.read_json("holds/tracker_all_settled.json")
     except Exception as e:
         d, why = None, type(e).__name__
     if not isinstance(d, dict):
         return [f"Muse tracker copy unreadable ({why}) - no record flagged either way"]
+    rows = list(R) + list(excl)
+    first = min((str(r.get("day") or r.get("placed") or "")[:10] for r in rows if (r.get("day") or r.get("placed"))), default=SINCE_ET)
     mrows = [m for m in (d.get("rows") or []) if str(m.get("placed") or "")[:10] >= SINCE_ET]
-    used, ours_missing = set(), 0
-    bk = lambda b: _canon(b) if b else ""
-    for r in list(R) + list(excl):
-        day = r.get("placed") or r.get("day") or ""
-        hit = None
-        for i, m in enumerate(mrows):
-            if i in used:
-                continue
-            try:
-                if abs((datetime.fromisoformat(str(m.get("placed"))[:10]) - datetime.fromisoformat(str(day)[:10])).days) > 1:
-                    continue
-            except ValueError:
-                continue
-            mb = bk(m.get("book")) if m.get("book") and "+" not in str(m.get("book")) else ""
-            if mb and bk(r.get("book") or r.get("venue")) and mb != bk(r.get("book") or r.get("venue")):
-                continue
-            if len(_tok(m.get("game")) & _tok(r.get("game"))) >= 2 and _tok(m.get("bet")) & _tok(r.get("bet")):
-                hit = i
-                break
-        if hit is None:
-            r["muse"] = r["muse_tracker_match"] = "MISSING FROM MUSE TRACKER"
-            ours_missing += 1
-        else:
-            used.add(hit)
-            r["muse"] = r["muse_tracker_match"] = f"matched ({mrows[hit].get('source') or ''})"
-    unmatched_muse = [m for i, m in enumerate(mrows) if i not in used]
-    out = [f"{len(R) + len(excl) - ours_missing} of {len(R) + len(excl)} of our rows matched a Muse row; "
-           f"{ours_missing} of ours missing from Muse; {len(unmatched_muse)} Muse settled rows since {SINCE_ET} with no "
-           f"fill record of ours (manual bets on books we do not read, e.g. Hard Rock, land here)"]
-    for m in unmatched_muse[:80]:
-        out.append(f"    MUSE ONLY: {m.get('placed')} | {m.get('book')} | {m.get('source')} | {m.get('game')} | {m.get('bet')}")
+    ours = [{"day": r.get("day"), "placed": r.get("placed"), "venue": r.get("book") or r.get("venue"),
+             "game": r.get("game"), "bet": r.get("bet")} for r in rows]
+    res = _match(ours, mrows)
+    for i, r in enumerate(rows):
+        j = res.get(i)
+        r["muse"] = r["muse_tracker_match"] = (f"matched ({mrows[j].get('source') or ''})" if j is not None
+                                               else "MISSING FROM MUSE TRACKER")
+    used = {j for j in res.values() if j is not None}
+    mu = [m for j, m in enumerate(mrows) if j not in used]
+    before = [m for m in mu if str(m.get("event_et") or m.get("placed") or "")[:10] < first]
+    later = [m for m in mu if m not in before]
+    miss = sum(1 for j in res.values() if j is None)
+    out = [f"{len(rows) - miss} of {len(rows)} of our rows matched a Muse row ({len(used)} of {len(mrows)} Muse rows); "
+           f"{miss} of ours missing from Muse; {len(later)} Muse rows with no fill record of ours "
+           f"(+{len(before)} placed before our fill records begin {first})"]
+    for m in later[:80]:
+        out.append(f"    MUSE ONLY: {m.get('event_et') or m.get('placed')} | {m.get('book')} | {m.get('source')} | {m.get('game')} | {m.get('bet')}")
+    for r in [r for r in rows if r.get("muse") == "MISSING FROM MUSE TRACKER"][:80]:
+        out.append(f"    OURS ONLY: {r.get('day')} | {r.get('book') or r.get('venue')} | {r.get('game')} | {r.get('bet')}")
     return out
 
 
