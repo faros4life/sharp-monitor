@@ -100,6 +100,31 @@ def send_trades_csv(trades):
     print(f"all-trades CSV sent: {len(trades)} trades")
 
 
+ARCHIVE = "holds/px_trades_archive.json"
+
+
+def archive_merge(trades):
+    """Every ProphetX trade ever returned, union by trade id; the venue's current copy wins for trades it still returns.
+    Unreadable archive = nothing merged and nothing written (never overwrite what we cannot see)."""
+    import registry
+    from datetime import datetime, timezone
+    d, why = registry.read_json(ARCHIVE)
+    if d is None and why != "http 404":
+        print(f"trade archive unreadable ({why}) - export is the venue's window only")
+        return trades
+    keep = {str(t.get("id")): t for t in ((d or {}).get("trades") or []) if t.get("id") is not None}
+    held = len(keep)
+    for t in trades:
+        if t.get("id") is not None:
+            keep[str(t.get("id"))] = t
+    out = sorted(keep.values(), key=lambda t: str(t.get("matched_at") or ""))
+    ok = registry.put_json(ARCHIVE, {"trades": out, "updated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")},
+                           "px trades archive")
+    print(f"trade archive: {held} held + {len(trades)} from the venue -> {len(out)} ({len(out) - len(trades)} only in the "
+          f"archive); write {'ok' if ok else 'FAILED'}")
+    return out
+
+
 def main():
     found, lines = 0, []
     for name, call in clients():
@@ -130,6 +155,10 @@ def main():
             if t.get("id") not in seen:
                 seen.add(t.get("id"))
                 allt.append(t)
+    # Dec 17: ProphetX's get_trades returns a rolling ~60-day window (Oct 18 trades fell out between Dec 16 and Dec 17;
+    # the cutoff matched the run time minus 60 days to the minute). The private registry keeps every trade ever seen,
+    # union by trade id, never deleted, so the export stays complete. Muse's reconciled records are not touched.
+    allt = archive_merge(allt)
     stats(allt)
     # Dec 16 (Peter: supply Muse with ALL ProphetX settled trades): every trade, every field ProphetX returns, as a CSV on
     # the private Bets address Muse reads. Trade id, order id, price, stake (quantity), profit, fee, status, outcome.
