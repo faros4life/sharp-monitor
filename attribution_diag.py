@@ -88,7 +88,8 @@ def main():
         for _nm, lo in ll.legs(o):
             for f in ("order_id", "client_id"):
                 if lo.get(f):
-                    id_play[ll.norm_ref(lo[f])] = (ll.strip_key(o.get("key")), str(ll.row_lane(o)))
+                    id_play[ll.norm_ref(lo[f])] = (ll.strip_key(o.get("key")), str(ll.row_lane(o)),
+                                                   bool(o.get("voided")), str(o.get("decided_utc") or first or "") >= ll.START_UTC)
     nvx = ll.novig_fill_clients()
     e2c = collections.Counter()
     print(f"bot tracker rows since {ll.START_UTC}: "
@@ -163,7 +164,14 @@ def main():
                      "clientId not in ledger" if any(v is None for v in hit.values()) else
                      f"{len(plays)} plays" if len(plays) > 1 else "1 play")
             e2c[kind_ + (f" / {len(lanes_)} lane(s)" if plays else "")] += 1
-            e2 = f"{kind_}; plays {len(plays)}; lanes {sorted(lanes_)}"
+            pk = next(iter(plays)) if len(plays) == 1 else None
+            fate = ("in plays" if pk and any(p.get("key") == pk for p in acct.get("plays") or []) else
+                    "excluded" if pk and any(x.get("key") == pk for x in acct.get("excluded") or []) else
+                    "unresolved" if pk and any(x.get("key") == pk for x in acct.get("unresolved") or []) else "not in account")
+            vflags = sorted({(v[2], v[3]) for v in hit.values() if v})
+            e2 = f"{kind_}; plays {len(plays)}; lanes {sorted(lanes_)}; play {fate}; (voided, in-window) {vflags}"
+            if pk:
+                e2c["play " + fate + f" voided/in-window {vflags}"] += 1
         detail.append([str(b.get("first_seen") or b.get("game_start"))[:10], b.get("book"), b.get("game"), b.get("bet"), i,
                        b.get("order_ref") or "", k, det, ";".join(map(str, ev_orders)), ";".join(ev_lanes), ";".join(ev_kinds), e2])
     for k, n in sorted(cnt.items(), key=lambda kv: str(kv[0])):
