@@ -77,6 +77,25 @@ ck("Hard Rock not on that line -> nothing",
    bm.check(EV, "NBA", {"pinnacle": tot(52.0), "hardrockbet": tot(49.0, 222.5)}, HIST, [board()], T, set()), [])
 ck("already played this game-direction -> nothing",
    bm.check(EV, "NBA", snap, HIST, [board()], T, {("e1", "total", "OVER")}), [])
+# 4b Dec 17: passive paper - Board + Pinnacle move met, ONLY the Hard Rock lag failed -> a paper row, never a play
+near = []
+ck("HR 1 pt behind: no play", bm.check(EV, "NBA", {"pinnacle": tot(52.0), "hardrockbet": tot(51.0)}, HIST, [dict(board(), price_american=-105)], T, set(), near), [])
+ck("...but one no-HR-lag paper row", [(n["status"], n["side"], n["hr_lag_pts"], n["line"]) for n in near],
+   [("paper_no_hr_lag", "OVER", 1.0, 221.5)])
+ck("...with fair, Hard Rock price and the Board venue's after-fee price", all(near[0].get(k) is not None for k in
+   ("fair_dec", "hr_dec", "pin_p", "board_net_dec", "board_utc")), True)
+near2 = []
+bm.check(EV, "NBA", {"pinnacle": tot(52.0), "hardrockbet": tot(49.0, 222.5)}, HIST, [board()], T, set(), near2)
+ck("Hard Rock not on the line: paper row with lag unknown", [(n["hr_lag_pts"], n["hr_dec"]) for n in near2], [(None, None)])
+near3 = []
+bm.check(EV, "NBA", snap, HIST, [board()], T, set(), near3)
+ck("a real BM1 trigger is never also a paper row", near3, [])
+near4 = []
+bm.check(EV, "NBA", {"pinnacle": tot(52.0), "hardrockbet": tot(51.0)}, HIST, [board("UNDER")], T, set(), near4)
+ck("no Board money: no paper row", near4, [])
+near5 = []
+bm.check(EV, "NBA", {"pinnacle": tot(52.0), "hardrockbet": tot(51.0)}, HIST, [board()], T, set(), near5, {("e1", "total", "OVER")})
+ck("already logged game-direction: no second paper row", near5, [])
 late = dict(EV, commence_time=bm.iso(T - timedelta(minutes=1)))
 ck("after the start -> nothing (pre-game only)", bm.check(late, "NBA", snap, HIST, [board()], T, set()), [])
 ck("a different game's board alert does not count",

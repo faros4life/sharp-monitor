@@ -181,7 +181,7 @@ ok("grading runs the ROI warning after the CLV tripwire", src.find("roi_warning(
    > src.find("CLV tripwire (economic CLV)"))
 ok("the watcher job can read the tracker (secret referenced, never copied)",
    "TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}" in open(".github/workflows/board-move.yml").read())
-ok("the ROI state file is published with the other BM1 files", "TRIP, ROI_STATE)" in src)
+ok("the ROI state file is published with the other BM1 files", "TRIP, ROI_STATE" in src)
 
 print(f"\n{len(OK)} passed, {len(BAD)} failed")
 sys.exit(1 if BAD else 0)

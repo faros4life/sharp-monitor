@@ -65,6 +65,11 @@ RESULTS = os.environ.get("BM_RESULTS", "") or "board_move_results.json"
 PLACED = os.environ.get("BM_PLACED", "") or "board_move_placed.jsonl"   # Peter's actual placements (venue, net price)
 CLOSE = os.environ.get("BM_CLOSE", "") or "board_move_close.json"      # Pinnacle's last pre-game fair, per flag
 TRIP = os.environ.get("BM_TRIP", "") or "board_move_trip.json"         # the CLV tripwire fires once
+# Dec 17 (Peter): PASSIVE PAPER - triggers that pass Board money and the Pinnacle move but FAIL ONLY the Hard Rock lag.
+# Logged from the same feed data (no extra call), graded and closed like BM1 flags; no order, no push, no rule change.
+NOLAG = os.environ.get("BM_NOLAG", "") or "board_move_nolag.jsonl"
+NOLAG_RESULTS = os.environ.get("BM_NOLAG_RESULTS", "") or "board_move_nolag_results.json"
+NOLAG_CLOSE = os.environ.get("BM_NOLAG_CLOSE", "") or "board_move_nolag_close.json"
 ROI_STATE = os.environ.get("BM_ROI", "") or "board_move_roi.json"     # the 30-play ROI warning: counts only, fires once
 TRIP_N, TRIP_CLV = 15, -3.0
 ROI_N, ROI_WARN = 30, -0.10   # Dec 10 (Peter): a WARNING for his decision at 30 distinct settled plays, never a stop
@@ -421,8 +426,9 @@ def bet_text(key, side, dec):
     return f"{side} ML ({am(dec):+d})"
 
 
-def check(ev, lg, snap, hist, alerts, now, played):
-    """Every play this snapshot produces: [(key, side, row)] - pure, no I/O."""
+def check(ev, lg, snap, hist, alerts, now, played, near=None, nolag_played=()):
+    """Every play this snapshot produces: [(key, side, row)] - pure, no I/O. With `near` (a list), triggers that pass
+    Board money and the Pinnacle move but fail only the Hard Rock lag are appended to it as paper rows (Dec 17)."""
     if not tp(ev.get("commence_time")) or now >= tp(ev["commence_time"]):
         return []                                                   # pre-game only
     pin = snap.get("pinnacle") or {}
@@ -441,10 +447,13 @@ def check(ev, lg, snap, hist, alerts, now, played):
         if gd in played or any(o[2]["gd"] == list(gd) for o in out):
             continue
         h = hr.get(key)
-        if not h or h.get("p") is None:
-            continue
-        behind = (e["p"] - h["p"]) * d
-        if behind < MIN_PTS:
+        behind = None if (not h or h.get("p") is None) else (e["p"] - h["p"]) * d
+        if behind is None or behind < MIN_PTS:
+            # Dec 17: Board money + Pinnacle move met, Hard Rock lag not met -> passive paper row only
+            if near is not None and gd not in nolag_played and not any(n["gd"] == list(gd) for n in near):
+                b = board_ok(alerts, ev, lg, "total" if market == "total" else "moneyline", side, now)
+                if b:
+                    near.append(nolag_row(ev, lg, key, side, e, p0, t0, h, behind, b, now, gd))
             continue
         b = board_ok(alerts, ev, lg, "total" if market == "total" else "moneyline", side, now)
         if not b:
@@ -462,6 +471,37 @@ def check(ev, lg, snap, hist, alerts, now, played):
             "fair_dec": round(100 / fp, 4), "fair_price": am(100 / fp),
             "board_utc": b.get("alerted_utc"), "board_book": b.get("book")}))
     return out
+
+
+def nolag_row(ev, lg, key, side, e, p0, t0, h, behind, b, now, gd):
+    """One passive-paper row: everything BM1 records, the Hard Rock lag that failed, and the Board alert's own venue price
+    after its fee (the only exchange price in the existing feed). Pure."""
+    market = key[0]
+    fp = side_p(e["p"], key, side, ev["home_team"])
+    hr_dec = None
+    if h:
+        try:
+            hr_dec = h["Over" if side == "OVER" else "Under"] if market == "total" else h["home" if side == ev["home_team"] else "away"]
+        except (KeyError, TypeError):
+            hr_dec = None
+    bk, bam = str(b.get("book") or "").lower(), b.get("price_american")
+    bnet = None
+    try:
+        import exchange_lag as el
+        bdec = 1 + (float(bam) / 100 if float(bam) > 0 else 100 / -float(bam))
+        bnet = round(el.eff("novig.us" if bk == "novig" else bk, bdec, league=lg), 4)
+    except Exception:
+        pass
+    return {"utc": iso(now), "lane": "BM1-NOLAG", "status": "paper_no_hr_lag", "league": lg, "event_id": ev["id"],
+            "gd": list(gd), "game": f"{ev['away_team']} @ {ev['home_team']}", "start_utc": ev["commence_time"],
+            "market": market, "side": side, "line": key[1] if market == "total" else None,
+            "pin_p": round(e["p"], 2), "pin_p_open": round(p0, 2), "pin_open_utc": iso(t0),
+            "fair_dec": round(100 / fp, 4) if fp else None, "fair_price": am(100 / fp) if fp else None,
+            "hr_p": round(h["p"], 2) if h and h.get("p") is not None else None,
+            "hr_dec": round(hr_dec, 4) if hr_dec else None, "hr_price": am(hr_dec) if hr_dec else None,
+            "hr_lag_pts": round(behind, 2) if behind is not None else None, "hr_lag_needed": MIN_PTS,
+            "board_utc": b.get("alerted_utc"), "board_book": b.get("book"), "board_price": bam,
+            "board_line": b.get("line"), "board_net_dec": bnet, "config": config_epoch(iso(now))}
 
 
 def et_day(s):
@@ -520,6 +560,20 @@ def load_rows():
         return []
 
 
+def load_nolag():
+    try:
+        return [json.loads(x) for x in open(NOLAG) if x.strip()]
+    except FileNotFoundError:
+        return []
+
+
+def load_json(path):
+    try:
+        return json.load(open(path))
+    except Exception:
+        return {}
+
+
 def append_row(row):
     with open(PLAYS, "a") as fh:
         fh.write(json.dumps(row, sort_keys=True) + "\n")
@@ -544,7 +598,7 @@ def git_sync(msg):
     commit contention (sharp-monitor.yml's publish step): fetch, reset hard to origin, lay our files back, commit, push,
     retry. Save-over-upstream is correct: only BM1 writes these two files and its runs are serial."""
     keep = {}
-    for f in (PLAYS, RESULTS, STATUS, PLACED, CLOSE, TRIP, ROI_STATE):
+    for f in (PLAYS, RESULTS, STATUS, PLACED, CLOSE, TRIP, ROI_STATE, NOLAG, NOLAG_RESULTS, NOLAG_CLOSE):
         try:
             keep[f] = open(f).read()
         except FileNotFoundError:
@@ -689,6 +743,8 @@ def run(minutes):
     t_end = time.time() + minutes * 60
     rows = load_rows()
     played = {tuple(r["gd"]) for r in rows}
+    nolag_rows = load_nolag()
+    nolag_played = {tuple(r["gd"]) for r in nolag_rows}
     try:
         close = json.load(open(CLOSE))
     except Exception:
@@ -826,7 +882,13 @@ def run(minutes):
                 window_note(seen, d, lg, snap, h, now, eid)
             except Exception as e:      # monitoring must never stop the watcher
                 print(f"  health note skipped: {type(e).__name__}", flush=True)
-            found = check(ev, lg, snap, h, alerts, now, played)
+            near = []
+            found = check(ev, lg, snap, h, alerts, now, played, near, nolag_played)
+            for nr in near:                                       # Dec 17: passive paper only - no push, no order
+                nolag_played.add(tuple(nr["gd"]))
+                with open(NOLAG, "a") as fh:
+                    fh.write(json.dumps(nr, sort_keys=True) + "\n")
+                git_sync(f"{LANE}: no-HR-lag paper row ({lg} {nr['market']})")
             for k, e in (snap.get("pinnacle") or {}).items():         # history AFTER the check (window excludes now)
                 hk = (eid,) + k
                 hist.setdefault(hk, []).append((now, e["p"]))
@@ -839,6 +901,15 @@ def run(minutes):
                         a_, h_ = r["game"].split(" @ ", 1)
                         close[gkey(r)] = {"utc": iso(now), "p_side": round(side_p(e["p"], rkey(r), r["side"], h_), 2)}
                         json.dump(close, open(CLOSE, "w"), indent=1, sort_keys=True)
+            for r in nolag_rows + near:                             # Dec 17: the same close capture for paper rows
+                if r.get("event_id") == eid and tp(r.get("start_utc")) and now < tp(r["start_utc"]):
+                    e = pin.get(rkey(r))
+                    if e and e.get("p") is not None:
+                        a_, h_ = r["game"].split(" @ ", 1)
+                        nclose = load_json(NOLAG_CLOSE)
+                        nclose[gkey(r)] = {"utc": iso(now), "p_side": round(side_p(e["p"], rkey(r), r["side"], h_), 2)}
+                        json.dump(nclose, open(NOLAG_CLOSE, "w"), indent=1, sort_keys=True)
+            nolag_rows += near
             for key, side, row in found:
                 rows.append(row)
                 played.add(tuple(row["gd"]))
@@ -1016,6 +1087,24 @@ def grade():
         if s:
             res[k] = s[0]
     json.dump(res, open(RESULTS, "w"), indent=1, sort_keys=True)
+    nres = load_json(NOLAG_RESULTS)                          # Dec 17: the no-HR-lag paper rows, graded the same way
+    for r in load_nolag():
+        k = "|".join(map(str, r["gd"]))
+        if k in nres or not tp(r["start_utc"]) or now < tp(r["start_utc"]) + timedelta(hours=4):
+            continue
+        e = {"game": r["game"], "sport": r["league"], "start": r["start_utc"],
+             "kind": "tot" if r["market"] == "total" else "ml",
+             "side": ("Over" if r["side"] == "OVER" else "Under") if r["market"] == "total" else r["side"],
+             "pt": r["line"] if r["line"] is not None else 0}
+        try:
+            g = sm.find_game(e)
+            s_ = sm.settle(e, g) if g else None
+        except Exception:
+            s_ = None
+        if s_:
+            nres[k] = s_[0]
+    if nres:
+        json.dump(nres, open(NOLAG_RESULTS, "w"), indent=1, sort_keys=True)
 
     try:
         close = json.load(open(CLOSE))
