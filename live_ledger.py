@@ -396,16 +396,18 @@ def account(L, bets, clv=None, alerts=None, start=START_UTC, nv_fills=None):
         lane_name = LANES.get(next(iter(lanes)), next(iter(lanes))) if len(lanes) == 1 else None
         # tracker rows for this play
         e1 = [(i, b) for i, b in tr if norm_ref(b.get("order_ref")) and norm_ref(b.get("order_ref")) in p["order_ids"]]
-        if not e1 and (p["client_ids"] or p["order_ids"]):
+        if p["client_ids"] or p["order_ids"]:   # Dec 17: ALSO when E1 matched - a play split across venues has a Novig leg
             # Dec 17: E2 - Novig's fill record ties the row's outcome to THIS play's own clientId. Only when every fill
             # on that outcome carries a clientId of this play (no app-placed fill, no other bot order mixed in).
             # Measured in production (Dec 17): Novig's fill clientId IS the ledger leg's order_id (the runner's
             # journal id), never its client_id field - so the play's own ids are the union of both.
             _own = {norm_ref(x) for x in (p["client_ids"] | p["order_ids"]) if x}
-            e1 = [(i, b) for i, b in tr if b.get("source") == "bot" and novig_outcome(i)
-                  and nvf.get(novig_outcome(i)) and {norm_ref(c) for c in nvf[novig_outcome(i)]} <= _own]
-            if e1:
-                e2_used.update(i for i, _b in e1)
+            _e2 = [(i, b) for i, b in tr if b.get("source") == "bot" and novig_outcome(i)
+                   and nvf.get(novig_outcome(i)) and {norm_ref(c) for c in nvf[novig_outcome(i)]} <= _own
+                   and all(i != j for j, _x in e1)]
+            if _e2:
+                e2_used.update(i for i, _b in _e2)
+                e1 = e1 + _e2
         e3 = []
         if not e1:
             cand = [(i, b) for i, b in tr if b.get("source") == "bot" and same_game(game, b.get("game")) and near(lg, p["t"], b)
@@ -414,7 +416,8 @@ def account(L, bets, clv=None, alerts=None, start=START_UTC, nv_fills=None):
                      or (mk == "side" and toks(side) & toks(b.get("bet")))]
             e3 = exact or (cand if len(cand) == 1 else [])
         rows = e1 or e3
-        ev = (("E2 Novig fill clientId" if all(i in e2_used for i, _b in e1) else "E1 order-id") if e1
+        ev = (("E2 Novig fill clientId" if all(i in e2_used for i, _b in e1) else
+               "E1 order-id + E2 Novig fill clientId" if any(i in e2_used for i, _b in e1) else "E1 order-id") if e1
               else ("E3 bot-wallet" if e3 else None))
         manual_same = [(i, b) for i, b in tr if b.get("source") != "bot" and (i, b) not in rows
                        and same_game(game, b.get("game")) and near(lg, p["t"], b) and market_of_bet(b.get("bet")) == mk
