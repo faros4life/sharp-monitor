@@ -352,6 +352,7 @@ def lane_rows(name):
         rows.append({"lead_min": _lead_min(x.get("snapshot_utc") or x.get("detected_utc"), x.get("start_utc"), x.get("minutes_before_start")), "ts": str(x.get("snapshot_utc") or x.get("detected_utc") or ""), "game": x.get("game") or "",
                      "am": am, "res": x["result"], "clv": None, "pid": f"lane:{name}|{k}",
                      "book": x.get("book"),   # Dec 17: lets bettable() drop Polymarket Global and the scorecard price fees
+                     "lg": x.get("league"),   # Dec 17: known-time uses the league's own settle lag, not the slowest sport's
                      "key": (str(x.get("start_utc") or "")[:10], frozenset(sc.toks(x.get("game"))),
                              x.get("market"), x.get("side") or x.get("pulled_side"))})
     return rows
