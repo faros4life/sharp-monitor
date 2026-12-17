@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 17, 6:48 PM ET. This run: 1 new, 0 not confirmed, 4 pending. Open alerts: 69.
+Updated Thu Dec 17, 6:51 PM ET. This run: 1 new, 0 not confirmed, 5 pending. Open alerts: 69.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,12 +10,12 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 17 6:48PM | NBA | Dallas vs Philadelphia: Spread | spread: NOT Philadelphia wins by over 7.5 points | kalshi | $175k | +104 | ✅ novig | ❌ | +0.0c |  | pending |
+| Dec 17 6:51PM | NBA | Dallas vs Philadelphia: Spread | spread: NOT Philadelphia wins by over 7.5 points | kalshi | $175k | +104 | ✅ novig | ❌ | +0.0c |  | pending |
 | Dec 17 6:40PM | NBA | Atlanta Hawks @ Denver Nuggets | spread: DEN -4.5 (-4.5) | novig | $31k | +102 | ✅ kalshi | ❌ | +0.0c |  | pending |
 | Dec 17 6:40PM | NHL | Detroit Red Wings @ Washington Capitals | moneyline: WSH (0) | novig | $36k | -163 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 17 6:40PM | NHL | Toronto vs New Jersey: Spread | spread: New Jersey wins by over 1.5 goals | kalshi | $42k | +122 |  |  | +0.0c |  | pending |
 | Dec 17 6:30PM | NHL | Calgary Flames @ Tampa Bay Lightning | moneyline: TBL (0) | novig | $40k | -223 | ✅ kalshi,prophetx |  | +2.0c | yes | pending |
-| Dec 17 6:10PM | NBA | Portland Trail Blazers @ Indiana Pacers | moneyline: IND (0) | novig | $32k | +117 |  |  | +1.0c |  | pending |
+| Dec 17 6:10PM | NBA | Portland Trail Blazers @ Indiana Pacers | moneyline: IND (0) | novig | $32k | +117 |  |  | +1.0c | yes | pending |
 | Dec 17 6:05PM | NHL | Calgary vs Tampa Bay: Spread | spread: Tampa Bay wins by over 1.5 goals | kalshi | $86k | +117 |  |  | +3.0c |  | pending |
 | Dec 17 6:00PM | NBA | Dallas Mavericks at Philadelphia 76ers | spread: Dallas Mavericks +8.5 (+8.5) | prophetx | $28k | -109 |  | ❌ | +1.3c | yes | pending |
 | Dec 17 5:55PM | NFL | San Francisco vs Los Angeles C: Spread | spread: San Francisco wins by over 9.5 points | kalshi | $108k | -113 | ✅ novig | ❌ | -1.0c |  | pending |
@@ -45,9 +45,9 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 17 11:16AM | NHL | Chicago vs Ottawa | moneyline: Ottawa | kalshi | $32k | -300 |  |  | +0.0c |  | pending |
 | Dec 17 11:16AM | NHL | Anaheim vs Minnesota | moneyline: Minnesota | kalshi | $27k | -203 |  |  | -3.0c |  | pending |
 | Dec 17 10:25AM | NHL | Los Angeles vs Pittsburgh: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $33k | -113 | ✅ novig,prophetx |  | -1.0c |  | pending |
-| Dec 17 10:25AM | NHL | Dallas vs Edmonton: Total Goals | total: NOT Over 5.5 goals scored | kalshi | $40k | +104 | ✅ novig |  | -2.0c |  | pending |
+| Dec 17 10:25AM | NHL | Dallas vs Edmonton: Total Goals | total: NOT Over 5.5 goals scored | kalshi | $40k | +104 | ✅ novig |  | -3.0c |  | pending |
 | Dec 17 10:25AM | NHL | Seattle vs Columbus | moneyline: Columbus | kalshi | $188k | -170 | ✅ novig,prophetx |  | +1.0c |  | pending |
-| Dec 17 9:25AM | NFL | San Francisco 49ers @ Los Angeles Chargers | total: Under 50.5 (50.5) | novig | $31k | +106 |  |  | +1.5c |  | pending |
+| Dec 17 9:25AM | NFL | San Francisco 49ers @ Los Angeles Chargers | total: Under 50.5 (50.5) | novig | $31k | +106 |  |  | +1.0c |  | pending |
 | Dec 17 9:21AM | NCAAF | Cincinnati @ Alabama | moneyline: ALA (0) | novig | $32k | -567 | ✅ kalshi |  | -0.5c | yes | pending |
 | Dec 17 8:25AM | NBA | Atlanta Hawks @ Denver Nuggets | moneyline: DEN (0) | novig | $26k | -167 | ✅ kalshi,prophetx | ❌ | +0.0c |  | pending |
 | Dec 17 8:25AM | NHL | Los Angeles vs Pittsburgh | moneyline: Pittsburgh | kalshi | $28k | -113 | ✅ prophetx |  | -1.0c |  | pending |
