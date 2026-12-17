@@ -71,6 +71,7 @@ import tracker_build as tb
 ET = tb.ET
 TSTATE = "tracker/state.enc"
 ACCT, LEDGER_LANE = None, {}
+REPORT_LANE = {}   # Dec 17: lane labels for reporting (12K by version and sport)
 DAYS = int(os.environ.get("XC_DAYS", "") or "30")
 UNIT = float(os.environ.get("EXEC_UNIT", "") or "200")
 CACHE_ONLY = (os.environ.get("XC_CACHE_ONLY", "") or "1") != "0"
@@ -485,6 +486,8 @@ def main():
         say(f"  ledger attribution unavailable ({type(_e).__name__}) - every fill is UNATTRIBUTED")
         ACCT = None
     LEDGER_LANE = ll.lane_of_rows(ACCT) if ACCT else {}
+    global REPORT_LANE
+    REPORT_LANE = ll.report_lane_of_rows(ACCT) if ACCT else {}   # Dec 17: 12K by version and sport in every table
 
     # Nov 27 (Peter: "Resolve the failed executed_clv consistency check"). The authoritative per-strategy table
     # is printed from ONE source (live_ledger.lane_summary) so this report, last50_report and reconcile_live are
@@ -604,7 +607,7 @@ def main():
             excl.append({"day": str(b.get("game_start") or "")[:10], "placed": str(b.get("placed") or "")[:10],
                          "order_id": str(b.get("order_ref") or b.get("order_id") or ""), "book": b.get("book"),
                          "fill_type": fill_type(b), "tracker_source": b.get("source") or "",
-                         "lane": LEDGER_LANE.get(b.get("_id")) or "UNATTRIBUTED", "league": lg,
+                         "lane": REPORT_LANE.get(b.get("_id")) or "UNATTRIBUTED", "league": lg,
                          "game": b.get("game"), "bet": b.get("bet"),
                          "venue": _canon(b.get("book")) if b.get("book") else "",
                          "fee_basis": BASIS.get(_canon(b.get("book")) if b.get("book") else "", ""),
@@ -688,7 +691,7 @@ def main():
             "stake": num(b.get("stake")), "profit": num(b.get("profit")), "res": b.get("result"),
             # Nov 27 (Peter): the lane comes ONLY from the bot's own order rows (live_ledger), never the tracker's display
             # label; a fill the ledger cannot place is UNATTRIBUTED and counts for no strategy.
-            "lane": LEDGER_LANE.get(b.get("_id")) or "UNATTRIBUTED", "src": c.get("src") or "oddspapi",
+            "lane": REPORT_LANE.get(b.get("_id")) or "UNATTRIBUTED", "src": c.get("src") or "oddspapi",
             # Dec 16 (Peter): automated vs manual fills kept apart; placement date and tracker source for the Muse match
             "placed": str(b.get("placed") or b.get("first_seen") or "")[:10], "tsrc": b.get("source") or "",
             "fill_type": fill_type(b),
@@ -709,7 +712,7 @@ def main():
     # (the Kalshi / Polymarket US fee bracket stays out, as everywhere in this report). Coverage = certified / considered.
     say()
     say("  CERTIFIED EXECUTED CLV BY FILL TYPE AND STRATEGY (exact-line Pinnacle no-vig close; no modelled closes)")
-    _cons = Counter((fill_type(b), LEDGER_LANE.get(b.get("_id")) or str(b.get("source") or "?")) for b in F)
+    _cons = Counter((fill_type(b), REPORT_LANE.get(b.get("_id")) or str(b.get("source") or "?")) for b in F)
     _grp = {}
     for r in R:
         if r["book"] in AMBIG:
