@@ -98,6 +98,9 @@ def unexplained(trigs, decisions, order_keys, now, since):
             a = t[5]
             if a.get("hr1_pushed") or a.get("hr1_verify_status") or a.get("hr1_verify_why") or a.get("hr1_would_flag"):
                 continue
+            # Dec 17: HR1 has been paused since Dec 15 (Peter) - its triggers are explained by the pause, not missed
+            if (os.environ.get("HR1_PAUSED") or "1") != "0":
+                continue
         else:
             ds = by.get((lane, game)) or []
             # 12K's play alert time is its trigger time (k12_trigger_utc) - matched on the game for 12K, exact time else

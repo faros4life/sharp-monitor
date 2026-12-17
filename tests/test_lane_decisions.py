@@ -1,6 +1,7 @@
 """Dec 16: Lane 1 / Board V4 / 12K / HR1 no-silent-no-plays. The executor records an outcome for every play it evaluates
 (one write per run); the checker flags a qualifying trigger whose game started with no order and no outcome."""
 import os, sys
+os.environ["HR1_PAUSED"] = "0"   # Dec 17: the live-HR1 scenarios; paused HR1 counts as explained
 from datetime import datetime, timedelta, timezone
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import executor as ex

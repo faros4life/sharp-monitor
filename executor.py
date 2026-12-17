@@ -1755,6 +1755,7 @@ K12_MISSES = []   # Dec 9: the trigger rows behind K12_MISS, for the lane watch'
 # -> the existing "duplicate" skip; held other side -> the existing CONFLICT skip. Unit, caps, band: unchanged.
 K12_FAIR_SRC = "Pinnacle fair (no spread print)"
 K12_FAIR_N = [0]
+K12_V3_HIST = [None]   # Dec 17: NFL first prints available to v3's ranking this run (None = k12_select not run)
 K12_FAIR_MAX_AGE_MIN = 20.0
 # Dec 12 (Peter, pre-launch: "require a fresh Pinnacle quote before placing each bid"): a 12K v2 resting bid is placed
 # only if the Pinnacle quote its price came from is at most this old AT THE MOMENT OF PLACING (the screen refreshes about
@@ -1900,6 +1901,7 @@ def k12_select(rows, now, odds=None):
         out.append(dict(spr, k12_lead_min=round(lead, 1), k12_trigger_utc=x.get("alerted_utc"),
                         k12_spread_source=note,
                         k12_trigger_depth={b: k12_book_depth(x, b) for b in K12_TRIGGER_BOOKS}))
+    K12_V3_HIST[0] = sum(1 for t in seen if str(t.get("league") or "").strip().upper() == "NFL")
     return out, skipped
 
 
@@ -2013,6 +2015,10 @@ def k12_plays(now):
                        f"{max(unread, 0)} with an unreadable bet - never guessed")
         LOG.append("12K passed over (routine): " + ", ".join(f"{v} {k}" for k, v in sorted(K12_SKIPS.items())
                                                             if k != K12_MISS) )
+        # Dec 17 (Peter: a permanent alert for insufficient or disappearing ranking history). lane_health reads this line:
+        # history below v3's minimum, or a drop from the previous run, fails the 12K lane loudly.
+        _short = sum(v for k, v in K12_SKIPS.items() if k.startswith("v3: fewer than"))
+        LOG.append(f"12K v3 history: {K12_V3_HIST[0]} NFL first prints; {_short} trigger(s) refused for short history")
     return out
 
 
