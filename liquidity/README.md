@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 17, 6:34 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 26.
+Updated Thu Dec 17, 6:40 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 26.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -14,14 +14,14 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 17 5:10AM | NBA | Utah vs Boston | moneyline: Boston | kalshi | $35k | -488 |  |  | +0.0c |  | pending |
 | Dec 17 5:05AM | NHL | Dallas vs Edmonton | moneyline: Dallas | kalshi | $29k | -100 |  |  | +1.0c |  | pending |
 | Dec 17 5:05AM | NCAAF | UConn vs Florida Atlantic | moneyline: UConn | kalshi | $55k | -117 |  |  | +0.0c |  | pending |
-| Dec 17 1:35AM | NCAAF | Indiana vs BYU | moneyline: Indiana | kalshi | $557k | -117 | ✅ novig,prophetx |  | -1.0c |  | pending |
+| Dec 17 1:35AM | NCAAF | Indiana vs BYU | moneyline: Indiana | kalshi | $557k | -117 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 17 1:21AM | NFL | San Francisco 49ers at Los Angeles Chargers | moneyline: San Francisco 49ers | prophetx | $29k | -550 | ✅ kalshi,novig |  | +0.2c |  | pending |
 | Dec 17 1:01AM | NBA | Portland Trail Blazers @ Indiana Pacers | moneyline: POR (0) | novig | $34k | -120 | ✅ kalshi |  | +1.5c | yes | pending |
 | Dec 17 12:26AM | NBA | Dallas Mavericks @ Philadelphia 76ers | moneyline: PHI (0) | novig | $46k | -270 | ✅ kalshi |  | +0.0c | yes | pending |
 | Dec 17 12:00AM | NHL | Carolina vs Utah | moneyline: Carolina | kalshi | $26k | -186 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 16 11:55PM | NHL | Calgary vs Tampa Bay | moneyline: Tampa Bay | kalshi | $26k | -213 | ✅ novig |  | +1.0c | yes | pending |
 | Dec 16 10:45PM | NBA | Dallas vs Philadelphia: Spread | spread: Philadelphia wins by over 7.5 points | kalshi | $30k | -113 |  |  | +0.0c |  | pending |
-| Dec 16 10:26PM | NBA | Portland vs Indiana | moneyline: Portland | kalshi | $35k | -117 |  |  | +2.0c | yes | pending |
+| Dec 16 10:26PM | NBA | Portland vs Indiana | moneyline: Portland | kalshi | $35k | -117 |  |  | +1.0c | yes | pending |
 | Dec 16 9:52PM | NBA | Dallas vs Philadelphia | moneyline: Philadelphia | kalshi | $27k | -233 | ✅ novig |  | +3.0c | yes | pending |
 | Dec 16 9:42PM | NBA | Atlanta vs Denver | moneyline: Denver | kalshi | $29k | -203 |  |  | -4.0c | yes | pending |
 | Dec 16 9:15PM | NBA | Los Angeles Lakers at Minnesota Timberwolves | moneyline: Los Angeles Lakers | prophetx | $42k | -112 | ✅ kalshi,novig | ✅ | +0.0c |  | W |
