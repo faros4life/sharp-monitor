@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 17, 12:03 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 41.
+Updated Thu Dec 17, 12:09 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 41.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -32,7 +32,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 17 1:35AM | NCAAF | Indiana vs BYU | moneyline: Indiana | kalshi | $557k | -117 | ✅ novig,prophetx |  | -1.0c | yes | pending |
 | Dec 17 1:21AM | NFL | San Francisco 49ers at Los Angeles Chargers | moneyline: San Francisco 49ers | prophetx | $29k | -550 | ✅ kalshi,novig |  | -0.5c | yes | pending |
 | Dec 17 1:01AM | NBA | Portland Trail Blazers @ Indiana Pacers | moneyline: POR (0) | novig | $34k | -120 | ✅ kalshi |  | +1.0c | yes | pending |
-| Dec 17 12:26AM | NBA | Dallas Mavericks @ Philadelphia 76ers | moneyline: PHI (0) | novig | $46k | -270 | ✅ kalshi |  | +0.5c | yes | pending |
+| Dec 17 12:26AM | NBA | Dallas Mavericks @ Philadelphia 76ers | moneyline: PHI (0) | novig | $46k | -270 | ✅ kalshi |  | +1.0c | yes | pending |
 | Dec 17 12:00AM | NHL | Carolina vs Utah | moneyline: Carolina | kalshi | $26k | -186 | ✅ novig |  | +1.0c | yes | pending |
 | Dec 16 11:55PM | NHL | Calgary vs Tampa Bay | moneyline: Tampa Bay | kalshi | $26k | -213 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 16 10:45PM | NBA | Dallas vs Philadelphia: Spread | spread: Philadelphia wins by over 7.5 points | kalshi | $30k | -113 |  |  | +1.0c |  | pending |
@@ -69,7 +69,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 16 5:05PM | NCAAF | Fresno State @ South Alabama | spread: USA +3.5 (3.5) | novig | $53k | -117 | ✅ kalshi | ✅ | +0.5c |  | L |
 | Dec 16 4:52PM | NCAAF | South Alabama vs Fresno St.: Total Points | total: NOT Over 55.5 points | kalshi | $37k | -100 |  | ✅ | -2.0c | yes | W |
 | Dec 16 3:40PM | NBA | Los Angeles L vs Minnesota | moneyline: Los Angeles L | kalshi | $61k | +138 | ✅ novig | ❌ | +10.0c | yes | W |
-| Dec 16 3:20PM | NFL | San Francisco vs Los Angeles C: Spread | spread: NOT San Francisco wins by over 10.5 points | kalshi | $504k | -100 | ✅ novig,prophetx |  | +2.0c | yes | pending |
+| Dec 16 3:20PM | NFL | San Francisco vs Los Angeles C: Spread | spread: NOT San Francisco wins by over 10.5 points | kalshi | $504k | -100 | ✅ novig,prophetx |  | +1.0c | yes | pending |
 | Dec 16 3:17PM | NBA | Miami vs Memphis: Total Points | total: Over 226.5 points | kalshi | $107k | -104 |  | ❌ | +3.0c | yes | L |
 | Dec 16 3:00PM | NBA | Washington vs Boston: Spread | spread: Boston wins by over 11.5 points | kalshi | $64k | -104 | ✅ novig |  | -5.0c | yes | L |
 | Dec 16 3:00PM | NBA | Cleveland vs Orlando: Spread | spread: Orlando wins by over 2.5 points | kalshi | $61k | -108 |  | ✅ | -3.0c |  | L |
