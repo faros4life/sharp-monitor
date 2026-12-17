@@ -80,6 +80,17 @@ def main():
             and (str(b.get("first_seen") or "") >= ll.START_UTC or str(b.get("game_start") or "") >= ll.START_UTC)]
     rows.sort(key=lambda r: str(r[1].get("first_seen") or r[1].get("game_start") or ""))
     detail = []
+    # Dec 17: map every ledger leg id (order_id and client_id) to its play key + lane, for the E2 diagnosis
+    id_play = {}
+    for (kind, rid), (first, o) in cur.items():
+        if kind != "order":
+            continue
+        for _nm, lo in ll.legs(o):
+            for f in ("order_id", "client_id"):
+                if lo.get(f):
+                    id_play[ll.norm_ref(lo[f])] = (ll.strip_key(o.get("key")), str(ll.row_lane(o)))
+    nvx = ll.novig_fill_clients()
+    e2c = collections.Counter()
     print(f"bot tracker rows since {ll.START_UTC}: "
           f"{sum(1 for b in B.values() if b.get('source') == 'bot')} total, {len(rows)} with no ledger lane")
     print(f"ledger: {len(orders)} orders, {len(fills)} fill records, {len(vmap)} venue-id maps")
@@ -141,15 +152,29 @@ def main():
         cnt[k] += 1
         cnt[("venue", str(i).split("|")[0], k)] += 1
         ev_lanes = sorted({str(ll.row_lane(order_by_rid[r])) for r in ev_orders if r in order_by_rid})
+        oc = ll.novig_outcome(i)
+        e2 = ""
+        if oc:
+            fc = {ll.norm_ref(c) for c in nvx.get(oc, set())}
+            hit = {c: id_play.get(c) for c in fc}
+            plays = {v[0] for v in hit.values() if v}
+            lanes_ = {v[1] for v in hit.values() if v}
+            kind_ = ("no fill record" if not fc else "app/no-clientId fill" if "" in fc else
+                     "clientId not in ledger" if any(v is None for v in hit.values()) else
+                     f"{len(plays)} plays" if len(plays) > 1 else "1 play")
+            e2c[kind_ + (f" / {len(lanes_)} lane(s)" if plays else "")] += 1
+            e2 = f"{kind_}; plays {len(plays)}; lanes {sorted(lanes_)}"
         detail.append([str(b.get("first_seen") or b.get("game_start"))[:10], b.get("book"), b.get("game"), b.get("bet"), i,
-                       b.get("order_ref") or "", k, det, ";".join(map(str, ev_orders)), ";".join(ev_lanes), ";".join(ev_kinds)])
+                       b.get("order_ref") or "", k, det, ";".join(map(str, ev_orders)), ";".join(ev_lanes), ";".join(ev_kinds), e2])
     for k, n in sorted(cnt.items(), key=lambda kv: str(kv[0])):
         print(f"{n:4d} {' / '.join(k) if isinstance(k, tuple) else k}")
+    for k, n in sorted(e2c.items()):
+        print(f"{n:4d} novig rows: {k}")
     path = "attribution_diag_detail.csv"
     with open(path, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["date", "book", "game", "bet", "tracker_row_id", "order_ref", "bucket", "detail",
-                    "ledger_orders_with_same_id", "their_lanes", "ledger_event_kinds_with_same_id"])
+                    "ledger_orders_with_same_id", "their_lanes", "ledger_event_kinds_with_same_id", "novig_fill_link"])
         w.writerows(detail)
     if os.environ.get("GMAIL_APP_PASSWORD"):
         email_csv(path, {k: v for k, v in cnt.items() if isinstance(k, str)})
