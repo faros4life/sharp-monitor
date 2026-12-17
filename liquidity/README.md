@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 17, 5:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 57.
+Updated Thu Dec 17, 5:07 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 57.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -21,7 +21,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 17 3:00PM | NCAAF | UConn vs Florida Atlantic | moneyline: Florida Atlantic | kalshi | $117k | +108 |  | ✅ | +0.0c | yes | pending |
 | Dec 17 1:46PM | NFL | San Francisco 49ers @ Los Angeles Chargers | moneyline: LAC (0) | novig | $69k | +441 |  | ✅ | +0.0c |  | pending |
 | Dec 17 1:27PM | NBA | Portland vs Indiana: Spread | spread: NOT Portland wins by over 2.5 points | kalshi | $26k | -108 | ✅ novig |  | +0.0c |  | pending |
-| Dec 17 1:17PM | NFL | San Francisco 49ers at Los Angeles Chargers | spread: Los Angeles Chargers +10.5 (+10.5) | prophetx | $63k | -109 | ✅ kalshi,novig | ✅ | +2.0c | yes | pending |
+| Dec 17 1:17PM | NFL | San Francisco 49ers at Los Angeles Chargers | spread: Los Angeles Chargers +10.5 (+10.5) | prophetx | $63k | -109 | ✅ kalshi,novig | ✅ | +2.2c | yes | pending |
 | Dec 17 1:17PM | NHL | Carolina vs Utah: Spread | spread: NOT Carolina wins by over 1.5 goals | kalshi | $33k | -138 | ✅ novig |  | +1.0c |  | pending |
 | Dec 17 1:10PM | NHL | Chicago Blackhawks @ Ottawa Senators | moneyline: OTT (0) | novig | $29k | -292 | ✅ kalshi |  | +0.0c | yes | pending |
 | Dec 17 12:14PM | NHL | Los Angeles vs Pittsburgh | moneyline: Los Angeles | kalshi | $30k | +113 | ✅ novig,prophetx |  | +1.0c | yes | pending |
