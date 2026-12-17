@@ -72,6 +72,7 @@ ET = tb.ET
 TSTATE = "tracker/state.enc"
 ACCT, LEDGER_LANE = None, {}
 REPORT_LANE = {}   # Dec 17: lane labels for reporting (12K by version and sport)
+PLAY_OF = {}       # Dec 17: tracker row id -> (ledger play key, bot decision time)
 DAYS = int(os.environ.get("XC_DAYS", "") or "30")
 UNIT = float(os.environ.get("EXEC_UNIT", "") or "200")
 CACHE_ONLY = (os.environ.get("XC_CACHE_ONLY", "") or "1") != "0"
@@ -108,7 +109,9 @@ XCOLS = ["day", "placed", "fill_type", "tracker_source", "lane", "order_id", "cl
          "fee_basis", "in_headline", "fill_american", "fill_raw_decimal", "fill_net_decimal", "venue_fee_decimal",
          "pin_close_line", "pin_close_novig_prob", "pin_fair_american", "muse_tracker_match",
          "executed_clv_pct", "executed_clv_pct_alt_basis", "beat_close", "result",
-         "included", "exclusion_reason", "fee_model"]
+         "included", "exclusion_reason", "fee_model",
+         # Dec 17 (Muse: 198 of 282 certified bets matched her tracker): a reliable join key and the trigger
+         "tracker_row_id", "muse_tracker_key", "play_key", "trigger_utc"]
 
 
 def send_csv(subject, body, rows, filename):
@@ -351,10 +354,12 @@ def muse_match(R, excl):
     first = min((str(r.get("day") or r.get("placed") or "")[:10] for r in rows if (r.get("day") or r.get("placed"))), default=SINCE_ET)
     mrows = [m for m in (d.get("rows") or []) if str(m.get("placed") or "")[:10] >= SINCE_ET]
     ours = [{"day": r.get("day"), "placed": r.get("placed"), "venue": r.get("book") or r.get("venue"),
-             "game": r.get("game"), "bet": r.get("bet"), "order_id": r.get("order_id")} for r in rows]
+             "game": r.get("game"), "bet": r.get("bet"), "order_id": r.get("order_id") or r.get("oid")} for r in rows]
     res = _match(ours, mrows)
     for i, r in enumerate(rows):
         j = res.get(i)
+        r["muse_key"] = ("|".join(str(mrows[j].get(k) or "") for k in ("placed", "book", "game", "bet"))
+                         if j is not None else "")
         r["muse"] = r["muse_tracker_match"] = (f"matched ({mrows[j].get('source') or ''})" if j is not None
                                                else "MISSING FROM MUSE TRACKER")
     used = {j for j in res.values() if j is not None}
@@ -491,6 +496,8 @@ def main():
     LEDGER_LANE = ll.lane_of_rows(ACCT) if ACCT else {}
     global REPORT_LANE
     REPORT_LANE = ll.report_lane_of_rows(ACCT) if ACCT else {}   # Dec 17: 12K by version and sport in every table
+    global PLAY_OF
+    PLAY_OF = {i: (p.get("key") or "", p.get("t") or "") for p in ((ACCT or {}).get("plays") or []) for i in (p.get("rows") or [])}
 
     # Nov 27 (Peter: "Resolve the failed executed_clv consistency check"). The authoritative per-strategy table
     # is printed from ONE source (live_ledger.lane_summary) so this report, last50_report and reconcile_live are
@@ -609,6 +616,8 @@ def main():
             miss[reason] += 1
             excl.append({"day": str(b.get("game_start") or "")[:10], "placed": str(b.get("placed") or "")[:10],
                          "order_id": str(b.get("order_ref") or b.get("order_id") or ""), "book": b.get("book"),
+                         "tracker_row_id": b.get("_id") or "", "play_key": PLAY_OF.get(b.get("_id"), ("", ""))[0],
+                         "trigger_utc": PLAY_OF.get(b.get("_id"), ("", ""))[1],
                          "fill_type": fill_type(b), "tracker_source": b.get("source") or "",
                          "lane": REPORT_LANE.get(b.get("_id")) or "UNATTRIBUTED", "league": lg,
                          "game": b.get("game"), "bet": b.get("bet"),
@@ -695,6 +704,7 @@ def main():
             # Nov 27 (Peter): the lane comes ONLY from the bot's own order rows (live_ledger), never the tracker's display
             # label; a fill the ledger cannot place is UNATTRIBUTED and counts for no strategy.
             "lane": REPORT_LANE.get(b.get("_id")) or "UNATTRIBUTED", "src": c.get("src") or "oddspapi",
+            "_id": b.get("_id"),
             # Dec 16 (Peter): automated vs manual fills kept apart; placement date and tracker source for the Muse match
             "placed": str(b.get("placed") or b.get("first_seen") or "")[:10], "tsrc": b.get("source") or "",
             "fill_type": fill_type(b),
@@ -876,6 +886,8 @@ def main():
         "executed_clv_pct_alt_basis": (round(r["clv_alt"], 4) if r["clv_alt"] is not None else ""),
         "beat_close": int(bool(r["beat"])), "result": r["res"],
         "included": 1, "exclusion_reason": "", "fee_model": cs.FEE_MODEL,
+        "tracker_row_id": r.get("_id") or "", "muse_tracker_key": r.get("muse_key", ""),
+        "play_key": PLAY_OF.get(r.get("_id"), ("", ""))[0], "trigger_utc": PLAY_OF.get(r.get("_id"), ("", ""))[1],
     } for r in sorted(R, key=lambda r: (r["day"], str(r["game"])))] + excl
     note = ("\n\nAttached: one row per graded bot fill, the excluded ones included with their\n"
             "reason, so the population is auditable rather than trusted. No stakes, dollars,\n"
