@@ -396,11 +396,14 @@ def account(L, bets, clv=None, alerts=None, start=START_UTC, nv_fills=None):
         lane_name = LANES.get(next(iter(lanes)), next(iter(lanes))) if len(lanes) == 1 else None
         # tracker rows for this play
         e1 = [(i, b) for i, b in tr if norm_ref(b.get("order_ref")) and norm_ref(b.get("order_ref")) in p["order_ids"]]
-        if not e1 and p["client_ids"]:
+        if not e1 and (p["client_ids"] or p["order_ids"]):
             # Dec 17: E2 - Novig's fill record ties the row's outcome to THIS play's own clientId. Only when every fill
             # on that outcome carries a clientId of this play (no app-placed fill, no other bot order mixed in).
+            # Measured in production (Dec 17): Novig's fill clientId IS the ledger leg's order_id (the runner's
+            # journal id), never its client_id field - so the play's own ids are the union of both.
+            _own = {norm_ref(x) for x in (p["client_ids"] | p["order_ids"]) if x}
             e1 = [(i, b) for i, b in tr if b.get("source") == "bot" and novig_outcome(i)
-                  and nvf.get(novig_outcome(i)) and nvf[novig_outcome(i)] <= p["client_ids"]]
+                  and nvf.get(novig_outcome(i)) and {norm_ref(c) for c in nvf[novig_outcome(i)]} <= _own]
             if e1:
                 e2_used.update(i for i, _b in e1)
         e3 = []
