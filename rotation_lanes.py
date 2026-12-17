@@ -76,6 +76,28 @@ def stats(ps):
             f"{(sum(clv) / len(clv)) if clv else float('nan'):+.2f}% (cov {len(clv)}/{n}) | maxDD {dd:.1f}u | {n / wk:.1f}/wk")
 
 
+# Dec 17 (Peter: "Confirm forward tracking uses executable prices"): these records log the venue's RAW price, so each play is
+# re-priced at its own venue's fee (exchange_lag.eff) for selection AND grading; a play with no venue price is dropped.
+# The sharp feed, Board V4, BM1, 12K and misprice records already carry after-fee prices.
+RAW_PRICED = ("LIQ", "SOLO", "PULL_FADE", "ML_STAY", "BOARD V4 (reg 7) - shadow", "BOARD v2")
+
+
+def exec_units(p):
+    import exchange_lag as EL
+    if p.get("am") is None or not p.get("venue") or p.get("units") is None:
+        return None
+    am = float(p["am"])
+    d = 1 + (am / 100 if am > 0 else 100 / -am)
+    v = str(p["venue"]).lower()
+    v = "novig.us" if v == "novig" else v
+    try:
+        net = EL.eff(v, d)
+    except Exception:
+        return None
+    u = float(p["units"])
+    return 0.0 if u == 0 else ((net - 1) if u > 0 else -1.0)
+
+
 def main(path):
     recs = json.load(open(path))
     lanes, fills = {}, {}
@@ -85,6 +107,11 @@ def main(path):
             t = T(p.get("ts"))
             if t is None:
                 continue
+            if r["basis"] != "fill" and r["label"].startswith(RAW_PRICED):
+                u = exec_units(p)
+                if u is None:
+                    continue          # Dec 17 (Peter): no verified executable price -> not in the rotation at all
+                p = dict(p, units=u)
             ps.append(dict(p, t=t, known=known_at(p, t), clv=(None if p.get("clv") is None else float(p["clv"]))))
         ps.sort(key=lambda p: p["t"])
         (fills if r["basis"] == "fill" else lanes)[r["label"]] = ps
