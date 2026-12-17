@@ -93,6 +93,19 @@ def main():
                       if "novig" in str(lo.get("book") or "").lower() and lo.get("client_id"))
     print(f"novig fill index: {len(nvx)} outcomes, {len(fill_cids)} clientIds; ledger legs with a client_id: "
           f"{len(leg_cids)}; Novig legs {nv_legs} (with client_id {nv_legs_cid}); clientIds in BOTH: {len(fill_cids & leg_cids)}")
+    try:
+        import registry as _rg
+        _d, _w = _rg.read_json("snapshot/novig_fills.json")
+        f_oids = {str(f.get("orderId")) for f in (_d or {}).get("fills") or [] if f.get("orderId")}
+        f_cids = {str(f.get("clientId")) for f in (_d or {}).get("fills") or [] if f.get("clientId")}
+    except Exception:
+        f_oids, f_cids = set(), set()
+    leg_oids = {ll.norm_ref(lo.get("order_id")) for (k, _r), (_f, o) in cur.items() if k == "order" for _n, lo in ll.legs(o)
+                if lo.get("order_id")}
+    vm_vals, vm_keys = set(vmap.values()), set(vmap)
+    print(f"novig fill orderIds {len(f_oids)}: in leg order_id {len(f_oids & leg_oids)}, in venue-id map values "
+          f"{len(f_oids & vm_vals)}, in venue-id map keys {len(f_oids & vm_keys)}; fill clientIds in venue-id map keys "
+          f"{len(f_cids & vm_keys)}, in leg order_id {len(f_cids & leg_oids)}, in fill-record keys {len(f_cids & set(fills))}")
     print()
     cnt = collections.Counter()
     for i, b in rows:
