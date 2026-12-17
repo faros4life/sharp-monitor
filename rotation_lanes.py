@@ -187,6 +187,21 @@ def main(path):
                         seen_f.add(p["game"])
                         got.append(dict(p, lane=lab))
             print(f"  week of {sp['date']} {tag}: picks {len(sp.get(key) or [])} | " + stats(got))
+    # Dec 17 (Peter: "Start rotation forward tracking immediately ... Track this partial week separately"): a mid-week
+    # pick saved by hand (ROTATION_PARTIAL=1) is graded from its own date to the next Monday, never pooled with the weeks.
+    parts = sorted(f for f in (os.listdir(fdir) if os.path.isdir(fdir) else []) if f.startswith("partial_") and f.endswith(".json"))
+    for f in parts:
+        sp = json.load(open(os.path.join(fdir, f)))
+        w0 = T(sp["saved_utc"])
+        w1 = T(sp["until"] + "T00:00:00Z")
+        for tag, key in (("HYBRID", "hybrid_qualify"), ("W30", "w30")):
+            seen_f, got = set(), []
+            for lab in sp.get(key) or []:
+                for p in lanes.get(lab, []):
+                    if w0 <= p["t"] < w1 and p["game"] not in seen_f:
+                        seen_f.add(p["game"])
+                        got.append(dict(p, lane=lab))
+            print(f"  PARTIAL WEEK {sp['date']} -> {sp['until']} {tag}: picks {len(sp.get(key) or [])} | " + stats(got))
     now = datetime.now(timezone.utc)
     pick, thin, drop = hybrid_pick(now)
     print(f"\nTODAY ({now:%Y-%m-%d}) - HYBRID")
@@ -209,6 +224,16 @@ def main(path):
                    "hybrid_thin": [l for l, _ in thin], "w30": [l for l, _ in wp]},
                   open(out_f, "x"), indent=1)          # "x": fails rather than overwrite
         print("forward picks written")
+    if os.environ.get("ROTATION_PARTIAL") == "1" and f"{now:%Y-%m-%d}" < FORWARD_FROM:
+        out_p = f"rotation/forward/partial_{now:%Y-%m-%d}.json"
+        if os.path.exists(out_p):
+            print(f"partial-week picks for {now:%Y-%m-%d} already saved - never overwritten")
+        else:
+            os.makedirs("rotation/forward", exist_ok=True)
+            json.dump({"date": f"{now:%Y-%m-%d}", "saved_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "until": FORWARD_FROM,
+                       "partial": True, "hybrid_qualify": [l for l, _ in pick], "hybrid_dropped": [l for l, _ in drop],
+                       "hybrid_thin": [l for l, _ in thin], "w30": [l for l, _ in wp]}, open(out_p, "x"), indent=1)
+            print("partial-week picks written (graded apart, from now to the first Monday)")
 
 
 if __name__ == "__main__":
