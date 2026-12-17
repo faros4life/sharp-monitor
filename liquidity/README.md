@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 17, 4:01 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 53.
+Updated Thu Dec 17, 4:04 PM ET. This run: 0 new, 1 not confirmed, 1 pending. Open alerts: 53.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -11,7 +11,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 17 3:10PM | NHL | Detroit vs Washington: Spread | spread: NOT Washington wins by over 1.5 goals | kalshi | $29k | -144 | ✅ novig |  | +1.0c |  | pending |
-| Dec 17 3:10PM | NFL | San Francisco vs Los Angeles C: Spread | spread: NOT San Francisco wins by over 9.5 points | kalshi | $274k | +104 | ✅ prophetx | ✅ | +0.0c | yes | pending |
+| Dec 17 3:10PM | NFL | San Francisco vs Los Angeles C: Spread | spread: NOT San Francisco wins by over 9.5 points | kalshi | $274k | +104 | ✅ prophetx | ✅ | -1.0c | yes | pending |
 | Dec 17 3:00PM | NFL | San Francisco 49ers @ Los Angeles Chargers | spread: SF -9.5 (9.5) | novig | $47k | -111 |  | ❌ | -0.5c |  | pending |
 | Dec 17 3:00PM | NHL | Seattle vs Columbus: Spread | spread: Columbus wins by over 1.5 goals | kalshi | $26k | +144 |  |  | +0.0c | yes | pending |
 | Dec 17 3:00PM | NCAAF | UConn vs Florida Atlantic | moneyline: Florida Atlantic | kalshi | $117k | +108 |  | ✅ | +0.0c |  | pending |
@@ -58,7 +58,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 16 8:11PM | NHL | Vancouver vs Anaheim: Spread | spread: Anaheim wins by over 1.5 goals | kalshi | $137k | +104 |  |  | +0.0c | yes | W |
 | Dec 16 7:45PM | NHL | Toronto vs New Jersey | moneyline: New Jersey | kalshi | $59k | -203 | ✅ novig |  | -1.0c | yes | pending |
 | Dec 16 7:25PM | NBA | Sacramento vs Oklahoma City: Total Points | total: NOT Over 224.5 points | kalshi | $28k | +104 |  | ✅ | +0.0c |  | W |
-| Dec 16 7:15PM | NHL | Detroit vs Washington | moneyline: Washington | kalshi | $38k | -186 | ✅ novig |  | -2.0c | yes | pending |
+| Dec 16 7:15PM | NHL | Detroit vs Washington | moneyline: Washington | kalshi | $38k | -186 | ✅ novig |  | -3.0c | yes | pending |
 | Dec 16 7:15PM | NBA | Portland vs Indiana | moneyline: Indiana | kalshi | $28k | +122 |  |  | +1.0c | yes | pending |
 | Dec 16 7:04PM | NFL | San Francisco 49ers @ Los Angeles Chargers | spread: SF -10.5 (10.5) | novig | $30k | -104 |  |  | -4.0c | yes | pending |
 | Dec 16 7:04PM | NBA | Dallas vs Brooklyn: Total Points | total: NOT Over 223.5 points | kalshi | $31k | -100 |  |  | +1.0c |  | L |
