@@ -129,6 +129,11 @@ def evaluate(now, repo, runs_by_wf, meta):
                     for r in runs)
         if watch_stale and not alive:   # a long looping job (feed-watch) is alive while its run is in progress
             created = sorted((tp(r.get("created_at")) for r in runs if r.get("created_at")), reverse=True)
+            if wf in EXPECTED_GAP_H:
+                # Dec 17: a gated job's real runs are its cron plus a due backstop; its 5-minute gate passes say nothing
+                # about cadence. Learning the gap from what is left of 30 passes gave "normal 0.1 h" and a false
+                # NOT RUNNING for lane-decision-check (cron every 2 h). Its schedule IS the expected gap.
+                created = [now, now - timedelta(hours=EXPECTED_GAP_H[wf])] * 2
             if len(created) >= 4:
                 gaps = [(a - b).total_seconds() for a, b in zip(created, created[1:])]
                 allow = timedelta(seconds=1.25 * max(gaps) + 1800)
@@ -158,17 +163,34 @@ def fetch_runs(repo, wf, n=12):
         runs = json.loads(p.stdout or "[]")
     except ValueError:
         return None
-    return drop_gate_only(repo, runs, env) if wf in GATED else runs
+    if wf not in GATED:
+        return runs
+    kept = drop_gate_only(repo, runs, env)
+    # Dec 17: the newest successful cron / manual run may be older than the last 30 gate passes - add it so a daily job's
+    # real run is seen. Two cheap filtered list calls; no job lookups.
+    for ev in ("schedule", "workflow_dispatch"):
+        q = subprocess.run(["gh", "api", f"repos/{repo}/actions/workflows/{wf}/runs?event={ev}&status=success&per_page=1",
+                            "--jq", "[.workflow_runs[]|{id,created_at,run_started_at,updated_at,status,conclusion,event}]"],
+                           capture_output=True, text=True, timeout=60, env=env)
+        try:
+            extra = json.loads(q.stdout or "[]") if q.returncode == 0 else []
+        except ValueError:
+            extra = []
+        kept += [r for r in extra if r.get("id") not in {k.get("id") for k in kept}]
+    return sorted(kept, key=lambda r: r.get("created_at") or "", reverse=True)
 
 
 # Dec 17: these run on every deadman completion and do work only when due (backstop_due.py). A pass whose work job was
 # skipped is not a run at all for this watch - it would otherwise count as a success and shrink the learned gap.
 GATED = {"executed-clv.yml", "pin-early-forward.yml", "lane-decision-check.yml"}
+EXPECTED_GAP_H = {"executed-clv.yml": 24, "pin-early-forward.yml": 24, "lane-decision-check.yml": 2}   # their crons
 
 
 def drop_gate_only(repo, runs, env=None):
     out = []
     for r in runs[:30]:
+        if r.get("event") == "workflow_run" and r.get("status") != "completed":
+            continue   # Dec 17: an unfinished gate pass is not evidence of a run either way
         if r.get("event") == "workflow_run" and r.get("status") == "completed":
             p = subprocess.run(["gh", "api", f"repos/{repo}/actions/runs/{r.get('id')}/jobs",
                                 "--jq", "[.jobs[]|select(.name!=\"gate\")|.conclusion]"],
