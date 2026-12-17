@@ -1,16 +1,16 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 16, 10:10 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 13.
+Updated Wed Dec 16, 10:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 12.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 868-487 (-21.43u flat) | rule met: 233-143
+**Record:** 868-488 (-22.43u flat) | rule met: 233-143
 
-**Fade (paper, betting against the print):** 462-833 (+27.06u flat, after fees)
+**Fade (paper, betting against the print):** 463-833 (+31.04u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 16 5:20PM | NCAAB | Louisiana-Monroe vs Louisiana | moneyline: Louisiana | kalshi | $44k | -456 |  |  | +1.0c |  | pending |
+| Dec 16 5:20PM | NCAAB | Louisiana-Monroe vs Louisiana | moneyline: Louisiana | kalshi | $44k | -456 |  |  | +1.0c |  | L |
 | Dec 16 5:20PM | NCAAB | Louisiana Tech vs Troy | moneyline: Louisiana Tech | kalshi | $38k | -150 | ✅ novig |  | +0.0c |  | pending |
 | Dec 16 2:20PM | NCAAB | Coastal Carolina vs Georgia Southern | moneyline: Georgia Southern | kalshi | $25k | -133 |  |  | -1.0c | yes | L |
 | Dec 16 9:30AM | NCAAB | Portland @ Utah | moneyline: UTAH (0) | novig | $26k | -545 | ✅ kalshi |  | +0.5c | yes | pending |
