@@ -125,7 +125,7 @@ loop = src[src.find("    seen = new_window()"):src.find("        still = {gkey(r
 ok("every odds call is counted before it is made, every failure counted",
    loop.find('seen["calls"] += 1') < loop.find("d, cost = odds_get(") < loop.find('seen["errors"] += 1'))
 ok("each response is noted before the trigger check", 0 < loop.find("window_note(seen, d, lg, snap, h, now, eid)")
-   < loop.find("found = check(ev, lg, snap, h, alerts, now, played)"))
+   < loop.find("found = check(ev, lg, snap, h, alerts, now, played"))
 ok("the health check is judged against the games watched DURING the window",
    "window_health(seen, prev_watching, board_read_ok, now)" in loop and loop.find("window_health(") < loop.find(
        "prev_watching = len(events)"))
