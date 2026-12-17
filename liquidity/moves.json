@@ -1,6 +1,136 @@
 {
  "moves": [
   {
+   "alerted_utc": "2026-12-17T08:20:20Z",
+   "bar": true,
+   "best_price": 0.48,
+   "best_price_book": "novig",
+   "book": "prophetx",
+   "close_price": 0.4854,
+   "clv_cents": 0.0,
+   "date": "2026-12-17",
+   "dir": "RAISE",
+   "ex_stats": null,
+   "first_play": false,
+   "game": "Dallas Mavericks at Philadelphia 76ers",
+   "key": "prophetx|{\"line\": 7.5, \"px_event\": 1704874747, \"px_market\": 223, \"side\": \"0\"}",
+   "lead_min": 940,
+   "league": "NBA",
+   "league_x": 6.43,
+   "line": 7.5,
+   "market": "spread",
+   "normal_4h": 1025,
+   "now": 3785,
+   "other_side_now": 4339,
+   "paper_only": true,
+   "price": 0.4854,
+   "price_american": 106,
+   "ref": {
+    "line": 7.5,
+    "px_event": 1704874747,
+    "px_market": 223,
+    "side": "0"
+   },
+   "result": null,
+   "side": "Dallas Mavericks",
+   "side_label": "Dallas Mavericks +7.5 (+7.5)",
+   "side_raw": 0,
+   "start_utc": "2026-12-18T00:00:00Z",
+   "teams": [
+    "Dallas Mavericks",
+    "Philadelphia 76ers"
+   ],
+   "units_flat": null,
+   "x": 3.69
+  },
+  {
+   "alerted_utc": "2026-12-17T08:20:20Z",
+   "bar": true,
+   "best_price": 0.525,
+   "best_price_book": "novig",
+   "book": "prophetx",
+   "close_price": 0.5238,
+   "clv_cents": 0.0,
+   "date": "2026-12-17",
+   "dir": "RAISE",
+   "ex_stats": null,
+   "first_play": false,
+   "game": "Dallas Mavericks at Philadelphia 76ers",
+   "key": "prophetx|{\"line\": 7.5, \"px_event\": 1704874747, \"px_market\": 223, \"side\": \"1\"}",
+   "lead_min": 940,
+   "league": "NBA",
+   "league_x": 7.37,
+   "line": -7.5,
+   "market": "spread",
+   "normal_4h": 639,
+   "now": 4339,
+   "other_side_now": 3785,
+   "paper_only": true,
+   "price": 0.5238,
+   "price_american": -110,
+   "ref": {
+    "line": 7.5,
+    "px_event": 1704874747,
+    "px_market": 223,
+    "side": "1"
+   },
+   "result": null,
+   "side": "Philadelphia 76ers",
+   "side_label": "Philadelphia 76ers -7.5 (-7.5)",
+   "side_raw": 1,
+   "start_utc": "2026-12-18T00:00:00Z",
+   "teams": [
+    "Dallas Mavericks",
+    "Philadelphia 76ers"
+   ],
+   "units_flat": null,
+   "x": 6.79
+  },
+  {
+   "alerted_utc": "2026-12-17T08:20:20Z",
+   "bar": false,
+   "best_price": 0.5,
+   "best_price_book": "novig",
+   "book": "novig",
+   "close_price": 0.5,
+   "clv_cents": 0.0,
+   "date": "2026-12-18",
+   "dir": "DROP",
+   "ex_stats": {
+    "openInterest": 1612716.0,
+    "volume": 2074462.0
+   },
+   "first_play": false,
+   "game": "Connecticut @ Florida Atlantic",
+   "key": "novig|{\"market_id\": \"01a2511d-622a-7103-8762-59d022ff6e2f\", \"outcome_id\": \"01a2511d-622a-7103-8762-59fc01b660fc\"}",
+   "lead_min": 1900,
+   "league": "NCAAF",
+   "league_x": 0.18,
+   "line": -2.5,
+   "market": "spread",
+   "normal_4h": 7784,
+   "now": 3798,
+   "other_side_now": 5004,
+   "paper_only": true,
+   "price": 0.5,
+   "price_american": -100,
+   "ref": {
+    "market_id": "01a2511d-622a-7103-8762-59d022ff6e2f",
+    "outcome_id": "01a2511d-622a-7103-8762-59fc01b660fc"
+   },
+   "result": null,
+   "side": "Connecticut",
+   "side_label": "CONN -2.5 (2.5)",
+   "side_raw": 0,
+   "start_utc": "2026-12-18T16:00:00Z",
+   "teams": [
+    "Connecticut",
+    "Florida Atlantic"
+   ],
+   "units_flat": null,
+   "x": 0.49
+  },
+  {
    "alerted_utc": "2026-12-17T08:18:28Z",
    "bar": false,
    "best_price": 0.5971,
@@ -11,6 +141,10 @@
    "date": "2026-12-18",
    "dir": "RAISE",
    "ex_stats": {
+    "openInterest": 0.0,
+    "volume": 0.0
+   },
+   "ex_stats_close": {
     "openInterest": 0.0,
     "volume": 0.0
    },
@@ -542,8 +676,8 @@
    "best_price": 0.51,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.515,
-   "clv_cents": 0.5,
+   "close_price": 0.525,
+   "clv_cents": 1.5,
    "date": "2026-12-18",
    "dir": "DROP",
    "ex_stats": {
@@ -567,6 +701,8 @@
    "other_side_now": 4073,
    "paper_only": true,
    "price": 0.51,
+   "price_after_15m": 0.525,
+   "price_after_15m_book": "novig",
    "price_american": -104,
    "ref": {
     "market_id": "01a2511d-622a-7103-8762-59d022ff6e2f",
@@ -577,6 +713,7 @@
    "side_label": "FAU +2.5 (2.5)",
    "side_raw": 1,
    "start_utc": "2026-12-18T16:00:00Z",
+   "still_actionable": false,
    "teams": [
     "Connecticut",
     "Florida Atlantic"
@@ -617,6 +754,8 @@
    "other_side_now": 1249,
    "paper_only": true,
    "price": 0.55,
+   "price_after_15m": 0.5772,
+   "price_after_15m_book": "kalshi",
    "price_american": -122,
    "ref": {
     "kalshi_side": "yes",
@@ -627,6 +766,7 @@
    "side_label": "Over 6.5 goals scored",
    "side_raw": "OVER",
    "start_utc": "2026-12-19T01:00:00Z",
+   "still_actionable": false,
    "teams": [
     "Anaheim",
     "Minnesota"
@@ -667,6 +807,8 @@
    "other_side_now": 1467,
    "paper_only": true,
    "price": 0.53,
+   "price_after_15m": 0.5474,
+   "price_after_15m_book": "kalshi",
    "price_american": -113,
    "ref": {
     "kalshi_side": "no",
@@ -677,6 +819,7 @@
    "side_label": "NOT Over 6.5 goals scored",
    "side_raw": "UNDER",
    "start_utc": "2026-12-19T00:00:00Z",
+   "still_actionable": false,
    "teams": [
     "Seattle",
     "Pittsburgh"
@@ -717,6 +860,8 @@
    "other_side_now": 2023,
    "paper_only": true,
    "price": 0.55,
+   "price_after_15m": 0.5772,
+   "price_after_15m_book": "kalshi",
    "price_american": -122,
    "ref": {
     "kalshi_side": "yes",
@@ -727,6 +872,7 @@
    "side_label": "Over 6.5 goals scored",
    "side_raw": "OVER",
    "start_utc": "2026-12-19T00:00:00Z",
+   "still_actionable": false,
    "teams": [
     "Seattle",
     "Pittsburgh"
@@ -767,6 +913,8 @@
    "other_side_now": 1631,
    "paper_only": true,
    "price": 0.52,
+   "price_after_15m": 0.5375,
+   "price_after_15m_book": "kalshi",
    "price_american": -108,
    "ref": {
     "kalshi_side": "no",
@@ -777,6 +925,7 @@
    "side_label": "NOT Over 5.5 goals scored",
    "side_raw": "UNDER",
    "start_utc": "2026-12-19T00:00:00Z",
+   "still_actionable": true,
    "teams": [
     "Detroit",
     "Philadelphia"
@@ -817,6 +966,8 @@
    "other_side_now": 1042,
    "paper_only": true,
    "price": 0.7,
+   "price_after_15m": 0.7147,
+   "price_after_15m_book": "kalshi",
    "price_american": -233,
    "ref": {
     "kalshi_side": "no",
@@ -827,6 +978,7 @@
    "side_label": "NOT Philadelphia wins by over 1.5 goals",
    "side_raw": 0,
    "start_utc": "2026-12-19T00:00:00Z",
+   "still_actionable": true,
    "teams": [
     "Detroit",
     "Philadelphia"
@@ -867,6 +1019,8 @@
    "other_side_now": 24321,
    "paper_only": true,
    "price": 0.54,
+   "price_after_15m": 0.535,
+   "price_after_15m_book": "novig",
    "price_american": -117,
    "ref": {
     "kalshi_side": "no",
@@ -877,6 +1031,7 @@
    "side_label": "NOT Over 6.5 goals scored",
    "side_raw": "UNDER",
    "start_utc": "2026-12-18T00:00:00Z",
+   "still_actionable": true,
    "teams": [
     "Seattle",
     "Columbus"
@@ -917,6 +1072,8 @@
    "other_side_now": 37190,
    "paper_only": true,
    "price": 0.65,
+   "price_after_15m": 0.6549,
+   "price_after_15m_book": "prophetx",
    "price_american": -186,
    "ref": {
     "kalshi_side": "yes",
@@ -927,6 +1084,7 @@
    "side_label": "Carolina",
    "side_raw": 0,
    "start_utc": "2026-12-18T02:00:00Z",
+   "still_actionable": true,
    "teams": [
     "Carolina",
     "Utah"
@@ -965,6 +1123,8 @@
    "other_side_now": 291,
    "paper_only": true,
    "price": 0.545,
+   "price_after_15m": 0.545,
+   "price_after_15m_book": "novig",
    "price_american": -120,
    "ref": {
     "market_id": "01a27c60-6c1a-7811-afc7-22e5b4487084",
@@ -975,6 +1135,7 @@
    "side_label": "DET (0)",
    "side_raw": 1,
    "start_utc": "2026-12-19T00:35:00Z",
+   "still_actionable": true,
    "teams": [
     "Cleveland Cavaliers",
     "Detroit Pistons"
@@ -1013,6 +1174,8 @@
    "other_side_now": 432,
    "paper_only": true,
    "price": 0.39,
+   "price_after_15m": 0.37,
+   "price_after_15m_book": "novig",
    "price_american": 156,
    "ref": {
     "market_id": "01a27c29-aa08-7533-a604-203731ad153d",
@@ -1023,6 +1186,7 @@
    "side_label": "SEA (0)",
    "side_raw": 0,
    "start_utc": "2026-12-19T00:00:00Z",
+   "still_actionable": true,
    "teams": [
     "Seattle Kraken",
     "Pittsburgh Penguins"
@@ -1282,8 +1446,8 @@
    "best_price": 0.6069,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.635,
-   "clv_cents": 0.0,
+   "close_price": 0.62,
+   "clv_cents": -1.5,
    "date": "2026-12-18",
    "dir": "DROP",
    "ex_stats": {
@@ -4084,8 +4248,8 @@
    "best_price": 0.39,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.415,
-   "clv_cents": 2.5,
+   "close_price": 0.425,
+   "clv_cents": 3.5,
    "date": "2026-12-18",
    "dir": "DROP",
    "ex_stats": {
@@ -4288,8 +4452,8 @@
    "best_price": 0.77,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.76,
-   "clv_cents": -1.0,
+   "close_price": 0.75,
+   "clv_cents": -2.0,
    "date": "2026-12-18",
    "dir": "DROP",
    "ex_stats": {
@@ -4645,8 +4809,8 @@
    "best_price": 0.705,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.715,
-   "clv_cents": 0.0,
+   "close_price": 0.72,
+   "clv_cents": 0.5,
    "date": "2026-12-18",
    "dir": "DROP",
    "ex_stats": {
@@ -6151,8 +6315,8 @@
    "best_price": 0.6597,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.6094,
-   "clv_cents": -4.6,
+   "close_price": 0.6063,
+   "clv_cents": -4.9,
    "date": "2026-12-17",
    "dir": "RAISE",
    "ex_stats": null,
@@ -6197,8 +6361,8 @@
    "best_price": 0.5051,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.4464,
-   "clv_cents": -5.4,
+   "close_price": 0.4444,
+   "clv_cents": -5.6,
    "date": "2026-12-17",
    "dir": "RAISE",
    "ex_stats": null,
@@ -7932,8 +8096,8 @@
    "best_price": 0.5196,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5169,
-   "clv_cents": 0.2,
+   "close_price": 0.5146,
+   "clv_cents": 0.0,
    "date": "2026-12-17",
    "dir": "DROP",
    "ex_stats": null,
@@ -9793,8 +9957,8 @@
    "best_price": 0.5001,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.4902,
-   "clv_cents": -0.5,
+   "close_price": 0.4975,
+   "clv_cents": 0.3,
    "date": "2026-12-17",
    "dir": "DROP",
    "ex_stats": null,
