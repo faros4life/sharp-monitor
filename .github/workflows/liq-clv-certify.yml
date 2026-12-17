@@ -4,6 +4,9 @@ name: liq-clv-certify
 # API call - paid or free - is possible. Writes only liquidity/clv_certified.json (CLV percents, no money).
 on:
   workflow_dispatch: {}
+  workflow_run:            # Dec 17: re-certify as soon as a price-history recovery finishes
+    workflows: ["toa-recover"]
+    types: [completed]
 permissions:
   actions: read      # the artifact fallback reads the stored toa-hist artifact
   contents: write
