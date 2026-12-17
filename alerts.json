@@ -1371,6 +1371,87 @@
    "units_flat": null
   },
   {
+   "alert_utc": "2026-12-17T23:46:05Z",
+   "beat_close": true,
+   "beat_true_close": null,
+   "bet": "Howard Bison -6.5 (-118)",
+   "book": "ProphetX",
+   "book_key": "prophetx",
+   "book_quote_age_s": 17,
+   "close_fair_prob": null,
+   "close_read_mins_before": null,
+   "close_value_pct": null,
+   "clv": "+1 pts",
+   "clv_conv_pts": null,
+   "clv_pin_line": null,
+   "clv_read_utc": null,
+   "clv_skipped": null,
+   "clv_source": null,
+   "clv_verified": null,
+   "confirm": "yes",
+   "confirmed_by": [
+    "BetOnline"
+   ],
+   "edge_pct": -5.0,
+   "executable_book": true,
+   "fade_book": "prophetx",
+   "fade_point": 6.5,
+   "fade_price": 108,
+   "fade_price_after_fee": 106,
+   "fade_units": null,
+   "final": null,
+   "floor_line": -7.0,
+   "game": "North Carolina A&T Aggies @ Howard Bison",
+   "grade": "C",
+   "hr1_eligible": false,
+   "hr1_first_trigger": null,
+   "hr1_pushed": false,
+   "hr1_verified": null,
+   "hr1_verify_status": null,
+   "hr1_verify_why": null,
+   "kind": "spr",
+   "late": false,
+   "minutes_before_start": 74,
+   "pin_drop": null,
+   "pin_quote_age_s": 8,
+   "point": -6.5,
+   "price": -118,
+   "price_after_fee": -120,
+   "prices_at_alert": {
+    "hardrockbet": {
+     "after_fee": -110,
+     "point": -7.5,
+     "price": -110
+    },
+    "kalshi": {
+     "after_fee": 124.0,
+     "point": -8.5,
+     "price": 133
+    },
+    "novig": {
+     "after_fee": 104,
+     "point": -7.5,
+     "price": 104
+    },
+    "prophetx": {
+     "after_fee": -120.4,
+     "point": -6.5,
+     "price": -118
+    }
+   },
+   "pricing_bettable": true,
+   "quote_book_utc": "2026-12-17T23:45:49Z",
+   "quote_pin_utc": "2026-12-17T23:45:58Z",
+   "quote_recv_utc": "2026-12-17T23:46:05Z",
+   "result": null,
+   "score": 58,
+   "sent_to_phone": false,
+   "sport": "NCAAB",
+   "start_utc": "2026-12-18T01:00:00Z",
+   "top25": false,
+   "units_flat": null
+  },
+  {
    "alert_utc": "2026-12-17T15:43:33Z",
    "beat_close": true,
    "beat_true_close": null,
@@ -1625,7 +1706,7 @@
    "close_fair_prob": 0.4812,
    "close_read_mins_before": 29,
    "close_value_pct": -4.3,
-   "clv": "+0 pts",
+   "clv": "-1 pts",
    "clv_conv_pts": 0.0,
    "clv_pin_line": 43.5,
    "clv_read_utc": "2026-12-17T23:30:33Z",
@@ -1782,7 +1863,7 @@
    "close_fair_prob": 0.4782,
    "close_read_mins_before": 29,
    "close_value_pct": -7.1,
-   "clv": "+0 pts",
+   "clv": "-1 pts",
    "clv_conv_pts": 0.0,
    "clv_pin_line": -8.5,
    "clv_read_utc": "2026-12-17T23:30:33Z",
@@ -1855,7 +1936,7 @@
   },
   {
    "alert_utc": "2026-12-17T21:00:00Z",
-   "beat_close": false,
+   "beat_close": true,
    "beat_true_close": false,
    "bet": "Texas A&M Aggies -43.5 (-115)",
    "book": "Hard Rock",
@@ -1864,7 +1945,7 @@
    "close_fair_prob": 0.5188,
    "close_read_mins_before": 29,
    "close_value_pct": -3.0,
-   "clv": "+0 pts",
+   "clv": "+1 pts",
    "clv_conv_pts": 0.0,
    "clv_pin_line": -43.5,
    "clv_read_utc": "2026-12-17T23:30:33Z",
@@ -181732,6 +181813,30 @@
  ],
  "all_alerts": [
   {
+   "alert_text": "Howard Bison -6.5 (-118) at ProphetX [-120 after ProphetX fee]",
+   "bet": "Howard Bison -6.5 (-118)",
+   "bet_result": null,
+   "book": "ProphetX",
+   "confirmed_by": [
+    "BetOnline"
+   ],
+   "edge_pct": -5.0,
+   "final": null,
+   "game": "North Carolina A&T Aggies @ Howard Bison",
+   "grade": "C",
+   "late": false,
+   "minutes_before_start": 74,
+   "price": -118,
+   "price_after_fee": -120,
+   "pushed_to_phone": false,
+   "repeat": false,
+   "score": 58,
+   "sent_et": "2026-12-17 18:46",
+   "sport": "NCAAB",
+   "start_utc": "2026-12-18T01:00:00Z",
+   "why": "Pinnacle moved -6.5 -> -7.5; bet only at -7 or better (confirmed by BetOnline)"
+  },
+  {
    "alert_text": "Under 136.5 (-113) at Kalshi [-121 after Kalshi fee] (also: Hard Rock, ProphetX, Novig)",
    "bet": "Under 136.5 (-113)",
    "bet_result": null,
@@ -264200,16 +264305,16 @@
  ],
  "feed_health": {
   "alerts_sent": 0,
-  "credits_remaining": 1985317,
+  "credits_remaining": 1985132,
   "events_seen": 71,
   "fetch_ok": true,
-  "last_fetch_ok_utc": "2026-12-17T23:42:24Z",
+  "last_fetch_ok_utc": "2026-12-17T23:46:06Z",
   "quota_exhausted": false,
   "reason": "",
   "sports_due": 5,
   "sports_polled": 5,
   "state": "HEALTHY",
-  "written_utc": "2026-12-17T23:42:24Z"
+  "written_utc": "2026-12-17T23:46:06Z"
  },
  "note": "alerts = one entry per bet (game/market/side), used for the record; result W/L/P or null. all_alerts = every alert sent, newest first, repeats marked repeat=true (logged from Oct 21). units_flat = 1u risked at the first alert's price, after the book's fee on winnings (ProphetX 2%; price_after_fee). Edge, the -130 cap, best-book choice and CLV all use price_after_fee. fade_* (from Oct 26) = best retail price on the OTHER side at the mirrored number when the alert fired; fade_units = 1u on that side, after fees. close_value_pct = TRUE closing value (from Oct 25): expected profit per 1u of price_after_fee at Pinnacle's no-vig win chance from one final read just before start, at the play's own number; beat_true_close = close_value_pct > 0. close_value_pct is PROVISIONAL, not certified: it comes from a read 20-30 min before start (clv_source, clv_read_utc, close_read_mins_before), and against the certified historical Pinnacle close it runs about 0.61 pt optimistic on average, up to 6.4 pt on one play. clv_verified is True only for a certified historical close; it is False on every live read, including clv_conv_pts == 0, and None where no reading exists. clv_pin_line is Pinnacle's own number and clv_conv_pts the half-point conversion applied (0 = our line); both are null on rows written before Nov 10, where no conversion record was kept. clv_skipped says why a play has no reading. CERTIFIED, MODELED and PROVISIONAL CLV are never combined in one figure. The older beat_close/clv fields beat the close almost by construction (ignore). executable_book = the alert book or an 'also' book is Novig/Kalshi/ProphetX/Polymarket. pushed_to_phone/sent_to_phone = not muted (delivery to the phone is not confirmed)."
 }
