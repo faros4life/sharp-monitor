@@ -45,6 +45,6 @@ ok("started games' first prints are v3 history (no 'fewer than 8' skip)",
 _r = {"play": {"source": "12k", "k12_v2": True, "k12_v3": True, "k12_tier": 1, "league": "NFL", "game": "A @ B"}}
 ok("Telegram tag reads 12K v3 NFL", ex.lane_tag(_r).startswith("[12K v3 NFL T1]"))
 _r2 = {"play": {"source": "12k", "k12_v2": True, "k12_tier": 1, "league": "NHL", "game": "Bruins @ Rangers"}}
-ok("NHL tag still reads 12K v2 NHL", ex.lane_tag(_r2).startswith("[12K v2 NHL]"))
+ok("NHL tag still reads 12K v2 NHL", ex.lane_tag(_r2).startswith("[12K v2 NHL"))
 ok("v3 label names the top-third book", ex.k12_v3_label({"kalshi": 0.79, "novig": 0.4}) == "Kalshi top 21%")
 print(f"{12 - fails} passed, {fails} failed"); sys.exit(1 if fails else 0)

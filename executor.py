@@ -1498,6 +1498,24 @@ K12 = {"risk": 0.0, "keys": set(), "known": False}
 # fair only, $100 to win. Its OWN caps (6 games, $1,000 risk a day) and its OWN $1,000 loss stop, tracked separately
 # from NFL: K12N is NHL's exposure, filled from the same ledger by the key's league. Rides the same K12_PAUSED switch.
 K12_NHL = (os.environ.get("EXEC_12K_NHL") or "on").strip().lower() == "on"
+# Dec 17, 2:00 PM (Peter: "Approved: pause automated 12K NHL v2 immediately. Keep the strategy running in shadow/paper
+# mode under the exact existing production rules ... No new live orders or replacement bids ... No restart without my
+# approval"). NHL triggers are still detected and decided exactly as before; every NHL decision is refused for money
+# and recorded as PAPER ONLY. ON by default so a missing variable can never re-arm it; only "off" re-arms it, and that
+# needs Peter's approval. NFL 12K v3 is untouched.
+K12_NHL_PAPER = (os.environ.get("EXEC_12K_NHL_PAPER") or "on").strip().lower() != "off"
+K12_NHL_PAPER_WHY = "12K v2 NHL PAUSED - PAPER ONLY (Peter, Dec 17 2:00 PM; no restart without his approval)"
+
+
+def K12_NHL_TAG():
+    """Dec 17: every 12K NHL notification says PAPER ONLY while the pause is on."""
+    return "[12K v2 NHL - PAPER ONLY, NO ORDER] " if K12_NHL_PAPER else "[12K v2 NHL] "
+
+
+def k12_nhl_paper(r):
+    """True when this decision is a 12K NHL play while NHL is paper-only. Hard guard used at every order entry."""
+    lv, p = (r or {}).get("live") or {}, (r or {}).get("play") or {}
+    return bool(K12_NHL_PAPER and (lv.get("lane") == "12k" or p.get("source") == "12k") and k12_league(p) == "NHL")
 K12N = {"risk": 0.0, "keys": set(), "known": False}
 # Dec 12, 12:33 PM (Peter: "Make it 15", after "we should allow more than 10 because most won't be executed"): NHL's
 # play cap is 15 games a day. NFL stays at 6. NHL's $1,000 daily risk limit and $1,000 loss stop are unchanged.
@@ -1505,6 +1523,58 @@ K12_NHL_MAX_PLAYS = 15
 # Dec 12, 12:42 PM (Peter: "2000 is ok"): NHL's daily RISK limit is $2,000 (resting bids still count at full stake), so
 # the 15-game cap can actually be reached. NFL stays $1,000. NHL's $1,000 cumulative LOSS stop is unchanged.
 K12_NHL_DAILY_RISK = 2000.0
+
+K12_NHL_PAPER_FILE = "health/k12_nhl_paper.json"
+
+
+def k12_nhl_paper_record(r, lk, v2x):
+    """Dec 17 (Peter): 12K v2 NHL in paper mode under the exact production rules. Called only for a decision that
+    passed every live gate (first print, band, fresh Pinnacle quote, manual hold, conflicts, the NHL caps and the loss
+    stop as read from live exposure) and would have rested a bid. Records ONE paper bid per play key in the private
+    registry - the price the bid would have rested at (Pinnacle fair after fee), line, times - and sends ONE
+    Telegram/ntfy note labelled PAPER ONLY. Paper caps (15 plays, $2,000 risk a day ET) are applied to paper plays plus
+    today's live NHL exposure, as production would have. Never raises; a failed write sends nothing (retried next run)."""
+    try:
+        p, e = r.get("play") or {}, r.get("entry") or {}
+        key = lane_strip(lk) if lk else str(p.get("play_key"))
+        cur, why_r = registry.read_json(K12_NHL_PAPER_FILE)
+        if cur is None and why_r != "http 404":
+            return False
+        items = (cur or {}).get("items") if isinstance((cur or {}).get("items"), dict) else {}
+        if key in items:
+            return True                                   # first decision only: never re-recorded or re-notified
+        now = datetime.now(timezone.utc)
+        et_day = (now - timedelta(hours=5)).strftime("%Y-%m-%d")
+        today = [v for v in items.values() if v.get("et_day") == et_day]
+        risk = float(v2x.get("rest_risk") or 0)
+        n = len(today) + len(K12N["keys"])
+        at_risk = sum(float(v.get("paper_risk") or 0) for v in today) + float(K12N["risk"] or 0)
+        cap_why = ("paper play cap 15 reached" if n + 1 > K12_NHL_MAX_PLAYS else
+                   "paper daily risk limit $2,000 reached" if at_risk + risk > K12_NHL_DAILY_RISK + 1e-9 else "")
+        line = e.get("line") if e.get("line") is not None else p.get("line")
+        af = e.get("price_after_fee")
+        items[key] = {"decided_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "et_day": et_day, "league": "NHL",
+                      "game": p.get("game"), "bet": p.get("bet"), "line": line,
+                      "bid_am_after_fee": af, "fair_utc": p.get("k12_fair_utc"), "start_utc": p.get("start_utc"),
+                      "alerted_utc": p.get("alert_utc"), "unit_to_win": v2x.get("unit"),
+                      "k12_band": p.get("k12_band"),
+                      "paper_risk": risk if not cap_why else 0.0, "status": "capped: " + cap_why if cap_why else "resting (paper)",
+                      "expires_utc": (iso_t(p.get("start_utc")) - timedelta(minutes=REST_BEFORE_MIN)).strftime("%Y-%m-%dT%H:%M:%SZ")
+                      if iso_t(p.get("start_utc")) else None}
+        if not registry.put_json(K12_NHL_PAPER_FILE, {"items": items, "updated_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ")},
+                                 "12K NHL paper bid"):
+            return False
+        try:
+            tg_push("12K NHL PAPER", f"{K12_NHL_TAG()}{p.get('game')}: {p.get('bet')} - "
+                    f"paper bid at {int(af):+d} (Pinnacle fair after fee), rests until 30 min before the start. "
+                    + (f"NOT counted ({cap_why})." if cap_why else "No order was sent."))
+        except Exception:
+            pass
+        return True
+    except Exception as ex_:
+        print(f"12K NHL paper record failed ({type(ex_).__name__}) - retried next run", flush=True)
+        return False
+
 
 
 def k12_league(x):
@@ -3587,7 +3657,7 @@ def lane_tag(r):
         return "[BOARD V4] "
     _p = (r or {}).get("play") or {}
     if lane == "12k" and _p.get("k12_v2"):   # Dec 12 (Peter: "I want to know if it will be t1 t2 t3. On the alert")
-        return "[12K v2 NHL] " if k12_league(_p) == "NHL" else f"[12K {'v3' if _p.get('k12_v3') else 'v2'} NFL T{_p.get('k12_tier')}] "
+        return K12_NHL_TAG() if k12_league(_p) == "NHL" else f"[12K {'v3' if _p.get('k12_v3') else 'v2'} NFL T{_p.get('k12_tier')}] "
     return f"[{LANE_NAME.get(lane, 'LANE 1')}] "
 
 
@@ -5113,7 +5183,7 @@ def src_tag(p):
             else "[R1] " if p.get("source") == "r1"
             else "[NCS] " if p.get("source") == "ncs"
             else "[DOGS] " if p.get("source") == "dogs"
-            else ((("[12K v2 NHL] " if k12_league(p) == "NHL" else f"[12K {'v3' if p.get('k12_v3') else 'v2'} NFL T{p.get('k12_tier')}] ") if p.get("k12_v2")
+            else (((K12_NHL_TAG() if k12_league(p) == "NHL" else f"[12K {'v3' if p.get('k12_v3') else 'v2'} NFL T{p.get('k12_tier')}] ") if p.get("k12_v2")
                    else "[12K] ")) if p.get("source") == "12k"   # Nov 28: absent, a 12K push carried NO lane tag
             else "[BM1] " if p.get("source") == "bm1"
             else "[Lane 2 dry run] " if p.get("source") == "lane2"
@@ -7595,6 +7665,8 @@ def live_order(r):
     """Phase-1 live order (only when EXEC_LIVE is on): ProphetX here, Kalshi / Polymarket US via live_order_other (Oct 28).
     Returns the order record for the email/ledger."""
     lv, p = r["live"], r["play"]
+    if k12_nhl_paper(r):      # Dec 17: 12K NHL is paper only - first gate, nothing can be sent
+        return refuse(r, K12_NHL_PAPER_WHY, untransmitted=True)
     if journal_latch_why():   # Nov 11: a lost durable row means unknown exposure - place nothing more.
         return refuse(r,                      # First gate, so no other refusal reason can mask it.
                       f"order journal failed earlier this run ({journal_latch_why()}) - no further "
@@ -8502,6 +8574,8 @@ def rest_bid(r):
     alert line: Kalshi (good-till-cancelled with an expiry) or Novig (GTT on the home PC). Same unit, cap, STOP and
     daily stop as live fills; the whole amount counts as risked until it expires or settles."""
     p, e, books = r["play"], r.get("entry") or {}, r.get("books") or {}
+    if k12_nhl_paper(r):      # Dec 17: 12K NHL is paper only - no resting or replacement bid
+        return {"status": "refused", "reason": K12_NHL_PAPER_WHY}
     if journal_latch_why():   # Nov 11: unknown exposure places nothing, resting bids included
         return {"status": "refused",
                 "reason": f"order journal failed earlier this run ({journal_latch_why()}) - no further "
@@ -11118,6 +11192,14 @@ def main():
                     r["live"] = (dict({"go": False, "lane": "12k", "k12_rest_only": True,
                                        "why": ["12K v2 REST ONLY: no take - resting bid at Pinnacle fair, full unit"]}, **_v2x)
                                  if not why else {"go": False, "lane": "12k", "why": why})
+                    if _nhl and K12_NHL_PAPER:
+                        # Dec 17 (Peter): every production rule above ran unchanged; a play that would have rested
+                        # becomes a PAPER bid (recorded + notified once), and nothing can reach a venue.
+                        if r["live"].get("k12_rest_only") and not r["live"].get("why", [""])[0].startswith("12K v2 NHL PAUSED"):
+                            k12_nhl_paper_record(r, lk, _v2x)
+                        r["live"] = dict({"go": False, "lane": "12k", "k12_paper": True,
+                                          "why": [K12_NHL_PAPER_WHY] + [w for w in (r["live"].get("why") or [])
+                                                                        if not str(w).startswith("12K v2 REST ONLY")]}, **_v2x)
                 elif not why and r["verdict"] == "WOULD PLACE" and r.get("lc"):
                     lc = r["lc"]
                     lr, lw = live_stake(lc["shown"], (_U if _ttr else _U / 2.0) if _v2 else K12_UNIT)   # v2 ttr: the whole unit
