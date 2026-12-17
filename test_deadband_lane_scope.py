@@ -21,6 +21,7 @@ import sys
 os.environ["REGISTRY_TOKEN"] = ""
 import agree_rules as ar
 import executor as ex
+ex.POSITIONS_BLOCK["venues"] = []   # Dec 17: positions read OK in these order-path tests; the block itself: test_positions_block.py
 import px_live
 
 fails = []

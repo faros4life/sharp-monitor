@@ -13,6 +13,7 @@ for k in ("EXEC_12K_V2", "EXEC_12K_V2_FLAT", "EXEC_12K_V2_REST_ONLY", "EXEC_12K_
 os.environ["EXEC_12K_NHL_PAPER"] = "off"
 os.environ["EXEC_12K_DAILY_RISK"], os.environ["EXEC_12K_MAX_PLAYS"] = "1200", "5"   # the old workflow values: void in v2
 import executor as ex
+ex.POSITIONS_BLOCK["venues"] = []   # Dec 17: positions read OK in these order-path tests; the block itself: test_positions_block.py
 ex.K12_V3 = False   # Dec 14: these pin v2's selection; v3's extra size filter has its own test (test_12k_v3.py)
 
 NOW = datetime(2026, 12, 12, 20, 0, tzinfo=timezone.utc)

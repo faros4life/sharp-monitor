@@ -19,6 +19,7 @@ the Actions cache. TEST=1 sends one test warning and one test recovery through b
 Log: counts only.
 """
 import json
+import re
 import os
 import subprocess
 import sys
@@ -264,6 +265,19 @@ def probe_channels(timeout=10):
     return out
 
 
+def exec_blind(logs):
+    """Venues the latest executor run that READ positions could not read ([] = all read; None = no recent read)."""
+    for l in logs or []:
+        if not l:
+            continue
+        m = re.search(r"positions blind: ([^-\n]+) - exposure unverifiable", l)
+        if m:
+            return [x.strip() for x in m.group(1).split(",") if x.strip()]
+        if "venue positions read" in l:
+            return []
+    return None
+
+
 def collect_evidence(now, feed, liq, exe, logs):
     """Everything lane_health.assess reads. Each piece that cannot be read is None (UNVERIFIED), never a guess."""
     import lane_watch as lw
@@ -287,6 +301,12 @@ def collect_evidence(now, feed, liq, exe, logs):
     snap, _why = rg.read_json("snapshot/novig_positions.json")
     t = tp((snap or {}).get("snapshot_utc")) if isinstance(snap, dict) else None
     ev["novig_snap_age_min"] = (now - t).total_seconds() / 60 if t else None
+    # Dec 17: whether the read SUCCEEDED, not just when it was written (a fresh file can say ok:false - 12:21 PM outage)
+    ev["novig_snap_ok"] = snap.get("ok") if isinstance(snap, dict) else None
+    ev["novig_snap_err"] = snap.get("error") if isinstance(snap, dict) else None
+    oo, _why = rg.read_json("snapshot/novig_open_orders.json")
+    ev["novig_oo"] = ({"asked": oo.get("asked"), "answered": oo.get("answered")} if isinstance(oo, dict) else None)
+    ev["exec_blind"] = exec_blind(logs)
     try:
         ev["bm1_rows"] = [json.loads(x) for x in open("board_move_plays.jsonl") if x.strip()]
     except (OSError, ValueError):

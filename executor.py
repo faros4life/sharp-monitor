@@ -94,6 +94,25 @@ SOURCE = "rules"
 RULES_LOOKBACK_H = 6                                             # coded rules look at alerts first sent in the last 6 h
 MIN_LEAD_MIN = float(os.environ.get("EXEC_MIN_LEAD_MIN", "") or "60")
 CAP_LINE = -130                                                  # spreads/totals: never worse than -130
+# Dec 17 (Peter, 3:41 PM: "Extend the existing unreadable-position safeguard to every live order path across all venues,
+# including resting bids, replacements, repricing and partial-fill remainders"). The run's position-read verdict, set
+# where `blind` is computed. None = not read this run -> fail closed. Checked at the top of live_order() and rest_bid(),
+# the only two functions that send an order to any venue. Cancels and exposure-reducing actions never pass through
+# either, so they are untouched.
+POSITIONS_BLOCK = {"venues": None, "why": ""}
+
+
+def positions_block_why():
+    """'' when every venue's positions were read this run; otherwise the refusal reason (fail closed)."""
+    v = POSITIONS_BLOCK.get("venues")
+    if v is None:
+        return "positions not read this run - exposure unverifiable, no live order on any venue (fail closed)"
+    if v:
+        return (f"positions unreadable on {', '.join(v)} - exposure unverifiable, no live order on any venue"
+                + (f" ({str(POSITIONS_BLOCK.get('why') or '')[:120]})" if POSITIONS_BLOCK.get("why") else ""))
+    return ""
+
+
 BLIND_STREAK_AT = 5   # Nov 11 (Peter): consecutive blind runs before the POSITIONS UNREADABLE push.
                       # Notification cadence ONLY - it does not change when the bot goes blind, and
                       # a blind run still places nothing on any venue, exactly as before.
@@ -7668,6 +7687,8 @@ def live_order(r):
         return refuse(r,                      # First gate, so no other refusal reason can mask it.
                       f"order journal failed earlier this run ({journal_latch_why()}) - no further "
                       f"orders until the next run's registry read reconciles exposure")
+    if positions_block_why():   # Dec 17: unreadable positions block EVERY live order, on every venue
+        return refuse(r, positions_block_why(), untransmitted=True)
     # Oct 27: the pricing book and the band are RE-CHECKED at placement, not trusted from the
     # pre-alert pass. Same shared function, so the two checks can never drift apart - a play that
     # the caller let through still cannot be placed if the entry says no.
@@ -8577,6 +8598,8 @@ def rest_bid(r):
         return {"status": "refused",
                 "reason": f"order journal failed earlier this run ({journal_latch_why()}) - no further "
                           f"orders until the next run's registry read reconciles exposure"}
+    if positions_block_why():   # Dec 17: resting bids, BM1 re-posts and partial-fill remainders included
+        return {"status": "refused", "reason": positions_block_why()}
     try:
         st = datetime.fromisoformat(str(p.get("start_utc")).replace("Z", "+00:00"))
     except Exception:
@@ -10883,6 +10906,8 @@ def main():
                 for b, f in f_r.items():
                     held[b] = f.result()
     blind = (["Novig"] if pos is None else []) + [BOOK_NAME[b] for b, v in held.items() if v is None]
+    POSITIONS_BLOCK["venues"] = list(blind)   # Dec 17: read by live_order()/rest_bid() for EVERY order path
+    POSITIONS_BLOCK["why"] = ""
     # Nov 12: the next mark down was labelled "positions read (venues) + settle" but spanned 175
     # lines - the Novig catalogue, this read, the retry, live_guards and the probe prefetch - so its
     # 440.1s was read as the position read when only the 378.6s PERF bracket was. Split here, so the
@@ -10912,6 +10937,7 @@ def main():
         why = "; ".join(f"{BOOK_NAME[b]}: {positions.WHY.get(b, '?')}" for b, v in held.items() if v is None)
         if pos is None:
             why += ("; " if why else "") + f"Novig: {(_NVERR.get('why') or '?').strip(' |')[:80]}"
+        POSITIONS_BLOCK["why"] = why
         p1 = []
         for p in new:
             e1 = feed_entry(p, load_feed()) if p.get("source") != "rules" else None
