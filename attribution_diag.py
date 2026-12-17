@@ -11,9 +11,13 @@ place in a play, print one line naming the reason, from these mutually exclusive
   PLAY_AMBIGUOUS    ledger plays exist on the same game+market, but none on this row's side / more than one
   NO_LEDGER_ORDER   no ledger order on this game at all inside the window
 
-Writes nothing. No stakes, prices or balances are printed: game, bet text, lane names and counts only.
+Writes nothing. PUBLIC LOG = AGGREGATE COUNTS ONLY (Peter, Dec 17). The per-row detail (game, bet, ids, matched
+ledger order) goes to a CSV emailed privately to EMAIL_TO under the subject prefix "ATTRIBUTION DIAG:" - never
+"Bets", so no ledger reader can take it for a registry row. No stakes, prices or balances anywhere.
 """
 import collections
+import csv
+import os
 import sys
 
 import live_ledger as ll
@@ -57,9 +61,25 @@ def main():
         orders.append({"t": t, "lg": lg, "game": game, "mk": mk, "side": side, "lane": ll.row_lane(o),
                        "ids": oid_set, "ok": ok, "voided": bool(o.get("voided"))})
 
+    anyid = collections.defaultdict(set)     # every string value anywhere in a ledger event -> (kind, id)
+    def _walk(x, tag):
+        if isinstance(x, dict):
+            for v in x.values():
+                _walk(v, tag)
+        elif isinstance(x, list):
+            for v in x:
+                _walk(v, tag)
+        elif isinstance(x, str) and len(x) >= 8:
+            anyid[ll.norm_ref(x)].add(tag)
+    for (kind, rid), (_f, d) in cur.items():
+        _walk(d, (kind, rid))
+        anyid[str(rid)].add((kind, rid))
+    order_by_rid = {rid: o for (kind, rid), (_f, o) in cur.items() if kind == "order"}
+
     rows = [(i, b) for i, b in B.items() if b.get("source") == "bot" and i not in placed
             and (str(b.get("first_seen") or "") >= ll.START_UTC or str(b.get("game_start") or "") >= ll.START_UTC)]
     rows.sort(key=lambda r: str(r[1].get("first_seen") or r[1].get("game_start") or ""))
+    detail = []
     print(f"bot tracker rows since {ll.START_UTC}: "
           f"{sum(1 for b in B.values() if b.get('source') == 'bot')} total, {len(rows)} with no ledger lane")
     print(f"ledger: {len(orders)} orders, {len(fills)} fill records, {len(vmap)} venue-id maps")
@@ -68,6 +88,9 @@ def main():
     for i, b in rows:
         rid = ids_of_row(i, b)
         hit = [o for o in orders if o["ids"] & rid] or ([{"lane": "?", "ok": True}] if rid & ledger_ids else [])
+        tags = set().union(*[anyid.get(x, set()) for x in rid]) if rid else set()
+        ev_orders = sorted({t[1] for t in tags if t[0] == "order"})
+        ev_kinds = sorted({t[0] for t in tags})
         same = [o for o in orders if ll.same_game(o["game"], b.get("game")) and ll.near(o["lg"], o["t"], b)]
         mk = ll.market_of_bet(b.get("bet"))
         same_mk = [o for o in same if o["mk"] == mk]
@@ -89,14 +112,50 @@ def main():
         else:
             k = "NO_LEDGER_ORDER"
             det = ""
+        if k != "ID_IN_LEDGER" and tags:
+            k = "ID_IN_LEDGER_EVENT"
+            det = f"row id found in ledger event kinds {ev_kinds}"
         cnt[k] += 1
-        print(f"  {k:16s} {str(b.get('first_seen') or b.get('game_start'))[:10]} {str(b.get('book'))[:10]:10s} "
-              f"{str(b.get('game'))[:38]:38s} {str(b.get('bet'))[:24]:24s} ref={'Y' if b.get('order_ref') else 'N'} "
-              f"id={str(i).split('|')[0]} | {det}")
-    print()
-    for k, n in cnt.most_common():
-        print(f"{n:4d} {k}")
+        cnt[("venue", str(i).split("|")[0], k)] += 1
+        ev_lanes = sorted({str(ll.row_lane(order_by_rid[r])) for r in ev_orders if r in order_by_rid})
+        detail.append([str(b.get("first_seen") or b.get("game_start"))[:10], b.get("book"), b.get("game"), b.get("bet"), i,
+                       b.get("order_ref") or "", k, det, ";".join(map(str, ev_orders)), ";".join(ev_lanes), ";".join(ev_kinds)])
+    for k, n in sorted(cnt.items(), key=lambda kv: str(kv[0])):
+        print(f"{n:4d} {' / '.join(k) if isinstance(k, tuple) else k}")
+    path = "attribution_diag_detail.csv"
+    with open(path, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["date", "book", "game", "bet", "tracker_row_id", "order_ref", "bucket", "detail",
+                    "ledger_orders_with_same_id", "their_lanes", "ledger_event_kinds_with_same_id"])
+        w.writerows(detail)
+    if os.environ.get("GMAIL_APP_PASSWORD"):
+        email_csv(path, {k: v for k, v in cnt.items() if isinstance(k, str)})
+    else:
+        print("detail not emailed (no mail credentials) - detail stays on the runner only")
     return 0
+
+
+def email_csv(path, counts):
+    import smtplib
+    from email import encoders
+    from email.mime.base import MIMEBase
+    from email.mime.multipart import MIMEMultipart
+    from email.mime.text import MIMEText
+    user, pw = os.environ["GMAIL_ADDRESS"], os.environ["GMAIL_APP_PASSWORD"]
+    to = os.environ.get("EMAIL_TO") or user
+    msg = MIMEMultipart()
+    msg["Subject"] = "ATTRIBUTION DIAG: bot rows with no ledger lane (" + ", ".join(f"{k} {v}" for k, v in sorted(counts.items())) + ")"
+    msg["From"], msg["To"] = user, to
+    msg.attach(MIMEText("Per-row detail attached. No stakes, prices or balances. Counts in the subject.", "plain", "utf-8"))
+    part = MIMEBase("text", "csv")
+    part.set_payload(open(path, "rb").read())
+    encoders.encode_base64(part)
+    part.add_header("Content-Disposition", "attachment", filename=os.path.basename(path))
+    msg.attach(part)
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as s:
+        s.login(user, pw)
+        s.sendmail(user, [to], msg.as_string())
+    print("detail emailed privately")
 
 
 if __name__ == "__main__":

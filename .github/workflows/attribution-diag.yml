@@ -2,7 +2,8 @@ name: attribution-diag
 
 # Dec 17 (Peter: "Fix the Novig order ID and lane attribution defect... Do not guess.")
 # READ-ONLY: classifies every bot tracker row the live ledger could not place in a lane.
-# Writes nothing, places nothing, calls no venue and no paid API. Log: game, bet text, lanes, counts only.
+# Writes nothing, places nothing, calls no venue and no paid API. PUBLIC LOG: aggregate counts only.
+# Per-row detail goes by private email (subject prefix ATTRIBUTION DIAG:), never to this log.
 
 on:
   workflow_dispatch:
@@ -23,4 +24,7 @@ jobs:
       - name: Attribution diagnosis (read only)
         env:
           TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
         run: python -u attribution_diag.py
