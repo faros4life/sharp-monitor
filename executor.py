@@ -1531,8 +1531,8 @@ def k12_nhl_paper_record(r, lk, v2x):
     """Dec 17 (Peter): 12K v2 NHL in paper mode under the exact production rules. Called only for a decision that
     passed every live gate (first print, band, fresh Pinnacle quote, manual hold, conflicts, the NHL caps and the loss
     stop as read from live exposure) and would have rested a bid. Records ONE paper bid per play key in the private
-    registry - the price the bid would have rested at (Pinnacle fair after fee), line, times - and sends ONE
-    Telegram/ntfy note labelled PAPER ONLY. Paper caps (15 plays, $2,000 risk a day ET) are applied to paper plays plus
+    registry - the price the bid would have rested at (Pinnacle fair after fee), line, times - and sends NO
+    notification (Peter, Dec 17 2:43 PM) - logged only. Paper caps (15 plays, $2,000 risk a day ET) are applied to paper plays plus
     today's live NHL exposure, as production would have. Never raises; a failed write sends nothing (retried next run)."""
     try:
         p, e = r.get("play") or {}, r.get("entry") or {}
@@ -1564,12 +1564,9 @@ def k12_nhl_paper_record(r, lk, v2x):
         if not registry.put_json(K12_NHL_PAPER_FILE, {"items": items, "updated_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ")},
                                  "12K NHL paper bid"):
             return False
-        try:
-            tg_push("12K NHL PAPER", f"{K12_NHL_TAG()}{p.get('game')}: {p.get('bet')} - "
-                    f"paper bid at {int(af):+d} (Pinnacle fair after fee), rests until 30 min before the start. "
-                    + (f"NOT counted ({cap_why})." if cap_why else "No order was sent."))
-        except Exception:
-            pass
+        # Dec 17, 2:43 PM (Peter): no notifications for paused / paper-only strategies - logged internally only.
+        # A paused strategy that ATTEMPTS a real order still alerts (live_order/rest_bid refusals go through refuse()).
+        print(f"12K NHL paper bid recorded ({'capped' if cap_why else 'resting'}) - paper only, no notification", flush=True)
         return True
     except Exception as ex_:
         print(f"12K NHL paper record failed ({type(ex_).__name__}) - retried next run", flush=True)
