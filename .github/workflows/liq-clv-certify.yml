@@ -3,14 +3,34 @@ name: liq-clv-certify
 # Dispatch only. Restores the shared history cache (never saves it). No OddsPapi key is passed, so no
 # API call - paid or free - is possible. Writes only liquidity/clv_certified.json (CLV percents, no money).
 on:
+  schedule:                # Dec 17: was dispatch-only and last ran Nov 26, so every paper test's certified CLV stopped there
+    - cron: "41 10 * * *"
+  workflow_run:            # backstop: GitHub's cron skips runs here; follows the executor (see backstop_due.py)
+    workflows: ["executor-dry-run"]
+    types: [completed]
   workflow_dispatch: {}
 permissions:
+  actions: read      # the backstop gate reads this workflow's run list
   contents: write
 concurrency:
   group: liq-clv-certify
   cancel-in-progress: false
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      due: ${{ steps.g.outputs.due }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: g
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_run" ]; then python3 backstop_due.py liq-clv-certify.yml 10; else echo "due=true" >> "$GITHUB_OUTPUT"; fi
   run:
+    needs: gate
+    if: needs.gate.outputs.due == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
