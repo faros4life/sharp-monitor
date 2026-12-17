@@ -1,0 +1,53 @@
+name: research-scorecard
+# Dec 17, 2026 (Peter: "Refresh the complete research scorecard ... Automate the scorecard refresh daily using existing
+# infrastructure ... No production changes."). The last-50 report's own plays, laid out per trigger (last 10/25/50/100
+# games, halves, certified CLV, executable ROI, forward since registration, weekly volume, drawdown, trend, producer runs),
+# emailed privately to the Bets inbox. Reporting only: no label change, no repo write, nothing placed. Runs after the
+# daily CLV certification (10:40 UTC) so the closes are fresh. Counts only in this public log.
+on:
+  schedule:
+    - cron: "47 11 * * *"
+  workflow_run:            # backstop: GitHub's cron skips runs here; follows the executor (see backstop_due.py)
+    workflows: ["executor-dry-run"]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  actions: read      # the gate reads this workflow's run list; the scorecard reads producer jobs' last success
+  contents: read
+concurrency:
+  group: research-scorecard
+  cancel-in-progress: false
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      due: ${{ steps.g.outputs.due }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: g
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_run" ]; then python3 backstop_due.py research-scorecard.yml 11; else echo "due=true" >> "$GITHUB_OUTPUT"; fi
+  scorecard:
+    needs: gate
+    if: needs.gate.outputs.due == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q cryptography
+      - name: Daily research scorecard (counts only in this log)
+        env:
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SCORECARD_DAILY: "1"
+        run: python -u last50_report.py

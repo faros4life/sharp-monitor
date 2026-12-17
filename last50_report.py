@@ -351,6 +351,7 @@ def lane_rows(name):
         am = am_from_prob(x.get("price"))
         rows.append({"lead_min": _lead_min(x.get("snapshot_utc") or x.get("detected_utc"), x.get("start_utc"), x.get("minutes_before_start")), "ts": str(x.get("snapshot_utc") or x.get("detected_utc") or ""), "game": x.get("game") or "",
                      "am": am, "res": x["result"], "clv": None, "pid": f"lane:{name}|{k}",
+                     "book": x.get("book"),   # Dec 17: lets bettable() drop Polymarket Global and the scorecard price fees
                      "key": (str(x.get("start_utc") or "")[:10], frozenset(sc.toks(x.get("game"))),
                              x.get("market"), x.get("side") or x.get("pulled_side"))})
     return rows
@@ -890,6 +891,7 @@ WHY_NOT = {
 # (VERDICT_REVIEW=1) writes VERDICTS.md, the one place labels change.
 VERDICTS = []
 ROT_EXPORT = []
+SC_ENTRIES = []
 # Bonferroni families come from REGISTRY.md's machine-readable block (approved by Peter, Nov 29) and
 # nowhere else. Longest matching prefix wins; no match -> m = 1, flagged "family unregistered".
 def load_families(path="REGISTRY.md"):
@@ -933,7 +935,7 @@ def to_plays(rows):
         out.append({"game": str(r.get("key") or r.get("game") or ""), "ts": str(r.get("ts") or ""),
                     "day_et": _day_et(r.get("ts")), "units": 0.0 if u is None else float(u),
                     "clv": r.get("clv"), "league": r.get("lg"), "market": r.get("kind"),
-                    "venue": r.get("book"), "lead_min": r.get("lead_min") if r.get("lead_min") is not None else r.get("lead"),
+                    "venue": r.get("book"), "am": r.get("am"), "lead_min": r.get("lead_min") if r.get("lead_min") is not None else r.get("lead"),
                     "settled_utc": r.get("settled"),   # Dec 16: actual settlement time where the source has one
                     # Dec 9 (Peter): the exchange close is reported beside Pinnacle; only a venue-close source counts
                     "xclv": r.get("pclv") if r.get("pclv_src") == PROV_VENUE else None})
@@ -1032,6 +1034,7 @@ def main():
         csv_rows.extend(o)
         basis = "fill" if "live fill" in label.lower() else "alert"
         fam, m = family_for(label, FAMILIES)
+        SC_ENTRIES.append({"label": label, "basis": basis, "plays": to_plays(bettable(rows))})   # Dec 17: daily scorecard
         if os.environ.get("ROTATION_EXPORT"):        # Dec 16 (Peter, Phase 2 rotation): same rows the verdicts use
             ROT_EXPORT.append({"label": label, "basis": basis, "family": fam, "plays": to_plays(bettable(rows))})
         if fam != "no_verdict":
@@ -1219,6 +1222,24 @@ def main():
         json.dump(ROT_EXPORT, open(os.environ["ROTATION_EXPORT"], "w"))
         print(f"rotation export: {len(ROT_EXPORT)} records")
         return 0
+    if os.environ.get("SCORECARD_DAILY") == "1":
+        # Dec 17 (Peter): the daily research scorecard - same plays as the verdicts, reporting only, emailed privately.
+        import research_scorecard as RS
+        try:
+            import exchange_lag as _el
+            _eff = _el.eff
+        except Exception:
+            _eff = None
+        _vl = verdict_lines(False)
+        sc_lines, sc_rows = RS.build(SC_ENTRIES, eff=_eff)
+        body = "\n".join(sc_lines + ["", "=" * 100, "UNOFFICIAL VERDICT TABLE (same data; labels change only Monday)"] + _vl)
+        print(f"research scorecard: {len(sc_rows)} triggers")   # counts only in the public log
+        if os.environ.get("SCORECARD_PRINT") == "1":
+            print(body)
+        if os.environ.get("SCORECARD_NO_EMAIL") == "1":
+            return 0
+        return 0 if send_report(body, sc_rows, subject="Bets VALUE LAB - DAILY RESEARCH SCORECARD",
+                                filename="research_scorecard.csv", fields=RS.FIELDS) else 1
     official = os.environ.get("VERDICT_REVIEW") == "1"
     _vl = verdict_lines(official)
     say("")
