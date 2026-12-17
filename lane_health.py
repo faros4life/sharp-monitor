@@ -27,6 +27,8 @@ import lane_watch as lw
 ET = ZoneInfo("America/New_York")
 VERIFIED, DEGRADED, FAILED, UNVERIFIED, OFF, PAPER = (
     "VERIFIED WORKING", "DEGRADED", "FAILED", "UNVERIFIED", "OFF", "PAPER ONLY")
+BLOCKED = "BLOCKED"   # Dec 17 (Peter): execution unavailable - positions unreadable, so no live order on ANY venue
+NOVIG_POS_MAX_MIN = 15   # executor.SNAP_MAX_MIN: an older Novig positions snapshot is unreadable to the executor
 ACTIVE_LANES = ("LANE 1", "HR1", "BOARD V4", "12K", "BM1")
 PAPER_LANES = {   # registered paper tests: listed, never checked as live lanes, never alerted
     "SLOW-HR Type P (reg 11) + DOG BAND +100 to +299 (reg 12)": "paper only - no live order path",
@@ -146,6 +148,28 @@ def novig_causes(ev, now):
     return []
 
 
+def execution_block(ev, now=None):
+    """Dec 17 (Peter: "Fix lane health so it reports BLOCKED when execution is unavailable"). Reasons every live order is
+    blocked on every venue, or [] when execution is available. Novig's positions come from the home runner's snapshot
+    (the cloud read is geo-blocked by design), so a failed or stale snapshot means the executor is blind - the exact
+    12:21 PM Dec 17 outage that lane health missed. Order-status reads are included: recovery is declared only when
+    BOTH position and order-status reads succeed. Evidence that could not be read is NOT a block (it is UNVERIFIED)."""
+    out = []
+    age, ok = ev.get("novig_snap_age_min"), ev.get("novig_snap_ok")
+    if age is not None:
+        if ok is False:
+            out.append(f"Novig positions unreadable ({str(ev.get('novig_snap_err') or 'home runner read failed')[:90]})")
+        elif age > NOVIG_POS_MAX_MIN:
+            out.append(f"Novig positions snapshot {age:.0f} min old (limit {NOVIG_POS_MAX_MIN})")
+    oo = ev.get("novig_oo")
+    if isinstance(oo, dict) and oo.get("asked") and (oo.get("answered") or 0) < oo["asked"]:
+        out.append(f"Novig order-status reads failing ({oo.get('answered') or 0} of {oo['asked']} answered)")
+    for v in ev.get("exec_blind") or []:
+        if v != "Novig":
+            out.append(f"{v} positions unreadable in the latest executor run")
+    return out
+
+
 def registry_causes(lane, ev):
     reg = ev.get("reg")
     if reg is None:
@@ -257,6 +281,10 @@ def assess(lane, ev, now):
         h = now.astimezone(ET).hour
         if not (HR1_HOURS_ET[0] <= h < HR1_HOURS_ET[1]):
             return dict(res, state=OFF, why_off="outside HR1's push hours (6 AM - midnight ET)")
+    if lane in SWITCH:
+        blk = execution_block(ev, now)
+        if blk:   # Dec 17: no live order can go out on any venue - nothing else about the lane matters until it clears
+            return dict(res, state=BLOCKED, causes=[C("fail", t, code="blocked") for t in blk])
     cs = res["causes"]
     if lane in ("LANE 1", "HR1"):
         cs += sharp_causes(lane, ev, now)
@@ -329,6 +357,11 @@ def recovered_text(lane, prob, now):
                    f"notification paths all confirmed.\nWas: {prob.get('state')} - {prob.get('summary')}")
 
 
+def ev_readable(assessed):
+    """Restore only on positive evidence: no lane left UNVERIFIED for the Novig snapshot being unreadable."""
+    return not any(c.get("code") == "novig unread" for a in assessed.values() for c in a.get("causes") or [])
+
+
 def alert_step(state, assessed, now):
     """(messages, new state). state = {"last_ok": {lane: iso}, "open": {lane: {...}}, "unver_since": {lane: iso}}.
     Pure: every decision about what to send lives here."""
@@ -336,8 +369,31 @@ def alert_step(state, assessed, now):
           "unver_since": dict((state or {}).get("unver_since") or {})}
     iso = lambda t: t.strftime("%Y-%m-%dT%H:%M:%SZ")
     msgs = []
+    # Dec 17 (Peter): ONE message when execution becomes blocked and ONE when it is restored - not one per lane, no
+    # reminders. Restored only when position AND order-status reads are confirmed again (no block, evidence readable).
+    st["block"] = (state or {}).get("block")
+    blocked = {ln: a for ln, a in assessed.items() if a["state"] == BLOCKED}
+    if blocked and not st["block"]:
+        why = next(iter(blocked.values()))["causes"]
+        msgs.append(("EXECUTION BLOCKED",
+                     "EXECUTION BLOCKED: no live orders on ANY venue for " + ", ".join(blocked) + ".\n"
+                     + "\n".join(f"- {c['text']}" for c in why)
+                     + "\nExposure cannot be verified, so every order path is held (takes, resting bids, re-posts, "
+                       "remainders). Cancels still work. You will get one message when it is restored."))
+        st["block"] = {"since": iso(now), "why": "; ".join(c["text"] for c in why)[:300], "lanes": sorted(blocked)}
+    elif not blocked and st["block"] and ev_readable(assessed):
+        since = lw.tp(st["block"].get("since"))
+        msgs.append(("EXECUTION RESTORED",
+                     f"EXECUTION RESTORED at {_et(now)}" + (f" after {(now - since).total_seconds() / 60:.0f} min" if since else "")
+                     + ": Novig position and order-status reads confirmed; live orders can go out again on every venue."
+                     + f"\nWas: {st['block'].get('why')}"))
+        st["block"] = None
     for lane, a in assessed.items():
         prob = st["open"].get(lane)
+        if a["state"] == BLOCKED:   # reported once above, never per lane
+            st["unver_since"].pop(lane, None)
+            st["open"].pop(lane, None)
+            continue
         last_ok = lw.tp(st["last_ok"].get(lane))
         if a["state"] == VERIFIED:
             st["last_ok"][lane] = iso(now)
@@ -409,6 +465,8 @@ def summary(assessed, qualifying, state, now, ev=None):
             line = f"{lane}: VERIFIED WORKING - {z}"
         elif a["state"] == OFF:
             line = f"{lane}: OFF - {a.get('why_off')} (not monitored as a failure)"
+        elif a["state"] == BLOCKED:
+            line = f"{lane}: BLOCKED - no live orders on any venue: " + "; ".join(c["text"] for c in a["causes"])
         elif a["state"] == FAILED:
             line = f"{lane}: FAILED - UNABLE TO EVALUATE: " + "; ".join(c["text"] for c in a["causes"] if c["sev"] == "fail")
         else:

@@ -12,6 +12,7 @@ committed figure cannot be established it must rest NOTHING.
 import sys
 
 import executor as ex
+ex.POSITIONS_BLOCK["venues"] = []   # Dec 17: positions read OK in these order-path tests; the block itself: test_positions_block.py
 
 fails = []
 

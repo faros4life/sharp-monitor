@@ -23,6 +23,7 @@ import types
 from datetime import datetime, timedelta, timezone
 
 import executor as ex
+ex.POSITIONS_BLOCK["venues"] = []   # Dec 17: positions read OK in these order-path tests; the block itself: test_positions_block.py
 
 SUBMITTED = {}
 KEY = "NCAAF|New Mexico Lobos @ Wyoming Cowboys|spread|New Mexico Lobos"

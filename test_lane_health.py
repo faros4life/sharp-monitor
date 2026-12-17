@@ -133,7 +133,11 @@ bm.window_note(w1, d0, "NHL", {}, {}, NOW, "e1")
 ok("provider update time read from the MARKET when the bookmaker has none", w1["pin_lu"] == NOW - timedelta(minutes=3), w1)
 ev = good(); ev["novig_snap_age_min"] = 45.0
 r = st(ev, "BM1")
-ok("Novig home runner silent 45 min: DEGRADED, book Novig", r["state"] == lh.DEGRADED and r["causes"][0]["book"] == "Novig", r)
+# Dec 17 (Peter): a Novig snapshot past the executor's 15-minute limit blinds the executor, and a blind executor places
+# nothing on ANY venue - so this is BLOCKED for every live lane, not a Novig-only DEGRADED ("other venues unaffected"
+# was wrong; it is what hid the 12:21 PM outage).
+ok("Novig home runner silent 45 min: BLOCKED (no live order on any venue)", r["state"] == lh.BLOCKED
+   and "Novig positions snapshot" in r["causes"][0]["text"], r)
 ok("...HR1 (Hard Rock, by hand) is not affected by Novig", st(ev, "HR1")["state"] == lh.VERIFIED)
 
 # ---------------------------------------------------------------- partial coverage
@@ -246,9 +250,13 @@ def bad_at(t):
     return e
 
 
-def deg_at(t):
+DEG = [{"code": "cov NHL moneyline", "sev": "degr", "book": "Hard Rock", "market": "NHL moneyline",
+        "text": "Hard Rock missing on NHL moneyline: 0 of 6 games"}]
+
+
+def deg_at(t):   # Dec 17: a lane-local DEGRADED (Novig staleness is now BLOCKED for every lane - test_lane_health_blocked.py)
     e = good(t)
-    e["novig_snap_age_min"] = 50.0
+    e["bm1_window"] = window(problems=DEG, t=t)
     return e
 
 
@@ -281,17 +289,16 @@ ok("...then quiet again until the next 30 minutes", m4 == [], m4)
 
 
 def both_at(t):
-    e = deg_at(t)
-    e["bm1_window"] = window(problems=HR_FAIL, t=t)
+    e = good(t)
+    e["bm1_window"] = window(problems=HR_FAIL + DEG, t=t)
     return e
 
 
 m5, s5 = step(s4, both_at, 40)
 b5 = [m for m in m5 if "BM1" in m[0]]
 ok("a NEW cause on an open problem alerts again (CHANGED)", len(b5) == 1 and b5[0][0].startswith("CHANGED - FAILED: BM1")
-   and "book: Novig" in b5[0][1], m5)
-ok("...and the other Novig lanes get their own DEGRADED alert", {m[0] for m in m5 if "BM1" not in m[0]}
-   == {"DEGRADED: LANE 1", "DEGRADED: BOARD V4", "DEGRADED: 12K"}, m5)
+   and "market: NHL moneyline" in b5[0][1], m5)
+ok("...and a BM1-only cause alerts no other lane", {m[0] for m in m5 if "BM1" not in m[0]} == set(), m5)
 m6, s6 = step(s5, unv_at, 45)
 ok("problem no longer showing but NOT verified: no RECOVERED for BM1", not any(t.startswith("RECOVERED: BM1") for t, _ in m6)
    and any(t == "CHANGED - UNVERIFIED: BM1" for t, _ in m6), m6)
@@ -301,7 +308,7 @@ ok("RECOVERED only once verified working, with what it was", len(m7) == 1 and m7
 m8, _ = step(s7, good, 55)
 ok("healthy: silent", m8 == [])
 md, _ = step(s0, deg_at, 0)
-ok("DEGRADED also alerts immediately (book Novig)", any(t.startswith("DEGRADED: BM1") and "book: Novig" in b for t, b in md), md)
+ok("DEGRADED also alerts immediately (book named)", any(t.startswith("DEGRADED: BM1") and "book: Hard Rock" in b for t, b in md), md)
 
 # UNVERIFIED: 10-minute grace, then a warning; never silent
 u0, us = step({}, unv_at, 0)
