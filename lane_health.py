@@ -43,6 +43,7 @@ UNVERIFIED_WARN_MIN = 10
 REMIND_MIN = 30
 HR1_HOURS_ET = (6, 24)         # HR1 pushes 6 AM - midnight ET (Peter, Dec 8)
 PERF_MARK = {"LANE 1": "rule_plays", "BOARD V4": "board_plays", "12K": "k12_plays", "BM1": "bm1_plays"}
+K12_V3_MIN_HIST = 8   # executor.K12_V3_MIN_PAST
 UNAVAIL = {"12K": "12k unavailable", "BM1": "bm1 unavailable", "BOARD V4": "board unavailable", "LANE 1": "rules unavailable"}
 SWITCH = {"LANE 1": "EXEC_LIVE", "BOARD V4": "EXEC_BOARD_LIVE", "12K": "EXEC_12K_LIVE", "BM1": "EXEC_BM1_LIVE"}
 NOVIG_LANES = ("LANE 1", "BOARD V4", "12K", "BM1")   # lanes whose orders can route to Novig (the home runner)
@@ -75,6 +76,23 @@ def exec_causes(lane, ev, now):
     new = logs[0]
     if not re.search(rf"\s{re.escape(PERF_MARK[lane])}\s+\d+\.\d+s", new) or UNAVAIL[lane] in new:
         out.append(C("fail", f"the executor did not evaluate {lane} in its newest run", code="exec eval"))
+    if lane == "12K":
+        # Dec 17 (Peter): v3 failed closed for three days on "fewer than 8 earlier prints" while this said VERIFIED
+        # WORKING. Short or vanishing ranking history now fails the lane.
+        def _hist(txt):
+            m_ = re.search(r"12K v3 history: (\d+) NFL first prints; (\d+) trigger\(s\) refused for short history", txt or "")
+            return (int(m_.group(1)), int(m_.group(2))) if m_ else None
+        h0 = _hist(new)
+        h1 = _hist(logs[1] if len(logs) > 1 else "")
+        if h0 and h0[1] > 0:
+            out.append(C("fail", f"12K v3 refused {h0[1]} NFL trigger(s) for short ranking history ({h0[0]} prints)",
+                         code="k12 history"))
+        elif h0 and h0[0] < K12_V3_MIN_HIST:
+            out.append(C("fail", f"12K v3 ranking history is only {h0[0]} NFL first prints (needs {K12_V3_MIN_HIST})",
+                         code="k12 history"))
+        elif h0 and h1 and h0[0] < h1[0] * 0.8:
+            out.append(C("fail", f"12K v3 ranking history fell from {h1[0]} to {h0[0]} NFL first prints in one run",
+                         code="k12 history"))
     both = sorted(set(lw.eval_errors(logs[0])) & set(lw.eval_errors(logs[1] if len(logs) > 1 else "")))
     if both:
         out.append(C("fail", "trigger-evaluation error in the two newest executor runs: " + ", ".join(both),
