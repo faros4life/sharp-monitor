@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 17, 5:25 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 25.
+Updated Thu Dec 17, 5:30 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 26.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 17 5:30AM | NHL | Detroit vs Washington: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $29k | -117 |  |  | +0.0c |  | pending |
 | Dec 17 5:10AM | NBA | Utah vs Boston | moneyline: Boston | kalshi | $35k | -488 |  |  | +0.0c |  | pending |
 | Dec 17 5:05AM | NHL | Dallas vs Edmonton | moneyline: Dallas | kalshi | $29k | -100 |  |  | +1.0c |  | pending |
 | Dec 17 5:05AM | NCAAF | UConn vs Florida Atlantic | moneyline: UConn | kalshi | $55k | -117 |  |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 14 1:54AM | NBA | Brooklyn Nets @ Detroit Pistons | moneyline: DET (0) | novig | $27k | -285 | ✅ kalshi |  | +1.0c | yes | L |
 | Dec 14 1:45AM | NBA | Philadelphia vs Orlando | moneyline: Orlando | kalshi | $111k | +122 |  |  | +1.0c |  | W |
 | Dec 14 12:25AM | NBA | New York Knicks @ Houston Rockets | moneyline: HOU (0) | novig | $26k | -167 | ✅ kalshi |  | -11.0c | yes | L |
-| Dec 14 12:22AM | NBA | Milwaukee Bucks @ Dallas Mavericks | moneyline: DAL (0) | novig | $25k | -277 | ✅ kalshi |  | +1.0c | yes | W |
