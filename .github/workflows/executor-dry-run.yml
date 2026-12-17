@@ -171,6 +171,9 @@ jobs:
           # below - a lane whose cap variables are not passed runs on its code default whatever the
           # repo variable says. Ships off; Peter flips EXEC_12K_LIVE.
           EXEC_12K_LIVE: ${{ vars.EXEC_12K_LIVE || 'off' }}
+          # Dec 17 (Peter): NHL's OWN switch, independent of EXEC_12K_LIVE. Unset or anything but "off" = NHL PAPER ONLY
+          # (no order, no resting or replacement bid). Only "off" re-arms live NHL, and that needs Peter's approval.
+          EXEC_12K_NHL_PAPER: ${{ vars.EXEC_12K_NHL_PAPER || 'on' }}
           # Dec 6 (Peter): BM1 bot lane - Board + Move at Pinnacle fair or better, remainder rests on Novig.
           # ON again Dec 7 7:25 AM ET (Peter: "I didn't want this off. I want it in" - manual only for Hard Rock, "not
           # if fair or better in other exchanges"). Off ~6:58-7:30 AM Dec 7 from a misread ruling relayed via Muse.

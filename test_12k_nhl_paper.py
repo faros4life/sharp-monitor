@@ -47,7 +47,7 @@ ex.k12_nhl_paper_record(pr, "NHL|Calgary vs Tampa Bay|side|Tampa Bay", {"rest_ri
 ex.k12_nhl_paper_record(pr, "NHL|Calgary vs Tampa Bay|side|Tampa Bay", {"rest_risk": 84.75, "unit": 100.0})
 it = store.get(ex.K12_NHL_PAPER_FILE, {}).get("items", {})
 ck("one paper record per key", len(it), 1)
-ck("one PAPER ONLY note per key", (len(sent), "PAPER ONLY" in (sent or [""])[0]), (1, True))
+ck("paper bids send no notification (logged only)", len(sent), 0)
 ck("record keeps bid price, line, start, expiry", [list(it.values())[0].get(k) for k in ("bid_am_after_fee", "line", "start_utc", "expires_utc")],
    [118, -1.5, "2030-01-01T00:00:00Z", "2029-12-31T23:30:00Z"])
 src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "executor.py")).read()
@@ -56,5 +56,8 @@ off = subprocess.run([sys.executable, "-c", "import executor as ex; print(ex.K12
                      env=dict(os.environ, EXEC_12K_NHL_PAPER="off"), capture_output=True, text=True).stdout.split()
 ck("only EXEC_12K_NHL_PAPER=off re-arms", off[-1:], ["False"])
 
+wf = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".github/workflows/executor-dry-run.yml")).read()
+ck("executor workflow wires the independent NHL switch, defaulting to paper",
+   "EXEC_12K_NHL_PAPER: ${{ vars.EXEC_12K_NHL_PAPER || 'on' }}" in wf, True)
 print(f"\n{len(OK)} passed, {len(BAD)} failed")
 sys.exit(1 if BAD else 0)
