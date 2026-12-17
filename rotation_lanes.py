@@ -183,6 +183,9 @@ def main(path):
             seen_f, got = set(), []
             for lab in sp.get(key) or []:
                 for p in lanes.get(lab, []):
+                    # Dec 17: the forward grade applies the same 25-game daily exit as the backtest
+                    if tag == "HYBRID" and roi(last_games(lanes.get(lab, []), p["t"], 25, None)[0] or [{"units": 0.0}]) < 0:
+                        continue
                     if w0 <= p["t"] < w1 and p["game"] not in seen_f:
                         seen_f.add(p["game"])
                         got.append(dict(p, lane=lab))
@@ -198,6 +201,9 @@ def main(path):
             seen_f, got = set(), []
             for lab in sp.get(key) or []:
                 for p in lanes.get(lab, []):
+                    # Dec 17: the forward grade applies the same 25-game daily exit as the backtest
+                    if tag == "HYBRID" and roi(last_games(lanes.get(lab, []), p["t"], 25, None)[0] or [{"units": 0.0}]) < 0:
+                        continue
                     if w0 <= p["t"] < w1 and p["game"] not in seen_f:
                         seen_f.add(p["game"])
                         got.append(dict(p, lane=lab))

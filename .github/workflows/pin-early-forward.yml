@@ -9,6 +9,8 @@ on:
     workflows: ["executor-dry-run"]
     types: [completed]
   workflow_dispatch:
+    inputs:
+      timing: {required: false, type: string, default: "0"}   # Dec 17: "1" also runs exec_timing.py on the restored minute odds
 permissions:
   actions: read      # the backstop gate reads this workflow's own run list
   contents: write
@@ -46,6 +48,9 @@ jobs:
         run: python -u minstore.py restore odds_restore
       - name: Forward paper ledger (fails if it read no archive files)
         run: python -u pin_early_forward.py odds_restore
+      - name: Execution timing research (Dec 17, dispatch input timing=1; units and counts only)
+        if: inputs.timing == '1'
+        run: python -u exec_timing.py odds_restore
       - name: Save the ledger
         run: |
           if [ -n "$(git status --porcelain research/forward)" ]; then
