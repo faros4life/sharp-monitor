@@ -83,6 +83,16 @@ def main():
     print(f"bot tracker rows since {ll.START_UTC}: "
           f"{sum(1 for b in B.values() if b.get('source') == 'bot')} total, {len(rows)} with no ledger lane")
     print(f"ledger: {len(orders)} orders, {len(fills)} fill records, {len(vmap)} venue-id maps")
+    nvx = ll.novig_fill_clients()
+    fill_cids = {c for v in nvx.values() for c in v if c}
+    leg_cids = {str(lo.get("client_id")) for (k, _r), (_f, o) in cur.items() if k == "order" for _n, lo in ll.legs(o)
+                if lo.get("client_id")}
+    nv_legs = sum(1 for (k, _r), (_f, o) in cur.items() if k == "order" for _n, lo in ll.legs(o)
+                  if "novig" in str(lo.get("book") or "").lower())
+    nv_legs_cid = sum(1 for (k, _r), (_f, o) in cur.items() if k == "order" for _n, lo in ll.legs(o)
+                      if "novig" in str(lo.get("book") or "").lower() and lo.get("client_id"))
+    print(f"novig fill index: {len(nvx)} outcomes, {len(fill_cids)} clientIds; ledger legs with a client_id: "
+          f"{len(leg_cids)}; Novig legs {nv_legs} (with client_id {nv_legs_cid}); clientIds in BOTH: {len(fill_cids & leg_cids)}")
     print()
     cnt = collections.Counter()
     for i, b in rows:
