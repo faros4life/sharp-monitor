@@ -17,6 +17,7 @@ import json
 import math
 import os
 import random
+import re
 import sys
 from datetime import datetime, timedelta, timezone
 
@@ -98,6 +99,27 @@ def exec_units(p):
     return 0.0 if u == 0 else ((net - 1) if u > 0 else -1.0)
 
 
+_STOP = {"points", "total", "new", "game", "state", "city", "the", "and", "winner", "spread", "wins", "over", "under", "not", "los",
+         "san", "saint", "university", "college", "york", "north", "south", "east", "west", "central", "team", "northern",
+         "southern", "eastern", "western"}
+_MK = {"spr": "spr", "spread": "spr", "spreads": "spr", "tot": "tot", "total": "tot", "totals": "tot", "ml": "ml",
+       "moneyline": "ml", "h2h": "ml"}
+
+
+def real_game(p):
+    """(date, market, team words) of the REAL bet behind a play's key - the same game and market under two lanes' key
+    formats counts once (Dec 17, Muse: 901 keys held 106 repeats of a game+market and 10 over/under pairs)."""
+    k = str(p.get("game") or "")
+    d = re.search(r"(\d{4}-\d{2}-\d{2})", k)
+    mk = next((_MK[t.lower()] for t in re.findall(r"'([A-Za-z0-9]+)'", k) if t.lower() in _MK), "?")
+    words = frozenset(t for t in re.findall(r"'([a-z]{3,})'", k) if t not in _STOP and t not in _MK)
+    return (d.group(1) if d else str(p.get("t"))[:10]), mk, words
+
+
+def same_real(a, b):
+    return a[0] == b[0] and a[1] == b[1] and len(a[2] & b[2]) >= 2
+
+
 def main(path):
     recs = json.load(open(path))
     lanes, fills = {}, {}
@@ -160,7 +182,7 @@ def main(path):
         return pick
 
     def play(picker, step_weeks, exit25):
-        seen, out = set(), []
+        seen, out, seen_real = set(), [], {}
         cuts = list(mondays(t0, t1))[::step_weeks]
         for i, cut in enumerate(cuts):
             end = cuts[i + 1] if i + 1 < len(cuts) else t1 + timedelta(days=1)
@@ -173,17 +195,23 @@ def main(path):
                         continue
                     if p["game"] in seen:
                         continue
+                    rg = real_game(p)
+                    if any(same_real(rg, x) for x in seen_real.get(rg[0], [])):
+                        continue      # Dec 17: one bet per real game and market - the first selected side stays
                     seen.add(p["game"])
+                    seen_real.setdefault(rg[0], []).append(rg)
                     out.append(dict(p, lane=lab))
         return out
 
     hyb = play(lambda c: hybrid_pick(c)[0], 1, True)
     w30 = play(w30_pick, 4, False)
-    seen, allon = set(), []
+    seen, allon, seen_r = set(), [], {}
     for lab, ps in lanes.items():
         for p in ps:
-            if p["game"] not in seen:
+            rg = real_game(p)
+            if p["game"] not in seen and not any(same_real(rg, x) for x in seen_r.get(rg[0], [])):
                 seen.add(p["game"])
+                seen_r.setdefault(rg[0], []).append(rg)
                 allon.append(dict(p, lane=lab))
     fwd = T(FORWARD_FROM + "T00:00:00Z")
     for name, ps in (("HYBRID (Peter: Monday, 50 games in 12 weeks, ROI>0, 25-game daily exit)", hyb),

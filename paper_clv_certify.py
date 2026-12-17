@@ -107,6 +107,9 @@ def certify(items, classify):
         if d.get("age_min") is None:
             rej[i] = "TIMING: no quote age recorded for the close"
             continue
+        if d.get("age_min") > 120:   # Dec 17 (Muse's review): toa.STALE_CLOSE_MIN
+            rej[i] = f"STALE_CLOSE: quote {d.get('age_min'):.0f} min old"
+            continue
         rec = {"clv_pct": round(100 * d["clv"], 3), "fid": d.get("fid"), "how": d.get("how"),
                # Nov 26 (Peter): approved for the scorecard, tagged by source
                "src": d.get("src") or "oddspapi",
