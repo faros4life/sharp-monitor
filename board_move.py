@@ -355,6 +355,12 @@ def board_ok(alerts, ev, lg, market, side, now):
     return best
 
 
+# FIELD REFERENCE (Dec 17, Muse: the asymmetry was undocumented and produced one wrong published figure).
+#   board_move_plays.jsonl / board_move_nolag.jsonl: pin_p, pin_p_open and hr_p are NOT side-adjusted. They are
+#     P(Over) for totals and P(home) for moneylines, whatever side was bet. An Under or an away bet's own % is
+#     100 - the stored value (side_p / side_pct below). fair_dec / fair_price ARE for the side bet.
+#   board_move_close.json / board_move_nolag_close.json: p_side IS side-adjusted (the bet side's own no-vig %).
+# Names are kept as they are because existing readers depend on them; convert with side_p, never by hand.
 def side_p(p, key, side, home):
     """No-vig % for the side bet, from the stored P(Over) / P(home)."""
     if p is None:
