@@ -46,6 +46,9 @@ ck("no fill record -> not attributed (no guessing)", ll.lane_of_rows(a).get("nv|
 a = ll.account(ledger(cid="cid-2", key="bm1|NFL|A @ B|total|OVER", src="bm1"), {"nv|m|out-9": dict(row, game="X vs Y")},
                {}, None, start="2026-11-12T05:00:00Z", nv_fills={"out-9": {"cid-2"}})
 ck("BM1 order attributed to BM1 through its clientId", ll.lane_of_rows(a).get("nv|m|out-9"), "BM1")
+# the production shape (measured Dec 17): the fill's clientId is the leg's ORDER_ID, the leg has another client_id
+a = ll.account(ledger(cid="cid-x"), B, {}, None, start="2026-11-12T05:00:00Z", nv_fills={"out-1": {"nv-order-9"}})
+ck("fill clientId equal to the leg's order_id attributes the row", ll.lane_of_rows(a).get("nv|mkt-1|out-1"), "LANE 1")
 ck("novig_outcome parses nv rows only", (ll.novig_outcome("nv|m|o"), ll.novig_outcome("px|1|2")), ("o", None))
 print(f"\n{len(OK)} passed, {len(BAD)} failed")
 sys.exit(1 if BAD else 0)
