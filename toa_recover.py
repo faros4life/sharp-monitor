@@ -74,6 +74,7 @@ def fills_pass():
     _src = ll.load()   # Nov 27: include the bot fills the ledger proves (24 ProphetX fills are tagged "Peter")
     xc.ACCT = ll.account(*_src, ll.feed_alerts()) if _src else None
     xc.LEDGER_LANE = ll.lane_of_rows(xc.ACCT) if xc.ACCT else {}
+    xc.REPORT_LANE = ll.report_lane_of_rows(xc.ACCT) if xc.ACCT else {}
     F, _n = xc.fill_rows()
 
     def q_of(b):

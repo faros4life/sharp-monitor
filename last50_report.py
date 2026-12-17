@@ -684,7 +684,12 @@ def live_rows(acct, lane):
     """One row per LIVE BOT PLAY with a confirmed fill and a settled result (live_ledger.account)."""
     return [{"ts": p["t"], "game": p["key"].split("|")[1] if "|" in p["key"] else p["key"], "am": p["am_net"],
              "res": p["res"], "clv": p["clv"], "key": p["key"]}
-            for p in acct["plays"] if p["lane"] == lane and p["res"] in ("W", "L", "P") and p["am_net"] is not None]
+            for p in acct["plays"] if ll_report_lane(p) == lane and p["res"] in ("W", "L", "P") and p["am_net"] is not None]
+
+
+def ll_report_lane(p):
+    import live_ledger as _ll
+    return _ll.report_lane(p)
 
 
 FILL_IMPLIED_TITLE = "FILL-IMPLIED ECONOMIC CLV - live plays priced at what the venues actually FILLED"
@@ -1058,7 +1063,8 @@ def main():
         for _ln in ll.lane_summary(acct):      # Nov 27: the ONE table every report prints (identical by construction)
             say(_ln)
         for lane, reg_n in (("LANE 1", 1), ("R1", None), ("BOARD V4", None), ("LANE 2", 8), ("DOGS", None),
-                            ("NCS", None), ("12K", None), ("BM1", None)):
+                            ("NCS", None), ("12K v3 NFL", None), ("12K v2 NHL", None), ("12K v2 NFL", None),
+                            ("12K v1 NFL", None), ("BM1", None)):   # Dec 17 (Peter): every 12K version and sport apart
             rows = live_rows(acct, lane)
             run(f"{lane} - live fills", rows, "confirmed fills only; partial fills merged; 1u at the fill price")
             if reg_n and rows:
@@ -1133,8 +1139,9 @@ def main():
     paper = [
         (None, "BM1 - ALL TRIGGERS (Hard Rock trigger price; bet, held or skipped)", bm1_trigger_rows(),
          "every logged BM1 trigger, not only the plays the bot or Peter placed"),
-        (None, "12K NFL - ALL TRIGGERS (moneyline print price; filled or not)", k12_trigger_rows(),
-         "every registered 12K print; the lane bets the spread - this is the signal's record"),
+        (None, "12K v1 NFL SIGNAL - ALL TRIGGERS (legacy print-price grade; not the live v3 strategy)", k12_trigger_rows(),
+         "every registered 12K print graded at its moneyline print price - the original signal's record; the live NFL "
+         "strategy is v3 (Pinnacle main spread, top-third money) and is graded only on its own live fills"),
         (6, "STEAM (reg 6) - sharp alerts, all graded", paper_certified(S), "the whole Steam alert feed; not any one lane"),
         (None, "SHARP ALERTS - sent to phone", paper_certified([r for r in S if r["sent"]]), ""),
         (None, "SHARP ALERTS - NBA unders", paper_certified([r for r in S if r["lg"] == "NBA" and "under" in r["bet"].lower()]),

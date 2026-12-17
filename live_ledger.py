@@ -613,6 +613,26 @@ def lane_stats(plays):
             "beat": 100 * sum(x > 0 for x in c) / len(c) if c else None}
 
 
+# Dec 17 (Peter: "Separate every 12K version and sport in all reporting ... Do not combine legacy losses with the current
+# strategy"). The lane key stays "12K" for the bot's own gates and watchers; REPORTING groups by version and sport.
+K12_V1_END = "2026-12-11T21:28:00Z"     # Peter, Dec 11 4:28 PM ET: "PAUSE 12K" - the original spread-print strategy ends
+K12_V3_FROM = "2026-12-14T19:53:45Z"    # 12K v3 (NFL) shipped, commit 1ff0c82c, Dec 14 2:53 PM ET
+def k12_label(league, t):
+    lg = str(league or "").strip().upper() or "?"
+    t = str(t or "")
+    if t and t < K12_V1_END:
+        return f"12K v1 {lg}"
+    if lg == "NFL":
+        return "12K v3 NFL" if t >= K12_V3_FROM else "12K v2 NFL"
+    return f"12K v2 {lg}"
+
+
+def report_lane(p):
+    """The lane a play is REPORTED under: 12K split by version and sport; every other lane unchanged."""
+    ln = str(p.get("lane"))
+    return k12_label(str(p.get("key") or "").split("|")[0], p.get("t")) if ln == "12K" else ln
+
+
 def lane_summary(acct, last=50):
     """Lines of the authoritative per-strategy table. Settled plays only; window = last `last` per lane."""
     # ONE header line, deliberately. reconcile_live.block_of() starts at this line and stops at the first
@@ -623,9 +643,9 @@ def lane_summary(acct, last=50):
            f"plays, 1u at the after-fee fill, certified CLV only; u/play carries its own 95% interval; "
            f"windows ALL = every settled play (governs qualification, Peter 25 Nov), L50/L20 = last 50/20, "
            f"H1/H2 = chronological halves of ALL"]
-    lanes = sorted({str(p["lane"]) for p in acct["plays"]})
+    lanes = sorted({report_lane(p) for p in acct["plays"]})
     for ln in lanes:
-        A = sorted([p for p in acct["plays"] if str(p["lane"]) == ln and p.get("res") in ("W", "L", "P")
+        A = sorted([p for p in acct["plays"] if report_lane(p) == ln and p.get("res") in ("W", "L", "P")
                     and p.get("am_net") is not None], key=lambda p: p["t"])
         if not A:
             out.append(f"  {ln}: no settled plays")
@@ -653,3 +673,8 @@ def lane_summary(acct, last=50):
 def lane_of_rows(acct):
     """{tracker row id: ledger lane} for rows inside a confirmed play. A row not in here has NO authoritative lane."""
     return {i: str(p["lane"]) for p in acct["plays"] for i in p.get("rows") or []}
+
+
+def report_lane_of_rows(acct):
+    """lane_of_rows for REPORTING: 12K split by version and sport (Dec 17). Never used to tag tracker rows."""
+    return {i: report_lane(p) for p in acct["plays"] for i in p.get("rows") or []}
