@@ -1832,9 +1832,15 @@ def k12_select(rows, now, odds=None):
     K12_SKIPS.clear()   # Dec 8: WHY rows were passed over, so the log can separate a real miss from routine repeats
     K12_MISSES.clear()
     K12_FAIR_N[0] = 0
+    # Dec 17: v3 ranks a print against EARLIER NFL first prints. `taken` holds only games not yet started, so in production
+    # the history was the current week's unstarted games - "fewer than 8 earlier prints" on every trigger, and v3 failed
+    # closed on all of them (0 bets since Dec 14). `seen` keeps every matchup's first qualifying print, started or not.
+    seen = []
     for x in elig:
         if not k12_qualifies(x):
             continue
+        if not any(k12_same_game(x, s) for s in seen):
+            seen.append(x)
         if any(k12_same_game(x, t) for t in taken):
             skipped += 1          # the matchup already fired on its first print; first side stays
             K12_SKIPS["repeat print of a matchup that already fired"] += 1
@@ -1852,7 +1858,8 @@ def k12_select(rows, now, odds=None):
             continue
         if K12_V2:
             # v2: Pinnacle's main spread at this moment, always - the spread-print path is the retired strategy
-            prior = [t for t in taken if str(t.get("league") or "").strip().upper() == "NFL"]
+            prior = [t for t in seen if t is not x and str(t.get("league") or "").strip().upper() == "NFL"
+                     and iso_t(t.get("alerted_utc")) < iso_t(x.get("alerted_utc"))]
             taken.append(x)
             ranks3 = None
             if K12_V3 and str(x.get("league") or "").strip().upper() == "NFL":
