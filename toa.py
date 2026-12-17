@@ -256,6 +256,9 @@ def close_for_row(snap, lg):
     return (c, fid) if c else (None, why)
 
 
+STALE_CLOSE_MIN = 120   # Dec 17 (Muse's review): a "close" quoted more than 2 hours before it was read is not a close
+
+
 def carry_forward(path, cert, rej, est=None):
     """Dec 17: a re-certification never DROPS a close certified earlier. The sources shrink (Actions caches are evicted, the
     store artifact is a partial copy), so a close that cannot be re-derived today keeps its earlier certified value, under
@@ -268,6 +271,8 @@ def carry_forward(path, cert, rej, est=None):
     for i, r in (prior.get("certified") or {}).items():
         if i in cert or not isinstance(r, dict) or r.get("clv_pct") is None:
             continue
+        if (r.get("age_min") or 0) > STALE_CLOSE_MIN:
+            continue          # a stale close is never carried (Dec 17)
         cert[i] = dict(r, carried=True)
         rej.pop(i, None)
         if est is not None:
