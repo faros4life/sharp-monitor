@@ -1,0 +1,103 @@
+"""READ-ONLY. Why does a bot tracker row have no lane? (Peter, Dec 17: "Fix the Novig order ID and lane
+attribution defect. Do not guess.")
+
+For every tracker row with source == "bot" since live_ledger.START_UTC that live_ledger.account() did not
+place in a play, print one line naming the reason, from these mutually exclusive buckets:
+
+  ID_IN_LEDGER      a ledger order/fill/venue id equals one of the row's own ids (order_ref or the parts of
+                    its row id) - a verifiable link the matcher failed to use
+  PLAY_UNRESOLVED   the row sits in account()'s "unresolved" list (lane conflict, manual-same, etc.)
+  PLAY_NO_FILL      a ledger order exists on the same game+market+side but the ledger saw no confirmed fill
+  PLAY_AMBIGUOUS    ledger plays exist on the same game+market, but none on this row's side / more than one
+  NO_LEDGER_ORDER   no ledger order on this game at all inside the window
+
+Writes nothing. No stakes, prices or balances are printed: game, bet text, lane names and counts only.
+"""
+import collections
+import sys
+
+import live_ledger as ll
+
+
+def ids_of_row(i, b):
+    out = {ll.norm_ref(b.get("order_ref"))} if b.get("order_ref") else set()
+    for part in str(i).split("|")[1:]:
+        if len(part) >= 8:
+            out.add(part)
+    return {x for x in out if x}
+
+
+def main():
+    src = ll.load()
+    if not src:
+        print("tracker not readable - no TRACKER_PASSPHRASE")
+        return 1
+    L, B, C = src
+    acct = ll.account(L, B, C, ll.feed_alerts())
+    placed = ll.lane_of_rows(acct)
+    unres = {i: u for u in acct.get("unresolved") or [] for i in u.get("rows") or []}
+
+    cur = ll.latest(L)
+    fills, vmap = ll.fill_index(cur)
+    ledger_ids = set(fills) | set(vmap) | set(vmap.values())
+    orders = []
+    for (kind, rid), (first, o) in cur.items():
+        if kind != "order":
+            continue
+        t = str(o.get("decided_utc") or first or "")
+        key = ll.strip_key(o.get("key"))
+        lg, game, mk, side = (key.split("|") + [None] * 4)[:4]
+        oid_set = set()
+        for _nm, lo in ll.legs(o):
+            for f in ("order_id", "client_id"):
+                if lo.get(f):
+                    oid_set.add(ll.norm_ref(lo.get(f)))
+        ledger_ids |= oid_set
+        ok = any(ll.leg_fill(lo, fills, vmap)[0] for _nm, lo in ll.legs(o))
+        orders.append({"t": t, "lg": lg, "game": game, "mk": mk, "side": side, "lane": ll.row_lane(o),
+                       "ids": oid_set, "ok": ok, "voided": bool(o.get("voided"))})
+
+    rows = [(i, b) for i, b in B.items() if b.get("source") == "bot" and i not in placed
+            and (str(b.get("first_seen") or "") >= ll.START_UTC or str(b.get("game_start") or "") >= ll.START_UTC)]
+    rows.sort(key=lambda r: str(r[1].get("first_seen") or r[1].get("game_start") or ""))
+    print(f"bot tracker rows since {ll.START_UTC}: "
+          f"{sum(1 for b in B.values() if b.get('source') == 'bot')} total, {len(rows)} with no ledger lane")
+    print(f"ledger: {len(orders)} orders, {len(fills)} fill records, {len(vmap)} venue-id maps")
+    print()
+    cnt = collections.Counter()
+    for i, b in rows:
+        rid = ids_of_row(i, b)
+        hit = [o for o in orders if o["ids"] & rid] or ([{"lane": "?", "ok": True}] if rid & ledger_ids else [])
+        same = [o for o in orders if ll.same_game(o["game"], b.get("game")) and ll.near(o["lg"], o["t"], b)]
+        mk = ll.market_of_bet(b.get("bet"))
+        same_mk = [o for o in same if o["mk"] == mk]
+        side_ok = [o for o in same_mk if (mk == "total" and ll.side_word(b.get("bet")) == o["side"])
+                   or (mk == "side" and ll.toks(o["side"]) & ll.toks(b.get("bet")))]
+        if hit:
+            k = "ID_IN_LEDGER"
+            det = f"lanes {sorted({str(o['lane']) for o in hit})} filled={[o['ok'] for o in hit]}"
+        elif i in unres:
+            k = "PLAY_UNRESOLVED"
+            det = unres[i].get("why")
+        elif side_ok and not any(o["ok"] for o in side_ok):
+            k = "PLAY_NO_FILL"
+            det = f"lanes {sorted({str(o['lane']) for o in side_ok})} voided={[o['voided'] for o in side_ok]}"
+        elif same_mk or same:
+            k = "PLAY_AMBIGUOUS"
+            det = (f"same game {len(same)}, same market {len(same_mk)}, same side {len(side_ok)}; "
+                   f"lanes {sorted({str(o['lane']) for o in same})} filled={[o['ok'] for o in side_ok]}")
+        else:
+            k = "NO_LEDGER_ORDER"
+            det = ""
+        cnt[k] += 1
+        print(f"  {k:16s} {str(b.get('first_seen') or b.get('game_start'))[:10]} {str(b.get('book'))[:10]:10s} "
+              f"{str(b.get('game'))[:38]:38s} {str(b.get('bet'))[:24]:24s} ref={'Y' if b.get('order_ref') else 'N'} "
+              f"id={str(i).split('|')[0]} | {det}")
+    print()
+    for k, n in cnt.most_common():
+        print(f"{n:4d} {k}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
