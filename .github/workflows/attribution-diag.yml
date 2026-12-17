@@ -1,0 +1,26 @@
+name: attribution-diag
+
+# Dec 17 (Peter: "Fix the Novig order ID and lane attribution defect... Do not guess.")
+# READ-ONLY: classifies every bot tracker row the live ledger could not place in a lane.
+# Writes nothing, places nothing, calls no venue and no paid API. Log: game, bet text, lanes, counts only.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q cryptography
+      - name: Attribution diagnosis (read only)
+        env:
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+        run: python -u attribution_diag.py
