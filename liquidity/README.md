@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 17, 11:06 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 56.
+Updated Thu Dec 17, 11:10 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 56.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -76,7 +76,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 17 7:41AM | NCAAF | Indiana vs BYU: Spread | spread: Indiana wins by over 1.5 points | kalshi | $45k | +108 |  |  | +1.0c |  | pending |
 | Dec 17 6:54AM | NHL | St. Louis vs Boston | moneyline: Boston | kalshi | $26k | -117 | ✅ prophetx |  | +2.0c | yes | L |
 | Dec 17 5:30AM | NHL | Detroit vs Washington: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $29k | -117 |  |  | +4.0c |  | W |
-| Dec 17 5:10AM | NBA | Utah vs Boston | moneyline: Boston | kalshi | $35k | -488 |  |  | +2.0c |  | pending |
+| Dec 17 5:10AM | NBA | Utah vs Boston | moneyline: Boston | kalshi | $35k | -488 |  |  | +3.0c |  | pending |
 | Dec 17 5:05AM | NHL | Dallas vs Edmonton | moneyline: Dallas | kalshi | $29k | -100 |  |  | +0.0c |  | L |
 | Dec 17 5:05AM | NCAAF | UConn vs Florida Atlantic | moneyline: UConn | kalshi | $55k | -117 |  |  | -1.0c |  | pending |
 | Dec 17 1:35AM | NCAAF | Indiana vs BYU | moneyline: Indiana | kalshi | $557k | -117 | ✅ novig,prophetx |  | -1.0c | yes | pending |
