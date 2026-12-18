@@ -1,0 +1,57 @@
+name: research-export
+
+# Dec 17, 2026 (Peter: "Prepare compressed, research-only exports through a private download mechanism. No credentials
+# or trading permissions. No additional API spending."). Reads ONLY existing archives in the private registry repo and
+# writes research files to a PRIVATE release there (faros4life/novig-runner, research-export-20261217). Nothing is
+# committed to this public repo. No OddsPapi, no venue, no paid call. Log: counts only.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: research-export
+  cancel-in-progress: false
+
+env:
+  RX_RELEASE: research-export-20261217
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Create the private release (if absent)
+        env:
+          GH_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+        run: |
+          gh release view "$RX_RELEASE" -R faros4life/novig-runner >/dev/null 2>&1 || \
+          gh release create "$RX_RELEASE" -R faros4life/novig-runner --latest=false \
+            --title "Research export (research fields only)" \
+            --notes "Research-only export for independent research (Dec 17). Private repo. No credentials, stakes or account data."
+  export:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        stage: [fixtures-history, minutes, kalshi]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q cryptography
+      - name: Free runner disk (the price history is ~18 GB)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h / | tail -1
+      - name: Research export (${{ matrix.stage }}) - read-only sources, private release
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}   # decrypts the stored FIXTURE lists only (dates/teams)
+          RX_STAGES: ${{ matrix.stage == 'fixtures-history' && 'fixtures,history' || matrix.stage }}
+        run: python -u research_export.py
