@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 18, 12:20 AM ET. This run: 1 new, 1 not confirmed, 1 pending. Open alerts: 40.
+Updated Fri Dec 18, 12:22 AM ET. This run: 1 new, 1 not confirmed, 1 pending. Open alerts: 40.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 18 12:20AM | NFL | Seattle Seahawks @ Philadelphia Eagles | moneyline: SEA (0) | novig | $37k | -545 | ✅ kalshi |  | +0.0c |  | pending |
+| Dec 18 12:22AM | NFL | Seattle Seahawks @ Philadelphia Eagles | moneyline: SEA (0) | novig | $37k | -545 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 18 12:01AM | NBA | Oklahoma City Thunder @ Charlotte Hornets | moneyline: OKC (0) | novig | $26k | -170 | ✅ kalshi |  | -0.5c |  | pending |
 | Dec 18 12:01AM | NCAAF | Indiana vs BYU: Spread | spread: NOT Indiana wins by over 1.5 points | kalshi | $52k | -104 | ✅ novig |  | +0.0c |  | pending |
 | Dec 17 11:45PM | NHL | Seattle vs Pittsburgh | moneyline: Pittsburgh | kalshi | $25k | -178 | ✅ novig |  | +0.0c |  | pending |
