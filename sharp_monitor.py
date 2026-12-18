@@ -918,6 +918,12 @@ def phase1_label(a, sport, grade, lead, late, opposite_earlier):
                 why = [f"retail deadband ({paf} after fee, not ProphetX)" if db else "after-fee price unknown"] + why
         if opposite_earlier:
             ok, why = False, ["opposite side of an earlier alert"] + why
+        # Dec 18, 2:20 PM (Peter: "Pause automated Lane 1 NBA Unders immediately. Continue paper tracking."): the
+        # executor places nothing for them (executor.L1_NBA_UNDERS_PAPER), so the phone must not call one LIVE either.
+        if (str(sport or "").upper() == "NBA" and a.get("kind") == "tot"
+                and str(a.get("text") or "").strip().lower().startswith("under")
+                and (os.environ.get("EXEC_L1_NBA_UNDERS_PAPER") or "on").strip().lower() != "off"):
+            ok, why = False, ["Lane 1 NBA unders paused - paper only (Dec 18)"] + why
         return (ok and not why), why
     except Exception as ex:
         return False, [f"label error {str(ex)[:40]}"]

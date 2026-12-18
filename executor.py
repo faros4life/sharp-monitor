@@ -1523,6 +1523,29 @@ K12_NHL = (os.environ.get("EXEC_12K_NHL") or "on").strip().lower() == "on"
 # and recorded as PAPER ONLY. ON by default so a missing variable can never re-arm it; only "off" re-arms it, and that
 # needs Peter's approval. NFL 12K v3 is untouched.
 K12_NHL_PAPER = (os.environ.get("EXEC_12K_NHL_PAPER") or "on").strip().lower() != "off"
+# Dec 18, 2:20 PM (Peter: "Pause automated Lane 1 NBA Unders immediately. Continue paper tracking. Preserve tonight's
+# Orlando position. Leave football and all other strategies unchanged. Resume only with your approval."): Lane 1's NBA
+# totals UNDERS place nothing - no take, no resting or replacement bid - while EXEC_L1_NBA_UNDERS_PAPER is on (default on;
+# only "off" re-arms them). The alerts are still graded on paper. Existing orders and fills are untouched; nothing is
+# cancelled. Every other Lane 1 market and every other lane is unchanged.
+L1_NBA_UNDERS_PAPER = (os.environ.get("EXEC_L1_NBA_UNDERS_PAPER") or "on").strip().lower() != "off"
+L1_NBA_UNDERS_PAPER_WHY = "LANE 1 NBA UNDERS PAUSED - PAPER ONLY (Peter, Dec 18 2:20 PM; resume only with his approval)"
+
+
+def l1_nba_under(p):
+    """True for an NBA totals UNDER play (by its derived key; the bet text when no key can be derived)."""
+    p = p or {}
+    if str(p.get("sport") or p.get("league") or "").strip().upper() != "NBA":
+        return False
+    parts = (derive_key(p) or "").split("|")
+    if len(parts) >= 4:
+        return parts[2] == "total" and parts[3].strip().upper() == "UNDER"
+    return str(p.get("bet") or "").strip().lower().startswith("under")
+
+
+def l1_nba_unders_paper(r):
+    """Hard guard used at every order entry: a Lane 1 NBA under while that market is paused."""
+    return bool(L1_NBA_UNDERS_PAPER and lane_of(r or {}) == "rules" and l1_nba_under((r or {}).get("play")))
 K12_NHL_PAPER_WHY = "12K v2 NHL PAUSED - PAPER ONLY (Peter, Dec 17 2:00 PM; no restart without his approval)"
 
 
@@ -7683,6 +7706,8 @@ def live_order(r):
     lv, p = r["live"], r["play"]
     if k12_nhl_paper(r):      # Dec 17: 12K NHL is paper only - first gate, nothing can be sent
         return refuse(r, K12_NHL_PAPER_WHY, untransmitted=True)
+    if l1_nba_unders_paper(r):   # Dec 18: Lane 1 NBA unders paused - paper only, nothing can be sent
+        return refuse(r, L1_NBA_UNDERS_PAPER_WHY, untransmitted=True)
     if journal_latch_why():   # Nov 11: a lost durable row means unknown exposure - place nothing more.
         return refuse(r,                      # First gate, so no other refusal reason can mask it.
                       f"order journal failed earlier this run ({journal_latch_why()}) - no further "
@@ -8594,6 +8619,8 @@ def rest_bid(r):
     p, e, books = r["play"], r.get("entry") or {}, r.get("books") or {}
     if k12_nhl_paper(r):      # Dec 17: 12K NHL is paper only - no resting or replacement bid
         return {"status": "refused", "reason": K12_NHL_PAPER_WHY}
+    if l1_nba_unders_paper(r):   # Dec 18: Lane 1 NBA unders paused - no resting or replacement bid
+        return {"status": "refused", "reason": L1_NBA_UNDERS_PAPER_WHY}
     if journal_latch_why():   # Nov 11: unknown exposure places nothing, resting bids included
         return {"status": "refused",
                 "reason": f"order journal failed earlier this run ({journal_latch_why()}) - no further "
@@ -11365,6 +11392,8 @@ def main():
                     ok, why = False, ["a live order or resting bid was already sent for this play"]
                 elif ok and any(opp_bet(lk, k) for k in LIVEKEYS):   # Nov 3 (Peter 2:51 PM): first side stays, any lane
                     ok, why = False, ["CONFLICT: the other side of this game was already bet (first side stays)"]
+                elif ok and L1_NBA_UNDERS_PAPER and l1_nba_under(p):   # Dec 18 (Peter): paused - paper only
+                    ok, why = False, [L1_NBA_UNDERS_PAPER_WHY]
                 if ok and r["verdict"] == "WOULD PLACE" and r.get("lc"):
                     lc = r["lc"]
                     lr, lw = live_stake(lc["shown"])

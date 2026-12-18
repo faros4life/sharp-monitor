@@ -12,6 +12,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import book_live as bl  # noqa: E402
 import executor as ex
+ex.L1_NBA_UNDERS_PAPER = False   # Dec 18: these pin the ARMED Lane 1 mechanics; the pause has its own test (tests/test_l1_nba_unders_paper.py)
 import pmus_fee as pf  # noqa: E402
 
 OK, BAD = [], []
