@@ -1,0 +1,33 @@
+name: research-pack
+
+# Dec 18 (Peter: "Prioritize research data access for GPT and Muse."). Builds the compact research pack from the
+# private release research-export-20261217 and publishes it to the PRIVATE release research-pack-20261218 in
+# faros4life/novig-runner; the small files are also emailed privately. Reads only existing archives plus ESPN's free
+# public scoreboard. No OddsPapi, no venue, no paid call. PUBLIC LOG = COUNTS ONLY.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: research-pack
+  cancel-in-progress: false
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Research pack (read-only sources, private release)
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+        run: python -u research_pack.py
