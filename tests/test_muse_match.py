@@ -59,3 +59,33 @@ test_codes_not_prefixes()
 test_two_muse_rows_same_bet()
 test_kalshi_phrasing_and_dates()
 print("test_muse_match extra: OK")
+
+
+def test_unsettled_is_not_missing():
+    """Dec 18: Wizards @ Celtics Under 216.5 was in Muse's export with a blank status and was reported MISSING."""
+    import sys, types, executed_clv as xc
+    settled = {"rows": [{"placed": "2026-12-15", "event_et": "2026-12-15", "book": "Novig", "game": "A Bulls @ B Heat",
+                         "bet": "Under 220.5", "source": "BM1"}]}
+    pending = {"rows": [{"placed": "2026-12-16", "event_et": "2026-12-16 19:10", "book": "Novig", "status": "BLANK",
+                         "game": "Washington Wizards @ Boston Celtics", "bet": "Under 216.5"}]}
+    reg = types.ModuleType("registry")
+    reg.read_json = lambda p, timeout=15: ({"holds/tracker_all_settled.json": settled,
+                                            "holds/tracker_pending.json": pending}.get(p), None)
+    old = sys.modules.get("registry"); sys.modules["registry"] = reg
+    try:
+        R = [{"day": "2026-12-15", "book": "novig.us", "game": "A Bulls @ B Heat", "bet": "under 220.5"},
+             {"day": "2026-12-16", "book": "novig.us", "game": "Washington Wizards @ Boston Celtics", "bet": "Under 216.5"},
+             {"day": "2026-12-16", "book": "novig.us", "game": "C Kings @ D Suns", "bet": "Over 230.5"}]
+        out = xc.muse_match(R, [])
+    finally:
+        if old is not None:
+            sys.modules["registry"] = old
+    assert R[0]["muse"].startswith("matched")
+    assert R[1]["muse"] == "IN MUSE TRACKER - NOT SETTLED (status BLANK)", R[1]["muse"]
+    assert R[2]["muse"] == "MISSING FROM MUSE TRACKER"
+    assert "1 of 3 of our rows matched a settled Muse row" in out[0] and "1 of ours missing" in out[0] and "1 in Muse's tracker but NOT SETTLED" in out[0], out[0]
+    assert any(l.strip().startswith("MUSE NOT SETTLED:") and "Wizards" in l for l in out)
+
+
+test_unsettled_is_not_missing()
+print("test_muse_match unsettled: OK")

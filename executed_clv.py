@@ -373,16 +373,39 @@ def muse_match(R, excl):
                          if j is not None else "")
         r["muse"] = r["muse_tracker_match"] = (f"matched ({mrows[j].get('source') or ''})" if j is not None
                                                else "MISSING FROM MUSE TRACKER")
+    # Dec 18 (CLAUDE.md: do not collapse two states with opposite remedies): a row Muse HAS but has not settled is not
+    # missing - Wizards @ Celtics Under 216.5 (Dec 16 BM1 bot fill) sat in her export with a blank status and was
+    # reported here as MISSING. Unmatched rows are checked against her OPEN rows (PENDING or blank status) as well.
+    try:
+        import registry
+        od, _w = registry.read_json("holds/tracker_pending.json")
+        orows = [m for m in ((od or {}).get("rows") or []) if str(m.get("placed") or "")[:10] >= SINCE_ET]
+    except Exception:
+        orows = []
+    um = [i for i, r in enumerate(rows) if r["muse"] == "MISSING FROM MUSE TRACKER"]
+    if orows and um:
+        res2 = _match([ours[i] for i in um], orows)
+        for k, i in enumerate(um):
+            j = res2.get(k)
+            if j is not None:
+                m = orows[j]
+                rows[i]["muse_key"] = "|".join(str(m.get(x) or "") for x in ("placed", "book", "game", "bet"))
+                rows[i]["muse"] = rows[i]["muse_tracker_match"] = (
+                    f"IN MUSE TRACKER - NOT SETTLED (status {m.get('status') or 'PENDING'})")
     used = {j for j in res.values() if j is not None}
     mu = [m for j, m in enumerate(mrows) if j not in used]
     before = [m for m in mu if str(m.get("event_et") or m.get("placed") or "")[:10] < first]
     later = [m for m in mu if m not in before]
-    miss = sum(1 for j in res.values() if j is None)
-    out = [f"{len(rows) - miss} of {len(rows)} of our rows matched a Muse row ({len(used)} of {len(mrows)} Muse rows); "
-           f"{miss} of ours missing from Muse; {len(later)} Muse rows with no fill record of ours "
+    miss = sum(1 for r in rows if r["muse"] == "MISSING FROM MUSE TRACKER")
+    unset = [r for r in rows if str(r["muse"]).startswith("IN MUSE TRACKER - NOT SETTLED")]
+    out = [f"{len(rows) - miss - len(unset)} of {len(rows)} of our rows matched a settled Muse row ({len(used)} of {len(mrows)} Muse rows); "
+           f"{miss} of ours missing from Muse; {len(unset)} in Muse's tracker but NOT SETTLED there; "
+           f"{len(later)} Muse rows with no fill record of ours "
            f"(+{len(before)} placed before our fill records begin {first})"]
     for m in later[:80]:
         out.append(f"    MUSE ONLY: {m.get('event_et') or m.get('placed')} | {m.get('book')} | {m.get('source')} | {m.get('game')} | {m.get('bet')}")
+    for r in unset[:80]:
+        out.append(f"    MUSE NOT SETTLED: {r.get('day')} | {r.get('book') or r.get('venue')} | {r.get('game')} | {r.get('bet')}")
     for r in [r for r in rows if r.get("muse") == "MISSING FROM MUSE TRACKER"][:80]:
         out.append(f"    OURS ONLY: {r.get('day')} | {r.get('book') or r.get('venue')} | {r.get('game')} | {r.get('bet')}")
     return out
