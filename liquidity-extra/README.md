@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 18, 2:30 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 14.
+Updated Fri Dec 18, 2:40 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 15.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,11 +10,12 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 18 2:40AM | NCAAB | Colorado St. vs Nevada | moneyline: Nevada | kalshi | $35k | -194 |  |  | +0.0c |  | pending |
 | Dec 18 1:20AM | NCAAB | Loyola Chicago vs Florida Atlantic | moneyline: Loyola Chicago | kalshi | $27k | -138 |  |  | +0.0c |  | pending |
 | Dec 18 12:50AM | NCAAB | William & Mary vs Richmond | moneyline: Richmond | kalshi | $120k | -257 |  | ❌ | +0.0c |  | pending |
 | Dec 18 12:50AM | NCAAB | Northern Iowa vs Southern Illinois | moneyline: Southern Illinois | kalshi | $157k | -317 |  |  | +0.0c |  | pending |
 | Dec 18 12:50AM | NCAAB | Missouri vs Indiana | moneyline: Indiana | kalshi | $158k | -400 |  |  | +0.0c |  | pending |
-| Dec 18 12:50AM | NCAAB | High Point vs LSU | moneyline: LSU | kalshi | $142k | -376 |  |  | +0.0c |  | pending |
+| Dec 18 12:50AM | NCAAB | High Point vs LSU | moneyline: LSU | kalshi | $142k | -376 |  |  | -1.0c |  | pending |
 | Dec 18 12:50AM | NCAAB | Grand Canyon vs Florida | moneyline: Florida | kalshi | $169k | -567 | ✅ novig |  | +0.0c |  | pending |
 | Dec 18 12:50AM | NCAAB | Alabama St. vs Air Force | moneyline: Air Force | kalshi | $146k | -376 |  |  | +0.0c |  | pending |
 | Dec 17 7:40PM | NCAAB | Green Bay vs North Dakota | moneyline: North Dakota | kalshi | $59k | -104 |  | ✅ | +1.0c |  | W |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 8 2:30AM | NCAAB | Belmont vs UAB | moneyline: UAB | kalshi | $33k | -223 |  |  | +5.0c | yes | L |
 | Dec 8 1:30AM | NCAAB | USC vs San Diego | moneyline: USC | kalshi | $26k | -567 |  |  | +0.0c |  | W |
 | Dec 7 10:10PM | NCAAB | Houston vs Alabama | moneyline: Houston | kalshi | $31k | -525 |  |  | +2.0c |  | W |
-| Dec 7 9:20PM | NCAAB | Nebraska vs Penn St. | moneyline: Nebraska | kalshi | $38k | -317 |  |  | +1.0c |  | W |
