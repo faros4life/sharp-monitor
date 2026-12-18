@@ -313,9 +313,21 @@ def collect_evidence(now, feed, liq, exe, logs):
         ev["bm1_rows"] = []
     ev["probe"] = probe_channels()
     try:
-        ev["qualifying"] = lw.qualifying_today(now)
+        trigs = lw.qualifying_triggers(now)
+        ev["qualifying"] = {lane: len(v) for lane, v in trigs.items()}
     except Exception:
-        ev["qualifying"] = {}
+        trigs, ev["qualifying"] = {}, {}
+    # Dec 18 (Peter): qualified-but-not-placed kept apart from zero qualifying. Reporting only; an unreadable store = None,
+    # which the summary prints as "placed/skipped unknown", never as a zero.
+    try:
+        dec, why_d = rg.read_json("health/lane_decisions.json")
+        dec = ((dec or {}).get("items") or {}) if (dec is not None or why_d == "http 404") else None
+        bdec, why_b = rg.read_json("health/bm1_decisions.json")
+        bdec = ((bdec or {}).get("items") or {}) if (bdec is not None or why_b == "http 404") else None
+        orders = (ev["reg"] or {}).get("orders") if isinstance(ev["reg"], dict) else None
+        ev["qual_outcomes"] = lw.qualifying_outcomes(trigs, dec, bdec, orders)
+    except Exception:
+        ev["qual_outcomes"] = {}
     return ev
 
 
