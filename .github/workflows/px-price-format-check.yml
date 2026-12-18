@@ -1,0 +1,25 @@
+name: px-price-format-check
+
+on:
+  workflow_dispatch:   # manual, READ-ONLY: production + sandbox ProphetX market-data price format (never orders)
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Price format, read-only (market data keys; no orders, trades or balances)
+        env:
+          PROPHETX_ACCESS_KEY: ${{ secrets.PROPHETX_ACCESS_KEY }}   # read-only market-data keys, as liquidity-monitor
+          PROPHETX_SECRET_KEY: ${{ secrets.PROPHETX_SECRET_KEY }}
+          PX_SANDBOX_BASE: "https://api.sandbox.prophetx.dev/partner"
+          PX_SANDBOX_ACCESS_KEY: ${{ secrets.PX_SANDBOX_ACCESS_KEY }}
+          PX_SANDBOX_SECRET_KEY: ${{ secrets.PX_SANDBOX_SECRET_KEY }}
+        run: python -u px_price_format_check.py
