@@ -27,10 +27,20 @@ ck("Hard Rock unchanged", round(cb.sharp_entry(hr, cl.am_to_dec)[0], 4), round(c
 umass = dict(hr, start_utc="2026-11-28T20:30:00Z")
 ck("UMass @ BGSU: close 29.5 min before a 20:30 start predates the 20:10 alert", cb.close_before_entry(umass, 29.5), True)
 ck("a close after the alert is fine", cb.close_before_entry(umass, 10), False)
+# Dec 18 (Peter): no 1-minute grace - strictly after the alert, and pregame
+ck("Dec 18: a close 27 s before the alert (old grace kept it) is rejected", cb.close_before_entry(umass, 20.0), True)
+ck("Dec 18: a close at the alert's exact second is rejected", cb.close_before_entry(dict(umass, alert_utc="2026-11-28T20:10:00Z"), 20.0), True)
+ck("Dec 18: one second after the alert is fine", cb.close_before_entry(dict(umass, alert_utc="2026-11-28T20:09:59Z"), 20.0), False)
+ck("Dec 18: a close at the start is not pregame", cb.close_not_pregame(0), True)
+ck("Dec 18: a close after the start is not pregame", cb.close_not_pregame(-2), True)
+ck("Dec 18: 0.5 min before the start is pregame", cb.close_not_pregame(0.5), False)
+_c, _r = {"liq|z": {"clv_pct": 1.0, "entry_dec": 2.0, "age_min": 0}}, {}
+ck("Dec 18: an in-play close is rejected even without its alert row", cb.reconcile_certified(_c, _r, {}, cl.am_to_dec)["close_not_pregame"], 1)
+ck("Dec 18: ...and recorded", _r["liq|z"].startswith("CLOSE_NOT_PREGAME"), True)
 cert = {"sharp|a": {"clv_pct": -5.0, "entry_dec": 1.7704, "age_min": 3}, "sharp|b": {"clv_pct": 1.0, "entry_dec": 1.9091, "age_min": 29.5}}
 rej = {}
 n = cb.reconcile_certified(cert, rej, {"sharp|a": dict(ks, start_utc="2026-11-02T05:00:00Z"), "sharp|b": umass}, cl.am_to_dec)
-ck("post-pass counts", n, {"close_before_entry": 1, "fee_restated": 1})
+ck("post-pass counts", n, {"close_before_entry": 1, "fee_restated": 1, "close_not_pregame": 0})
 ck("the early close is rejected", "CLOSE_BEFORE_ENTRY" in rej.get("sharp|b", ""), True)
 p = (1 - 0.05) / 1.7704
 ck("CLV restated exactly on the single-fee entry", cert["sharp|a"]["clv_pct"], round(100 * (cl.am_to_dec(-121) * p - 1), 3))

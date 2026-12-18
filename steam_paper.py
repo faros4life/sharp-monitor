@@ -45,6 +45,9 @@ BAND_SWITCH = "STEAM_HR_UNDERS_110_LIVE"
 BAND_FLOOR = -110            # Hard Rock after-fee American price must be -110 or better (Hard Rock has no fee)
 MAX_ALERT_AGE_MIN = 30       # a manual note older than this is not sent (the line has likely moved); recorded instead
 MIN_TO_START_MIN = 5
+EXIT25_PATH = "rotation/exit25.json"   # Dec 18: written daily by rotation_lanes.py (25-game exit state per lane)
+EXIT25_MAX_AGE_H = 30                  # older than this -> unknown -> nothing sent (fail closed)
+CHECKPOINTS = (10, 25, 50)             # Dec 18 (Peter): STEAM review checkpoints, settled games per strategy
 PARENT = "STEAM (reg 6)"
 
 
@@ -103,7 +106,65 @@ def notify_hr(rec, ex=None):
     return out
 
 
-def send_gate(rec, now_dt, env_on=None):
+def exit25_status(at_dt, path=EXIT25_PATH):
+    """'ok' / 'exit' / 'unknown' for the STEAM parent lane under the rotation's 25-game daily exit (its last 25 known
+    games negative -> skip that day). Unknown when the daily file is missing, unreadable or older than 30 h."""
+    try:
+        d = json.load(open(path))
+        t = T(d.get("saved_utc"))
+        if t is None or (at_dt - t).total_seconds() > EXIT25_MAX_AGE_H * 3600:
+            return "unknown"
+        st = [v for k, v in (d.get("lanes") or {}).items() if str(k).startswith(PARENT)]
+        if not st:
+            return "unknown"
+        return "exit" if st[0].get("exit") else "ok"
+    except Exception:
+        return "unknown"
+
+
+def hold_row(rec):
+    """The record in board_move's row shape, for its manual-hold and tracker checks (one definition, not a copy)."""
+    bet, game = str(rec.get("bet") or ""), str(rec.get("game") or "")
+    if " @ " not in game:
+        return None
+    if bet.lower().startswith(("over", "under")):
+        return {"league": rec.get("league"), "game": game, "market": "total",
+                "side": "OVER" if bet.lower().startswith("over") else "UNDER", "start_utc": rec.get("start_utc")}
+    away, home = game.split(" @ ", 1)
+    side = away if bet.startswith(away) else home if bet.startswith(home) else None
+    if side is None:
+        return None
+    return {"league": rec.get("league"), "game": game, "market": "spread", "side": side, "start_utc": rec.get("start_utc")}
+
+
+def cross_lane(rec):
+    """Dec 18 (Peter: "Add cross-lane duplicate and conflicting-position protection"). 'same' / 'other' / None, or
+    'unreadable'. Uses the checks BM1's manual pushes use: Peter's manual-bet holds and the open bets of both trackers
+    (Muse's export + Claude's tracker, which carries every exchange's open positions incl. bot fills), plus BM1 pushes
+    already sent for the game. Anything unreadable -> 'unreadable' (fail closed: nothing sent)."""
+    row = hold_row(rec)
+    if row is None:
+        return "unreadable"
+    try:
+        import board_move as bm
+        import positions
+        held = bm.manual_holds()
+        trk = positions.tracker_positions()
+        if held is None or trk is None:
+            return "unreadable"
+        hs = bm.hold_status(row, held) or bm.tracker_status(row, trk)
+        if hs:
+            return hs
+        for r in bm.load_rows():
+            if r.get("status") == "pushed" and r.get("game") == row["game"] and \
+                    ("total" if r.get("market") == "total" else "spread") == row["market"]:
+                return "same" if r.get("side") == row["side"] else "other"
+        return None
+    except Exception:
+        return "unreadable"
+
+
+def send_gate(rec, now_dt, env_on=None, rot_exit=None, xlane=None):
     """Why a Hard Rock trigger is (not) sent as a manual note. Returns (send: bool, reason). Pure. Every gate must pass:
     first signal on the game+market; Hard Rock; STEAM_HR_NOTIFY ON; the strategy's own switch ON - for HR UNDERS either
     STEAM_HR_UNDERS_LIVE (every price) or STEAM_HR_UNDERS_110_LIVE with the after-fee price -110 or better; still fresh
@@ -130,6 +191,20 @@ def send_gate(rec, now_dt, env_on=None):
         return False, "stale (alert older than 30 min)"
     if (st - now_dt).total_seconds() < MIN_TO_START_MIN * 60:
         return False, "too close to start"
+    # Dec 18 (Peter: "Enforce rotation qualification and the 25-game exit before any live STEAM notification")
+    if rec.get("rotation") != "selected":
+        return False, f"rotation: STEAM {rec.get('rotation') or 'unknown'} in the newest pick"
+    ex25 = rot_exit(now_dt) if rot_exit else exit25_status(now_dt)
+    if ex25 != "ok":
+        return False, ("25-game exit: last 25 known games negative" if ex25 == "exit"
+                       else "25-game exit state unknown or stale")
+    xl = xlane(rec) if xlane else cross_lane(rec)
+    if xl == "same":
+        return False, "cross-lane duplicate: already held or pushed"
+    if xl == "other":
+        return False, "cross-lane conflict: opposite side held or pushed"
+    if xl == "unreadable":
+        return False, "cross-lane holds unreadable"
     return True, "send"
 
 
@@ -211,6 +286,9 @@ def summarize(items):
     out = {}
     for s in STRATS:
         rs = [r for r in first if r["strategy"] == s]
+        n_set = sum(1 for r in rs if r.get("units") is not None)
+        out.setdefault("_checkpoints", {})[s] = {"settled": n_set, "reached": [c for c in CHECKPOINTS if n_set >= c],
+                                                 "next": next((c for c in CHECKPOINTS if n_set < c), None)}
         out[s] = {"all": stats(rs), "rotation_selected": stats([r for r in rs if r["rotation"] == "selected"]),
                   "rotation_excluded": stats([r for r in rs if r["rotation"] != "selected"]),
                   "by_sport": {lg: stats([r for r in rs if r["league"] == lg]) for lg in sorted({r["league"] for r in rs})}}
@@ -283,7 +361,9 @@ def main():
           + f"): {len(items)} triggers recorded; new this run " + ", ".join(f"{k} {v}" for k, v in new.items() if v))
     for s in STRATS:
         a = summ[s]["all"]
-        print(f"  {s}: graded {a['n']}" + (f", {a['W']}-{a['L']}, ROI {a['roi']}%" if a["n"] else ""))
+        cp = summ["_checkpoints"][s]
+        print(f"  {s}: graded {a['n']}" + (f", {a['W']}-{a['L']}, ROI {a['roi']}%" if a["n"] else "")
+              + f" | review checkpoints reached {cp['reached'] or 'none'}, next at {cp['next'] or '-'} settled")
     return 0
 
 

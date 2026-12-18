@@ -233,7 +233,7 @@ def stamp():
 # 3. A close quoted BEFORE the alert is not a close for that entry - rejected.
 PX_PER_TRADE_FROM = "2026-12-10T16:14:07Z"
 PX_PER_TRADE_COEF = 0.025
-CLOSE_GRACE_MIN = 1.0
+CLOSE_GRACE_MIN = 0.0   # Dec 18 (Peter): grace removed - a close must be STRICTLY after the entry, and pregame
 
 
 def px_per_trade(raw_dec):
@@ -258,7 +258,8 @@ def sharp_entry(x, am_to_dec):
 
 
 def close_before_entry(x, age_min):
-    """True when the certified close (quoted age_min before the start) predates the alert by more than the grace."""
+    """True when the certified close (quoted age_min before the start) is not STRICTLY after the alert (Dec 18: the
+    1-minute grace is removed - a close at the alert's own minute or earlier is not a close for that entry)."""
     from datetime import datetime, timedelta
     def t(v):
         try:
@@ -269,15 +270,28 @@ def close_before_entry(x, age_min):
     al = t(x.get("alert_utc") or x.get("alerted_utc"))
     if st is None or al is None or age_min is None:
         return False
-    return st - timedelta(minutes=float(age_min)) < al - timedelta(minutes=CLOSE_GRACE_MIN)
+    return st - timedelta(minutes=float(age_min)) <= al - timedelta(minutes=CLOSE_GRACE_MIN)
+
+
+def close_not_pregame(age_min):
+    """Dec 18 (Peter: "Require strictly post-entry, pregame closes"): a close quoted at or after the start is in-play."""
+    try:
+        return age_min is not None and float(age_min) <= 0
+    except (TypeError, ValueError):
+        return False
 
 
 def reconcile_certified(cert, rej, rows_by_id, am_to_dec):
     """Post-pass over EVERY certified row, fresh or carried forward: drop closes that predate the alert, and restate a
     sharp row's CLV on the single-fee entry. CLV is restated exactly: close prob = (1 + clv) / old entry. Returns counts."""
-    n = {"close_before_entry": 0, "fee_restated": 0}
+    n = {"close_before_entry": 0, "fee_restated": 0, "close_not_pregame": 0}
     for i in list(cert):
         r, x = cert[i], rows_by_id.get(i)
+        if close_not_pregame(r.get("age_min")):
+            rej[i] = f"CLOSE_NOT_PREGAME: close quoted {r.get('age_min')} min before the start (at or after it)"
+            cert.pop(i)
+            n["close_not_pregame"] += 1
+            continue
         if not isinstance(x, dict):
             continue
         if close_before_entry(x, r.get("age_min")):

@@ -3,7 +3,7 @@ name: rotation-lanes
 # nothing, changes no rule. Mondays it also writes that week's forward paper picks (lane names only) to rotation/forward/.
 on:
   schedule:
-    - cron: "17 13 * * 1"
+    - cron: "17 13 * * *"     # Dec 18: daily for the 25-game exit state; picks are still written on Mondays only
   workflow_dispatch:
     inputs:
       partial: {required: false, type: string, default: "0"}   # Dec 17: "1" saves a mid-week partial pick
@@ -30,14 +30,15 @@ jobs:
       - name: Rotation
         env:
           ROTATION_WRITE_PICKS: "1"
+          ROTATION_WRITE_EXIT: "1"
           ROTATION_PARTIAL: ${{ inputs.partial }}
         run: python -u rotation_lanes.py /tmp/rotation_input.json
       - name: Save forward picks
         run: |
           # Saved Monday picks are immutable: a run that CHANGED an existing picks file fails here (audit item 4).
           if ! git diff --quiet -- rotation/forward; then echo "a saved picks file was modified - refusing"; exit 1; fi
-          if [ -d rotation/forward ] && [ -n "$(git status --porcelain rotation/forward)" ]; then
+          if [ -n "$(git status --porcelain rotation/forward rotation/exit25.json)" ]; then
             git checkout -- tracker/state.enc 2>/dev/null || true   # the review step swapped in the newest tracker copy: never commit or rebase it
             git config user.name "rotation-bot"; git config user.email "rotation-bot@users.noreply.github.com"
-            git add rotation/forward && git commit -qm "rotation: forward paper picks" && for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; done
+            git add rotation/forward rotation/exit25.json && git commit -qm "rotation: forward paper picks / 25-game exit state" && for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; done
           fi

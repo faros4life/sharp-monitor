@@ -276,6 +276,18 @@ def main(path):
     for lab, ps in fills.items():
         if ps:
             print(f"  {lab}: " + stats(ps))
+    # Dec 18 (Peter: "Enforce rotation qualification and the 25-game exit before any live STEAM notification"): the
+    # daily 25-game exit state of every lane, by the same last_games() the forward grade uses. Read by steam_paper.py;
+    # a file older than 30 h is treated as unknown there (fail closed). Units only.
+    if os.environ.get("ROTATION_WRITE_EXIT") == "1":
+        ex = {}
+        for lab, ps in lanes.items():
+            w, ng = last_games(ps, now, 25, None)
+            r = roi(w) if w else None
+            ex[lab] = {"games": ng, "roi_last25": None if r is None else round(r, 4), "exit": bool(r is not None and r < 0)}
+        json.dump({"saved_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "rule": "skip a lane the day its last 25 known "
+                   "games are negative (registration Amendment R1)", "lanes": ex}, open("rotation/exit25.json", "w"), indent=1)
+        print(f"25-game exit state written: {sum(v['exit'] for v in ex.values())} of {len(ex)} lanes in exit")
     out_f = f"rotation/forward/picks_{now:%Y-%m-%d}.json"
     if os.environ.get("ROTATION_WRITE_PICKS") == "1" and now.weekday() == 0 and os.path.exists(out_f):
         print(f"forward picks for {now:%Y-%m-%d} already saved - never overwritten")
