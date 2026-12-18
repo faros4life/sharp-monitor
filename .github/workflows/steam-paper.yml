@@ -38,7 +38,10 @@ jobs:
           STEAM_HR_OVERS_LIVE: ${{ vars.STEAM_HR_OVERS_LIVE || 'off' }}
           STEAM_HR_SPREADS_LIVE: ${{ vars.STEAM_HR_SPREADS_LIVE || 'off' }}
           STEAM_PX_SPREADS_LIVE: ${{ vars.STEAM_PX_SPREADS_LIVE || 'off' }}
+          STEAM_HR_UNDERS_110_LIVE: ${{ vars.STEAM_HR_UNDERS_110_LIVE || 'off' }}   # Dec 18: -110 or better only
           STEAM_HR_NOTIFY: ${{ vars.STEAM_HR_NOTIFY || 'off' }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_MANUAL_CHAT_ID: ${{ secrets.TELEGRAM_MANUAL_CHAT_ID }}   # Dec 18: manual plays -> Manual Alerts chat
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python -u steam_paper.py
