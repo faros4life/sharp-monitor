@@ -137,8 +137,22 @@ def depth_capture(rec, feed, now_dt):
     if not best:
         return {"why": f"no exchange depth read for this game's total in the last {DEPTH_MAX_AGE_MIN} min"}
     t, a = best
-    return {"read_utc": t.strftime("%Y-%m-%dT%H:%M:%SZ"), "line": a.get("line"),
+    al = T(rec.get("alert_utc"))
+    age = abs((al - t).total_seconds()) if al else None
+    return {"read_utc": t.strftime("%Y-%m-%dT%H:%M:%SZ"), "line": a.get("line"), "age_from_signal_s": age,
+            "freshness": depth_bucket(age),
             "this_side_usd": {b: (d or {}).get("this_side") for b, d in (a.get("depth_by_book") or {}).items()}}
+
+
+def depth_bucket(age_s):
+    """Dec 18 (Peter): depth read within 60 s of the signal / 1-5 min / older than 5 min (indicative only)."""
+    if age_s is None:
+        return "unknown"
+    if age_s <= 60:
+        return "within 60s"
+    if age_s <= 300:
+        return "1-5 min"
+    return "older than 5 min (indicative only)"
 
 
 def notify_nfl_over(rec, ex=None):
@@ -152,7 +166,8 @@ def notify_nfl_over(rec, ex=None):
             f" (after fee {rec.get('price_after_fee')})"
             + (f"\nPinnacle fair: Over {fair['line']:g} {int(fair['price']):+d}" if fair else "\nPinnacle fair: not on screen")
             + (f"\nBest executable: {best[0]} Over {best[1]['line']:g} {int(best[1]['price']):+d}" if best else "")
-            + (f"\nDepth (this side): " + ", ".join(f"{b} ${v:,.0f}" for b, v in (dp.get('this_side_usd') or {}).items() if v)
+            + (f"\nDepth (this side, read {dp.get('freshness')}): "
+               + ", ".join(f"{b} ${v:,.0f}" for b, v in (dp.get('this_side_usd') or {}).items() if v)
                if dp.get("this_side_usd") else "\nDepth: " + (dp.get("why") or "unknown"))
             + f"\nLead {rec.get('lead_h')} h" + (" (4-12 h window)" if rec.get("window_4_12h") else "")
             + (f"\nOther lanes: {rec.get('cross_lane')}" if rec.get("cross_lane") else ""))
@@ -160,7 +175,15 @@ def notify_nfl_over(rec, ex=None):
         if ex is None:
             import executor as ex
         t, n = ex.tg_push("STEAM NFL OVERS - PAPER ONLY", text)
-        return {"telegram": bool(t), "ntfy": bool(n)}
+        out = {"telegram": bool(t), "ntfy": bool(n)}
+        print(f"STEAM NFL OVERS note: telegram {'delivered' if t else 'NOT DELIVERED'}, ntfy {'delivered' if n else 'NOT DELIVERED'}")
+        if not (t and n):    # Dec 18 (Peter: confirm it reaches both): a channel that failed is reported on the other
+            try:
+                ex.tg_push("STEAM NFL OVERS NOTE NOT DELIVERED",
+                           f"STEAM NFL OVERS paper note not delivered to {'Telegram' if not t else 'ntfy'}: {rec.get('game')} - {rec.get('bet')}")
+            except Exception:
+                pass
+        return out
     except Exception as e:
         print("STEAM NFL OVERS note NOT DELIVERED")
         return {"error": str(e)[:80]}
@@ -396,7 +419,11 @@ def summarize(items):
                       "outside_4_12h": stats([r for r in nf if not r.get("window_4_12h")]),
                       "rotation_selected": stats([r for r in nf if r["rotation"] == "selected"]),
                       "rotation_excluded": stats([r for r in nf if r["rotation"] != "selected"]),
-                      "pending": sum(1 for r in nf if r.get("units") is None)}
+                      "pending": sum(1 for r in nf if r.get("units") is None),
+                      # Dec 18 (Peter): liquidity reported by how close the depth read was to the signal
+                      "depth_freshness": {b: sum(1 for r in nf if ((r.get("depth") or {}).get("freshness") or "no depth read") == b)
+                                          for b in ("within 60s", "1-5 min", "older than 5 min (indicative only)",
+                                                    "no depth read")}}
     hu = [r for r in first if r["strategy"] == "HR UNDERS"]
     out["HR UNDERS -110 or better"] = {"all": stats([r for r in hu if r["hr_unders_band"] == "-110 or better"])}
     out["HR UNDERS worse than -110"] = {"all": stats([r for r in hu if r["hr_unders_band"] == "worse than -110"])}
