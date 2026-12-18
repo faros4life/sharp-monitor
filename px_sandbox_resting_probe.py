@@ -42,13 +42,18 @@ def levels_for(m):
     for levels in m.get("selections") or []:
         lv = [x for x in levels or [] if x.get("price") is not None and float(x.get("value") or 0) >= 1]
         if lv:
-            return max(lv, key=lambda x: int(x["price"]))
+            return max(lv, key=lambda x: float(x["price"]))
     return None
 
 
 def nofill(price):
-    """A price far BETTER for the buyer than anything offered (e.g. +300 when the best is -120), so it cannot fill."""
-    return 300 if int(price) < 200 else int(price) + 200
+    """A price far BETTER for the buyer than anything offered, so it cannot fill. Dec 18 run 50380234751: the sandbox
+    now prices as a probability ("between 0 and 1 on the $0.0001 grid"), so a resting BUY that cannot fill is a much
+    LOWER probability than the best offered: best minus 0.30, floored at 0.01. American odds are kept for the old format."""
+    p = float(price)
+    if 0 < p < 1:
+        return round(max(0.01, p - 0.30), 4)
+    return 300 if int(p) < 200 else int(p) + 200
 
 
 def _find(obj, oid):
@@ -139,8 +144,8 @@ def main():
         sys.exit("No sandbox moneyline with liquidity right now. Try again later.")
     e, best = pick
     price = nofill(best["price"])
-    print(f"Game: {e.get('name')} | '{best.get('name')}' best offered {int(best['price']):+d}; "
-          f"resting test price {price:+d} (cannot fill), 1.0 unit")
+    print(f"Game: {e.get('name')} | '{best.get('name')}' best offered {best['price']}; "
+          f"resting test price {price} (cannot fill), 1.0 unit")
     out = [probe("A) no order_strategy (normal limit)", None, best["strike_id"], price),
            probe("B) order_strategy ALO (post-only)", "ALO", best["strike_id"], price)]
     print("RESULT " + json.dumps(out))
