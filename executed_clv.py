@@ -125,6 +125,12 @@ def send_csv(subject, body, rows, filename):
     from email.mime.base import MIMEBase
     from email.mime.multipart import MIMEMultipart
     from email.mime.text import MIMEText
+    import recon_gate   # Dec 18 (Peter): no performance report until the scoreboard and the tracker reconcile
+    _ok, _iss, _det = recon_gate.gate()
+    if not _ok:
+        print(f"report HELD: tracker not reconciled ({len(_iss)} issue(s))")
+        body, rows = recon_gate.held_notice(subject, _iss, _det), []
+        subject = "Bets REPORT HELD - tracker not reconciled (" + subject.replace("Bets ", "") + ")"
     user, pw, to = ex.gmail()
     buf = io.StringIO()
     w = csv.DictWriter(buf, fieldnames=XCOLS, extrasaction="ignore")

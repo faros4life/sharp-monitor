@@ -34,6 +34,7 @@ PATH = "holds/tracker_pending.json"
 RESULTS_PATH = "holds/tracker_results.json"
 RESULT_SOURCES = ("HR1", "Street Value", "Street Value CFB")   # the manual lanes the weekly review grades from here
 SETTLED = ("WON", "LOST", "PUSH")
+CLOSED = ("VOID", "VOIDED", "CANCELLED", "CANCELED", "REFUNDED")   # Dec 18: not open, not graded
 NEED = {"date_placed", "event_date_et", "sport", "game", "bet", "book", "status"}
 MIN_ROWS = 20          # a full export is hundreds of rows; fewer means a truncated or wrong email
 
@@ -98,11 +99,13 @@ def pending(body):
     rows = parse(body)
     out, seen = [], set()
     for r in rows:
-        if (r.get("status") or "").strip().upper() != "PENDING":
-            continue
+        stt = (r.get("status") or "").strip().upper()
+        if stt in SETTLED + CLOSED:     # Dec 18: a BLANK status is an open bet too - the Dec 17 export had 13 (bot fills and
+            continue           # hand-placed bets) that were neither held for the bot nor settled
         h = {"sport": (r.get("sport") or "").strip().upper(), "game": (r.get("game") or "").strip(),
              "bet": (r.get("bet") or "").strip(), "book": (r.get("book") or "").strip(),
-             "event_et": (r.get("event_date_et") or "").strip(), "placed": (r.get("date_placed") or "").strip()}
+             "event_et": (r.get("event_date_et") or "").strip(), "placed": (r.get("date_placed") or "").strip(),
+             "status": stt or "BLANK"}
         k = tuple(h.values())
         if h["game"] and h["bet"] and k not in seen:
             seen.add(k)
@@ -163,7 +166,7 @@ def main():
         sys.exit(f"refused: {e}")
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     doc = {"export_sent_utc": sent, "written_utc": now,
-           "source": "Muse tracker export, status PENDING rows (games and sides only)", "rows": rows}
+           "source": "Muse tracker export, open rows - PENDING or blank status (games and sides only)", "rows": rows}
     rdoc = {"export_sent_utc": sent, "written_utc": now,
             "source": "Muse tracker export, SETTLED rows of " + ", ".join(RESULT_SOURCES)
                       + " (odds taken and result; no stakes, payouts or profit)", "rows": res}

@@ -845,6 +845,12 @@ def send_report(body, rows, subject="Bets VALUE LAB - LAST-50 REPORT",
     from email.mime.base import MIMEBase
     from email.mime.multipart import MIMEMultipart
     from email.mime.text import MIMEText
+    import recon_gate   # Dec 18 (Peter): no performance report until the scoreboard and the tracker reconcile
+    _ok, _iss, _det = recon_gate.gate()
+    if not _ok:
+        print(f"report HELD: tracker not reconciled ({len(_iss)} issue(s))")
+        body, rows = recon_gate.held_notice(subject, _iss, _det), []
+        subject = "Bets REPORT HELD - tracker not reconciled (" + subject.replace("Bets ", "") + ")"
     user = (os.environ.get("GMAIL_ADDRESS") or "").strip()
     pw = (os.environ.get("GMAIL_APP_PASSWORD") or "").replace(" ", "").strip()
     to = (os.environ.get("EMAIL_TO") or "").strip() or user
