@@ -1,0 +1,44 @@
+name: steam-paper
+
+# Dec 17, 2026 (Peter: STEAM as a separate PAPER-ONLY lane). Records every qualifying STEAM trigger right after each
+# sharp-monitor run (the job that writes alerts.json), grades it, and stores it in the PRIVATE registry
+# (health/steam_paper.json). No order path; every live switch defaults OFF. Log: counts and units only.
+
+on:
+  workflow_run:
+    workflows: ["sharp-monitor"]
+    types: [completed]
+  schedule:
+    - cron: "17,47 * * * *"   # backstop when a workflow_run is skipped
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: steam-paper
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q cryptography
+      - name: STEAM paper record (paper only)
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          STEAM_HR_UNDERS_LIVE: ${{ vars.STEAM_HR_UNDERS_LIVE || 'off' }}
+          STEAM_HR_OVERS_LIVE: ${{ vars.STEAM_HR_OVERS_LIVE || 'off' }}
+          STEAM_HR_SPREADS_LIVE: ${{ vars.STEAM_HR_SPREADS_LIVE || 'off' }}
+          STEAM_PX_SPREADS_LIVE: ${{ vars.STEAM_PX_SPREADS_LIVE || 'off' }}
+          STEAM_HR_NOTIFY: ${{ vars.STEAM_HR_NOTIFY || 'off' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -u steam_paper.py
