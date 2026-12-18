@@ -71,7 +71,7 @@ ck("graded at the after-fee price", by[("A @ B", "Under")]["units"], round(1 + 1
 ck("alternatives captured", by[("A @ B", "Under")]["alternatives"], {"novig": {"price": -105}})
 ck("every live switch OFF by default", store[sp.STORE]["switches"],
    {"STEAM_HR_UNDERS_LIVE": False, "STEAM_HR_OVERS_LIVE": False, "STEAM_HR_SPREADS_LIVE": False,
-    "STEAM_PX_SPREADS_LIVE": False, "STEAM_HR_NOTIFY": False})
+    "STEAM_PX_SPREADS_LIVE": False, "STEAM_HR_UNDERS_110_LIVE": False, "STEAM_HR_NOTIFY": False})
 src = open(os.path.join(cwd, "steam_paper.py")).read()
 ck("no order path in the module", any(w in src for w in ("live_order(", "rest_bid(", "novig_place", "kalshi_place")), False)
 print(f"\n{len(OK)} passed, {len(BAD)} failed")

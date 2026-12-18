@@ -21,8 +21,10 @@ Graded from the alert's own settlement (result) and paper/clv_certified.json (ce
 Store: the PRIVATE registry, health/steam_paper.json. Log: counts and units only.
 
 Switches (repo variables, all default OFF): STEAM_HR_UNDERS_LIVE, STEAM_HR_OVERS_LIVE, STEAM_HR_SPREADS_LIVE,
-STEAM_PX_SPREADS_LIVE - recorded on each trigger; no live order path exists for any of them yet. STEAM_HR_NOTIFY
-(default OFF): when ON, a Hard Rock trigger of a strategy whose switch is ON sends one manual-play note. ProphetX
+STEAM_PX_SPREADS_LIVE, STEAM_HR_UNDERS_110_LIVE (Dec 18: HR Unders at -110 or better only) - no live order path exists
+for any of them. STEAM_HR_NOTIFY (default OFF): when ON, a Hard Rock trigger of a strategy whose switch is ON sends one
+manual-play note to the Manual Alerts chat (+ Telegram/ntfy), claimed in the store before sending so it is never sent
+twice, with a failure notice if Manual Alerts does not confirm; see send_gate. ProphetX
 automated execution is NOT wired: it needs an executor lane and Peter's approval.
 """
 import json
@@ -38,6 +40,11 @@ STORE = "health/steam_paper.json"
 FORWARD_FROM = os.environ.get("STEAM_FORWARD_FROM") or "2026-12-18T02:00:00Z"
 STRATS = ("HR UNDERS", "HR OVERS", "HR SPREADS", "PX SPREADS")
 SWITCH = {s: "STEAM_" + s.replace(" ", "_") + "_LIVE" for s in STRATS}
+# Dec 18 (Peter: "HR Unders -110 or better has its own enforceable price gate and independent activation switch"):
+BAND_SWITCH = "STEAM_HR_UNDERS_110_LIVE"
+BAND_FLOOR = -110            # Hard Rock after-fee American price must be -110 or better (Hard Rock has no fee)
+MAX_ALERT_AGE_MIN = 30       # a manual note older than this is not sent (the line has likely moved); recorded instead
+MIN_TO_START_MIN = 5
 PARENT = "STEAM (reg 6)"
 
 
@@ -65,6 +72,65 @@ def strategy(x):
 
 def sid(x):
     return f"sharp|{x.get('alert_utc')}|{x.get('game')}|{x.get('bet')}|{x.get('book_key')}"
+
+
+def notify_hr(rec, ex=None):
+    """Dec 18: a STEAM Hard Rock play is a MANUAL play, so under Peter's Dec 14 rule it goes to the Manual Alerts chat
+    (executor.push_manual) as well as the usual Telegram + ntfy pair. Never silent: the delivery result is stored on the
+    record and printed (counts only). Returns {"manual": bool, "telegram": bool, "ntfy": bool} or {"error": text}."""
+    try:
+        if ex is None:
+            import executor as ex
+        text = (f"MANUAL PLAY - STEAM {rec['strategy']}\n{rec['game']}\n{rec['bet']} at Hard Rock\n"
+                f"alert {rec['alert_utc']} (start {rec.get('start_utc') or '?'})")
+        m = bool(ex.push_manual("STEAM HR", text))
+        t, n = ex.tg_push("STEAM HR", text)
+        out = {"manual": m, "telegram": bool(t), "ntfy": bool(n)}
+    except Exception as e:
+        out = {"error": str(e)[:80]}
+    if not out.get("manual"):          # failure notification: Manual Alerts did not confirm delivery
+        try:
+            if ex is None:
+                import executor as ex
+            ft, fn = ex.tg_push("STEAM HR NOT DELIVERED",
+                                f"STEAM HR ALERT NOT DELIVERED to Manual Alerts ({out.get('error') or 'no confirmation'})"
+                                f"\n{rec.get('game')} - {rec.get('bet')} at Hard Rock")
+            out["failure_notice"] = bool(ft or fn)
+        except Exception as e2:
+            out["failure_notice"] = False
+            out["failure_notice_error"] = str(e2)[:80]
+    print(f"STEAM HR notify: {'delivered' if out.get('manual') or out.get('telegram') else 'NOT DELIVERED'}")
+    return out
+
+
+def send_gate(rec, now_dt, env_on=None):
+    """Why a Hard Rock trigger is (not) sent as a manual note. Returns (send: bool, reason). Pure. Every gate must pass:
+    first signal on the game+market; Hard Rock; STEAM_HR_NOTIFY ON; the strategy's own switch ON - for HR UNDERS either
+    STEAM_HR_UNDERS_LIVE (every price) or STEAM_HR_UNDERS_110_LIVE with the after-fee price -110 or better; still fresh
+    (alert <= 30 min old, >= 5 min to start)."""
+    on_ = env_on or on
+    if not rec.get("first"):
+        return False, "not first"
+    if rec.get("venue") != "hardrockbet":
+        return False, "not Hard Rock"
+    if not on_("STEAM_HR_NOTIFY"):
+        return False, "STEAM_HR_NOTIFY off"
+    s = rec.get("strategy")
+    if s == "HR UNDERS":
+        paf = rec.get("price_after_fee")
+        band_ok = paf is not None and float(paf) >= BAND_FLOOR
+        if not (on_(SWITCH[s]) or (on_(BAND_SWITCH) and band_ok)):
+            return False, ("price worse than -110" if on_(BAND_SWITCH) else "switch off")
+    elif s not in SWITCH or not on_(SWITCH[s]):
+        return False, "switch off"
+    al, st = T(rec.get("alert_utc")), T(rec.get("start_utc"))
+    if not al or not st:
+        return False, "no time"
+    if (now_dt - al).total_seconds() > MAX_ALERT_AGE_MIN * 60:
+        return False, "stale (alert older than 30 min)"
+    if (st - now_dt).total_seconds() < MIN_TO_START_MIN * 60:
+        return False, "too close to start"
+    return True, "send"
 
 
 def gm_key(x):
@@ -173,6 +239,7 @@ def main():
     claimed = {r["gm"] for r in items.values() if r.get("first")}
     by_id = {sid(x): x for x in alerts}
     new = {s: 0 for s in STRATS + ("other", "not first")}
+    to_send = []
     for x in alerts:
         if str(x.get("alert_utc") or "") < FORWARD_FROM or sid(x) in items:
             continue
@@ -187,21 +254,31 @@ def main():
         claimed.add(rec["gm"])
         items[rec["id"]] = rec
         new[rec["strategy"] if rec["first"] else "not first"] += 1
-        if (rec["first"] and rec["venue"] == "hardrockbet" and rec["switch_on"] and on("STEAM_HR_NOTIFY")):
-            try:   # disabled by default: both the strategy switch and STEAM_HR_NOTIFY must be ON
-                import executor as ex
-                ex.tg_push("STEAM HR", f"STEAM {rec['strategy']}: {rec['game']} - {rec['bet']} at Hard Rock "
-                                       f"(manual; paper record {rec['alert_utc']})")
-            except Exception:
-                pass
+        if rec["venue"] == "hardrockbet" and rec["first"]:
+            ok_, why_ = send_gate(rec, T(now))
+            if ok_:
+                rec["notify"] = {"state": "claimed", "claimed_utc": now}
+                to_send.append(rec["id"])
+            else:
+                rec["notify"] = {"state": "not sent", "why": why_}
     for i, r in items.items():
         grade(r, by_id.get(i), cert)
     summ = summarize(items)
     doc = {"items": items, "summary": summ, "forward_from": FORWARD_FROM, "updated_utc": now,
-           "switches": {SWITCH[s]: on(SWITCH[s]) for s in STRATS} | {"STEAM_HR_NOTIFY": on("STEAM_HR_NOTIFY")}}
+           "switches": {SWITCH[s]: on(SWITCH[s]) for s in STRATS} | {BAND_SWITCH: on(BAND_SWITCH),
+                                                                   "STEAM_HR_NOTIFY": on("STEAM_HR_NOTIFY")}}
+    # Dec 18 duplicate protection: the claim is written BEFORE anything is sent. If that write fails nothing is sent
+    # (the trigger is new again next run); once it succeeds the id is in the store and no later run can send it again.
     if not registry.put_json(STORE, doc, "STEAM paper"):
-        print("STEAM PAPER: store write FAILED - retried next run")
+        print("STEAM PAPER: store write FAILED - nothing sent, retried next run")
         return 1
+    if to_send:
+        for i in to_send:
+            items[i]["notify"] = dict(items[i]["notify"], state="sent", result=notify_hr(items[i]))
+        if not registry.put_json(STORE, doc, "STEAM paper"):
+            print("STEAM PAPER: delivery results not saved (claims are saved; nothing will be re-sent)")
+        print(f"STEAM HR notes: {len(to_send)} sent; Manual Alerts confirmed "
+              f"{sum(1 for i in to_send if (items[i]['notify'].get('result') or {}).get('manual'))}")
     print("STEAM PAPER (paper only, all live switches " + ("OFF" if not any(doc["switches"].values()) else "SEE STORE")
           + f"): {len(items)} triggers recorded; new this run " + ", ".join(f"{k} {v}" for k, v in new.items() if v))
     for s in STRATS:
