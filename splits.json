@@ -33,7 +33,7 @@
    "kill_bar": "none",
    "status": "OPEN",
    "closed_utc": null,
-   "plays": 204,
+   "plays": 205,
    "resulted": 200,
    "W": 121,
    "L": 76,
@@ -118,14 +118,14 @@
    "status": "OPEN",
    "closed_utc": null,
    "plays": 278,
-   "resulted": 271,
-   "W": 142,
+   "resulted": 272,
+   "W": 143,
    "L": 125,
    "P": 4,
-   "units": 0.19,
-   "u_per_play": 0.001,
-   "true_close_value_pct": -0.81,
-   "true_close_n": 267
+   "units": 1.05,
+   "u_per_play": 0.004,
+   "true_close_value_pct": -0.79,
+   "true_close_n": 268
   },
   {
    "id": "combined",
@@ -139,14 +139,14 @@
    "status": "OPEN",
    "closed_utc": null,
    "plays": 326,
-   "resulted": 319,
-   "W": 159,
+   "resulted": 320,
+   "W": 160,
    "L": 156,
    "P": 4,
-   "units": -15.63,
-   "u_per_play": -0.049,
-   "true_close_value_pct": -1.8,
-   "true_close_n": 314
+   "units": -14.77,
+   "u_per_play": -0.046,
+   "true_close_value_pct": -1.78,
+   "true_close_n": 315
   },
   {
    "id": "worse_125",
@@ -159,7 +159,7 @@
    "kill_bar": ">= 30 resulted at <= -0.1u/play -> CLOSED",
    "status": "CLOSED",
    "closed_utc": "2026-11-18T04:00:27Z",
-   "plays": 55,
+   "plays": 56,
    "resulted": 54,
    "W": 25,
    "L": 28,
@@ -254,7 +254,7 @@
    "kill_bar": ">= 30 resulted at <= -0.1u/play -> CLOSED",
    "status": "OPEN",
    "closed_utc": null,
-   "plays": 67,
+   "plays": 68,
    "resulted": 67,
    "W": 37,
    "L": 30,
@@ -264,7 +264,7 @@
    "true_close_value_pct": -2.03,
    "true_close_n": 65,
    "all_history": {
-    "plays": 67,
+    "plays": 68,
     "resulted": 67,
     "W": 37,
     "L": 30,
@@ -816,5 +816,5 @@
   "liq_evening": 0
  },
  "resulted_rule": "resulted = result W, L or P with a unit value (pushes count as 0u); liquidity artifacts excluded; pending and ungraded plays do not count",
- "updated_utc": "2026-12-18T03:26:35Z"
+ "updated_utc": "2026-12-18T03:36:33Z"
 }
