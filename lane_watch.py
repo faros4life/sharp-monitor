@@ -477,6 +477,12 @@ def k12_manual(now, odds, rows, holds, sent, k12_select=None):
         # wording: the league is the row's own, the trigger and $100 unit are v2's, and a missing Pinnacle quote is a
         # WAIT, not a manual play - k12_select re-reads every run and the bot bids at fair once Pinnacle posts.
         lg = str(x.get("league") or "NFL").upper()
+        # Dec 18 (Peter: no notifications for paused or paper-only strategies; "11k nhl is off no more telegram"):
+        # 12K v2 NHL is paper only while EXEC_12K_NHL_PAPER is on (the executor's own switch, default on), so its
+        # "waiting for Pinnacle" note is not sent. The executor still records the paper bid; the key above is kept so
+        # nothing is re-sent if NHL is re-armed.
+        if lg == "NHL" and (os.environ.get("EXEC_12K_NHL_PAPER") or "on").strip().lower() != "off":
+            continue
         # Dec 12 (Peter, 5:11 PM: "You need to say t1-2-3"): the NFL tier on every 12K message, as the bot's own tags do
         tier = None
         if lg == "NFL":
