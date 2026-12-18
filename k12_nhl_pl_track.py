@@ -119,6 +119,12 @@ def main():
             "reviews_sent": prev.get("reviews_sent") or []}
     for n in REVIEW:
         if summ["puckline_settled"] >= n and n not in summ["reviews_sent"]:
+            if getattr(ex, "K12_NHL_PAPER", True):
+                # Dec 18 (Peter: "nhl is off no more telegram"; standing rule: no notifications for paused or paper-only
+                # strategies). 12K NHL is paper only, so the review is logged and marked done - never sent.
+                print(f"12K NHL puck-line review due at {n} settled - logged only (NHL is paper only, no notification)")
+                summ["reviews_sent"] = summ["reviews_sent"] + [n]
+                continue
             try:
                 ex.tg(f"12K NHL PUCK-LINE REVIEW DUE: {summ['puckline_settled']} settled puck-line bets "
                       f"({summ['puckline_W']}-{summ['puckline_L']}). Filled after fair moved against us: "
