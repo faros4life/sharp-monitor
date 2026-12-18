@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 17, 8:50 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 88.
+Updated Thu Dec 17, 8:56 PM ET. This run: 0 new, 1 not confirmed, 0 pending. Open alerts: 88.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -28,7 +28,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 17 6:56PM | NBA | Dallas vs Philadelphia: Total Points | total: NOT Over 226.5 points | kalshi | $27k | -100 | ✅ novig,prophetx | ❌ | +0.0c |  | pending |
 | Dec 17 6:54PM | NHL | Calgary Flames @ Tampa Bay Lightning | spread: TBL -1.5 (-1.5) | novig | $29k | +102 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 17 6:54PM | NBA | Portland vs Indiana: Total Points | total: Over 227.5 points | kalshi | $68k | -100 | ✅ novig |  | +0.0c |  | pending |
-| Dec 17 6:54PM | NBA | Atlanta vs Denver: Spread | spread: NOT Denver wins by over 4.5 points | kalshi | $27k | -104 |  | ✅ | +1.0c |  | pending |
+| Dec 17 6:54PM | NBA | Atlanta vs Denver: Spread | spread: NOT Denver wins by over 4.5 points | kalshi | $27k | -104 |  | ✅ | +2.0c |  | pending |
 | Dec 17 6:51PM | NBA | Dallas vs Philadelphia: Spread | spread: NOT Philadelphia wins by over 7.5 points | kalshi | $175k | +104 | ✅ novig | ❌ | +0.0c |  | pending |
 | Dec 17 6:40PM | NBA | Atlanta Hawks @ Denver Nuggets | spread: DEN -4.5 (-4.5) | novig | $31k | +102 | ✅ kalshi | ❌ | -0.5c | yes | pending |
 | Dec 17 6:40PM | NHL | Detroit Red Wings @ Washington Capitals | moneyline: WSH (0) | novig | $36k | -163 | ✅ kalshi |  | +0.0c |  | pending |
