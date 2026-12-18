@@ -86,13 +86,25 @@ try:
     assert b["screen"]["pinnacle_fair_over"] == {"line": 44.5, "price": -104}
     assert b["screen"]["venues"]["prophetx"]["after_fee_dec"], "executable after-fee price captured"
     assert b["depth"]["this_side_usd"] == {"kalshi": 52000, "novig": 31000}
+    assert b["depth"]["freshness"] == "older than 5 min (indicative only)", b["depth"]
+    assert sp.depth_bucket(45) == "within 60s" and sp.depth_bucket(200) == "1-5 min" and sp.depth_bucket(301).startswith("older")
+    assert sp.depth_bucket(None) == "unknown"
     assert b["window_4_12h"] is True and next(r for r in nf if "Seattle" in r["game"])["window_4_12h"] is False
     assert all(t == "STEAM NFL OVERS - PAPER ONLY" and x.startswith("PAPER ONLY - NO BET") for t, x in sent), sent
     assert len(sent) == 2, "one note per FIRST signal (the Novig repeat sends nothing)"
-    assert "Pinnacle fair: Over 44.5 -104" in sent[0][1] and "Depth (this side)" in sent[0][1]
+    assert "Pinnacle fair: Over 44.5 -104" in sent[0][1] and "Depth (this side, read older than 5 min (indicative only))" in sent[0][1]
     assert sp.main() == 0 and len(sent) == 2, "a re-run never re-sends"
     summ = store[sp.STORE]["summary"]
     assert summ["NFL OVERS"]["pending"] == 2 and "window_4_12h" in summ["NFL OVERS"]
+    assert summ["NFL OVERS"]["depth_freshness"]["older than 5 min (indicative only)"] == 1
+    assert summ["NFL OVERS"]["depth_freshness"]["no depth read"] == 1
+    # one channel failing is reported on the other
+    class Half:
+        @staticmethod
+        def tg_push(t, x): sent2.append((t, x)); return (True, False)
+    sent2 = []
+    res = sp.notify_nfl_over(b, Half())
+    assert res == {"telegram": True, "ntfy": False} and sent2[-1][0] == "STEAM NFL OVERS NOTE NOT DELIVERED", sent2
     assert summ["_checkpoints"]["NFL OVERS"]["next"] == 10
     assert store[sp.STORE]["switches"]["STEAM_NFL_OVERS_LIVE"] is False, "live switch exists, default OFF"
     # no depth read -> said so, never assumed
