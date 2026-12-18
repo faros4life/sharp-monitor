@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 18, 2:37 PM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 68.
+Updated Fri Dec 18, 2:40 PM ET. This run: 1 new, 1 not confirmed, 0 pending. Open alerts: 69.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 18 2:40PM | NCAAF | Iowa @ Tennessee | spread: IOWA +3.5 (-3.5) | novig | $34k | +102 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 18 2:30PM | NBA | Golden State vs Toronto: Total Points | total: Over 224.5 points | kalshi | $57k | -108 |  |  | +0.0c |  | pending |
 | Dec 18 2:20PM | NHL | Carolina vs Colorado: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $38k | -108 | ✅ novig |  | +0.0c |  | pending |
 | Dec 18 2:16PM | NFL | Seattle vs Philadelphia: Total Points | total: NOT Over 38.5 points | kalshi | $64k | +104 |  |  | +0.0c |  | pending |
@@ -46,13 +47,13 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 18 12:43AM | NFL | Seattle vs Philadelphia | moneyline: Seattle | kalshi | $851k | -567 | ✅ novig |  | +0.0c |  | pending |
 | Dec 18 12:43AM | NFL | Chicago vs Buffalo | moneyline: Buffalo | kalshi | $313k | -156 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 18 12:22AM | NFL | Seattle Seahawks @ Philadelphia Eagles | moneyline: SEA (0) | novig | $37k | -545 | ✅ kalshi |  | +0.5c | yes | pending |
-| Dec 18 12:01AM | NBA | Oklahoma City Thunder @ Charlotte Hornets | moneyline: OKC (0) | novig | $26k | -170 | ✅ kalshi |  | -1.5c | yes | pending |
+| Dec 18 12:01AM | NBA | Oklahoma City Thunder @ Charlotte Hornets | moneyline: OKC (0) | novig | $26k | -170 | ✅ kalshi |  | -2.0c | yes | pending |
 | Dec 18 12:01AM | NCAAF | Indiana vs BYU: Spread | spread: NOT Indiana wins by over 1.5 points | kalshi | $52k | -104 | ✅ novig |  | +1.0c |  | pending |
 | Dec 17 11:45PM | NHL | Seattle vs Pittsburgh | moneyline: Pittsburgh | kalshi | $25k | -178 | ✅ novig |  | +0.0c |  | pending |
 | Dec 17 11:26PM | NBA | Golden State vs Toronto | moneyline: Toronto | kalshi | $42k | -100 | ✅ novig |  | -6.0c | yes | pending |
 | Dec 17 11:16PM | NBA | Los Angeles L vs Minnesota | moneyline: Minnesota | kalshi | $48k | -122 | ✅ novig |  | +3.0c | yes | pending |
 | Dec 17 11:00PM | NCAAF | UConn vs Florida Atlantic: Total Points | total: Over 69.5 points | kalshi | $43k | -100 |  | ✅ | -1.0c | yes | L |
-| Dec 17 10:00PM | NBA | Sacramento Kings @ New Orleans Pelicans | moneyline: NOP (0) | novig | $27k | -285 | ✅ kalshi |  | +0.0c |  | pending |
+| Dec 17 10:00PM | NBA | Sacramento Kings @ New Orleans Pelicans | moneyline: NOP (0) | novig | $27k | -285 | ✅ kalshi |  | -0.5c |  | pending |
 | Dec 17 9:06PM | NBA | Houston vs Memphis | moneyline: Houston | kalshi | $61k | -156 | ✅ novig |  | +5.0c |  | pending |
 | Dec 17 8:46PM | NBA | Phoenix vs Milwaukee | moneyline: Phoenix | kalshi | $48k | -233 |  |  | -1.0c |  | pending |
 | Dec 17 8:35PM | NBA | Sacramento vs New Orleans | moneyline: New Orleans | kalshi | $63k | -300 | ✅ novig |  | -1.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 15 10:03PM | NBA | Denver Nuggets @ Portland Trail Blazers | moneyline: POR (0) | novig | $51k | +122 |  | ❌ | +2.0c |  | L |
 | Dec 15 9:30PM | NBA | Denver Nuggets at Portland Trail Blazers | total: under 235 (235) | prophetx | $35k | -102 |  | ❌ | +0.0c | yes | W |
 | Dec 15 9:20PM | NHL | Washington Capitals @ Dallas Stars | spread: WSH +1.5 (-1.5) | novig | $27k | -233 | ✅ kalshi |  | +0.0c |  | W |
-| Dec 15 8:40PM | NBA | New York Knicks @ New Orleans Pelicans | moneyline: NYK (0) | novig | $27k | -223 | ✅ kalshi |  | +0.5c | yes | W |
