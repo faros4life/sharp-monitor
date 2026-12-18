@@ -21,6 +21,7 @@ import sys
 os.environ["REGISTRY_TOKEN"] = ""
 import agree_rules as ar
 import executor as ex
+ex.L1_NBA_UNDERS_PAPER = False   # Dec 18: these pin the ARMED Lane 1 mechanics; the pause has its own test (tests/test_l1_nba_unders_paper.py)
 ex.POSITIONS_BLOCK["venues"] = []   # Dec 17: positions read OK in these order-path tests; the block itself: test_positions_block.py
 import px_live
 

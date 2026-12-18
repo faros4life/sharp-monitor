@@ -50,6 +50,7 @@ jobs:
           # Dec 6 (Peter: "we are doing it now"): a pass every minute - see monitor_loop.sh
           MIN_INTERVAL_MIN: "1"
           GH_TOKEN: ${{ github.token }}
+          EXEC_L1_NBA_UNDERS_PAPER: ${{ vars.EXEC_L1_NBA_UNDERS_PAPER || 'on' }}   # Dec 18: NBA unders labelled PAPER
         run: bash monitor_loop.sh
       - name: Keep this run's minute-by-minute odds (Dec 6; 90-day artifact for forward research)
         if: always()
