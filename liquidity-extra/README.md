@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 17, 7:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 16.
+Updated Thu Dec 17, 7:10 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 16.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -11,7 +11,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 17 6:10PM | NCAAB | Green Bay vs North Dakota | moneyline: Green Bay | kalshi | $32k | -104 |  | ✅ | +0.0c |  | pending |
-| Dec 17 9:30AM | NCAAB | Nicholls @ Houston Christian | moneyline: HCU (0) | novig | $36k | -441 | ✅ kalshi |  | -1.5c | yes | pending |
+| Dec 17 9:30AM | NCAAB | Nicholls @ Houston Christian | moneyline: HCU (0) | novig | $36k | -441 | ✅ kalshi |  | -1.0c | yes | pending |
 | Dec 17 9:30AM | NCAAB | North Carolina A&T @ Howard | moneyline: HOW (0) | novig | $27k | -277 | ✅ kalshi |  | -1.0c | yes | pending |
 | Dec 17 9:30AM | NCAAB | Illinois State @ Murray State | moneyline: MUR (0) | novig | $30k | -388 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 17 8:20AM | NCAAB | Middle Tennessee vs UAB | moneyline: UAB | kalshi | $34k | -213 |  |  | -1.0c |  | pending |
