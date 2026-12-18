@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 18, 3:15 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 70.
+Updated Fri Dec 18, 3:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 70.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -11,7 +11,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 18 3:15PM | NHL | Carolina vs Colorado | moneyline: Carolina | kalshi | $48k | -113 | ✅ novig |  | +0.0c |  | pending |
-| Dec 18 2:40PM | NCAAF | Iowa @ Tennessee | spread: IOWA +3.5 (-3.5) | novig | $34k | +102 | ✅ kalshi |  | +0.0c |  | pending |
+| Dec 18 2:40PM | NCAAF | Iowa @ Tennessee | spread: IOWA +3.5 (-3.5) | novig | $34k | +102 | ✅ kalshi |  | +0.0c | yes | pending |
 | Dec 18 2:30PM | NBA | Golden State vs Toronto: Total Points | total: Over 224.5 points | kalshi | $57k | -108 |  |  | +0.0c |  | pending |
 | Dec 18 2:20PM | NHL | Carolina vs Colorado: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $38k | -108 | ✅ novig |  | +0.0c |  | pending |
 | Dec 18 2:16PM | NFL | Seattle vs Philadelphia: Total Points | total: NOT Over 38.5 points | kalshi | $64k | +104 |  |  | +0.0c |  | pending |
@@ -23,7 +23,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 18 1:20PM | NHL | Calgary vs Florida | moneyline: Florida | kalshi | $28k | -223 |  |  | +0.0c |  | pending |
 | Dec 18 1:00PM | NFL | Seattle vs Philadelphia: Spread | spread: Seattle wins by over 10.5 points | kalshi | $247k | -113 |  |  | +0.0c |  | pending |
 | Dec 18 12:50PM | NHL | Carolina vs Colorado: Spread | spread: NOT Carolina wins by over 1.5 goals | kalshi | $38k | -223 | ✅ novig |  | -1.0c |  | pending |
-| Dec 18 12:40PM | NBA | Orlando vs Brooklyn: Spread | spread: NOT Orlando wins by over 4.5 points | kalshi | $42k | -104 |  | ❌ | +1.0c |  | pending |
+| Dec 18 12:40PM | NBA | Orlando vs Brooklyn: Spread | spread: NOT Orlando wins by over 4.5 points | kalshi | $42k | -104 |  | ❌ | +2.0c |  | pending |
 | Dec 18 12:36PM | NCAAF | Cincinnati vs Alabama: Spread | spread: Alabama wins by over 13.5 points | kalshi | $103k | -113 | ✅ novig,prophetx | ❌ | +0.0c | yes | pending |
 | Dec 18 12:25PM | NBA | Houston vs Memphis: Spread | spread: Houston wins by over 4.5 points | kalshi | $26k | -108 |  |  | +0.0c | yes | pending |
 | Dec 18 12:12PM | NHL | Chicago vs Ottawa: Spread | spread: Ottawa wins by over 1.5 goals | kalshi | $115k | -122 | ✅ novig |  | +0.0c |  | pending |
