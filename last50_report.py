@@ -849,8 +849,13 @@ def send_report(body, rows, subject="Bets VALUE LAB - LAST-50 REPORT",
     _ok, _iss, _det = recon_gate.gate()
     if not _ok:
         print(f"report HELD: tracker not reconciled ({len(_iss)} issue(s))")
+        if not recon_gate.held_record(subject, _iss):
+            print("REPORT HELD notice suppressed: same issue as the last notice")
+            return True
         body, rows = recon_gate.held_notice(subject, _iss, _det), []
         subject = "Bets REPORT HELD - tracker not reconciled (" + subject.replace("Bets ", "") + ")"
+    else:
+        recon_gate.held_clear(subject)
     user = (os.environ.get("GMAIL_ADDRESS") or "").strip()
     pw = (os.environ.get("GMAIL_APP_PASSWORD") or "").replace(" ", "").strip()
     to = (os.environ.get("EMAIL_TO") or "").strip() or user

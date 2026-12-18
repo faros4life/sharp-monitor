@@ -14,6 +14,8 @@ A performance report is published only when BOTH hold, read from the private cop
 Otherwise the report is HELD: a short notice says why (counts and the oldest open games), the report itself is not
 sent. Unreadable tracker copy -> HELD (never treated as reconciled). Read-only; changes no strategy, unit or record.
 """
+import os
+import re
 from datetime import datetime, time as dtime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -88,6 +90,56 @@ def gate(now=None, reader=None):
     except Exception:
         d = None
     return check(d, now)
+
+
+HELD_PATH = "holds/report_held.json"   # Dec 18: which reports are held, and the issue set last notified
+
+
+def _wf():
+    ref = os.environ.get("GITHUB_WORKFLOW_REF") or ""
+    m = re.search(r"/\.github/workflows/([^@]+)@", ref)
+    return m.group(1) if m else ""
+
+
+def held_record(subject, issues, now=None, reader=None, writer=None):
+    """Dec 18 (Peter: "Suppress duplicate REPORT HELD notifications unless the underlying issue changes"). Records the
+    report as held (with its workflow, so it can be re-run the moment the tracker reconciles) and returns True when a
+    notice should go out: first hold, or the issue set changed. Unreadable state -> True (a notice is never lost)."""
+    now = now or datetime.now(timezone.utc)
+    sig = " | ".join(issues)
+    try:
+        if reader is None or writer is None:
+            import registry
+            reader, writer = reader or registry.read_json, writer or registry.put_json
+        d, why = reader(HELD_PATH)
+        if d is None and why != "http 404":
+            return True
+        d = d if isinstance(d, dict) else {}
+        cur = d.get(subject) or {}
+        notify = cur.get("signature") != sig
+        d[subject] = {"signature": sig, "workflow": _wf() or cur.get("workflow") or "",
+                      "first_held_utc": cur.get("first_held_utc") or now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                      "last_held_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                      "notified_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ") if notify else cur.get("notified_utc")}
+        if not writer(HELD_PATH, d, "report held"):
+            return True
+        return notify
+    except Exception:
+        return True
+
+
+def held_clear(subject, reader=None, writer=None):
+    """The report published: it is no longer held. Never raises."""
+    try:
+        if reader is None or writer is None:
+            import registry
+            reader, writer = reader or registry.read_json, writer or registry.put_json
+        d, _w = reader(HELD_PATH)
+        if isinstance(d, dict) and subject in d:
+            d.pop(subject)
+            writer(HELD_PATH, d, "report published")
+    except Exception:
+        pass
 
 
 def held_notice(report_name, issues, detail):

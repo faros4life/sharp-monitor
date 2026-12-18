@@ -129,8 +129,13 @@ def send_csv(subject, body, rows, filename):
     _ok, _iss, _det = recon_gate.gate()
     if not _ok:
         print(f"report HELD: tracker not reconciled ({len(_iss)} issue(s))")
+        if not recon_gate.held_record(subject, _iss):
+            print("REPORT HELD notice suppressed: same issue as the last notice")
+            return True
         body, rows = recon_gate.held_notice(subject, _iss, _det), []
         subject = "Bets REPORT HELD - tracker not reconciled (" + subject.replace("Bets ", "") + ")"
+    else:
+        recon_gate.held_clear(subject)
     user, pw, to = ex.gmail()
     buf = io.StringIO()
     w = csv.DictWriter(buf, fieldnames=XCOLS, extrasaction="ignore")
