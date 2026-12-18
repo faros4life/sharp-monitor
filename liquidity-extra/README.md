@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 18, 7:20 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 15.
+Updated Fri Dec 18, 7:30 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 15.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -12,7 +12,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 18 2:40AM | NCAAB | Colorado St. vs Nevada | moneyline: Nevada | kalshi | $35k | -194 |  |  | +0.0c |  | pending |
 | Dec 18 1:20AM | NCAAB | Loyola Chicago vs Florida Atlantic | moneyline: Loyola Chicago | kalshi | $27k | -138 |  |  | +0.0c |  | pending |
-| Dec 18 12:50AM | NCAAB | William & Mary vs Richmond | moneyline: Richmond | kalshi | $120k | -257 |  | ❌ | -1.0c |  | pending |
+| Dec 18 12:50AM | NCAAB | William & Mary vs Richmond | moneyline: Richmond | kalshi | $120k | -257 |  | ❌ | +0.0c |  | pending |
 | Dec 18 12:50AM | NCAAB | Northern Iowa vs Southern Illinois | moneyline: Southern Illinois | kalshi | $157k | -317 |  |  | +0.0c |  | pending |
 | Dec 18 12:50AM | NCAAB | Missouri vs Indiana | moneyline: Indiana | kalshi | $158k | -400 |  |  | +1.0c |  | pending |
 | Dec 18 12:50AM | NCAAB | High Point vs LSU | moneyline: LSU | kalshi | $142k | -376 |  |  | -5.0c |  | pending |
