@@ -27,3 +27,26 @@ root = os.path.join(os.path.dirname(__file__), "..")
 for f in ("last50_report.py", "executed_clv.py"):
     assert "recon_gate.gate()" in open(os.path.join(root, f)).read(), f
 print("test_recon_gate: OK")
+
+# Dec 18: duplicate REPORT HELD notices are suppressed until the issue set changes; publishing clears the hold
+store = {}
+rd = lambda p: (store.get(p), None if p in store else "http 404")
+def wr(p, o, m=""):
+    store[p] = json.loads(json.dumps(o)); return True
+import json
+os.environ["GITHUB_WORKFLOW_REF"] = "faros4life/sharp-monitor/.github/workflows/last50-report.yml@refs/heads/main"
+S = "Bets VALUE LAB - LAST-50 REPORT"
+assert G.held_record(S, ["a"], now, rd, wr) is True, "first hold -> notice"
+assert store[G.HELD_PATH][S]["workflow"] == "last50-report.yml"
+assert G.held_record(S, ["a"], now, rd, wr) is False, "same issue -> suppressed"
+assert G.held_record(S, ["a", "b"], now, rd, wr) is True, "issue changed -> notice"
+assert G.held_record("Bets EXECUTED CLV", ["a"], now, rd, wr) is True, "each report has its own state"
+G.held_clear(S, rd, wr)
+assert S not in store[G.HELD_PATH] and "Bets EXECUTED CLV" in store[G.HELD_PATH]
+assert G.held_record(S, ["a", "b"], now, rd, wr) is True, "after publishing, a new hold notifies again"
+assert G.held_record(S, ["x"], now, lambda p: (None, "http 500"), wr) is True, "unreadable state -> notice never lost"
+assert G.held_record(S, ["x"], now, rd, lambda *a: False) is True, "unwritable state -> notice never lost"
+for f in ("last50_report.py", "executed_clv.py"):
+    src = open(os.path.join(root, f)).read()
+    assert "recon_gate.held_record(subject, _iss)" in src and "recon_gate.held_clear(subject)" in src, f
+print("test_recon_gate held-dedupe: OK")
