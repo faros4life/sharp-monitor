@@ -87,17 +87,31 @@ try:
     assert b["screen"]["venues"]["prophetx"]["after_fee_dec"], "executable after-fee price captured"
     assert b["depth"]["this_side_usd"] == {"kalshi": 52000, "novig": 31000}
     assert b["depth"]["freshness"] == "older than 5 min (indicative only)", b["depth"]
+    assert b["depth"]["timing"] == "pre-signal", "read 20 min before a 3-min-old alert is pre-signal"
+    t0 = datetime(2026, 12, 18, 12, 0, tzinfo=timezone.utc)
+    assert sp.depth_timing(t0, t0) == "pre-signal" and sp.depth_timing(t0 + timedelta(seconds=1), t0) == "post-signal"
+    assert sp.depth_timing(t0, None) is None and sp.depth_timing(None, t0) is None
     assert sp.depth_bucket(45) == "within 60s" and sp.depth_bucket(200) == "1-5 min" and sp.depth_bucket(301).startswith("older")
     assert sp.depth_bucket(None) == "unknown"
     assert b["window_4_12h"] is True and next(r for r in nf if "Seattle" in r["game"])["window_4_12h"] is False
     assert all(t == "STEAM NFL OVERS - PAPER ONLY" and x.startswith("PAPER ONLY - NO BET") for t, x in sent), sent
     assert len(sent) == 2, "one note per FIRST signal (the Novig repeat sends nothing)"
-    assert "Pinnacle fair: Over 44.5 -104" in sent[0][1] and "Depth (this side, read older than 5 min (indicative only))" in sent[0][1]
+    assert "Pinnacle fair: Over 44.5 -104" in sent[0][1] and "Depth (this side, pre-signal read, older than 5 min (indicative only))" in sent[0][1]
     assert sp.main() == 0 and len(sent) == 2, "a re-run never re-sends"
     summ = store[sp.STORE]["summary"]
     assert summ["NFL OVERS"]["pending"] == 2 and "window_4_12h" in summ["NFL OVERS"]
-    assert summ["NFL OVERS"]["depth_freshness"]["older than 5 min (indicative only)"] == 1
-    assert summ["NFL OVERS"]["depth_freshness"]["no depth read"] == 1
+    dfr = summ["NFL OVERS"]["depth_freshness"]
+    assert dfr == {"pre-signal": {"within 60s": 0, "1-5 min": 0, "older than 5 min (indicative only)": 1},
+                   "post-signal": {"within 60s": 0, "1-5 min": 0, "older than 5 min (indicative only)": 0},
+                   "no depth read": 1}, dfr
+    # post-signal reads are kept apart; a record stored before "timing" existed gets it from its own times
+    post = {"alert_utc": "2026-12-18T12:00:00Z", "depth": {"read_utc": "2026-12-18T12:00:40Z", "freshness": "within 60s",
+                                                           "timing": "post-signal"}}
+    legacy = {"alert_utc": "2026-12-18T12:00:00Z", "depth": {"read_utc": "2026-12-18T11:58:00Z", "freshness": "1-5 min"}}
+    nodt = {"alert_utc": None, "depth": {"read_utc": "2026-12-18T11:58:00Z", "freshness": "unknown"}}
+    s2 = sp.depth_freshness_summary([post, legacy, nodt, {"depth": {"why": "x"}}])
+    assert s2["post-signal"]["within 60s"] == 1 and s2["pre-signal"]["1-5 min"] == 1, s2
+    assert s2["no depth read"] == 1 and s2["timing unknown"] == 1, s2
     # one channel failing is reported on the other
     class Half:
         @staticmethod

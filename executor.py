@@ -3587,6 +3587,18 @@ def board_refusal_histogram(results):
     return out
 
 
+def k12_display_unit():
+    """DISPLAY ONLY (Dec 18, Peter). The 12K unit shown in the report header and lane table. 12K v2/v3 size each play from
+    its own unit (p["k12_unit"], from k12_tier: $100 flat - and NHL $100 - while EXEC_12K_V2_FLAT is on), so showing the
+    legacy K12_UNIT ($200, the ORIGINAL 12K) misstated the current lane. Never used for sizing: K12_UNIT and unit_for()
+    are unchanged. With the tier gradient on (flat off) T1 is $100 and the label names the higher tiers."""
+    if not K12_V2:
+        return K12_UNIT, f"${K12_UNIT:,.0f}"
+    if K12_V2_FLAT:
+        return 100.0, "$100"
+    return 100.0, "$" + "/".join(f"{u:,.0f}" for _t, _b, u in sorted(K12_V2_TIERS)) + " by tier"
+
+
 def lane_report(results):
     """Nov 11 (Peter): separate performance reporting per lane. Each live lane has its OWN unit,
     play cap and daily risk limit, so one combined number hides which lane is near its ceiling.
@@ -3601,7 +3613,7 @@ def lane_report(results):
             ("dogs", "DOGS (liquidity dogs)", DOGS_UNIT, DOGS_MAX_PLAYS, DOGS_DAILY_RISK, DOGS, DOGS_LIVE),
             # Nov 28: 12K. Absent, this lane placed and rested with NO LINE in the per-lane report -
             # live and unwatched, which is the condition strategy_registry's own note warns about.
-            ("12k", "12K (NFL three-book ML depth)", K12_UNIT, K12_MAX_PLAYS, K12_DAILY_RISK, K12, K12_LIVE),
+            ("12k", "12K (NFL three-book ML depth)", k12_display_unit()[0], K12_MAX_PLAYS, K12_DAILY_RISK, K12, K12_LIVE),
             ("bm1", "BM1 (Board + Move, fair or better)", BM1_UNIT, BM1_MAX_PLAYS, BM1_DAILY_RISK, BM1, BM1_LIVE)):
         if lane == "12k" and K12_V2:
             name = ("12K v3 NFL" if K12_V3 else "12K v2 NFL") + (" + NHL (caps shown are NFL's; NHL's are listed below)" if K12_NHL else "")
@@ -3609,7 +3621,8 @@ def lane_report(results):
               or (lane == "rules" and (r.get("play") or {}).get("source") in (None, "muse", "rules"))]
         placed = [r for r in rs if ((r.get("live") or {}).get("order") or {}).get("status") == "placed"]
         rested = [r for r in rs if ((r.get("live") or {}).get("rest") or {}).get("status") == "placed"]
-        line = (f"  {name}: {'LIVE' if on else 'OFF'} | unit ${unit:,.0f} | {len(rs)} play(s) this run, "
+        _ulab = k12_display_unit()[1] if lane == "12k" else f"${unit:,.0f}"
+        line = (f"  {name}: {'LIVE' if on else 'OFF'} | unit {_ulab} | {len(rs)} play(s) this run, "
                 f"{len(placed)} placed, {len(rested)} rested")
         if store is not None:
             line += ("  |  today: " + (f"{len(store['keys'])}/{cap} plays, ${store['risk']:,.2f}/${lim:,.0f}"
@@ -8612,6 +8625,14 @@ def rest_revalidate(r, book, line):
     return True, "", fresh
 
 
+def _venue_line(x):
+    """REPORTING ONLY (Dec 18). The venue's own line for a refusal message. Novig's reader (book_check) stores its
+    chosen line as "novig_line", not "line", so a Novig refusal printed "has the game at None, not our -3" (Buffalo
+    -3, run 50234345033, Novig had only -3.5/-2.5). Never used by a gate."""
+    x = x or {}
+    return x.get("line") if x.get("line") is not None else x.get("novig_line")
+
+
 def rest_bid(r):
     """Rest ONE bid at the alert's after-fee number (no 2c extra) on the first REST_BOOKS book that lists the exact
     alert line: Kalshi (good-till-cancelled with an expiry) or Novig (GTT on the home PC). Same unit, cap, STOP and
@@ -8863,7 +8884,7 @@ def rest_bid(r):
         # the re-read runs at the alert line, so its own line-moved test refuses any other number.
         _al_line = e.get("line") if e.get("line") is not None else (x.get("alert_line") if x else None)
         if x and x.get("status") == "ok" and not x.get("exact_line"):
-            why_not.append(f"{BOOK_NAME.get(b, b)}: has the game at {x.get('line')}, not our {x.get('alert_line')} "
+            why_not.append(f"{BOOK_NAME.get(b, b)}: has the game at {_venue_line(x)}, not our {x.get('alert_line')} "
                            f"- no resting bid at a different number")
             continue
         # Nov 26 (Task 2): re-read THIS venue before posting. Maker-safe - no depth test - so a
@@ -8886,7 +8907,7 @@ def rest_bid(r):
             why_not.append(f"{_nm}: {str(x.get('status') or 'no market').replace('_', ' ')[:48]}")
             continue
         if not x.get("exact_line"):
-            _bl, _al = x.get("line"), x.get("alert_line")
+            _bl, _al = _venue_line(x), x.get("alert_line")
             why_not.append(f"{_nm}: has the game at {_bl}, not our {_al}"
                            if _bl is not None else f"{_nm}: line unreadable (ours {_al})")
             continue
@@ -11561,7 +11582,7 @@ def main():
                                          ("R1", R1_LIVE, R1_UNIT),
                                          ("NCS", NCS_LIVE, NCS_UNIT),
                                          ("DOGS", DOGS_LIVE, DOGS_UNIT),
-                                         ("12K", K12_LIVE, K12_UNIT),
+                                         ("12K", K12_LIVE, k12_display_unit()[0]),
                                          ("BM1", BM1_LIVE, BM1_UNIT)) if on]
     _lanes_off = [nm for nm, on, _u in (("Phase 1", px_live.LIVE, 0),
                                         (("Board v4" if BOARD_V4 else "Board v3"), BOARD_LIVE, 0),
@@ -11571,7 +11592,7 @@ def main():
                                         ("12K", K12_LIVE, 0),
                                         ("BM1", BM1_LIVE, 0)) if not on]
     body = [(f"LIVE: {', '.join(_lanes_on)} (phase 1 ${LIVE_UNIT:.0f} to win, board ${BOARD_UNIT:.0f}, "
-             f"R1 ${R1_UNIT:.0f}, NCS ${NCS_UNIT:.0f}, DOGS ${DOGS_UNIT:.0f}; best price on {', '.join(BOOK_NAME.get(b, b) for b in LIVE_BOOKS)})"
+             f"R1 ${R1_UNIT:.0f}, NCS ${NCS_UNIT:.0f}, DOGS ${DOGS_UNIT:.0f}, 12K {k12_display_unit()[1]}; best price on {', '.join(BOOK_NAME.get(b, b) for b in LIVE_BOOKS)})"
              + (f"; DRY RUN: {', '.join(_lanes_off)}" if _lanes_off else "")
              + f" ({when})" if _lanes_on
              else f"DRY RUN - nothing was bet ({when})"), ""]

@@ -140,8 +140,16 @@ def depth_capture(rec, feed, now_dt):
     al = T(rec.get("alert_utc"))
     age = abs((al - t).total_seconds()) if al else None
     return {"read_utc": t.strftime("%Y-%m-%dT%H:%M:%SZ"), "line": a.get("line"), "age_from_signal_s": age,
-            "freshness": depth_bucket(age),
+            "freshness": depth_bucket(age), "timing": depth_timing(t, al),
             "this_side_usd": {b: (d or {}).get("this_side") for b, d in (a.get("depth_by_book") or {}).items()}}
+
+
+def depth_timing(read_t, alert_t):
+    """Dec 18 (Peter): keep pre-signal and post-signal depth apart. A read at or before the alert is "pre-signal", a later
+    read "post-signal"; None when either time is missing - never guessed."""
+    if read_t is None or alert_t is None:
+        return None
+    return "pre-signal" if read_t <= alert_t else "post-signal"
 
 
 def depth_bucket(age_s):
@@ -166,7 +174,7 @@ def notify_nfl_over(rec, ex=None):
             f" (after fee {rec.get('price_after_fee')})"
             + (f"\nPinnacle fair: Over {fair['line']:g} {int(fair['price']):+d}" if fair else "\nPinnacle fair: not on screen")
             + (f"\nBest executable: {best[0]} Over {best[1]['line']:g} {int(best[1]['price']):+d}" if best else "")
-            + (f"\nDepth (this side, read {dp.get('freshness')}): "
+            + (f"\nDepth (this side, {dp.get('timing') or 'timing unknown'} read, {dp.get('freshness')}): "
                + ", ".join(f"{b} ${v:,.0f}" for b, v in (dp.get('this_side_usd') or {}).items() if v)
                if dp.get("this_side_usd") else "\nDepth: " + (dp.get("why") or "unknown"))
             + f"\nLead {rec.get('lead_h')} h" + (" (4-12 h window)" if rec.get("window_4_12h") else "")
@@ -399,6 +407,31 @@ def stats(rows):
             "max_dd_u": round(dd, 2), "clv": round(sum(clv) / len(clv), 2) if clv else None, "clv_n": len(clv)}
 
 
+FRESH_BUCKETS = ("within 60s", "1-5 min", "older than 5 min (indicative only)")
+
+
+def depth_freshness_summary(nf):
+    """{"pre-signal": {bucket: n}, "post-signal": {bucket: n}, "no depth read": n}. A record stored before "timing" existed
+    gets it from its own read and alert times; a read whose timing still cannot be told is counted under "timing unknown"
+    (shown only when non-zero) rather than folded into either side."""
+    out = {"pre-signal": {b: 0 for b in FRESH_BUCKETS}, "post-signal": {b: 0 for b in FRESH_BUCKETS}, "no depth read": 0}
+    unk = 0
+    for r in nf:
+        dp = r.get("depth") or {}
+        if not dp.get("read_utc"):
+            out["no depth read"] += 1
+            continue
+        tm = dp.get("timing") or depth_timing(T(dp.get("read_utc")), T(r.get("alert_utc")))
+        fr = dp.get("freshness")
+        if tm in ("pre-signal", "post-signal") and fr in FRESH_BUCKETS:
+            out[tm][fr] += 1
+        else:
+            unk += 1
+    if unk:
+        out["timing unknown"] = unk
+    return out
+
+
 def summarize(items):
     first = sorted((r for r in items.values() if r.get("first") and r["strategy"] in STRATS),
                    key=lambda r: r["alert_utc"])
@@ -421,9 +454,8 @@ def summarize(items):
                       "rotation_excluded": stats([r for r in nf if r["rotation"] != "selected"]),
                       "pending": sum(1 for r in nf if r.get("units") is None),
                       # Dec 18 (Peter): liquidity reported by how close the depth read was to the signal
-                      "depth_freshness": {b: sum(1 for r in nf if ((r.get("depth") or {}).get("freshness") or "no depth read") == b)
-                                          for b in ("within 60s", "1-5 min", "older than 5 min (indicative only)",
-                                                    "no depth read")}}
+                      # Dec 18 (Peter): pre-signal and post-signal depth kept apart, never pooled
+                      "depth_freshness": depth_freshness_summary(nf)}
     hu = [r for r in first if r["strategy"] == "HR UNDERS"]
     out["HR UNDERS -110 or better"] = {"all": stats([r for r in hu if r["hr_unders_band"] == "-110 or better"])}
     out["HR UNDERS worse than -110"] = {"all": stats([r for r in hu if r["hr_unders_band"] == "worse than -110"])}

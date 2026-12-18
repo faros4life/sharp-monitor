@@ -29,6 +29,7 @@ consecutive checks before it alerts (one 5-minute blip is not an outage). Pure f
 Units and counts only - no stakes, balances or bets.
 """
 import json
+from collections import Counter
 import os
 import re
 from datetime import datetime, timedelta, timezone
@@ -345,8 +346,10 @@ def _load(path, key=None):
     return d
 
 
-def qualifying_today(now):
-    """Qualifying triggers per lane since midnight ET, from the same files the lanes read. Best effort: None = unknown."""
+def qualifying_triggers(now):
+    """{lane: [trigger dict]} - every qualifying trigger per lane since midnight ET, from the same files the lanes read. A
+    lane whose inputs cannot be read is ABSENT (unknown), never an empty list. Each trigger: lane key, alert time, game,
+    bet, and (BM1) its flag key and status - what qualifying_outcomes() needs to find the trigger's outcome."""
     from zoneinfo import ZoneInfo
     day = now.astimezone(ZoneInfo("America/New_York")).strftime("%Y-%m-%d")
     et = lambda s: (tp(s).astimezone(ZoneInfo("America/New_York")).strftime("%Y-%m-%d") if tp(s) else "")
@@ -354,9 +357,11 @@ def qualifying_today(now):
     try:
         import agree_rules as ar
         al = _load("alerts.json", "alerts") or []
-        q["LANE 1"] = sum(1 for a in al if et(a.get("alert_utc")) == day and a.get("sent_to_phone")
-                          and ar.phase1(a, True)[0])
-        q["HR1"] = sum(1 for a in al if et(a.get("alert_utc")) == day and ar.hr1(a)[0])
+        l1 = [{"lane": "rules", "alert_utc": a.get("alert_utc"), "game": a.get("game"), "bet": a.get("bet")}
+              for a in al if et(a.get("alert_utc")) == day and a.get("sent_to_phone") and ar.phase1(a, True)[0]]
+        hr = [{"lane": "hr1", "alert_utc": a.get("alert_utc"), "game": a.get("game"), "bet": a.get("bet")}
+              for a in al if et(a.get("alert_utc")) == day and ar.hr1(a)[0]]
+        q["LANE 1"], q["HR1"] = l1, hr
     except Exception:
         pass
     try:
@@ -364,25 +369,116 @@ def qualifying_today(now):
         import board_build as bb
         feed = {f"{a.get('key')}|{a.get('alerted_utc')}": a for a in bb.load()}
         calls = (_load("board/calls.json") or {}).get("calls") or {}
-        q["BOARD V4"] = sum(1 for k, e in calls.items() if e.get("call") == "PLAY" and et(e.get("at")) == day
-                            and feed.get(k) and ex.board_v4(feed[k])[0])
+        q["BOARD V4"] = [{"lane": "board", "alert_utc": feed[k].get("alerted_utc"), "game": feed[k].get("game"), "bet": None}
+                         for k, e in calls.items() if e.get("call") == "PLAY" and et(e.get("at")) == day
+                         and feed.get(k) and ex.board_v4(feed[k])[0]]
         rows = _load(ex.DOGS_FEED, "alerts") or []
         sel, _ = ex.k12_select(rows, now, ex.k12_load_odds())
-        q["12K"] = sum(1 for p in sel if et(p.get("k12_trigger_utc")) == day)
+        q["12K"] = [{"lane": "12k", "alert_utc": p.get("k12_trigger_utc"), "game": p.get("game"), "bet": p.get("bet")}
+                    for p in sel if et(p.get("k12_trigger_utc")) == day]
     except Exception:
         pass
     try:
-        n = 0
+        out = []
         for line in open("board_move_plays.jsonl"):
             r = json.loads(line)
             # Dec 10: by the FLAG's own time ("utc") - board_utc is when the Board money came, often the day before - and
             # only live-eligible flags: a paused market's flag (Peter, Dec 10: NHL totals) is paper, not a live trigger
             if r.get("status") != "paused_paper" and et(r.get("utc") or r.get("board_utc")) == day:
-                n += 1
-        q["BM1"] = n
+                side = r.get("side") if r.get("market") == "total" else str(r.get("bet") or "").split(" ML")[0]
+                out.append({"lane": "bm1", "alert_utc": r.get("utc"), "game": r.get("game"), "bet": r.get("bet"),
+                            "status": r.get("status"),
+                            "flag_key": f"{r.get('league')}|{r.get('game')}|{'total' if r.get('market') == 'total' else 'side'}|{side}"})
+        q["BM1"] = out
     except (OSError, ValueError):
         pass
     return q
+
+
+def qualifying_today(now):
+    """Qualifying triggers per lane since midnight ET, from the same files the lanes read. Best effort: None = unknown."""
+    return {lane: len(v) for lane, v in qualifying_triggers(now).items()}
+
+
+PLACED_KINDS = ("placed", "rested")
+
+
+def qualifying_outcomes(trigs, decisions, bm1_items, orders):
+    """Dec 18 (Peter: "Correct lane_health so qualified-but-skipped triggers are distinguished from zero qualifying
+    triggers"). REPORTING ONLY. {lane: {"placed": P, "not_placed": S, "no_outcome": U, "top_reason": str|None}}, or
+    {lane: None} where the outcome store that lane needs is unreadable - placed/skipped UNKNOWN, never a zero.
+
+    Same evidence rules as lane_decision_check: the executor's decision line for the trigger (health/lane_decisions.json:
+    placed / rested = placed, anything else = qualified but not placed, with its reason), else an order in the private
+    registry naming the game (placed). BM1: a flag never handed to the bot is not placed (its status is the reason); a
+    to_bot flag is placed when an order carries its flag key, not placed when health/bm1_decisions.json has its line.
+    HR1 is a manual lane with no bot outcome - always unknown. decisions / bm1_items / orders: None = unreadable."""
+    okeys = None if orders is None else [json.dumps(o).lower() for o in orders]
+    by = {}
+    for d in (decisions or {}).values():
+        if isinstance(d, dict):
+            by.setdefault((d.get("lane"), d.get("game")), []).append(d)
+    res = {}
+    for lane, ts in (trigs or {}).items():
+        if ts is None or lane == "HR1":
+            res[lane] = None
+            continue
+        need_dec = lane != "BM1"
+        if okeys is None or (need_dec and decisions is None) or (lane == "BM1" and bm1_items is None):
+            res[lane] = None
+            continue
+        P = S = U = 0
+        why = Counter()
+        for t in ts:
+            g = str(t.get("game") or "").lower()
+            if lane == "BM1":
+                k = str(t.get("flag_key") or "")
+                if t.get("status") != "to_bot":
+                    S += 1
+                    why[f"not handed to the bot: {str(t.get('status') or '?').replace('_', ' ')}"] += 1
+                elif k and any(k.lower() in o for o in okeys):
+                    P += 1
+                elif k in (bm1_items or {}):
+                    S += 1
+                    it = bm1_items[k] or {}
+                    why[f"{it.get('kind')}: {str(it.get('why') or '')[:60]}".rstrip(": ")] += 1
+                else:
+                    U += 1
+                continue
+            ds = by.get((t.get("lane"), t.get("game"))) or []
+            if t.get("lane") != "12k":   # 12K's decision is keyed by the play, not the trigger time - matched on the game
+                ds = [d for d in ds if d.get("alert_utc") == t.get("alert_utc")]
+            if any(d.get("kind") in PLACED_KINDS for d in ds):
+                P += 1
+            elif g and any(g in o for o in okeys):
+                P += 1
+            elif ds:
+                S += 1
+                d = max(ds, key=lambda d: str(d.get("utc") or ""))
+                why[f"{d.get('kind')}: {str(d.get('why') or '')[:60]}".rstrip(": ")] += 1
+            else:
+                U += 1
+        top = why.most_common(1)[0][0] if why else None
+        # public Actions log: counts only - any dollar figure in a stored reason is masked
+        res[lane] = {"placed": P, "not_placed": S, "no_outcome": U,
+                     "top_reason": re.sub(r"\$\s?[\d,]+(?:\.\d+)?", "$-", top) if top else None}
+    return res
+
+
+def qualifying_text(q, oc):
+    """The lane's qualifying phrase. ZERO QUALIFYING TRIGGERS only for a true 0; placed/skipped printed only when known."""
+    if q is None:
+        return "qualifying count unknown"
+    if q == 0:
+        return "ZERO QUALIFYING TRIGGERS today (a real zero)"
+    if not oc:
+        return f"{q} qualifying today: placed/skipped unknown"
+    t = f"{q} qualifying today: {oc['placed']} placed, {oc['not_placed']} qualified but not placed"
+    if oc.get("top_reason"):
+        t += f" (top reason: {oc['top_reason']})"
+    if oc.get("no_outcome"):
+        t += f", {oc['no_outcome']} with no recorded outcome yet"
+    return t
 
 
 BM1_ACT_MIN = 8          # a to_bot flag this old with no executor run completed since it = not acted on

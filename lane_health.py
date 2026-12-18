@@ -460,8 +460,9 @@ def summary(assessed, qualifying, state, now, ev=None):
         q = (qualifying or {}).get(lane)
         lo = lw.tp(((state or {}).get("last_ok") or {}).get(lane))
         if a["state"] == VERIFIED:
-            z = ("ZERO QUALIFYING TRIGGERS today (a real zero)" if q == 0 else
-                 f"{q} qualifying today" if q is not None else "qualifying count unknown")
+            # Dec 18 (Peter): "N qualifying today: P placed, S qualified but not placed (top reason)" where the outcome
+            # store is readable, "placed/skipped unknown" where it is not - never a zero for an unknown
+            z = lw.qualifying_text(q, ((ev or {}).get("qual_outcomes") or {}).get(lane))
             line = f"{lane}: VERIFIED WORKING - {z}"
         elif a["state"] == OFF:
             line = f"{lane}: OFF - {a.get('why_off')} (not monitored as a failure)"
