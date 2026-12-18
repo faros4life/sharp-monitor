@@ -42,7 +42,7 @@ NON_TEAM = fxm.NON_TEAM
 # Bump when any input rule changes - the fixture test, the line rule, the freshness limit, the
 # no-vig conversion or the arithmetic. Reports print it so a figure can always be traced to the
 # basis that produced it.
-BASIS_VERSION = "2026-11-14.1"
+BASIS_VERSION = "2026-12-17.1"   # Dec 17: single fee on alert prices; ProphetX dated schedule; close must follow entry
 BASIS_NOTE = ("Pinnacle verified same-line no-vig close x executable after-fee entry - 1; "
               "exact line only, no half-point conversion; freshness limit applies to both sides")
 
@@ -221,3 +221,75 @@ def pinnacle_no_vig_close(fixture, snap, mkmap, pm, parsed, which_team, two_way,
 
 def stamp():
     return f"CLV basis {BASIS_VERSION}: {BASIS_NOTE}. Fee model {cs.FEE_MODEL}."
+
+
+# ------------------------------------------------------------------ Dec 17 reporting fixes (Peter approved, 8:43 PM)
+# 1. The sharp feed's price_after_fee is ALREADY net of the venue fee (sharp_monitor.net). Certification used to net it
+#    again, so every ProphetX and Kalshi entry carried the fee twice.
+# 2. ProphetX's fee changed. Verified venue records: 2% of net gains charged as wallet rows (exchange_lag.PX_WIN_FEE,
+#    verified exactly) up to the last zero-trade-fee fill 2026-12-07T21:22Z; from the first per-trade fee
+#    2026-12-10T16:14Z, 0.025 x contracts x p x (1-p) on every trade, win or lose (all three trades since match to <1%).
+#    No trades exist between the two, so an alert in that window keeps the earlier schedule (the alert's own price).
+# 3. A close quoted BEFORE the alert is not a close for that entry - rejected.
+PX_PER_TRADE_FROM = "2026-12-10T16:14:07Z"
+PX_PER_TRADE_COEF = 0.025
+CLOSE_GRACE_MIN = 1.0
+
+
+def px_per_trade(raw_dec):
+    p = 1 / float(raw_dec)
+    return 1 / (p * (1 + PX_PER_TRADE_COEF * (1 - p)))
+
+
+def sharp_entry(x, am_to_dec):
+    """(after-fee decimal, None) for a sharp-feed alert, the venue fee applied ONCE; or (None, why)."""
+    book = x.get("book_key") or x.get("book")
+    try:
+        c = cs.canon(book)
+    except Exception:
+        c = str(book or "").lower()
+    raw, paf = tb.num(x.get("price")), tb.num(x.get("price_after_fee"))
+    if c == "prophetx" and raw is not None and str(x.get("alert_utc") or "") >= PX_PER_TRADE_FROM:
+        return px_per_trade(am_to_dec(raw)), None
+    if paf is not None:
+        return am_to_dec(paf), None
+    e = after_fee_from_quote(raw, book, am_to_dec, league=x.get("sport") or x.get("league"))
+    return (e, None) if e is not None else (None, f"price={raw} book={book}")
+
+
+def close_before_entry(x, age_min):
+    """True when the certified close (quoted age_min before the start) predates the alert by more than the grace."""
+    from datetime import datetime, timedelta
+    def t(v):
+        try:
+            return datetime.fromisoformat(str(v).replace("Z", "+00:00"))
+        except Exception:
+            return None
+    st = t(x.get("start_utc") or x.get("commence_time") or x.get("start"))
+    al = t(x.get("alert_utc") or x.get("alerted_utc"))
+    if st is None or al is None or age_min is None:
+        return False
+    return st - timedelta(minutes=float(age_min)) < al - timedelta(minutes=CLOSE_GRACE_MIN)
+
+
+def reconcile_certified(cert, rej, rows_by_id, am_to_dec):
+    """Post-pass over EVERY certified row, fresh or carried forward: drop closes that predate the alert, and restate a
+    sharp row's CLV on the single-fee entry. CLV is restated exactly: close prob = (1 + clv) / old entry. Returns counts."""
+    n = {"close_before_entry": 0, "fee_restated": 0}
+    for i in list(cert):
+        r, x = cert[i], rows_by_id.get(i)
+        if not isinstance(x, dict):
+            continue
+        if close_before_entry(x, r.get("age_min")):
+            rej[i] = f"CLOSE_BEFORE_ENTRY: close quoted {r.get('age_min')} min before the start, before the alert"
+            cert.pop(i)
+            n["close_before_entry"] += 1
+            continue
+        if i.startswith("sharp|") and r.get("entry_dec") and r.get("clv_pct") is not None:
+            e, _w = sharp_entry(x, am_to_dec)
+            if e and abs(e - r["entry_dec"]) > 0.0005:
+                p = (1 + r["clv_pct"] / 100) / r["entry_dec"]
+                cert[i] = dict(r, clv_pct=round(100 * (e * p - 1), 3), entry_dec=round(e, 4),
+                               entry_dec_was=r["entry_dec"], fee_basis="single fee (Dec 17)")
+                n["fee_restated"] += 1
+    return n

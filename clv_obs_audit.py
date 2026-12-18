@@ -203,11 +203,8 @@ def classify(x, src, fxs, alt, allfx, mkmap):
     if src == "liquidity":
         entry, ewhy = cb.after_fee_from_cost(x.get("price"), book, league=lg)
     else:
-        am = tb.num(x.get("price_after_fee"))
-        if am is None:
-            am = tb.num(x.get("price"))
-        entry = cb.after_fee_from_quote(am, book, cl.am_to_dec, league=lg)
-        ewhy = f"price={am} book={book}" if entry is None else None
+        # Dec 17: price_after_fee is already net of the venue fee - applied ONCE (cb.sharp_entry), never again
+        entry, ewhy = cb.sharp_entry(x, cl.am_to_dec)
     if entry is None:
         if ewhy and ("not tradeable" in ewhy or "not in the venue registry" in ewhy):
             return "VENUE_NOT_PRICEABLE", ewhy

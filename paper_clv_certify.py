@@ -153,6 +153,9 @@ def main():
     os.makedirs("paper", exist_ok=True)
     _carried = toa.carry_forward(OUT, cert, rej, est)   # Dec 17: never drop an earlier certified close
     print(f"carried forward from the previous file: {_carried}")
+    _rows = {i: x for i, x, _s, _p in items if isinstance(x, dict)}
+    _fix = cb.reconcile_certified(cert, rej, _rows, cl.am_to_dec)   # Dec 17: also corrects carried rows
+    print(f"reconciled: {_fix}")
     _why = None   # Dec 17: carry_forward makes the write safe with or without the store, so store_guard no longer refuses
     if _why:
         print(_why)
