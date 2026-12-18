@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """Lane watch (Dec 9, Peter items 6-8): every failure class is simulated and must be DETECTED, alert only after two
 checks in a row, and report RECOVERED when it clears. A healthy lane with nothing qualifying must read OK, not UNABLE.
@@ -167,7 +168,11 @@ ck("it lists every book's spread for the trigger team, Pinnacle fair and the v2 
                               "bids at Pinnacle fair on its own")), True)
 ck("no old v1 wording", any(x in m[0][1] for x in ("$12k+", "$200 to win", "yours if you want it")), False)
 _nhl = dict(MISS, league="NHL", game="Boston vs Carolina", side="Carolina", teams=["Boston", "Carolina"])
+# Dec 18: 12K v2 NHL is paper only by default - no note at all (Peter: no notifications for paper-only strategies)
+ck("Dec 18: NHL paper only (default) -> no WAITING note", lw.k12_manual(NOW, {"games": []}, [], [], [], k12_select=lambda rows, now: [_nhl])[0], [])
+os.environ["EXEC_12K_NHL_PAPER"] = "off"   # re-armed NHL: the note's wording is pinned below
 _m2 = lw.k12_manual(NOW, {"games": []}, [], [], [], k12_select=lambda rows, now: [_nhl])[0]
+os.environ.pop("EXEC_12K_NHL_PAPER", None)
 ck("an NHL miss is labelled NHL and says puck line (Dec 12: it said NFL)",
    (_m2[0][0], "puck line" in _m2[0][1], "NFL" in _m2[0][1]), ("12K v2 NHL - WAITING FOR PINNACLE", True, False))
 ck("never repeated for the same trigger", lw.k12_manual(NOW, OD, [], [], k, k12_select=sel)[0], [])

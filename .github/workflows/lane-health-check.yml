@@ -30,4 +30,5 @@ jobs:
           FW_DRY: "1"
           FW_LOOP_MIN: "0"
           FW_STATE: fw_dry/state.json
+          EXEC_12K_NHL_PAPER: ${{ vars.EXEC_12K_NHL_PAPER || 'on' }}   # Dec 18: no 12K NHL notes while NHL is paper only
         run: python -u feed_watch.py
