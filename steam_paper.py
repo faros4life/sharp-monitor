@@ -467,6 +467,11 @@ def main():
                 to_send.append(rec["id"])
             else:
                 rec["notify"] = {"state": "not sent", "why": why_}
+    for r in items.values():      # Dec 18: records written before NFL OVERS existed get its fields (no notes sent)
+        if "nfl_overs" not in r:
+            r["nfl_overs"] = is_nfl_over(r)
+            r["lead_h"] = _lead_h(r)
+            r["window_4_12h"] = r["lead_h"] is not None and 4 <= r["lead_h"] <= 12
     for i, r in items.items():
         grade(r, by_id.get(i), cert)
     summ = summarize(items)
