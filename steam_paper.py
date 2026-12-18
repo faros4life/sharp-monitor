@@ -47,7 +47,15 @@ MAX_ALERT_AGE_MIN = 30       # a manual note older than this is not sent (the li
 MIN_TO_START_MIN = 5
 EXIT25_PATH = "rotation/exit25.json"   # Dec 18: written daily by rotation_lanes.py (25-game exit state per lane)
 EXIT25_MAX_AGE_H = 30                  # older than this -> unknown -> nothing sent (fail closed)
-CHECKPOINTS = (10, 25, 50)             # Dec 18 (Peter): STEAM review checkpoints, settled games per strategy
+CHECKPOINTS = (10, 25, 50)
+# Dec 18, 2:34 PM (Peter): "Build NFL Overs as an independent STEAM strategy immediately, ready for this weekend" - NFL
+# pregame totals OVERS, any venue, the same first-signal-per-game+market rule and both pricing flags; executable after-fee
+# prices, depth and Pinnacle fair captured; the 4-12 h window tracked apart; real-time notes labelled PAPER ONLY; its own
+# live switch, default OFF (no order path exists). Historical record reproduced: 13-5, +35.6% (18 games).
+NFL_OVERS = "NFL OVERS"
+NFL_OVERS_SWITCH = "STEAM_NFL_OVERS_LIVE"
+NFL_OVERS_NOTIFY = "STEAM_NFL_OVERS_NOTIFY"     # default ON (paper notes); "off" silences them
+DEPTH_MAX_AGE_MIN = 90             # Dec 18 (Peter): STEAM review checkpoints, settled games per strategy
 PARENT = "STEAM (reg 6)"
 
 
@@ -75,6 +83,87 @@ def strategy(x):
 
 def sid(x):
     return f"sharp|{x.get('alert_utc')}|{x.get('game')}|{x.get('bet')}|{x.get('book_key')}"
+
+
+def is_nfl_over(x):
+    return (str(x.get("sport") or x.get("league") or "").upper() == "NFL" and (x.get("kind") or x.get("market")) == "tot"
+            and str(x.get("bet") or "").strip().lower().startswith("over"))
+
+
+def _toks(s):
+    import re as _re
+    return {t for t in _re.sub(r"[^a-z0-9 ]", " ", str(s or "").lower()).split() if len(t) > 2}
+
+
+def screen_capture(rec, screen):
+    """Pinnacle no-vig fair and every venue's totals OVER at the moment of recording, from odds_screen.json (refreshed every
+    minute), with each venue's AFTER-FEE price. Returns a dict; 'why' says when the game is not on the screen."""
+    g = None
+    for x in (screen or {}).get("games") or []:
+        if str(x.get("lg") or "").upper() == "NFL" and len(_toks(f"{x.get('away')} {x.get('home')}") & _toks(rec.get("game"))) >= 2:
+            g = x
+            break
+    if not g:
+        return {"why": "game not on the odds screen"}
+    out = {"screen_utc": (screen or {}).get("updated_utc"), "venues": {}}
+    fair = ((g.get("fair") or {}).get("t") or {}).get("Over")
+    out["pinnacle_fair_over"] = {"line": fair[0], "price": fair[1]} if fair else None
+    for b, q in (g.get("books") or {}).items():
+        ov = ((q or {}).get("t") or {}).get("Over")
+        if not ov:
+            continue
+        try:
+            af = cb.after_fee_from_quote(ov[1], b, cl.am_to_dec, league="NFL")
+        except Exception:
+            af = None
+        out["venues"][b] = {"line": ov[0], "price": ov[1], "after_fee_dec": round(af, 4) if af else None}
+    return out
+
+
+def depth_capture(rec, feed, now_dt):
+    """This-side exchange depth from the newest liquidity read of the same NFL game's totals in the last 90 minutes (the
+    Bets Board feed, which carries depth_by_book). None when no recent read exists - never assumed."""
+    best = None
+    for a in feed or []:
+        if str(a.get("league") or a.get("sport") or "").upper() != "NFL" or "total" not in str(a.get("game") or "").lower():
+            continue
+        if len(_toks(a.get("game")) & _toks(rec.get("game"))) < 2:
+            continue
+        t = T(a.get("alerted_utc") or a.get("first_seen_utc"))
+        if not t or (now_dt - t).total_seconds() > DEPTH_MAX_AGE_MIN * 60 or t > now_dt:
+            continue
+        if best is None or t > best[0]:
+            best = (t, a)
+    if not best:
+        return {"why": f"no exchange depth read for this game's total in the last {DEPTH_MAX_AGE_MIN} min"}
+    t, a = best
+    return {"read_utc": t.strftime("%Y-%m-%dT%H:%M:%SZ"), "line": a.get("line"),
+            "this_side_usd": {b: (d or {}).get("this_side") for b, d in (a.get("depth_by_book") or {}).items()}}
+
+
+def notify_nfl_over(rec, ex=None):
+    """PAPER ONLY note (Peter asked for real-time notes for this strategy). Telegram + ntfy pair; never the Manual Alerts
+    chat (nothing to place). The result is stored on the record; a failure is never silent."""
+    sc, dp = rec.get("screen") or {}, rec.get("depth") or {}
+    fair = sc.get("pinnacle_fair_over")
+    best = max(((b, v) for b, v in (sc.get("venues") or {}).items() if v.get("after_fee_dec") and b != "pinnacle"),
+               key=lambda bv: (-(bv[1].get("line") or 0), bv[1]["after_fee_dec"]), default=None)
+    text = (f"PAPER ONLY - NO BET - STEAM NFL OVERS\n{rec['game']}\n{rec['bet']} at {rec.get('venue')}"
+            f" (after fee {rec.get('price_after_fee')})"
+            + (f"\nPinnacle fair: Over {fair['line']:g} {int(fair['price']):+d}" if fair else "\nPinnacle fair: not on screen")
+            + (f"\nBest executable: {best[0]} Over {best[1]['line']:g} {int(best[1]['price']):+d}" if best else "")
+            + (f"\nDepth (this side): " + ", ".join(f"{b} ${v:,.0f}" for b, v in (dp.get('this_side_usd') or {}).items() if v)
+               if dp.get("this_side_usd") else "\nDepth: " + (dp.get("why") or "unknown"))
+            + f"\nLead {rec.get('lead_h')} h" + (" (4-12 h window)" if rec.get("window_4_12h") else "")
+            + (f"\nOther lanes: {rec.get('cross_lane')}" if rec.get("cross_lane") else ""))
+    try:
+        if ex is None:
+            import executor as ex
+        t, n = ex.tg_push("STEAM NFL OVERS - PAPER ONLY", text)
+        return {"telegram": bool(t), "ntfy": bool(n)}
+    except Exception as e:
+        print("STEAM NFL OVERS note NOT DELIVERED")
+        return {"error": str(e)[:80]}
 
 
 def notify_hr(rec, ex=None):
@@ -251,7 +340,14 @@ def record(x, now, rot, conflict):
             "venue_quote_age_s": x.get("book_quote_age_s"), "pin_quote_age_s": x.get("pin_quote_age_s"),
             "alternatives": x.get("prices_at_alert"), "limit": None, "limit_note": "not in the feed - unknown",
             "rotation": rot[0], "rotation_pick": rot[1], "cross_lane_bot_order": conflict,
-            "switch": SWITCH.get(s), "switch_on": on(SWITCH[s]) if s in SWITCH else False, "paper": True}
+            "switch": SWITCH.get(s), "switch_on": on(SWITCH[s]) if s in SWITCH else False, "paper": True,
+            "nfl_overs": is_nfl_over(x), "lead_h": _lead_h(x),
+            "window_4_12h": (lambda h: h is not None and 4 <= h <= 12)(_lead_h(x))}
+
+
+def _lead_h(x):
+    st, al = T(x.get("start_utc")), T(x.get("alert_utc"))
+    return round((st - al).total_seconds() / 3600, 2) if st and al else None
 
 
 def grade(rec, x, cert):
@@ -292,6 +388,15 @@ def summarize(items):
         out[s] = {"all": stats(rs), "rotation_selected": stats([r for r in rs if r["rotation"] == "selected"]),
                   "rotation_excluded": stats([r for r in rs if r["rotation"] != "selected"]),
                   "by_sport": {lg: stats([r for r in rs if r["league"] == lg]) for lg in sorted({r["league"] for r in rs})}}
+    nf = sorted((r for r in items.values() if r.get("first") and r.get("nfl_overs")), key=lambda r: r["alert_utc"])
+    n_set = sum(1 for r in nf if r.get("units") is not None)
+    out.setdefault("_checkpoints", {})[NFL_OVERS] = {"settled": n_set, "reached": [c for c in CHECKPOINTS if n_set >= c],
+                                                     "next": next((c for c in CHECKPOINTS if n_set < c), None)}
+    out[NFL_OVERS] = {"all": stats(nf), "window_4_12h": stats([r for r in nf if r.get("window_4_12h")]),
+                      "outside_4_12h": stats([r for r in nf if not r.get("window_4_12h")]),
+                      "rotation_selected": stats([r for r in nf if r["rotation"] == "selected"]),
+                      "rotation_excluded": stats([r for r in nf if r["rotation"] != "selected"]),
+                      "pending": sum(1 for r in nf if r.get("units") is None)}
     hu = [r for r in first if r["strategy"] == "HR UNDERS"]
     out["HR UNDERS -110 or better"] = {"all": stats([r for r in hu if r["hr_unders_band"] == "-110 or better"])}
     out["HR UNDERS worse than -110"] = {"all": stats([r for r in hu if r["hr_unders_band"] == "worse than -110"])}
@@ -314,10 +419,15 @@ def main():
         cert = {}
     reg, _w = registry.read_json("registry/bot_registry.json")
     bots = bot_games(reg)
+    try:
+        screen = json.load(open("odds_screen.json"))
+    except (OSError, ValueError):
+        screen = None
+    feed = None
     claimed = {r["gm"] for r in items.values() if r.get("first")}
     by_id = {sid(x): x for x in alerts}
     new = {s: 0 for s in STRATS + ("other", "not first")}
-    to_send = []
+    to_send, nfl_send = [], []
     for x in alerts:
         if str(x.get("alert_utc") or "") < FORWARD_FROM or sid(x) in items:
             continue
@@ -332,6 +442,24 @@ def main():
         claimed.add(rec["gm"])
         items[rec["id"]] = rec
         new[rec["strategy"] if rec["first"] else "not first"] += 1
+        if rec["nfl_overs"]:
+            if feed is None:
+                try:
+                    import board_build as bb
+                    feed = bb.load()
+                except Exception:
+                    feed = []
+            rec["screen"] = screen_capture(rec, screen)
+            rec["depth"] = depth_capture(rec, feed, T(now))
+            xl = cross_lane(rec)
+            rec["cross_lane"] = {"same": "duplicate: already held or pushed elsewhere",
+                                 "other": "CONFLICT: the opposite side is held or pushed elsewhere",
+                                 "unreadable": "other lanes' holds unreadable"}.get(xl)
+            rec["live_switch"] = {NFL_OVERS_SWITCH: on(NFL_OVERS_SWITCH)}   # no order path exists
+            if rec["first"] and (os.environ.get(NFL_OVERS_NOTIFY) or "on").strip().lower() != "off" \
+                    and (T(now) - al).total_seconds() <= MAX_ALERT_AGE_MIN * 60:
+                rec["nfl_notify"] = {"state": "claimed", "claimed_utc": now}
+                nfl_send.append(rec["id"])
         if rec["venue"] == "hardrockbet" and rec["first"]:
             ok_, why_ = send_gate(rec, T(now))
             if ok_:
@@ -344,12 +472,19 @@ def main():
     summ = summarize(items)
     doc = {"items": items, "summary": summ, "forward_from": FORWARD_FROM, "updated_utc": now,
            "switches": {SWITCH[s]: on(SWITCH[s]) for s in STRATS} | {BAND_SWITCH: on(BAND_SWITCH),
-                                                                   "STEAM_HR_NOTIFY": on("STEAM_HR_NOTIFY")}}
+                                                                   "STEAM_HR_NOTIFY": on("STEAM_HR_NOTIFY"),
+                                                                   NFL_OVERS_SWITCH: on(NFL_OVERS_SWITCH)}}
     # Dec 18 duplicate protection: the claim is written BEFORE anything is sent. If that write fails nothing is sent
     # (the trigger is new again next run); once it succeeds the id is in the store and no later run can send it again.
     if not registry.put_json(STORE, doc, "STEAM paper"):
         print("STEAM PAPER: store write FAILED - nothing sent, retried next run")
         return 1
+    if nfl_send:
+        for i in nfl_send:
+            items[i]["nfl_notify"] = dict(items[i]["nfl_notify"], state="sent", result=notify_nfl_over(items[i]))
+        if not registry.put_json(STORE, doc, "STEAM paper"):
+            print("STEAM PAPER: NFL Overs delivery results not saved (claims are saved; nothing will be re-sent)")
+        print(f"STEAM NFL OVERS paper notes: {len(nfl_send)} sent")
     if to_send:
         for i in to_send:
             items[i]["notify"] = dict(items[i]["notify"], state="sent", result=notify_hr(items[i]))
@@ -359,7 +494,7 @@ def main():
               f"{sum(1 for i in to_send if (items[i]['notify'].get('result') or {}).get('manual'))}")
     print("STEAM PAPER (paper only, all live switches " + ("OFF" if not any(doc["switches"].values()) else "SEE STORE")
           + f"): {len(items)} triggers recorded; new this run " + ", ".join(f"{k} {v}" for k, v in new.items() if v))
-    for s in STRATS:
+    for s in STRATS + (NFL_OVERS,):
         a = summ[s]["all"]
         cp = summ["_checkpoints"][s]
         print(f"  {s}: graded {a['n']}" + (f", {a['W']}-{a['L']}, ROI {a['roi']}%" if a["n"] else "")
