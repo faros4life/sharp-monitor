@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 17, 10:40 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 57.
+Updated Thu Dec 17, 10:47 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 57.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 17 10:00PM | NBA | Sacramento Kings @ New Orleans Pelicans | moneyline: NOP (0) | novig | $27k | -285 | ✅ kalshi |  | -0.5c |  | pending |
+| Dec 17 10:00PM | NBA | Sacramento Kings @ New Orleans Pelicans | moneyline: NOP (0) | novig | $27k | -285 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 17 9:06PM | NBA | Houston vs Memphis | moneyline: Houston | kalshi | $61k | -156 | ✅ novig |  | +1.0c |  | pending |
 | Dec 17 8:46PM | NBA | Phoenix vs Milwaukee | moneyline: Phoenix | kalshi | $48k | -233 |  |  | +0.0c |  | pending |
 | Dec 17 8:35PM | NBA | Sacramento vs New Orleans | moneyline: New Orleans | kalshi | $63k | -300 | ✅ novig |  | -1.0c |  | pending |
