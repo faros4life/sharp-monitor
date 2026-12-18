@@ -107,6 +107,13 @@ try:
     alerts.append(A("Denver Broncos @ Kansas City Chiefs", "Over 41.5 (-110)", "novig", -110, 9, 1))
     json.dump({"alerts": alerts}, open("alerts.json", "w"))
     sp.main(); assert len(sent) == 3 and "CONFLICT" in sent[-1][1], sent[-1]
+    # records stored before NFL OVERS existed are classified on the next run, without a note
+    old = {"id": "sharp|x", "gm": "old|x|tot", "game": "A @ B", "league": "NFL", "market": "tot", "bet": "Over 40.5 (-110)", "first": True, "strategy": "other",
+           "rotation": "excluded", "alert_utc": iso(now - timedelta(hours=20)), "start_utc": iso(now - timedelta(hours=14))}
+    store[sp.STORE]["items"]["sharp|x"] = old
+    n0 = len(sent); sp.main()
+    r = store[sp.STORE]["items"]["sharp|x"]
+    assert r["nfl_overs"] is True and r["window_4_12h"] is True and len(sent) == n0
 finally:
     os.chdir(cwd)
 print("test_steam_nfl_overs: OK")
