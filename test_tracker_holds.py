@@ -22,14 +22,16 @@ OPEN = ("2026-12-01,2026-12-06 13:00,NFL,Jacksonville Jaguars @ Chicago Bears,Ja
         "2026-12-01,2026-12-07 20:15,NFL,Dallas Cowboys @ Seattle Seahawks,Dallas Cowboys +7,Hard Rock,-110,1,2,Street Value,PENDING,,,x\n"
         "2026-12-05,2026-12-05 20:00,NCAAF,UCLA Bruins @ Indiana Hoosiers,Over 38.5,ProphetX,-110,1,2,HR1,PENDING,,,x\n"
         "2026-12-05,2026-12-05 20:00,NCAAF,UCLA Bruins @ Indiana Hoosiers,Over 38.5,ProphetX,-110,1,2,HR1,PENDING,,,x\n"
-        "2026-12-01,2026-12-06 16:05,NFL,Arizona Cardinals @ LA Rams,Arizona Cardinals +9.5,Hard Rock,-110,1,2,SV,VOID,,,x\n")
+        "2026-12-01,2026-12-06 16:05,NFL,Arizona Cardinals @ LA Rams,Arizona Cardinals +9.5,Hard Rock,-110,1,2,SV,VOID,,,x\n"
+        "2026-12-17,2026-12-17 20:15,NFL,San Francisco 49ers @ LA Chargers,San Francisco 49ers -1,Novig,-110,1,2,Street Value,,,,x\n")
 BODY = "Full bet tracker export ... open rows are status PENDING.\n\n" + HDR + SETTLED + OPEN
 
 # 1 the export parse: PENDING only, de-duplicated, no stakes copied
 rows, n = th.pending(BODY)
-ck("export: total rows counted", n, 30)
-ck("export: PENDING only, duplicate row once, VOID dropped", len(rows), 3)
-ck("export: no stake / price / payout copied", sorted(rows[0]), ["bet", "book", "event_et", "game", "placed", "sport"])
+ck("export: total rows counted", n, 31)
+ck("export: open rows (PENDING or BLANK status), duplicate row once, VOID dropped", len(rows), 4)
+ck("Dec 18: a blank-status row is an open bet", [r["status"] for r in rows if "49ers" in r["game"]], ["BLANK"])
+ck("export: no stake / price / payout copied", sorted(rows[0]), ["bet", "book", "event_et", "game", "placed", "sport", "status"])
 for bad, why in (("no header here", "no tracker header"), (HDR + OPEN, "truncated")):
     try:
         th.pending(bad)
@@ -39,7 +41,7 @@ for bad, why in (("no header here", "no tracker header"), (HDR + OPEN, "truncate
 
 # 2 positions shape + the team/date conflict check every lane runs
 pos = positions.tracker_rows_to_positions(rows)
-ck("positions: spread, spread, total", [p["mtype"] for p in pos], ["spread", "spread", "total"])
+ck("positions: spread, spread, total", [p["mtype"] for p in pos], ["spread", "spread", "total", "spread"])
 H = {"tracker": pos}
 JAX, CHI = "Jacksonville Jaguars", "Chicago Bears"
 for game, teams in (("Jacksonville Jaguars @ Chicago Bears", (JAX, CHI)),
@@ -68,7 +70,7 @@ ck("reader: unreadable file -> None (fail closed)", positions.tracker_positions(
 # Dec 12: the reader also reads holds/claude_open.json (Claude's tracker, a union) - this stub answers Muse's path only
 registry.read_json = lambda path, timeout=15: (({"export_sent_utc": "2026-12-06T00:28:03Z", "rows": rows}, None)
                                                if path == positions.TRACKER_PATH else (None, "HTTP 404"))
-ck("reader: rows -> positions", len(positions.tracker_positions() or []), 3)
+ck("reader: rows -> positions", len(positions.tracker_positions() or []), 4)
 registry.read_json = lambda path, timeout=15: ({"export_sent_utc": "2026-12-06T00:28:03Z"}, None)
 ck("reader: a file with no rows list is unreadable, not empty", positions.tracker_positions(), None)
 registry.read_json = real

@@ -254,6 +254,9 @@ def t_send_private_public_log_carries_no_figures_or_token():
         def sendmail(self, frm, to, body):
             sent.append(body)
     orig = smtplib.SMTP_SSL
+    import recon_gate
+    _g = recon_gate.gate
+    recon_gate.gate = lambda *a, **k: (True, [], [])   # Dec 18: reconciled tracker (the gate has its own test)
     smtplib.SMTP_SSL = lambda host, port, timeout=0: SV()
     os.environ["GMAIL_ADDRESS"], os.environ["GMAIL_APP_PASSWORD"] = "bets@example.com", "PASSWORD123"
     os.environ["EMAIL_TO"] = "peter@example.com"
@@ -266,6 +269,7 @@ def t_send_private_public_log_carries_no_figures_or_token():
             bad = m.send_private(text, csvr)
     finally:
         smtplib.SMTP_SSL = orig
+        recon_gate.gate = _g
         for v in ("GMAIL_ADDRESS", "GMAIL_APP_PASSWORD", "EMAIL_TO"):
             os.environ.pop(v, None)
     log = out.getvalue()
