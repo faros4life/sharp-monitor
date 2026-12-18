@@ -182,8 +182,10 @@ def fetch_runs(repo, wf, n=12):
 
 # Dec 17: these run on every deadman completion and do work only when due (backstop_due.py). A pass whose work job was
 # skipped is not a run at all for this watch - it would otherwise count as a success and shrink the learned gap.
-GATED = {"executed-clv.yml", "pin-early-forward.yml", "lane-decision-check.yml"}
-EXPECTED_GAP_H = {"executed-clv.yml": 24, "pin-early-forward.yml": 24, "lane-decision-check.yml": 2}   # their crons
+GATED = {"executed-clv.yml", "pin-early-forward.yml", "lane-decision-check.yml", "research-scorecard.yml",
+         "odds-minutes-store.yml"}   # Dec 18: the last two are gated the same way
+EXPECTED_GAP_H = {"executed-clv.yml": 24, "pin-early-forward.yml": 24, "lane-decision-check.yml": 2,
+                  "research-scorecard.yml": 24, "odds-minutes-store.yml": 24}   # their crons
 
 
 def drop_gate_only(repo, runs, env=None):

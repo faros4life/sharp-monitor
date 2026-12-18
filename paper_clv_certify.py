@@ -122,6 +122,15 @@ def certify(items, classify):
     return cert, est, rej
 
 
+HISTORY = "clv/alerts_history.json"
+
+
+def history_rows(path=HISTORY):
+    """Dec 18: sharp alerts from before alerts.json's rolling window (recovered from git history). Without them the
+    Dec 17 post-pass never saw 410 carried certified rows (Oct 12 - Nov 3): double fee and close-before-entry unchecked."""
+    return {sharp_id(x): x for x in oa.load(path) if isinstance(x, dict)}
+
+
 def gather(sharp, liq, lanes, feed):
     items = [(sharp_id(x), x, "sharp", None) for x in sharp
              if isinstance(x, dict) and x.get("result") in ("W", "L", "P")]
@@ -154,6 +163,10 @@ def main():
     _carried = toa.carry_forward(OUT, cert, rej, est)   # Dec 17: never drop an earlier certified close
     print(f"carried forward from the previous file: {_carried}")
     _rows = {i: x for i, x, _s, _p in items if isinstance(x, dict)}
+    _hist = history_rows()
+    for i, x in _hist.items():          # Dec 18: carried rows whose alerts have left alerts.json's window
+        _rows.setdefault(i, x)
+    print(f"history alerts available to the post-pass: {len(_hist)}")
     _fix = cb.reconcile_certified(cert, rej, _rows, cl.am_to_dec)   # Dec 17: also corrects carried rows
     print(f"reconciled: {_fix}")
     _why = None   # Dec 17: carry_forward makes the write safe with or without the store, so store_guard no longer refuses

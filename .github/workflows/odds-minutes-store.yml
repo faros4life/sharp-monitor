@@ -7,18 +7,35 @@ name: odds-minutes-store
 on:
   schedule:
     - cron: "23 9 * * *"     # 4:23 AM ET, off-peak
+  workflow_run:            # Dec 18 backstop: the cron skipped Dec 18 entirely and fired at 15:53 UTC on Dec 17, so the
+    workflows: ["executor-dry-run"]   # forward graders read a day-old archive. Same gate as pin-early-forward.
+    types: [completed]
   workflow_dispatch:
 
 permissions:
   contents: write   # the encrypted backup release of this repo
-  actions: read     # read the odds artifacts
+  actions: read     # read the odds artifacts; the backstop gate reads this workflow's own run list
 
 concurrency:
   group: odds-minutes-store
   cancel-in-progress: false
 
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      due: ${{ steps.g.outputs.due }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: g
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_run" ]; then python3 backstop_due.py odds-minutes-store.yml 9; else echo "due=true" >> "$GITHUB_OUTPUT"; fi
   store:
+    needs: gate
+    if: needs.gate.outputs.due == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
