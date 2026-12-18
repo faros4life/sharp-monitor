@@ -40,6 +40,8 @@ jobs:
           STEAM_PX_SPREADS_LIVE: ${{ vars.STEAM_PX_SPREADS_LIVE || 'off' }}
           STEAM_HR_UNDERS_110_LIVE: ${{ vars.STEAM_HR_UNDERS_110_LIVE || 'off' }}   # Dec 18: -110 or better only
           STEAM_HR_NOTIFY: ${{ vars.STEAM_HR_NOTIFY || 'off' }}
+          STEAM_NFL_OVERS_LIVE: ${{ vars.STEAM_NFL_OVERS_LIVE || 'off' }}   # Dec 18: NFL Overs live switch - no order path; OFF
+          STEAM_NFL_OVERS_NOTIFY: ${{ vars.STEAM_NFL_OVERS_NOTIFY || 'on' }}   # Dec 18: PAPER ONLY notes (Peter asked)
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TELEGRAM_MANUAL_CHAT_ID: ${{ secrets.TELEGRAM_MANUAL_CHAT_ID }}   # Dec 18: manual plays -> Manual Alerts chat
