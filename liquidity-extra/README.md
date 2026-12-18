@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 18, 12:50 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 16.
+Updated Fri Dec 18, 1:00 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 17.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 18 1:00PM | NCAAB | New Mexico vs UC Irvine | moneyline: New Mexico | kalshi | $26k | -186 |  |  | +0.0c |  | pending |
 | Dec 18 9:30AM | NCAAB | Pepperdine vs Montana | moneyline: Pepperdine | kalshi | $29k | -156 | ✅ novig |  | -2.0c |  | pending |
 | Dec 18 2:40AM | NCAAB | Colorado St. vs Nevada | moneyline: Nevada | kalshi | $35k | -194 |  |  | +1.0c | yes | pending |
 | Dec 18 1:20AM | NCAAB | Loyola Chicago vs Florida Atlantic | moneyline: Loyola Chicago | kalshi | $27k | -138 |  |  | -2.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 8 2:30AM | NCAAB | Illinois vs Minnesota | moneyline: Illinois | kalshi | $28k | -567 | ✅ novig |  | +1.0c | yes | W |
 | Dec 8 2:30AM | NCAAB | Boston University vs Saint Joseph's | moneyline: Saint Joseph's | kalshi | $36k | -400 |  |  | +2.0c | yes | W |
 | Dec 8 2:30AM | NCAAB | Belmont vs UAB | moneyline: UAB | kalshi | $33k | -223 |  |  | +5.0c | yes | L |
-| Dec 8 1:30AM | NCAAB | USC vs San Diego | moneyline: USC | kalshi | $26k | -567 |  |  | +0.0c |  | W |
