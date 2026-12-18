@@ -1,7 +1,9 @@
 name: px-price-format-check
 
 on:
-  workflow_dispatch:   # manual, READ-ONLY: production + sandbox ProphetX market-data price format (never orders)
+  schedule:
+    - cron: "41 13 * * *"   # Dec 18 (Peter: "GO on the read-only daily price-format health check"), daily 8:41 AM ET
+  workflow_dispatch:   # READ-ONLY: production ProphetX market-data price format (never orders, trades or balances)
 
 permissions:
   contents: read
@@ -22,4 +24,7 @@ jobs:
           PX_SANDBOX_BASE: "https://api.sandbox.prophetx.dev/partner"
           PX_SANDBOX_ACCESS_KEY: ${{ secrets.PX_SANDBOX_ACCESS_KEY }}
           PX_SANDBOX_SECRET_KEY: ${{ secrets.PX_SANDBOX_SECRET_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}                 # alert only if production's format CHANGED
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python -u px_price_format_check.py
