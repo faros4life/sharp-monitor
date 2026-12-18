@@ -28,6 +28,89 @@ ORDER = (os.environ.get("FILL_ORDER", "") or "newest").lower()   # Nov 2 18:01 (
 MERGE = [d for d in (os.environ.get("FILL_MERGE", "") or "").split(",") if d]   # extra restored cache dirs folded in first
 
 
+NCAAB_FX = "_ncaab_fixtures.json"   # in the cache dir; a leading "_" keeps it out of eviction and permanent storage
+NCAAB_TID = 648                     # verified Nov 16 (ncaab_fx_topup.py)
+NCAAB_FX_EVERY_H = float(os.environ.get("NCAAB_FX_EVERY_H", "") or "20")
+
+
+def ncaab_daily(st, now, call=None):
+    """Load the stored NCAAB fixture list into st; at most one billable fixtures call per NCAAB_FX_EVERY_H. Returns
+    'called' / 'cooldown' / 'refused'. Prints the decision (counts only)."""
+    p = os.path.join(hc.DIR, NCAAB_FX)
+    try:
+        saved = json.load(open(p))
+    except Exception:
+        saved = {"fixtures": {}, "last_call_utc": None, "calls": []}
+    for fid, f in (saved.get("fixtures") or {}).items():
+        st.setdefault("fixtures", {}).setdefault(fid, f)
+    last = cl.tp(saved.get("last_call_utc"))
+    if last and (now - last).total_seconds() < NCAAB_FX_EVERY_H * 3600:
+        print(f"cache fill: NCAAB fixtures - no call ({(now - last).total_seconds() / 3600:.1f} h since the last one); "
+              f"{len(saved.get('fixtures') or {})} stored", flush=True)
+        return "cooldown"
+    st["ncaab_tid"] = NCAAB_TID
+    lo, hi = (now - timedelta(days=2)).astimezone(ET), (now + timedelta(days=2)).astimezone(ET)
+    before = {k for k, f in (st.get("fixtures") or {}).items() if f.get("lg") == "NCAAB"}
+    ok = (call or cl.refresh_fixtures)(st, now, "NCAAB", lo, hi)
+    for line in getattr(cl, "FX_LOG", [])[-3:]:
+        print("cache fill: " + line, flush=True)
+    if not ok:
+        print("cache fill: NCAAB fixtures call refused or failed - nothing billed is assumed; retried next run", flush=True)
+        return "refused"
+    got = {k: f for k, f in (st.get("fixtures") or {}).items() if f.get("lg") == "NCAAB"}
+    saved["fixtures"] = {**(saved.get("fixtures") or {}), **got}
+    saved["last_call_utc"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    saved["calls"] = (saved.get("calls") or [])[-60:] + [saved["last_call_utc"]]
+    os.makedirs(hc.DIR, exist_ok=True)
+    json.dump(saved, open(p, "w"))
+    print(f"cache fill: NCAAB fixtures - 1 billable call, {len(set(got) - before)} new, {len(saved['fixtures'])} stored; "
+          f"calls in the last 30 days {sum(1 for c in saved['calls'] if (now - cl.tp(c)).days < 30)}", flush=True)
+    return "called"
+
+
+def ncaab_early_coverage(st, now):
+    """Dec 18 (Peter: "Verify actual pre-24-hour Pinnacle coverage before expanding"): of the finished NCAAB games in the
+    cache, how many have Pinnacle TOTALS ticks at 2+ distinct times more than 24 h before the start (the #5 rule's
+    'early' requirement). Counts only."""
+    try:
+        mk = json.load(open(os.path.join("clv", "markets.json")))["m"]
+        tot = {k for k, v in mk.items() if v[1] == "totals"}
+    except Exception:
+        tot = None
+    n = early = 0
+    for fid, f in (st.get("fixtures") or {}).items():
+        s = cl.tp(f.get("start"))
+        if f.get("lg") != "NCAAB" or not s or s > now - hc.FINAL_AFTER:
+            continue
+        p = os.path.join(hc.DIR, f"{fid}__pinnacle.json.gz")
+        if not os.path.exists(p):
+            continue
+        n += 1
+        try:
+            import gzip
+            with gzip.open(p, "rt") as fh:
+                d = json.load(fh)
+        except Exception:
+            continue
+        ts = set()
+        for mid, m in ((d or {}).get("markets") or {}).items():
+            if tot is not None and str(mid) not in tot:
+                continue
+            for o in ((m or {}).get("outcomes") or {}).values():
+                for ticks in ((o or {}).get("players") or {}).values():
+                    for t in ticks or []:
+                        c = cl.tp((t or {}).get("createdAt"))
+                        if c and c.tzinfo is None:
+                            c = c.replace(tzinfo=timezone.utc)
+                        if c and (s - c).total_seconds() > 24 * 3600:
+                            ts.add(c.strftime("%Y-%m-%dT%H:%M"))
+        if len(ts) >= 2:
+            early += 1
+    print(f"cache fill: NCAAB early-totals coverage - finished games with Pinnacle stored {n}, with 2+ Pinnacle totals "
+          f"ticks more than 24 h before the start {early}", flush=True)
+    return n, early
+
+
 def main():
     now = datetime.now(timezone.utc)
     if not cl.KEY:
@@ -62,11 +145,17 @@ def main():
     else:
         for lg in LEAGUES:
             cl.refresh_fixtures(st, now, lg, (FILL_FROM - timedelta(days=1)).astimezone(ET), (now + timedelta(days=1)).astimezone(ET))
-    # Nov 6 (Peter): NCAAB is not in the other jobs' lists, so it always takes its own fixtures call (paid key, at most every
-    # 6 h). Only games with a Top 100 team are kept; no ratings file -> no NCAAB at all.
+    # Nov 6 (Peter): NCAAB is not in the other jobs' lists, so it takes its own fixtures call. Only games with a Top 100
+    # team are kept; no ratings file -> no NCAAB at all.
+    # Dec 18 (Peter: "Approve approximately 30 paid fixture-list calls per month for NCAAB early totals, subject to
+    # existing account allowances and no subscription upgrade"). Until now every NCAAB call was refused by the credit
+    # gate (this workflow could not take a reservation: contents: read), so NCAAB had 0 fixtures since Nov 9. Now: ONE
+    # billable /fixtures call per ~day (NCAAB_FX_EVERY_H, default 20), a 5-day window around today, tournament 648 (the
+    # verified NCAAB id - no /tournaments call), still through the credit gate (fails closed at the account's own
+    # limit). The fixture list persists in the cache (NCAAB_FX), so each day's call only adds the new days.
     top = t100.load()
     if top:
-        cl.refresh_fixtures(st, now, "NCAAB", (FILL_FROM - timedelta(days=1)).astimezone(ET), (now + timedelta(days=1)).astimezone(ET))
+        ncaab_daily(st, now)
     fx_all = st.get("fixtures") or {}
     n_cbb = sum(1 for f in fx_all.values() if f.get("lg") == "NCAAB")
     for fid in [k for k, f in fx_all.items() if f.get("lg") == "NCAAB" and not t100.game_in([f.get("p1"), f.get("p2")], top)]:
@@ -115,12 +204,32 @@ def main():
             done += 1
         if i % 25 == 0:   # progress (counts only) so a long fill can be read while it runs
             print(f"cache fill progress: {i} of {min(len(todo), MAX_GAMES)} games, errors {errs} {codes}, spacing {cl.HIST_GAP[0]:.1f}s", flush=True)
+    ncaab_early_coverage(st, now)
+    # Dec 18 (Peter: "address the 8 GB cache limit. Preserve existing research history and establish durable archival
+    # storage"): every finished file goes to PERMANENT storage first (frstore.py: private release fr-history + encrypted
+    # backup in this repo; releases never expire). The eviction below runs only when that save succeeded, so a game
+    # leaving this Actions cache is never lost. FRSTORE=off skips both (old behaviour: nothing is evicted then either).
+    archived = False
+    if (os.environ.get("FRSTORE", "") or "on").lower() == "on":
+        try:
+            import frstore
+            frstore.DIR = hc.DIR
+            # its OWN releases: fr-history holds the fair replay's THINNED copies under the same file names, and a
+            # shared manifest could keep a thinned copy in place of a full one
+            frstore.PRIMARY = ("faros4life/novig-runner", "hcache-history")
+            frstore.BACKUP = ("faros4life/sharp-monitor", "hcache-history-backup")
+            frstore.save("hcache-fill")
+            archived = True
+        except Exception as ex:
+            print(f"cache fill: permanent-storage save FAILED ({type(ex).__name__}) - nothing evicted this run", flush=True)
     # Nov 4 (Peter: "before we get to full memory leave room - delete the oldest games and keep the newest"): GitHub keeps at
     # most 10 GB of caches, so cap this one at CAP_GB (default 8). Over the cap, whole OLDEST games (by listed start, then
     # file age for games not in the list) are deleted until it fits. Counts only in the log.
-    cap = float(os.environ.get("CAP_GB", "") or "8") * 1e9
-    if os.path.isdir(hc.DIR):
-        files = [os.path.join(hc.DIR, x) for x in os.listdir(hc.DIR)]
+    # Dec 18: 6 GB (was 8). An 8 GB restore plus its archive left the runner too little disk (run 50252720572 lost its
+    # runner mid-download); the evicted games stay in permanent storage.
+    cap = float(os.environ.get("CAP_GB", "") or "6") * 1e9
+    if os.path.isdir(hc.DIR) and archived:
+        files = [os.path.join(hc.DIR, x) for x in os.listdir(hc.DIR) if not x.startswith("_")]
         total = sum(os.path.getsize(p) for p in files)
         if total > cap:
             starts = {fid: cl.tp(f.get("start")) for fid, f in (st.get("fixtures") or {}).items()}

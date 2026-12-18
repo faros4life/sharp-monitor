@@ -2,7 +2,9 @@ name: hcache-fill
 
 # Fills the shared OddsPapi history cache (private Actions cache, never committed) with every finished NBA/NFL/NCAAF/NHL
 # game since Oct 12 for Pinnacle, the exchanges and Hard Rock, so models and tests run from disk. Started daily by tick.py;
-# dispatch to work through the backlog. Free history calls (plus 4 billable /fixtures). The log prints counts only.
+# dispatch to work through the backlog. Free history calls, plus (Dec 18) ONE billable NCAAB /fixtures call a day through
+# the credit gate. Every finished file is saved to permanent storage (frstore, release hcache-history) before the 6 GB
+# Actions-cache cap evicts anything. The log prints counts only.
 # Nov 2 (Peter: faster): order = newest | oldest (a 2nd fill can work the other end); merge_a / merge_b = earlier fill run
 # ids whose caches are folded in first; the cache is saved even if the run is stopped or times out.
 on:
@@ -15,7 +17,8 @@ on:
       budget_min: {required: false, type: string, default: "60"}   # Nov 4 (Peter): save every hour; 10 for a quick save test
 
 permissions:
-  contents: read
+  contents: write  # Dec 18 (Peter approved ~30 NCAAB fixture calls a month): the credit gate takes its reservation by git
+                   # push, and permanent storage writes its encrypted backup release here
   actions: write   # Nov 4: start the next batch when this one stopped at its time budget
 
 concurrency:
@@ -64,7 +67,11 @@ jobs:
           FILL_BUDGET_MIN: ${{ inputs.budget_min || '60' }}
           FILL_ORDER: ${{ inputs.order }}
           FILL_MERGE: hcache_a,hcache_b
-        run: python -u hcache_fill.py
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}   # Dec 18: permanent storage (private release hcache-history)
+          GH_TOKEN: ${{ github.token }}                   # Dec 18: its encrypted backup release in this repo
+        run: |
+          df -h . | tail -1   # Dec 18: runner disk before the fill (run 50252720572 lost its runner)
+          python -u hcache_fill.py
       - name: Save the cache even if the run is stopped or times out
         # Nov 3 20:05: only when the shared cache was really restored - a failed restore once saved an EMPTY newest cache
         if: always() && steps.restore.outputs.cache-matched-key != ''
