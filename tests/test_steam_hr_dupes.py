@@ -34,8 +34,15 @@ class Ex:
     def tg_push(t, x): return True, True
 sys.modules["registry"] = Reg
 sys.modules["executor"] = Ex
+import types
+xl = {"state": None}
+sp.cross_lane = lambda rec: xl["state"]          # the cross-lane check has its own tests; here: the end-to-end path
 d = tempfile.mkdtemp(); cwd = os.getcwd(); os.chdir(d)
 os.makedirs("rotation/forward"); os.makedirs("paper")
+json.dump({"date": iso(now)[:10], "saved_utc": iso(now - timedelta(days=1)), "until": "2026-12-21",
+           "hybrid_qualify": ["STEAM (reg 6) - sharp alerts, all graded"]}, open(f"rotation/forward/partial_{iso(now - timedelta(days=1))[:10]}.json", "w"))
+json.dump({"saved_utc": iso(now - timedelta(hours=2)), "lanes": {"STEAM (reg 6) - sharp alerts, all graded": {"exit": False}}},
+          open("rotation/exit25.json", "w"))
 json.dump({"alerts": alerts}, open("alerts.json", "w")); json.dump({"certified": {}}, open("paper/clv_certified.json", "w"))
 sp.FORWARD_FROM = iso(now - timedelta(days=1))
 os.environ.update(STEAM_HR_NOTIFY="on", STEAM_HR_UNDERS_110_LIVE="on")
@@ -48,6 +55,13 @@ try:
     assert it["C @ D"]["notify"] == {"state": "not sent", "why": "price worse than -110"}
     assert sp.main() == 0 and len(sent) == 1, "a re-run never re-sends"
     assert store[sp.STORE]["switches"]["STEAM_HR_UNDERS_110_LIVE"] is True
+    # a new trigger on a game already held elsewhere is recorded, not sent
+    xl["state"] = "same"
+    alerts.append(A("E @ F", "Under 200.5 (-105)", -105))
+    json.dump({"alerts": alerts}, open("alerts.json", "w"))
+    assert sp.main() == 0 and len(sent) == 1
+    it = {r["game"]: r for r in store[sp.STORE]["items"].values()}
+    assert it["E @ F"]["notify"]["why"].startswith("cross-lane duplicate"), it["E @ F"]["notify"]
 finally:
     os.chdir(cwd)
     for k in ("STEAM_HR_NOTIFY", "STEAM_HR_UNDERS_110_LIVE"):

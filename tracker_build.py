@@ -825,7 +825,7 @@ def read_novig():
         except Exception:
             pass
         op.append({"id": f"nv|{p.get('marketId')}|{p.get('outcomeId')}", "book": "Novig", "game": game, "bet": side,
-                   "league": league, "source": "bot" if p.get("wallet") == "sub" else None,
+                   "league": league, "source": "bot" if p.get("wallet") == "sub" else None, "wallet": p.get("wallet"),
                    "stake": round(cost, 2), "to_pay": round(qty, 2), "price": p_to_american(cost / qty) if qty and cost else None})
     se = []
     for r in snap.get("settled") or []:   # Nov 1: Novig's own settled numbers, written by the home PC
@@ -841,6 +841,7 @@ def read_novig():
         se.append({"id": f"nv|{r.get('marketId')}|{r.get('outcomeId')}", "book": "Novig", "game": r.get("game") or "",
                    "bet": r.get("label") or "", "league": lm.N_LEAGUE.get(str(r.get("league") or "").upper().strip()),
                    "source": "bot" if r.get("wallet") == "sub" else None,   # main wallet: the bot ledger decides
+                   "wallet": r.get("wallet"),
                    "stake": round(cost, 2), "to_pay": round(tp_, 2) if tp_ else None,
                    "price": p_to_american(cost / tp_) if tp_ and cost and res in ("W", "L") else None, "result": res,
                    "profit": round(num(r.get("pnl")) if num(r.get("pnl")) is not None else pay - cost, 2),
@@ -1261,6 +1262,11 @@ def ledger_attribution(bets, loader=None):
         return f"ok {len(proven)} row(s) proven bot by order id; {moved} re-attributed from manual this build"
     except Exception as e:
         return f"UNAVAILABLE ({type(e).__name__}) - tags unchanged"
+
+
+def novig_main(b):
+    """Dec 18: a Novig fill from Peter's MAIN wallet (the bot's are in its sub-wallet)."""
+    return b.get("book") == "Novig" and b.get("wallet") == "main"
 
 
 def bot_match(b, keys):
@@ -1899,7 +1905,14 @@ def main():
                 prev.update(price=b.get("price"), to_pay=b["to_pay"],
                             profit=round((b["to_pay"] - b["stake"]) if r == "W" else (-b["stake"] if r == "L" else 0.0), 2))
             continue
-        b["source"] = b.get("source") or ("bot" if bot_match(b, keys) or prev.get("source") == "bot" else "Peter")
+        if novig_main(b):
+            # Dec 18: Peter's own Novig wallet. The bot trades only from its auto-place sub-wallet, every bot order
+            # carrying a clientId (all 160 sub-wallet fills; none of the 194 main-wallet fills). A game+side key match
+            # had tagged 4 of Peter's BM1 manual plays (bot order unfilled -> he bet it by hand) as bot fills. Only the
+            # ledger's order-id join (ledger_attribution, below) can make a main-wallet fill a bot fill.
+            b["source"] = b.get("source") or (prev.get("source") if prev.get("source") not in (None, "bot") else "Peter")
+        else:
+            b["source"] = b.get("source") or ("bot" if bot_match(b, keys) or prev.get("source") == "bot" else "Peter")
         b["first_seen"] = prev.get("first_seen") or iso(now)
         bets[b["id"]] = {**prev, **{k: v for k, v in b.items() if v not in (None, "")}, "open": True}
     # Kalshi settlements carry only a ticker: join them to the open row we saw before (game + bet text)
@@ -1919,8 +1932,11 @@ def main():
                     s = {**{k: v for k, v in old_.items() if k not in ("id", "open")}, **s}
         s["open"] = False
         prev_src = (bets.get(s["id"]) or {}).get("source")
-        s["source"] = s.get("source") or ("bot" if bot_match(s, keys) or prev_src == "bot" else None) or \
-            (prev_src if prev_src and prev_src != "Peter" else None) or "Peter"
+        if novig_main(s):      # Dec 18: see the open-row note above - a key match never makes Peter's wallet a bot fill
+            s["source"] = s.get("source") or (prev_src if prev_src not in (None, "bot", "Peter") else None) or "Peter"
+        else:
+            s["source"] = s.get("source") or ("bot" if bot_match(s, keys) or prev_src == "bot" else None) or \
+                (prev_src if prev_src and prev_src != "Peter" else None) or "Peter"
         bets[s["id"]] = {**(bets.get(s["id"]) or {}), **{k: v for k, v in s.items() if v not in (None, "")}}   # Nov 2: a settlement row
         # without price / payout (Novig losses) no longer wipes the price the open row already had
     # settled bets from earlier days this week need their own ESPN dates (scores shown on every card)
