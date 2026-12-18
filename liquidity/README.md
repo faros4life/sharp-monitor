@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 18, 9:30 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 52.
+Updated Fri Dec 18, 9:33 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 52.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 18 9:30AM | NCAAF | Indiana @ BYU | moneyline: IND (0) | novig | $25k | -111 | ✅ kalshi |  | +0.0c |  | pending |
+| Dec 18 9:33AM | NCAAF | Indiana @ BYU | moneyline: IND (0) | novig | $25k | -111 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 18 8:02AM | NCAAF | Cincinnati vs Alabama: Spread | spread: NOT Alabama wins by over 16.5 points | kalshi | $32k | -104 | ✅ novig |  | +1.0c |  | pending |
 | Dec 18 7:45AM | NCAAF | Indiana at BYU | moneyline: BYU | prophetx | $28k | +109 |  |  | +0.0c | yes | pending |
 | Dec 18 3:15AM | NFL | Seattle vs Philadelphia: Total Points | total: Over 38.5 points | kalshi | $29k | -108 |  |  | +0.0c | yes | pending |
