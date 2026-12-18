@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 18, 12:40 AM ET. This run: 0 new, 0 not confirmed, 6 pending. Open alerts: 7.
+Updated Fri Dec 18, 12:50 AM ET. This run: 6 new, 0 not confirmed, 0 pending. Open alerts: 13.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,12 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 18 12:50AM | NCAAB | William & Mary vs Richmond | moneyline: Richmond | kalshi | $120k | -257 |  | ❌ | +0.0c |  | pending |
+| Dec 18 12:50AM | NCAAB | Northern Iowa vs Southern Illinois | moneyline: Southern Illinois | kalshi | $157k | -317 |  |  | +0.0c |  | pending |
+| Dec 18 12:50AM | NCAAB | Missouri vs Indiana | moneyline: Indiana | kalshi | $158k | -400 |  |  | +0.0c |  | pending |
+| Dec 18 12:50AM | NCAAB | High Point vs LSU | moneyline: LSU | kalshi | $142k | -376 |  |  | +0.0c |  | pending |
+| Dec 18 12:50AM | NCAAB | Grand Canyon vs Florida | moneyline: Florida | kalshi | $169k | -567 | ✅ novig |  | +0.0c |  | pending |
+| Dec 18 12:50AM | NCAAB | Alabama St. vs Air Force | moneyline: Air Force | kalshi | $146k | -376 |  |  | +0.0c |  | pending |
 | Dec 17 7:40PM | NCAAB | Green Bay vs North Dakota | moneyline: North Dakota | kalshi | $59k | -104 |  | ✅ | +1.0c |  | W |
 | Dec 17 6:10PM | NCAAB | Green Bay vs North Dakota | moneyline: Green Bay | kalshi | $32k | -104 |  | ✅ | -2.0c |  | L |
 | Dec 17 9:30AM | NCAAB | Nicholls @ Houston Christian | moneyline: HCU (0) | novig | $36k | -441 | ✅ kalshi |  | -1.0c | yes | W |
@@ -204,9 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 7 10:10PM | NCAAB | Houston vs Alabama | moneyline: Houston | kalshi | $31k | -525 |  |  | +2.0c |  | W |
 | Dec 7 9:20PM | NCAAB | Nebraska vs Penn St. | moneyline: Nebraska | kalshi | $38k | -317 |  |  | +1.0c |  | W |
 | Dec 7 6:30PM | NCAAB | FDU vs Fordham: Point Total | total: Over 144.5 points | kalshi | $42k | +108 |  |  | +19.0c | yes | W |
-| Dec 7 6:10PM | NCAAB | Indiana vs Iowa | moneyline: Iowa | kalshi | $104k | -113 | ✅ novig,prophetx |  | +1.0c |  | L |
-| Dec 7 6:00PM | NCAAB | East Texas A&M @ Lamar | moneyline: LAM (0) | novig | $35k | -525 | ✅ kalshi |  | -0.5c |  | W |
-| Dec 7 12:30PM | NCAAB | Florida Gulf Coast vs Loyola Marymount | moneyline: Loyola Marymount | kalshi | $27k | -285 |  |  | +0.0c |  | W |
-| Dec 7 10:50AM | NCAAB | Indiana vs Iowa | moneyline: Indiana | kalshi | $59k | +108 |  |  | -2.0c |  | W |
-| Dec 7 10:04AM | NCAAB | East Texas A&M vs Lamar | moneyline: Lamar | kalshi | $46k | -567 |  |  | -1.0c |  | W |
-| Dec 6 6:30PM | NCAAB | North Carolina State @ Tennessee | moneyline: TENN (0) | novig | $29k | -194 | ✅ kalshi |  | +0.5c |  | L |
