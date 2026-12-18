@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 17, 8:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 17.
+Updated Thu Dec 17, 8:30 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 16.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 872-489 (-22.13u flat) | rule met: 235-143
+**Record:** 873-489 (-21.88u flat) | rule met: 235-143
 
-**Fade (paper, betting against the print):** 464-837 (+30.35u flat, after fees)
+**Fade (paper, betting against the print):** 464-838 (+29.35u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -16,7 +16,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 17 9:30AM | NCAAB | North Carolina A&T @ Howard | moneyline: HOW (0) | novig | $27k | -277 | ✅ kalshi |  | -0.5c | yes | pending |
 | Dec 17 9:30AM | NCAAB | Illinois State @ Murray State | moneyline: MUR (0) | novig | $30k | -388 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 17 8:20AM | NCAAB | Middle Tennessee vs UAB | moneyline: UAB | kalshi | $34k | -213 |  |  | -1.0c |  | pending |
-| Dec 17 5:10AM | NCAAB | Illinois St. vs Murray St. | moneyline: Murray St. | kalshi | $35k | -400 |  |  | +0.0c |  | pending |
+| Dec 17 5:10AM | NCAAB | Illinois St. vs Murray St. | moneyline: Murray St. | kalshi | $35k | -400 |  |  | +0.0c |  | W |
 | Dec 17 5:10AM | NCAAB | Idaho St. vs UC Davis | moneyline: UC Davis | kalshi | $26k | -213 |  |  | +0.0c |  | pending |
 | Dec 17 1:20AM | NCAAB | Nicholls St. vs Houston Christian | moneyline: Houston Christian | kalshi | $26k | -400 |  |  | +0.0c | yes | pending |
 | Dec 17 1:20AM | NCAAB | North Carolina A&T vs Howard | moneyline: Howard | kalshi | $25k | -257 |  |  | +1.0c | yes | pending |
