@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 18, 10:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 13.
+Updated Fri Dec 18, 11:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 11.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 891-492 (-17.41u flat) | rule met: 243-143
+**Record:** 893-492 (-16.77u flat) | rule met: 245-143
 
-**Fade (paper, betting against the print):** 467-856 (+16.46u flat, after fees)
+**Fade (paper, betting against the print):** 467-858 (+14.46u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -14,8 +14,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 18 6:10PM | NCAAB | Davidson @ Drake | moneyline: DAV (0) | novig | $27k | -160 | ✅ kalshi,prophetx |  | -1.5c |  | W |
 | Dec 18 5:40PM | NCAAB | Rhode Island vs Northeastern | moneyline: Rhode Island | kalshi | $34k | -186 |  |  | -3.0c | yes | pending |
 | Dec 18 5:20PM | NCAAB | Alabama State @ Air Force | moneyline: AFA (0) | novig | $25k | -456 |  |  | +2.5c | yes | pending |
-| Dec 18 4:00PM | NCAAB | High Point @ LSU | moneyline: LSU (0) | novig | $30k | -308 | ✅ kalshi |  | +1.5c | yes | pending |
-| Dec 18 4:00PM | NCAAB | Northern Iowa @ Southern Illinois | moneyline: Southern Illinois (0) | novig | $27k | -317 | ✅ kalshi |  | +0.0c | yes | pending |
+| Dec 18 4:00PM | NCAAB | High Point @ LSU | moneyline: LSU (0) | novig | $30k | -308 | ✅ kalshi |  | +1.5c | yes | W |
+| Dec 18 4:00PM | NCAAB | Northern Iowa @ Southern Illinois | moneyline: Southern Illinois (0) | novig | $27k | -317 | ✅ kalshi |  | +0.0c | yes | W |
 | Dec 18 4:00PM | NCAAB | Missouri @ Indiana | moneyline: IU (0) | novig | $34k | -388 | ✅ kalshi | ❌ | +0.5c | yes | W |
 | Dec 18 4:00PM | NCAAB | Colorado State @ Nevada | moneyline: NEV (0) | novig | $26k | -194 | ✅ kalshi,prophetx |  | +0.0c |  | W |
 | Dec 18 1:00PM | NCAAB | New Mexico vs UC Irvine | moneyline: New Mexico | kalshi | $26k | -186 |  |  | +0.0c | yes | pending |
