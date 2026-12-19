@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 19, 2:20 AM ET. This run: 0 new, 0 not confirmed, 3 pending. Open alerts: 11.
+Updated Sat Dec 19, 2:30 AM ET. This run: 3 new, 0 not confirmed, 0 pending. Open alerts: 14.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,9 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 19 2:30AM | NCAAB | UNC Greensboro vs East Tennessee St. | moneyline: East Tennessee St. | kalshi | $28k | -400 |  |  | +0.0c |  | pending |
+| Dec 19 2:30AM | NCAAB | McNeese vs Northwestern St. | moneyline: McNeese | kalshi | $25k | -355 |  |  | +0.0c |  | pending |
+| Dec 19 2:30AM | NCAAB | Kennesaw St. vs South Florida | moneyline: South Florida | kalshi | $39k | -456 |  |  | +0.0c |  | pending |
 | Dec 19 1:30AM | NCAAB | South Carolina vs Maryland | moneyline: Maryland | kalshi | $25k | -213 |  |  | +0.0c |  | pending |
 | Dec 19 1:00AM | NCAAB | Monmouth vs Penn | moneyline: Penn | kalshi | $28k | -400 |  |  | -1.0c |  | pending |
 | Dec 19 12:50AM | NCAAB | Kansas vs Ohio St. | moneyline: Kansas | kalshi | $31k | -245 | ✅ novig |  | +0.0c |  | pending |
@@ -207,6 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 8 4:00PM | NCAAB | La Salle vs Monmouth | moneyline: La Salle | kalshi | $25k | -100 |  | ✅ | +2.0c |  | W |
 | Dec 8 4:00PM | NCAAB | Bucknell vs UMBC | moneyline: UMBC | kalshi | $31k | -163 |  |  | +1.0c |  | L |
 | Dec 8 1:00PM | NCAAB | Milwaukee vs South Dakota St.: Spread | spread: NOT South Dakota St. wins by over 6.5 points | kalshi | $33k | -127 |  |  | -4.0c |  | L |
-| Dec 8 11:20AM | NCAAB | South Dakota vs Montana | moneyline: Montana | kalshi | $45k | -194 | ✅ novig |  | +2.0c |  | L |
-| Dec 8 10:40AM | NCAAB | Purdue vs Wisconsin | moneyline: Wisconsin | kalshi | $64k | -150 | ✅ novig |  | +0.0c |  | L |
-| Dec 8 10:40AM | NCAAB | North Dakota St. vs Idaho | moneyline: Idaho | kalshi | $45k | -113 |  |  | +1.0c | yes | W |
