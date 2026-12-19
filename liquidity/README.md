@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 19, 6:55 AM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 52.
+Updated Sat Dec 19, 7:00 AM ET. This run: 1 new, 0 not confirmed, 2 pending. Open alerts: 53.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 19 7:00AM | NCAAF | South Dakota @ South Dakota State | moneyline: SDKST (0) | novig | $31k | -400 |  |  | +0.0c |  | pending |
 | Dec 19 6:55AM | NFL | Baltimore Ravens @ Pittsburgh Steelers | spread: BAL +2.5 (-2.5) | novig | $26k | +102 |  |  | +0.0c |  | pending |
 | Dec 19 6:46AM | NHL | St. Louis vs Washington: Spread | spread: NOT Washington wins by over 1.5 goals | kalshi | $28k | -163 | ✅ novig |  | +0.0c |  | pending |
 | Dec 19 6:20AM | NFL | Detroit vs Minnesota: Spread | spread: NOT Minnesota wins by over 4.5 points | kalshi | $83k | -108 |  |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 16 9:42PM | NBA | Atlanta vs Denver | moneyline: Denver | kalshi | $29k | -203 |  |  | -5.0c | yes | L |
 | Dec 16 9:15PM | NBA | Los Angeles Lakers at Minnesota Timberwolves | moneyline: Los Angeles Lakers | prophetx | $42k | -112 | ✅ kalshi,novig | ✅ | +0.0c |  | W |
 | Dec 16 9:00PM | NBA | Los Angeles Lakers @ Minnesota Timberwolves | moneyline: LAL (0) | novig | $42k | -106 | ✅ kalshi,prophetx | ✅ | +1.0c |  | W |
-| Dec 16 9:00PM | NFL | San Francisco 49ers @ Los Angeles Chargers | moneyline: SF (0) | novig | $34k | -567 | ✅ kalshi,prophetx |  | -4.0c | yes | W |
