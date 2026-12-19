@@ -1,4 +1,4 @@
-# Paper splits (updated 2026-12-19T05:05:45Z)
+# Paper splits (updated 2026-12-19T05:15:37Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
@@ -17,9 +17,9 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 | Tier 2 core (paper) | tier | 2026-10-27 | 34-29-0 | +0.11 | +0.002 | -2.79 | CLOSED |
 | Evening sends, ex-Hard Rock | scan | 2026-10-26 | 38-29-0 | +3.88 | +0.058 | -1.91 | OPEN |
 | Muted midday (11 AM-2 PM ET) | scan | 2026-10-26 | 224-193-0 | +6.30 | +0.015 | -0.61 | OPEN |
-| Liquidity totals, no sharp agree | scan | 2026-10-22 | 461-438-0 | +4.23 | +0.005 |  | OPEN |
+| Liquidity totals, no sharp agree | scan | 2026-10-22 | 461-439-0 | +3.23 | +0.004 |  | OPEN |
 | Liquidity vs sharp (oppose) | scan | 2026-10-22 | 371-314-0 | +4.84 | +0.007 |  | CLOSED |
-| Liquidity spreads | scan | 2026-10-22 | 908-857-0 | -48.52 | -0.027 |  | CLOSED (by decision, 2026-10-27) |
+| Liquidity spreads | scan | 2026-10-22 | 909-857-0 | -48.07 | -0.027 |  | CLOSED (by decision, 2026-10-27) |
 | Liquidity overnight (12-5 AM ET) | scan | 2026-10-26 | 293-197-0 | -5.73 | -0.012 |  | CLOSED |
 | Liquidity evening (5-8 PM ET) | scan | 2026-10-26 | 557-468-0 | -28.09 | -0.027 |  | CLOSED |
 | NBA liquidity totals (lane) | scan | 2026-10-28 | 176-152-0 | +17.53 | +0.053 |  | OPEN |
