@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 19, 12:00 PM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 85.
+Updated Sat Dec 19, 12:03 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 85.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -110,7 +110,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 18 5:15PM | NCAAF | South Dakota vs South Dakota St. | moneyline: NOT South Dakota | kalshi | $40k | -400 |  |  | +1.0c |  | pending |
 | Dec 18 5:05PM | NCAAF | Indiana @ BYU | spread: BYU -1.5 (-1.5) | novig | $33k | +106 | ✅ kalshi | ✅ | +2.0c |  | W |
 | Dec 18 4:30PM | NCAAF | Texas Tech vs Miami (FL): Spread | spread: Miami (FL) wins by over 7.5 points | kalshi | $136k | -104 | ✅ novig |  | +0.0c | yes | pending |
-| Dec 18 4:22PM | NCAAF | Texas Tech @ Miami Florida | moneyline: MIA (0) | novig | $49k | -270 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
+| Dec 18 4:22PM | NCAAF | Texas Tech @ Miami Florida | moneyline: MIA (0) | novig | $49k | -270 | ✅ kalshi,prophetx |  | +0.5c | yes | pending |
 | Dec 18 4:13PM | NBA | Houston Rockets @ Memphis Grizzlies | moneyline: HOU (0) | novig | $56k | -194 | ✅ kalshi,prophetx |  | +0.0c | yes | W |
 | Dec 18 4:13PM | NCAAF | Iowa @ Tennessee | moneyline: IOWA (0) | novig | $27k | +174 | ✅ prophetx |  | +0.5c | yes | pending |
 | Dec 18 4:13PM | NHL | Seattle vs Pittsburgh: Spread | spread: NOT Pittsburgh wins by over 1.5 goals | kalshi | $31k | -144 | ✅ novig |  | +1.0c |  | W |
