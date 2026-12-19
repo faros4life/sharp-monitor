@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 19, 12:20 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 28.
+Updated Sat Dec 19, 12:30 PM ET. This run: 0 new, 1 not confirmed, 0 pending. Open alerts: 28.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -13,7 +13,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 19 11:20AM | NCAAB | West Virginia vs Wake Forest | moneyline: West Virginia | kalshi | $64k | -270 | ✅ novig |  | +0.0c |  | pending |
 | Dec 19 11:20AM | NCAAB | Wisconsin vs Auburn | moneyline: Auburn | kalshi | $88k | -270 | ✅ novig |  | +0.0c |  | pending |
 | Dec 19 11:20AM | NCAAB | Western Carolina vs Furman | moneyline: Furman | kalshi | $34k | -213 |  |  | +0.0c |  | pending |
-| Dec 19 11:20AM | NCAAB | UNLV vs SMU | moneyline: SMU | kalshi | $46k | -270 |  |  | +0.0c |  | pending |
+| Dec 19 11:20AM | NCAAB | UNLV vs SMU | moneyline: SMU | kalshi | $46k | -270 |  |  | -1.0c |  | pending |
 | Dec 19 11:20AM | NCAAB | Georgia Tech vs Butler | moneyline: Butler | kalshi | $50k | -335 |  | ❌ | +0.0c |  | pending |
 | Dec 19 11:20AM | NCAAB | Bowling Green vs Akron | moneyline: Akron | kalshi | $33k | -376 | ✅ novig |  | +0.0c |  | pending |
 | Dec 19 11:00AM | NCAAB | Kansas vs Ohio St.: Spread | spread: NOT Kansas wins by over 6.5 points | kalshi | $63k | -113 | ✅ novig |  | +0.0c |  | pending |
