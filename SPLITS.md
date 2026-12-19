@@ -1,4 +1,4 @@
-# Paper splits (updated 2026-12-19T04:20:45Z)
+# Paper splits (updated 2026-12-19T04:15:47Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
@@ -6,14 +6,14 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 |---|---|---|---|---|---|---|---|
 | Phase-1 live filter (paper view) | a-priori | 2026-10-26 | 44-49-0 | -10.98 | -0.118 | -2.16 | CLOSED |
 | Phase-1 control group | control | 2026-10-26 | 125-83-2 | +23.88 | +0.114 | -1.41 | OPEN |
-| Hard Rock-priced, routed | a-priori | 2026-10-26 | 146-133-0 | -2.74 | -0.010 | -1.09 | OPEN |
-| Fade Hard Rock-priced | scan | 2026-10-26 | 146-133-0 | -11.35 | -0.041 | -1.09 | CLOSED |
+| Hard Rock-priced, routed | a-priori | 2026-10-26 | 145-133-0 | -3.57 | -0.013 | -1.06 | OPEN |
+| Fade Hard Rock-priced | scan | 2026-10-26 | 145-133-0 | -10.35 | -0.037 | -1.06 | CLOSED |
 | PM-global-priced, routed | a-priori | 2026-10-26 | 0-0-0 | +0.00 |  |  | OPEN |
-| Unders only | scan | 2026-10-26 | 146-132-4 | -3.18 | -0.011 | -0.80 | OPEN |
-| Combined filter | scan | 2026-10-26 | 167-166-4 | -18.65 | -0.055 | -1.75 | OPEN |
+| Unders only | scan | 2026-10-26 | 146-131-4 | -2.18 | -0.008 | -0.81 | OPEN |
+| Combined filter | scan | 2026-10-26 | 167-165-4 | -17.65 | -0.053 | -1.75 | OPEN |
 | Priced -125 or worse | scan | 2026-10-26 | 27-29-1 | -7.83 | -0.137 | -2.86 | CLOSED |
 | College basketball | scan | 2026-10-26 | 880-760-0 | +14.16 | +0.009 | -1.20 | OPEN |
-| Fade alerts sent 12-24h out | scan | 2026-10-26 | 122-101-0 | -17.02 | -0.076 | -1.32 | CLOSED |
+| Fade alerts sent 12-24h out | scan | 2026-10-26 | 121-101-0 | -16.02 | -0.072 | -1.29 | CLOSED |
 | Tier 2 core (paper) | tier | 2026-10-27 | 34-29-0 | +0.11 | +0.002 | -2.79 | CLOSED |
 | Evening sends, ex-Hard Rock | scan | 2026-10-26 | 38-29-0 | +3.88 | +0.058 | -1.91 | OPEN |
 | Muted midday (11 AM-2 PM ET) | scan | 2026-10-26 | 224-192-0 | +7.30 | +0.018 | -0.62 | OPEN |
