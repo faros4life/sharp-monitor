@@ -2,66 +2,6 @@
  "note": "PAPER ONLY (Oct 25; persistence added Oct 26): opposite sides of the same game/market/line on two different exchanges whose combined cost after fees is under $1 (Kalshi/Novig/ProphetX; Polymarket here is the global book, excluded). edge_pct = locked profit per $ staked at first sight; max/last_edge_pct while open. size_est = smaller leg's near-price depth (UPPER BOUND). first/last_seen_utc, scans_seen, lifetime_min = how long the gap stayed open (scan-interval resolution; a 1-scan gap may be a feed artifact). scan_sec = seconds from run start to this save, the most the two legs' reads can be apart. Measurement only: never alerted, never bet.",
  "gaps": [
   {
-   "seen_utc": "2026-12-05T15:50:23Z",
-   "league": "NCAAB",
-   "game": "Omaha @ Lindenwood",
-   "market": "total",
-   "line": 146.5,
-   "edge_pct": 0.78,
-   "total_cost": 0.9923,
-   "size_est": 650,
-   "legs": [
-    {
-     "book": "novig",
-     "side": "Under 146.5 (146.5)",
-     "price": 0.52,
-     "cost_after_fee": 0.52
-    },
-    {
-     "book": "prophetx",
-     "side": "over 146.5 (146.5)",
-     "price": 0.4673,
-     "cost_after_fee": 0.4723
-    }
-   ],
-   "first_seen_utc": "2026-12-05T15:50:23Z",
-   "last_seen_utc": "2026-12-05T15:50:23Z",
-   "scans_seen": 1,
-   "max_edge_pct": 0.78,
-   "scan_sec": 343,
-   "lifetime_min": 0
-  },
-  {
-   "seen_utc": "2026-12-05T16:00:28Z",
-   "league": "NCAAB",
-   "game": "Drake @ Michigan State",
-   "market": "spread",
-   "line": -23.5,
-   "edge_pct": 0.74,
-   "total_cost": 0.9927,
-   "size_est": 1022,
-   "legs": [
-    {
-     "book": "novig",
-     "side": "MSU -23.5 (-23.5)",
-     "price": 0.495,
-     "cost_after_fee": 0.495
-    },
-    {
-     "book": "prophetx",
-     "side": "Drake +23.5 (+23.5)",
-     "price": 0.4926,
-     "cost_after_fee": 0.4977
-    }
-   ],
-   "first_seen_utc": "2026-12-05T16:00:28Z",
-   "last_seen_utc": "2026-12-05T16:00:28Z",
-   "scans_seen": 1,
-   "max_edge_pct": 0.74,
-   "scan_sec": 336,
-   "lifetime_min": 0
-  },
-  {
    "seen_utc": "2026-12-06T02:20:22Z",
    "league": "NCAAB",
    "game": "Navy @ Air Force",
