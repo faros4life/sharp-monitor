@@ -1,4 +1,4 @@
-# Paper splits (updated 2026-12-19T23:30:44Z)
+# Paper splits (updated 2026-12-19T23:25:44Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
@@ -9,17 +9,17 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 | Hard Rock-priced, routed | a-priori | 2026-10-26 | 146-133-0 | -2.74 | -0.010 | -1.09 | OPEN |
 | Fade Hard Rock-priced | scan | 2026-10-26 | 146-133-0 | -11.35 | -0.041 | -1.09 | CLOSED |
 | PM-global-priced, routed | a-priori | 2026-10-26 | 0-0-0 | +0.00 |  |  | OPEN |
-| Unders only | scan | 2026-10-26 | 147-132-4 | -2.33 | -0.008 | -0.78 | OPEN |
+| Unders only | scan | 2026-10-26 | 146-132-4 | -3.18 | -0.011 | -0.80 | OPEN |
 | Combined filter | scan | 2026-10-26 | 167-166-4 | -18.65 | -0.055 | -1.75 | OPEN |
 | Priced -125 or worse | scan | 2026-10-26 | 27-29-1 | -7.83 | -0.137 | -2.86 | CLOSED |
 | College basketball | scan | 2026-10-26 | 901-777-0 | +15.72 | +0.009 | -1.21 | OPEN |
-| Fade alerts sent 12-24h out | scan | 2026-10-26 | 123-101-0 | -18.02 | -0.080 | -1.29 | CLOSED |
+| Fade alerts sent 12-24h out | scan | 2026-10-26 | 122-101-0 | -17.02 | -0.076 | -1.32 | CLOSED |
 | Tier 2 core (paper) | tier | 2026-10-27 | 34-29-0 | +0.11 | +0.002 | -2.79 | CLOSED |
 | Evening sends, ex-Hard Rock | scan | 2026-10-26 | 38-29-0 | +3.88 | +0.058 | -1.91 | OPEN |
 | Muted midday (11 AM-2 PM ET) | scan | 2026-10-26 | 231-201-0 | +4.68 | +0.011 | -0.66 | OPEN |
 | Liquidity totals, no sharp agree | scan | 2026-10-22 | 462-440-0 | +3.12 | +0.003 |  | OPEN |
 | Liquidity vs sharp (oppose) | scan | 2026-10-22 | 371-314-0 | +4.84 | +0.007 |  | CLOSED |
-| Liquidity spreads | scan | 2026-10-22 | 913-861-0 | -48.95 | -0.028 |  | CLOSED (by decision, 2026-10-27) |
+| Liquidity spreads | scan | 2026-10-22 | 912-861-0 | -49.39 | -0.028 |  | CLOSED (by decision, 2026-10-27) |
 | Liquidity overnight (12-5 AM ET) | scan | 2026-10-26 | 294-199-0 | -6.71 | -0.014 |  | CLOSED |
 | Liquidity evening (5-8 PM ET) | scan | 2026-10-26 | 557-470-0 | -30.09 | -0.029 |  | CLOSED |
 | NBA liquidity totals (lane) | scan | 2026-10-28 | 176-152-0 | +17.53 | +0.053 |  | OPEN |
