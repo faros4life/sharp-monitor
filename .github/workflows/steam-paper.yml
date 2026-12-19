@@ -35,11 +35,11 @@ jobs:
         env:
           REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
           STEAM_HR_UNDERS_LIVE: ${{ vars.STEAM_HR_UNDERS_LIVE || 'off' }}
-          STEAM_HR_OVERS_LIVE: ${{ vars.STEAM_HR_OVERS_LIVE || 'off' }}
+          STEAM_HR_OVERS_LIVE: ${{ vars.STEAM_HR_OVERS_LIVE || 'on' }}   # Dec 19: Peter GO - HR Overs manual alerts only (parent rotation + 25-game exit still gate)
           STEAM_HR_SPREADS_LIVE: ${{ vars.STEAM_HR_SPREADS_LIVE || 'off' }}
           STEAM_PX_SPREADS_LIVE: ${{ vars.STEAM_PX_SPREADS_LIVE || 'off' }}
           STEAM_HR_UNDERS_110_LIVE: ${{ vars.STEAM_HR_UNDERS_110_LIVE || 'off' }}   # Dec 18: -110 or better only
-          STEAM_HR_NOTIFY: ${{ vars.STEAM_HR_NOTIFY || 'off' }}
+          STEAM_HR_NOTIFY: ${{ vars.STEAM_HR_NOTIFY || 'on' }}   # Dec 19: Peter GO - sends only for strategies whose own switch is ON (Overs only)
           STEAM_NFL_OVERS_LIVE: ${{ vars.STEAM_NFL_OVERS_LIVE || 'off' }}   # Dec 18: NFL Overs live switch - no order path; OFF
           STEAM_NFL_OVERS_NOTIFY: ${{ vars.STEAM_NFL_OVERS_NOTIFY || 'on' }}   # Dec 18: PAPER ONLY notes (Peter asked)
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
