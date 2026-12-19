@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 18, 8:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 113.
+Updated Fri Dec 18, 8:55 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 113.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -74,7 +74,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 18 1:45PM | NCAAF | Indiana vs BYU: Total Points | total: NOT Over 44.5 points | kalshi | $62k | -100 | ✅ prophetx | ❌ | +5.0c | yes | pending |
 | Dec 18 1:20PM | NHL | Calgary vs Florida | moneyline: Florida | kalshi | $28k | -223 |  |  | +0.0c |  | pending |
 | Dec 18 1:00PM | NFL | Seattle vs Philadelphia: Spread | spread: Seattle wins by over 10.5 points | kalshi | $247k | -113 |  |  | +0.0c |  | pending |
-| Dec 18 12:50PM | NHL | Carolina vs Colorado: Spread | spread: NOT Carolina wins by over 1.5 goals | kalshi | $38k | -223 | ✅ novig |  | +0.0c |  | pending |
+| Dec 18 12:50PM | NHL | Carolina vs Colorado: Spread | spread: NOT Carolina wins by over 1.5 goals | kalshi | $38k | -223 | ✅ novig |  | -1.0c |  | pending |
 | Dec 18 12:40PM | NBA | Orlando vs Brooklyn: Spread | spread: NOT Orlando wins by over 4.5 points | kalshi | $42k | -104 |  | ❌ | +5.0c |  | pending |
 | Dec 18 12:36PM | NCAAF | Cincinnati vs Alabama: Spread | spread: Alabama wins by over 13.5 points | kalshi | $103k | -113 | ✅ novig,prophetx | ❌ | +0.0c | yes | L |
 | Dec 18 12:25PM | NBA | Houston vs Memphis: Spread | spread: Houston wins by over 4.5 points | kalshi | $26k | -108 |  |  | +2.0c | yes | pending |
