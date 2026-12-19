@@ -1,16 +1,16 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 18, 9:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 19.
+Updated Fri Dec 18, 9:10 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 18.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 886-491 (-18.54u flat) | rule met: 241-143
+**Record:** 887-491 (-17.89u flat) | rule met: 242-143
 
-**Fade (paper, betting against the print):** 466-851 (+19.17u flat, after fees)
+**Fade (paper, betting against the print):** 466-852 (+18.17u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 18 6:20PM | NCAAB | South Dakota St. vs Eastern Kentucky | moneyline: South Dakota St. | kalshi | $62k | -150 | ✅ prophetx |  | +0.0c |  | pending |
+| Dec 18 6:20PM | NCAAB | South Dakota St. vs Eastern Kentucky | moneyline: South Dakota St. | kalshi | $62k | -150 | ✅ prophetx |  | +0.0c |  | W |
 | Dec 18 6:10PM | NCAAB | Davidson @ Drake | moneyline: DAV (0) | novig | $27k | -160 | ✅ kalshi,prophetx |  | -1.5c |  | pending |
 | Dec 18 5:40PM | NCAAB | Rhode Island vs Northeastern | moneyline: Rhode Island | kalshi | $34k | -186 |  |  | -3.0c | yes | pending |
 | Dec 18 5:20PM | NCAAB | Alabama State @ Air Force | moneyline: AFA (0) | novig | $25k | -456 |  |  | +2.5c | yes | pending |
