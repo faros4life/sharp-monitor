@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 19, 8:52 AM ET. This run: 0 new, 1 not confirmed, 1 pending. Open alerts: 62.
+Updated Sat Dec 19, 9:00 AM ET. This run: 0 new, 1 not confirmed, 0 pending. Open alerts: 62.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -34,7 +34,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 19 12:35AM | NCAAF | Iowa @ Tennessee | moneyline: TENN (0) | novig | $26k | -178 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
 | Dec 19 12:30AM | NFL | Indianapolis vs Tennessee | moneyline: Indianapolis | kalshi | $233k | -108 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 19 12:30AM | NFL | Cleveland vs New York G | moneyline: New York G | kalshi | $255k | -144 | ✅ prophetx |  | +0.0c |  | pending |
-| Dec 19 12:25AM | NFL | Chicago Bears @ Buffalo Bills | spread: BUF -3.5 (-3.5) | novig | $70k | +106 | ✅ kalshi |  | +1.5c |  | pending |
+| Dec 19 12:25AM | NFL | Chicago Bears @ Buffalo Bills | spread: BUF -3.5 (-3.5) | novig | $70k | +106 | ✅ kalshi |  | +1.0c |  | pending |
 | Dec 19 12:25AM | NFL | Cincinnati vs Carolina | moneyline: Cincinnati | kalshi | $458k | -170 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 19 12:10AM | NFL | Baltimore Ravens @ Pittsburgh Steelers | moneyline: PIT (0) | novig | $27k | -135 | ✅ kalshi |  | +0.0c | yes | pending |
 | Dec 19 12:10AM | NFL | Baltimore vs Pittsburgh | moneyline: Pittsburgh | kalshi | $211k | -138 |  |  | +0.0c | yes | pending |
@@ -69,7 +69,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 18 6:32PM | NBA | New York vs Washington: Spread | spread: NOT New York wins by over 9.5 points | kalshi | $29k | -104 |  | ✅ | +0.0c |  | W |
 | Dec 18 6:15PM | NHL | Detroit vs Philadelphia: Total Goals | total: NOT Over 5.5 goals scored | kalshi | $29k | +117 |  |  | +1.0c |  | L |
 | Dec 18 6:15PM | NHL | Nashville vs New York R: Spread | spread: NOT Nashville wins by over 1.5 goals | kalshi | $56k | -213 | ✅ novig |  | +0.0c |  | L |
-| Dec 18 6:05PM | NFL | Chicago Bears @ Buffalo Bills | spread: CHI +3.5 (-3.5) | novig | $40k | -120 | ✅ kalshi |  | -4.0c | yes | pending |
+| Dec 18 6:05PM | NFL | Chicago Bears @ Buffalo Bills | spread: CHI +3.5 (-3.5) | novig | $40k | -120 | ✅ kalshi |  | -3.5c | yes | pending |
 | Dec 18 6:05PM | NHL | Seattle vs Pittsburgh: Total Goals | total: Over 6.5 goals scored | kalshi | $40k | -117 | ✅ novig |  | +0.0c |  | W |
 | Dec 18 6:00PM | NBA | Cleveland Cavaliers @ Detroit Pistons | moneyline: CLE (0) | novig | $31k | -102 | ✅ kalshi,prophetx |  | +0.0c |  | L |
 | Dec 18 6:00PM | NCAAF | Boise State @ Texas | spread: BSU +17.5 (-17.5) | novig | $37k | -104 | ✅ kalshi,prophetx |  | -0.5c | yes | pending |
