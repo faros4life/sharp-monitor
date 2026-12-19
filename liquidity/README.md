@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 19, 12:10 PM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 85.
+Updated Sat Dec 19, 12:14 PM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 86.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 19 12:14PM | NHL | St. Louis vs Washington: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $31k | -113 | ✅ novig |  | +0.0c |  | pending |
 | Dec 19 12:00PM | NFL | Chicago Bears at Buffalo Bills | moneyline: Buffalo Bills | prophetx | $30k | -172 | ✅ kalshi,novig |  | -0.3c |  | pending |
 | Dec 19 11:50AM | NHL | San Jose vs Vancouver: Total Goals | total: Over 6.5 goals scored | kalshi | $38k | -127 | ✅ novig |  | +0.0c |  | pending |
 | Dec 19 11:50AM | NFL | Chicago vs Buffalo: Spread | spread: NOT Buffalo wins by over 3.5 points | kalshi | $494k | -104 | ✅ novig |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 17 1:17PM | NFL | San Francisco 49ers at Los Angeles Chargers | spread: Los Angeles Chargers +10.5 (+10.5) | prophetx | $63k | -109 | ✅ kalshi,novig | ✅ | +3.2c | yes | W |
 | Dec 17 1:17PM | NHL | Carolina vs Utah: Spread | spread: NOT Carolina wins by over 1.5 goals | kalshi | $33k | -138 | ✅ novig |  | +2.0c | yes | W |
 | Dec 17 1:10PM | NHL | Chicago Blackhawks @ Ottawa Senators | moneyline: OTT (0) | novig | $29k | -292 | ✅ kalshi |  | +1.5c | yes | L |
-| Dec 17 12:14PM | NHL | Los Angeles vs Pittsburgh | moneyline: Los Angeles | kalshi | $30k | +113 | ✅ novig,prophetx |  | +1.0c | yes | W |
