@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 19, 12:40 AM ET. This run: 0 new, 0 not confirmed, 3 pending. Open alerts: 44.
+Updated Sat Dec 19, 12:45 AM ET. This run: 1 new, 2 not confirmed, 0 pending. Open alerts: 45.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 19 12:45AM | NFL | Denver vs Las Vegas | moneyline: Denver | kalshi | $145k | -285 | ✅ prophetx |  | +0.0c |  | pending |
 | Dec 19 12:35AM | NCAAF | Iowa @ Tennessee | moneyline: TENN (0) | novig | $26k | -178 | ✅ kalshi,prophetx |  | -0.5c |  | pending |
 | Dec 19 12:30AM | NFL | Indianapolis vs Tennessee | moneyline: Indianapolis | kalshi | $233k | -108 | ✅ novig |  | +0.0c |  | pending |
 | Dec 19 12:30AM | NFL | Cleveland vs New York G | moneyline: New York G | kalshi | $255k | -144 | ✅ prophetx |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 16 7:04PM | NBA | Dallas vs Brooklyn: Total Points | total: NOT Over 223.5 points | kalshi | $31k | -100 |  |  | +1.0c |  | L |
 | Dec 16 7:04PM | NBA | Utah vs Chicago: Spread | spread: NOT Utah wins by over 1.5 points | kalshi | $32k | -113 | ✅ novig | ❌ | +0.0c | yes | W |
 | Dec 16 7:04PM | NBA | Utah vs Chicago | moneyline: Chicago | kalshi | $142k | -104 |  | ❌ | +0.0c |  | W |
-| Dec 16 7:01PM | NBA | San Antonio Spurs at Toronto Raptors | moneyline: San Antonio Spurs | prophetx | $27k | -138 | ✅ kalshi,novig | ✅ | -0.7c |  | W |
