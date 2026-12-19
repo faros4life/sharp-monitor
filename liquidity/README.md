@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 19, 4:28 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 48.
+Updated Sat Dec 19, 4:30 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 48.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 19 4:28AM | NFL | Chicago vs Buffalo: Total Points | total: NOT Over 55.5 points | kalshi | $80k | +108 | ✅ novig | ✅ | +0.0c |  | pending |
+| Dec 19 4:30AM | NFL | Chicago vs Buffalo: Total Points | total: NOT Over 55.5 points | kalshi | $80k | +108 | ✅ novig | ✅ | +0.0c |  | pending |
 | Dec 19 2:13AM | NFL | Jacksonville vs Houston: Total Points | total: NOT Over 41.5 points | kalshi | $78k | -122 |  |  | +0.0c |  | pending |
 | Dec 19 1:45AM | NFL | Dallas vs Los Angeles R: Total Points | total: NOT Over 51.5 points | kalshi | $29k | -100 |  |  | +0.0c |  | pending |
 | Dec 19 1:15AM | NCAAF | Iowa vs Tennessee: Spread | spread: NOT Tennessee wins by over 3.5 points | kalshi | $151k | +104 |  |  | +1.0c | yes | pending |
