@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 19, 2:40 PM ET. This run: 2 new, 0 not confirmed, 1 pending. Open alerts: 29.
+Updated Sat Dec 19, 2:50 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 30.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,9 +10,10 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 19 2:40PM | NCAAB | West Virginia @ Wake Forest | total: Under 141.5 (141.5) | novig | $26k | -104 |  |  | +0.0c |  | pending |
+| Dec 19 2:50PM | NCAAB | James Madison vs Southern Miss: Spread | spread: NOT James Madison wins by over 4.5 points | kalshi | $28k | -117 |  |  | +0.0c |  | pending |
+| Dec 19 2:40PM | NCAAB | West Virginia @ Wake Forest | total: Under 141.5 (141.5) | novig | $26k | -104 |  |  | -1.0c | yes | pending |
 | Dec 19 2:40PM | NCAAB | Bellarmine vs Austin Peay | moneyline: Austin Peay | kalshi | $33k | -233 | ✅ novig |  | +0.0c |  | pending |
-| Dec 19 2:30PM | NCAAB | Eastern Illinois vs Northern Illinois: Point Total | total: Over 133.5 points | kalshi | $26k | -122 |  | ❌ | +0.0c |  | pending |
+| Dec 19 2:30PM | NCAAB | Eastern Illinois vs Northern Illinois: Point Total | total: Over 133.5 points | kalshi | $26k | -122 |  | ❌ | -1.0c |  | pending |
 | Dec 19 1:54PM | NCAAB | Bowling Green vs Akron: Spread | spread: NOT Akron wins by over 9.5 points | kalshi | $35k | -122 |  |  | +0.0c |  | pending |
 | Dec 19 1:00PM | NCAAB | Lindenwood vs Kansas City | moneyline: Kansas City | kalshi | $34k | -213 |  |  | +0.0c |  | pending |
 | Dec 19 11:20AM | NCAAB | West Virginia vs Wake Forest | moneyline: West Virginia | kalshi | $64k | -270 | ✅ novig |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 9 9:00AM | TENNIS | Kouame vs Basile | moneyline: Basile | kalshi | $219k | -355 |  |  | -27.0c | yes | L |
 | Dec 9 7:40AM | NCAAB | UMass Lowell vs Sacred Heart | moneyline: UMass Lowell | kalshi | $35k | -144 |  |  | +6.0c |  | W |
 | Dec 9 7:20AM | NCAAB | Southeast Missouri St. vs Southern Illinois | moneyline: Southern Illinois | kalshi | $30k | -567 |  |  | +0.0c |  | W |
-| Dec 9 2:30AM | NCAAB | Southeast Missouri State @ Southern Illinois | moneyline: Southern Illinois (0) | novig | $29k | -567 |  |  | -0.5c |  | W |
