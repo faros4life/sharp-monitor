@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 18, 10:40 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 14.
+Updated Fri Dec 18, 10:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 13.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 890-492 (-17.67u flat) | rule met: 243-143
+**Record:** 891-492 (-17.41u flat) | rule met: 243-143
 
-**Fade (paper, betting against the print):** 467-855 (+17.46u flat, after fees)
+**Fade (paper, betting against the print):** 467-856 (+16.46u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -27,7 +27,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 18 12:50AM | NCAAB | Missouri vs Indiana | moneyline: Indiana | kalshi | $158k | -400 |  |  | +0.0c |  | W |
 | Dec 18 12:50AM | NCAAB | High Point vs LSU | moneyline: LSU | kalshi | $142k | -376 |  |  | -2.0c |  | W |
 | Dec 18 12:50AM | NCAAB | Grand Canyon vs Florida | moneyline: Florida | kalshi | $169k | -567 | ✅ novig |  | +2.0c |  | W |
-| Dec 18 12:50AM | NCAAB | Alabama St. vs Air Force | moneyline: Air Force | kalshi | $146k | -376 |  |  | +5.0c |  | pending |
+| Dec 18 12:50AM | NCAAB | Alabama St. vs Air Force | moneyline: Air Force | kalshi | $146k | -376 |  |  | +5.0c |  | W |
 | Dec 17 7:40PM | NCAAB | Green Bay vs North Dakota | moneyline: North Dakota | kalshi | $59k | -104 |  | ✅ | +1.0c |  | W |
 | Dec 17 6:10PM | NCAAB | Green Bay vs North Dakota | moneyline: Green Bay | kalshi | $32k | -104 |  | ✅ | -2.0c |  | L |
 | Dec 17 9:30AM | NCAAB | Nicholls @ Houston Christian | moneyline: HCU (0) | novig | $36k | -441 | ✅ kalshi |  | -1.0c | yes | W |
