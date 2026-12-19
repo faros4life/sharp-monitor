@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 19, 10:03 AM ET. This run: 1 new, 2 not confirmed, 0 pending. Open alerts: 66.
+Updated Sat Dec 19, 10:08 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 66.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -11,7 +11,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 19 10:03AM | NHL | San Jose vs Vancouver | moneyline: San Jose | kalshi | $26k | -156 |  |  | +0.0c |  | pending |
-| Dec 19 10:00AM | NHL | Boston Bruins @ New Jersey Devils | moneyline: NJD (0) | novig | $56k | -194 | ✅ kalshi |  | +0.0c |  | pending |
+| Dec 19 10:00AM | NHL | Boston Bruins @ New Jersey Devils | moneyline: NJD (0) | novig | $56k | -194 | ✅ kalshi |  | -0.5c |  | pending |
 | Dec 19 9:34AM | NHL | Calgary vs Florida: Spread | spread: NOT Florida wins by over 1.5 goals | kalshi | $42k | -117 | ✅ novig |  | +0.0c |  | pending |
 | Dec 19 9:34AM | NHL | St. Louis vs Washington | moneyline: Washington | kalshi | $25k | -163 | ✅ novig |  | +0.0c |  | pending |
 | Dec 19 8:43AM | NCAAF | Boise State @ Texas | spread: TEX -17.5 (-17.5) | novig | $53k | -100 | ✅ kalshi |  | +0.0c |  | pending |
@@ -59,7 +59,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 18 7:35PM | NCAAF | Indiana vs BYU: Total Points | total: Over 43.5 points | kalshi | $191k | -104 | ✅ novig,prophetx | ✅ | +0.0c | yes | W |
 | Dec 18 7:35PM | NCAAF | Iowa vs Tennessee: Spread | spread: Tennessee wins by over 3.5 points | kalshi | $87k | -108 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 18 7:22PM | NBA | Phoenix vs Milwaukee: Total Points | total: Over 224.5 points | kalshi | $27k | +104 |  | ✅ | -1.0c | yes | W |
-| Dec 18 7:15PM | NBA | Orlando vs Atlanta | moneyline: Atlanta | kalshi | $44k | -170 | ✅ novig |  | -1.0c |  | pending |
+| Dec 18 7:15PM | NBA | Orlando vs Atlanta | moneyline: Atlanta | kalshi | $44k | -170 | ✅ novig |  | +0.0c |  | pending |
 | Dec 18 7:05PM | NHL | Anaheim vs Minnesota: Spread | spread: Minnesota wins by over 1.5 goals | kalshi | $90k | +138 |  |  | +0.0c |  | L |
 | Dec 18 7:02PM | NBA | Chicago vs San Antonio: Total Points | total: Over 224.5 points | kalshi | $27k | -104 | ✅ novig | ❌ | +1.0c |  | L |
 | Dec 18 6:55PM | NCAAF | Indiana vs BYU: Total Points | total: NOT Over 42.5 points | kalshi | $156k | +104 | ✅ novig | ✅ | -2.0c | yes | L |
