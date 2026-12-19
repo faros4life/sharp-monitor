@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 19, 2:10 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 30.
+Updated Sat Dec 19, 2:20 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 29.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 894-494 (-18.13u flat) | rule met: 246-143
+**Record:** 895-494 (-17.85u flat) | rule met: 246-143
 
-**Fade (paper, betting against the print):** 469-859 (+19.53u flat, after fees)
+**Fade (paper, betting against the print):** 469-860 (+18.53u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -21,7 +21,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 19 11:00AM | NCAAB | Kansas vs Ohio St.: Spread | spread: NOT Kansas wins by over 6.5 points | kalshi | $63k | -113 | ✅ novig |  | +0.0c |  | pending |
 | Dec 19 10:10AM | NCAAB | Buffalo vs Ohio | moneyline: Ohio | kalshi | $30k | -223 |  |  | -1.0c |  | pending |
 | Dec 19 9:20AM | NCAAB | Radford vs UNC Wilmington | moneyline: UNC Wilmington | kalshi | $26k | -525 |  |  | +0.0c |  | pending |
-| Dec 19 9:20AM | NCAAB | Chicago St. vs South Dakota | moneyline: South Dakota | kalshi | $34k | -355 |  |  | +0.0c |  | pending |
+| Dec 19 9:20AM | NCAAB | Chicago St. vs South Dakota | moneyline: South Dakota | kalshi | $34k | -355 |  |  | +0.0c |  | W |
 | Dec 19 9:00AM | NCAAB | Syracuse vs Providence | moneyline: Providence | kalshi | $34k | -156 | ✅ prophetx |  | +3.0c |  | pending |
 | Dec 19 6:40AM | NCAAB | Rice vs Denver | moneyline: Rice | kalshi | $27k | -104 |  |  | -1.0c |  | pending |
 | Dec 19 4:20AM | NCAAB | Monmouth @ Pennsylvania | moneyline: PENN (0) | novig | $27k | -376 |  |  | -2.0c |  | pending |
@@ -30,7 +30,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 19 2:30AM | NCAAB | McNeese vs Northwestern St. | moneyline: McNeese | kalshi | $25k | -355 |  |  | +0.0c | yes | pending |
 | Dec 19 2:30AM | NCAAB | Kennesaw St. vs South Florida | moneyline: South Florida | kalshi | $39k | -456 |  |  | -1.0c |  | pending |
 | Dec 19 1:30AM | NCAAB | South Carolina vs Maryland | moneyline: Maryland | kalshi | $25k | -213 |  |  | -3.0c |  | pending |
-| Dec 19 1:00AM | NCAAB | Monmouth vs Penn | moneyline: Penn | kalshi | $28k | -400 |  |  | +11.0c | yes | pending |
+| Dec 19 1:00AM | NCAAB | Monmouth vs Penn | moneyline: Penn | kalshi | $28k | -400 |  |  | -2.0c | yes | pending |
 | Dec 19 12:50AM | NCAAB | Kansas vs Ohio St. | moneyline: Kansas | kalshi | $31k | -245 | ✅ novig |  | -2.0c |  | pending |
 | Dec 18 6:20PM | NCAAB | South Dakota St. vs Eastern Kentucky | moneyline: South Dakota St. | kalshi | $62k | -150 | ✅ prophetx |  | +0.0c |  | W |
 | Dec 18 6:10PM | NCAAB | Davidson @ Drake | moneyline: DAV (0) | novig | $27k | -160 | ✅ kalshi,prophetx |  | -1.5c |  | W |
