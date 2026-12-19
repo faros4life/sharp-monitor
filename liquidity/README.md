@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 19, 1:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 86.
+Updated Sat Dec 19, 1:08 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 86.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -25,7 +25,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 19 10:57AM | NHL | Tampa Bay vs Toronto | moneyline: Tampa Bay | kalshi | $42k | -138 | ✅ novig,prophetx |  | -2.0c |  | pending |
 | Dec 19 10:47AM | NHL | Tampa Bay vs Toronto: Spread | spread: NOT Tampa Bay wins by over 1.5 goals | kalshi | $47k | -203 | ✅ novig |  | +1.0c |  | pending |
 | Dec 19 10:37AM | NHL | Tampa Bay vs Toronto | moneyline: Toronto | kalshi | $91k | +133 | ✅ novig |  | +2.0c |  | pending |
-| Dec 19 10:30AM | NFL | Seattle Seahawks at Philadelphia Eagles | spread: Philadelphia Eagles +11.5 (+11.5) | prophetx | $60k | -108 |  |  | -0.9c | yes | pending |
+| Dec 19 10:30AM | NFL | Seattle Seahawks at Philadelphia Eagles | spread: Philadelphia Eagles +11.5 (+11.5) | prophetx | $60k | -108 |  |  | -1.2c | yes | pending |
 | Dec 19 10:30AM | NCAAF | Stephen F. Austin @ Montana State | moneyline: MTST (0) | novig | $35k | -239 |  |  | +1.5c | yes | pending |
 | Dec 19 10:30AM | NCAAF | Iowa vs Tennessee: Total Points | total: Over 36.5 points | kalshi | $387k | -113 | ✅ novig |  | +1.0c |  | pending |
 | Dec 19 10:20AM | NHL | Boston vs New Jersey | moneyline: Boston | kalshi | $130k | +178 |  |  | +3.0c |  | pending |
@@ -152,7 +152,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 18 2:10AM | NCAAF | UConn vs Florida Atlantic: Total Points | total: NOT Over 69.5 points | kalshi | $31k | -100 |  | ❌ | +2.0c | yes | W |
 | Dec 18 1:35AM | NCAAF | UConn vs Florida Atlantic: Spread | spread: UConn wins by over 1.5 points | kalshi | $33k | -100 |  | ❌ | -2.0c | yes | W |
 | Dec 18 1:26AM | NCAAF | Texas Tech vs Miami (FL) | moneyline: Miami | kalshi | $126k | -233 | ✅ novig |  | +4.0c | yes | pending |
-| Dec 18 1:20AM | NFL | Chicago Bears @ Buffalo Bills | moneyline: BUF (0) | novig | $42k | -150 | ✅ kalshi,prophetx |  | +2.5c | yes | pending |
+| Dec 18 1:20AM | NFL | Chicago Bears @ Buffalo Bills | moneyline: BUF (0) | novig | $42k | -150 | ✅ kalshi,prophetx |  | +3.0c | yes | pending |
 | Dec 18 1:05AM | NCAAF | UConn vs Florida Atlantic: Spread | spread: NOT UConn wins by over 1.5 points | kalshi | $42k | -100 |  | ✅ | +3.0c | yes | L |
 | Dec 18 12:43AM | NFL | Seattle vs Philadelphia | moneyline: Seattle | kalshi | $851k | -567 | ✅ novig |  | +0.0c |  | pending |
 | Dec 18 12:43AM | NFL | Chicago vs Buffalo | moneyline: Buffalo | kalshi | $313k | -156 | ✅ novig,prophetx |  | +2.0c |  | pending |
