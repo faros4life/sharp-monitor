@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 19, 5:11 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 48.
+Updated Sat Dec 19, 5:17 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 48.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -13,7 +13,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 19 4:30AM | NFL | Chicago vs Buffalo: Total Points | total: NOT Over 55.5 points | kalshi | $80k | +108 | ✅ novig | ✅ | +0.0c |  | pending |
 | Dec 19 2:13AM | NFL | Jacksonville vs Houston: Total Points | total: NOT Over 41.5 points | kalshi | $78k | -122 |  |  | +0.0c |  | pending |
 | Dec 19 1:45AM | NFL | Dallas vs Los Angeles R: Total Points | total: NOT Over 51.5 points | kalshi | $29k | -100 |  |  | +0.0c |  | pending |
-| Dec 19 1:15AM | NCAAF | Iowa vs Tennessee: Spread | spread: NOT Tennessee wins by over 3.5 points | kalshi | $151k | +104 |  |  | +1.0c | yes | pending |
+| Dec 19 1:15AM | NCAAF | Iowa vs Tennessee: Spread | spread: NOT Tennessee wins by over 3.5 points | kalshi | $151k | +104 |  |  | +0.0c | yes | pending |
 | Dec 19 1:15AM | NFL | New York J vs Arizona | moneyline: New York J | kalshi | $301k | -223 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 19 1:15AM | NFL | Jacksonville vs Houston | moneyline: Houston | kalshi | $413k | -186 | ✅ novig |  | +0.0c |  | pending |
 | Dec 19 12:45AM | NFL | Denver vs Las Vegas | moneyline: Denver | kalshi | $145k | -285 | ✅ prophetx |  | +0.0c |  | pending |
@@ -27,7 +27,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 18 11:16PM | NCAAF | Boise St. vs Texas: Spread | spread: Texas wins by over 17.5 points | kalshi | $197k | +104 |  |  | +0.0c |  | pending |
 | Dec 18 11:00PM | NBA | Portland vs Charlotte | moneyline: Portland | kalshi | $40k | -150 |  |  | +3.0c |  | pending |
 | Dec 18 10:10PM | NCAAF | Texas Tech vs Miami (FL): Spread | spread: NOT Miami (FL) wins by over 7.5 points | kalshi | $84k | -100 | ✅ novig |  | +0.0c |  | pending |
-| Dec 18 9:50PM | NBA | Los Angeles L vs Denver | moneyline: Denver | kalshi | $41k | -163 |  |  | +3.0c | yes | pending |
+| Dec 18 9:50PM | NBA | Los Angeles L vs Denver | moneyline: Denver | kalshi | $41k | -163 |  |  | +4.0c | yes | pending |
 | Dec 18 9:20PM | NCAAF | Texas Tech vs Miami (FL): Total Points | total: NOT Over 62.5 points | kalshi | $30k | +104 |  |  | +2.0c |  | pending |
 | Dec 18 8:22PM | NBA | Chicago vs Dallas | moneyline: Dallas | kalshi | $34k | -203 |  |  | +0.0c |  | pending |
 | Dec 18 8:02PM | NHL | Boston vs New Jersey | moneyline: New Jersey | kalshi | $36k | -194 | ✅ novig |  | +0.0c | yes | pending |
@@ -39,7 +39,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 18 7:42PM | NCAAF | Indiana @ BYU | total: Over 43.5 (43.5) | novig | $32k | -102 | ✅ kalshi,prophetx | ✅ | +0.0c |  | W |
 | Dec 18 7:42PM | NBA | Phoenix vs Milwaukee: Spread | spread: NOT Phoenix wins by over 7.5 points | kalshi | $36k | -100 |  | ❌ | +0.0c |  | W |
 | Dec 18 7:35PM | NCAAF | Indiana vs BYU: Total Points | total: Over 43.5 points | kalshi | $191k | -104 | ✅ novig,prophetx | ✅ | +0.0c | yes | W |
-| Dec 18 7:35PM | NCAAF | Iowa vs Tennessee: Spread | spread: Tennessee wins by over 3.5 points | kalshi | $87k | -108 | ✅ novig |  | -1.0c | yes | pending |
+| Dec 18 7:35PM | NCAAF | Iowa vs Tennessee: Spread | spread: Tennessee wins by over 3.5 points | kalshi | $87k | -108 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 18 7:22PM | NBA | Phoenix vs Milwaukee: Total Points | total: Over 224.5 points | kalshi | $27k | +104 |  | ✅ | -1.0c | yes | W |
 | Dec 18 7:15PM | NBA | Orlando vs Atlanta | moneyline: Atlanta | kalshi | $44k | -170 | ✅ novig |  | +1.0c |  | pending |
 | Dec 18 7:05PM | NHL | Anaheim vs Minnesota: Spread | spread: Minnesota wins by over 1.5 goals | kalshi | $90k | +138 |  |  | +0.0c |  | L |
