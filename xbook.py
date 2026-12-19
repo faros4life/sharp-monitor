@@ -43,8 +43,8 @@ LOOK_S = 4 * 3600      # the "normal level" window (the monitor's MOVE_LOOK)
 COVER_S = 3600         # a side needs at least an hour of readings before its new money counts
 RECENT_S = 300         # readings this close to now are this run's own (the monitor appends before we read)
 TOP_N = 80
-DOC = "xbook/xbook.json"
-LOG = "xbook/log.json"
+DOC = os.environ.get("XBOOK_DOC", "") or "xbook/xbook.json"        # main job (NFL, NCAAF, NBA, NHL)
+LOG = os.environ.get("XBOOK_LOG", "") or "xbook/log.json"          # xbook-extra.yml: xbook_extra.json / log_extra.json
 LOG_V = 2   # Dec 19: v1 (first live run) logged STANDING depth, not new money - a v1 log is discarded, never graded
 
 

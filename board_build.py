@@ -609,8 +609,15 @@ def xbook_card(now, doc=None):
     e = html.escape
     try:
         if doc is None:
+            # Dec 19 (Peter: "Yes all"): NFL/NCAAF/NBA/NHL come from the main liquidity job, NCAAB from xbook-extra.yml
             import registry as _reg
-            doc, _why = _reg.read_json("xbook/xbook.json")
+            docs = [d for d in (_reg.read_json(p)[0] for p in ("xbook/xbook.json", "xbook/xbook_extra.json"))
+                    if isinstance(d, dict) and d.get("as_of")]
+            if docs:
+                doc = {"as_of": min(d["as_of"] for d in docs),
+                       "books": sorted({b for d in docs for b in d.get("books") or []}),
+                       "trigger": {k: v for d in docs for k, v in (d.get("trigger") or {}).items()},
+                       "items": sorted([x for d in docs for x in d.get("items") or []], key=lambda x: -x.get("net", 0))}
         if not isinstance(doc, dict):
             return ('<div class="card"><h2>Money across books</h2><p class="note">Not available yet '
                     '(the cross-book reader has not written its first snapshot).</p></div>')

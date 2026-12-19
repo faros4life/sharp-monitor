@@ -67,7 +67,9 @@ jobs:
           ACCUM_OUT: ${{ runner.temp }}/accum
           ACCUM_CAPTURE: ${{ vars.ACCUM_CAPTURE }}
           ACCUM_TAG: extra
-        run: python -u liquidity_monitor.py
+          # Dec 19 (Peter: "Yes all"): snapshot for the NCAAB cross-book money card (xbook-extra.yml reads it)
+          XBOOK_SNAP: ${{ runner.temp }}/xbook/books_now.json
+        run: mkdir -p "$RUNNER_TEMP/xbook" && python -u liquidity_monitor.py
       - name: Commit state and alerts
         if: always()
         run: |
@@ -94,6 +96,17 @@ jobs:
           fi
       # ACCUMULATION (Peter, Dec 11 - APPROVED): LAST step, after the alerts are committed (and the executor woken).
       # continue-on-error with its own short timeout: a storage fault loses capture data only, never this job's work.
+      # Dec 19 (Peter: "Yes all"): hand the snapshot to xbook-extra.yml (its own job, after this run) - the cross-book
+      # NCAAB card adds no time to this run. continue-on-error: a failed upload loses one card refresh, nothing else.
+      - name: Hand the snapshot to the cross-book money job (information only)
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: xbook-snap
+          path: ${{ runner.temp }}/xbook/books_now.json
+          retention-days: 1
+          if-no-files-found: ignore
       - name: Store the ACCUMULATION capture (research; cannot affect the monitor)
         if: ${{ always() && vars.ACCUM_CAPTURE != 'off' }}
         continue-on-error: true

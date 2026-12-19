@@ -122,5 +122,19 @@ ok("an old doc is marked stale", "STALE" in bb.xbook_card(datetime(2026, 12, 19,
 ok("missing doc -> 'not available', no raise", "Not available" in bb.xbook_card(now, {"broken": 1}) or "Could not render" in bb.xbook_card(now, {"broken": 1}))
 ok("bad doc never raises", "Money across books" in bb.xbook_card(now, {"as_of": "garbage"}))
 
+# the board merges the main doc (NFL/NCAAF/NBA/NHL) with the NCAAB doc from xbook-extra.yml
+import registry as _reg
+_orig = _reg.read_json
+ncaab_item = dict(items[0], league="NCAAB", game="Duke @ UNC", net=999999)
+_docs = {"xbook/xbook.json": doc, "xbook/xbook_extra.json": {"as_of": "2026-12-19T18:06:00Z", "books": ["kalshi", "prophetx"],
+                                                             "trigger": {"NCAAB": 15e3}, "items": [ncaab_item]}}
+_reg.read_json = lambda p, timeout=15: (_docs.get(p), None if p in _docs else "http 404")
+merged = bb.xbook_card(now)
+ok("board merges the NCAAB doc", "Duke @ UNC" in merged and "Polymarket US" in merged)
+ok("... biggest net first across both docs", merged.index("Duke @ UNC") < merged.index("Buffalo"))
+_docs.pop("xbook/xbook_extra.json")
+ok("a missing NCAAB doc still renders the main one", "Duke" not in bb.xbook_card(now) and "Buffalo" in bb.xbook_card(now))
+_reg.read_json = _orig
+
 print(f"{P} passed, {F} failed")
 sys.exit(1 if F else 0)
