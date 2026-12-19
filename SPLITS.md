@@ -1,4 +1,4 @@
-# Paper splits (updated 2026-12-19T04:05:52Z)
+# Paper splits (updated 2026-12-19T04:10:46Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
@@ -19,20 +19,20 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 | Muted midday (11 AM-2 PM ET) | scan | 2026-10-26 | 224-192-0 | +7.30 | +0.018 | -0.62 | OPEN |
 | Liquidity totals, no sharp agree | scan | 2026-10-22 | 461-437-0 | +5.23 | +0.006 |  | OPEN |
 | Liquidity vs sharp (oppose) | scan | 2026-10-22 | 368-311-0 | +4.88 | +0.007 |  | CLOSED |
-| Liquidity spreads | scan | 2026-10-22 | 904-854-0 | -49.35 | -0.028 |  | CLOSED (by decision, 2026-10-27) |
+| Liquidity spreads | scan | 2026-10-22 | 905-855-0 | -49.42 | -0.028 |  | CLOSED (by decision, 2026-10-27) |
 | Liquidity overnight (12-5 AM ET) | scan | 2026-10-26 | 292-196-0 | -5.63 | -0.012 |  | CLOSED |
-| Liquidity evening (5-8 PM ET) | scan | 2026-10-26 | 551-465-0 | -31.08 | -0.031 |  | CLOSED |
+| Liquidity evening (5-8 PM ET) | scan | 2026-10-26 | 553-466-0 | -30.11 | -0.030 |  | CLOSED |
 | NBA liquidity totals (lane) | scan | 2026-10-28 | 176-152-0 | +17.53 | +0.053 |  | OPEN |
 | NBA liquidity totals - unders | scan | 2026-10-28 | 97-84-0 | +10.41 | +0.058 |  | OPEN |
 | NBA liquidity totals - no sharp tag | scan | 2026-10-28 | 86-72-0 | +10.29 | +0.065 |  | OPEN |
 | NBA liquidity totals - lead 4-12h | scan | 2026-10-28 | 86-73-0 | +10.37 | +0.065 |  | OPEN |
 | NBA liquidity totals - $25-50k prints | scan | 2026-10-28 | 128-94-0 | +29.44 | +0.133 |  | ELIGIBLE at next review |
 | NBA liquidity totals - evacuation | scan | 2026-10-28 | 51-52-0 | -2.64 | -0.026 |  | CLOSED |
-| NBA liquidity, price -129..-105 | scan | 2026-10-28 | 187-176-0 | -7.06 | -0.019 |  | OPEN |
+| NBA liquidity, price -129..-105 | scan | 2026-10-28 | 188-177-0 | -7.13 | -0.020 |  | OPEN |
 | DOGS spreads only (paper) | scan | 2026-12-09 | 10-18-0 | -6.33 | -0.226 |  | OPEN |
 | Liquidity overs $25-50k (paper) | scan | 2026-12-09 | 16-18-0 | -2.39 | -0.070 |  | CLOSED |
 
-**All-history reference (every resulted play in the feed, not forward; read only):** Tier 2 core (paper) 34-29-0, +0.11u (+0.002/play); Evening sends, ex-Hard Rock 38-29-0, +3.88u (+0.058/play); Muted midday (11 AM-2 PM ET) 224-192-0, +7.30u (+0.018/play); Liquidity overnight (12-5 AM ET) 327-217-0, -1.02u (-0.002/play); Liquidity evening (5-8 PM ET) 599-522-0, -55.43u (-0.049/play)
+**All-history reference (every resulted play in the feed, not forward; read only):** Tier 2 core (paper) 34-29-0, +0.11u (+0.002/play); Evening sends, ex-Hard Rock 38-29-0, +3.88u (+0.058/play); Muted midday (11 AM-2 PM ET) 224-192-0, +7.30u (+0.018/play); Liquidity overnight (12-5 AM ET) 327-217-0, -1.02u (-0.002/play); Liquidity evening (5-8 PM ET) 601-523-0, -54.46u (-0.048/play)
 
 **Muted midday (11 AM-2 PM ET): breakdowns** (resulted plays only)
 
@@ -50,7 +50,7 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 
 **ProphetX tripwire:** 30/30 resulted, -0.003u/play - PAUSE LIVE.
 
-**Price gaps (measurement only):** {"gaps": 40, "per_day": 3.3, "edge_pct_median": 0.6799999999999999, "edge_pct_p90": 1.94, "size_est_median_upper_bound": 4980.5, "seen_once_share": 0.6, "lifetime_min_median": 0.0, "lived_10min_plus": 10, "with_200_both_legs_upper_bound": 34, "scan_sec_median": 86.0}
+**Price gaps (measurement only):** {"gaps": 40, "per_day": 3.3, "edge_pct_median": 0.6799999999999999, "edge_pct_p90": 1.94, "size_est_median_upper_bound": 4980.5, "seen_once_share": 0.6, "lifetime_min_median": 0.0, "lived_10min_plus": 11, "with_200_both_legs_upper_bound": 34, "scan_sec_median": 86.0}
 
 **Counting rules:** resulted = W, L or P with a unit value (pushes count, at 0u); liquidity artifacts excluded; pending/ungraded plays don't count. Times are America/New_York (DST-aware). Lead = start minus alert time. Streams: SENT (pushed), MUTED (logged, never pushed), LIVE (phase-1 subset of SENT), LIQ-MAIN, LIQ-EXTRA; paper = never bet. ALL PLAYS = every resulted play in a stream; GRADED ERA = Oct 20+ only.
 
