@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 19, 6:10 PM ET. This run: 0 new, 0 not confirmed, 3 pending. Open alerts: 22.
+Updated Sat Dec 19, 6:20 PM ET. This run: 0 new, 3 not confirmed, 1 pending. Open alerts: 21.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 907-503 (-22.54u flat) | rule met: 249-146
+**Record:** 907-504 (-23.54u flat) | rule met: 249-147
 
-**Fade (paper, betting against the print):** 478-872 (+21.10u flat, after fees)
+**Fade (paper, betting against the print):** 479-872 (+23.62u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -27,7 +27,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 19 1:54PM | NCAAB | Bowling Green vs Akron: Spread | spread: NOT Akron wins by over 9.5 points | kalshi | $35k | -122 |  |  | +0.0c |  | L |
 | Dec 19 1:00PM | NCAAB | Lindenwood vs Kansas City | moneyline: Kansas City | kalshi | $34k | -213 |  |  | +0.0c | yes | W |
 | Dec 19 11:20AM | NCAAB | West Virginia vs Wake Forest | moneyline: West Virginia | kalshi | $64k | -270 | ✅ novig |  | -1.0c |  | W |
-| Dec 19 11:20AM | NCAAB | Wisconsin vs Auburn | moneyline: Auburn | kalshi | $88k | -270 | ✅ novig |  | +0.0c |  | pending |
+| Dec 19 11:20AM | NCAAB | Wisconsin vs Auburn | moneyline: Auburn | kalshi | $88k | -270 | ✅ novig |  | +0.0c |  | L |
 | Dec 19 11:20AM | NCAAB | Western Carolina vs Furman | moneyline: Furman | kalshi | $34k | -213 |  |  | +0.0c |  | W |
 | Dec 19 11:20AM | NCAAB | UNLV vs SMU | moneyline: SMU | kalshi | $46k | -270 |  |  | -1.0c |  | W |
 | Dec 19 11:20AM | NCAAB | Georgia Tech vs Butler | moneyline: Butler | kalshi | $50k | -335 |  | ❌ | -2.0c |  | W |
