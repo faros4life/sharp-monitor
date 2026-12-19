@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 19, 6:06 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 48.
+Updated Sat Dec 19, 6:10 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 48.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -18,7 +18,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 19 1:15AM | NFL | Jacksonville vs Houston | moneyline: Houston | kalshi | $413k | -186 | ✅ novig |  | +0.0c |  | pending |
 | Dec 19 12:45AM | NFL | Denver vs Las Vegas | moneyline: Denver | kalshi | $145k | -285 | ✅ prophetx |  | +0.0c |  | pending |
 | Dec 19 12:35AM | NCAAF | Iowa @ Tennessee | moneyline: TENN (0) | novig | $26k | -178 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
-| Dec 19 12:30AM | NFL | Indianapolis vs Tennessee | moneyline: Indianapolis | kalshi | $233k | -108 | ✅ novig |  | +0.0c |  | pending |
+| Dec 19 12:30AM | NFL | Indianapolis vs Tennessee | moneyline: Indianapolis | kalshi | $233k | -108 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 19 12:30AM | NFL | Cleveland vs New York G | moneyline: New York G | kalshi | $255k | -144 | ✅ prophetx |  | +0.0c |  | pending |
 | Dec 19 12:25AM | NFL | Chicago Bears @ Buffalo Bills | spread: BUF -3.5 (-3.5) | novig | $70k | +106 | ✅ kalshi |  | +1.5c |  | pending |
 | Dec 19 12:25AM | NFL | Cincinnati vs Carolina | moneyline: Cincinnati | kalshi | $458k | -170 | ✅ novig,prophetx |  | +0.0c |  | pending |
