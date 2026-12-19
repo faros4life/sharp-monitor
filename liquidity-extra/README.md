@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 19, 6:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 24.
+Updated Sat Dec 19, 6:10 PM ET. This run: 0 new, 0 not confirmed, 3 pending. Open alerts: 22.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 905-503 (-23.37u flat) | rule met: 249-146
+**Record:** 907-503 (-22.54u flat) | rule met: 249-146
 
-**Fade (paper, betting against the print):** 478-870 (+23.10u flat, after fees)
+**Fade (paper, betting against the print):** 478-872 (+21.10u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -17,9 +17,9 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 19 4:00PM | NCAAB | Wyoming vs Portland | moneyline: Wyoming | kalshi | $74k | -488 | ✅ novig |  | -1.0c |  | pending |
 | Dec 19 4:00PM | NCAAB | Michigan St. vs Gonzaga | moneyline: Gonzaga | kalshi | $77k | -108 | ✅ novig,prophetx | ✅ | +0.0c |  | pending |
 | Dec 19 3:50PM | NCAAB | Marshall vs Louisiana | moneyline: Marshall | kalshi | $31k | -150 | ✅ prophetx |  | +0.0c |  | pending |
-| Dec 19 3:50PM | NCAAB | Arkansas vs Arizona | moneyline: Arizona | kalshi | $43k | -270 | ✅ novig |  | +0.0c |  | pending |
+| Dec 19 3:50PM | NCAAB | Arkansas vs Arizona | moneyline: Arizona | kalshi | $43k | -270 | ✅ novig |  | -3.0c |  | pending |
 | Dec 19 3:40PM | NCAAB | Sam Houston vs Utah | moneyline: Utah | kalshi | $115k | -203 |  |  | +0.0c |  | pending |
-| Dec 19 3:10PM | NCAAB | University at Albany vs Drexel | moneyline: University | kalshi | $129k | +355 |  |  | +10.0c | yes | pending |
+| Dec 19 3:10PM | NCAAB | University at Albany vs Drexel | moneyline: University | kalshi | $129k | +355 |  |  | -9.0c | yes | pending |
 | Dec 19 2:50PM | NCAAB | James Madison vs Southern Miss: Spread | spread: NOT James Madison wins by over 4.5 points | kalshi | $28k | -117 |  |  | +0.0c |  | L |
 | Dec 19 2:40PM | NCAAB | West Virginia @ Wake Forest | total: Under 141.5 (141.5) | novig | $26k | -104 |  |  | -1.5c | yes | pending |
 | Dec 19 2:40PM | NCAAB | Bellarmine vs Austin Peay | moneyline: Austin Peay | kalshi | $33k | -233 | ✅ novig |  | +0.0c |  | L |
@@ -28,8 +28,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 19 1:00PM | NCAAB | Lindenwood vs Kansas City | moneyline: Kansas City | kalshi | $34k | -213 |  |  | +0.0c | yes | W |
 | Dec 19 11:20AM | NCAAB | West Virginia vs Wake Forest | moneyline: West Virginia | kalshi | $64k | -270 | ✅ novig |  | -1.0c |  | W |
 | Dec 19 11:20AM | NCAAB | Wisconsin vs Auburn | moneyline: Auburn | kalshi | $88k | -270 | ✅ novig |  | +0.0c |  | pending |
-| Dec 19 11:20AM | NCAAB | Western Carolina vs Furman | moneyline: Furman | kalshi | $34k | -213 |  |  | +0.0c |  | pending |
-| Dec 19 11:20AM | NCAAB | UNLV vs SMU | moneyline: SMU | kalshi | $46k | -270 |  |  | -1.0c |  | pending |
+| Dec 19 11:20AM | NCAAB | Western Carolina vs Furman | moneyline: Furman | kalshi | $34k | -213 |  |  | +0.0c |  | W |
+| Dec 19 11:20AM | NCAAB | UNLV vs SMU | moneyline: SMU | kalshi | $46k | -270 |  |  | -1.0c |  | W |
 | Dec 19 11:20AM | NCAAB | Georgia Tech vs Butler | moneyline: Butler | kalshi | $50k | -335 |  | ❌ | -2.0c |  | W |
 | Dec 19 11:20AM | NCAAB | Bowling Green vs Akron | moneyline: Akron | kalshi | $33k | -376 | ✅ novig |  | +0.0c |  | W |
 | Dec 19 11:00AM | NCAAB | Kansas vs Ohio St.: Spread | spread: NOT Kansas wins by over 6.5 points | kalshi | $63k | -113 | ✅ novig |  | +0.0c |  | L |
