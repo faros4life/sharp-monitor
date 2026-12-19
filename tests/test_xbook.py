@@ -30,8 +30,9 @@ T_N = ["Buffalo Bills", "Chicago Bears"]   # a book listing the teams the other 
 
 
 def row(book, teams, market, side, line, depth, price, start=START, league="NFL"):
+    """`depth` here is the side's NEW money (what summarize() sums)."""
     return dict(book=book, league=league, date="2026-12-19", teams=teams, game=" @ ".join(teams), market=market,
-                side=side, line=line, side_label="", depth=depth, price=price, start=start)
+                side=side, line=line, side_label="", depth=depth, new=depth, price=price, start=start)
 
 
 rows = [
@@ -77,6 +78,24 @@ ok("long side price = best offer", long_[4] == 0.52)
 ok("short side depth = offers as short bids ((1-0.52)*2000 + (1-0.53)*100)", abs(short_[3] - (960 + 47)) < 1e-6)
 ok("short side price = 1 - best bid", short_[4] == 0.52)
 
+# new money = total depth now minus the side's normal level (median over 4 hours); unknown under an hour of history
+H = [[NOW - 3 * 3600, 100e3], [NOW - 2 * 3600, 110e3], [NOW - 3600, 90e3], [NOW - 30 * 60, 100e3]]
+ok("new = now 180k - median 100k", xb.new_money(H, 180e3, NOW) == 80e3)
+ok("a dip below normal is not negative new money", xb.new_money(H, 50e3, NOW) == 0.0)
+ok("a standing $5M wall with no change is NOT new money", xb.new_money([[NOW - 2 * 3600, 5e6], [NOW - 3600, 5e6]], 5e6, NOW) == 0.0)
+ok("under an hour of history -> unknown (None), not zero", xb.new_money([[NOW - 20 * 60, 100e3]], 500e3, NOW) is None)
+ok("this run's own reading (last 5 min) is not its own baseline", xb.new_money([[NOW - 2 * 3600, 100e3], [NOW - 60, 400e3]], 400e3, NOW) == 300e3)
+ok("readings older than 4h are dropped (except the one before)",
+   xb.new_money([[NOW - 9 * 3600, 1e6], [NOW - 5 * 3600, 100e3], [NOW - 2 * 3600, 100e3]], 150e3, NOW) == 50e3)
+win = {}
+xb.roll_window(win, [{"key": "pmus|x|long", "total_depth": 1000.0}], NOW)
+xb.roll_window(win, [{"key": "pmus|x|long", "total_depth": 2000.0}], NOW + 600)
+ok("window appends each run", win["pmus|x|long"] == [[round(NOW), 1000], [round(NOW + 600), 2000]])
+xb.roll_window(win, [], NOW + 7 * 3600)
+ok("a side gone 6 hours is pruned", "pmus|x|long" not in win)
+unk = xb.summarize([dict(row("kalshi", T_K, "total", "UNDER", 44.5, 80e3, 0.5)), dict(row("novig", T_K, "total", "UNDER", 44.5, 0, 0.5), new=None)], NOW)
+ok("a book with no history is named, its money not counted", len(unk) == 1 and unk[0]["no_history"] == ["novig"] and unk[0]["total"] == 80000)
+
 # first-crossing log: kept once, never moved
 log = {}
 n1 = xb.update_log(log, items, "2026-12-19T18:00:00Z")
@@ -94,6 +113,7 @@ html_ = bb.xbook_card(now, doc)
 ok("card titled info only", "Money across books (info only)" in html_)
 ok("card lists Polymarket US", "Polymarket US" in html_)
 ok("card shows Bills net $224k", "224" in html_)
+ok("card says NEW money", "New</b> resting money" in html_)
 ok("fresh doc not marked stale", "STALE" not in html_)
 ok("an old doc is marked stale", "STALE" in bb.xbook_card(datetime(2026, 12, 19, 19, 30, tzinfo=timezone.utc), doc))
 ok("missing doc -> 'not available', no raise", "Not available" in bb.xbook_card(now, {"broken": 1}) or "Could not render" in bb.xbook_card(now, {"broken": 1}))

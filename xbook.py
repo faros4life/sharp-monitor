@@ -10,8 +10,11 @@ What this does, once per liquidity-monitor run (its own step, continue-on-error,
   1. reads the monitor's snapshot of every pregame side it just read (Kalshi, Novig, ProphetX) - no second read of
      those books;
   2. reads Polymarket US order books itself (public gateway, no key, GETs only), main full-game markets only;
-  3. groups the same game / market / side / line across books (the monitor's own same_game / same_side rules), sums
-     the resting bids on each side (bids within 3c of that side's best bid, exactly as the monitor counts them), and
+  3. measures NEW money per side per book: total resting bids now minus that side's normal level over the last 4 hours
+     (the median of its 10-minute readings - the monitor's own window for Kalshi, Novig and ProphetX; a cached window
+     for Polymarket US). Standing market-maker depth is NOT new money: the first live run summed standing depth and
+     showed $13.5M on one moneyline, which is not what OddsJam's "placed by sharps" figure means. Then groups the same
+     game / market / side / line across books (the monitor's own same_game / same_side rules), sums the new money and
      nets each side against the other side of the same market;
   4. writes ONE small document to the private registry (xbook/xbook.json) for the Bets Board's info card, and keeps a
      first-crossing log (xbook/log.json) so the cross-book signal can be graded later on ROI.
@@ -36,6 +39,9 @@ BAND_ML = (0.10, 0.90)     # sides priced 10-90c
 BAND_LINE = (0.25, 0.75)   # spread/total sides priced 25-75c: main lines and near alternates, not far-off strikes
 PM_MAX_BOOKS = int(os.environ.get("XBOOK_PM_MAX_BOOKS", "") or "400")   # Polymarket US book reads per run (cap)
 PM_BUDGET_S = float(os.environ.get("XBOOK_PM_BUDGET_S", "") or "120")
+LOOK_S = 4 * 3600      # the "normal level" window (the monitor's MOVE_LOOK)
+COVER_S = 3600         # a side needs at least an hour of readings before its new money counts
+RECENT_S = 300         # readings this close to now are this run's own (the monitor appends before we read)
 TOP_N = 80
 DOC = "xbook/xbook.json"
 LOG = "xbook/log.json"
@@ -64,7 +70,8 @@ def pm_side_rows(book, sides):
 
     A LONG side's backers are the bids on the market. A SHORT side's backers are the OFFERS: an offer to sell long at p
     is a bid to buy short at 1-p - the same 'each side counted from its own bids' rule the monitor uses for Kalshi.
-    `sides`: [(is_long, side, line, label)]. Returns [(side, line, label, depth $, price to buy)]."""
+    `sides`: [(is_long, side, line, label)].
+    Returns [(side, line, label, near depth $, price to buy, total depth $ (all levels), is_long)]."""
     bids = [(_px(b), lm.num(b.get("qty"))) for b in book.get("bids") or [] if _px(b) is not None]
     offers = [(_px(o), lm.num(o.get("qty"))) for o in book.get("offers") or [] if _px(o) is not None]
     bids = [(p, q) for p, q in bids if q]
@@ -77,7 +84,7 @@ def pm_side_rows(book, sides):
         else:
             levels = [(round(1 - p, 4), q) for p, q in offers]
             price = round(1 - max(p for p, _ in bids), 4) if bids else None   # buy short = 1 - best bid
-        out.append((side, line, label, lm.near_depth(levels), price))
+        out.append((side, line, label, lm.near_depth(levels), price, sum(p * q for p, q in levels), is_long))
     return out
 
 
@@ -143,12 +150,53 @@ def pm_rows(leagues, now_s, days):
                     reads += 1
                 except Exception:
                     continue
-                for side, line, label, dep, price in pm_side_rows(book, sides):
+                for side, line, label, dep, price, tot, is_long in pm_side_rows(book, sides):
                     rows.append(dict(book="polymarket_us", league=lg, date=st.astimezone(lm.ET).date().isoformat(),
                                      teams=list(teams), game=ev.get("title") or " vs ".join(teams), market=mt, side=side,
-                                     line=line, side_label=label, depth=dep, price=price, start=st.timestamp()))
+                                     line=line, side_label=label, depth=dep, total_depth=tot, price=price,
+                                     start=st.timestamp(), key=f"pmus|{slug}|{'long' if is_long else 'short'}"))
     print(f"Polymarket US: {reads} books read, {len(rows)} sides in {time.time() - t0:.0f}s")   # counts only
     return rows
+
+
+# ---------------------------------------------------------------- new money
+def new_money(hist, tot, now_s):
+    """New money = total depth now minus the side's normal level (median of its readings over the last 4 hours, plus
+    the one before, as the monitor's own MOVE window does). None when the side has under an hour of history - unknown,
+    never zero."""
+    if tot is None:
+        return None
+    pts = [p for p in hist or [] if now_s - p[0] > RECENT_S]
+    w = [p for p in pts if now_s - p[0] <= LOOK_S]
+    carry = [p for p in pts if now_s - p[0] > LOOK_S][-1:]
+    span = w + carry
+    if not span or now_s - span[0][0] < COVER_S:
+        return None
+    vals = sorted(p[1] for p in span)
+    m = len(vals) // 2
+    normal = vals[m] if len(vals) % 2 else (vals[m - 1] + vals[m]) / 2
+    return max(0.0, tot - normal)
+
+
+def attach_new(rows, win, now_s):
+    """Set r['new'] on every row from its own window (win: key -> [[t, total depth], ...])."""
+    for r in rows:
+        r["new"] = new_money(win.get(r.get("key")), r.get("total_depth"), now_s)
+    return rows
+
+
+def roll_window(win, rows, now_s):
+    """Append this run's readings and keep the last 4 hours plus the one before (pruning sides gone for 6 hours)."""
+    for r in rows:
+        k, tot = r.get("key"), r.get("total_depth")
+        if not k or tot is None:
+            continue
+        pts = (win.get(k) or []) + [[round(now_s), round(tot)]]
+        old = [p for p in pts if now_s - p[0] > LOOK_S]
+        win[k] = old[-1:] + [p for p in pts if now_s - p[0] <= LOOK_S]
+    for k in [k for k, v in win.items() if not v or now_s - v[-1][0] > 6 * 3600]:
+        win.pop(k, None)
+    return win
 
 
 # ---------------------------------------------------------------- cross-book grouping
@@ -173,12 +221,15 @@ def group_rows(rows):
                 continue
             how = lm.same_game(rep, r)
             if how and lm.same_side(rep, r, how):
-                g["by_book"][r["book"]] = max(g["by_book"].get(r["book"], 0.0), r["depth"] or 0.0)
+                g["by_book"][r["book"]] = max(g["by_book"].get(r["book"], 0.0), r.get("new") or 0.0)
+                if r.get("new") is None:
+                    g["unknown"].add(r["book"])
                 if r.get("price") is not None:
                     g["prices"][r["book"]] = r["price"]
                 break
         else:
-            groups.append({"rep": r, "by_book": {r["book"]: r["depth"] or 0.0},
+            groups.append({"rep": r, "by_book": {r["book"]: r.get("new") or 0.0},
+                           "unknown": {r["book"]} if r.get("new") is None else set(),
                            "prices": {r["book"]: r["price"]} if r.get("price") is not None else {}})
     return groups
 
@@ -212,7 +263,8 @@ def summarize(rows, now_s):
         best = min(((p, b) for b, p in g["prices"].items() if p), default=(None, None))
         out.append({"league": rep["league"], "game": rep["game"], "date": rep["date"], "market": rep["market"],
                     "side": side_name(rep), "line": rep.get("line"), "net": round(net), "total": round(total),
-                    "other": round(other), "by_book": {b: round(v) for b, v in sorted(g["by_book"].items())},
+                    "other": round(other), "by_book": {b: round(v) for b, v in sorted(g["by_book"].items()) if v >= 1},
+                    "no_history": sorted(g["unknown"]),
                     "best_price": best[0], "best_book": best[1],
                     "start_utc": iso(rep["start"]) if rep.get("start") else None,
                     "trigger": TRIGGER[rep["league"]], "over_trigger": net >= TRIGGER[rep["league"]]})
@@ -256,7 +308,30 @@ def main(snap_path):
     except Exception as ex:
         print(f"xbook: monitor snapshot unreadable ({type(ex).__name__}) - Polymarket US only this run")
         rows = []
-    rows += pm_rows(LEAGUES, now_s, days)
+    try:
+        with open(os.environ.get("XBOOK_STATE", "") or os.path.join(lm.OUT_DIR, "state.json")) as f:
+            mon_win = (json.load(f) or {}).get("win") or {}
+    except Exception as ex:
+        print(f"xbook: monitor window unreadable ({type(ex).__name__}) - Kalshi/Novig/ProphetX new money unknown")
+        mon_win = {}
+    attach_new(rows, mon_win, now_s)
+    pm = pm_rows(LEAGUES, now_s, days)
+    pm_path = os.environ.get("XBOOK_PM_WIN", "")
+    try:
+        with open(pm_path) as f:
+            pm_win = json.load(f)
+    except Exception:
+        pm_win = {}
+    attach_new(pm, pm_win, now_s)
+    if pm_path:
+        try:
+            with open(pm_path, "w") as f:
+                json.dump(roll_window(pm_win, pm, now_s), f, separators=(",", ":"))
+        except Exception as ex:
+            print(f"xbook: Polymarket US window not saved ({type(ex).__name__})")
+    rows += pm
+    known = sum(1 for r in rows if r.get("new") is not None)
+    print(f"xbook: new money known for {known} of {len(rows)} sides (under an hour of history = unknown)")
     items = summarize(rows, now_s)
     stamp = n.strftime("%Y-%m-%dT%H:%M:%SZ")
     doc = {"as_of": stamp, "books": sorted({r["book"] for r in rows}), "leagues": LEAGUES, "show": SHOW,

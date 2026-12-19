@@ -2003,11 +2003,11 @@ def run():
     _snap = os.environ.get("XBOOK_SNAP", "")
     if _snap:
         try:
-            _keep = ("book", "league", "date", "teams", "game", "market", "side", "line", "side_label", "depth", "price",
-                     "start")
+            _keep = ("book", "league", "date", "teams", "game", "market", "side", "line", "side_label", "depth",
+                     "total_depth", "price", "start")
             with open(_snap, "w") as _f:
                 json.dump({"as_of": n.strftime("%Y-%m-%dT%H:%M:%SZ"),
-                           "rows": [{k: r.get(k) for k in _keep} for r in pre_rows]}, _f)
+                           "rows": [dict({k: r.get(k) for k in _keep}, key=row_key(r)) for r in pre_rows]}, _f)
             print(f"xbook snapshot: {len(pre_rows)} sides")   # count only
         except Exception as _ex:
             print(f"xbook snapshot failed: {type(_ex).__name__}")
