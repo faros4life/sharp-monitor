@@ -621,6 +621,8 @@ def xbook_card(now, doc=None):
         trs = []
         for x in items:
             bb = " · ".join(f'{XBOOK_NAME.get(b, b)} {money(v)}' for b, v in (x.get("by_book") or {}).items() if v)
+            if x.get("no_history"):
+                bb += " · no history yet: " + ", ".join(XBOOK_NAME.get(b, b) for b in x["no_history"])
             line = x.get("line")
             line = "—" if line in (None, "") else (f"{line:+g}" if x["market"] == "spread" else f"{line:g}")
             bp = x.get("best_price")
@@ -636,12 +638,13 @@ def xbook_card(now, doc=None):
         books = ", ".join(XBOOK_NAME.get(b, b) for b in doc.get("books") or [])
         trig = ", ".join(f"{k} {money(v)}" for k, v in (doc.get("trigger") or {}).items())
         return ('<div class="card"><h2>Money across books (info only)</h2>'
-                f'<p class="note">Resting bids summed across {e(books)}, net of the other side of the same market - the '
-                f'figure OddsJam\'s Money cards show. Updated {at.astimezone(ET).strftime("%-I:%M %p ET")}{stale}. '
+                f'<p class="note"><b>New</b> resting money in the last 4 hours (each side\'s bids now minus its normal level), '
+                f'summed across {e(books)} and net of the other side of the same market - the figure OddsJam\'s Money '
+                f'cards show. Sides with under an hour of readings count as unknown, not zero. Updated {at.astimezone(ET).strftime("%-I:%M %p ET")}{stale}. '
                 f'<b>Not a bet signal:</b> the Dec 19 replay of 6,500 rows found no league profitable in general. '
                 f'● = net money over the logged trigger ({e(trig)}), recorded for grading only.</p>'
                 '<div class="scroll"><table><thead><tr><th>League</th><th>Game</th><th>Bet type</th><th>Money on</th>'
-                '<th class="r">Line</th><th class="r">Net $</th><th class="r">This side</th><th class="r">Other side</th>'
+                '<th class="r">Line</th><th class="r">Net new $</th><th class="r">New, this side</th><th class="r">New, other side</th>'
                 '<th>By book</th><th class="r">Best price (before fee)</th></tr></thead><tbody>'
                 + ("".join(trs) or '<tr><td colspan=10 class="muted">No side over the league minimum right now.</td></tr>')
                 + '</tbody></table></div></div>')
