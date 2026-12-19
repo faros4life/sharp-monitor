@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 19, 8:30 AM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 61.
+Updated Sat Dec 19, 8:32 AM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 61.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 19 8:30AM | NHL | San Jose vs Vancouver: Spread | spread: NOT San Jose wins by over 1.5 goals | kalshi | $117k | -170 | ✅ novig |  | +0.0c |  | pending |
+| Dec 19 8:32AM | NHL | San Jose vs Vancouver: Spread | spread: NOT San Jose wins by over 1.5 goals | kalshi | $117k | -170 | ✅ novig |  | +0.0c |  | pending |
 | Dec 19 8:23AM | NHL | Utah vs Edmonton: Spread | spread: NOT Edmonton wins by over 1.5 goals | kalshi | $47k | -233 | ✅ novig |  | +0.0c |  | pending |
 | Dec 19 8:15AM | NHL | Dallas vs Winnipeg | moneyline: Dallas | kalshi | $38k | -138 | ✅ novig |  | +0.0c |  | pending |
 | Dec 19 8:10AM | NHL | Boston vs New Jersey: Spread | spread: NOT New Jersey wins by over 1.5 goals | kalshi | $31k | -133 | ✅ novig |  | +0.0c |  | pending |
