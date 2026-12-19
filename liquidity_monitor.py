@@ -1997,6 +1997,20 @@ def run():
     print(f"Rows: {len(rows)} sides; {len(by_key)} pregame main-line sides")
 
     pre_rows = list(pre.values())
+    # Dec 19 (Peter: "Add the data"): a snapshot of every pregame side just read, for xbook.py's cross-book money card.
+    # Written OUTSIDE liquidity/ (XBOOK_SNAP is a runner temp path), read by a later continue-on-error step. Information
+    # only: nothing here feeds alerts, state or any lane, and a failure is printed and ignored.
+    _snap = os.environ.get("XBOOK_SNAP", "")
+    if _snap:
+        try:
+            _keep = ("book", "league", "date", "teams", "game", "market", "side", "line", "side_label", "depth", "price",
+                     "start")
+            with open(_snap, "w") as _f:
+                json.dump({"as_of": n.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                           "rows": [{k: r.get(k) for k in _keep} for r in pre_rows]}, _f)
+            print(f"xbook snapshot: {len(pre_rows)} sides")   # count only
+        except Exception as _ex:
+            print(f"xbook snapshot failed: {type(_ex).__name__}")
     try:
         print(f"Price gaps (paper): {save_gaps(find_gaps(pre_rows, n), n)} new")   # count only
     except Exception as ex:

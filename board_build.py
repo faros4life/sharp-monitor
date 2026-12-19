@@ -579,7 +579,7 @@ td{{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top}}.r{{
 <h1>Bets Board</h1><p class="sub"><b>Last updated {stamp}</b> <span id="ago" data-t="{now.isoformat()}"></span> · <span id="ld"></span>. Rebuilds itself after every liquidity run; this page reloads every 5 minutes.</p>
 <div class="tiles"><div class="tile"><div class="l">PLAY calls open now</div><div class="n">{sum(1 for r in plays if r["status"] == "still there")}</div></div>
 <div class="tile"><div class="l">Big-money moves today</div><div class="n">{len(rows)}</div></div></div>
-{plays_card(now, rows)}\n{live_plays_card()}
+{plays_card(now, rows)}\n{live_plays_card()}\n{xbook_card(now)}
 <div class="card"><h2>Big money today, by bet type</h2>
 <p class="note"><b>Call (v3, from Nov 4):</b> PLAY = an NBA total alerted 4 hours or more before tip, money still there, one play per game total (the first alert; first side stays), at most 5 a night (first 5 by alert time). Bet the alert line at the alert price or better. LEAN = anything else still there, including later alerts on a game already played and NBA totals inside 4 hours. DEAD = pulled, flipped, late money, or any spread. Started games keep their kickoff call and grade W/L when final. The v2 call (NBA total, money still there, price not moved) keeps grading in its own tile. Paper signal. Every call is written down when it posts and never rewritten, so a PLAY whose money is pulled afterwards still grades as the PLAY it was.</p>
 <div class="legend"><span><i class="sw kalshi"></i>Kalshi</span><span><i class="sw novig"></i>Novig</span><span><i class="sw prophetx"></i>ProphetX</span><span><i class="sw polymarket"></i>Polymarket</span></div>
@@ -595,6 +595,58 @@ document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{{
 document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;
 document.querySelectorAll('tbody tr[data-league]').forEach(tr=>{{tr.style.display=!f||(f==='live'?(tr.dataset.tag==='PLAY'||tr.dataset.tag==='LEAN'):tr.dataset.league===f)?'':'none';}});}});
 </script></body></html>"""
+
+
+
+XBOOK_BOOKS = ("kalshi", "novig", "polymarket_us", "prophetx")
+XBOOK_NAME = {"kalshi": "Kalshi", "novig": "Novig", "polymarket_us": "Polymarket US", "prophetx": "ProphetX"}
+
+
+def xbook_card(now, doc=None):
+    """Dec 19 (Peter: "Add the data"): resting money summed ACROSS books, net of the other side - what OddsJam's Money
+    cards show. Written by xbook.py into the private registry after each liquidity run. INFORMATION ONLY: not a call,
+    not a lane, never an order. A display card must never raise."""
+    e = html.escape
+    try:
+        if doc is None:
+            import registry as _reg
+            doc, _why = _reg.read_json("xbook/xbook.json")
+        if not isinstance(doc, dict):
+            return ('<div class="card"><h2>Money across books</h2><p class="note">Not available yet '
+                    '(the cross-book reader has not written its first snapshot).</p></div>')
+        at = datetime.fromisoformat(doc["as_of"].replace("Z", "+00:00"))
+        age = int((now - at).total_seconds() // 60)
+        stale = f' <b style="color:var(--warn)">STALE - {age} min old</b>' if age > 30 else f" ({age} min ago)"
+        items = doc.get("items") or []
+        trs = []
+        for x in items:
+            bb = " · ".join(f'{XBOOK_NAME.get(b, b)} {money(v)}' for b, v in (x.get("by_book") or {}).items() if v)
+            line = x.get("line")
+            line = "—" if line in (None, "") else (f"{line:+g}" if x["market"] == "spread" else f"{line:g}")
+            bp = x.get("best_price")
+            price = (f'{to_american(1 / bp) if bp else "—"} <span class="muted">{e(XBOOK_NAME.get(x.get("best_book"), x.get("best_book") or ""))}</span>'
+                     if bp else "—")
+            st = x.get("start_utc")
+            st = datetime.fromisoformat(st.replace("Z", "+00:00")).astimezone(ET).strftime("%a %-I:%M %p") if st else ""
+            trs.append(f'<tr data-league="{e(x["league"])}"><td>{e(x["league"])}</td><td>{e(x["game"])}<div class="why">{e(st)}</div></td>'
+                       f'<td>{e(x["market"])}</td><td><b>{e(str(x["side"]))}</b></td><td class="r">{e(line)}</td>'
+                       f'<td class="r money">{money(x["net"])}{" ●" if x.get("over_trigger") else ""}</td>'
+                       f'<td class="r">{money(x["total"])}</td><td class="r muted">{money(x["other"])}</td>'
+                       f'<td class="ext">{e(bb)}</td><td class="r">{price}</td></tr>')
+        books = ", ".join(XBOOK_NAME.get(b, b) for b in doc.get("books") or [])
+        trig = ", ".join(f"{k} {money(v)}" for k, v in (doc.get("trigger") or {}).items())
+        return ('<div class="card"><h2>Money across books (info only)</h2>'
+                f'<p class="note">Resting bids summed across {e(books)}, net of the other side of the same market - the '
+                f'figure OddsJam\'s Money cards show. Updated {at.astimezone(ET).strftime("%-I:%M %p ET")}{stale}. '
+                f'<b>Not a bet signal:</b> the Dec 19 replay of 6,500 rows found no league profitable in general. '
+                f'● = net money over the logged trigger ({e(trig)}), recorded for grading only.</p>'
+                '<div class="scroll"><table><thead><tr><th>League</th><th>Game</th><th>Bet type</th><th>Money on</th>'
+                '<th class="r">Line</th><th class="r">Net $</th><th class="r">This side</th><th class="r">Other side</th>'
+                '<th>By book</th><th class="r">Best price (before fee)</th></tr></thead><tbody>'
+                + ("".join(trs) or '<tr><td colspan=10 class="muted">No side over the league minimum right now.</td></tr>')
+                + '</tbody></table></div></div>')
+    except Exception as ex:
+        return f'<div class="card"><h2>Money across books</h2><p class="note">Could not render ({e(type(ex).__name__)}).</p></div>'
 
 
 def live_plays_card():

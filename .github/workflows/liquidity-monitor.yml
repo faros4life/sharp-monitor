@@ -40,6 +40,8 @@ jobs:
           ACCUM_OUT: ${{ runner.temp }}/accum
           ACCUM_CAPTURE: ${{ vars.ACCUM_CAPTURE }}
           ACCUM_TAG: main
+          # Dec 19 (Peter: "Add the data"): snapshot of every pregame side read, OUTSIDE liquidity/, for the xbook step
+          XBOOK_SNAP: ${{ runner.temp }}/books_now.json
         run: python -u liquidity_monitor.py
       - name: Commit state and alerts
         if: always()
@@ -84,6 +86,17 @@ jobs:
             gh workflow run executor-dry-run.yml --ref main && echo "executor woken for a fresh DOGS/12K trigger" \
               || echo "executor wake failed (its timer will pick it up)"
           fi
+      # Dec 19 (Peter: "Add the data"): MONEY ACROSS BOOKS - information only. Sums resting bids across Kalshi, Novig,
+      # ProphetX (from this run's snapshot) and Polymarket US (read here, public gateway, GETs only), nets each side
+      # against the other, and writes xbook/xbook.json to the private registry for the Bets Board's info card. It runs
+      # after the alerts are committed and the executor is woken, never touches liquidity/, and cannot fail this job.
+      - name: Money across books (information only; cannot affect alerts or lanes)
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 4
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+        run: python -u xbook.py "$RUNNER_TEMP/books_now.json"
       # ACCUMULATION (Peter, Dec 11 - APPROVED): LAST step, after the alerts are committed (and the executor woken).
       # continue-on-error with its own short timeout: a storage fault loses capture data only, never this job's work.
       - name: Store the ACCUMULATION capture (research; cannot affect the monitor)
