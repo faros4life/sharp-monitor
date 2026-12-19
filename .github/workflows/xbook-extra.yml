@@ -1,0 +1,62 @@
+name: xbook-extra
+
+# Dec 19 (Peter: "Yes all"): MONEY ACROSS BOOKS for NCAAB - information only. liquidity-extra reads the NCAAB books
+# (Kalshi, Novig, ProphetX) and hands over its snapshot; this job adds Polymarket US NCAAB, measures new money against
+# each side's 4-hour normal, nets each side against the other, and writes xbook/xbook_extra.json to the private
+# registry for the Bets Board card. Never touches liquidity-extra/, alerts or any lane. Public log: counts only.
+
+on:
+  workflow_run:
+    workflows: [liquidity-extra]
+    types: [completed]
+  workflow_dispatch:
+
+concurrency:
+  group: xbook-extra
+  cancel-in-progress: true   # only the newest snapshot matters
+
+permissions:
+  contents: read
+  actions: read   # download the snapshot artifact from the liquidity-extra run
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch the liquidity-extra snapshot
+        if: github.event_name == 'workflow_run'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: xbook-snap
+          path: ${{ runner.temp }}/xbook
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - name: Restore the Polymarket US window
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/xbook_pm_win_extra.json
+          key: xbook-pmwin-extra-${{ github.run_id }}
+          restore-keys: xbook-pmwin-extra-
+      - name: Money across books - NCAAB (information only)
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          XBOOK_LEAGUES: "NCAAB"
+          XBOOK_STATE: liquidity-extra/state.json
+          XBOOK_DOC: xbook/xbook_extra.json
+          XBOOK_LOG: xbook/log_extra.json
+          XBOOK_PM_WIN: ${{ runner.temp }}/xbook_pm_win_extra.json
+        run: python -u xbook.py "$RUNNER_TEMP/xbook/books_now.json"
+      - name: Save the Polymarket US window
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/xbook_pm_win_extra.json
+          key: xbook-pmwin-extra-${{ github.run_id }}
