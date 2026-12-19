@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 18, 11:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 11.
+Updated Fri Dec 18, 11:10 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 10.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 893-492 (-16.77u flat) | rule met: 245-143
+**Record:** 894-492 (-16.13u flat) | rule met: 246-143
 
-**Fade (paper, betting against the print):** 467-858 (+14.46u flat, after fees)
+**Fade (paper, betting against the print):** 467-859 (+13.46u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -19,7 +19,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 18 4:00PM | NCAAB | Missouri @ Indiana | moneyline: IU (0) | novig | $34k | -388 | ✅ kalshi | ❌ | +0.5c | yes | W |
 | Dec 18 4:00PM | NCAAB | Colorado State @ Nevada | moneyline: NEV (0) | novig | $26k | -194 | ✅ kalshi,prophetx |  | +0.0c |  | W |
 | Dec 18 1:00PM | NCAAB | New Mexico vs UC Irvine | moneyline: New Mexico | kalshi | $26k | -186 |  |  | +0.0c | yes | pending |
-| Dec 18 9:30AM | NCAAB | Pepperdine vs Montana | moneyline: Pepperdine | kalshi | $29k | -156 | ✅ novig |  | -3.0c |  | pending |
+| Dec 18 9:30AM | NCAAB | Pepperdine vs Montana | moneyline: Pepperdine | kalshi | $29k | -156 | ✅ novig |  | -3.0c |  | W |
 | Dec 18 2:40AM | NCAAB | Colorado St. vs Nevada | moneyline: Nevada | kalshi | $35k | -194 |  |  | +0.0c | yes | W |
 | Dec 18 1:20AM | NCAAB | Loyola Chicago vs Florida Atlantic | moneyline: Loyola Chicago | kalshi | $27k | -138 |  |  | -2.0c |  | W |
 | Dec 18 12:50AM | NCAAB | William & Mary vs Richmond | moneyline: Richmond | kalshi | $120k | -257 |  | ❌ | -1.0c |  | L |
