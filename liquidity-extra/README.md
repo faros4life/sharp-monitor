@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 18, 7:20 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 23.
+Updated Fri Dec 18, 7:30 PM ET. This run: 0 new, 1 not confirmed, 0 pending. Open alerts: 21.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 882-491 (-19.76u flat) | rule met: 238-143
+**Record:** 884-491 (-18.98u flat) | rule met: 239-143
 
-**Fade (paper, betting against the print):** 466-847 (+23.17u flat, after fees)
+**Fade (paper, betting against the print):** 466-849 (+21.17u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -17,14 +17,14 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 18 4:00PM | NCAAB | High Point @ LSU | moneyline: LSU (0) | novig | $30k | -308 | ✅ kalshi |  | +1.5c | yes | pending |
 | Dec 18 4:00PM | NCAAB | Northern Iowa @ Southern Illinois | moneyline: Southern Illinois (0) | novig | $27k | -317 | ✅ kalshi |  | +0.0c | yes | pending |
 | Dec 18 4:00PM | NCAAB | Missouri @ Indiana | moneyline: IU (0) | novig | $34k | -388 | ✅ kalshi | ❌ | +0.5c | yes | pending |
-| Dec 18 4:00PM | NCAAB | Colorado State @ Nevada | moneyline: NEV (0) | novig | $26k | -194 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
+| Dec 18 4:00PM | NCAAB | Colorado State @ Nevada | moneyline: NEV (0) | novig | $26k | -194 | ✅ kalshi,prophetx |  | +0.0c |  | W |
 | Dec 18 1:00PM | NCAAB | New Mexico vs UC Irvine | moneyline: New Mexico | kalshi | $26k | -186 |  |  | +0.0c | yes | pending |
 | Dec 18 9:30AM | NCAAB | Pepperdine vs Montana | moneyline: Pepperdine | kalshi | $29k | -156 | ✅ novig |  | -3.0c |  | pending |
 | Dec 18 2:40AM | NCAAB | Colorado St. vs Nevada | moneyline: Nevada | kalshi | $35k | -194 |  |  | +0.0c | yes | W |
 | Dec 18 1:20AM | NCAAB | Loyola Chicago vs Florida Atlantic | moneyline: Loyola Chicago | kalshi | $27k | -138 |  |  | -2.0c |  | W |
 | Dec 18 12:50AM | NCAAB | William & Mary vs Richmond | moneyline: Richmond | kalshi | $120k | -257 |  | ❌ | -1.0c |  | pending |
 | Dec 18 12:50AM | NCAAB | Northern Iowa vs Southern Illinois | moneyline: Southern Illinois | kalshi | $157k | -317 |  |  | +0.0c |  | pending |
-| Dec 18 12:50AM | NCAAB | Missouri vs Indiana | moneyline: Indiana | kalshi | $158k | -400 |  |  | +0.0c |  | pending |
+| Dec 18 12:50AM | NCAAB | Missouri vs Indiana | moneyline: Indiana | kalshi | $158k | -400 |  |  | +0.0c |  | W |
 | Dec 18 12:50AM | NCAAB | High Point vs LSU | moneyline: LSU | kalshi | $142k | -376 |  |  | -2.0c |  | pending |
 | Dec 18 12:50AM | NCAAB | Grand Canyon vs Florida | moneyline: Florida | kalshi | $169k | -567 | ✅ novig |  | +2.0c |  | pending |
 | Dec 18 12:50AM | NCAAB | Alabama St. vs Air Force | moneyline: Air Force | kalshi | $146k | -376 |  |  | +3.0c |  | pending |
