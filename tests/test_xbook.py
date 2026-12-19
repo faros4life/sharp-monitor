@@ -105,6 +105,9 @@ b2 = dict(b, net=999999)
 n2 = xb.update_log(log, [b2], "2026-12-19T19:00:00Z")
 ok("a later read never moves the first crossing", n2 == 0 and log[k]["first_utc"] == "2026-12-19T18:00:00Z" and log[k]["net"] == 224000)
 ok("below-trigger rows are not logged", all(v["net"] >= xb.TRIGGER[v["league"]] for v in log.values()))
+vlog = {"_v": xb.LOG_V}
+xb.update_log(vlog, items, "2026-12-19T18:00:00Z")
+ok("the version header survives pruning", vlog.get("_v") == xb.LOG_V)
 
 # board card: renders the doc, marks stale, never raises
 now = datetime(2026, 12, 19, 18, 10, tzinfo=timezone.utc)

@@ -45,6 +45,7 @@ RECENT_S = 300         # readings this close to now are this run's own (the moni
 TOP_N = 80
 DOC = "xbook/xbook.json"
 LOG = "xbook/log.json"
+LOG_V = 2   # Dec 19: v1 (first live run) logged STANDING depth, not new money - a v1 log is discarded, never graded
 
 
 def iso(t):
@@ -291,7 +292,7 @@ def update_log(log, items, now_utc):
                   "side": x["side"], "line": x["line"]}
         added += 1
     cutoff = (datetime.now(timezone.utc) - timedelta(days=45)).strftime("%Y-%m-%d")
-    for k in [k for k, v in log.items() if (v.get("start_utc") or "9")[:10] < cutoff]:
+    for k in [k for k, v in log.items() if not k.startswith("_") and (v.get("start_utc") or "9")[:10] < cutoff]:
         del log[k]
     return added
 
@@ -345,7 +346,11 @@ def main(snap_path):
         print(f"xbook: first-crossing log unreadable ({why}) - not written this run")
         added, ok2 = 0, True
     else:
+        if log.get("_v") != LOG_V:
+            print(f"xbook: first-crossing log v{log.get('_v', 1)} discarded (measured standing depth) - starting v{LOG_V}")
+            log = {"_v": LOG_V}
         added = update_log(log, items, stamp)
+        added = added or (len(log) == 1)   # write the fresh v2 header even when nothing crossed yet
         ok2 = registry.put_json(LOG, log, message="xbook log") if added else True
     print(f"xbook: {len(rows)} sides, {len(items)} listed, {sum(x['over_trigger'] for x in items)} over trigger, "
           f"{added} new first crossings; write {'ok' if ok and ok2 else 'FAILED'}")   # counts only
