@@ -1,15 +1,16 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 19, 6:40 PM ET. This run: 1 new, 0 not confirmed, 2 pending. Open alerts: 19.
+Updated Sat Dec 19, 6:50 PM ET. This run: 1 new, 1 not confirmed, 0 pending. Open alerts: 18.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 909-505 (-23.51u flat) | rule met: 249-148
+**Record:** 910-506 (-24.22u flat) | rule met: 249-148
 
-**Fade (paper, betting against the print):** 480-874 (+22.96u flat, after fees)
+**Fade (paper, betting against the print):** 481-875 (+22.98u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 19 6:50PM | NCAAB | Clemson @ Cincinnati | moneyline: CIN (0) | novig | $26k | -300 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 19 6:40PM | NCAAB | George Washington vs San Francisco | moneyline: George Washington | kalshi | $34k | -525 |  |  | +0.0c |  | pending |
 | Dec 19 5:50PM | NCAAB | Villanova vs Creighton | moneyline: Creighton | kalshi | $34k | -233 | ✅ novig |  | +0.0c |  | pending |
 | Dec 19 5:20PM | NCAAB | Old Dominion vs South Alabama | moneyline: Old Dominion | kalshi | $43k | -133 | ✅ novig,prophetx | ✅ | +0.0c |  | pending |
@@ -22,7 +23,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 19 3:40PM | NCAAB | Sam Houston vs Utah | moneyline: Utah | kalshi | $115k | -203 |  |  | +0.0c |  | pending |
 | Dec 19 3:10PM | NCAAB | University at Albany vs Drexel | moneyline: University | kalshi | $129k | +355 |  |  | -9.0c | yes | pending |
 | Dec 19 2:50PM | NCAAB | James Madison vs Southern Miss: Spread | spread: NOT James Madison wins by over 4.5 points | kalshi | $28k | -117 |  |  | +0.0c |  | L |
-| Dec 19 2:40PM | NCAAB | West Virginia @ Wake Forest | total: Under 141.5 (141.5) | novig | $26k | -104 |  |  | -1.5c | yes | pending |
+| Dec 19 2:40PM | NCAAB | West Virginia @ Wake Forest | total: Under 141.5 (141.5) | novig | $26k | -104 |  |  | -1.5c | yes | L |
 | Dec 19 2:40PM | NCAAB | Bellarmine vs Austin Peay | moneyline: Austin Peay | kalshi | $33k | -233 | ✅ novig |  | +0.0c |  | L |
 | Dec 19 2:30PM | NCAAB | Eastern Illinois vs Northern Illinois: Point Total | total: Over 133.5 points | kalshi | $26k | -122 |  | ❌ | -1.0c |  | L |
 | Dec 19 1:54PM | NCAAB | Bowling Green vs Akron: Spread | spread: NOT Akron wins by over 9.5 points | kalshi | $35k | -122 |  |  | +0.0c |  | L |
@@ -42,7 +43,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 19 4:20AM | NCAAB | Monmouth @ Pennsylvania | moneyline: PENN (0) | novig | $27k | -376 |  |  | -2.0c |  | W |
 | Dec 19 3:10AM | NCAAB | Virginia Tech vs UCF | moneyline: Virginia Tech | kalshi | $53k | -127 |  |  | +7.0c |  | W |
 | Dec 19 2:30AM | NCAAB | UNC Greensboro vs East Tennessee St. | moneyline: East Tennessee St. | kalshi | $28k | -400 |  |  | +0.0c |  | W |
-| Dec 19 2:30AM | NCAAB | McNeese vs Northwestern St. | moneyline: McNeese | kalshi | $25k | -355 |  |  | +0.0c | yes | pending |
+| Dec 19 2:30AM | NCAAB | McNeese vs Northwestern St. | moneyline: McNeese | kalshi | $25k | -355 |  |  | +0.0c | yes | W |
 | Dec 19 2:30AM | NCAAB | Kennesaw St. vs South Florida | moneyline: South Florida | kalshi | $39k | -456 |  |  | -1.0c |  | L |
 | Dec 19 1:30AM | NCAAB | South Carolina vs Maryland | moneyline: Maryland | kalshi | $25k | -213 |  |  | -3.0c |  | L |
 | Dec 19 1:00AM | NCAAB | Monmouth vs Penn | moneyline: Penn | kalshi | $28k | -400 |  |  | -2.0c | yes | W |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 9 2:30PM | TENNIS | Cina vs Blanch | moneyline: Blanch | kalshi | $335k | -335 |  |  | -11.0c |  | W |
 | Dec 9 2:10PM | NCAAB | West Virginia @ Pittsburgh | moneyline: WVU (0) | novig | $26k | -144 | ✅ kalshi,prophetx | ✅ | +0.0c |  | W |
 | Dec 9 2:00PM | TENNIS | Cina vs Blanch | moneyline: Cina | kalshi | $163k | -245 |  |  | -36.0c | yes | L |
-| Dec 9 1:50PM | NCAAB | Michigan State @ Maryland | moneyline: MSU (0) | novig | $61k | -160 |  | ❌ | +3.0c | yes | W |
