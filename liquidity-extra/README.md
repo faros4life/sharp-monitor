@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 20, 6:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 17.
+Updated Sun Dec 20, 6:10 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 16.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 921-514 (-28.59u flat) | rule met: 257-149
+**Record:** 921-515 (-29.59u flat) | rule met: 257-149
 
-**Fade (paper, betting against the print):** 489-886 (+26.42u flat, after fees)
+**Fade (paper, betting against the print):** 490-886 (+28.82u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -18,7 +18,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 20 12:00PM | NCAAB | Delaware vs Bryant | moneyline: Delaware | kalshi | $36k | -144 |  |  | +0.0c |  | L |
 | Dec 20 3:50AM | NCAAB | Utah Tech vs Cal State Fullerton | moneyline: Cal State Fullerton | kalshi | $153k | -376 |  |  | -1.0c |  | pending |
 | Dec 20 3:50AM | NCAAB | North Dakota vs Montana St. | moneyline: Montana St. | kalshi | $166k | -525 |  |  | +0.0c |  | pending |
-| Dec 20 3:50AM | NCAAB | Northern Kentucky vs Harvard | moneyline: Harvard | kalshi | $119k | -270 |  |  | +1.0c |  | pending |
+| Dec 20 3:50AM | NCAAB | Northern Kentucky vs Harvard | moneyline: Harvard | kalshi | $119k | -270 |  |  | +1.0c |  | L |
 | Dec 20 3:50AM | NCAAB | Loyola Chicago vs Nevada | moneyline: Nevada | kalshi | $148k | -335 |  |  | -4.0c |  | pending |
 | Dec 20 3:50AM | NCAAB | Kent St. vs Omaha | moneyline: Kent St. | kalshi | $161k | -456 |  |  | +0.0c |  | pending |
 | Dec 20 3:50AM | NCAAB | Howard vs UTEP | moneyline: UTEP | kalshi | $147k | -317 |  |  | -2.0c |  | pending |
