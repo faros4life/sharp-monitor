@@ -1,4 +1,4 @@
-# Paper splits (updated 2026-12-20T01:32:58Z)
+# Paper splits (updated 2026-12-20T01:28:07Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
@@ -9,14 +9,14 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 | Hard Rock-priced, routed | a-priori | 2026-10-26 | 145-131-0 | -1.57 | -0.006 | -1.09 | OPEN |
 | Fade Hard Rock-priced | scan | 2026-10-26 | 145-131-0 | -12.25 | -0.044 | -1.09 | CLOSED |
 | PM-global-priced, routed | a-priori | 2026-10-26 | 0-0-0 | +0.00 |  |  | OPEN |
-| Unders only | scan | 2026-10-26 | 144-130-4 | -3.01 | -0.011 | -0.85 | OPEN |
-| Combined filter | scan | 2026-10-26 | 163-164-4 | -20.34 | -0.061 | -1.77 | OPEN |
+| Unders only | scan | 2026-10-26 | 144-131-4 | -4.01 | -0.014 | -0.87 | OPEN |
+| Combined filter | scan | 2026-10-26 | 163-165-4 | -21.34 | -0.064 | -1.78 | OPEN |
 | Priced -125 or worse | scan | 2026-10-26 | 27-29-1 | -7.83 | -0.137 | -2.86 | CLOSED |
-| College basketball | scan | 2026-10-26 | 909-789-0 | +10.59 | +0.006 | -1.23 | OPEN |
+| College basketball | scan | 2026-10-26 | 905-787-0 | +9.17 | +0.005 | -1.22 | OPEN |
 | Fade alerts sent 12-24h out | scan | 2026-10-26 | 121-98-0 | -19.12 | -0.087 | -1.17 | CLOSED |
 | Tier 2 core (paper) | tier | 2026-10-27 | 33-28-0 | +0.28 | +0.005 | -2.97 | CLOSED |
 | Evening sends, ex-Hard Rock | scan | 2026-10-26 | 37-28-0 | +3.95 | +0.061 | -1.72 | OPEN |
-| Muted midday (11 AM-2 PM ET) | scan | 2026-10-26 | 233-205-0 | +2.37 | +0.005 | -0.70 | OPEN |
+| Muted midday (11 AM-2 PM ET) | scan | 2026-10-26 | 233-204-0 | +3.37 | +0.008 | -0.70 | OPEN |
 | Liquidity totals, no sharp agree | scan | 2026-10-22 | 463-444-0 | +0.05 | +0.000 |  | OPEN |
 | Liquidity vs sharp (oppose) | scan | 2026-10-22 | 371-315-0 | +3.84 | +0.006 |  | CLOSED |
 | Liquidity spreads | scan | 2026-10-22 | 917-865-0 | -49.01 | -0.028 |  | CLOSED (by decision, 2026-10-27) |
@@ -32,17 +32,17 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 | DOGS spreads only (paper) | scan | 2026-12-09 | 11-19-0 | -6.31 | -0.210 |  | CLOSED |
 | Liquidity overs $25-50k (paper) | scan | 2026-12-09 | 17-19-0 | -2.46 | -0.068 |  | CLOSED |
 
-**All-history reference (every resulted play in the feed, not forward; read only):** Tier 2 core (paper) 33-28-0, +0.28u (+0.005/play); Evening sends, ex-Hard Rock 37-28-0, +3.95u (+0.061/play); Muted midday (11 AM-2 PM ET) 233-205-0, +2.37u (+0.005/play); Liquidity overnight (12-5 AM ET) 332-220-0, -0.81u (-0.001/play); Liquidity evening (5-8 PM ET) 606-528-0, -55.21u (-0.049/play)
+**All-history reference (every resulted play in the feed, not forward; read only):** Tier 2 core (paper) 33-28-0, +0.28u (+0.005/play); Evening sends, ex-Hard Rock 37-28-0, +3.95u (+0.061/play); Muted midday (11 AM-2 PM ET) 233-204-0, +3.37u (+0.008/play); Liquidity overnight (12-5 AM ET) 332-220-0, -0.81u (-0.001/play); Liquidity evening (5-8 PM ET) 606-528-0, -55.21u (-0.049/play)
 
 **Muted midday (11 AM-2 PM ET): breakdowns** (resulted plays only)
 
 | Cut | Group | Forward | All history |
 |---|---|---|---|
 | Book | hardrockbet | 128-103-0, +10.92u (+0.047/play), n=231 | 128-103-0, +10.92u (+0.047/play), n=231 |
-| Book | novig | 47-37-0, +7.23u (+0.086/play), n=84 | 47-37-0, +7.23u (+0.086/play), n=84 |
+| Book | novig | 47-36-0, +8.23u (+0.099/play), n=83 | 47-36-0, +8.23u (+0.099/play), n=83 |
 | Book | kalshi | 22-24-0, -6.08u (-0.132/play), n=46 | 22-24-0, -6.08u (-0.132/play), n=46 |
 | Book | prophetx | 36-41-0, -9.70u (-0.126/play), n=77 | 36-41-0, -9.70u (-0.126/play), n=77 |
-| Market | spread | 123-104-0, +4.62u (+0.020/play), n=227 | 123-104-0, +4.62u (+0.020/play), n=227 |
+| Market | spread | 123-103-0, +5.62u (+0.025/play), n=226 | 123-103-0, +5.62u (+0.025/play), n=226 |
 | Market | total over | 45-37-0, +3.23u (+0.039/play), n=82 | 45-37-0, +3.23u (+0.039/play), n=82 |
 | Market | total under | 65-64-0, -5.48u (-0.042/play), n=129 | 65-64-0, -5.48u (-0.042/play), n=129 |
 
