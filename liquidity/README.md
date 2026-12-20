@@ -1,18 +1,18 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 19, 7:52 PM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 94.
+Updated Sat Dec 19, 7:57 PM ET. This run: 0 new, 1 not confirmed, 1 pending. Open alerts: 93.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 3009-2351 (-67.12u flat) | rule met: 1833-1407
+**Record:** 3010-2351 (-66.94u flat) | rule met: 1834-1407
 
-**Fade (paper, betting against the print):** 2085-2736 (-210.22u flat, after fees)
+**Fade (paper, betting against the print):** 2085-2737 (-211.22u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 19 7:52PM | NBA | Oklahoma City vs Atlanta | moneyline: Oklahoma City | kalshi | $31k | -122 |  |  | +0.0c |  | pending |
-| Dec 19 7:41PM | NHL | San Jose vs Vancouver: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $27k | +117 |  |  | +0.0c |  | pending |
-| Dec 19 7:31PM | NBA | Chicago Bulls @ Dallas Mavericks | spread: CHI +5.5 (-5.5) | novig | $46k | -100 | ✅ kalshi |  | +0.5c |  | pending |
+| Dec 19 7:52PM | NBA | Oklahoma City vs Atlanta | moneyline: Oklahoma City | kalshi | $31k | -122 |  |  | +0.0c | yes | pending |
+| Dec 19 7:41PM | NHL | San Jose vs Vancouver: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $27k | +117 |  |  | +0.0c | yes | pending |
+| Dec 19 7:31PM | NBA | Chicago Bulls @ Dallas Mavericks | spread: CHI +5.5 (-5.5) | novig | $46k | -100 | ✅ kalshi |  | -0.5c |  | pending |
 | Dec 19 7:26PM | NFL | Baltimore Ravens @ Pittsburgh Steelers | spread: PIT -2.5 (-2.5) | novig | $32k | -106 | ✅ kalshi |  | +0.0c | yes | pending |
 | Dec 19 6:51PM | NBA | Orlando Magic at Atlanta Hawks | moneyline: Orlando Magic | prophetx | $28k | +140 |  | ✅ | +0.7c |  | pending |
 | Dec 19 6:30PM | NHL | Montreal vs Minnesota: Spread | spread: NOT Minnesota wins by over 1.5 goals | kalshi | $56k | -170 | ✅ novig |  | +0.0c | yes | pending |
@@ -28,13 +28,13 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 19 4:25PM | NBA | Phoenix vs Memphis | moneyline: Memphis | kalshi | $41k | -156 | ✅ novig |  | +0.0c |  | pending |
 | Dec 19 4:14PM | NFL | Detroit vs Minnesota | moneyline: Minnesota | kalshi | $118k | -194 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 19 4:14PM | NFL | Dallas vs Los Angeles R | moneyline: Los Angeles R | kalshi | $111k | -194 | ✅ prophetx |  | +0.0c |  | pending |
-| Dec 19 3:54PM | NBA | Chicago Bulls @ Dallas Mavericks | moneyline: DAL (0) | novig | $33k | -217 | ✅ kalshi,prophetx |  | -3.0c | yes | pending |
+| Dec 19 3:54PM | NBA | Chicago Bulls @ Dallas Mavericks | moneyline: DAL (0) | novig | $33k | -217 | ✅ kalshi,prophetx |  | -2.5c | yes | pending |
 | Dec 19 3:54PM | NFL | Cleveland Browns @ New York Giants | spread: CLE +2.5 (-2.5) | novig | $33k | +115 |  |  | -0.5c | yes | pending |
 | Dec 19 3:54PM | NHL | Montreal vs Minnesota | moneyline: Minnesota | kalshi | $55k | -156 | ✅ novig,prophetx |  | -1.0c | yes | pending |
 | Dec 19 3:54PM | NBA | Houston vs Toronto | moneyline: Houston | kalshi | $45k | -245 |  |  | +1.0c | yes | pending |
 | Dec 19 3:43PM | NFL | Seattle Seahawks at Philadelphia Eagles | moneyline: Seattle Seahawks | prophetx | $29k | -560 | ✅ kalshi,novig |  | -1.0c | yes | pending |
 | Dec 19 3:22PM | NCAAF | Boise State at Texas | total: under 51.5 (51.5) | prophetx | $30k | +102 | ✅ kalshi,novig |  | +0.0c |  | L |
-| Dec 19 3:22PM | NBA | Washington vs Brooklyn | moneyline: Brooklyn | kalshi | $35k | -127 |  |  | +5.0c | yes | pending |
+| Dec 19 3:22PM | NBA | Washington vs Brooklyn | moneyline: Brooklyn | kalshi | $35k | -127 |  |  | +3.0c | yes | pending |
 | Dec 19 3:17PM | NFL | Atlanta Falcons @ Washington Commanders | spread: ATL +5.5 (-5.5) | novig | $30k | -102 | ✅ kalshi |  | +0.5c |  | pending |
 | Dec 19 3:10PM | NCAAF | Boise State @ Texas | spread: BSU +18.5 (-18.5) | novig | $54k | -102 |  | ❌ | +0.0c |  | L |
 | Dec 19 2:45PM | NCAAF | Boise State @ Texas | spread: TEX -18.5 (-18.5) | novig | $41k | -102 | ✅ prophetx | ✅ | -0.5c | yes | W |
@@ -49,7 +49,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 19 1:50PM | NHL | Tampa Bay vs Toronto: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $44k | -127 | ✅ novig |  | -3.0c | yes | pending |
 | Dec 19 1:24PM | NFL | New York Jets @ Arizona Cardinals | moneyline: NYJ (0) | novig | $34k | -217 | ✅ kalshi,prophetx |  | -1.0c |  | pending |
 | Dec 19 12:14PM | NHL | St. Louis vs Washington: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $31k | -113 | ✅ novig |  | +0.0c | yes | pending |
-| Dec 19 12:00PM | NFL | Chicago Bears at Buffalo Bills | moneyline: Buffalo Bills | prophetx | $30k | -172 | ✅ kalshi,novig |  | -0.5c |  | pending |
+| Dec 19 12:00PM | NFL | Chicago Bears at Buffalo Bills | moneyline: Buffalo Bills | prophetx | $30k | -172 | ✅ kalshi,novig |  | -0.3c |  | pending |
 | Dec 19 11:50AM | NHL | San Jose vs Vancouver: Total Goals | total: Over 6.5 goals scored | kalshi | $38k | -127 | ✅ novig |  | -1.0c |  | pending |
 | Dec 19 11:50AM | NFL | Chicago vs Buffalo: Spread | spread: NOT Buffalo wins by over 3.5 points | kalshi | $494k | -104 | ✅ novig |  | +1.0c |  | pending |
 | Dec 19 11:40AM | NFL | New York Jets @ Arizona Cardinals | spread: NYJ -4.5 (4.5) | novig | $37k | -106 |  |  | -0.5c | yes | pending |
@@ -77,7 +77,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 19 8:23AM | NHL | Utah vs Edmonton: Spread | spread: NOT Edmonton wins by over 1.5 goals | kalshi | $47k | -233 | ✅ novig |  | +0.0c | yes | W |
 | Dec 19 8:15AM | NHL | Dallas vs Winnipeg | moneyline: Dallas | kalshi | $38k | -138 | ✅ novig |  | +1.0c | yes | pending |
 | Dec 19 8:10AM | NHL | Boston vs New Jersey: Spread | spread: NOT New Jersey wins by over 1.5 goals | kalshi | $31k | -133 | ✅ novig |  | +3.0c |  | L |
-| Dec 19 7:45AM | NBA | Chicago vs Dallas: Spread | spread: NOT Dallas wins by over 5.5 points | kalshi | $37k | -100 |  |  | +1.0c | yes | pending |
+| Dec 19 7:45AM | NBA | Chicago vs Dallas: Spread | spread: NOT Dallas wins by over 5.5 points | kalshi | $37k | -100 |  |  | +0.0c | yes | pending |
 | Dec 19 7:32AM | NFL | New Orleans vs Tampa Bay | moneyline: Tampa Bay | kalshi | $685k | -270 | ✅ prophetx |  | +0.0c |  | pending |
 | Dec 19 7:05AM | NHL | Utah vs Edmonton | moneyline: Utah | kalshi | $46k | +108 |  |  | -2.0c |  | L |
 | Dec 19 7:05AM | NHL | Los Angeles vs Columbus | moneyline: Los Angeles | kalshi | $42k | -100 | ✅ novig |  | +5.0c |  | pending |
@@ -192,7 +192,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 18 1:26AM | NCAAF | Texas Tech vs Miami (FL) | moneyline: Miami | kalshi | $126k | -233 | ✅ novig |  | +4.0c | yes | pending |
 | Dec 18 1:20AM | NFL | Chicago Bears @ Buffalo Bills | moneyline: BUF (0) | novig | $42k | -150 | ✅ kalshi,prophetx |  | +3.0c | yes | pending |
 | Dec 18 1:05AM | NCAAF | UConn vs Florida Atlantic: Spread | spread: NOT UConn wins by over 1.5 points | kalshi | $42k | -100 |  | ✅ | +3.0c | yes | L |
-| Dec 18 12:43AM | NFL | Seattle vs Philadelphia | moneyline: Seattle | kalshi | $851k | -567 | ✅ novig |  | -1.0c | yes | pending |
+| Dec 18 12:43AM | NFL | Seattle vs Philadelphia | moneyline: Seattle | kalshi | $851k | -567 | ✅ novig |  | -1.0c | yes | W |
 | Dec 18 12:43AM | NFL | Chicago vs Buffalo | moneyline: Buffalo | kalshi | $313k | -156 | ✅ novig,prophetx |  | +2.0c |  | pending |
 | Dec 18 12:22AM | NFL | Seattle Seahawks @ Philadelphia Eagles | moneyline: SEA (0) | novig | $37k | -545 | ✅ kalshi |  | -0.5c | yes | pending |
 | Dec 18 12:01AM | NBA | Oklahoma City Thunder @ Charlotte Hornets | moneyline: OKC (0) | novig | $26k | -170 | ✅ kalshi |  | -3.5c | yes | L |
