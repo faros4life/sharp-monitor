@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 20, 2:44 PM ET. This run: 1 new, 0 not confirmed, 2 pending. Open alerts: 140.
+Updated Sun Dec 20, 2:50 PM ET. This run: 1 new, 1 not confirmed, 2 pending. Open alerts: 141.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 20 2:50PM | NFL | Dallas Cowboys @ Los Angeles Rams | total: Under 51.5 (51.5) | novig | $26k | +102 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 20 2:44PM | NBA | Oklahoma City Thunder @ Atlanta Hawks | moneyline: OKC (0) | novig | $32k | -108 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
 | Dec 20 2:33PM | NBA | Detroit vs Boston: Spread | spread: Boston wins by over 9.5 points | kalshi | $47k | +104 |  | ✅ | +0.0c |  | pending |
 | Dec 20 2:33PM | NBA | San Antonio vs New Orleans: Spread | spread: NOT San Antonio wins by over 10.5 points | kalshi | $76k | -108 | ✅ prophetx |  | +0.0c |  | pending |
@@ -21,7 +22,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 20 12:22PM | NFL | Dallas vs Los Angeles R: Spread | spread: NOT Los Angeles R wins by over 3.5 points | kalshi | $442k | -100 |  |  | -1.0c |  | pending |
 | Dec 20 12:16PM | NFL | Cincinnati Bengals @ Carolina Panthers | spread: CIN -3.5 (3.5) | novig | $82k | -102 | ✅ kalshi |  | +1.5c | yes | pending |
 | Dec 20 12:16PM | NFL | Detroit vs Minnesota: Total Points | total: Over 45.5 points | kalshi | $91k | -100 |  | ✅ | +2.0c |  | pending |
-| Dec 20 12:04PM | NFL | New England Patriots at Kansas City Chiefs | spread: Kansas City Chiefs -10.5 (-10.5) | prophetx | $36k | -100 |  |  | +1.0c | yes | pending |
+| Dec 20 12:04PM | NFL | New England Patriots at Kansas City Chiefs | spread: Kansas City Chiefs -10.5 (-10.5) | prophetx | $36k | -100 |  |  | +0.7c | yes | pending |
 | Dec 20 11:55AM | NFL | Cleveland Browns at New York Giants | moneyline: Cleveland Browns | prophetx | $29k | +136 | ✅ novig |  | +1.3c |  | pending |
 | Dec 20 11:55AM | NFL | New Orleans vs Tampa Bay: Total Points | total: Over 43.5 points | kalshi | $197k | -100 |  | ✅ | +0.0c | yes | pending |
 | Dec 20 11:25AM | NFL | Miami Dolphins @ Green Bay Packers | total: Under 44.5 (44.5) | novig | $34k | +102 |  | ❌ | +0.0c | yes | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 19 12:25AM | NFL | Cincinnati vs Carolina | moneyline: Cincinnati | kalshi | $458k | -170 | ✅ novig,prophetx |  | +3.0c | yes | pending |
 | Dec 19 12:10AM | NFL | Baltimore Ravens @ Pittsburgh Steelers | moneyline: PIT (0) | novig | $27k | -135 | ✅ kalshi |  | +0.0c | yes | pending |
 | Dec 19 12:10AM | NFL | Baltimore vs Pittsburgh | moneyline: Pittsburgh | kalshi | $211k | -138 |  |  | -1.0c | yes | pending |
-| Dec 18 11:16PM | NCAAF | Boise St. vs Texas: Spread | spread: Texas wins by over 17.5 points | kalshi | $197k | +104 |  |  | +4.0c |  | W |
