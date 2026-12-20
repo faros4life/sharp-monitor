@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 20, 1:10 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 22.
+Updated Sun Dec 20, 1:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 22.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 20 1:10PM | NCAAB | Lehigh vs Florida International: Point Total | total: NOT Over 157.5 points | kalshi | $63k | -117 |  |  | +0.0c |  | pending |
+| Dec 20 1:10PM | NCAAB | Lehigh vs Florida International: Point Total | total: NOT Over 157.5 points | kalshi | $63k | -117 |  |  | +1.0c |  | pending |
 | Dec 20 12:10PM | NCAAB | Virginia vs UConn | moneyline: UConn | kalshi | $62k | -156 |  |  | -1.0c |  | pending |
 | Dec 20 12:00PM | NCAAB | North Dakota @ Montana State | moneyline: MTST (0) | novig | $25k | -506 |  |  | +0.0c |  | pending |
 | Dec 20 12:00PM | NCAAB | Lehigh @ Florida International | moneyline: FIU (0) | novig | $26k | -525 | ✅ kalshi |  | +0.5c |  | pending |
