@@ -1,17 +1,18 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 20, 5:20 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 17.
+Updated Sun Dec 20, 5:30 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 17.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 921-513 (-27.59u flat) | rule met: 257-149
+**Record:** 921-514 (-28.59u flat) | rule met: 257-149
 
-**Fade (paper, betting against the print):** 488-886 (+25.02u flat, after fees)
+**Fade (paper, betting against the print):** 489-886 (+26.42u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 20 5:30PM | NCAAB | Colorado St. vs Florida Atlantic | moneyline: Colorado St. | kalshi | $41k | -203 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 20 1:10PM | NCAAB | Lehigh vs Florida International: Point Total | total: NOT Over 157.5 points | kalshi | $63k | -117 |  |  | +0.0c |  | L |
-| Dec 20 12:10PM | NCAAB | Virginia vs UConn | moneyline: UConn | kalshi | $62k | -156 |  |  | -1.0c |  | pending |
+| Dec 20 12:10PM | NCAAB | Virginia vs UConn | moneyline: UConn | kalshi | $62k | -156 |  |  | -1.0c |  | L |
 | Dec 20 12:00PM | NCAAB | North Dakota @ Montana State | moneyline: MTST (0) | novig | $25k | -506 |  |  | +0.5c |  | pending |
 | Dec 20 12:00PM | NCAAB | Lehigh @ Florida International | moneyline: FIU (0) | novig | $26k | -525 | ✅ kalshi |  | +1.0c |  | W |
 | Dec 20 12:00PM | NCAAB | Delaware vs Bryant | moneyline: Delaware | kalshi | $36k | -144 |  |  | +0.0c |  | L |
@@ -20,7 +21,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 20 3:50AM | NCAAB | Northern Kentucky vs Harvard | moneyline: Harvard | kalshi | $119k | -270 |  |  | +1.0c |  | pending |
 | Dec 20 3:50AM | NCAAB | Loyola Chicago vs Nevada | moneyline: Nevada | kalshi | $148k | -335 |  |  | -4.0c |  | pending |
 | Dec 20 3:50AM | NCAAB | Kent St. vs Omaha | moneyline: Kent St. | kalshi | $161k | -456 |  |  | +0.0c |  | pending |
-| Dec 20 3:50AM | NCAAB | Howard vs UTEP | moneyline: UTEP | kalshi | $147k | -317 |  |  | -2.0c |  | pending |
+| Dec 20 3:50AM | NCAAB | Howard vs UTEP | moneyline: UTEP | kalshi | $147k | -317 |  |  | -3.0c |  | pending |
 | Dec 20 3:50AM | NCAAB | Bethune-Cookman vs North Texas | moneyline: North Texas | kalshi | $161k | -525 |  |  | -1.0c |  | pending |
 | Dec 20 3:40AM | NCAAB | Lehigh vs Florida International | moneyline: Florida International | kalshi | $154k | -488 |  |  | +1.0c |  | W |
 | Dec 20 3:40AM | NCAAB | Idaho St. vs North Dakota St. | moneyline: North Dakota St. | kalshi | $128k | -317 |  |  | -2.0c |  | W |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 11 1:20AM | NCAAB | Army vs Columbia | moneyline: Columbia | kalshi | $35k | -525 |  |  | +1.0c |  | W |
 | Dec 10 11:30PM | NCAAB | Tennessee vs Purdue | moneyline: Tennessee | kalshi | $44k | -127 |  |  | +8.0c |  | L |
 | Dec 10 6:40PM | NCAAB | Vermont @ Merrimack | moneyline: Merrimack (0) | novig | $27k | -186 | ✅ kalshi |  | -1.5c |  | L |
-| Dec 10 6:10PM | NCAAB | Iowa St. vs Iowa | moneyline: NOT Iowa St. | kalshi | $69k | +113 |  |  | +0.0c |  | L |
