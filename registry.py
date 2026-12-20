@@ -118,6 +118,15 @@ def read_json(path, timeout=15):
         return None, f"call failed: {str(ex)[:60]}"
     if st != 200 or not isinstance(r, dict) or not isinstance(r.get("content"), str):
         return None, f"http {st}"
+    if r.get("encoding") == "none" and not r["content"] and r.get("sha"):
+        # Dec 20: the contents API sends NO content for files over 1 MB (encoding "none") - prints/state.json crossed
+        # it and every poll read "unparseable". Such files are read through the git blob of the same sha instead.
+        try:
+            st, r = _call("GET", f"{API}/repos/{REPO}/git/blobs/{r['sha']}", timeout=timeout)
+        except Exception as ex:
+            return None, f"blob call failed: {str(ex)[:50]}"
+        if st != 200 or not isinstance(r, dict) or not isinstance(r.get("content"), str):
+            return None, f"blob http {st}"
     try:
         return json.loads(base64.b64decode(r["content"]).decode()), None
     except Exception as ex:
