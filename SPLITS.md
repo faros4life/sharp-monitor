@@ -1,4 +1,4 @@
-# Paper splits (updated 2026-12-20T03:08:41Z)
+# Paper splits (updated 2026-12-20T03:24:49Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
@@ -17,7 +17,7 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 | Tier 2 core (paper) | tier | 2026-10-27 | 33-29-0 | -0.72 | -0.012 | -3.03 | CLOSED |
 | Evening sends, ex-Hard Rock | scan | 2026-10-26 | 37-28-0 | +3.95 | +0.061 | -1.72 | OPEN |
 | Muted midday (11 AM-2 PM ET) | scan | 2026-10-26 | 234-205-0 | +3.24 | +0.007 | -0.70 | OPEN |
-| Liquidity totals, no sharp agree | scan | 2026-10-22 | 464-447-0 | -2.13 | -0.002 |  | OPEN |
+| Liquidity totals, no sharp agree | scan | 2026-10-22 | 465-447-0 | -1.28 | -0.001 |  | OPEN |
 | Liquidity vs sharp (oppose) | scan | 2026-10-22 | 372-315-0 | +4.51 | +0.007 |  | CLOSED |
 | Liquidity spreads | scan | 2026-10-22 | 919-870-0 | -52.78 | -0.030 |  | CLOSED (by decision, 2026-10-27) |
 | Liquidity overnight (12-5 AM ET) | scan | 2026-10-26 | 297-199-0 | -5.42 | -0.011 |  | CLOSED |
@@ -30,7 +30,7 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 | NBA liquidity totals - evacuation | scan | 2026-10-28 | 51-52-0 | -2.64 | -0.026 |  | CLOSED |
 | NBA liquidity, price -129..-105 | scan | 2026-10-28 | 188-179-0 | -9.13 | -0.025 |  | OPEN |
 | DOGS spreads only (paper) | scan | 2026-12-09 | 11-19-0 | -6.31 | -0.210 |  | CLOSED |
-| Liquidity overs $25-50k (paper) | scan | 2026-12-09 | 17-19-0 | -2.46 | -0.068 |  | CLOSED |
+| Liquidity overs $25-50k (paper) | scan | 2026-12-09 | 18-19-0 | -1.61 | -0.044 |  | CLOSED |
 
 **All-history reference (every resulted play in the feed, not forward; read only):** Tier 2 core (paper) 33-29-0, -0.72u (-0.012/play); Evening sends, ex-Hard Rock 37-28-0, +3.95u (+0.061/play); Muted midday (11 AM-2 PM ET) 234-205-0, +3.24u (+0.007/play); Liquidity overnight (12-5 AM ET) 332-220-0, -0.81u (-0.001/play); Liquidity evening (5-8 PM ET) 608-533-0, -59.03u (-0.052/play)
 
