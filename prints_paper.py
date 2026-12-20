@@ -171,7 +171,18 @@ def depth_alerts():
             out += a if isinstance(a, list) else a.get("alerts") or []
         except Exception:
             pass
-    return [a for a in out if not a.get("artifact") and a.get("teams") and a.get("side") is not None]
+    out = [a for a in out if not a.get("artifact") and a.get("teams") and a.get("side") is not None]
+    # alerts store moneyline/spread sides as team NAMES spelled per venue; compare as indexes (Dec 20 bug fix)
+    res = []
+    for a in out:
+        s = a.get("side")
+        if a.get("market") != "total" and not isinstance(s, int):
+            t = lm.team_side(str(s), list(a["teams"]), a.get("league"))
+            if t is None:
+                continue
+            a = dict(a, side=t)
+        res.append(a)
+    return res
 
 
 def depth_state(sig, alerts):
