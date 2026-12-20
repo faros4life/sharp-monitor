@@ -1,0 +1,21 @@
+name: executed-seed
+# Dec 20: one-off fill of the Bets Board EXECUTED record with prints made before it started. Counts only.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - run: python -u executed_seed.py
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}

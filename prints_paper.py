@@ -99,6 +99,33 @@ def fixture_key(league, teams, start):
     return f"{league}|{'/'.join(norm)}|{iso(start)}"
 
 
+# Dec 20 (Peter via Muse, Cleveland @ NY Giants: Cleveland +2.5 printed ~$164K on the Kalshi tape while the Board's
+# resting record leaned Giants): EXECUTED money as its own Board record. Every print at or above the floor before
+# start is summed per fixture + market + side + line, per venue. Kept in prints/executed.json, read by
+# standing_depth.py for the Bets Board. A record only - it never creates, changes or filters a paper signal.
+EXEC = {"meta": {}, "items": {}}
+EXECUTED = "prints/executed.json"
+
+
+def note_exec(venue, league, teams, game, st, market, side, line, notional, t, flag):
+    since = EXEC["meta"].get("since")
+    if notional < floor_for(league) or t >= st or since is None:
+        return
+    if EXEC["meta"].get("mode") == "seed" and t >= since:
+        return
+    if EXEC["meta"].get("mode") != "seed" and t < since:
+        return
+    fk = fixture_key(league, teams, st)
+    k = f"{venue}|{fk}|{market}|{side}|{line}"
+    x = EXEC["items"].setdefault(k, {"venue": venue, "fixture": fk, "league": league, "teams": list(teams), "game": game,
+                                     "start_utc": iso(st), "market": market, "side": side, "line": line,
+                                     "usd": 0.0, "prints": 0, "first_utc": iso(t), "last_utc": iso(t), "flag": flag})
+    x["usd"] = round(x["usd"] + notional, 2)
+    x["prints"] += 1
+    x["first_utc"] = min(x["first_utc"], iso(t))
+    x["last_utc"] = max(x["last_utc"], iso(t))
+
+
 def price_of(x, side):
     for k in (f"{side}_price_dollars", f"{side}_price"):
         v = x.get(k)
@@ -239,6 +266,7 @@ def process_novig(trades, league, ev, mk, signals, now_s, last):
         sig = signals.get(key)
         if sig and sig["trade_ts"] < t <= sig["trade_ts"] + WINDOW_S:
             sig["vol60"] = round(sig.get("vol60", 0.0) + notional, 2)     # breakdown only
+        note_exec("novig", league, list(teams), ev.get("description"), st, mtype, side, line, notional, t, NOVIG_FLAG)
         if notional < floor_for(league) or t > st - PRE_START_S:
             continue
         large += 1
@@ -381,6 +409,8 @@ def process_trades(trades, league, kind, ev, mk, signals, now_s, seen):
         sig = signals.get(key)
         if sig and sig["trade_ts"] < t <= sig["trade_ts"] + WINDOW_S:
             sig["vol60"] = round(sig.get("vol60", 0.0) + notional, 2)     # breakdown only
+        note_exec("kalshi", league, list(teams), ev.get("title"), st, lm.K_MTYPE[kind], side, line, notional, t,
+                  "taker side confirmed (Kalshi taker_side)")
         if notional < floor_for(league) or t > st - PRE_START_S:
             continue
         large += 1
@@ -433,6 +463,24 @@ def grade(signals, now_s):
     return done
 
 
+def load_exec(registry, now_s, mode=None):
+    d, why = registry.read_json(EXECUTED)
+    if isinstance(d, dict) and isinstance(d.get("items"), dict):
+        EXEC["meta"], EXEC["items"] = dict(d.get("meta") or {}), d["items"]
+    elif why != "http 404":
+        raise RuntimeError(f"executed record unreadable ({why})")
+    EXEC["meta"].setdefault("since", now_s)
+    EXEC["meta"]["mode"] = mode
+    cut = iso(now_s - 86400)
+    EXEC["items"] = {k: v for k, v in EXEC["items"].items() if v.get("start_utc", "") >= cut}
+
+
+def save_exec(registry, now_s):
+    meta = {k: v for k, v in EXEC["meta"].items() if k != "mode"}
+    return registry.put_json(EXECUTED, {"as_of": iso(now_s), "meta": meta, "items": EXEC["items"]},
+                             message="executed record")
+
+
 def poll():
     import registry
     now_s = lm.now_utc().timestamp()
@@ -448,6 +496,7 @@ def poll():
         fails = []
     if not isinstance(state, dict) or not isinstance(signals, dict):
         raise RuntimeError(f"registry unreadable (state {why}, signals {why2})")
+    load_exec(registry, now_s)
     first = "last_ts" not in state
     last = state.get("last_ts") or now_s
     failed_since = state.get("failed_since")     # a failed run leaves its window for this run to recover
@@ -502,9 +551,11 @@ def poll():
     ok = registry.put_json(SIGNALS, signals, message="prints signals") and registry.put_json(STATE, state, message="prints state")
     if fails:
         registry.put_json(FAILURES, fails[-500:], message="prints failures")
+    ex_ok = save_exec(registry, now_s)
     print(f"prints: {len(mkts)} Kalshi markets, {len(changed)} traded since last poll, {reads} tapes read, "
           f"{unread} carried to next run, {large} large prints, {new} new signals, {graded} graded; {len(signals)} signals on record; "
-          f"forward start {state['forward_start']}; write {'ok' if ok else 'FAILED'}")   # counts only
+          f"forward start {state['forward_start']}; write {'ok' if ok else 'FAILED'}; "
+          f"executed record {len(EXEC['items'])} sides, write {'ok' if ex_ok else 'FAILED'}")   # counts only
     print("prints novig: " + ("FAILED this run (logged; re-read next run)" if nv is None else
           "{} markets, {} traded since last poll, {} trade lists read, {} carried, {} large prints, {} new signals".format(*nv)))
     return 0 if ok else 1

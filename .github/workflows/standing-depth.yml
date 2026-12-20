@@ -13,7 +13,7 @@ on:
 
 concurrency:
   group: standing-depth
-  cancel-in-progress: true   # only the newest snapshot matters; nothing here places or records an order
+  cancel-in-progress: false  # a run takes ~12 min against a 10-min trigger: let it finish (the queued one is dropped)
 
 permissions:
   contents: read
@@ -21,7 +21,7 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 22
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,7 +35,7 @@ jobs:
           REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
           PROPHETX_ACCESS_KEY: ${{ secrets.PROPHETX_ACCESS_KEY }}   # read-only: login + markets, never orders
           PROPHETX_SECRET_KEY: ${{ secrets.PROPHETX_SECRET_KEY }}
-          LIQ_BUDGET_SEC: "150"      # per exchange, NFL/NCAAF/NBA/NHL
+          LIQ_BUDGET_SEC: "330"      # per exchange, NFL/NCAAF/NBA/NHL (first run: 150s read 946 of 2,699 Kalshi books)
           LIQ_EXTRA_BOOKS: "400"     # NCAAB after them
-          LIQ_EXTRA_SEC: "90"
+          LIQ_EXTRA_SEC: "120"
         run: python -u standing_depth.py
