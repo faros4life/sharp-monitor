@@ -35,6 +35,11 @@ LEAGUES = [x.strip().upper() for x in (os.environ.get("XBOOK_LEAGUES", "") or "N
 # TRIGGER = the net level whose FIRST crossing is logged for later grading (the replay's first level per league).
 SHOW = {"NFL": 25e3, "NCAAF": 10e3, "NBA": 10e3, "NHL": 5e3, "NCAAB": 5e3}
 TRIGGER = {"NFL": 50e3, "NCAAF": 25e3, "NBA": 25e3, "NHL": 15e3, "NCAAB": 15e3}
+# Dec 20 (Peter: "add big money and tell me if on multiple exchanges"): a BIG ORDER is the largest single price level of
+# one side's bids on one exchange (within 5c of its best bid), however long it has sat - what OddsJam's "$688k at -106"
+# shows. Minimum per order = Peter's per-print minimums by league (Dec 19).
+BIG = {"NFL": 25e3, "NCAAF": 10e3, "NBA": 10e3, "NHL": 5e3, "NCAAB": 5e3}
+BIG_TOP_N = 60
 BAND_ML = (0.10, 0.90)     # sides priced 10-90c
 BAND_LINE = (0.25, 0.75)   # spread/total sides priced 25-75c: main lines and near alternates, not far-off strikes
 PM_MAX_BOOKS = int(os.environ.get("XBOOK_PM_MAX_BOOKS", "") or "400")   # Polymarket US book reads per run (cap)
@@ -72,7 +77,7 @@ def pm_side_rows(book, sides):
     A LONG side's backers are the bids on the market. A SHORT side's backers are the OFFERS: an offer to sell long at p
     is a bid to buy short at 1-p - the same 'each side counted from its own bids' rule the monitor uses for Kalshi.
     `sides`: [(is_long, side, line, label)].
-    Returns [(side, line, label, near depth $, price to buy, total depth $ (all levels), is_long)]."""
+    Returns [(side, line, label, near depth $, price to buy, total depth $ (all levels), is_long, [big price, big $])]."""
     bids = [(_px(b), lm.num(b.get("qty"))) for b in book.get("bids") or [] if _px(b) is not None]
     offers = [(_px(o), lm.num(o.get("qty"))) for o in book.get("offers") or [] if _px(o) is not None]
     bids = [(p, q) for p, q in bids if q]
@@ -85,7 +90,8 @@ def pm_side_rows(book, sides):
         else:
             levels = [(round(1 - p, 4), q) for p, q in offers]
             price = round(1 - max(p for p, _ in bids), 4) if bids else None   # buy short = 1 - best bid
-        out.append((side, line, label, lm.near_depth(levels), price, sum(p * q for p, q in levels), is_long))
+        out.append((side, line, label, lm.near_depth(levels), price, sum(p * q for p, q in levels), is_long,
+                    lm.big_level(levels)))
     return out
 
 
@@ -151,11 +157,11 @@ def pm_rows(leagues, now_s, days):
                     reads += 1
                 except Exception:
                     continue
-                for side, line, label, dep, price, tot, is_long in pm_side_rows(book, sides):
+                for side, line, label, dep, price, tot, is_long, big in pm_side_rows(book, sides):
                     rows.append(dict(book="polymarket_us", league=lg, date=st.astimezone(lm.ET).date().isoformat(),
                                      teams=list(teams), game=ev.get("title") or " vs ".join(teams), market=mt, side=side,
                                      line=line, side_label=label, depth=dep, total_depth=tot, price=price,
-                                     start=st.timestamp(), key=f"pmus|{slug}|{'long' if is_long else 'short'}"))
+                                     start=st.timestamp(), key=f"pmus|{slug}|{'long' if is_long else 'short'}", big=big))
     print(f"Polymarket US: {reads} books read, {len(rows)} sides in {time.time() - t0:.0f}s")   # counts only
     return rows
 
@@ -227,12 +233,23 @@ def group_rows(rows):
                     g["unknown"].add(r["book"])
                 if r.get("price") is not None:
                     g["prices"][r["book"]] = r["price"]
+                _add_big(g, r)
                 break
         else:
             groups.append({"rep": r, "by_book": {r["book"]: r.get("new") or 0.0},
                            "unknown": {r["book"]} if r.get("new") is None else set(),
-                           "prices": {r["book"]: r["price"]} if r.get("price") is not None else {}})
+                           "prices": {r["book"]: r["price"]} if r.get("price") is not None else {}, "big": {}})
+            _add_big(groups[-1], r)
     return groups
+
+
+def _add_big(g, r):
+    """Keep each exchange's biggest single order on this side, if it clears the league's BIG minimum."""
+    b = r.get("big")
+    if not b or len(b) != 2 or b[1] is None or b[1] < BIG.get(r.get("league"), 1e12):
+        return
+    if b[1] > (g["big"].get(r["book"]) or [0, 0])[1]:
+        g["big"][r["book"]] = [b[0], b[1]]
 
 
 def is_opposite(a, b):
@@ -271,6 +288,27 @@ def summarize(rows, now_s):
                     "trigger": TRIGGER[rep["league"]], "over_trigger": net >= TRIGGER[rep["league"]]})
     out.sort(key=lambda x: -x["net"])
     return out[:TOP_N]
+
+
+def big_orders(rows, now_s):
+    """Sides with at least one BIG single order sitting on an exchange (any age), which exchanges carry one, and
+    whether the other side of the same market has big orders too. Information only."""
+    pre = [r for r in rows if r.get("league") in BIG and in_band(r) and (not r.get("start") or r["start"] > now_s)]
+    groups = group_rows(pre)
+    out = []
+    for g in groups:
+        if not g["big"]:
+            continue
+        rep = g["rep"]
+        opp = [h for h in groups if h is not g and h["big"] and is_opposite(rep, h["rep"])]
+        other = max((sum(v[1] for v in h["big"].values()) for h in opp), default=0.0)
+        books = {b: {"price": v[0], "usd": round(v[1])} for b, v in sorted(g["big"].items(), key=lambda kv: -kv[1][1])}
+        out.append({"league": rep["league"], "game": rep["game"], "date": rep["date"], "market": rep["market"],
+                    "side": side_name(rep), "line": rep.get("line"), "books": books, "exchanges": len(books),
+                    "usd": round(sum(v["usd"] for v in books.values())), "other_side_usd": round(other),
+                    "start_utc": iso(rep["start"]) if rep.get("start") else None})
+    out.sort(key=lambda x: (-x["exchanges"], -x["usd"]))
+    return out[:BIG_TOP_N]
 
 
 def key_of(x):
@@ -334,9 +372,10 @@ def main(snap_path):
     known = sum(1 for r in rows if r.get("new") is not None)
     print(f"xbook: new money known for {known} of {len(rows)} sides (under an hour of history = unknown)")
     items = summarize(rows, now_s)
+    bigs = big_orders(rows, now_s)
     stamp = n.strftime("%Y-%m-%dT%H:%M:%SZ")
     doc = {"as_of": stamp, "books": sorted({r["book"] for r in rows}), "leagues": LEAGUES, "show": SHOW,
-           "trigger": TRIGGER, "items": items}
+           "trigger": TRIGGER, "big_min": BIG, "items": items, "big": bigs}
     import registry
     ok = registry.put_json(DOC, doc, message="xbook")
     log, why = registry.read_json(LOG)
@@ -352,6 +391,7 @@ def main(snap_path):
         added = update_log(log, items, stamp)
         added = added or (len(log) == 1)   # write the fresh v2 header even when nothing crossed yet
         ok2 = registry.put_json(LOG, log, message="xbook log") if added else True
+    print(f"xbook: {len(bigs)} sides with big orders ({sum(b['exchanges'] > 1 for b in bigs)} on 2+ exchanges)")
     print(f"xbook: {len(rows)} sides, {len(items)} listed, {sum(x['over_trigger'] for x in items)} over trigger, "
           f"{added} new first crossings; write {'ok' if ok and ok2 else 'FAILED'}")   # counts only
     return 0 if ok else 1
