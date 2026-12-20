@@ -106,5 +106,12 @@ ok("resting record still shown for Giants", by["New York Giants"]["max_standing_
 ok("records disagree flagged on both rows", by["Cleveland Browns"]["records_disagree"] and by["New York Giants"]["records_disagree"])
 hc = bb.standing_card(now, dc)
 ok("card shows both records and the warning", "RECORDS DISAGREE" in hc and "EXECUTED" in hc and "$165k" in hc and "$150k" in hc)
+
+# moneyline executed record shown too (the main monitor covers moneylines)
+exm = [{"venue": "kalshi", "league": "NFL", "teams": ["Cleveland", "New York G"], "start_utc": sd.iso(START), "market": "moneyline",
+        "side": 1, "line": None, "usd": 672557.0, "prints": 63, "last_utc": "x", "flag": "f"}]
+dm, _, _ = sd.run(NOW, [], GC, {}, [], exm)
+ok("moneyline executed group", len(dm["groups"]) == 1 and dm["groups"][0]["direction"] == "New York Giants" and dm["groups"][0]["executed_usd"] == 672557)
+ok("moneyline card renders", "New York Giants" in bb.standing_card(now, dm))
 print(f"{P} passed, {F} failed")
 sys.exit(1 if F else 0)
