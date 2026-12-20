@@ -1,0 +1,38 @@
+name: twin-money
+
+# Dec 20 (Peter: "send me the alert on telegram 50k 25k" / "Let's name it something"): TWIN MONEY - NFL, $50k+ new money
+# on one exchange and $25k+ on a second, same side. PAPER ONLY note to Telegram (+ ntfy copy), once per side, logged to
+# the private registry for grading. Its OWN workflow so liquidity-monitor keeps no Telegram path (Nov 22, enforced by
+# tests/test_no_research_telegram.py). Reads the alerts liquidity-monitor just committed. No order path.
+
+on:
+  workflow_run:
+    workflows: [liquidity-monitor]
+    types: [completed]
+  workflow_dispatch:
+
+concurrency:
+  group: twin-money
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main   # the alerts liquidity-monitor just committed
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: TWIN MONEY alert (NFL, paper only)
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python -u twin_money.py
