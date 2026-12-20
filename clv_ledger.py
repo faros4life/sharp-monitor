@@ -488,7 +488,12 @@ def tournament(st, now, lg):
         return st["ncaaf_tid"]
     if not can_bill(st, now):
         return None
-    ts = api("/tournaments", True, sportId=14)
+    try:
+        ts = api("/tournaments", True, sportId=14)
+    except GateRefused:
+        # Dec 20: the NCAAB branch above already did this; NCAAF did not, so every contents: read job
+        # (plimit-level, 12 days of failures) crashed on the refusal instead of doing its free work.
+        return None                           # same as "cannot bill": no tournament id this run
     bill(st, now)
     best = None
     for t in ts if isinstance(ts, list) else []:
