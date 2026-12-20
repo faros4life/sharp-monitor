@@ -52,16 +52,16 @@
    "start_utc": "2026-10-26T04:00:00Z",
    "promotion_bar": ">= 20 resulted AND positive",
    "kill_bar": ">= 30 resulted at <= -0.1u/play -> CLOSED",
-   "status": "ELIGIBLE at next review",
+   "status": "OPEN",
    "closed_utc": null,
-   "plays": 292,
+   "plays": 293,
    "resulted": 277,
-   "W": 147,
-   "L": 130,
+   "W": 146,
+   "L": 131,
    "P": 0,
-   "units": 1.21,
-   "u_per_play": 0.004,
-   "true_close_value_pct": -1.07,
+   "units": -0.7,
+   "u_per_play": -0.003,
+   "true_close_value_pct": -1.08,
    "true_close_n": 269
   },
   {
@@ -75,14 +75,14 @@
    "kill_bar": ">= 30 resulted at <= -0.1u/play -> CLOSED",
    "status": "CLOSED",
    "closed_utc": "2026-11-01T03:35:12Z",
-   "plays": 292,
+   "plays": 293,
    "resulted": 277,
-   "W": 147,
-   "L": 130,
+   "W": 146,
+   "L": 131,
    "P": 0,
-   "units": -15.2,
-   "u_per_play": -0.055,
-   "true_close_value_pct": -1.07,
+   "units": -13.25,
+   "u_per_play": -0.048,
+   "true_close_value_pct": -1.08,
    "true_close_n": 269
   },
   {
@@ -118,14 +118,14 @@
    "status": "OPEN",
    "closed_utc": null,
    "plays": 292,
-   "resulted": 279,
-   "W": 145,
+   "resulted": 278,
+   "W": 144,
    "L": 130,
    "P": 4,
-   "units": -2.1,
-   "u_per_play": -0.008,
-   "true_close_value_pct": -0.84,
-   "true_close_n": 275
+   "units": -3.01,
+   "u_per_play": -0.011,
+   "true_close_value_pct": -0.85,
+   "true_close_n": 274
   },
   {
    "id": "combined",
@@ -181,14 +181,14 @@
    "status": "OPEN",
    "closed_utc": null,
    "plays": 1835,
-   "resulted": 1702,
-   "W": 913,
+   "resulted": 1700,
+   "W": 911,
    "L": 789,
    "P": 0,
-   "units": 14.3,
-   "u_per_play": 0.008,
-   "true_close_value_pct": -1.22,
-   "true_close_n": 1665
+   "units": 12.37,
+   "u_per_play": 0.007,
+   "true_close_value_pct": -1.23,
+   "true_close_n": 1663
   },
   {
    "id": "fade_1224",
@@ -816,5 +816,5 @@
   "liq_evening": 0
  },
  "resulted_rule": "resulted = result W, L or P with a unit value (pushes count as 0u); liquidity artifacts excluded; pending and ungraded plays do not count",
- "updated_utc": "2026-12-20T02:33:14Z"
+ "updated_utc": "2026-12-20T02:28:16Z"
 }
