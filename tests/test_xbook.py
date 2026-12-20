@@ -136,5 +136,26 @@ _docs.pop("xbook/xbook_extra.json")
 ok("a missing NCAAB doc still renders the main one", "Duke" not in bb.xbook_card(now) and "Buffalo" in bb.xbook_card(now))
 _reg.read_json = _orig
 
+# Dec 20: big single orders (any age) and how many exchanges carry one
+import liquidity_monitor as lm
+ok("big_level picks the largest single level near the best bid", lm.big_level([(0.485, 1000), (0.48, 1_400_000), (0.40, 9e6)]) == [0.48, 672000.0])
+ok("big_level ignores levels more than 5c off the best", lm.big_level([(0.50, 10), (0.40, 9e6)]) == [0.5, 5.0])
+ok("big_level with stakes already in dollars (ProphetX)", lm.big_level([(0.5, 30000), (0.49, 50000)], dollars=True) == [0.49, 50000])
+ok("big_level of nothing is None", lm.big_level([]) is None)
+B = [dict(row("kalshi", T_K, "spread", 0, 3.5, 0, 0.49), big=[0.485, 688e3]),     # Jaguars? here Bears +3.5: Kalshi $688k
+     dict(row("polymarket_us", T_P, "spread", 0, 3.5, 0, 0.49), big=[0.485, 120e3]),
+     dict(row("novig", T_N, "spread", 1, 3.5, 0, 0.50), big=[0.48, 20e3]),          # under the NFL $25k minimum
+     dict(row("novig", T_N, "spread", 0, -3.5, 0, 0.51), big=[0.50, 60e3])]         # Bills -3.5: the other side
+bo = xb.big_orders(B, NOW)
+top = bo[0]
+ok("Bears +3.5 big orders on 2 exchanges (Novig $20k under the minimum)", top["exchanges"] == 2 and set(top["books"]) == {"kalshi", "polymarket_us"})
+ok("... summed $808k", top["usd"] == 808000)
+ok("... other side's big orders shown ($60k)", top["other_side_usd"] == 60000)
+ok("multi-exchange sides listed first", bo[0]["exchanges"] >= bo[-1]["exchanges"])
+bdoc = dict(doc, big=bo, big_min=xb.BIG)
+bh = bb.xbook_card(now, bdoc)
+ok("card has the big-orders table", "Big orders sitting (any age)" in bh and "2 exchanges" in bh)
+ok("card shows the other side", "other side also" in bh)
+
 print(f"{P} passed, {F} failed")
 sys.exit(1 if F else 0)

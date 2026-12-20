@@ -481,6 +481,21 @@ def team_side(text, teams, lg=None):
     return 0 if hits[0] > hits[1] else 1
 
 
+def big_level(levels, dollars=False, band=0.05):
+    """Dec 20 (Peter: "add big money and tell me if on multiple exchanges"): the largest single price level among this
+    side's bids within `band` of its best bid, as [price, dollars]. Levels are (price, qty): dollars = price x qty, or
+    qty itself when the book quotes stakes (`dollars`). Information only - read by xbook.py, never by alerts or lanes."""
+    lv = [(p, q) for p, q in levels or [] if p is not None and q]
+    if not lv:
+        return None
+    best = max(p for p, _ in lv)
+    near = [(p, (q if dollars else p * q)) for p, q in lv if best - p <= band + 1e-9]
+    if not near:
+        return None
+    p, d = max(near, key=lambda x: x[1])
+    return [round(p, 4), round(d, 2)]
+
+
 def near_depth(levels):
     """$ of bids within NEAR of the best bid on this side (cheap far-off bids are not sharp money)."""
     if not levels:
@@ -707,7 +722,7 @@ def kalshi_rows(days):
                              total_depth=tot[x], other_total=tot[other],
                              best_bid=max((p for p, _ in bids[x]), default=None),
                              price=round(1 - best_other, 4) if best_other is not None else None,
-                             event=ev.get("event_ticker"), start=k_start(mk), mid=mk["ticker"],
+                             event=ev.get("event_ticker"), start=k_start(mk), mid=mk["ticker"], big=big_level(bids[x]),
                              ref={"market_ticker": mk["ticker"], "kalshi_side": x}, ex_stats=ex_stats(mk)))
     print(f"Kalshi: {calls} books read in {time.time() - T0:.0f}s of {len(todo)} candidates"
           + (" (time budget hit)" if out_of_time() else ""))
@@ -853,6 +868,7 @@ def novig_rows(days, n):
                              other_total=tot[other["outcomeId"]], best_bid=max((p for p, _ in lv[o["outcomeId"]]), default=None),
                              price=round(1 - best_other, 4) if best_other is not None else None,
                              start=e["startsTs"] / 1000, ref={"market_id": mk["marketId"], "outcome_id": o["outcomeId"]},
+                             big=big_level(lv[o["outcomeId"]]),
                              ex_stats=ex_stats(mk)))
     if not direction["done"]:
         print("Novig direction test: not run (no book with both catalog bid and orders this run)")
@@ -1170,6 +1186,7 @@ def px_rows(days, n):
                                      depth=near_dollars(bids), other_depth=near_dollars(obids),
                                      total_depth=sum(q for _, q in bids), other_total=sum(q for _, q in obids),
                                      best_bid=max((p for p, _ in bids), default=None), price=cost,
+                                     big=big_level(bids, dollars=True),
                                      start=st.timestamp(), mid=mid,
                                      ref={"px_event": e["event_id"], "px_market": mk.get("id"), "line": gkey, "side": str(side)},
                                      ex_stats=ex_stats(mk)))
@@ -2004,7 +2021,7 @@ def run():
     if _snap:
         try:
             _keep = ("book", "league", "date", "teams", "game", "market", "side", "line", "side_label", "depth",
-                     "total_depth", "price", "start")
+                     "total_depth", "price", "start", "big")
             with open(_snap, "w") as _f:
                 json.dump({"as_of": n.strftime("%Y-%m-%dT%H:%M:%SZ"),
                            "rows": [dict({k: r.get(k) for k in _keep}, key=row_key(r)) for r in pre_rows]}, _f)

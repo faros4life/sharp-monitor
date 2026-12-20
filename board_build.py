@@ -617,7 +617,9 @@ def xbook_card(now, doc=None):
                 doc = {"as_of": min(d["as_of"] for d in docs),
                        "books": sorted({b for d in docs for b in d.get("books") or []}),
                        "trigger": {k: v for d in docs for k, v in (d.get("trigger") or {}).items()},
-                       "items": sorted([x for d in docs for x in d.get("items") or []], key=lambda x: -x.get("net", 0))}
+                       "items": sorted([x for d in docs for x in d.get("items") or []], key=lambda x: -x.get("net", 0)),
+                       "big": sorted([x for d in docs for x in d.get("big") or []],
+                                     key=lambda x: (-x.get("exchanges", 0), -x.get("usd", 0)))}
         if not isinstance(doc, dict):
             return ('<div class="card"><h2>Money across books</h2><p class="note">Not available yet '
                     '(the cross-book reader has not written its first snapshot).</p></div>')
@@ -654,9 +656,40 @@ def xbook_card(now, doc=None):
                 '<th class="r">Line</th><th class="r">Net new $</th><th class="r">New, this side</th><th class="r">New, other side</th>'
                 '<th>By book</th><th class="r">Best price (before fee)</th></tr></thead><tbody>'
                 + ("".join(trs) or '<tr><td colspan=10 class="muted">No side over the league minimum right now.</td></tr>')
-                + '</tbody></table></div></div>')
+                + '</tbody></table></div>' + xbook_big_table(doc) + '</div>')
     except Exception as ex:
         return f'<div class="card"><h2>Money across books</h2><p class="note">Could not render ({e(type(ex).__name__)}).</p></div>'
+
+
+
+def xbook_big_table(doc):
+    """Dec 20 (Peter: "add big money and tell me if on multiple exchanges"): each side's biggest single order sitting on
+    each exchange, however old, and how many exchanges carry one. Information only."""
+    e = html.escape
+    rows = []
+    for x in doc.get("big") or []:
+        st = x.get("start_utc")
+        st = datetime.fromisoformat(st.replace("Z", "+00:00")).astimezone(ET).strftime("%a %-I:%M %p") if st else ""
+        line = x.get("line")
+        line = "—" if line in (None, "") else (f"{line:+g}" if x["market"] == "spread" else f"{line:g}")
+        orders = " · ".join(f'{XBOOK_NAME.get(b, b)} {money(v["usd"])} at {to_american(1 / v["price"]) if v.get("price") else "—"}'
+                            for b, v in (x.get("books") or {}).items())
+        n = x.get("exchanges", 0)
+        tag = f'<b>{n} exchanges</b>' if n > 1 else "1 exchange"
+        both = f'<div class="why">other side also: {money(x["other_side_usd"])}</div>' if x.get("other_side_usd") else ""
+        rows.append(f'<tr data-league="{e(x["league"])}"><td>{e(x["league"])}</td><td>{e(x["game"])}<div class="why">{e(st)}</div></td>'
+                    f'<td>{e(x["market"])}</td><td><b>{e(str(x["side"]))}</b></td><td class="r">{e(line)}</td>'
+                    f'<td>{tag}</td><td class="r money">{money(x["usd"])}{both}</td><td class="ext">{e(orders)}</td></tr>')
+    mins = ", ".join(f"{k} {money(v)}" for k, v in (doc.get("big_min") or {}).items())
+    return ('<h3>Big orders sitting (any age)</h3>'
+            f'<p class="note">The largest single order on each side on each exchange, however long it has sat - the '
+            f'figure OddsJam shows as "$X at -106". Minimum per order: {e(mins)}. Multi-exchange sides first. '
+            f'<b>Not a bet signal</b>: NFL 2+ exchanges replayed +6.9% ± 7.8 (110 bets), not proven.</p>'
+            '<div class="scroll"><table><thead><tr><th>League</th><th>Game</th><th>Bet type</th><th>Money on</th>'
+            '<th class="r">Line</th><th>Exchanges</th><th class="r">Big orders $</th><th>Orders (price, before fee)</th>'
+            '</tr></thead><tbody>'
+            + ("".join(rows) or '<tr><td colspan=8 class="muted">No big order sitting right now.</td></tr>')
+            + '</tbody></table></div>')
 
 
 def live_plays_card():
