@@ -1,17 +1,17 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 19, 11:10 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 10.
+Updated Sat Dec 19, 11:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 9.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 915-511 (-27.28u flat) | rule met: 253-149
+**Record:** 916-511 (-26.95u flat) | rule met: 254-149
 
-**Fade (paper, betting against the print):** 486-880 (+28.68u flat, after fees)
+**Fade (paper, betting against the print):** 486-881 (+27.68u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 19 9:10PM | NCAAB | Baylor vs Washington | moneyline: Baylor | kalshi | $106k | -317 | ✅ prophetx | ❌ | -1.0c |  | pending |
-| Dec 19 8:50PM | NCAAB | Clemson vs Cincinnati | moneyline: Cincinnati | kalshi | $53k | -300 | ✅ prophetx |  | +0.0c |  | pending |
+| Dec 19 8:50PM | NCAAB | Clemson vs Cincinnati | moneyline: Cincinnati | kalshi | $53k | -300 | ✅ prophetx |  | +0.0c |  | W |
 | Dec 19 6:50PM | NCAAB | Clemson @ Cincinnati | moneyline: CIN (0) | novig | $26k | -300 | ✅ kalshi |  | +0.0c | yes | pending |
 | Dec 19 6:40PM | NCAAB | George Washington vs San Francisco | moneyline: George Washington | kalshi | $34k | -525 |  |  | -30.0c | yes | W |
 | Dec 19 5:50PM | NCAAB | Villanova vs Creighton | moneyline: Creighton | kalshi | $34k | -233 | ✅ novig |  | +0.0c |  | W |
