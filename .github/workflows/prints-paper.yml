@@ -7,6 +7,10 @@ name: prints-paper
 # production settings. State in the private registry (prints/). Public log: counts only.
 
 on:
+  # Rides liquidity-monitor's reliable 10-minute timer (cron-job.org dispatch); GitHub's own cron is the backup only.
+  workflow_run:
+    workflows: [liquidity-monitor]
+    types: [completed]
   schedule:
     - cron: "7-59/10 * * * *"
   workflow_dispatch:
