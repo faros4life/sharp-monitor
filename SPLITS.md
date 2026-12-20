@@ -1,25 +1,25 @@
-# Paper splits (updated 2026-12-20T05:07:34Z)
+# Paper splits (updated 2026-12-20T04:57:10Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
 | Split | Type | Start | W-L-P | Units | u/play | True close % | Status |
 |---|---|---|---|---|---|---|---|
 | Phase-1 live filter (paper view) | a-priori | 2026-10-26 | 43-49-0 | -11.81 | -0.128 | -2.32 | CLOSED |
-| Phase-1 control group | control | 2026-10-26 | 128-84-2 | +25.37 | +0.119 | -1.44 | OPEN |
-| Hard Rock-priced, routed | a-priori | 2026-10-26 | 150-134-0 | -0.18 | -0.001 | -1.03 | OPEN |
-| Fade Hard Rock-priced | scan | 2026-10-26 | 150-134-0 | -14.07 | -0.050 | -1.03 | CLOSED |
+| Phase-1 control group | control | 2026-10-26 | 128-83-2 | +26.37 | +0.124 | -1.43 | OPEN |
+| Hard Rock-priced, routed | a-priori | 2026-10-26 | 150-133-0 | +0.82 | +0.003 | -1.08 | ELIGIBLE at next review |
+| Fade Hard Rock-priced | scan | 2026-10-26 | 150-133-0 | -15.18 | -0.054 | -1.08 | CLOSED |
 | PM-global-priced, routed | a-priori | 2026-10-26 | 0-0-0 | +0.00 |  |  | OPEN |
-| Unders only | scan | 2026-10-26 | 149-133-4 | -1.55 | -0.005 | -0.86 | OPEN |
-| Combined filter | scan | 2026-10-26 | 165-166-4 | -20.58 | -0.061 | -1.80 | OPEN |
+| Unders only | scan | 2026-10-26 | 148-133-4 | -2.49 | -0.009 | -0.84 | OPEN |
+| Combined filter | scan | 2026-10-26 | 164-166-4 | -21.52 | -0.064 | -1.79 | OPEN |
 | Priced -125 or worse | scan | 2026-10-26 | 27-29-1 | -7.83 | -0.137 | -2.86 | CLOSED |
-| College basketball | scan | 2026-10-26 | 918-793-0 | +14.37 | +0.008 | -1.24 | OPEN |
-| Fade alerts sent 12-24h out | scan | 2026-10-26 | 121-101-0 | -16.02 | -0.072 | -1.05 | CLOSED |
+| College basketball | scan | 2026-10-26 | 917-791-0 | +15.57 | +0.009 | -1.23 | OPEN |
+| Fade alerts sent 12-24h out | scan | 2026-10-26 | 121-100-0 | -17.13 | -0.078 | -1.11 | CLOSED |
 | Tier 2 core (paper) | tier | 2026-10-27 | 33-29-0 | -0.72 | -0.012 | -3.03 | CLOSED |
 | Evening sends, ex-Hard Rock | scan | 2026-10-26 | 37-27-0 | +4.95 | +0.077 | -1.66 | OPEN |
 | Muted midday (11 AM-2 PM ET) | scan | 2026-10-26 | 234-205-0 | +3.24 | +0.007 | -0.70 | OPEN |
 | Liquidity totals, no sharp agree | scan | 2026-10-22 | 465-447-0 | -1.28 | -0.001 |  | OPEN |
-| Liquidity vs sharp (oppose) | scan | 2026-10-22 | 373-315-0 | +5.34 | +0.008 |  | CLOSED |
-| Liquidity spreads | scan | 2026-10-22 | 921-874-0 | -54.89 | -0.031 |  | CLOSED (by decision, 2026-10-27) |
+| Liquidity vs sharp (oppose) | scan | 2026-10-22 | 372-315-0 | +4.51 | +0.007 |  | CLOSED |
+| Liquidity spreads | scan | 2026-10-22 | 920-874-0 | -55.72 | -0.031 |  | CLOSED (by decision, 2026-10-27) |
 | Liquidity overnight (12-5 AM ET) | scan | 2026-10-26 | 300-200-0 | -4.02 | -0.008 |  | CLOSED |
 | Liquidity evening (5-8 PM ET) | scan | 2026-10-26 | 561-478-0 | -36.28 | -0.035 |  | CLOSED |
 | NBA liquidity totals (lane) | scan | 2026-10-28 | 176-152-0 | +17.53 | +0.053 |  | OPEN |
@@ -28,7 +28,7 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 | NBA liquidity totals - lead 4-12h | scan | 2026-10-28 | 86-73-0 | +10.37 | +0.065 |  | OPEN |
 | NBA liquidity totals - $25-50k prints | scan | 2026-10-28 | 128-94-0 | +29.44 | +0.133 |  | ELIGIBLE at next review |
 | NBA liquidity totals - evacuation | scan | 2026-10-28 | 51-52-0 | -2.64 | -0.026 |  | CLOSED |
-| NBA liquidity, price -129..-105 | scan | 2026-10-28 | 189-179-0 | -8.30 | -0.023 |  | OPEN |
+| NBA liquidity, price -129..-105 | scan | 2026-10-28 | 188-179-0 | -9.13 | -0.025 |  | OPEN |
 | DOGS spreads only (paper) | scan | 2026-12-09 | 11-19-0 | -6.31 | -0.210 |  | CLOSED |
 | Liquidity overs $25-50k (paper) | scan | 2026-12-09 | 18-19-0 | -1.61 | -0.044 |  | CLOSED |
 
