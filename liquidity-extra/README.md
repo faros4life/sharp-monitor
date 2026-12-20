@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 20, 11:50 AM ET. This run: 0 new, 0 not confirmed, 3 pending. Open alerts: 17.
+Updated Sun Dec 20, 12:00 PM ET. This run: 3 new, 0 not confirmed, 1 pending. Open alerts: 20.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,10 +10,13 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 20 12:00PM | NCAAB | North Dakota @ Montana State | moneyline: MTST (0) | novig | $25k | -506 |  |  | +0.0c |  | pending |
+| Dec 20 12:00PM | NCAAB | Lehigh @ Florida International | moneyline: FIU (0) | novig | $26k | -525 | ✅ kalshi |  | +0.0c |  | pending |
+| Dec 20 12:00PM | NCAAB | Delaware vs Bryant | moneyline: Delaware | kalshi | $36k | -144 |  |  | +0.0c |  | pending |
 | Dec 20 3:50AM | NCAAB | Utah Tech vs Cal State Fullerton | moneyline: Cal State Fullerton | kalshi | $153k | -376 |  |  | +0.0c |  | pending |
 | Dec 20 3:50AM | NCAAB | North Dakota vs Montana St. | moneyline: Montana St. | kalshi | $166k | -525 |  |  | +0.0c |  | pending |
 | Dec 20 3:50AM | NCAAB | Northern Kentucky vs Harvard | moneyline: Harvard | kalshi | $119k | -270 |  |  | +0.0c |  | pending |
-| Dec 20 3:50AM | NCAAB | Loyola Chicago vs Nevada | moneyline: Nevada | kalshi | $148k | -335 |  |  | -3.0c |  | pending |
+| Dec 20 3:50AM | NCAAB | Loyola Chicago vs Nevada | moneyline: Nevada | kalshi | $148k | -335 |  |  | -4.0c |  | pending |
 | Dec 20 3:50AM | NCAAB | Kent St. vs Omaha | moneyline: Kent St. | kalshi | $161k | -456 |  |  | +0.0c |  | pending |
 | Dec 20 3:50AM | NCAAB | Howard vs UTEP | moneyline: UTEP | kalshi | $147k | -317 |  |  | -2.0c |  | pending |
 | Dec 20 3:50AM | NCAAB | Bethune-Cookman vs North Texas | moneyline: North Texas | kalshi | $161k | -525 |  |  | +0.0c |  | pending |
@@ -207,6 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 10 6:10PM | NCAAB | Iowa St. vs Iowa | moneyline: NOT Iowa St. | kalshi | $69k | +113 |  |  | +0.0c |  | L |
 | Dec 10 6:00PM | NCAAB | UNC Asheville @ St. Thomas-Minnesota | moneyline: STMN (0) | novig | $30k | -545 |  |  | -0.5c |  | L |
 | Dec 10 1:50PM | NCAAB | UNC Asheville vs St. Thomas | moneyline: St. Thomas | kalshi | $39k | -567 |  |  | -1.0c |  | W |
-| Dec 10 8:20AM | TENNIS | Sakamoto vs Basile | moneyline: Sakamoto | kalshi | $45k | -317 |  |  | +19.0c |  | W |
-| Dec 10 8:20AM | TENNIS | Kouame vs Kumstat | moneyline: Kumstat | kalshi | $25k | -117 |  |  | +1.0c | yes | W |
-| Dec 10 1:20AM | NCAAB | Air Force vs Austin Peay | moneyline: Austin Peay | kalshi | $30k | -270 |  |  | +3.0c | yes | W |
