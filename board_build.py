@@ -580,6 +580,7 @@ td{{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top}}.r{{
 <div class="tiles"><div class="tile"><div class="l">PLAY calls open now</div><div class="n">{sum(1 for r in plays if r["status"] == "still there")}</div></div>
 <div class="tile"><div class="l">Big-money moves today</div><div class="n">{len(rows)}</div></div></div>
 {plays_card(now, rows)}\n{live_plays_card()}\n{xbook_card(now)}
+{standing_card(now)}
 <div class="card"><h2>Big money today, by bet type</h2>
 <p class="note"><b>Call (v3, from Nov 4):</b> PLAY = an NBA total alerted 4 hours or more before tip, money still there, one play per game total (the first alert; first side stays), at most 5 a night (first 5 by alert time). Bet the alert line at the alert price or better. LEAN = anything else still there, including later alerts on a game already played and NBA totals inside 4 hours. DEAD = pulled, flipped, late money, or any spread. Started games keep their kickoff call and grade W/L when final. The v2 call (NBA total, money still there, price not moved) keeps grading in its own tile. Paper signal. Every call is written down when it posts and never rewritten, so a PLAY whose money is pulled afterwards still grades as the PLAY it was.</p>
 <div class="legend"><span><i class="sw kalshi"></i>Kalshi</span><span><i class="sw novig"></i>Novig</span><span><i class="sw prophetx"></i>ProphetX</span><span><i class="sw polymarket"></i>Polymarket</span></div>
@@ -660,6 +661,59 @@ def xbook_card(now, doc=None):
     except Exception as ex:
         return f'<div class="card"><h2>Money across books</h2><p class="note">Could not render ({e(type(ex).__name__)}).</p></div>'
 
+
+
+def standing_card(now, doc=None):
+    """Dec 20 (Peter via Muse, Denver @ Las Vegas Under 46.5): RESTING money on EVERY line, alternates included.
+    Written by standing_depth.py. Three money records shown separately: STANDING (resting now), NEW (vs its 4h normal),
+    EXECUTED (Kalshi 24h volume, both sides). Consolidated by game + market + direction, lines underneath.
+    Monitoring only - not a call, not a lane, never an order. A display card must never raise."""
+    e = html.escape
+    try:
+        if doc is None:
+            import registry as _reg
+            doc = _reg.read_json("standing/standing.json")[0]
+        if not isinstance(doc, dict) or not doc.get("as_of"):
+            return ('<div class="card"><h2>Standing money, all lines</h2><p class="note">Not available yet '
+                    '(the all-lines reader has not written its first snapshot).</p></div>')
+        at = datetime.fromisoformat(doc["as_of"].replace("Z", "+00:00"))
+        age = int((now - at).total_seconds() // 60)
+        stale = f' <b style="color:var(--warn)">STALE - {age} min old</b>' if age > 30 else f" ({age} min ago)"
+        trs = []
+        for g in doc.get("groups") or []:
+            st = g.get("start_utc")
+            st = datetime.fromisoformat(st.replace("Z", "+00:00")).astimezone(ET).strftime("%a %-I:%M %p") if st else ""
+            det = []
+            for l in g.get("lines") or []:
+                ln = l.get("line")
+                ln = "—" if ln is None else (f"{ln:+g}" if g["market"] == "spread" else f"{ln:g}")
+                books = " · ".join(f'{XBOOK_NAME.get(b, b)} {money(v)}' for b, v in sorted((l.get("standing") or {}).items(), key=lambda kv: -kv[1]) if v)
+                new = " · ".join(f'{XBOOK_NAME.get(b, b)} {"+" if v >= 0 else "-"}{money(abs(v))}' for b, v in (l.get("new") or {}).items() if v is not None) or "no 4h history yet"
+                d = l.get("pin_distance")
+                dist = ("Pinnacle main unknown" if d is None else
+                        ("at Pinnacle's main line" if abs(d) < 1 else f"ALTERNATE: {d:+g} from Pinnacle main {l.get('pin_line'):g}"))
+                ex = f'Kalshi 24h volume {money(l["executed_24h"])} (both sides)' if l.get("executed_24h") else "executed: n/a"
+                bp = l.get("price") or {}
+                bk = min(bp, key=bp.get) if bp else None
+                price = f' · best {to_american(1 / bp[bk])} {XBOOK_NAME.get(bk, bk)}' if bk else ""
+                det.append(f'<div><b>{e(ln)}</b> - condition {"+".join(l.get("conditions") or [])} · STANDING {e(books)} '
+                           f'(combined {money(l.get("combined_usd"))}) · NEW {e(new)} · {e(ex)} · {e(dist)}{e(price)}</div>')
+            trs.append(f'<tr data-league="{e(g["league"])}"><td>{e(g["league"])}</td><td>{e(g["game"])}<div class="why">{e(st)}</div></td>'
+                       f'<td>{e(g["market"])}</td><td><b>{e(str(g["direction"]))}</b></td>'
+                       f'<td class="r money">{money(g.get("max_standing_usd"))}</td><td class="ext">{"".join(det)}</td></tr>')
+        c = doc.get("conditions") or {}
+        return ('<div class="card"><h2>Standing money, all lines (monitoring only)</h2>'
+                f'<p class="note">Resting bids on EVERY listed spread and total - alternate lines included - on Kalshi, Novig '
+                f'and ProphetX. Condition A: {money(c.get("A"))}+ on one book; B: {money(c.get("B"))}+ combined. '
+                f'<b>Standing is resting liquidity, not executed money and not proof of conviction.</b> NEW = vs that line\'s '
+                f'4-hour normal; EXECUTED = Kalshi\'s own 24h volume, both sides. One row per game + bet type + direction, '
+                f'lines underneath, so one position on several lines is counted once. Updated {at.astimezone(ET).strftime("%-I:%M %p ET")}{stale}.</p>'
+                '<div class="scroll"><table><thead><tr><th>League</th><th>Game</th><th>Bet type</th><th>Money on</th>'
+                '<th class="r">Most standing (one line)</th><th>Lines</th></tr></thead><tbody>'
+                + ("".join(trs) or '<tr><td colspan=6 class="muted">No line over either condition right now.</td></tr>')
+                + '</tbody></table></div></div>')
+    except Exception as ex:
+        return f'<div class="card"><h2>Standing money, all lines</h2><p class="note">Could not render ({e(type(ex).__name__)}).</p></div>'
 
 
 def xbook_big_table(doc):

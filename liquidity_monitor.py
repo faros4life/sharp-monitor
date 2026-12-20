@@ -138,6 +138,10 @@ NEAR = float(os.environ.get("LIQ_NEAR", "") or "0.03")      # only bids within 3
 RATIO = float(os.environ.get("LIQ_RATIO", "") or "3")       # new money on the alert side must be >= 3x new money on the other side
 BAND_ML = (0.15, 0.85)    # moneyline sides priced 15-85c
 BAND_LINE = (0.30, 0.70)  # spread/total sides priced 30-70c (main lines, not alternates)
+# Dec 20 (Peter via Muse: "We need to fix to see all big money. Alternate lines could be hiding significant activity").
+# LIQ_ALL_LINES=1 is set ONLY by standing_depth.py: spreads/totals, EVERY listed line, no main-line pick, no moneylines.
+# Unset (every existing job), nothing below changes.
+ALL_LINES = os.environ.get("LIQ_ALL_LINES", "") == "1"
 FRESH_MIN = float(os.environ.get("LIQ_FRESH_MIN", "") or "60")   # compare against a reading at most this many minutes old
 STATE_VERSION = 5   # v5: Novig sizes fixed (1 contract = 1c, not $1); record restarts clean
 
@@ -675,7 +679,10 @@ def kalshi_rows(days):
                 liq = k_liquidity(mk)
                 if liq is not None and liq < PRIMARY_MIN:
                     continue  # whole book (both sides) under PRIMARY_MIN ($25k): new money that size can't be there
-                if K_MTYPE[kind] != "moneyline":
+                if ALL_LINES:
+                    if K_MTYPE[kind] == "moneyline":
+                        continue
+                elif K_MTYPE[kind] != "moneyline":
                     yb = k_price(mk, "yes_bid")
                     if yb is not None and not (0.2 <= yb <= 0.8):
                         continue  # far-off alternate strike, not the main line
@@ -785,6 +792,10 @@ def novig_rows(days, n):
         if not e or not mtype or mk.get("status") != "OPEN" or len(oc) != 2:
             continue
         if mtype != "moneyline" and N_LEAGUE.get((e.get("league") or "").upper().strip()) in ML_ONLY:
+            continue
+        if ALL_LINES:
+            if mtype != "moneyline":
+                picks[(mk["eventId"], mtype, mk.get("marketId"))] = (0, mk)
             continue
         bids = [num((o.get("bid") or {}).get("price")) for o in oc]
         costs = [1 - bids[1 - i] for i in (0, 1) if bids[1 - i] is not None]
@@ -1146,6 +1157,8 @@ def px_rows(days, n):
         for mk in mks:
             mtype = (mk.get("type") or "").lower()
             if lg in ML_ONLY and mtype != "moneyline":
+                continue
+            if ALL_LINES and mtype == "moneyline":
                 continue
             if mtype not in ("moneyline", "spread", "total") or (mk.get("sub_type") or mtype).lower() != mtype \
                     or (mk.get("status") or "active") != "active":
