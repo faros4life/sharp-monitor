@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 19, 7:26 PM ET. This run: 1 new, 0 not confirmed, 3 pending. Open alerts: 91.
+Updated Sat Dec 19, 7:31 PM ET. This run: 1 new, 1 not confirmed, 2 pending. Open alerts: 92.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 19 7:31PM | NBA | Chicago Bulls @ Dallas Mavericks | spread: CHI +5.5 (-5.5) | novig | $46k | -100 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 19 7:26PM | NFL | Baltimore Ravens @ Pittsburgh Steelers | spread: PIT -2.5 (-2.5) | novig | $32k | -106 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 19 6:51PM | NBA | Orlando Magic at Atlanta Hawks | moneyline: Orlando Magic | prophetx | $28k | +140 |  | ✅ | +0.7c |  | pending |
 | Dec 19 6:30PM | NHL | Montreal vs Minnesota: Spread | spread: NOT Minnesota wins by over 1.5 goals | kalshi | $56k | -170 | ✅ novig |  | +0.0c | yes | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 17 8:14PM | NBA | Los Angeles C vs Miami | moneyline: Miami | kalshi | $91k | -426 | ✅ novig |  | -2.0c |  | W |
 | Dec 17 8:11PM | NBA | Orlando vs Brooklyn | moneyline: Orlando | kalshi | $43k | -133 |  |  | +1.0c |  | W |
 | Dec 17 7:50PM | NBA | Cleveland vs Detroit | moneyline: Detroit | kalshi | $36k | -108 | ✅ novig |  | -2.0c |  | W |
-| Dec 17 7:47PM | NBA | Golden State vs Toronto | moneyline: Golden State | kalshi | $38k | -100 | ✅ novig |  | +7.0c |  | L |
