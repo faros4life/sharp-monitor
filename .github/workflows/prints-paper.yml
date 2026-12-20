@@ -1,0 +1,33 @@
+name: prints-paper
+
+# Dec 20 (Muse's pre-registration, Peter's GO - research-freeze exception for this item only): EXECUTED PRINTS vs RESTING
+# DEPTH forward paper test. Reads the Kalshi trade tape for open NFL/NCAAF/NBA/NCAAB/NHL game markets every 10 minutes,
+# records first large prints per fixture+market+side with ladder rung, after-fee price, taker side and agreement with
+# the resting-depth record, and grades them from Kalshi's own settlement. PAPER ONLY: no orders, no lanes, no
+# production settings. State in the private registry (prints/). Public log: counts only.
+
+on:
+  schedule:
+    - cron: "7-59/10 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: prints-paper
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Poll the Kalshi tape (paper only)
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+        run: python -u prints_paper.py
