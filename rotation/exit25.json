@@ -1,5 +1,5 @@
 {
- "saved_utc": "2026-12-19T17:37:11Z",
+ "saved_utc": "2026-12-20T17:44:04Z",
  "rule": "skip a lane the day its last 25 known games are negative (registration Amendment R1)",
  "lanes": {
   "RESTING BIDS (reg 2) - resting legs that filled": {
@@ -17,9 +17,14 @@
    "roi_last25": null,
    "exit": false
   },
+  "EXCHANGE MISPRICE (reg 18)": {
+   "games": 25,
+   "roi_last25": 0.3251,
+   "exit": false
+  },
   "SOLO (reg 26)": {
    "games": 25,
-   "roi_last25": 0.1968,
+   "roi_last25": 0.0694,
    "exit": false
   },
   "LIQ-SMALL (reg 13) - NBA totals, $25-50k prints": {
@@ -27,15 +32,10 @@
    "roi_last25": 0.0025,
    "exit": false
   },
-  "EXCHANGE MISPRICE (reg 18)": {
+  "12K v1 NFL SIGNAL - ALL TRIGGERS (legacy print-price grade; not the live v3 strategy)": {
    "games": 25,
-   "roi_last25": 0.2494,
+   "roi_last25": 0.0574,
    "exit": false
-  },
-  "ML_STAY (reg 24)": {
-   "games": 25,
-   "roi_last25": -0.0259,
-   "exit": true
   },
   "LIQ - NBA UNDER, Kalshi-triggered": {
    "games": 25,
@@ -44,27 +44,22 @@
   },
   "BM1 - ALL TRIGGERS (Hard Rock trigger price; bet, held or skipped)": {
    "games": 25,
-   "roi_last25": 0.1028,
-   "exit": false
-  },
-  "12K v1 NFL SIGNAL - ALL TRIGGERS (legacy print-price grade; not the live v3 strategy)": {
-   "games": 25,
-   "roi_last25": -0.0014,
+   "roi_last25": -0.0956,
    "exit": true
   },
   "STEAM (reg 6) - sharp alerts, all graded": {
    "games": 25,
-   "roi_last25": -0.2613,
+   "roi_last25": -0.0323,
    "exit": true
   },
   "SHARP ALERTS - sent to phone": {
    "games": 25,
-   "roi_last25": -0.1784,
+   "roi_last25": -0.0215,
    "exit": true
   },
   "SHARP ALERTS - NBA unders": {
    "games": 25,
-   "roi_last25": -0.1631,
+   "roi_last25": -0.086,
    "exit": true
   },
   "LIQ-BOT (reg 9) - NBA totals, 4h+ lead": {
@@ -74,7 +69,7 @@
   },
   "PULL_FADE (reg 25)": {
    "games": 25,
-   "roi_last25": -0.0847,
+   "roi_last25": -0.075,
    "exit": true
   },
   "BOARD V4 (reg 7) - LIVE since 17 Nov": {
@@ -90,6 +85,11 @@
   "BOARD v2 (reg 14) - superseded 6 Nov": {
    "games": 0,
    "roi_last25": null,
+   "exit": false
+  },
+  "ML_STAY (reg 24)": {
+   "games": 25,
+   "roi_last25": 0.0258,
    "exit": false
   },
   "HR1 - LIVE MANUAL PLAYS (from 2026-11-18)": {
