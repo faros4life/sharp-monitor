@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 20, 3:46 PM ET. This run: 1 new, 0 not confirmed, 2 pending. Open alerts: 139.
+Updated Sun Dec 20, 3:50 PM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 138.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 3043-2386 (-78.54u flat) | rule met: 1856-1429
+**Record:** 3043-2387 (-79.54u flat) | rule met: 1856-1430
 
-**Fade (paper, betting against the print):** 2120-2770 (-206.60u flat, after fees)
+**Fade (paper, betting against the print):** 2121-2770 (-205.59u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -14,7 +14,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 20 3:20PM | NFL | New York Jets @ Arizona Cardinals | spread: ARI +4.5 (4.5) | novig | $38k | -104 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 20 3:13PM | NHL | Los Angeles vs Buffalo: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $27k | -113 |  |  | +0.0c |  | pending |
 | Dec 20 3:13PM | NHL | Nashville vs New Jersey | moneyline: New Jersey | kalshi | $105k | -144 | ✅ novig,prophetx |  | +0.0c |  | pending |
-| Dec 20 2:50PM | NFL | Dallas Cowboys @ Los Angeles Rams | total: Under 51.5 (51.5) | novig | $26k | +102 | ✅ kalshi |  | +0.5c |  | pending |
+| Dec 20 2:50PM | NFL | Dallas Cowboys @ Los Angeles Rams | total: Under 51.5 (51.5) | novig | $26k | +102 | ✅ kalshi |  | +0.5c | yes | pending |
 | Dec 20 2:44PM | NBA | Oklahoma City Thunder @ Atlanta Hawks | moneyline: OKC (0) | novig | $32k | -108 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
 | Dec 20 2:33PM | NBA | Detroit vs Boston: Spread | spread: Boston wins by over 9.5 points | kalshi | $47k | +104 |  | ✅ | +0.0c |  | pending |
 | Dec 20 2:33PM | NBA | San Antonio vs New Orleans: Spread | spread: NOT San Antonio wins by over 10.5 points | kalshi | $76k | -108 | ✅ prophetx |  | +0.0c |  | pending |
@@ -26,7 +26,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 20 12:22PM | NFL | Dallas vs Los Angeles R: Spread | spread: NOT Los Angeles R wins by over 3.5 points | kalshi | $442k | -100 |  |  | -1.0c |  | pending |
 | Dec 20 12:16PM | NFL | Cincinnati Bengals @ Carolina Panthers | spread: CIN -3.5 (3.5) | novig | $82k | -102 | ✅ kalshi |  | +1.5c | yes | pending |
 | Dec 20 12:16PM | NFL | Detroit vs Minnesota: Total Points | total: Over 45.5 points | kalshi | $91k | -100 |  | ✅ | +2.0c |  | pending |
-| Dec 20 12:04PM | NFL | New England Patriots at Kansas City Chiefs | spread: Kansas City Chiefs -10.5 (-10.5) | prophetx | $36k | -100 |  |  | +0.5c | yes | pending |
+| Dec 20 12:04PM | NFL | New England Patriots at Kansas City Chiefs | spread: Kansas City Chiefs -10.5 (-10.5) | prophetx | $36k | -100 |  |  | +1.0c | yes | pending |
 | Dec 20 11:55AM | NFL | Cleveland Browns at New York Giants | moneyline: Cleveland Browns | prophetx | $29k | +136 | ✅ novig |  | +1.3c |  | pending |
 | Dec 20 11:55AM | NFL | New Orleans vs Tampa Bay: Total Points | total: Over 43.5 points | kalshi | $197k | -100 |  | ✅ | +0.0c | yes | W |
 | Dec 20 11:25AM | NFL | Miami Dolphins @ Green Bay Packers | total: Under 44.5 (44.5) | novig | $34k | +102 |  | ❌ | +0.0c | yes | pending |
@@ -51,7 +51,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 20 10:00AM | NFL | Cincinnati Bengals @ Carolina Panthers | total: Under 56.5 (56.5) | novig | $35k | -106 | ✅ prophetx |  | -3.0c | yes | pending |
 | Dec 20 10:00AM | NHL | Anaheim vs Edmonton: Spread | spread: NOT Edmonton wins by over 1.5 goals | kalshi | $29k | -186 | ✅ novig |  | +1.0c |  | pending |
 | Dec 20 9:54AM | NFL | Indianapolis vs Tennessee: Spread | spread: Tennessee wins by over 1.5 points | kalshi | $206k | -104 | ✅ novig | ✅ | +1.0c | yes | pending |
-| Dec 20 9:54AM | NFL | Denver vs Las Vegas: Total Points | total: NOT Over 44.5 points | kalshi | $152k | +104 | ✅ novig |  | +1.0c |  | pending |
+| Dec 20 9:54AM | NFL | Denver vs Las Vegas: Total Points | total: NOT Over 44.5 points | kalshi | $152k | +104 | ✅ novig |  | +2.0c |  | pending |
 | Dec 20 9:54AM | NHL | Los Angeles vs Buffalo | moneyline: Buffalo | kalshi | $37k | -150 | ✅ novig |  | +0.0c |  | pending |
 | Dec 20 9:15AM | NFL | Cleveland vs New York G: Total Points | total: NOT Over 40.5 points | kalshi | $168k | +113 |  |  | +3.0c | yes | pending |
 | Dec 20 9:10AM | NHL | Dallas vs Winnipeg: Spread | spread: NOT Dallas wins by over 1.5 goals | kalshi | $69k | -223 | ✅ novig |  | +1.0c |  | pending |
@@ -152,7 +152,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 19 3:17PM | NFL | Atlanta Falcons @ Washington Commanders | spread: ATL +5.5 (-5.5) | novig | $30k | -102 | ✅ kalshi |  | +0.5c |  | pending |
 | Dec 19 3:10PM | NCAAF | Boise State @ Texas | spread: BSU +18.5 (-18.5) | novig | $54k | -102 |  | ❌ | +0.0c |  | L |
 | Dec 19 2:45PM | NCAAF | Boise State @ Texas | spread: TEX -18.5 (-18.5) | novig | $41k | -102 | ✅ prophetx | ✅ | -0.5c | yes | W |
-| Dec 19 2:45PM | NFL | Miami vs Green Bay: Total Points | total: Over 42.5 points | kalshi | $89k | -113 | ✅ prophetx |  | +6.0c | yes | pending |
+| Dec 19 2:45PM | NFL | Miami vs Green Bay: Total Points | total: Over 42.5 points | kalshi | $89k | -113 | ✅ prophetx |  | +6.0c | yes | L |
 | Dec 19 2:45PM | NHL | Montreal vs Minnesota: Total Goals | total: NOT Over 5.5 goals scored | kalshi | $60k | +117 | ✅ prophetx |  | +0.0c | yes | L |
 | Dec 19 2:33PM | NBA | Portland Trail Blazers @ Charlotte Hornets | moneyline: POR (0) | novig | $52k | -150 | ✅ kalshi,prophetx | ❌ | +0.0c | yes | W |
 | Dec 19 2:33PM | NCAAF | Texas Tech @ Miami Florida | spread: MIA -7.5 (-7.5) | novig | $28k | -104 | ✅ kalshi |  | +0.5c | yes | L |
