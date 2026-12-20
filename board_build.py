@@ -698,19 +698,32 @@ def standing_card(now, doc=None):
                 price = f' · best {to_american(1 / bp[bk])} {XBOOK_NAME.get(bk, bk)}' if bk else ""
                 det.append(f'<div><b>{e(ln)}</b> - condition {"+".join(l.get("conditions") or [])} · STANDING {e(books)} '
                            f'(combined {money(l.get("combined_usd"))}) · NEW {e(new)} · {e(ex)} · {e(dist)}{e(price)}</div>')
-            trs.append(f'<tr data-league="{e(g["league"])}"><td>{e(g["league"])}</td><td>{e(g["game"])}<div class="why">{e(st)}</div></td>'
+            exl = []
+            for x in g.get("executed") or []:
+                ln = x.get("line")
+                ln = "" if ln is None else (f" {ln:+g}" if g["market"] == "spread" else f" {ln:g}")
+                exl.append(f'{XBOOK_NAME.get(x["venue"], x["venue"])}{ln} {money(x["usd"])} in {x["prints"]} print(s)'
+                           + (" (taker side unconfirmed)" if x["venue"] == "novig" else ""))
+            if exl:
+                det.append(f'<div><b>EXECUTED</b> (prints at or over the floor, before start): {e(" · ".join(exl))}</div>')
+            warn = ""
+            if g.get("records_disagree"):
+                warn = (f'<div class="why"><b style="color:var(--warn)">RECORDS DISAGREE</b>: resting money leans '
+                        f'{e(str(g.get("standing_lean")))}, executed money leans {e(str(g.get("executed_lean")))}</div>')
+            trs.append(f'<tr data-league="{e(g["league"])}"><td>{e(g["league"])}</td><td>{e(g["game"])}<div class="why">{e(st)}</div>{warn}</td>'
                        f'<td>{e(g["market"])}</td><td><b>{e(str(g["direction"]))}</b></td>'
-                       f'<td class="r money">{money(g.get("max_standing_usd"))}</td><td class="ext">{"".join(det)}</td></tr>')
+                       f'<td class="r money">{money(g.get("max_standing_usd"))}</td><td class="r money">{money(g.get("executed_usd"))}</td>'
+                       f'<td class="ext">{"".join(det) or "no line over a standing condition"}</td></tr>')
         c = doc.get("conditions") or {}
-        return ('<div class="card"><h2>Standing money, all lines (monitoring only)</h2>'
+        return ('<div class="card"><h2>Standing and executed money, all lines (monitoring only)</h2>'
                 f'<p class="note">Resting bids on EVERY listed spread and total - alternate lines included - on Kalshi, Novig '
                 f'and ProphetX. Condition A: {money(c.get("A"))}+ on one book; B: {money(c.get("B"))}+ combined. '
                 f'<b>Standing is resting liquidity, not executed money and not proof of conviction.</b> NEW = vs that line\'s '
-                f'4-hour normal; EXECUTED = Kalshi\'s own 24h volume, both sides. One row per game + bet type + direction, '
+                f'4-hour normal; 24h vol = Kalshi\'s own traded volume, both sides. EXECUTED = actual prints (Kalshi tape, taker side confirmed; Novig, unconfirmed), each at least $5k ($2.5k basketball), summed per side before start - its own record; when it and the resting money lean opposite ways the row says RECORDS DISAGREE. One row per game + bet type + direction, '
                 f'lines underneath, so one position on several lines is counted once. Updated {at.astimezone(ET).strftime("%-I:%M %p ET")}{stale}.</p>'
                 '<div class="scroll"><table><thead><tr><th>League</th><th>Game</th><th>Bet type</th><th>Money on</th>'
                 '<th class="r">Most standing (one line)</th><th>Lines</th></tr></thead><tbody>'
-                + ("".join(trs) or '<tr><td colspan=6 class="muted">No line over either condition right now.</td></tr>')
+                + ("".join(trs) or '<tr><td colspan=7 class="muted">No line over either condition and no executed record right now.</td></tr>')
                 + '</tbody></table></div></div>')
     except Exception as ex:
         return f'<div class="card"><h2>Standing money, all lines</h2><p class="note">Could not render ({e(type(ex).__name__)}).</p></div>'

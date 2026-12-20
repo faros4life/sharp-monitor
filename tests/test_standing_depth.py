@@ -28,7 +28,7 @@ G = [{"league": "NFL", "teams": T, "start": START, "date": "2026-12-20",
       "pin": {"t": {"Over": [44.5, -105], "Under": [44.5, -105]}, "s": {"Denver Broncos": [-7.0, -105], "Las Vegas Raiders": [7.0, -105]}}}]
 def row(book, market, side, line, dep, price=0.56, start=START, teams=T):
     return {"book": book, "league": "NFL", "date": "2026-12-20", "teams": list(teams), "market": market, "side": side,
-            "line": line, "total_depth": dep, "price": price, "start": start, "ex_stats": {"volume_24h": 1000}}
+            "line": line, "depth": dep, "price": price, "start": start, "ex_stats": {"volume_24h": 1000}}
 
 rows = [row("kalshi", "total", "UNDER", 46.5, 236081), row("prophetx", "total", "UNDER", 46.5, 40063),
         row("kalshi", "total", "UNDER", 44.5, 60000), row("novig", "total", "UNDER", 44.5, 90000),
@@ -66,7 +66,7 @@ ok("first detection time kept on update", lines2[("total", "UNDER", 46.5)]["firs
 # NEW appears once there is history
 for k in range(3):
     sd.run(NOW + 1200 + k * 600, rows2, G, state, log2)
-bump = [dict(r, total_depth=r["total_depth"] + 50000) if (r["line"] == 46.5 and r["book"] == "kalshi") else r for r in rows2]
+bump = [dict(r, depth=r["depth"] + 50000) if (r["line"] == 46.5 and r["book"] == "kalshi") else r for r in rows2]
 doc3, _, _ = sd.run(NOW + 3600, bump, G, state, log2)
 l3 = [l for g in doc3["groups"] for l in g["lines"] if l["line"] == 46.5][0]
 ok("NEW = now minus 4h median", l3["new"]["kalshi"] == 50000 and l3["standing"]["kalshi"] == 286081)
@@ -84,5 +84,27 @@ ok("card renders standing/new/executed separately", "STANDING" in h and "NEW" in
 ok("card says standing is not executed", "not executed money" in h)
 ok("card never raises", "Could not render" in bb.standing_card(now, {"as_of": "bad"}) or True)
 ok("empty card", "Not available yet" in bb.standing_card(now, {}))
+
+# EXECUTED as its own record (Cleveland @ NY Giants case): resting leans Giants, prints lean Cleveland +2.5
+TC = ["Cleveland Browns", "New York Giants"]
+GC = [{"league": "NFL", "teams": TC, "start": START, "date": "2026-12-20",
+       "pin": {"s": {"Cleveland Browns": [2.5, -105], "New York Giants": [-2.5, -105]}, "t": {"Over": [37.5, -105]}}}]
+rc = [row("kalshi", "spread", 1, -2.5, 150000, teams=["Cleveland", "New York G"]),
+      row("kalshi", "spread", 0, 2.5, 33000, teams=["Cleveland", "New York G"])]
+ex = [{"venue": "kalshi", "league": "NFL", "teams": ["Cleveland", "New York G"], "start_utc": sd.iso(START + 600),
+       "market": "spread", "side": 0, "line": 2.5, "usd": 164000.0, "prints": 2, "last_utc": "2026-12-20T00:10:00Z",
+       "flag": "taker side confirmed (Kalshi taker_side)"},
+      {"venue": "kalshi", "league": "NFL", "teams": TC, "start_utc": sd.iso(START), "market": "spread", "side": 0,
+       "line": 2.5, "usd": 1000.0, "prints": 1, "last_utc": "x", "flag": "f"},
+      {"venue": "kalshi", "league": "NFL", "teams": TC, "start_utc": sd.iso(NOW - 60), "market": "spread", "side": 0,
+       "line": 2.5, "usd": 99000.0, "prints": 1, "last_utc": "x", "flag": "f"}]
+dc, _, _ = sd.run(NOW, rc, GC, {}, [], ex)
+by = {g["direction"]: g for g in dc["groups"]}
+ok("executed-only group exists for Cleveland", "Cleveland Browns" in by and by["Cleveland Browns"]["lines"] == [])
+ok("executed summed per side, started game ignored", by["Cleveland Browns"]["executed_usd"] == 165000)
+ok("resting record still shown for Giants", by["New York Giants"]["max_standing_usd"] == 150000)
+ok("records disagree flagged on both rows", by["Cleveland Browns"]["records_disagree"] and by["New York Giants"]["records_disagree"])
+hc = bb.standing_card(now, dc)
+ok("card shows both records and the warning", "RECORDS DISAGREE" in hc and "EXECUTED" in hc and "$165k" in hc and "$150k" in hc)
 print(f"{P} passed, {F} failed")
 sys.exit(1 if F else 0)

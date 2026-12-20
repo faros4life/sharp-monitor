@@ -43,6 +43,7 @@ STATE = os.environ.get("STAND_STATE", "") or "standing/state.json"
 LOG = os.environ.get("STAND_LOG", "") or "standing/log.json"
 ODDS_SCREEN = os.environ.get("ODDS_SCREEN", "") or "odds_screen.json"
 WIN_S = 4 * 3600
+STATE_V = 2
 KCODE = {"NCAAB": "NCAAMB"}
 PIN_MAX_AGE_S = 30 * 60
 
@@ -141,7 +142,7 @@ def build(rows, games, state, now_s):
     hist = state.setdefault("hist", {})
     for r in rows:
         st0 = r.get("start")
-        if r.get("side") is None or not r.get("teams") or (st0 and st0 <= now_s) or r.get("total_depth") is None:
+        if r.get("side") is None or not r.get("teams") or (st0 and st0 <= now_s) or r.get("depth") is None:
             continue
         g = match(r, games)
         side = side_name(r, g)
@@ -155,7 +156,7 @@ def build(rows, games, state, now_s):
         x = ids.setdefault(key, {"key": key, "fixture": fx, "league": r["league"], "game": f"{teams[0]} @ {teams[1]}",
                                  "start_utc": iso(start) if start else None, "market": r["market"], "side": side,
                                  "line": line, "standing": {}, "new": {}, "price": {}, "executed_24h": None, "g": g})
-        dep = float(r["total_depth"] or 0)
+        dep = float(r.get("depth") or 0)   # resting $ within 3c of this side's best bid (lm.near_depth), not the whole ladder
         bk = r["book"]
         x["standing"][bk] = max(x["standing"].get(bk, 0.0), round(dep))
         if r.get("price"):
@@ -174,6 +175,28 @@ def build(rows, games, state, now_s):
     return ids
 
 
+def attach_exec(e, groups, games, now_s):
+    """Put one EXECUTED record (prints/executed.json item) on its game + market + direction group, creating the group
+    when there is no standing money there: executed money is a first-class record, never dropped."""
+    st0 = ts(e.get("start_utc"))
+    if not st0 or st0 <= now_s or e.get("market") not in ("spread", "total") or not e.get("teams"):
+        return
+    r = {"league": e["league"], "teams": e["teams"], "market": e["market"], "side": e["side"], "line": e.get("line"),
+         "date": datetime.fromtimestamp(st0, lm.ET).date().isoformat()}
+    g = match(r, games)
+    side = side_name(r, g)
+    if side is None:
+        return
+    teams = g["teams"] if g else list(e["teams"])
+    start = g["start"] if g else st0
+    fx = "|".join(sorted(" ".join(lm.toks(t, e["league"])) for t in teams)) + "|" + iso(start)[:13]
+    ck = f"{e['league']}|{fx}|{e['market']}|{side if e['market'] == 'spread' else side.upper()}"
+    grp = groups.setdefault(ck, {"consolidated": ck, "league": e["league"], "game": f"{teams[0]} @ {teams[1]}",
+                                 "start_utc": iso(start), "market": e["market"], "direction": side, "lines": []})
+    grp.setdefault("executed", []).append({"venue": e["venue"], "line": e.get("line"), "usd": e["usd"],
+                                           "prints": e["prints"], "last_utc": e.get("last_utc"), "flag": e.get("flag")})
+
+
 def conditions(x):
     top = max(x["standing"].values(), default=0)
     tot = sum(x["standing"].values())
@@ -185,7 +208,7 @@ def conditions(x):
     return out, top, tot
 
 
-def run(now_s=None, rows=None, games=None, state=None, log=None):
+def run(now_s=None, rows=None, games=None, state=None, log=None, executed=None):
     now_s = now_s or time.time()
     fired = state.setdefault("fired", {})
     ids = build(rows, games, state, now_s)
@@ -216,9 +239,22 @@ def run(now_s=None, rows=None, games=None, state=None, log=None):
         g["lines"].append({k: x[k] for k in ("line", "conditions", "standing", "new", "executed_24h", "price",
                                               "top_book", "top_usd", "combined_usd", "pin_distance", "pin_line",
                                               "alternate", "first_utc")})
+    for e in executed or []:
+        attach_exec(e, groups, games, now_s)
     for g in groups.values():
         g["lines"].sort(key=lambda l: -l["combined_usd"])
-        g["max_standing_usd"] = max(l["combined_usd"] for l in g["lines"])
+        g["max_standing_usd"] = max((l["combined_usd"] for l in g["lines"]), default=0)
+        g["executed_usd"] = round(sum(x["usd"] for x in g.get("executed") or []))
+    lean = {}
+    for g in groups.values():
+        gm = g["consolidated"].rsplit("|", 1)[0]
+        lean.setdefault(gm, {})[g["direction"]] = (g["max_standing_usd"], g["executed_usd"])
+    for g in groups.values():
+        d = lean[g["consolidated"].rsplit("|", 1)[0]]
+        s_lean = max(d, key=lambda k: d[k][0]) if any(v[0] for v in d.values()) else None
+        e_lean = max(d, key=lambda k: d[k][1]) if any(v[1] for v in d.values()) else None
+        g["standing_lean"], g["executed_lean"] = s_lean, e_lean
+        g["records_disagree"] = bool(s_lean and e_lean and s_lean != e_lean)
     doc = {"as_of": iso(now_s), "conditions": {"A": COND_A, "B": COND_B},
            "groups": sorted(groups.values(), key=lambda g: -g["max_standing_usd"])}
     log = (log or []) + new_log
@@ -239,8 +275,13 @@ def main():
     log, _ = registry.read_json(LOG)
     state = state if isinstance(state, dict) else {}
     log = log if isinstance(log, list) else []
+    if state.get("v") != STATE_V:   # v1 (first run, Dec 20) measured the whole ladder, not depth near the price: discard
+        state, log = {"v": STATE_V}, []
     old = len(log)
-    doc, log, n_ids = run(n.timestamp(), rows, games, state, log)
+    ex, why_ex = registry.read_json("prints/executed.json")
+    executed = list((ex or {}).get("items", {}).values()) if isinstance(ex, dict) else []
+    print("executed record:", len(executed), "sides" if executed else f"(unavailable: {why_ex})")
+    doc, log, n_ids = run(n.timestamp(), rows, games, state, log, executed)
     cut = (n - timedelta(days=21)).strftime("%Y-%m-%dT%H:%M:%SZ")
     log = [x for x in log if x.get("first_utc", "") >= cut]
     for fk in [k for k, v in state.get("fired", {}).items() if v.get("first_utc", "") < cut]:
