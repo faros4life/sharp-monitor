@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 20, 2:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 22.
+Updated Sun Dec 20, 2:10 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 22.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -24,7 +24,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 20 3:50AM | NCAAB | Bethune-Cookman vs North Texas | moneyline: North Texas | kalshi | $161k | -525 |  |  | -1.0c |  | pending |
 | Dec 20 3:40AM | NCAAB | Lehigh vs Florida International | moneyline: Florida International | kalshi | $154k | -488 |  |  | +1.0c |  | pending |
 | Dec 20 3:40AM | NCAAB | Idaho St. vs North Dakota St. | moneyline: North Dakota St. | kalshi | $128k | -317 |  |  | -2.0c |  | pending |
-| Dec 20 2:30AM | NCAAB | Bethune Cookman @ North Texas | moneyline: UNT (0) | novig | $26k | -471 | ✅ kalshi |  | +1.0c |  | pending |
+| Dec 20 2:30AM | NCAAB | Bethune Cookman @ North Texas | moneyline: UNT (0) | novig | $26k | -471 | ✅ kalshi |  | +0.5c |  | pending |
 | Dec 19 9:10PM | NCAAB | Baylor vs Washington | moneyline: Baylor | kalshi | $106k | -317 | ✅ prophetx | ❌ | -1.0c |  | W |
 | Dec 19 8:50PM | NCAAB | Clemson vs Cincinnati | moneyline: Cincinnati | kalshi | $53k | -300 | ✅ prophetx |  | +0.0c |  | W |
 | Dec 19 6:50PM | NCAAB | Clemson @ Cincinnati | moneyline: CIN (0) | novig | $26k | -300 | ✅ kalshi |  | +0.0c | yes | W |
