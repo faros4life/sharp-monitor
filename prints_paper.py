@@ -20,8 +20,15 @@ Per poll (prints-paper.yml, every 10 minutes):
      both sides BOTH, none PRINTS ONLY. Re-evaluated until the 60-minute window closes.
   6. Grading at settlement from Kalshi's own market result (yes/no) for the traded contract: flat 1.00u at the after-fee
      price (win pays 1/p - 1, loss -1).
-ProphetX and Novig: no public market-wide trade history exists in the APIs we hold (ProphetX's trade endpoints return
-only OUR account's trades; Novig exposes order books, not a tape) -> recorded as "tape unavailable", never estimated.
+NOVIG (added Dec 20 per Muse's 13:08Z answer, before the Dec 21 forward start): the public per-market trade list
+GET /v3/public/catalog/markets/{id}/trades (the same read accum_trades.py captures), for open MONEY / SPREAD / TOTAL
+markets whose catalog volume moved since the last poll. Each print is recorded as printed: side = the print's own
+outcomeId, price = its price, notional = qty / 100 x price (1 Novig contract pays 1c). The taker's direction is NOT
+confirmed by the venue -> every Novig signal is flagged "taker side unconfirmed". Pregame Novig charges no fee
+(fee "charged: WHEN_LIVE"), so after-fee = raw for these >= 60-minute-pregame prints. Graded from Novig's own settled
+outcome status. Novig signals are their own record (key prefixed "novig|"), never merged with a Kalshi signal.
+ProphetX: no public market-wide trade history exists in the APIs we hold (its trade endpoints return only OUR
+account's trades) -> recorded as "tape unavailable", never estimated.
 State and log: private registry prints/ (state.json, signals.json, failures.json) - NOT Muse's hidden_files, which this
 workflow cannot reach. Public log: counts only.
 """
@@ -40,10 +47,11 @@ BASKETBALL = ("NBA", "NCAAB")
 PRE_START_S = 3600
 WINDOW_S = 3600
 STATE, SIGNALS, FAILURES = "prints/state.json", "prints/signals.json", "prints/failures.json"
-UNAVAILABLE = {"prophetx": "ProphetX tape unavailable (API exposes only our own account's trades)",
-               "novig": "Novig tape unavailable (public API exposes order books, no trade history)"}
+UNAVAILABLE = {"prophetx": "ProphetX tape unavailable (API exposes only our own account's trades)"}
+NOVIG_FLAG = "taker side unconfirmed (Novig prints carry no taker direction)"
 MAX_TICKERS = int(os.environ.get("PRINTS_MAX_TICKERS", "") or "400")
-BUDGET_S = float(os.environ.get("PRINTS_BUDGET_S", "") or "330")
+BUDGET_S = float(os.environ.get("PRINTS_BUDGET_S", "") or "300")
+NOVIG_BUDGET_S = float(os.environ.get("PRINTS_NOVIG_BUDGET_S", "") or "90")
 
 
 def floor_for(league):
@@ -161,6 +169,133 @@ def kalshi_trades(ticker, min_ts):
     return lm.k_paged("/markets/trades", "trades", {"ticker": ticker, "min_ts": int(min_ts), "limit": 1000})
 
 
+# ---------------------------------------------------------------- Novig prints
+def novig_catalog(now_s):
+    """Open two-way MONEY/SPREAD/TOTAL markets in our leagues starting between 4h ago and two days out:
+    [(league, event, market)]."""
+    lo, hi = int((now_s - 4 * 3600) * 1000), int((now_s + 2 * 86400) * 1000)
+    evs = lm.n_paged("/v3/public/catalog/events", {"startsAfter": lo, "startsBefore": hi, "limit": 5000})
+    mks = lm.n_paged("/v3/public/catalog/markets", {"startsAfter": lo, "startsBefore": hi, "limit": 5000})
+    ev_by = {}
+    for e in evs:
+        lg = lm.N_LEAGUE.get((e.get("league") or "").upper().strip())
+        if lg in LEAGUES and e.get("eventId"):
+            ev_by[e["eventId"]] = (lg, e)
+    out = []
+    for m in mks:
+        if m.get("eventId") in ev_by and lm.N_MTYPE.get((m.get("marketType") or "").upper()) \
+                and len(m.get("outcomes") or []) == 2 and m.get("marketId"):
+            lg, e = ev_by[m["eventId"]]
+            out.append((lg, e, m))
+    return out
+
+
+def novig_side(mtype, name, teams, league, strike):
+    """(side, line) of a Novig outcome - the liquidity monitor's own mapping (novig_rows)."""
+    if mtype == "total":
+        n = (name or "").lower()
+        return ("OVER" if "over" in n else "UNDER" if "under" in n else None), lm.num(strike)
+    side = lm.team_side(name or "", teams, league) if teams else None
+    if side is None:
+        return None, None
+    line = None
+    if mtype == "spread":
+        line = lm.signed_num(name)
+        if line is None and lm.num(strike) is not None:
+            line = lm.num(strike) if side == 1 else -lm.num(strike)
+    return side, line
+
+
+def process_novig(trades, league, ev, mk, signals, now_s, last):
+    """One Novig market's prints newer than `last` = [max ts ms, [tradeIds at that ts]]. Returns (new signals,
+    large prints, new last)."""
+    teams = lm.split_teams(ev.get("description") or mk.get("description") or "")
+    st = (ev.get("startsTs") or mk.get("startsTs") or 0) / 1000
+    mtype = lm.N_MTYPE.get((mk.get("marketType") or "").upper())
+    outs = {o.get("outcomeId"): o for o in mk.get("outcomes") or []}
+    fresh = [x for x in trades if (x.get("ts") or 0) > last[0]
+             or ((x.get("ts") or 0) == last[0] and x.get("tradeId") not in last[1])]
+    if trades:
+        mx = max(x.get("ts") or 0 for x in trades)
+        if mx >= last[0]:
+            last = [mx, [x.get("tradeId") for x in trades if (x.get("ts") or 0) == mx]]
+    if not teams or not st or not mtype:
+        return 0, 0, last
+    new = large = 0
+    for x in sorted(fresh, key=lambda x: x.get("ts") or 0):
+        o = outs.get(x.get("outcomeId"))
+        try:
+            p, q, t = float(x.get("price")), float(x.get("qty") or 0) / 100.0, x["ts"] / 1000
+        except (TypeError, ValueError, KeyError):
+            continue
+        if o is None or not 0 < p < 1 or not q:
+            continue
+        side, line = novig_side(mtype, o.get("name"), list(teams), league, mk.get("strike"))
+        if side is None:
+            continue
+        notional = q * p
+        fk = fixture_key(league, teams, st)
+        key = f"novig|{fk}|{mtype}|{side}|{line}"
+        sig = signals.get(key)
+        if sig and sig["trade_ts"] < t <= sig["trade_ts"] + WINDOW_S:
+            sig["vol60"] = round(sig.get("vol60", 0.0) + notional, 2)     # breakdown only
+        if notional < floor_for(league) or t > st - PRE_START_S:
+            continue
+        large += 1
+        if sig:
+            continue
+        signals[key] = {
+            "venue": "novig", "fixture": fk, "league": league, "teams": list(teams), "game": ev.get("description"),
+            "date": datetime.fromtimestamp(st, lm.ET).date().isoformat(), "start_utc": iso(st),
+            "market": mtype, "side": side, "line": line, "market_id": mk["marketId"], "outcome_id": o["outcomeId"],
+            "taker": None, "taker_flag": NOVIG_FLAG, "price_raw": round(p, 4), "price_after_fee": round(p, 4),
+            "american_after_fee": american(p), "notional": round(notional, 2), "contracts": q,
+            "rung": rung(notional, league), "trade_utc": iso(t), "trade_ts": t, "take_id": x.get("takeId"),
+            "first_seen_utc": iso(now_s), "vol60": 0.0, "depth": None, "result": None, "units": None,
+            "recovered": False}
+        new += 1
+    return new, large, last
+
+
+def novig_poll(state, signals, now_s, fails, failed):
+    """Read Novig prints for markets whose volume moved. Forward only: the first Novig poll records volumes and a
+    start time and reads nothing. Returns (markets, changed, reads, unread, large, new)."""
+    t0 = time.time()
+    mkts = novig_catalog(now_s)
+    nvol, nlast = state.get("nvol") or {}, state.get("nlast") or {}
+    since_ms = state.get("novig_since_ms")
+    first = since_ms is None
+    if first:
+        since_ms = int(now_s * 1000)
+        nvol = {m["marketId"]: float(m.get("volume") or 0) for _, _, m in mkts}
+    changed = [] if first else [(lg, e, m) for lg, e, m in mkts if float(m.get("volume") or 0) > nvol.get(m["marketId"], 0)]
+    reads = unread = large = new = 0
+    for i, (lg, e, m) in enumerate(sorted(changed, key=lambda r: r[2].get("startsTs") or 9e15)):
+        if time.time() - t0 > NOVIG_BUDGET_S:
+            unread = len(changed) - i              # volume unrecorded -> re-read next run (dedupe by nlast)
+            break
+        mid = m["marketId"]
+        try:
+            tr = lm.n_paged(f"/v3/public/catalog/markets/{mid}/trades", {"limit": 1000})
+            reads += 1
+        except Exception as ex:
+            fails.append({"run_utc": iso(now_s), "stage": f"novig trades {mid}", "error": type(ex).__name__})
+            unread += 1
+            continue
+        before = set(signals)
+        a, b, nlast[mid] = process_novig(tr, lg, e, m, signals, now_s, nlast.get(mid) or [since_ms, []])
+        if failed:
+            for k in set(signals) - before:
+                signals[k]["recovered"] = True
+        new += a
+        large += b
+        nvol[mid] = float(m.get("volume") or 0)
+    live = {m["marketId"] for _, _, m in mkts}
+    state.update({"novig_since_ms": since_ms, "nvol": {k: v for k, v in nvol.items() if k in live},
+                  "nlast": {k: v for k, v in nlast.items() if k in live or (v[0] or 0) > (now_s - 3 * 86400) * 1000}})
+    return len(mkts), len(changed), reads, unread, large, new
+
+
 # ---------------------------------------------------------------- resting-depth comparison
 def depth_alerts():
     out = []
@@ -271,6 +406,18 @@ def grade(signals, now_s):
     for sig in signals.values():
         if sig.get("result") or (ts(sig["start_utc"]) or now_s) > now_s - 3 * 3600:
             continue
+        if sig.get("venue") == "novig":
+            try:
+                r = lm.novig_result({"market_id": sig["market_id"], "outcome_id": sig["outcome_id"]})
+            except Exception:
+                continue
+            if r not in ("W", "L", "P", "VOID"):
+                continue
+            sig["result"] = r
+            sig["units"] = round(1 / sig["price_after_fee"] - 1, 4) if r == "W" else -1.0 if r == "L" else 0.0
+            sig["settled_utc"] = iso(now_s)
+            done += 1
+            continue
         try:
             mk = (lm.get(f"{lm.KALSHI}/markets/{sig['ticker']}") or {}).get("market") or {}
         except Exception:
@@ -335,6 +482,11 @@ def poll():
     if first:
         for _, _, _, mk in mkts:
             vols[mk["ticker"]] = volume(mk) or 0
+    try:
+        nv = novig_poll(state, signals, now_s, fails, bool(failed_since))
+    except Exception as ex:                        # Novig never blocks the Kalshi record; logged, retried next run
+        fails.append({"run_utc": iso(now_s), "stage": "novig", "error": type(ex).__name__})
+        nv = None
     alerts = depth_alerts()
     for sig in signals.values():
         if sig.get("depth") is None or now_s <= sig["trade_ts"] + WINDOW_S + 900:
@@ -353,6 +505,8 @@ def poll():
     print(f"prints: {len(mkts)} Kalshi markets, {len(changed)} traded since last poll, {reads} tapes read, "
           f"{unread} carried to next run, {large} large prints, {new} new signals, {graded} graded; {len(signals)} signals on record; "
           f"forward start {state['forward_start']}; write {'ok' if ok else 'FAILED'}")   # counts only
+    print("prints novig: " + ("FAILED this run (logged; re-read next run)" if nv is None else
+          "{} markets, {} traded since last poll, {} trade lists read, {} carried, {} large prints, {} new signals".format(*nv)))
     return 0 if ok else 1
 
 
