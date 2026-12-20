@@ -1,25 +1,25 @@
-# Paper splits (updated 2026-12-20T05:12:35Z)
+# Paper splits (updated 2026-12-20T05:07:34Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
 | Split | Type | Start | W-L-P | Units | u/play | True close % | Status |
 |---|---|---|---|---|---|---|---|
-| Phase-1 live filter (paper view) | a-priori | 2026-10-26 | 43-50-0 | -12.81 | -0.138 | -2.29 | CLOSED |
+| Phase-1 live filter (paper view) | a-priori | 2026-10-26 | 43-49-0 | -11.81 | -0.128 | -2.32 | CLOSED |
 | Phase-1 control group | control | 2026-10-26 | 128-84-2 | +25.37 | +0.119 | -1.44 | OPEN |
 | Hard Rock-priced, routed | a-priori | 2026-10-26 | 150-134-0 | -0.18 | -0.001 | -1.03 | OPEN |
 | Fade Hard Rock-priced | scan | 2026-10-26 | 150-134-0 | -14.07 | -0.050 | -1.03 | CLOSED |
 | PM-global-priced, routed | a-priori | 2026-10-26 | 0-0-0 | +0.00 |  |  | OPEN |
-| Unders only | scan | 2026-10-26 | 149-134-4 | -2.55 | -0.009 | -0.88 | OPEN |
-| Combined filter | scan | 2026-10-26 | 165-168-4 | -22.58 | -0.067 | -1.81 | OPEN |
-| Priced -125 or worse | scan | 2026-10-26 | 27-30-1 | -8.83 | -0.152 | -2.91 | CLOSED |
+| Unders only | scan | 2026-10-26 | 149-133-4 | -1.55 | -0.005 | -0.86 | OPEN |
+| Combined filter | scan | 2026-10-26 | 165-166-4 | -20.58 | -0.061 | -1.80 | OPEN |
+| Priced -125 or worse | scan | 2026-10-26 | 27-29-1 | -7.83 | -0.137 | -2.86 | CLOSED |
 | College basketball | scan | 2026-10-26 | 918-793-0 | +14.37 | +0.008 | -1.24 | OPEN |
 | Fade alerts sent 12-24h out | scan | 2026-10-26 | 121-101-0 | -16.02 | -0.072 | -1.05 | CLOSED |
 | Tier 2 core (paper) | tier | 2026-10-27 | 33-29-0 | -0.72 | -0.012 | -3.03 | CLOSED |
 | Evening sends, ex-Hard Rock | scan | 2026-10-26 | 37-27-0 | +4.95 | +0.077 | -1.66 | OPEN |
 | Muted midday (11 AM-2 PM ET) | scan | 2026-10-26 | 234-205-0 | +3.24 | +0.007 | -0.70 | OPEN |
 | Liquidity totals, no sharp agree | scan | 2026-10-22 | 465-447-0 | -1.28 | -0.001 |  | OPEN |
-| Liquidity vs sharp (oppose) | scan | 2026-10-22 | 374-315-0 | +6.42 | +0.009 |  | CLOSED |
-| Liquidity spreads | scan | 2026-10-22 | 922-874-0 | -53.81 | -0.030 |  | CLOSED (by decision, 2026-10-27) |
+| Liquidity vs sharp (oppose) | scan | 2026-10-22 | 373-315-0 | +5.34 | +0.008 |  | CLOSED |
+| Liquidity spreads | scan | 2026-10-22 | 921-874-0 | -54.89 | -0.031 |  | CLOSED (by decision, 2026-10-27) |
 | Liquidity overnight (12-5 AM ET) | scan | 2026-10-26 | 300-200-0 | -4.02 | -0.008 |  | CLOSED |
 | Liquidity evening (5-8 PM ET) | scan | 2026-10-26 | 561-478-0 | -36.28 | -0.035 |  | CLOSED |
 | NBA liquidity totals (lane) | scan | 2026-10-28 | 176-152-0 | +17.53 | +0.053 |  | OPEN |
