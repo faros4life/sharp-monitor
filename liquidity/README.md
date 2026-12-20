@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 20, 4:25 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 81.
+Updated Sun Dec 20, 4:30 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 82.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 20 4:30AM | NFL | Cleveland Browns @ New York Giants | moneyline: NYG (0) | novig | $40k | -141 |  |  | +0.0c |  | pending |
 | Dec 20 3:50AM | NFL | Dallas Cowboys @ Los Angeles Rams | moneyline: LAR (0) | novig | $37k | -190 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
 | Dec 20 3:50AM | NFL | Jacksonville Jaguars @ Houston Texans | spread: JAX +3.5 (-3.5) | novig | $39k | +104 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 20 3:31AM | NFL | Cincinnati Bengals @ Carolina Panthers | total: Over 56.5 (56.5) | novig | $28k | +104 |  |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 18 2:30PM | NBA | Golden State vs Toronto: Total Points | total: Over 224.5 points | kalshi | $57k | -108 |  |  | +6.0c | yes | W |
 | Dec 18 2:20PM | NHL | Carolina vs Colorado: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $38k | -108 | ✅ novig |  | +0.0c |  | L |
 | Dec 18 2:16PM | NFL | Seattle vs Philadelphia: Total Points | total: NOT Over 38.5 points | kalshi | $64k | +104 |  |  | -6.0c | yes | L |
-| Dec 18 2:06PM | NHL | Montreal vs Buffalo: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $36k | -108 |  |  | -3.0c |  | L |
