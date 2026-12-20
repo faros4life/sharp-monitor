@@ -2460,8 +2460,8 @@
    "fade_point": 41.5,
    "fade_price": 118,
    "fade_price_after_fee": 116,
-   "fade_units": null,
-   "final": null,
+   "fade_units": -1.0,
+   "final": "ATL 22, WSH 21",
    "floor_line": 43.0,
    "game": "Atlanta Falcons @ Washington Commanders",
    "grade": "A",
@@ -2505,13 +2505,13 @@
    "quote_book_utc": "2026-12-20T07:53:14Z",
    "quote_pin_utc": "2026-12-20T07:53:07Z",
    "quote_recv_utc": "2026-12-20T07:53:21Z",
-   "result": null,
+   "result": "W",
    "score": 81,
    "sent_to_phone": true,
    "sport": "NFL",
    "start_utc": "2026-12-20T18:00:00Z",
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.82
   },
   {
    "alert_utc": "2026-12-20T08:08:39Z",
@@ -3030,8 +3030,8 @@
    "fade_point": 41.5,
    "fade_price": 112,
    "fade_price_after_fee": 110,
-   "fade_units": null,
-   "final": null,
+   "fade_units": -1.0,
+   "final": "CLE 13, NYG 21",
    "floor_line": 41.0,
    "game": "Cleveland Browns @ New York Giants",
    "grade": "B",
@@ -3075,13 +3075,13 @@
    "quote_book_utc": "2026-12-20T15:56:26Z",
    "quote_pin_utc": "2026-12-20T15:56:26Z",
    "quote_recv_utc": "2026-12-20T15:56:33Z",
-   "result": null,
+   "result": "W",
    "score": 71,
    "sent_to_phone": true,
    "sport": "NFL",
    "start_utc": "2026-12-20T18:00:00Z",
    "top25": null,
-   "units_flat": null
+   "units_flat": 0.85
   },
   {
    "alert_utc": "2026-12-20T16:56:47Z",
@@ -191127,13 +191127,13 @@
   {
    "alert_text": "Under 41.5 (-115) at ProphetX [-117 after ProphetX fee] (also: Hard Rock)",
    "bet": "Under 41.5 (-115)",
-   "bet_result": null,
+   "bet_result": "W",
    "book": "ProphetX",
    "confirmed_by": [
     "BetOnline"
    ],
    "edge_pct": -1.2,
-   "final": null,
+   "final": "CLE 13, NYG 21",
    "game": "Cleveland Browns @ New York Giants",
    "grade": "B",
    "late": false,
@@ -191737,13 +191737,13 @@
   {
    "alert_text": "Over 41.5 (-120) at ProphetX [-122 after ProphetX fee] (also: Hard Rock, Novig, Kalshi)",
    "bet": "Over 41.5 (-120)",
-   "bet_result": null,
+   "bet_result": "W",
    "book": "ProphetX",
    "confirmed_by": [
     "Matchbook"
    ],
    "edge_pct": 0.1,
-   "final": null,
+   "final": "ATL 22, WSH 21",
    "game": "Atlanta Falcons @ Washington Commanders",
    "grade": "A",
    "late": false,
@@ -275513,16 +275513,16 @@
  ],
  "feed_health": {
   "alerts_sent": 0,
-  "credits_remaining": 1846503,
+  "credits_remaining": 1846462,
   "events_seen": 62,
   "fetch_ok": true,
-  "last_fetch_ok_utc": "2026-12-20T21:00:41Z",
+  "last_fetch_ok_utc": "2026-12-20T21:01:39Z",
   "quota_exhausted": false,
   "reason": "",
   "sports_due": 5,
   "sports_polled": 5,
   "state": "HEALTHY",
-  "written_utc": "2026-12-20T21:00:41Z"
+  "written_utc": "2026-12-20T21:01:39Z"
  },
  "note": "alerts = one entry per bet (game/market/side), used for the record; result W/L/P or null. all_alerts = every alert sent, newest first, repeats marked repeat=true (logged from Oct 21). units_flat = 1u risked at the first alert's price, after the book's fee on winnings (ProphetX 2%; price_after_fee). Edge, the -130 cap, best-book choice and CLV all use price_after_fee. fade_* (from Oct 26) = best retail price on the OTHER side at the mirrored number when the alert fired; fade_units = 1u on that side, after fees. close_value_pct = TRUE closing value (from Oct 25): expected profit per 1u of price_after_fee at Pinnacle's no-vig win chance from one final read just before start, at the play's own number; beat_true_close = close_value_pct > 0. close_value_pct is PROVISIONAL, not certified: it comes from a read 20-30 min before start (clv_source, clv_read_utc, close_read_mins_before), and against the certified historical Pinnacle close it runs about 0.61 pt optimistic on average, up to 6.4 pt on one play. clv_verified is True only for a certified historical close; it is False on every live read, including clv_conv_pts == 0, and None where no reading exists. clv_pin_line is Pinnacle's own number and clv_conv_pts the half-point conversion applied (0 = our line); both are null on rows written before Nov 10, where no conversion record was kept. clv_skipped says why a play has no reading. CERTIFIED, MODELED and PROVISIONAL CLV are never combined in one figure. The older beat_close/clv fields beat the close almost by construction (ignore). executable_book = the alert book or an 'also' book is Novig/Kalshi/ProphetX/Polymarket. pushed_to_phone/sent_to_phone = not muted (delivery to the phone is not confirmed)."
 }
