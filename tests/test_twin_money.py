@@ -23,7 +23,7 @@ def ok(name, cond):
 
 NOW = datetime(2026, 12, 20, 15, 0, tzinfo=timezone.utc)
 iso = lambda d: d.strftime("%Y-%m-%dT%H:%M:%SZ")
-START = iso(NOW + timedelta(hours=3))
+START = iso(NOW + timedelta(hours=16))   # first money ~16h before kickoff: inside the 12-24h Telegram band
 
 
 def al(book, teams, side, line, usd, mins_ago, market="spread", league="NFL", start=START, label="JAX +3.5"):
@@ -117,20 +117,19 @@ lm.k_paged = lambda path, key, params: [{"title": "Jacksonville at Houston", "ev
                 {"ticker": "T-HOU7", "yes_sub_title": "Houston wins by over 7.5 points", "floor_strike": 7.5,
                  "yes_bid_dollars": "0.30", "yes_ask_dollars": "0.32"}]}]
 json.dump(ml + tot, open(f.name, "w"))
-ok("ML signal fires (and the later total on the same game too)", tw.main(f.name) == 0 and len(sent) == 2)
+ok("ML signal fires (first TWIN on the game, 12-24h band)", tw.main(f.name) == 0 and len(sent) == 1)
 rec = [v for v in store[tw.FIRED].values() if v.get("market") == "moneyline"][0]
 ok("... played as Jaguars +3.5 (NO on Houston -3.5) at 1 - 0.51 = 0.49", rec["bet"]["line"] == 3.5 and rec["bet"]["taker"] == "no"
    and rec["bet"]["price"] == 0.49 and rec["bet"]["after_fee"] == 0.51)
 ok("... the note says PLAY AS SPREAD", "PLAY AS SPREAD: Jacksonville Jaguars +3.5" in sent[0])
-ok("the later total on the same game IS alerted, labelled 2nd and NOT in the paper record", len(sent) == 2
-   and "2nd TWIN alert on this game" in sent[1] and "NOT in the paper record" in sent[1]
+ok("the later total on the same game is logged, not sent (Telegram = first TWIN per game only)", len(sent) == 1
    and any(v.get("skipped") for v in store[tw.FIRED].values()))
 ok("the 1st alert says so", "1st TWIN MONEY alert on this game" in sent[0])
 ok("the alert counts this side's new-money alerts", "This side: 2 new-money alerts" in sent[0])
 ok("the alert says when money first came and how long before kickoff", "First money on this side:" in sent[0] and "before kickoff" in sent[0])
 ok("the alert reports the other side", "Other side: no new-money alerts" in sent[0])
 lm.get = lambda url, params=None, tries=3: {"market": {"result": "no"}}
-lm.now_utc = lambda: NOW + timedelta(hours=7)
+lm.now_utc = lambda: NOW + timedelta(hours=20)
 tw.main(f.name)
 rec = [v for v in store[tw.FIRED].values() if v.get("market") == "moneyline"][0]
 ok("only the first TWIN per game is graded", sum(1 for v in store[tw.FIRED].values() if v.get("bet")) == 1)
@@ -142,6 +141,14 @@ oth = dict(al("novig", TN, "Houston Texans", -3.5, 40e3, 25, label="HOU -3.5"), 
 cc = tw.completions(tw.candidates([k1, n1, oth], NOW.timestamp()))
 ok("Kalshi 'Jacksonville' + Novig 'Jacksonville Jaguars' complete TWIN", len(cc) == 1)
 ok("... other side's $40k Texans money is counted", cc and cc[0]["other_n"] == 1 and cc[0]["other_usd"] == {"novig": 40000})
+# Telegram only in the 12-24h band (first money on the side 12-24h before kickoff)
+store.clear(); sent.clear()
+registry.read_json = lambda p, timeout=15: (store.get(p), None if p in store else "http 404")
+lm.now_utc = lambda: NOW
+near = iso(NOW + timedelta(hours=3))
+json.dump([al("novig", TN, 1, 3.5, 30e3, 20, start=near), al("kalshi", TK, 0, 3.5, 60e3, 10, start=near)], open(f.name, "w"))
+ok("a TWIN whose money came 3h before kickoff is logged but NOT sent", tw.main(f.name) == 0 and not sent
+   and next(iter(store[tw.FIRED].values()))["push_band"] is False)
 os.unlink(f.name)
 
 print(f"{P} passed, {F} failed")

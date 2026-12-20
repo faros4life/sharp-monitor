@@ -27,11 +27,15 @@ import liquidity_monitor as lm
 LEAGUE = "NFL"
 MIN_EACH = 25e3        # an exchange counts at $25k+ of new money in one alert
 MIN_TOP = 50e3         # ... and one of the two must have $50k+
-FRESH_S = 30 * 60      # only a side completed in the last 30 minutes alerts (older completions are logged silently)
+FRESH_S = 30 * 60
+# Dec 20 (Peter: "Telegram me twin 12-24"): Telegram only for the FIRST TWIN on a game whose first new money on that side
+# came 12-24 hours before kickoff (fixed replay: 54 bets, 41-13, +12.3% +/- 9.0, both halves positive - a lead found
+# after looking at the data, NOT proven). Every other TWIN is still logged and graded, silently.
+PUSH_LEAD_H = (12.0, 24.0)      # only a side completed in the last 30 minutes alerts (older completions are logged silently)
 LOOKBACK_S = 8 * 86400   # Dec 20 (Peter: "see if the alerts came days before") - a full NFL week
 FIRED = "twin/fired.json"
-REPLAY = ("Replay (fixed Dec 20): first per game 146 bets +0.5% ± 6.7; as locked (ML as spread) 133 bets "
-          "+1.1% ± 8.3 - NO edge shown.")
+REPLAY = ("Replay (fixed Dec 20): first TWIN per game with first money 12-24h before kickoff: 54 bets, 41-13, "
+          "+12.3% ± 9.0 at the signal price, both halves positive - found after looking at the data, NOT proven.")
 SPREAD_SERIES = "KXNFLSPREAD"
 
 
@@ -142,8 +146,27 @@ def mark_conflicts(comps):
 
 
 def game_key(c):
+    """A label only. Venues spell teams differently ('Baltimore' vs 'Baltimore Ravens'), so the SAME game can get two
+    keys - never use this to decide 'same game'; use same_fixture() (the monitor's own same_game)."""
     r = c["rep"]
     return f'{r.get("league")}|{r.get("date")}|' + "/".join(sorted(" ".join(sorted(lm.toks(t, LEAGUE))) for t in r.get("teams") or []))
+
+
+def same_fixture(a, b):
+    """Same NFL game by the monitor's own matching (tolerates 'Baltimore' vs 'Baltimore Ravens')."""
+    if not a.get("teams") or not b.get("teams") or a.get("date") != b.get("date"):
+        return False
+    return bool(lm.same_game({"league": LEAGUE, "date": a["date"], "teams": list(a["teams"])},
+                             {"league": LEAGUE, "date": b["date"], "teams": list(b["teams"])}))
+
+
+def first_per_game(comps):
+    """The earliest-completed TWIN on each game (same_fixture), in completion order."""
+    out = []
+    for c in sorted(comps, key=lambda c: c["at"]["alerted_utc"]):
+        if not any(same_fixture(c["rep"], o["rep"]) for o in out):
+            out.append(c)
+    return out
 
 
 def kalshi_fee(p):
@@ -304,7 +327,9 @@ def main(path=None):
             continue
         a = c["at"]
         gk = game_key(c)
-        earlier = sorted((v for v in fired.values() if v.get("game_key") == gk and v.get("alert_utc")),
+        earlier = sorted((v for v in fired.values() if v.get("alert_utc") and
+                          (v.get("game_key") == gk or (v.get("teams") and same_fixture(
+                              {"date": v.get("date"), "teams": v.get("teams")}, c["rep"])))),
                          key=lambda v: v["alert_utc"])
         c["ordinal"] = len(earlier) + 1
         c["first_of_game"] = earlier[0] if earlier else None
@@ -312,19 +337,10 @@ def main(path=None):
         if earlier:
             # not the first TWIN on this game: alerted (Peter, Dec 20) but NOT in the paper record (first per game only)
             rec = {"game_key": gk, "alert_utc": a["alerted_utc"], "start_utc": a["start_utc"], "game": a.get("game"),
+                   "teams": c["rep"].get("teams"), "date": c["rep"].get("date"),
                    "market": a["market"], "side": a.get("side_label"), "ordinal": c["ordinal"], "fresh": fresh,
                    "skipped": "not the first TWIN MONEY alert on this game - alerted, not in the paper record"}
-            if fresh:
-                try:
-                    import executor as ex
-                    t, n = ex.tg_push("TWIN MONEY - PAPER ONLY", note(c))
-                except Exception:
-                    t = n = False
-                if not (t or n):
-                    failed += 1
-                    continue
-                rec["notified"] = True
-            fired[k] = rec
+            fired[k] = rec      # Dec 20: Telegram is for the first TWIN per game in the 12-24h band only
             later += 1
             continue
         rec = {"fired_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "alert_utc": a["alerted_utc"],
@@ -332,8 +348,11 @@ def main(path=None):
                "side": a.get("side_label"), "line": a.get("line"), "books": {b: round(v) for b, v in c["books"].items()},
                "price": a.get("best_price"), "venue": a.get("best_price_book") or a.get("book"), "notified": False,
                "conflict": bool(c.get("conflict")), "game_key": gk, "alert_key": a.get("key"),
-               "teams": a.get("teams"), "side_index": a.get("side"),
+               "teams": c["rep"].get("teams"), "date": c["rep"].get("date"), "side_index": a.get("side"),
                "fresh": fresh}
+        lead_h = (ts(a["start_utc"]) - ts(c.get("first_utc") or a["alerted_utc"])) / 3600
+        rec["first_money_lead_h"] = round(lead_h, 2)
+        rec["push_band"] = PUSH_LEAD_H[0] <= lead_h < PUSH_LEAD_H[1]
         bet = None
         if a["market"] == "moneyline":
             bet = kalshi_spread(a) if fresh else None
@@ -341,10 +360,10 @@ def main(path=None):
         else:
             rec["bet"] = {"market": a["market"], "line": a.get("line"), "after_fee": a.get("best_price"),
                           "venue": a.get("best_price_book") or a.get("book")}
-        if fresh:
+        if fresh and rec["push_band"]:
             try:
                 import executor as ex
-                t, n = ex.tg_push("TWIN MONEY - PAPER ONLY", note(c, bet))
+                t, n = ex.tg_push("TWIN MONEY 12-24h - PAPER ONLY", note(c, bet))
             except Exception:
                 t = n = False
             rec["notified"] = bool(t or n)
