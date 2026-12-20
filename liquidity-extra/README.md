@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 19, 8:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 15.
+Updated Sat Dec 19, 8:30 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 14.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 911-508 (-25.45u flat) | rule met: 250-149
+**Record:** 911-509 (-26.45u flat) | rule met: 250-149
 
-**Fade (paper, betting against the print):** 483-876 (+24.61u flat, after fees)
+**Fade (paper, betting against the print):** 484-876 (+27.74u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -14,7 +14,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 19 6:40PM | NCAAB | George Washington vs San Francisco | moneyline: George Washington | kalshi | $34k | -525 |  |  | -30.0c | yes | pending |
 | Dec 19 5:50PM | NCAAB | Villanova vs Creighton | moneyline: Creighton | kalshi | $34k | -233 | ✅ novig |  | +0.0c |  | pending |
 | Dec 19 5:20PM | NCAAB | Old Dominion vs South Alabama | moneyline: Old Dominion | kalshi | $43k | -133 | ✅ novig,prophetx | ✅ | +0.0c |  | W |
-| Dec 19 5:10PM | NCAAB | North Florida vs UT Arlington | moneyline: UT Arlington | kalshi | $102k | -355 |  |  | +0.0c |  | pending |
+| Dec 19 5:10PM | NCAAB | North Florida vs UT Arlington | moneyline: UT Arlington | kalshi | $102k | -355 |  |  | +0.0c |  | L |
 | Dec 19 4:40PM | NCAAB | Nicholls St. vs Incarnate Word | moneyline: Incarnate Word | kalshi | $26k | -186 |  | ✅ | +0.0c |  | L |
 | Dec 19 4:00PM | NCAAB | Wyoming vs Portland | moneyline: Wyoming | kalshi | $74k | -488 | ✅ novig |  | -2.0c |  | pending |
 | Dec 19 4:00PM | NCAAB | Michigan St. vs Gonzaga | moneyline: Gonzaga | kalshi | $77k | -108 | ✅ novig,prophetx | ✅ | +0.0c |  | L |
