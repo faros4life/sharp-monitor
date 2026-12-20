@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 20, 12:00 PM ET. This run: 3 new, 0 not confirmed, 1 pending. Open alerts: 20.
+Updated Sun Dec 20, 12:10 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 21.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 20 12:10PM | NCAAB | Virginia vs UConn | moneyline: UConn | kalshi | $62k | -156 |  |  | +0.0c |  | pending |
 | Dec 20 12:00PM | NCAAB | North Dakota @ Montana State | moneyline: MTST (0) | novig | $25k | -506 |  |  | +0.0c |  | pending |
 | Dec 20 12:00PM | NCAAB | Lehigh @ Florida International | moneyline: FIU (0) | novig | $26k | -525 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 20 12:00PM | NCAAB | Delaware vs Bryant | moneyline: Delaware | kalshi | $36k | -144 |  |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 10 6:40PM | NCAAB | Vermont @ Merrimack | moneyline: Merrimack (0) | novig | $27k | -186 | ✅ kalshi |  | -1.5c |  | L |
 | Dec 10 6:10PM | NCAAB | Iowa St. vs Iowa | moneyline: NOT Iowa St. | kalshi | $69k | +113 |  |  | +0.0c |  | L |
 | Dec 10 6:00PM | NCAAB | UNC Asheville @ St. Thomas-Minnesota | moneyline: STMN (0) | novig | $30k | -545 |  |  | -0.5c |  | L |
-| Dec 10 1:50PM | NCAAB | UNC Asheville vs St. Thomas | moneyline: St. Thomas | kalshi | $39k | -567 |  |  | -1.0c |  | W |
