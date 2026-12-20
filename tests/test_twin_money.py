@@ -102,6 +102,33 @@ ok("a side completed 90 minutes ago is logged silently, no alert", tw.main(f.nam
 store.clear()
 registry.read_json = lambda p, timeout=15: (None, "http 500")
 ok("unreadable fired log -> no alert at all (never double-send)", tw.main(f.name) == 1 and len(sent) == 2)
+# Dec 20 lock: first alert per game only; moneyline signals are played as the same team's Kalshi spread
+store.clear()
+registry.read_json = lambda p, timeout=15: (store.get(p), None if p in store else "http 404")
+sent.clear()
+ml = [al("novig", TN, 1, None, 30e3, 20, market="moneyline", label="Jacksonville"),
+      al("kalshi", TK, 0, None, 60e3, 10, market="moneyline", label="Jacksonville")]
+tot = [al("novig", TK, "OVER", 44.5, 60e3, 8, market="total", label="Over 44.5"),
+       al("kalshi", TK, "OVER", 44.5, 30e3, 5, market="total", label="Over 44.5")]
+import liquidity_monitor as lm
+lm.k_paged = lambda path, key, params: [{"title": "Jacksonville at Houston", "event_ticker": "KXNFLSPREAD-26DEC20JAXHOU",
+    "markets": [{"ticker": "T-HOU3", "yes_sub_title": "Houston wins by over 3.5 points", "floor_strike": 3.5,
+                 "yes_bid_dollars": "0.51", "yes_ask_dollars": "0.53"},
+                {"ticker": "T-HOU7", "yes_sub_title": "Houston wins by over 7.5 points", "floor_strike": 7.5,
+                 "yes_bid_dollars": "0.30", "yes_ask_dollars": "0.32"}]}]
+json.dump(ml + tot, open(f.name, "w"))
+ok("ML signal fires", tw.main(f.name) == 0 and len(sent) == 1)
+rec = [v for v in store[tw.FIRED].values() if v.get("market") == "moneyline"][0]
+ok("... played as Jaguars +3.5 (NO on Houston -3.5) at 1 - 0.51 = 0.49", rec["bet"]["line"] == 3.5 and rec["bet"]["taker"] == "no"
+   and rec["bet"]["price"] == 0.49 and rec["bet"]["after_fee"] == 0.51)
+ok("... the note says PLAY AS SPREAD", "PLAY AS SPREAD: Jacksonville Jaguars +3.5" in sent[0])
+ok("the later total on the same game is NOT alerted (first per game only)", len(sent) == 1
+   and any(v.get("skipped") for v in store[tw.FIRED].values()))
+lm.get = lambda url, params=None, tries=3: {"market": {"result": "no"}}
+lm.now_utc = lambda: NOW + timedelta(hours=7)
+tw.main(f.name)
+rec = [v for v in store[tw.FIRED].values() if v.get("market") == "moneyline"][0]
+ok("graded from Kalshi's result: NO wins -> W at 1/0.51 - 1", rec["result"] == "W" and abs(rec["units"] - (1 / 0.51 - 1)) < 1e-3)
 os.unlink(f.name)
 
 print(f"{P} passed, {F} failed")
