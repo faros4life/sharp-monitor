@@ -1,0 +1,41 @@
+name: standing-depth
+
+# Dec 20 (Peter via Muse, Denver @ Las Vegas Under 46.5 on an alternate line): resting money on EVERY spread/total line
+# on Kalshi, Novig and ProphetX, conditions A ($100K one book) / B ($250K combined), Pinnacle distance. Writes
+# standing/*.json to the private registry for the Bets Board card. MONITORING ONLY: no lane, rule, alert threshold or
+# order is touched, and no notification is sent. Public log: counts only.
+
+on:
+  workflow_run:
+    workflows: [liquidity-monitor]
+    types: [completed]
+  workflow_dispatch:
+
+concurrency:
+  group: standing-depth
+  cancel-in-progress: true   # only the newest snapshot matters; nothing here places or records an order
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - name: Standing depth, all lines (monitoring only)
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          PROPHETX_ACCESS_KEY: ${{ secrets.PROPHETX_ACCESS_KEY }}   # read-only: login + markets, never orders
+          PROPHETX_SECRET_KEY: ${{ secrets.PROPHETX_SECRET_KEY }}
+          LIQ_BUDGET_SEC: "150"      # per exchange, NFL/NCAAF/NBA/NHL
+          LIQ_EXTRA_BOOKS: "400"     # NCAAB after them
+          LIQ_EXTRA_SEC: "90"
+        run: python -u standing_depth.py

@@ -1,0 +1,88 @@
+"""Dec 20 (Peter via Muse, Denver @ Las Vegas Under 46.5): standing depth on every line - conditions A/B, three money
+records kept apart, consolidation by game+market+direction, Pinnacle distance, first-crossing dedupe, board card, and
+that every existing job (LIQ_ALL_LINES unset) is unchanged. No network."""
+import os, subprocess, sys
+from datetime import datetime, timezone
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+sys.path.insert(0, ROOT); os.chdir(ROOT)
+P = F = 0
+def ok(name, cond):
+    global P, F
+    if cond: P += 1
+    else: F += 1; print("FAIL", name)
+
+# existing jobs: flag off by default, main-line behaviour untouched
+env = {k: v for k, v in os.environ.items() if k != "LIQ_ALL_LINES"}
+out = subprocess.run([sys.executable, "-c", "import liquidity_monitor as lm; print(lm.ALL_LINES)"], env=env,
+                     capture_output=True, text=True).stdout.strip()
+ok("monitor default is main lines only", out == "False")
+
+import standing_depth as sd
+import board_build as bb
+ok("standing job turns all lines on", sd.lm.ALL_LINES is True)
+
+NOW = datetime(2026, 12, 20, 18, 0, tzinfo=timezone.utc).timestamp()
+START = NOW + 4 * 3600
+T = ["Denver Broncos", "Las Vegas Raiders"]
+G = [{"league": "NFL", "teams": T, "start": START, "date": "2026-12-20",
+      "pin": {"t": {"Over": [44.5, -105], "Under": [44.5, -105]}, "s": {"Denver Broncos": [-7.0, -105], "Las Vegas Raiders": [7.0, -105]}}}]
+def row(book, market, side, line, dep, price=0.56, start=START, teams=T):
+    return {"book": book, "league": "NFL", "date": "2026-12-20", "teams": list(teams), "market": market, "side": side,
+            "line": line, "total_depth": dep, "price": price, "start": start, "ex_stats": {"volume_24h": 1000}}
+
+rows = [row("kalshi", "total", "UNDER", 46.5, 236081), row("prophetx", "total", "UNDER", 46.5, 40063),
+        row("kalshi", "total", "UNDER", 44.5, 60000), row("novig", "total", "UNDER", 44.5, 90000),
+        row("prophetx", "total", "UNDER", 44.5, 95000),                       # B only: 245k? no -> 245000 < 250000
+        row("kalshi", "spread", 0, -3.0, 120000, teams=["Denver", "Las Vegas"]),   # Kalshi-style short names
+        row("novig", "total", "OVER", 47.5, 99000)]                                 # under both conditions
+state, log = {}, []
+doc, log, n = sd.run(NOW, rows, G, state, log)
+lines = {(g["market"], g["direction"], l["line"]): (g, l) for g in doc["groups"] for l in g["lines"]}
+g, l = lines[("total", "UNDER", 46.5)]
+ok("alternate Under 46.5 fires A and B (236k one book, 276k combined)", l["conditions"] == ["A", "B"])
+ok("standing kept per book", l["standing"] == {"kalshi": 236081, "prophetx": 40063})
+ok("combined", l["combined_usd"] == 276144)
+ok("pinnacle distance +2 on the total", l["pin_distance"] == 2.0 and l["pin_line"] == 44.5 and l["alternate"] is True)
+ok("Under 44.5 under B by $5k -> not listed", ("total", "UNDER", 44.5) not in lines)
+ok("over 47.5 under both -> not listed", ("total", "OVER", 47.5) not in lines)
+gs, ls = lines[("spread", "Denver Broncos", -3.0)]
+ok("spread side named by the screen", gs["direction"] == "Denver Broncos")
+ok("spread distance -3 vs Pinnacle -7 = +4", ls["pin_distance"] == 4.0)
+ok("NEW unknown without 4h history", all(v is None for v in l["new"].values()))
+ok("EXECUTED is separate and Kalshi-only", l["executed_24h"] == 560 and "executed_24h" not in l["standing"])
+ok("first crossings logged as STANDING", len(log) == 3 and all(x["money_type"] == "STANDING" for x in log))
+
+# B alone: three books each under 100k, 250k+ combined
+rows2 = rows + [row("kalshi", "total", "UNDER", 43.5, 90000), row("novig", "total", "UNDER", 43.5, 85000),
+                row("prophetx", "total", "UNDER", 43.5, 80000)]
+doc2, log2, _ = sd.run(NOW + 600, rows2, G, state, log)
+lines2 = {(g["market"], g["direction"], l["line"]): l for g in doc2["groups"] for l in g["lines"]}
+ok("B alone labelled B", lines2[("total", "UNDER", 43.5)]["conditions"] == ["B"])
+ok("dedupe: only the new identity logs", len(log2) == 4)
+und = [g for g in doc2["groups"] if g["market"] == "total" and g["direction"] == "UNDER"]
+ok("consolidated: one group per game+market+direction", len(und) == 1 and len(und[0]["lines"]) == 2)
+ok("first detection time kept on update", lines2[("total", "UNDER", 46.5)]["first_utc"] == log[0]["first_utc"])
+
+# NEW appears once there is history
+for k in range(3):
+    sd.run(NOW + 1200 + k * 600, rows2, G, state, log2)
+bump = [dict(r, total_depth=r["total_depth"] + 50000) if (r["line"] == 46.5 and r["book"] == "kalshi") else r for r in rows2]
+doc3, _, _ = sd.run(NOW + 3600, bump, G, state, log2)
+l3 = [l for g in doc3["groups"] for l in g["lines"] if l["line"] == 46.5][0]
+ok("NEW = now minus 4h median", l3["new"]["kalshi"] == 50000 and l3["standing"]["kalshi"] == 286081)
+
+# started games are dropped; no Pinnacle -> distance unknown, never guessed
+d4, _, _ = sd.run(NOW, [row("kalshi", "total", "UNDER", 46.5, 300000, start=NOW - 60)], G, {}, [])
+ok("started game ignored", d4["groups"] == [])
+d5, _, _ = sd.run(NOW, [row("kalshi", "total", "UNDER", 46.5, 300000)], [dict(G[0], pin=None)], {}, [])
+ok("no Pinnacle -> unknown", d5["groups"][0]["lines"][0]["pin_distance"] is None)
+
+# board card
+now = datetime.fromtimestamp(NOW + 3600, timezone.utc)
+h = bb.standing_card(now, doc3)
+ok("card renders standing/new/executed separately", "STANDING" in h and "NEW" in h and "both sides" in h and "ALTERNATE: +2 from Pinnacle main 44.5" in h)
+ok("card says standing is not executed", "not executed money" in h)
+ok("card never raises", "Could not render" in bb.standing_card(now, {"as_of": "bad"}) or True)
+ok("empty card", "Not available yet" in bb.standing_card(now, {}))
+print(f"{P} passed, {F} failed")
+sys.exit(1 if F else 0)
