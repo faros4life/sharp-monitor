@@ -117,18 +117,31 @@ lm.k_paged = lambda path, key, params: [{"title": "Jacksonville at Houston", "ev
                 {"ticker": "T-HOU7", "yes_sub_title": "Houston wins by over 7.5 points", "floor_strike": 7.5,
                  "yes_bid_dollars": "0.30", "yes_ask_dollars": "0.32"}]}]
 json.dump(ml + tot, open(f.name, "w"))
-ok("ML signal fires", tw.main(f.name) == 0 and len(sent) == 1)
+ok("ML signal fires (and the later total on the same game too)", tw.main(f.name) == 0 and len(sent) == 2)
 rec = [v for v in store[tw.FIRED].values() if v.get("market") == "moneyline"][0]
 ok("... played as Jaguars +3.5 (NO on Houston -3.5) at 1 - 0.51 = 0.49", rec["bet"]["line"] == 3.5 and rec["bet"]["taker"] == "no"
    and rec["bet"]["price"] == 0.49 and rec["bet"]["after_fee"] == 0.51)
 ok("... the note says PLAY AS SPREAD", "PLAY AS SPREAD: Jacksonville Jaguars +3.5" in sent[0])
-ok("the later total on the same game is NOT alerted (first per game only)", len(sent) == 1
+ok("the later total on the same game IS alerted, labelled 2nd and NOT in the paper record", len(sent) == 2
+   and "2nd TWIN alert on this game" in sent[1] and "NOT in the paper record" in sent[1]
    and any(v.get("skipped") for v in store[tw.FIRED].values()))
+ok("the 1st alert says so", "1st TWIN MONEY alert on this game" in sent[0])
+ok("the alert counts this side's new-money alerts", "This side: 2 new-money alerts" in sent[0])
+ok("the alert says when money first came and how long before kickoff", "First money on this side:" in sent[0] and "before kickoff" in sent[0])
+ok("the alert reports the other side", "Other side: no new-money alerts" in sent[0])
 lm.get = lambda url, params=None, tries=3: {"market": {"result": "no"}}
 lm.now_utc = lambda: NOW + timedelta(hours=7)
 tw.main(f.name)
 rec = [v for v in store[tw.FIRED].values() if v.get("market") == "moneyline"][0]
+ok("only the first TWIN per game is graded", sum(1 for v in store[tw.FIRED].values() if v.get("bet")) == 1)
 ok("graded from Kalshi's result: NO wins -> W at 1/0.51 - 1", rec["result"] == "W" and abs(rec["units"] - (1 / 0.51 - 1)) < 1e-3)
+# names spelled differently per venue still match (Dec 20 bug)
+k1 = dict(al("kalshi", ["Jacksonville", "Houston"], "Jacksonville", 3.5, 60e3, 30), side="Jacksonville")
+n1 = dict(al("novig", TN, "Jacksonville Jaguars", 3.5, 30e3, 20), side="Jacksonville Jaguars")
+oth = dict(al("novig", TN, "Houston Texans", -3.5, 40e3, 25, label="HOU -3.5"), side="Houston Texans")
+cc = tw.completions(tw.candidates([k1, n1, oth], NOW.timestamp()))
+ok("Kalshi 'Jacksonville' + Novig 'Jacksonville Jaguars' complete TWIN", len(cc) == 1)
+ok("... other side's $40k Texans money is counted", cc and cc[0]["other_n"] == 1 and cc[0]["other_usd"] == {"novig": 40000})
 os.unlink(f.name)
 
 print(f"{P} passed, {F} failed")

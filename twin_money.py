@@ -28,9 +28,10 @@ LEAGUE = "NFL"
 MIN_EACH = 25e3        # an exchange counts at $25k+ of new money in one alert
 MIN_TOP = 50e3         # ... and one of the two must have $50k+
 FRESH_S = 30 * 60      # only a side completed in the last 30 minutes alerts (older completions are logged silently)
-LOOKBACK_S = 48 * 3600
+LOOKBACK_S = 8 * 86400   # Dec 20 (Peter: "see if the alerts came days before") - a full NFL week
 FIRED = "twin/fired.json"
-REPLAY = "Replay (first per game, ML as spread): spreads 32 bets, 22-10, +32.2% ± 15.8 - NOT proven."
+REPLAY = ("Replay (fixed Dec 20): first per game 146 bets +0.5% ± 6.7; as locked (ML as spread) 133 bets "
+          "+1.1% ± 8.3 - NO edge shown.")
 SPREAD_SERIES = "KXNFLSPREAD"
 
 
@@ -47,10 +48,29 @@ def american(p):
     return f"{-100 * p / (1 - p):.0f}" if p >= 0.5 else f"+{100 * (1 - p) / p:.0f}"
 
 
+def as_index(a):
+    """Alerts store a moneyline/spread side as the team NAME as each venue spells it ('Tampa Bay' on Kalshi, 'Tampa Bay
+    Buccaneers' on Novig). Comparing names letter for letter never matched Kalshi with another exchange (Dec 20 bug:
+    the first replay and the first live checker both under-counted). Return a copy with the side as the index (0/1)
+    into the alert's own teams, which is what the monitor's same_side() compares; None when it cannot be resolved."""
+    s = a.get("side")
+    if a.get("market") == "total" or isinstance(s, int):
+        return a
+    t = lm.team_side(str(s), list(a.get("teams") or []), a.get("league")) if a.get("teams") else None
+    if t is None:
+        return None
+    b = dict(a)
+    b["side"] = t
+    return b
+
+
 def candidates(alerts, now_s):
-    """NFL pregame alerts of $25k+ new money from the last 48 hours, oldest first."""
+    """NFL pregame alerts of $25k+ new money from the last 48 hours, oldest first (sides as team indexes)."""
     out = []
     for a in alerts:
+        a = as_index(a) if a.get("league") == LEAGUE else None
+        if a is None:
+            continue
         if a.get("league") != LEAGUE or a.get("artifact") or not a.get("teams") or a.get("side") is None:
             continue
         t, st = ts(a.get("alerted_utc")), ts(a.get("start_utc"))
@@ -80,11 +100,21 @@ def completions(alerts):
     out = []
     for g in groups:
         best = {}
-        for a in g["rows"]:
+        for i, a in enumerate(g["rows"]):
             best[a["book"]] = max(best.get(a["book"], 0.0), a["new_money"])
             vals = sorted(best.values(), reverse=True)
             if len(vals) >= 2 and vals[0] >= MIN_TOP and vals[1] >= MIN_EACH:
-                out.append({"rep": g["rep"], "at": a, "books": dict(best)})
+                # Dec 20 (Peter): say how many new-money alerts this side has had, and what the OTHER side has had
+                upto = a["alerted_utc"]
+                mine = g["rows"][:i + 1]
+                opp = [x for h in groups if h is not g and opposite(g["rep"], h["rep"])
+                       for x in h["rows"] if x["alerted_utc"] <= upto]
+                tally = lambda rows: {b: round(sum(x["new_money"] for x in rows if x["book"] == b))
+                                      for b in sorted({x["book"] for x in rows})}
+                out.append({"rep": g["rep"], "at": a, "books": dict(best), "n_alerts": len(mine),
+                            "first_utc": mine[0]["alerted_utc"],
+                            "side_usd": tally(mine), "other_n": len(opp), "other_usd": tally(opp),
+                            "other_label": (opp[-1].get("side_label") if opp else None)})
                 break
     return out
 
@@ -184,11 +214,35 @@ def note(c, bet=None):
         play = (f"PLAY AS SPREAD: {team} {bet['line']:+g} at {american(bet['after_fee'])} Kalshi "
                 f"({100 * bet['after_fee']:.1f}% implied, after fee)\n" if bet else
                 f"PLAY AS SPREAD: {team} - no Kalshi spread found, nothing recorded\n")
+    n = c.get("ordinal", 1)
+    head = ("1st TWIN MONEY alert on this game\n" if n == 1 else
+            f"{n}{'nd' if n == 2 else 'rd' if n == 3 else 'th'} TWIN alert on this game - first was "
+            f"{(c.get('first_of_game') or {}).get('side')} ({(c.get('first_of_game') or {}).get('market')}); "
+            f"NOT in the paper record\n")
+    fmt = lambda d: ", ".join(f"{b.replace('_', ' ').title()} ${v / 1e3:.0f}k" for b, v in sorted(d.items(), key=lambda kv: -kv[1]))
+    this_side = (f"This side: {c.get('n_alerts', 1)} new-money alert{'s' if c.get('n_alerts', 1) != 1 else ''}"
+                 f" (${sum((c.get('side_usd') or {}).values()) / 1e3:.0f}k: {fmt(c.get('side_usd') or {})})\n")
+    other = (f"Other side ({c.get('other_label')}): {c['other_n']} alert{'s' if c['other_n'] != 1 else ''}, "
+             f"${sum(c['other_usd'].values()) / 1e3:.0f}k ({fmt(c['other_usd'])})\n" if c.get("other_n") else
+             "Other side: no new-money alerts\n")
+    if n > 1:
+        play = ""                     # only the first TWIN per game is a play
+    st_s = ts(a["start_utc"])
+
+    def lead(t):
+        h = (st_s - ts(t)) / 3600 if t and st_s else None
+        if h is None:
+            return "?"
+        return f"{h / 24:.1f} days" if h >= 36 else f"{h:.1f} h"
+    when = (f"First money on this side: "
+            f"{datetime.fromtimestamp(ts(c.get('first_utc') or a['alerted_utc']), timezone.utc).astimezone(lm.ET).strftime('%a %-I:%M %p')}"
+            f" ({lead(c.get('first_utc') or a['alerted_utc'])} before kickoff); TWIN completed {lead(a['alerted_utc'])} before\n")
     return (f"TWIN MONEY - PAPER ONLY (no bet placed)\n"
-            + play +
+            + head + play +
             f"Signal: {side} ({a['market']}) - {a.get('game')}\n"
             f"{st} · {a['market']}\n"
             f"New money: {books}\n"
+            + this_side + when + other +
             f"{'Moneyline price' if a['market'] == 'moneyline' else 'Best price now'}: {price}\n"
             + ("WARNING: the OTHER side of this market also has TWIN MONEY - conflicting signal.\n" if c.get("conflict") else "")
             + f"{REPLAY}")
@@ -250,12 +304,29 @@ def main(path=None):
             continue
         a = c["at"]
         gk = game_key(c)
-        if gk in games:
-            fired[k] = {"game_key": gk, "alert_utc": a["alerted_utc"], "start_utc": a["start_utc"], "skipped":
-                        "not the first TWIN MONEY alert on this game (Dec 20 rule: first per game only)"}
+        earlier = sorted((v for v in fired.values() if v.get("game_key") == gk and v.get("alert_utc")),
+                         key=lambda v: v["alert_utc"])
+        c["ordinal"] = len(earlier) + 1
+        c["first_of_game"] = earlier[0] if earlier else None
+        fresh = now_s - ts(a["alerted_utc"]) <= FRESH_S
+        if earlier:
+            # not the first TWIN on this game: alerted (Peter, Dec 20) but NOT in the paper record (first per game only)
+            rec = {"game_key": gk, "alert_utc": a["alerted_utc"], "start_utc": a["start_utc"], "game": a.get("game"),
+                   "market": a["market"], "side": a.get("side_label"), "ordinal": c["ordinal"], "fresh": fresh,
+                   "skipped": "not the first TWIN MONEY alert on this game - alerted, not in the paper record"}
+            if fresh:
+                try:
+                    import executor as ex
+                    t, n = ex.tg_push("TWIN MONEY - PAPER ONLY", note(c))
+                except Exception:
+                    t = n = False
+                if not (t or n):
+                    failed += 1
+                    continue
+                rec["notified"] = True
+            fired[k] = rec
             later += 1
             continue
-        fresh = now_s - ts(a["alerted_utc"]) <= FRESH_S
         rec = {"fired_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "alert_utc": a["alerted_utc"],
                "start_utc": a["start_utc"], "game": a.get("game"), "market": a["market"],
                "side": a.get("side_label"), "line": a.get("line"), "books": {b: round(v) for b, v in c["books"].items()},
