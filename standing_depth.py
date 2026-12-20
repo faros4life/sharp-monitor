@@ -179,7 +179,7 @@ def attach_exec(e, groups, games, now_s):
     """Put one EXECUTED record (prints/executed.json item) on its game + market + direction group, creating the group
     when there is no standing money there: executed money is a first-class record, never dropped."""
     st0 = ts(e.get("start_utc"))
-    if not st0 or st0 <= now_s or e.get("market") not in ("spread", "total") or not e.get("teams"):
+    if not st0 or st0 <= now_s or e.get("market") not in ("spread", "total", "moneyline") or not e.get("teams"):
         return
     r = {"league": e["league"], "teams": e["teams"], "market": e["market"], "side": e["side"], "line": e.get("line"),
          "date": datetime.fromtimestamp(st0, lm.ET).date().isoformat()}
@@ -190,7 +190,7 @@ def attach_exec(e, groups, games, now_s):
     teams = g["teams"] if g else list(e["teams"])
     start = g["start"] if g else st0
     fx = "|".join(sorted(" ".join(lm.toks(t, e["league"])) for t in teams)) + "|" + iso(start)[:13]
-    ck = f"{e['league']}|{fx}|{e['market']}|{side if e['market'] == 'spread' else side.upper()}"
+    ck = f"{e['league']}|{fx}|{e['market']}|{side.upper() if e['market'] == 'total' else side}"
     grp = groups.setdefault(ck, {"consolidated": ck, "league": e["league"], "game": f"{teams[0]} @ {teams[1]}",
                                  "start_utc": iso(start), "market": e["market"], "direction": side, "lines": []})
     grp.setdefault("executed", []).append({"venue": e["venue"], "line": e.get("line"), "usd": e["usd"],
@@ -220,7 +220,7 @@ def run(now_s=None, rows=None, games=None, state=None, log=None, executed=None):
         g = x.pop("g")
         dist, pl = pin_distance(x["market"], x["side"], x["line"], g)
         x.update(conditions=conds, top_book=max(x["standing"], key=x["standing"].get), top_usd=top, combined_usd=tot,
-                 consolidated=f"{x['league']}|{x['fixture']}|{x['market']}|{x['side'] if x['market'] == 'spread' else x['side'].upper()}")
+                 consolidated=f"{x['league']}|{x['fixture']}|{x['market']}|{x['side'].upper() if x['market'] == 'total' else x['side']}")
         for c in conds:
             fk = f"{x['key']}|{c}"
             if fk not in fired:
