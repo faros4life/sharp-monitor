@@ -1,6 +1,51 @@
 {
  "moves": [
   {
+   "alerted_utc": "2026-12-20T05:10:17Z",
+   "bar": true,
+   "best_price": 0.495,
+   "best_price_book": "novig",
+   "book": "kalshi",
+   "close_price": 0.5,
+   "clv_cents": 0.0,
+   "date": "2026-12-20",
+   "dir": "RAISE",
+   "ex_stats": {
+    "open_interest_fp": 1280.72,
+    "volume_24h_fp": 1414.01,
+    "volume_fp": 1414.01
+   },
+   "first_play": false,
+   "game": "San Antonio vs New Orleans: Spread",
+   "key": "kalshi|{\"kalshi_side\": \"yes\", \"market_ticker\": \"KXNBASPREAD-26DEC20SASNOP-SAS11\"}",
+   "lead_min": 1130,
+   "league": "NBA",
+   "league_x": 0.51,
+   "line": -10.5,
+   "market": "spread",
+   "normal_4h": 9692,
+   "now": 31528,
+   "other_side_now": 32677,
+   "paper_only": true,
+   "price": 0.5,
+   "price_american": -100,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNBASPREAD-26DEC20SASNOP-SAS11"
+   },
+   "result": null,
+   "side": "San Antonio",
+   "side_label": "San Antonio wins by over 10.5 points",
+   "side_raw": 0,
+   "start_utc": "2026-12-21T00:00:00Z",
+   "teams": [
+    "San Antonio",
+    "New Orleans"
+   ],
+   "units_flat": null,
+   "x": 3.25
+  },
+  {
    "alerted_utc": "2026-12-20T05:03:28Z",
    "bar": false,
    "best_price": 0.495,
@@ -101,6 +146,11 @@
     "volume_24h_fp": 1078.0,
     "volume_fp": 1078.0
    },
+   "ex_stats_close": {
+    "open_interest_fp": 1117.55,
+    "volume_24h_fp": 1078.0,
+    "volume_fp": 1117.55
+   },
    "first_play": true,
    "game": "Sacramento vs Miami: Total Points",
    "key": "kalshi|{\"kalshi_side\": \"no\", \"market_ticker\": \"KXNBATOTAL-26DEC20SACMIA-233\"}",
@@ -145,6 +195,11 @@
     "open_interest_fp": 1078.0,
     "volume_24h_fp": 1078.0,
     "volume_fp": 1078.0
+   },
+   "ex_stats_close": {
+    "open_interest_fp": 1117.55,
+    "volume_24h_fp": 1078.0,
+    "volume_fp": 1117.55
    },
    "first_play": true,
    "game": "Sacramento vs Miami: Total Points",
@@ -207,6 +262,8 @@
    "other_side_now": 6177,
    "paper_only": true,
    "price": 0.51,
+   "price_after_15m": 0.505,
+   "price_after_15m_book": "novig",
    "price_american": -104,
    "ref": {
     "market_id": "01a290f4-4106-79f0-8b81-549b3fd75a49",
@@ -217,6 +274,7 @@
    "side_label": "Under 223.5 (223.5)",
    "side_raw": "UNDER",
    "start_utc": "2026-12-20T20:30:00Z",
+   "still_actionable": true,
    "teams": [
     "Houston Rockets",
     "Toronto Raptors"
@@ -257,6 +315,8 @@
    "other_side_now": 17614,
    "paper_only": true,
    "price": 0.68,
+   "price_after_15m": 0.6952,
+   "price_after_15m_book": "kalshi",
    "price_american": -213,
    "ref": {
     "kalshi_side": "no",
@@ -267,6 +327,7 @@
    "side_label": "NOT Dallas wins by over 1.5 goals",
    "side_raw": 1,
    "start_utc": "2026-12-20T22:00:00Z",
+   "still_actionable": true,
    "teams": [
     "Dallas",
     "Winnipeg"
@@ -647,9 +708,9 @@
     "volume_fp": 2367.19
    },
    "ex_stats_close": {
-    "open_interest_fp": 2158.59,
+    "open_interest_fp": 2186.59,
     "volume_24h_fp": 1255.46,
-    "volume_fp": 2392.12
+    "volume_fp": 2420.12
    },
    "first_play": false,
    "game": "Anaheim vs Edmonton",
@@ -796,8 +857,8 @@
    "best_price": 0.47,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.4695,
-   "clv_cents": 0.2,
+   "close_price": 0.463,
+   "clv_cents": -0.4,
    "date": "2026-12-20",
    "dir": "RAISE",
    "ex_stats": null,
@@ -842,8 +903,8 @@
    "best_price": 0.5442,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5475,
-   "clv_cents": 0.8,
+   "close_price": 0.5455,
+   "clv_cents": 0.6,
    "date": "2026-12-20",
    "dir": "RAISE",
    "ex_stats": null,
@@ -898,9 +959,9 @@
     "volume_fp": 12842.35
    },
    "ex_stats_close": {
-    "open_interest_fp": 22515.54,
+    "open_interest_fp": 23189.9,
     "volume_24h_fp": 19678.25,
-    "volume_fp": 25686.35
+    "volume_fp": 26360.71
    },
    "first_play": false,
    "game": "Golden State vs Milwaukee",
@@ -951,9 +1012,9 @@
     "volume_fp": 12842.35
    },
    "ex_stats_close": {
-    "open_interest_fp": 22515.54,
+    "open_interest_fp": 23189.9,
     "volume_24h_fp": 19678.25,
-    "volume_fp": 25686.35
+    "volume_fp": 26360.71
    },
    "first_play": false,
    "game": "Golden State vs Milwaukee",
@@ -1110,9 +1171,9 @@
     "volume_fp": 2320.7000000000003
    },
    "ex_stats_close": {
-    "open_interest_fp": 2158.59,
+    "open_interest_fp": 2186.59,
     "volume_24h_fp": 1255.46,
-    "volume_fp": 2392.12
+    "volume_fp": 2420.12
    },
    "first_play": false,
    "game": "Anaheim vs Edmonton",
@@ -1163,9 +1224,9 @@
     "volume_fp": 848.08
    },
    "ex_stats_close": {
-    "open_interest_fp": 938.8599999999999,
+    "open_interest_fp": 958.96,
     "volume_24h_fp": 802.41,
-    "volume_fp": 1075.76
+    "volume_fp": 1095.8600000000001
    },
    "first_play": false,
    "game": "Los Angeles vs Buffalo",
@@ -1269,9 +1330,9 @@
     "volume_fp": 10852.6
    },
    "ex_stats_close": {
-    "open_interest_fp": 5913.65,
+    "open_interest_fp": 6588.64,
     "volume_24h_fp": 10766.65,
-    "volume_fp": 12588.740000000002
+    "volume_fp": 13263.73
    },
    "first_play": false,
    "game": "Indiana vs Los Angeles C",
@@ -1322,9 +1383,9 @@
     "volume_fp": 845.74
    },
    "ex_stats_close": {
-    "open_interest_fp": 938.8599999999999,
+    "open_interest_fp": 958.96,
     "volume_24h_fp": 802.41,
-    "volume_fp": 1075.76
+    "volume_fp": 1095.8600000000001
    },
    "first_play": false,
    "game": "Los Angeles vs Buffalo",
@@ -1428,9 +1489,9 @@
     "volume_fp": 13335.04
    },
    "ex_stats_close": {
-    "open_interest_fp": 16396.22,
+    "open_interest_fp": 16724.1,
     "volume_24h_fp": 15520.630000000001,
-    "volume_fp": 18802.82
+    "volume_fp": 19286.42
    },
    "first_play": false,
    "game": "Washington vs Brooklyn",
@@ -1480,8 +1541,8 @@
     "volume": 9375436.0
    },
    "ex_stats_close": {
-    "openInterest": 8401932.0,
-    "volume": 9588189.0
+    "openInterest": 8415724.0,
+    "volume": 9601981.0
    },
    "first_play": false,
    "game": "Indianapolis Colts @ Tennessee Titans",
@@ -1752,8 +1813,8 @@
    "best_price": 0.47,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.47,
-   "clv_cents": 0.0,
+   "close_price": 0.46,
+   "clv_cents": -1.0,
    "date": "2026-12-20",
    "dir": "RAISE",
    "ex_stats": {
@@ -1813,9 +1874,9 @@
     "volume_fp": 10852.6
    },
    "ex_stats_close": {
-    "open_interest_fp": 5913.65,
+    "open_interest_fp": 6588.64,
     "volume_24h_fp": 10766.65,
-    "volume_fp": 12588.740000000002
+    "volume_fp": 13263.73
    },
    "first_play": false,
    "game": "Indiana vs Los Angeles C",
@@ -1919,9 +1980,9 @@
     "volume_fp": 938.2700000000001
    },
    "ex_stats_close": {
-    "open_interest_fp": 1126.29,
+    "open_interest_fp": 1182.08,
     "volume_24h_fp": 809.21,
-    "volume_fp": 1146.95
+    "volume_fp": 1202.74
    },
    "first_play": false,
    "game": "Tampa Bay vs Detroit",
@@ -2109,8 +2170,8 @@
     "volume": 143216.0
    },
    "ex_stats_close": {
-    "openInterest": 182820.0,
-    "volume": 197794.0
+    "openInterest": 185412.0,
+    "volume": 200386.0
    },
    "first_play": true,
    "game": "Indiana Pacers @ Los Angeles Clippers",
@@ -2161,9 +2222,9 @@
     "volume_fp": 59295.44
    },
    "ex_stats_close": {
-    "open_interest_fp": 350870.67,
+    "open_interest_fp": 350930.65,
     "volume_24h_fp": 316768.64,
-    "volume_fp": 365599.41
+    "volume_fp": 365686.78
    },
    "first_play": false,
    "game": "Detroit vs Minnesota: Spread",
@@ -2354,8 +2415,8 @@
    "best_price": 0.685,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.655,
-   "clv_cents": -3.0,
+   "close_price": 0.66,
+   "clv_cents": -2.5,
    "date": "2026-12-20",
    "dir": "RAISE",
    "ex_stats": {
@@ -2414,8 +2475,8 @@
     "volume": 1371596.0
    },
    "ex_stats_close": {
-    "openInterest": 1249048.0,
-    "volume": 1412803.0
+    "openInterest": 1250107.0,
+    "volume": 1413862.0
    },
    "first_play": false,
    "game": "Miami Dolphins @ Green Bay Packers",
@@ -2558,9 +2619,9 @@
     "volume_fp": 22324.129999999997
    },
    "ex_stats_close": {
-    "open_interest_fp": 18207.02,
+    "open_interest_fp": 18408.72,
     "volume_24h_fp": 27414.89,
-    "volume_fp": 30273.21
+    "volume_fp": 30531.65
    },
    "first_play": false,
    "game": "Detroit vs Boston",
@@ -2702,8 +2763,8 @@
     "volume": 4335222.0
    },
    "ex_stats_close": {
-    "openInterest": 5447579.0,
-    "volume": 5758848.0
+    "openInterest": 5490702.0,
+    "volume": 5801971.0
    },
    "first_play": false,
    "game": "Cleveland Browns @ New York Giants",
@@ -2952,9 +3013,9 @@
     "volume_fp": 22025.45
    },
    "ex_stats_close": {
-    "open_interest_fp": 18207.02,
+    "open_interest_fp": 18408.72,
     "volume_24h_fp": 27414.89,
-    "volume_fp": 30273.21
+    "volume_fp": 30531.65
    },
    "first_play": false,
    "game": "Detroit vs Boston",
@@ -3051,9 +3112,9 @@
     "volume_fp": 3901.62
    },
    "ex_stats_close": {
-    "open_interest_fp": 5542.13,
+    "open_interest_fp": 5564.95,
     "volume_24h_fp": 3911.24,
-    "volume_fp": 6487.07
+    "volume_fp": 6516.65
    },
    "first_play": false,
    "game": "Utah vs Cleveland",
@@ -3104,9 +3165,9 @@
     "volume_fp": 5498.07
    },
    "ex_stats_close": {
-    "open_interest_fp": 8735.29,
+    "open_interest_fp": 8937.76,
     "volume_24h_fp": 7390.62,
-    "volume_fp": 9437.07
+    "volume_fp": 9639.54
    },
    "first_play": false,
    "game": "Phoenix vs Memphis",
@@ -3295,9 +3356,9 @@
     "volume_fp": 8637.44
    },
    "ex_stats_close": {
-    "open_interest_fp": 14567.59,
+    "open_interest_fp": 15824.54,
     "volume_24h_fp": 14676.68,
-    "volume_fp": 18229.579999999998
+    "volume_fp": 19489.59
    },
    "first_play": false,
    "game": "Houston vs Toronto",
@@ -3398,8 +3459,8 @@
     "volume": 1381143.0
    },
    "ex_stats_close": {
-    "openInterest": 1550957.0,
-    "volume": 1795008.0
+    "openInterest": 1579527.0,
+    "volume": 1827558.0
    },
    "first_play": true,
    "game": "Atlanta Falcons @ Washington Commanders",
@@ -3449,8 +3510,8 @@
     "volume": 2901152.0
    },
    "ex_stats_close": {
-    "openInterest": 3937293.0,
-    "volume": 4703368.0
+    "openInterest": 3938466.0,
+    "volume": 4704541.0
    },
    "first_play": false,
    "game": "Detroit Lions @ Minnesota Vikings",
@@ -3500,8 +3561,8 @@
     "volume": 2443434.0
    },
    "ex_stats_close": {
-    "openInterest": 2389556.0,
-    "volume": 2612931.0
+    "openInterest": 2393383.0,
+    "volume": 2616758.0
    },
    "first_play": true,
    "game": "Baltimore Ravens @ Pittsburgh Steelers",
@@ -3552,9 +3613,9 @@
     "volume_fp": 10080.32
    },
    "ex_stats_close": {
-    "open_interest_fp": 16114.900000000001,
+    "open_interest_fp": 16432.39,
     "volume_24h_fp": 16460.5,
-    "volume_fp": 18842.95
+    "volume_fp": 19165.44
    },
    "first_play": false,
    "game": "Oklahoma City vs Atlanta",
@@ -3605,9 +3666,9 @@
     "volume_fp": 10080.32
    },
    "ex_stats_close": {
-    "open_interest_fp": 16114.900000000001,
+    "open_interest_fp": 16432.39,
     "volume_24h_fp": 16460.5,
-    "volume_fp": 18842.95
+    "volume_fp": 19165.44
    },
    "first_play": false,
    "game": "Oklahoma City vs Atlanta",
@@ -3658,9 +3719,9 @@
     "volume_fp": 31247.64
    },
    "ex_stats_close": {
-    "open_interest_fp": 39253.009999999995,
+    "open_interest_fp": 39451.630000000005,
     "volume_24h_fp": 40004.09,
-    "volume_fp": 48251.24
+    "volume_fp": 48466.18
    },
    "first_play": false,
    "game": "San Antonio vs New Orleans",
@@ -3711,9 +3772,9 @@
     "volume_fp": 3387.7
    },
    "ex_stats_close": {
-    "open_interest_fp": 3860.57,
+    "open_interest_fp": 3922.1000000000004,
     "volume_24h_fp": 2763.13,
-    "volume_fp": 4008.02
+    "volume_fp": 4069.55
    },
    "first_play": false,
    "game": "New York R vs New York I",
@@ -3870,9 +3931,9 @@
     "volume_fp": 3387.7
    },
    "ex_stats_close": {
-    "open_interest_fp": 3860.57,
+    "open_interest_fp": 3922.1000000000004,
     "volume_24h_fp": 2763.13,
-    "volume_fp": 4008.02
+    "volume_fp": 4069.55
    },
    "first_play": false,
    "game": "New York R vs New York I",
@@ -3974,9 +4035,9 @@
     "volume_fp": 25392.010000000002
    },
    "ex_stats_close": {
-    "open_interest_fp": 39253.009999999995,
+    "open_interest_fp": 39451.630000000005,
     "volume_24h_fp": 40004.09,
-    "volume_fp": 48251.24
+    "volume_fp": 48466.18
    },
    "first_play": false,
    "game": "San Antonio vs New Orleans",
@@ -4027,9 +4088,9 @@
     "volume_fp": 25797.510000000002
    },
    "ex_stats_close": {
-    "open_interest_fp": 40682.92,
+    "open_interest_fp": 40943.84,
     "volume_24h_fp": 41048.09,
-    "volume_fp": 48854.56
+    "volume_fp": 49346.619999999995
    },
    "first_play": false,
    "game": "Sacramento vs Miami",
@@ -4597,9 +4658,9 @@
     "volume_fp": 3667.11
    },
    "ex_stats_close": {
-    "open_interest_fp": 5542.13,
+    "open_interest_fp": 5564.95,
     "volume_24h_fp": 3911.24,
-    "volume_fp": 6487.07
+    "volume_fp": 6516.65
    },
    "first_play": false,
    "game": "Utah vs Cleveland",
@@ -4756,9 +4817,9 @@
     "volume_fp": 18847.14
    },
    "ex_stats_close": {
-    "open_interest_fp": 40682.92,
+    "open_interest_fp": 40943.84,
     "volume_24h_fp": 41048.09,
-    "volume_fp": 48854.56
+    "volume_fp": 49346.619999999995
    },
    "first_play": false,
    "game": "Sacramento vs Miami",
@@ -4809,9 +4870,9 @@
     "volume_fp": 4608.93
    },
    "ex_stats_close": {
-    "open_interest_fp": 8735.29,
+    "open_interest_fp": 8937.76,
     "volume_24h_fp": 7390.62,
-    "volume_fp": 9437.07
+    "volume_fp": 9639.54
    },
    "first_play": false,
    "game": "Phoenix vs Memphis",
@@ -5158,9 +5219,9 @@
     "volume_fp": 113.02
    },
    "ex_stats_close": {
-    "open_interest_fp": 127.37,
+    "open_interest_fp": 150.37,
     "volume_24h_fp": 127.37,
-    "volume_fp": 127.37
+    "volume_fp": 150.37
    },
    "first_play": false,
    "game": "Seattle vs Colorado: Spread",
@@ -5615,9 +5676,9 @@
     "volume_fp": 6166.71
    },
    "ex_stats_close": {
-    "open_interest_fp": 16396.22,
+    "open_interest_fp": 16724.1,
     "volume_24h_fp": 15520.630000000001,
-    "volume_fp": 18802.82
+    "volume_fp": 19286.42
    },
    "first_play": false,
    "game": "Washington vs Brooklyn",
@@ -5667,8 +5728,8 @@
     "volume": 2780663.0
    },
    "ex_stats_close": {
-    "openInterest": 2765369.0,
-    "volume": 2916754.0
+    "openInterest": 2767388.0,
+    "volume": 2918773.0
    },
    "first_play": true,
    "game": "New York Jets @ Arizona Cardinals",
@@ -5718,8 +5779,8 @@
     "volume": 4935432.0
    },
    "ex_stats_close": {
-    "openInterest": 3968452.0,
-    "volume": 5124261.0
+    "openInterest": 3969122.0,
+    "volume": 5124931.0
    },
    "first_play": false,
    "game": "Denver Broncos @ Las Vegas Raiders",
@@ -5976,9 +6037,9 @@
     "volume_fp": 5638.29
    },
    "ex_stats_close": {
-    "open_interest_fp": 14567.59,
+    "open_interest_fp": 15824.54,
     "volume_24h_fp": 14676.68,
-    "volume_fp": 18229.579999999998
+    "volume_fp": 19489.59
    },
    "first_play": false,
    "game": "Houston vs Toronto",
@@ -6221,8 +6282,8 @@
    "best_price": 0.555,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.575,
-   "clv_cents": 2.0,
+   "close_price": 0.57,
+   "clv_cents": 1.5,
    "date": "2026-12-20",
    "dir": "RAISE",
    "ex_stats": {
@@ -6230,8 +6291,8 @@
     "volume": 101128.0
    },
    "ex_stats_close": {
-    "openInterest": 175106.0,
-    "volume": 191917.0
+    "openInterest": 179491.0,
+    "volume": 196302.0
    },
    "first_play": true,
    "game": "Washington Wizards @ Brooklyn Nets",
@@ -6532,9 +6593,9 @@
     "volume_fp": 648318.17
    },
    "ex_stats_close": {
-    "open_interest_fp": 636053.51,
+    "open_interest_fp": 636062.98,
     "volume_24h_fp": 640636.29,
-    "volume_fp": 670856.63
+    "volume_fp": 670866.1
    },
    "first_play": false,
    "game": "Miami vs Green Bay: Spread",
@@ -6683,9 +6744,9 @@
     "volume_fp": 641200.23
    },
    "ex_stats_close": {
-    "open_interest_fp": 636053.51,
+    "open_interest_fp": 636062.98,
     "volume_24h_fp": 640636.29,
-    "volume_fp": 670856.63
+    "volume_fp": 670866.1
    },
    "first_play": false,
    "game": "Miami vs Green Bay: Spread",
@@ -7142,7 +7203,7 @@
    },
    "ex_stats_close": {
     "openInterest": 3472673.0,
-    "volume": 3813447.0
+    "volume": 3816534.0
    },
    "first_play": true,
    "game": "Miami Dolphins @ Green Bay Packers",
@@ -7193,7 +7254,7 @@
    },
    "ex_stats_close": {
     "openInterest": 3472673.0,
-    "volume": 3813447.0
+    "volume": 3816534.0
    },
    "first_play": true,
    "game": "Miami Dolphins @ Green Bay Packers",
@@ -7855,8 +7916,8 @@
     "volume": 3575132.0
    },
    "ex_stats_close": {
-    "openInterest": 8401932.0,
-    "volume": 9588189.0
+    "openInterest": 8415724.0,
+    "volume": 9601981.0
    },
    "first_play": false,
    "game": "Indianapolis Colts @ Tennessee Titans",
@@ -7906,8 +7967,8 @@
     "volume": 3575132.0
    },
    "ex_stats_close": {
-    "openInterest": 8401932.0,
-    "volume": 9588189.0
+    "openInterest": 8415724.0,
+    "volume": 9601981.0
    },
    "first_play": false,
    "game": "Indianapolis Colts @ Tennessee Titans",
@@ -8468,9 +8529,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 127.37,
+    "open_interest_fp": 150.37,
     "volume_24h_fp": 127.37,
-    "volume_fp": 127.37
+    "volume_fp": 150.37
    },
    "first_play": false,
    "game": "Seattle vs Colorado: Spread",
@@ -9699,6 +9760,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Texas Tech at Miami Florida",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 62.5, \"px_event\": 1704803398, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 462,
    "league": "NCAAF",
@@ -9719,8 +9781,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 19,
+   "result": "L",
+   "settle_tries": 20,
+   "settled_utc": "2026-12-20T05:10:17Z",
    "side": "UNDER",
    "side_label": "under 62.5 (62.5)",
    "side_raw": "UNDER",
@@ -9730,7 +9793,7 @@
     "Texas Tech",
     "Miami Florida"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.46
   },
   {
@@ -10251,8 +10314,8 @@
    "best_price": 0.305,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.3077,
-   "clv_cents": 0.0,
+   "close_price": 0.303,
+   "clv_cents": -0.5,
    "date": "2026-12-20",
    "dir": "DROP",
    "ex_stats": null,
@@ -10743,9 +10806,9 @@
     "volume_fp": 277.3
    },
    "ex_stats_close": {
-    "open_interest_fp": 1815.34,
+    "open_interest_fp": 1952.29,
     "volume_24h_fp": 1635.31,
-    "volume_fp": 1856.82
+    "volume_fp": 1993.77
    },
    "first_play": false,
    "game": "Philadelphia vs Boston",
@@ -10888,8 +10951,8 @@
    "best_price": 0.4286,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.4202,
-   "clv_cents": -0.4,
+   "close_price": 0.4167,
+   "clv_cents": -0.7,
    "date": "2026-12-20",
    "dir": "RAISE",
    "ex_stats": null,
@@ -12192,8 +12255,8 @@
    "best_price": 0.515,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.5392,
-   "clv_cents": 1.8,
+   "close_price": 0.5434,
+   "clv_cents": 2.2,
    "date": "2026-12-20",
    "dir": "RAISE",
    "ex_stats": null,
@@ -12344,8 +12407,8 @@
     "volume": 27374.0
    },
    "ex_stats_close": {
-    "openInterest": 72478.0,
-    "volume": 81219.0
+    "openInterest": 73483.0,
+    "volume": 82224.0
    },
    "first_play": false,
    "game": "Jacksonville Jaguars @ Houston Texans",
@@ -12488,9 +12551,9 @@
     "volume_fp": 2550.38
    },
    "ex_stats_close": {
-    "open_interest_fp": 8577.11,
+    "open_interest_fp": 9190.26,
     "volume_24h_fp": 7643.75,
-    "volume_fp": 8803.32
+    "volume_fp": 9416.47
    },
    "first_play": false,
    "game": "Ottawa vs Chicago",
@@ -13117,9 +13180,9 @@
     "volume_fp": 73.79
    },
    "ex_stats_close": {
-    "open_interest_fp": 4078.81,
+    "open_interest_fp": 4156.47,
     "volume_24h_fp": 4616.62,
-    "volume_fp": 4618.44
+    "volume_fp": 4696.1
    },
    "first_play": false,
    "game": "Ottawa vs Chicago: Spread",
@@ -13227,7 +13290,7 @@
    },
    "ex_stats_close": {
     "openInterest": 10989006.0,
-    "volume": 26741409.0
+    "volume": 26742670.0
    },
    "first_play": true,
    "game": "Jacksonville Jaguars @ Houston Texans",
@@ -13421,8 +13484,8 @@
    "best_price": 0.5,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.5192,
-   "clv_cents": 1.9,
+   "close_price": 0.5169,
+   "clv_cents": 1.7,
    "date": "2026-12-20",
    "dir": "RAISE",
    "ex_stats": null,
@@ -13528,9 +13591,9 @@
     "volume_fp": 73.79
    },
    "ex_stats_close": {
-    "open_interest_fp": 4078.81,
+    "open_interest_fp": 4156.47,
     "volume_24h_fp": 4616.62,
-    "volume_fp": 4618.44
+    "volume_fp": 4696.1
    },
    "first_play": false,
    "game": "Ottawa vs Chicago: Spread",
@@ -13882,6 +13945,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Texas Tech at Miami Florida",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 62.5, \"px_event\": 1704803398, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 588,
    "league": "NCAAF",
@@ -13902,8 +13966,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 19,
+   "result": "W",
+   "settle_tries": 20,
+   "settled_utc": "2026-12-20T05:10:17Z",
    "side": "OVER",
    "side_label": "over 62.5 (62.5)",
    "side_raw": "OVER",
@@ -13913,7 +13978,7 @@
     "Texas Tech",
     "Miami Florida"
    ],
-   "units_flat": null,
+   "units_flat": 0.98,
    "x": 2.14
   },
   {
@@ -13929,6 +13994,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Texas Tech at Miami Florida",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 62.5, \"px_event\": 1704803398, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 588,
    "league": "NCAAF",
@@ -13949,8 +14015,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 19,
+   "result": "L",
+   "settle_tries": 20,
+   "settled_utc": "2026-12-20T05:10:17Z",
    "side": "UNDER",
    "side_label": "under 62.5 (62.5)",
    "side_raw": "UNDER",
@@ -13960,7 +14027,7 @@
     "Texas Tech",
     "Miami Florida"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.17
   },
   {
@@ -14072,8 +14139,8 @@
    "best_price": 0.3,
    "best_price_book": "novig",
    "book": "kalshi",
-   "close_price": 0.3,
-   "clv_cents": -1.0,
+   "close_price": 0.29,
+   "clv_cents": -2.0,
    "date": "2026-12-20",
    "dir": "RAISE",
    "ex_stats": {
@@ -14082,9 +14149,9 @@
     "volume_fp": 1553.7600000000002
    },
    "ex_stats_close": {
-    "open_interest_fp": 8577.11,
+    "open_interest_fp": 9190.26,
     "volume_24h_fp": 7643.75,
-    "volume_fp": 8803.32
+    "volume_fp": 9416.47
    },
    "first_play": false,
    "game": "Ottawa vs Chicago",
@@ -14185,8 +14252,8 @@
     "volume": 524063.0
    },
    "ex_stats_close": {
-    "openInterest": 770953.0,
-    "volume": 796089.0
+    "openInterest": 773968.0,
+    "volume": 799104.0
    },
    "first_play": false,
    "game": "Cleveland Browns @ New York Giants",
@@ -14237,9 +14304,9 @@
     "volume_fp": 633034.19
    },
    "ex_stats_close": {
-    "open_interest_fp": 620079.16,
+    "open_interest_fp": 620188.59,
     "volume_24h_fp": 3835.24,
-    "volume_fp": 636712.87
+    "volume_fp": 636822.3
    },
    "first_play": false,
    "game": "Cleveland vs New York G: Total Points",
@@ -14379,6 +14446,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Texas Tech at Miami Florida",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 62.5, \"px_event\": 1704803398, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 616,
    "league": "NCAAF",
@@ -14399,8 +14467,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 19,
+   "result": "W",
+   "settle_tries": 20,
+   "settled_utc": "2026-12-20T05:10:17Z",
    "side": "OVER",
    "side_label": "over 62.5 (62.5)",
    "side_raw": "OVER",
@@ -14410,7 +14479,7 @@
     "Texas Tech",
     "Miami Florida"
    ],
-   "units_flat": null,
+   "units_flat": 0.98,
    "x": 0.33
   },
   {
@@ -14428,8 +14497,8 @@
     "volume": 524063.0
    },
    "ex_stats_close": {
-    "openInterest": 770953.0,
-    "volume": 796089.0
+    "openInterest": 773968.0,
+    "volume": 799104.0
    },
    "first_play": true,
    "game": "Cleveland Browns @ New York Giants",
@@ -14479,8 +14548,8 @@
     "volume": 2323913.0
    },
    "ex_stats_close": {
-    "openInterest": 3937293.0,
-    "volume": 4703368.0
+    "openInterest": 3938466.0,
+    "volume": 4704541.0
    },
    "first_play": false,
    "game": "Detroit Lions @ Minnesota Vikings",
@@ -14530,8 +14599,8 @@
     "volume": 3913316.0
    },
    "ex_stats_close": {
-    "openInterest": 5447579.0,
-    "volume": 5758848.0
+    "openInterest": 5490702.0,
+    "volume": 5801971.0
    },
    "first_play": true,
    "game": "Cleveland Browns @ New York Giants",
@@ -14943,9 +15012,9 @@
     "volume_fp": 486.05999999999995
    },
    "ex_stats_close": {
-    "open_interest_fp": 1126.29,
+    "open_interest_fp": 1182.08,
     "volume_24h_fp": 809.21,
-    "volume_fp": 1146.95
+    "volume_fp": 1202.74
    },
    "first_play": true,
    "game": "Tampa Bay vs Detroit",
@@ -14996,9 +15065,9 @@
     "volume_fp": 237.70999999999998
    },
    "ex_stats_close": {
-    "open_interest_fp": 1815.34,
+    "open_interest_fp": 1952.29,
     "volume_24h_fp": 1635.31,
-    "volume_fp": 1856.82
+    "volume_fp": 1993.77
    },
    "first_play": true,
    "game": "Philadelphia vs Boston",
@@ -15356,8 +15425,8 @@
     "volume": 11219401.0
    },
    "ex_stats_close": {
-    "openInterest": 10153092.0,
-    "volume": 11707766.0
+    "openInterest": 10151581.0,
+    "volume": 11709277.0
    },
    "first_play": false,
    "game": "Detroit Lions @ Minnesota Vikings",
@@ -15715,8 +15784,8 @@
     "volume": 7049.0
    },
    "ex_stats_close": {
-    "openInterest": 1348754.0,
-    "volume": 1454551.0
+    "openInterest": 1349354.0,
+    "volume": 1455151.0
    },
    "first_play": true,
    "game": "Ottawa Senators @ Chicago Blackhawks",
@@ -15971,8 +16040,8 @@
     "volume": 11214101.0
    },
    "ex_stats_close": {
-    "openInterest": 10153092.0,
-    "volume": 11707766.0
+    "openInterest": 10151581.0,
+    "volume": 11709277.0
    },
    "first_play": true,
    "game": "Detroit Lions @ Minnesota Vikings",
@@ -16074,7 +16143,7 @@
    },
    "ex_stats_close": {
     "openInterest": 10989006.0,
-    "volume": 26741409.0
+    "volume": 26742670.0
    },
    "first_play": false,
    "game": "Jacksonville Jaguars @ Houston Texans",
@@ -16125,7 +16194,7 @@
    },
    "ex_stats_close": {
     "openInterest": 10653217.0,
-    "volume": 11799737.0
+    "volume": 11808412.0
    },
    "first_play": false,
    "game": "Cleveland Browns @ New York Giants",
@@ -16180,6 +16249,7 @@
    },
    "first_play": false,
    "game": "Texas Tech @ Miami Florida",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24cd2-c213-78f3-828e-98d0175b78a2\", \"outcome_id\": \"01a24cd2-c213-78f3-828e-98ec07066934\"}",
    "lead_min": 705,
    "league": "NCAAF",
@@ -16198,8 +16268,9 @@
     "market_id": "01a24cd2-c213-78f3-828e-98d0175b78a2",
     "outcome_id": "01a24cd2-c213-78f3-828e-98ec07066934"
    },
-   "result": null,
-   "settle_tries": 19,
+   "result": "W",
+   "settle_tries": 20,
+   "settled_utc": "2026-12-20T05:10:17Z",
    "side": "OVER",
    "side_label": "Over 62.5 (62.5)",
    "side_raw": "OVER",
@@ -16209,7 +16280,7 @@
     "Texas Tech",
     "Miami Florida"
    ],
-   "units_flat": null,
+   "units_flat": 1.0,
    "x": 2.11
   },
   {
@@ -16367,8 +16438,8 @@
    "best_price": 0.51,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.515,
-   "clv_cents": 0.5,
+   "close_price": 0.51,
+   "clv_cents": 0.0,
    "date": "2026-12-20",
    "dir": "RAISE",
    "ex_stats": {
@@ -16427,8 +16498,8 @@
     "volume": 2307979.0
    },
    "ex_stats_close": {
-    "openInterest": 3937293.0,
-    "volume": 4703368.0
+    "openInterest": 3938466.0,
+    "volume": 4704541.0
    },
    "first_play": true,
    "game": "Detroit Lions @ Minnesota Vikings",
@@ -16478,8 +16549,8 @@
     "volume": 10520882.0
    },
    "ex_stats_close": {
-    "openInterest": 7542129.0,
-    "volume": 12964151.0
+    "openInterest": 7549783.0,
+    "volume": 12971805.0
    },
    "first_play": true,
    "game": "Jacksonville Jaguars @ Houston Texans",
@@ -16529,8 +16600,8 @@
     "volume": 1726255.0
    },
    "ex_stats_close": {
-    "openInterest": 2389556.0,
-    "volume": 2612931.0
+    "openInterest": 2393383.0,
+    "volume": 2616758.0
    },
    "first_play": true,
    "game": "Baltimore Ravens @ Pittsburgh Steelers",
@@ -16585,6 +16656,7 @@
    },
    "first_play": false,
    "game": "Texas Tech @ Miami Florida",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24cd2-c213-78f3-828e-98d0175b78a2\", \"outcome_id\": \"01a24cd2-c213-78f3-828e-98fcfbf4bbfd\"}",
    "lead_min": 718,
    "league": "NCAAF",
@@ -16603,8 +16675,9 @@
     "market_id": "01a24cd2-c213-78f3-828e-98d0175b78a2",
     "outcome_id": "01a24cd2-c213-78f3-828e-98fcfbf4bbfd"
    },
-   "result": null,
-   "settle_tries": 19,
+   "result": "L",
+   "settle_tries": 20,
+   "settled_utc": "2026-12-20T05:10:17Z",
    "side": "UNDER",
    "side_label": "Under 62.5 (62.5)",
    "side_raw": "UNDER",
@@ -16614,7 +16687,7 @@
     "Texas Tech",
     "Miami Florida"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.12
   },
   {
@@ -16676,8 +16749,8 @@
    "best_price": 0.755,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.725,
-   "clv_cents": -3.0,
+   "close_price": 0.72,
+   "clv_cents": -3.5,
    "date": "2026-12-20",
    "dir": "DROP",
    "ex_stats": {
@@ -16839,9 +16912,9 @@
     "volume_fp": 4670.74
    },
    "ex_stats_close": {
-    "open_interest_fp": 7360.83,
+    "open_interest_fp": 7370.13,
     "volume_24h_fp": 4082.2,
-    "volume_fp": 8623.86
+    "volume_fp": 8633.16
    },
    "first_play": true,
    "game": "Detroit vs Minnesota: Total Points",
@@ -16892,9 +16965,9 @@
     "volume_fp": 1421.76
    },
    "ex_stats_close": {
-    "open_interest_fp": 1721.22,
+    "open_interest_fp": 1761.79,
     "volume_24h_fp": 417.19,
-    "volume_fp": 1830.61
+    "volume_fp": 1871.18
    },
    "first_play": true,
    "game": "Denver vs Las Vegas: Total Points",
@@ -16945,9 +17018,9 @@
     "volume_fp": 1421.76
    },
    "ex_stats_close": {
-    "open_interest_fp": 1721.22,
+    "open_interest_fp": 1761.79,
     "volume_24h_fp": 417.19,
-    "volume_fp": 1830.61
+    "volume_fp": 1871.18
    },
    "first_play": false,
    "game": "Denver vs Las Vegas: Total Points",
@@ -16998,9 +17071,9 @@
     "volume_fp": 8672.16
    },
    "ex_stats_close": {
-    "open_interest_fp": 9639.36,
+    "open_interest_fp": 9796.31,
     "volume_24h_fp": 3170.06,
-    "volume_fp": 11523.0
+    "volume_fp": 11679.95
    },
    "first_play": true,
    "game": "Dallas vs Los Angeles R: Total Points",
@@ -17210,9 +17283,9 @@
     "volume_fp": 3948.89
    },
    "ex_stats_close": {
-    "open_interest_fp": 638374.83,
+    "open_interest_fp": 638461.44,
     "volume_24h_fp": 637130.03,
-    "volume_fp": 640327.54
+    "volume_fp": 640414.15
    },
    "first_play": true,
    "game": "Miami vs Green Bay: Total Points",
@@ -17263,9 +17336,9 @@
     "volume_fp": 3948.89
    },
    "ex_stats_close": {
-    "open_interest_fp": 638374.83,
+    "open_interest_fp": 638461.44,
     "volume_24h_fp": 637130.03,
-    "volume_fp": 640327.54
+    "volume_fp": 640414.15
    },
    "first_play": true,
    "game": "Miami vs Green Bay: Total Points",
@@ -17316,9 +17389,9 @@
     "volume_fp": 792807.49
    },
    "ex_stats_close": {
-    "open_interest_fp": 379267.99,
+    "open_interest_fp": 379336.71,
     "volume_24h_fp": 2232.77,
-    "volume_fp": 793738.06
+    "volume_fp": 793864.4
    },
    "first_play": true,
    "game": "Jacksonville vs Houston: Total Points",
@@ -17369,9 +17442,9 @@
     "volume_fp": 792807.49
    },
    "ex_stats_close": {
-    "open_interest_fp": 379267.99,
+    "open_interest_fp": 379336.71,
     "volume_24h_fp": 2232.77,
-    "volume_fp": 793738.06
+    "volume_fp": 793864.4
    },
    "first_play": true,
    "game": "Jacksonville vs Houston: Total Points",
@@ -17422,9 +17495,9 @@
     "volume_fp": 14799.75
    },
    "ex_stats_close": {
-    "open_interest_fp": 17570.63,
+    "open_interest_fp": 17605.48,
     "volume_24h_fp": 6002.88,
-    "volume_fp": 20270.26
+    "volume_fp": 20305.11
    },
    "first_play": false,
    "game": "Indianapolis vs Tennessee: Total Points",
@@ -17475,9 +17548,9 @@
     "volume_fp": 632931.63
    },
    "ex_stats_close": {
-    "open_interest_fp": 620079.16,
+    "open_interest_fp": 620188.59,
     "volume_24h_fp": 3835.24,
-    "volume_fp": 636712.87
+    "volume_fp": 636822.3
    },
    "first_play": true,
    "game": "Cleveland vs New York G: Total Points",
@@ -17528,9 +17601,9 @@
     "volume_fp": 6007.56
    },
    "ex_stats_close": {
-    "open_interest_fp": 7373.08,
+    "open_interest_fp": 7383.77,
     "volume_24h_fp": 3680.64,
-    "volume_fp": 9500.75
+    "volume_fp": 9511.44
    },
    "first_play": true,
    "game": "Cincinnati vs Carolina: Total Points",
@@ -17581,9 +17654,9 @@
     "volume_fp": 6007.56
    },
    "ex_stats_close": {
-    "open_interest_fp": 7373.08,
+    "open_interest_fp": 7383.77,
     "volume_24h_fp": 3680.64,
-    "volume_fp": 9500.75
+    "volume_fp": 9511.44
    },
    "first_play": true,
    "game": "Cincinnati vs Carolina: Total Points",
@@ -17742,7 +17815,7 @@
    "ex_stats_close": {
     "open_interest_fp": 1294.71,
     "volume_24h_fp": 492.76,
-    "volume_fp": 1556.89
+    "volume_fp": 1576.21
    },
    "first_play": true,
    "game": "Atlanta vs Washington: Total Points",
@@ -17795,7 +17868,7 @@
    "ex_stats_close": {
     "open_interest_fp": 1294.71,
     "volume_24h_fp": 492.76,
-    "volume_fp": 1556.89
+    "volume_fp": 1576.21
    },
    "first_play": true,
    "game": "Atlanta vs Washington: Total Points",
@@ -18047,8 +18120,8 @@
     "volume": 7049.0
    },
    "ex_stats_close": {
-    "openInterest": 1348754.0,
-    "volume": 1454551.0
+    "openInterest": 1349354.0,
+    "volume": 1455151.0
    },
    "first_play": true,
    "game": "Ottawa Senators @ Chicago Blackhawks",
@@ -18256,8 +18329,8 @@
     "volume": 3909927.0
    },
    "ex_stats_close": {
-    "openInterest": 5447579.0,
-    "volume": 5758848.0
+    "openInterest": 5490702.0,
+    "volume": 5801971.0
    },
    "first_play": true,
    "game": "Cleveland Browns @ New York Giants",
@@ -18868,8 +18941,8 @@
     "volume": 3410944.0
    },
    "ex_stats_close": {
-    "openInterest": 4792202.0,
-    "volume": 4968444.0
+    "openInterest": 4805014.0,
+    "volume": 4981256.0
    },
    "first_play": true,
    "game": "Cincinnati Bengals @ Carolina Panthers",
@@ -19081,8 +19154,8 @@
     "volume": 2258646.0
    },
    "ex_stats_close": {
-    "openInterest": 2141752.0,
-    "volume": 2396723.0
+    "openInterest": 2145016.0,
+    "volume": 2399987.0
    },
    "first_play": true,
    "game": "Atlanta Falcons @ Washington Commanders",
@@ -19132,8 +19205,8 @@
     "volume": 2258646.0
    },
    "ex_stats_close": {
-    "openInterest": 2141752.0,
-    "volume": 2396723.0
+    "openInterest": 2145016.0,
+    "volume": 2399987.0
    },
    "first_play": false,
    "game": "Atlanta Falcons @ Washington Commanders",
@@ -19638,8 +19711,8 @@
     "volume": 37290.0
    },
    "ex_stats_close": {
-    "openInterest": 175106.0,
-    "volume": 191917.0
+    "openInterest": 179491.0,
+    "volume": 196302.0
    },
    "first_play": true,
    "game": "Washington Wizards @ Brooklyn Nets",
@@ -19840,8 +19913,8 @@
     "volume": 921539.0
    },
    "ex_stats_close": {
-    "openInterest": 1550957.0,
-    "volume": 1795008.0
+    "openInterest": 1579527.0,
+    "volume": 1827558.0
    },
    "first_play": true,
    "game": "Atlanta Falcons @ Washington Commanders",
@@ -19933,8 +20006,8 @@
    "best_price": 0.58,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.61,
-   "clv_cents": 3.0,
+   "close_price": 0.615,
+   "clv_cents": 3.5,
    "date": "2026-12-20",
    "dir": "RAISE",
    "ex_stats": {
@@ -19942,8 +20015,8 @@
     "volume": 97767.0
    },
    "ex_stats_close": {
-    "openInterest": 182820.0,
-    "volume": 197794.0
+    "openInterest": 185412.0,
+    "volume": 200386.0
    },
    "first_play": true,
    "game": "Indiana Pacers @ Los Angeles Clippers",
@@ -20716,8 +20789,8 @@
     "volume": 7049.0
    },
    "ex_stats_close": {
-    "openInterest": 1348754.0,
-    "volume": 1454551.0
+    "openInterest": 1349354.0,
+    "volume": 1455151.0
    },
    "first_play": true,
    "game": "Ottawa Senators @ Chicago Blackhawks",
@@ -20873,7 +20946,7 @@
    },
    "ex_stats_close": {
     "openInterest": 3472673.0,
-    "volume": 3813447.0
+    "volume": 3816534.0
    },
    "first_play": true,
    "game": "Miami Dolphins @ Green Bay Packers",
@@ -20923,8 +20996,8 @@
     "volume": 97737.0
    },
    "ex_stats_close": {
-    "openInterest": 182820.0,
-    "volume": 197794.0
+    "openInterest": 185412.0,
+    "volume": 200386.0
    },
    "first_play": true,
    "game": "Indiana Pacers @ Los Angeles Clippers",
@@ -21016,8 +21089,8 @@
    "best_price": 0.7535,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.655,
-   "clv_cents": -10.0,
+   "close_price": 0.66,
+   "clv_cents": -9.5,
    "date": "2026-12-20",
    "dir": "DROP",
    "ex_stats": {
@@ -21322,8 +21395,8 @@
    "best_price": 0.555,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.575,
-   "clv_cents": 2.0,
+   "close_price": 0.57,
+   "clv_cents": 1.5,
    "date": "2026-12-20",
    "dir": "DROP",
    "ex_stats": {
@@ -21331,8 +21404,8 @@
     "volume": 37290.0
    },
    "ex_stats_close": {
-    "openInterest": 175106.0,
-    "volume": 191917.0
+    "openInterest": 179491.0,
+    "volume": 196302.0
    },
    "first_play": true,
    "game": "Washington Wizards @ Brooklyn Nets",
@@ -21629,8 +21702,8 @@
    "best_price": 0.7438,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.725,
-   "clv_cents": -2.0,
+   "close_price": 0.72,
+   "clv_cents": -2.5,
    "date": "2026-12-20",
    "dir": "RAISE",
    "ex_stats": {
@@ -21986,8 +22059,8 @@
    "best_price": 0.595,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.61,
-   "clv_cents": 1.5,
+   "close_price": 0.615,
+   "clv_cents": 2.0,
    "date": "2026-12-20",
    "dir": "DROP",
    "ex_stats": {
@@ -21995,8 +22068,8 @@
     "volume": 80337.0
    },
    "ex_stats_close": {
-    "openInterest": 182820.0,
-    "volume": 197794.0
+    "openInterest": 185412.0,
+    "volume": 200386.0
    },
    "first_play": true,
    "game": "Indiana Pacers @ Los Angeles Clippers",
@@ -22097,8 +22170,8 @@
     "volume": 37290.0
    },
    "ex_stats_close": {
-    "openInterest": 175106.0,
-    "volume": 191917.0
+    "openInterest": 179491.0,
+    "volume": 196302.0
    },
    "first_play": true,
    "game": "Washington Wizards @ Brooklyn Nets",
@@ -22241,8 +22314,8 @@
    "best_price": 0.515,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.515,
-   "clv_cents": 0.0,
+   "close_price": 0.51,
+   "clv_cents": -0.5,
    "date": "2026-12-20",
    "dir": "DROP",
    "ex_stats": {
@@ -22556,8 +22629,8 @@
     "volume": 524063.0
    },
    "ex_stats_close": {
-    "openInterest": 770953.0,
-    "volume": 796089.0
+    "openInterest": 773968.0,
+    "volume": 799104.0
    },
    "first_play": true,
    "game": "Cleveland Browns @ New York Giants",
@@ -22608,7 +22681,7 @@
    },
    "ex_stats_close": {
     "openInterest": 3472673.0,
-    "volume": 3813447.0
+    "volume": 3816534.0
    },
    "first_play": true,
    "game": "Miami Dolphins @ Green Bay Packers",
@@ -23219,8 +23292,8 @@
     "volume": 2255435.0
    },
    "ex_stats_close": {
-    "openInterest": 2141752.0,
-    "volume": 2396723.0
+    "openInterest": 2145016.0,
+    "volume": 2399987.0
    },
    "first_play": true,
    "game": "Atlanta Falcons @ Washington Commanders",
@@ -23649,7 +23722,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 1,
+   "settle_tries": 2,
    "side": "Vancouver Canucks",
    "side_label": "Vancouver Canucks",
    "side_raw": 1,
@@ -24228,7 +24301,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 1,
+   "settle_tries": 2,
    "side": "OVER",
    "side_label": "over 7 (7)",
    "side_raw": "OVER",
@@ -24275,7 +24348,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 1,
+   "settle_tries": 2,
    "side": "UNDER",
    "side_label": "under 7 (7)",
    "side_raw": "UNDER",
@@ -25884,7 +25957,7 @@
     "market_ticker": "KXNHLGAME-26DEC19SJVAN-VAN"
    },
    "result": null,
-   "settle_tries": 1,
+   "settle_tries": 2,
    "side": "Vancouver",
    "side_label": "Vancouver",
    "side_raw": 1,
@@ -26036,7 +26109,7 @@
     "market_ticker": "KXNHLSPREAD-26DEC19SJVAN-SJ2"
    },
    "result": null,
-   "settle_tries": 1,
+   "settle_tries": 2,
    "side": "Vancouver",
    "side_label": "NOT San Jose wins by over 1.5 goals",
    "side_raw": 1,
@@ -26090,7 +26163,7 @@
     "market_ticker": "KXNHLSPREAD-26DEC19SJVAN-SJ2"
    },
    "result": null,
-   "settle_tries": 1,
+   "settle_tries": 2,
    "side": "San Jose",
    "side_label": "San Jose wins by over 1.5 goals",
    "side_raw": 0,
@@ -26228,6 +26301,7 @@
    },
    "first_play": false,
    "game": "Texas Tech @ Miami Florida",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24cd2-c213-78f3-828e-990dffab5641\", \"outcome_id\": \"01a24cd2-c213-78f3-828e-99231a3ba759\"}",
    "lead_min": 1299,
    "league": "NCAAF",
@@ -26246,8 +26320,9 @@
     "market_id": "01a24cd2-c213-78f3-828e-990dffab5641",
     "outcome_id": "01a24cd2-c213-78f3-828e-99231a3ba759"
    },
-   "result": null,
-   "settle_tries": 19,
+   "result": "L",
+   "settle_tries": 20,
+   "settled_utc": "2026-12-20T05:10:17Z",
    "side": "UNDER",
    "side_label": "Under 63.5 (63.5)",
    "side_raw": "UNDER",
@@ -26257,7 +26332,7 @@
     "Texas Tech",
     "Miami Florida"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.45
   },
   {
@@ -26280,6 +26355,7 @@
    },
    "first_play": false,
    "game": "Texas Tech @ Miami Florida",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24cd2-c213-78f3-828e-990dffab5641\", \"outcome_id\": \"01a24cd2-c213-78f3-828e-9910436742f8\"}",
    "lead_min": 1299,
    "league": "NCAAF",
@@ -26298,8 +26374,9 @@
     "market_id": "01a24cd2-c213-78f3-828e-990dffab5641",
     "outcome_id": "01a24cd2-c213-78f3-828e-9910436742f8"
    },
-   "result": null,
-   "settle_tries": 19,
+   "result": "W",
+   "settle_tries": 20,
+   "settled_utc": "2026-12-20T05:10:17Z",
    "side": "OVER",
    "side_label": "Over 63.5 (63.5)",
    "side_raw": "OVER",
@@ -26309,7 +26386,7 @@
     "Texas Tech",
     "Miami Florida"
    ],
-   "units_flat": null,
+   "units_flat": 1.04,
    "x": 0.48
   },
   {
@@ -26867,6 +26944,7 @@
    },
    "first_play": false,
    "game": "Texas Tech vs Miami (FL): Spread",
+   "graded_by": "espn",
    "key": "kalshi|{\"kalshi_side\": \"no\", \"market_ticker\": \"KXNCAAFSPREAD-26DEC19TTUMIA-MIA8\"}",
    "lead_min": 1425,
    "league": "NCAAF",
@@ -26885,8 +26963,9 @@
     "kalshi_side": "no",
     "market_ticker": "KXNCAAFSPREAD-26DEC19TTUMIA-MIA8"
    },
-   "result": null,
-   "settle_tries": 19,
+   "result": "W",
+   "settle_tries": 20,
+   "settled_utc": "2026-12-20T05:10:17Z",
    "side": "Texas Tech",
    "side_label": "NOT Miami (FL) wins by over 7.5 points",
    "side_raw": 0,
@@ -26896,7 +26975,7 @@
     "Texas Tech",
     "Miami"
    ],
-   "units_flat": null,
+   "units_flat": 1.04,
    "x": 2.85
   },
   {
@@ -27470,6 +27549,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Texas Tech at Miami Florida",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704803398, \"px_market\": 219, \"side\": \"0\"}",
    "lead_min": 1438,
    "league": "NCAAF",
@@ -27490,8 +27570,9 @@
     "px_market": 219,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 19,
+   "result": "L",
+   "settle_tries": 20,
+   "settled_utc": "2026-12-20T05:10:17Z",
    "side": "Texas Tech",
    "side_label": "Texas Tech",
    "side_raw": 0,
@@ -27501,7 +27582,7 @@
     "Texas Tech",
     "Miami Florida"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.45
   },
   {
@@ -28572,7 +28653,7 @@
     "market_ticker": "KXNHLTOTAL-26DEC19SJVAN-7"
    },
    "result": null,
-   "settle_tries": 1,
+   "settle_tries": 2,
    "side": "OVER",
    "side_label": "Over 6.5 goals scored",
    "side_raw": "OVER",
@@ -28608,6 +28689,7 @@
    },
    "first_play": false,
    "game": "Texas Tech vs Miami (FL): Spread",
+   "graded_by": "espn",
    "key": "kalshi|{\"kalshi_side\": \"yes\", \"market_ticker\": \"KXNCAAFSPREAD-26DEC19TTUMIA-MIA8\"}",
    "lead_min": 1627,
    "league": "NCAAF",
@@ -28626,8 +28708,9 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNCAAFSPREAD-26DEC19TTUMIA-MIA8"
    },
-   "result": null,
-   "settle_tries": 19,
+   "result": "L",
+   "settle_tries": 20,
+   "settled_utc": "2026-12-20T05:10:17Z",
    "side": "Miami",
    "side_label": "Miami (FL) wins by over 7.5 points",
    "side_raw": 1,
@@ -28637,7 +28720,7 @@
     "Texas Tech",
     "Miami"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.07
   },
   {
@@ -28871,6 +28954,7 @@
    },
    "first_play": true,
    "game": "Los Angeles Lakers @ Denver Nuggets",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a281d9-9bad-7e01-99be-94e5b9bb74c5\", \"outcome_id\": \"01a281d9-9bad-7e01-99be-950721193635\"}",
    "lead_min": 1752,
    "league": "NBA",
@@ -28889,8 +28973,9 @@
     "market_id": "01a281d9-9bad-7e01-99be-94e5b9bb74c5",
     "outcome_id": "01a281d9-9bad-7e01-99be-950721193635"
    },
-   "result": null,
-   "settle_tries": 8,
+   "result": "W",
+   "settle_tries": 9,
+   "settled_utc": "2026-12-20T05:10:17Z",
    "side": "Los Angeles Lakers",
    "side_label": "LAL (0)",
    "side_raw": 0,
@@ -28900,7 +28985,7 @@
     "Los Angeles Lakers",
     "Denver Nuggets"
    ],
-   "units_flat": null,
+   "units_flat": 1.3,
    "x": 2.58
   },
   {
@@ -28923,6 +29008,7 @@
    },
    "first_play": true,
    "game": "Los Angeles Lakers @ Denver Nuggets",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a281d9-9bad-7e01-99be-94e5b9bb74c5\", \"outcome_id\": \"01a281d9-9bad-7e01-99be-94f5c0834f1d\"}",
    "lead_min": 1752,
    "league": "NBA",
@@ -28941,8 +29027,9 @@
     "market_id": "01a281d9-9bad-7e01-99be-94e5b9bb74c5",
     "outcome_id": "01a281d9-9bad-7e01-99be-94f5c0834f1d"
    },
-   "result": null,
-   "settle_tries": 8,
+   "result": "L",
+   "settle_tries": 9,
+   "settled_utc": "2026-12-20T05:10:17Z",
    "side": "Denver Nuggets",
    "side_label": "DEN (0)",
    "side_raw": 1,
@@ -28952,7 +29039,7 @@
     "Los Angeles Lakers",
     "Denver Nuggets"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.17
   },
   {
@@ -29104,7 +29191,7 @@
     "market_ticker": "KXNHLTOTAL-26DEC19SJVAN-7"
    },
    "result": null,
-   "settle_tries": 1,
+   "settle_tries": 2,
    "side": "UNDER",
    "side_label": "NOT Over 6.5 goals scored",
    "side_raw": "UNDER",
@@ -29247,6 +29334,7 @@
    },
    "first_play": false,
    "game": "Texas Tech @ Miami Florida",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24cd2-c213-78f3-828e-990dffab5641\", \"outcome_id\": \"01a24cd2-c213-78f3-828e-99231a3ba759\"}",
    "lead_min": 1677,
    "league": "NCAAF",
@@ -29265,8 +29353,9 @@
     "market_id": "01a24cd2-c213-78f3-828e-990dffab5641",
     "outcome_id": "01a24cd2-c213-78f3-828e-99231a3ba759"
    },
-   "result": null,
-   "settle_tries": 19,
+   "result": "L",
+   "settle_tries": 20,
+   "settled_utc": "2026-12-20T05:10:17Z",
    "side": "UNDER",
    "side_label": "Under 63.5 (63.5)",
    "side_raw": "UNDER",
@@ -29276,7 +29365,7 @@
     "Texas Tech",
     "Miami Florida"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.11
   },
   {
@@ -30203,6 +30292,7 @@
    },
    "first_play": false,
    "game": "Texas Tech @ Miami Florida",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24cd2-c213-78f3-828e-9bd30fdcb55b\", \"outcome_id\": \"01a24cd2-c213-78f3-828e-9bf8ce2faa01\"}",
    "lead_min": 1719,
    "league": "NCAAF",
@@ -30221,8 +30311,9 @@
     "market_id": "01a24cd2-c213-78f3-828e-9bd30fdcb55b",
     "outcome_id": "01a24cd2-c213-78f3-828e-9bf8ce2faa01"
    },
-   "result": null,
-   "settle_tries": 19,
+   "result": "W",
+   "settle_tries": 20,
+   "settled_utc": "2026-12-20T05:10:17Z",
    "side": "Texas Tech",
    "side_label": "TTU +7.5 (-7.5)",
    "side_raw": 0,
@@ -30232,7 +30323,7 @@
     "Texas Tech",
     "Miami Florida"
    ],
-   "units_flat": null,
+   "units_flat": 0.94,
    "x": 2.06
   },
   {
@@ -30255,6 +30346,7 @@
    },
    "first_play": false,
    "game": "Texas Tech @ Miami Florida",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24cd2-c213-78f3-828e-9bd30fdcb55b\", \"outcome_id\": \"01a24cd2-c213-78f3-828e-9be7297749a8\"}",
    "lead_min": 1719,
    "league": "NCAAF",
@@ -30273,8 +30365,9 @@
     "market_id": "01a24cd2-c213-78f3-828e-9bd30fdcb55b",
     "outcome_id": "01a24cd2-c213-78f3-828e-9be7297749a8"
    },
-   "result": null,
-   "settle_tries": 19,
+   "result": "L",
+   "settle_tries": 20,
+   "settled_utc": "2026-12-20T05:10:17Z",
    "side": "Miami Florida",
    "side_label": "MIA -7.5 (-7.5)",
    "side_raw": 1,
@@ -30284,7 +30377,7 @@
     "Texas Tech",
     "Miami Florida"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.18
   },
   {
@@ -31033,6 +31126,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Texas Tech at Miami Florida",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 63.5, \"px_event\": 1704803398, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 1753,
    "league": "NCAAF",
@@ -31053,8 +31147,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 19,
+   "result": "W",
+   "settle_tries": 20,
+   "settled_utc": "2026-12-20T05:10:17Z",
    "side": "OVER",
    "side_label": "over 63.5 (63.5)",
    "side_raw": "OVER",
@@ -31064,7 +31159,7 @@
     "Texas Tech",
     "Miami Florida"
    ],
-   "units_flat": null,
+   "units_flat": 0.96,
    "x": 0.48
   },
   {
@@ -32788,7 +32883,7 @@
     "outcome_id": "01a28267-74da-7cd1-8799-d287d2e6e0bd"
    },
    "result": null,
-   "settle_tries": 1,
+   "settle_tries": 2,
    "side": "Vancouver Canucks",
    "side_label": "VAN +1.5 (1.5)",
    "side_raw": 1,
@@ -35314,7 +35409,7 @@
     "outcome_id": "01a28267-74d9-7ce3-9742-f82a3e8f4457"
    },
    "result": null,
-   "settle_tries": 1,
+   "settle_tries": 2,
    "side": "OVER",
    "side_label": "Over 6.5 (6.5)",
    "side_raw": "OVER",
@@ -36521,7 +36616,7 @@
     "market_ticker": "KXNHLGAME-26DEC19SJVAN-SJ"
    },
    "result": null,
-   "settle_tries": 1,
+   "settle_tries": 2,
    "side": "San Jose",
    "side_label": "San Jose",
    "side_raw": 0,
@@ -36941,7 +37036,7 @@
     "outcome_id": "01a281f5-0233-7f00-b9e2-23a670152540"
    },
    "result": null,
-   "settle_tries": 1,
+   "settle_tries": 2,
    "side": "Vancouver Canucks",
    "side_label": "VAN (0)",
    "side_raw": 1,
@@ -36974,6 +37069,7 @@
    },
    "first_play": false,
    "game": "Texas Tech @ Miami Florida",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24cd2-c212-7492-a440-93bbee524955\", \"outcome_id\": \"01a24cd2-c212-7492-a440-93d3fd6393cd\"}",
    "lead_min": 1967,
    "league": "NCAAF",
@@ -36992,8 +37088,9 @@
     "market_id": "01a24cd2-c212-7492-a440-93bbee524955",
     "outcome_id": "01a24cd2-c212-7492-a440-93d3fd6393cd"
    },
-   "result": null,
-   "settle_tries": 19,
+   "result": "L",
+   "settle_tries": 20,
+   "settled_utc": "2026-12-20T05:10:17Z",
    "side": "Texas Tech",
    "side_label": "TTU (0)",
    "side_raw": 0,
@@ -37003,7 +37100,7 @@
     "Texas Tech",
     "Miami Florida"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.15
   },
   {
@@ -38329,7 +38426,7 @@
     "outcome_id": "01a28267-74d9-7ce3-9742-f83ad8ba4532"
    },
    "result": null,
-   "settle_tries": 1,
+   "settle_tries": 2,
    "side": "UNDER",
    "side_label": "Under 6.5 (6.5)",
    "side_raw": "UNDER",
@@ -38512,6 +38609,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Texas Tech at Miami Florida",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 64.5, \"px_event\": 1704803398, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 2008,
    "league": "NCAAF",
@@ -38532,8 +38630,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 19,
+   "result": "L",
+   "settle_tries": 20,
+   "settled_utc": "2026-12-20T05:10:17Z",
    "side": "UNDER",
    "side_label": "under 64.5 (64.5)",
    "side_raw": "UNDER",
@@ -38543,7 +38642,7 @@
     "Texas Tech",
     "Miami Florida"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.2
   },
   {
@@ -38732,7 +38831,7 @@
     "outcome_id": "01a28267-74da-7cd1-8799-d2904f3191c2"
    },
    "result": null,
-   "settle_tries": 1,
+   "settle_tries": 2,
    "side": "SJ -1.5 (1.5)",
    "side_label": "SJ -1.5 (1.5)",
    "side_raw": null,
@@ -38784,7 +38883,7 @@
     "outcome_id": "01a281f5-0233-7f00-b9e2-23b53fe122dd"
    },
    "result": null,
-   "settle_tries": 1,
+   "settle_tries": 2,
    "side": "SJ (0)",
    "side_label": "SJ (0)",
    "side_raw": null,
@@ -38864,6 +38963,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Texas Tech at Miami Florida",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 11.5, \"px_event\": 1704803398, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 2017,
    "league": "NCAAF",
@@ -38884,8 +38984,9 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 19,
+   "result": "W",
+   "settle_tries": 20,
+   "settled_utc": "2026-12-20T05:10:17Z",
    "side": "Texas Tech",
    "side_label": "Texas Tech +11.5 (+11.5)",
    "side_raw": 0,
@@ -38895,7 +38996,7 @@
     "Texas Tech",
     "Miami Florida"
    ],
-   "units_flat": null,
+   "units_flat": 0.55,
    "x": 0.31
   },
   {
@@ -38911,6 +39012,7 @@
    "ex_stats": null,
    "first_play": true,
    "game": "Texas Tech at Miami Florida",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 11.5, \"px_event\": 1704803398, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 2017,
    "league": "NCAAF",
@@ -38931,8 +39033,9 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 19,
+   "result": "L",
+   "settle_tries": 20,
+   "settled_utc": "2026-12-20T05:10:17Z",
    "side": "Miami Florida",
    "side_label": "Miami Florida -11.5 (-11.5)",
    "side_raw": 1,
@@ -38942,7 +39045,7 @@
     "Texas Tech",
     "Miami Florida"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.24
   },
   {
@@ -39110,6 +39213,7 @@
    "ex_stats": null,
    "first_play": true,
    "game": "Texas Tech at Miami Florida",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 11.5, \"px_event\": 1704803398, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 2037,
    "league": "NCAAF",
@@ -39130,8 +39234,9 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 19,
+   "result": "W",
+   "settle_tries": 20,
+   "settled_utc": "2026-12-20T05:10:17Z",
    "side": "Texas Tech",
    "side_label": "Texas Tech +11.5 (+11.5)",
    "side_raw": 0,
@@ -39141,7 +39246,7 @@
     "Texas Tech",
     "Miami Florida"
    ],
-   "units_flat": null,
+   "units_flat": 0.56,
    "x": 2.34
   },
   {
@@ -39360,6 +39465,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Texas Tech at Miami Florida",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 11.5, \"px_event\": 1704803398, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 2058,
    "league": "NCAAF",
@@ -39380,8 +39486,9 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 19,
+   "result": "L",
+   "settle_tries": 20,
+   "settled_utc": "2026-12-20T05:10:17Z",
    "side": "Miami Florida",
    "side_label": "Miami Florida -11.5 (-11.5)",
    "side_raw": 1,
@@ -39391,7 +39498,7 @@
     "Texas Tech",
     "Miami Florida"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.21
   },
   {
@@ -39886,6 +39993,7 @@
    },
    "first_play": false,
    "game": "Texas Tech @ Miami Florida",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24cd2-c212-7492-a440-93bbee524955\", \"outcome_id\": \"01a24cd2-c212-7492-a440-93cf838cb15d\"}",
    "lead_min": 2067,
    "league": "NCAAF",
@@ -39904,8 +40012,9 @@
     "market_id": "01a24cd2-c212-7492-a440-93bbee524955",
     "outcome_id": "01a24cd2-c212-7492-a440-93cf838cb15d"
    },
-   "result": null,
-   "settle_tries": 19,
+   "result": "W",
+   "settle_tries": 20,
+   "settled_utc": "2026-12-20T05:10:17Z",
    "side": "Miami Florida",
    "side_label": "MIA (0)",
    "side_raw": 1,
@@ -39915,7 +40024,7 @@
     "Texas Tech",
     "Miami Florida"
    ],
-   "units_flat": null,
+   "units_flat": 0.41,
    "x": 2.07
   },
   {
@@ -42643,6 +42752,7 @@
    },
    "first_play": false,
    "game": "Texas Tech @ Miami Florida",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24cd2-c212-7492-a440-9356635d6b42\", \"outcome_id\": \"01a24cd2-c212-7492-a440-9364018e6b8b\"}",
    "lead_min": 2249,
    "league": "NCAAF",
@@ -42661,8 +42771,9 @@
     "market_id": "01a24cd2-c212-7492-a440-9356635d6b42",
     "outcome_id": "01a24cd2-c212-7492-a440-9364018e6b8b"
    },
-   "result": null,
-   "settle_tries": 19,
+   "result": "W",
+   "settle_tries": 20,
+   "settled_utc": "2026-12-20T05:10:17Z",
    "side": "OVER",
    "side_label": "Over 64.5 (64.5)",
    "side_raw": "OVER",
@@ -42672,7 +42783,7 @@
     "Texas Tech",
     "Miami Florida"
    ],
-   "units_flat": null,
+   "units_flat": 0.98,
    "x": 2.41
   },
   {
@@ -42695,6 +42806,7 @@
    },
    "first_play": true,
    "game": "Texas Tech @ Miami Florida",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24cd2-c213-78f3-828e-9ae4b9dffe08\", \"outcome_id\": \"01a24cd2-c213-78f3-828e-9af68d8cfb26\"}",
    "lead_min": 2249,
    "league": "NCAAF",
@@ -42713,8 +42825,9 @@
     "market_id": "01a24cd2-c213-78f3-828e-9ae4b9dffe08",
     "outcome_id": "01a24cd2-c213-78f3-828e-9af68d8cfb26"
    },
-   "result": null,
-   "settle_tries": 19,
+   "result": "L",
+   "settle_tries": 20,
+   "settled_utc": "2026-12-20T05:10:17Z",
    "side": "Miami Florida",
    "side_label": "MIA -12.5 (-12.5)",
    "side_raw": 1,
@@ -42724,7 +42837,7 @@
     "Texas Tech",
     "Miami Florida"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 3.28
   },
   {
@@ -43331,6 +43444,7 @@
    },
    "first_play": false,
    "game": "Texas Tech @ Miami Florida",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24cd2-c212-7492-a440-9356635d6b42\", \"outcome_id\": \"01a24cd2-c212-7492-a440-9377eedb06ff\"}",
    "lead_min": 2309,
    "league": "NCAAF",
@@ -43349,8 +43463,9 @@
     "market_id": "01a24cd2-c212-7492-a440-9356635d6b42",
     "outcome_id": "01a24cd2-c212-7492-a440-9377eedb06ff"
    },
-   "result": null,
-   "settle_tries": 19,
+   "result": "L",
+   "settle_tries": 20,
+   "settled_utc": "2026-12-20T05:10:17Z",
    "side": "UNDER",
    "side_label": "Under 64.5 (64.5)",
    "side_raw": "UNDER",
@@ -43360,7 +43475,7 @@
     "Texas Tech",
     "Miami Florida"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.79
   },
   {
@@ -43484,6 +43599,7 @@
    "ex_stats": null,
    "first_play": true,
    "game": "Texas Tech at Miami Florida",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 64.5, \"px_event\": 1704803398, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 2324,
    "league": "NCAAF",
@@ -43504,8 +43620,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 19,
+   "result": "W",
+   "settle_tries": 20,
+   "settled_utc": "2026-12-20T05:10:17Z",
    "side": "OVER",
    "side_label": "over 64.5 (64.5)",
    "side_raw": "OVER",
@@ -43515,7 +43632,7 @@
     "Texas Tech",
     "Miami Florida"
    ],
-   "units_flat": null,
+   "units_flat": 0.98,
    "x": 6.11
   },
   {
@@ -43531,6 +43648,7 @@
    "ex_stats": null,
    "first_play": true,
    "game": "Texas Tech at Miami Florida",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 64.5, \"px_event\": 1704803398, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 2324,
    "league": "NCAAF",
@@ -43551,8 +43669,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 19,
+   "result": "L",
+   "settle_tries": 20,
+   "settled_utc": "2026-12-20T05:10:17Z",
    "side": "UNDER",
    "side_label": "under 64.5 (64.5)",
    "side_raw": "UNDER",
@@ -43562,7 +43681,7 @@
     "Texas Tech",
     "Miami Florida"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 10.79
   },
   {
@@ -44018,7 +44137,7 @@
     "outcome_id": "01a28267-74d9-7ce3-9742-f83ad8ba4532"
    },
    "result": null,
-   "settle_tries": 1,
+   "settle_tries": 2,
    "side": "UNDER",
    "side_label": "Under 6.5 (6.5)",
    "side_raw": "UNDER",
@@ -45289,7 +45408,7 @@
     "outcome_id": "01a28267-74da-7cd1-8799-d287d2e6e0bd"
    },
    "result": null,
-   "settle_tries": 1,
+   "settle_tries": 2,
    "side": "Vancouver Canucks",
    "side_label": "VAN +1.5 (1.5)",
    "side_raw": 1,
@@ -46697,6 +46816,7 @@
    },
    "first_play": true,
    "game": "Texas Tech @ Miami Florida",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24cd2-c212-7492-a440-9356635d6b42\", \"outcome_id\": \"01a24cd2-c212-7492-a440-9377eedb06ff\"}",
    "lead_min": 2427,
    "league": "NCAAF",
@@ -46715,8 +46835,9 @@
     "market_id": "01a24cd2-c212-7492-a440-9356635d6b42",
     "outcome_id": "01a24cd2-c212-7492-a440-9377eedb06ff"
    },
-   "result": null,
-   "settle_tries": 19,
+   "result": "L",
+   "settle_tries": 20,
+   "settled_utc": "2026-12-20T05:10:17Z",
    "side": "UNDER",
    "side_label": "Under 64.5 (64.5)",
    "side_raw": "UNDER",
@@ -46726,7 +46847,7 @@
     "Texas Tech",
     "Miami Florida"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.14
   },
   {
@@ -46749,6 +46870,7 @@
    },
    "first_play": true,
    "game": "Texas Tech @ Miami Florida",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24cd2-c212-7492-a440-9356635d6b42\", \"outcome_id\": \"01a24cd2-c212-7492-a440-9364018e6b8b\"}",
    "lead_min": 2427,
    "league": "NCAAF",
@@ -46767,8 +46889,9 @@
     "market_id": "01a24cd2-c212-7492-a440-9356635d6b42",
     "outcome_id": "01a24cd2-c212-7492-a440-9364018e6b8b"
    },
-   "result": null,
-   "settle_tries": 19,
+   "result": "W",
+   "settle_tries": 20,
+   "settled_utc": "2026-12-20T05:10:17Z",
    "side": "OVER",
    "side_label": "Over 64.5 (64.5)",
    "side_raw": "OVER",
@@ -46778,7 +46901,7 @@
     "Texas Tech",
     "Miami Florida"
    ],
-   "units_flat": null,
+   "units_flat": 0.98,
    "x": 0.43
   },
   {
@@ -47881,6 +48004,7 @@
    },
    "first_play": true,
    "game": "Los Angeles Lakers @ Denver Nuggets",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a281d9-9bad-7e01-99be-94e5b9bb74c5\", \"outcome_id\": \"01a281d9-9bad-7e01-99be-950721193635\"}",
    "lead_min": 2522,
    "league": "NBA",
@@ -47899,8 +48023,9 @@
     "market_id": "01a281d9-9bad-7e01-99be-94e5b9bb74c5",
     "outcome_id": "01a281d9-9bad-7e01-99be-950721193635"
    },
-   "result": null,
-   "settle_tries": 8,
+   "result": "W",
+   "settle_tries": 9,
+   "settled_utc": "2026-12-20T05:10:17Z",
    "side": "Los Angeles Lakers",
    "side_label": "LAL (0)",
    "side_raw": 0,
@@ -47910,7 +48035,7 @@
     "Los Angeles Lakers",
     "Denver Nuggets"
    ],
-   "units_flat": null,
+   "units_flat": 1.06,
    "x": 0.27
   },
   {
@@ -47933,6 +48058,7 @@
    },
    "first_play": true,
    "game": "Los Angeles Lakers @ Denver Nuggets",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a281d9-9bad-7e01-99be-94e5b9bb74c5\", \"outcome_id\": \"01a281d9-9bad-7e01-99be-94f5c0834f1d\"}",
    "lead_min": 2522,
    "league": "NBA",
@@ -47951,8 +48077,9 @@
     "market_id": "01a281d9-9bad-7e01-99be-94e5b9bb74c5",
     "outcome_id": "01a281d9-9bad-7e01-99be-94f5c0834f1d"
    },
-   "result": null,
-   "settle_tries": 8,
+   "result": "L",
+   "settle_tries": 9,
+   "settled_utc": "2026-12-20T05:10:17Z",
    "side": "Denver Nuggets",
    "side_label": "DEN (0)",
    "side_raw": 1,
@@ -47962,7 +48089,7 @@
     "Los Angeles Lakers",
     "Denver Nuggets"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.23
   },
   {
@@ -48201,6 +48328,7 @@
    },
    "first_play": true,
    "game": "Texas Tech @ Miami Florida",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a24cd2-c212-7492-a440-93bbee524955\", \"outcome_id\": \"01a24cd2-c212-7492-a440-93d3fd6393cd\"}",
    "lead_min": 2427,
    "league": "NCAAF",
@@ -48219,8 +48347,9 @@
     "market_id": "01a24cd2-c212-7492-a440-93bbee524955",
     "outcome_id": "01a24cd2-c212-7492-a440-93d3fd6393cd"
    },
-   "result": null,
-   "settle_tries": 19,
+   "result": "L",
+   "settle_tries": 20,
+   "settled_utc": "2026-12-20T05:10:17Z",
    "side": "Texas Tech",
    "side_label": "TTU (0)",
    "side_raw": 0,
@@ -48230,7 +48359,7 @@
     "Texas Tech",
     "Miami Florida"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.29
   },
   {
