@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 20, 2:20 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 7.
+Updated Sun Dec 20, 2:30 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 8.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 20 2:30AM | NCAAB | Bethune Cookman @ North Texas | moneyline: UNT (0) | novig | $26k | -471 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 19 9:10PM | NCAAB | Baylor vs Washington | moneyline: Baylor | kalshi | $106k | -317 | ✅ prophetx | ❌ | -1.0c |  | W |
 | Dec 19 8:50PM | NCAAB | Clemson vs Cincinnati | moneyline: Cincinnati | kalshi | $53k | -300 | ✅ prophetx |  | +0.0c |  | W |
 | Dec 19 6:50PM | NCAAB | Clemson @ Cincinnati | moneyline: CIN (0) | novig | $26k | -300 | ✅ kalshi |  | +0.0c | yes | W |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 9 5:00PM | NCAAB | Coastal Carolina vs East Carolina | moneyline: East Carolina | kalshi | $33k | -233 | ✅ novig,prophetx | ❌ | +0.0c |  | L |
 | Dec 9 4:10PM | TENNIS | Landaluce vs Schwaerzler | moneyline: Landaluce | kalshi | $131k | -525 |  |  | +11.0c |  | W |
 | Dec 9 2:50PM | NCAAB | West Virginia vs Pittsburgh | moneyline: West Virginia | kalshi | $56k | -144 | ✅ novig,prophetx | ✅ | +0.0c | yes | W |
-| Dec 9 2:30PM | TENNIS | Cina vs Blanch | moneyline: Blanch | kalshi | $335k | -335 |  |  | -11.0c |  | W |
