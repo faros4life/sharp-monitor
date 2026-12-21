@@ -37,7 +37,8 @@ def alert(title, body):
         except Exception:
             print("ntfy failed")
     tok, chat = (os.environ.get("TELEGRAM_BOT_TOKEN") or "").strip(), (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
-    if tok and chat:
+    import paid_data
+    if tok and chat and not paid_data.telegram_off():   # Dec 21 (Peter: "turn all telegram off")
         try:
             urllib.request.urlopen(urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendMessage",
                                    data=json.dumps({"chat_id": chat, "text": f"{title}\n{body}"}).encode(), method="POST",

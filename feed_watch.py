@@ -121,6 +121,9 @@ def evaluate(now, feed, liq, exe, credits_left, quota=QUOTA, quota_cause=None, h
                 bad[f"QUOTA_{lvl}"] = (f"The Odds API: {100 * used:.0f}% of the monthly quota used "
                                        f"({credits_left:,.0f} credits left of {quota:,})")
                 break
+    import paid_data
+    if paid_data.paid_off():   # Dec 21 (Peter): the paid alert feed is off ON PURPOSE - its silence is not an outage
+        bad = {k: v for k, v in bad.items() if not (k.startswith("FEED_") or k.startswith("QUOTA_"))}
     return bad
 
 

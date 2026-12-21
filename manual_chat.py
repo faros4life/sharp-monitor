@@ -21,6 +21,10 @@ def send(text):
     if not tok or not chat:
         print("manual chat: not configured", flush=True)
         return False
+    import paid_data
+    if paid_data.telegram_off():   # Dec 21 (Peter: "turn all telegram off") - logged, not sent
+        print("TELEGRAM OFF: message not sent")
+        return False
     try:
         import tg_format
         rich, plain = tg_format.decorate(text)

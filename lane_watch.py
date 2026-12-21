@@ -76,6 +76,9 @@ def _mins(now, t):
 # ----------------------------------------------------------------------------------------------- pure checks
 def sharp_reasons(odds, now, need, horizon_h=SHARP_HORIZON_H, min_games=SHARP_MIN_GAMES, min_share=SHARP_MIN_SHARE):
     """(reasons, judged) for a sharp-feed lane. reasons: why it cannot evaluate; judged: what was checked, for the log."""
+    import paid_data
+    if paid_data.paid_off():   # Dec 21 (Peter): paid odds feed off on purpose; these lanes are off with it
+        return [], ["paid data off (Peter, Dec 21) - sharp feed intentionally stopped, not judged"]
     if not isinstance(odds, dict):
         return ["odds snapshot unreadable"], []
     up = tp(odds.get("updated_utc"))

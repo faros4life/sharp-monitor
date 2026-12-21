@@ -313,6 +313,10 @@ def tg_mirror(text):
         return
     # Nov 22 (Peter): colour symbol + bold header on EVERY message. Formatting only. HTML first,
     # symbolled plain text as the fallback - a malformed entity must never cost an alert.
+    import paid_data
+    if paid_data.telegram_off():   # Dec 21 (Peter: "turn all telegram off") - logged, not sent
+        print("TELEGRAM OFF: message not sent")
+        return
     import tg_format
     rich, plain = tg_format.decorate(text)
     for payload in ({"chat_id": chat, "text": rich[:3500], "parse_mode": "HTML"},

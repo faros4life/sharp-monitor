@@ -57,6 +57,10 @@ def main():
         print("run_tests: no test files matched - treating that as a FAILURE (a silent empty run is how a suite dies)")
         return 1
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+    # Dec 21: the committed PAID_DATA_OFF / TELEGRAM_OFF switch files must not change what the watchdog and alert tests
+    # assert; tests of the switches themselves point these back at real files.
+    env.setdefault("PAID_DATA_FLAG", os.path.join(ROOT, "_no_such_flag"))
+    env.setdefault("TELEGRAM_OFF_FLAG", os.path.join(ROOT, "_no_such_flag"))
     # Nov 18 (Peter): the suite is hermetic. tests_no_net blocks outbound sockets in every test
     # subprocess, because an audit found three files dialling out - two of them attempting a PUT to the
     # live order registry, stopped only by the agent proxy refusing that API. A proxy quirk is not a
