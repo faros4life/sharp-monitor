@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 21, 4:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 18.
+Updated Mon Dec 21, 4:30 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 18.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,18 +10,18 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 21 4:00PM | NCAAB | SIU Edwardsville vs Kansas City | moneyline: SIU Edwardsville | kalshi | $35k | -233 |  |  | +3.0c |  | pending |
+| Dec 21 4:00PM | NCAAB | SIU Edwardsville vs Kansas City | moneyline: SIU Edwardsville | kalshi | $35k | -233 |  |  | -10.0c |  | pending |
 | Dec 21 2:10PM | NCAAB | UNC Asheville vs UAB | moneyline: UAB | kalshi | $112k | -525 |  |  | +0.0c |  | pending |
 | Dec 21 9:30AM | NCAAB | New Orleans vs Incarnate Word | moneyline: Incarnate Word | kalshi | $29k | -117 |  |  | +3.0c | yes | W |
 | Dec 21 9:30AM | NCAAB | SIU Edwardsville vs Kansas City | moneyline: Kansas City | kalshi | $29k | -156 |  |  | +1.0c | yes | pending |
 | Dec 21 8:20AM | NCAAB | Eastern Kentucky vs Air Force | moneyline: Air Force | kalshi | $39k | -223 |  |  | +2.0c |  | pending |
-| Dec 21 2:40AM | NCAAB | Queens University vs West Georgia | moneyline: Queens University | kalshi | $146k | -300 |  |  | -6.0c |  | pending |
+| Dec 21 2:40AM | NCAAB | Queens University vs West Georgia | moneyline: Queens University | kalshi | $146k | -300 |  |  | -5.0c |  | pending |
 | Dec 21 2:40AM | NCAAB | Merrimack vs Maine | moneyline: Merrimack | kalshi | $136k | -257 |  |  | -1.0c | yes | W |
 | Dec 21 2:30AM | NCAAB | Bucknell vs Hofstra | moneyline: Hofstra | kalshi | $26k | -257 |  |  | +1.0c |  | pending |
 | Dec 21 1:40AM | NCAAB | McNeese vs East Texas A&M | moneyline: McNeese | kalshi | $26k | -567 |  |  | -1.0c |  | pending |
 | Dec 21 1:30AM | NCAAB | Abilene Christian vs Florida Gulf Coast | moneyline: Florida Gulf Coast | kalshi | $27k | -213 |  |  | -3.0c |  | pending |
 | Dec 21 1:20AM | NCAAB | UIC vs Missouri St. | moneyline: UIC | kalshi | $30k | -376 |  |  | +1.0c |  | pending |
-| Dec 21 1:20AM | NCAAB | George Washington vs Utah St. | moneyline: Utah St. | kalshi | $28k | -426 |  |  | -1.0c |  | pending |
+| Dec 21 1:20AM | NCAAB | George Washington vs Utah St. | moneyline: Utah St. | kalshi | $28k | -426 |  |  | +0.0c |  | pending |
 | Dec 20 5:30PM | NCAAB | Colorado St. vs Florida Atlantic | moneyline: Colorado St. | kalshi | $41k | -203 | ✅ novig,prophetx |  | +0.0c |  | W |
 | Dec 20 1:10PM | NCAAB | Lehigh vs Florida International: Point Total | total: NOT Over 157.5 points | kalshi | $63k | -117 |  |  | +0.0c |  | L |
 | Dec 20 12:10PM | NCAAB | Virginia vs UConn | moneyline: UConn | kalshi | $62k | -156 |  |  | -1.0c |  | L |
