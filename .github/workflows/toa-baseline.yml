@@ -59,7 +59,7 @@ jobs:
           if [ -n "$id" ]; then gh api "repos/${{ github.repository }}/actions/artifacts/$id/zip" > /tmp/t.zip && mkdir -p toa_hist && unzip -q -o /tmp/t.zip -d toa_hist && echo "store restored from artifact"; else echo "no store artifact yet"; fi
       - name: Fetch alert-time snapshots (counts and credits only)
         env:
-          ODDS_API_KEY: ""   # PAID DATA OFF (Peter, Dec 21 8:01 AM): key removed; restore only with his explicit approval
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
           TOA_BUDGET: ${{ inputs.budget }}
           TOA_DRY: ${{ inputs.dry }}

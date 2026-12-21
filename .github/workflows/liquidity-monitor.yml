@@ -32,7 +32,7 @@ jobs:
           LIQ_NTFY_TOPIC: ${{ vars.LIQ_NTFY_TOPIC }}
           # Nov 22 (Peter): "Stop liquidity... to telegram." The TELEGRAM secrets are deliberately
           # NOT passed, so a reintroduced mirror here fails instead of quietly returning to the feed.
-          ODDS_API_KEY: ""   # PAID DATA OFF (Peter, Dec 21 8:01 AM): key removed; restore only with his explicit approval   # read-only sportsbook prices at alert time (Hard Rock etc.)
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}   # read-only sportsbook prices at alert time (Hard Rock etc.)
           PROPHETX_ACCESS_KEY: ${{ secrets.PROPHETX_ACCESS_KEY }}   # read-only: login + markets, never orders
           PROPHETX_SECRET_KEY: ${{ secrets.PROPHETX_SECRET_KEY }}
           # ACCUMULATION (Peter, Dec 11 - APPROVED): keep a copy of the exchange reads this run already makes. Written

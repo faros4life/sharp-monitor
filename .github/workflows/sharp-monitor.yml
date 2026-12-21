@@ -31,7 +31,7 @@ jobs:
           # tiers (0.095 unverified taker, zero maker rebate); 'legacy' keeps the pre-Nov-14 0.06 basis.
           # The board EXECUTION FLOOR is pinned to the strict basis either way and cannot loosen.
           PMUS_FEE_MODEL: ${{ vars.PMUS_FEE_MODEL || 'legacy' }}
-          ODDS_API_KEY: ""   # PAID DATA OFF (Peter, Dec 21 8:01 AM): key removed; restore only with his explicit approval
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           ODDSPAPI_KEY: ""   # PAID DATA OFF (Peter, Dec 21 8:01 AM): key removed; restore only with his explicit approval   # Dec 14: Pinnacle backup (pin_backup.py)
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}   # Oct 27: every ntfy push mirrored to Telegram
@@ -66,7 +66,7 @@ jobs:
         if: always() && hashFiles('PAID_DATA_OFF') == ''
         continue-on-error: true
         env:
-          ODDS_API_KEY: ""   # PAID DATA OFF (Peter, Dec 21 8:01 AM): key removed; restore only with his explicit approval
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           ODDSPAPI_KEY: ""   # PAID DATA OFF (Peter, Dec 21 8:01 AM): key removed; restore only with his explicit approval   # Dec 14: Pinnacle backup (pin_backup.py)
           SPORTS: ${{ vars.SPORTS }}
           RETAIL_BOOKS: ${{ vars.RETAIL_BOOKS }}

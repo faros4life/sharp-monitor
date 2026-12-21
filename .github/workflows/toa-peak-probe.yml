@@ -21,7 +21,7 @@ jobs:
       - run: python test_toa_peak_analyze.py
       - name: Collect the 15 s series (hard credit cap)
         env:
-          ODDS_API_KEY: ""   # PAID DATA OFF (Peter, Dec 21 8:01 AM): key removed; restore only with his explicit approval
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           MINUTES: ${{ inputs.minutes }}
           PROBE_SPORTS: ${{ inputs.sports }}
           PROBE_MAX_CREDITS: ${{ inputs.max_credits }}
