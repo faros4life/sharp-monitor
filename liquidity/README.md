@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 21, 1:06 PM ET. This run: 1 new, 0 not confirmed, 4 pending. Open alerts: 62.
+Updated Mon Dec 21, 1:10 PM ET. This run: 1 new, 2 not confirmed, 1 pending. Open alerts: 63.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 21 1:10PM | NBA | Milwaukee vs San Antonio: Total Points | total: NOT Over 222.5 points | kalshi | $39k | -100 |  |  | +0.0c |  | pending |
 | Dec 21 1:06PM | NBA | New York Knicks @ Cleveland Cavaliers | moneyline: NYK (0) | novig | $31k | +111 | ✅ kalshi | ✅ | +0.0c |  | pending |
 | Dec 21 12:50PM | NHL | St. Louis vs Florida: Spread | spread: NOT Florida wins by over 1.5 goals | kalshi | $32k | -127 | ✅ novig |  | +0.0c |  | pending |
 | Dec 21 12:25PM | NHL | St. Louis vs Florida: Spread | spread: Florida wins by over 1.5 goals | kalshi | $41k | +122 | ✅ novig |  | +0.0c |  | pending |
@@ -39,7 +40,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 21 6:38AM | NBA | Sacramento vs Orlando: Total Points | total: NOT Over 218.5 points | kalshi | $40k | -108 |  |  | +3.0c | yes | pending |
 | Dec 21 6:38AM | NHL | Carolina vs Vegas | moneyline: Carolina | kalshi | $37k | -156 |  |  | +1.0c |  | pending |
 | Dec 21 6:22AM | NFL | New England Patriots at Kansas City Chiefs | moneyline: Kansas City Chiefs | prophetx | $27k | -530 | ✅ kalshi,novig |  | +0.2c | yes | pending |
-| Dec 21 4:06AM | NCAAF | Arizona St. vs Washington | moneyline: Washington | kalshi | $113k | -317 |  |  | -1.0c | yes | pending |
+| Dec 21 4:06AM | NCAAF | Arizona St. vs Washington | moneyline: Washington | kalshi | $113k | -317 |  |  | +0.0c | yes | pending |
 | Dec 21 3:50AM | NBA | New York Knicks @ Cleveland Cavaliers | moneyline: CLE (0) | novig | $30k | -122 | ✅ kalshi | ❌ | -2.0c | yes | pending |
 | Dec 21 3:14AM | NHL | Washington vs Toronto | moneyline: Washington | kalshi | $26k | -138 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 21 2:24AM | NBA | Indiana Pacers @ Los Angeles Lakers | moneyline: LAL (0) | novig | $26k | -376 | ✅ kalshi |  | +0.0c | yes | pending |
@@ -50,12 +51,12 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 21 1:20AM | NBA | Memphis vs New Orleans | moneyline: Memphis | kalshi | $36k | -163 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 21 12:50AM | NBA | Denver vs Los Angeles C | moneyline: Denver | kalshi | $42k | -317 | ✅ novig |  | +3.0c | yes | pending |
 | Dec 20 11:31PM | NCAAF | Appalachian St. vs Middle Tennessee: Spread | spread: Appalachian St. wins by over 6.5 points | kalshi | $100k | -117 | ✅ novig |  | +1.0c | yes | pending |
-| Dec 20 11:17PM | NBA | Sacramento Kings @ Orlando Magic | moneyline: ORL (0) | novig | $42k | -426 | ✅ kalshi |  | +0.5c | yes | pending |
+| Dec 20 11:17PM | NBA | Sacramento Kings @ Orlando Magic | moneyline: ORL (0) | novig | $42k | -426 | ✅ kalshi |  | +0.0c | yes | pending |
 | Dec 20 10:40PM | NBA | Portland vs Brooklyn | moneyline: Portland | kalshi | $79k | -213 | ✅ novig |  | +2.0c |  | pending |
 | Dec 20 10:16PM | NBA | Indiana vs Los Angeles L | moneyline: Los Angeles L | kalshi | $99k | -355 | ✅ novig |  | +1.0c |  | pending |
 | Dec 20 10:05PM | NBA | Chicago vs Miami | moneyline: Miami | kalshi | $74k | -270 | ✅ novig |  | -2.0c |  | pending |
 | Dec 20 10:00PM | NBA | Phoenix Suns @ Minnesota Timberwolves | moneyline: MIN (0) | novig | $27k | -300 | ✅ kalshi |  | +0.0c |  | pending |
-| Dec 20 9:44PM | NBA | Philadelphia vs Charlotte | moneyline: Philadelphia | kalshi | $26k | -108 | ✅ novig |  | +1.0c |  | pending |
+| Dec 20 9:44PM | NBA | Philadelphia vs Charlotte | moneyline: Philadelphia | kalshi | $26k | -108 | ✅ novig |  | +2.0c |  | pending |
 | Dec 20 9:25PM | NBA | Indiana vs Los Angeles C: Spread | spread: NOT Indiana wins by over 4.5 points | kalshi | $36k | +104 |  | ✅ | -1.0c |  | L |
 | Dec 20 9:15PM | NHL | Utah vs Vancouver | moneyline: Utah | kalshi | $47k | -257 | ✅ novig |  | +0.0c |  | pending |
 | Dec 20 8:16PM | NBA | Phoenix vs Minnesota | moneyline: Minnesota | kalshi | $47k | -270 |  |  | +2.0c | yes | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 19 3:54PM | NBA | Chicago Bulls @ Dallas Mavericks | moneyline: DAL (0) | novig | $33k | -217 | ✅ kalshi,prophetx |  | -2.5c | yes | W |
 | Dec 19 3:54PM | NFL | Cleveland Browns @ New York Giants | spread: CLE +2.5 (-2.5) | novig | $33k | +115 |  |  | +3.5c | yes | L |
 | Dec 19 3:54PM | NHL | Montreal vs Minnesota | moneyline: Minnesota | kalshi | $55k | -156 | ✅ novig,prophetx |  | -1.0c | yes | L |
-| Dec 19 3:54PM | NBA | Houston vs Toronto | moneyline: Houston | kalshi | $45k | -245 |  |  | +4.0c | yes | L |
