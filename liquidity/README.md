@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 21, 2:09 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 27.
+Updated Mon Dec 21, 2:13 AM ET. This run: 0 new, 0 not confirmed, 3 pending. Open alerts: 27.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -19,7 +19,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 20 10:40PM | NBA | Portland vs Brooklyn | moneyline: Portland | kalshi | $79k | -213 | ✅ novig |  | +2.0c |  | pending |
 | Dec 20 10:16PM | NBA | Indiana vs Los Angeles L | moneyline: Los Angeles L | kalshi | $99k | -355 | ✅ novig |  | +1.0c |  | pending |
 | Dec 20 10:05PM | NBA | Chicago vs Miami | moneyline: Miami | kalshi | $74k | -270 | ✅ novig |  | -1.0c |  | pending |
-| Dec 20 10:00PM | NBA | Phoenix Suns @ Minnesota Timberwolves | moneyline: MIN (0) | novig | $27k | -300 | ✅ kalshi |  | +2.0c |  | pending |
+| Dec 20 10:00PM | NBA | Phoenix Suns @ Minnesota Timberwolves | moneyline: MIN (0) | novig | $27k | -300 | ✅ kalshi |  | +1.5c |  | pending |
 | Dec 20 9:44PM | NBA | Philadelphia vs Charlotte | moneyline: Philadelphia | kalshi | $26k | -108 | ✅ novig |  | +3.0c |  | pending |
 | Dec 20 9:25PM | NBA | Indiana vs Los Angeles C: Spread | spread: NOT Indiana wins by over 4.5 points | kalshi | $36k | +104 |  | ✅ | -1.0c |  | L |
 | Dec 20 9:15PM | NHL | Utah vs Vancouver | moneyline: Utah | kalshi | $47k | -257 | ✅ novig |  | +0.0c |  | pending |
