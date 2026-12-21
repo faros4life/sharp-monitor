@@ -672,7 +672,7 @@ def executed_card(now, doc=None, top=15):
     try:
         if doc is None:
             import registry as _reg
-            doc = _reg.read_json("prints/executed.json")[0]
+            doc = _reg.read_json("prints/executed_v2.json")[0]
         items = list(((doc or {}).get("items") or {}).values()) if isinstance(doc, dict) else []
         if not items:
             return '<div class="card"><h2>Most executed plays</h2><p class="note">No executed record yet.</p></div>'

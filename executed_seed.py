@@ -15,7 +15,7 @@ def main():
     t0 = time.time()
     k = n = 0
     for lg, kind, ev, mk in pp.kalshi_markets(now_s):
-        st = pp.lm.k_start(mk)
+        st = pp.kstart(mk)
         if st is None or st <= now_s or time.time() - t0 > 600:
             continue
         try:

@@ -104,7 +104,7 @@ def fixture_key(league, teams, start):
 # start is summed per fixture + market + side + line, per venue. Kept in prints/executed.json, read by
 # standing_depth.py for the Bets Board. A record only - it never creates, changes or filters a paper signal.
 EXEC = {"meta": {}, "items": {}}
-EXECUTED = "prints/executed.json"
+EXECUTED = "prints/executed_v2.json"   # v2 Dec 21: v1 used Kalshi's start + 3h and summed in-play prints
 
 
 def note_exec(venue, league, teams, game, st, market, side, line, notional, t, flag):
@@ -133,6 +133,17 @@ def price_of(x, side):
             v = float(v)
             return v / 100 if v > 1 else v
     return None
+
+
+KALSHI_OCC_OFFSET_S = 3 * 3600
+
+
+def kstart(mk):
+    """Kalshi's REAL start. Dec 21: its occurrence_datetime is the start + 3 hours (measured against the other venues'
+    start on 270 games: NFL 154/154, NBA 76, NCAAB, NCAAF and NHL all exactly +3.0h). Read raw, the 60-minute-pregame
+    rule let prints up to 2 hours INTO the game count, and the executed record summed in-play prints."""
+    st = lm.k_start(mk)
+    return None if st is None else st - KALSHI_OCC_OFFSET_S
 
 
 def side_of(kind, label, teams, league, taker, strike):
@@ -174,7 +185,7 @@ def kalshi_markets(now_s):
             raise RuntimeError(f"Kalshi events {s}: {type(ex).__name__}") from ex
         for ev in evs:
             for mk in ev.get("markets") or []:
-                st = lm.k_start(mk)
+                st = kstart(mk)
                 if st is not None and st < now_s - 4 * 3600:
                     continue
                 out.append((league, kind, ev, mk))
@@ -381,7 +392,7 @@ def depth_state(sig, alerts):
 def process_trades(trades, league, kind, ev, mk, signals, now_s, seen):
     """Turn one market's new trades into signals / 60-minute volume. Returns (new signals, large prints)."""
     teams = lm.split_teams(ev.get("title", ""))
-    st = lm.k_start(mk)
+    st = kstart(mk)
     if not teams or st is None:
         return 0, 0
     label = mk.get("yes_sub_title") or mk.get("subtitle") or mk.get("title") or mk.get("ticker")
@@ -463,6 +474,34 @@ def grade(signals, now_s):
     return done
 
 
+def fix_kalshi_starts(signals):
+    """One-time, Dec 21: Kalshi signals recorded before kstart() carry Kalshi's start + 3h. Move each to the real start
+    and re-key it (the key holds the start), and mark any whose print was inside 60 minutes of the real start - or
+    after it - as EXCLUDED: under the registered rule it was never a signal. Excluded rows stay on record (nothing is
+    deleted) and every review must leave them out."""
+    n = 0
+    for k in [k for k, v in signals.items() if v.get("venue") == "kalshi" and not v.get("start_v2")]:
+        v = signals.pop(k)
+        st = ts(v.get("start_utc"))
+        if st is None:
+            signals[k] = v
+            continue
+        st -= KALSHI_OCC_OFFSET_S
+        old_fk = v.get("fixture") or ""
+        v["fixture"] = fixture_key(v["league"], v["teams"], st)
+        v["start_utc"], v["start_v2"] = iso(st), True
+        if (v.get("trade_ts") or 0) > st - PRE_START_S:
+            v["excluded"] = ("print inside 60 minutes of the real start or in-play (Kalshi start-time defect, "
+                             "fixed Dec 21) - not a signal under the registered rule")
+        nk = k.replace(old_fk, v["fixture"], 1) if old_fk and k.startswith(old_fk) else k
+        if nk in signals:
+            v["excluded"] = v.get("excluded") or "duplicate after the Dec 21 start fix"
+            nk = k + "|dup"
+        signals[nk] = v
+        n += 1
+    return n
+
+
 def load_exec(registry, now_s, mode=None):
     d, why = registry.read_json(EXECUTED)
     if isinstance(d, dict) and isinstance(d.get("items"), dict):
@@ -497,6 +536,7 @@ def poll():
     if not isinstance(state, dict) or not isinstance(signals, dict):
         raise RuntimeError(f"registry unreadable (state {why}, signals {why2})")
     load_exec(registry, now_s)
+    fix_kalshi_starts(signals)
     first = "last_ts" not in state
     last = state.get("last_ts") or now_s
     failed_since = state.get("failed_since")     # a failed run leaves its window for this run to recover
@@ -509,7 +549,7 @@ def poll():
         changed = []                               # forward only: the first poll only records volumes (no backfill)
     new = large = reads = 0
     unread = 0
-    for i, (lg, kind, ev, mk) in enumerate(sorted(changed, key=lambda m: lm.k_start(m[3]) or 9e12)):
+    for i, (lg, kind, ev, mk) in enumerate(sorted(changed, key=lambda m: kstart(m[3]) or 9e12)):
         if i >= MAX_TICKERS or time.time() - t0 > BUDGET_S:
             unread = len(changed) - i              # their volume stays unrecorded -> re-read next run from `carry`
             break

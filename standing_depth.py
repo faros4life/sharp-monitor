@@ -310,7 +310,7 @@ def main():
     if state.get("v") != STATE_V:   # v1 (first run, Dec 20) measured the whole ladder, not depth near the price: discard
         state, log = {"v": STATE_V}, []
     old = len(log)
-    ex, why_ex = registry.read_json("prints/executed.json")
+    ex, why_ex = registry.read_json("prints/executed_v2.json")
     executed = list((ex or {}).get("items", {}).values()) if isinstance(ex, dict) else []
     print("executed record:", len(executed), "sides" if executed else f"(unavailable: {why_ex})")
     doc, log, n_ids = run(n.timestamp(), rows, games, state, log, executed)
