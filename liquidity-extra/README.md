@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 21, 1:20 AM ET. This run: 2 new, 0 not confirmed, 1 pending. Open alerts: 10.
+Updated Mon Dec 21, 1:30 AM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 11.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 21 1:30AM | NCAAB | Abilene Christian vs Florida Gulf Coast | moneyline: Florida Gulf Coast | kalshi | $27k | -213 |  |  | +0.0c |  | pending |
 | Dec 21 1:20AM | NCAAB | UIC vs Missouri St. | moneyline: UIC | kalshi | $30k | -376 |  |  | +0.0c |  | pending |
 | Dec 21 1:20AM | NCAAB | George Washington vs Utah St. | moneyline: Utah St. | kalshi | $28k | -426 |  |  | +0.0c |  | pending |
 | Dec 20 5:30PM | NCAAB | Colorado St. vs Florida Atlantic | moneyline: Colorado St. | kalshi | $41k | -203 | ✅ novig,prophetx |  | +0.0c |  | W |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 11 2:30AM | NCAAB | Army @ Columbia | moneyline: COLU (0) | novig | $28k | -525 | ✅ kalshi |  | +0.5c |  | W |
 | Dec 11 1:20AM | NCAAB | Wichita St. vs Kansas St. | moneyline: Wichita St. | kalshi | $28k | -285 |  |  | -2.0c |  | L |
 | Dec 11 1:20AM | NCAAB | South Carolina St. vs Northern Kentucky | moneyline: Northern Kentucky | kalshi | $27k | -355 |  |  | +1.0c |  | W |
-| Dec 11 1:20AM | NCAAB | Army vs Columbia | moneyline: Columbia | kalshi | $35k | -525 |  |  | +1.0c |  | W |
