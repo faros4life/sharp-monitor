@@ -35,7 +35,7 @@ jobs:
       - run: pip install -q cryptography
       - name: P limit + 2X tag
         env:
-          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          ODDSPAPI_KEY: ""   # PAID DATA OFF (Peter, Dec 21 8:01 AM): key removed; restore only with his explicit approval
           ODDSPAPI_FREE_KEY: ${{ secrets.ODDSPAPI_FREE_KEY }}   # Nov 3: history goes through the free key (paid key: 403 on pinnacle)
           X2_BACKFILL_DAYS: ${{ inputs.backfill_days }}
           X2_BACKFILL_END_DAYS: ${{ inputs.backfill_end_days }}

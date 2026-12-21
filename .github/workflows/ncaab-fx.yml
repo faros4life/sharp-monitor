@@ -34,7 +34,7 @@ jobs:
       - name: One fixture-list call + read-only certification
         env:
           TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
-          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          ODDSPAPI_KEY: ""   # PAID DATA OFF (Peter, Dec 21 8:01 AM): key removed; restore only with his explicit approval
           ODDSPAPI_FREE_KEY: ${{ secrets.ODDSPAPI_FREE_KEY }}
         run: python -u ncaab_fx_recover.py
       - name: Commit the fixture store only

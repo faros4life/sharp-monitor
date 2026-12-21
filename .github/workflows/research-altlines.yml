@@ -23,7 +23,7 @@ jobs:
       - run: pip install -q boto3 cryptography
       - run: python3 -u research_altlines.py
         env:
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          ODDS_API_KEY: ""   # PAID DATA OFF (Peter, Dec 21 8:01 AM): key removed; restore only with his explicit approval
           R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}

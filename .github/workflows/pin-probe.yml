@@ -22,7 +22,7 @@ jobs:
             clv/markets.json
       - run: python3 -u pin_probe.py
         env:
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          ODDS_API_KEY: ""   # PAID DATA OFF (Peter, Dec 21 8:01 AM): key removed; restore only with his explicit approval
       - run: python3 -u pin_probe3.py
         env:
-          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          ODDSPAPI_KEY: ""   # PAID DATA OFF (Peter, Dec 21 8:01 AM): key removed; restore only with his explicit approval

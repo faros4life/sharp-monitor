@@ -29,7 +29,7 @@ jobs:
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
-          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          ODDSPAPI_KEY: ""   # PAID DATA OFF (Peter, Dec 21 8:01 AM): key removed; restore only with his explicit approval
           # Nov 6: required by the fixture-cache reuse in the script; without it the
           # decrypt fails and /fixtures is re-bought silently every run.
           TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}

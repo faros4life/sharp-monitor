@@ -58,7 +58,7 @@ jobs:
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
           # required: without it the fixture cache cannot be decrypted and the run stops
           TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
-          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          ODDSPAPI_KEY: ""   # PAID DATA OFF (Peter, Dec 21 8:01 AM): key removed; restore only with his explicit approval
           ODDSPAPI_FREE_KEY: ${{ secrets.ODDSPAPI_FREE_KEY }}
           CLV_FROM: ${{ inputs.from }}
           CLV_QUOTE_MAX_AGE_S: ${{ inputs.quote_max_age_s }}

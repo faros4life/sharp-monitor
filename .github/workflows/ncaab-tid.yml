@@ -29,7 +29,7 @@ jobs:
       - name: One tournament-list call (selects nothing)
         env:
           TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
-          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          ODDSPAPI_KEY: ""   # PAID DATA OFF (Peter, Dec 21 8:01 AM): key removed; restore only with his explicit approval
         run: python -u ncaab_tid.py
       - name: Prove nothing outside the credit gate changed
         run: |

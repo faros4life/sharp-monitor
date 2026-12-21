@@ -61,7 +61,7 @@ jobs:
       - name: Recover (counts only)
         env:
           TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          ODDS_API_KEY: ""   # PAID DATA OFF (Peter, Dec 21 8:01 AM): key removed; restore only with his explicit approval
           TOA_BUDGET: ${{ inputs.budget }}
           TOA_DRY: ${{ inputs.dry }}
           CROSS_MAX_CREDITS: "10000"

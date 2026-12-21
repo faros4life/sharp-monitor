@@ -29,7 +29,7 @@ jobs:
           python-version: "3.12"
       - name: Confirm-book probe (read-only, ~6 billable calls)
         env:
-          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          ODDSPAPI_KEY: ""   # PAID DATA OFF (Peter, Dec 21 8:01 AM): key removed; restore only with his explicit approval
           SKIP_CATALOG: ${{ inputs.skip_catalog }}
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}

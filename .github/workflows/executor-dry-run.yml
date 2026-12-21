@@ -118,10 +118,10 @@ jobs:
           PMUS_KEY_ID: ${{ secrets.PMUS_KEY_ID }}                   # positions only (GET)
           PMUS_SECRET_KEY: ${{ secrets.PMUS_SECRET_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}                     # phone alert when a bet is held (positions unreadable)
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}                 # Nov 3: Pinnacle price check at each live order (read only)
+          ODDS_API_KEY: ""   # PAID DATA OFF (Peter, Dec 21 8:01 AM): key removed; restore only with his explicit approval                 # Nov 3: Pinnacle price check at each live order (read only)
           LINE_VALUE_PIN_READ: ${{ github.event.inputs.pin_read }}  # Nov 12: manual dispatch only; empty on schedule
           LINE_VALUE_MODE: ${{ vars.LINE_VALUE_MODE }}              # Nov 12: 'live' activates the replacement; unset/'shadow' = legacy decides
-          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}               # Nov 4: Lane 2 reads Pinnacle's LIMIT at decision time (dry run only)
+          ODDSPAPI_KEY: ""   # PAID DATA OFF (Peter, Dec 21 8:01 AM): key removed; restore only with his explicit approval               # Nov 4: Lane 2 reads Pinnacle's LIMIT at decision time (dry run only)
           # EXEC_UNIT is deliberately a literal, not a repo variable: Lane 1's unit is Peter's
           # standing rule ("If + money we bet 300"), not a knob. The literal MUST equal the code
           # default or the same unit means two things depending on how the job is started.

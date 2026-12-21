@@ -14,5 +14,5 @@ jobs:
           sparse-checkout: pinnodds_probe.py
       - run: python3 -u pinnodds_probe.py
         env:
-          PINNODDS_KEY: ${{ secrets.PINNODDS_KEY }}
+          PINNODDS_KEY: ""   # PAID DATA OFF (Peter, Dec 21 8:01 AM): key removed; restore only with his explicit approval
           SIDS: "3,4"

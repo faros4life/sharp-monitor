@@ -106,7 +106,7 @@ jobs:
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
-          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          ODDSPAPI_KEY: ""   # PAID DATA OFF (Peter, Dec 21 8:01 AM): key removed; restore only with his explicit approval
           XC_DAYS: ${{ inputs.days || '45' }}
           XC_CACHE_ONLY: ${{ inputs.cache_only || '1' }}
           # Nov 27 (Peter): both reports pinned to the SAME ET day, so their strategy-level figures

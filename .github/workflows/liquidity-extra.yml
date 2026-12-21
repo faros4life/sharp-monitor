@@ -59,7 +59,7 @@ jobs:
           LIQ_EXTRA_SEC: "150"
           LIQ_PRIMARY_MIN: ${{ vars.LIQ_PRIMARY_MIN }}
           LIQ_SECOND_MIN: ${{ vars.LIQ_SECOND_MIN }}
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}   # read-only sportsbook prices at alert time (MLB/NCAAB only)
+          ODDS_API_KEY: ""   # PAID DATA OFF (Peter, Dec 21 8:01 AM): key removed; restore only with his explicit approval   # read-only sportsbook prices at alert time (MLB/NCAAB only)
           PROPHETX_ACCESS_KEY: ${{ secrets.PROPHETX_ACCESS_KEY }}   # read-only: login + markets, never orders
           PROPHETX_SECRET_KEY: ${{ secrets.PROPHETX_SECRET_KEY }}
           # ACCUMULATION (Peter, Dec 11 - APPROVED): keep a copy of the exchange reads this run already makes. Written
