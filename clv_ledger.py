@@ -38,12 +38,17 @@ import v2_overround as vo2
 import tracker_build as tb
 
 BASE = "https://api.oddspapi.io/v4"
-KEY = (os.environ.get("ODDSPAPI_KEY") or "").strip()
+PAID_KEY = (os.environ.get("ODDSPAPI_KEY") or "").strip()
 FREE_KEY = (os.environ.get("ODDSPAPI_FREE_KEY") or "").strip()   # Nov 3: free-account key, history only
+# Dec 21 (Peter: paid data off, then "make sure score card is updated we can use free keys"): with no paid key the ledger
+# runs on the FREE account alone - its billable calls (/fixtures) count against the free plan's own monthly allowance
+# ($0), under their own counter and a 150 cap (the Nov 4 free-plan setting), with a 24 h fixture cooldown per league.
+FREE_ONLY = bool(FREE_KEY and not PAID_KEY)
+KEY = PAID_KEY or FREE_KEY
 STATE = "clv/state.enc"
 MKFILE = "clv/markets.json"
 ET = tb.ET
-CAP = int(os.environ.get("CLV_MONTH_CAP", "") or "1000")   # Nov 4: paid plan has 5,000 a month (was 150 for the 250 free plan)
+CAP = int(os.environ.get("CLV_FREE_MONTH_CAP" if FREE_ONLY else "CLV_MONTH_CAP", "") or ("150" if FREE_ONLY else "1000"))   # Nov 4: paid plan has 5,000 a month (was 150 for the 250 free plan)
 # Nov 5 (Peter, approved): these two WERE independent constants - the fixture cache pruned at 12 days while the fixture
 # FETCH window floored at 14. 12 inside 14 meant the cache deleted fixtures the fetcher still considered in range, so a
 # bet older than ~12 days could neither find a cached fixture nor fetch one (the max() below moves the window off the
@@ -124,7 +129,10 @@ def api(path, billable, apikey=None, **params):
     # billable=True, and free ones (/account, /historical-odds) bypass it untouched. In shadow mode
     # take() always returns True and only records what it would have refused, so this blocks
     # nothing until ODDSPAPI_GATE=enforce. Fail closed: a False is a refusal, not a retry.
-    if billable and not cg.take(1, purpose=path.lstrip("/"), path=path):
+    if billable and FREE_ONLY and path != "/fixtures":
+        # free-only: the free allowance is kept for the CLV ledger's fixture lookups; no other billable read may use it
+        raise GateRefused(f"free-key mode: {path} refused (only /fixtures may use the free allowance)")
+    if billable and not FREE_ONLY and not cg.take(1, purpose=path.lstrip("/"), path=path):   # the gate meters PAID credits
         raise GateRefused(f"credit gate refused {path}: no budget left this period")
     if path != "/historical-odds":
         return _api(path, billable, k, params)
@@ -205,6 +213,8 @@ def used_this_period(st, now):
     read, never deleted or rewritten."""
     b = st.setdefault("billable", {})
     k = month_key(now)
+    if FREE_ONLY:   # the free account's allowance is its own counter - never mixed with the paid plan's
+        return b.get("free:" + k, 0)
     if k in b:
         return b[k]
     legacy = b.get(now.strftime("%Y-%m"))
@@ -220,6 +230,9 @@ def bill(st, now, n=1):
     carried-forward usage is preserved rather than restarting at n."""
     b = st.setdefault("billable", {})
     k = month_key(now)
+    if FREE_ONLY:
+        b["free:" + k] = b.get("free:" + k, 0) + n
+        return
     if k not in b:
         b[k] = b.get(now.strftime("%Y-%m"), 0)
     b[k] = b[k] + n
@@ -545,7 +558,7 @@ def refresh_fixtures(st, now, lg, lo, hi, allow_extra=False):
     last = tp((st.get("fx_last") or {}).get(lg))
     day = now.astimezone(ET).strftime("%Y-%m-%d")
     extra = False
-    if last and now - last < timedelta(hours=6):
+    if last and now - last < timedelta(hours=24 if FREE_ONLY else 6):
         if not allow_extra:
             FX_LOG.append(f"{lg}: no call - 6h cooldown ({(now - last).total_seconds() / 3600:.1f}h ago), "
                           f"no pending game past the cache")
@@ -2193,7 +2206,7 @@ def main():
     SIDE_LOG[f"evidence: venue links {len(SIDE_EV[0])}, ledger orders {len(SIDE_EV[1])}"] += 1
     now = datetime.now(timezone.utc)
     if not KEY or not tb.PASS:
-        print("CLV ledger: ODDSPAPI_KEY or TRACKER_PASSPHRASE not set; skipped")
+        print("CLV ledger: no OddsPapi key (paid or free) or TRACKER_PASSPHRASE not set; skipped")
         return
     try:
         st = tb.dec(json.load(open(STATE)))
