@@ -1,25 +1,25 @@
-# Paper splits (updated 2026-12-21T00:54:56Z)
+# Paper splits (updated 2026-12-21T01:05:41Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
 | Split | Type | Start | W-L-P | Units | u/play | True close % | Status |
 |---|---|---|---|---|---|---|---|
 | Phase-1 live filter (paper view) | a-priori | 2026-10-26 | 47-51-0 | -10.48 | -0.107 | -2.32 | CLOSED |
-| Phase-1 control group | control | 2026-10-26 | 132-85-2 | +27.72 | +0.127 | -1.40 | OPEN |
-| Hard Rock-priced, routed | a-priori | 2026-10-26 | 150-140-0 | -6.18 | -0.021 | -0.98 | OPEN |
-| Fade Hard Rock-priced | scan | 2026-10-26 | 150-140-0 | -8.17 | -0.028 | -0.98 | CLOSED |
+| Phase-1 control group | control | 2026-10-26 | 132-84-2 | +28.72 | +0.132 | -1.37 | OPEN |
+| Hard Rock-priced, routed | a-priori | 2026-10-26 | 149-140-0 | -7.09 | -0.025 | -0.97 | OPEN |
+| Fade Hard Rock-priced | scan | 2026-10-26 | 149-140-0 | -7.17 | -0.025 | -0.97 | CLOSED |
 | PM-global-priced, routed | a-priori | 2026-10-26 | 0-0-0 | +0.00 |  |  | OPEN |
 | Unders only | scan | 2026-10-26 | 154-136-4 | -0.38 | -0.001 | -0.94 | OPEN |
-| Combined filter | scan | 2026-10-26 | 172-171-4 | -19.75 | -0.057 | -1.81 | OPEN |
-| Priced -125 or worse | scan | 2026-10-26 | 28-30-1 | -8.05 | -0.136 | -3.02 | CLOSED |
-| College basketball | scan | 2026-10-26 | 906-794-0 | +3.01 | +0.002 | -1.26 | OPEN |
+| Combined filter | scan | 2026-10-26 | 172-170-4 | -18.75 | -0.054 | -1.79 | OPEN |
+| Priced -125 or worse | scan | 2026-10-26 | 28-29-1 | -7.05 | -0.122 | -2.96 | CLOSED |
+| College basketball | scan | 2026-10-26 | 903-790-0 | +4.28 | +0.003 | -1.25 | OPEN |
 | Fade alerts sent 12-24h out | scan | 2026-10-26 | 121-103-0 | -14.03 | -0.063 | -1.00 | CLOSED |
 | Tier 2 core (paper) | tier | 2026-10-27 | 34-29-0 | +0.12 | +0.002 | -3.00 | CLOSED |
 | Evening sends, ex-Hard Rock | scan | 2026-10-26 | 38-27-0 | +5.82 | +0.090 | -1.67 | OPEN |
-| Muted midday (11 AM-2 PM ET) | scan | 2026-10-26 | 232-208-0 | -1.69 | -0.004 | -0.68 | OPEN |
+| Muted midday (11 AM-2 PM ET) | scan | 2026-10-26 | 233-207-0 | +0.18 | +0.000 | -0.69 | OPEN |
 | Liquidity totals, no sharp agree | scan | 2026-10-22 | 474-460-0 | -5.14 | -0.006 |  | OPEN |
 | Liquidity vs sharp (oppose) | scan | 2026-10-22 | 377-319-0 | +5.44 | +0.008 |  | CLOSED |
-| Liquidity spreads | scan | 2026-10-22 | 941-892-0 | -53.75 | -0.029 |  | CLOSED (by decision, 2026-10-27) |
+| Liquidity spreads | scan | 2026-10-22 | 942-892-0 | -53.30 | -0.029 |  | CLOSED (by decision, 2026-10-27) |
 | Liquidity overnight (12-5 AM ET) | scan | 2026-10-26 | 315-213-2 | -5.23 | -0.010 |  | CLOSED |
 | Liquidity evening (5-8 PM ET) | scan | 2026-10-26 | 563-480-0 | -36.62 | -0.035 |  | CLOSED |
 | NBA liquidity totals (lane) | scan | 2026-10-28 | 176-152-0 | +17.53 | +0.053 |  | OPEN |
@@ -32,19 +32,19 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 | DOGS spreads only (paper) | scan | 2026-12-09 | 14-20-0 | -4.21 | -0.124 |  | CLOSED |
 | Liquidity overs $25-50k (paper) | scan | 2026-12-09 | 22-21-0 | +0.37 | +0.009 |  | CLOSED |
 
-**All-history reference (every resulted play in the feed, not forward; read only):** Tier 2 core (paper) 34-29-0, +0.12u (+0.002/play); Evening sends, ex-Hard Rock 38-27-0, +5.82u (+0.090/play); Muted midday (11 AM-2 PM ET) 232-208-0, -1.69u (-0.004/play); Liquidity overnight (12-5 AM ET) 350-234-2, -0.62u (-0.001/play); Liquidity evening (5-8 PM ET) 611-537-0, -60.97u (-0.053/play)
+**All-history reference (every resulted play in the feed, not forward; read only):** Tier 2 core (paper) 34-29-0, +0.12u (+0.002/play); Evening sends, ex-Hard Rock 38-27-0, +5.82u (+0.090/play); Muted midday (11 AM-2 PM ET) 233-207-0, +0.18u (+0.000/play); Liquidity overnight (12-5 AM ET) 350-234-2, -0.62u (-0.001/play); Liquidity evening (5-8 PM ET) 611-537-0, -60.97u (-0.053/play)
 
 **Muted midday (11 AM-2 PM ET): breakdowns** (resulted plays only)
 
 | Cut | Group | Forward | All history |
 |---|---|---|---|
-| Book | hardrockbet | 130-102-0, +13.62u (+0.059/play), n=232 | 130-102-0, +13.62u (+0.059/play), n=232 |
-| Book | novig | 44-38-0, +3.41u (+0.042/play), n=82 | 44-38-0, +3.41u (+0.042/play), n=82 |
+| Book | hardrockbet | 131-102-0, +14.49u (+0.062/play), n=233 | 131-102-0, +14.49u (+0.062/play), n=233 |
+| Book | novig | 44-37-0, +4.41u (+0.054/play), n=81 | 44-37-0, +4.41u (+0.054/play), n=81 |
 | Book | kalshi | 22-25-0, -7.02u (-0.149/play), n=47 | 22-25-0, -7.02u (-0.149/play), n=47 |
 | Book | prophetx | 36-43-0, -11.70u (-0.148/play), n=79 | 36-43-0, -11.70u (-0.148/play), n=79 |
-| Market | total over | 46-39-0, +2.10u (+0.025/play), n=85 | 46-39-0, +2.10u (+0.025/play), n=85 |
+| Market | total over | 47-39-0, +2.97u (+0.035/play), n=86 | 47-39-0, +2.97u (+0.035/play), n=86 |
 | Market | spread | 120-106-0, -0.17u (-0.001/play), n=226 | 120-106-0, -0.17u (-0.001/play), n=226 |
-| Market | total under | 66-63-0, -3.62u (-0.028/play), n=129 | 66-63-0, -3.62u (-0.028/play), n=129 |
+| Market | total under | 66-62-0, -2.62u (-0.020/play), n=128 | 66-62-0, -2.62u (-0.020/play), n=128 |
 
 **Closed by decision:** Liquidity spreads: Closed by Peter, Oct 27, on Muse's complete-log read: 191 resulted, -32.15u (-0.17/play), negative in every time block and every lead window.
 
