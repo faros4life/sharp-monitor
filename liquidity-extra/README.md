@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 21, 8:10 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 15.
+Updated Mon Dec 21, 8:20 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 16.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 21 8:20AM | NCAAB | Eastern Kentucky vs Air Force | moneyline: Air Force | kalshi | $39k | -223 |  |  | +0.0c |  | pending |
 | Dec 21 2:40AM | NCAAB | Queens University vs West Georgia | moneyline: Queens University | kalshi | $146k | -300 |  |  | -6.0c |  | pending |
 | Dec 21 2:40AM | NCAAB | Merrimack vs Maine | moneyline: Merrimack | kalshi | $136k | -257 |  |  | -1.0c |  | pending |
 | Dec 21 2:30AM | NCAAB | Bucknell vs Hofstra | moneyline: Hofstra | kalshi | $26k | -257 |  |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 11 5:20PM | NCAAB | Grand Canyon vs Memphis | moneyline: Memphis | kalshi | $44k | -127 | ✅ novig,prophetx |  | -1.0c |  | L |
 | Dec 11 11:50AM | NCAAB | Denver vs UTSA: Point Total | total: NOT Over 144.5 points | kalshi | $29k | +104 |  |  | +0.0c |  | L |
 | Dec 11 11:20AM | NCAAB | Denver vs UTSA: Point Total | total: Over 144.5 points | kalshi | $56k | -113 |  |  | -1.0c |  | W |
-| Dec 11 9:40AM | NCAAB | Denver vs UTSA | moneyline: UTSA | kalshi | $34k | -122 |  | ❌ | -4.0c | yes | L |
