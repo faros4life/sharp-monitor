@@ -149,6 +149,15 @@ near = iso(NOW + timedelta(hours=3))
 json.dump([al("novig", TN, 1, 3.5, 30e3, 20, start=near), al("kalshi", TK, 0, 3.5, 60e3, 10, start=near)], open(f.name, "w"))
 ok("a TWIN whose money came 3h before kickoff is logged but NOT sent", tw.main(f.name) == 0 and not sent
    and next(iter(store[tw.FIRED].values()))["push_band"] is False)
+
+# Dec 21: old fired-log rows (no date, Kalshi team spellings) still count as the earlier TWIN on the game
+old = {"alert_utc": "2026-12-20T08:50:23Z", "start_utc": "2026-12-20T21:25:00Z", "game": "Dallas Cowboys @ Los Angeles Rams",
+       "teams": ["Dallas Cowboys", "Los Angeles Rams"], "game_key": "x"}
+fx = tw.rec_fixture(old)
+ok("old row gets its date from start (ET)", fx["date"] == "2026-12-20")
+ok("old row matches the Kalshi-spelled game", tw.same_fixture(fx, {"date": "2026-12-20", "teams": ["Dallas", "Los Angeles R"]}))
+skip = {"alert_utc": "2026-12-20T04:36:39Z", "start_utc": "2026-12-20T21:25:00Z", "game": "Denver Broncos @ Las Vegas Raiders"}
+ok("old skip row with no teams parses them from the game", tw.same_fixture(tw.rec_fixture(skip), {"date": "2026-12-20", "teams": ["Denver", "Las Vegas"]}))
 os.unlink(f.name)
 
 print(f"{P} passed, {F} failed")

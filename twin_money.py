@@ -160,6 +160,16 @@ def same_fixture(a, b):
                              {"league": LEAGUE, "date": b["date"], "teams": list(b["teams"])}))
 
 
+def rec_fixture(v):
+    """{date, teams} of a fired-log row, tolerating rows written before Dec 20 evening (no date; skip rows had no teams)."""
+    date = v.get("date")
+    if not date and v.get("start_utc"):
+        st = ts(v["start_utc"])
+        date = datetime.fromtimestamp(st, lm.ET).date().isoformat() if st else None
+    teams = v.get("teams") or (list(lm.split_teams(v.get("game") or "") or []) or None)
+    return {"date": date, "teams": teams}
+
+
 def first_per_game(comps):
     """The earliest-completed TWIN on each game (same_fixture), in completion order."""
     out = []
@@ -327,10 +337,16 @@ def main(path=None):
             continue
         a = c["at"]
         gk = game_key(c)
-        earlier = sorted((v for v in fired.values() if v.get("alert_utc") and
-                          (v.get("game_key") == gk or (v.get("teams") and same_fixture(
-                              {"date": v.get("date"), "teams": v.get("teams")}, c["rep"])))),
+        earlier = sorted((v for v in fired.values() if v.get("alert_utc") and v["alert_utc"] < a["alerted_utc"] and
+                          (v.get("game_key") == gk or same_fixture(rec_fixture(v), c["rep"]))),
                          key=lambda v: v["alert_utc"])
+        # Dec 21: the replay's own rule decides "first on the game" - the earliest completion among ALL completions
+        # still in the alert window, not only those the log happens to hold (the Dec 20 log was rebuilt mid-day and its
+        # older rows had no date, so Cowboys +3.5, Colts/Titans Over and Broncos/Raiders Under were sent as "1st TWIN"
+        # although an earlier TWIN existed on each game).
+        prior = [o for o in comps if o is not c and o["at"]["alerted_utc"] < a["alerted_utc"] and same_fixture(o["rep"], c["rep"])]
+        if prior and not earlier:
+            earlier = [{"alert_utc": o["at"]["alerted_utc"], "game": o["at"].get("game")} for o in prior]
         c["ordinal"] = len(earlier) + 1
         c["first_of_game"] = earlier[0] if earlier else None
         fresh = now_s - ts(a["alerted_utc"]) <= FRESH_S
