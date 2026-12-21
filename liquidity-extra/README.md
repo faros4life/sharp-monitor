@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 21, 2:24 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 18.
+Updated Mon Dec 21, 2:30 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 18.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -12,7 +12,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 21 2:10PM | NCAAB | UNC Asheville vs UAB | moneyline: UAB | kalshi | $112k | -525 |  |  | +0.0c |  | pending |
 | Dec 21 9:30AM | NCAAB | New Orleans vs Incarnate Word | moneyline: Incarnate Word | kalshi | $29k | -117 |  |  | +3.0c | yes | W |
-| Dec 21 9:30AM | NCAAB | SIU Edwardsville vs Kansas City | moneyline: Kansas City | kalshi | $29k | -156 |  |  | +1.0c |  | pending |
+| Dec 21 9:30AM | NCAAB | SIU Edwardsville vs Kansas City | moneyline: Kansas City | kalshi | $29k | -156 |  |  | +0.0c |  | pending |
 | Dec 21 8:20AM | NCAAB | Eastern Kentucky vs Air Force | moneyline: Air Force | kalshi | $39k | -223 |  |  | +2.0c |  | pending |
 | Dec 21 2:40AM | NCAAB | Queens University vs West Georgia | moneyline: Queens University | kalshi | $146k | -300 |  |  | -6.0c |  | pending |
 | Dec 21 2:40AM | NCAAB | Merrimack vs Maine | moneyline: Merrimack | kalshi | $136k | -257 |  |  | -1.0c | yes | pending |
