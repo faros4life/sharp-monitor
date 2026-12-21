@@ -83,7 +83,7 @@ jobs:
           fi
       - name: Log sightings (read-only)
         env:
-          ODDS_API_KEY: ""   # PAID DATA OFF (Peter, Dec 21 8:01 AM): key removed; restore only with his explicit approval               # free /events + Pinnacle read; floor keeps sharp-monitor credits
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}               # free /events + Pinnacle read; floor keeps sharp-monitor credits
           PROPHETX_ACCESS_KEY: ${{ secrets.PROPHETX_ACCESS_KEY }}  # read-only: login + markets, never orders
           PROPHETX_SECRET_KEY: ${{ secrets.PROPHETX_SECRET_KEY }}
           EV_BOOKS: ${{ vars.EV_BOOKS }}   # optional off switch, e.g. kalshi,novig,polymarket_us (drops ProphetX)

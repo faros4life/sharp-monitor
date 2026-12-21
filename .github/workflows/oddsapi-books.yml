@@ -21,7 +21,7 @@ jobs:
           python-version: "3.12"
       - name: Odds API book availability (ONE request)
         env:
-          ODDS_API_KEY: ""   # PAID DATA OFF (Peter, Dec 21 8:01 AM): key removed; restore only with his explicit approval
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}

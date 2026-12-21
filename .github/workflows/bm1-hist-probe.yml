@@ -14,4 +14,4 @@ jobs:
           sparse-checkout: bm1_hist_probe.py
       - run: python3 -u bm1_hist_probe.py
         env:
-          ODDS_API_KEY: ""   # PAID DATA OFF (Peter, Dec 21 8:01 AM): key removed; restore only with his explicit approval
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}

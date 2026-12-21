@@ -9,9 +9,12 @@ def ok(n, c):
     global P, F
     if c: P += 1
     else: F += 1; print("FAIL", n)
-ok("PAID_DATA_OFF committed", os.path.exists(os.path.join(ROOT, "PAID_DATA_OFF")))
+# Dec 21 2:42 PM: The Odds API restored for Lane 1 paper tracking (Peter) - the repo file is gone; the switch itself is
+# still tested with a temporary flag file.
+import tempfile
+_pf = tempfile.NamedTemporaryFile(delete=False, dir=os.environ.get("TMPDIR") or None); _pf.close()
 ok("TELEGRAM_OFF committed", os.path.exists(os.path.join(ROOT, "TELEGRAM_OFF")))
-os.environ["PAID_DATA_FLAG"] = os.path.join(ROOT, "PAID_DATA_OFF")
+os.environ["PAID_DATA_FLAG"] = _pf.name
 os.environ["TELEGRAM_OFF_FLAG"] = os.path.join(ROOT, "TELEGRAM_OFF")
 os.environ.update(TELEGRAM_BOT_TOKEN="t", TELEGRAM_CHAT_ID="c")
 import paid_data
