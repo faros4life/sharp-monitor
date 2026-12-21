@@ -30,6 +30,7 @@ LEAGUES = set(SPORT_ID)
 FRESH_MIN = 20          # Dec 14 (stale-feed guard): a line with no tick in 20 min is NOT served - a frozen feed must read as missing, never as a live price
 CACHE_S = 45            # one fetch per fixture per 45 s, however many readers ask
 STATS = collections.Counter()
+LAST_ERR = [None]
 _cache = {}
 _fx = None
 _mk = None
@@ -153,6 +154,7 @@ def _fetch(fid, req):
                 time.sleep(min(4.0, float(w.group(1)) + 0.5 if w else 3.0))
                 continue
             STATS[f"http {e.code}"] += 1
+            LAST_ERR[0] = f"http {e.code}: {body[:160]}"   # provider's own error text, for the log
             return None
         except Exception as e:
             STATS[type(e).__name__] += 1
