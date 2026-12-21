@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 20, 8:10 PM ET. This run: 0 new, 0 not confirmed, 3 pending. Open alerts: 63.
+Updated Sun Dec 20, 8:16 PM ET. This run: 3 new, 0 not confirmed, 0 pending. Open alerts: 66.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,10 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 20 7:34PM | NFL | Detroit vs Minnesota: Total Points | total: Over 46.5 points | kalshi | $279k | -108 | ✅ novig | ✅ | +0.0c |  | pending |
+| Dec 20 8:16PM | NBA | Phoenix vs Minnesota | moneyline: Minnesota | kalshi | $47k | -270 |  |  | +0.0c |  | pending |
+| Dec 20 8:16PM | NBA | New York vs Cleveland | moneyline: Cleveland | kalshi | $37k | -117 | ✅ novig |  | +0.0c |  | pending |
+| Dec 20 8:16PM | NBA | Milwaukee vs San Antonio | moneyline: San Antonio | kalshi | $60k | -567 |  |  | +0.0c |  | pending |
+| Dec 20 7:34PM | NFL | Detroit vs Minnesota: Total Points | total: Over 46.5 points | kalshi | $279k | -108 | ✅ novig | ✅ | +1.0c |  | pending |
 | Dec 20 7:34PM | NBA | Golden State vs Milwaukee: Total Points | total: Over 233.5 points | kalshi | $44k | -104 |  | ✅ | +2.0c | yes | pending |
 | Dec 20 7:23PM | NBA | Detroit vs Boston: Total Points | total: NOT Over 214.5 points | kalshi | $27k | -100 |  |  | -1.0c |  | pending |
 | Dec 20 7:23PM | NBA | Sacramento vs Orlando | moneyline: Orlando | kalshi | $55k | -400 | ✅ novig |  | +0.0c | yes | pending |
@@ -47,7 +50,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 20 11:25AM | NFL | Indianapolis vs Tennessee: Total Points | total: Over 46.5 points | kalshi | $98k | -104 | ✅ novig,prophetx | ❌ | +3.0c | yes | L |
 | Dec 20 11:20AM | NFL | New York J vs Arizona: Spread | spread: NOT New York J wins by over 4.5 points | kalshi | $111k | -104 |  |  | +0.0c |  | L |
 | Dec 20 11:20AM | NHL | Philadelphia vs Boston | moneyline: Boston | kalshi | $80k | -100 | ✅ novig |  | +2.0c |  | L |
-| Dec 20 11:10AM | NFL | Detroit vs Minnesota: Spread | spread: NOT Minnesota wins by over 3.5 points | kalshi | $345k | +108 | ✅ novig |  | +1.0c |  | pending |
+| Dec 20 11:10AM | NFL | Detroit vs Minnesota: Spread | spread: NOT Minnesota wins by over 3.5 points | kalshi | $345k | +108 | ✅ novig |  | +1.0c | yes | pending |
 | Dec 20 11:01AM | NHL | Philadelphia vs Boston: Total Goals | total: Over 6.5 goals scored | kalshi | $56k | +117 | ✅ novig,prophetx |  | +4.0c |  | L |
 | Dec 20 10:56AM | NFL | Cleveland vs New York G: Spread | spread: New York G wins by over 2.5 points | kalshi | $288k | -108 | ✅ novig |  | +0.0c | yes | W |
 | Dec 20 10:41AM | NHL | Seattle vs Colorado: Spread | spread: Colorado wins by over 1.5 goals | kalshi | $33k | -117 | ✅ novig |  | +4.0c | yes | pending |
@@ -207,6 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 19 7:45AM | NBA | Chicago vs Dallas: Spread | spread: NOT Dallas wins by over 5.5 points | kalshi | $37k | -100 |  |  | +0.0c | yes | L |
 | Dec 19 7:32AM | NFL | New Orleans vs Tampa Bay | moneyline: Tampa Bay | kalshi | $685k | -270 | ✅ prophetx |  | +0.0c |  | L |
 | Dec 19 7:05AM | NHL | Utah vs Edmonton | moneyline: Utah | kalshi | $46k | +108 |  |  | -2.0c |  | L |
-| Dec 19 7:05AM | NHL | Los Angeles vs Columbus | moneyline: Los Angeles | kalshi | $42k | -100 | ✅ novig |  | +5.0c |  | L |
-| Dec 19 7:00AM | NCAAF | South Dakota @ South Dakota State | moneyline: SDKST (0) | novig | $31k | -400 |  |  | +0.0c |  | L |
-| Dec 19 6:55AM | NFL | Baltimore Ravens @ Pittsburgh Steelers | spread: BAL +2.5 (-2.5) | novig | $26k | +102 |  |  | +0.0c |  | W |
