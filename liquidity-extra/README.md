@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 20, 9:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 11.
+Updated Sun Dec 20, 9:10 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 10.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 924-517 (-30.64u flat) | rule met: 258-149
+**Record:** 925-517 (-30.42u flat) | rule met: 258-149
 
-**Fade (paper, betting against the print):** 492-889 (+35.26u flat, after fees)
+**Fade (paper, betting against the print):** 492-890 (+34.26u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -20,7 +20,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 20 3:50AM | NCAAB | North Dakota vs Montana St. | moneyline: Montana St. | kalshi | $166k | -525 |  |  | +0.0c |  | W |
 | Dec 20 3:50AM | NCAAB | Northern Kentucky vs Harvard | moneyline: Harvard | kalshi | $119k | -270 |  |  | +1.0c |  | L |
 | Dec 20 3:50AM | NCAAB | Loyola Chicago vs Nevada | moneyline: Nevada | kalshi | $148k | -335 |  |  | -4.0c |  | pending |
-| Dec 20 3:50AM | NCAAB | Kent St. vs Omaha | moneyline: Kent St. | kalshi | $161k | -456 |  |  | +0.0c |  | pending |
+| Dec 20 3:50AM | NCAAB | Kent St. vs Omaha | moneyline: Kent St. | kalshi | $161k | -456 |  |  | +0.0c |  | W |
 | Dec 20 3:50AM | NCAAB | Howard vs UTEP | moneyline: UTEP | kalshi | $147k | -317 |  |  | -4.0c |  | pending |
 | Dec 20 3:50AM | NCAAB | Bethune-Cookman vs North Texas | moneyline: North Texas | kalshi | $161k | -525 |  |  | -1.0c |  | L |
 | Dec 20 3:40AM | NCAAB | Lehigh vs Florida International | moneyline: Florida International | kalshi | $154k | -488 |  |  | +1.0c |  | W |
