@@ -48,7 +48,7 @@ ST = NOW + 3 * 3600
 iso = lambda t: datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 ev = {"title": "Jacksonville at Houston"}
 mk = {"ticker": "KXNFLSPREAD-26DEC20JAXHOU-HOU3", "yes_sub_title": "Houston wins by over 3.5 points", "floor_strike": 3.5,
-      "occurrence_datetime": iso(ST)}
+      "occurrence_datetime": iso(ST + 3 * 3600)}   # Kalshi lists the start + 3h (measured Dec 21)
 tr = [{"trade_id": "a", "taker_side": "no", "count": 12000, "no_price_dollars": "0.49", "created_time": iso(NOW - 600)},    # $5,880 JAX +3.5
       {"trade_id": "b", "taker_side": "no", "count": 20000, "no_price_dollars": "0.50", "created_time": iso(NOW - 300)},    # later, same side
       {"trade_id": "c", "taker_side": "yes", "count": 5000, "yes_price_dollars": "0.51", "created_time": iso(NOW - 200)},   # HOU, $2,550 < floor
