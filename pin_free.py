@@ -121,6 +121,15 @@ def main():
     todo = sorted(((fid, f) for fid, f in st["fixtures"].items() if f.get("lg") in pb.LEAGUES
                    and now < (tp(f.get("start")) or now) <= now + timedelta(hours=AHEAD_H)),
                   key=lambda x: x[1]["start"])
+    # which Pinnacle slug does the free account serve? (Nov 3: "pinnacle"; the paid plan's is "pinnacle+30")
+    if todo and not os.environ.get("PIN_FREE_BOOK"):
+        for slug in ("pinnacle", "pinnacle+30"):
+            pb.BOOK = slug
+            pb._cache.clear()
+            calls["odds"] += 1
+            if pb.fetch(todo[0][0]) is not None:
+                break
+            print(f"slug {slug}: {pb.LAST_ERR[0]}")
     t0 = time.time()
     for fid, f in todo:
         lt = tp(got.get(fid))
@@ -141,7 +150,7 @@ def main():
     ok = registry.put_json(OUT, doc, message="free pinnacle screen") and registry.put_json(STATE, st, message="free pinnacle state")
     print(f"pin-free: {len(todo)} games in the next {AHEAD_H}h, {calls['odds']} free odds reads, "
           f"{calls['fixtures']} free-account fixture calls, {len(games)} games with Pinnacle lines; "
-          f"backup stats {dict(pb.STATS)}; write {'ok' if ok else 'FAILED'}")
+          f"slug {pb.BOOK}; backup stats {dict(pb.STATS)}; last error {pb.LAST_ERR[0]}; write {'ok' if ok else 'FAILED'}")
     return 0 if ok else 1
 
 
