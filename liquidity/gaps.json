@@ -2,36 +2,6 @@
  "note": "PAPER ONLY (Oct 25; persistence added Oct 26): opposite sides of the same game/market/line on two different exchanges whose combined cost after fees is under $1 (Kalshi/Novig/ProphetX; Polymarket here is the global book, excluded). edge_pct = locked profit per $ staked at first sight; max/last_edge_pct while open. size_est = smaller leg's near-price depth (UPPER BOUND). first/last_seen_utc, scans_seen, lifetime_min = how long the gap stayed open (scan-interval resolution; a 1-scan gap may be a feed artifact). scan_sec = seconds from run start to this save, the most the two legs' reads can be apart. Measurement only: never alerted, never bet.",
  "gaps": [
   {
-   "seen_utc": "2026-12-07T23:30:27Z",
-   "league": "NBA",
-   "game": "Golden State Warriors @ New Orleans Pelicans",
-   "market": "total",
-   "line": 234.5,
-   "edge_pct": 1.16,
-   "total_cost": 0.9885,
-   "size_est": 3846,
-   "legs": [
-    {
-     "book": "novig",
-     "side": "Under 234.5 (234.5)",
-     "price": 0.505,
-     "cost_after_fee": 0.505
-    },
-    {
-     "book": "prophetx",
-     "side": "over 234.5 (234.5)",
-     "price": 0.4785,
-     "cost_after_fee": 0.4835
-    }
-   ],
-   "first_seen_utc": "2026-12-07T23:30:27Z",
-   "last_seen_utc": "2026-12-07T23:30:27Z",
-   "scans_seen": 1,
-   "max_edge_pct": 1.16,
-   "scan_sec": 34,
-   "lifetime_min": 0
-  },
-  {
    "seen_utc": "2026-12-08T04:41:12Z",
    "league": "NBA",
    "game": "Boston Celtics @ Atlanta Hawks",
@@ -1047,6 +1017,36 @@
    "scans_seen": 1,
    "max_edge_pct": 1.16,
    "scan_sec": 103,
+   "lifetime_min": 0
+  },
+  {
+   "seen_utc": "2026-12-21T23:30:51Z",
+   "league": "NBA",
+   "game": "Sacramento vs Orlando: Total Points",
+   "market": "total",
+   "line": 220.5,
+   "edge_pct": 0.87,
+   "total_cost": 0.9914,
+   "size_est": 318,
+   "legs": [
+    {
+     "book": "kalshi",
+     "side": "Over 220.5 points",
+     "price": 0.43,
+     "cost_after_fee": 0.4472
+    },
+    {
+     "book": "prophetx",
+     "side": "under 220.5 (220.5)",
+     "price": 0.5392,
+     "cost_after_fee": 0.5442
+    }
+   ],
+   "first_seen_utc": "2026-12-21T23:30:51Z",
+   "last_seen_utc": "2026-12-21T23:30:51Z",
+   "scans_seen": 1,
+   "max_edge_pct": 0.87,
+   "scan_sec": 95,
    "lifetime_min": 0
   }
  ]
