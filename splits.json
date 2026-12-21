@@ -33,15 +33,15 @@
    "kill_bar": "none",
    "status": "OPEN",
    "closed_utc": null,
-   "plays": 224,
-   "resulted": 218,
-   "W": 133,
+   "plays": 223,
+   "resulted": 217,
+   "W": 132,
    "L": 83,
    "P": 2,
-   "units": 30.59,
-   "u_per_play": 0.14,
-   "true_close_value_pct": -1.32,
-   "true_close_n": 215
+   "units": 29.7,
+   "u_per_play": 0.137,
+   "true_close_value_pct": -1.33,
+   "true_close_n": 214
   },
   {
    "id": "hr_routed",
@@ -55,14 +55,14 @@
    "status": "OPEN",
    "closed_utc": null,
    "plays": 297,
-   "resulted": 289,
+   "resulted": 290,
    "W": 148,
-   "L": 141,
+   "L": 142,
    "P": 0,
-   "units": -9.0,
-   "u_per_play": -0.031,
-   "true_close_value_pct": -0.98,
-   "true_close_n": 281
+   "units": -10.0,
+   "u_per_play": -0.034,
+   "true_close_value_pct": -1.0,
+   "true_close_n": 282
   },
   {
    "id": "hr_fade",
@@ -76,14 +76,14 @@
    "status": "CLOSED",
    "closed_utc": "2026-11-01T03:35:12Z",
    "plays": 297,
-   "resulted": 289,
+   "resulted": 290,
    "W": 148,
-   "L": 141,
+   "L": 142,
    "P": 0,
-   "units": -5.09,
-   "u_per_play": -0.018,
-   "true_close_value_pct": -0.98,
-   "true_close_n": 281
+   "units": -4.14,
+   "u_per_play": -0.014,
+   "true_close_value_pct": -1.0,
+   "true_close_n": 282
   },
   {
    "id": "pmg_routed",
@@ -180,15 +180,15 @@
    "kill_bar": ">= 30 resulted at <= -0.1u/play -> CLOSED",
    "status": "OPEN",
    "closed_utc": null,
-   "plays": 1814,
-   "resulted": 1690,
+   "plays": 1813,
+   "resulted": 1691,
    "W": 901,
-   "L": 789,
+   "L": 790,
    "P": 0,
-   "units": 3.35,
-   "u_per_play": 0.002,
+   "units": 2.37,
+   "u_per_play": 0.001,
    "true_close_value_pct": -1.25,
-   "true_close_n": 1653
+   "true_close_n": 1654
   },
   {
    "id": "fade_1224",
@@ -794,7 +794,7 @@
  "prophetx_tripwire": {
   "rule": "next 30 forward ProphetX-priced plays at or below 0.00u/play = PAUSE LIVE and review early",
   "resulted": 30,
-  "u_per_play": -0.002,
+  "u_per_play": -0.003,
   "status": "PAUSE LIVE"
  },
  "gaps": {
@@ -816,5 +816,5 @@
   "liq_evening": 0
  },
  "resulted_rule": "resulted = result W, L or P with a unit value (pushes count as 0u); liquidity artifacts excluded; pending and ungraded plays do not count",
- "updated_utc": "2026-12-21T03:15:14Z"
+ "updated_utc": "2026-12-21T03:35:21Z"
 }
