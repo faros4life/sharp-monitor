@@ -1,0 +1,27 @@
+name: research-h2-probe
+# Dec 21: H2 stage 0 - data shapes only (R2 Kalshi season files, one Novig day). Counts and column names only.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: research-h2-probe
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q boto3
+      - run: python3 -u research_h2_probe.py
+        env:
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
