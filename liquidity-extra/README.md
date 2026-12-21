@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 21, 3:30 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 15.
+Updated Mon Dec 21, 3:40 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 15.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -14,7 +14,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 21 2:40AM | NCAAB | Merrimack vs Maine | moneyline: Merrimack | kalshi | $136k | -257 |  |  | +0.0c |  | pending |
 | Dec 21 2:30AM | NCAAB | Bucknell vs Hofstra | moneyline: Hofstra | kalshi | $26k | -257 |  |  | +0.0c |  | pending |
 | Dec 21 1:40AM | NCAAB | McNeese vs East Texas A&M | moneyline: McNeese | kalshi | $26k | -567 |  |  | +0.0c |  | pending |
-| Dec 21 1:30AM | NCAAB | Abilene Christian vs Florida Gulf Coast | moneyline: Florida Gulf Coast | kalshi | $27k | -213 |  |  | +0.0c |  | pending |
+| Dec 21 1:30AM | NCAAB | Abilene Christian vs Florida Gulf Coast | moneyline: Florida Gulf Coast | kalshi | $27k | -213 |  |  | +1.0c |  | pending |
 | Dec 21 1:20AM | NCAAB | UIC vs Missouri St. | moneyline: UIC | kalshi | $30k | -376 |  |  | +0.0c |  | pending |
 | Dec 21 1:20AM | NCAAB | George Washington vs Utah St. | moneyline: Utah St. | kalshi | $28k | -426 |  |  | -1.0c |  | pending |
 | Dec 20 5:30PM | NCAAB | Colorado St. vs Florida Atlantic | moneyline: Colorado St. | kalshi | $41k | -203 | ✅ novig,prophetx |  | +0.0c |  | W |
