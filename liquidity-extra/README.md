@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 21, 5:50 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 15.
+Updated Mon Dec 21, 6:00 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 16.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 21 6:00PM | NCAAB | George Washington @ Utah State | moneyline: USU (0) | novig | $39k | -441 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 21 5:20PM | NCAAB | Boise St. vs Santa Clara | moneyline: Boise St. | kalshi | $48k | -186 | ✅ novig | ❌ | +0.0c |  | pending |
 | Dec 21 4:00PM | NCAAB | SIU Edwardsville vs Kansas City | moneyline: SIU Edwardsville | kalshi | $35k | -233 |  |  | -64.0c | yes | pending |
 | Dec 21 2:10PM | NCAAB | UNC Asheville vs UAB | moneyline: UAB | kalshi | $112k | -525 |  |  | +0.0c |  | W |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 11 8:10PM | NCAAB | Missouri St. vs Tarleton St. | moneyline: Tarleton St. | kalshi | $153k | -335 |  |  | -5.0c |  | W |
 | Dec 11 8:10PM | NCAAB | Butler vs Providence | moneyline: Providence | kalshi | $141k | -285 |  |  | +4.0c |  | W |
 | Dec 11 7:40PM | NCAAB | Tennessee vs Purdue: Spread | spread: NOT Tennessee wins by over 3.5 points | kalshi | $41k | -100 | ✅ novig |  | +0.0c |  | W |
-| Dec 11 7:00PM | NCAAB | Tennessee vs Purdue: Spread | spread: Tennessee wins by over 3.5 points | kalshi | $33k | -104 | ✅ novig |  | +0.0c |  | L |
