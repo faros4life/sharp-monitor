@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 20, 8:06 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 63.
+Updated Sun Dec 20, 8:10 PM ET. This run: 0 new, 0 not confirmed, 3 pending. Open alerts: 63.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -11,7 +11,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 20 7:34PM | NFL | Detroit vs Minnesota: Total Points | total: Over 46.5 points | kalshi | $279k | -108 | ✅ novig | ✅ | +0.0c |  | pending |
-| Dec 20 7:34PM | NBA | Golden State vs Milwaukee: Total Points | total: Over 233.5 points | kalshi | $44k | -104 |  | ✅ | +2.0c |  | pending |
+| Dec 20 7:34PM | NBA | Golden State vs Milwaukee: Total Points | total: Over 233.5 points | kalshi | $44k | -104 |  | ✅ | +2.0c | yes | pending |
 | Dec 20 7:23PM | NBA | Detroit vs Boston: Total Points | total: NOT Over 214.5 points | kalshi | $27k | -100 |  |  | -1.0c |  | pending |
 | Dec 20 7:23PM | NBA | Sacramento vs Orlando | moneyline: Orlando | kalshi | $55k | -400 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 20 6:44PM | NCAAF | Western Michigan @ Texas State | moneyline: TXST (0) | novig | $37k | -506 |  |  | +0.0c | yes | pending |
