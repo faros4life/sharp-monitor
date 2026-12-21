@@ -144,6 +144,36 @@ def verdict(w, h1, h2, ho):
     return "CONTINUE TESTING"
 
 
+PASSES = {}
+PASS_LOG = "scorecard/passes_notified.json"
+
+
+def notify_passes(passes):
+    """Email Peter once per test the first day it is PROVEN ON ROI (and again if it drops out and comes back).
+    Telegram is off (Dec 21); email only. Units/percent only, no dollars."""
+    import registry
+    seen, why = registry.read_json(PASS_LOG)
+    seen = seen if isinstance(seen, dict) else {}
+    new = {k: v for k, v in passes.items() if k not in seen}
+    gone = [k for k in seen if k not in passes]
+    if not new and not gone:
+        print(f"passes: {len(passes)} proven on ROI, none new")
+        return True
+    if new:
+        body = ["PROVEN ON ROI (50+ plays, both halves up, per-play units 95% CI above zero). Paper result - nothing goes live without your OK.", ""]
+        for k, v in new.items():
+            body.append(f"{k}\n  {v['n']} plays {v['window']} | {v['units']:+.2f}u | ROI {v['roi']:+.1f}% | per-play CI {v['ci'][0]:+.3f}..{v['ci'][1]:+.3f} | CLV-based verdict: {v['verdict']}")
+        body += ["", "Epaminondas Goranites", "Sent by Claude"]
+        import executor as ex
+        ex.send("PASS - " + ", ".join(new)[:150], "\n".join(body))
+    for k in gone:
+        seen.pop(k)
+    seen.update({k: v["window"] for k, v in new.items()})
+    ok = registry.put_json(PASS_LOG, seen, message="scorecard passes notified")
+    print(f"passes: {len(new)} new emailed, {len(gone)} dropped out; state write {'ok' if ok else 'FAILED'}")
+    return ok
+
+
 def report(name, rows, note="", frozen=False):
     """One block per test. Returns (status, csv rows)."""
     w, total = window(rows)
@@ -164,6 +194,11 @@ def report(name, rows, note="", frozen=False):
     if ci:
         say(f"  per-play units 95% CI [{ci[0]:+.2f}, {ci[1]:+.2f}] (n {len(ho['us'])})")
     v = verdict(w, h1, h2, ho)
+    if len(w) >= N and ci and ci[0] > 0 and h1["units"] > 0 and h2["units"] > 0:
+        # Dec 21 (Peter: "You will tell me when something passes"): PROVEN ON ROI - 50+ plays, both halves up, and the
+        # per-play units 95% CI entirely above zero. Recorded whatever the CLV-based verdict says (ROI decides).
+        PASSES[name] = {"n": len(w), "units": round(ho["units"], 2), "roi": round(100 * ho["units"] / max(1, ho["n"]), 1),
+                        "ci": [round(ci[0], 3), round(ci[1], 3)], "verdict": v, "window": f"{w[0]['ts'][:10]}..{w[-1]['ts'][:10]}"}
     full = ho["clv"] is not None and ho["clv_n"] >= 0.8 * ho.get("exec_n", ho["n"])
     status = "ANSWERED" if len(w) >= N and full else "PARTIAL"
     say(f"  STATUS {status} | VERDICT {v} | CONFIDENCE {confidence(ho['n'], ho['clv_n'], ho.get('exec_n'))}")
@@ -1253,6 +1288,11 @@ def main():
         sc_lines, sc_rows = RS.build(SC_ENTRIES, eff=_eff)
         body = "\n".join(sc_lines + ["", "=" * 100, "UNOFFICIAL VERDICT TABLE (same data; labels change only Monday)"] + _vl)
         print(f"research scorecard: {len(sc_rows)} triggers")   # counts only in the public log
+        if os.environ.get("SCORECARD_NO_EMAIL") != "1":
+            try:
+                notify_passes(PASSES)
+            except Exception as _e:
+                print(f"passes: notify FAILED ({type(_e).__name__})")
         if os.environ.get("SCORECARD_PRINT") == "1":
             print(body)
         if os.environ.get("SCORECARD_NO_EMAIL") == "1":
