@@ -63,7 +63,7 @@ jobs:
           compression-level: 0
           if-no-files-found: ignore
       - name: Odds screen fast refresh (Nov 5; screen only, no alerts)
-        if: always()
+        if: always() && hashFiles('PAID_DATA_OFF') == ''
         continue-on-error: true
         env:
           ODDS_API_KEY: ""   # PAID DATA OFF (Peter, Dec 21 8:01 AM): key removed; restore only with his explicit approval
@@ -136,7 +136,7 @@ jobs:
       # that fetched nothing. The ping now reads feed_health.state out of the file the run just wrote
       # and goes ONLY on HEALTHY; FAILED and NO_EVENTS are left to time out the check on purpose.
       - name: External dead-man ping for the alert feed (Healthchecks.io; skipped until Peter adds HC_FEED_URL)
-        if: success()
+        if: success() && hashFiles('PAID_DATA_OFF') == ''   # Dec 21: a skipped feed is not a live one
         env:
           HC_FEED_URL: ${{ secrets.HC_FEED_URL }}
         run: |

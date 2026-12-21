@@ -252,6 +252,10 @@ def tg_mirror(text, html=False):
         return
     # Nov 22 (Peter): colour symbol + bold header on EVERY message. Formatting only. HTML first,
     # symbolled plain text as the fallback - a malformed entity must never cost an alert.
+    import paid_data
+    if paid_data.telegram_off():   # Dec 21 (Peter: "turn all telegram off") - logged, not sent
+        print("TELEGRAM OFF: message not sent")
+        return
     import tg_format
     rich, plain = tg_format.decorate(text, body_is_html=html)
     for payload in ({"chat_id": chat, "text": rich[:3500], "parse_mode": "HTML"},
@@ -1843,6 +1847,10 @@ def restore_state(st):
 
 
 def run():
+    import paid_data
+    if paid_data.paid_off():   # Dec 21 (Peter): paid data off on purpose - skip cleanly, no fetch, no failure
+        print("PAID DATA OFF (Peter, Dec 21): The Odds API feed skipped - no call made")
+        return
     if not KEY:
         sys.exit("Set ODDS_API_KEY")
     st = load_state()

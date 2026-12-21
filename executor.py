@@ -4095,6 +4095,10 @@ def tg(text, chat=None):
     # Nov 22 (Peter): colour symbol + bold header on EVERY message. Formatting only. The decorated
     # HTML goes first and the undecorated-but-symbolled plain text is the fallback, because
     # Telegram answers ok:false for malformed HTML and a stray '<' must never cost an alert.
+    import paid_data
+    if paid_data.telegram_off():   # Dec 21 (Peter: "turn all telegram off") - logged, not sent
+        print("TELEGRAM OFF: message not sent")
+        return False
     import tg_format
     html, plain = tg_format.decorate(text)
     for payload in ({"chat_id": chat, "text": html[:3500], "parse_mode": "HTML"},

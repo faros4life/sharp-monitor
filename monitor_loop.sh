@@ -11,6 +11,7 @@
 # the run's own end-of-run step, exactly as before - so commits to main and executor catch-up passes do not multiply
 # five-fold (Nov 13 / Nov 11 lessons in the workflow comments). Exit status = the LAST pass's, as the step had.
 set -o pipefail
+if [ -f PAID_DATA_OFF ]; then echo "PAID DATA OFF (Peter, Dec 21): sharp feed skipped - no Odds API call"; exit 0; fi
 PASSES="${MONITOR_PASSES:-5}"
 BUDGET_S="${MONITOR_LOOP_S:-300}"   # 5 passes: the last starts at +240 s
 GAP_S="${MONITOR_GAP_S:-60}"
