@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 21, 11:06 AM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 46.
+Updated Mon Dec 21, 11:10 AM ET. This run: 1 new, 1 not confirmed, 5 pending. Open alerts: 47.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 21 11:10AM | NBA | Chicago vs Miami: Spread | spread: NOT Miami wins by over 7.5 points | kalshi | $38k | -108 |  |  | +0.0c |  | pending |
 | Dec 21 10:31AM | NFL | New England Patriots at Kansas City Chiefs | spread: New England Patriots +10.5 (+10.5) | prophetx | $40k | -102 | ✅ kalshi |  | +0.5c |  | pending |
 | Dec 21 10:26AM | NFL | New England Patriots @ Kansas City Chiefs | spread: KC -10.5 (-10.5) | novig | $49k | -102 |  |  | +0.0c |  | pending |
 | Dec 21 9:56AM | NCAAF | Western Michigan vs Texas St.: Spread | spread: Texas St. wins by over 14.5 points | kalshi | $34k | +108 |  |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 19 1:50PM | NBA | Orlando Magic @ Atlanta Hawks | moneyline: ATL (0) | novig | $37k | -160 |  |  | -3.5c | yes | W |
 | Dec 19 1:50PM | NFL | Jacksonville Jaguars @ Houston Texans | moneyline: HOU (0) | novig | $59k | -182 | ✅ kalshi,prophetx |  | +0.5c |  | L |
 | Dec 19 1:50PM | NHL | Tampa Bay vs Toronto: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $44k | -127 | ✅ novig |  | -3.0c | yes | W |
-| Dec 19 1:24PM | NFL | New York Jets @ Arizona Cardinals | moneyline: NYJ (0) | novig | $34k | -217 | ✅ kalshi,prophetx |  | -2.0c |  | W |
