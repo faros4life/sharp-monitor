@@ -78,6 +78,36 @@ def screen():
     return out, ("stale" if stale else None)
 
 
+def merge_free_pin(games, doc, now_s=None):
+    """Dec 21: paid odds screen off -> take Pinnacle's main lines from pin_free.py (OddsPapi free key, $0) for every
+    game whose screen entry has none. Same shape as odds_screen.json. Returns how many games got a line."""
+    now_s = now_s or time.time()
+    if not isinstance(doc, dict) or (ts(doc.get("updated_utc")) or 0) < now_s - 3 * 3600:
+        return 0
+    n = 0
+    for g in doc.get("games") or []:
+        s0 = ts(g.get("start"))
+        pin = (g.get("books") or {}).get("pinnacle")
+        if not s0 or not pin:
+            continue
+        e = {"league": g.get("lg"), "teams": [g.get("away"), g.get("home")], "start": s0,
+             "date": datetime.fromtimestamp(s0, lm.ET).date().isoformat(), "pin": pin}
+        hit = next((x for x in games if x["league"] == e["league"] and lm.same_game(e, x)), None)
+        if hit is None:
+            games.append(e)
+            n += 1
+        elif not hit.get("pin"):
+            # keep the screen's team names (side names key the Board); map the free lines onto them
+            s = {}
+            for team, v in (pin.get("s") or {}).items():
+                i = lm.team_side(team, hit["teams"], e["league"])
+                if i in (0, 1):
+                    s[hit["teams"][i]] = v
+            hit["pin"] = dict(pin, s=s)
+            n += 1
+    return n
+
+
 def match(r, games):
     for g in games:
         if g["league"] == r["league"] and lm.same_game(r, g):
@@ -262,13 +292,15 @@ def run(now_s=None, rows=None, games=None, state=None, log=None, executed=None):
 
 
 def main():
-    import registry
     n = lm.now_utc()
     today = n.astimezone(lm.ET).date()
     days = {today, today + timedelta(days=1)}
     games, why = screen()
+    import registry
+    pdoc, _ = registry.read_json("pin/pin_screen.json")
+    nfree = merge_free_pin(games, pdoc)
     if why:
-        print(f"Pinnacle reference: {why} (distance recorded as unknown)")
+        print(f"Pinnacle reference: paid screen {why}; free OddsPapi lines on {nfree} games (others: distance unknown)")
     rows, counts = read_books(days, n)
     print("sides read (spreads+totals, all lines):", counts)
     state, _ = registry.read_json(STATE)
