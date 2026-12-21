@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 21, 1:30 PM ET. This run: 1 new, 0 not confirmed, 2 pending. Open alerts: 64.
+Updated Mon Dec 21, 1:35 PM ET. This run: 0 new, 1 not confirmed, 1 pending. Open alerts: 64.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -11,7 +11,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 21 1:30PM | NBA | Memphis Grizzlies @ New Orleans Pelicans | moneyline: MEM (0) | novig | $32k | -167 | ✅ kalshi |  | +0.0c |  | pending |
-| Dec 21 1:10PM | NBA | Milwaukee vs San Antonio: Total Points | total: NOT Over 222.5 points | kalshi | $39k | -100 |  |  | -1.0c |  | pending |
+| Dec 21 1:10PM | NBA | Milwaukee vs San Antonio: Total Points | total: NOT Over 222.5 points | kalshi | $39k | -100 |  |  | -3.0c |  | pending |
 | Dec 21 1:06PM | NBA | New York Knicks @ Cleveland Cavaliers | moneyline: NYK (0) | novig | $31k | +111 | ✅ kalshi | ✅ | +0.0c |  | pending |
 | Dec 21 12:50PM | NHL | St. Louis vs Florida: Spread | spread: NOT Florida wins by over 1.5 goals | kalshi | $32k | -127 | ✅ novig |  | +0.0c |  | pending |
 | Dec 21 12:25PM | NHL | St. Louis vs Florida: Spread | spread: Florida wins by over 1.5 goals | kalshi | $41k | +122 | ✅ novig |  | +0.0c |  | pending |
@@ -24,7 +24,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 21 11:26AM | NBA | Milwaukee vs San Antonio: Spread | spread: NOT San Antonio wins by over 15.5 points | kalshi | $36k | -108 | ✅ novig | ❌ | +17.0c | yes | pending |
 | Dec 21 11:16AM | NHL | Washington vs Toronto: Total Goals | total: Over 6.5 goals scored | kalshi | $41k | +104 | ✅ novig |  | +0.0c |  | pending |
 | Dec 21 11:16AM | NHL | Utah vs Vancouver: Total Goals | total: Over 6.5 goals scored | kalshi | $51k | +104 | ✅ novig |  | +0.0c |  | pending |
-| Dec 21 11:16AM | NHL | Utah vs Vancouver: Spread | spread: Utah wins by over 1.5 goals | kalshi | $35k | -104 | ✅ novig |  | +0.0c |  | pending |
+| Dec 21 11:16AM | NHL | Utah vs Vancouver: Spread | spread: Utah wins by over 1.5 goals | kalshi | $35k | -104 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 21 11:16AM | NCAAF | Western Michigan vs Texas St.: Total Points | total: Over 58.5 points | kalshi | $112k | -108 | ✅ novig | ✅ | +1.0c |  | pending |
 | Dec 21 11:16AM | NHL | St. Louis vs Florida: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $27k | -113 | ✅ novig |  | -5.0c |  | pending |
 | Dec 21 11:10AM | NBA | Chicago vs Miami: Spread | spread: NOT Miami wins by over 7.5 points | kalshi | $38k | -108 |  |  | -1.0c |  | pending |
