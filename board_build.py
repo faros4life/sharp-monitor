@@ -579,7 +579,7 @@ td{{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top}}.r{{
 <h1>Bets Board</h1><p class="sub"><b>Last updated {stamp}</b> <span id="ago" data-t="{now.isoformat()}"></span> · <span id="ld"></span>. Rebuilds itself after every liquidity run; this page reloads every 5 minutes.</p>
 <div class="tiles"><div class="tile"><div class="l">PLAY calls open now</div><div class="n">{sum(1 for r in plays if r["status"] == "still there")}</div></div>
 <div class="tile"><div class="l">Big-money moves today</div><div class="n">{len(rows)}</div></div></div>
-{plays_card(now, rows)}\n{live_plays_card()}\n{xbook_card(now)}
+{plays_card(now, rows)}\n{live_plays_card()}\n{executed_card(now)}\n{xbook_card(now)}
 {standing_card(now)}
 <div class="card"><h2>Big money today, by bet type</h2>
 <p class="note"><b>Call (v3, from Nov 4):</b> PLAY = an NBA total alerted 4 hours or more before tip, money still there, one play per game total (the first alert; first side stays), at most 5 a night (first 5 by alert time). Bet the alert line at the alert price or better. LEAN = anything else still there, including later alerts on a game already played and NBA totals inside 4 hours. DEAD = pulled, flipped, late money, or any spread. Started games keep their kickoff call and grade W/L when final. The v2 call (NBA total, money still there, price not moved) keeps grading in its own tile. Paper signal. Every call is written down when it posts and never rewritten, so a PLAY whose money is pulled afterwards still grades as the PLAY it was.</p>
@@ -661,6 +661,70 @@ def xbook_card(now, doc=None):
     except Exception as ex:
         return f'<div class="card"><h2>Money across books</h2><p class="note">Could not render ({e(type(ex).__name__)}).</p></div>'
 
+
+
+def executed_card(now, doc=None, top=15):
+    """Dec 21 (Peter: "bets board can you add most executed plays"): the sides with the most EXECUTED money (actual
+    prints at or over $5k, $2.5k basketball, before start) on games not yet started, from prints/executed.json
+    (Kalshi tape with the taker side confirmed; Novig prints, taker side unconfirmed). Each row shows what printed on
+    the other side of the same bet. Information only - not a call, never an order. A display card must never raise."""
+    e = html.escape
+    try:
+        if doc is None:
+            import registry as _reg
+            doc = _reg.read_json("prints/executed.json")[0]
+        items = list(((doc or {}).get("items") or {}).values()) if isinstance(doc, dict) else []
+        if not items:
+            return '<div class="card"><h2>Most executed plays</h2><p class="note">No executed record yet.</p></div>'
+        def st(x):
+            try:
+                return datetime.fromisoformat(x["start_utc"].replace("Z", "+00:00"))
+            except Exception:
+                return None
+        def label(x):
+            s, ln, mk = x.get("side"), x.get("line"), x.get("market")
+            if mk == "total":
+                return f"{str(s).title()} {ln:g}" if ln is not None else str(s).title()
+            team = x["teams"][s] if isinstance(s, int) and 0 <= s < len(x.get("teams") or []) else str(s)
+            if mk == "spread" and ln is not None:
+                return f"{team} {ln:+g}"
+            return f"{team} ML" if mk == "moneyline" else team
+        def other(x):
+            for y in items:
+                if y is x or y.get("venue") != x.get("venue") or y.get("fixture") != x.get("fixture") or y.get("market") != x.get("market"):
+                    continue
+                if x["market"] == "total":
+                    if y.get("side") != x.get("side") and y.get("line") == x.get("line"):
+                        yield y
+                elif isinstance(x.get("side"), int) and y.get("side") == 1 - x["side"] and (
+                        x["market"] == "moneyline" or (x.get("line") is not None and y.get("line") == -x["line"])):
+                    yield y
+        live = [x for x in items if st(x) and st(x) > now]
+        live.sort(key=lambda x: -(x.get("usd") or 0))
+        trs = []
+        for i, x in enumerate(live[:top], 1):
+            o = sum(y.get("usd") or 0 for y in other(x))
+            share = (x["usd"] / (x["usd"] + o)) if (x.get("usd") or 0) + o else None
+            venue = {"kalshi": "Kalshi", "novig": "Novig*"}.get(x.get("venue"), x.get("venue"))
+            last = datetime.fromisoformat(x["last_utc"].replace("Z", "+00:00")).astimezone(ET).strftime("%a %-I:%M %p") if x.get("last_utc") else ""
+            trs.append(f'<tr data-league="{e(x.get("league") or "")}"><td class="r">{i}</td><td>{e(x.get("league") or "")}</td>'
+                       f'<td>{e(x.get("game") or "")}<div class="why">{e(st(x).astimezone(ET).strftime("%a %-I:%M %p"))}</div></td>'
+                       f'<td><b>{e(label(x))}</b></td><td class="r money">{money(x.get("usd"))}</td><td class="r">{x.get("prints", 0)}</td>'
+                       f'<td class="r money">{money(o)}</td><td class="r">{"" if share is None else f"{100 * share:.0f}%"}</td>'
+                       f'<td>{e(venue)}</td><td>{e(last)}</td></tr>')
+        at = doc.get("as_of") or ""
+        return ('<div class="card"><h2>Most executed plays (information only)</h2>'
+                '<p class="note">Actual trades, not resting bids: every print of $5k+ ($2.5k basketball) before the start, summed per '
+                'side and line, games not yet started, biggest first. "Other side" = what printed on the opposite side of the same bet; '
+                '"Share" = this side\'s part of both. Kalshi taker side is confirmed by the exchange; *Novig prints carry no taker '
+                f'direction. Not a call and never an order. Record updated {e(at)}.</p>'
+                '<div class="scroll"><table><thead><tr><th class="r">#</th><th>League</th><th>Game</th><th>Bet</th>'
+                '<th class="r">Executed</th><th class="r">Prints</th><th class="r">Other side</th><th class="r">Share</th>'
+                '<th>Venue</th><th>Last print</th></tr></thead><tbody>'
+                + ("".join(trs) or '<tr><td colspan=10 class="muted">No executed money on upcoming games yet.</td></tr>')
+                + '</tbody></table></div></div>')
+    except Exception as ex:
+        return f'<div class="card"><h2>Most executed plays</h2><p class="note">Could not render ({e(type(ex).__name__)}).</p></div>'
 
 
 def standing_card(now, doc=None):
