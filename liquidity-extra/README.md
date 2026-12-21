@@ -1,19 +1,19 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 20, 8:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 12.
+Updated Sun Dec 20, 9:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 11.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 924-516 (-29.64u flat) | rule met: 258-149
+**Record:** 924-517 (-30.64u flat) | rule met: 258-149
 
-**Fade (paper, betting against the print):** 491-889 (+30.38u flat, after fees)
+**Fade (paper, betting against the print):** 492-889 (+35.26u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 20 5:30PM | NCAAB | Colorado St. vs Florida Atlantic | moneyline: Colorado St. | kalshi | $41k | -203 | ✅ novig,prophetx |  | +0.0c |  | W |
 | Dec 20 1:10PM | NCAAB | Lehigh vs Florida International: Point Total | total: NOT Over 157.5 points | kalshi | $63k | -117 |  |  | +0.0c |  | L |
 | Dec 20 12:10PM | NCAAB | Virginia vs UConn | moneyline: UConn | kalshi | $62k | -156 |  |  | -1.0c |  | L |
-| Dec 20 12:00PM | NCAAB | North Dakota @ Montana State | moneyline: MTST (0) | novig | $25k | -506 |  |  | +0.5c |  | pending |
+| Dec 20 12:00PM | NCAAB | North Dakota @ Montana State | moneyline: MTST (0) | novig | $25k | -506 |  |  | +0.5c |  | L |
 | Dec 20 12:00PM | NCAAB | Lehigh @ Florida International | moneyline: FIU (0) | novig | $26k | -525 | ✅ kalshi |  | +1.0c |  | W |
 | Dec 20 12:00PM | NCAAB | Delaware vs Bryant | moneyline: Delaware | kalshi | $36k | -144 |  |  | +0.0c |  | L |
 | Dec 20 3:50AM | NCAAB | Utah Tech vs Cal State Fullerton | moneyline: Cal State Fullerton | kalshi | $153k | -376 |  |  | -1.0c |  | W |
