@@ -38,7 +38,7 @@ jobs:
       - name: NHL paper, forward from Dec 12 (counts and units only)
         timeout-minutes: 90
         env:
-          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          ODDSPAPI_KEY: ""   # PAID DATA OFF (Peter, Dec 21 8:01 AM): key removed; restore only with his explicit approval
           ODDSPAPI_FREE_KEY: ${{ secrets.ODDSPAPI_FREE_KEY }}
           ODDSPAPI_FREE_KEY2: ${{ secrets.ODDSPAPI_FREE_KEY2 }}
           TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}

@@ -12,7 +12,7 @@ jobs:
       - run: pip install -q cryptography
       - name: NFL fixtures Sep 8 - Oct 21 (counts only)
         env:
-          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          ODDSPAPI_KEY: ""   # PAID DATA OFF (Peter, Dec 21 8:01 AM): key removed; restore only with his explicit approval
           TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
         run: python -u nfl_fixtures_backfill.py
       - name: Commit

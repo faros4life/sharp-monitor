@@ -1,0 +1,57 @@
+name: live-off-verify
+# Dec 21 (Peter): verify every live switch is off; list unfilled orders and filled exposure. READ ONLY - every venue call
+# is a GET, nothing is placed/cancelled, no switch is changed. Log: switch states and counts; details by private email.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: live-off-verify
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q cryptography
+      - name: Verify live is off (read-only)
+        env:
+          V_EXEC_LIVE: ${{ vars.EXEC_LIVE }}
+          V_EXEC_12K_LIVE: ${{ vars.EXEC_12K_LIVE }}
+          V_EXEC_BM1_LIVE: ${{ vars.EXEC_BM1_LIVE }}
+          V_EXEC_BOARD_LIVE: ${{ vars.EXEC_BOARD_LIVE }}
+          V_EXEC_DOGS_LIVE: ${{ vars.EXEC_DOGS_LIVE }}
+          V_EXEC_R1_LIVE: ${{ vars.EXEC_R1_LIVE }}
+          V_EXEC_NCS_LIVE: ${{ vars.EXEC_NCS_LIVE }}
+          V_EXEC_REST_BOOKS: ${{ vars.EXEC_REST_BOOKS }}
+          V_EXEC_LIVE_BOOKS: ${{ vars.EXEC_LIVE_BOOKS }}
+          V_BM_LIVE: ${{ vars.BM_LIVE }}
+          V_STEAM_HR_OVERS_LIVE: ${{ vars.STEAM_HR_OVERS_LIVE }}
+          V_STEAM_HR_SPREADS_LIVE: ${{ vars.STEAM_HR_SPREADS_LIVE }}
+          V_STEAM_HR_UNDERS_110_LIVE: ${{ vars.STEAM_HR_UNDERS_110_LIVE }}
+          V_STEAM_HR_UNDERS_LIVE: ${{ vars.STEAM_HR_UNDERS_LIVE }}
+          V_STEAM_NFL_OVERS_LIVE: ${{ vars.STEAM_NFL_OVERS_LIVE }}
+          V_STEAM_PX_SPREADS_LIVE: ${{ vars.STEAM_PX_SPREADS_LIVE }}
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          NOVIG_READ_KEY_ID: ${{ secrets.NOVIG_READ_KEY_ID }}
+          NOVIG_READ_KEY_PEM: ${{ secrets.NOVIG_READ_KEY_PEM }}
+          NOVIG_TRADE_KEY_ID: ${{ secrets.NOVIG_TRADE_KEY_ID }}
+          PROPHETX_ACCESS_KEY: ${{ secrets.PROPHETX_ACCESS_KEY }}
+          PROPHETX_SECRET_KEY: ${{ secrets.PROPHETX_SECRET_KEY }}
+          PROPHETX_TRADE_ACCESS_KEY: ${{ secrets.PROPHETX_TRADE_ACCESS_KEY }}
+          PROPHETX_TRADE_SECRET_KEY: ${{ secrets.PROPHETX_TRADE_SECRET_KEY }}
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+          PMUS_KEY_ID: ${{ secrets.PMUS_KEY_ID }}
+          PMUS_SECRET_KEY: ${{ secrets.PMUS_SECRET_KEY }}
+          EXEC_UNIT: "300"
+        run: python -u live_off_verify.py

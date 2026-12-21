@@ -28,7 +28,7 @@ jobs:
           python-version: "3.12"
       - name: Probe
         env:
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}       # read-only Pinnacle prices
+          ODDS_API_KEY: ""   # PAID DATA OFF (Peter, Dec 21 8:01 AM): key removed; restore only with his explicit approval       # read-only Pinnacle prices
           PROBE_MAX_LEAGUES: ${{ github.event.inputs.max_leagues }}
         run: python3 -u line_value_pin_probe.py
       - uses: actions/upload-artifact@v4

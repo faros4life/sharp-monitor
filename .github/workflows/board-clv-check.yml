@@ -47,7 +47,7 @@ jobs:
           restore-keys: hcache-
       - name: BETS BOARD PLAYS CLV and obtainability (read-only, 0 credits)
         env:
-          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          ODDSPAPI_KEY: ""   # PAID DATA OFF (Peter, Dec 21 8:01 AM): key removed; restore only with his explicit approval
           ODDSPAPI_FREE_KEY: ${{ secrets.ODDSPAPI_FREE_KEY }}
           TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
         run: python -u board_clv_check.py
@@ -58,7 +58,7 @@ jobs:
       # step creates no recurring report and no extra email (the audit prints; it does not send).
       - name: Rejected-vs-accepted Lane 1 audit (read-only, 0 credits)
         env:
-          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          ODDSPAPI_KEY: ""   # PAID DATA OFF (Peter, Dec 21 8:01 AM): key removed; restore only with his explicit approval
           ODDSPAPI_FREE_KEY: ${{ secrets.ODDSPAPI_FREE_KEY }}
           TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
@@ -77,7 +77,7 @@ jobs:
           # Needed for /account, which is FREE and is what polices the download, and for the
           # /historical-odds fetch itself. With clv_recover=0 (the default) nothing is downloaded
           # and the key is unused.
-          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          ODDSPAPI_KEY: ""   # PAID DATA OFF (Peter, Dec 21 8:01 AM): key removed; restore only with his explicit approval
           ODDSPAPI_FREE_KEY: ${{ secrets.ODDSPAPI_FREE_KEY }}
           CLV_RECOVER_FETCH: ${{ inputs.clv_recover }}
         run: python -u clv_recover.py
