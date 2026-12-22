@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 21, 10:16 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 61.
+Updated Mon Dec 21, 10:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 59.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 3139-2466 (-85.71u flat) | rule met: 1924-1482
+**Record:** 3140-2467 (-85.79u flat) | rule met: 1924-1483
 
-**Fade (paper, betting against the print):** 2200-2866 (-202.88u flat, after fees)
+**Fade (paper, betting against the print):** 2201-2867 (-202.95u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -29,7 +29,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 21 6:06PM | NBA | Indiana vs Los Angeles L: Total Points | total: NOT Over 229.5 points | kalshi | $34k | +104 |  |  | -3.0c | yes | pending |
 | Dec 21 6:06PM | NBA | Philadelphia vs Charlotte: Spread | spread: NOT Philadelphia wins by over 1.5 points | kalshi | $52k | -104 |  |  | -1.0c | yes | W |
 | Dec 21 5:55PM | NHL | Carolina vs Vegas: Total Goals | total: Over 6.5 goals scored | kalshi | $41k | +108 | ✅ novig,prophetx |  | -1.0c | yes | pending |
-| Dec 21 5:40PM | NBA | Chicago vs Miami: Spread | spread: Miami wins by over 7.5 points | kalshi | $41k | -104 | ✅ novig |  | +0.0c |  | pending |
+| Dec 21 5:40PM | NBA | Chicago vs Miami: Spread | spread: Miami wins by over 7.5 points | kalshi | $41k | -104 | ✅ novig |  | +0.0c |  | L |
 | Dec 21 5:40PM | NHL | Utah vs Vancouver: Spread | spread: NOT Utah wins by over 1.5 goals | kalshi | $49k | +104 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 21 5:40PM | NHL | Columbus vs Philadelphia: Spread | spread: NOT Columbus wins by over 1.5 goals | kalshi | $85k | -233 | ✅ novig |  | +0.0c | yes | W |
 | Dec 21 5:14PM | NCAAF | Toledo @ Georgia Southern | moneyline: GASO (0) | novig | $28k | -335 |  |  | +0.5c | yes | pending |
@@ -39,7 +39,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 21 3:55PM | NBA | Chicago Bulls @ Miami Heat | moneyline: MIA (0) | novig | $53k | -245 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
 | Dec 21 3:55PM | NBA | Milwaukee vs San Antonio: Spread | spread: San Antonio wins by over 11.5 points | kalshi | $75k | +104 | ✅ prophetx | ✅ | +5.0c | yes | pending |
 | Dec 21 3:50PM | NBA | Milwaukee Bucks @ San Antonio Spurs | moneyline: SAS (0) | novig | $39k | -456 | ✅ kalshi,prophetx | ✅ | +1.5c | yes | pending |
-| Dec 21 3:45PM | NBA | Denver vs Los Angeles C: Spread | spread: NOT Denver wins by over 10.5 points | kalshi | $39k | +104 |  | ❌ | +0.0c |  | pending |
+| Dec 21 3:45PM | NBA | Denver vs Los Angeles C: Spread | spread: NOT Denver wins by over 10.5 points | kalshi | $39k | +104 |  | ❌ | +2.0c |  | pending |
 | Dec 21 3:10PM | NBA | Philadelphia vs Charlotte: Total Points | total: NOT Over 214.5 points | kalshi | $31k | -104 | ✅ novig | ❌ | +1.0c | yes | W |
 | Dec 21 2:30PM | NBA | Milwaukee vs San Antonio: Spread | spread: San Antonio wins by over 10.5 points | kalshi | $81k | -108 | ✅ prophetx | ✅ | +6.0c |  | pending |
 | Dec 21 2:20PM | NBA | New York vs Cleveland: Spread | spread: Cleveland wins by over 1.5 points | kalshi | $38k | -104 |  | ❌ | +3.0c |  | W |
@@ -61,7 +61,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 21 11:16AM | NHL | Utah vs Vancouver: Spread | spread: Utah wins by over 1.5 goals | kalshi | $35k | -104 | ✅ novig |  | +1.0c | yes | pending |
 | Dec 21 11:16AM | NCAAF | Western Michigan vs Texas St.: Total Points | total: Over 58.5 points | kalshi | $112k | -108 | ✅ novig | ✅ | +3.0c | yes | W |
 | Dec 21 11:16AM | NHL | St. Louis vs Florida: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $27k | -113 | ✅ novig |  | -6.0c | yes | L |
-| Dec 21 11:10AM | NBA | Chicago vs Miami: Spread | spread: NOT Miami wins by over 7.5 points | kalshi | $38k | -108 |  |  | -2.0c |  | pending |
+| Dec 21 11:10AM | NBA | Chicago vs Miami: Spread | spread: NOT Miami wins by over 7.5 points | kalshi | $38k | -108 |  |  | -2.0c |  | W |
 | Dec 21 10:31AM | NFL | New England Patriots at Kansas City Chiefs | spread: New England Patriots +10.5 (+10.5) | prophetx | $40k | -102 | ✅ kalshi |  | -3.3c | yes | pending |
 | Dec 21 10:26AM | NFL | New England Patriots @ Kansas City Chiefs | spread: KC -10.5 (-10.5) | novig | $49k | -102 |  |  | +1.0c |  | pending |
 | Dec 21 9:56AM | NCAAF | Western Michigan vs Texas St.: Spread | spread: Texas St. wins by over 14.5 points | kalshi | $34k | +108 |  |  | +5.0c | yes | W |
@@ -84,7 +84,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 21 1:41AM | NFL | New England vs Kansas City: Spread | spread: NOT Kansas City wins by over 10.5 points | kalshi | $103k | -104 | ✅ prophetx |  | -4.0c |  | pending |
 | Dec 21 1:37AM | NBA | Memphis vs New Orleans | moneyline: New Orleans | kalshi | $26k | +163 | ✅ novig |  | +1.0c |  | pending |
 | Dec 21 1:20AM | NBA | Memphis vs New Orleans | moneyline: Memphis | kalshi | $36k | -163 | ✅ novig |  | -1.0c | yes | pending |
-| Dec 21 12:50AM | NBA | Denver vs Los Angeles C | moneyline: Denver | kalshi | $42k | -317 | ✅ novig |  | +3.0c | yes | pending |
+| Dec 21 12:50AM | NBA | Denver vs Los Angeles C | moneyline: Denver | kalshi | $42k | -317 | ✅ novig |  | +4.0c | yes | pending |
 | Dec 20 11:31PM | NCAAF | Appalachian St. vs Middle Tennessee: Spread | spread: Appalachian St. wins by over 6.5 points | kalshi | $100k | -117 | ✅ novig |  | +1.0c | yes | W |
 | Dec 20 11:17PM | NBA | Sacramento Kings @ Orlando Magic | moneyline: ORL (0) | novig | $42k | -426 | ✅ kalshi |  | +0.5c | yes | W |
 | Dec 20 10:40PM | NBA | Portland vs Brooklyn | moneyline: Portland | kalshi | $79k | -213 | ✅ novig |  | +8.0c |  | L |
