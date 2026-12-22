@@ -183,6 +183,8 @@
    "other_side_now": 17580,
    "paper_only": true,
    "price": 0.55,
+   "price_after_15m": 0.54,
+   "price_after_15m_book": "novig",
    "price_american": -122,
    "ref": {
     "kalshi_side": "yes",
@@ -193,6 +195,7 @@
    "side_label": "Over 6.5 goals scored",
    "side_raw": "OVER",
    "start_utc": "2026-12-23T02:30:00Z",
+   "still_actionable": true,
    "teams": [
     "San Jose",
     "Seattle"
@@ -233,6 +236,8 @@
    "other_side_now": 30297,
    "paper_only": true,
    "price": 0.32,
+   "price_after_15m": 0.3455,
+   "price_after_15m_book": "kalshi",
    "price_american": 212,
    "ref": {
     "kalshi_side": "yes",
@@ -243,6 +248,7 @@
    "side_label": "San Jose wins by over 1.5 goals",
    "side_raw": 0,
    "start_utc": "2026-12-23T02:30:00Z",
+   "still_actionable": false,
    "teams": [
     "San Jose",
     "Seattle"
@@ -274,6 +280,8 @@
    "other_side_now": 2703,
    "paper_only": true,
    "price": 0.5968,
+   "price_after_15m": 0.595,
+   "price_after_15m_book": "novig",
    "price_american": -148,
    "ref": {
     "line": 0,
@@ -286,6 +294,7 @@
    "side_label": "New Jersey Devils",
    "side_raw": 0,
    "start_utc": "2026-12-23T00:07:00Z",
+   "still_actionable": true,
    "teams": [
     "New Jersey Devils",
     "New York Rangers"
@@ -299,8 +308,8 @@
    "best_price": 0.48,
    "best_price_book": "novig",
    "book": "kalshi",
-   "close_price": 0.48,
-   "clv_cents": 0.0,
+   "close_price": 0.47,
+   "clv_cents": -1.0,
    "date": "2026-12-22",
    "dir": "RAISE",
    "ex_stats": {
@@ -955,9 +964,9 @@
     "volume_fp": 814.49
    },
    "ex_stats_close": {
-    "open_interest_fp": 533.72,
+    "open_interest_fp": 553.72,
     "volume_24h_fp": 835.41,
-    "volume_fp": 835.43
+    "volume_fp": 855.43
    },
    "first_play": false,
    "game": "Calgary vs Dallas: Spread",
@@ -1842,8 +1851,8 @@
    "best_price": 0.515,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.51,
-   "clv_cents": -0.5,
+   "close_price": 0.515,
+   "clv_cents": 0.0,
    "date": "2026-12-22",
    "dir": "RAISE",
    "ex_stats": {
@@ -1852,7 +1861,7 @@
    },
    "ex_stats_close": {
     "openInterest": 150528.0,
-    "volume": 196352.0
+    "volume": 201955.0
    },
    "first_play": false,
    "game": "Toronto Raptors @ Washington Wizards",
@@ -2062,7 +2071,7 @@
    },
    "ex_stats_close": {
     "openInterest": 82853.0,
-    "volume": 132289.0
+    "volume": 149959.0
    },
    "first_play": false,
    "game": "Dallas Mavericks @ Golden State Warriors",
@@ -3584,9 +3593,9 @@
     "volume_fp": 2791.45
    },
    "ex_stats_close": {
-    "open_interest_fp": 6680.11,
+    "open_interest_fp": 6695.950000000001,
     "volume_24h_fp": 6193.33,
-    "volume_fp": 8299.8
+    "volume_fp": 8315.64
    },
    "first_play": false,
    "game": "St. Louis vs Tampa Bay",
@@ -3806,7 +3815,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "UNDER",
    "side_label": "under 36.5 (36.5)",
    "side_raw": "UNDER",
@@ -3832,6 +3841,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Phoenix Suns at Minnesota Timberwolves",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 8.5, \"px_event\": 1704878931, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 320,
    "league": "NBA",
@@ -3852,8 +3862,9 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "Minnesota Timberwolves",
    "side_label": "Minnesota Timberwolves -8.5 (-8.5)",
    "side_raw": 1,
@@ -3863,7 +3874,7 @@
     "Phoenix Suns",
     "Minnesota Timberwolves"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.08
   },
   {
@@ -3879,6 +3890,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Memphis Grizzlies at New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 226.5, \"px_event\": 1704878937, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 324,
    "league": "NBA",
@@ -3899,8 +3911,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "OVER",
    "side_label": "over 226.5 (226.5)",
    "side_raw": "OVER",
@@ -3910,7 +3923,7 @@
     "Memphis Grizzlies",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.41
   },
   {
@@ -3926,6 +3939,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Memphis Grizzlies at New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 226.5, \"px_event\": 1704878937, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 324,
    "league": "NBA",
@@ -3946,8 +3960,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "UNDER",
    "side_label": "under 226.5 (226.5)",
    "side_raw": "UNDER",
@@ -3957,7 +3972,7 @@
     "Memphis Grizzlies",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": 0.88,
    "x": 0.48
   },
   {
@@ -4102,6 +4117,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Utah Mammoth",
    "side_label": "Utah Mammoth",
    "side_raw": 0,
@@ -4127,6 +4143,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Phoenix Suns at Minnesota Timberwolves",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 8.5, \"px_event\": 1704878931, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 344,
    "league": "NBA",
@@ -4147,8 +4164,9 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "Minnesota Timberwolves",
    "side_label": "Minnesota Timberwolves -8.5 (-8.5)",
    "side_raw": 1,
@@ -4158,7 +4176,7 @@
     "Phoenix Suns",
     "Minnesota Timberwolves"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.42
   },
   {
@@ -4181,6 +4199,7 @@
    },
    "first_play": false,
    "game": "Phoenix Suns @ Minnesota Timberwolves",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2967d-71b4-7c72-8014-18ed1cde7f6e\", \"outcome_id\": \"01a2967d-71b4-7c72-8014-190a35ced8cd\"}",
    "lead_min": 344,
    "league": "NBA",
@@ -4199,8 +4218,9 @@
     "market_id": "01a2967d-71b4-7c72-8014-18ed1cde7f6e",
     "outcome_id": "01a2967d-71b4-7c72-8014-190a35ced8cd"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "Phoenix Suns",
    "side_label": "PHX +8.5 (-8.5)",
    "side_raw": 0,
@@ -4210,7 +4230,7 @@
     "Phoenix Suns",
     "Minnesota Timberwolves"
    ],
-   "units_flat": null,
+   "units_flat": 1.02,
    "x": 0.43
   },
   {
@@ -4233,6 +4253,7 @@
    },
    "first_play": false,
    "game": "Phoenix Suns @ Minnesota Timberwolves",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2967d-71b4-7c72-8014-18ed1cde7f6e\", \"outcome_id\": \"01a2967d-71b4-7c72-8014-18f6eafb016b\"}",
    "lead_min": 344,
    "league": "NBA",
@@ -4251,8 +4272,9 @@
     "market_id": "01a2967d-71b4-7c72-8014-18ed1cde7f6e",
     "outcome_id": "01a2967d-71b4-7c72-8014-18f6eafb016b"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "Minnesota Timberwolves",
    "side_label": "MIN -8.5 (-8.5)",
    "side_raw": 1,
@@ -4262,7 +4284,7 @@
     "Phoenix Suns",
     "Minnesota Timberwolves"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.41
   },
   {
@@ -4280,8 +4302,8 @@
     "volume": 1809362.0
    },
    "ex_stats_close": {
-    "openInterest": 7342158.0,
-    "volume": 7880060.0
+    "openInterest": 7349998.0,
+    "volume": 7887900.0
    },
    "first_play": false,
    "game": "Delaware @ Miami Ohio",
@@ -4380,6 +4402,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Memphis Grizzlies at New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 225.5, \"px_event\": 1704878937, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 354,
    "league": "NBA",
@@ -4400,8 +4423,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "UNDER",
    "side_label": "under 225.5 (225.5)",
    "side_raw": "UNDER",
@@ -4411,7 +4435,7 @@
     "Memphis Grizzlies",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": 0.92,
    "x": 0.37
   },
   {
@@ -4534,9 +4558,9 @@
     "volume_fp": 13190.86
    },
    "ex_stats_close": {
-    "open_interest_fp": 15950.15,
+    "open_interest_fp": 15951.32,
     "volume_24h_fp": 5147.75,
-    "volume_fp": 16912.260000000002
+    "volume_fp": 16913.43
    },
    "first_play": false,
    "game": "New Jersey vs New York R",
@@ -4814,7 +4838,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "Kansas City Chiefs",
    "side_label": "Kansas City Chiefs",
    "side_raw": 1,
@@ -5328,9 +5352,9 @@
     "volume_fp": 41057.12
    },
    "ex_stats_close": {
-    "open_interest_fp": 61571.53,
+    "open_interest_fp": 62906.33,
     "volume_24h_fp": 33485.35,
-    "volume_fp": 69959.1
+    "volume_fp": 71293.9
    },
    "first_play": false,
    "game": "Delaware vs Miami (OH)",
@@ -5491,6 +5515,7 @@
     "side": "OVER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "over 6.5 (6.5)",
    "side_raw": "OVER",
@@ -5516,6 +5541,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Memphis Grizzlies at New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 225.5, \"px_event\": 1704878937, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 394,
    "league": "NBA",
@@ -5536,8 +5562,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "OVER",
    "side_label": "over 225.5 (225.5)",
    "side_raw": "OVER",
@@ -5547,7 +5574,7 @@
     "Memphis Grizzlies",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.59
   },
   {
@@ -5563,6 +5590,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Memphis Grizzlies at New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 225.5, \"px_event\": 1704878937, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 394,
    "league": "NBA",
@@ -5583,8 +5611,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "UNDER",
    "side_label": "under 225.5 (225.5)",
    "side_raw": "UNDER",
@@ -5594,7 +5623,7 @@
     "Memphis Grizzlies",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": 0.96,
    "x": 3.17
   },
   {
@@ -5821,6 +5850,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Vancouver Canucks",
    "side_label": "Vancouver Canucks",
    "side_raw": 1,
@@ -5970,7 +6000,7 @@
     "outcome_id": "01a296b2-8e78-7cc0-a887-a61dfce87338"
    },
    "result": null,
-   "settle_tries": 11,
+   "settle_tries": 12,
    "side": "UNDER",
    "side_label": "Under 225.5 (225.5)",
    "side_raw": "UNDER",
@@ -6022,7 +6052,7 @@
     "outcome_id": "01a296b2-8e78-7cc0-a887-a60cbc99b87c"
    },
    "result": null,
-   "settle_tries": 11,
+   "settle_tries": 12,
    "side": "OVER",
    "side_label": "Over 225.5 (225.5)",
    "side_raw": "OVER",
@@ -6048,6 +6078,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Milwaukee Bucks at San Antonio Spurs",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 222.5, \"px_event\": 1704878952, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 404,
    "league": "NBA",
@@ -6068,8 +6099,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "OVER",
    "side_label": "over 222.5 (222.5)",
    "side_raw": "OVER",
@@ -6079,7 +6111,7 @@
     "Milwaukee Bucks",
     "San Antonio Spurs"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.27
   },
   {
@@ -6095,6 +6127,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Milwaukee Bucks at San Antonio Spurs",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 222.5, \"px_event\": 1704878952, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 404,
    "league": "NBA",
@@ -6115,8 +6148,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "UNDER",
    "side_label": "under 222.5 (222.5)",
    "side_raw": "UNDER",
@@ -6126,7 +6160,7 @@
     "Milwaukee Bucks",
     "San Antonio Spurs"
    ],
-   "units_flat": null,
+   "units_flat": 0.98,
    "x": 0.36
   },
   {
@@ -6149,6 +6183,7 @@
    },
    "first_play": false,
    "game": "Memphis Grizzlies @ New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a296b2-8e78-7cc0-a887-a8374f1b89df\", \"outcome_id\": \"01a296b2-8e78-7cc0-a887-a85fbcac945b\"}",
    "lead_min": 404,
    "league": "NBA",
@@ -6167,8 +6202,9 @@
     "market_id": "01a296b2-8e78-7cc0-a887-a8374f1b89df",
     "outcome_id": "01a296b2-8e78-7cc0-a887-a85fbcac945b"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "Memphis Grizzlies",
    "side_label": "MEM -4.5 (4.5)",
    "side_raw": 0,
@@ -6178,7 +6214,7 @@
     "Memphis Grizzlies",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": 0.94,
    "x": 0.2
   },
   {
@@ -6201,6 +6237,7 @@
    },
    "first_play": false,
    "game": "Memphis Grizzlies @ New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a296b2-8e78-7cc0-a887-a8374f1b89df\", \"outcome_id\": \"01a296b2-8e78-7cc0-a887-a84ca3458b9e\"}",
    "lead_min": 404,
    "league": "NBA",
@@ -6219,8 +6256,9 @@
     "market_id": "01a296b2-8e78-7cc0-a887-a8374f1b89df",
     "outcome_id": "01a296b2-8e78-7cc0-a887-a84ca3458b9e"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "New Orleans Pelicans",
    "side_label": "NOP +4.5 (4.5)",
    "side_raw": 1,
@@ -6230,7 +6268,7 @@
     "Memphis Grizzlies",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.22
   },
   {
@@ -6253,6 +6291,7 @@
    },
    "first_play": true,
    "game": "Memphis Grizzlies @ New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a296b2-8e78-7cc0-a887-a623ffde6b60\", \"outcome_id\": \"01a296b2-8e78-7cc0-a887-a64c488cfe3d\"}",
    "lead_min": 404,
    "league": "NBA",
@@ -6271,8 +6310,9 @@
     "market_id": "01a296b2-8e78-7cc0-a887-a623ffde6b60",
     "outcome_id": "01a296b2-8e78-7cc0-a887-a64c488cfe3d"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "UNDER",
    "side_label": "Under 226.5 (226.5)",
    "side_raw": "UNDER",
@@ -6282,7 +6322,7 @@
     "Memphis Grizzlies",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": 0.96,
    "x": 0.24
   },
   {
@@ -6319,7 +6359,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "New England Patriots",
    "side_label": "New England Patriots",
    "side_raw": 0,
@@ -6345,6 +6385,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Memphis Grizzlies at New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704878937, \"px_market\": 219, \"side\": \"1\"}",
    "lead_min": 404,
    "league": "NBA",
@@ -6365,8 +6406,9 @@
     "px_market": 219,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "New Orleans Pelicans",
    "side_label": "New Orleans Pelicans",
    "side_raw": 1,
@@ -6376,7 +6418,7 @@
     "Memphis Grizzlies",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.47
   },
   {
@@ -6603,6 +6645,7 @@
    },
    "first_play": false,
    "game": "Memphis Grizzlies @ New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a296b2-8e78-7cc0-a887-a623ffde6b60\", \"outcome_id\": \"01a296b2-8e78-7cc0-a887-a634d7eab87f\"}",
    "lead_min": 419,
    "league": "NBA",
@@ -6621,8 +6664,9 @@
     "market_id": "01a296b2-8e78-7cc0-a887-a623ffde6b60",
     "outcome_id": "01a296b2-8e78-7cc0-a887-a634d7eab87f"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "OVER",
    "side_label": "Over 226.5 (226.5)",
    "side_raw": "OVER",
@@ -6632,7 +6676,7 @@
     "Memphis Grizzlies",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.48
   },
   {
@@ -6743,8 +6787,8 @@
    "best_price": 0.54,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.5413,
-   "clv_cents": 0.2,
+   "close_price": 0.5392,
+   "clv_cents": 0.0,
    "date": "2026-12-22",
    "dir": "RAISE",
    "ex_stats": null,
@@ -6803,6 +6847,7 @@
    },
    "first_play": false,
    "game": "Milwaukee Bucks @ San Antonio Spurs",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a29706-ce05-7560-8626-82ba488ad059\", \"outcome_id\": \"01a29706-ce05-7560-8626-82d98d2e8e6d\"}",
    "lead_min": 424,
    "league": "NBA",
@@ -6821,8 +6866,9 @@
     "market_id": "01a29706-ce05-7560-8626-82ba488ad059",
     "outcome_id": "01a29706-ce05-7560-8626-82d98d2e8e6d"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "UNDER",
    "side_label": "Under 223.5 (223.5)",
    "side_raw": "UNDER",
@@ -6832,7 +6878,7 @@
     "Milwaukee Bucks",
     "San Antonio Spurs"
    ],
-   "units_flat": null,
+   "units_flat": 0.88,
    "x": 0.35
   },
   {
@@ -6855,6 +6901,7 @@
    },
    "first_play": true,
    "game": "Milwaukee Bucks @ San Antonio Spurs",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a29706-ce05-7560-8626-82ba488ad059\", \"outcome_id\": \"01a29706-ce05-7560-8626-82c1b4eb5fc1\"}",
    "lead_min": 424,
    "league": "NBA",
@@ -6873,8 +6920,9 @@
     "market_id": "01a29706-ce05-7560-8626-82ba488ad059",
     "outcome_id": "01a29706-ce05-7560-8626-82c1b4eb5fc1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "OVER",
    "side_label": "Over 223.5 (223.5)",
    "side_raw": "OVER",
@@ -6884,7 +6932,7 @@
     "Milwaukee Bucks",
     "San Antonio Spurs"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.36
   },
   {
@@ -7505,9 +7553,9 @@
     "volume_fp": 2629.13
    },
    "ex_stats_close": {
-    "open_interest_fp": 4958.75,
+    "open_interest_fp": 4973.990000000001,
     "volume_24h_fp": 3624.3,
-    "volume_fp": 4983.89
+    "volume_fp": 4999.13
    },
    "first_play": false,
    "game": "Los Angeles vs Minnesota",
@@ -7715,9 +7763,9 @@
     "volume_fp": 791.45
    },
    "ex_stats_close": {
-    "open_interest_fp": 533.72,
+    "open_interest_fp": 553.72,
     "volume_24h_fp": 835.41,
-    "volume_fp": 835.43
+    "volume_fp": 855.43
    },
    "first_play": false,
    "game": "Calgary vs Dallas: Spread",
@@ -7768,9 +7816,9 @@
     "volume_fp": 483.53000000000003
    },
    "ex_stats_close": {
-    "open_interest_fp": 957.7900000000001,
+    "open_interest_fp": 964.7800000000001,
     "volume_24h_fp": 663.89,
-    "volume_fp": 975.5
+    "volume_fp": 982.49
    },
    "first_play": false,
    "game": "Calgary vs Dallas",
@@ -8201,7 +8249,7 @@
     "outcome_id": "01a2578d-a179-7ca2-89ac-c131aede7700"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "New England Patriots",
    "side_label": "NE +10.5 (-10.5)",
    "side_raw": 0,
@@ -8230,9 +8278,9 @@
     "volume_fp": 175.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 1634.95,
+    "open_interest_fp": 1638.14,
     "volume_24h_fp": 1595.18,
-    "volume_fp": 1683.06
+    "volume_fp": 1686.25
    },
    "first_play": false,
    "game": "Montreal vs Columbus",
@@ -8625,9 +8673,9 @@
     "volume_fp": 1775.52
    },
    "ex_stats_close": {
-    "open_interest_fp": 2810.9900000000002,
+    "open_interest_fp": 2823.9900000000002,
     "volume_24h_fp": 1179.53,
-    "volume_fp": 2831.4700000000003
+    "volume_fp": 2844.4700000000003
    },
    "first_play": false,
    "game": "Toronto vs Detroit",
@@ -8721,8 +8769,8 @@
    "best_price": 0.51,
    "best_price_book": "novig",
    "book": "kalshi",
-   "close_price": 0.51,
-   "clv_cents": 1.0,
+   "close_price": 0.5,
+   "clv_cents": 0.0,
    "date": "2026-12-22",
    "dir": "RAISE",
    "ex_stats": {
@@ -8731,9 +8779,9 @@
     "volume_fp": 1905.8000000000002
    },
    "ex_stats_close": {
-    "open_interest_fp": 3118.18,
+    "open_interest_fp": 3127.6499999999996,
     "volume_24h_fp": 3054.66,
-    "volume_fp": 3233.05
+    "volume_fp": 3242.52
    },
    "first_play": false,
    "game": "Boston vs New York I",
@@ -8774,8 +8822,8 @@
    "best_price": 0.45,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.46,
-   "clv_cents": 1.0,
+   "close_price": 0.45,
+   "clv_cents": 0.0,
    "date": "2026-12-22",
    "dir": "RAISE",
    "ex_stats": {
@@ -8784,7 +8832,7 @@
    },
    "ex_stats_close": {
     "openInterest": 82853.0,
-    "volume": 132289.0
+    "volume": 149959.0
    },
    "first_play": false,
    "game": "Dallas Mavericks @ Golden State Warriors",
@@ -8880,8 +8928,8 @@
     "volume": 1578257.0
    },
    "ex_stats_close": {
-    "openInterest": 7342158.0,
-    "volume": 7880060.0
+    "openInterest": 7349998.0,
+    "volume": 7887900.0
    },
    "first_play": true,
    "game": "Delaware @ Miami Ohio",
@@ -8922,8 +8970,8 @@
    "best_price": 0.54,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.5413,
-   "clv_cents": 0.0,
+   "close_price": 0.5392,
+   "clv_cents": -0.2,
    "date": "2026-12-22",
    "dir": "DROP",
    "ex_stats": null,
@@ -9403,7 +9451,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "OVER",
    "side_label": "over 36.5 (36.5)",
    "side_raw": "OVER",
@@ -9450,7 +9498,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "UNDER",
    "side_label": "under 36.5 (36.5)",
    "side_raw": "UNDER",
@@ -9673,7 +9721,7 @@
    },
    "ex_stats_close": {
     "openInterest": 150528.0,
-    "volume": 196352.0
+    "volume": 201955.0
    },
    "first_play": false,
    "game": "Toronto Raptors @ Washington Wizards",
@@ -9760,8 +9808,8 @@
    "best_price": 0.4975,
    "best_price_book": "kalshi",
    "book": "prophetx",
-   "close_price": 0.4831,
-   "clv_cents": -1.0,
+   "close_price": 0.4808,
+   "clv_cents": -1.2,
    "date": "2026-12-22",
    "dir": "DROP",
    "ex_stats": null,
@@ -9839,7 +9887,7 @@
     "outcome_id": "01a2578d-a179-7ca2-89ac-c30c085e1a4a"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "OVER",
    "side_label": "Over 36.5 (36.5)",
    "side_raw": "OVER",
@@ -9886,6 +9934,7 @@
     "side": "OVER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "over 6.5 (6.5)",
    "side_raw": "OVER",
@@ -9937,7 +9986,7 @@
     "outcome_id": "01a2578d-a179-7ca2-89ac-c128deba9da7"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "Kansas City Chiefs",
    "side_label": "KC -10.5 (-10.5)",
    "side_raw": 1,
@@ -10408,6 +10457,7 @@
    "ex_stats": null,
    "first_play": true,
    "game": "Milwaukee Bucks at San Antonio Spurs",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 15.5, \"px_event\": 1704878952, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 599,
    "league": "NBA",
@@ -10428,8 +10478,9 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "San Antonio Spurs",
    "side_label": "San Antonio Spurs -15.5 (-15.5)",
    "side_raw": 1,
@@ -10439,7 +10490,7 @@
     "Milwaukee Bucks",
     "San Antonio Spurs"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.25
   },
   {
@@ -10550,6 +10601,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Milwaukee Bucks at San Antonio Spurs",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 15.5, \"px_event\": 1704878952, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 609,
    "league": "NBA",
@@ -10570,8 +10622,9 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "Milwaukee Bucks",
    "side_label": "Milwaukee Bucks +15.5 (+15.5)",
    "side_raw": 0,
@@ -10581,7 +10634,7 @@
     "Milwaukee Bucks",
     "San Antonio Spurs"
    ],
-   "units_flat": null,
+   "units_flat": 0.93,
    "x": 0.32
   },
   {
@@ -10836,8 +10889,8 @@
    "best_price": 0.55,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.535,
-   "clv_cents": -1.5,
+   "close_price": 0.54,
+   "clv_cents": -1.0,
    "date": "2026-12-22",
    "dir": "RAISE",
    "ex_stats": {
@@ -10894,6 +10947,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Milwaukee Bucks at San Antonio Spurs",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 222.5, \"px_event\": 1704878952, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 640,
    "league": "NBA",
@@ -10914,8 +10968,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "OVER",
    "side_label": "over 222.5 (222.5)",
    "side_raw": "OVER",
@@ -10925,7 +10980,7 @@
     "Milwaukee Bucks",
     "San Antonio Spurs"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 8.6
   },
   {
@@ -10941,6 +10996,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Milwaukee Bucks at San Antonio Spurs",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 222.5, \"px_event\": 1704878952, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 640,
    "league": "NBA",
@@ -10961,8 +11017,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "UNDER",
    "side_label": "under 222.5 (222.5)",
    "side_raw": "UNDER",
@@ -10972,7 +11029,7 @@
     "Milwaukee Bucks",
     "San Antonio Spurs"
    ],
-   "units_flat": null,
+   "units_flat": 0.97,
    "x": 4.41
   },
   {
@@ -11369,8 +11426,8 @@
    "best_price": 0.53,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.51,
-   "clv_cents": -2.0,
+   "close_price": 0.515,
+   "clv_cents": -1.5,
    "date": "2026-12-22",
    "dir": "DROP",
    "ex_stats": {
@@ -11379,7 +11436,7 @@
    },
    "ex_stats_close": {
     "openInterest": 150528.0,
-    "volume": 196352.0
+    "volume": 201955.0
    },
    "first_play": true,
    "game": "Toronto Raptors @ Washington Wizards",
@@ -12198,7 +12255,7 @@
     "market_ticker": "KXNFLTOTAL-26DEC21NEKC-38"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "UNDER",
    "side_label": "NOT Over 37.5 points",
    "side_raw": "UNDER",
@@ -12282,6 +12339,7 @@
    },
    "first_play": false,
    "game": "Phoenix Suns @ Minnesota Timberwolves",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2967d-71b4-7c72-8014-19d60d96524f\", \"outcome_id\": \"01a2967d-71b4-7c72-8014-19fbe70d402b\"}",
    "lead_min": 714,
    "league": "NBA",
@@ -12300,8 +12358,9 @@
     "market_id": "01a2967d-71b4-7c72-8014-19d60d96524f",
     "outcome_id": "01a2967d-71b4-7c72-8014-19fbe70d402b"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "Phoenix Suns",
    "side_label": "PHX +9.5 (-9.5)",
    "side_raw": 0,
@@ -12311,7 +12370,7 @@
     "Phoenix Suns",
     "Minnesota Timberwolves"
    ],
-   "units_flat": null,
+   "units_flat": 0.96,
    "x": 0.27
   },
   {
@@ -12334,6 +12393,7 @@
    },
    "first_play": false,
    "game": "Phoenix Suns @ Minnesota Timberwolves",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2967d-71b4-7c72-8014-19d60d96524f\", \"outcome_id\": \"01a2967d-71b4-7c72-8014-19eaecee7f84\"}",
    "lead_min": 714,
    "league": "NBA",
@@ -12352,8 +12412,9 @@
     "market_id": "01a2967d-71b4-7c72-8014-19d60d96524f",
     "outcome_id": "01a2967d-71b4-7c72-8014-19eaecee7f84"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "Minnesota Timberwolves",
    "side_label": "MIN -9.5 (-9.5)",
    "side_raw": 1,
@@ -12363,7 +12424,7 @@
     "Phoenix Suns",
     "Minnesota Timberwolves"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.3
   },
   {
@@ -12379,6 +12440,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Phoenix Suns at Minnesota Timberwolves",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704878931, \"px_market\": 219, \"side\": \"0\"}",
    "lead_min": 714,
    "league": "NBA",
@@ -12399,8 +12461,9 @@
     "px_market": 219,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "Phoenix Suns",
    "side_label": "Phoenix Suns",
    "side_raw": 0,
@@ -12410,7 +12473,7 @@
     "Phoenix Suns",
     "Minnesota Timberwolves"
    ],
-   "units_flat": null,
+   "units_flat": 3.08,
    "x": 0.23
   },
   {
@@ -12426,6 +12489,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Phoenix Suns at Minnesota Timberwolves",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704878931, \"px_market\": 219, \"side\": \"1\"}",
    "lead_min": 714,
    "league": "NBA",
@@ -12446,8 +12510,9 @@
     "px_market": 219,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "Minnesota Timberwolves",
    "side_label": "Minnesota Timberwolves",
    "side_raw": 1,
@@ -12457,7 +12522,7 @@
     "Phoenix Suns",
     "Minnesota Timberwolves"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.36
   },
   {
@@ -12476,7 +12541,7 @@
    },
    "ex_stats_close": {
     "openInterest": 150528.0,
-    "volume": 196352.0
+    "volume": 201955.0
    },
    "first_play": true,
    "game": "Toronto Raptors @ Washington Wizards",
@@ -12716,8 +12781,8 @@
    "best_price": 0.33,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.3,
-   "clv_cents": -3.0,
+   "close_price": 0.305,
+   "clv_cents": -2.5,
    "date": "2026-12-22",
    "dir": "RAISE",
    "ex_stats": {
@@ -12781,6 +12846,7 @@
    },
    "first_play": true,
    "game": "Memphis Grizzlies @ New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a296b2-8e78-7cc0-a887-a65f9f54a508\", \"outcome_id\": \"01a296b2-8e78-7cc0-a887-a665dc102be7\"}",
    "lead_min": 719,
    "league": "NBA",
@@ -12799,8 +12865,9 @@
     "market_id": "01a296b2-8e78-7cc0-a887-a65f9f54a508",
     "outcome_id": "01a296b2-8e78-7cc0-a887-a665dc102be7"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "OVER",
    "side_label": "Over 227.5 (227.5)",
    "side_raw": "OVER",
@@ -12810,7 +12877,7 @@
     "Memphis Grizzlies",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.47
   },
   {
@@ -12971,8 +13038,8 @@
    "best_price": 0.2335,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.2326,
-   "clv_cents": 0.3,
+   "close_price": 0.2273,
+   "clv_cents": -0.3,
    "date": "2026-12-22",
    "dir": "DROP",
    "ex_stats": null,
@@ -13070,6 +13137,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Milwaukee Bucks at San Antonio Spurs",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 223.5, \"px_event\": 1704878952, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 730,
    "league": "NBA",
@@ -13090,8 +13158,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "UNDER",
    "side_label": "under 223.5 (223.5)",
    "side_raw": "UNDER",
@@ -13101,7 +13170,7 @@
     "Milwaukee Bucks",
     "San Antonio Spurs"
    ],
-   "units_flat": null,
+   "units_flat": 0.92,
    "x": 2.03
   },
   {
@@ -13681,8 +13750,8 @@
     "volume": 1527488.0
    },
    "ex_stats_close": {
-    "openInterest": 7342158.0,
-    "volume": 7880060.0
+    "openInterest": 7349998.0,
+    "volume": 7887900.0
    },
    "first_play": true,
    "game": "Delaware @ Miami Ohio",
@@ -14498,6 +14567,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Milwaukee Bucks at San Antonio Spurs",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 223.5, \"px_event\": 1704878952, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 758,
    "league": "NBA",
@@ -14518,8 +14588,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "OVER",
    "side_label": "over 223.5 (223.5)",
    "side_raw": "OVER",
@@ -14529,7 +14600,7 @@
     "Milwaukee Bucks",
     "San Antonio Spurs"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.05
   },
   {
@@ -15264,6 +15335,7 @@
    },
    "first_play": false,
    "game": "Milwaukee Bucks @ San Antonio Spurs",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a29706-ce05-7560-8626-82ba488ad059\", \"outcome_id\": \"01a29706-ce05-7560-8626-82d98d2e8e6d\"}",
    "lead_min": 773,
    "league": "NBA",
@@ -15282,8 +15354,9 @@
     "market_id": "01a29706-ce05-7560-8626-82ba488ad059",
     "outcome_id": "01a29706-ce05-7560-8626-82d98d2e8e6d"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "UNDER",
    "side_label": "Under 223.5 (223.5)",
    "side_raw": "UNDER",
@@ -15293,7 +15366,7 @@
     "Milwaukee Bucks",
     "San Antonio Spurs"
    ],
-   "units_flat": null,
+   "units_flat": 0.96,
    "x": 5.07
   },
   {
@@ -15316,6 +15389,7 @@
    },
    "first_play": false,
    "game": "Milwaukee Bucks @ San Antonio Spurs",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a29706-ce05-7560-8626-82ba488ad059\", \"outcome_id\": \"01a29706-ce05-7560-8626-82c1b4eb5fc1\"}",
    "lead_min": 773,
    "league": "NBA",
@@ -15334,8 +15408,9 @@
     "market_id": "01a29706-ce05-7560-8626-82ba488ad059",
     "outcome_id": "01a29706-ce05-7560-8626-82c1b4eb5fc1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "OVER",
    "side_label": "Over 223.5 (223.5)",
    "side_raw": "OVER",
@@ -15345,7 +15420,7 @@
     "Milwaukee Bucks",
     "San Antonio Spurs"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 3.44
   },
   {
@@ -15517,7 +15592,7 @@
    },
    "ex_stats_close": {
     "openInterest": 82853.0,
-    "volume": 132289.0
+    "volume": 149959.0
    },
    "first_play": true,
    "game": "Dallas Mavericks @ Golden State Warriors",
@@ -15565,6 +15640,7 @@
    "ex_stats": null,
    "first_play": true,
    "game": "Milwaukee Bucks at San Antonio Spurs",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 223.5, \"px_event\": 1704878952, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 788,
    "league": "NBA",
@@ -15585,8 +15661,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "UNDER",
    "side_label": "under 223.5 (223.5)",
    "side_raw": "UNDER",
@@ -15596,7 +15673,7 @@
     "Milwaukee Bucks",
     "San Antonio Spurs"
    ],
-   "units_flat": null,
+   "units_flat": 0.96,
    "x": 0.46
   },
   {
@@ -15612,6 +15689,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Milwaukee Bucks at San Antonio Spurs",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 15.5, \"px_event\": 1704878952, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 792,
    "league": "NBA",
@@ -15632,8 +15710,9 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "Milwaukee Bucks",
    "side_label": "Milwaukee Bucks +15.5 (+15.5)",
    "side_raw": 0,
@@ -15643,7 +15722,7 @@
     "Milwaukee Bucks",
     "San Antonio Spurs"
    ],
-   "units_flat": null,
+   "units_flat": 0.91,
    "x": 6.28
   },
   {
@@ -15659,6 +15738,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Milwaukee Bucks at San Antonio Spurs",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 15.5, \"px_event\": 1704878952, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 792,
    "league": "NBA",
@@ -15679,8 +15759,9 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "San Antonio Spurs",
    "side_label": "San Antonio Spurs -15.5 (-15.5)",
    "side_raw": 1,
@@ -15690,7 +15771,7 @@
     "Milwaukee Bucks",
     "San Antonio Spurs"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 11.12
   },
   {
@@ -15864,6 +15945,7 @@
    },
    "first_play": false,
    "game": "Phoenix Suns @ Minnesota Timberwolves",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2967d-71b4-7c72-8014-17c0b3d17558\", \"outcome_id\": \"01a2967d-71b4-7c72-8014-17d9ff3dbbb8\"}",
    "lead_min": 802,
    "league": "NBA",
@@ -15882,8 +15964,9 @@
     "market_id": "01a2967d-71b4-7c72-8014-17c0b3d17558",
     "outcome_id": "01a2967d-71b4-7c72-8014-17d9ff3dbbb8"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "OVER",
    "side_label": "Over 221.5 (221.5)",
    "side_raw": "OVER",
@@ -15893,7 +15976,7 @@
     "Phoenix Suns",
     "Minnesota Timberwolves"
    ],
-   "units_flat": null,
+   "units_flat": 0.89,
    "x": 2.26
   },
   {
@@ -16623,6 +16706,7 @@
    },
    "first_play": false,
    "game": "Milwaukee Bucks @ San Antonio Spurs",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a29706-cbaf-7a72-b0fd-fae8d83c3a08\", \"outcome_id\": \"01a29706-cbaf-7a72-b0fd-fb086555a281\"}",
    "lead_min": 828,
    "league": "NBA",
@@ -16641,8 +16725,9 @@
     "market_id": "01a29706-cbaf-7a72-b0fd-fae8d83c3a08",
     "outcome_id": "01a29706-cbaf-7a72-b0fd-fb086555a281"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "Milwaukee Bucks",
    "side_label": "MIL +14.5 (-14.5)",
    "side_raw": 0,
@@ -16652,7 +16737,7 @@
     "Milwaukee Bucks",
     "San Antonio Spurs"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.0
   },
   {
@@ -16675,6 +16760,7 @@
    },
    "first_play": false,
    "game": "Milwaukee Bucks @ San Antonio Spurs",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a29706-cbaf-7a72-b0fd-fae8d83c3a08\", \"outcome_id\": \"01a29706-cbaf-7a72-b0fd-faf43081f4b8\"}",
    "lead_min": 828,
    "league": "NBA",
@@ -16693,8 +16779,9 @@
     "market_id": "01a29706-cbaf-7a72-b0fd-fae8d83c3a08",
     "outcome_id": "01a29706-cbaf-7a72-b0fd-faf43081f4b8"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "San Antonio Spurs",
    "side_label": "SAS -14.5 (-14.5)",
    "side_raw": 1,
@@ -16704,7 +16791,7 @@
     "Milwaukee Bucks",
     "San Antonio Spurs"
    ],
-   "units_flat": null,
+   "units_flat": 0.94,
    "x": 2.08
   },
   {
@@ -16713,8 +16800,8 @@
    "best_price": 0.45,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.46,
-   "clv_cents": 1.0,
+   "close_price": 0.45,
+   "clv_cents": 0.0,
    "date": "2026-12-22",
    "dir": "DROP",
    "ex_stats": {
@@ -16723,7 +16810,7 @@
    },
    "ex_stats_close": {
     "openInterest": 82853.0,
-    "volume": 132289.0
+    "volume": 149959.0
    },
    "first_play": true,
    "game": "Dallas Mavericks @ Golden State Warriors",
@@ -16963,6 +17050,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Phoenix Suns at Minnesota Timberwolves",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 9.5, \"px_event\": 1704878931, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 846,
    "league": "NBA",
@@ -16983,8 +17071,9 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "Phoenix Suns",
    "side_label": "Phoenix Suns +9.5 (+9.5)",
    "side_raw": 0,
@@ -16994,7 +17083,7 @@
     "Phoenix Suns",
     "Minnesota Timberwolves"
    ],
-   "units_flat": null,
+   "units_flat": 0.94,
    "x": 0.36
   },
   {
@@ -17010,6 +17099,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Phoenix Suns at Minnesota Timberwolves",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 9.5, \"px_event\": 1704878931, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 846,
    "league": "NBA",
@@ -17030,8 +17120,9 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "Minnesota Timberwolves",
    "side_label": "Minnesota Timberwolves -9.5 (-9.5)",
    "side_raw": 1,
@@ -17041,7 +17132,7 @@
     "Phoenix Suns",
     "Minnesota Timberwolves"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.31
   },
   {
@@ -17057,6 +17148,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Memphis Grizzlies at New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 227.5, \"px_event\": 1704878937, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 846,
    "league": "NBA",
@@ -17077,8 +17169,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "OVER",
    "side_label": "over 227.5 (227.5)",
    "side_raw": "OVER",
@@ -17088,7 +17181,7 @@
     "Memphis Grizzlies",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.59
   },
   {
@@ -17104,6 +17197,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Memphis Grizzlies at New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 227.5, \"px_event\": 1704878937, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 846,
    "league": "NBA",
@@ -17124,8 +17218,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "UNDER",
    "side_label": "under 227.5 (227.5)",
    "side_raw": "UNDER",
@@ -17135,7 +17230,7 @@
     "Memphis Grizzlies",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": 1.0,
    "x": 2.22
   },
   {
@@ -17158,6 +17253,7 @@
    },
    "first_play": false,
    "game": "Memphis Grizzlies @ New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a296b2-8e78-7cc0-a887-a65f9f54a508\", \"outcome_id\": \"01a296b2-8e78-7cc0-a887-a67f017f2a1e\"}",
    "lead_min": 846,
    "league": "NBA",
@@ -17176,8 +17272,9 @@
     "market_id": "01a296b2-8e78-7cc0-a887-a65f9f54a508",
     "outcome_id": "01a296b2-8e78-7cc0-a887-a67f017f2a1e"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "UNDER",
    "side_label": "Under 227.5 (227.5)",
    "side_raw": "UNDER",
@@ -17187,7 +17284,7 @@
     "Memphis Grizzlies",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": 1.0,
    "x": 2.23
   },
   {
@@ -17210,6 +17307,7 @@
    },
    "first_play": false,
    "game": "Memphis Grizzlies @ New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a296b2-8e78-7cc0-a887-a65f9f54a508\", \"outcome_id\": \"01a296b2-8e78-7cc0-a887-a665dc102be7\"}",
    "lead_min": 846,
    "league": "NBA",
@@ -17228,8 +17326,9 @@
     "market_id": "01a296b2-8e78-7cc0-a887-a65f9f54a508",
     "outcome_id": "01a296b2-8e78-7cc0-a887-a665dc102be7"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "OVER",
    "side_label": "Over 227.5 (227.5)",
    "side_raw": "OVER",
@@ -17239,7 +17338,7 @@
     "Memphis Grizzlies",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 4.99
   },
   {
@@ -17393,6 +17492,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Memphis Grizzlies at New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704878937, \"px_market\": 219, \"side\": \"1\"}",
    "lead_min": 846,
    "league": "NBA",
@@ -17413,8 +17513,9 @@
     "px_market": 219,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "New Orleans Pelicans",
    "side_label": "New Orleans Pelicans",
    "side_raw": 1,
@@ -17424,7 +17525,7 @@
     "Memphis Grizzlies",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 3.63
   },
   {
@@ -17716,7 +17817,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "Kansas City Chiefs",
    "side_label": "Kansas City Chiefs",
    "side_raw": 1,
@@ -17937,8 +18038,8 @@
    "best_price": 0.58,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.535,
-   "clv_cents": -4.5,
+   "close_price": 0.54,
+   "clv_cents": -4.0,
    "date": "2026-12-22",
    "dir": "DROP",
    "ex_stats": {
@@ -18002,6 +18103,7 @@
    },
    "first_play": false,
    "game": "Milwaukee Bucks @ San Antonio Spurs",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a29706-cbaf-7a72-b0fd-fbdab9526a22\", \"outcome_id\": \"01a29706-cbaf-7a72-b0fd-fbfacb7548bc\"}",
    "lead_min": 893,
    "league": "NBA",
@@ -18020,8 +18122,9 @@
     "market_id": "01a29706-cbaf-7a72-b0fd-fbdab9526a22",
     "outcome_id": "01a29706-cbaf-7a72-b0fd-fbfacb7548bc"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "Milwaukee Bucks",
    "side_label": "MIL +15.5 (-15.5)",
    "side_raw": 0,
@@ -18031,7 +18134,7 @@
     "Milwaukee Bucks",
     "San Antonio Spurs"
    ],
-   "units_flat": null,
+   "units_flat": 0.9,
    "x": 4.57
   },
   {
@@ -18205,6 +18308,7 @@
    },
    "first_play": false,
    "game": "Memphis Grizzlies @ New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a296b2-8e78-7cc0-a887-a6802dd62455\", \"outcome_id\": \"01a296b2-8e78-7cc0-a887-a692e537aca0\"}",
    "lead_min": 899,
    "league": "NBA",
@@ -18223,8 +18327,9 @@
     "market_id": "01a296b2-8e78-7cc0-a887-a6802dd62455",
     "outcome_id": "01a296b2-8e78-7cc0-a887-a692e537aca0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "OVER",
    "side_label": "Over 229.5 (229.5)",
    "side_raw": "OVER",
@@ -18234,7 +18339,7 @@
     "Memphis Grizzlies",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 6.16
   },
   {
@@ -18842,6 +18947,7 @@
    },
    "first_play": false,
    "game": "Milwaukee Bucks @ San Antonio Spurs",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a29706-cbaf-7a72-b0fd-fbdab9526a22\", \"outcome_id\": \"01a29706-cbaf-7a72-b0fd-fbecb1fa1f26\"}",
    "lead_min": 938,
    "league": "NBA",
@@ -18860,8 +18966,9 @@
     "market_id": "01a29706-cbaf-7a72-b0fd-fbdab9526a22",
     "outcome_id": "01a29706-cbaf-7a72-b0fd-fbecb1fa1f26"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "San Antonio Spurs",
    "side_label": "SAS -15.5 (-15.5)",
    "side_raw": 1,
@@ -18871,7 +18978,7 @@
     "Milwaukee Bucks",
     "San Antonio Spurs"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 3.57
   },
   {
@@ -18926,8 +19033,8 @@
    "best_price": 0.325,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.3,
-   "clv_cents": -3.0,
+   "close_price": 0.305,
+   "clv_cents": -2.5,
    "date": "2026-12-22",
    "dir": "DROP",
    "ex_stats": {
@@ -19140,6 +19247,7 @@
    },
    "first_play": false,
    "game": "Milwaukee Bucks @ San Antonio Spurs",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a29706-ce05-7560-8626-82e041bfdeb2\", \"outcome_id\": \"01a29706-ce05-7560-8626-830d2e101545\"}",
    "lead_min": 974,
    "league": "NBA",
@@ -19158,8 +19266,9 @@
     "market_id": "01a29706-ce05-7560-8626-82e041bfdeb2",
     "outcome_id": "01a29706-ce05-7560-8626-830d2e101545"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "UNDER",
    "side_label": "Under 224.5 (224.5)",
    "side_raw": "UNDER",
@@ -19169,7 +19278,7 @@
     "Milwaukee Bucks",
     "San Antonio Spurs"
    ],
-   "units_flat": null,
+   "units_flat": 0.86,
    "x": 2.12
   },
   {
@@ -19297,6 +19406,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Milwaukee Bucks at San Antonio Spurs",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 14.5, \"px_event\": 1704878952, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 980,
    "league": "NBA",
@@ -19317,8 +19427,9 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "Milwaukee Bucks",
    "side_label": "Milwaukee Bucks +14.5 (+14.5)",
    "side_raw": 0,
@@ -19328,7 +19439,7 @@
     "Milwaukee Bucks",
     "San Antonio Spurs"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 3.44
   },
   {
@@ -19344,6 +19455,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Milwaukee Bucks at San Antonio Spurs",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 14.5, \"px_event\": 1704878952, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 980,
    "league": "NBA",
@@ -19364,8 +19476,9 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "San Antonio Spurs",
    "side_label": "San Antonio Spurs -14.5 (-14.5)",
    "side_raw": 1,
@@ -19375,7 +19488,7 @@
     "Milwaukee Bucks",
     "San Antonio Spurs"
    ],
-   "units_flat": null,
+   "units_flat": 0.88,
    "x": 13.97
   },
   {
@@ -19554,6 +19667,7 @@
    "ex_stats": null,
    "first_play": true,
    "game": "Phoenix Suns at Minnesota Timberwolves",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 222.5, \"px_event\": 1704878931, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 986,
    "league": "NBA",
@@ -19574,8 +19688,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "OVER",
    "side_label": "over 222.5 (222.5)",
    "side_raw": "OVER",
@@ -19585,7 +19700,7 @@
     "Phoenix Suns",
     "Minnesota Timberwolves"
    ],
-   "units_flat": null,
+   "units_flat": 0.99,
    "x": 0.3
   },
   {
@@ -19601,6 +19716,7 @@
    "ex_stats": null,
    "first_play": true,
    "game": "Phoenix Suns at Minnesota Timberwolves",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 222.5, \"px_event\": 1704878931, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 986,
    "league": "NBA",
@@ -19621,8 +19737,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "UNDER",
    "side_label": "under 222.5 (222.5)",
    "side_raw": "UNDER",
@@ -19632,7 +19749,7 @@
     "Phoenix Suns",
     "Minnesota Timberwolves"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.37
   },
   {
@@ -19655,6 +19772,7 @@
    },
    "first_play": false,
    "game": "Memphis Grizzlies @ New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a296b2-8e78-7cc0-a887-a8374f1b89df\", \"outcome_id\": \"01a296b2-8e78-7cc0-a887-a84ca3458b9e\"}",
    "lead_min": 986,
    "league": "NBA",
@@ -19673,8 +19791,9 @@
     "market_id": "01a296b2-8e78-7cc0-a887-a8374f1b89df",
     "outcome_id": "01a296b2-8e78-7cc0-a887-a84ca3458b9e"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "New Orleans Pelicans",
    "side_label": "NOP +4.5 (4.5)",
    "side_raw": 1,
@@ -19684,7 +19803,7 @@
     "Memphis Grizzlies",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 4.37
   },
   {
@@ -19707,6 +19826,7 @@
    },
    "first_play": true,
    "game": "Milwaukee Bucks @ San Antonio Spurs",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a29706-ce05-7560-8626-82e041bfdeb2\", \"outcome_id\": \"01a29706-ce05-7560-8626-82f0a7e36412\"}",
    "lead_min": 986,
    "league": "NBA",
@@ -19725,8 +19845,9 @@
     "market_id": "01a29706-ce05-7560-8626-82e041bfdeb2",
     "outcome_id": "01a29706-ce05-7560-8626-82f0a7e36412"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "OVER",
    "side_label": "Over 224.5 (224.5)",
    "side_raw": "OVER",
@@ -19736,7 +19857,7 @@
     "Milwaukee Bucks",
     "San Antonio Spurs"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.3
   },
   {
@@ -19972,6 +20093,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Phoenix Suns at Minnesota Timberwolves",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 221.5, \"px_event\": 1704878931, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 1006,
    "league": "NBA",
@@ -19992,8 +20114,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "OVER",
    "side_label": "over 221.5 (221.5)",
    "side_raw": "OVER",
@@ -20003,7 +20126,7 @@
     "Phoenix Suns",
     "Minnesota Timberwolves"
    ],
-   "units_flat": null,
+   "units_flat": 0.9,
    "x": 5.69
   },
   {
@@ -20019,6 +20142,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Phoenix Suns at Minnesota Timberwolves",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 221.5, \"px_event\": 1704878931, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 1006,
    "league": "NBA",
@@ -20039,8 +20163,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "UNDER",
    "side_label": "under 221.5 (221.5)",
    "side_raw": "UNDER",
@@ -20050,7 +20175,7 @@
     "Phoenix Suns",
     "Minnesota Timberwolves"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 4.91
   },
   {
@@ -21250,9 +21375,9 @@
     "volume_fp": 5608.72
    },
    "ex_stats_close": {
-    "open_interest_fp": 26183.38,
+    "open_interest_fp": 26594.7,
     "volume_24h_fp": 25676.47,
-    "volume_fp": 31219.1
+    "volume_fp": 31797.14
    },
    "first_play": true,
    "game": "Dallas vs Golden State",
@@ -21303,9 +21428,9 @@
     "volume_fp": 5608.72
    },
    "ex_stats_close": {
-    "open_interest_fp": 26183.38,
+    "open_interest_fp": 26594.7,
     "volume_24h_fp": 25676.47,
-    "volume_fp": 31219.1
+    "volume_fp": 31797.14
    },
    "first_play": true,
    "game": "Dallas vs Golden State",
@@ -21356,9 +21481,9 @@
     "volume_fp": 1590.0700000000002
    },
    "ex_stats_close": {
-    "open_interest_fp": 5420.74,
+    "open_interest_fp": 5424.32,
     "volume_24h_fp": 5180.91,
-    "volume_fp": 6218.51
+    "volume_fp": 6222.09
    },
    "first_play": true,
    "game": "Detroit vs Oklahoma City",
@@ -21409,9 +21534,9 @@
     "volume_fp": 1590.0700000000002
    },
    "ex_stats_close": {
-    "open_interest_fp": 5420.74,
+    "open_interest_fp": 5424.32,
     "volume_24h_fp": 5180.91,
-    "volume_fp": 6218.51
+    "volume_fp": 6222.09
    },
    "first_play": true,
    "game": "Detroit vs Oklahoma City",
@@ -21462,9 +21587,9 @@
     "volume_fp": 705.4300000000001
    },
    "ex_stats_close": {
-    "open_interest_fp": 8242.23,
+    "open_interest_fp": 8273.6,
     "volume_24h_fp": 9142.98,
-    "volume_fp": 9532.85
+    "volume_fp": 9578.54
    },
    "first_play": true,
    "game": "Toronto vs Washington",
@@ -21515,9 +21640,9 @@
     "volume_fp": 705.4300000000001
    },
    "ex_stats_close": {
-    "open_interest_fp": 8242.23,
+    "open_interest_fp": 8273.6,
     "volume_24h_fp": 9142.98,
-    "volume_fp": 9532.85
+    "volume_fp": 9578.54
    },
    "first_play": true,
    "game": "Toronto vs Washington",
@@ -21776,6 +21901,7 @@
    },
    "first_play": false,
    "game": "Phoenix Suns @ Minnesota Timberwolves",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2967d-71b4-7c72-8014-18ed1cde7f6e\", \"outcome_id\": \"01a2967d-71b4-7c72-8014-18f6eafb016b\"}",
    "lead_min": 1028,
    "league": "NBA",
@@ -21794,8 +21920,9 @@
     "market_id": "01a2967d-71b4-7c72-8014-18ed1cde7f6e",
     "outcome_id": "01a2967d-71b4-7c72-8014-18f6eafb016b"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "Minnesota Timberwolves",
    "side_label": "MIN -8.5 (-8.5)",
    "side_raw": 1,
@@ -21805,7 +21932,7 @@
     "Phoenix Suns",
     "Minnesota Timberwolves"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.0
   },
   {
@@ -23024,6 +23151,7 @@
     "side": "UNDER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "under 6.5 (6.5)",
    "side_raw": "UNDER",
@@ -23049,6 +23177,7 @@
    "ex_stats": null,
    "first_play": true,
    "game": "Phoenix Suns at Minnesota Timberwolves",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 222.5, \"px_event\": 1704878931, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 1045,
    "league": "NBA",
@@ -23069,8 +23198,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "OVER",
    "side_label": "over 222.5 (222.5)",
    "side_raw": "OVER",
@@ -23080,7 +23210,7 @@
     "Phoenix Suns",
     "Minnesota Timberwolves"
    ],
-   "units_flat": null,
+   "units_flat": 1.0,
    "x": 7.87
   },
   {
@@ -23096,6 +23226,7 @@
    "ex_stats": null,
    "first_play": true,
    "game": "Phoenix Suns at Minnesota Timberwolves",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 222.5, \"px_event\": 1704878931, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 1045,
    "league": "NBA",
@@ -23116,8 +23247,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "UNDER",
    "side_label": "under 222.5 (222.5)",
    "side_raw": "UNDER",
@@ -23127,7 +23259,7 @@
     "Phoenix Suns",
     "Minnesota Timberwolves"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 4.96
   },
   {
@@ -24186,6 +24318,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Phoenix Suns at Minnesota Timberwolves",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704878931, \"px_market\": 219, \"side\": \"1\"}",
    "lead_min": 1045,
    "league": "NBA",
@@ -24206,8 +24339,9 @@
     "px_market": 219,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "Minnesota Timberwolves",
    "side_label": "Minnesota Timberwolves",
    "side_raw": 1,
@@ -24217,7 +24351,7 @@
     "Phoenix Suns",
     "Minnesota Timberwolves"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.16
   },
   {
@@ -24531,6 +24665,7 @@
    },
    "first_play": false,
    "game": "Memphis Grizzlies @ New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a296b2-8e78-7cc0-a887-a8374f1b89df\", \"outcome_id\": \"01a296b2-8e78-7cc0-a887-a85fbcac945b\"}",
    "lead_min": 1056,
    "league": "NBA",
@@ -24549,8 +24684,9 @@
     "market_id": "01a296b2-8e78-7cc0-a887-a8374f1b89df",
     "outcome_id": "01a296b2-8e78-7cc0-a887-a85fbcac945b"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "Memphis Grizzlies",
    "side_label": "MEM -4.5 (4.5)",
    "side_raw": 0,
@@ -24560,7 +24696,7 @@
     "Memphis Grizzlies",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": 0.94,
    "x": 3.26
   },
   {
@@ -24631,6 +24767,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Memphis Grizzlies at New Orleans Pelicans",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704878937, \"px_market\": 219, \"side\": \"0\"}",
    "lead_min": 1056,
    "league": "NBA",
@@ -24651,8 +24788,9 @@
     "px_market": 219,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "Memphis Grizzlies",
    "side_label": "Memphis Grizzlies",
    "side_raw": 0,
@@ -24662,7 +24800,7 @@
     "Memphis Grizzlies",
     "New Orleans Pelicans"
    ],
-   "units_flat": null,
+   "units_flat": 0.59,
    "x": 2.18
   },
   {
@@ -25156,7 +25294,7 @@
     "outcome_id": "01a2578d-a179-7ca2-89ac-c30c085e1a4a"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "OVER",
    "side_label": "Over 36.5 (36.5)",
    "side_raw": "OVER",
@@ -25402,6 +25540,7 @@
    },
    "first_play": false,
    "game": "Phoenix Suns @ Minnesota Timberwolves",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2967d-71b4-7c72-8014-19d60d96524f\", \"outcome_id\": \"01a2967d-71b4-7c72-8014-19fbe70d402b\"}",
    "lead_min": 1086,
    "league": "NBA",
@@ -25420,8 +25559,9 @@
     "market_id": "01a2967d-71b4-7c72-8014-19d60d96524f",
     "outcome_id": "01a2967d-71b4-7c72-8014-19fbe70d402b"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "Phoenix Suns",
    "side_label": "PHX +9.5 (-9.5)",
    "side_raw": 0,
@@ -25431,7 +25571,7 @@
     "Phoenix Suns",
     "Minnesota Timberwolves"
    ],
-   "units_flat": null,
+   "units_flat": 0.9,
    "x": 6.92
   },
   {
@@ -25454,6 +25594,7 @@
    },
    "first_play": false,
    "game": "Phoenix Suns @ Minnesota Timberwolves",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2967d-71b4-7c72-8014-19d60d96524f\", \"outcome_id\": \"01a2967d-71b4-7c72-8014-19eaecee7f84\"}",
    "lead_min": 1086,
    "league": "NBA",
@@ -25472,8 +25613,9 @@
     "market_id": "01a2967d-71b4-7c72-8014-19d60d96524f",
     "outcome_id": "01a2967d-71b4-7c72-8014-19eaecee7f84"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "Minnesota Timberwolves",
    "side_label": "MIN -9.5 (-9.5)",
    "side_raw": 1,
@@ -25483,7 +25625,7 @@
     "Phoenix Suns",
     "Minnesota Timberwolves"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 6.0
   },
   {
@@ -25946,6 +26088,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Phoenix Suns at Minnesota Timberwolves",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 10.0, \"px_event\": 1704878931, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 1123,
    "league": "NBA",
@@ -25966,8 +26109,9 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "W",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "Phoenix Suns",
    "side_label": "Phoenix Suns +10 (+10)",
    "side_raw": 0,
@@ -25977,7 +26121,7 @@
     "Phoenix Suns",
     "Minnesota Timberwolves"
    ],
-   "units_flat": null,
+   "units_flat": 0.82,
    "x": 3.86
   },
   {
@@ -25993,6 +26137,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Phoenix Suns at Minnesota Timberwolves",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 10.0, \"px_event\": 1704878931, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 1123,
    "league": "NBA",
@@ -26013,8 +26158,9 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 12,
+   "result": "L",
+   "settle_tries": 13,
+   "settled_utc": "2026-12-22T04:00:11Z",
    "side": "Minnesota Timberwolves",
    "side_label": "Minnesota Timberwolves -10 (-10)",
    "side_raw": 1,
@@ -26024,7 +26170,7 @@
     "Phoenix Suns",
     "Minnesota Timberwolves"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 6.86
   },
   {
@@ -26620,7 +26766,7 @@
     "market_ticker": "KXNFLTOTAL-26DEC21NEKC-37"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "UNDER",
    "side_label": "NOT Over 36.5 points",
    "side_raw": "UNDER",
@@ -26981,7 +27127,7 @@
     "outcome_id": "01a28bd9-15ea-7160-b15f-bb89c84a646e"
    },
    "result": null,
-   "settle_tries": 11,
+   "settle_tries": 12,
    "side": "Milwaukee Bucks",
    "side_label": "MIL (0)",
    "side_raw": 0,
@@ -27084,7 +27230,7 @@
     "market_ticker": "KXNFLGAME-26DEC21NEKC-NE"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "New England",
    "side_label": "New England",
    "side_raw": 0,
@@ -27813,7 +27959,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "OVER",
    "side_label": "over 36.5 (36.5)",
    "side_raw": "OVER",
@@ -28132,6 +28278,7 @@
     "market_ticker": "KXNHLTOTAL-26DEC21UTAVAN-7"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "NOT Over 6.5 goals scored",
    "side_raw": "UNDER",
@@ -28652,7 +28799,7 @@
     "outcome_id": "01a2578d-a178-7a32-8222-d88961e7711f"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "Kansas City Chiefs",
    "side_label": "KC (0)",
    "side_raw": 1,
@@ -29200,7 +29347,7 @@
     "outcome_id": "01a28bd9-15a9-7510-bbfb-617b440ec37b"
    },
    "result": null,
-   "settle_tries": 11,
+   "settle_tries": 12,
    "side": "New Orleans Pelicans",
    "side_label": "NOP (0)",
    "side_raw": 1,
@@ -30281,7 +30428,7 @@
     "outcome_id": "01a2578d-a178-7a32-8222-d89562bac5d7"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "New England Patriots",
    "side_label": "NE (0)",
    "side_raw": 0,
@@ -30438,7 +30585,7 @@
     "outcome_id": "01a28bd9-150b-75b2-a26d-4ecc6a538773"
    },
    "result": null,
-   "settle_tries": 11,
+   "settle_tries": 12,
    "side": "Phoenix Suns",
    "side_label": "PHX (0)",
    "side_raw": 0,
@@ -31019,6 +31166,7 @@
     "market_ticker": "KXNHLTOTAL-26DEC21UTAVAN-7"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 6.5 goals scored",
    "side_raw": "OVER",
@@ -31280,6 +31428,7 @@
     "market_ticker": "KXNHLGAME-26DEC21UTAVAN-UTA"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Utah",
    "side_label": "Utah",
    "side_raw": 0,
@@ -32426,7 +32575,7 @@
     "outcome_id": "01a28bd9-15a9-7510-bbfb-617b440ec37b"
    },
    "result": null,
-   "settle_tries": 11,
+   "settle_tries": 12,
    "side": "New Orleans Pelicans",
    "side_label": "NOP (0)",
    "side_raw": 1,
@@ -33193,7 +33342,7 @@
     "outcome_id": "01a28bd9-150b-75b2-a26d-4ebf36d3c83e"
    },
    "result": null,
-   "settle_tries": 11,
+   "settle_tries": 12,
    "side": "Minnesota Timberwolves",
    "side_label": "MIN (0)",
    "side_raw": 1,
@@ -33392,6 +33541,7 @@
     "outcome_id": "01a28c1b-d7fc-72f2-bb94-a7cd10ca433a"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Vancouver Canucks",
    "side_label": "VAN +1.5 (1.5)",
    "side_raw": 1,
@@ -33443,6 +33593,7 @@
     "outcome_id": "01a28c1b-d81c-7f71-96f0-9270089e8444"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 6.5 (6.5)",
    "side_raw": "OVER",
@@ -33950,6 +34101,7 @@
     "outcome_id": "01a28c1b-d7fc-72f2-bb94-a7d2012be6db"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Utah Mammoth",
    "side_label": "UTA -1.5 (1.5)",
    "side_raw": 0,
@@ -34537,6 +34689,7 @@
     "market_ticker": "KXNHLSPREAD-26DEC21UTAVAN-UTA2"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Utah",
    "side_label": "Utah wins by over 1.5 goals",
    "side_raw": 0,
@@ -35117,7 +35270,7 @@
     "outcome_id": "01a28bd9-15a9-7510-bbfb-618c82e20fd4"
    },
    "result": null,
-   "settle_tries": 11,
+   "settle_tries": 12,
    "side": "Memphis Grizzlies",
    "side_label": "MEM (0)",
    "side_raw": 0,
@@ -35328,7 +35481,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "Kansas City Chiefs",
    "side_label": "Kansas City Chiefs -10.5 (-10.5)",
    "side_raw": 1,
@@ -36707,6 +36860,7 @@
     "market_ticker": "KXNHLSPREAD-26DEC21UTAVAN-UTA2"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Vancouver",
    "side_label": "NOT Utah wins by over 1.5 goals",
    "side_raw": 1,
@@ -36866,6 +37020,7 @@
     "outcome_id": "01a28c0f-be64-73d2-a20d-cb257335511d"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Vancouver Canucks",
    "side_label": "VAN (0)",
    "side_raw": 1,
@@ -37429,6 +37584,7 @@
     "outcome_id": "01a28c0f-be64-73d2-a20d-cb33cdc2db29"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Utah Mammoth",
    "side_label": "UTA (0)",
    "side_raw": 0,
@@ -37995,6 +38151,7 @@
     "outcome_id": "01a28c1b-d81c-7f71-96f0-928476a810a1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 6.5 (6.5)",
    "side_raw": "UNDER",
@@ -38259,6 +38416,7 @@
     "outcome_id": "01a28c0f-be64-73d2-a20d-cb257335511d"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Vancouver Canucks",
    "side_label": "VAN (0)",
    "side_raw": 1,
@@ -38310,7 +38468,7 @@
     "outcome_id": "01a28bd9-150b-75b2-a26d-4ecc6a538773"
    },
    "result": null,
-   "settle_tries": 11,
+   "settle_tries": 12,
    "side": "Phoenix Suns",
    "side_label": "PHX (0)",
    "side_raw": 0,
@@ -38996,7 +39154,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "New England Patriots",
    "side_label": "New England Patriots +10.5 (+10.5)",
    "side_raw": 0,
@@ -39146,7 +39304,7 @@
     "outcome_id": "01a2578d-a179-7ca2-89ac-c131aede7700"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "New England Patriots",
    "side_label": "NE +10.5 (-10.5)",
    "side_raw": 0,
@@ -39198,7 +39356,7 @@
     "outcome_id": "01a2578d-a179-7ca2-89ac-c128deba9da7"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "Kansas City Chiefs",
    "side_label": "KC -10.5 (-10.5)",
    "side_raw": 1,
@@ -39464,7 +39622,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "New England Patriots",
    "side_label": "New England Patriots",
    "side_raw": 0,
@@ -39565,7 +39723,7 @@
     "outcome_id": "01a2578d-a178-7a32-8222-d89562bac5d7"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "New England Patriots",
    "side_label": "NE (0)",
    "side_raw": 0,
@@ -41052,7 +41210,7 @@
     "outcome_id": "01a2578d-a178-7a32-8222-d88961e7711f"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "Kansas City Chiefs",
    "side_label": "KC (0)",
    "side_raw": 1,
@@ -41258,7 +41416,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "Kansas City Chiefs",
    "side_label": "Kansas City Chiefs -10.5 (-10.5)",
    "side_raw": 1,
@@ -42231,7 +42389,7 @@
     "outcome_id": "01a2578d-a179-7ca2-89ac-c339c87a9424"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "OVER",
    "side_label": "Over 37.5 (37.5)",
    "side_raw": "OVER",
@@ -42703,7 +42861,7 @@
     "outcome_id": "01a2578d-a179-7ca2-89ac-c34a0acfd454"
    },
    "result": null,
-   "settle_tries": 9,
+   "settle_tries": 10,
    "side": "UNDER",
    "side_label": "Under 37.5 (37.5)",
    "side_raw": "UNDER",
@@ -44107,6 +44265,7 @@
     "outcome_id": "01a28c1b-d81c-7f71-96f0-928476a810a1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 6.5 (6.5)",
    "side_raw": "UNDER",
@@ -44158,6 +44317,7 @@
     "outcome_id": "01a28c1b-d81c-7f71-96f0-9270089e8444"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 6.5 (6.5)",
    "side_raw": "OVER",
@@ -47589,7 +47749,7 @@
     "outcome_id": "01a28bd9-150b-75b2-a26d-4ebf36d3c83e"
    },
    "result": null,
-   "settle_tries": 11,
+   "settle_tries": 12,
    "side": "Minnesota Timberwolves",
    "side_label": "MIN (0)",
    "side_raw": 1,
@@ -47739,7 +47899,7 @@
     "outcome_id": "01a28bd9-15ea-7160-b15f-bb89c84a646e"
    },
    "result": null,
-   "settle_tries": 11,
+   "settle_tries": 12,
    "side": "Milwaukee Bucks",
    "side_label": "MIL (0)",
    "side_raw": 0,
@@ -48004,7 +48164,7 @@
     "outcome_id": "01a28bd9-15a9-7510-bbfb-618c82e20fd4"
    },
    "result": null,
-   "settle_tries": 11,
+   "settle_tries": 12,
    "side": "Memphis Grizzlies",
    "side_label": "MEM (0)",
    "side_raw": 0,
