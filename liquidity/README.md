@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 22, 6:50 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 66.
+Updated Tue Dec 22, 6:54 PM ET. This run: 1 new, 0 not confirmed, 2 pending. Open alerts: 66.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,9 +10,9 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 22 6:50PM | NHL | Buffalo vs Pittsburgh: Total Goals | total: Over 6.5 goals scored | kalshi | $41k | -122 | ✅ novig |  | +0.0c |  | pending |
+| Dec 22 6:54PM | NHL | Buffalo vs Pittsburgh: Total Goals | total: Over 6.5 goals scored | kalshi | $41k | -122 | ✅ novig |  | +0.0c |  | pending |
 | Dec 22 6:15PM | NBA | Detroit vs Oklahoma City: Total Points | total: NOT Over 217.5 points | kalshi | $99k | +104 |  |  | +1.0c |  | pending |
-| Dec 22 5:50PM | NHL | St. Louis Blues @ Tampa Bay Lightning | moneyline: TBL (0) | novig | $25k | -223 | ✅ kalshi,prophetx |  | -0.5c | yes | pending |
+| Dec 22 5:50PM | NHL | St. Louis Blues @ Tampa Bay Lightning | moneyline: TBL (0) | novig | $25k | -223 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
 | Dec 22 5:45PM | NHL | New Jersey Devils @ New York Rangers | moneyline: NJD (0) | novig | $31k | -144 | ✅ kalshi |  | +0.5c | yes | pending |
 | Dec 22 5:45PM | NHL | Winnipeg vs Nashville: Spread | spread: NOT Nashville wins by over 1.5 goals | kalshi | $33k | -178 | ✅ novig |  | +0.0c |  | pending |
 | Dec 22 5:35PM | NCAAF | UTSA @ Air Force | moneyline: AFA (0) | novig | $29k | -308 |  |  | +0.0c | yes | pending |
@@ -36,7 +36,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 22 12:00PM | NHL | Toronto vs Detroit: Spread | spread: NOT Detroit wins by over 1.5 goals | kalshi | $41k | -186 | ✅ novig |  | -2.0c | yes | pending |
 | Dec 22 11:50AM | NCAAF | Delaware vs Miami (OH): Spread | spread: Delaware wins by over 3.5 points | kalshi | $58k | +104 | ✅ novig | ✅ | +4.0c | yes | L |
 | Dec 22 11:26AM | NHL | Calgary vs Dallas: Spread | spread: NOT Dallas wins by over 1.5 goals | kalshi | $28k | -127 | ✅ novig |  | +0.0c |  | pending |
-| Dec 22 11:20AM | NHL | Toronto vs Detroit | moneyline: Detroit | kalshi | $26k | -144 | ✅ novig |  | +1.0c |  | pending |
+| Dec 22 11:20AM | NHL | Toronto vs Detroit | moneyline: Detroit | kalshi | $26k | -144 | ✅ novig |  | +2.0c |  | pending |
 | Dec 22 11:00AM | NHL | St. Louis vs Tampa Bay: Total Goals | total: Over 5.5 goals scored | kalshi | $33k | -122 |  |  | +0.0c |  | pending |
 | Dec 22 11:00AM | NHL | San Jose vs Seattle | moneyline: San Jose | kalshi | $61k | -117 |  |  | -1.0c | yes | pending |
 | Dec 22 10:55AM | NHL | Buffalo vs Pittsburgh | moneyline: Buffalo | kalshi | $32k | -113 | ✅ novig,prophetx |  | +0.0c | yes | pending |
@@ -47,7 +47,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 22 10:40AM | NHL | Buffalo vs Pittsburgh: Spread | spread: NOT Buffalo wins by over 1.5 goals | kalshi | $84k | -213 | ✅ novig |  | +1.0c | yes | pending |
 | Dec 22 10:40AM | NHL | Winnipeg vs Nashville | moneyline: Nashville | kalshi | $67k | -150 | ✅ novig,prophetx |  | +0.0c | yes | pending |
 | Dec 22 10:40AM | NHL | Vegas vs Anaheim | moneyline: Anaheim | kalshi | $54k | +104 |  |  | +1.0c |  | pending |
-| Dec 22 9:40AM | NHL | Boston vs New York I | moneyline: New York I | kalshi | $37k | -100 | ✅ novig,prophetx |  | -2.0c |  | pending |
+| Dec 22 9:40AM | NHL | Boston vs New York I | moneyline: New York I | kalshi | $37k | -100 | ✅ novig,prophetx |  | -1.0c |  | pending |
 | Dec 22 9:30AM | NHL | St. Louis vs Tampa Bay | moneyline: Tampa Bay | kalshi | $41k | -213 | ✅ novig,prophetx |  | +1.0c |  | pending |
 | Dec 22 9:06AM | NHL | Buffalo vs Pittsburgh: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $26k | +113 | ✅ novig |  | -1.0c |  | pending |
 | Dec 22 9:06AM | NCAAF | Stanford vs Oregon St. | moneyline: Oregon St. | kalshi | $80k | -117 |  |  | +0.0c |  | pending |
