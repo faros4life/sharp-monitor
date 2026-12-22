@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 21, 9:30 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 13.
+Updated Mon Dec 21, 9:40 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 12.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 933-524 (-34.09u flat) | rule met: 258-151
+**Record:** 934-524 (-33.90u flat) | rule met: 258-151
 
-**Fade (paper, betting against the print):** 499-898 (+44.64u flat, after fees)
+**Fade (paper, betting against the print):** 499-899 (+43.64u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -24,7 +24,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 21 2:40AM | NCAAB | Queens University vs West Georgia | moneyline: Queens University | kalshi | $146k | -300 |  |  | -5.0c |  | L |
 | Dec 21 2:40AM | NCAAB | Merrimack vs Maine | moneyline: Merrimack | kalshi | $136k | -257 |  |  | -1.0c | yes | W |
 | Dec 21 2:30AM | NCAAB | Bucknell vs Hofstra | moneyline: Hofstra | kalshi | $26k | -257 |  |  | +1.0c |  | L |
-| Dec 21 1:40AM | NCAAB | McNeese vs East Texas A&M | moneyline: McNeese | kalshi | $26k | -567 |  |  | -1.0c |  | pending |
+| Dec 21 1:40AM | NCAAB | McNeese vs East Texas A&M | moneyline: McNeese | kalshi | $26k | -567 |  |  | -1.0c |  | W |
 | Dec 21 1:30AM | NCAAB | Abilene Christian vs Florida Gulf Coast | moneyline: Florida Gulf Coast | kalshi | $27k | -213 |  |  | -3.0c |  | L |
 | Dec 21 1:20AM | NCAAB | UIC vs Missouri St. | moneyline: UIC | kalshi | $30k | -376 |  |  | +1.0c |  | W |
 | Dec 21 1:20AM | NCAAB | George Washington vs Utah St. | moneyline: Utah St. | kalshi | $28k | -426 |  |  | +1.0c | yes | L |
