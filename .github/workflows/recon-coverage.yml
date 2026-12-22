@@ -1,0 +1,25 @@
+name: recon-coverage
+# Dec 22: read-only reconciliation of tracker LANE 1 / BOARD V4 rows against the bot ledger. Counts only in the log.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: recon-coverage
+  cancel-in-progress: false
+jobs:
+  recon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q cryptography
+      - run: python -u recon_coverage.py
+        env:
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}

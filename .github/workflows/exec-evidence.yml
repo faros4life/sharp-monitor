@@ -1,0 +1,30 @@
+name: exec-evidence
+# Dec 22 (Peter): free FORWARD price + depth recording for CBB KALSHI UNDERDOGS and EXCHANGE MISPRICE at signal time.
+# Recording only: public / read-only books, no paid data, never an order. Output: novig-runner muse_transfers/.
+on:
+  workflow_run:
+    workflows: [sharp-monitor]
+    types: [completed]
+  workflow_dispatch:
+concurrency:
+  group: exec-evidence
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Record price and depth at signal time (read-only)
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          PROPHETX_ACCESS_KEY: ${{ secrets.PROPHETX_ACCESS_KEY }}   # read-only: login + markets, never orders
+          PROPHETX_SECRET_KEY: ${{ secrets.PROPHETX_SECRET_KEY }}
+        run: python -u exec_evidence.py

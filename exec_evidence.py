@@ -1,0 +1,201 @@
+#!/usr/bin/env python3
+"""FORWARD EXECUTION EVIDENCE - CBB KALSHI UNDERDOGS and EXCHANGE MISPRICE (Dec 22, 2026; Peter: "Proceed with free
+forward price and depth recording for both ... Include the 0-4h, 4-12h, 12-24h and 24h+ timing breakdown." Muse's ask:
+was the price gettable at signal time, what depth rested at the quoted price).
+
+RECORDING ONLY. Reads public / read-only books (Novig public catalog, Kalshi public API, ProphetX market data with the
+read-only keys, Polymarket US public). Never places, changes or cancels anything; no paid data (no Odds API, no OddsPapi).
+For every NEW qualifying signal it records, once, as soon as it sees it:
+  - when it was checked (seconds after the alert) and the lead to the start (bucket 0-4h / 4-12h / 12-24h / 24h+)
+  - the alert's price (raw and after fee) and pricing venue
+  - per venue: best gettable price now, dollars available at the ALERT price or better, exact line or not
+Series:
+  CBB KALSHI UNDERDOGS - NCAAB, pricing book Kalshi, spread underdog (+points), moneylines excluded. GOVERNING = the
+      first qualifying signal per game (the 43-game definition GPT reconciled); later qualifying signals on the same game
+      (incl. the opposing side) are recorded too, flagged governing=False (the 48-game definition, tracked separately).
+  EXCHANGE MISPRICE - a SENT sharp alert priced at an exchange (Kalshi / Novig / ProphetX / Polymarket US), edge >= +2%
+      vs Pinnacle fair, pricing bettable.
+Output: private registry muse_transfers/exec_evidence.json (Muse's drop-box). Public log: counts only.
+"""
+import json
+import re
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+
+import book_check as bc
+import liquidity_monitor as lm
+
+OUT = "muse_transfers/exec_evidence.json"
+LOOKBACK_H = 3          # alerts first seen up to 3h after they were sent (lag is recorded, never hidden)
+EXCH = ("prophetx", "novig", "kalshi", "polymarket_us", "polymarket.us")
+# book_check's "polymarket" reader is Polymarket GLOBAL (not bettable from the US): recorded for reference, never counted.
+# Polymarket US has no reader here, so a Polymarket-US-priced signal records its pricing venue as unread.
+VENUE_KEY = {"kalshi": "kalshi", "novig": "novig", "prophetx": "prophetx"}
+
+
+def ts(v):
+    try:
+        return datetime.fromisoformat(str(v).replace("Z", "+00:00"))
+    except Exception:
+        return None
+
+
+def bucket(lead_h):
+    return None if lead_h is None else "0-4h" if lead_h < 4 else "4-12h" if lead_h < 12 else "12-24h" if lead_h < 24 else "24h+"
+
+
+def is_cbb_dog(a):
+    bet = str(a.get("bet") or "")
+    return (a.get("sport") == "NCAAB" and str(a.get("book_key") or "").lower() == "kalshi"
+            and bool(re.search(r"\s\+\d", bet)) and "ML" not in bet)
+
+
+def is_misprice(a):
+    try:
+        edge = float(a.get("edge_pct"))
+    except (TypeError, ValueError):
+        return False
+    return (bool(a.get("sent_to_phone")) and str(a.get("book_key") or "").lower() in EXCH and edge >= 2
+            and a.get("pricing_bettable") is not False)
+
+
+def game_key(a):
+    st = ts(a.get("start_utc"))
+    return f"{a.get('sport')}|{' '.join(sorted(lm.toks(a.get('game') or '', a.get('sport'))))}|{st.date() if st else ''}"
+
+
+def select(alerts, now, store):
+    """New qualifying signals: [(series, alert, governing)] in alert order."""
+    seen_games = {r["game_key"] for r in store.values() if r.get("series") == "CBB KALSHI UNDERDOGS"}
+    out = []
+    for a in sorted((a for a in alerts if isinstance(a, dict)), key=lambda a: str(a.get("alert_utc") or "")):
+        t, st = ts(a.get("alert_utc")), ts(a.get("start_utc"))
+        if not t or not st or st <= now or t < now - timedelta(hours=LOOKBACK_H):
+            continue
+        for series, ok in (("CBB KALSHI UNDERDOGS", is_cbb_dog(a)), ("EXCHANGE MISPRICE", is_misprice(a))):
+            if not ok:
+                continue
+            k = f"{series}|{a.get('alert_utc')}|{a.get('game')}|{a.get('bet')}"
+            if k in store:
+                continue
+            gov = True
+            if series == "CBB KALSHI UNDERDOGS":
+                # governing = the FIRST sharp signal on this game + market (any book, any side) - the 43-game rule
+                gk = game_key(a)
+                earlier = any(isinstance(b, dict) and str(b.get("alert_utc") or "") < str(a.get("alert_utc") or "")
+                              and b.get("kind") == a.get("kind") and game_key(b) == gk for b in alerts)
+                gov = not earlier and gk not in seen_games
+                seen_games.add(gk)
+            out.append((series, a, gov, k))
+    return out
+
+
+def evidence(a, books):
+    """Venue readings for one alert (books: {venue: book_check result})."""
+    pv = VENUE_KEY.get(str(a.get("book_key") or "").lower())
+    keep = ("status", "best_price_american", "dollars_at_best", "dollars_at_alert_price_or_better", "exact_line")
+    per = {b: {k: r.get(k) for k in keep if k in r} | {"line": r.get("line", r.get("novig_line", r.get("prophetx_line")))}
+           for b, r in books.items()}
+    p = per.get(pv) or {}
+    return {"pricing_venue": pv, "pricing_venue_reading": p, "venues": per,
+            "gettable_at_alert_price_on_pricing_venue": (p.get("status") == "ok" and bool(p.get("exact_line"))
+                                                         and (p.get("dollars_at_alert_price_or_better") or 0) > 0),
+            "dollars_at_alert_price_all_exact_venues": round(sum(r.get("dollars_at_alert_price_or_better") or 0
+                                                                 for b, r in per.items() if r.get("status") == "ok"
+                                                                 and r.get("exact_line") and b != "polymarket"))}
+
+
+def check(a, novig):
+    teams = lm.split_teams(a.get("game") or "")
+    al = {"sport": a.get("sport"), "game": a.get("game"), "bet": a.get("bet"), "start_utc": a.get("start_utc"),
+          "sent_et": ts(a["alert_utc"]).astimezone(lm.ET).strftime("%Y-%m-%d %H:%M"), "book": a.get("book_key")}
+    mt, sd, ln, pr = bc.parse_bet(al["bet"], teams, al["sport"]) if teams else (None, None, None, None)
+    books = {}
+    try:
+        books["novig"] = bc.check_alert(al, *novig) if novig else {"status": "novig catalog unavailable"}
+    except Exception as ex:
+        books["novig"] = {"status": f"error: {type(ex).__name__}"}
+    for name, fn in (("kalshi", bc.kalshi_check), ("prophetx", bc.px_check), ("polymarket", bc.pm_check)):
+        try:
+            books[name] = fn(al, mt, sd, ln, pr, teams) if (mt and sd is not None) else {"status": "bet_not_mapped"}
+        except Exception as ex:
+            books[name] = {"status": f"error: {type(ex).__name__}"}
+    return books
+
+
+def record(series, a, gov, now, books):
+    t, st = ts(a["alert_utc"]), ts(a["start_utc"])
+    lead_h = round((st - t).total_seconds() / 3600, 2)
+    return {"series": series, "governing": gov, "alert_utc": a["alert_utc"], "checked_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "lag_s": round((now - t).total_seconds()), "start_utc": a["start_utc"], "lead_h": lead_h, "lead_bucket": bucket(lead_h),
+            "sport": a.get("sport"), "game": a.get("game"), "game_key": game_key(a), "bet": a.get("bet"),
+            "alert_price": a.get("price"), "alert_price_after_fee": a.get("price_after_fee"), "edge_pct": a.get("edge_pct"),
+            "quote_age_s": a.get("book_quote_age_s"), "sent_to_phone": bool(a.get("sent_to_phone")),
+            **evidence(a, books), "result": None}
+
+
+def grade(store, alerts):
+    """Copy the feed's own result onto recorded signals once they settle (no new grading logic)."""
+    by = {(str(a.get("alert_utc")), a.get("game"), a.get("bet")): a.get("result") for a in alerts if isinstance(a, dict)}
+    n = 0
+    for r in store.values():
+        if r.get("result") is None:
+            res = by.get((r["alert_utc"], r["game"], r["bet"]))
+            if res in ("W", "L", "P"):
+                r["result"] = res
+                n += 1
+    return n
+
+
+def main():
+    import registry
+    now = datetime.now(timezone.utc)
+    try:
+        d = json.load(open("alerts.json"))
+        alerts = d.get("alerts") if isinstance(d, dict) else d
+    except Exception as ex:
+        print(f"alerts.json unreadable ({type(ex).__name__}) - nothing recorded")
+        return 1
+    store, why = registry.read_json(OUT)
+    if not isinstance(store, dict):
+        if why != "http 404":
+            print(f"evidence store unreadable ({why}) - nothing written")
+            return 1
+        store = {}
+    recs = store.setdefault("records", {})
+    todo = select(alerts, now, recs)
+    novig = None
+    if todo:
+        lo = int(now.timestamp() * 1000)
+        hi = int(max(ts(a["start_utc"]) for _, a, _, _ in todo).timestamp() * 1000) + 1
+        try:
+            evs, mks = bc.novig_catalog(lo, hi)
+            by_ev = {}
+            for mk in mks:
+                by_ev.setdefault(mk.get("eventId"), []).append(mk)
+            novig = ({e["eventId"]: e for e in evs}, by_ev)
+        except Exception as ex:
+            print(f"Novig catalog failed ({type(ex).__name__})")
+    t0 = time.time()
+    for series, a, gov, k in todo:
+        if time.time() - t0 > 420:
+            print("time budget reached - the rest are recorded next run (their lag will show it)")
+            break
+        recs[k] = record(series, a, gov, now, check(a, novig))
+    graded = grade(recs, alerts)
+    store["spec"] = __doc__.split("Output:")[0].strip()
+    store["updated_utc"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    ok = registry.put_json(OUT, store, message="execution evidence")
+    ser = {}
+    for r in recs.values():
+        ser.setdefault(r["series"], [0, 0])
+        ser[r["series"]][0] += 1
+        ser[r["series"]][1] += 1 if r.get("gettable_at_alert_price_on_pricing_venue") else 0
+    print(f"exec-evidence: {len(todo)} new signal(s), {graded} newly graded; totals (recorded, gettable on pricing venue) "
+          f"{ser}; write {'ok' if ok else 'FAILED'}")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
