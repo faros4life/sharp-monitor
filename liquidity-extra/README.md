@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 22, 6:00 PM ET. This run: 0 new, 0 not confirmed, 3 pending. Open alerts: 21.
+Updated Tue Dec 22, 6:10 PM ET. This run: 3 new, 0 not confirmed, 0 pending. Open alerts: 24.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,9 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 22 6:10PM | NCAAB | St. Thomas vs Stanford | moneyline: Stanford | kalshi | $54k | -456 | ✅ novig | ❌ | +0.0c |  | pending |
+| Dec 22 6:10PM | NCAAB | UC San Diego vs San Jose St. | moneyline: San Jose St. | kalshi | $30k | -317 | ✅ novig | ✅ | +0.0c |  | pending |
+| Dec 22 6:10PM | NCAAB | North Dakota St. vs Cal State Northridge | moneyline: Cal State Northridge | kalshi | $31k | -233 | ✅ novig | ✅ | +0.0c |  | pending |
 | Dec 22 5:20PM | NCAAB | Bethune-Cookman vs Florida St.: Point Total | total: Over 154.5 points | kalshi | $45k | -117 |  |  | -2.0c |  | pending |
 | Dec 22 4:50PM | NCAAB | St. Thomas-Minnesota @ Stanford | moneyline: STAN (0) | novig | $32k | -441 | ✅ kalshi | ❌ | +0.0c | yes | pending |
 | Dec 22 4:50PM | NCAAB | Longwood @ Georgia Tech | moneyline: GT (0) | novig | $33k | -488 | ✅ kalshi |  | +0.0c |  | pending |
@@ -207,6 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 12 3:30PM | NCAAB | Louisville @ Kentucky | moneyline: LOU (0) | novig | $26k | -141 | ✅ kalshi,prophetx |  | +1.5c |  | L |
 | Dec 12 2:50PM | NCAAB | Montana vs Cal Poly | moneyline: Cal Poly | kalshi | $100k | -186 | ✅ novig |  | +1.0c |  | L |
 | Dec 12 1:40PM | NCAAB | Oklahoma St. vs Oklahoma | moneyline: NOT Oklahoma St. | kalshi | $46k | +245 |  | ❌ | +0.0c | yes | W |
-| Dec 12 1:00PM | NCAAB | St. John's vs Alabama | moneyline: St. John's | kalshi | $40k | -150 |  |  | +0.0c | yes | L |
-| Dec 12 12:50PM | NCAAB | Miami (OH) vs High Point: Spread | spread: High Point wins by over 7.5 points | kalshi | $64k | -108 |  | ❌ | +0.0c |  | W |
-| Dec 12 12:50PM | NCAAB | George Washington vs Boston College | moneyline: Boston College | kalshi | $44k | -426 |  |  | -6.0c | yes | L |
