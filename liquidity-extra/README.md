@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 21, 7:10 PM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 17.
+Updated Mon Dec 21, 7:20 PM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 18.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 21 7:20PM | NCAAB | Green Bay @ South Dakota State | moneyline: SDKST (0) | novig | $29k | -208 |  |  | +0.0c |  | pending |
 | Dec 21 7:10PM | NCAAB | Lindenwood vs Kansas St.: Point Total | total: Over 150.5 points | kalshi | $52k | -117 |  |  | +0.0c |  | pending |
 | Dec 21 6:00PM | NCAAB | George Washington @ Utah State | moneyline: USU (0) | novig | $39k | -441 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 21 5:20PM | NCAAB | Boise St. vs Santa Clara | moneyline: Boise St. | kalshi | $48k | -186 | ✅ novig | ❌ | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 11 8:20PM | NCAAB | VCU vs Florida Atlantic | moneyline: VCU | kalshi | $163k | -456 |  |  | +2.0c |  | W |
 | Dec 11 8:10PM | NCAAB | Old Dominion vs George Mason | moneyline: George Mason | kalshi | $165k | -525 |  |  | +1.0c |  | W |
 | Dec 11 8:10PM | NCAAB | Missouri St. vs Tarleton St. | moneyline: Tarleton St. | kalshi | $153k | -335 |  |  | -5.0c |  | W |
-| Dec 11 8:10PM | NCAAB | Butler vs Providence | moneyline: Providence | kalshi | $141k | -285 |  |  | +4.0c |  | W |
