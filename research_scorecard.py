@@ -45,6 +45,10 @@ TRIGGERS = {
     "BOARD V4 (reg 7) - shadow": "every Bets Board v3 PLAY call, confirmed or not (the pre-Nov-17 live rule)",
     "BOARD v2": "v2 PLAY calls from the frozen call log (superseded Nov 6, history only)",
     "EXCHANGE MISPRICE": "a SENT sharp alert offered by an exchange at >= +2% EV vs Pinnacle fair, from Nov 3",
+    "CBB KALSHI UNDERDOGS": "every graded STEAM (sharp) alert in NCAAB whose PRICING book is Kalshi and whose bet is a SPREAD "
+                            "underdog (the bet's line is +points); moneylines excluded; one observation per game, legs summed; "
+                            "after-fee alert price. Defined Dec 22 AFTER looking at the data (Muse/GPT cut, 43 games) - the "
+                            "record before Dec 22 21:30 UTC proves arithmetic, not edge; only the FORWARD line counts",
     "BM1": "every BM1 board-move trigger at the Hard Rock trigger price, bet or not",
     "12K": "every registered 12K NFL print ($12k moneyline depth on three books), graded at the print's moneyline price",
     "HR1": "Peter's Hard Rock HR1 bets from Muse's tracker (manual)",
@@ -62,6 +66,7 @@ REG_START = {
     "STEAM": "2026-10-17T04:00:00Z", "SHARP ALERTS - sent to phone": "2026-10-17T04:00:00Z",
     "LIQ-SMALL": "2026-11-11T05:00:00Z", "LIQ-BOT": "2026-11-11T05:00:00Z",   # first scored as registered entries (SCORECARD.md, 11 Nov)
     "12K": "2026-11-28T05:00:00Z", "BM1": "2026-12-06T05:00:00Z",
+    "CBB KALSHI UNDERDOGS": "2026-12-22T21:30:00Z",   # Dec 22: post-hoc cut, forward record starts at definition
 }
 
 # Which logged prices are RAW venue prices (no fee) - for these, executable after-fee ROI re-prices each play through
