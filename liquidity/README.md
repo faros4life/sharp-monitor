@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 22, 4:20 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 63.
+Updated Tue Dec 22, 4:25 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 63.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -19,7 +19,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 22 3:26PM | NBA | Dallas vs Golden State | moneyline: Dallas | kalshi | $72k | -122 | ✅ novig,prophetx | ✅ | +3.0c | yes | pending |
 | Dec 22 2:00PM | NCAAF | Arizona St. vs Washington: Spread | spread: Washington wins by over 9.5 points | kalshi | $45k | -104 |  |  | +0.0c |  | pending |
 | Dec 22 1:41PM | NHL | Toronto vs Detroit: Total Goals | total: NOT Over 5.5 goals scored | kalshi | $31k | +113 |  |  | +0.0c |  | pending |
-| Dec 22 1:26PM | NCAAF | Toledo vs Georgia Southern: Spread | spread: Georgia Southern wins by over 11.5 points | kalshi | $27k | +104 |  |  | +1.0c |  | pending |
+| Dec 22 1:26PM | NCAAF | Toledo vs Georgia Southern: Spread | spread: Georgia Southern wins by over 11.5 points | kalshi | $27k | +104 |  |  | +3.0c |  | pending |
 | Dec 22 12:46PM | NCAAF | Delaware vs Miami (OH): Spread | spread: NOT Delaware wins by over 3.5 points | kalshi | $70k | -100 |  | ❌ | -2.0c | yes | pending |
 | Dec 22 12:20PM | NCAAF | Delaware @ Miami Ohio | spread: M-OH +3.5 (3.5) | novig | $27k | -102 |  | ❌ | -1.5c |  | pending |
 | Dec 22 12:20PM | NHL | San Jose vs Seattle: Spread | spread: NOT San Jose wins by over 1.5 goals | kalshi | $26k | -213 | ✅ novig |  | +0.0c |  | pending |
@@ -57,7 +57,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 22 2:12AM | NBA | Detroit vs Oklahoma City | moneyline: Detroit | kalshi | $58k | +122 | ✅ novig |  | +3.0c | yes | pending |
 | Dec 22 1:18AM | NCAAF | Stanford vs Oregon St. | moneyline: Stanford | kalshi | $69k | +108 |  |  | -1.0c | yes | pending |
 | Dec 22 1:12AM | NHL | Los Angeles vs Minnesota | moneyline: Minnesota | kalshi | $28k | -186 | ✅ novig |  | +1.0c | yes | pending |
-| Dec 22 1:12AM | NBA | Toronto vs Washington | moneyline: Washington | kalshi | $42k | -108 | ✅ novig | ✅ | +0.0c | yes | pending |
+| Dec 22 1:12AM | NBA | Toronto vs Washington | moneyline: Washington | kalshi | $42k | -108 | ✅ novig | ✅ | -1.0c | yes | pending |
 | Dec 21 11:33PM | NBA | Dallas vs Golden State | moneyline: Golden State | kalshi | $36k | -117 |  |  | -10.0c | yes | pending |
 | Dec 21 9:06PM | NHL | Carolina vs Vegas: Spread | spread: Carolina wins by over 1.5 goals | kalshi | $72k | +163 |  |  | +0.0c |  | L |
 | Dec 21 8:20PM | NBA | Detroit vs Oklahoma City | moneyline: Oklahoma City | kalshi | $31k | -113 |  |  | +0.0c | yes | pending |
@@ -81,7 +81,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 21 5:40PM | NBA | Chicago vs Miami: Spread | spread: Miami wins by over 7.5 points | kalshi | $41k | -104 | ✅ novig |  | +0.0c |  | L |
 | Dec 21 5:40PM | NHL | Utah vs Vancouver: Spread | spread: NOT Utah wins by over 1.5 goals | kalshi | $49k | +104 | ✅ novig |  | +0.0c | yes | W |
 | Dec 21 5:40PM | NHL | Columbus vs Philadelphia: Spread | spread: NOT Columbus wins by over 1.5 goals | kalshi | $85k | -233 | ✅ novig |  | +0.0c | yes | W |
-| Dec 21 5:14PM | NCAAF | Toledo @ Georgia Southern | moneyline: GASO (0) | novig | $28k | -335 |  |  | +3.5c | yes | pending |
+| Dec 21 5:14PM | NCAAF | Toledo @ Georgia Southern | moneyline: GASO (0) | novig | $28k | -335 |  |  | +4.0c | yes | pending |
 | Dec 21 5:14PM | NHL | Carolina vs Vegas: Spread | spread: NOT Carolina wins by over 1.5 goals | kalshi | $34k | -170 | ✅ novig |  | +0.0c | yes | W |
 | Dec 21 4:40PM | NHL | St. Louis Blues @ Florida Panthers | moneyline: FLA (0) | novig | $35k | -208 | ✅ kalshi,prophetx |  | +0.5c |  | L |
 | Dec 21 4:35PM | NCAAF | Arizona State @ Washington | moneyline: WASH (0) | novig | $30k | -308 | ✅ kalshi |  | +1.5c |  | pending |
