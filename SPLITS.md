@@ -1,4 +1,4 @@
-# Paper splits (updated 2026-12-22T06:03:16Z)
+# Paper splits (updated 2026-12-22T05:58:31Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
@@ -6,21 +6,21 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 |---|---|---|---|---|---|---|---|
 | Phase-1 live filter (paper view) | a-priori | 2026-10-26 | 44-51-0 | -13.23 | -0.139 | -2.27 | CLOSED |
 | Phase-1 control group | control | 2026-10-26 | 132-85-2 | +27.62 | +0.126 | -1.46 | OPEN |
-| Hard Rock-priced, routed | a-priori | 2026-10-26 | 145-142-0 | -12.58 | -0.044 | -0.98 | OPEN |
-| Fade Hard Rock-priced | scan | 2026-10-26 | 145-142-0 | -1.23 | -0.004 | -0.98 | CLOSED |
+| Hard Rock-priced, routed | a-priori | 2026-10-26 | 145-141-0 | -11.58 | -0.040 | -0.97 | OPEN |
+| Fade Hard Rock-priced | scan | 2026-10-26 | 145-141-0 | -2.18 | -0.008 | -0.97 | CLOSED |
 | PM-global-priced, routed | a-priori | 2026-10-26 | 0-0-0 | +0.00 |  |  | OPEN |
-| Unders only | scan | 2026-10-26 | 157-135-4 | +3.26 | +0.011 | -0.95 | OPEN |
-| Combined filter | scan | 2026-10-26 | 173-169-4 | -17.13 | -0.050 | -1.82 | OPEN |
+| Unders only | scan | 2026-10-26 | 156-135-4 | +2.39 | +0.008 | -0.97 | OPEN |
+| Combined filter | scan | 2026-10-26 | 172-169-4 | -18.00 | -0.052 | -1.83 | OPEN |
 | Priced -125 or worse | scan | 2026-10-26 | 28-29-1 | -7.05 | -0.122 | -3.19 | CLOSED |
 | College basketball | scan | 2026-10-26 | 884-778-0 | -0.77 | -0.000 | -1.21 | OPEN |
 | Fade alerts sent 12-24h out | scan | 2026-10-26 | 119-101-0 | -14.09 | -0.064 | -1.16 | CLOSED |
 | Tier 2 core (paper) | tier | 2026-10-27 | 32-29-0 | -1.71 | -0.028 | -2.84 | CLOSED |
-| Evening sends, ex-Hard Rock | scan | 2026-10-26 | 37-26-0 | +5.96 | +0.095 | -1.60 | OPEN |
+| Evening sends, ex-Hard Rock | scan | 2026-10-26 | 36-26-0 | +5.09 | +0.082 | -1.70 | OPEN |
 | Muted midday (11 AM-2 PM ET) | scan | 2026-10-26 | 231-203-0 | +2.40 | +0.006 | -0.71 | OPEN |
 | Liquidity totals, no sharp agree | scan | 2026-10-22 | 473-459-0 | -4.87 | -0.005 |  | OPEN |
-| Liquidity vs sharp (oppose) | scan | 2026-10-22 | 381-320-0 | +8.43 | +0.012 |  | CLOSED |
-| Liquidity spreads | scan | 2026-10-22 | 956-897-0 | -44.37 | -0.024 |  | CLOSED (by decision, 2026-10-27) |
-| Liquidity overnight (12-5 AM ET) | scan | 2026-10-26 | 328-216-2 | -0.50 | -0.001 |  | CLOSED |
+| Liquidity vs sharp (oppose) | scan | 2026-10-22 | 381-319-0 | +9.43 | +0.013 |  | CLOSED |
+| Liquidity spreads | scan | 2026-10-22 | 956-896-0 | -43.37 | -0.023 |  | CLOSED (by decision, 2026-10-27) |
+| Liquidity overnight (12-5 AM ET) | scan | 2026-10-26 | 327-216-2 | -0.81 | -0.001 |  | CLOSED |
 | Liquidity evening (5-8 PM ET) | scan | 2026-10-26 | 578-493-0 | -37.40 | -0.035 |  | CLOSED |
 | NBA liquidity totals (lane) | scan | 2026-10-28 | 181-158-0 | +16.47 | +0.049 |  | OPEN |
 | NBA liquidity totals - unders | scan | 2026-10-28 | 101-87-0 | +11.33 | +0.060 |  | OPEN |
@@ -32,7 +32,7 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 | DOGS spreads only (paper) | scan | 2026-12-09 | 17-22-0 | -2.95 | -0.076 |  | CLOSED |
 | Liquidity overs $25-50k (paper) | scan | 2026-12-09 | 26-25-0 | +0.29 | +0.006 |  | CLOSED |
 
-**All-history reference (every resulted play in the feed, not forward; read only):** Tier 2 core (paper) 32-29-0, -1.71u (-0.028/play); Evening sends, ex-Hard Rock 37-26-0, +5.96u (+0.095/play); Muted midday (11 AM-2 PM ET) 231-203-0, +2.40u (+0.006/play); Liquidity overnight (12-5 AM ET) 360-235-2, +3.32u (+0.006/play); Liquidity evening (5-8 PM ET) 612-531-0, -52.63u (-0.046/play)
+**All-history reference (every resulted play in the feed, not forward; read only):** Tier 2 core (paper) 32-29-0, -1.71u (-0.028/play); Evening sends, ex-Hard Rock 36-26-0, +5.09u (+0.082/play); Muted midday (11 AM-2 PM ET) 231-203-0, +2.40u (+0.006/play); Liquidity overnight (12-5 AM ET) 359-235-2, +3.01u (+0.005/play); Liquidity evening (5-8 PM ET) 612-531-0, -52.63u (-0.046/play)
 
 **Muted midday (11 AM-2 PM ET): breakdowns** (resulted plays only)
 
