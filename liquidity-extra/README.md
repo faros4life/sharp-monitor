@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 21, 8:00 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 17.
+Updated Mon Dec 21, 8:10 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 18.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 21 8:10PM | NCAAB | Belmont vs Illinois St. | moneyline: Illinois St. | kalshi | $124k | -317 | ✅ prophetx |  | +0.0c |  | pending |
 | Dec 21 7:30PM | NCAAB | George Washington vs Utah St. | moneyline: George Washington | kalshi | $113k | -122 |  |  | +2.0c | yes | pending |
 | Dec 21 7:20PM | NCAAB | Green Bay @ South Dakota State | moneyline: SDKST (0) | novig | $29k | -208 |  |  | +0.5c |  | pending |
 | Dec 21 7:10PM | NCAAB | Lindenwood vs Kansas St.: Point Total | total: Over 150.5 points | kalshi | $52k | -117 |  |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 12 1:20AM | NCAAB | Campbell vs Gardner-Webb | moneyline: Campbell | kalshi | $30k | -300 |  |  | -3.0c |  | W |
 | Dec 11 9:20PM | NCAAB | UIC vs Milwaukee | moneyline: UIC | kalshi | $28k | -203 |  |  | +2.0c |  | W |
 | Dec 11 8:20PM | NCAAB | VCU vs Florida Atlantic | moneyline: VCU | kalshi | $163k | -456 |  |  | +2.0c |  | W |
-| Dec 11 8:10PM | NCAAB | Old Dominion vs George Mason | moneyline: George Mason | kalshi | $165k | -525 |  |  | +1.0c |  | W |
