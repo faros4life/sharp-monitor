@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 22, 5:50 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 18.
+Updated Tue Dec 22, 6:00 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 18.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -17,7 +17,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 22 1:50AM | NCAAB | Norfolk St. vs Drexel | moneyline: Drexel | kalshi | $146k | -317 |  |  | +0.0c |  | pending |
 | Dec 22 1:50AM | NCAAB | Cal State Bakersfield vs San Diego | moneyline: San Diego | kalshi | $156k | -400 |  |  | +0.0c |  | pending |
 | Dec 22 1:50AM | NCAAB | Coastal Carolina vs William & Mary | moneyline: William & Mary | kalshi | $141k | -300 |  |  | +0.0c |  | pending |
-| Dec 22 1:50AM | NCAAB | Buffalo vs Rhode Island | moneyline: Rhode Island | kalshi | $143k | -285 |  |  | -1.0c |  | pending |
+| Dec 22 1:50AM | NCAAB | Buffalo vs Rhode Island | moneyline: Rhode Island | kalshi | $143k | -285 |  |  | +0.0c |  | pending |
 | Dec 22 1:40AM | NCAAB | Longwood vs Georgia Tech | moneyline: Georgia Tech | kalshi | $32k | -400 |  |  | +1.0c |  | pending |
 | Dec 22 1:10AM | NCAAB | Towson vs UCF | moneyline: UCF | kalshi | $27k | -456 | ✅ novig |  | +0.0c |  | pending |
 | Dec 21 8:10PM | NCAAB | Belmont vs Illinois St. | moneyline: Illinois St. | kalshi | $124k | -317 | ✅ prophetx |  | +0.0c |  | W |
