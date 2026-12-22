@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 21, 10:36 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 48.
+Updated Mon Dec 21, 10:40 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 46.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 3147-2471 (-84.68u flat) | rule met: 1929-1486
+**Record:** 3148-2472 (-84.70u flat) | rule met: 1930-1486
 
-**Fade (paper, betting against the print):** 2205-2874 (-205.29u flat, after fees)
+**Fade (paper, betting against the print):** 2206-2875 (-203.63u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -24,7 +24,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 21 6:35PM | NFL | New England Patriots @ Kansas City Chiefs | total: Over 36.5 (36.5) | novig | $33k | -108 | ✅ kalshi |  | +0.0c | yes | pending |
 | Dec 21 6:30PM | NBA | New York vs Cleveland: Total Points | total: Over 219.5 points | kalshi | $31k | -100 | ✅ prophetx | ❌ | +1.0c |  | L |
 | Dec 21 6:30PM | NBA | New York vs Cleveland: Spread | spread: Cleveland wins by over 2.5 points | kalshi | $164k | -100 | ✅ novig | ❌ | -1.0c |  | W |
-| Dec 21 6:30PM | NBA | Phoenix vs Minnesota: Spread | spread: NOT Minnesota wins by over 8.5 points | kalshi | $30k | -100 | ✅ novig |  | +1.0c | yes | pending |
+| Dec 21 6:30PM | NBA | Phoenix vs Minnesota: Spread | spread: NOT Minnesota wins by over 8.5 points | kalshi | $30k | -100 | ✅ novig |  | +1.0c | yes | W |
 | Dec 21 6:06PM | NFL | New England vs Kansas City: Spread | spread: Kansas City wins by over 10.5 points | kalshi | $735k | -104 |  |  | +3.0c | yes | pending |
 | Dec 21 6:06PM | NBA | Indiana vs Los Angeles L: Total Points | total: NOT Over 229.5 points | kalshi | $34k | +104 |  |  | -3.0c | yes | pending |
 | Dec 21 6:06PM | NBA | Philadelphia vs Charlotte: Spread | spread: NOT Philadelphia wins by over 1.5 points | kalshi | $52k | -104 |  |  | -1.0c | yes | W |
@@ -94,7 +94,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 20 9:44PM | NBA | Philadelphia vs Charlotte | moneyline: Philadelphia | kalshi | $26k | -108 | ✅ novig |  | +2.0c |  | L |
 | Dec 20 9:25PM | NBA | Indiana vs Los Angeles C: Spread | spread: NOT Indiana wins by over 4.5 points | kalshi | $36k | +104 |  | ✅ | -1.0c |  | L |
 | Dec 20 9:15PM | NHL | Utah vs Vancouver | moneyline: Utah | kalshi | $47k | -257 | ✅ novig |  | +1.0c |  | pending |
-| Dec 20 8:16PM | NBA | Phoenix vs Minnesota | moneyline: Minnesota | kalshi | $47k | -270 |  |  | +2.0c | yes | pending |
+| Dec 20 8:16PM | NBA | Phoenix vs Minnesota | moneyline: Minnesota | kalshi | $47k | -270 |  |  | +2.0c | yes | L |
 | Dec 20 8:16PM | NBA | New York vs Cleveland | moneyline: Cleveland | kalshi | $37k | -117 | ✅ novig |  | +2.0c | yes | W |
 | Dec 20 8:16PM | NBA | Milwaukee vs San Antonio | moneyline: San Antonio | kalshi | $60k | -567 |  |  | -1.0c | yes | W |
 | Dec 20 7:34PM | NFL | Detroit vs Minnesota: Total Points | total: Over 46.5 points | kalshi | $279k | -108 | ✅ novig | ✅ | +1.0c | yes | W |
