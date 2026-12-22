@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 22, 9:26 AM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 32.
+Updated Tue Dec 22, 9:30 AM ET. This run: 1 new, 1 not confirmed, 1 pending. Open alerts: 33.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 22 9:30AM | NHL | St. Louis vs Tampa Bay | moneyline: Tampa Bay | kalshi | $41k | -213 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 22 9:06AM | NHL | Buffalo vs Pittsburgh: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $26k | +113 | ✅ novig |  | +0.0c |  | pending |
 | Dec 22 9:06AM | NCAAF | Stanford vs Oregon St. | moneyline: Oregon St. | kalshi | $80k | -117 |  |  | +0.0c |  | pending |
 | Dec 22 8:40AM | NBA | Dallas Mavericks @ Golden State Warriors | moneyline: GSW (0) | novig | $30k | -141 | ✅ kalshi,prophetx |  | +0.5c | yes | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 20 1:33AM | NHL | Seattle Kraken @ Colorado Avalanche | moneyline: COL (0) | novig | $27k | -300 | ✅ kalshi |  | +3.5c | yes | W |
 | Dec 20 1:13AM | NBA | Golden State Warriors @ Milwaukee Bucks | moneyline: GSW (0) | novig | $36k | -208 | ✅ kalshi |  | +7.0c | yes | W |
 | Dec 20 1:13AM | NFL | New Orleans Saints @ Tampa Bay Buccaneers | spread: NO +6.5 (-6.5) | novig | $52k | +104 |  |  | +0.0c |  | W |
-| Dec 20 12:53AM | NBA | Houston Rockets @ Toronto Raptors | moneyline: HOU (0) | novig | $33k | -257 | ✅ kalshi |  | +3.0c | yes | L |
