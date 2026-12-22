@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 22, 3:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 21.
+Updated Tue Dec 22, 3:10 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 20.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 942-526 (-32.01u flat) | rule met: 261-151
+**Record:** 943-526 (-31.80u flat) | rule met: 262-151
 
-**Fade (paper, betting against the print):** 501-907 (+40.59u flat, after fees)
+**Fade (paper, betting against the print):** 501-908 (+39.59u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -27,8 +27,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 22 1:50AM | NCAAB | Cal State Bakersfield vs San Diego | moneyline: San Diego | kalshi | $156k | -400 |  |  | +0.0c |  | pending |
 | Dec 22 1:50AM | NCAAB | Coastal Carolina vs William & Mary | moneyline: William & Mary | kalshi | $141k | -300 |  |  | +0.0c |  | W |
 | Dec 22 1:50AM | NCAAB | Buffalo vs Rhode Island | moneyline: Rhode Island | kalshi | $143k | -285 |  |  | -2.0c |  | pending |
-| Dec 22 1:40AM | NCAAB | Longwood vs Georgia Tech | moneyline: Georgia Tech | kalshi | $32k | -400 |  |  | +2.0c |  | pending |
-| Dec 22 1:10AM | NCAAB | Towson vs UCF | moneyline: UCF | kalshi | $27k | -456 | ✅ novig |  | +1.0c |  | pending |
+| Dec 22 1:40AM | NCAAB | Longwood vs Georgia Tech | moneyline: Georgia Tech | kalshi | $32k | -400 |  |  | +3.0c |  | pending |
+| Dec 22 1:10AM | NCAAB | Towson vs UCF | moneyline: UCF | kalshi | $27k | -456 | ✅ novig |  | +1.0c |  | W |
 | Dec 21 8:10PM | NCAAB | Belmont vs Illinois St. | moneyline: Illinois St. | kalshi | $124k | -317 | ✅ prophetx |  | +0.0c |  | W |
 | Dec 21 7:30PM | NCAAB | George Washington vs Utah St. | moneyline: George Washington | kalshi | $113k | -122 |  |  | +2.0c | yes | W |
 | Dec 21 7:20PM | NCAAB | Green Bay @ South Dakota State | moneyline: SDKST (0) | novig | $29k | -208 |  |  | +0.5c |  | L |
