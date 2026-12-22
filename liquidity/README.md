@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 22, 3:02 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 19.
+Updated Tue Dec 22, 3:08 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 20.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,10 +10,11 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 22 3:08AM | NBA | Detroit Pistons @ Oklahoma City Thunder | moneyline: OKC (0) | novig | $25k | -122 |  |  | +0.0c |  | pending |
 | Dec 22 2:12AM | NBA | Detroit vs Oklahoma City | moneyline: Detroit | kalshi | $58k | +122 | ✅ novig |  | +1.0c |  | pending |
 | Dec 22 1:18AM | NCAAF | Stanford vs Oregon St. | moneyline: Stanford | kalshi | $69k | +108 |  |  | -1.0c | yes | pending |
 | Dec 22 1:12AM | NHL | Los Angeles vs Minnesota | moneyline: Minnesota | kalshi | $28k | -186 | ✅ novig |  | +0.0c |  | pending |
-| Dec 22 1:12AM | NBA | Toronto vs Washington | moneyline: Washington | kalshi | $42k | -108 | ✅ novig | ✅ | +1.0c | yes | pending |
+| Dec 22 1:12AM | NBA | Toronto vs Washington | moneyline: Washington | kalshi | $42k | -108 | ✅ novig | ✅ | +0.0c | yes | pending |
 | Dec 21 11:33PM | NBA | Dallas vs Golden State | moneyline: Golden State | kalshi | $36k | -117 |  |  | +6.0c | yes | pending |
 | Dec 21 9:06PM | NHL | Carolina vs Vegas: Spread | spread: Carolina wins by over 1.5 goals | kalshi | $72k | +163 |  |  | +0.0c |  | L |
 | Dec 21 8:20PM | NBA | Detroit vs Oklahoma City | moneyline: Oklahoma City | kalshi | $31k | -113 |  |  | +2.0c | yes | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 19 11:42PM | NFL | Dallas Cowboys @ Los Angeles Rams | spread: DAL +3.5 (-3.5) | novig | $43k | -100 | ✅ kalshi |  | -1.0c | yes | L |
 | Dec 19 11:36PM | NFL | Detroit Lions @ Minnesota Vikings | moneyline: MIN (0) | novig | $59k | -190 | ✅ kalshi,prophetx |  | -1.5c |  | L |
 | Dec 19 11:36PM | NFL | Denver Broncos @ Las Vegas Raiders | moneyline: DEN (0) | novig | $63k | -285 | ✅ kalshi |  | +0.0c | yes | W |
-| Dec 19 11:36PM | NFL | Cincinnati Bengals @ Carolina Panthers | moneyline: CIN (0) | novig | $48k | -170 | ✅ kalshi |  | +3.0c | yes | L |
