@@ -37,5 +37,15 @@ A[0]["result"] = "W"
 ok("graded from feed", ee.grade(store, A) == 1 and r["result"] == "W")
 src = open("exec_evidence.py").read()
 ok("no paid data / no orders", "hr_check" not in src and "ODDS_API" not in src and "_place(" not in src and "order(" not in src)
+
+# 4-12h push only, message content
+m = dict(ee.record("EXCHANGE MISPRICE", A[2], True, now, {"novig": {"status": "ok", "best_price_american": -104,
+         "dollars_at_alert_price_or_better": 2500, "exact_line": True}}), alert_price_after_fee=-105)
+ok("misprice record bucket", m["lead_bucket"] == "12-24h")
+m2 = dict(m, lead_bucket="4-12h", lead_h=6.0)
+t = ee.push_text(m2)
+ok("paper signal text", t.startswith("PAPER SIGNAL - EXCHANGE MISPRICE (4-12h)") and "$2,500" in t and "-105" in t and "Edge +2.4%" in t)
+calls = []
+ee.push = lambda r: calls.append(r["lead_bucket"]) or (True, True)
 print(f"{P} passed, {F} failed")
 sys.exit(1 if F else 0)

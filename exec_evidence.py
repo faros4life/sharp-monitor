@@ -15,6 +15,8 @@ Series:
       (incl. the opposing side) are recorded too, flagged governing=False (the 48-game definition, tracked separately).
   EXCHANGE MISPRICE - a SENT sharp alert priced at an exchange (Kalshi / Novig / ProphetX / Polymarket US), edge >= +2%
       vs Pinnacle fair, pricing bettable.
+PUSH (Dec 22, Peter via Muse): a NEW Exchange Misprice signal in the 4-12h bucket, seen within 30 min of firing, also goes
+to Telegram as a PAPER SIGNAL (this one channel only) and as a VALUE LAB email for Muse's relay. Other buckets: recorded only.
 Output: private registry muse_transfers/exec_evidence.json (Muse's drop-box). Public log: counts only.
 """
 import json
@@ -135,6 +137,63 @@ def record(series, a, gov, now, books):
             **evidence(a, books), "result": None}
 
 
+PUSH_BUCKET = "4-12h"
+PUSH_MAX_LAG_S = 30 * 60
+VALUE_LAB_TO = "pgoranites+bets@gmail.com"
+
+
+def push_text(r):
+    """Dec 22 (Peter via Muse, BUILD + AMENDMENT + ADDENDUM): one PAPER SIGNAL message per 4-12h Exchange Misprice
+    signal - game, play, venue, after-fee price, edge, start, lead bucket, money available at the quoted price."""
+    p = r.get("pricing_venue_reading") or {}
+    st = ts(r["start_utc"]).astimezone(lm.ET).strftime("%a %-I:%M %p ET")
+    am = r.get("alert_price_after_fee") if r.get("alert_price_after_fee") is not None else r.get("alert_price")
+    money = (f"${p['dollars_at_alert_price_or_better']:,.0f} at the price or better"
+             if p.get("status") == "ok" and p.get("exact_line") and p.get("dollars_at_alert_price_or_better") is not None
+             else "money at the price: not read (" + str(p.get("status") or "venue not readable") + ")")
+    return (f"PAPER SIGNAL - EXCHANGE MISPRICE ({r['lead_bucket']})\n"
+            f"{r['bet']} @ {r.get('pricing_venue') or r.get('sport')}, {am:+d} after fee\n"
+            f"{r['game']} ({r['sport']}) - starts {st}, {r['lead_h']:.1f}h out\n"
+            f"Edge {float(r.get('edge_pct') or 0):+.1f}% vs Pinnacle fair | {money}\n"
+            f"Manual only - the bot places nothing.")
+
+
+def push(r):
+    """Telegram (this ONE channel reopened by Peter, Dec 22 - TELEGRAM_OFF still silences every other sender) and a
+    VALUE LAB email for Muse's WhatsApp relay. Returns (telegram_ok, email_ok)."""
+    import os
+    import smtplib
+    import urllib.request
+    from email.mime.text import MIMEText
+    text = push_text(r)
+    tg = False
+    tok, chat = (os.environ.get("TELEGRAM_BOT_TOKEN") or "").strip(), (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
+    if tok and chat:
+        try:
+            req = urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendMessage",
+                                         data=json.dumps({"chat_id": chat, "text": text[:3500]}).encode(),
+                                         headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                tg = resp.status == 200
+        except Exception:
+            tg = False
+    em = False
+    user = (os.environ.get("GMAIL_ADDRESS") or "").strip()
+    pw = (os.environ.get("GMAIL_APP_PASSWORD") or "").replace(" ", "").strip()
+    if user and pw:
+        try:
+            m = MIMEText(text + "\n\nEpaminondas Goranites\nSent by Claude", "plain", "utf-8")
+            m["Subject"] = f"VALUE LAB - MISPRICE SIGNAL 4-12h: {r['bet']} ({r['sport']})"
+            m["From"], m["To"] = user, VALUE_LAB_TO
+            with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as sv:
+                sv.login(user, pw)
+                sv.sendmail(user, [VALUE_LAB_TO], m.as_string())
+            em = True
+        except Exception:
+            em = False
+    return tg, em
+
+
 def grade(store, alerts):
     """Copy the feed's own result onto recorded signals once they settle (no new grading logic)."""
     by = {(str(a.get("alert_utc")), a.get("game"), a.get("bet")): a.get("result") for a in alerts if isinstance(a, dict)}
@@ -183,6 +242,9 @@ def main():
             print("time budget reached - the rest are recorded next run (their lag will show it)")
             break
         recs[k] = record(series, a, gov, now, check(a, novig))
+        r = recs[k]
+        if series == "EXCHANGE MISPRICE" and r["lead_bucket"] == PUSH_BUCKET and r["lag_s"] <= PUSH_MAX_LAG_S:
+            r["pushed_telegram"], r["pushed_email"] = push(r)   # every bucket is RECORDED; only 4-12h is pushed
     graded = grade(recs, alerts)
     store["spec"] = __doc__.split("Output:")[0].strip()
     store["updated_utc"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
