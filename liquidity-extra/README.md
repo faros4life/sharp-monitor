@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 22, 3:50 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 20.
+Updated Tue Dec 22, 4:00 PM ET. This run: 0 new, 1 not confirmed, 1 pending. Open alerts: 19.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 943-526 (-31.80u flat) | rule met: 262-151
+**Record:** 944-526 (-31.58u flat) | rule met: 263-151
 
-**Fade (paper, betting against the print):** 501-908 (+39.59u flat, after fees)
+**Fade (paper, betting against the print):** 501-909 (+38.59u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -19,7 +19,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 22 9:40AM | NCAAB | Coastal Carolina @ William & Mary | moneyline: W&M (0) | novig | $26k | -300 |  |  | +0.0c |  | L |
 | Dec 22 9:31AM | NCAAB | Charleston Southern vs IU Indy | moneyline: IU Indy | kalshi | $28k | -156 |  |  | +4.0c | yes | W |
 | Dec 22 6:50AM | NCAAB | UT Martin @ Davidson | moneyline: DAV (0) | novig | $25k | -400 | ✅ kalshi |  | +0.0c | yes | pending |
-| Dec 22 2:30AM | NCAAB | Towson @ UCF | moneyline: UCF (0) | novig | $34k | -456 | ✅ kalshi |  | +0.5c | yes | pending |
+| Dec 22 2:30AM | NCAAB | Towson @ UCF | moneyline: UCF (0) | novig | $34k | -456 | ✅ kalshi |  | +0.5c | yes | W |
 | Dec 22 1:50AM | NCAAB | Wyoming vs Loyola Marymount | moneyline: Wyoming | kalshi | $139k | -270 |  |  | -3.0c |  | pending |
 | Dec 22 1:50AM | NCAAB | Western Kentucky vs Tulane | moneyline: Western Kentucky | kalshi | $157k | -426 |  |  | +0.0c |  | W |
 | Dec 22 1:50AM | NCAAB | Tennessee-Martin vs Davidson | moneyline: Davidson | kalshi | $144k | -426 | ✅ novig |  | -1.0c |  | pending |
