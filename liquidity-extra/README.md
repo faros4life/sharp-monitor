@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 21, 7:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 18.
+Updated Mon Dec 21, 8:00 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 17.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 933-518 (-28.09u flat) | rule met: 258-150
+**Record:** 933-519 (-29.09u flat) | rule met: 258-150
 
-**Fade (paper, betting against the print):** 493-898 (+27.92u flat, after fees)
+**Fade (paper, betting against the print):** 494-898 (+30.00u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -15,7 +15,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 21 7:10PM | NCAAB | Lindenwood vs Kansas St.: Point Total | total: Over 150.5 points | kalshi | $52k | -117 |  |  | +0.0c |  | pending |
 | Dec 21 6:00PM | NCAAB | George Washington @ Utah State | moneyline: USU (0) | novig | $39k | -441 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 21 5:20PM | NCAAB | Boise St. vs Santa Clara | moneyline: Boise St. | kalshi | $48k | -186 | ✅ novig | ❌ | +0.0c |  | L |
-| Dec 21 4:00PM | NCAAB | SIU Edwardsville vs Kansas City | moneyline: SIU Edwardsville | kalshi | $35k | -233 |  |  | -64.0c | yes | pending |
+| Dec 21 4:00PM | NCAAB | SIU Edwardsville vs Kansas City | moneyline: SIU Edwardsville | kalshi | $35k | -233 |  |  | -64.0c | yes | L |
 | Dec 21 2:10PM | NCAAB | UNC Asheville vs UAB | moneyline: UAB | kalshi | $112k | -525 |  |  | +0.0c |  | W |
 | Dec 21 9:30AM | NCAAB | New Orleans vs Incarnate Word | moneyline: Incarnate Word | kalshi | $29k | -117 |  |  | +3.0c | yes | W |
 | Dec 21 9:30AM | NCAAB | SIU Edwardsville vs Kansas City | moneyline: Kansas City | kalshi | $29k | -156 |  |  | +1.0c | yes | W |
