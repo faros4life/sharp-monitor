@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 22, 11:10 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 25.
+Updated Tue Dec 22, 11:20 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 25.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -13,7 +13,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 22 10:50AM | NCAAB | Fairfield vs New Hampshire | moneyline: Fairfield | kalshi | $27k | -163 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 22 9:40AM | NCAAB | Cal Poly @ UNLV | moneyline: UNLV (0) | novig | $32k | -567 |  |  | +0.5c |  | pending |
 | Dec 22 9:40AM | NCAAB | Evansville @ Valparaiso | moneyline: VAL (0) | novig | $26k | -471 |  |  | +0.0c |  | pending |
-| Dec 22 9:40AM | NCAAB | Western Kentucky @ Tulane | moneyline: WKU (0) | novig | $25k | -426 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
+| Dec 22 9:40AM | NCAAB | Western Kentucky @ Tulane | moneyline: WKU (0) | novig | $25k | -426 | ✅ kalshi,prophetx |  | -0.5c |  | pending |
 | Dec 22 9:40AM | NCAAB | Coastal Carolina @ William & Mary | moneyline: W&M (0) | novig | $26k | -300 |  |  | -0.5c |  | pending |
 | Dec 22 9:31AM | NCAAB | Charleston Southern vs IU Indy | moneyline: IU Indy | kalshi | $28k | -156 |  |  | +3.0c |  | pending |
 | Dec 22 6:50AM | NCAAB | UT Martin @ Davidson | moneyline: DAV (0) | novig | $25k | -400 | ✅ kalshi |  | +1.5c | yes | pending |
