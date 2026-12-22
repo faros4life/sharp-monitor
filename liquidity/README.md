@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 22, 9:30 AM ET. This run: 1 new, 1 not confirmed, 1 pending. Open alerts: 33.
+Updated Tue Dec 22, 9:36 AM ET. This run: 0 new, 1 not confirmed, 1 pending. Open alerts: 33.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -21,11 +21,11 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 22 7:00AM | NHL | Calgary vs Dallas: Total Goals | total: Over 5.5 goals scored | kalshi | $34k | -108 |  |  | +1.0c |  | pending |
 | Dec 22 7:00AM | NHL | St. Louis vs Tampa Bay: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $27k | -122 | ✅ novig |  | +0.0c |  | pending |
 | Dec 22 6:21AM | NCAAF | UTSA vs Air Force | moneyline: Air Force | kalshi | $40k | -300 |  |  | +0.0c |  | pending |
-| Dec 22 4:11AM | NBA | Toronto Raptors @ Washington Wizards | moneyline: WAS (0) | novig | $27k | -111 |  | ✅ | -1.0c | yes | pending |
-| Dec 22 3:28AM | NCAAF | Delaware vs Miami (OH) | moneyline: Delaware | kalshi | $61k | -122 |  |  | +2.0c | yes | pending |
-| Dec 22 3:12AM | NBA | Detroit Pistons @ Oklahoma City Thunder | moneyline: OKC (0) | novig | $25k | -122 |  |  | -1.5c | yes | pending |
-| Dec 22 2:12AM | NBA | Detroit vs Oklahoma City | moneyline: Detroit | kalshi | $58k | +122 | ✅ novig |  | +2.0c | yes | pending |
-| Dec 22 1:18AM | NCAAF | Stanford vs Oregon St. | moneyline: Stanford | kalshi | $69k | +108 |  |  | +0.0c | yes | pending |
+| Dec 22 4:11AM | NBA | Toronto Raptors @ Washington Wizards | moneyline: WAS (0) | novig | $27k | -111 |  | ✅ | -1.5c | yes | pending |
+| Dec 22 3:28AM | NCAAF | Delaware vs Miami (OH) | moneyline: Delaware | kalshi | $61k | -122 |  |  | +3.0c | yes | pending |
+| Dec 22 3:12AM | NBA | Detroit Pistons @ Oklahoma City Thunder | moneyline: OKC (0) | novig | $25k | -122 |  |  | -2.0c | yes | pending |
+| Dec 22 2:12AM | NBA | Detroit vs Oklahoma City | moneyline: Detroit | kalshi | $58k | +122 | ✅ novig |  | +3.0c | yes | pending |
+| Dec 22 1:18AM | NCAAF | Stanford vs Oregon St. | moneyline: Stanford | kalshi | $69k | +108 |  |  | -1.0c | yes | pending |
 | Dec 22 1:12AM | NHL | Los Angeles vs Minnesota | moneyline: Minnesota | kalshi | $28k | -186 | ✅ novig |  | -1.0c | yes | pending |
 | Dec 22 1:12AM | NBA | Toronto vs Washington | moneyline: Washington | kalshi | $42k | -108 | ✅ novig | ✅ | +0.0c | yes | pending |
 | Dec 21 11:33PM | NBA | Dallas vs Golden State | moneyline: Golden State | kalshi | $36k | -117 |  |  | +5.0c | yes | pending |
@@ -68,7 +68,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 21 1:06PM | NBA | New York Knicks @ Cleveland Cavaliers | moneyline: NYK (0) | novig | $31k | +111 | ✅ kalshi | ✅ | -3.5c |  | L |
 | Dec 21 12:50PM | NHL | St. Louis vs Florida: Spread | spread: NOT Florida wins by over 1.5 goals | kalshi | $32k | -127 | ✅ novig |  | -1.0c | yes | W |
 | Dec 21 12:25PM | NHL | St. Louis vs Florida: Spread | spread: Florida wins by over 1.5 goals | kalshi | $41k | +122 | ✅ novig |  | +1.0c | yes | L |
-| Dec 21 12:00PM | NCAAF | Delaware vs Miami (OH) | moneyline: Miami | kalshi | $106k | +122 |  |  | -1.0c |  | pending |
+| Dec 21 12:00PM | NCAAF | Delaware vs Miami (OH) | moneyline: Miami | kalshi | $106k | +122 |  |  | -2.0c |  | pending |
 | Dec 21 11:56AM | NBA | New York vs Cleveland | moneyline: New York | kalshi | $41k | +108 |  | ✅ | -3.0c | yes | L |
 | Dec 21 11:51AM | NFL | New England vs Kansas City: Total Points | total: NOT Over 36.5 points | kalshi | $93k | -100 | ✅ novig |  | -2.0c | yes | L |
 | Dec 21 11:51AM | NHL | Columbus vs Philadelphia | moneyline: Columbus | kalshi | $122k | -104 | ✅ novig |  | +2.0c |  | W |
