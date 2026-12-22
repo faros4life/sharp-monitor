@@ -35,6 +35,14 @@ store = {"k": r}
 ok("store dedupe", ee.select(A[:1], now, {ee.select(A[:1], now, {})[0][3]: r}) == [])
 A[0]["result"] = "W"
 ok("graded from feed", ee.grade(store, A) == 1 and r["result"] == "W")
+L = {"alert_utc": "2026-12-22T05:22:08Z", "start_utc": "2026-12-23T00:00:00Z", "sport": "NBA", "game": "Toronto Raptors @ Washington Wizards",
+     "bet": "Washington Wizards +1.5 (-113)", "book_key": "prophetx", "sent_to_phone": True, "edge_pct": 7.4}
+X = dict(L, alert_utc="2026-12-22T05:22:09Z")
+ls = ee.select([L, X], now, {})
+ok("late capture: named signal only, past lookback", [a["alert_utc"] for _, a, _, _ in ls] == [L["alert_utc"]])
+lr = ee.record("EXCHANGE MISPRICE", L, True, now, {})
+ok("late capture flagged, 12-24h, never pushable", lr.get("late_captured") is True and lr["lead_bucket"] == "12-24h"
+   and lr["lag_s"] > ee.PUSH_MAX_LAG_S and "late_captured" not in r)
 src = open("exec_evidence.py").read()
 ok("no paid data / no orders", "hr_check" not in src and "ODDS_API" not in src and "_place(" not in src and "order(" not in src)
 
