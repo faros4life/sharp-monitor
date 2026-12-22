@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 22, 8:50 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 30.
+Updated Tue Dec 22, 8:56 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 30.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -22,7 +22,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 22 3:28AM | NCAAF | Delaware vs Miami (OH) | moneyline: Delaware | kalshi | $61k | -122 |  |  | +2.0c | yes | pending |
 | Dec 22 3:12AM | NBA | Detroit Pistons @ Oklahoma City Thunder | moneyline: OKC (0) | novig | $25k | -122 |  |  | -2.0c | yes | pending |
 | Dec 22 2:12AM | NBA | Detroit vs Oklahoma City | moneyline: Detroit | kalshi | $58k | +122 | ✅ novig |  | +3.0c | yes | pending |
-| Dec 22 1:18AM | NCAAF | Stanford vs Oregon St. | moneyline: Stanford | kalshi | $69k | +108 |  |  | -1.0c | yes | pending |
+| Dec 22 1:18AM | NCAAF | Stanford vs Oregon St. | moneyline: Stanford | kalshi | $69k | +108 |  |  | +0.0c | yes | pending |
 | Dec 22 1:12AM | NHL | Los Angeles vs Minnesota | moneyline: Minnesota | kalshi | $28k | -186 | ✅ novig |  | -1.0c | yes | pending |
 | Dec 22 1:12AM | NBA | Toronto vs Washington | moneyline: Washington | kalshi | $42k | -108 | ✅ novig | ✅ | -1.0c | yes | pending |
 | Dec 21 11:33PM | NBA | Dallas vs Golden State | moneyline: Golden State | kalshi | $36k | -117 |  |  | +4.0c | yes | pending |
