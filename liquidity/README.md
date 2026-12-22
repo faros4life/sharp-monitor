@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 22, 3:10 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 56.
+Updated Tue Dec 22, 3:16 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 56.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -36,10 +36,10 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 22 9:30AM | NHL | St. Louis vs Tampa Bay | moneyline: Tampa Bay | kalshi | $41k | -213 | ✅ novig,prophetx |  | +1.0c |  | pending |
 | Dec 22 9:06AM | NHL | Buffalo vs Pittsburgh: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $26k | +113 | ✅ novig |  | +0.0c |  | pending |
 | Dec 22 9:06AM | NCAAF | Stanford vs Oregon St. | moneyline: Oregon St. | kalshi | $80k | -117 |  |  | +0.0c |  | pending |
-| Dec 22 8:40AM | NBA | Dallas Mavericks @ Golden State Warriors | moneyline: GSW (0) | novig | $30k | -141 | ✅ kalshi,prophetx |  | -0.5c | yes | pending |
+| Dec 22 8:40AM | NBA | Dallas Mavericks @ Golden State Warriors | moneyline: GSW (0) | novig | $30k | -141 | ✅ kalshi,prophetx |  | -9.0c | yes | pending |
 | Dec 22 8:00AM | NHL | Montreal vs Columbus: Spread | spread: NOT Montreal wins by over 1.5 goals | kalshi | $29k | -178 | ✅ novig |  | -1.0c |  | pending |
 | Dec 22 7:30AM | NHL | New Jersey vs New York R: Spread | spread: NOT New Jersey wins by over 1.5 goals | kalshi | $27k | -170 | ✅ novig |  | +0.0c |  | pending |
-| Dec 22 7:20AM | NHL | Vegas vs Anaheim: Spread | spread: NOT Vegas wins by over 1.5 goals | kalshi | $32k | -223 | ✅ novig |  | +0.0c |  | pending |
+| Dec 22 7:20AM | NHL | Vegas vs Anaheim: Spread | spread: NOT Vegas wins by over 1.5 goals | kalshi | $32k | -223 | ✅ novig |  | +1.0c |  | pending |
 | Dec 22 7:00AM | NBA | Toronto Raptors @ Washington Wizards | moneyline: TOR (0) | novig | $26k | +104 | ✅ kalshi | ❌ | +0.5c | yes | pending |
 | Dec 22 7:00AM | NHL | Calgary vs Dallas: Total Goals | total: Over 5.5 goals scored | kalshi | $34k | -108 |  |  | +1.0c |  | pending |
 | Dec 22 7:00AM | NHL | St. Louis vs Tampa Bay: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $27k | -122 | ✅ novig |  | +3.0c |  | pending |
@@ -51,7 +51,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 22 1:18AM | NCAAF | Stanford vs Oregon St. | moneyline: Stanford | kalshi | $69k | +108 |  |  | -1.0c | yes | pending |
 | Dec 22 1:12AM | NHL | Los Angeles vs Minnesota | moneyline: Minnesota | kalshi | $28k | -186 | ✅ novig |  | +1.0c | yes | pending |
 | Dec 22 1:12AM | NBA | Toronto vs Washington | moneyline: Washington | kalshi | $42k | -108 | ✅ novig | ✅ | -1.0c | yes | pending |
-| Dec 21 11:33PM | NBA | Dallas vs Golden State | moneyline: Golden State | kalshi | $36k | -117 |  |  | +4.0c | yes | pending |
+| Dec 21 11:33PM | NBA | Dallas vs Golden State | moneyline: Golden State | kalshi | $36k | -117 |  |  | -5.0c | yes | pending |
 | Dec 21 9:06PM | NHL | Carolina vs Vegas: Spread | spread: Carolina wins by over 1.5 goals | kalshi | $72k | +163 |  |  | +0.0c |  | L |
 | Dec 21 8:20PM | NBA | Detroit vs Oklahoma City | moneyline: Oklahoma City | kalshi | $31k | -113 |  |  | +0.0c | yes | pending |
 | Dec 21 8:16PM | NBA | Indiana Pacers at Los Angeles Lakers | spread: Los Angeles Lakers -9.5 (-9.5) | prophetx | $30k | -111 |  |  | +0.2c |  | L |
