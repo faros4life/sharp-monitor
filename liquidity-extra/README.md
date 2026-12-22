@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 22, 2:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 27.
+Updated Tue Dec 22, 2:10 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 26.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 937-525 (-33.01u flat) | rule met: 259-151
+**Record:** 938-525 (-32.41u flat) | rule met: 259-151
 
-**Fade (paper, betting against the print):** 500-902 (+42.67u flat, after fees)
+**Fade (paper, betting against the print):** 500-903 (+41.67u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -17,7 +17,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 22 9:40AM | NCAAB | Evansville @ Valparaiso | moneyline: VAL (0) | novig | $26k | -471 |  |  | +0.5c | yes | pending |
 | Dec 22 9:40AM | NCAAB | Western Kentucky @ Tulane | moneyline: WKU (0) | novig | $25k | -426 | ✅ kalshi,prophetx |  | -0.5c |  | pending |
 | Dec 22 9:40AM | NCAAB | Coastal Carolina @ William & Mary | moneyline: W&M (0) | novig | $26k | -300 |  |  | +0.0c |  | pending |
-| Dec 22 9:31AM | NCAAB | Charleston Southern vs IU Indy | moneyline: IU Indy | kalshi | $28k | -156 |  |  | +4.0c | yes | pending |
+| Dec 22 9:31AM | NCAAB | Charleston Southern vs IU Indy | moneyline: IU Indy | kalshi | $28k | -156 |  |  | +4.0c | yes | W |
 | Dec 22 6:50AM | NCAAB | UT Martin @ Davidson | moneyline: DAV (0) | novig | $25k | -400 | ✅ kalshi |  | +0.0c | yes | pending |
 | Dec 22 2:30AM | NCAAB | Towson @ UCF | moneyline: UCF (0) | novig | $34k | -456 | ✅ kalshi |  | +0.5c | yes | pending |
 | Dec 22 1:50AM | NCAAB | Wyoming vs Loyola Marymount | moneyline: Wyoming | kalshi | $139k | -270 |  |  | -3.0c |  | pending |
@@ -26,7 +26,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 22 1:50AM | NCAAB | Norfolk St. vs Drexel | moneyline: Drexel | kalshi | $146k | -317 |  |  | -2.0c |  | pending |
 | Dec 22 1:50AM | NCAAB | Cal State Bakersfield vs San Diego | moneyline: San Diego | kalshi | $156k | -400 |  |  | +0.0c |  | pending |
 | Dec 22 1:50AM | NCAAB | Coastal Carolina vs William & Mary | moneyline: William & Mary | kalshi | $141k | -300 |  |  | +0.0c |  | pending |
-| Dec 22 1:50AM | NCAAB | Buffalo vs Rhode Island | moneyline: Rhode Island | kalshi | $143k | -285 |  |  | -1.0c |  | pending |
+| Dec 22 1:50AM | NCAAB | Buffalo vs Rhode Island | moneyline: Rhode Island | kalshi | $143k | -285 |  |  | -2.0c |  | pending |
 | Dec 22 1:40AM | NCAAB | Longwood vs Georgia Tech | moneyline: Georgia Tech | kalshi | $32k | -400 |  |  | +2.0c |  | pending |
 | Dec 22 1:10AM | NCAAB | Towson vs UCF | moneyline: UCF | kalshi | $27k | -456 | ✅ novig |  | +1.0c |  | pending |
 | Dec 21 8:10PM | NCAAB | Belmont vs Illinois St. | moneyline: Illinois St. | kalshi | $124k | -317 | ✅ prophetx |  | +0.0c |  | W |
