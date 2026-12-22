@@ -982,7 +982,7 @@ VERDICTS = []
 ROT_EXPORT = []
 SC_ENTRIES = []
 # Dec 22: one row per graded play behind every scorecard line - the shared data set (Peter: "we need to work off same data")
-PLAY_FIELDS = ["label", "basis", "ts", "day_et", "game", "league", "market", "venue", "am", "units", "clv", "settled_utc"]
+PLAY_FIELDS = ["label", "basis", "ts", "day_et", "game", "bet", "league", "market", "venue", "am", "res", "units", "clv", "settled_utc"]
 # Bonferroni families come from REGISTRY.md's machine-readable block (approved by Peter, Nov 29) and
 # nowhere else. Longest matching prefix wins; no match -> m = 1, flagged "family unregistered".
 def load_families(path="REGISTRY.md"):
@@ -1028,6 +1028,7 @@ def to_plays(rows):
                     "clv": r.get("clv"), "league": r.get("lg"), "market": r.get("kind"),
                     "venue": r.get("book"), "am": r.get("am"), "lead_min": r.get("lead_min") if r.get("lead_min") is not None else r.get("lead"),
                     "settled_utc": r.get("settled"),   # Dec 16: actual settlement time where the source has one
+                    "bet": r.get("bet") or r.get("side_label") or r.get("side"), "res": r.get("res"),
                     # Dec 9 (Peter): the exchange close is reported beside Pinnacle; only a venue-close source counts
                     "xclv": r.get("pclv") if r.get("pclv_src") == PROV_VENUE else None})
     return out
@@ -1344,11 +1345,21 @@ def main():
         # with its population (basis) in the row. Units only - no stakes, no dollars.
         try:
             import registry
+            from datetime import timezone
             _day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
             _doc = {"generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                     "spec": "one row per settled play, chronological per label; ROI = flat 1u at the row's own price (am); "
                             "basis: fill = actual bot fill from the reporting ledger, alert = alert/logged price after fee",
-                    "fields": PLAY_FIELDS, "rows": [{k: r.get(k) for k in PLAY_FIELDS} for r in plays]}
+                    "fields": PLAY_FIELDS, "rows": [{k: r.get(k) for k in PLAY_FIELDS} for r in plays],
+                    "populations": {
+                        "fill": "'<LANE> - live fills' = the bot's OWN order rows in the reporting ledger (lane taken from the "
+                                "order row), confirmed fills only, partial fills of one selection merged, 1u flat at the actual "
+                                "after-fee fill price, from the ledger start; Peter's manual bets are NOT included. This is NOT "
+                                "the tracker CSV, which is why it can differ from Muse's PLACED figures.",
+                        "alert": "every other label = the trigger's own logged alert/paper price after fee, graded by its own "
+                                 "grader; one row per game (repeats excluded); 'STEAM <class> (paper class)' rows are "
+                                 "steam_paper's own first-alert records and grades"},
+                    "scorecard_text": body}
             _ok = registry.put_json(f"muse_transfers/scorecard_plays_{_day}.json", _doc, message="scorecard per-play series")
             print(f"muse drop-box: {len(plays)} play rows, write {'ok' if _ok else 'FAILED'}")
         except Exception as _e:
