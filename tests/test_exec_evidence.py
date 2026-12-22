@@ -44,7 +44,7 @@ m = dict(ee.record("EXCHANGE MISPRICE", A[2], True, now, {"novig": {"status": "o
 ok("misprice record bucket", m["lead_bucket"] == "12-24h")
 m2 = dict(m, lead_bucket="4-12h", lead_h=6.0)
 t = ee.push_text(m2)
-ok("paper signal text", t.startswith("PAPER SIGNAL - EXCHANGE MISPRICE (4-12h)") and "$2,500" in t and "-105" in t and "Edge +2.4%" in t)
+ok("paper signal text", t.startswith("MISPRICE - PAPER SIGNAL (4-12h)") and "$2,500" in t and "-105" in t and "Edge +2.4%" in t)
 calls = []
 ee.push = lambda r: calls.append(r["lead_bucket"]) or (True, True)
 print(f"{P} passed, {F} failed")

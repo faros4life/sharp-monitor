@@ -151,7 +151,7 @@ def push_text(r):
     money = (f"${p['dollars_at_alert_price_or_better']:,.0f} at the price or better"
              if p.get("status") == "ok" and p.get("exact_line") and p.get("dollars_at_alert_price_or_better") is not None
              else "money at the price: not read (" + str(p.get("status") or "venue not readable") + ")")
-    return (f"PAPER SIGNAL - EXCHANGE MISPRICE ({r['lead_bucket']})\n"
+    return (f"MISPRICE - PAPER SIGNAL ({r['lead_bucket']})\n"
             f"{r['bet']} @ {r.get('pricing_venue') or r.get('sport')}, {am:+d} after fee\n"
             f"{r['game']} ({r['sport']}) - starts {st}, {r['lead_h']:.1f}h out\n"
             f"Edge {float(r.get('edge_pct') or 0):+.1f}% vs Pinnacle fair | {money}\n"
@@ -183,7 +183,7 @@ def push(r):
     if user and pw:
         try:
             m = MIMEText(text + "\n\nEpaminondas Goranites\nSent by Claude", "plain", "utf-8")
-            m["Subject"] = f"VALUE LAB - MISPRICE SIGNAL 4-12h: {r['bet']} ({r['sport']})"
+            m["Subject"] = f"VALUE LAB - MISPRICE: {r['bet']} ({r['sport']}, 4-12h)"
             m["From"], m["To"] = user, VALUE_LAB_TO
             with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as sv:
                 sv.login(user, pw)
