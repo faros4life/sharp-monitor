@@ -1,18 +1,18 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 22, 1:28 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 19.
+Updated Tue Dec 22, 1:32 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 18.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 3101-2425 (-70.59u flat) | rule met: 1904-1457
+**Record:** 3102-2425 (-70.27u flat) | rule met: 1905-1457
 
-**Fade (paper, betting against the print):** 2224-2888 (-183.90u flat, after fees)
+**Fade (paper, betting against the print):** 2224-2889 (-184.90u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 22 1:18AM | NCAAF | Stanford vs Oregon St. | moneyline: Stanford | kalshi | $69k | +108 |  |  | +0.0c |  | pending |
 | Dec 22 1:12AM | NHL | Los Angeles vs Minnesota | moneyline: Minnesota | kalshi | $28k | -186 | ✅ novig |  | +0.0c |  | pending |
-| Dec 22 1:12AM | NBA | Toronto vs Washington | moneyline: Washington | kalshi | $42k | -108 | ✅ novig | ✅ | +1.0c |  | pending |
+| Dec 22 1:12AM | NBA | Toronto vs Washington | moneyline: Washington | kalshi | $42k | -108 | ✅ novig | ✅ | +1.0c | yes | pending |
 | Dec 21 11:33PM | NBA | Dallas vs Golden State | moneyline: Golden State | kalshi | $36k | -117 |  |  | +5.0c | yes | pending |
 | Dec 21 9:06PM | NHL | Carolina vs Vegas: Spread | spread: Carolina wins by over 1.5 goals | kalshi | $72k | +163 |  |  | +0.0c |  | L |
 | Dec 21 8:20PM | NBA | Detroit vs Oklahoma City | moneyline: Oklahoma City | kalshi | $31k | -113 |  |  | +4.0c | yes | pending |
@@ -75,7 +75,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 21 8:20AM | NCAAF | Appalachian St. vs Middle Tennessee: Total Points | total: Over 50.5 points | kalshi | $29k | -113 |  | ❌ | -4.0c | yes | W |
 | Dec 21 8:15AM | NHL | Washington vs Toronto: Spread | spread: NOT Washington wins by over 1.5 goals | kalshi | $59k | -186 | ✅ novig |  | +0.0c | yes | L |
 | Dec 21 7:31AM | NFL | New England Patriots @ Kansas City Chiefs | spread: NE +10.5 (-10.5) | novig | $26k | -102 | ✅ kalshi,prophetx |  | -1.5c | yes | W |
-| Dec 21 7:17AM | NBA | Denver Nuggets @ Los Angeles Clippers | moneyline: DEN (0) | novig | $30k | -317 | ✅ kalshi |  | +4.0c | yes | pending |
+| Dec 21 7:17AM | NBA | Denver Nuggets @ Los Angeles Clippers | moneyline: DEN (0) | novig | $30k | -317 | ✅ kalshi |  | +4.0c | yes | W |
 | Dec 21 6:38AM | NBA | Sacramento vs Orlando: Total Points | total: NOT Over 218.5 points | kalshi | $40k | -108 |  |  | -4.0c | yes | L |
 | Dec 21 6:38AM | NHL | Carolina vs Vegas | moneyline: Carolina | kalshi | $37k | -156 |  |  | +0.0c |  | L |
 | Dec 21 6:22AM | NFL | New England Patriots at Kansas City Chiefs | moneyline: Kansas City Chiefs | prophetx | $27k | -530 | ✅ kalshi,novig |  | +0.5c | yes | L |
