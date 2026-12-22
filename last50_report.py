@@ -307,9 +307,18 @@ def sharp_rows():
                      "pclv_src": PROV_ALERT, "sent": bool(x.get("sent_to_phone")),
                      "pid": f"sharp|{x.get('alert_utc')}|{x.get('game')}|{x.get('bet')}|{x.get('book_key')}",
                      "lg": x.get("sport"), "kind": x.get("kind"), "bet": str(x.get("bet") or ""),
+                     "book": x.get("book_key"),   # Dec 22 (Muse/GPT): the pricing venue, blank in the export before
+                     "quote_age_s": x.get("book_quote_age_s"),
                      "lead_min": _lead_min(x.get("alert_utc"), x.get("start_utc"), x.get("minutes_before_start")),
                      "key": (str(x.get("alert_utc") or "")[:10], g, str(x.get("kind")), str(x.get("bet") or ""))})
     return rows
+
+
+def cbb_kalshi_dogs(S):
+    """Dec 22: research_scorecard.TRIGGERS["CBB KALSHI UNDERDOGS"] - NCAAB, Kalshi-priced, spread underdog (+points)."""
+    import re as _re
+    return [r for r in S if r.get("lg") == "NCAAB" and str(r.get("book") or "").lower() == "kalshi"
+            and _re.search(r"\s\+\d", r.get("bet") or "") and "ML" not in (r.get("bet") or "")]
 
 
 def archived_alerts(dirpath="liquidity/alerts_archive"):
@@ -1232,6 +1241,8 @@ def main():
         (6, "STEAM (reg 6) - sharp alerts, all graded", paper_certified(S), "the whole Steam alert feed; not any one lane"),
         *[(None, f"STEAM {c} (paper class)", steam_class_rows(c), "steam_paper's own first-alert record and grade - the "
            "same records Muse reports") for c in STEAM_CLASSES],
+        (None, "CBB KALSHI UNDERDOGS", paper_certified(cbb_kalshi_dogs(S)), "NCAAB, Kalshi-priced, spread underdog; "
+         "post-hoc (Dec 22) - only the forward record counts"),
         (None, "SHARP ALERTS - sent to phone", paper_certified([r for r in S if r["sent"]]), ""),
         (None, "SHARP ALERTS - NBA unders", paper_certified([r for r in S if r["lg"] == "NBA" and "under" in r["bet"].lower()]),
          "PROXY for Lane 1's market only, not Lane 1's fills"),
