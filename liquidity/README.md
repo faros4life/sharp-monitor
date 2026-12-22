@@ -1,18 +1,18 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 22, 4:55 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 64.
+Updated Tue Dec 22, 5:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 61.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 3102-2425 (-70.27u flat) | rule met: 1905-1457
+**Record:** 3103-2427 (-71.34u flat) | rule met: 1905-1459
 
-**Fade (paper, betting against the print):** 2224-2889 (-184.90u flat, after fees)
+**Fade (paper, betting against the print):** 2226-2890 (-184.11u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 22 4:45PM | NCAAF | Toledo vs Georgia Southern: Spread | spread: Georgia Southern wins by over 13.5 points | kalshi | $159k | -113 |  | ✅ | -1.0c |  | pending |
+| Dec 22 4:45PM | NCAAF | Toledo vs Georgia Southern: Spread | spread: Georgia Southern wins by over 13.5 points | kalshi | $159k | -113 |  | ✅ | -1.0c | yes | pending |
 | Dec 22 4:20PM | NCAAF | Toledo @ Georgia Southern | spread: GASO -11.5 (-11.5) | novig | $27k | -104 |  |  | +0.0c |  | pending |
-| Dec 22 4:06PM | NBA | Dallas vs Golden State: Spread | spread: Dallas wins by over 2.5 points | kalshi | $38k | -104 |  | ✅ | +0.0c |  | pending |
+| Dec 22 4:06PM | NBA | Dallas vs Golden State: Spread | spread: Dallas wins by over 2.5 points | kalshi | $38k | -104 |  | ✅ | +1.0c |  | pending |
 | Dec 22 4:00PM | NBA | Dallas Mavericks @ Golden State Warriors | moneyline: DAL (0) | novig | $40k | -130 | ✅ kalshi,prophetx | ✅ | +0.0c |  | pending |
 | Dec 22 4:00PM | NCAAF | Arizona St. vs Washington: Spread | spread: NOT Washington wins by over 9.5 points | kalshi | $78k | -100 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 22 3:55PM | NHL | Montreal vs Columbus: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $30k | -122 | ✅ novig |  | +0.0c |  | pending |
@@ -20,27 +20,27 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 22 3:26PM | NBA | Dallas vs Golden State | moneyline: Dallas | kalshi | $72k | -122 | ✅ novig,prophetx | ✅ | +2.0c | yes | pending |
 | Dec 22 2:00PM | NCAAF | Arizona St. vs Washington: Spread | spread: Washington wins by over 9.5 points | kalshi | $45k | -104 |  |  | +0.0c |  | pending |
 | Dec 22 1:41PM | NHL | Toronto vs Detroit: Total Goals | total: NOT Over 5.5 goals scored | kalshi | $31k | +113 |  |  | +0.0c |  | pending |
-| Dec 22 1:26PM | NCAAF | Toledo vs Georgia Southern: Spread | spread: Georgia Southern wins by over 11.5 points | kalshi | $27k | +104 |  |  | +6.0c |  | pending |
-| Dec 22 12:46PM | NCAAF | Delaware vs Miami (OH): Spread | spread: NOT Delaware wins by over 3.5 points | kalshi | $70k | -100 |  | ❌ | -2.0c | yes | pending |
+| Dec 22 1:26PM | NCAAF | Toledo vs Georgia Southern: Spread | spread: Georgia Southern wins by over 11.5 points | kalshi | $27k | +104 |  |  | +6.0c | yes | pending |
+| Dec 22 12:46PM | NCAAF | Delaware vs Miami (OH): Spread | spread: NOT Delaware wins by over 3.5 points | kalshi | $70k | -100 |  | ❌ | -2.0c | yes | W |
 | Dec 22 12:20PM | NCAAF | Delaware @ Miami Ohio | spread: M-OH +3.5 (3.5) | novig | $27k | -102 |  | ❌ | -1.5c |  | pending |
 | Dec 22 12:20PM | NHL | San Jose vs Seattle: Spread | spread: NOT San Jose wins by over 1.5 goals | kalshi | $26k | -213 | ✅ novig |  | +0.0c |  | pending |
 | Dec 22 12:10PM | NCAAF | Delaware @ Miami Ohio | moneyline: DEL (0) | novig | $37k | -156 | ✅ kalshi,prophetx | ✅ | +3.0c | yes | pending |
 | Dec 22 12:10PM | NHL | New Jersey vs New York R: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $40k | -108 | ✅ novig,prophetx |  | -1.0c |  | pending |
 | Dec 22 12:00PM | NHL | Toronto vs Detroit: Spread | spread: NOT Detroit wins by over 1.5 goals | kalshi | $41k | -186 | ✅ novig |  | +0.0c | yes | pending |
-| Dec 22 11:50AM | NCAAF | Delaware vs Miami (OH): Spread | spread: Delaware wins by over 3.5 points | kalshi | $58k | +104 | ✅ novig | ✅ | +4.0c | yes | pending |
+| Dec 22 11:50AM | NCAAF | Delaware vs Miami (OH): Spread | spread: Delaware wins by over 3.5 points | kalshi | $58k | +104 | ✅ novig | ✅ | +4.0c | yes | L |
 | Dec 22 11:26AM | NHL | Calgary vs Dallas: Spread | spread: NOT Dallas wins by over 1.5 goals | kalshi | $28k | -127 | ✅ novig |  | +0.0c |  | pending |
 | Dec 22 11:20AM | NHL | Toronto vs Detroit | moneyline: Detroit | kalshi | $26k | -144 | ✅ novig |  | +0.0c |  | pending |
 | Dec 22 11:00AM | NHL | St. Louis vs Tampa Bay: Total Goals | total: Over 5.5 goals scored | kalshi | $33k | -122 |  |  | +0.0c |  | pending |
 | Dec 22 11:00AM | NHL | San Jose vs Seattle | moneyline: San Jose | kalshi | $61k | -117 |  |  | -1.0c | yes | pending |
 | Dec 22 10:55AM | NHL | Buffalo vs Pittsburgh | moneyline: Buffalo | kalshi | $32k | -113 | ✅ novig,prophetx |  | +0.0c | yes | pending |
 | Dec 22 10:50AM | NBA | Detroit Pistons @ Oklahoma City Thunder | moneyline: DET (0) | novig | $27k | +111 | ✅ prophetx |  | +1.0c | yes | pending |
-| Dec 22 10:46AM | NCAAF | Delaware vs Miami (OH): Total Points | total: Over 57.5 points | kalshi | $25k | -104 | ✅ novig | ✅ | +4.0c | yes | pending |
+| Dec 22 10:46AM | NCAAF | Delaware vs Miami (OH): Total Points | total: Over 57.5 points | kalshi | $25k | -104 | ✅ novig | ✅ | +4.0c | yes | L |
 | Dec 22 10:46AM | NHL | San Jose vs Seattle | moneyline: Seattle | kalshi | $33k | +117 |  |  | +1.0c | yes | pending |
 | Dec 22 10:40AM | NHL | St. Louis vs Tampa Bay: Spread | spread: NOT Tampa Bay wins by over 1.5 goals | kalshi | $53k | -122 | ✅ novig |  | +1.0c |  | pending |
 | Dec 22 10:40AM | NHL | Buffalo vs Pittsburgh: Spread | spread: NOT Buffalo wins by over 1.5 goals | kalshi | $84k | -213 | ✅ novig |  | +1.0c | yes | pending |
 | Dec 22 10:40AM | NHL | Winnipeg vs Nashville | moneyline: Nashville | kalshi | $67k | -150 | ✅ novig,prophetx |  | +0.0c | yes | pending |
 | Dec 22 10:40AM | NHL | Vegas vs Anaheim | moneyline: Anaheim | kalshi | $54k | +104 |  |  | +0.0c |  | pending |
-| Dec 22 9:40AM | NHL | Boston vs New York I | moneyline: New York I | kalshi | $37k | -100 | ✅ novig,prophetx |  | -1.0c |  | pending |
+| Dec 22 9:40AM | NHL | Boston vs New York I | moneyline: New York I | kalshi | $37k | -100 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 22 9:30AM | NHL | St. Louis vs Tampa Bay | moneyline: Tampa Bay | kalshi | $41k | -213 | ✅ novig,prophetx |  | +1.0c |  | pending |
 | Dec 22 9:06AM | NHL | Buffalo vs Pittsburgh: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $26k | +113 | ✅ novig |  | +0.0c |  | pending |
 | Dec 22 9:06AM | NCAAF | Stanford vs Oregon St. | moneyline: Oregon St. | kalshi | $80k | -117 |  |  | +0.0c |  | pending |
@@ -59,7 +59,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 22 1:18AM | NCAAF | Stanford vs Oregon St. | moneyline: Stanford | kalshi | $69k | +108 |  |  | -1.0c | yes | pending |
 | Dec 22 1:12AM | NHL | Los Angeles vs Minnesota | moneyline: Minnesota | kalshi | $28k | -186 | ✅ novig |  | +1.0c | yes | pending |
 | Dec 22 1:12AM | NBA | Toronto vs Washington | moneyline: Washington | kalshi | $42k | -108 | ✅ novig | ✅ | +0.0c | yes | pending |
-| Dec 21 11:33PM | NBA | Dallas vs Golden State | moneyline: Golden State | kalshi | $36k | -117 |  |  | -10.0c | yes | pending |
+| Dec 21 11:33PM | NBA | Dallas vs Golden State | moneyline: Golden State | kalshi | $36k | -117 |  |  | -11.0c | yes | pending |
 | Dec 21 9:06PM | NHL | Carolina vs Vegas: Spread | spread: Carolina wins by over 1.5 goals | kalshi | $72k | +163 |  |  | +0.0c |  | L |
 | Dec 21 8:20PM | NBA | Detroit vs Oklahoma City | moneyline: Oklahoma City | kalshi | $31k | -113 |  |  | +0.0c | yes | pending |
 | Dec 21 8:16PM | NBA | Indiana Pacers at Los Angeles Lakers | spread: Los Angeles Lakers -9.5 (-9.5) | prophetx | $30k | -111 |  |  | +0.2c |  | L |
