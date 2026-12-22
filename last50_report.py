@@ -246,6 +246,32 @@ def liq_certified(rows, path="liquidity/clv_certified.json", field="aid", keep=F
     return out
 
 
+STEAM_CLASSES = ("HR OVERS", "HR UNDERS", "HR SPREADS", "PX SPREADS")
+
+
+def steam_class_rows(strategy):
+    """Dec 22 (Peter: "we need to work off same data"): the STEAM paper classes exactly as steam_paper.py records and grades
+    them (registry health/steam_paper.json, first alert per game only) - the records Muse reports on - so the scorecard
+    and Muse read one data set. Price is the class's own after-fee price; result is steam_paper's own grade."""
+    try:
+        import registry
+        d, _w = registry.read_json("health/steam_paper.json")
+    except Exception:
+        return []
+    it = (d or {}).get("items") or []
+    it = list(it.values()) if isinstance(it, dict) else it
+    out = []
+    for x in it:
+        if not x.get("first") or x.get("strategy") != strategy or x.get("result") not in ("W", "L", "P"):
+            continue
+        out.append({"ts": x.get("alert_utc"), "key": x.get("gm") or x.get("game"), "game": x.get("game"),
+                    "am": x.get("price_after_fee") if x.get("price_after_fee") is not None else x.get("price"),
+                    "res": x["result"], "lg": x.get("league"), "kind": x.get("market"), "book": x.get("venue"),
+                    "clv": x.get("certified_clv_pct"), "bet": x.get("bet")})
+    out.sort(key=lambda r: str(r["ts"]))
+    return out
+
+
 def paper_certified(rows, path="paper/clv_certified.json"):
     """17 Nov: certified Pinnacle CLV from paper_clv_certify (cache-only, same waterfall) onto the other paper tests,
     keyed by each row's "pid". Fills clv ONLY where the row has none; provisional values stay in pclv, labelled.
@@ -855,7 +881,7 @@ CSV_COLS = ["test", "half", "ts", "game", "price_am", "result", "certified_clv_p
 
 
 def send_report(body, rows, subject="Bets VALUE LAB - LAST-50 REPORT",
-                filename="last50_plays.csv", fields=None):
+                filename="last50_plays.csv", fields=None, extra=None):
     """EMAIL delivery. NOT Telegram (Peter, Nov 22: "I don't need paper or research to telegram").
 
     This used to chunk the whole report into Telegram plus a CSV document, and the reason was in
@@ -912,6 +938,17 @@ def send_report(body, rows, subject="Bets VALUE LAB - LAST-50 REPORT",
         encoders.encode_base64(part)
         part.add_header("Content-Disposition", "attachment", filename=filename)
         m.attach(part)
+        for fn2, f2, r2 in (extra or []) if rows else []:   # Dec 22: play-level CSV beside the summary (not on HELD notices)
+            b2 = io.StringIO()
+            w2 = csv.DictWriter(b2, fieldnames=list(f2), extrasaction="ignore")
+            w2.writeheader()
+            for r in r2:
+                w2.writerow(r)
+            p2 = MIMEBase("text", "csv")
+            p2.set_payload(b2.getvalue().encode("utf-8"))
+            encoders.encode_base64(p2)
+            p2.add_header("Content-Disposition", "attachment", filename=fn2)
+            m.attach(p2)
         with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=120) as sv:
             sv.login(user, pw)
             sv.sendmail(user, [to], m.as_string())
@@ -944,6 +981,8 @@ WHY_NOT = {
 VERDICTS = []
 ROT_EXPORT = []
 SC_ENTRIES = []
+# Dec 22: one row per graded play behind every scorecard line - the shared data set (Peter: "we need to work off same data")
+PLAY_FIELDS = ["label", "basis", "ts", "day_et", "game", "league", "market", "venue", "am", "units", "clv", "settled_utc"]
 # Bonferroni families come from REGISTRY.md's machine-readable block (approved by Peter, Nov 29) and
 # nowhere else. Longest matching prefix wins; no match -> m = 1, flagged "family unregistered".
 def load_families(path="REGISTRY.md"):
@@ -1190,6 +1229,8 @@ def main():
          "every registered 12K print graded at its moneyline print price - the original signal's record; the live NFL "
          "strategy is v3 (Pinnacle main spread, top-third money) and is graded only on its own live fills"),
         (6, "STEAM (reg 6) - sharp alerts, all graded", paper_certified(S), "the whole Steam alert feed; not any one lane"),
+        *[(None, f"STEAM {c} (paper class)", steam_class_rows(c), "steam_paper's own first-alert record and grade - the "
+           "same records Muse reports") for c in STEAM_CLASSES],
         (None, "SHARP ALERTS - sent to phone", paper_certified([r for r in S if r["sent"]]), ""),
         (None, "SHARP ALERTS - NBA unders", paper_certified([r for r in S if r["lg"] == "NBA" and "under" in r["bet"].lower()]),
          "PROXY for Lane 1's market only, not Lane 1's fills"),
@@ -1297,8 +1338,24 @@ def main():
             print(body)
         if os.environ.get("SCORECARD_NO_EMAIL") == "1":
             return 0
+        plays = [dict(p, label=e["label"], basis=e["basis"]) for e in SC_ENTRIES for p in e["plays"]]
+        # Dec 22 (Peter via Muse, VALUE LAB "ONE DATA SET"): the same per-play series goes to the private drop-box,
+        # faros4life/novig-runner muse_transfers/, one dated file per day: every settled play behind every scorecard line,
+        # with its population (basis) in the row. Units only - no stakes, no dollars.
+        try:
+            import registry
+            _day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+            _doc = {"generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "spec": "one row per settled play, chronological per label; ROI = flat 1u at the row's own price (am); "
+                            "basis: fill = actual bot fill from the reporting ledger, alert = alert/logged price after fee",
+                    "fields": PLAY_FIELDS, "rows": [{k: r.get(k) for k in PLAY_FIELDS} for r in plays]}
+            _ok = registry.put_json(f"muse_transfers/scorecard_plays_{_day}.json", _doc, message="scorecard per-play series")
+            print(f"muse drop-box: {len(plays)} play rows, write {'ok' if _ok else 'FAILED'}")
+        except Exception as _e:
+            print(f"muse drop-box: FAILED ({type(_e).__name__})")
         return 0 if send_report(body, sc_rows, subject="Bets VALUE LAB - DAILY RESEARCH SCORECARD",
-                                filename="research_scorecard.csv", fields=RS.FIELDS) else 1
+                                filename="research_scorecard.csv", fields=RS.FIELDS,
+                                extra=[("scorecard_plays.csv", PLAY_FIELDS, plays)]) else 1
     official = os.environ.get("VERDICT_REVIEW") == "1"
     _vl = verdict_lines(official)
     say("")
