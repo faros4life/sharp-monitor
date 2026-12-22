@@ -314,11 +314,25 @@ def sharp_rows():
     return rows
 
 
-def cbb_kalshi_dogs(S):
-    """Dec 22: research_scorecard.TRIGGERS["CBB KALSHI UNDERDOGS"] - NCAAB, Kalshi-priced, spread underdog (+points)."""
+def cbb_kalshi_dogs(S, first_only=True):
+    """Dec 22: research_scorecard.TRIGGERS["CBB KALSHI UNDERDOGS"] - NCAAB, Kalshi-priced, spread underdog (+points).
+    first_only (GOVERNING, Peter Dec 22 after GPT reconciled 43 vs 48): the signal must be the FIRST sharp signal on its
+    game + market (any book, any side); a Kalshi dog that comes after an earlier signal on that game + market belongs to
+    the all-signals variant, tracked separately. Reproduces 42 of GPT's 43 games; the last game is an open item."""
     import re as _re
-    return [r for r in S if r.get("lg") == "NCAAB" and str(r.get("book") or "").lower() == "kalshi"
-            and _re.search(r"\s\+\d", r.get("bet") or "") and "ML" not in (r.get("bet") or "")]
+    isdog = lambda r: (r.get("lg") == "NCAAB" and str(r.get("book") or "").lower() == "kalshi"
+                       and _re.search(r"\s\+\d", r.get("bet") or "") and "ML" not in (r.get("bet") or ""))
+    if not first_only:
+        return sorted((r for r in S if isdog(r)), key=lambda r: r["ts"])
+    seen, out = set(), []
+    for r in sorted((r for r in S if r.get("lg") == "NCAAB"), key=lambda r: r["ts"]):
+        k = (r["key"][1], r["key"][2])
+        if k in seen:
+            continue
+        seen.add(k)
+        if isdog(r):
+            out.append(r)
+    return out
 
 
 def archived_alerts(dirpath="liquidity/alerts_archive"):
@@ -1241,8 +1255,10 @@ def main():
         (6, "STEAM (reg 6) - sharp alerts, all graded", paper_certified(S), "the whole Steam alert feed; not any one lane"),
         *[(None, f"STEAM {c} (paper class)", steam_class_rows(c), "steam_paper's own first-alert record and grade - the "
            "same records Muse reports") for c in STEAM_CLASSES],
-        (None, "CBB KALSHI UNDERDOGS", paper_certified(cbb_kalshi_dogs(S)), "NCAAB, Kalshi-priced, spread underdog; "
-         "post-hoc (Dec 22) - only the forward record counts"),
+        (None, "CBB KALSHI UNDERDOGS", paper_certified(cbb_kalshi_dogs(S)), "GOVERNING: first qualifying signal per "
+         "game; NCAAB, Kalshi-priced, spread underdog; post-hoc (Dec 22) - only the forward record counts"),
+        (None, "CBB KALSHI UNDERDOGS - all signals (48-game variant)", paper_certified(cbb_kalshi_dogs(S, first_only=False)),
+         "every qualifying signal incl. later opposing-side ones; tracked separately, not governing"),
         (None, "SHARP ALERTS - sent to phone", paper_certified([r for r in S if r["sent"]]), ""),
         (None, "SHARP ALERTS - NBA unders", paper_certified([r for r in S if r["lg"] == "NBA" and "under" in r["bet"].lower()]),
          "PROXY for Lane 1's market only, not Lane 1's fills"),
