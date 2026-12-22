@@ -34,6 +34,9 @@ EXCH = ("prophetx", "novig", "kalshi", "polymarket_us", "polymarket.us")
 # book_check's "polymarket" reader is Polymarket GLOBAL (not bettable from the US): recorded for reference, never counted.
 # Polymarket US has no reader here, so a Polymarket-US-priced signal records its pricing venue as unread.
 VENUE_KEY = {"kalshi": "kalshi", "novig": "novig", "prophetx": "prophetx"}
+# Dec 22 (Peter via Muse): tonight's two 12-24h Misprice signals predate recording; record them ONCE as they stand when
+# read, marked late_captured. Named by alert time; no backfill of anything else.
+LATE_CAPTURE = {"2026-12-22T00:21:26Z", "2026-12-22T05:22:08Z"}
 
 
 def ts(v):
@@ -73,7 +76,8 @@ def select(alerts, now, store):
     out = []
     for a in sorted((a for a in alerts if isinstance(a, dict)), key=lambda a: str(a.get("alert_utc") or "")):
         t, st = ts(a.get("alert_utc")), ts(a.get("start_utc"))
-        if not t or not st or st <= now or t < now - timedelta(hours=LOOKBACK_H):
+        late = str(a.get("alert_utc")) in LATE_CAPTURE
+        if not t or not st or st <= now or (t < now - timedelta(hours=LOOKBACK_H) and not late):
             continue
         for series, ok in (("CBB KALSHI UNDERDOGS", is_cbb_dog(a)), ("EXCHANGE MISPRICE", is_misprice(a))):
             if not ok:
@@ -134,7 +138,8 @@ def record(series, a, gov, now, books):
             "sport": a.get("sport"), "game": a.get("game"), "game_key": game_key(a), "bet": a.get("bet"),
             "alert_price": a.get("price"), "alert_price_after_fee": a.get("price_after_fee"), "edge_pct": a.get("edge_pct"),
             "quote_age_s": a.get("book_quote_age_s"), "sent_to_phone": bool(a.get("sent_to_phone")),
-            **evidence(a, books), "result": None}
+            **evidence(a, books), "result": None,
+            **({"late_captured": True} if str(a["alert_utc"]) in LATE_CAPTURE else {})}
 
 
 PUSH_BUCKET = "4-12h"
