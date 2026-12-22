@@ -1,6 +1,6 @@
 name: exec-evidence
 # Dec 22 (Peter): free FORWARD price + depth recording for CBB KALSHI UNDERDOGS and EXCHANGE MISPRICE at signal time.
-# Recording only: public / read-only books, no paid data, never an order. Output: novig-runner muse_transfers/.
+# Recording: public / read-only books, no paid data, never an order. 4-12h Misprice signals are also pushed (paper). Output: novig-runner muse_transfers/.
 on:
   workflow_run:
     workflows: [sharp-monitor]
@@ -27,4 +27,9 @@ jobs:
           REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
           PROPHETX_ACCESS_KEY: ${{ secrets.PROPHETX_ACCESS_KEY }}   # read-only: login + markets, never orders
           PROPHETX_SECRET_KEY: ${{ secrets.PROPHETX_SECRET_KEY }}
+          # Dec 22 (Peter): 4-12h Exchange Misprice PAPER SIGNAL push - Telegram (this channel only) + VALUE LAB email
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
         run: python -u exec_evidence.py
