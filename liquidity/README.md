@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 22, 1:10 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 53.
+Updated Tue Dec 22, 1:16 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 53.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -13,7 +13,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 22 12:46PM | NCAAF | Delaware vs Miami (OH): Spread | spread: NOT Delaware wins by over 3.5 points | kalshi | $70k | -100 |  | ❌ | -1.0c | yes | pending |
 | Dec 22 12:20PM | NCAAF | Delaware @ Miami Ohio | spread: M-OH +3.5 (3.5) | novig | $27k | -102 |  | ❌ | -1.5c |  | pending |
 | Dec 22 12:20PM | NHL | San Jose vs Seattle: Spread | spread: NOT San Jose wins by over 1.5 goals | kalshi | $26k | -213 | ✅ novig |  | +0.0c |  | pending |
-| Dec 22 12:10PM | NCAAF | Delaware @ Miami Ohio | moneyline: DEL (0) | novig | $37k | -156 | ✅ kalshi,prophetx | ✅ | +2.5c | yes | pending |
+| Dec 22 12:10PM | NCAAF | Delaware @ Miami Ohio | moneyline: DEL (0) | novig | $37k | -156 | ✅ kalshi,prophetx | ✅ | +3.5c | yes | pending |
 | Dec 22 12:10PM | NHL | New Jersey vs New York R: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $40k | -108 | ✅ novig,prophetx |  | -1.0c |  | pending |
 | Dec 22 12:00PM | NHL | Toronto vs Detroit: Spread | spread: NOT Detroit wins by over 1.5 goals | kalshi | $41k | -186 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 22 11:50AM | NCAAF | Delaware vs Miami (OH): Spread | spread: Delaware wins by over 3.5 points | kalshi | $58k | +104 | ✅ novig | ✅ | +3.0c |  | pending |
