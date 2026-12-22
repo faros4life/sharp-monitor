@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 22, 2:20 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 17.
+Updated Tue Dec 22, 2:30 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 18.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 22 2:30AM | NCAAB | Towson @ UCF | moneyline: UCF (0) | novig | $34k | -456 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 22 1:50AM | NCAAB | Wyoming vs Loyola Marymount | moneyline: Wyoming | kalshi | $139k | -270 |  |  | +0.0c |  | pending |
 | Dec 22 1:50AM | NCAAB | Western Kentucky vs Tulane | moneyline: Western Kentucky | kalshi | $157k | -426 |  |  | +0.0c |  | pending |
 | Dec 22 1:50AM | NCAAB | Tennessee-Martin vs Davidson | moneyline: Davidson | kalshi | $144k | -426 | ✅ novig |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 12 9:20AM | NCAAB | Hofstra vs Quinnipiac | moneyline: Hofstra | kalshi | $26k | -133 |  |  | -1.0c | yes | L |
 | Dec 12 8:40AM | NCAAB | Stonehill vs UMass Lowell | moneyline: UMass Lowell | kalshi | $31k | -456 |  |  | +0.0c | yes | L |
 | Dec 12 8:40AM | NCAAB | St. Bonaventure vs Temple | moneyline: St. Bonaventure | kalshi | $35k | -144 |  |  | -2.0c |  | L |
-| Dec 12 8:40AM | NCAAB | Princeton vs LIU | moneyline: Princeton | kalshi | $33k | -233 |  |  | +1.0c |  | L |
