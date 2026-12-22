@@ -22,6 +22,7 @@ What this does, once per liquidity-monitor run (its own step, continue-on-error,
 It never feeds liquidity/alerts.json, so Board V4, DOGS, 12K and every other lane see exactly what they saw before.
 Public log: counts only.
 """
+import functools
 import json
 import os
 import sys
@@ -29,6 +30,21 @@ import time
 from datetime import datetime, timedelta, timezone
 
 import liquidity_monitor as lm
+
+# Dec 22: xbook-extra was killed by its 6-minute timeout on every run from 04:53 UTC (37 in a row; xbook_extra.json
+# stopped updating). group_rows/is_opposite compare every side with every group through lm.same_game, which re-ran
+# lm.toks' regexes four times per comparison - quadratic in the side count, and NCAAB grew 6,143 -> 9,817 sides.
+# toks is a pure function of (name, league), so memoize it for THIS process only (frozenset: same_game and
+# team_side only intersect). Identical matching, nothing else changes; the live monitor's own toks is untouched.
+_toks_raw = lm.toks
+
+
+@functools.lru_cache(maxsize=None)
+def _toks_cached(s, lg=None):
+    return frozenset(_toks_raw(s, lg))
+
+
+lm.toks = _toks_cached
 
 LEAGUES = [x.strip().upper() for x in (os.environ.get("XBOOK_LEAGUES", "") or "NFL,NCAAF,NBA,NHL").split(",") if x.strip()]
 # Peter, Dec 19: minimums by league (NFL $25k is the floor, "adjust by league"). SHOW = what the card lists;
