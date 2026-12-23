@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 22, 11:20 PM ET. This run: 0 new, 0 not confirmed, 3 pending. Open alerts: 40.
+Updated Tue Dec 22, 11:25 PM ET. This run: 3 new, 0 not confirmed, 0 pending. Open alerts: 43.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,9 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 22 11:25PM | NBA | Portland Trail Blazers @ Boston Celtics | moneyline: BOS (0) | novig | $25k | -365 | ✅ kalshi |  | +0.0c |  | pending |
+| Dec 22 11:25PM | NBA | San Antonio Spurs @ Brooklyn Nets | moneyline: SAS (0) | novig | $32k | -488 | ✅ kalshi |  | +0.0c |  | pending |
+| Dec 22 11:25PM | NBA | Chicago Bulls @ Miami Heat | moneyline: MIA (0) | novig | $31k | -308 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 22 11:15PM | NCAAF | Liberty vs New Mexico | moneyline: Liberty | kalshi | $606k | -150 | ✅ novig |  | +0.0c |  | pending |
 | Dec 22 10:36PM | NBA | Cleveland vs Washington | moneyline: Cleveland | kalshi | $45k | -270 | ✅ novig |  | -1.0c |  | pending |
 | Dec 22 10:30PM | NBA | Dallas vs Sacramento | moneyline: Dallas | kalshi | $40k | -203 | ✅ novig |  | -1.0c | yes | pending |
@@ -207,6 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 20 11:25AM | NFL | Indianapolis vs Tennessee: Total Points | total: Over 46.5 points | kalshi | $98k | -104 | ✅ novig,prophetx | ❌ | +3.0c | yes | L |
 | Dec 20 11:20AM | NFL | New York J vs Arizona: Spread | spread: NOT New York J wins by over 4.5 points | kalshi | $111k | -104 |  |  | +0.0c |  | L |
 | Dec 20 11:20AM | NHL | Philadelphia vs Boston | moneyline: Boston | kalshi | $80k | -100 | ✅ novig |  | +2.0c |  | L |
-| Dec 20 11:10AM | NFL | Detroit vs Minnesota: Spread | spread: NOT Minnesota wins by over 3.5 points | kalshi | $345k | +108 | ✅ novig |  | +1.0c | yes | W |
-| Dec 20 11:01AM | NHL | Philadelphia vs Boston: Total Goals | total: Over 6.5 goals scored | kalshi | $56k | +117 | ✅ novig,prophetx |  | +4.0c |  | L |
-| Dec 20 10:56AM | NFL | Cleveland vs New York G: Spread | spread: New York G wins by over 2.5 points | kalshi | $288k | -108 | ✅ novig |  | +0.0c | yes | W |
