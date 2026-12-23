@@ -542,6 +542,11 @@ def poll():
     failed_since = state.get("failed_since")     # a failed run leaves its window for this run to recover
     carry = state.get("carry_since")             # tapes a budget-limited run did not reach start from here
     vols = state.get("vol") or {}
+    # Dec 23: per-ticker read point. One global carry_since dragged EVERY changed ticker back to the oldest unread
+    # ticker's window: overnight Dec 22-23 carry stuck ~10h old, every run re-read 10h of tape, `seen` grew to 707k ids,
+    # state.json reached 41 MB and its write failed on most runs (40+ failures). A ticker already read resumes from its
+    # own last read; only never-read tickers still start from the global window.
+    tread = state.get("tread") or {}
     seen = {k: v for k, v in (state.get("seen") or {}).items() if now_s - v < 6 * 3600}
     mkts = kalshi_markets(now_s)
     changed = [(lg, k, ev, mk) for lg, k, ev, mk in mkts if volume(mk) is None or volume(mk) > vols.get(mk["ticker"], 0)]
@@ -554,7 +559,7 @@ def poll():
             unread = len(changed) - i              # their volume stays unrecorded -> re-read next run from `carry`
             break
         try:
-            tr = kalshi_trades(mk["ticker"], min(last, failed_since or last, carry or last) - 120)
+            tr = kalshi_trades(mk["ticker"], (tread.get(mk["ticker"]) or min(last, failed_since or last, carry or last)) - 120)
             reads += 1
         except Exception as ex:
             fails.append({"run_utc": iso(now_s), "stage": f"trades {mk['ticker']}", "error": type(ex).__name__})
@@ -568,6 +573,7 @@ def poll():
         new += a
         large += b
         vols[mk["ticker"]] = volume(mk) or 0
+        tread[mk["ticker"]] = now_s
     if first:
         for _, _, _, mk in mkts:
             vols[mk["ticker"]] = volume(mk) or 0
@@ -586,12 +592,15 @@ def poll():
         state["forward_start"] = (datetime.fromtimestamp(now_s, lm.ET).date() + timedelta(days=1)).isoformat()
     open_tickers = {mk["ticker"] for _, _, _, mk in mkts}
     state.update({"last_ts": now_s, "last_run_utc": iso(now_s), "vol": {k: v for k, v in vols.items() if k in open_tickers},
+                  "tread": {k: v for k, v in tread.items() if k in open_tickers},
                   "seen": seen, "failed_since": None, "unavailable": UNAVAILABLE,
                   "carry_since": min(last, failed_since or last, carry or last) if unread else None})
     ok = registry.put_json(SIGNALS, signals, message="prints signals") and registry.put_json(STATE, state, message="prints state")
     if fails:
         registry.put_json(FAILURES, fails[-500:], message="prints failures")
-    ex_ok = save_exec(registry, now_s)
+    # Dec 23: the executed record is only saved with the state. Its trades are deduped by `seen` in state.json; saving
+    # it after a failed state write let the next run re-read and re-add the same prints (double-counted usd/prints).
+    ex_ok = save_exec(registry, now_s) if ok else False
     print(f"prints: {len(mkts)} Kalshi markets, {len(changed)} traded since last poll, {reads} tapes read, "
           f"{unread} carried to next run, {large} large prints, {new} new signals, {graded} graded; {len(signals)} signals on record; "
           f"forward start {state['forward_start']}; write {'ok' if ok else 'FAILED'}; "
