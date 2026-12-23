@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 23, 3:15 AM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 36.
+Updated Wed Dec 23, 3:20 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 37.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 23 3:20AM | NBA | Denver vs Los Angeles L | moneyline: Los Angeles L | kalshi | $116k | -178 | ✅ novig |  | +0.0c |  | pending |
 | Dec 23 3:15AM | NBA | Charlotte Hornets @ Orlando Magic | moneyline: ORL (0) | novig | $30k | -144 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 23 2:50AM | NFL | Houston vs Philadelphia | moneyline: Houston | kalshi | $117k | -317 | ✅ novig,prophetx |  | +0.0c | yes | pending |
 | Dec 23 2:20AM | NBA | Houston Rockets @ Philadelphia 76ers | moneyline: HOU (0) | novig | $34k | -223 | ✅ kalshi | ✅ | +0.5c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 20 12:22PM | NFL | Baltimore Ravens @ Pittsburgh Steelers | total: Under 39.5 (39.5) | novig | $27k | -100 |  | ✅ | +0.5c |  | W |
 | Dec 20 12:22PM | NFL | Dallas vs Los Angeles R: Spread | spread: NOT Los Angeles R wins by over 3.5 points | kalshi | $442k | -100 |  |  | -1.0c |  | L |
 | Dec 20 12:16PM | NFL | Cincinnati Bengals @ Carolina Panthers | spread: CIN -3.5 (3.5) | novig | $82k | -102 | ✅ kalshi |  | +1.5c | yes | L |
-| Dec 20 12:16PM | NFL | Detroit vs Minnesota: Total Points | total: Over 45.5 points | kalshi | $91k | -100 |  | ✅ | +5.0c | yes | W |
