@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 22, 9:40 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 21.
+Updated Tue Dec 22, 9:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 21.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -12,7 +12,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 22 9:10PM | NCAAB | Eastern Washington vs Washington St. | moneyline: Washington St. | kalshi | $114k | -203 | ✅ novig |  | +0.0c |  | pending |
 | Dec 22 7:30PM | NCAAB | Ohio vs Robert Morris | moneyline: Ohio | kalshi | $140k | -245 |  |  | +0.0c |  | pending |
-| Dec 22 7:30PM | NCAAB | Marquette vs Butler | moneyline: Marquette | kalshi | $143k | -285 |  |  | +2.0c |  | pending |
+| Dec 22 7:30PM | NCAAB | Marquette vs Butler | moneyline: Marquette | kalshi | $143k | -285 |  |  | +1.0c |  | pending |
 | Dec 22 7:20PM | NCAAB | Houston Christian vs TCU: Point Total | total: Over 144.5 points | kalshi | $65k | -113 |  |  | +0.0c |  | pending |
 | Dec 22 6:50PM | NCAAB | American vs Penn | moneyline: Penn | kalshi | $45k | -525 |  |  | +5.0c | yes | pending |
 | Dec 22 6:40PM | NCAAB | Southern Illinois vs Drake | moneyline: Drake | kalshi | $44k | -170 | ✅ prophetx |  | +0.0c |  | W |
