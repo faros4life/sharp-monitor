@@ -1,16 +1,16 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 23, 12:20 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 13.
+Updated Wed Dec 23, 12:30 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 12.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 949-522 (-28.66u flat) | rule met: 265-148
+**Record:** 950-522 (-28.16u flat) | rule met: 266-148
 
-**Fade (paper, betting against the print):** 504-927 (+25.44u flat, after fees)
+**Fade (paper, betting against the print):** 504-928 (+24.44u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 22 9:10PM | NCAAB | Eastern Washington vs Washington St. | moneyline: Washington St. | kalshi | $114k | -203 | ✅ novig |  | +0.0c |  | pending |
+| Dec 22 9:10PM | NCAAB | Eastern Washington vs Washington St. | moneyline: Washington St. | kalshi | $114k | -203 | ✅ novig |  | +0.0c |  | W |
 | Dec 22 7:30PM | NCAAB | Ohio vs Robert Morris | moneyline: Ohio | kalshi | $140k | -245 |  |  | -1.0c |  | pending |
 | Dec 22 7:30PM | NCAAB | Marquette vs Butler | moneyline: Marquette | kalshi | $143k | -285 |  |  | +2.0c |  | pending |
 | Dec 22 7:20PM | NCAAB | Houston Christian vs TCU: Point Total | total: Over 144.5 points | kalshi | $65k | -113 |  |  | +0.0c |  | W |
