@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 23, 5:40 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 11.
+Updated Wed Dec 23, 5:50 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 12.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,11 +10,12 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 23 5:50PM | NCAAB | Marquette vs Butler: Point Total | total: Over 144.5 points | kalshi | $32k | -108 |  | ❌ | +0.0c |  | pending |
 | Dec 23 12:20PM | NCAAB | NJIT vs Wagner | moneyline: Wagner | kalshi | $49k | -203 | ✅ novig | ✅ | +1.0c |  | W |
 | Dec 23 2:20AM | NCAAB | St. John's vs Seton Hall | moneyline: St. John's | kalshi | $26k | -335 |  |  | -1.0c |  | pending |
 | Dec 22 9:10PM | NCAAB | Eastern Washington vs Washington St. | moneyline: Washington St. | kalshi | $114k | -203 | ✅ novig |  | +0.0c |  | W |
 | Dec 22 7:30PM | NCAAB | Ohio vs Robert Morris | moneyline: Ohio | kalshi | $140k | -245 |  |  | +1.0c |  | W |
-| Dec 22 7:30PM | NCAAB | Marquette vs Butler | moneyline: Marquette | kalshi | $143k | -285 |  |  | +3.0c |  | pending |
+| Dec 22 7:30PM | NCAAB | Marquette vs Butler | moneyline: Marquette | kalshi | $143k | -285 |  |  | +2.0c |  | pending |
 | Dec 22 7:20PM | NCAAB | Houston Christian vs TCU: Point Total | total: Over 144.5 points | kalshi | $65k | -113 |  |  | +0.0c |  | W |
 | Dec 22 6:50PM | NCAAB | American vs Penn | moneyline: Penn | kalshi | $45k | -525 |  |  | +5.0c | yes | W |
 | Dec 22 6:40PM | NCAAB | Southern Illinois vs Drake | moneyline: Drake | kalshi | $44k | -170 | ✅ prophetx |  | +0.0c |  | W |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 12 7:20PM | NCAAB | UMass vs Kent St. | moneyline: Kent St. | kalshi | $137k | -223 |  |  | +26.0c |  | W |
 | Dec 12 7:10PM | NCAAB | Yale vs UC Santa Barbara | moneyline: UC Santa Barbara | kalshi | $98k | -317 | ✅ prophetx |  | +0.0c |  | W |
 | Dec 12 6:30PM | NCAAB | South Florida vs Dayton | moneyline: Dayton | kalshi | $61k | -127 | ✅ novig,prophetx |  | +1.0c |  | L |
-| Dec 12 6:00PM | NCAAB | Mississippi State @ Marquette | moneyline: Marquette (0) | novig | $29k | -365 | ✅ kalshi,prophetx |  | +0.0c | yes | W |
