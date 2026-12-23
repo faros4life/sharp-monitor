@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 22, 8:10 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 28.
+Updated Tue Dec 22, 8:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 27.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 948-527 (-31.02u flat) | rule met: 265-151
+**Record:** 949-527 (-30.70u flat) | rule met: 265-151
 
-**Fade (paper, betting against the print):** 502-913 (+36.99u flat, after fees)
+**Fade (paper, betting against the print):** 502-914 (+35.99u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -37,7 +37,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 22 1:50AM | NCAAB | Wyoming vs Loyola Marymount | moneyline: Wyoming | kalshi | $139k | -270 |  |  | -3.0c |  | L |
 | Dec 22 1:50AM | NCAAB | Western Kentucky vs Tulane | moneyline: Western Kentucky | kalshi | $157k | -426 |  |  | +0.0c |  | W |
 | Dec 22 1:50AM | NCAAB | Tennessee-Martin vs Davidson | moneyline: Davidson | kalshi | $144k | -426 | ✅ novig |  | -1.0c |  | W |
-| Dec 22 1:50AM | NCAAB | Norfolk St. vs Drexel | moneyline: Drexel | kalshi | $146k | -317 |  |  | -2.0c |  | pending |
+| Dec 22 1:50AM | NCAAB | Norfolk St. vs Drexel | moneyline: Drexel | kalshi | $146k | -317 |  |  | -2.0c |  | W |
 | Dec 22 1:50AM | NCAAB | Cal State Bakersfield vs San Diego | moneyline: San Diego | kalshi | $156k | -400 |  |  | +0.0c |  | W |
 | Dec 22 1:50AM | NCAAB | Coastal Carolina vs William & Mary | moneyline: William & Mary | kalshi | $141k | -300 |  |  | +0.0c |  | W |
 | Dec 22 1:50AM | NCAAB | Buffalo vs Rhode Island | moneyline: Rhode Island | kalshi | $143k | -285 |  |  | -2.0c |  | pending |
