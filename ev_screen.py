@@ -145,7 +145,7 @@ def depth(r):
 def _novig(r):
     import book_check as bc
     now = datetime.now(timezone.utc)
-    evs, mks = bc.novig_catalog(int(now.timestamp() * 1000), int(ts(r["start_utc"]).timestamp() * 1000) + 1)
+    evs, mks = bc.novig_catalog(int(now.timestamp() * 1000), int(ts(r["start_utc"]).timestamp() * 1000) + 6 * 3600 * 1000)
     by = {}
     for mk in mks:
         by.setdefault(mk.get("eventId"), []).append(mk)

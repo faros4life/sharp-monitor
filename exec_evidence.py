@@ -252,7 +252,7 @@ def main():
     novig = None
     if todo:
         lo = int(now.timestamp() * 1000)
-        hi = int(max(ts(a["start_utc"]) for _, a, _, _ in todo).timestamp() * 1000) + 1
+        hi = int(max(ts(a["start_utc"]) for _, a, _, _ in todo).timestamp() * 1000) + 6 * 3600 * 1000   # Novig may list a later start than the feed; a +1ms window dropped the game
         try:
             evs, mks = bc.novig_catalog(lo, hi)
             by_ev = {}
