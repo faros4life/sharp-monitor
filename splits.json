@@ -13,14 +13,14 @@
    "status": "CLOSED",
    "closed_utc": "2026-11-17T03:30:35Z",
    "plays": 96,
-   "resulted": 91,
-   "W": 40,
+   "resulted": 92,
+   "W": 41,
    "L": 51,
    "P": 0,
-   "units": -16.71,
-   "u_per_play": -0.184,
-   "true_close_value_pct": -2.32,
-   "true_close_n": 91
+   "units": -15.87,
+   "u_per_play": -0.173,
+   "true_close_value_pct": -2.36,
+   "true_close_n": 92
   },
   {
    "id": "phase1_control",
@@ -54,15 +54,15 @@
    "kill_bar": ">= 30 resulted at <= -0.1u/play -> CLOSED",
    "status": "OPEN",
    "closed_utc": null,
-   "plays": 298,
-   "resulted": 284,
+   "plays": 299,
+   "resulted": 285,
    "W": 143,
-   "L": 141,
+   "L": 142,
    "P": 0,
-   "units": -13.29,
-   "u_per_play": -0.047,
-   "true_close_value_pct": -0.85,
-   "true_close_n": 276
+   "units": -14.29,
+   "u_per_play": -0.05,
+   "true_close_value_pct": -0.88,
+   "true_close_n": 277
   },
   {
    "id": "hr_fade",
@@ -75,15 +75,15 @@
    "kill_bar": ">= 30 resulted at <= -0.1u/play -> CLOSED",
    "status": "CLOSED",
    "closed_utc": "2026-11-01T03:35:12Z",
-   "plays": 298,
-   "resulted": 284,
+   "plays": 299,
+   "resulted": 285,
    "W": 143,
-   "L": 141,
+   "L": 142,
    "P": 0,
-   "units": -0.39,
-   "u_per_play": -0.001,
-   "true_close_value_pct": -0.85,
-   "true_close_n": 276
+   "units": 0.68,
+   "u_per_play": 0.002,
+   "true_close_value_pct": -0.88,
+   "true_close_n": 277
   },
   {
    "id": "pmg_routed",
@@ -118,14 +118,14 @@
    "status": "OPEN",
    "closed_utc": null,
    "plays": 307,
-   "resulted": 294,
+   "resulted": 295,
    "W": 154,
-   "L": 136,
+   "L": 137,
    "P": 4,
-   "units": -0.35,
-   "u_per_play": -0.001,
-   "true_close_value_pct": -0.93,
-   "true_close_n": 290
+   "units": -1.35,
+   "u_per_play": -0.005,
+   "true_close_value_pct": -0.96,
+   "true_close_n": 291
   },
   {
    "id": "combined",
@@ -139,14 +139,14 @@
    "status": "OPEN",
    "closed_utc": null,
    "plays": 358,
-   "resulted": 340,
-   "W": 167,
+   "resulted": 341,
+   "W": 168,
    "L": 169,
    "P": 4,
-   "units": -22.2,
-   "u_per_play": -0.065,
-   "true_close_value_pct": -1.76,
-   "true_close_n": 335
+   "units": -21.36,
+   "u_per_play": -0.063,
+   "true_close_value_pct": -1.77,
+   "true_close_n": 336
   },
   {
    "id": "worse_125",
@@ -201,15 +201,15 @@
    "kill_bar": ">= 30 resulted at <= -0.1u/play -> CLOSED",
    "status": "CLOSED",
    "closed_utc": "2026-11-03T06:00:21Z",
-   "plays": 209,
-   "resulted": 209,
+   "plays": 210,
+   "resulted": 210,
    "W": 112,
-   "L": 97,
+   "L": 98,
    "P": 0,
-   "units": -11.2,
-   "u_per_play": -0.054,
-   "true_close_value_pct": -1.13,
-   "true_close_n": 208
+   "units": -10.13,
+   "u_per_play": -0.048,
+   "true_close_value_pct": -1.16,
+   "true_close_n": 209
   },
   {
    "id": "tier2_core",
@@ -223,24 +223,24 @@
    "status": "CLOSED",
    "closed_utc": "2026-11-07T03:15:19Z",
    "plays": 62,
-   "resulted": 58,
-   "W": 29,
+   "resulted": 59,
+   "W": 30,
    "L": 29,
    "P": 0,
-   "units": -4.26,
-   "u_per_play": -0.073,
-   "true_close_value_pct": -2.76,
-   "true_close_n": 58,
+   "units": -3.42,
+   "u_per_play": -0.058,
+   "true_close_value_pct": -2.82,
+   "true_close_n": 59,
    "all_history": {
     "plays": 62,
-    "resulted": 58,
-    "W": 29,
+    "resulted": 59,
+    "W": 30,
     "L": 29,
     "P": 0,
-    "units": -4.26,
-    "u_per_play": -0.073,
-    "true_close_value_pct": -2.76,
-    "true_close_n": 58
+    "units": -3.42,
+    "u_per_play": -0.058,
+    "true_close_value_pct": -2.82,
+    "true_close_n": 59
    }
   },
   {
@@ -794,7 +794,7 @@
  "prophetx_tripwire": {
   "rule": "next 30 forward ProphetX-priced plays at or below 0.00u/play = PAUSE LIVE and review early",
   "resulted": 30,
-  "u_per_play": -0.409,
+  "u_per_play": -0.348,
   "status": "PAUSE LIVE"
  },
  "gaps": {
@@ -816,5 +816,5 @@
   "liq_evening": 0
  },
  "resulted_rule": "resulted = result W, L or P with a unit value (pushes count as 0u); liquidity artifacts excluded; pending and ungraded plays do not count",
- "updated_utc": "2026-12-23T20:36:46Z"
+ "updated_utc": "2026-12-23T20:16:44Z"
 }
