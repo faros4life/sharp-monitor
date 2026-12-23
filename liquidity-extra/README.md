@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 22, 8:24 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 27.
+Updated Tue Dec 22, 8:30 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 25.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 949-527 (-30.70u flat) | rule met: 265-151
+**Record:** 950-528 (-31.33u flat) | rule met: 265-151
 
-**Fade (paper, betting against the print):** 502-914 (+35.99u flat, after fees)
+**Fade (paper, betting against the print):** 503-915 (+36.04u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -19,7 +19,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 22 6:10PM | NCAAB | St. Thomas vs Stanford | moneyline: Stanford | kalshi | $54k | -456 | ✅ novig | ❌ | +0.0c |  | pending |
 | Dec 22 6:10PM | NCAAB | UC San Diego vs San Jose St. | moneyline: San Jose St. | kalshi | $30k | -317 | ✅ novig | ✅ | +0.0c | yes | pending |
 | Dec 22 6:10PM | NCAAB | North Dakota St. vs Cal State Northridge | moneyline: Cal State Northridge | kalshi | $31k | -233 | ✅ novig | ✅ | +0.0c |  | pending |
-| Dec 22 5:20PM | NCAAB | Bethune-Cookman vs Florida St.: Point Total | total: Over 154.5 points | kalshi | $45k | -117 |  |  | -2.0c |  | pending |
+| Dec 22 5:20PM | NCAAB | Bethune-Cookman vs Florida St.: Point Total | total: Over 154.5 points | kalshi | $45k | -117 |  |  | -2.0c |  | L |
 | Dec 22 4:50PM | NCAAB | St. Thomas-Minnesota @ Stanford | moneyline: STAN (0) | novig | $32k | -441 | ✅ kalshi | ❌ | +0.5c | yes | pending |
 | Dec 22 4:50PM | NCAAB | Longwood @ Georgia Tech | moneyline: GT (0) | novig | $33k | -488 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 22 4:40PM | NCAAB | Evansville vs Valparaiso | moneyline: Valparaiso | kalshi | $137k | -488 | ✅ novig |  | +0.0c |  | pending |
@@ -28,7 +28,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 22 1:10PM | NCAAB | Providence vs Villanova | moneyline: Villanova | kalshi | $28k | -113 |  |  | +0.0c |  | pending |
 | Dec 22 10:50AM | NCAAB | Fairfield vs New Hampshire | moneyline: Fairfield | kalshi | $27k | -163 | ✅ novig,prophetx |  | +0.0c |  | W |
 | Dec 22 9:40AM | NCAAB | Cal Poly @ UNLV | moneyline: UNLV (0) | novig | $32k | -567 |  |  | +0.5c |  | pending |
-| Dec 22 9:40AM | NCAAB | Evansville @ Valparaiso | moneyline: VAL (0) | novig | $26k | -471 |  |  | +0.0c | yes | pending |
+| Dec 22 9:40AM | NCAAB | Evansville @ Valparaiso | moneyline: VAL (0) | novig | $26k | -471 |  |  | +0.5c | yes | pending |
 | Dec 22 9:40AM | NCAAB | Western Kentucky @ Tulane | moneyline: WKU (0) | novig | $25k | -426 | ✅ kalshi,prophetx |  | -0.5c |  | W |
 | Dec 22 9:40AM | NCAAB | Coastal Carolina @ William & Mary | moneyline: W&M (0) | novig | $26k | -300 |  |  | +0.0c |  | L |
 | Dec 22 9:31AM | NCAAB | Charleston Southern vs IU Indy | moneyline: IU Indy | kalshi | $28k | -156 |  |  | +4.0c | yes | W |
@@ -40,7 +40,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 22 1:50AM | NCAAB | Norfolk St. vs Drexel | moneyline: Drexel | kalshi | $146k | -317 |  |  | -2.0c |  | W |
 | Dec 22 1:50AM | NCAAB | Cal State Bakersfield vs San Diego | moneyline: San Diego | kalshi | $156k | -400 |  |  | +0.0c |  | W |
 | Dec 22 1:50AM | NCAAB | Coastal Carolina vs William & Mary | moneyline: William & Mary | kalshi | $141k | -300 |  |  | +0.0c |  | W |
-| Dec 22 1:50AM | NCAAB | Buffalo vs Rhode Island | moneyline: Rhode Island | kalshi | $143k | -285 |  |  | -2.0c |  | pending |
+| Dec 22 1:50AM | NCAAB | Buffalo vs Rhode Island | moneyline: Rhode Island | kalshi | $143k | -285 |  |  | -2.0c |  | W |
 | Dec 22 1:40AM | NCAAB | Longwood vs Georgia Tech | moneyline: Georgia Tech | kalshi | $32k | -400 |  |  | +3.0c |  | pending |
 | Dec 22 1:10AM | NCAAB | Towson vs UCF | moneyline: UCF | kalshi | $27k | -456 | ✅ novig |  | +1.0c |  | W |
 | Dec 21 8:10PM | NCAAB | Belmont vs Illinois St. | moneyline: Illinois St. | kalshi | $124k | -317 | ✅ prophetx |  | +0.0c |  | W |
