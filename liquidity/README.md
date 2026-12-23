@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 22, 10:20 PM ET. This run: 0 new, 1 not confirmed, 1 pending. Open alerts: 50.
+Updated Tue Dec 22, 10:25 PM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 51.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 22 10:25PM | NBA | Dallas vs Golden State: Spread | spread: NOT Dallas wins by over 3.5 points | kalshi | $115k | -104 |  | ❌ | +0.0c |  | pending |
 | Dec 22 10:06PM | NBA | Utah Jazz @ New York Knicks | moneyline: NYK (0) | novig | $29k | -277 | ✅ kalshi |  | +0.0c | yes | pending |
 | Dec 22 8:50PM | NCAAF | Louisiana vs Jacksonville St. | moneyline: Louisiana | kalshi | $64k | -144 | ✅ novig |  | +0.0c |  | pending |
 | Dec 22 8:40PM | NBA | Toronto vs Memphis | moneyline: Memphis | kalshi | $42k | -245 |  |  | +0.0c | yes | pending |
@@ -31,12 +32,12 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 22 5:30PM | NBA | San Antonio vs Brooklyn | moneyline: San Antonio | kalshi | $39k | -456 |  |  | +1.0c |  | pending |
 | Dec 22 4:45PM | NCAAF | Toledo vs Georgia Southern: Spread | spread: Georgia Southern wins by over 13.5 points | kalshi | $159k | -113 |  | ✅ | -1.0c | yes | L |
 | Dec 22 4:20PM | NCAAF | Toledo @ Georgia Southern | spread: GASO -11.5 (-11.5) | novig | $27k | -104 |  |  | +0.0c |  | L |
-| Dec 22 4:06PM | NBA | Dallas vs Golden State: Spread | spread: Dallas wins by over 2.5 points | kalshi | $38k | -104 |  | ✅ | +2.0c |  | pending |
+| Dec 22 4:06PM | NBA | Dallas vs Golden State: Spread | spread: Dallas wins by over 2.5 points | kalshi | $38k | -104 |  | ✅ | +3.0c |  | pending |
 | Dec 22 4:00PM | NBA | Dallas Mavericks @ Golden State Warriors | moneyline: DAL (0) | novig | $40k | -130 | ✅ kalshi,prophetx | ✅ | +1.5c |  | pending |
 | Dec 22 4:00PM | NCAAF | Arizona St. vs Washington: Spread | spread: NOT Washington wins by over 9.5 points | kalshi | $78k | -100 | ✅ novig,prophetx |  | -1.0c | yes | pending |
 | Dec 22 3:55PM | NHL | Montreal vs Columbus: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $30k | -122 | ✅ novig |  | +1.0c | yes | L |
 | Dec 22 3:50PM | NHL | Los Angeles vs Minnesota: Spread | spread: NOT Minnesota wins by over 1.5 goals | kalshi | $86k | -138 | ✅ novig |  | +0.0c | yes | pending |
-| Dec 22 3:26PM | NBA | Dallas vs Golden State | moneyline: Dallas | kalshi | $72k | -122 | ✅ novig,prophetx | ✅ | +4.0c | yes | pending |
+| Dec 22 3:26PM | NBA | Dallas vs Golden State | moneyline: Dallas | kalshi | $72k | -122 | ✅ novig,prophetx | ✅ | +3.0c | yes | pending |
 | Dec 22 2:00PM | NCAAF | Arizona St. vs Washington: Spread | spread: Washington wins by over 9.5 points | kalshi | $45k | -104 |  |  | +1.0c | yes | pending |
 | Dec 22 1:41PM | NHL | Toronto vs Detroit: Total Goals | total: NOT Over 5.5 goals scored | kalshi | $31k | +113 |  |  | +1.0c | yes | L |
 | Dec 22 1:26PM | NCAAF | Toledo vs Georgia Southern: Spread | spread: Georgia Southern wins by over 11.5 points | kalshi | $27k | +104 |  |  | +6.0c | yes | L |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 20 10:41AM | NHL | Seattle vs Colorado: Spread | spread: Colorado wins by over 1.5 goals | kalshi | $33k | -117 | ✅ novig |  | +4.0c | yes | L |
 | Dec 20 10:41AM | NFL | Miami vs Green Bay: Spread | spread: Green Bay wins by over 13.5 points | kalshi | $251k | +104 |  |  | +3.0c | yes | W |
 | Dec 20 10:36AM | NFL | Denver Broncos @ Las Vegas Raiders | total: Under 44.5 (44.5) | novig | $27k | -100 | ✅ kalshi | ✅ | +0.5c | yes | L |
-| Dec 20 10:21AM | NFL | Miami Dolphins at Green Bay Packers | spread: Miami Dolphins +13.5 (+13.5) | prophetx | $43k | -105 | ✅ novig |  | -2.7c |  | L |
