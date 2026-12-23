@@ -1,48 +1,47 @@
 {
  "moves": [
   {
-   "alerted_utc": "2026-12-23T09:00:12Z",
+   "alerted_utc": "2026-12-23T09:05:30Z",
    "bar": false,
-   "best_price": 0.52,
-   "best_price_book": "novig",
-   "book": "novig",
-   "close_price": 0.52,
+   "best_price": 0.6111,
+   "best_price_book": "prophetx",
+   "book": "prophetx",
+   "close_price": 0.6063,
    "clv_cents": 0.0,
    "date": "2026-12-23",
-   "dir": "DROP",
-   "ex_stats": {
-    "openInterest": 99550.0,
-    "volume": 99550.0
-   },
-   "first_play": false,
-   "game": "Dallas Mavericks @ Sacramento Kings",
-   "key": "novig|{\"market_id\": \"01a2a10a-665a-7873-b399-9c2a84f78c08\", \"outcome_id\": \"01a2a10a-665a-7873-b399-9c3aec82f55e\"}",
-   "lead_min": 1080,
+   "dir": "RAISE",
+   "ex_stats": null,
+   "first_play": true,
+   "game": "Dallas Mavericks at Sacramento Kings",
+   "key": "prophetx|{\"line\": 224.5, \"px_event\": 1704880254, \"px_market\": 225, \"side\": \"OVER\"}",
+   "lead_min": 1074,
    "league": "NBA",
-   "league_x": 0.08,
-   "line": 6.5,
-   "market": "spread",
-   "normal_4h": 971,
-   "now": 383,
-   "other_side_now": 344,
+   "league_x": 0.56,
+   "line": 224.5,
+   "market": "total",
+   "normal_4h": 105,
+   "now": 217,
+   "other_side_now": 73,
    "paper_only": true,
-   "price": 0.52,
-   "price_american": -108,
+   "price": 0.6063,
+   "price_american": -154,
    "ref": {
-    "market_id": "01a2a10a-665a-7873-b399-9c2a84f78c08",
-    "outcome_id": "01a2a10a-665a-7873-b399-9c3aec82f55e"
+    "line": 224.5,
+    "px_event": 1704880254,
+    "px_market": 225,
+    "side": "OVER"
    },
    "result": null,
-   "side": "Sacramento Kings",
-   "side_label": "SAC +6.5 (6.5)",
-   "side_raw": 1,
+   "side": "OVER",
+   "side_label": "over 224.5 (224.5)",
+   "side_raw": "OVER",
    "start_utc": "2026-12-24T03:00:00Z",
    "teams": [
     "Dallas Mavericks",
     "Sacramento Kings"
    ],
    "units_flat": null,
-   "x": 0.39
+   "x": 2.07
   },
   {
    "alerted_utc": "2026-12-23T08:54:09Z",
@@ -272,8 +271,8 @@
    "best_price": 0.57,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.57,
-   "clv_cents": 0.0,
+   "close_price": 0.58,
+   "clv_cents": 1.0,
    "date": "2026-12-23",
    "dir": "DROP",
    "ex_stats": {
@@ -297,6 +296,8 @@
    "other_side_now": 158,
    "paper_only": true,
    "price": 0.57,
+   "price_after_15m": 0.58,
+   "price_after_15m_book": "novig",
    "price_american": -133,
    "ref": {
     "market_id": "01a2a10a-665a-7873-b399-9e93279a80e2",
@@ -307,6 +308,7 @@
    "side_label": "Under 228.5 (228.5)",
    "side_raw": "UNDER",
    "start_utc": "2026-12-24T03:00:00Z",
+   "still_actionable": false,
    "teams": [
     "Dallas Mavericks",
     "Sacramento Kings"
@@ -320,8 +322,8 @@
    "best_price": 0.505,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.505,
-   "clv_cents": 0.0,
+   "close_price": 0.5,
+   "clv_cents": -0.5,
    "date": "2026-12-23",
    "dir": "DROP",
    "ex_stats": {
@@ -345,6 +347,8 @@
    "other_side_now": 438,
    "paper_only": true,
    "price": 0.505,
+   "price_after_15m": 0.5,
+   "price_after_15m_book": "novig",
    "price_american": -102,
    "ref": {
     "market_id": "01a2a10a-665a-7873-b399-9e93279a80e2",
@@ -355,6 +359,7 @@
    "side_label": "Over 228.5 (228.5)",
    "side_raw": "OVER",
    "start_utc": "2026-12-24T03:00:00Z",
+   "still_actionable": true,
    "teams": [
     "Dallas Mavericks",
     "Sacramento Kings"
@@ -1137,8 +1142,8 @@
    "best_price": 0.485,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.48,
-   "clv_cents": -0.5,
+   "close_price": 0.485,
+   "clv_cents": 0.0,
    "date": "2026-12-23",
    "dir": "RAISE",
    "ex_stats": {
@@ -1188,8 +1193,8 @@
    "best_price": 0.505,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.505,
-   "clv_cents": 0.0,
+   "close_price": 0.5,
+   "clv_cents": -0.5,
    "date": "2026-12-23",
    "dir": "RAISE",
    "ex_stats": {
@@ -1632,8 +1637,8 @@
    "best_price": 0.54,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.535,
-   "clv_cents": -0.5,
+   "close_price": 0.525,
+   "clv_cents": -1.5,
    "date": "2026-12-23",
    "dir": "RAISE",
    "ex_stats": {
@@ -1924,8 +1929,8 @@
    "best_price": 0.52,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.52,
-   "clv_cents": 0.0,
+   "close_price": 0.515,
+   "clv_cents": -0.5,
    "date": "2026-12-23",
    "dir": "RAISE",
    "ex_stats": {
@@ -2670,7 +2675,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 108.71,
-    "volume_24h_fp": 63.05,
+    "volume_24h_fp": 108.71,
     "volume_fp": 108.71
    },
    "first_play": false,
@@ -2804,8 +2809,8 @@
    "best_price": 0.695,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.7,
-   "clv_cents": 0.5,
+   "close_price": 0.695,
+   "clv_cents": 0.0,
    "date": "2026-12-23",
    "dir": "DROP",
    "ex_stats": {
@@ -2903,8 +2908,8 @@
    "best_price": 0.83,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.8276,
-   "clv_cents": -0.3,
+   "close_price": 0.8291,
+   "clv_cents": -0.1,
    "date": "2026-12-23",
    "dir": "DROP",
    "ex_stats": null,
@@ -3143,8 +3148,8 @@
    "best_price": 0.515,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.51,
-   "clv_cents": -0.5,
+   "close_price": 0.505,
+   "clv_cents": -1.0,
    "date": "2026-12-23",
    "dir": "DROP",
    "ex_stats": {
@@ -3194,8 +3199,8 @@
    "best_price": 0.735,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.7333,
-   "clv_cents": -0.4,
+   "close_price": 0.7297,
+   "clv_cents": -0.7,
    "date": "2026-12-23",
    "dir": "DROP",
    "ex_stats": null,
@@ -3250,7 +3255,7 @@
    },
    "ex_stats_close": {
     "openInterest": 6674434.0,
-    "volume": 7815738.0
+    "volume": 7817052.0
    },
    "first_play": false,
    "game": "UTSA @ Air Force",
@@ -3443,8 +3448,8 @@
     "volume": 2496268.0
    },
    "ex_stats_close": {
-    "openInterest": 2273230.0,
-    "volume": 2587069.0
+    "openInterest": 2275200.0,
+    "volume": 2589039.0
    },
    "first_play": true,
    "game": "Stanford @ Oregon State",
@@ -3909,8 +3914,8 @@
    "best_price": 0.48,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.49,
-   "clv_cents": 1.0,
+   "close_price": 0.485,
+   "clv_cents": 0.5,
    "date": "2026-12-23",
    "dir": "RAISE",
    "ex_stats": {
@@ -4261,7 +4266,7 @@
    },
    "ex_stats_close": {
     "openInterest": 6674434.0,
-    "volume": 7815738.0
+    "volume": 7817052.0
    },
    "first_play": true,
    "game": "UTSA @ Air Force",
@@ -4588,8 +4593,8 @@
    "best_price": 0.485,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.4878,
-   "clv_cents": -1.5,
+   "close_price": 0.4854,
+   "clv_cents": -1.7,
    "date": "2026-12-23",
    "dir": "DROP",
    "ex_stats": null,
@@ -5001,7 +5006,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 58835.04,
-    "volume_24h_fp": 38028.78,
+    "volume_24h_fp": 38076.18,
     "volume_fp": 62669.33
    },
    "first_play": true,
@@ -5053,9 +5058,9 @@
     "volume_fp": 119561.92
    },
    "ex_stats_close": {
-    "open_interest_fp": 119869.61,
-    "volume_24h_fp": 64180.16,
-    "volume_fp": 141050.44
+    "open_interest_fp": 119956.40000000001,
+    "volume_24h_fp": 64900.66,
+    "volume_fp": 141137.23
    },
    "first_play": false,
    "game": "UTSA vs Air Force",
@@ -5106,9 +5111,9 @@
     "volume_fp": 23855.809999999998
    },
    "ex_stats_close": {
-    "open_interest_fp": 70107.51000000001,
-    "volume_24h_fp": 62592.22,
-    "volume_fp": 74439.86
+    "open_interest_fp": 70584.07,
+    "volume_24h_fp": 63981.78999999999,
+    "volume_fp": 74916.42
    },
    "first_play": false,
    "game": "Louisiana vs Jacksonville St.",
@@ -5159,9 +5164,9 @@
     "volume_fp": 23855.809999999998
    },
    "ex_stats_close": {
-    "open_interest_fp": 70107.51000000001,
-    "volume_24h_fp": 62592.22,
-    "volume_fp": 74439.86
+    "open_interest_fp": 70584.07,
+    "volume_24h_fp": 63981.78999999999,
+    "volume_fp": 74916.42
    },
    "first_play": true,
    "game": "Louisiana vs Jacksonville St.",
@@ -5202,8 +5207,8 @@
    "best_price": 0.22,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.2222,
-   "clv_cents": -0.3,
+   "close_price": 0.2198,
+   "clv_cents": -0.5,
    "date": "2026-12-23",
    "dir": "DROP",
    "ex_stats": null,
@@ -6084,9 +6089,9 @@
     "volume_fp": 20795.48
    },
    "ex_stats_close": {
-    "open_interest_fp": 27997.739999999998,
-    "volume_24h_fp": 23989.379999999997,
-    "volume_fp": 35710.009999999995
+    "open_interest_fp": 28069.93,
+    "volume_24h_fp": 24052.379999999997,
+    "volume_fp": 35782.2
    },
    "first_play": false,
    "game": "Chicago vs Miami",
@@ -6137,9 +6142,9 @@
     "volume_fp": 109283.28
    },
    "ex_stats_close": {
-    "open_interest_fp": 107344.86,
-    "volume_24h_fp": 141014.53,
-    "volume_fp": 159609.09
+    "open_interest_fp": 107496.84,
+    "volume_24h_fp": 141264.35,
+    "volume_fp": 159763.77000000002
    },
    "first_play": false,
    "game": "San Antonio vs Brooklyn",
@@ -6480,9 +6485,9 @@
     "volume_fp": 28344.95
    },
    "ex_stats_close": {
-    "open_interest_fp": 30661.239999999998,
-    "volume_24h_fp": 31836.46,
-    "volume_fp": 35563.46
+    "open_interest_fp": 30819.16,
+    "volume_24h_fp": 32236.15,
+    "volume_fp": 35726.380000000005
    },
    "first_play": false,
    "game": "Minnesota vs Milwaukee",
@@ -6661,8 +6666,8 @@
    "best_price": 0.485,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.4878,
-   "clv_cents": 0.0,
+   "close_price": 0.4854,
+   "clv_cents": -0.2,
    "date": "2026-12-23",
    "dir": "RAISE",
    "ex_stats": null,
@@ -7012,8 +7017,8 @@
    "best_price": 0.825,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.8276,
-   "clv_cents": 0.3,
+   "close_price": 0.8291,
+   "clv_cents": 0.4,
    "date": "2026-12-23",
    "dir": "RAISE",
    "ex_stats": null,
@@ -7262,9 +7267,9 @@
     "volume_fp": 28124.300000000003
    },
    "ex_stats_close": {
-    "open_interest_fp": 30661.239999999998,
-    "volume_24h_fp": 31836.46,
-    "volume_fp": 35563.46
+    "open_interest_fp": 30819.16,
+    "volume_24h_fp": 32236.15,
+    "volume_fp": 35726.380000000005
    },
    "first_play": false,
    "game": "Minnesota vs Milwaukee",
@@ -7305,8 +7310,8 @@
    "best_price": 0.225,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.2222,
-   "clv_cents": -0.8,
+   "close_price": 0.2198,
+   "clv_cents": -1.0,
    "date": "2026-12-23",
    "dir": "RAISE",
    "ex_stats": null,
@@ -8442,8 +8447,8 @@
    "best_price": 0.3,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.275,
-   "clv_cents": -2.5,
+   "close_price": 0.27,
+   "clv_cents": -3.0,
    "date": "2026-12-23",
    "dir": "RAISE",
    "ex_stats": {
@@ -8850,7 +8855,7 @@
    },
    "ex_stats_close": {
     "openInterest": 6674434.0,
-    "volume": 7815738.0
+    "volume": 7817052.0
    },
    "first_play": false,
    "game": "UTSA @ Air Force",
@@ -9566,8 +9571,8 @@
    "best_price": 0.54,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.51,
-   "clv_cents": -3.0,
+   "close_price": 0.505,
+   "clv_cents": -3.5,
    "date": "2026-12-23",
    "dir": "RAISE",
    "ex_stats": {
@@ -11773,8 +11778,8 @@
    "best_price": 0.6017,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.6063,
-   "clv_cents": 0.9,
+   "close_price": 0.6032,
+   "clv_cents": 0.6,
    "date": "2026-12-23",
    "dir": "DROP",
    "ex_stats": null,
@@ -14449,8 +14454,8 @@
    "best_price": 0.49,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.395,
-   "clv_cents": -9.5,
+   "close_price": 0.39,
+   "clv_cents": -10.0,
    "date": "2026-12-23",
    "dir": "DROP",
    "ex_stats": {
@@ -15112,8 +15117,8 @@
    "best_price": 0.32,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.275,
-   "clv_cents": -4.5,
+   "close_price": 0.27,
+   "clv_cents": -5.0,
    "date": "2026-12-23",
    "dir": "DROP",
    "ex_stats": {
@@ -15978,8 +15983,8 @@
    "best_price": 0.635,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.7,
-   "clv_cents": 6.5,
+   "close_price": 0.695,
+   "clv_cents": 6.0,
    "date": "2026-12-23",
    "dir": "RAISE",
    "ex_stats": {
@@ -17081,8 +17086,8 @@
    "best_price": 0.475,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.395,
-   "clv_cents": -8.0,
+   "close_price": 0.39,
+   "clv_cents": -8.5,
    "date": "2026-12-23",
    "dir": "RAISE",
    "ex_stats": {
