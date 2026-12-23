@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 23, 12:00 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 14.
+Updated Wed Dec 23, 12:10 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 13.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 948-522 (-29.09u flat) | rule met: 264-148
+**Record:** 949-522 (-28.66u flat) | rule met: 265-148
 
-**Fade (paper, betting against the print):** 504-926 (+26.44u flat, after fees)
+**Fade (paper, betting against the print):** 504-927 (+25.44u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -19,7 +19,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 22 6:40PM | NCAAB | Samford vs Chattanooga | moneyline: Chattanooga | kalshi | $35k | -156 |  |  | +0.0c |  | L |
 | Dec 22 6:10PM | NCAAB | St. Thomas vs Stanford | moneyline: Stanford | kalshi | $54k | -456 | ✅ novig | ❌ | +0.0c |  | W |
 | Dec 22 6:10PM | NCAAB | UC San Diego vs San Jose St. | moneyline: San Jose St. | kalshi | $30k | -317 | ✅ novig | ✅ | +0.0c | yes | W |
-| Dec 22 6:10PM | NCAAB | North Dakota St. vs Cal State Northridge | moneyline: Cal State Northridge | kalshi | $31k | -233 | ✅ novig | ✅ | +0.0c |  | pending |
+| Dec 22 6:10PM | NCAAB | North Dakota St. vs Cal State Northridge | moneyline: Cal State Northridge | kalshi | $31k | -233 | ✅ novig | ✅ | +0.0c |  | W |
 | Dec 22 5:20PM | NCAAB | Bethune-Cookman vs Florida St.: Point Total | total: Over 154.5 points | kalshi | $45k | -117 |  |  | -2.0c |  | L |
 | Dec 22 4:50PM | NCAAB | St. Thomas-Minnesota @ Stanford | moneyline: STAN (0) | novig | $32k | -441 | ✅ kalshi | ❌ | +0.5c | yes | pending |
 | Dec 22 4:50PM | NCAAB | Longwood @ Georgia Tech | moneyline: GT (0) | novig | $33k | -488 | ✅ kalshi |  | +0.0c |  | W |
