@@ -33,15 +33,15 @@
    "kill_bar": "none",
    "status": "OPEN",
    "closed_utc": null,
-   "plays": 228,
-   "resulted": 218,
-   "W": 131,
+   "plays": 227,
+   "resulted": 217,
+   "W": 130,
    "L": 85,
    "P": 2,
-   "units": 26.72,
-   "u_per_play": 0.123,
-   "true_close_value_pct": -1.49,
-   "true_close_n": 216
+   "units": 25.79,
+   "u_per_play": 0.119,
+   "true_close_value_pct": -1.44,
+   "true_close_n": 215
   },
   {
    "id": "hr_routed",
@@ -54,15 +54,15 @@
    "kill_bar": ">= 30 resulted at <= -0.1u/play -> CLOSED",
    "status": "OPEN",
    "closed_utc": null,
-   "plays": 296,
-   "resulted": 287,
-   "W": 148,
+   "plays": 295,
+   "resulted": 286,
+   "W": 147,
    "L": 139,
    "P": 0,
-   "units": -6.82,
-   "u_per_play": -0.024,
+   "units": -7.69,
+   "u_per_play": -0.027,
    "true_close_value_pct": -0.87,
-   "true_close_n": 279
+   "true_close_n": 278
   },
   {
    "id": "hr_fade",
@@ -75,15 +75,15 @@
    "kill_bar": ">= 30 resulted at <= -0.1u/play -> CLOSED",
    "status": "CLOSED",
    "closed_utc": "2026-11-01T03:35:12Z",
-   "plays": 296,
-   "resulted": 287,
-   "W": 148,
+   "plays": 295,
+   "resulted": 286,
+   "W": 147,
    "L": 139,
    "P": 0,
-   "units": -7.41,
-   "u_per_play": -0.026,
+   "units": -6.41,
+   "u_per_play": -0.022,
    "true_close_value_pct": -0.87,
-   "true_close_n": 279
+   "true_close_n": 278
   },
   {
    "id": "pmg_routed",
@@ -117,15 +117,15 @@
    "kill_bar": ">= 30 resulted at <= -0.1u/play -> CLOSED",
    "status": "OPEN",
    "closed_utc": null,
-   "plays": 304,
-   "resulted": 293,
+   "plays": 303,
+   "resulted": 292,
    "W": 157,
-   "L": 132,
+   "L": 131,
    "P": 4,
-   "units": 6.3,
-   "u_per_play": 0.022,
-   "true_close_value_pct": -0.95,
-   "true_close_n": 289
+   "units": 7.3,
+   "u_per_play": 0.025,
+   "true_close_value_pct": -0.98,
+   "true_close_n": 288
   },
   {
    "id": "combined",
@@ -180,7 +180,7 @@
    "kill_bar": ">= 30 resulted at <= -0.1u/play -> CLOSED",
    "status": "OPEN",
    "closed_utc": null,
-   "plays": 1843,
+   "plays": 1844,
    "resulted": 1663,
    "W": 887,
    "L": 776,
@@ -201,15 +201,15 @@
    "kill_bar": ">= 30 resulted at <= -0.1u/play -> CLOSED",
    "status": "CLOSED",
    "closed_utc": "2026-11-03T06:00:21Z",
-   "plays": 214,
-   "resulted": 214,
-   "W": 115,
-   "L": 99,
+   "plays": 212,
+   "resulted": 212,
+   "W": 114,
+   "L": 98,
    "P": 0,
-   "units": -12.3,
-   "u_per_play": -0.057,
-   "true_close_value_pct": -1.17,
-   "true_close_n": 213
+   "units": -12.26,
+   "u_per_play": -0.058,
+   "true_close_value_pct": -1.16,
+   "true_close_n": 211
   },
   {
    "id": "tier2_core",
@@ -254,25 +254,25 @@
    "kill_bar": ">= 30 resulted at <= -0.1u/play -> CLOSED",
    "status": "OPEN",
    "closed_utc": null,
-   "plays": 62,
-   "resulted": 62,
-   "W": 35,
+   "plays": 61,
+   "resulted": 61,
+   "W": 34,
    "L": 27,
    "P": 0,
-   "units": 3.25,
-   "u_per_play": 0.052,
-   "true_close_value_pct": -1.44,
-   "true_close_n": 61,
+   "units": 2.32,
+   "u_per_play": 0.038,
+   "true_close_value_pct": -1.26,
+   "true_close_n": 60,
    "all_history": {
-    "plays": 62,
-    "resulted": 62,
-    "W": 35,
+    "plays": 61,
+    "resulted": 61,
+    "W": 34,
     "L": 27,
     "P": 0,
-    "units": 3.25,
-    "u_per_play": 0.052,
-    "true_close_value_pct": -1.44,
-    "true_close_n": 61
+    "units": 2.32,
+    "u_per_play": 0.038,
+    "true_close_value_pct": -1.26,
+    "true_close_n": 60
    }
   },
   {
@@ -794,7 +794,7 @@
  "prophetx_tripwire": {
   "rule": "next 30 forward ProphetX-priced plays at or below 0.00u/play = PAUSE LIVE and review early",
   "resulted": 30,
-  "u_per_play": -0.225,
+  "u_per_play": -0.289,
   "status": "PAUSE LIVE"
  },
  "gaps": {
@@ -816,5 +816,5 @@
   "liq_evening": 0
  },
  "resulted_rule": "resulted = result W, L or P with a unit value (pushes count as 0u); liquidity artifacts excluded; pending and ungraded plays do not count",
- "updated_utc": "2026-12-23T01:11:06Z"
+ "updated_utc": "2026-12-23T01:31:05Z"
 }
