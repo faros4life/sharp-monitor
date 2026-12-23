@@ -1,21 +1,21 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 23, 5:18 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 83.
+Updated Wed Dec 23, 5:23 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 81.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 3069-2392 (-63.70u flat) | rule met: 1888-1439
+**Record:** 3071-2392 (-62.10u flat) | rule met: 1890-1439
 
-**Fade (paper, betting against the print):** 2255-2920 (-177.60u flat, after fees)
+**Fade (paper, betting against the print):** 2255-2922 (-179.60u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 23 5:11PM | NBA | Portland Trail Blazers @ Boston Celtics | spread: BOS -9.5 (-9.5) | novig | $29k | -111 |  |  | +0.0c | yes | pending |
+| Dec 23 5:11PM | NBA | Portland Trail Blazers @ Boston Celtics | spread: BOS -9.5 (-9.5) | novig | $29k | -111 |  |  | +0.0c |  | pending |
 | Dec 23 5:08PM | NCAAF | UTSA vs Air Force: Total Points | total: Over 52.5 points | kalshi | $25k | -104 |  |  | +0.0c |  | pending |
 | Dec 23 5:08PM | NCAAF | Stanford vs Oregon St.: Total Points | total: NOT Over 65.5 points | kalshi | $64k | -108 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 23 4:51PM | NCAAF | Stanford vs Oregon St.: Spread | spread: Oregon St. wins by over 1.5 points | kalshi | $32k | +104 |  |  | +0.0c |  | pending |
 | Dec 23 4:42PM | NCAAF | Stanford @ Oregon State | spread: ORST -1.5 (-1.5) | novig | $30k | +104 |  |  | +0.0c |  | pending |
-| Dec 23 4:37PM | NCAAF | UTSA @ Air Force | spread: AFA -9.5 (-9.5) | novig | $39k | -104 |  | ❌ | -0.5c | yes | pending |
+| Dec 23 4:37PM | NCAAF | UTSA @ Air Force | spread: AFA -9.5 (-9.5) | novig | $39k | -104 |  | ❌ | +0.5c | yes | pending |
 | Dec 23 4:17PM | NCAAF | UTSA vs Air Force: Spread | spread: NOT Air Force wins by over 9.5 points | kalshi | $40k | -100 | ✅ novig,prophetx | ✅ | +0.0c | yes | pending |
 | Dec 23 4:06PM | NBA | Houston vs Philadelphia: Spread | spread: Houston wins by over 5.5 points | kalshi | $71k | -104 | ✅ novig | ✅ | +0.0c | yes | pending |
 | Dec 23 3:57PM | NBA | Houston Rockets @ Philadelphia 76ers | spread: PHI +5.5 (5.5) | novig | $34k | -102 | ✅ kalshi | ✅ | -1.0c | yes | pending |
@@ -30,25 +30,25 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 23 12:16PM | NCAAF | Liberty vs New Mexico | moneyline: New Mexico | kalshi | $381k | +138 | ✅ prophetx |  | +0.0c |  | pending |
 | Dec 23 12:10PM | NCAAF | Liberty vs New Mexico: Spread | spread: NOT Liberty wins by over 3.5 points | kalshi | $146k | -113 | ✅ novig |  | +1.0c |  | pending |
 | Dec 23 12:00PM | NCAAF | Stanford vs Oregon St.: Spread | spread: NOT Oregon St. wins by over 1.5 points | kalshi | $27k | -100 | ✅ novig |  | +2.0c | yes | pending |
-| Dec 23 11:27AM | NCAAF | Louisiana @ Jacksonville State | spread: UL -4.5 (4.5) | novig | $52k | -100 | ✅ kalshi | ✅ | +0.5c |  | pending |
+| Dec 23 11:27AM | NCAAF | Louisiana @ Jacksonville State | spread: UL -4.5 (4.5) | novig | $52k | -100 | ✅ kalshi | ✅ | +0.5c |  | W |
 | Dec 23 11:21AM | NCAAF | Louisiana vs Jacksonville St.: Spread | spread: Louisiana wins by over 4.5 points | kalshi | $30k | -100 | ✅ novig | ✅ | +6.0c | yes | pending |
 | Dec 23 11:10AM | NBA | Minnesota vs Milwaukee: Spread | spread: NOT Minnesota wins by over 10.5 points | kalshi | $27k | -108 | ✅ novig | ✅ | -6.0c | yes | pending |
 | Dec 23 11:10AM | NBA | Golden State vs Los Angeles C: Spread | spread: NOT Golden State wins by over 4.5 points | kalshi | $42k | -108 |  |  | -2.0c | yes | pending |
-| Dec 23 11:02AM | NCAAF | Stanford at Oregon State | moneyline: Stanford | prophetx | $27k | +109 | ✅ kalshi |  | +0.5c |  | pending |
-| Dec 23 10:56AM | NCAAF | UTSA vs Air Force: Spread | spread: Air Force wins by over 10.5 points | kalshi | $63k | +108 |  |  | -2.0c | yes | pending |
+| Dec 23 11:02AM | NCAAF | Stanford at Oregon State | moneyline: Stanford | prophetx | $27k | +109 | ✅ kalshi |  | +0.9c |  | pending |
+| Dec 23 10:56AM | NCAAF | UTSA vs Air Force: Spread | spread: Air Force wins by over 10.5 points | kalshi | $63k | +108 |  |  | -1.0c | yes | pending |
 | Dec 23 10:56AM | NCAAF | Louisiana vs Jacksonville St.: Spread | spread: NOT Louisiana wins by over 4.5 points | kalshi | $101k | -108 |  | ❌ | -7.0c | yes | pending |
 | Dec 23 10:31AM | NCAAF | Louisiana vs Jacksonville St.: Spread | spread: Louisiana wins by over 3.5 points | kalshi | $53k | -108 | ✅ novig |  | +8.0c | yes | pending |
-| Dec 23 10:12AM | NCAAF | UTSA vs Air Force: Spread | spread: NOT Air Force wins by over 10.5 points | kalshi | $48k | -113 |  |  | +2.0c |  | pending |
+| Dec 23 10:12AM | NCAAF | UTSA vs Air Force: Spread | spread: NOT Air Force wins by over 10.5 points | kalshi | $48k | -113 |  |  | +1.0c |  | pending |
 | Dec 23 10:07AM | NBA | Houston vs Philadelphia: Spread | spread: NOT Houston wins by over 5.5 points | kalshi | $37k | +104 | ✅ novig | ✅ | +1.0c |  | pending |
 | Dec 23 9:47AM | NBA | Golden State Warriors @ Los Angeles Clippers | moneyline: GSW (0) | novig | $32k | -174 | ✅ kalshi,prophetx |  | -0.5c | yes | pending |
 | Dec 23 9:47AM | NCAAF | San Diego St. vs UNLV | moneyline: UNLV | kalshi | $100k | -138 | ✅ novig |  | +2.0c |  | pending |
 | Dec 23 9:26AM | NBA | Dallas Mavericks @ Sacramento Kings | moneyline: DAL (0) | novig | $44k | -217 | ✅ kalshi,prophetx | ✅ | +2.0c | yes | pending |
-| Dec 23 9:26AM | NCAAF | Louisiana @ Jacksonville State | moneyline: UL (0) | novig | $42k | -167 | ✅ kalshi,prophetx |  | +6.0c |  | pending |
+| Dec 23 9:26AM | NCAAF | Louisiana @ Jacksonville State | moneyline: UL (0) | novig | $42k | -167 | ✅ kalshi,prophetx |  | +6.0c |  | W |
 | Dec 23 9:26AM | NBA | Houston vs Philadelphia: Spread | spread: NOT Houston wins by over 6.5 points | kalshi | $68k | -113 |  | ✅ | +1.0c |  | pending |
 | Dec 23 9:20AM | NFL | Houston Texans @ Philadelphia Eagles | spread: PHI +7.5 (7.5) | novig | $27k | -117 |  |  | -0.5c | yes | pending |
 | Dec 23 9:11AM | NFL | Houston vs Philadelphia: Total Points | total: Over 35.5 points | kalshi | $72k | -108 |  |  | -2.0c |  | pending |
 | Dec 23 9:11AM | NCAAF | San Diego St. vs UNLV | moneyline: San Diego St. | kalshi | $58k | +133 |  |  | -2.0c | yes | pending |
-| Dec 23 8:20AM | NBA | Toronto Raptors @ Memphis Grizzlies | moneyline: MEM (0) | novig | $27k | -239 | ✅ kalshi,prophetx |  | -1.0c | yes | pending |
+| Dec 23 8:20AM | NBA | Toronto Raptors @ Memphis Grizzlies | moneyline: MEM (0) | novig | $27k | -239 | ✅ kalshi,prophetx |  | -1.5c | yes | pending |
 | Dec 23 8:20AM | NBA | Detroit Pistons @ Atlanta Hawks | moneyline: ATL (0) | novig | $26k | -125 | ✅ kalshi,prophetx |  | +1.5c | yes | pending |
 | Dec 23 8:20AM | NBA | San Antonio vs Brooklyn: Total Points | total: NOT Over 216.5 points | kalshi | $38k | -108 |  |  | +1.0c | yes | pending |
 | Dec 23 7:25AM | NBA | Charlotte vs Orlando | moneyline: Orlando | kalshi | $86k | -150 | ✅ novig,prophetx |  | +1.0c | yes | pending |
@@ -67,7 +67,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 22 11:51PM | NBA | Indiana vs Phoenix | moneyline: Phoenix | kalshi | $41k | -138 | ✅ novig |  | -4.0c | yes | pending |
 | Dec 22 11:25PM | NBA | Portland Trail Blazers @ Boston Celtics | moneyline: BOS (0) | novig | $25k | -365 | ✅ kalshi |  | +1.0c | yes | pending |
 | Dec 22 11:25PM | NBA | San Antonio Spurs @ Brooklyn Nets | moneyline: SAS (0) | novig | $32k | -488 | ✅ kalshi |  | -1.5c | yes | pending |
-| Dec 22 11:25PM | NBA | Chicago Bulls @ Miami Heat | moneyline: MIA (0) | novig | $31k | -308 | ✅ kalshi |  | +0.0c | yes | pending |
+| Dec 22 11:25PM | NBA | Chicago Bulls @ Miami Heat | moneyline: MIA (0) | novig | $31k | -308 | ✅ kalshi |  | +0.5c | yes | pending |
 | Dec 22 11:15PM | NCAAF | Liberty vs New Mexico | moneyline: Liberty | kalshi | $606k | -150 | ✅ novig |  | -1.0c |  | pending |
 | Dec 22 10:36PM | NBA | Cleveland vs Washington | moneyline: Cleveland | kalshi | $45k | -270 | ✅ novig |  | +2.0c |  | pending |
 | Dec 22 10:30PM | NBA | Dallas vs Sacramento | moneyline: Dallas | kalshi | $40k | -203 | ✅ novig |  | +4.0c | yes | pending |
@@ -89,7 +89,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 22 5:50PM | NHL | St. Louis Blues @ Tampa Bay Lightning | moneyline: TBL (0) | novig | $25k | -223 | ✅ kalshi,prophetx |  | +0.0c | yes | L |
 | Dec 22 5:45PM | NHL | New Jersey Devils @ New York Rangers | moneyline: NJD (0) | novig | $31k | -144 | ✅ kalshi |  | +0.5c | yes | L |
 | Dec 22 5:45PM | NHL | Winnipeg vs Nashville: Spread | spread: NOT Nashville wins by over 1.5 goals | kalshi | $33k | -178 | ✅ novig |  | +0.0c | yes | W |
-| Dec 22 5:35PM | NCAAF | UTSA @ Air Force | moneyline: AFA (0) | novig | $29k | -308 |  |  | -1.0c | yes | pending |
+| Dec 22 5:35PM | NCAAF | UTSA @ Air Force | moneyline: AFA (0) | novig | $29k | -308 |  |  | -0.5c | yes | pending |
 | Dec 22 5:30PM | NBA | San Antonio vs Brooklyn | moneyline: San Antonio | kalshi | $39k | -456 |  |  | +0.0c |  | pending |
 | Dec 22 4:45PM | NCAAF | Toledo vs Georgia Southern: Spread | spread: Georgia Southern wins by over 13.5 points | kalshi | $159k | -113 |  | ✅ | -1.0c | yes | L |
 | Dec 22 4:20PM | NCAAF | Toledo @ Georgia Southern | spread: GASO -11.5 (-11.5) | novig | $27k | -104 |  |  | +0.0c |  | L |
