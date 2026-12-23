@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 23, 12:50 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 12.
+Updated Wed Dec 23, 1:00 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 11.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 950-522 (-28.16u flat) | rule met: 266-148
+**Record:** 951-522 (-27.98u flat) | rule met: 266-148
 
-**Fade (paper, betting against the print):** 504-928 (+24.44u flat, after fees)
+**Fade (paper, betting against the print):** 504-929 (+23.44u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -28,7 +28,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 22 1:20PM | NCAAB | Tennessee-Martin vs Davidson: Point Total | total: Over 133.5 points | kalshi | $30k | -117 |  | ❌ | +2.0c |  | W |
 | Dec 22 1:10PM | NCAAB | Providence vs Villanova | moneyline: Villanova | kalshi | $28k | -113 |  |  | +0.0c |  | W |
 | Dec 22 10:50AM | NCAAB | Fairfield vs New Hampshire | moneyline: Fairfield | kalshi | $27k | -163 | ✅ novig,prophetx |  | +0.0c |  | W |
-| Dec 22 9:40AM | NCAAB | Cal Poly @ UNLV | moneyline: UNLV (0) | novig | $32k | -567 |  |  | +0.0c |  | pending |
+| Dec 22 9:40AM | NCAAB | Cal Poly @ UNLV | moneyline: UNLV (0) | novig | $32k | -567 |  |  | +0.0c |  | W |
 | Dec 22 9:40AM | NCAAB | Evansville @ Valparaiso | moneyline: VAL (0) | novig | $26k | -471 |  |  | +1.0c | yes | W |
 | Dec 22 9:40AM | NCAAB | Western Kentucky @ Tulane | moneyline: WKU (0) | novig | $25k | -426 | ✅ kalshi,prophetx |  | -0.5c |  | W |
 | Dec 22 9:40AM | NCAAB | Coastal Carolina @ William & Mary | moneyline: W&M (0) | novig | $26k | -300 |  |  | +0.0c |  | L |
