@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 23, 8:56 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 45.
+Updated Wed Dec 23, 9:01 AM ET. This run: 0 new, 1 not confirmed, 0 pending. Open alerts: 45.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -21,12 +21,12 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 23 3:20AM | NBA | Denver vs Los Angeles L | moneyline: Los Angeles L | kalshi | $116k | -178 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 23 3:15AM | NBA | Charlotte Hornets @ Orlando Magic | moneyline: ORL (0) | novig | $30k | -144 | ✅ kalshi |  | +1.0c | yes | pending |
 | Dec 23 2:50AM | NFL | Houston vs Philadelphia | moneyline: Houston | kalshi | $117k | -317 | ✅ novig,prophetx |  | +0.0c | yes | pending |
-| Dec 23 2:20AM | NBA | Houston Rockets @ Philadelphia 76ers | moneyline: HOU (0) | novig | $34k | -223 | ✅ kalshi | ✅ | -1.0c | yes | pending |
+| Dec 23 2:20AM | NBA | Houston Rockets @ Philadelphia 76ers | moneyline: HOU (0) | novig | $34k | -223 | ✅ kalshi | ✅ | -1.5c | yes | pending |
 | Dec 23 1:50AM | NBA | Minnesota Timberwolves @ Milwaukee Bucks | moneyline: MIN (0) | novig | $27k | -413 | ✅ kalshi |  | +0.0c | yes | pending |
 | Dec 23 1:41AM | NFL | Houston Texans @ Philadelphia Eagles | moneyline: HOU (0) | novig | $69k | -308 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
 | Dec 23 1:41AM | NBA | Golden State vs Los Angeles C | moneyline: Golden State | kalshi | $54k | -156 | ✅ novig |  | +2.0c | yes | pending |
 | Dec 23 1:10AM | NBA | Oklahoma City vs New Orleans | moneyline: Oklahoma City | kalshi | $33k | -100 |  |  | +0.0c | yes | pending |
-| Dec 22 11:51PM | NBA | Indiana vs Phoenix | moneyline: Phoenix | kalshi | $41k | -138 | ✅ novig |  | -1.0c | yes | pending |
+| Dec 22 11:51PM | NBA | Indiana vs Phoenix | moneyline: Phoenix | kalshi | $41k | -138 | ✅ novig |  | -2.0c | yes | pending |
 | Dec 22 11:25PM | NBA | Portland Trail Blazers @ Boston Celtics | moneyline: BOS (0) | novig | $25k | -365 | ✅ kalshi |  | +0.5c | yes | pending |
 | Dec 22 11:25PM | NBA | San Antonio Spurs @ Brooklyn Nets | moneyline: SAS (0) | novig | $32k | -488 | ✅ kalshi |  | +0.0c | yes | pending |
 | Dec 22 11:25PM | NBA | Chicago Bulls @ Miami Heat | moneyline: MIA (0) | novig | $31k | -308 | ✅ kalshi |  | +0.5c | yes | pending |
@@ -38,8 +38,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 22 8:50PM | NCAAF | Louisiana vs Jacksonville St. | moneyline: Louisiana | kalshi | $64k | -144 | ✅ novig |  | +2.0c |  | pending |
 | Dec 22 8:40PM | NBA | Toronto vs Memphis | moneyline: Memphis | kalshi | $42k | -245 |  |  | +0.0c | yes | pending |
 | Dec 22 8:26PM | NBA | Utah vs New York | moneyline: New York | kalshi | $45k | -245 | ✅ novig |  | -1.0c | yes | pending |
-| Dec 22 8:26PM | NBA | Houston vs Philadelphia | moneyline: Houston | kalshi | $89k | -203 | ✅ novig |  | +1.0c | yes | pending |
-| Dec 22 8:26PM | NBA | Detroit vs Atlanta | moneyline: Detroit | kalshi | $29k | +104 |  |  | -4.0c | yes | pending |
+| Dec 22 8:26PM | NBA | Houston vs Philadelphia | moneyline: Houston | kalshi | $89k | -203 | ✅ novig |  | +0.0c | yes | pending |
+| Dec 22 8:26PM | NBA | Detroit vs Atlanta | moneyline: Detroit | kalshi | $29k | +104 |  |  | -3.0c | yes | pending |
 | Dec 22 7:46PM | NBA | Chicago vs Miami | moneyline: Miami | kalshi | $48k | -300 | ✅ novig |  | +1.0c |  | pending |
 | Dec 22 7:35PM | NBA | Minnesota vs Milwaukee | moneyline: Minnesota | kalshi | $36k | -400 |  |  | +0.0c |  | pending |
 | Dec 22 7:20PM | NBA | Portland vs Boston | moneyline: Boston | kalshi | $34k | -376 |  |  | +0.0c |  | pending |
@@ -52,7 +52,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 22 5:45PM | NHL | New Jersey Devils @ New York Rangers | moneyline: NJD (0) | novig | $31k | -144 | ✅ kalshi |  | +0.5c | yes | L |
 | Dec 22 5:45PM | NHL | Winnipeg vs Nashville: Spread | spread: NOT Nashville wins by over 1.5 goals | kalshi | $33k | -178 | ✅ novig |  | +0.0c | yes | W |
 | Dec 22 5:35PM | NCAAF | UTSA @ Air Force | moneyline: AFA (0) | novig | $29k | -308 |  |  | +0.0c | yes | pending |
-| Dec 22 5:30PM | NBA | San Antonio vs Brooklyn | moneyline: San Antonio | kalshi | $39k | -456 |  |  | +1.0c |  | pending |
+| Dec 22 5:30PM | NBA | San Antonio vs Brooklyn | moneyline: San Antonio | kalshi | $39k | -456 |  |  | +0.0c |  | pending |
 | Dec 22 4:45PM | NCAAF | Toledo vs Georgia Southern: Spread | spread: Georgia Southern wins by over 13.5 points | kalshi | $159k | -113 |  | ✅ | -1.0c | yes | L |
 | Dec 22 4:20PM | NCAAF | Toledo @ Georgia Southern | spread: GASO -11.5 (-11.5) | novig | $27k | -104 |  |  | +0.0c |  | L |
 | Dec 22 4:06PM | NBA | Dallas vs Golden State: Spread | spread: Dallas wins by over 2.5 points | kalshi | $38k | -104 |  | ✅ | +3.0c |  | W |
