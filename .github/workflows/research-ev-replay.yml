@@ -1,0 +1,27 @@
+name: research-ev-replay
+# One-off, free: replay the ev-screen rules over saved odds_screen.json history, graded from ESPN. Read-only; log = counts.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch snapshot history
+        run: |
+          git clone -q --filter=blob:none --no-checkout --single-branch https://github.com/${{ github.repository }} /tmp/hist
+          cd /tmp/hist
+          git log --raw --no-abbrev --no-renames --format= -- odds_screen.json | awk '{print $4}' | grep -v '^0*$' | sort -u > /tmp/oids
+          git -c fetch.negotiationAlgorithm=noop fetch -q origin --no-tags --no-write-fetch-head --recurse-submodules=no --filter=blob:none --stdin < /tmp/oids
+      - name: Replay
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+        run: python -u research_ev_replay.py /tmp/hist
