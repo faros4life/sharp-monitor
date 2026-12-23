@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 22, 6:50 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 26.
+Updated Tue Dec 22, 7:00 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 26.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 22 6:50PM | NCAAB | American vs Penn | moneyline: Penn | kalshi | $45k | -525 |  |  | +0.0c |  | pending |
+| Dec 22 6:50PM | NCAAB | American vs Penn | moneyline: Penn | kalshi | $45k | -525 |  |  | -7.0c |  | pending |
 | Dec 22 6:40PM | NCAAB | Southern Illinois vs Drake | moneyline: Drake | kalshi | $44k | -170 | ✅ prophetx |  | +0.0c |  | pending |
 | Dec 22 6:40PM | NCAAB | Samford vs Chattanooga | moneyline: Chattanooga | kalshi | $35k | -156 |  |  | +0.0c |  | pending |
 | Dec 22 6:10PM | NCAAB | St. Thomas vs Stanford | moneyline: Stanford | kalshi | $54k | -456 | ✅ novig | ❌ | +0.0c |  | pending |
