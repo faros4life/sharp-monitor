@@ -147,19 +147,39 @@ PUSH_MAX_LAG_S = 30 * 60
 VALUE_LAB_TO = "pgoranites+bets@gmail.com"
 
 
+def _dec(am):
+    am = float(am)
+    return 1 + am / 100 if am > 0 else 1 + 100 / abs(am)
+
+
 def push_text(r):
-    """Dec 22 (Peter via Muse, BUILD + AMENDMENT + ADDENDUM): one PAPER SIGNAL message per 4-12h Exchange Misprice
-    signal - game, play, venue, after-fee price, edge, start, lead bucket, money available at the quoted price."""
+    """Dec 22 (Peter: "Go"): the MISPRICE alert tells him exactly what to do - venue, the take-it-at-or-better price
+    (implied % as the venue shows it, plus American, raw and after fee), Pinnacle's fair price and the edge, the money
+    available at the price, then game, start and lead. Paper signal; manual only."""
     p = r.get("pricing_venue_reading") or {}
     st = ts(r["start_utc"]).astimezone(lm.ET).strftime("%a %-I:%M %p ET")
-    am = r.get("alert_price_after_fee") if r.get("alert_price_after_fee") is not None else r.get("alert_price")
-    money = (f"${p['dollars_at_alert_price_or_better']:,.0f} at the price or better"
+    raw = r.get("alert_price")
+    net = r.get("alert_price_after_fee") if r.get("alert_price_after_fee") is not None else raw
+    venue = {"kalshi": "Kalshi", "novig": "Novig", "prophetx": "ProphetX"}.get(r.get("pricing_venue") or "",
+                                                                             str(r.get("pricing_venue") or "?"))
+    pct = 100 / _dec(raw) if raw is not None else None
+    take = (f"Take it at {pct:.1f}% or lower ({int(raw):+d} or better" + (f", {int(net):+d} after fee" if net != raw else "")
+            + ") - don't chase worse") if pct is not None else "price unknown"
+    try:
+        edge = float(r.get("edge_pct"))
+        fair = 100 * (1 + edge / 100) / _dec(net)
+        fair_s = f"Pinnacle fair: {fair:.1f}% -> edge {edge:+.1f}%"
+    except (TypeError, ValueError):
+        fair_s = "Pinnacle fair: n/a"
+    money = (f"Money at that price: ${p['dollars_at_alert_price_or_better']:,.0f}"
              if p.get("status") == "ok" and p.get("exact_line") and p.get("dollars_at_alert_price_or_better") is not None
-             else "money at the price: not read (" + str(p.get("status") or "venue not readable") + ")")
-    return (f"MISPRICE - PAPER SIGNAL ({r['lead_bucket']})\n"
-            f"{r['bet']} @ {r.get('pricing_venue') or r.get('sport')}, {am:+d} after fee\n"
-            f"{r['game']} ({r['sport']}) - starts {st}, {r['lead_h']:.1f}h out\n"
-            f"Edge {float(r.get('edge_pct') or 0):+.1f}% vs Pinnacle fair | {money}\n"
+             else f"Money at that price: not read ({p.get('status') or 'venue not readable'})")
+    return (f"MISPRICE ({r['lead_bucket']}) - PAPER\n"
+            f"Bet: {r['bet'].split(' (')[0]} on {venue}\n"
+            f"{take}\n"
+            f"{fair_s}\n"
+            f"{money}\n"
+            f"{r['game']} ({r['sport']}) - {st}, {r['lead_h']:.1f}h out\n"
             f"Manual only - the bot places nothing.")
 
 

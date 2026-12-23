@@ -48,11 +48,12 @@ ok("no paid data / no orders", "hr_check" not in src and "ODDS_API" not in src a
 
 # 4-12h push only, message content
 m = dict(ee.record("EXCHANGE MISPRICE", A[2], True, now, {"novig": {"status": "ok", "best_price_american": -104,
-         "dollars_at_alert_price_or_better": 2500, "exact_line": True}}), alert_price_after_fee=-105)
+         "dollars_at_alert_price_or_better": 2500, "exact_line": True}}), alert_price=-105, alert_price_after_fee=-105)
 ok("misprice record bucket", m["lead_bucket"] == "12-24h")
 m2 = dict(m, lead_bucket="4-12h", lead_h=6.0)
 t = ee.push_text(m2)
-ok("paper signal text", t.startswith("MISPRICE - PAPER SIGNAL (4-12h)") and "$2,500" in t and "-105" in t and "Edge +2.4%" in t)
+ok("alert text", t.startswith("MISPRICE (4-12h) - PAPER") and "Bet: Under 220.5 on Novig" in t and "Money at that price: $2,500" in t
+   and "51.2% or lower (-105 or better" in t and "edge +2.4%" in t and "Pinnacle fair: 52.4%" in t)
 calls = []
 ee.push = lambda r: calls.append(r["lead_bucket"]) or (True, True)
 print(f"{P} passed, {F} failed")
