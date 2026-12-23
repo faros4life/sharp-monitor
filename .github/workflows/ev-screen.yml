@@ -1,0 +1,30 @@
+name: ev-screen
+# Dec 23 (Peter: "go"): exchange vs Pinnacle no-vig price screen - PAPER test. Reads odds_screen.json (no extra credits),
+# read-only depth readers, free ESPN finals. No Telegram, no orders, no paid data. Log: counts only.
+on:
+  workflow_run:
+    workflows: [sharp-monitor]
+    types: [completed]
+  workflow_dispatch:
+concurrency:
+  group: ev-screen
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Price screen (paper)
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          PROPHETX_ACCESS_KEY: ${{ secrets.PROPHETX_ACCESS_KEY }}   # read-only market data, never orders
+          PROPHETX_SECRET_KEY: ${{ secrets.PROPHETX_SECRET_KEY }}
+        run: python -u ev_screen.py
