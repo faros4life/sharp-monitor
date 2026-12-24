@@ -23,4 +23,10 @@ try:
 finally:
     L.sharp_alerts = o
 ok("scorecard line uses the same rule", [x["game"] for x in r] == ["A Cats @ B Dogs"])
+T = lambda h: e.late_under_text(B, 2.0, -110.0, h)
+Z = "2026-12-24T15:02:00Z"
+ok("still there (same or better)", all("still there" in T(h) for h in ({"line": 148.0, "price": -110.0, "read_utc": Z}, {"line": 148.5, "price": -125.0, "read_utc": Z})))
+ok("moved (line or price)", all("MOVED" in T(h) for h in ({"line": 146.5, "price": -110.0, "read_utc": Z}, {"line": 148.0, "price": -125.0, "read_utc": None})))
+x = T(None); ok("text", "Under 148 at Hard Rock" in x and "-110 or better" in x and "fair: -115 (53.4%)" in x and "check before betting" in x and "PAPER" in x)
+print(T({"line": 148.0, "price": -110.0, "read_utc": Z}))
 sys.exit(1 if f else 0)
