@@ -275,6 +275,9 @@ def steam_class_rows(strategy):
     return out
 
 
+POLL30_FROM = "2026-12-24T18:09:00Z"      # Dec 24 (Peter: "DO IT WE HAVE THE CREDITS"): the feed went from 60- to 30-second checks
+
+
 def late_under_rows():
     """Dec 24: exec_evidence's LATE UNDER rule over every sharp alert on file (first signal per game + total, Hard Rock Under,
     edge > 0 vs Pinnacle fair, both pricing flags, pregame)."""
@@ -1331,7 +1334,12 @@ def main():
              "Hard Rock Unders priced better than Pinnacle's fair; filter found Dec 24 in past data - only the forward record counts"),
             (None, "MISPRICE 4-12H (phone alert)", paper_certified([r for r in misprice_rows() if r["lead_min"] is not None
                                                                     and 240 <= r["lead_min"] < 720]),
-             "the Misprice signals Peter is alerted to; window chosen Dec 22 after seeing the data - forward record counts")]),
+             "the Misprice signals Peter is alerted to; window chosen Dec 22 after seeing the data - forward record counts"),
+            (None, "LATE UNDER since 30-second checks", [r for r in late_under_rows() if str(r["ts"]) >= POLL30_FROM],
+             "Dec 24: odds are checked every 30 s, not 60; the same rule, kept apart from the older record"),
+            (None, "MISPRICE 4-12H since 30-second checks", paper_certified([r for r in misprice_rows() if r["lead_min"] is not None
+                                                                              and 240 <= r["lead_min"] < 720 and str(r["ts"]) >= POLL30_FROM]),
+             "Dec 24: odds are checked every 30 s, not 60; the same rule, kept apart from the older record")]),
     ]
     # Dec 9 (Peter): HR1 is graded from the tracker CSV (placed record), from HR1_START; unreadable -> UNANSWERED, not 0
     _hr = tracker_rows(("HR1",), since=HR1_START)

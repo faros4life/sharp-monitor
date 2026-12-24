@@ -524,9 +524,15 @@ def day(store, now):
     return len(ps), sum(at_risk(p) or (0 if p["orders"] else mp.risk_full(p["lims"][0][1])) for p in ps)
 
 
+def one_game(x, y):
+    """The same game: same teams, starts within 18 hours. Not the UTC date - 7 PM ET IS midnight UTC, so a start moved a few
+    minutes across it read as a different game (found by the test at 12:54 PM, Dec 24)."""
+    return x["game"] == y["game"] and abs((ee.ts(x["start_utc"]) - ee.ts(y["start_utc"])).total_seconds()) < 18 * 3600
+
+
 def new_signals(alerts, store, now):
     """MISPRICE signals (the ones Peter's phone gets) not yet handled, oldest first; one per game + market, as the alert."""
-    done = {(p["a"]["game"], p["a"]["start_utc"][:10], p["a"].get("kind")) for p in store["plays"].values()}
+    done = [p["a"] for p in store["plays"].values()]
     out = []
     for a in sorted((x for x in alerts if isinstance(x, dict)), key=lambda x: str(x.get("alert_utc") or "")):
         t, st = ee.ts(a.get("alert_utc")), ee.ts(a.get("start_utc"))
@@ -534,9 +540,8 @@ def new_signals(alerts, store, now):
             continue
         if not ee.is_misprice(a) or ee.bucket((st - t).total_seconds() / 3600) != ee.PUSH_BUCKET:
             continue
-        g = (a["game"], a["start_utc"][:10], a.get("kind"))
-        if g not in done:
-            done.add(g)
+        if not any(d.get("kind") == a.get("kind") and one_game(d, a) for d in done):
+            done.append(a)
             out.append(a)
     return out
 
@@ -546,7 +551,7 @@ def take_signal(store, a, now, paused):
     a = {k: a.get(k) for k in KEEP}
     play = {"a": a, "day": et_day(now), "seen_utc": iso(now), "orders": [], "events": [], "state": "waiting", "key": None, "lims": []}
     n, risk = day(store, now)
-    other = any(p["a"]["game"] == a["game"] and p["a"]["start_utc"][:10] == a["start_utc"][:10] and (p["orders"] or p["state"] in OPEN + ("manual",))
+    other = any(one_game(p["a"], a) and (p["orders"] or p["state"] in OPEN + ("manual",))
                 for p in store["plays"].values())
     store["plays"][f"{a['alert_utc']}|{a['game']}|{a['bet']}"] = play
     try:
