@@ -15,10 +15,11 @@ Q = [{"result": "W", "price_american": -110, "close_price": 0.6, "book": "kalshi
       "game": "E @ F", "league": "NBA", "market": "total", "side": "UNDER", "lead_min": 300, "new_money": 30000}]
 orig = L.load
 L.load = lambda name: {"alerts.json": A, "liquidity/alerts.json": Q}.get(name)
+sa, L.sharp_alerts = L.sharp_alerts, lambda: A   # Dec 24: the archive union is tested in tests/test_sharp_archive.py
 try:
     S = L.sharp_rows(); M = L.misprice_rows(); LQ = L.liq_rows()
 finally:
-    L.load = orig
+    L.load, L.sharp_alerts = orig, sa
 check("a live feed read (clv_verified False) is NOT certified", S[0]["clv"] is None and S[0]["pclv"] is not None)
 check("only clv_verified True reaches certified CLV", S[1]["clv"] is not None and S[1]["pclv"] is None)
 check("Exchange Misprice obeys the same rule", any(r["clv"] is None and r["pclv"] is not None for r in M))

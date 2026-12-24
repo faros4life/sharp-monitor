@@ -33,12 +33,14 @@ jobs:
           ROTATION_WRITE_EXIT: "1"
           ROTATION_PARTIAL: ${{ inputs.partial }}
         run: python -u rotation_lanes.py /tmp/rotation_input.json
+      - name: Archive sharp alerts before the 45-day cut
+        run: python -u sharp_archive.py
       - name: Save forward picks
         run: |
           # Saved Monday picks are immutable: a run that CHANGED an existing picks file fails here (audit item 4).
           if ! git diff --quiet -- rotation/forward; then echo "a saved picks file was modified - refusing"; exit 1; fi
-          if [ -n "$(git status --porcelain rotation/forward rotation/exit25.json)" ]; then
+          if [ -n "$(git status --porcelain rotation/forward rotation/exit25.json clv/sharp_archive.json)" ]; then
             git checkout -- tracker/state.enc 2>/dev/null || true   # the review step swapped in the newest tracker copy: never commit or rebase it
             git config user.name "rotation-bot"; git config user.email "rotation-bot@users.noreply.github.com"
-            git add rotation/forward rotation/exit25.json && git commit -qm "rotation: forward paper picks / 25-game exit state" && for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; done
+            git add rotation/forward rotation/exit25.json clv/sharp_archive.json && git commit -qm "rotation: forward paper picks / 25-game exit state" && for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; done
           fi

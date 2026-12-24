@@ -45,6 +45,8 @@ TRIGGERS = {
     "BOARD V4 (reg 7) - shadow": "every Bets Board v3 PLAY call, confirmed or not (the pre-Nov-17 live rule)",
     "BOARD v2": "v2 PLAY calls from the frozen call log (superseded Nov 6, history only)",
     "EXCHANGE MISPRICE": "a SENT sharp alert offered by an exchange at >= +2% EV vs Pinnacle fair, from Nov 3",
+    "MISPRICE 4-12H": "EXCHANGE MISPRICE signals sent 4 to under 12 hours before the start - the ones pushed to Peter's phone. "
+                      "Window chosen Dec 22 AFTER looking at the data; only the FORWARD line counts",
     "CBB KALSHI UNDERDOGS": "every graded STEAM (sharp) alert in NCAAB whose PRICING book is Kalshi and whose bet is a SPREAD "
                             "underdog (the bet's line is +points); moneylines excluded; one observation per game, legs summed; "
                             "after-fee alert price. Defined Dec 22 AFTER looking at the data (Muse/GPT cut, 43 games) - the "
@@ -66,6 +68,7 @@ REG_START = {
     "STEAM": "2026-10-17T04:00:00Z", "SHARP ALERTS - sent to phone": "2026-10-17T04:00:00Z",
     "LIQ-SMALL": "2026-11-11T05:00:00Z", "LIQ-BOT": "2026-11-11T05:00:00Z",   # first scored as registered entries (SCORECARD.md, 11 Nov)
     "12K": "2026-11-28T05:00:00Z", "BM1": "2026-12-06T05:00:00Z",
+    "MISPRICE 4-12H": "2026-12-22T21:30:00Z",   # Dec 24 (Peter): the alerted window as its own line
     "CBB KALSHI UNDERDOGS": "2026-12-22T21:30:00Z",   # Dec 22: post-hoc cut, forward record starts at definition
 }
 
@@ -77,7 +80,7 @@ RAW_PRICE = ("LIQ-SMALL", "LIQ-BOT", "LIQ - NBA UNDER", "SOLO", "PULL_FADE", "ML
 # The job that writes each record, for last successful / next scheduled run.
 PRODUCER = [("LIQ", "liquidity-monitor.yml"), ("BOARD", "bets-board.yml"), ("SOLO", "bets-board.yml"),
             ("PULL_FADE", "bets-board.yml"), ("ML_STAY", "bets-board.yml"), ("STEAM", "sharp-monitor.yml"),
-            ("SHARP", "sharp-monitor.yml"), ("EXCHANGE MISPRICE", "sharp-monitor.yml"), ("BM1", "board-move.yml"),
+            ("SHARP", "sharp-monitor.yml"), ("EXCHANGE MISPRICE", "sharp-monitor.yml"), ("MISPRICE", "sharp-monitor.yml"), ("BM1", "board-move.yml"),
             ("12K", "liquidity-monitor.yml"), ("live fills", "executor-dry-run.yml"), ("HR1", "tracker-export"),
             ("STREET VALUE", "tracker-export"), ("PETER", "tracker-export"), ("SLOW-HR", "sharp-monitor.yml"),
             ("DOG BAND", "sharp-monitor.yml")]
