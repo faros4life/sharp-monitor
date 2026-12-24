@@ -285,6 +285,11 @@ def probe():
                         tk = set(lm.toks(a["game"], g["lg"]))
                         near = [e.get("description") for e in evs if tk & set(lm.toks(e.get("description") or "", g["lg"]))][:4]
                         print("PROBE   novig events sharing a word:", near)
+                        for e in evs:
+                            if e.get("description") in near:
+                                print("PROBE   ", e["description"], [k for k in e if "eam" in k or "ompet" in k][:6],
+                                      [[o.get("name") for o in x.get("outcomes") or []] + [x.get("strike")] for x in m.get(e["eventId"], [])
+                                       if bc.N_MKT.get((x.get("marketType") or "").upper()) in ("spread", "moneyline")][:4])
                 except Exception as ex:
                     C[(nm, g["lg"], f"ERROR {type(ex).__name__}", "-")] += 1
     print(f"PROBE {n} markets")
