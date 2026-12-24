@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 23, 9:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 75.
+Updated Wed Dec 23, 9:53 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 75.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -11,7 +11,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 23 9:45PM | NFL | Houston Texans at Philadelphia Eagles | spread: Houston Texans -7 (-7) | prophetx | $42k | -103 |  |  | -0.2c |  | pending |
-| Dec 23 9:40PM | NBA | Denver Nuggets @ Los Angeles Lakers | total: Over 232.5 (232.5) | novig | $27k | -100 |  | ✅ | +0.0c | yes | pending |
+| Dec 23 9:40PM | NBA | Denver Nuggets @ Los Angeles Lakers | total: Over 232.5 (232.5) | novig | $27k | -100 |  | ✅ | -0.5c | yes | pending |
 | Dec 23 8:33PM | NBA | Denver Nuggets @ Los Angeles Lakers | moneyline: DEN (0) | novig | $60k | +141 | ✅ kalshi,prophetx |  | +0.5c |  | pending |
 | Dec 23 8:33PM | NBA | Denver vs Los Angeles L | moneyline: Denver | kalshi | $296k | +138 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 23 6:51PM | NBA | Utah vs New York: Spread | spread: NOT New York wins by over 8.5 points | kalshi | $39k | -104 |  | ✅ | +1.0c | yes | pending |
