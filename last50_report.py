@@ -275,6 +275,25 @@ def steam_class_rows(strategy):
     return out
 
 
+def late_under_rows():
+    """Dec 24: exec_evidence's LATE UNDER rule over every sharp alert on file (first signal per game + total, Hard Rock Under,
+    edge > 0 vs Pinnacle fair, both pricing flags, pregame)."""
+    import steam_paper as sp
+    seen, out = set(), []
+    for x in sorted(sharp_alerts(), key=lambda a: str(a.get("alert_utc") or "")):
+        at = str(x.get("alert_utc") or "")
+        if not at or at >= str(x.get("start_utc") or "") or not (
+                x.get("pricing_bettable") is True and x.get("executable_book") is True) or sp.gm_key(x) in seen:
+            continue
+        seen.add(sp.gm_key(x))
+        if sp.strategy(x) == "HR UNDERS" and (x.get("edge_pct") or -9) > 0 and x.get("result") in ("W", "L", "P"):
+            out.append({"ts": at, "key": sp.gm_key(x), "game": x.get("game"),
+                        "am": x.get("price_after_fee") if x.get("price_after_fee") is not None else x.get("price"),
+                        "res": x["result"], "lg": x.get("sport"), "kind": x.get("kind"), "book": x.get("book_key"),
+                        "clv": None, "bet": x.get("bet"), "lead_min": _lead_min(x.get("alert_utc"), x.get("start_utc"))})
+    return out
+
+
 def paper_certified(rows, path="paper/clv_certified.json"):
     """17 Nov: certified Pinnacle CLV from paper_clv_certify (cache-only, same waterfall) onto the other paper tests,
     keyed by each row's "pid". Fills clv ONLY where the row has none; provisional values stay in pclv, labelled.
@@ -1308,6 +1327,8 @@ def main():
         (24, "ML_STAY (reg 24)", paper_certified(lane_rows("ml_stay")), "price is the logged probability"),
         (18, "EXCHANGE MISPRICE (reg 18)", paper_certified(misprice_rows()), "SENT, exchange-priced, edge >= +2% vs Pinnacle fair, from 3 Nov"),
         *([] if os.environ.get("ROTATION_EXPORT") else [
+            (None, "LATE UNDER (phone alert)", late_under_rows(),
+             "Hard Rock Unders priced better than Pinnacle's fair; filter found Dec 24 in past data - only the forward record counts"),
             (None, "MISPRICE 4-12H (phone alert)", paper_certified([r for r in misprice_rows() if r["lead_min"] is not None
                                                                     and 240 <= r["lead_min"] < 720]),
              "the Misprice signals Peter is alerted to; window chosen Dec 22 after seeing the data - forward record counts")]),

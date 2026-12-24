@@ -6,6 +6,8 @@ on:
     workflows: [sharp-monitor]
     types: [completed]
   workflow_dispatch:
+    inputs:
+      test_late_under: {required: false, type: string, default: "0"}   # "1" sends one TEST message, records nothing
 concurrency:
   group: exec-evidence
   cancel-in-progress: false
@@ -32,4 +34,5 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-        run: python -u exec_evidence.py
+          TEST_LU: ${{ inputs.test_late_under }}
+        run: python -u exec_evidence.py $([ "$TEST_LU" = "1" ] && echo --test-late-under)
