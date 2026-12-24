@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 24, 1:23 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 19.
+Updated Thu Dec 24, 1:30 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 18.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 3028-2354 (-52.54u flat) | rule met: 1868-1416
+**Record:** 3028-2355 (-53.54u flat) | rule met: 1868-1417
 
-**Fade (paper, betting against the print):** 2288-2968 (-181.22u flat, after fees)
+**Fade (paper, betting against the print):** 2289-2968 (-179.52u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -57,7 +57,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 23 10:31AM | NCAAF | Louisiana vs Jacksonville St.: Spread | spread: Louisiana wins by over 3.5 points | kalshi | $53k | -108 | ✅ novig |  | +8.0c | yes | W |
 | Dec 23 10:12AM | NCAAF | UTSA vs Air Force: Spread | spread: NOT Air Force wins by over 10.5 points | kalshi | $48k | -113 |  |  | +1.0c | yes | L |
 | Dec 23 10:07AM | NBA | Houston vs Philadelphia: Spread | spread: NOT Houston wins by over 5.5 points | kalshi | $37k | +104 | ✅ novig | ✅ | -3.0c | yes | L |
-| Dec 23 9:47AM | NBA | Golden State Warriors @ Los Angeles Clippers | moneyline: GSW (0) | novig | $32k | -174 | ✅ kalshi,prophetx |  | +3.0c | yes | pending |
+| Dec 23 9:47AM | NBA | Golden State Warriors @ Los Angeles Clippers | moneyline: GSW (0) | novig | $32k | -174 | ✅ kalshi,prophetx |  | +3.0c | yes | L |
 | Dec 23 9:47AM | NCAAF | San Diego St. vs UNLV | moneyline: UNLV | kalshi | $100k | -138 | ✅ novig |  | +2.0c |  | pending |
 | Dec 23 9:26AM | NBA | Dallas Mavericks @ Sacramento Kings | moneyline: DAL (0) | novig | $44k | -217 | ✅ kalshi,prophetx | ✅ | +3.0c | yes | W |
 | Dec 23 9:26AM | NCAAF | Louisiana @ Jacksonville State | moneyline: UL (0) | novig | $42k | -167 | ✅ kalshi,prophetx |  | +6.0c |  | W |
