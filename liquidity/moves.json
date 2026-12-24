@@ -1,6 +1,93 @@
 {
  "moves": [
   {
+   "alerted_utc": "2026-12-24T10:20:07Z",
+   "bar": false,
+   "best_price": 0.6918,
+   "best_price_book": "prophetx",
+   "book": "prophetx",
+   "close_price": 0.6875,
+   "clv_cents": 0.0,
+   "date": "2026-12-25",
+   "dir": "RAISE",
+   "ex_stats": null,
+   "first_play": false,
+   "game": "Philadelphia 76ers at Los Angeles Lakers",
+   "key": "prophetx|{\"line\": 7.0, \"px_event\": 1704879315, \"px_market\": 223, \"side\": \"0\"}",
+   "lead_min": 2140,
+   "league": "NBA",
+   "league_x": 0.54,
+   "line": 7.0,
+   "market": "spread",
+   "normal_4h": 84,
+   "now": 168,
+   "other_side_now": 18,
+   "paper_only": true,
+   "price": 0.6875,
+   "price_american": -220,
+   "ref": {
+    "line": 7.0,
+    "px_event": 1704879315,
+    "px_market": 223,
+    "side": "0"
+   },
+   "result": null,
+   "side": "Philadelphia 76ers",
+   "side_label": "Philadelphia 76ers +7 (+7)",
+   "side_raw": 0,
+   "start_utc": "2026-12-25T22:00:00Z",
+   "teams": [
+    "Philadelphia 76ers",
+    "Los Angeles Lakers"
+   ],
+   "units_flat": null,
+   "x": 2.0
+  },
+  {
+   "alerted_utc": "2026-12-24T10:20:07Z",
+   "bar": false,
+   "best_price": 0.42,
+   "best_price_book": "novig",
+   "book": "novig",
+   "close_price": 0.42,
+   "clv_cents": 0.0,
+   "date": "2026-12-25",
+   "dir": "RAISE",
+   "ex_stats": {
+    "openInterest": 2173057.0,
+    "volume": 4042557.0
+   },
+   "first_play": false,
+   "game": "Philadelphia 76ers @ Los Angeles Lakers",
+   "key": "novig|{\"market_id\": \"01a0fde3-e05d-7891-aa2d-f690b5652f51\", \"outcome_id\": \"01a0fde3-e05d-7891-aa2d-f6bdd875b187\"}",
+   "lead_min": 2140,
+   "league": "NBA",
+   "league_x": 0.42,
+   "line": null,
+   "market": "moneyline",
+   "normal_4h": 3271,
+   "now": 6727,
+   "other_side_now": 9511,
+   "paper_only": true,
+   "price": 0.42,
+   "price_american": 138,
+   "ref": {
+    "market_id": "01a0fde3-e05d-7891-aa2d-f690b5652f51",
+    "outcome_id": "01a0fde3-e05d-7891-aa2d-f6bdd875b187"
+   },
+   "result": null,
+   "side": "Philadelphia 76ers",
+   "side_label": "PHI (0)",
+   "side_raw": 0,
+   "start_utc": "2026-12-25T22:00:00Z",
+   "teams": [
+    "Philadelphia 76ers",
+    "Los Angeles Lakers"
+   ],
+   "units_flat": null,
+   "x": 2.06
+  },
+  {
    "alerted_utc": "2026-12-24T10:12:35Z",
    "bar": false,
    "best_price": 0.6818,
@@ -54,6 +141,10 @@
    "date": "2026-12-25",
    "dir": "RAISE",
    "ex_stats": {
+    "openInterest": 1271325.0,
+    "volume": 1810937.0
+   },
+   "ex_stats_close": {
     "openInterest": 1271325.0,
     "volume": 1810937.0
    },
@@ -111,6 +202,8 @@
    "other_side_now": 32,
    "paper_only": true,
    "price": 0.5074,
+   "price_after_15m": 0.5124,
+   "price_after_15m_book": "prophetx",
    "price_american": -103,
    "ref": {
     "line": 2.0,
@@ -123,6 +216,7 @@
    "side_label": "Golden State Warriors +2 (+2)",
    "side_raw": 1,
    "start_utc": "2026-12-26T03:30:00Z",
+   "still_actionable": true,
    "teams": [
     "Denver Nuggets",
     "Golden State Warriors"
@@ -154,6 +248,8 @@
    "other_side_now": 240,
    "paper_only": true,
    "price": 0.6,
+   "price_after_15m": 0.6017,
+   "price_after_15m_book": "prophetx",
    "price_american": -150,
    "ref": {
     "line": 38.0,
@@ -166,6 +262,7 @@
    "side_label": "over 38 (38)",
    "side_raw": "OVER",
    "start_utc": "2026-12-26T01:15:00Z",
+   "still_actionable": true,
    "teams": [
     "Los Angeles Rams",
     "Seattle Seahawks"
@@ -197,6 +294,8 @@
    "other_side_now": 11,
    "paper_only": true,
    "price": 0.6875,
+   "price_after_15m": 0.6918,
+   "price_after_15m_book": "prophetx",
    "price_american": -220,
    "ref": {
     "line": 7.0,
@@ -209,6 +308,7 @@
    "side_label": "Philadelphia 76ers +7 (+7)",
    "side_raw": 0,
    "start_utc": "2026-12-25T22:00:00Z",
+   "still_actionable": true,
    "teams": [
     "Philadelphia 76ers",
     "Los Angeles Lakers"
@@ -222,8 +322,8 @@
    "best_price": 0.4767,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.4717,
-   "clv_cents": 0.0,
+   "close_price": 0.4695,
+   "clv_cents": -0.2,
    "date": "2026-12-25",
    "dir": "RAISE",
    "ex_stats": null,
@@ -240,6 +340,8 @@
    "other_side_now": 18,
    "paper_only": true,
    "price": 0.4717,
+   "price_after_15m": 0.4745,
+   "price_after_15m_book": "prophetx",
    "price_american": 112,
    "ref": {
     "line": 7.0,
@@ -252,6 +354,7 @@
    "side_label": "Los Angeles Lakers -7 (-7)",
    "side_raw": 1,
    "start_utc": "2026-12-25T22:00:00Z",
+   "still_actionable": true,
    "teams": [
     "Philadelphia 76ers",
     "Los Angeles Lakers"
@@ -274,8 +377,8 @@
     "volume": 155149.0
    },
    "ex_stats_close": {
-    "openInterest": 128521.0,
-    "volume": 155149.0
+    "openInterest": 130521.0,
+    "volume": 157149.0
    },
    "first_play": true,
    "game": "Philadelphia 76ers @ Los Angeles Lakers",
@@ -290,6 +393,8 @@
    "other_side_now": 1940,
    "paper_only": true,
    "price": 0.51,
+   "price_after_15m": 0.51,
+   "price_after_15m_book": "novig",
    "price_american": -104,
    "ref": {
     "market_id": "01a0fde3-e05e-79f2-9809-e2427fbde8ec",
@@ -300,6 +405,7 @@
    "side_label": "LAL -3.5 (-3.5)",
    "side_raw": 1,
    "start_utc": "2026-12-25T22:00:00Z",
+   "still_actionable": true,
    "teams": [
     "Philadelphia 76ers",
     "Los Angeles Lakers"
@@ -323,9 +429,9 @@
     "volume_fp": 231611.96
    },
    "ex_stats_close": {
-    "open_interest_fp": 202276.05,
+    "open_interest_fp": 202555.42,
     "volume_24h_fp": 160873.91,
-    "volume_fp": 231778.77
+    "volume_fp": 232058.14
    },
    "first_play": false,
    "game": "Houston vs Philadelphia: Spread",
@@ -340,6 +446,8 @@
    "other_side_now": 918711,
    "paper_only": true,
    "price": 0.53,
+   "price_after_15m": 0.525,
+   "price_after_15m_book": "novig",
    "price_american": -113,
    "ref": {
     "kalshi_side": "yes",
@@ -350,6 +458,7 @@
    "side_label": "Houston wins by over 6.5 points",
    "side_raw": 0,
    "start_utc": "2026-12-25T01:15:00Z",
+   "still_actionable": true,
    "teams": [
     "Houston",
     "Philadelphia"
@@ -373,9 +482,9 @@
     "volume_fp": 157611.87
    },
    "ex_stats_close": {
-    "open_interest_fp": 150952.17,
+    "open_interest_fp": 157626.81,
     "volume_24h_fp": 150447.45,
-    "volume_fp": 160273.09
+    "volume_fp": 166947.72999999998
    },
    "first_play": false,
    "game": "Wyoming vs Tulane",
@@ -390,6 +499,8 @@
    "other_side_now": 451355,
    "paper_only": true,
    "price": 0.51,
+   "price_after_15m": 0.505,
+   "price_after_15m_book": "novig",
    "price_american": -104,
    "ref": {
     "kalshi_side": "yes",
@@ -400,6 +511,7 @@
    "side_label": "Wyoming",
    "side_raw": 0,
    "start_utc": "2026-12-24T19:30:00Z",
+   "still_actionable": true,
    "teams": [
     "Wyoming",
     "Tulane"
@@ -459,8 +571,8 @@
    "best_price": 0.555,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.515,
-   "clv_cents": -4.0,
+   "close_price": 0.51,
+   "clv_cents": -4.5,
    "date": "2026-12-25",
    "dir": "DROP",
    "ex_stats": {
@@ -561,8 +673,8 @@
    "best_price": 0.42,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.4202,
-   "clv_cents": -1.1,
+   "close_price": 0.4167,
+   "clv_cents": -1.4,
    "date": "2026-12-25",
    "dir": "RAISE",
    "ex_stats": null,
@@ -607,8 +719,8 @@
    "best_price": 0.51,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5074,
-   "clv_cents": 0.2,
+   "close_price": 0.5098,
+   "clv_cents": 0.5,
    "date": "2026-12-25",
    "dir": "RAISE",
    "ex_stats": null,
@@ -653,8 +765,8 @@
    "best_price": 0.5606,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5614,
-   "clv_cents": 0.6,
+   "close_price": 0.5536,
+   "clv_cents": -0.2,
    "date": "2026-12-25",
    "dir": "RAISE",
    "ex_stats": null,
@@ -759,8 +871,8 @@
     "volume": 154097.0
    },
    "ex_stats_close": {
-    "openInterest": 128521.0,
-    "volume": 155149.0
+    "openInterest": 130521.0,
+    "volume": 157149.0
    },
    "first_play": true,
    "game": "Philadelphia 76ers @ Los Angeles Lakers",
@@ -963,8 +1075,8 @@
     "volume": 2489786.0
    },
    "ex_stats_close": {
-    "openInterest": 1982314.0,
-    "volume": 2929447.0
+    "openInterest": 2022314.0,
+    "volume": 2985634.0
    },
    "first_play": true,
    "game": "Wyoming @ Tulane",
@@ -1005,8 +1117,8 @@
    "best_price": 0.6449,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.6296,
-   "clv_cents": -1.1,
+   "close_price": 0.6324,
+   "clv_cents": -0.8,
    "date": "2026-12-25",
    "dir": "DROP",
    "ex_stats": null,
@@ -1250,8 +1362,8 @@
    "best_price": 0.5311,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5261,
-   "clv_cents": 0.0,
+   "close_price": 0.5238,
+   "clv_cents": -0.2,
    "date": "2026-12-25",
    "dir": "RAISE",
    "ex_stats": null,
@@ -1305,8 +1417,8 @@
     "volume": 154097.0
    },
    "ex_stats_close": {
-    "openInterest": 128521.0,
-    "volume": 155149.0
+    "openInterest": 130521.0,
+    "volume": 157149.0
    },
    "first_play": false,
    "game": "Philadelphia 76ers @ Los Angeles Lakers",
@@ -1347,8 +1459,8 @@
    "best_price": 0.4789,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.4717,
-   "clv_cents": -0.2,
+   "close_price": 0.4695,
+   "clv_cents": -0.4,
    "date": "2026-12-25",
    "dir": "DROP",
    "ex_stats": null,
@@ -2214,9 +2326,9 @@
     "volume_fp": 231568.96
    },
    "ex_stats_close": {
-    "open_interest_fp": 202276.05,
+    "open_interest_fp": 202555.42,
     "volume_24h_fp": 160873.91,
-    "volume_fp": 231778.77
+    "volume_fp": 232058.14
    },
    "first_play": false,
    "game": "Houston vs Philadelphia: Spread",
@@ -2395,8 +2507,8 @@
    "best_price": 0.42,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.4202,
-   "clv_cents": 0.0,
+   "close_price": 0.4167,
+   "clv_cents": -0.4,
    "date": "2026-12-25",
    "dir": "DROP",
    "ex_stats": null,
@@ -3011,8 +3123,8 @@
     "volume": 4758607.0
    },
    "ex_stats_close": {
-    "openInterest": 2182398.0,
-    "volume": 4815307.0
+    "openInterest": 2212390.0,
+    "volume": 4845299.0
    },
    "first_play": true,
    "game": "San Antonio Spurs @ New York Knicks",
@@ -3062,8 +3174,8 @@
     "volume": 4758607.0
    },
    "ex_stats_close": {
-    "openInterest": 2182398.0,
-    "volume": 4815307.0
+    "openInterest": 2212390.0,
+    "volume": 4845299.0
    },
    "first_play": true,
    "game": "San Antonio Spurs @ New York Knicks",
@@ -3113,8 +3225,8 @@
     "volume": 3290891.0
    },
    "ex_stats_close": {
-    "openInterest": 2876716.0,
-    "volume": 3415342.0
+    "openInterest": 2877655.0,
+    "volume": 3416281.0
    },
    "first_play": false,
    "game": "Houston Texans @ Philadelphia Eagles",
@@ -3164,8 +3276,8 @@
     "volume": 3290891.0
    },
    "ex_stats_close": {
-    "openInterest": 2876716.0,
-    "volume": 3415342.0
+    "openInterest": 2877655.0,
+    "volume": 3416281.0
    },
    "first_play": false,
    "game": "Houston Texans @ Philadelphia Eagles",
@@ -3206,8 +3318,8 @@
    "best_price": 0.5076,
    "best_price_book": "prophetx",
    "book": "novig",
-   "close_price": 0.495,
-   "clv_cents": -1.5,
+   "close_price": 0.5,
+   "clv_cents": -1.0,
    "date": "2026-12-24",
    "dir": "DROP",
    "ex_stats": {
@@ -3216,7 +3328,7 @@
    },
    "ex_stats_close": {
     "openInterest": 4502822.0,
-    "volume": 5802219.0
+    "volume": 5810179.0
    },
    "first_play": false,
    "game": "Houston Texans @ Philadelphia Eagles",
@@ -3257,8 +3369,8 @@
    "best_price": 0.495,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.51,
-   "clv_cents": 1.5,
+   "close_price": 0.505,
+   "clv_cents": 1.0,
    "date": "2026-12-24",
    "dir": "DROP",
    "ex_stats": {
@@ -3267,7 +3379,7 @@
    },
    "ex_stats_close": {
     "openInterest": 4502822.0,
-    "volume": 5802219.0
+    "volume": 5810179.0
    },
    "first_play": false,
    "game": "Houston Texans @ Philadelphia Eagles",
@@ -3368,8 +3480,8 @@
     "volume": 1641785.0
    },
    "ex_stats_close": {
-    "openInterest": 1982314.0,
-    "volume": 2929447.0
+    "openInterest": 2022314.0,
+    "volume": 2985634.0
    },
    "first_play": false,
    "game": "Wyoming @ Tulane",
@@ -3410,8 +3522,8 @@
    "best_price": 0.5051,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.505,
-   "clv_cents": 0.5,
+   "close_price": 0.5025,
+   "clv_cents": 0.2,
    "date": "2026-12-24",
    "dir": "RAISE",
    "ex_stats": null,
@@ -3456,8 +3568,8 @@
    "best_price": 0.5196,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5434,
-   "clv_cents": 2.9,
+   "close_price": 0.5238,
+   "clv_cents": 0.9,
    "date": "2026-12-24",
    "dir": "RAISE",
    "ex_stats": null,
@@ -3557,8 +3669,8 @@
     "volume": 2887486.0
    },
    "ex_stats_close": {
-    "openInterest": 2876716.0,
-    "volume": 3415342.0
+    "openInterest": 2877655.0,
+    "volume": 3416281.0
    },
    "first_play": false,
    "game": "Houston Texans @ Philadelphia Eagles",
@@ -3609,9 +3721,9 @@
     "volume_fp": 450027.89
    },
    "ex_stats_close": {
-    "open_interest_fp": 424872.67,
+    "open_interest_fp": 425059.01,
     "volume_24h_fp": 77122.59,
-    "volume_fp": 498216.6
+    "volume_fp": 498431.94
    },
    "first_play": true,
    "game": "Houston vs Philadelphia: Total Points",
@@ -3662,9 +3774,9 @@
     "volume_fp": 450027.89
    },
    "ex_stats_close": {
-    "open_interest_fp": 424872.67,
+    "open_interest_fp": 425059.01,
     "volume_24h_fp": 77122.59,
-    "volume_fp": 498216.6
+    "volume_fp": 498431.94
    },
    "first_play": false,
    "game": "Houston vs Philadelphia: Total Points",
@@ -3705,8 +3817,8 @@
    "best_price": 0.6689,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.7059,
-   "clv_cents": 4.1,
+   "close_price": 0.6667,
+   "clv_cents": 0.2,
    "date": "2026-12-24",
    "dir": "RAISE",
    "ex_stats": null,
@@ -4083,8 +4195,8 @@
    "best_price": 0.6689,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.7059,
-   "clv_cents": 4.1,
+   "close_price": 0.6667,
+   "clv_cents": 0.2,
    "date": "2026-12-24",
    "dir": "DROP",
    "ex_stats": null,
@@ -4344,8 +4456,8 @@
    "best_price": 0.51,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.495,
-   "clv_cents": -1.5,
+   "close_price": 0.5,
+   "clv_cents": -1.0,
    "date": "2026-12-24",
    "dir": "RAISE",
    "ex_stats": {
@@ -4354,7 +4466,7 @@
    },
    "ex_stats_close": {
     "openInterest": 4502822.0,
-    "volume": 5802219.0
+    "volume": 5810179.0
    },
    "first_play": false,
    "game": "Houston Texans @ Philadelphia Eagles",
@@ -5247,8 +5359,8 @@
     "volume": 503304.0
    },
    "ex_stats_close": {
-    "openInterest": 1982314.0,
-    "volume": 2929447.0
+    "openInterest": 2022314.0,
+    "volume": 2985634.0
    },
    "first_play": false,
    "game": "Wyoming @ Tulane",
@@ -8009,8 +8121,8 @@
    "best_price": 0.4767,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.4651,
-   "clv_cents": -0.7,
+   "close_price": 0.4098,
+   "clv_cents": -6.2,
    "date": "2026-12-24",
    "dir": "DROP",
    "ex_stats": null,
@@ -11645,8 +11757,8 @@
     "volume": 107328.0
    },
    "ex_stats_close": {
-    "openInterest": 1982314.0,
-    "volume": 2929447.0
+    "openInterest": 2022314.0,
+    "volume": 2985634.0
    },
    "first_play": true,
    "game": "Wyoming @ Tulane",
@@ -13096,9 +13208,9 @@
     "volume_fp": 421219.88
    },
    "ex_stats_close": {
-    "open_interest_fp": 424872.67,
+    "open_interest_fp": 425059.01,
     "volume_24h_fp": 77122.59,
-    "volume_fp": 498216.6
+    "volume_fp": 498431.94
    },
    "first_play": true,
    "game": "Houston vs Philadelphia: Total Points",
@@ -13149,9 +13261,9 @@
     "volume_fp": 421219.88
    },
    "ex_stats_close": {
-    "open_interest_fp": 424872.67,
+    "open_interest_fp": 425059.01,
     "volume_24h_fp": 77122.59,
-    "volume_fp": 498216.6
+    "volume_fp": 498431.94
    },
    "first_play": true,
    "game": "Houston vs Philadelphia: Total Points",
