@@ -246,6 +246,44 @@ def telegram_only(text):
 LATE_UNDER_FROM = "2026-12-24T13:46:17Z"
 
 
+def hr_now(a, path="odds_screen.json"):
+    """Hard Rock's Under on the newest odds screen: {"line", "price", "read_utc"}, or None when it is not shown."""
+    try:
+        s = json.load(open(path))
+        for g in s.get("games") or []:
+            if f"{g.get('away')} @ {g.get('home')}" == a.get("game") and str(g.get("start"))[:10] == str(a.get("start_utc"))[:10]:
+                q = (((g.get("books") or {}).get("hardrockbet") or {}).get("t") or {}).get("Under")
+                return {"line": float(q[0]), "price": float(q[1]), "read_utc": s.get("updated_utc")} if q else None
+    except Exception:
+        pass
+    return None
+
+
+def late_under_text(a, edge, odds, h="read"):
+    """Dec 24 (Peter: "yes"): the MISPRICE layout - the bet, the price to take, Pinnacle's fair, is it still there."""
+    h = hr_now(a) if h == "read" else h
+    play = a["bet"].split(" (")[0]
+    m = re.search(r"[\d.]+", play)
+    line = float(m.group()) if m else None
+    fair = (1 + edge / 100) / _dec(odds)
+    fair_am = round(-100 * fair / (1 - fair)) if fair >= 0.5 else round(100 * (1 - fair) / fair)
+    if not h or line is None:
+        now_s = "Hard Rock now: not on the screen - check before betting"
+    else:
+        rd = ts(h.get("read_utc"))
+        there = h["line"] > line or (h["line"] == line and _dec(h["price"]) >= _dec(odds) - PRICE_TOL)
+        now_s = (f"Hard Rock now: Under {h['line']:g} ({h['price']:+.0f})" + (f" at {rd.astimezone(lm.ET):%-I:%M %p}" if rd else "")
+                 + (" - still there" if there else " - MOVED, skip unless it comes back"))
+    at, st = ts(a["alert_utc"]), ts(a["start_utc"])
+    return (f"LATE UNDER - PAPER\n"
+            f"Bet: {play} at Hard Rock\n"
+            f"Take it at {odds:+.0f} or better - don't chase worse\n"
+            f"Pinnacle fair: {fair_am:+d} ({100 * fair:.1f}%) -> edge {edge:+.1f}%\n"
+            f"{now_s}\n"
+            f"{a['game']} ({a.get('sport') or '?'}) - {st.astimezone(lm.ET):%a %-I:%M %p ET}, {(st - at).total_seconds() / 3600:.1f}h out\n"
+            f"Manual only - the bot places nothing.")
+
+
 def late_under_notes(alerts, now):
     import math
     seen = set()
@@ -270,10 +308,7 @@ def late_under_notes(alerts, now):
             continue
         if not (math.isfinite(edge) and edge > 0 and math.isfinite(odds) and abs(odds) >= 100):
             continue
-        play = a["bet"].split(" (")[0]
-        yield key, (f"LATE UNDER - PAPER SIGNAL\n{a['game']}\nHard Rock: {play} @ {odds:+g} after fees\n"
-                    f"Model edge vs Pinnacle: {edge:+g}%\nStart: {start.astimezone(lm.ET):%a %b %d %I:%M %p ET}\n"
-                    f"Signal: {at.astimezone(lm.ET):%I:%M %p ET}. Availability unverified. No order placed.")
+        yield key, late_under_text(a, edge, odds)
 
 
 def notify_late_unders(alerts, now, store, registry):
@@ -392,7 +427,7 @@ def main():
 def test_late_under():
     """One labelled TEST message through the real LATE UNDER text and sender. Records nothing."""
     n = ts(LATE_UNDER_FROM) + timedelta(hours=1)
-    a = {"kind": "tot", "game": "TEST Away @ TEST Home", "pricing_bettable": True, "executable_book": True, "book_key": "hardrockbet",
+    a = {"kind": "tot", "game": "TEST Away @ TEST Home", "sport": "NCAAB", "pricing_bettable": True, "executable_book": True, "book_key": "hardrockbet",
          "alert_utc": n.strftime("%Y-%m-%dT%H:%M:%SZ"), "start_utc": (n + timedelta(hours=5)).strftime("%Y-%m-%dT%H:%M:%SZ"),
          "bet": "Under 148 (-110)", "price_after_fee": -110, "edge_pct": 2.0}
     note = dict(late_under_notes([a], n))
