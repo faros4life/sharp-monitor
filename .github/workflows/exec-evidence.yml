@@ -22,6 +22,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
+          # Dec 24 (Peter: "anything we can do to make it faster?"): the checkout was 12 of this job's ~28 seconds. These four
+          # hold 85% of the repo and nothing in this job reads them.
+          sparse-checkout: |
+            /*
+            !/liquidity/moves.json
+            !/liquidity-extra/
+            !/tracker/
+            !/exlag/
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
