@@ -23,7 +23,7 @@ S = lambda pl, pp, po, hr=None: {"games": [{"away": G.split(" @ ")[0], "home": G
     "pinnacle": {"s": {G.split(" @ ")[0]: [pl, pp], G.split(" @ ")[1]: [-pl, po]}}, **({"hardrockbet": {"s": {G.split(" @ ")[0]: hr}}} if hr else {})}}]}
 L = {1.5: [(.52, 111.0), (.526, 0.5), (.54, 5000)]}
 r = m.open_order(A, None, S(-1, 103, -115), "t0")
-ok("takes at the limit or better only, rests the balance at the limit", len(r["legs"]) == 1 and r["legs"][0]["p"] == .52 and near(r["left"], 1 - 111 / m.risk_full(.52)) and r["rest"]["line"] == 1.5 and near(r["rest"]["p"], .526, .001) and r["state"] == "resting", r)
+ok("takes at the limit or better only, rests the balance at the limit", len(r["legs"]) == 1 and r["legs"][0]["p"] == .52 and near(r["left"], 1 - 111 / m.risk_full(.52)) and r["rest"]["line"] == 1.5 and near(r["rest"]["p"], .525, .001) and r["state"] == "resting", r)
 L = {2.5: [(.55, 5000), (.60, 9999)]}
 h = m.open_order(A, None, None, "t0")
 ok("alert line gone: takes the hook at the converted price, one unit only", h["state"] == "filled" and h["legs"][0]["line"] == 2.5 and near(sum(x["share"] for x in h["legs"]), 1) and h["legs"][0]["dollars"] == m.risk_full(.55), h)
@@ -35,16 +35,16 @@ w = m.open_order(A, None, None, "t0"); ok("nothing listed: waits", w["state"] ==
 ok("still not listed: keeps waiting", m.work_wait(w, A, None, S(-1, 103, -115), now)["state"] == "waiting for the line")
 L = {1.5: []}
 ok("edge gone while waiting: no bid", m.work_wait(w, A, None, S(3, -110, -110), now)["state"] == "waiting for the line")
-b = m.work_wait(w, A, None, S(-1, 103, -115), now); ok("line appears: bid goes out at the limit", b["state"] == "resting" and b["rest"]["line"] == 1.5 and near(b["rest"]["p"], .526, .001) and b["seen_utc"] == "t0", b)
+b = m.work_wait(w, A, None, S(-1, 103, -115), now); ok("line appears: bid goes out at the limit", b["state"] == "resting" and b["rest"]["line"] == 1.5 and near(b["rest"]["p"], .525, .001) and b["seen_utc"] == "t0", b)
 L = {}
 ok("never listed: ends 30 min before the start", m.work_wait(dict(w), A, None, S(-1, 103, -115), ee.ts(A["start_utc"]) - timedelta(minutes=20))["state"] == "line never listed")
 B = dict(A, bet="Buffalo Bills -2.5 (-120)", sport="NFL", price=-120, price_after_fee=-120, game="Buffalo Bills @ Miami Dolphins")
 L = {-1.5: []}
-z = m.open_order(B, None, None, "t0"); ok("NFL, no hook value: still bids the better line at the alert price", z["state"] == "resting" and z["rest"]["line"] == -1.5 and near(z["rest"]["p"], m.prob(-120), .001), z)
+z = m.open_order(B, None, None, "t0"); ok("NFL, no hook value: still bids the better line at the alert price", z["state"] == "resting" and z["rest"]["line"] == -1.5 and near(z["rest"]["p"], .545, .001), z)
 L = {}
 L = {1.5: [(.50, 40.0)]}
 m.work_rest(r, A, None, S(-1, 103, -115), now)
-ok("resting bid fills from offers, at the bid's own price", r["legs"][-1]["how"] == "rest" and near(r["legs"][-1]["p"], .526, .001) and r["left"] < .5, r["legs"])
+ok("resting bid fills from offers, at the bid's own price", r["legs"][-1]["how"] == "rest" and near(r["legs"][-1]["p"], .525, .001) and r["left"] < .5, r["legs"])
 n = len(r["legs"]); m.work_rest(r, A, None, S(3, -110, -110), now)
 ok("pulled when Pinnacle moves back, no fill while pulled", r["rest"]["up"] is False and len(r["legs"]) == n and "pulled" in r["events"][-1][1], r["events"])
 m.work_rest(r, A, None, None, now); ok("Pinnacle unreadable: stays pulled", r["rest"]["up"] is False)

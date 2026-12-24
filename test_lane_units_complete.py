@@ -23,7 +23,7 @@ LIVE_LANES = {"rules": ("LIVE_UNIT", "EXEC_LIVE"), "board": ("BOARD_UNIT", "EXEC
               "r1": ("R1_UNIT", "EXEC_R1_LIVE"), "ncs": ("NCS_UNIT", "EXEC_NCS_LIVE"),
               "dogs": ("DOGS_UNIT", "EXEC_DOGS_LIVE"),
               "12k": ("K12_UNIT", "EXEC_12K_LIVE"),
-              "bm1": ("BM1_UNIT", "EXEC_BM1_LIVE")}   # Dec 6: BM1, ships off   # Nov 28: 12K, ships off
+              "bm1": ("BM1_UNIT", "EXEC_BM1_LIVE"), "misprice": ("MISPRICE_UNIT", "EXEC_MISPRICE_LIVE")}   # Dec 6: BM1, ships off   # Nov 28: 12K, ships off
 
 ok("the live-lane list still matches the lanes executor names",
    set(LIVE_LANES) | {"lane2"} == set(ex.LANE_NAME), sorted(set(ex.LANE_NAME)))

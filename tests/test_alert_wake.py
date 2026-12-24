@@ -18,6 +18,6 @@ f = 0
 def ok(n, c, x=""):
     global f
     f += not c; print(("ok   " if c else "FAIL ") + n, "" if c else x)
-r = run(True); ok("new alert: publish, then wake, then the next pass", r == ["pass", "push", "gh workflow run exec-evidence.yml --ref main", "pass"], r)
+r = run(True); ok("new alert: publish, then wake, then the next pass", r == ["pass", "push", "gh workflow run exec-evidence.yml --ref main", "gh workflow run misprice-live.yml --ref main", "pass"], r)
 r = run(False); ok("nothing changed: no wake", r == ["pass", "pass"], r)
 sys.exit(1 if f else 0)

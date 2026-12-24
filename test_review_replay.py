@@ -354,12 +354,12 @@ ok("the lane units mirror executor's constants exactly",
    RR.LANE_UNIT == {"lane1": _const("LIVE_UNIT"), "r1": _const("R1_UNIT"),
                     "board": _const("BOARD_UNIT"), "ncs": _const("NCS_UNIT"),
                     "dogs": _const("DOGS_UNIT"),
-                    "12k": _const("K12_UNIT"), "bm1": _const("BM1_UNIT")}, str(RR.LANE_UNIT))
+                    "12k": _const("K12_UNIT"), "bm1": _const("BM1_UNIT"), "misprice": _const("MISPRICE_UNIT")}, str(RR.LANE_UNIT))
 # Nov 28: 12K added at $200 ("to win 200", Peter). The label below was already stale - DOGS has
 # been $300 since 25 Nov while it still said $100 - so it now states the units it actually asserts.
 ok("Dec 14: Lane 1 100; Board 200; BM1 300; DOGS 300; R1, NCS and 12K 200",
    RR.LANE_UNIT == {"lane1": 100.0, "r1": 200.0, "board": 200.0, "ncs": 200.0, "dogs": 300.0,
-                    "12k": 200.0, "bm1": 300.0})
+                    "12k": 200.0, "bm1": 300.0, "misprice": 200.0})
 _K = "NFL|MIN @ SF|total|UNDER"
 for _row, _want in (({"key": "rule|" + _K}, ("lane1", 100.0)),
                     ({"key": _K, "source": "rules"}, ("lane1", 100.0)),

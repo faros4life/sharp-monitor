@@ -58,6 +58,8 @@ for pass in $(seq 1 "$PASSES"); do
     # Dec 24 (Peter: "make them more efficient so we are not late"): the MISPRICE / LATE UNDER alert job starts now, not when
     # this 5-minute run ends (up to ~5 min later). It still runs after every run as the backstop, and never sends twice.
     gh workflow run exec-evidence.yml --ref main && echo "alert job woken mid-run" || echo "alert job wake failed (runs at end of run)"
+    # Dec 24: and the MISPRICE bot, at the same moment as the alert. Switched off it reads its switches and exits.
+    gh workflow run misprice-live.yml --ref main && echo "misprice bot woken mid-run" || echo "misprice bot wake failed (runs at end of run)"
     if [ -f wake_executor ]; then
       gh workflow run executor-dry-run.yml --ref main && echo "executor woken mid-run" || echo "executor wake failed"
       rm -f wake_executor

@@ -128,7 +128,8 @@ ck("every workflow holding the broad token also offers the narrow one", missing,
 # Keep this list minimal. Adding a name here should require justifying why that job needs a
 # credential that can place money.
 DISPATCH_ALLOWED = {
-    "executor-dry-run.yml",        # the only thing that places orders
+    "executor-dry-run.yml",        # places orders
+    "misprice-live.yml",           # Dec 24: the MISPRICE bot - orders only through book_live.novig_place
     "novig-credential-check.yml",  # validates the credential read-only (one GET, never dispatches)
     "positions-probe.yml",         # manual-only runner probe; OVER-SCOPED - it needs actions:READ
                                    # on novig-runner and this is the only token that grants it

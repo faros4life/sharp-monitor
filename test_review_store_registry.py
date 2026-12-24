@@ -152,7 +152,8 @@ hits = subprocess.run(["grep", "-rln", "review_store_registry", "--include=*.py"
 # executor.py, its import must be LAZY (inside the flag-gated helper, never at module import), and
 # the reference must sit behind the flag.
 prod = [h for h in hits if not h.split("/")[-1].startswith(("review_", "test_"))]   # Dec 6: a test is never production (test_bm1_reposts stubs these)
-ok("the only production file referencing it is executor.py", prod == ["./executor.py"], str(prod))
+ok("the only production files referencing it are executor.py and, Dec 24, misprice_live.py (its --check only)",
+   sorted(prod) == ["./executor.py", "./misprice_live.py"], str(prod))
 _ex = open("executor.py", encoding="utf-8").read()
 ok("executor imports it LAZILY, never at module scope",
    "\nimport review_" not in _ex and "\nfrom review_" not in _ex)

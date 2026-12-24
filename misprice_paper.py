@@ -184,7 +184,8 @@ def open_order(a, novig, screen, now):
     r["hard_rock"] = hard_rock(a, mt, sd, opts, screen)
     home = next(((l, m, n) for l, m, n in opts if listed.get(l) is not None), None)
     if r["left"] > 1e-6 and home:
-        r["rest"] = {"line": home[0], "p": home[1], "hook": home[2], "up": True}
+        r["rest"] = {"line": home[0], "p": round(int(home[1] / .005 + 1e-6) * .005, 3),   # Novig takes half-point prices only: 52.6% goes in at 52.5%
+                     "hook": home[2], "up": True}
         r["events"].append([now, "rest"])
     r["state"] = "resting" if r["rest"] else ("filled" if r["legs"] else "waiting for the line")
     return r

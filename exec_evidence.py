@@ -223,6 +223,18 @@ def _dec(am):
     return 1 + am / 100 if am > 0 else 1 + 100 / abs(am)
 
 
+def bot_on():
+    """Dec 24: may the MISPRICE bot send real orders now? The same switches misprice_live.why_off() reads, plus the lock file.
+    Used only to word the alert - the bot's own Telegram says what it actually did."""
+    import os
+    try:
+        lock = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "LIVE_ONLY_LANE")).read().strip().lower()
+    except OSError:
+        return False
+    return lock == "misprice" and all((os.environ.get(v) or "").strip().lower() == "on" for v in (
+        "EXEC_LIVE", "EXEC_MISPRICE_LIVE", "EXEC_NOVIG_SUBMIT", "EXEC_UNIT_LEDGER"))
+
+
 def push_text(r):
     """Dec 22 (Peter: "Go"): the MISPRICE alert tells him exactly what to do - venue, the take-it-at-or-better price
     (implied % as the venue shows it, plus American, raw and after fee), Pinnacle's fair price and the edge, the money
@@ -245,14 +257,16 @@ def push_text(r):
     money = (f"Money at that price: ${p['dollars_at_alert_price_or_better']:,.0f}"
              if p.get("status") == "ok" and p.get("exact_line") and p.get("dollars_at_alert_price_or_better") is not None
              else f"Money at that price: not read ({p.get('status') or 'venue not readable'})")
-    return (f"MISPRICE ({r['lead_bucket']}) - PAPER\n"
+    on = bot_on()
+    return (f"MISPRICE ({r['lead_bucket']})" + (" - WAIT FOR THE BOT\n" if on else " - PAPER\n") +
             f"Bet: {r['bet'].split(' (')[0]} on {venue}\n"
             f"{take}\n"
             f"{fair_s}\n"
             f"{money}\n"
             f"{r['game']} ({r['sport']}) - {st}, {r['lead_h']:.1f}h out\n"
-            + "".join(f"{x}\n" for x in r.get("bot_lines") or [])
-            + "Manual only - the bot places nothing.")
+            + "".join(f"{x}\n" for x in r.get("bot_lines") or [] if not (on and x.startswith("PLAY MANUAL")))
+            + ("Do not bet it yet. The bot is trying Novig now; its next message says BOT HAS IT or PLAY MANUAL." if on
+               else "Manual only - the bot places nothing."))
 
 
 def telegram_only(text):

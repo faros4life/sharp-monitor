@@ -36,6 +36,11 @@ jobs:
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           TEST_LU: ${{ inputs.test_late_under }}
+          # Dec 24: the four switches of the MISPRICE bot, read ONLY to word the alert (bot has it / play it yourself)
+          EXEC_LIVE: ${{ vars.EXEC_LIVE }}
+          EXEC_MISPRICE_LIVE: ${{ vars.EXEC_MISPRICE_LIVE || 'off' }}
+          EXEC_NOVIG_SUBMIT: ${{ vars.EXEC_NOVIG_SUBMIT || 'off' }}
+          EXEC_UNIT_LEDGER: ${{ vars.EXEC_UNIT_LEDGER }}
         run: python -u exec_evidence.py $([ "$TEST_LU" = "1" ] && echo --test-late-under)
       # Dec 24 (Peter): the MISPRICE bot on PAPER - what it would take, rest and hook on Novig at $200. Runs after the alerts
       # are out, places nothing, holds no order key. A failure turns this run red; the alerts above are already sent.
