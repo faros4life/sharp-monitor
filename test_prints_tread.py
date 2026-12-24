@@ -55,5 +55,34 @@ puts.clear(); fail_state[0] = True; NOW += 600
 rc = pp.poll()
 check("failed state write -> exit 1", rc == 1)
 check("failed state write -> executed record NOT saved", pp.EXECUTED not in puts)
+# Dec 24: `seen` is bounded per ticker by the next read point (state.json hit 41 MB and its write failed for 3.5 h)
+seen_in = []
+real_pt = pp.process_trades
+def spy(tr, lg, kind, ev, mk_, signals, now_s, seen):
+    for tid, t in tr:
+        if tid not in seen:
+            seen[tid] = int(t)
+            seen_in.append(tid)
+    return 0, 0
+pp.process_trades = spy
+fail_state[0] = False; NOW += 600
+iso = lambda t: datetime.fromtimestamp(t, timezone.utc).isoformat()
+tape = {"OLD": [("a-old", NOW - 3000), ("a-edge", NOW - 200), ("a-new", NOW - 30)], "NEW": []}
+pp.kalshi_trades = lambda t, min_ts: [x for x in tape[t] if x[1] >= min_ts]
+store[pp.STATE]["seen"] = {"legacy": NOW - 3600}
+store[pp.STATE]["vol"] = {"OLD": 1, "NEW": 1}
+rc = pp.poll()
+ts_ = store[pp.STATE]["tseen"]
+check("seen run ok", rc == 0)
+check("only trades at/after now-300 kept for the ticker", ts_.get("OLD") == {"a-edge": int(NOW - 200), "a-new": int(NOW - 30)})
+check("empty ticker map not stored", "NEW" not in ts_)
+check("legacy flat seen takes no new ids", store[pp.STATE]["seen"] == {"legacy": NOW - 3600})
+seen_in.clear(); tape["OLD"].append(("legacy", NOW - 10)); tape["OLD"].append(("b-new", NOW + 400))
+store[pp.STATE]["vol"] = {"OLD": 1, "NEW": 1}
+NOW += 600
+rc = pp.poll()
+check("overlap re-read adds only the genuinely new trade", seen_in == ["b-new"])
+check("ids before the read point dropped next run", store[pp.STATE]["tseen"].get("OLD") == {"b-new": int(NOW - 600 + 400)})
+pp.process_trades = real_pt
 print(f"PASS {ok} FAIL {fail}")
 sys.exit(1 if fail else 0)

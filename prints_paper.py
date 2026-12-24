@@ -37,6 +37,7 @@ import math
 import os
 import sys
 import time
+from collections import ChainMap
 from datetime import datetime, timedelta, timezone
 
 os.environ.setdefault("LIQ_LEAGUES", "NFL,NCAAF,NBA,NHL,NCAAB")
@@ -402,7 +403,7 @@ def process_trades(trades, league, kind, ev, mk, signals, now_s, seen):
         tid = x.get("trade_id")
         if not tid or tid in seen:
             continue
-        seen[tid] = now_s
+        seen[tid] = int(ts(x.get("created_time")) or now_s)   # Dec 24: the TRADE time - pruned against the next read point
         taker = x.get("taker_side")
         t = ts(x.get("created_time"))
         n = float(x.get("count_fp") or x.get("count") or 0)
@@ -548,6 +549,12 @@ def poll():
     # own last read; only never-read tickers still start from the global window.
     tread = state.get("tread") or {}
     seen = {k: v for k, v in (state.get("seen") or {}).items() if now_s - v < 6 * 3600}
+    # Dec 24: the per-ticker read point did not bound `seen` - on a full NBA/NFL night Kalshi genuinely prints ~700k
+    # trades in 6 hours, state.json reached 41 MB again and its write failed 21 runs in a row (02:16-05:37 UTC). A
+    # ticker's next read starts at tread - 120 s, so only ITS trades from that point on can come back: dedupe ids are
+    # now kept per ticker and only for trades at or after now - 300 s. The flat legacy `seen` is still checked, takes
+    # no new ids, and drains within 6 hours.
+    tseen = {t: d for t, d in (state.get("tseen") or {}).items() if isinstance(d, dict)}
     mkts = kalshi_markets(now_s)
     changed = [(lg, k, ev, mk) for lg, k, ev, mk in mkts if volume(mk) is None or volume(mk) > vols.get(mk["ticker"], 0)]
     if first:
@@ -566,7 +573,9 @@ def poll():
             unread += 1
             continue
         before = set(signals)
-        a, b = process_trades(tr, lg, kind, ev, mk, signals, now_s, seen)
+        tk = dict(tseen.get(mk["ticker"]) or {})
+        a, b = process_trades(tr, lg, kind, ev, mk, signals, now_s, ChainMap(tk, seen))
+        tseen[mk["ticker"]] = {k: v for k, v in tk.items() if v >= now_s - 300}
         if failed_since:
             for k in set(signals) - before:
                 signals[k]["recovered"] = True     # "recovered after failed run" under its ORIGINAL trade time
@@ -593,7 +602,8 @@ def poll():
     open_tickers = {mk["ticker"] for _, _, _, mk in mkts}
     state.update({"last_ts": now_s, "last_run_utc": iso(now_s), "vol": {k: v for k, v in vols.items() if k in open_tickers},
                   "tread": {k: v for k, v in tread.items() if k in open_tickers},
-                  "seen": seen, "failed_since": None, "unavailable": UNAVAILABLE,
+                  "seen": seen, "tseen": {k: v for k, v in tseen.items() if k in open_tickers and v},
+                  "failed_since": None, "unavailable": UNAVAILABLE,
                   "carry_since": min(last, failed_since or last, carry or last) if unread else None})
     ok = registry.put_json(SIGNALS, signals, message="prints signals") and registry.put_json(STATE, state, message="prints state")
     if fails:
