@@ -1,7 +1,7 @@
 {
  "moves": [
   {
-   "alerted_utc": "2026-12-24T17:00:20Z",
+   "alerted_utc": "2026-12-24T17:02:54Z",
    "bar": false,
    "best_price": 0.5566,
    "best_price_book": "prophetx",
@@ -14,14 +14,14 @@
    "first_play": false,
    "game": "Oklahoma City Thunder at Minnesota Timberwolves",
    "key": "prophetx|{\"line\": 5.0, \"px_event\": 1704879317, \"px_market\": 223, \"side\": \"0\"}",
-   "lead_min": 1920,
+   "lead_min": 1917,
    "league": "NBA",
    "league_x": 0.96,
    "line": 5.0,
    "market": "spread",
    "normal_4h": 504,
    "now": 239,
-   "other_side_now": 280,
+   "other_side_now": 325,
    "paper_only": true,
    "price": 0.5516,
    "price_american": -123,
@@ -44,47 +44,48 @@
    "x": 0.47
   },
   {
-   "alerted_utc": "2026-12-24T17:00:20Z",
+   "alerted_utc": "2026-12-24T17:02:54Z",
    "bar": false,
-   "best_price": 0.5606,
-   "best_price_book": "prophetx",
-   "book": "prophetx",
-   "close_price": 0.5556,
+   "best_price": 0.515,
+   "best_price_book": "novig",
+   "book": "novig",
+   "close_price": 0.515,
    "clv_cents": 0.0,
    "date": "2026-12-25",
-   "dir": "DROP",
-   "ex_stats": null,
+   "dir": "RAISE",
+   "ex_stats": {
+    "openInterest": 2889754.0,
+    "volume": 3052191.0
+   },
    "first_play": false,
-   "game": "Oklahoma City Thunder at Minnesota Timberwolves",
-   "key": "prophetx|{\"line\": 5.0, \"px_event\": 1704879317, \"px_market\": 223, \"side\": \"1\"}",
-   "lead_min": 1920,
+   "game": "San Antonio Spurs @ New York Knicks",
+   "key": "novig|{\"market_id\": \"01a29c25-df8b-7e41-b126-b8c24e9599c5\", \"outcome_id\": \"01a29c25-df8b-7e41-b126-b8ea550ce927\"}",
+   "lead_min": 1437,
    "league": "NBA",
-   "league_x": 1.13,
-   "line": -5.0,
-   "market": "spread",
-   "normal_4h": 637,
-   "now": 280,
-   "other_side_now": 239,
+   "league_x": 3.11,
+   "line": 214.5,
+   "market": "total",
+   "normal_4h": 8912,
+   "now": 20172,
+   "other_side_now": 10330,
    "paper_only": true,
-   "price": 0.5556,
-   "price_american": -125,
+   "price": 0.515,
+   "price_american": -106,
    "ref": {
-    "line": 5.0,
-    "px_event": 1704879317,
-    "px_market": 223,
-    "side": "1"
+    "market_id": "01a29c25-df8b-7e41-b126-b8c24e9599c5",
+    "outcome_id": "01a29c25-df8b-7e41-b126-b8ea550ce927"
    },
    "result": null,
-   "side": "Minnesota Timberwolves",
-   "side_label": "Minnesota Timberwolves -5 (-5)",
-   "side_raw": 1,
-   "start_utc": "2026-12-26T01:00:00Z",
+   "side": "UNDER",
+   "side_label": "Under 214.5 (214.5)",
+   "side_raw": "UNDER",
+   "start_utc": "2026-12-25T17:00:00Z",
    "teams": [
-    "Oklahoma City Thunder",
-    "Minnesota Timberwolves"
+    "San Antonio Spurs",
+    "New York Knicks"
    ],
    "units_flat": null,
-   "x": 0.44
+   "x": 2.26
   },
   {
    "alerted_utc": "2026-12-24T16:52:49Z",
@@ -196,6 +197,8 @@
    "other_side_now": 228,
    "paper_only": true,
    "price": 0.5215,
+   "price_after_15m": 0.7474,
+   "price_after_15m_book": "prophetx",
    "price_american": -109,
    "ref": {
     "line": 4.0,
@@ -208,6 +211,7 @@
    "side_label": "Oklahoma City Thunder +4 (+4)",
    "side_raw": 0,
    "start_utc": "2026-12-26T01:00:00Z",
+   "still_actionable": false,
    "teams": [
     "Oklahoma City Thunder",
     "Minnesota Timberwolves"
@@ -239,6 +243,8 @@
    "other_side_now": 7,
    "paper_only": true,
    "price": 0.3968,
+   "price_after_15m": 0.3985,
+   "price_after_15m_book": "prophetx",
    "price_american": 152,
    "ref": {
     "line": 7.0,
@@ -251,6 +257,7 @@
    "side_label": "Buffalo Bills -7 (-7)",
    "side_raw": 0,
    "start_utc": "2026-12-25T21:30:00Z",
+   "still_actionable": true,
    "teams": [
     "Buffalo Bills",
     "Denver Broncos"
@@ -289,6 +296,8 @@
    "other_side_now": 46198,
    "paper_only": true,
    "price": 0.49,
+   "price_after_15m": 0.49,
+   "price_after_15m_book": "novig",
    "price_american": 104,
    "ref": {
     "market_id": "01a27b69-1fe1-7040-a1c9-9c0eb5a99ecb",
@@ -299,6 +308,7 @@
    "side_label": "Over 39.5 (39.5)",
    "side_raw": "OVER",
    "start_utc": "2026-12-26T01:15:00Z",
+   "still_actionable": true,
    "teams": [
     "Los Angeles Rams",
     "Seattle Seahawks"
@@ -680,8 +690,8 @@
    "best_price": 0.5148,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5074,
-   "clv_cents": -0.2,
+   "close_price": 0.505,
+   "clv_cents": -0.5,
    "date": "2026-12-25",
    "dir": "DROP",
    "ex_stats": null,
@@ -781,8 +791,8 @@
     "volume": 1325531.0
    },
    "ex_stats_close": {
-    "openInterest": 2051961.0,
-    "volume": 2499041.0
+    "openInterest": 2063334.0,
+    "volume": 2510414.0
    },
    "first_play": false,
    "game": "San Diego State @ UNLV",
@@ -879,9 +889,9 @@
     "volume_fp": 134976.51
    },
    "ex_stats_close": {
-    "open_interest_fp": 148012.18,
-    "volume_24h_fp": 139882.79,
-    "volume_fp": 153833.7
+    "open_interest_fp": 150174.77000000002,
+    "volume_24h_fp": 142474.27000000002,
+    "volume_fp": 155997.83000000002
    },
    "first_play": false,
    "game": "San Diego St. vs UNLV",
@@ -931,8 +941,8 @@
     "volume": 8193177.0
    },
    "ex_stats_close": {
-    "openInterest": 7716061.0,
-    "volume": 10844526.0
+    "openInterest": 7719982.0,
+    "volume": 10848447.0
    },
    "first_play": false,
    "game": "Houston Texans @ Philadelphia Eagles",
@@ -1034,9 +1044,9 @@
     "volume_fp": 42027.43
    },
    "ex_stats_close": {
-    "open_interest_fp": 49585.6,
-    "volume_24h_fp": 52222.65,
-    "volume_fp": 53793.88
+    "open_interest_fp": 49738.81,
+    "volume_24h_fp": 53598.51,
+    "volume_fp": 53947.09
    },
    "first_play": false,
    "game": "San Diego St. vs UNLV: Spread",
@@ -1087,7 +1097,7 @@
    },
    "ex_stats_close": {
     "openInterest": 5943248.0,
-    "volume": 6835957.0
+    "volume": 6842187.0
    },
    "first_play": false,
    "game": "San Diego State @ UNLV",
@@ -1174,8 +1184,8 @@
    "best_price": 0.5333,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5261,
-   "clv_cents": -0.2,
+   "close_price": 0.5283,
+   "clv_cents": 0.0,
    "date": "2026-12-24",
    "dir": "DROP",
    "ex_stats": null,
@@ -1281,9 +1291,9 @@
     "volume_fp": 553742.52
    },
    "ex_stats_close": {
-    "open_interest_fp": 948886.46,
-    "volume_24h_fp": 944263.98,
-    "volume_fp": 996908.27
+    "open_interest_fp": 958899.1100000001,
+    "volume_24h_fp": 993157.1200000001,
+    "volume_fp": 1007365.1199999999
    },
    "first_play": false,
    "game": "Wyoming vs Tulane",
@@ -1435,8 +1445,8 @@
     "volume": 484214.0
    },
    "ex_stats_close": {
-    "openInterest": 2051961.0,
-    "volume": 2499041.0
+    "openInterest": 2063334.0,
+    "volume": 2510414.0
    },
    "first_play": false,
    "game": "San Diego State @ UNLV",
@@ -1764,7 +1774,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 3441.3,
-    "volume_24h_fp": 2996.66,
+    "volume_24h_fp": 3034.66,
     "volume_fp": 3773.04
    },
    "first_play": true,
@@ -1817,7 +1827,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 3441.3,
-    "volume_24h_fp": 2996.66,
+    "volume_24h_fp": 3034.66,
     "volume_fp": 3773.04
    },
    "first_play": true,
@@ -1870,7 +1880,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 21479.11,
-    "volume_24h_fp": 4021.15,
+    "volume_24h_fp": 4030.15,
     "volume_fp": 26822.93
    },
    "first_play": true,
@@ -1923,7 +1933,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 21479.11,
-    "volume_24h_fp": 4021.15,
+    "volume_24h_fp": 4030.15,
     "volume_fp": 26822.93
    },
    "first_play": true,
@@ -1976,7 +1986,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 10404.47,
-    "volume_24h_fp": 4416.46,
+    "volume_24h_fp": 4427.46,
     "volume_fp": 12168.11
    },
    "first_play": true,
@@ -2029,7 +2039,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 10404.47,
-    "volume_24h_fp": 4416.46,
+    "volume_24h_fp": 4427.46,
     "volume_fp": 12168.11
    },
    "first_play": true,
@@ -2270,17 +2280,13 @@
    "best_price": 0.49,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.495,
-   "clv_cents": 0.5,
+   "close_price": 0.49,
+   "clv_cents": 0.0,
    "date": "2026-12-25",
    "dir": "RAISE",
    "ex_stats": {
     "openInterest": 0.0,
     "volume": 0.0
-   },
-   "ex_stats_close": {
-    "openInterest": 3182.0,
-    "volume": 3182.0
    },
    "first_play": true,
    "game": "San Antonio Spurs @ New York Knicks",
@@ -2295,8 +2301,6 @@
    "other_side_now": 3867,
    "paper_only": true,
    "price": 0.49,
-   "price_after_15m": 0.495,
-   "price_after_15m_book": "novig",
    "price_american": 104,
    "ref": {
     "market_id": "01a29c25-df8b-7e41-b126-b8943c72700c",
@@ -2307,7 +2311,6 @@
    "side_label": "Under 213.5 (213.5)",
    "side_raw": "UNDER",
    "start_utc": "2026-12-25T17:00:00Z",
-   "still_actionable": false,
    "teams": [
     "San Antonio Spurs",
     "New York Knicks"
@@ -2321,17 +2324,13 @@
    "best_price": 0.53,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.52,
-   "clv_cents": -1.0,
+   "close_price": 0.53,
+   "clv_cents": 0.0,
    "date": "2026-12-25",
    "dir": "RAISE",
    "ex_stats": {
     "openInterest": 0.0,
     "volume": 0.0
-   },
-   "ex_stats_close": {
-    "openInterest": 3182.0,
-    "volume": 3182.0
    },
    "first_play": true,
    "game": "San Antonio Spurs @ New York Knicks",
@@ -2346,8 +2345,6 @@
    "other_side_now": 3906,
    "paper_only": true,
    "price": 0.53,
-   "price_after_15m": 0.52,
-   "price_after_15m_book": "novig",
    "price_american": -113,
    "ref": {
     "market_id": "01a29c25-df8b-7e41-b126-b8943c72700c",
@@ -2358,7 +2355,6 @@
    "side_label": "Over 213.5 (213.5)",
    "side_raw": "OVER",
    "start_utc": "2026-12-25T17:00:00Z",
-   "still_actionable": true,
    "teams": [
     "San Antonio Spurs",
     "New York Knicks"
@@ -2664,8 +2660,8 @@
    "best_price": 0.495,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.49,
-   "clv_cents": -0.5,
+   "close_price": 0.485,
+   "clv_cents": -1.0,
    "date": "2026-12-25",
    "dir": "RAISE",
    "ex_stats": {
@@ -2673,8 +2669,8 @@
     "volume": 22715.0
    },
    "ex_stats_close": {
-    "openInterest": 126678.0,
-    "volume": 126678.0
+    "openInterest": 175222.0,
+    "volume": 175222.0
    },
    "first_play": true,
    "game": "Oklahoma City Thunder @ Minnesota Timberwolves",
@@ -2761,8 +2757,8 @@
    "best_price": 0.505,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.5146,
-   "clv_cents": 1.0,
+   "close_price": 0.5074,
+   "clv_cents": 0.2,
    "date": "2026-12-24",
    "dir": "RAISE",
    "ex_stats": null,
@@ -2807,8 +2803,8 @@
    "best_price": 0.59,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.605,
-   "clv_cents": 1.5,
+   "close_price": 0.6,
+   "clv_cents": 1.0,
    "date": "2026-12-25",
    "dir": "RAISE",
    "ex_stats": {
@@ -2904,8 +2900,8 @@
    "best_price": 0.415,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.4,
-   "clv_cents": -1.5,
+   "close_price": 0.405,
+   "clv_cents": -1.0,
    "date": "2026-12-25",
    "dir": "RAISE",
    "ex_stats": {
@@ -3343,9 +3339,9 @@
     "volume_fp": 231611.96
    },
    "ex_stats_close": {
-    "open_interest_fp": 569376.2,
-    "volume_24h_fp": 542282.57,
-    "volume_fp": 624419.72
+    "open_interest_fp": 569751.05,
+    "volume_24h_fp": 549694.38,
+    "volume_fp": 624829.57
    },
    "first_play": false,
    "game": "Houston vs Philadelphia: Spread",
@@ -3396,9 +3392,9 @@
     "volume_fp": 157611.87
    },
    "ex_stats_close": {
-    "open_interest_fp": 948886.46,
-    "volume_24h_fp": 944263.98,
-    "volume_fp": 996908.27
+    "open_interest_fp": 958899.1100000001,
+    "volume_24h_fp": 993157.1200000001,
+    "volume_fp": 1007365.1199999999
    },
    "first_play": false,
    "game": "Wyoming vs Tulane",
@@ -3734,8 +3730,8 @@
     "volume": 8599735.0
    },
    "ex_stats_close": {
-    "openInterest": 29265296.0,
-    "volume": 35503860.0
+    "openInterest": 29270634.0,
+    "volume": 35512595.0
    },
    "first_play": false,
    "game": "Houston Texans @ Philadelphia Eagles",
@@ -3989,8 +3985,8 @@
     "volume": 2489786.0
    },
    "ex_stats_close": {
-    "openInterest": 13704091.0,
-    "volume": 21671476.0
+    "openInterest": 13758369.0,
+    "volume": 21803654.0
    },
    "first_play": true,
    "game": "Wyoming @ Tulane",
@@ -4781,7 +4777,7 @@
    },
    "ex_stats_close": {
     "openInterest": 1653372.0,
-    "volume": 2028396.0
+    "volume": 2038152.0
    },
    "first_play": true,
    "game": "Buffalo Bills @ Denver Broncos",
@@ -4832,7 +4828,7 @@
    },
    "ex_stats_close": {
     "openInterest": 1653372.0,
-    "volume": 2028396.0
+    "volume": 2038152.0
    },
    "first_play": true,
    "game": "Buffalo Bills @ Denver Broncos",
@@ -5137,8 +5133,8 @@
     "volume": 633145.0
    },
    "ex_stats_close": {
-    "openInterest": 1153531.0,
-    "volume": 1220156.0
+    "openInterest": 1163947.0,
+    "volume": 1232712.0
    },
    "first_play": false,
    "game": "San Antonio Spurs @ New York Knicks",
@@ -5188,8 +5184,8 @@
     "volume": 633145.0
    },
    "ex_stats_close": {
-    "openInterest": 1153531.0,
-    "volume": 1220156.0
+    "openInterest": 1163947.0,
+    "volume": 1232712.0
    },
    "first_play": false,
    "game": "San Antonio Spurs @ New York Knicks",
@@ -5240,9 +5236,9 @@
     "volume_fp": 231568.96
    },
    "ex_stats_close": {
-    "open_interest_fp": 569376.2,
-    "volume_24h_fp": 542282.57,
-    "volume_fp": 624419.72
+    "open_interest_fp": 569751.05,
+    "volume_24h_fp": 549694.38,
+    "volume_fp": 624829.57
    },
    "first_play": false,
    "game": "Houston vs Philadelphia: Spread",
@@ -5722,8 +5718,8 @@
    "best_price": 0.42,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.4,
-   "clv_cents": -2.0,
+   "close_price": 0.405,
+   "clv_cents": -1.5,
    "date": "2026-12-25",
    "dir": "DROP",
    "ex_stats": {
@@ -5773,8 +5769,8 @@
    "best_price": 0.61,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.605,
-   "clv_cents": -0.5,
+   "close_price": 0.6,
+   "clv_cents": -1.0,
    "date": "2026-12-25",
    "dir": "DROP",
    "ex_stats": {
@@ -5833,8 +5829,8 @@
     "volume": 2571324.0
    },
    "ex_stats_close": {
-    "openInterest": 2349627.0,
-    "volume": 2840236.0
+    "openInterest": 2362544.0,
+    "volume": 2853153.0
    },
    "first_play": true,
    "game": "Buffalo Bills @ Denver Broncos",
@@ -6028,8 +6024,8 @@
    "best_price": 0.65,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.655,
-   "clv_cents": 0.5,
+   "close_price": 0.65,
+   "clv_cents": 0.0,
    "date": "2026-12-25",
    "dir": "DROP",
    "ex_stats": {
@@ -6037,8 +6033,8 @@
     "volume": 4758607.0
    },
    "ex_stats_close": {
-    "openInterest": 2373378.0,
-    "volume": 5194828.0
+    "openInterest": 2374510.0,
+    "volume": 5220992.0
    },
    "first_play": true,
    "game": "San Antonio Spurs @ New York Knicks",
@@ -6079,8 +6075,8 @@
    "best_price": 0.36,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.355,
-   "clv_cents": -0.5,
+   "close_price": 0.36,
+   "clv_cents": 0.0,
    "date": "2026-12-25",
    "dir": "DROP",
    "ex_stats": {
@@ -6088,8 +6084,8 @@
     "volume": 4758607.0
    },
    "ex_stats_close": {
-    "openInterest": 2373378.0,
-    "volume": 5194828.0
+    "openInterest": 2374510.0,
+    "volume": 5220992.0
    },
    "first_play": true,
    "game": "San Antonio Spurs @ New York Knicks",
@@ -6139,8 +6135,8 @@
     "volume": 3290891.0
    },
    "ex_stats_close": {
-    "openInterest": 7716061.0,
-    "volume": 10844526.0
+    "openInterest": 7719982.0,
+    "volume": 10848447.0
    },
    "first_play": false,
    "game": "Houston Texans @ Philadelphia Eagles",
@@ -6190,8 +6186,8 @@
     "volume": 3290891.0
    },
    "ex_stats_close": {
-    "openInterest": 7716061.0,
-    "volume": 10844526.0
+    "openInterest": 7719982.0,
+    "volume": 10848447.0
    },
    "first_play": false,
    "game": "Houston Texans @ Philadelphia Eagles",
@@ -6343,8 +6339,8 @@
     "volume": 171139.0
    },
    "ex_stats_close": {
-    "openInterest": 2051961.0,
-    "volume": 2499041.0
+    "openInterest": 2063334.0,
+    "volume": 2510414.0
    },
    "first_play": false,
    "game": "San Diego State @ UNLV",
@@ -6394,8 +6390,8 @@
     "volume": 1641785.0
    },
    "ex_stats_close": {
-    "openInterest": 13704091.0,
-    "volume": 21671476.0
+    "openInterest": 13758369.0,
+    "volume": 21803654.0
    },
    "first_play": false,
    "game": "Wyoming @ Tulane",
@@ -6436,8 +6432,8 @@
    "best_price": 0.5051,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.4902,
-   "clv_cents": -1.0,
+   "close_price": 0.495,
+   "clv_cents": -0.5,
    "date": "2026-12-24",
    "dir": "RAISE",
    "ex_stats": null,
@@ -6482,8 +6478,8 @@
    "best_price": 0.5196,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5261,
-   "clv_cents": 1.2,
+   "close_price": 0.5283,
+   "clv_cents": 1.4,
    "date": "2026-12-24",
    "dir": "RAISE",
    "ex_stats": null,
@@ -6583,8 +6579,8 @@
     "volume": 2887486.0
    },
    "ex_stats_close": {
-    "openInterest": 7716061.0,
-    "volume": 10844526.0
+    "openInterest": 7719982.0,
+    "volume": 10848447.0
    },
    "first_play": false,
    "game": "Houston Texans @ Philadelphia Eagles",
@@ -6635,9 +6631,9 @@
     "volume_fp": 450027.89
    },
    "ex_stats_close": {
-    "open_interest_fp": 492198.43,
-    "volume_24h_fp": 149403.19,
-    "volume_fp": 580955.08
+    "open_interest_fp": 499432.24,
+    "volume_24h_fp": 157458.7,
+    "volume_fp": 588188.89
    },
    "first_play": true,
    "game": "Houston vs Philadelphia: Total Points",
@@ -6688,9 +6684,9 @@
     "volume_fp": 450027.89
    },
    "ex_stats_close": {
-    "open_interest_fp": 492198.43,
-    "volume_24h_fp": 149403.19,
-    "volume_fp": 580955.08
+    "open_interest_fp": 499432.24,
+    "volume_24h_fp": 157458.7,
+    "volume_fp": 588188.89
    },
    "first_play": false,
    "game": "Houston vs Philadelphia: Total Points",
@@ -6878,8 +6874,8 @@
     "volume": 838960.0
    },
    "ex_stats_close": {
-    "openInterest": 4381066.0,
-    "volume": 6406149.0
+    "openInterest": 4384822.0,
+    "volume": 6409905.0
    },
    "first_play": true,
    "game": "Wyoming @ Tulane",
@@ -6975,8 +6971,8 @@
     "volume": 826211.0
    },
    "ex_stats_close": {
-    "openInterest": 4381066.0,
-    "volume": 6406149.0
+    "openInterest": 4384822.0,
+    "volume": 6409905.0
    },
    "first_play": true,
    "game": "Wyoming @ Tulane",
@@ -7165,7 +7161,7 @@
    },
    "ex_stats_close": {
     "openInterest": 5943248.0,
-    "volume": 6835957.0
+    "volume": 6842187.0
    },
    "first_play": true,
    "game": "San Diego State @ UNLV",
@@ -8273,8 +8269,8 @@
     "volume": 503304.0
    },
    "ex_stats_close": {
-    "openInterest": 13704091.0,
-    "volume": 21671476.0
+    "openInterest": 13758369.0,
+    "volume": 21803654.0
    },
    "first_play": false,
    "game": "Wyoming @ Tulane",
@@ -8373,8 +8369,8 @@
     "volume": 529705.0
    },
    "ex_stats_close": {
-    "openInterest": 4381066.0,
-    "volume": 6406149.0
+    "openInterest": 4384822.0,
+    "volume": 6409905.0
    },
    "first_play": true,
    "game": "Wyoming @ Tulane",
@@ -13053,8 +13049,8 @@
     "volume": 17166.0
    },
    "ex_stats_close": {
-    "openInterest": 4381066.0,
-    "volume": 6406149.0
+    "openInterest": 4384822.0,
+    "volume": 6409905.0
    },
    "first_play": true,
    "game": "Wyoming @ Tulane",
@@ -14518,8 +14514,8 @@
     "volume": 2618777.0
    },
    "ex_stats_close": {
-    "openInterest": 29265296.0,
-    "volume": 35503860.0
+    "openInterest": 29270634.0,
+    "volume": 35512595.0
    },
    "first_play": true,
    "game": "Houston Texans @ Philadelphia Eagles",
@@ -14570,7 +14566,7 @@
    },
    "ex_stats_close": {
     "openInterest": 5943248.0,
-    "volume": 6835957.0
+    "volume": 6842187.0
    },
    "first_play": true,
    "game": "San Diego State @ UNLV",
@@ -14621,7 +14617,7 @@
    },
    "ex_stats_close": {
     "openInterest": 5943248.0,
-    "volume": 6835957.0
+    "volume": 6842187.0
    },
    "first_play": true,
    "game": "San Diego State @ UNLV",
@@ -14671,8 +14667,8 @@
     "volume": 107328.0
    },
    "ex_stats_close": {
-    "openInterest": 13704091.0,
-    "volume": 21671476.0
+    "openInterest": 13758369.0,
+    "volume": 21803654.0
    },
    "first_play": true,
    "game": "Wyoming @ Tulane",
@@ -16122,9 +16118,9 @@
     "volume_fp": 421219.88
    },
    "ex_stats_close": {
-    "open_interest_fp": 492198.43,
-    "volume_24h_fp": 149403.19,
-    "volume_fp": 580955.08
+    "open_interest_fp": 499432.24,
+    "volume_24h_fp": 157458.7,
+    "volume_fp": 588188.89
    },
    "first_play": true,
    "game": "Houston vs Philadelphia: Total Points",
@@ -16175,9 +16171,9 @@
     "volume_fp": 421219.88
    },
    "ex_stats_close": {
-    "open_interest_fp": 492198.43,
-    "volume_24h_fp": 149403.19,
-    "volume_fp": 580955.08
+    "open_interest_fp": 499432.24,
+    "volume_24h_fp": 157458.7,
+    "volume_fp": 588188.89
    },
    "first_play": true,
    "game": "Houston vs Philadelphia: Total Points",
@@ -20576,8 +20572,8 @@
    "best_price": 0.505,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.5215,
-   "clv_cents": 0.7,
+   "close_price": 0.5238,
+   "clv_cents": 0.9,
    "date": "2026-12-24",
    "dir": "DROP",
    "ex_stats": null,
