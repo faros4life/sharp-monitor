@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 24, 2:13 PM ET. This run: 1 new, 1 not confirmed, 0 pending. Open alerts: 32.
+Updated Thu Dec 24, 2:20 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 32.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,10 +10,10 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 24 2:13PM | NCAAF | Wyoming vs Tulane: Spread | spread: NOT Wyoming wins by over 1.5 points | kalshi | $39k | -104 |  |  | +0.0c |  | pending |
+| Dec 24 2:13PM | NCAAF | Wyoming vs Tulane: Spread | spread: NOT Wyoming wins by over 1.5 points | kalshi | $39k | -104 |  |  | +0.0c | yes | pending |
 | Dec 24 1:15PM | NBA | Miami vs Boston | moneyline: Boston | kalshi | $32k | -203 |  |  | +0.0c | yes | pending |
 | Dec 24 1:06PM | NFL | Green Bay Packers @ Chicago Bears | moneyline: CHI (0) | novig | $45k | -170 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
-| Dec 24 12:13PM | NCAAF | Wyoming @ Tulane | moneyline: WYO (0) | novig | $30k | -104 | ✅ prophetx |  | +1.5c | yes | pending |
+| Dec 24 12:13PM | NCAAF | Wyoming @ Tulane | moneyline: WYO (0) | novig | $30k | -104 | ✅ prophetx |  | +2.0c | yes | pending |
 | Dec 24 11:40AM | NFL | Houston Texans at Philadelphia Eagles | spread: Philadelphia Eagles +6.5 (+6.5) | prophetx | $70k | -102 | ✅ kalshi,novig |  | +0.2c | yes | pending |
 | Dec 24 11:02AM | NFL | Houston Texans at Philadelphia Eagles | spread: Houston Texans -6.5 (-6.5) | prophetx | $26k | -105 |  |  | -1.5c | yes | pending |
 | Dec 24 10:23AM | NFL | Green Bay Packers @ Chicago Bears | spread: GB +3.5 (-3.5) | novig | $54k | -113 | ✅ kalshi |  | +0.0c | yes | pending |
@@ -86,7 +86,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 23 5:54AM | NBA | Denver Nuggets @ Los Angeles Lakers | moneyline: LAL (0) | novig | $25k | -170 | ✅ kalshi |  | -4.5c | yes | L |
 | Dec 23 4:10AM | NBA | Indiana Pacers @ Phoenix Suns | moneyline: PHX (0) | novig | $30k | -133 | ✅ kalshi |  | -2.0c | yes | L |
 | Dec 23 3:54AM | NBA | Cleveland Cavaliers @ Washington Wizards | moneyline: CLE (0) | novig | $39k | -285 | ✅ kalshi |  | +4.0c | yes | W |
-| Dec 23 3:40AM | NCAAF | Wyoming vs Tulane | moneyline: Wyoming | kalshi | $93k | -113 |  |  | +0.0c | yes | pending |
+| Dec 23 3:40AM | NCAAF | Wyoming vs Tulane | moneyline: Wyoming | kalshi | $93k | -113 |  |  | -1.0c | yes | pending |
 | Dec 23 3:20AM | NBA | Denver vs Los Angeles L | moneyline: Los Angeles L | kalshi | $116k | -178 | ✅ novig |  | -5.0c | yes | L |
 | Dec 23 3:15AM | NBA | Charlotte Hornets @ Orlando Magic | moneyline: ORL (0) | novig | $30k | -144 | ✅ kalshi |  | +2.0c | yes | L |
 | Dec 23 2:50AM | NFL | Houston vs Philadelphia | moneyline: Houston | kalshi | $117k | -317 | ✅ novig,prophetx |  | -3.0c | yes | pending |
