@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 23, 11:25 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 32.
+Updated Wed Dec 23, 11:30 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 31.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 3108-2418 (-61.93u flat) | rule met: 1911-1453
+**Record:** 3108-2419 (-62.93u flat) | rule met: 1911-1454
 
-**Fade (paper, betting against the print):** 2281-2959 (-182.11u flat, after fees)
+**Fade (paper, betting against the print):** 2282-2959 (-180.87u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -78,7 +78,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 23 1:41AM | NFL | Houston Texans @ Philadelphia Eagles | moneyline: HOU (0) | novig | $69k | -308 | ✅ kalshi,prophetx |  | +0.5c | yes | pending |
 | Dec 23 1:41AM | NBA | Golden State vs Los Angeles C | moneyline: Golden State | kalshi | $54k | -156 | ✅ novig |  | +6.0c | yes | pending |
 | Dec 23 1:10AM | NBA | Oklahoma City vs New Orleans | moneyline: Oklahoma City | kalshi | $33k | -100 |  |  | +7.0c | yes | W |
-| Dec 22 11:51PM | NBA | Indiana vs Phoenix | moneyline: Phoenix | kalshi | $41k | -138 | ✅ novig |  | -3.0c | yes | pending |
+| Dec 22 11:51PM | NBA | Indiana vs Phoenix | moneyline: Phoenix | kalshi | $41k | -138 | ✅ novig |  | -3.0c | yes | L |
 | Dec 22 11:25PM | NBA | Portland Trail Blazers @ Boston Celtics | moneyline: BOS (0) | novig | $25k | -365 | ✅ kalshi |  | +2.0c | yes | W |
 | Dec 22 11:25PM | NBA | San Antonio Spurs @ Brooklyn Nets | moneyline: SAS (0) | novig | $32k | -488 | ✅ kalshi |  | -1.0c | yes | W |
 | Dec 22 11:25PM | NBA | Chicago Bulls @ Miami Heat | moneyline: MIA (0) | novig | $31k | -308 | ✅ kalshi |  | +0.0c | yes | L |
