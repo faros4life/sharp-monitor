@@ -1896,7 +1896,7 @@ def run():
     print(f"Books: {SHARP} (sharp)"
           + (f" + {','.join(CONFIRMS)} (confirm, {len(CONFIRMS)})" if CONFIRMS else " + no confirm book")
           + f" vs {RETAIL}  [{len(BOOKS)} books, {math.ceil(len(BOOKS) / 10)} credit(s) per market]")
-    print(f"Active sports: {active}; credits left: {st.get('remaining')}; interval: {interval:.0f} min")
+    print(f"Active sports: {active}; credits left: {st.get('remaining')}; interval: {interval:g} min")
 
     books = ",".join(BOOKS)
     sent = 0

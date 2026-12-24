@@ -14,7 +14,7 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 8   # Dec 6: up to 5 one-minute passes (~4 min) + the end-of-run steps
+    timeout-minutes: 8   # Dec 6: up to 5 one-minute passes (Dec 24: 9 half-minute ones; ~4 min) + the end-of-run steps
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -48,7 +48,11 @@ jobs:
           LATE_MODE: ${{ vars.LATE_MODE }}
           ACTIVE_START_ET: "0"   # Dec 8 (Peter): Lane 1 feed 24/7; manual Hard Rock alerts + recap stay 6 AM-midnight (MANUAL_START_ET)
           # Dec 6 (Peter: "we are doing it now"): a pass every minute - see monitor_loop.sh
-          MIN_INTERVAL_MIN: "1"
+          # Dec 24 (Peter: "DO IT WE HAVE THE CREDITS"): a pass every 30 SECONDS. The Odds API refreshes exchanges every 20 s
+          # and books every 60 s before a game. Last pass still starts at +240 s, so the run ends when it always did.
+          MIN_INTERVAL_MIN: "0.5"
+          MONITOR_GAP_S: "30"
+          MONITOR_PASSES: "9"
           GH_TOKEN: ${{ github.token }}
           EXEC_L1_NBA_UNDERS_PAPER: ${{ vars.EXEC_L1_NBA_UNDERS_PAPER || 'on' }}   # Dec 18: NBA unders labelled PAPER
         run: bash monitor_loop.sh
