@@ -11,7 +11,8 @@ Rules (fixed before any result; forward only from FORWARD_FROM):
            a half point / a full point BETTER for us (Novig lists half-number lines only, so +1.5's hook is +2.5 and 6's is 5.5 / 6.5), at a price worsened by line_value.convert's value of that move
            (never worse than -130). A worse line is never used.
   rest     the balance as a bid at the limit on the alert line if Novig lists it, else on the nearest better line at its
-           converted price. Every run: pulled when Pinnacle's current fair leaves under +2% (or cannot be read), put back
+           converted price. No usable line up yet = WAIT: looked for again every run while the edge holds, and bid the
+           moment one is listed (Peter, 10:10 AM: "make sure it places [a] bid if the line is not there"). Every run: pulled when Pinnacle's current fair leaves under +2% (or cannot be read), put back
            when the edge returns, ends 30 min before the start.
   fills    a resting bid counts as filled only by dollars actually OFFERED at the bid price or better at a later read -
            real bids can also be hit between reads, so this understates resting fills and never invents one.
@@ -71,8 +72,9 @@ def options(a):
                 continue     # Novig lists half-number lines only
             r = lv.convert(a["sport"], mt, sd, ln, net, nl, None, REFUND, 0, None, None, CAP_AM)
             mx = min(prob(r["max_am_after_fee"]), prob(CAP_AM)) if r["status"] == "ok" and r["max_am_after_fee"] is not None else 0
-            if mx > prob(net):       # never worse than the bot's standing -130 ceiling
-                out.append((nl, mx, nm))
+            # never worse than the bot's standing -130 ceiling. No reliable value for the move (most NFL): the better line is
+            # still bid, at the ALERT price - better line, same price, nothing paid for the hook - so there is always a bid.
+            out.append((nl, max(mx, prob(net)), nm))
     return mt, sd, out
 
 
@@ -184,8 +186,26 @@ def open_order(a, novig, screen, now):
     if r["left"] > 1e-6 and home:
         r["rest"] = {"line": home[0], "p": home[1], "hook": home[2], "up": True}
         r["events"].append([now, "rest"])
-    r["state"] = "resting" if r["rest"] else ("filled" if r["legs"] else "nothing on Novig")
+    r["state"] = "resting" if r["rest"] else ("filled" if r["legs"] else "waiting for the line")
     return r
+
+
+def work_wait(r, a, novig, screen, now_dt):
+    """The line was not on Novig: look again; bid it (or its hook) when it is listed and the edge is still there."""
+    now = now_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+    if now_dt >= ee.ts(r["start_utc"]) - timedelta(minutes=STOP_MIN):
+        r["state"] = "line never listed"
+        r["events"].append([now, "expired"])
+        return r
+    l, m, _ = r["options"][0]
+    e = pin_edge(a, r["market"], r["side"], l, m, screen)
+    if e is None or e < MIN_EDGE:
+        return r
+    n = open_order(a, novig, screen, now)
+    if n["state"] == "waiting for the line":
+        return r
+    n.update(seen_utc=r["seen_utc"], kind=r.get("kind"), events=r["events"] + [[now, "line listed"]] + n["events"])
+    return n
 
 
 def work_rest(r, a, novig, screen, now_dt):
@@ -227,6 +247,46 @@ def grade(r, finals):
     return True
 
 
+def probe():
+    """Dec 24: the real check. For every game on the screen with a Novig spread/total, a made-up alert (a) at Novig's own
+    line, (b) half a point off it - a whole number Novig never lists - and (c) one point worse than it. Reads the real books, runs
+    the real order logic, records nothing. Log: counts only."""
+    from collections import Counter
+    nowd = datetime.now(timezone.utc)
+    scr = json.load(open("odds_screen.json"))
+    gs = [g for g in scr["games"] if ee.ts(g["start"]) > nowd + timedelta(hours=1)]
+    evs, mks = bc.novig_catalog(int(nowd.timestamp() * 1000), int(max(ee.ts(g["start"]) for g in gs).timestamp() * 1000) + 6 * 3600 * 1000)
+    m = {}
+    for x in mks:
+        m.setdefault(x.get("eventId"), []).append(x)
+    C, n = Counter(), 0
+    for g in gs:
+        for key in ("s", "t"):
+            q = ((g["books"].get("novig") or {}).get(key) or {})
+            if not q or n >= 40:
+                continue
+            side = g["away"] if key == "s" else "Under"
+            if side not in q or abs(q[side][1]) > 200 or abs(q[side][1]) < 100:
+                continue
+            n += 1
+            ln, pr = float(q[side][0]), -110
+            for nm, d in (("a line listed", 0), ("b line half off", -.5), ("c line a point worse", -1.0)):
+                L = ln + d
+                a = {"bet": f"{side} {L:+g} ({pr:+d})" if key == "s" else f"Under {L:g} ({pr:+d})", "sport": g["lg"], "game": f"{g['away']} @ {g['home']}",
+                     "start_utc": g["start"], "alert_utc": nowd.strftime("%Y-%m-%dT%H:%M:%SZ"), "price": pr, "price_after_fee": pr}
+                try:
+                    r = open_order(a, ({e["eventId"]: e for e in evs}, m), scr, a["alert_utc"])
+                    bid = "bid out" if r["rest"] else "fully taken" if r["left"] <= 1e-6 else "NO BID"
+                    where = (r["rest"] or {}).get("hook") or (r["legs"][-1]["hook"] if r["legs"] else "-")
+                    C[(nm, g["lg"], bid, where)] += 1
+                except Exception as ex:
+                    C[(nm, g["lg"], f"ERROR {type(ex).__name__}", "-")] += 1
+    print(f"PROBE {n} markets")
+    for k, v in sorted(C.items()):
+        print("PROBE", *k, v)
+    return 0
+
+
 def main():
     import registry
     nowd = datetime.now(timezone.utc)
@@ -258,7 +318,7 @@ def main():
         if g not in seen:
             seen.add(g)
             new.append((k, a))
-    rest = [(k, r) for k, r in O.items() if r.get("state") == "resting"]
+    rest = [(k, r) for k, r in O.items() if r.get("state") in ("resting", "waiting for the line")]
     todo = [r for r in O.values() if r.get("result") is None and nowd > ee.ts(r["start_utc"]) + timedelta(hours=3)]
     if not new and not rest and not todo:
         print("misprice paper bot: nothing to do")
@@ -274,7 +334,10 @@ def main():
     for k, a in new:
         O[k] = dict(open_order(a, novig, screen, now), kind=a.get("kind"))
     for k, r in rest:
-        work_rest(r, by.get(k) or r, novig, screen, nowd)
+        if r["state"] == "resting":
+            work_rest(r, by.get(k) or r, novig, screen, nowd)
+        else:
+            O[k] = work_wait(r, by.get(k) or r, novig, screen, nowd)
     n = 0
     if todo:
         import finals
@@ -287,4 +350,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if "--probe" in sys.argv:
+        sys.exit(probe())
     sys.exit(main())

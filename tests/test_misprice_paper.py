@@ -30,8 +30,18 @@ ok("alert line gone: takes the hook at the converted price, one unit only", h["s
 L = {2.5: [(.60, 9999)]}
 ok("hook too dear: rests there, takes nothing", (lambda x: not x["legs"] and x["rest"]["line"] == 2.5)(m.open_order(A, None, None, "t0")))
 L = {}
-ok("nothing listed: no order", m.open_order(A, None, None, "t0")["state"] == "nothing on Novig")
 now = datetime(2026, 12, 24, 17, tzinfo=timezone.utc)
+w = m.open_order(A, None, None, "t0"); ok("nothing listed: waits", w["state"] == "waiting for the line")
+ok("still not listed: keeps waiting", m.work_wait(w, A, None, S(-1, 103, -115), now)["state"] == "waiting for the line")
+L = {1.5: []}
+ok("edge gone while waiting: no bid", m.work_wait(w, A, None, S(3, -110, -110), now)["state"] == "waiting for the line")
+b = m.work_wait(w, A, None, S(-1, 103, -115), now); ok("line appears: bid goes out at the limit", b["state"] == "resting" and b["rest"]["line"] == 1.5 and near(b["rest"]["p"], .526, .001) and b["seen_utc"] == "t0", b)
+L = {}
+ok("never listed: ends 30 min before the start", m.work_wait(dict(w), A, None, S(-1, 103, -115), ee.ts(A["start_utc"]) - timedelta(minutes=20))["state"] == "line never listed")
+B = dict(A, bet="Buffalo Bills -2.5 (-120)", sport="NFL", price=-120, price_after_fee=-120, game="Buffalo Bills @ Miami Dolphins")
+L = {-1.5: []}
+z = m.open_order(B, None, None, "t0"); ok("NFL, no hook value: still bids the better line at the alert price", z["state"] == "resting" and z["rest"]["line"] == -1.5 and near(z["rest"]["p"], m.prob(-120), .001), z)
+L = {}
 L = {1.5: [(.50, 40.0)]}
 m.work_rest(r, A, None, S(-1, 103, -115), now)
 ok("resting bid fills from offers, at the bid's own price", r["legs"][-1]["how"] == "rest" and near(r["legs"][-1]["p"], .526, .001) and r["left"] < .5, r["legs"])
