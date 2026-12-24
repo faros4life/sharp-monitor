@@ -15,8 +15,9 @@ Series:
       (incl. the opposing side) are recorded too, flagged governing=False (the 48-game definition, tracked separately).
   EXCHANGE MISPRICE - a SENT sharp alert priced at an exchange (Kalshi / Novig / ProphetX / Polymarket US), edge >= +2%
       vs Pinnacle fair, pricing bettable.
+LATE UNDER (Dec 24): new first qualifying Hard Rock Under with positive edge, Telegram only, paper only.
 PUSH (Dec 22, Peter via Muse): a NEW Exchange Misprice signal in the 4-12h bucket, seen within 30 min of firing, also goes
-to Telegram as a PAPER SIGNAL (this one channel only) and as a VALUE LAB email for Muse's relay. Other buckets: recorded only.
+to Telegram as a PAPER SIGNAL (Misprice) and as a VALUE LAB email for Muse's relay. Other buckets: recorded only.
 Output: private registry muse_transfers/exec_evidence.json (Muse's drop-box). Public log: counts only.
 """
 import json
@@ -224,14 +225,9 @@ def push_text(r):
             f"Manual only - the bot places nothing.")
 
 
-def push(r):
-    """Telegram (this ONE channel reopened by Peter, Dec 22 - TELEGRAM_OFF still silences every other sender) and a
-    VALUE LAB email for Muse's WhatsApp relay. Returns (telegram_ok, email_ok)."""
+def telegram_only(text):
     import os
-    import smtplib
     import urllib.request
-    from email.mime.text import MIMEText
-    text = push_text(r)
     tg = False
     tok, chat = (os.environ.get("TELEGRAM_BOT_TOKEN") or "").strip(), (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
     if tok and chat:
@@ -243,6 +239,70 @@ def push(r):
                 tg = resp.status == 200
         except Exception:
             tg = False
+    return tg
+
+
+# Peter, Dec 24: LATE UNDER is a separate paper notification, no lead bucket filter.
+LATE_UNDER_FROM = "2026-12-24T13:46:17Z"
+
+
+def late_under_notes(alerts, now):
+    import math
+    seen = set()
+    for a in sorted((x for x in alerts if isinstance(x, dict)), key=lambda x: str(x.get("alert_utc") or "")):
+        if a.get("kind") != "tot" or not a.get("game") or a.get("pricing_bettable") is not True or a.get("executable_book") is not True:
+            continue
+        at, start = ts(a.get("alert_utc")), ts(a.get("start_utc"))
+        if not at or not start or not at.tzinfo or not start.tzinfo or at >= start or at > now:
+            continue
+        # Match steam_paper.gm_key and claim BEFORE filtering venue, side or EV.
+        key = f"{a['game']}|{str(a['start_utc'])[:10]}|tot"
+        if key in seen:
+            continue
+        seen.add(key)
+        if (at < ts(LATE_UNDER_FROM) or now >= start or (now-at).total_seconds() > PUSH_MAX_LAG_S
+                or a.get("result") or a.get("book_key") != "hardrockbet"
+                or not str(a.get("bet") or "").lower().startswith("under ")):
+            continue
+        try:
+            edge, odds = float(a["edge_pct"]), float(a["price_after_fee"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if not (math.isfinite(edge) and edge > 0 and math.isfinite(odds) and abs(odds) >= 100):
+            continue
+        play = a["bet"].split(" (")[0]
+        yield key, (f"LATE UNDER - PAPER SIGNAL\n{a['game']}\nHard Rock: {play} @ {odds:+g} after fees\n"
+                    f"Model edge vs Pinnacle: {edge:+g}%\nStart: {start.astimezone(lm.ET):%a %b %d %I:%M %p ET}\n"
+                    f"Signal: {at.astimezone(lm.ET):%I:%M %p ET}. Availability unverified. No order placed.")
+
+
+def notify_late_unders(alerts, now, store, registry):
+    notes = dict(late_under_notes(alerts, now))
+    sent = store.setdefault("late_under_telegram", {})
+    ok = True
+    for key, note in notes.items():
+        if key in sent:
+            continue
+        # Reserve before sending so retries cannot replay a notification.
+        sent[key] = {"at": now.isoformat(), "delivered": None}
+        if not registry.put_json(OUT, store, message="reserve LATE UNDER paper notice"):
+            del sent[key]
+            return False
+        sent[key]["delivered"] = telegram_only(note)
+        print("LATE UNDER Telegram:", "sent" if sent[key]["delivered"] else "delivery failed")
+        ok = ok and sent[key]["delivered"]
+    print(f"LATE UNDER Telegram enabled: {len(notes)} recent qualifying fixture(s)")
+    return ok
+
+
+def push(r):
+    """Telegram (Misprice channel reopened by Peter, Dec 22 - TELEGRAM_OFF still silences every other sender) and a
+    VALUE LAB email for Muse's WhatsApp relay. Returns (telegram_ok, email_ok)."""
+    import os
+    import smtplib
+    from email.mime.text import MIMEText
+    text = push_text(r)
+    tg = telegram_only(text)
     em = False
     user = (os.environ.get("GMAIL_ADDRESS") or "").strip()
     pw = (os.environ.get("GMAIL_APP_PASSWORD") or "").replace(" ", "").strip()
@@ -289,6 +349,7 @@ def main():
             return 1
         store = {}
     recs = store.setdefault("records", {})
+    late_ok = notify_late_unders(alerts, now, store, registry)
     todo = select(alerts, now, recs)
     novig = None
     if todo:
@@ -325,7 +386,7 @@ def main():
         ser[r["series"]][1] += 1 if r.get("gettable_at_alert_price_on_pricing_venue") else 0
     print(f"exec-evidence: {len(todo)} new signal(s), {graded} newly graded; totals (recorded, gettable on pricing venue) "
           f"{ser}; write {'ok' if ok else 'FAILED'}")
-    return 0 if ok else 1
+    return 0 if ok and late_ok else 1
 
 
 if __name__ == "__main__":
