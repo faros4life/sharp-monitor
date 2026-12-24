@@ -6,8 +6,8 @@
    "best_price": 0.51,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.51,
-   "clv_cents": 0.0,
+   "close_price": 0.5,
+   "clv_cents": -1.0,
    "date": "2026-12-24",
    "dir": "DROP",
    "ex_stats": {
@@ -463,8 +463,8 @@
     "volume": 1122103.0
    },
    "ex_stats_close": {
-    "openInterest": 4487981.0,
-    "volume": 4996528.0
+    "openInterest": 4536498.0,
+    "volume": 5045045.0
    },
    "first_play": false,
    "game": "Dallas Mavericks @ Sacramento Kings",
@@ -606,8 +606,8 @@
     "volume": 1098929.0
    },
    "ex_stats_close": {
-    "openInterest": 1926319.0,
-    "volume": 2041640.0
+    "openInterest": 1970618.0,
+    "volume": 2085939.0
    },
    "first_play": false,
    "game": "Denver Nuggets @ Los Angeles Lakers",
@@ -694,8 +694,8 @@
    "best_price": 0.5,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.505,
-   "clv_cents": 0.5,
+   "close_price": 0.51,
+   "clv_cents": 1.0,
    "date": "2026-12-23",
    "dir": "RAISE",
    "ex_stats": {
@@ -703,8 +703,8 @@
     "volume": 966098.0
    },
    "ex_stats_close": {
-    "openInterest": 1926319.0,
-    "volume": 2041640.0
+    "openInterest": 1970618.0,
+    "volume": 2085939.0
    },
    "first_play": false,
    "game": "Denver Nuggets @ Los Angeles Lakers",
@@ -754,8 +754,8 @@
     "volume": 650108.0
    },
    "ex_stats_close": {
-    "openInterest": 4487981.0,
-    "volume": 4996528.0
+    "openInterest": 4536498.0,
+    "volume": 5045045.0
    },
    "first_play": false,
    "game": "Dallas Mavericks @ Sacramento Kings",
@@ -1143,6 +1143,7 @@
    "best_price": 0.515,
    "best_price_book": "novig",
    "book": "kalshi",
+   "close_frozen": true,
    "close_price": 0.51,
    "clv_cents": -1.0,
    "date": "2026-12-23",
@@ -1196,6 +1197,7 @@
    "best_price": 0.495,
    "best_price_book": "novig",
    "book": "kalshi",
+   "close_frozen": true,
    "close_price": 0.5,
    "clv_cents": 0.0,
    "date": "2026-12-23",
@@ -1346,8 +1348,8 @@
    "best_price": 0.49,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.5,
-   "clv_cents": 1.0,
+   "close_price": 0.505,
+   "clv_cents": 1.5,
    "date": "2026-12-24",
    "dir": "RAISE",
    "ex_stats": {
@@ -1944,6 +1946,7 @@
    "best_price": 0.5,
    "best_price_book": "novig",
    "book": "kalshi",
+   "close_frozen": true,
    "close_price": 0.45,
    "clv_cents": -5.0,
    "date": "2026-12-23",
@@ -3453,7 +3456,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 8,
+   "settle_tries": 9,
    "side": "UTSA",
    "side_label": "UTSA +10 (+10)",
    "side_raw": 0,
@@ -3500,7 +3503,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 8,
+   "settle_tries": 9,
    "side": "Air Force",
    "side_label": "Air Force -10 (-10)",
    "side_raw": 1,
@@ -3529,9 +3532,9 @@
     "volume_fp": 115615.92
    },
    "ex_stats_close": {
-    "open_interest_fp": 407746.31,
+    "open_interest_fp": 421166.26,
     "volume_24h_fp": 378888.42,
-    "volume_fp": 427475.20999999996
+    "volume_fp": 440937.30000000005
    },
    "first_play": false,
    "game": "Liberty vs New Mexico",
@@ -3674,9 +3677,9 @@
     "volume_fp": 46460.17
    },
    "ex_stats_close": {
-    "open_interest_fp": 107610.52,
+    "open_interest_fp": 114430.62,
     "volume_24h_fp": 132679.44,
-    "volume_fp": 138899.27
+    "volume_fp": 145719.37
    },
    "first_play": false,
    "game": "Liberty vs New Mexico: Spread",
@@ -3727,9 +3730,9 @@
     "volume_fp": 46460.17
    },
    "ex_stats_close": {
-    "open_interest_fp": 107610.52,
+    "open_interest_fp": 114430.62,
     "volume_24h_fp": 132679.44,
-    "volume_fp": 138899.27
+    "volume_fp": 145719.37
    },
    "first_play": false,
    "game": "Liberty vs New Mexico: Spread",
@@ -3949,7 +3952,7 @@
     "outcome_id": "01a2511d-6c04-7a62-85e0-76163b46fe55"
    },
    "result": null,
-   "settle_tries": 8,
+   "settle_tries": 9,
    "side": "UTSA",
    "side_label": "UTSA +9.5 (-9.5)",
    "side_raw": 0,
@@ -4004,7 +4007,7 @@
     "market_ticker": "KXNCAAFSPREAD-26DEC23UTSAAFA-AFA10"
    },
    "result": null,
-   "settle_tries": 8,
+   "settle_tries": 9,
    "side": "Air Force",
    "side_label": "Air Force wins by over 9.5 points",
    "side_raw": 1,
@@ -4151,7 +4154,7 @@
     "market_ticker": "KXNCAAFSPREAD-26DEC23UTSAAFA-AFA10"
    },
    "result": null,
-   "settle_tries": 8,
+   "settle_tries": 9,
    "side": "UTSA",
    "side_label": "NOT Air Force wins by over 9.5 points",
    "side_raw": 0,
@@ -4594,8 +4597,8 @@
    "best_price": 0.485,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.51,
-   "clv_cents": 2.5,
+   "close_price": 0.505,
+   "clv_cents": 2.0,
    "date": "2026-12-23",
    "dir": "DROP",
    "ex_stats": {
@@ -4746,8 +4749,8 @@
     "volume": 1541562.0
    },
    "ex_stats_close": {
-    "openInterest": 5840872.0,
-    "volume": 7503495.0
+    "openInterest": 5944618.0,
+    "volume": 7612841.0
    },
    "first_play": false,
    "game": "Liberty @ New Mexico",
@@ -4872,7 +4875,7 @@
     "outcome_id": "01a2511d-6c04-7a62-85e0-76069ecdfec9"
    },
    "result": null,
-   "settle_tries": 8,
+   "settle_tries": 9,
    "side": "AFA -9.5 (-9.5)",
    "side_label": "AFA -9.5 (-9.5)",
    "side_raw": null,
@@ -4924,7 +4927,7 @@
     "outcome_id": "01a2511d-6c03-70b3-ab21-cb6ccefcd117"
    },
    "result": null,
-   "settle_tries": 8,
+   "settle_tries": 9,
    "side": "AFA (0)",
    "side_label": "AFA (0)",
    "side_raw": null,
@@ -5669,7 +5672,7 @@
     "market_ticker": "KXNCAAFSPREAD-26DEC23UTSAAFA-AFA11"
    },
    "result": null,
-   "settle_tries": 8,
+   "settle_tries": 9,
    "side": "Air Force",
    "side_label": "Air Force wins by over 10.5 points",
    "side_raw": 1,
@@ -5780,8 +5783,8 @@
    "best_price": 0.5,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.51,
-   "clv_cents": 1.0,
+   "close_price": 0.5,
+   "clv_cents": 0.0,
    "date": "2026-12-24",
    "dir": "RAISE",
    "ex_stats": {
@@ -6488,8 +6491,8 @@
     "volume": 1100378.0
    },
    "ex_stats_close": {
-    "openInterest": 5840872.0,
-    "volume": 7503495.0
+    "openInterest": 5944618.0,
+    "volume": 7612841.0
    },
    "first_play": false,
    "game": "Liberty @ New Mexico",
@@ -6591,9 +6594,9 @@
     "volume_fp": 1158.03
    },
    "ex_stats_close": {
-    "open_interest_fp": 4547.59,
+    "open_interest_fp": 4554.59,
     "volume_24h_fp": 4723.02,
-    "volume_fp": 4723.02
+    "volume_fp": 4730.02
    },
    "first_play": false,
    "game": "Dallas vs Sacramento: Total Points",
@@ -6644,9 +6647,9 @@
     "volume_fp": 1158.03
    },
    "ex_stats_close": {
-    "open_interest_fp": 4547.59,
+    "open_interest_fp": 4554.59,
     "volume_24h_fp": 4723.02,
-    "volume_fp": 4723.02
+    "volume_fp": 4730.02
    },
    "first_play": false,
    "game": "Dallas vs Sacramento: Total Points",
@@ -6885,8 +6888,8 @@
     "volume": 660059.0
    },
    "ex_stats_close": {
-    "openInterest": 1232492.0,
-    "volume": 1377268.0
+    "openInterest": 1234335.0,
+    "volume": 1379111.0
    },
    "first_play": true,
    "game": "Houston Texans @ Philadelphia Eagles",
@@ -7113,7 +7116,7 @@
     "outcome_id": "01a2511d-6c04-7a62-85e0-76163b46fe55"
    },
    "result": null,
-   "settle_tries": 8,
+   "settle_tries": 9,
    "side": "UTSA",
    "side_label": "UTSA +9.5 (-9.5)",
    "side_raw": 0,
@@ -7163,7 +7166,7 @@
     "outcome_id": "01a2511d-6c04-7a62-85e0-793b2685604f"
    },
    "result": null,
-   "settle_tries": 8,
+   "settle_tries": 9,
    "side": "OVER",
    "side_label": "Over 54.5 (54.5)",
    "side_raw": "OVER",
@@ -7190,8 +7193,8 @@
     "volume": 2618777.0
    },
    "ex_stats_close": {
-    "openInterest": 2969786.0,
-    "volume": 3761912.0
+    "openInterest": 2975287.0,
+    "volume": 3767413.0
    },
    "first_play": true,
    "game": "Houston Texans @ Philadelphia Eagles",
@@ -7385,8 +7388,8 @@
    "best_price": 0.61,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.58,
-   "clv_cents": -3.0,
+   "close_price": 0.585,
+   "clv_cents": -2.5,
    "date": "2026-12-23",
    "dir": "DROP",
    "ex_stats": {
@@ -7394,8 +7397,8 @@
     "volume": 1525581.0
    },
    "ex_stats_close": {
-    "openInterest": 8245312.0,
-    "volume": 11506238.0
+    "openInterest": 8448317.0,
+    "volume": 11709243.0
    },
    "first_play": false,
    "game": "Liberty @ New Mexico",
@@ -7469,7 +7472,7 @@
     "outcome_id": "01a2511d-6c04-7a62-85e0-76069ecdfec9"
    },
    "result": null,
-   "settle_tries": 8,
+   "settle_tries": 9,
    "side": "AFA -9.5 (-9.5)",
    "side_label": "AFA -9.5 (-9.5)",
    "side_raw": null,
@@ -7647,6 +7650,7 @@
    "best_price": 0.5288,
    "best_price_book": "prophetx",
    "book": "kalshi",
+   "close_frozen": true,
    "close_price": 0.49,
    "clv_cents": -3.0,
    "date": "2026-12-23",
@@ -8247,6 +8251,7 @@
    "best_price": 0.4977,
    "best_price_book": "prophetx",
    "book": "kalshi",
+   "close_frozen": true,
    "close_price": 0.52,
    "clv_cents": 2.0,
    "date": "2026-12-23",
@@ -8300,6 +8305,7 @@
    "best_price": 0.5,
    "best_price_book": "novig",
    "book": "kalshi",
+   "close_frozen": true,
    "close_price": 0.53,
    "clv_cents": 3.0,
    "date": "2026-12-23",
@@ -8412,9 +8418,9 @@
     "volume_fp": 4424.51
    },
    "ex_stats_close": {
-    "open_interest_fp": 98286.64,
+    "open_interest_fp": 98564.4,
     "volume_24h_fp": 107219.52,
-    "volume_fp": 107219.52
+    "volume_fp": 107497.28
    },
    "first_play": false,
    "game": "Golden State vs Los Angeles C: Spread",
@@ -8465,9 +8471,9 @@
     "volume_fp": 4424.51
    },
    "ex_stats_close": {
-    "open_interest_fp": 98286.64,
+    "open_interest_fp": 98564.4,
     "volume_24h_fp": 107219.52,
-    "volume_fp": 107219.52
+    "volume_fp": 107497.28
    },
    "first_play": false,
    "game": "Golden State vs Los Angeles C: Spread",
@@ -8614,6 +8620,7 @@
    "best_price": 0.505,
    "best_price_book": "novig",
    "book": "kalshi",
+   "close_frozen": true,
    "close_price": 0.48,
    "clv_cents": -3.0,
    "date": "2026-12-23",
@@ -8667,6 +8674,7 @@
    "best_price": 0.49,
    "best_price_book": "novig",
    "book": "kalshi",
+   "close_frozen": true,
    "close_price": 0.44,
    "clv_cents": -5.0,
    "date": "2026-12-23",
@@ -8732,7 +8740,7 @@
    "ex_stats_close": {
     "open_interest_fp": 403745.87,
     "volume_24h_fp": 394808.12,
-    "volume_fp": 442670.24
+    "volume_fp": 443665.4
    },
    "first_play": true,
    "game": "Houston vs Philadelphia: Total Points",
@@ -8785,7 +8793,7 @@
    "ex_stats_close": {
     "open_interest_fp": 403745.87,
     "volume_24h_fp": 394808.12,
-    "volume_fp": 442670.24
+    "volume_fp": 443665.4
    },
    "first_play": true,
    "game": "Houston vs Philadelphia: Total Points",
@@ -8946,7 +8954,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 8,
+   "settle_tries": 9,
    "side": "Air Force",
    "side_label": "Air Force -10 (-10)",
    "side_raw": 1,
@@ -9192,7 +9200,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 8,
+   "settle_tries": 9,
    "side": "Air Force",
    "side_label": "Air Force",
    "side_raw": 1,
@@ -10033,6 +10041,7 @@
    "best_price": 0.49,
    "best_price_book": "novig",
    "book": "kalshi",
+   "close_frozen": true,
    "close_price": 0.42,
    "clv_cents": -6.0,
    "date": "2026-12-23",
@@ -12109,8 +12118,8 @@
    "best_price": 0.525,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.51,
-   "clv_cents": -1.5,
+   "close_price": 0.505,
+   "clv_cents": -2.0,
    "date": "2026-12-23",
    "dir": "RAISE",
    "ex_stats": {
@@ -12845,8 +12854,8 @@
    "best_price": 0.5196,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5327,
-   "clv_cents": 1.8,
+   "close_price": 0.537,
+   "clv_cents": 2.2,
    "date": "2026-12-24",
    "dir": "DROP",
    "ex_stats": null,
@@ -12891,8 +12900,8 @@
    "best_price": 0.495,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.4739,
-   "clv_cents": -2.6,
+   "close_price": 0.4717,
+   "clv_cents": -2.8,
    "date": "2026-12-24",
    "dir": "DROP",
    "ex_stats": null,
@@ -14647,8 +14656,8 @@
    "best_price": 0.605,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.58,
-   "clv_cents": -2.5,
+   "close_price": 0.585,
+   "clv_cents": -2.0,
    "date": "2026-12-23",
    "dir": "RAISE",
    "ex_stats": {
@@ -14656,8 +14665,8 @@
     "volume": 1436130.0
    },
    "ex_stats_close": {
-    "openInterest": 8245312.0,
-    "volume": 11506238.0
+    "openInterest": 8448317.0,
+    "volume": 11709243.0
    },
    "first_play": false,
    "game": "Liberty @ New Mexico",
@@ -14943,6 +14952,7 @@
    "best_price": 0.495,
    "best_price_book": "novig",
    "book": "kalshi",
+   "close_frozen": true,
    "close_price": 0.53,
    "clv_cents": 3.0,
    "date": "2026-12-23",
@@ -15564,7 +15574,7 @@
     "outcome_id": "01a2511d-6c03-70b3-ab21-cb7d014ad9e7"
    },
    "result": null,
-   "settle_tries": 8,
+   "settle_tries": 9,
    "side": "UTSA",
    "side_label": "UTSA (0)",
    "side_raw": 0,
@@ -16395,8 +16405,8 @@
    "best_price": 0.575,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.5413,
-   "clv_cents": -3.1,
+   "close_price": 0.5455,
+   "clv_cents": -2.7,
    "date": "2026-12-23",
    "dir": "DROP",
    "ex_stats": null,
@@ -16450,8 +16460,8 @@
     "volume": 480960.0
    },
    "ex_stats_close": {
-    "openInterest": 5840872.0,
-    "volume": 7503495.0
+    "openInterest": 5944618.0,
+    "volume": 7612841.0
    },
    "first_play": false,
    "game": "Liberty @ New Mexico",
@@ -16576,7 +16586,7 @@
     "outcome_id": "01a2511d-6c03-70b3-ab21-cb6ccefcd117"
    },
    "result": null,
-   "settle_tries": 8,
+   "settle_tries": 9,
    "side": "AFA (0)",
    "side_label": "AFA (0)",
    "side_raw": null,
@@ -17177,6 +17187,7 @@
    "best_price": 0.4928,
    "best_price_book": "prophetx",
    "book": "kalshi",
+   "close_frozen": true,
    "close_price": 0.5,
    "clv_cents": 1.0,
    "date": "2026-12-23",
@@ -17230,6 +17241,7 @@
    "best_price": 0.542,
    "best_price_book": "prophetx",
    "book": "kalshi",
+   "close_frozen": true,
    "close_price": 0.52,
    "clv_cents": -1.0,
    "date": "2026-12-23",
@@ -17293,9 +17305,9 @@
     "volume_fp": 34745.15
    },
    "ex_stats_close": {
-    "open_interest_fp": 407746.31,
+    "open_interest_fp": 421166.26,
     "volume_24h_fp": 378888.42,
-    "volume_fp": 427475.20999999996
+    "volume_fp": 440937.30000000005
    },
    "first_play": true,
    "game": "Liberty vs New Mexico",
@@ -17372,7 +17384,7 @@
     "market_ticker": "KXNCAAFGAME-26DEC23UTSAAFA-UTSA"
    },
    "result": null,
-   "settle_tries": 8,
+   "settle_tries": 9,
    "side": "UTSA",
    "side_label": "UTSA",
    "side_raw": 0,
@@ -17720,7 +17732,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 8,
+   "settle_tries": 9,
    "side": "UTSA",
    "side_label": "UTSA +8 (+8)",
    "side_raw": 0,
@@ -18184,8 +18196,8 @@
    "best_price": 0.515,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.4926,
-   "clv_cents": -2.4,
+   "close_price": 0.495,
+   "clv_cents": -2.2,
    "date": "2026-12-23",
    "dir": "RAISE",
    "ex_stats": null,
@@ -18485,8 +18497,8 @@
    "best_price": 0.435,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.4673,
-   "clv_cents": 3.2,
+   "close_price": 0.4608,
+   "clv_cents": 2.6,
    "date": "2026-12-23",
    "dir": "RAISE",
    "ex_stats": null,
@@ -18531,8 +18543,8 @@
    "best_price": 0.575,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.5413,
-   "clv_cents": -3.5,
+   "close_price": 0.5455,
+   "clv_cents": -3.1,
    "date": "2026-12-23",
    "dir": "RAISE",
    "ex_stats": null,
@@ -18679,9 +18691,9 @@
     "volume_fp": 13.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 2691.08,
+    "open_interest_fp": 2696.97,
     "volume_24h_fp": 3297.08,
-    "volume_fp": 3310.08
+    "volume_fp": 3315.97
    },
    "first_play": true,
    "game": "Denver vs Los Angeles L: Total Points",
@@ -18732,9 +18744,9 @@
     "volume_fp": 13.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 2691.08,
+    "open_interest_fp": 2696.97,
     "volume_24h_fp": 3297.08,
-    "volume_fp": 3310.08
+    "volume_fp": 3315.97
    },
    "first_play": true,
    "game": "Denver vs Los Angeles L: Total Points",
@@ -18775,6 +18787,7 @@
    "best_price": 0.8,
    "best_price_book": "novig",
    "book": "kalshi",
+   "close_frozen": true,
    "close_price": 0.83,
    "clv_cents": 3.0,
    "date": "2026-12-23",
@@ -19559,6 +19572,7 @@
    "best_price": 0.2033,
    "best_price_book": "prophetx",
    "book": "kalshi",
+   "close_frozen": true,
    "close_price": 0.18,
    "clv_cents": -3.0,
    "date": "2026-12-23",
@@ -20960,8 +20974,8 @@
     "volume": 91033.0
    },
    "ex_stats_close": {
-    "openInterest": 8406884.0,
-    "volume": 9848110.0
+    "openInterest": 8538715.0,
+    "volume": 9979941.0
    },
    "first_play": true,
    "game": "Denver Nuggets @ Los Angeles Lakers",
@@ -21002,8 +21016,8 @@
    "best_price": 0.555,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.545,
-   "clv_cents": -1.0,
+   "close_price": 0.54,
+   "clv_cents": -1.5,
    "date": "2026-12-23",
    "dir": "RAISE",
    "ex_stats": {
@@ -21011,8 +21025,8 @@
     "volume": 113008.0
    },
    "ex_stats_close": {
-    "openInterest": 4405120.0,
-    "volume": 6512465.0
+    "openInterest": 4443268.0,
+    "volume": 6604088.0
    },
    "first_play": true,
    "game": "Indiana Pacers @ Phoenix Suns",
@@ -21188,7 +21202,7 @@
     "outcome_id": "01a2511d-6c03-70b3-ab21-cb7d014ad9e7"
    },
    "result": null,
-   "settle_tries": 8,
+   "settle_tries": 9,
    "side": "UTSA",
    "side_label": "UTSA (0)",
    "side_raw": 0,
@@ -21719,7 +21733,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 8,
+   "settle_tries": 9,
    "side": "UTSA",
    "side_label": "UTSA +8.5 (+8.5)",
    "side_raw": 0,
@@ -22019,7 +22033,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 8,
+   "settle_tries": 9,
    "side": "OVER",
    "side_label": "over 52 (52)",
    "side_raw": "OVER",
@@ -22400,8 +22414,8 @@
    "best_price": 0.395,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.425,
-   "clv_cents": 3.0,
+   "close_price": 0.42,
+   "clv_cents": 2.5,
    "date": "2026-12-23",
    "dir": "DROP",
    "ex_stats": {
@@ -22409,8 +22423,8 @@
     "volume": 848442.0
    },
    "ex_stats_close": {
-    "openInterest": 8245312.0,
-    "volume": 11506238.0
+    "openInterest": 8448317.0,
+    "volume": 11709243.0
    },
    "first_play": true,
    "game": "Liberty @ New Mexico",
@@ -22948,8 +22962,8 @@
    "best_price": 0.4874,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.47,
-   "clv_cents": -2.0,
+   "close_price": 0.465,
+   "clv_cents": -2.5,
    "date": "2026-12-23",
    "dir": "RAISE",
    "ex_stats": {
@@ -22957,8 +22971,8 @@
     "volume": 108400.0
    },
    "ex_stats_close": {
-    "openInterest": 4405120.0,
-    "volume": 6512465.0
+    "openInterest": 4443268.0,
+    "volume": 6604088.0
    },
    "first_play": true,
    "game": "Indiana Pacers @ Phoenix Suns",
@@ -23649,7 +23663,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 8,
+   "settle_tries": 9,
    "side": "UTSA",
    "side_label": "UTSA +11 (+11)",
    "side_raw": 0,
@@ -23696,7 +23710,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 8,
+   "settle_tries": 9,
    "side": "Air Force",
    "side_label": "Air Force -11 (-11)",
    "side_raw": 1,
@@ -23942,7 +23956,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 8,
+   "settle_tries": 9,
    "side": "OVER",
    "side_label": "over 53 (53)",
    "side_raw": "OVER",
@@ -23990,7 +24004,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 8,
+   "settle_tries": 9,
    "side": "UNDER",
    "side_label": "under 53 (53)",
    "side_raw": "UNDER",
@@ -24037,7 +24051,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 8,
+   "settle_tries": 9,
    "side": "UTSA",
    "side_label": "UTSA +8 (+8)",
    "side_raw": 0,
@@ -24084,7 +24098,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 8,
+   "settle_tries": 9,
    "side": "Air Force",
    "side_label": "Air Force -8 (-8)",
    "side_raw": 1,
@@ -24635,8 +24649,8 @@
    "best_price": 0.505,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.4608,
-   "clv_cents": -6.3,
+   "close_price": 0.463,
+   "clv_cents": -6.1,
    "date": "2026-12-23",
    "dir": "RAISE",
    "ex_stats": null,
@@ -24981,8 +24995,8 @@
    "best_price": 0.395,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.425,
-   "clv_cents": 3.0,
+   "close_price": 0.42,
+   "clv_cents": 2.5,
    "date": "2026-12-23",
    "dir": "RAISE",
    "ex_stats": {
@@ -24990,8 +25004,8 @@
     "volume": 753405.0
    },
    "ex_stats_close": {
-    "openInterest": 8245312.0,
-    "volume": 11506238.0
+    "openInterest": 8448317.0,
+    "volume": 11709243.0
    },
    "first_play": true,
    "game": "Liberty @ New Mexico",
@@ -26953,8 +26967,8 @@
     "volume": 4613.0
    },
    "ex_stats_close": {
-    "openInterest": 8406884.0,
-    "volume": 9848110.0
+    "openInterest": 8538715.0,
+    "volume": 9979941.0
    },
    "first_play": true,
    "game": "Denver Nuggets @ Los Angeles Lakers",
@@ -26995,8 +27009,8 @@
    "best_price": 0.51,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.545,
-   "clv_cents": 3.5,
+   "close_price": 0.54,
+   "clv_cents": 3.0,
    "date": "2026-12-23",
    "dir": "DROP",
    "ex_stats": {
@@ -27004,8 +27018,8 @@
     "volume": 67163.0
    },
    "ex_stats_close": {
-    "openInterest": 4405120.0,
-    "volume": 6512465.0
+    "openInterest": 4443268.0,
+    "volume": 6604088.0
    },
    "first_play": true,
    "game": "Indiana Pacers @ Phoenix Suns",
@@ -28866,7 +28880,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 8,
+   "settle_tries": 9,
    "side": "Air Force",
    "side_label": "Air Force",
    "side_raw": 1,
@@ -29330,8 +29344,8 @@
    "best_price": 0.52,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.47,
-   "clv_cents": -5.0,
+   "close_price": 0.465,
+   "clv_cents": -5.5,
    "date": "2026-12-23",
    "dir": "DROP",
    "ex_stats": {
@@ -29339,8 +29353,8 @@
     "volume": 67113.0
    },
    "ex_stats_close": {
-    "openInterest": 4405120.0,
-    "volume": 6512465.0
+    "openInterest": 4443268.0,
+    "volume": 6604088.0
    },
    "first_play": true,
    "game": "Indiana Pacers @ Phoenix Suns",
@@ -29660,7 +29674,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 8,
+   "settle_tries": 9,
    "side": "UNDER",
    "side_label": "under 54.5 (54.5)",
    "side_raw": "UNDER",
@@ -29837,8 +29851,8 @@
     "volume": 4613.0
    },
    "ex_stats_close": {
-    "openInterest": 8406884.0,
-    "volume": 9848110.0
+    "openInterest": 8538715.0,
+    "volume": 9979941.0
    },
    "first_play": true,
    "game": "Denver Nuggets @ Los Angeles Lakers",
@@ -30716,8 +30730,8 @@
     "volume": 3157.0
    },
    "ex_stats_close": {
-    "openInterest": 8406884.0,
-    "volume": 9848110.0
+    "openInterest": 8538715.0,
+    "volume": 9979941.0
    },
    "first_play": true,
    "game": "Denver Nuggets @ Los Angeles Lakers",
