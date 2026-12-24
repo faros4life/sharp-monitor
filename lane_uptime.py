@@ -17,9 +17,9 @@ from zoneinfo import ZoneInfo
 import registry
 
 ET = ZoneInfo("America/New_York")
-LABEL = {"rules": "Lane 1", "board": "Board", "dogs": "DOGS", "12k": "12K", "bm1": "BM1", "r1": "R1", "ncs": "NCS"}
+LABEL = {"rules": "Lane 1", "board": "Board", "dogs": "DOGS", "12k": "12K", "bm1": "BM1", "r1": "R1", "ncs": "NCS", "misprice": "MISPRICE"}
 SWITCH = {"rules": "EXEC_RULES_LIVE", "board": "EXEC_BOARD_LIVE", "dogs": "EXEC_DOGS_LIVE", "12k": "EXEC_12K_LIVE",
-          "bm1": "EXEC_BM1_LIVE", "r1": "EXEC_R1_LIVE", "ncs": "EXEC_NCS_LIVE"}
+          "bm1": "EXEC_BM1_LIVE", "r1": "EXEC_R1_LIVE", "ncs": "EXEC_NCS_LIVE", "misprice": "EXEC_MISPRICE_LIVE"}
 OPEN_H, CLOSE_H = 9, 24
 
 

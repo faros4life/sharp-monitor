@@ -1,0 +1,53 @@
+name: misprice-live
+# Dec 24 (Peter: "ok turn it on make sure it works right" / "i want to make sure this is the only thing on"): the MISPRICE bot,
+# Novig only (misprice_live.py). SHIPS OFF: sends nothing until Peter sets EXEC_MISPRICE_LIVE and EXEC_LIVE to on. Woken the
+# moment a new alert is published (monitor_loop.sh), after every sharp-monitor run, and by a backup timer.
+on:
+  workflow_run:
+    workflows: [sharp-monitor]
+    types: [completed]
+  schedule:
+    - cron: "4-59/10 * * * *"
+  workflow_dispatch:
+    inputs:
+      check: {required: false, type: string, default: "0"}   # "1" = readiness check: reads everything, sends nothing
+concurrency:
+  group: misprice-live
+  cancel-in-progress: false      # never kill a pass that may be mid-order
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25          # the bot stops starting orders at 12 minutes; the rest is margin
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q cryptography
+      - name: MISPRICE bot (real money only when Peter's switches are on)
+        env:
+          EXEC_LIVE: ${{ vars.EXEC_LIVE }}
+          EXEC_MISPRICE_LIVE: ${{ vars.EXEC_MISPRICE_LIVE || 'off' }}
+          EXEC_MISPRICE_RESUME: ${{ vars.EXEC_MISPRICE_RESUME }}
+          EXEC_MISPRICE_DAILY_RISK: ${{ vars.EXEC_MISPRICE_DAILY_RISK || '2600' }}
+          EXEC_MISPRICE_MAX_PLAYS: ${{ vars.EXEC_MISPRICE_MAX_PLAYS || '10' }}
+          EXEC_NOVIG_SUBMIT: ${{ vars.EXEC_NOVIG_SUBMIT || 'off' }}
+          EXEC_UNIT_LEDGER: ${{ vars.EXEC_UNIT_LEDGER }}
+          EXEC_DAILY_STOP: ${{ vars.EXEC_DAILY_STOP || '3000' }}
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          NOVIG_DISPATCH_TOKEN: ${{ secrets.NOVIG_DISPATCH_TOKEN }}
+          NOVIG_READ_TOKEN: ${{ secrets.NOVIG_READ_TOKEN }}
+          NOVIG_READ_KEY_ID: ${{ secrets.NOVIG_READ_KEY_ID }}
+          NOVIG_READ_KEY_PEM: ${{ secrets.NOVIG_READ_KEY_PEM }}
+          NOVIG_TRADE_KEY_ID: ${{ secrets.NOVIG_TRADE_KEY_ID }}     # the ID only: the auto-place subaccount's positions
+          PROPHETX_TRADE_ACCESS_KEY: ${{ secrets.PROPHETX_TRADE_ACCESS_KEY }}   # the shared daily-stop check reads trades; this bot never orders there
+          PROPHETX_TRADE_SECRET_KEY: ${{ secrets.PROPHETX_TRADE_SECRET_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}                     # the STOP / GO switch
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CHECK: ${{ inputs.check }}
+        run: python -u misprice_live.py $([ "$CHECK" = "1" ] && echo --check)

@@ -1295,6 +1295,12 @@ R1_UNIT = 200.0   # Peter, 11 Nov: own $200 unit, Lane 1 stays at $300. Same to-
 R1_DAILY_RISK = float(os.environ.get("EXEC_R1_DAILY_RISK", "") or "2000")   # Nov 11 (Peter): 1500 -> 2000   # its own daily limit ON TOP of the global stop
 R1_MAX_PLAYS = int(os.environ.get("EXEC_R1_MAX_PLAYS", "") or "10")
 R1 = {"risk": 0.0, "keys": set(), "known": False}
+# Dec 24 (Peter: "size is to win 200 if - and risk 200 if +", "10 max plays"): the MISPRICE bot. Its orders are built and sent by
+# misprice_live.py (own workflow, Novig only), never by this file; the numbers live here with every other lane's.
+MISPRICE_LIVE = (os.environ.get("EXEC_MISPRICE_LIVE") or "off").strip().lower() == "on"   # money switch (repo variable; Peter flips it)
+MISPRICE_UNIT = 200.0
+MISPRICE_DAILY_RISK = float(os.environ.get("EXEC_MISPRICE_DAILY_RISK", "") or "2600")   # 10 plays at -130
+MISPRICE_MAX_PLAYS = int(os.environ.get("EXEC_MISPRICE_MAX_PLAYS", "") or "10")
 
 
 def r1_plays(now):
@@ -3261,7 +3267,7 @@ def dogs_plays(now):
 # opp_bet split a "12k|..." key into 5 fields, fail the len != 4 check and return False on every
 # comparison - both duplicate guards blind, which lane_strip's own note below calls "two vigs for a
 # guaranteed loss". A review proved exactly that before this entry existed.
-LANE_PREFIXES = ("rule|", "board|", "r1|", "lane2|", "ncs|", "dogs|", "12k|", "bm1|")   # every lane that stamps its own play_key
+LANE_PREFIXES = ("rule|", "board|", "r1|", "lane2|", "ncs|", "dogs|", "12k|", "bm1|", "misprice|")   # every lane that stamps its own play_key
 
 
 def lane_strip(k):
@@ -3437,10 +3443,11 @@ def unit_for(lane):
     else is Lane 1's unit."""
     l = str(lane or "")
     return (BOARD_UNIT if l == "board" else R1_UNIT if l == "r1" else NCS_UNIT if l == "ncs"
-            else DOGS_UNIT if l == "dogs" else K12_UNIT if l == "12k" else BM1_UNIT if l == "bm1" else LIVE_UNIT)
+            else DOGS_UNIT if l == "dogs" else K12_UNIT if l == "12k" else BM1_UNIT if l == "bm1"
+            else MISPRICE_UNIT if l == "misprice" else LIVE_UNIT)
 
 
-LANE_NAME = {"board": "BOARD V4", "r1": "R1", "lane2": "LANE 2", "rules": "LANE 1", "ncs": "NCS", "dogs": "DOGS", "12k": "12K", "bm1": "BM1"}
+LANE_NAME = {"board": "BOARD V4", "r1": "R1", "lane2": "LANE 2", "rules": "LANE 1", "ncs": "NCS", "dogs": "DOGS", "12k": "12K", "bm1": "BM1", "misprice": "MISPRICE"}
 
 # Nov 12 (Peter): "Remove suggestions to place held bot orders manually unless there is an explicit
 # safe handoff that prevents automated retries." The handoff EXISTS - a "Bets manual" note, which

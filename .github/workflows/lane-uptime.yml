@@ -35,4 +35,5 @@ jobs:
           EXEC_DOGS_LIVE: ${{ vars.EXEC_DOGS_LIVE || 'off' }}
           EXEC_12K_LIVE: ${{ vars.EXEC_12K_LIVE || 'off' }}
           EXEC_BM1_LIVE: ${{ vars.EXEC_BM1_LIVE || 'on' }}
+          EXEC_MISPRICE_LIVE: ${{ vars.EXEC_MISPRICE_LIVE || 'off' }}
         run: python -u lane_uptime.py

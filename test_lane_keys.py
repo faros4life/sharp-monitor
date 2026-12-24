@@ -37,6 +37,7 @@ print("1. EVERY lane that stamps a play_key is registered in LANE_PREFIXES")
 # this is the check that makes the defect un-repeatable: a new lane with an unregistered prefix
 # fails here instead of duplicating a live bet.
 used = sorted(set(re.findall(r'play_key\s*=\s*"([a-z0-9_]+)\|"', src)))
+used = sorted(set(used) | set(re.findall(r'^LANE, TAG = "([a-z0-9_]+)"', open(os.path.join(HERE, "misprice_live.py")).read(), re.M)))   # Dec 24: its own module
 print(f"     lanes found in the source: {used}")
 ck("at least the four known lanes are present", len(used) >= 4, True)
 for pre in used:

@@ -1,0 +1,197 @@
+"""Dec 24: the real-money MISPRICE bot end to end with a fake Novig, a fake home PC and an in-memory private store. The real pieces
+run: novig_place and its preflight, the one-unit guard (reserve / authorize / the runner's own claim / settle), the planner."""
+import copy, json, os, sys
+from datetime import datetime, timedelta, timezone
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); sys.path.insert(0, ROOT); os.chdir(ROOT)
+SW = ("EXEC_LIVE", "EXEC_MISPRICE_LIVE", "EXEC_NOVIG_SUBMIT", "EXEC_UNIT_LEDGER")
+for k in SW: os.environ[k] = "on"
+os.environ.update(NOVIG_DISPATCH_TOKEN="t", NOVIG_READ_TOKEN="t", REGISTRY_TOKEN="t", EXEC_DAILY_STOP="3000"); os.environ.pop("EXEC_ONLY_LANE", None); os.environ.pop("EXEC_MISPRICE_RESUME", None)
+import px_live, book_live, registry, misprice_live as m, misprice_paper as mp, exec_evidence as ee, review_unit_reservation as R, review_store_registry as RS, review_integration as RI
+f = 0
+def ok(n, c, x=""):
+    global f
+    f += not c; print(("ok   " if c else "FAIL ") + n, "" if c else x)
+near = lambda a, b, e=1.0: abs(a - b) < e
+DB, MSG, SENT, BOOK, W = {}, [], [], {}, {}
+def reset(**k):
+    DB.clear(); MSG.clear(); SENT.clear(); BOOK.clear(); W.clear()
+    DB.update(reg={"orders": [], "meta": {}, "manual": [], "unit_reservations": {"seeded": True, "legs": []}}, sha=1, files={"snapshot/novig_orders.json": {"orders": []}, "snapshot/novig_fills.json": {"complete": True, "fills": []}})
+    W.update(fill="offers", stop=None, positions=[], save=True, pc=True, resp=204, **k); px_live.OTHER["today"] = 0
+    m.T0 = m.time.time(); m.HOLD["on"] = False
+registry._fetch = lambda: (copy.deepcopy(DB["reg"]), DB["sha"])
+def put(d, sha):
+    if sha != DB["sha"]: return False
+    DB["reg"] = copy.deepcopy(d); DB["sha"] += 1; return True
+registry._put_with_sha = put
+registry.load = lambda: copy.deepcopy(DB["reg"])
+registry.read_json = lambda p, timeout=15: (copy.deepcopy(DB["files"][p]), None) if p in DB["files"] else (None, "http 404")
+def pj(p, o, message="", tries=3):
+    if not W["save"]: return False
+    DB["files"][p] = copy.deepcopy(o); return True
+registry.put_json = pj
+def rows(rs):
+    for r in rs:
+        DB["reg"]["orders"] = [x for x in DB["reg"]["orders"] if (x.get("client_id") or (x.get("live_rest") or {}).get("client_id")) != (r.get("client_id") or (r.get("live_rest") or {}).get("client_id"))] + [r]
+    DB["sha"] += 1; return True
+registry.put_rows = rows
+px_live.login = lambda: True; px_live.trades = lambda: []; px_live.ACCESS = px_live.SECRET = "x"; px_live.stop_state = lambda: (W["stop"], None)
+m.tg = lambda t: MSG.append(t) or True
+m.time.sleep = lambda s: None; R._cas_pause = lambda *a, **k: None; m.WAIT_ROW_S = 0
+m.ex.novig_positions = lambda: W["positions"]
+m.catalog = lambda now, last: ({"e": {}}, {"e": [{"marketId": "mk"}]})
+m.look = lambda a, line, novig: ({"offers": sorted(BOOK[line]), "oid": f"o{line}", "mid": "mk"} if line in BOOK else None)
+def gh(method, url, body=None, tok=None):
+    if "order-status" in url: return 204, {}
+    if W["resp"] == "err": raise OSError("x")
+    i = body["inputs"]; SENT.append(i); rec = {"client_id": i["client_id"], "play_key": i["play_key"], "price": i["price"], "qty": i["qty"], "tif": i["tif"], "ttl_ms": i["ttl_ms"], "placed_utc": m.iso(NOW), "order_id": "n" + i["client_id"][:6]}
+    if W["pc"]:
+        c, q = float(i["price"]), int(i["qty"])
+        leg = R.claim_dispatched(RS.RegistryStore(registry), RI.key_from_registry(i["play_key"]), q * c / 100, "novig", i["client_id"])
+        L = float(i["outcome_id"][1:]) if i["outcome_id"] != "oNone" else None
+        cost = got = 0
+        for p, d in sorted(BOOK.get(L, [])):
+            if p <= c + 1e-9: t = min(q - got, int(d * 100 / p)); got += t; cost += t * p / 100
+        if W.get("pcsays"):
+            rec.update(status=W["pcsays"], order_id=None, error="limits", filled_qty=0 if W["pcsays"] == "refused" else None, fill_read=W["pcsays"] == "refused"); DB["files"]["snapshot/novig_orders.json"]["orders"].append(rec); return 204, {}
+        rec.update(ledger_leg=leg, status="FILLED" if got >= q else "OPEN", filled_qty=got, fill_read=True, filled_cost=round(cost, 2))
+        DB["files"]["snapshot/novig_orders.json"]["orders"].append(rec)
+    return 204, {}
+book_live._gh = gh
+G = "Oklahoma City Thunder @ New Orleans Pelicans"
+NOW = datetime.now(timezone.utc).replace(microsecond=0)
+def al(bet="Under 220.5 (-111)", pr=-111, kind="tot", book="novig", game=G, sport="NBA", h=6, ago=2):
+    return {"alert_utc": m.iso(NOW - timedelta(minutes=ago)), "start_utc": m.iso(NOW + timedelta(hours=h)), "game": game, "bet": bet, "sport": sport, "kind": kind,
+            "book_key": book, "price": pr, "price_after_fee": pr, "edge_pct": 4.0, "sent_to_phone": True, "pricing_bettable": True}
+EDGE = {"v": 0.04}; mp.pin_edge = lambda *a: EDGE["v"]
+REAL = m.json.load
+class Clock(datetime):
+    @classmethod
+    def now(cls, tz=None): return NOW
+m.datetime = Clock
+class F: pass
+FIN = {}; F.result_named = staticmethod(lambda *a: FIN.get("r")); sys.modules["finals"] = F
+m.fresh_screen = lambda now: W.get("screen")
+def run(alerts=()):
+    m.json.load = lambda fh: {"alerts": list(alerts)}
+    try: return m.main()
+    finally: m.json.load = REAL
+P = lambda: list((DB["files"].get(m.OUT) or {"plays": {}})["plays"].values())
+legs = lambda: DB["reg"]["unit_reservations"]["legs"]
+def end(status="CANCELED"):
+    for o in DB["files"]["snapshot/novig_orders.json"]["orders"]:
+        if o["status"] == "OPEN": o["status"] = status
+def later(mins):
+    global NOW
+    NOW += timedelta(minutes=mins)
+
+# 1 switches and lock
+for k in SW:
+    reset(); BOOK[220.5] = [(.5, 9999)]; os.environ[k] = "off"; was = (book_live.NOVIG_SUBMIT, px_live.LIVE)
+    ok(f"{k} off: nothing sent, nothing said", run([al()]) == 0 and not SENT and not MSG); os.environ[k] = "on"
+reset(); BOOK[220.5] = [(.5, 9999)]; lk = m.ex.only_lane; m.ex.only_lane = lambda: "none"; run([al()]); ok("lock file missing: nothing sent", not SENT and not MSG); m.ex.only_lane = lk
+os.environ["EXEC_LIVE"] = "off"; px_live.LIVE = False; w0 = m.why_off; m.why_off = lambda: None; run([al()])
+ok("even past our own switch check, novig_place refuses with EXEC_LIVE off", not SENT and "BOT DID NOT BET" in MSG[-1] and "live is off" in MSG[-1], MSG); m.why_off = w0; os.environ["EXEC_LIVE"] = "on"; px_live.LIVE = True
+
+# 2 full take
+reset(); BOOK[220.5] = [(.5, 9999)]; run([al()])
+q = SENT[0]; ok("one order: win $200 at -111's own Novig price, never worse", len(SENT) == 1 and q["price"] == "0.525" and near(int(q["qty"]) * .525 / 100, 221) and near(int(q["qty"]) * .475 / 100, 200) and q["tif"] == "GTT" and int(q["ttl_ms"]) == 600000, q)
+ok("message: BOT HAS IT, price and size", "BOT HAS IT" in MSG[0] and "52.5%" in MSG[0] and "$221 to win $200" in MSG[0], MSG)
+later(5); run([al(ago=7)]); ok("filled: told once, FILL first", len(MSG) == 2 and MSG[1].startswith("[MISPRICE] FILLED $21") and "50.0%" in MSG[1] and len(SENT) == 1, MSG)
+later(5); run([al(ago=12)]); ok("the same signal is never bet or told twice", len(SENT) == 1 and len(MSG) == 2 and P()[0]["state"] == "filled", (MSG, P()))
+ok("the one-unit ledger ends with one settled leg", len(legs()) == 1 and legs()[0].get("terminal_verified") is True, legs())
+ok("an order row is on file for Muse and the tracker", DB["reg"]["orders"][0]["source"] == "misprice" and DB["reg"]["orders"][0]["live_rest"]["status"] == "placed")
+
+# 3 partial, rest, pull, re-post, end
+reset(); BOOK[220.5] = [(.525, 100)]; NOW = datetime.now(timezone.utc).replace(microsecond=0); a = al(); run([a]); later(5); run([a])
+ok("part fill told, bid still working, nothing doubled", len(SENT) == 1 and "FILLED $100" in MSG[1] and "still open" in MSG[1], MSG)
+BOOK[220.5] = []; end(); later(6); EDGE["v"] = .01; run([]); ok("edge under 2%: bid not put back", len(SENT) == 1 and P()[0]["state"] == "bidding", P())
+EDGE["v"] = None; run([]); ok("Pinnacle unreadable: bid not put back", len(SENT) == 1)
+EDGE["v"] = .03; later(5); run([]); r2 = SENT[-1]; ok("edge back: only the balance is re-bid", len(SENT) == 2 and near(int(r2["qty"]) * .525 / 100, 121, 1.5), r2)
+tot = sum(int(x["qty"]) for x in SENT) * .525 / 100
+ok("three quiet runs with the bid up: no new order", [run([]) for _ in range(3)] == [0, 0, 0] and len(SENT) == 2)
+end(); NOW = ee.ts(a["start_utc"]) - timedelta(minutes=32); run([]); ok("inside the last 35 minutes: no new bid, one closing message", len(SENT) == 2 and "DONE - $100 filled" in MSG[-1], MSG[-1])
+n = len(MSG); run([]); ok("closed: silent afterwards", len(MSG) == n)
+
+# 4 hook
+NOW = datetime.now(timezone.utc).replace(microsecond=0)
+reset(); BOOK[221.5] = [(.53, 60)]; run([al()]); q = SENT[0]
+ok("alert line not listed: the bid is on the better line, dearer but never past -130", q["outcome_id"] == "o221.5" and .525 <= float(q["price"]) <= .565 and "Under 221.5" in MSG[0], (q, MSG))
+reset(); BOOK[220.5] = [(.525, 50)]; BOOK[221.5] = [(.53, 60)]; run([al()])
+u = sum(m.share_of(int(x["qty"]) / 100, float(x["price"])) for x in SENT)
+ok("alert line thin: takes the hook's offer too, and all orders together are one unit or less", [x["outcome_id"] for x in SENT] == ["o221.5", "o220.5"] and .97 < u <= 1 + 1e-9 and "BOT HAS IT" in MSG[-1], (u, SENT, MSG))
+reset(); BOOK[7.5 - 1] = []; run([al("Under 6 (+104)", 104, game="Boston Bruins @ New York Islanders", sport="NHL", book="prophetx")]); q = SENT[0]
+ok("whole-number alert: goes to 6.5; plus price or its hook sized to the rule", q["outcome_id"] == "o6.5" and abs(m.share_of(int(q["qty"]) / 100, float(q["price"])) - 1) < .01, q)
+ok("every price sent is on Novig's grid", all(abs(float(x["price"]) / .005 - round(float(x["price"]) / .005)) < 1e-6 for x in SENT))
+ok("a ProphetX price goes DOWN to the grid (52.6% -> 52.5%)", m.alert_limit({"book_key": "prophetx"}, .5261) == .525 and m.alert_limit({"book_key": "prophetx"}, .5249) == .52)
+
+# 5 not listed: wait, then bid; or Hard Rock
+reset(); run([al()]); ok("not on Novig: BOT IS WAITING, once", len(MSG) == 1 and "WAITING" in MSG[0] and not SENT, MSG)
+later(40); run([]); BOOK[220.5] = []; run([]); ok("line appears 40 minutes later: the bid goes out", len(SENT) == 1 and "BOT HAS IT" in MSG[-1] and len(MSG) == 2, MSG)
+NOW = datetime.now(timezone.utc).replace(microsecond=0)
+hr = mp.hard_rock; mp.hard_rock = lambda *a: {"line": 220.5, "price": -110}
+reset(); run([al()]); BOOK[220.5] = []; run([]); ok("not on Novig, Hard Rock has it: PLAY MANUAL and the bot stays out for good", len(MSG) == 1 and "PLAY MANUAL - HARD ROCK has 220.5 (-110)" in MSG[0] and not SENT, MSG); mp.hard_rock = hr
+
+# 6 refusals, each told once
+def refused(name, text, alerts=None, book=True, **w):
+    reset(); W.update(w)
+    if book: BOOK[220.5] = [(.5, 999)]
+    if "manual" in w: DB["reg"]["manual"] = w["manual"]
+    run(alerts or [al()]); k = len(MSG); run(alerts or [al()])
+    ok(name, not SENT and k == len(MSG) == 1 and text in MSG[0], (SENT, MSG))
+refused("he already has a Novig position", "already have a Novig bet", positions=[{"marketId": "mk", "qty": 5000}])
+refused("he logged the game by hand", "already logged", manual=[{"game": G, "bet": "Over 220.5"}])
+refused("positions unreadable: fails closed", "could not be read", positions=None)
+refused("STOP is on", "USER STOP", stop="STOP")
+refused("STOP switch unreadable", "fail closed", stop="UNKNOWN")
+refused("worse than -130", "worse than -130", [al("Under 220.5 (-140)", -140)])
+reset(); BOOK[220.5] = [(.5, 999)]; DB["reg"]["unit_reservations"] = {"legs": []}; run([al()]); ok("one-unit guard not seeded: not sent", not SENT and "one-unit guard" in MSG[0], MSG)
+reset(); BOOK[220.5] = [(.5, 999)]; BOOK[1.5] = [(.5, 999)]; run([al(), al("Oklahoma City Thunder +1.5 (-111)", kind="spr", ago=1)]); ok("second signal on the same game: not bet, told", len(SENT) == 1 and any("already on this game" in x for x in MSG), MSG)
+ok("no PLAY MANUAL prompt on a game the bot is on", not any("PLAY MANUAL" in x for x in MSG), MSG)
+reset(); BOOK[220.5] = [(.5, 999)]; T = "Hawks Celtics Nets Hornets Bulls Cavaliers Mavericks Nuggets Pistons Warriors Rockets Pacers".split()
+run([al(game=f"{t} @ Miami Heat", ago=1) for t in T]); ok("10 plays a day, the 11th and 12th refused", len(SENT) == 10 and sum("10 plays already" in x for x in MSG) == 2, (len(SENT), [x[:60] for x in MSG]))
+ok("the day's money stays inside $2,600", m.day({"plays": {str(i): p for i, p in enumerate(P())}}, NOW)[1] <= 2600)
+reset(); BOOK[220.5] = [(.5, 999)]
+for x in (al(ago=45), al(h=3), al(h=13), dict(al(), edge_pct=1.5), dict(al(), sent_to_phone=False), dict(al(), book_key="hardrockbet")): run([x])
+ok("old, outside 4-12h, under 2%, not sent to the phone, not an exchange: ignored", not SENT and not MSG)
+
+# 7 unknowns: frozen, told once, never resent
+reset(); BOOK[220.5] = [(.5, 999)]; W["resp"] = "err"; run([al()]); W["resp"] = 204; run([]); run([])
+ok("GitHub's answer unclear: CHECK NOVIG once, nothing resent", not SENT and len(MSG) == 1 and "CHECK NOVIG" in MSG[0] and P()[0]["state"] == "frozen", (MSG, P()))
+reset(); BOOK[220.5] = [(.5, 999)]; W["pc"] = False; run([al()]); later(10); run([]); ok("home PC silent: says so, no second order while waiting", len(SENT) == 1 and "BOT SENT IT - your home PC has not confirmed" in MSG[0], MSG)
+run([al(game="Utah Jazz @ Miami Heat", ago=1)]); ok("home PC silent: a new signal is refused, not queued behind it", len(SENT) == 1 and "home PC is not answering" in MSG[-1] and "PLAY MANUAL" in MSG[-1], MSG)
+later(30); run([]); run([]); ok("home PC never answers: frozen and told once", len(SENT) == 1 and sum("CHECK NOVIG" in x for x in MSG) == 1, MSG)
+NOW = datetime.now(timezone.utc).replace(microsecond=0)
+reset(); BOOK[220.5] = [(.5, 999)]; W["save"] = False; rc = run([al()]); ok("store not writable: nothing sent, told", rc == 1 and not SENT and "could not be saved" in MSG[0], MSG)
+reset(); BOOK[220.5] = [(.5, 999)]; s0 = m.save; c = {"n": 0}
+def s1(st): c["n"] += 1; return c["n"] != 2 and s0(st)
+m.save = s1; run([al()]); m.save = s0; ok("record fails right before sending: not sent", not SENT, SENT)
+reset(); BOOK[220.5] = []; a = al(); run([a]); end(); later(11); W["positions"] = [{"marketId": "mk", "qty": 20000}]; run([]); ok("he bets it by hand meanwhile: the bot stops bidding", len(SENT) == 1 and "Stopped bidding" in MSG[-1], MSG)
+
+reset(); BOOK[220.5] = [(.5, 999)]; W["pcsays"] = "refused"; run([al()]); run([al()]); ok("home PC refuses the order: told to play it manual, not resent", len(SENT) == 1 and len(MSG) == 1 and "home PC refused" in MSG[0] and "PLAY MANUAL" in MSG[0], MSG)
+reset(); BOOK[220.5] = [(.5, 999)]; W["pcsays"] = "UNKNOWN"; run([al()]); run([al()]); ok("Novig's answer unclear on the PC: CHECK NOVIG at once, frozen", len(SENT) == 1 and len(MSG) == 1 and "CHECK NOVIG" in MSG[0], MSG)
+
+# 8 grading and the loss pause
+def bets(k, r):
+    global NOW
+    NOW = datetime.now(timezone.utc).replace(microsecond=0); FIN["r"] = None
+    run([al(game=f"{t} @ Miami Heat", ago=1) for t in T[:k]]); later(5); run([]); later(60 * 10); FIN["r"] = r; run([])
+reset(); BOOK[220.5] = [(.525, 9999)]; bets(5, "L"); st = DB["files"][m.OUT]
+ok("five losses: paused itself past -$1,000, told once", st.get("paused_at") and sum("PAUSED ITSELF" in x for x in MSG) == 1 and near(sum(p["profit"] for p in P()), -5 * 221, 5), (MSG[-2:], [p.get("profit") for p in P()]))
+n = len(SENT); run([al(game="Orlando Magic @ Miami Heat", ago=1)]); ok("paused: next signal refused with the reason", len(SENT) == n and "loss pause" in MSG[-1], MSG[-1])
+os.environ["EXEC_MISPRICE_RESUME"] = m.et_day(NOW - timedelta(days=1)); run([]); ok("an old date does not restart it", DB["files"][m.OUT].get("paused_at"))
+os.environ["EXEC_MISPRICE_RESUME"] = m.et_day(NOW); run([al(game="Utah Jazz @ Miami Heat", ago=1)]); ok("his date restarts it, count from zero", len(SENT) == n + 1 and any("BACK ON" in x for x in MSG), MSG[-3:]); os.environ.pop("EXEC_MISPRICE_RESUME")
+reset(); BOOK[220.5] = [(.525, 9999)]; bets(1, "W"); ok("a win at 52.5% pays $200", near(P()[0]["profit"], 200, 1), P()[0].get("profit"))
+
+# 9 turned off with a bid out: still followed, nothing new
+NOW = datetime.now(timezone.utc).replace(microsecond=0)
+reset(); BOOK[220.5] = [(.525, 100)]; a = al(); run([a]); os.environ["EXEC_MISPRICE_LIVE"] = "off"; later(5); end(); run([]); later(30); run([al(ago=1, game="Utah Jazz @ Miami Heat")])
+ok("switched off: the fill is still told, no new order", len(SENT) == 1 and any("FILLED $100" in x for x in MSG), MSG); os.environ["EXEC_MISPRICE_LIVE"] = "on"
+
+# 10 the alert's wording
+rec = {"lead_bucket": "4-12h", "bet": "Under 220.5 (-111)", "pricing_venue": "novig", "alert_price": -111, "alert_price_after_fee": -111, "edge_pct": 4, "game": G, "sport": "NBA", "lead_h": 6.0,
+       "start_utc": al()["start_utc"], "bot_lines": ["Size: x", "PLAY MANUAL - HARD ROCK has 220.5 (-110)"]}
+t = ee.push_text(rec); ok("bot on: the alert says wait, no manual line", "WAIT FOR THE BOT" in t and "PLAY MANUAL - HARD" not in t and "Do not bet it yet" in t, t)
+os.environ["EXEC_MISPRICE_LIVE"] = "off"; t = ee.push_text(rec); ok("bot off: the alert is what it was", "- PAPER" in t and "PLAY MANUAL - HARD" in t and t.endswith("the bot places nothing."), t)
+src = {p for p in os.listdir(".") if p.endswith(".py") and not p.startswith("test_") and p != "book_live.py" and "novig_place(" in open(p, encoding="utf-8").read()}
+print("callers of novig_place:", sorted(src))
+print("sample messages:\n" + "\n---\n".join(MSG[-2:])); print(f"{f} failed"); sys.exit(1 if f else 0)

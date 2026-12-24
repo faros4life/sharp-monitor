@@ -1,0 +1,733 @@
+#!/usr/bin/env python3
+"""MISPRICE BOT - REAL MONEY (Dec 24, 2026). Peter: "make mispri[c]e bot take offer and what ever is not filled will rest on
+novig; if the line is not there we add or - the hook in our favor and adjust the price to alert conver[s]ion"; "if hr to tell me
+to play it manual"; "size is to win 200 if - and risk 200 if +"; "make sure it places [a] bid if the line is not there";
+"10 max plays"; "ok turn it on make sure it works right"; "i want to make sure this is the only thing on".
+
+SHIPS OFF. An order goes out only when ALL are on: EXEC_LIVE, EXEC_MISPRICE_LIVE, EXEC_NOVIG_SUBMIT, EXEC_UNIT_LEDGER (repo
+variables; Peter flips them) AND LIVE_ONLY_LANE names misprice. The rules are the paper bot's (misprice_paper.py): same signal,
+same hook lines and prices, same size. What is different with real money:
+  venue     Novig only, sent through book_live.novig_place: STOP switch, daily stop, $415 order cap and home PC, unchanged
+  price     snapped to Novig's half-point grid, never worse than the alert price; nothing past -130
+  bids      10 minutes each, re-posted while Pinnacle's edge is still 2%+; Novig bids cannot be cancelled from here, so
+            "pulled" = not re-posted. Last bid ends 30 minutes before the start.
+  one game  one bet per game; a game Peter already holds on Novig or logged by hand is left alone, before and during
+  limits    10 plays a day, $2,600 a day, off after -$1,000 of graded losses until EXEC_MISPRICE_RESUME=<date> is set
+  unknown   an order whose fate cannot be read freezes that game and tells Peter - never sent again
+  no doubles  the play is written to the private store BEFORE it is sent; if that write fails nothing is sent
+Every signal ends in one Telegram: BOT HAS IT, or BOT DID NOT BET with the reason. Public log: counts only."""
+import json
+import os
+import re
+import sys
+import time
+import uuid
+from datetime import datetime, timedelta, timezone
+
+import book_check as bc
+import book_live
+import exec_evidence as ee
+import executor as ex
+import liquidity_monitor as lm
+import misprice_paper as mp
+import novig_reconcile as nvr
+import px_live
+import registry
+
+LANE, TAG = "misprice", "[MISPRICE]"
+OUT, COPY = "registry/misprice_live.json", "muse_transfers/misprice_live.json"
+UNIT, MAX_PLAYS, DAILY_RISK, LOSS_PAUSE = ex.MISPRICE_UNIT, ex.MISPRICE_MAX_PLAYS, ex.MISPRICE_DAILY_RISK, -1000.0
+CAP_P, GRID, MIN_EDGE, STOP_MIN = 0.565, 0.005, 0.02, 30     # -130 = 56.52%: the highest grid price not worse than it
+BID_MS, HOOK_MS, MIN_MS = 600000, 300000, 300000
+MIN_USD, MIN_HOOK_USD = 5.0, 10.0
+RUN_BUDGET_S, WAIT_ROW_S = 720, 110
+T0 = time.time()
+HOLD = {"on": False}      # an order is not on the home PC's record yet: another dispatch could push it out of GitHub's one-job queue
+KEEP = ("alert_utc", "game", "bet", "sport", "start_utc", "kind", "book_key", "price", "price_after_fee", "edge_pct")
+OPEN = ("waiting", "bidding")
+
+
+def on(name):
+    return (os.environ.get(name) or "").strip().lower() == "on"
+
+
+def why_off():
+    """None when real orders may go out; else the first reason they may not."""
+    if ex.only_lane() != LANE:
+        return "the lock file does not name misprice"
+    for v in ("EXEC_LIVE", "EXEC_MISPRICE_LIVE", "EXEC_NOVIG_SUBMIT", "EXEC_UNIT_LEDGER"):
+        if not on(v):
+            return f"{v} is not on"
+    return None
+
+
+def iso(t):
+    return t.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def et_day(t):
+    return t.astimezone(lm.ET).date().isoformat()
+
+
+tg = ee.telegram_only      # this lane's own messages; TELEGRAM_OFF still silences every other sender
+
+
+# ------------------------------------------------------------------------------------------------- price and size
+def snap(p):
+    return round(int(p / GRID + 1e-6) * GRID, 3)
+
+
+def alert_limit(a, p):
+    """The alert price on Novig's grid. A NOVIG alert's own price is on the grid already (52.5% shows as -111): that same price
+    is used. Any other venue's price goes DOWN to the grid. Never a worse price than the alert."""
+    if a.get("book_key") == "novig":
+        g = round(round(p / GRID) * GRID, 3)
+        if 1 / g >= 1 / p - ee.PRICE_TOL:
+            return g
+    return snap(p)
+
+
+def limits(a):
+    """(market, side, [(line, limit, name)]) - the paper bot's lines at prices Novig accepts."""
+    mt, sd, opts = mp.options(a)
+    return mt, sd, [(ln, alert_limit(a, p) if i == 0 else min(snap(p), CAP_P), nm) for i, (ln, p, nm) in enumerate(opts)]
+
+
+def count_for(share, p):
+    """Whole $1 payouts for this share of the unit at price p, rounded DOWN."""
+    return int(share * mp.risk_full(p) / p + 1e-9)
+
+
+def share_of(count, p):
+    return count * p / mp.risk_full(p)
+
+
+def look(a, line, novig):
+    """Novig's market at exactly this line: offers to us, best first, and the ids. None = not listed / unreadable."""
+    try:
+        r = bc.check_alert(dict(a, bet=mp.text_at(a, line)), *novig)
+    except Exception:
+        return None
+    if r.get("status") != "ok" or not r.get("exact_line") or not r.get("outcome_id"):
+        return None
+    return {"offers": sorted((float(x["price"]), float(x["dollars"])) for x in r.get("buy_levels") or []),
+            "oid": r["outcome_id"], "mid": r.get("market_id")}
+
+
+def offered(m, limit, want):
+    """Share of the unit offered at the limit or better, up to `want`."""
+    s = 0.0
+    for p, d in m["offers"]:
+        if p > limit + 1e-6 or s >= want:
+            break
+        s += d / mp.risk_full(p)
+    return min(s, want)
+
+
+def plan(lims, seen, left):
+    """Orders for one round, sizes adding to `left` or less: hook offers first (what the first listed line cannot fill now), then
+    ONE order on the first listed line for all the rest - it takes every offer at the limit and rests the balance."""
+    listed = [(ln, p, nm, seen[ln]) for ln, p, nm in lims if seen.get(ln)]
+    if not listed:
+        return []
+    out, (hl, hp, hn, hm) = [], listed[0]
+    need = left - offered(hm, hp, left)
+    for ln, p, nm, m in listed[1:]:
+        c = count_for(offered(m, p, need), p) if need > 1e-6 else 0
+        if c * p >= MIN_HOOK_USD:
+            out.append({"line": ln, "p": p, "hook": nm, "count": c, "oid": m["oid"], "ms": HOOK_MS})
+            need -= share_of(c, p)
+            left -= share_of(c, p)
+    c = count_for(left, hp)
+    if c * hp >= MIN_USD:
+        out.append({"line": hl, "p": hp, "hook": hn, "count": c, "oid": hm["oid"], "ms": BID_MS})
+    return out
+
+
+# ------------------------------------------------------------------------------------------------- the play's own numbers
+def used(play):
+    """Share of the unit spoken for: fills, plus the whole of any order not proven ended."""
+    s = 0.0
+    for o in play["orders"]:
+        full = share_of(o["count"], o["p"])
+        s += full * (o["filled_qty"] / (o["count"] * 100.0)) if o.get("ended") else full
+    return s
+
+
+def filled_usd(play):
+    return sum(o.get("filled_usd") or 0 for o in play["orders"])
+
+
+def at_risk(play):
+    return sum((o.get("filled_usd") or 0) if o.get("ended") else o["count"] * o["p"] for o in play["orders"])
+
+
+def bet_at(a, line):
+    return mp.text_at(a, line).split(" (")[0]
+
+
+def when(a):
+    return f"{a['game']} ({a['sport']}) - {ee.ts(a['start_utc']).astimezone(lm.ET):%a %-I:%M %p ET}"
+
+
+def pct(p):
+    return f"{100 * p:.1f}% ({mp.am(p):+d})"
+
+
+# ------------------------------------------------------------------------------------------------- reads
+def fresh_screen(now):
+    try:
+        s = json.load(open("odds_screen.json"))
+        return s if now - ee.ts(s["updated_utc"]) <= timedelta(minutes=20) else None
+    except Exception:
+        return None
+
+
+def catalog(now, last):
+    evs, mks = bc.novig_catalog(int(now.timestamp() * 1000), int(last.timestamp() * 1000) + 6 * 3600 * 1000)
+    m = {}
+    for x in mks:
+        m.setdefault(x.get("eventId"), []).append(x)
+    ee.name_novig_sides(evs, m)
+    return {e["eventId"]: e for e in evs}, m
+
+
+def same_game(g, a):
+    """Is the game text `g` this alert's game? Both teams must be named (either order)."""
+    t, mine = lm.split_teams(str(g or "")), lm.split_teams(a["game"])
+    if not t or not mine:
+        return False
+    s = {lm.team_side(x, list(mine), a["sport"]) for x in t}
+    return s == {0, 1}
+
+
+def held(a, mids, positions, notes, ours=0):
+    """Why this game is left alone, or None. Novig positions beyond the bot's own contracts, or a bet Peter logged."""
+    if positions is None:
+        return "your Novig positions could not be read"
+    if notes is None:
+        return "your hand-logged bets could not be read"
+    q = sum(int(x.get("qty") or 0) for x in positions if x.get("marketId") in mids or same_game(x.get("game"), a))
+    if q > ours + 1:
+        return "you already have a Novig bet on this game"
+    if any(same_game(n.get("game"), a) and n.get("source") != LANE for n in notes if isinstance(n, dict)):
+        return "you already logged a bet on this game"
+    return None
+
+
+# ------------------------------------------------------------------------------------------------- sending
+class Stop(Exception):
+    """Nothing more may be sent this run."""
+
+
+def save(store):
+    store["updated_utc"] = iso(datetime.now(timezone.utc))
+    return registry.put_json(OUT, store, message="misprice bot")
+
+
+def runner_row(cid):
+    d, _ = registry.read_json("snapshot/novig_orders.json")
+    return next((o for o in (d or {}).get("orders") or [] if str(o.get("client_id")) == str(cid)), None)
+
+
+def wait_row(cid, secs=None):
+    """The home PC runs one job at a time and GitHub keeps only ONE waiting, so the next order must not be sent until this one
+    is on the PC's record. That record is written before the order reaches Novig."""
+    end = time.time() + (WAIT_ROW_S if secs is None else secs)
+    while True:
+        r = runner_row(cid)
+        if r and str(r.get("status")).upper() != "SENDING":
+            return r
+        if time.time() >= end:
+            return r
+        time.sleep(8)
+
+
+def order_row(play, o):
+    a = play["a"]
+    return {"key": f"{LANE}|{play['key']}", "source": LANE, "journal": True, "decided_utc": o["utc"], "start_utc": a["start_utc"],
+            "alert_price_after_fee": a.get("price_after_fee"),
+            "latency_s": round((ee.ts(o["utc"]) - ee.ts(a["alert_utc"])).total_seconds()),
+            "live_rest": {"status": "placed", "order_id": o["cid"], "book": "novig", "asked_stake": round(o["count"] * o["p"], 2),
+                          "filled_stake": None, "avg_price": None, "limit": mp.am(o["p"]), "resting": True, "expires_utc": o["ends"],
+                          "submitted_utc": o["utc"], "client_id": o["intent"], "intent": False, **ex.fee_meta("novig", maker=True)}}
+
+
+def send_order(store, play, o, now):
+    """One order: reserve the unit, write it down, send it, wait for the home PC. Returns None, or why it was not sent."""
+    a = play["a"]
+    stake = round(o["count"] * o["p"], 2)
+    exact = round(-100 * o["p"] / (1 - o["p"]) if o["p"] >= .5 else 100 * (1 - o["p"]) / o["p"], 6)
+    o.update(intent=uuid.uuid4().hex[:16], utc=iso(now), state="sending", ends=iso(now + timedelta(milliseconds=o["ms"])))
+    r = {"play": {"source": LANE, "sport": a["sport"], "game": a["game"], "bet": a["bet"], "start_utc": a["start_utc"]},
+         "live": {"lane": LANE, "book": "novig", "risk": stake, "line": o["line"], "shown": exact, "unit": UNIT, "client_id": o["intent"]}}
+    if ex.only_lane_why(r):
+        return "locked"
+    if ex.derive_key(r["play"]) != play["key"]:
+        return "the bet could not be identified"
+    try:
+        grant = ex._unit_ledger_guard(r, f"{LANE}-{o['intent']}", "novig", stake=stake, shown=exact, unit=UNIT)
+        got = ex._unit_ledger_consume(grant, stake)
+        if grant is None or got is None or float(got) < stake - 0.01:
+            raise RuntimeError("the unit was not reserved in full")
+    except Exception as e:
+        return f"the one-unit guard refused it ({type(e).__name__}: {str(e)[:90]})"
+    play["orders"].append(o)
+    if not save(store):                      # the write-ahead: no record, no order
+        play["orders"].remove(o)
+        void(o, play, "store write failed before sending")
+        raise Stop("the bot's record could not be saved")
+    label = f"{a['sport']} {a['game']} | {TAG} {bet_at(a, o['line'])} {mp.am(o['p']):+d}"
+    res = book_live.novig_place(o["oid"], o["p"], o["count"] * 100, label, o["ms"], play["key"])
+    if res.get("status") == "refused":       # refused before anything left this machine
+        play["orders"].remove(o)
+        void(o, play, res.get("reason"))
+        save(store)
+        return str(res.get("reason"))[:200]
+    if res.get("status") != "placed":
+        o["state"] = "unknown"
+        save(store)
+        return None                          # work() freezes the game and tells Peter
+    o.update(state="sent", cid=res["client_id"])
+    if not save(store):
+        raise Stop("the order went out but its record could not be updated")
+    try:
+        if not registry.put_rows([order_row(play, o)]):
+            print("misprice bot: order row not stored")
+    except Exception as e:
+        print(f"misprice bot: order row not stored ({type(e).__name__})")
+    row = wait_row(o["cid"])
+    st = str((row or {}).get("status") or "").upper()
+    if st == "REFUSED":                      # the home PC's own limits or guard: it never reached Novig
+        play["orders"].remove(o)
+        void(o, play, "home PC refused it before Novig")
+        save(store)
+        return f"your home PC refused it ({str(row.get('error') or 'no reason given')[:120]})"
+    o["confirmed"] = st in ("OPEN", "FILLED", "CANCELED", "PENDING")
+    if st == "UNKNOWN":
+        o["state"] = "unknown"
+        save(store)
+    return None
+
+
+def void(o, play, why):
+    """The order never left: say so in the shared records so the unit is free again. Best effort - a miss keeps it held."""
+    try:
+        registry.put_rows([{"client_id": o["intent"], "voided": True, "decided_utc": o["utc"], "key": f"{LANE}|{play['key']}", "source": LANE,
+                            "live_order": {"status": "void", "order_id": "intent-" + o["intent"], "book": "novig", "client_id": o["intent"],
+                                           "intent": True, "voided": True, "void_why": str(why)[:200], "asked_stake": 0.0, "filled_stake": 0.0}}])
+        ex._unit_ledger_release(o["intent"], str(why)[:120])
+    except Exception as e:
+        print(f"misprice bot: void not recorded ({type(e).__name__})")
+
+
+# ------------------------------------------------------------------------------------------------- following orders
+def sync(play, venue, now):
+    """Bring every order up to what the home PC read from Novig. Fills are told once, first line first."""
+    by, fb = venue
+    a, news = play["a"], []
+    for o in play["orders"]:
+        if o.get("ended"):
+            continue
+        late = now > ee.ts(o["ends"]) + timedelta(minutes=25)
+        if o["state"] in ("sending", "unknown"):      # a run died mid-send, or GitHub's answer was unclear
+            play["state"], play["why"] = "frozen", "an order may or may not have reached Novig"
+        elif by is None:
+            if late:
+                play["state"], play["why"] = "frozen", "your home PC's order results cannot be read"
+            continue
+        else:
+            leg = {"order_id": o["cid"], "resting": True}
+            cls, ev = nvr.classify(leg, by, fb)
+            st = str(ev.get("venue_status") or "").upper()
+            if ev.get("fill_read") is True or ev.get("filled_qty"):
+                q = int(ev.get("filled_qty") or 0)
+                row = by.get(o["cid"]) or {}
+                cost = row.get("filled_cost") if row.get("filled_cost") is not None else q * o["p"] / 100
+                if q > (o.get("filled_qty") or 0):
+                    new = q - (o.get("filled_qty") or 0)
+                    add = float(cost) - (o.get("filled_usd") or 0)
+                    news.append((o, new, add))
+                o["filled_qty"], o["filled_usd"] = q, round(float(cost), 2)
+            done = (cls in (nvr.FILLED, nvr.TERMINAL) or (cls == nvr.PARTIAL and st in nvr.RELEASABLE))
+            if done:
+                o.setdefault("filled_qty", 0)
+                if st == "REFUSED":
+                    o["refused"] = str((by.get(o["cid"]) or {}).get("error") or "")[:160]
+                    void(o, play, "home PC refused it before Novig")
+                    o["ended"] = True
+                elif ex.bm1_ledger_settle(leg, cls, ev, by):
+                    o["ended"] = True
+                elif late:
+                    play["state"], play["why"] = "frozen", "the finished order could not be cleared in the one-unit guard"
+            elif late:
+                play["state"], play["why"] = "frozen", "Novig never confirmed how an order ended"
+    if news:
+        q, usd = sum(n for _, n, _ in news), sum(u for _, _, u in news)
+        p = usd * 100 / q if q else 0
+        left = max(0.0, 1 - sum(share_of(o["count"], o["p"]) * (o.get("filled_qty") or 0) / (o["count"] * 100.0) for o in play["orders"]))
+        lines = " / ".join(dict.fromkeys(bet_at(a, o["line"]) for o, _, _ in news))
+        tg(f"{TAG} FILLED ${usd:,.0f} to win ${q / 100 - usd:,.0f} at {pct(p)}\n{lines} on Novig\n{when(a)}\n"
+           + (f"In so far: ${filled_usd(play):,.0f}. {100 * left:.0f}% of the bet is still open." if left > .03 else "That is the full bet."))
+    tell_frozen(play)
+
+
+def tell_frozen(play):
+    a = play["a"]
+    if play["state"] == "frozen" and not play.get("told_frozen"):
+        play["told_frozen"] = True
+        tg(f"{TAG} CHECK NOVIG - {play['why']}\n{bet_at(a, play['orders'][-1]['line'])}\n{when(a)}\nThe bot will not send anything else on this game.")
+
+
+def close(play, state, why, msg=True):
+    play["state"], play["why"] = state, why
+    a, f = play["a"], filled_usd(play)
+    if msg:
+        tg(f"{TAG} DONE - " + (f"${f:,.0f} filled, the rest did not" if f else "NOT FILLED") + f"\n{a['bet'].split(' (')[0]}\n{when(a)}\n{why}")
+
+
+def work(store, play, novig, screen, positions, notes, now, venue_ok=True):
+    """The next round for one game: nothing while an order is still working; re-post only on Pinnacle's current edge."""
+    a = play["a"]
+    left_ms = (ee.ts(a["start_utc"]) - timedelta(minutes=STOP_MIN) - now).total_seconds() * 1000
+    if any(not o.get("ended") for o in play["orders"]):
+        return
+    left = 1 - used(play)
+    first = not play["orders"]
+    if left * mp.risk_full(play["lims"][0][1]) < MIN_USD:
+        play["state"], play["why"] = "filled", "full bet"
+        return
+    if left_ms < MIN_MS:
+        return close(play, "ended", "The last bid ended 30 minutes before the start." if play["orders"] else "The line never came up on Novig at our price.")
+    refused = [o for o in play["orders"] if o.get("refused")]
+    if len(refused) >= 3:
+        return close(play, "ended", f"Your home PC refused three orders ({refused[-1]['refused'][:80]}). PLAY MANUAL if you still want it.")
+    if HOLD["on"]:
+        return refuse(store, play, "your home PC is not answering") if first else None
+    if novig is None or time.time() - T0 > RUN_BUDGET_S:
+        return
+    lims = [tuple(x) for x in play["lims"]]
+    seen = {ln: look(a, ln, novig) for ln, _, _ in lims}
+    home = next(((ln, p, nm) for ln, p, nm in lims if seen.get(ln)), None)
+    if not home:
+        h = mp.hard_rock(a, play["mt"], play["sd"], mp.options(a)[2], screen) if first else None
+        if h:
+            f = f"{h['line']:+g}" if play["mt"] == "spread" else f"{h['line']:g}"
+            play["state"], play["why"] = "manual", "Hard Rock"
+            tg(f"{TAG} PLAY MANUAL - HARD ROCK has {f} ({h['price']:+d})\n{a['bet'].split(' (')[0]}\n{when(a)}\n"
+               f"Novig does not list it. The bot is leaving this game to you.")
+        elif first and not play.get("told"):
+            play["told"] = True
+            tg(f"{TAG} BOT IS WAITING - Novig does not list this yet\n{a['bet'].split(' (')[0]}\n{when(a)}\nIt bids the moment the line is up. You do nothing.")
+        return
+    ids = next((v for v in novig[1].values() if any(x.get("marketId") == seen[home[0]]["mid"] for x in v)), [])
+    play["mids"] = sorted(set(play.get("mids") or []) | {x.get("marketId") for x in ids})
+    e = mp.pin_edge(a, play["mt"], play["sd"], home[0], home[1], screen)
+    if (e is None and not first) or (e is not None and e < MIN_EDGE):
+        play["events"].append([iso(now), "no bid: " + ("Pinnacle not readable" if e is None else f"edge {100 * e:+.1f}%")])
+        play["events"] = play["events"][-60:]
+        if first and not play.get("told"):
+            play["told"] = True
+            tg(f"{TAG} BOT IS WAITING - Pinnacle moved, the edge is under 2% now\n{a['bet'].split(' (')[0]}\n{when(a)}\nIt bids if the edge comes back. You do nothing.")
+        return
+    h = held(a, set(play["mids"]), positions, notes, sum(o.get("filled_qty") or 0 for o in play["orders"]))
+    if h:
+        if "could not be read" in h and not first:
+            return                            # try again next run
+        if first:
+            return refuse(store, play, h)
+        return close(play, "ended", f"Stopped bidding: {h}.")
+    orders = plan(lims, seen, left)
+    if not orders:
+        return
+    for o in orders:
+        o["ms"] = int(min(o["ms"], left_ms))
+        why = send_order(store, play, o, datetime.now(timezone.utc))
+        if why:
+            if not play["orders"]:
+                return refuse(store, play, why)
+            play["fails"] = play.get("fails", 0) + 1
+            if play["fails"] >= 3:
+                close(play, "ended", f"The bid could not be put back up: {why}")
+            return
+        if o["state"] == "unknown":
+            play["state"], play["why"] = "frozen", "an order may or may not have reached Novig"
+            return tell_frozen(play)
+        if not o.get("confirmed"):
+            HOLD["on"] = True
+            break
+    play["state"], play["fails"] = "bidding", 0
+    if not play.get("told_bet"):
+        play["told_bet"] = play["told"] = True
+        n = play["orders"][-1]
+        tot = sum(o["count"] * o["p"] for o in play["orders"])
+        win = sum(o["count"] * (1 - o["p"]) for o in play["orders"])
+        sure = all(o.get("confirmed") for o in play["orders"])
+        tg(f"{TAG} " + ("BOT HAS IT - you do nothing" if sure else "BOT SENT IT - your home PC has not confirmed it yet. Do not bet it yourself.") + f"\n{bet_at(a, n['line'])} on Novig at {pct(n['p'])} or better\nRisk ${tot:,.0f} to win ${win:,.0f}\n"
+           f"{when(a)}\nIt takes what is there and bids for the rest. Fills follow.")
+
+
+def refuse(store, play, why):
+    """The bot is NOT betting this one and never will: Peter is told at once, so nothing is bet twice."""
+    a = play["a"]
+    play["state"], play["why"] = "refused", why
+    mine = why.startswith("you already") or "already on this game" in why
+    p = 1 / ee._dec(a["price_after_fee"] if a.get("price_after_fee") is not None else a["price"])
+    tg(f"{TAG} BOT DID NOT BET - {why}\n{a['bet'].split(' (')[0]}\n{when(a)}"
+       + ("" if mine else f"\nPLAY MANUAL if you want it: {pct(p)} or better."))
+
+
+# ------------------------------------------------------------------------------------------------- the day, the pause
+def grade_all(store, finals, now):
+    n = 0
+    for play in store["plays"].values():
+        if play.get("graded_utc") or not filled_usd(play) or any(not o.get("ended") for o in play["orders"]):
+            continue
+        if now < ee.ts(play["a"]["start_utc"]) + timedelta(hours=3):
+            continue
+        r = dict(play["a"], market=play["mt"], side=play["sd"],
+                 legs=[{"line": o["line"], "p": o["filled_usd"] * 100 / o["filled_qty"], "dollars": o["filled_usd"]}
+                       for o in play["orders"] if o.get("filled_qty")])
+        try:
+            if mp.grade(r, finals):
+                play.update(graded_utc=iso(now), profit=r["profit"], results=[g["result"] for g in r["legs"]])
+                n += 1
+        except Exception:
+            pass
+    return n
+
+
+def pause_state(store, now):
+    """Why no new money may go out, or None. -$1,000 of graded results since the last restart latches it off."""
+    res = (os.environ.get("EXEC_MISPRICE_RESUME") or "").strip()
+    pa = store.get("paused_at")
+    if pa and re.fullmatch(r"\d{4}-\d\d-\d\d", res) and res >= et_day(ee.ts(pa)) and res != store.get("resumed_with"):
+        store.update(paused_at=None, count_from=iso(now), resumed_with=res)
+        tg(f"{TAG} BOT BACK ON - you cleared the loss pause. The -$1,000 count starts again from zero.")
+    if not store.get("paused_at"):
+        cum = sum(p["profit"] for p in store["plays"].values() if p.get("graded_utc") and p["graded_utc"] > (store.get("count_from") or ""))
+        if cum <= LOSS_PAUSE:
+            store["paused_at"] = iso(now)
+            tg(f"{TAG} BOT PAUSED ITSELF - down ${-cum:,.0f}\nNo new bets until you turn it back on: set the GitHub variable "
+               f"EXEC_MISPRICE_RESUME to that day's date, like {et_day(now)}.")
+    if store.get("paused_at"):
+        return "the -$1,000 loss pause is on"
+    old = [p for p in store["plays"].values() if filled_usd(p) and not p.get("graded_utc") and now > ee.ts(p["a"]["start_utc"]) + timedelta(hours=36)]
+    if old:
+        return "an old bet has no final score yet, so the loss count is not known"
+    return None
+
+
+def day(store, now):
+    d = et_day(now)
+    ps = [p for p in store["plays"].values() if p["day"] == d and (p["orders"] or p["state"] in OPEN)]
+    return len(ps), sum(at_risk(p) or (0 if p["orders"] else mp.risk_full(p["lims"][0][1])) for p in ps)
+
+
+def new_signals(alerts, store, now):
+    """MISPRICE signals (the ones Peter's phone gets) not yet handled, oldest first; one per game + market, as the alert."""
+    done = {(p["a"]["game"], p["a"]["start_utc"][:10], p["a"].get("kind")) for p in store["plays"].values()}
+    out = []
+    for a in sorted((x for x in alerts if isinstance(x, dict)), key=lambda x: str(x.get("alert_utc") or "")):
+        t, st = ee.ts(a.get("alert_utc")), ee.ts(a.get("start_utc"))
+        if not t or not st or st <= now or t > now or (now - t).total_seconds() > ee.PUSH_MAX_LAG_S:
+            continue
+        if not ee.is_misprice(a) or ee.bucket((st - t).total_seconds() / 3600) != ee.PUSH_BUCKET:
+            continue
+        g = (a["game"], a["start_utc"][:10], a.get("kind"))
+        if g not in done:
+            done.add(g)
+            out.append(a)
+    return out
+
+
+def take_signal(store, a, now, paused):
+    """Open a play for a new signal, or refuse it with the reason. Returns the play."""
+    a = {k: a.get(k) for k in KEEP}
+    play = {"a": a, "day": et_day(now), "seen_utc": iso(now), "orders": [], "events": [], "state": "waiting", "key": None, "lims": []}
+    n, risk = day(store, now)
+    other = any(p["a"]["game"] == a["game"] and p["a"]["start_utc"][:10] == a["start_utc"][:10] and (p["orders"] or p["state"] in OPEN + ("manual",))
+                for p in store["plays"].values())
+    store["plays"][f"{a['alert_utc']}|{a['game']}|{a['bet']}"] = play
+    try:
+        play["mt"], play["sd"], lims = limits(a)
+        play["key"] = ex.derive_key(a)
+    except Exception:
+        lims = []
+    play["lims"] = [list(x) for x in lims]
+    why = (f"{paused}" if paused else "the bot is already on this game" if other
+           else "the bet could not be read" if not lims or not play["key"]
+           else "the price is worse than -130" if lims[0][1] > CAP_P + 1e-9
+           else f"10 plays already today" if n >= MAX_PLAYS
+           else "the day's risk limit is reached" if risk + mp.risk_full(lims[0][1]) > DAILY_RISK else None)
+    if why:
+        refuse(store, play, why)
+    return play
+
+
+def ask_status():
+    """Have the home PC read order results now rather than at its next 5-minute turn (read-only job; same credential)."""
+    try:
+        book_live._gh("POST", f"https://api.github.com/repos/{book_live.NV_REPO}/actions/workflows/novig-order-status.yml/dispatches",
+                      {"ref": "main"}, tok=book_live._dispatch_token())
+        return True
+    except Exception:
+        return False
+
+
+def main():
+    now = datetime.now(timezone.utc)
+    off = why_off()
+    store, why = registry.read_json(OUT)
+    if not isinstance(store, dict):
+        if why != "http 404":
+            print(f"misprice bot: store unreadable ({why}) - nothing sent")
+            return 1
+        store = {}
+    store.setdefault("plays", {})
+    if off and not any(p["state"] in OPEN or (filled_usd(p) and not p.get("graded_utc")) for p in store["plays"].values()):
+        print(f"misprice bot: OFF ({off}); nothing to follow")
+        return 0
+    was = json.dumps(store, sort_keys=True)
+    alerts = json.load(open("alerts.json")).get("alerts") or []
+    live = [p for p in store["plays"].values() if any(not o.get("ended") for o in p["orders"])
+            and now < ee.ts(p["a"]["start_utc"]) + timedelta(days=3)]
+    if live:
+        if any(now > ee.ts(o["ends"]) for p in live if p["state"] != "frozen" for o in p["orders"] if not o.get("ended")) and book_live._dispatch_token():
+            if ask_status():
+                time.sleep(45)
+        venue, vwhy = nvr.load_venue()
+        if venue[0] is None:
+            print("misprice bot: home PC results unreadable - open orders keep their hold")
+        for p in live:
+            sync(p, venue, now)
+        HOLD["on"] = any(o.get("cid") and o["cid"] not in (venue[0] or {}) and now - ee.ts(o["utc"]) < timedelta(minutes=30)
+                         for p in live for o in p["orders"])
+    try:
+        import finals
+        grade_all(store, finals, now)
+    except Exception as e:
+        print(f"misprice bot: grading skipped ({type(e).__name__})")
+    paused = pause_state(store, now)
+    fresh = []
+    if not off:
+        book_live.set_exposure(day(store, now)[1])
+        px_live.set_bot_orders([])           # the bot's ProphetX orders: none - only this lane may bet, and only on Novig
+        fresh = new_signals(alerts, store, now)
+        for a in fresh:
+            take_signal(store, a, now, paused)
+        todo = [p for p in store["plays"].values() if p["state"] in OPEN]
+        if fresh and not save(store):
+            print("misprice bot: store not writable - nothing sent")
+            for a in fresh:
+                tg(f"{TAG} BOT DID NOT BET - its record could not be saved\n{a['bet'].split(' (')[0]}\n{when(a)}\nPLAY MANUAL if you want it.")
+            return 1
+        if todo and paused:
+            for p in todo:
+                if not any(not o.get("ended") for o in p["orders"]):
+                    close(p, "ended", f"Stopped: {paused}.")
+        elif todo:
+            novig = None
+            try:
+                novig = catalog(now, max(ee.ts(p["a"]["start_utc"]) for p in todo))
+            except Exception as e:
+                print(f"misprice bot: Novig's board unreadable ({type(e).__name__}) - tried again next run")
+            positions, notes, screen = ex.novig_positions(), registry.manual_notes(), fresh_screen(now)
+            try:
+                for p in todo:
+                    work(store, p, novig, screen, positions, notes, datetime.now(timezone.utc))
+            except Stop as e:
+                tg(f"{TAG} BOT STOPPED THIS RUN - {e}. Check Novig.")
+                print("misprice bot: stopped - record not saved")
+                return 1
+    ok = True
+    if json.dumps(store, sort_keys=True) != was:
+        ok = save(store)
+        registry.put_json(COPY, store, message="misprice bot copy")
+    P = store["plays"].values()
+    print(f"misprice bot: {'OFF (' + off + ')' if off else 'ON'}; {len(fresh)} new signal(s), {sum(p['state'] in OPEN for p in P)} working, "
+          f"{sum(1 for p in P if filled_usd(p))} with a fill, {sum(p['state'] == 'frozen' for p in P)} frozen; write {'ok' if ok else 'FAILED'}")
+    return 0 if ok else 1
+
+
+def failed():
+    """A crash while switched on: the alert told Peter to wait for the bot, so a new signal never ends in silence."""
+    if why_off():
+        return
+    try:
+        for a in new_signals(json.load(open("alerts.json")).get("alerts") or [], {"plays": {}}, datetime.now(timezone.utc)):
+            tg(f"{TAG} BOT HIT AN ERROR\n{a['bet'].split(' (')[0]}\n{when(a)}\nCheck Novig for an open bid before betting this yourself.")
+    except Exception:
+        pass
+
+
+def check():
+    """Readiness, with every real dependency read and NOTHING sent. Log: yes / no and counts only."""
+    now, bad = datetime.now(timezone.utc), 0
+
+    def say(name, good, note=""):
+        nonlocal bad
+        bad += not good
+        print(f"CHECK {'ok ' if good else 'NO '} {name}" + (f" ({note})" if note else ""))
+    for v in ("EXEC_LIVE", "EXEC_MISPRICE_LIVE", "EXEC_NOVIG_SUBMIT", "EXEC_UNIT_LEDGER"):
+        print(f"CHECK switch {v}: {'on' if on(v) else 'off'}")
+    say("lock names misprice", ex.only_lane() == LANE)
+    say("Novig submit and one-unit guard are on", on("EXEC_NOVIG_SUBMIT") and on("EXEC_UNIT_LEDGER"))
+    say("order credential present", bool(book_live._dispatch_token()))
+    try:
+        r = book_live._gh("GET", f"https://api.github.com/repos/{book_live.NV_REPO}/actions/workflows/{book_live.NV_WORKFLOW}", tok=book_live._dispatch_token())
+        say("order credential reaches the home PC's job", r[0] == 200 and r[1].get("state") == "active")
+    except Exception as e:
+        say("order credential reaches the home PC's job", False, type(e).__name__)
+    st, _ = px_live.stop_state()
+    say("STOP switch readable and not on", st in (None, "GO"), str(st))
+    try:
+        say("daily-stop read (ProphetX login)", bool(px_live.login()) and px_live.trades() is not None)
+    except Exception as e:
+        say("daily-stop read (ProphetX login)", False, type(e).__name__)
+    pos = ex.novig_positions()
+    say("Novig positions fresh from the home PC", pos is not None, "" if pos is None else f"{len(pos)} open")
+    n = registry.manual_notes()
+    say("hand-logged bets readable", n is not None, "" if n is None else f"{len(n)}")
+    v, _ = nvr.load_venue()
+    say("home PC order results readable", v[0] is not None, "" if v[0] is None else f"{len(v[0])}")
+    import review_store_registry as rs
+    s, _ = rs.RegistryStore(registry).read()
+    say("one-unit guard's ledger readable and seeded", bool(s) and s.get("seeded") is True)
+    say("store writable", registry.put_json("registry/misprice_live_check.json", {"utc": iso(now)}, message="misprice bot check"))
+    say("odds screen fresh", fresh_screen(now) is not None)
+    say("Telegram configured", bool((os.environ.get("TELEGRAM_BOT_TOKEN") or "").strip() and (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()))
+    try:      # the real planner on Novig's real books, for made-up alerts at Novig's own lines
+        scr = json.load(open("odds_screen.json"))
+        gs = [g for g in scr["games"] if ee.ts(g["start"]) > now + timedelta(hours=1)]
+        novig = catalog(now, max(ee.ts(g["start"]) for g in gs))
+        tried = good = 0
+        for g in gs:
+            q = ((g["books"].get("novig") or {}).get("t") or {}).get("Under")
+            if not q or tried >= 15:
+                continue
+            for d in (0, -.5):
+                a = {"bet": f"Under {float(q[0]) + d:g} (-110)", "sport": g["lg"], "game": f"{g['away']} @ {g['home']}", "start_utc": g["start"],
+                     "alert_utc": iso(now), "price": -110, "price_after_fee": -110, "book_key": "prophetx"}
+                _, _, L = limits(a)
+                o = plan(L, {ln: look(a, ln, novig) for ln, _, _ in L}, 1.0)
+                tried += 1
+                good += bool(o) and all(abs(x["p"] / GRID - round(x["p"] / GRID)) < 1e-6 and x["p"] <= CAP_P for x in o) \
+                    and sum(share_of(x["count"], x["p"]) for x in o) <= 1 + 1e-9 and bool(ex.derive_key(a))
+        say("orders built on real Novig markets", tried > 0 and good == tried, f"{good} of {tried}")
+    except Exception as e:
+        say("orders built on real Novig markets", False, type(e).__name__)
+    print(f"CHECK result: {'READY' if not bad else str(bad) + ' PROBLEM(S)'}; real orders {'ON' if not why_off() else 'OFF - ' + why_off()}")
+    return 0 if not bad else 1
+
+
+if __name__ == "__main__":
+    if "--check" in sys.argv:
+        sys.exit(check())
+    try:
+        rc = main()
+    except Exception as e:
+        rc = 1
+        print(f"misprice bot: FAILED ({type(e).__name__})")
+        failed()
+    sys.exit(rc)

@@ -44,6 +44,8 @@ LIVE_LANES = {
     "12k": ("K12_UNIT", "EXEC_12K_LIVE"),
     # Dec 6: BM1 (Board + Move at Pinnacle fair or better; remainder rests on Novig). Ships OFF.
     "bm1": ("BM1_UNIT", "EXEC_BM1_LIVE"),
+    # Dec 24: MISPRICE (Novig only, misprice_live.py). Ships OFF.
+    "misprice": ("MISPRICE_UNIT", "EXEC_MISPRICE_LIVE"),
 }
 # Dry-run only, deliberately not live: it must NOT appear in the live scorecard or the unit schedule.
 PAPER_LANES = ("lane2",)
