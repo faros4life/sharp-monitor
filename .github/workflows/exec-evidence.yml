@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       test_late_under: {required: false, type: string, default: "0"}   # "1" sends one TEST message, records nothing
+      probe_misprice: {required: false, type: string, default: "0"}   # "1": MISPRICE paper bot against Novig's real markets, records nothing
 concurrency:
   group: exec-evidence
   cancel-in-progress: false
@@ -42,4 +43,5 @@ jobs:
         if: inputs.test_late_under != '1'
         env:
           REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
-        run: python -u misprice_paper.py
+          PROBE: ${{ inputs.probe_misprice }}
+        run: python -u misprice_paper.py $([ "$PROBE" = "1" ] && echo --probe)
