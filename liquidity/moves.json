@@ -1,6 +1,50 @@
 {
  "moves": [
   {
+   "alerted_utc": "2026-12-24T04:10:28Z",
+   "bar": false,
+   "best_price": 0.485,
+   "best_price_book": "novig",
+   "book": "novig",
+   "close_price": 0.485,
+   "clv_cents": 0.0,
+   "date": "2026-12-24",
+   "dir": "DROP",
+   "ex_stats": {
+    "openInterest": 308986.0,
+    "volume": 313553.0
+   },
+   "first_play": false,
+   "game": "San Diego State @ UNLV",
+   "key": "novig|{\"market_id\": \"01a2511d-6f11-7a01-9923-c1eb38986c67\", \"outcome_id\": \"01a2511d-6f11-7a01-9923-c1fd297bf0fc\"}",
+   "lead_min": 1190,
+   "league": "NCAAF",
+   "league_x": 0.45,
+   "line": 51.5,
+   "market": "total",
+   "normal_4h": 14705,
+   "now": 7269,
+   "other_side_now": 10460,
+   "paper_only": true,
+   "price": 0.485,
+   "price_american": 106,
+   "ref": {
+    "market_id": "01a2511d-6f11-7a01-9923-c1eb38986c67",
+    "outcome_id": "01a2511d-6f11-7a01-9923-c1fd297bf0fc"
+   },
+   "result": null,
+   "side": "OVER",
+   "side_label": "Over 51.5 (51.5)",
+   "side_raw": "OVER",
+   "start_utc": "2026-12-25T00:00:00Z",
+   "teams": [
+    "San Diego State",
+    "UNLV"
+   ],
+   "units_flat": null,
+   "x": 0.49
+  },
+  {
    "alerted_utc": "2026-12-24T04:02:10Z",
    "bar": false,
    "best_price": 0.6689,
@@ -67,6 +111,8 @@
    "other_side_now": 335,
    "paper_only": true,
    "price": 0.5,
+   "price_after_15m": 0.5051,
+   "price_after_15m_book": "prophetx",
    "price_american": -100,
    "ref": {
     "line": 46.0,
@@ -79,6 +125,7 @@
    "side_label": "under 46 (46)",
    "side_raw": "UNDER",
    "start_utc": "2026-12-24T19:30:00Z",
+   "still_actionable": true,
    "teams": [
     "Wyoming",
     "Tulane"
@@ -110,6 +157,8 @@
    "other_side_now": 64,
    "paper_only": true,
    "price": 0.6721,
+   "price_after_15m": 0.6765,
+   "price_after_15m_book": "prophetx",
    "price_american": -205,
    "ref": {
     "line": 3.0,
@@ -122,6 +171,7 @@
    "side_label": "Wyoming +3 (+3)",
    "side_raw": 0,
    "start_utc": "2026-12-24T19:30:00Z",
+   "still_actionable": true,
    "teams": [
     "Wyoming",
     "Tulane"
@@ -144,8 +194,8 @@
     "volume": 838960.0
    },
    "ex_stats_close": {
-    "openInterest": 723113.0,
-    "volume": 853247.0
+    "openInterest": 724590.0,
+    "volume": 854724.0
    },
    "first_play": true,
    "game": "Wyoming @ Tulane",
@@ -241,8 +291,8 @@
     "volume": 826211.0
    },
    "ex_stats_close": {
-    "openInterest": 723113.0,
-    "volume": 853247.0
+    "openInterest": 724590.0,
+    "volume": 854724.0
    },
    "first_play": true,
    "game": "Wyoming @ Tulane",
@@ -1496,8 +1546,8 @@
     "volume": 503304.0
    },
    "ex_stats_close": {
-    "openInterest": 572925.0,
-    "volume": 721107.0
+    "openInterest": 572937.0,
+    "volume": 721119.0
    },
    "first_play": false,
    "game": "Wyoming @ Tulane",
@@ -1593,8 +1643,8 @@
     "volume": 529705.0
    },
    "ex_stats_close": {
-    "openInterest": 723113.0,
-    "volume": 853247.0
+    "openInterest": 724590.0,
+    "volume": 854724.0
    },
    "first_play": true,
    "game": "Wyoming @ Tulane",
@@ -1663,7 +1713,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "Indiana Pacers",
    "side_label": "Indiana Pacers +8 (+8)",
    "side_raw": 0,
@@ -3911,7 +3961,7 @@
     "market_ticker": "KXNCAAFGAME-26DEC23LIBUNM-UNM"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "New Mexico",
    "side_label": "New Mexico",
    "side_raw": 1,
@@ -4061,7 +4111,7 @@
     "market_ticker": "KXNCAAFSPREAD-26DEC23LIBUNM-LIB4"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "New Mexico",
    "side_label": "NOT Liberty wins by over 3.5 points",
    "side_raw": 1,
@@ -4116,7 +4166,7 @@
     "market_ticker": "KXNCAAFSPREAD-26DEC23LIBUNM-LIB4"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "Liberty",
    "side_label": "Liberty wins by over 3.5 points",
    "side_raw": 0,
@@ -4152,6 +4202,7 @@
    },
    "first_play": false,
    "game": "Stanford vs Oregon St.",
+   "graded_by": "espn",
    "key": "kalshi|KXNCAAFGAME-26DEC23STANORST|ml|0",
    "lead_min": 449,
    "league": "NCAAF",
@@ -4170,8 +4221,9 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNCAAFGAME-26DEC23STANORST-STAN"
    },
-   "result": null,
-   "settle_tries": 16,
+   "result": "W",
+   "settle_tries": 17,
+   "settled_utc": "2026-12-24T04:10:28Z",
    "side": "Stanford",
    "side_label": "Stanford",
    "side_raw": 0,
@@ -4181,7 +4233,7 @@
     "Stanford",
     "Oregon St."
    ],
-   "units_flat": null,
+   "units_flat": 1.08,
    "x": 2.03
   },
   {
@@ -5163,7 +5215,7 @@
     "outcome_id": "01a2511d-6d83-7d53-bdc2-4bcb2e8fd0ee"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "Liberty",
    "side_label": "LIB -3.5 (3.5)",
    "side_raw": 0,
@@ -5196,6 +5248,7 @@
    },
    "first_play": true,
    "game": "Stanford @ Oregon State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2511d-6cc4-76b1-a45a-4035ab183ed5\", \"outcome_id\": \"01a2511d-6cc4-76b1-a45a-404434f1d0da\"}",
    "lead_min": 513,
    "league": "NCAAF",
@@ -5214,8 +5267,9 @@
     "market_id": "01a2511d-6cc4-76b1-a45a-4035ab183ed5",
     "outcome_id": "01a2511d-6cc4-76b1-a45a-404434f1d0da"
    },
-   "result": null,
-   "settle_tries": 16,
+   "result": "W",
+   "settle_tries": 17,
+   "settled_utc": "2026-12-24T04:10:28Z",
    "side": "ORST -1.5 (-1.5)",
    "side_label": "ORST -1.5 (-1.5)",
    "side_raw": null,
@@ -5225,7 +5279,7 @@
     "Stanford",
     "Oregon State"
    ],
-   "units_flat": null,
+   "units_flat": 1.02,
    "x": 2.45
   },
   {
@@ -5695,7 +5749,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "New Mexico",
    "side_label": "New Mexico +7 (+7)",
    "side_raw": 1,
@@ -5917,6 +5971,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Stanford at Oregon State",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 10.0, \"px_event\": 1704803563, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 549,
    "league": "NCAAF",
@@ -5937,8 +5992,9 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 16,
+   "result": "L",
+   "settle_tries": 17,
+   "settled_utc": "2026-12-24T04:10:28Z",
    "side": "Oregon State",
    "side_label": "Oregon State -10 (-10)",
    "side_raw": 1,
@@ -5948,7 +6004,7 @@
     "Stanford",
     "Oregon State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.47
   },
   {
@@ -6219,8 +6275,8 @@
     "volume": 17166.0
    },
    "ex_stats_close": {
-    "openInterest": 723113.0,
-    "volume": 853247.0
+    "openInterest": 724590.0,
+    "volume": 854724.0
    },
    "first_play": true,
    "game": "Wyoming @ Tulane",
@@ -6289,7 +6345,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "New Mexico",
    "side_label": "New Mexico",
    "side_raw": 1,
@@ -6392,7 +6448,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "Liberty",
    "side_label": "Liberty",
    "side_raw": 0,
@@ -6970,7 +7026,7 @@
     "outcome_id": "01a2511d-6d83-7d53-bdc2-4bbd6c41f99d"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "New Mexico",
    "side_label": "UNM +3.5 (3.5)",
    "side_raw": 1,
@@ -7406,6 +7462,7 @@
    },
    "first_play": false,
    "game": "Stanford @ Oregon State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2511d-6cc4-76b1-a45a-4035ab183ed5\", \"outcome_id\": \"01a2511d-6cc4-76b1-a45a-4050302f3734\"}",
    "lead_min": 644,
    "league": "NCAAF",
@@ -7424,8 +7481,9 @@
     "market_id": "01a2511d-6cc4-76b1-a45a-4035ab183ed5",
     "outcome_id": "01a2511d-6cc4-76b1-a45a-4050302f3734"
    },
-   "result": null,
-   "settle_tries": 16,
+   "result": "W",
+   "settle_tries": 17,
+   "settled_utc": "2026-12-24T04:10:28Z",
    "side": "Stanford",
    "side_label": "STAN +1.5 (-1.5)",
    "side_raw": 0,
@@ -7435,7 +7493,7 @@
     "Stanford",
     "Oregon State"
    ],
-   "units_flat": null,
+   "units_flat": 0.96,
    "x": 2.23
   },
   {
@@ -7663,8 +7721,8 @@
     "volume": 2618777.0
    },
    "ex_stats_close": {
-    "openInterest": 3960603.0,
-    "volume": 5334840.0
+    "openInterest": 4078130.0,
+    "volume": 5460450.0
    },
    "first_play": true,
    "game": "Houston Texans @ Philadelphia Eagles",
@@ -7816,8 +7874,8 @@
     "volume": 107328.0
    },
    "ex_stats_close": {
-    "openInterest": 572925.0,
-    "volume": 721107.0
+    "openInterest": 572937.0,
+    "volume": 721119.0
    },
    "first_play": true,
    "game": "Wyoming @ Tulane",
@@ -7891,7 +7949,7 @@
     "outcome_id": "01a2511d-6d82-7d83-a7e5-f16863d617e3"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "Liberty",
    "side_label": "LIB (0)",
    "side_raw": 0,
@@ -7997,7 +8055,7 @@
     "outcome_id": "01a29ff2-21d3-7cc1-ae13-48665d504a59"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "UNDER",
    "side_label": "Under 225.5 (225.5)",
    "side_raw": "UNDER",
@@ -9244,9 +9302,9 @@
     "volume_fp": 421219.88
    },
    "ex_stats_close": {
-    "open_interest_fp": 405029.46,
+    "open_interest_fp": 405048.78,
     "volume_24h_fp": 33376.97,
-    "volume_fp": 449301.9
+    "volume_fp": 449321.22
    },
    "first_play": true,
    "game": "Houston vs Philadelphia: Total Points",
@@ -9297,9 +9355,9 @@
     "volume_fp": 421219.88
    },
    "ex_stats_close": {
-    "open_interest_fp": 405029.46,
+    "open_interest_fp": 405048.78,
     "volume_24h_fp": 33376.97,
-    "volume_fp": 449301.9
+    "volume_fp": 449321.22
    },
    "first_play": true,
    "game": "Houston vs Philadelphia: Total Points",
@@ -10867,7 +10925,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "Indiana Pacers",
    "side_label": "Indiana Pacers +3 (+3)",
    "side_raw": 0,
@@ -10914,7 +10972,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "Phoenix Suns",
    "side_label": "Phoenix Suns -3 (-3)",
    "side_raw": 1,
@@ -15422,7 +15480,7 @@
     "outcome_id": "01a2511d-6d82-7d83-a7e5-f16863d617e3"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "Liberty",
    "side_label": "LIB (0)",
    "side_raw": 0,
@@ -16041,7 +16099,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "UNDER",
    "side_label": "under 222 (222)",
    "side_raw": "UNDER",
@@ -16537,6 +16595,7 @@
    },
    "first_play": true,
    "game": "Stanford @ Oregon State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2511d-6cc4-76b1-a45a-4035ab183ed5\", \"outcome_id\": \"01a2511d-6cc4-76b1-a45a-404434f1d0da\"}",
    "lead_min": 1089,
    "league": "NCAAF",
@@ -16555,8 +16614,9 @@
     "market_id": "01a2511d-6cc4-76b1-a45a-4035ab183ed5",
     "outcome_id": "01a2511d-6cc4-76b1-a45a-404434f1d0da"
    },
-   "result": null,
-   "settle_tries": 16,
+   "result": "W",
+   "settle_tries": 17,
+   "settled_utc": "2026-12-24T04:10:28Z",
    "side": "ORST -1.5 (-1.5)",
    "side_label": "ORST -1.5 (-1.5)",
    "side_raw": null,
@@ -16566,7 +16626,7 @@
     "Stanford",
     "Oregon State"
    ],
-   "units_flat": null,
+   "units_flat": 1.02,
    "x": 0.49
   },
   {
@@ -16755,7 +16815,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "Liberty",
    "side_label": "Liberty -7 (-7)",
    "side_raw": 0,
@@ -17092,6 +17152,7 @@
    },
    "first_play": true,
    "game": "Stanford @ Oregon State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2511d-6cc4-76b1-a45a-3fdfbe1f8bdc\", \"outcome_id\": \"01a2511d-6cc4-76b1-a45a-3fff8ac6e901\"}",
    "lead_min": 1139,
    "league": "NCAAF",
@@ -17110,8 +17171,9 @@
     "market_id": "01a2511d-6cc4-76b1-a45a-3fdfbe1f8bdc",
     "outcome_id": "01a2511d-6cc4-76b1-a45a-3fff8ac6e901"
    },
-   "result": null,
-   "settle_tries": 16,
+   "result": "W",
+   "settle_tries": 17,
+   "settled_utc": "2026-12-24T04:10:28Z",
    "side": "Stanford",
    "side_label": "STAN (0)",
    "side_raw": 0,
@@ -17121,7 +17183,7 @@
     "Stanford",
     "Oregon State"
    ],
-   "units_flat": null,
+   "units_flat": 1.15,
    "x": 0.2
   },
   {
@@ -17256,7 +17318,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "Phoenix Suns",
    "side_label": "Phoenix Suns",
    "side_raw": 1,
@@ -17308,7 +17370,7 @@
     "outcome_id": "01a2511d-6d83-7d53-bdc2-4bbd6c41f99d"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "New Mexico",
    "side_label": "UNM +3.5 (3.5)",
    "side_raw": 1,
@@ -17360,7 +17422,7 @@
     "outcome_id": "01a2511d-6d83-7d53-bdc2-4ef4128ba14d"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "UNDER",
    "side_label": "Under 44.5 (44.5)",
    "side_raw": "UNDER",
@@ -18193,7 +18255,7 @@
     "market_ticker": "KXNCAAFGAME-26DEC23LIBUNM-LIB"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "Liberty",
    "side_label": "Liberty",
    "side_raw": 0,
@@ -19123,7 +19185,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "OVER",
    "side_label": "over 224.5 (224.5)",
    "side_raw": "OVER",
@@ -19170,7 +19232,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "UNDER",
    "side_label": "under 224.5 (224.5)",
    "side_raw": "UNDER",
@@ -19436,7 +19498,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "Indiana Pacers",
    "side_label": "Indiana Pacers",
    "side_raw": 0,
@@ -19483,7 +19545,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "Phoenix Suns",
    "side_label": "Phoenix Suns",
    "side_raw": 1,
@@ -19576,7 +19638,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "New Mexico",
    "side_label": "New Mexico +7 (+7)",
    "side_raw": 1,
@@ -21641,6 +21703,7 @@
    },
    "first_play": false,
    "game": "Stanford @ Oregon State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2511d-6cc4-76b1-a45a-3fdfbe1f8bdc\", \"outcome_id\": \"01a2511d-6cc4-76b1-a45a-3fff8ac6e901\"}",
    "lead_min": 1439,
    "league": "NCAAF",
@@ -21659,8 +21722,9 @@
     "market_id": "01a2511d-6cc4-76b1-a45a-3fdfbe1f8bdc",
     "outcome_id": "01a2511d-6cc4-76b1-a45a-3fff8ac6e901"
    },
-   "result": null,
-   "settle_tries": 16,
+   "result": "W",
+   "settle_tries": 17,
+   "settled_utc": "2026-12-24T04:10:28Z",
    "side": "Stanford",
    "side_label": "STAN (0)",
    "side_raw": 0,
@@ -21670,7 +21734,7 @@
     "Stanford",
     "Oregon State"
    ],
-   "units_flat": null,
+   "units_flat": 1.15,
    "x": 2.05
   },
   {
@@ -21740,6 +21804,7 @@
    "ex_stats": null,
    "first_play": true,
    "game": "Stanford at Oregon State",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 61.0, \"px_event\": 1704803563, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 1464,
    "league": "NCAAF",
@@ -21760,8 +21825,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 16,
+   "result": "W",
+   "settle_tries": 17,
+   "settled_utc": "2026-12-24T04:10:28Z",
    "side": "OVER",
    "side_label": "over 61 (61)",
    "side_raw": "OVER",
@@ -21771,7 +21837,7 @@
     "Stanford",
     "Oregon State"
    ],
-   "units_flat": null,
+   "units_flat": 0.51,
    "x": 0.26
   },
   {
@@ -22070,7 +22136,7 @@
     "outcome_id": "01a2965c-00b2-71f3-ab38-e350587e959b"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "Phoenix Suns",
    "side_label": "PHX (0)",
    "side_raw": 1,
@@ -22333,7 +22399,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "New Mexico",
    "side_label": "New Mexico",
    "side_raw": 1,
@@ -22380,7 +22446,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "Liberty",
    "side_label": "Liberty -7 (-7)",
    "side_raw": 0,
@@ -22406,6 +22472,7 @@
    "ex_stats": null,
    "first_play": true,
    "game": "Stanford at Oregon State",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 61.0, \"px_event\": 1704803563, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 1630,
    "league": "NCAAF",
@@ -22426,8 +22493,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 16,
+   "result": "L",
+   "settle_tries": 17,
+   "settled_utc": "2026-12-24T04:10:28Z",
    "side": "UNDER",
    "side_label": "under 61 (61)",
    "side_raw": "UNDER",
@@ -22437,7 +22505,7 @@
     "Stanford",
     "Oregon State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.46
   },
   {
@@ -22896,6 +22964,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Stanford at Oregon State",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 9.0, \"px_event\": 1704803563, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 1754,
    "league": "NCAAF",
@@ -22916,8 +22985,9 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 16,
+   "result": "L",
+   "settle_tries": 17,
+   "settled_utc": "2026-12-24T04:10:28Z",
    "side": "Oregon State",
    "side_label": "Oregon State -9 (-9)",
    "side_raw": 1,
@@ -22927,7 +22997,7 @@
     "Stanford",
     "Oregon State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.28
   },
   {
@@ -23229,7 +23299,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "OVER",
    "side_label": "over 44.5 (44.5)",
    "side_raw": "OVER",
@@ -23492,7 +23562,7 @@
     "outcome_id": "01a2511d-6d82-7d83-a7e5-f1572e6dae5f"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "New Mexico",
    "side_label": "UNM (0)",
    "side_raw": 1,
@@ -24044,7 +24114,7 @@
     "outcome_id": "01a2965c-00b2-71f3-ab38-e36a32ee3188"
    },
    "result": null,
-   "settle_tries": 1,
+   "settle_tries": 2,
    "side": "Indiana Pacers",
    "side_label": "IND (0)",
    "side_raw": 0,
@@ -25748,7 +25818,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "UNDER",
    "side_label": "under 44.5 (44.5)",
    "side_raw": "UNDER",
@@ -25774,6 +25844,7 @@
    "ex_stats": null,
    "first_play": true,
    "game": "Stanford at Oregon State",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704803563, \"px_market\": 219, \"side\": \"1\"}",
    "lead_min": 2004,
    "league": "NCAAF",
@@ -25794,8 +25865,9 @@
     "px_market": 219,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 16,
+   "result": "L",
+   "settle_tries": 17,
+   "settled_utc": "2026-12-24T04:10:28Z",
    "side": "Oregon State",
    "side_label": "Oregon State",
    "side_raw": 1,
@@ -25805,7 +25877,7 @@
     "Stanford",
     "Oregon State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.35
   },
   {
@@ -25936,6 +26008,7 @@
    },
    "first_play": true,
    "game": "Stanford @ Oregon State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2511d-6cc4-76b1-a45a-3fdfbe1f8bdc\", \"outcome_id\": \"01a2511d-6cc4-76b1-a45a-3fe693349583\"}",
    "lead_min": 2034,
    "league": "NCAAF",
@@ -25954,8 +26027,9 @@
     "market_id": "01a2511d-6cc4-76b1-a45a-3fdfbe1f8bdc",
     "outcome_id": "01a2511d-6cc4-76b1-a45a-3fe693349583"
    },
-   "result": null,
-   "settle_tries": 16,
+   "result": "W",
+   "settle_tries": 17,
+   "settled_utc": "2026-12-24T04:10:28Z",
    "side": "ORST (0)",
    "side_label": "ORST (0)",
    "side_raw": null,
@@ -25965,7 +26039,7 @@
     "Stanford",
     "Oregon State"
    ],
-   "units_flat": null,
+   "units_flat": 0.89,
    "x": 2.27
   },
   {
@@ -26030,6 +26104,7 @@
    "ex_stats": null,
    "first_play": true,
    "game": "Stanford at Oregon State",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704803563, \"px_market\": 219, \"side\": \"1\"}",
    "lead_min": 2049,
    "league": "NCAAF",
@@ -26050,8 +26125,9 @@
     "px_market": 219,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 16,
+   "result": "L",
+   "settle_tries": 17,
+   "settled_utc": "2026-12-24T04:10:28Z",
    "side": "Oregon State",
    "side_label": "Oregon State",
    "side_raw": 1,
@@ -26061,7 +26137,7 @@
     "Stanford",
     "Oregon State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.5
   },
   {
@@ -26103,7 +26179,7 @@
     "outcome_id": "01a2511d-6d82-7d83-a7e5-f1572e6dae5f"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "New Mexico",
    "side_label": "UNM (0)",
    "side_raw": 1,
@@ -27796,6 +27872,7 @@
    "ex_stats": null,
    "first_play": true,
    "game": "Stanford at Oregon State",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 64.5, \"px_event\": 1704803563, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 2233,
    "league": "NCAAF",
@@ -27816,8 +27893,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 16,
+   "result": "W",
+   "settle_tries": 17,
+   "settled_utc": "2026-12-24T04:10:28Z",
    "side": "OVER",
    "side_label": "over 64.5 (64.5)",
    "side_raw": "OVER",
@@ -27827,7 +27905,7 @@
     "Stanford",
     "Oregon State"
    ],
-   "units_flat": null,
+   "units_flat": 0.94,
    "x": 4.62
   },
   {
@@ -28122,7 +28200,7 @@
     "outcome_id": "01a2965c-00b2-71f3-ab38-e350587e959b"
    },
    "result": null,
-   "settle_tries": 1,
+   "settle_tries": 2,
    "side": "Phoenix Suns",
    "side_label": "PHX (0)",
    "side_raw": 1,
@@ -28861,7 +28939,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "OVER",
    "side_label": "over 44.5 (44.5)",
    "side_raw": "OVER",
@@ -29407,6 +29485,7 @@
    "ex_stats": null,
    "first_play": true,
    "game": "Stanford at Oregon State",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704803563, \"px_market\": 219, \"side\": \"0\"}",
    "lead_min": 2303,
    "league": "NCAAF",
@@ -29427,8 +29506,9 @@
     "px_market": 219,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 16,
+   "result": "W",
+   "settle_tries": 17,
+   "settled_utc": "2026-12-24T04:10:28Z",
    "side": "Stanford",
    "side_label": "Stanford",
    "side_raw": 0,
@@ -29438,7 +29518,7 @@
     "Stanford",
     "Oregon State"
    ],
-   "units_flat": null,
+   "units_flat": 1.11,
    "x": 2.21
   },
   {
@@ -30507,7 +30587,7 @@
     "outcome_id": "01a2965c-00b2-71f3-ab38-e36a32ee3188"
    },
    "result": null,
-   "settle_tries": 1,
+   "settle_tries": 2,
    "side": "Indiana Pacers",
    "side_label": "IND (0)",
    "side_raw": 0,
