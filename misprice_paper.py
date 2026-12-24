@@ -259,6 +259,7 @@ def probe():
     m = {}
     for x in mks:
         m.setdefault(x.get("eventId"), []).append(x)
+    print("PROBE side names (renamed, recognised home-first, exceptions):", *ee.name_novig_sides(evs, m))
     C, n = Counter(), 0
     for g in gs:
         for key in ("s", "t"):
@@ -341,6 +342,7 @@ def main():
         m = {}
         for x in mks:
             m.setdefault(x.get("eventId"), []).append(x)
+        ee.name_novig_sides(evs, m)
         novig = ({e["eventId"]: e for e in evs}, m)
     for k, a in new:
         O[k] = dict(open_order(a, novig, screen, now), kind=a.get("kind"))
