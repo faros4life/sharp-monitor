@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 24, 3:54 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 34.
+Updated Thu Dec 24, 4:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 34.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -11,7 +11,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 24 3:10PM | NBA | Miami Heat @ Boston Celtics | moneyline: BOS (0) | novig | $30k | -213 | ✅ kalshi |  | +0.0c |  | pending |
-| Dec 24 2:50PM | NCAAF | San Diego St. vs UNLV: Spread | spread: UNLV wins by over 5.5 points | kalshi | $94k | -100 | ✅ novig | ✅ | +1.0c |  | pending |
+| Dec 24 2:50PM | NCAAF | San Diego St. vs UNLV: Spread | spread: UNLV wins by over 5.5 points | kalshi | $94k | -100 | ✅ novig | ✅ | +2.0c |  | pending |
 | Dec 24 2:13PM | NCAAF | Wyoming vs Tulane: Spread | spread: NOT Wyoming wins by over 1.5 points | kalshi | $39k | -104 |  |  | +0.0c | yes | pending |
 | Dec 24 1:15PM | NBA | Miami vs Boston | moneyline: Boston | kalshi | $32k | -203 |  |  | +0.0c | yes | pending |
 | Dec 24 1:06PM | NFL | Green Bay Packers @ Chicago Bears | moneyline: CHI (0) | novig | $45k | -170 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
@@ -74,7 +74,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 23 10:12AM | NCAAF | UTSA vs Air Force: Spread | spread: NOT Air Force wins by over 10.5 points | kalshi | $48k | -113 |  |  | +1.0c | yes | L |
 | Dec 23 10:07AM | NBA | Houston vs Philadelphia: Spread | spread: NOT Houston wins by over 5.5 points | kalshi | $37k | +104 | ✅ novig | ✅ | -3.0c | yes | L |
 | Dec 23 9:47AM | NBA | Golden State Warriors @ Los Angeles Clippers | moneyline: GSW (0) | novig | $32k | -174 | ✅ kalshi,prophetx |  | +3.0c | yes | L |
-| Dec 23 9:47AM | NCAAF | San Diego St. vs UNLV | moneyline: UNLV | kalshi | $100k | -138 | ✅ novig |  | +9.0c |  | pending |
+| Dec 23 9:47AM | NCAAF | San Diego St. vs UNLV | moneyline: UNLV | kalshi | $100k | -138 | ✅ novig |  | +10.0c |  | pending |
 | Dec 23 9:26AM | NBA | Dallas Mavericks @ Sacramento Kings | moneyline: DAL (0) | novig | $44k | -217 | ✅ kalshi,prophetx | ✅ | +3.0c | yes | W |
 | Dec 23 9:26AM | NCAAF | Louisiana @ Jacksonville State | moneyline: UL (0) | novig | $42k | -167 | ✅ kalshi,prophetx |  | +6.0c |  | W |
 | Dec 23 9:26AM | NBA | Houston vs Philadelphia: Spread | spread: NOT Houston wins by over 6.5 points | kalshi | $68k | -113 |  | ✅ | -3.0c | yes | L |
