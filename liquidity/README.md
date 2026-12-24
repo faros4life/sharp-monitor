@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 24, 6:17 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 37.
+Updated Thu Dec 24, 6:20 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 38.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,11 +10,12 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 24 6:20PM | NFL | Houston Texans at Philadelphia Eagles | moneyline: Houston Texans | prophetx | $44k | -265 | ✅ kalshi,novig |  | +0.0c |  | pending |
 | Dec 24 6:00PM | NFL | Buffalo Bills @ Denver Broncos | spread: DEN +3.5 (3.5) | novig | $58k | -120 |  |  | +0.0c |  | pending |
 | Dec 24 5:50PM | NCAAF | San Diego State @ UNLV | moneyline: UNLV (0) | novig | $39k | -233 | ✅ kalshi,prophetx | ✅ | +0.5c | yes | pending |
 | Dec 24 5:46PM | NFL | Los Angeles R vs Seattle: Total Points | total: NOT Over 38.5 points | kalshi | $37k | +104 | ✅ novig |  | +0.0c |  | pending |
 | Dec 24 4:43PM | NFL | Houston Texans @ Philadelphia Eagles | spread: HOU -6.5 (6.5) | novig | $75k | -100 | ✅ prophetx |  | +0.0c | yes | pending |
-| Dec 24 4:33PM | NCAAF | San Diego St. vs UNLV: Spread | spread: UNLV wins by over 6.5 points | kalshi | $29k | -100 |  | ✅ | +2.0c |  | pending |
+| Dec 24 4:33PM | NCAAF | San Diego St. vs UNLV: Spread | spread: UNLV wins by over 6.5 points | kalshi | $29k | -100 |  | ✅ | +3.0c |  | pending |
 | Dec 24 4:15PM | NFL | Houston Texans @ Philadelphia Eagles | total: Over 35.5 (35.5) | novig | $27k | -104 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
 | Dec 24 3:10PM | NBA | Miami Heat @ Boston Celtics | moneyline: BOS (0) | novig | $30k | -213 | ✅ kalshi |  | -0.5c | yes | pending |
 | Dec 24 2:50PM | NCAAF | San Diego St. vs UNLV: Spread | spread: UNLV wins by over 5.5 points | kalshi | $94k | -100 | ✅ novig | ✅ | +6.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 21 3:55PM | NBA | Chicago Bulls @ Miami Heat | moneyline: MIA (0) | novig | $53k | -245 | ✅ kalshi,prophetx |  | +0.0c | yes | W |
 | Dec 21 3:55PM | NBA | Milwaukee vs San Antonio: Spread | spread: San Antonio wins by over 11.5 points | kalshi | $75k | +104 | ✅ prophetx | ✅ | +5.0c | yes | W |
 | Dec 21 3:50PM | NBA | Milwaukee Bucks @ San Antonio Spurs | moneyline: SAS (0) | novig | $39k | -456 | ✅ kalshi,prophetx | ✅ | +1.5c | yes | W |
-| Dec 21 3:45PM | NBA | Denver vs Los Angeles C: Spread | spread: NOT Denver wins by over 10.5 points | kalshi | $39k | +104 |  | ❌ | +2.0c |  | L |
