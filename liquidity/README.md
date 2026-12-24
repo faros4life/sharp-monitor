@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 23, 8:00 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 84.
+Updated Wed Dec 23, 8:05 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 84.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -18,7 +18,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 23 6:10PM | NBA | Minnesota Timberwolves @ Milwaukee Bucks | spread: MIN -11.5 (11.5) | novig | $39k | -106 | ✅ kalshi | ✅ | +0.0c | yes | pending |
 | Dec 23 6:10PM | NBA | Houston Rockets @ Philadelphia 76ers | spread: HOU -5.5 (5.5) | novig | $40k | -108 | ✅ kalshi | ✅ | +0.5c |  | pending |
 | Dec 23 5:52PM | NCAAF | Stanford @ Oregon State | moneyline: ORST (0) | novig | $35k | -111 |  |  | +0.5c | yes | pending |
-| Dec 23 5:40PM | NCAAF | Liberty @ New Mexico | moneyline: LIB (0) | novig | $33k | -141 |  | ❌ | +0.0c | yes | pending |
+| Dec 23 5:40PM | NCAAF | Liberty @ New Mexico | moneyline: LIB (0) | novig | $33k | -141 |  | ❌ | -0.5c | yes | pending |
 | Dec 23 5:11PM | NBA | Portland Trail Blazers @ Boston Celtics | spread: BOS -9.5 (-9.5) | novig | $29k | -111 |  |  | +0.0c | yes | pending |
 | Dec 23 5:08PM | NCAAF | UTSA vs Air Force: Total Points | total: Over 52.5 points | kalshi | $25k | -104 |  |  | +0.0c | yes | pending |
 | Dec 23 5:08PM | NCAAF | Stanford vs Oregon St.: Total Points | total: NOT Over 65.5 points | kalshi | $64k | -108 | ✅ novig |  | -3.0c | yes | pending |
