@@ -279,6 +279,12 @@ def probe():
                     bid = "bid out" if r["rest"] else "fully taken" if r["left"] <= 1e-6 else "NO BID"
                     where = (r["rest"] or {}).get("hook") or (r["legs"][-1]["hook"] if r["legs"] else "-")
                     C[(nm, g["lg"], bid, where)] += 1
+                    if bid == "NO BID" and d == 0:
+                        x = bc.check_alert(dict(a), {e["eventId"]: e for e in evs}, m)
+                        print("PROBE no order:", a["game"], key, "novig says", x.get("status"), "line", x.get("novig_line"), "asked", L)
+                        tk = set(lm.toks(a["game"], g["lg"]))
+                        near = [e.get("description") for e in evs if tk & set(lm.toks(e.get("description") or "", g["lg"]))][:4]
+                        print("PROBE   novig events sharing a word:", near)
                 except Exception as ex:
                     C[(nm, g["lg"], f"ERROR {type(ex).__name__}", "-")] += 1
     print(f"PROBE {n} markets")
