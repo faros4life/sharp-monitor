@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 23, 6:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 12.
+Updated Wed Dec 23, 7:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 12.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -12,7 +12,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 23 5:50PM | NCAAB | Marquette vs Butler: Point Total | total: Over 144.5 points | kalshi | $32k | -108 |  | ❌ | +0.0c |  | pending |
 | Dec 23 12:20PM | NCAAB | NJIT vs Wagner | moneyline: Wagner | kalshi | $49k | -203 | ✅ novig | ✅ | +1.0c |  | W |
-| Dec 23 2:20AM | NCAAB | St. John's vs Seton Hall | moneyline: St. John's | kalshi | $26k | -335 |  |  | -1.0c |  | pending |
+| Dec 23 2:20AM | NCAAB | St. John's vs Seton Hall | moneyline: St. John's | kalshi | $26k | -335 |  |  | -2.0c |  | pending |
 | Dec 22 9:10PM | NCAAB | Eastern Washington vs Washington St. | moneyline: Washington St. | kalshi | $114k | -203 | ✅ novig |  | +0.0c |  | W |
 | Dec 22 7:30PM | NCAAB | Ohio vs Robert Morris | moneyline: Ohio | kalshi | $140k | -245 |  |  | +1.0c |  | W |
 | Dec 22 7:30PM | NCAAB | Marquette vs Butler | moneyline: Marquette | kalshi | $143k | -285 |  |  | +2.0c |  | pending |
