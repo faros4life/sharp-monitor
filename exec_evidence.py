@@ -389,5 +389,19 @@ def main():
     return 0 if ok and late_ok else 1
 
 
+def test_late_under():
+    """One labelled TEST message through the real LATE UNDER text and sender. Records nothing."""
+    n = ts(LATE_UNDER_FROM) + timedelta(hours=1)
+    a = {"kind": "tot", "game": "TEST Away @ TEST Home", "pricing_bettable": True, "executable_book": True, "book_key": "hardrockbet",
+         "alert_utc": n.strftime("%Y-%m-%dT%H:%M:%SZ"), "start_utc": (n + timedelta(hours=5)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+         "bet": "Under 148 (-110)", "price_after_fee": -110, "edge_pct": 2.0}
+    note = dict(late_under_notes([a], n))
+    ok = len(note) == 1 and telegram_only("TEST ONLY - NOT A REAL GAME, NOT A BET\n\n" + list(note.values())[0])
+    print("LATE UNDER test message " + ("delivered" if ok else "NOT DELIVERED"))
+    return 0 if ok else 1
+
+
 if __name__ == "__main__":
+    if "--test-late-under" in sys.argv:
+        sys.exit(test_late_under())
     sys.exit(main())
