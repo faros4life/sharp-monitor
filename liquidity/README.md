@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 24, 12:40 AM ET. This run: 0 new, 1 not confirmed, 1 pending. Open alerts: 25.
+Updated Thu Dec 24, 12:43 AM ET. This run: 0 new, 1 not confirmed, 1 pending. Open alerts: 24.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 3022-2352 (-55.86u flat) | rule met: 1864-1414
+**Record:** 3023-2352 (-55.37u flat) | rule met: 1865-1414
 
-**Fade (paper, betting against the print):** 2286-2962 (-178.29u flat, after fees)
+**Fade (paper, betting against the print):** 2286-2963 (-179.29u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -85,7 +85,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 22 11:25PM | NBA | Chicago Bulls @ Miami Heat | moneyline: MIA (0) | novig | $31k | -308 | ✅ kalshi |  | +0.0c | yes | L |
 | Dec 22 11:15PM | NCAAF | Liberty vs New Mexico | moneyline: Liberty | kalshi | $606k | -150 | ✅ novig |  | -7.0c |  | L |
 | Dec 22 10:36PM | NBA | Cleveland vs Washington | moneyline: Cleveland | kalshi | $45k | -270 | ✅ novig |  | +5.0c |  | W |
-| Dec 22 10:30PM | NBA | Dallas vs Sacramento | moneyline: Dallas | kalshi | $40k | -203 | ✅ novig |  | +5.0c | yes | pending |
+| Dec 22 10:30PM | NBA | Dallas vs Sacramento | moneyline: Dallas | kalshi | $40k | -203 | ✅ novig |  | +5.0c | yes | W |
 | Dec 22 10:25PM | NBA | Dallas vs Golden State: Spread | spread: NOT Dallas wins by over 3.5 points | kalshi | $115k | -104 |  | ❌ | +0.0c | yes | L |
 | Dec 22 10:06PM | NBA | Utah Jazz @ New York Knicks | moneyline: NYK (0) | novig | $29k | -277 | ✅ kalshi |  | +1.0c | yes | L |
 | Dec 22 8:50PM | NCAAF | Louisiana vs Jacksonville St. | moneyline: Louisiana | kalshi | $64k | -144 | ✅ novig |  | +10.0c |  | W |
