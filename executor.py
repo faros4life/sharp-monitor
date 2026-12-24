@@ -3689,6 +3689,32 @@ def lane_lookup(play_keys, with_keys=False):
     return (names, {k: v for k, v in keys.items() if k not in clash}) if with_keys else names
 
 
+# ---------------------------------------------------------------- ONE LANE ONLY (Peter, Dec 24 10:47 AM: "i want to make sure
+# this is the only thing on"). EXEC_LIVE is the master switch for EVERY lane, and Board, 12K, BM1 and Lane 1 still have their own
+# switches ON - so turning it on for MISPRICE would restart all of them. The committed file LIVE_ONLY_LANE names the one lane
+# that may send an order. Every other lane is refused where it decides AND again at each function that sends. FAILS CLOSED: file
+# missing, empty or unreadable -> no lane at all. No workflow may pass EXEC_ONLY_LANE (test_only_lane.py); it is for the tests.
+def only_lane():
+    v = (os.environ.get("EXEC_ONLY_LANE") or "").strip()
+    if v:
+        return v
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "LIVE_ONLY_LANE")) as f:
+            return f.read().strip().lower() or "none"
+    except Exception:
+        return "none"
+
+
+def only_lane_why(r):
+    """Why this play's lane may not send an order, or None. "*" (tests only) allows every lane."""
+    o = only_lane()
+    lane = lane_of(r)
+    src = str((r.get("play") or {}).get("source") or "rules")
+    if o == "*" or (lane == o and src == o):
+        return None
+    return f"LOCKED: only {o.upper()} may bet live (LIVE_ONLY_LANE; Peter, Dec 24) - {lane} is off"
+
+
 def lane_of(r):
     """The lane a result belongs to. Phase 1 is the default: its plays carry no lane marker, and an
     UNLABELLED notification is exactly what Peter asked to stop seeing (Nov 11)."""
@@ -6568,7 +6594,7 @@ LANE_OBS = {}   # lane -> {"ok": bool, "why", "cat"} seen THIS run
 def lanes_live():
     on = (("rules", RULES_LIVE), ("board", BOARD_LIVE), ("dogs", DOGS_LIVE), ("12k", K12_LIVE), ("bm1", BM1_LIVE),
           ("r1", R1_LIVE), ("ncs", NCS_LIVE))
-    return {k for k, v in on if v and px_live.LIVE}
+    return {k for k, v in on if v and px_live.LIVE and only_lane() in ("*", k)}
 
 
 def lane_observe_results(results):
@@ -7721,6 +7747,8 @@ def live_order(r):
     """Phase-1 live order (only when EXEC_LIVE is on): ProphetX here, Kalshi / Polymarket US via live_order_other (Oct 28).
     Returns the order record for the email/ledger."""
     lv, p = r["live"], r["play"]
+    if only_lane_why(r):      # Dec 24 (Peter): one lane only - before every other gate
+        return refuse(r, only_lane_why(r), untransmitted=True)
     if k12_nhl_paper(r):      # Dec 17: 12K NHL is paper only - first gate, nothing can be sent
         return refuse(r, K12_NHL_PAPER_WHY, untransmitted=True)
     if l1_nba_unders_paper(r):   # Dec 18: Lane 1 NBA unders paused - paper only, nothing can be sent
@@ -7962,6 +7990,8 @@ def live_order_other(r):
     """Oct 28 (Peter): phase-1 live fill on Kalshi or Polymarket US when that book has the best after-fee price.
     Same unit, cap, STOP and daily stop (book_live counts these dollars as lost until settled)."""
     lv, p = r["live"], r["play"]
+    if only_lane_why(r):      # Dec 24 (Peter): one lane only - the remainder legs come straight here
+        return refuse_untransmitted(r, only_lane_why(r), book=lv.get("book"))
     book, ids = lv["book"], lv.get("ids") or {}
     name = BOOK_NAME.get(book, book)
     limit_cost, count = book_live.plan(lv["px"].get("buy"), lv["px"].get("thr"), lv["risk"],
@@ -8642,6 +8672,8 @@ def rest_bid(r):
     alert line: Kalshi (good-till-cancelled with an expiry) or Novig (GTT on the home PC). Same unit, cap, STOP and
     daily stop as live fills; the whole amount counts as risked until it expires or settles."""
     p, e, books = r["play"], r.get("entry") or {}, r.get("books") or {}
+    if only_lane_why(r):      # Dec 24 (Peter): one lane only - no resting or replacement bid from any other
+        return {"status": "refused", "reason": only_lane_why(r)}
     if k12_nhl_paper(r):      # Dec 17: 12K NHL is paper only - no resting or replacement bid
         return {"status": "refused", "reason": K12_NHL_PAPER_WHY}
     if l1_nba_unders_paper(r):   # Dec 18: Lane 1 NBA unders paused - no resting or replacement bid
@@ -11430,6 +11462,8 @@ def main():
                                                       if r["verdict"] == "WOULD PLACE" else (r.get("reason") or "skipped")]}
                 else:
                     r["live"] = {"go": False, "why": why}
+            if r.get("live") and only_lane_why(r):   # Dec 24 (Peter): one lane only - no go, no rest, no LIVE PLAY notice
+                r["live"] = {"go": False, "lane": lane_of(r), "why": [only_lane_why(r)]}
             if r["verdict"] == "WOULD PLACE" and blind and (r.get("live") or {}).get("go"):
                 # Oct 30 (Muse): HOLD only live-eligible phase-1 plays; a paper play (e.g. grade C) stays a paper WOULD PLACE
                 # can't see what's already held on every book: hold, retry next run, alert the phone once
