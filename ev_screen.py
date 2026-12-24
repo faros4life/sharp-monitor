@@ -133,7 +133,8 @@ def second_reading(screen, store, now):
 def depth(r):
     """Money at the signal price or better, read-only (the same readers as exec_evidence)."""
     a = {"alert_utc": r["t"], "start_utc": r["start_utc"], "sport": r["league"], "game": r["game"],
-         "bet": bet_text(r["market"], r["side"], r["line"], r["price"]), "book_key": r["book"]}
+         "bet": bet_text(r["market"], r["side"], r["line"], r["price"]), "book_key": r["book"],
+         "price": r["price"], "price_after_fee": r["price_after_fee"]}
     try:
         books = ee.check(a, None if r["book"] != "novig" else _novig(r))
         p = books.get(r["book"]) or {}

@@ -112,6 +112,47 @@ def evidence(a, books):
                                                                  and r.get("exact_line") and b != "polymarket"))}
 
 
+LEVEL_PRICE = {"novig": "american", "kalshi": "american", "prophetx": "american_after_fee"}   # each reader's AFTER-FEE price
+PRICE_TOL = 0.006      # decimal odds: American prices are whole numbers, so the same price can differ by rounding
+
+
+def at_or_better(best, net):
+    """Dec 24 fix: compare decimals after fees. American numbers do not order across even money (-100 IS +100), and an
+    alert's raw price must not be compared with a book's after-fee price."""
+    try:
+        return _dec(best) >= _dec(net) - PRICE_TOL
+    except (TypeError, ValueError, ZeroDivisionError):
+        return False
+
+
+def fix_dollars(books, net):
+    """Dollars at the alert's AFTER-FEE price or better, recounted from each book's own ladder."""
+    for b, r in books.items():
+        k = LEVEL_PRICE.get(b)
+        if net is None or not k or r.get("status") != "ok" or not isinstance(r.get("buy_levels"), list):
+            continue
+        r["dollars_at_alert_price_or_better"] = round(sum(x.get("dollars") or 0 for x in r["buy_levels"]
+                                                          if at_or_better(x.get(k), net)))
+    return books
+
+
+def correct_old(r):
+    """Records written before the Dec 24 fix kept no ladder: the best level alone is recounted (a floor on the money)."""
+    if r.get("price_basis"):
+        return False
+    r["price_basis"] = "after-fee, corrected Dec 24 from the best level only (money is a floor)"
+    net = r.get("alert_price_after_fee") if r.get("alert_price_after_fee") is not None else r.get("alert_price")
+    for b, v in list((r.get("venues") or {}).items()) + [(r.get("pricing_venue"), r.get("pricing_venue_reading") or {})]:
+        if b in LEVEL_PRICE and v.get("status") == "ok" and at_or_better(v.get("best_price_american"), net):
+            v["dollars_at_alert_price_or_better"] = max(v.get("dollars_at_alert_price_or_better") or 0, v.get("dollars_at_best") or 0)
+    p = r.get("pricing_venue_reading") or {}
+    r["gettable_at_alert_price_on_pricing_venue"] = bool(p.get("status") == "ok" and p.get("exact_line")
+                                                         and (p.get("dollars_at_alert_price_or_better") or 0) > 0)
+    r["dollars_at_alert_price_all_exact_venues"] = round(sum(v.get("dollars_at_alert_price_or_better") or 0
+        for b, v in (r.get("venues") or {}).items() if b != "polymarket" and v.get("status") == "ok" and v.get("exact_line")))
+    return True
+
+
 def check(a, novig):
     teams = lm.split_teams(a.get("game") or "")
     al = {"sport": a.get("sport"), "game": a.get("game"), "bet": a.get("bet"), "start_utc": a.get("start_utc"),
@@ -127,7 +168,7 @@ def check(a, novig):
             books[name] = fn(al, mt, sd, ln, pr, teams) if (mt and sd is not None) else {"status": "bet_not_mapped"}
         except Exception as ex:
             books[name] = {"status": f"error: {type(ex).__name__}"}
-    return books
+    return fix_dollars(books, a.get("price_after_fee") if a.get("price_after_fee") is not None else a.get("price"))
 
 
 def record(series, a, gov, now, books):
@@ -138,7 +179,7 @@ def record(series, a, gov, now, books):
             "sport": a.get("sport"), "game": a.get("game"), "game_key": game_key(a), "bet": a.get("bet"),
             "alert_price": a.get("price"), "alert_price_after_fee": a.get("price_after_fee"), "edge_pct": a.get("edge_pct"),
             "quote_age_s": a.get("book_quote_age_s"), "sent_to_phone": bool(a.get("sent_to_phone")),
-            **evidence(a, books), "result": None,
+            **evidence(a, books), "result": None, "price_basis": "after-fee",
             **({"late_captured": True} if str(a["alert_utc"]) in LATE_CAPTURE else {})}
 
 
@@ -270,6 +311,9 @@ def main():
         r = recs[k]
         if series == "EXCHANGE MISPRICE" and r["lead_bucket"] == PUSH_BUCKET and r["lag_s"] <= PUSH_MAX_LAG_S:
             r["pushed_telegram"], r["pushed_email"] = push(r)   # every bucket is RECORDED; only 4-12h is pushed
+    fixed = sum(correct_old(r) for r in recs.values())
+    if fixed:
+        print(f"corrected {fixed} earlier record(s) to the after-fee comparison")
     graded = grade(recs, alerts)
     store["spec"] = __doc__.split("Output:")[0].strip()
     store["updated_utc"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
