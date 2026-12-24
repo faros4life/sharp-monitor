@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 24, 8:43 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 22.
+Updated Thu Dec 24, 8:50 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 23.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 24 8:50AM | NFL | Buffalo vs Denver | moneyline: Buffalo | kalshi | $105k | -170 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 24 8:02AM | NFL | Los Angeles R vs Seattle | moneyline: Seattle | kalshi | $150k | -186 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 24 3:52AM | NFL | Green Bay Packers @ Chicago Bears | moneyline: GB (0) | novig | $60k | +163 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 24 2:33AM | NBA | San Antonio vs New York | moneyline: San Antonio | kalshi | $29k | -186 | ✅ novig |  | +0.0c | yes | pending |
@@ -18,7 +19,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 24 12:50AM | NFL | Buffalo Bills @ Denver Broncos | moneyline: BUF (0) | novig | $34k | -167 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
 | Dec 24 12:13AM | NFL | Houston Texans @ Philadelphia Eagles | spread: PHI +6.5 (6.5) | novig | $50k | +111 | ✅ kalshi |  | +0.5c | yes | pending |
 | Dec 23 10:23PM | NBA | Golden State vs Los Angeles C: Spread | spread: NOT Golden State wins by over 5.5 points | kalshi | $76k | +104 | ✅ novig,prophetx | ✅ | +0.0c |  | W |
-| Dec 23 9:45PM | NFL | Houston Texans at Philadelphia Eagles | spread: Houston Texans -7 (-7) | prophetx | $42k | -103 |  |  | -1.2c |  | pending |
+| Dec 23 9:45PM | NFL | Houston Texans at Philadelphia Eagles | spread: Houston Texans -7 (-7) | prophetx | $42k | -103 |  |  | -2.4c |  | pending |
 | Dec 23 9:40PM | NBA | Denver Nuggets @ Los Angeles Lakers | total: Over 232.5 (232.5) | novig | $27k | -100 |  | ✅ | -0.5c | yes | W |
 | Dec 23 8:33PM | NBA | Denver Nuggets @ Los Angeles Lakers | moneyline: DEN (0) | novig | $60k | +141 | ✅ kalshi,prophetx |  | +0.5c |  | W |
 | Dec 23 8:33PM | NBA | Denver vs Los Angeles L | moneyline: Denver | kalshi | $296k | +138 | ✅ novig,prophetx |  | +0.0c |  | W |
@@ -76,7 +77,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 23 5:54AM | NBA | Denver Nuggets @ Los Angeles Lakers | moneyline: LAL (0) | novig | $25k | -170 | ✅ kalshi |  | -4.5c | yes | L |
 | Dec 23 4:10AM | NBA | Indiana Pacers @ Phoenix Suns | moneyline: PHX (0) | novig | $30k | -133 | ✅ kalshi |  | -2.0c | yes | L |
 | Dec 23 3:54AM | NBA | Cleveland Cavaliers @ Washington Wizards | moneyline: CLE (0) | novig | $39k | -285 | ✅ kalshi |  | +4.0c | yes | W |
-| Dec 23 3:40AM | NCAAF | Wyoming vs Tulane | moneyline: Wyoming | kalshi | $93k | -113 |  |  | -2.0c | yes | pending |
+| Dec 23 3:40AM | NCAAF | Wyoming vs Tulane | moneyline: Wyoming | kalshi | $93k | -113 |  |  | -3.0c | yes | pending |
 | Dec 23 3:20AM | NBA | Denver vs Los Angeles L | moneyline: Los Angeles L | kalshi | $116k | -178 | ✅ novig |  | -5.0c | yes | L |
 | Dec 23 3:15AM | NBA | Charlotte Hornets @ Orlando Magic | moneyline: ORL (0) | novig | $30k | -144 | ✅ kalshi |  | +2.0c | yes | L |
 | Dec 23 2:50AM | NFL | Houston vs Philadelphia | moneyline: Houston | kalshi | $117k | -317 | ✅ novig,prophetx |  | +0.0c | yes | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 21 11:31AM | NHL | Columbus vs Philadelphia | moneyline: Philadelphia | kalshi | $68k | -100 |  |  | -2.0c |  | L |
 | Dec 21 11:26AM | NBA | Milwaukee vs San Antonio: Spread | spread: NOT San Antonio wins by over 15.5 points | kalshi | $36k | -108 | ✅ novig | ❌ | +8.0c | yes | W |
 | Dec 21 11:16AM | NHL | Washington vs Toronto: Total Goals | total: Over 6.5 goals scored | kalshi | $41k | +104 | ✅ novig |  | +0.0c | yes | L |
-| Dec 21 11:16AM | NHL | Utah vs Vancouver: Total Goals | total: Over 6.5 goals scored | kalshi | $51k | +104 | ✅ novig |  | +2.0c |  | L |
