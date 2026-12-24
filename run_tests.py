@@ -59,6 +59,7 @@ def main():
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
     # Dec 21: the committed PAID_DATA_OFF / TELEGRAM_OFF switch files must not change what the watchdog and alert tests
     # assert; tests of the switches themselves point these back at real files.
+    env.setdefault("EXEC_ONLY_LANE", "*")   # Dec 24: the lanes' own tests; test_only_lane.py tests the real lock
     env.setdefault("PAID_DATA_FLAG", os.path.join(ROOT, "_no_such_flag"))
     env.setdefault("TELEGRAM_OFF_FLAG", os.path.join(ROOT, "_no_such_flag"))
     # Nov 18 (Peter): the suite is hermetic. tests_no_net blocks outbound sockets in every test
