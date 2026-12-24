@@ -11,10 +11,11 @@ for k in list(os.environ):
 import steam_paper as sp
 import clv_obs_audit as oa
 import clv_ledger as cl
+import sharp_archive   # Dec 24: the 45-day cut had dropped two of these games from alerts.json
 
 # 1. Historical reproduction: first qualifying signal per game+market (any venue, alert order), both pricing flags,
 #    pregame, NFL totals OVER, graded at the alert's after-fee price. Peter's verified record: 13-5, +35.56%.
-al = sorted([a for a in oa.load("alerts.json") if a.get("alert_utc")], key=lambda a: a["alert_utc"])
+al = sorted([a for a in sharp_archive.merged(oa.load("alerts.json")) if (a.get("alert_utc") or "") >= "2026-11-03"], key=lambda a: a["alert_utc"])
 seen, rows = set(), []
 for a in al:
     if not (a.get("pricing_bettable") is True and a.get("executable_book") is True):

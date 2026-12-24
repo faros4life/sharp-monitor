@@ -268,6 +268,9 @@ def steam_class_rows(strategy):
                     "am": x.get("price_after_fee") if x.get("price_after_fee") is not None else x.get("price"),
                     "res": x["result"], "lg": x.get("league"), "kind": x.get("market"), "book": x.get("venue"),
                     "clv": x.get("certified_clv_pct"), "bet": x.get("bet")})
+    if not os.environ.get("ROTATION_EXPORT"):
+        have = {r["key"] for r in out}
+        out += [r for r in steam_history(strategy, (d or {}).get("forward_from") or "2026-12-18T02:00:00Z") if r["key"] not in have]
     out.sort(key=lambda r: str(r["ts"]))
     return out
 
@@ -292,8 +295,36 @@ def _lead_min(at, start, given=None):
             return None
 
 
+def sharp_alerts():
+    """Dec 24: alerts.json (last 45 days) plus the archived older plays. The rotation's locked input stays as registered."""
+    live = load("alerts.json") or []
+    if os.environ.get("ROTATION_EXPORT"):
+        return live
+    import sharp_archive
+    return sharp_archive.merged(live)
+
+
+def steam_history(strategy, before):
+    """Dec 24: the same paper-class rule (steam_paper: pregame, both pricing flags, first signal per game + market) on the
+    alerts from before the paper store began, so a class is never judged on its forward plays alone."""
+    import steam_paper as sp
+    seen, out = set(), []
+    for x in sorted(sharp_alerts(), key=lambda a: str(a.get("alert_utc") or "")):
+        at = str(x.get("alert_utc") or "")
+        if not at or at >= before or at >= str(x.get("start_utc") or "") or not (
+                x.get("pricing_bettable") is True and x.get("executable_book") is True) or sp.gm_key(x) in seen:
+            continue
+        seen.add(sp.gm_key(x))
+        if sp.strategy(x) == strategy and x.get("result") in ("W", "L", "P"):
+            out.append({"ts": at, "key": sp.gm_key(x), "game": x.get("game"),
+                        "am": x.get("price_after_fee") if x.get("price_after_fee") is not None else x.get("price"),
+                        "res": x["result"], "lg": x.get("sport"), "kind": x.get("kind"), "book": x.get("book_key"),
+                        "clv": None, "bet": x.get("bet")})
+    return out
+
+
 def sharp_rows():
-    S = load("alerts.json") or []
+    S = sharp_alerts()
     rows = []
     for x in S:
         if not isinstance(x, dict) or x.get("result") not in ("W", "L", "P"):
@@ -653,7 +684,7 @@ T18 = "2026-11-03T16:45:00Z"   # EDGE2 clock (paper_rules T60); reg 18 is its SE
 def misprice_rows():
     """Reg 18 EXCHANGE MISPRICE: a SENT alert priced at an exchange, stated edge_pct >= +2 vs Pinnacle fair after fee,
     bettable pricing only (Polymarket Global is refused), from the EDGE2 clock. Read-only over alerts.json."""
-    S = load("alerts.json") or []
+    S = sharp_alerts()
     rows = []
     for x in S:
         if not isinstance(x, dict) or x.get("result") not in ("W", "L", "P") or not x.get("sent_to_phone"):
@@ -1276,6 +1307,10 @@ def main():
 
         (24, "ML_STAY (reg 24)", paper_certified(lane_rows("ml_stay")), "price is the logged probability"),
         (18, "EXCHANGE MISPRICE (reg 18)", paper_certified(misprice_rows()), "SENT, exchange-priced, edge >= +2% vs Pinnacle fair, from 3 Nov"),
+        *([] if os.environ.get("ROTATION_EXPORT") else [
+            (None, "MISPRICE 4-12H (phone alert)", paper_certified([r for r in misprice_rows() if r["lead_min"] is not None
+                                                                    and 240 <= r["lead_min"] < 720]),
+             "the Misprice signals Peter is alerted to; window chosen Dec 22 after seeing the data - forward record counts")]),
     ]
     # Dec 9 (Peter): HR1 is graded from the tracker CSV (placed record), from HR1_START; unreadable -> UNANSWERED, not 0
     _hr = tracker_rows(("HR1",), since=HR1_START)
