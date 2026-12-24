@@ -154,6 +154,35 @@ def correct_old(r):
     return True
 
 
+def name_novig_sides(evs, by_event):
+    """Dec 24: Novig names a side by a short code ('NU +2.5', 'CMU -3.5'); codes our reader cannot match made a listed market
+    read "not on Novig". Novig lists the HOME team's outcome first. That order is used ONLY for a market where a code is not
+    recognised, and only when every recognised market on this same board obeys it (30+ markets, no exception) - otherwise nothing
+    is renamed and the market stays unread. Never guesses a side. Returns (renamed, recognised, exceptions)."""
+    rows, good, bad = [], 0, 0
+    for e in evs:
+        lg = lm.N_LEAGUE.get((e.get("league") or "").upper().strip())
+        teams = lm.split_teams(e.get("description") or "") if lg else None
+        for mk in (by_event.get(e.get("eventId")) or []) if teams else []:
+            outs = mk.get("outcomes") or []
+            if bc.N_MKT.get((mk.get("marketType") or "").upper()) not in ("spread", "moneyline") or len(outs) != 2:
+                continue
+            s = [lm.team_side(o.get("name") or "", teams, lg) for o in outs]
+            if None in s or s[0] == s[1]:
+                rows.append((outs, teams))
+            elif s == [1, 0]:
+                good += 1
+            else:
+                bad += 1
+    if bad or good < 30:
+        return 0, good, bad
+    for outs, teams in rows:
+        for o, tm in zip(outs, (teams[1], teams[0])):
+            n = lm.signed_num(o.get("name") or "")
+            o["name"] = tm + (f" {n:+g}" if n is not None else "")
+    return len(rows), good, bad
+
+
 def check(a, novig):
     teams = lm.split_teams(a.get("game") or "")
     al = {"sport": a.get("sport"), "game": a.get("game"), "bet": a.get("bet"), "start_utc": a.get("start_utc"),
@@ -396,6 +425,7 @@ def main():
             by_ev = {}
             for mk in mks:
                 by_ev.setdefault(mk.get("eventId"), []).append(mk)
+            name_novig_sides(evs, by_ev)
             novig = ({e["eventId"]: e for e in evs}, by_ev)
         except Exception as ex:
             print(f"Novig catalog failed ({type(ex).__name__})")
