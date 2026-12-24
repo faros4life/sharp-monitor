@@ -222,7 +222,8 @@ def push_text(r):
             f"{fair_s}\n"
             f"{money}\n"
             f"{r['game']} ({r['sport']}) - {st}, {r['lead_h']:.1f}h out\n"
-            f"Manual only - the bot places nothing.")
+            + "".join(f"{x}\n" for x in r.get("bot_lines") or [])
+            + "Manual only - the bot places nothing.")
 
 
 def telegram_only(text):
@@ -406,6 +407,15 @@ def main():
         recs[k] = record(series, a, gov, now, check(a, novig))
         r = recs[k]
         if series == "EXCHANGE MISPRICE" and r["lead_bucket"] == PUSH_BUCKET and r["lag_s"] <= PUSH_MAX_LAG_S:
+            try:   # Dec 24 (Peter): his $200 size, the hook price if the line is gone, and Hard Rock as a manual play
+                import misprice_paper
+                try:
+                    scr = json.load(open("odds_screen.json"))
+                except Exception:
+                    scr = None
+                r["bot_lines"] = misprice_paper.extra_lines(a, scr)
+            except Exception as ex:
+                print(f"MISPRICE extra lines skipped ({type(ex).__name__}) - the alert still goes")
             r["pushed_telegram"], r["pushed_email"] = push(r)   # every bucket is RECORDED; only 4-12h is pushed
     fixed = sum(correct_old(r) for r in recs.values())
     if fixed:

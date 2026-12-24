@@ -36,3 +36,10 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           TEST_LU: ${{ inputs.test_late_under }}
         run: python -u exec_evidence.py $([ "$TEST_LU" = "1" ] && echo --test-late-under)
+      # Dec 24 (Peter): the MISPRICE bot on PAPER - what it would take, rest and hook on Novig at $200. Runs after the alerts
+      # are out, places nothing, holds no order key. A failure turns this run red; the alerts above are already sent.
+      - name: MISPRICE bot (paper only)
+        if: inputs.test_late_under != '1'
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+        run: python -u misprice_paper.py
