@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 25, 10:30 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 44.
+Updated Fri Dec 25, 10:33 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 44.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 25 10:21AM | NBA | San Antonio vs New York: Total Points | total: NOT Over 212.5 points | kalshi | $42k | -100 |  |  | +1.0c | yes | pending |
+| Dec 25 10:21AM | NBA | San Antonio vs New York: Total Points | total: NOT Over 212.5 points | kalshi | $42k | -100 |  |  | +2.0c |  | pending |
 | Dec 25 9:30AM | NFL | Buffalo vs Denver: Spread | spread: NOT Buffalo wins by over 3.5 points | kalshi | $161k | -117 | ✅ novig |  | +1.0c |  | pending |
 | Dec 25 9:25AM | NFL | Green Bay Packers @ Chicago Bears | total: Under 47.5 (47.5) | novig | $32k | +106 |  |  | +0.5c |  | pending |
 | Dec 25 8:50AM | NFL | Green Bay Packers at Chicago Bears | moneyline: Chicago Bears | prophetx | $30k | -172 | ✅ kalshi,novig |  | -0.3c |  | pending |
