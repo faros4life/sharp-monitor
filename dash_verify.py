@@ -76,9 +76,18 @@ if ok:
                 ck(f"{L['name']}/{per}: exposure is reported separately",
                    blk.get("risked_u") is not None)
                 ck(f"{L['name']}/{per}: exposure is non-negative", (blk.get("risked_u") or 0) >= 0)
-    ck("at least one populated block was checked", checked > 0, str(checked))
-    print("D. exceptions keep unattributed history, nothing inferred")
     bl = B.get("B_lanes") or {}
+    # Dec 25: the registry prunes orders after 4 days, so after 4 days with no live order every
+    # lane is legitimately empty (recon's independent join shows 0 vs 0). That is "nothing to
+    # check", not "the check is broken" - two states, two remedies. Pass only when the payload
+    # itself says every selection is unassigned; lanes with n but no checked block still fail.
+    no_attr = (isinstance(bl.get("unassigned_n"), int)
+               and bl.get("unassigned_n") == view.get("selections_total"))
+    if checked == 0 and no_attr:
+        print("  ok   no populated block: 0 selections attributed inside the registry window")
+    else:
+        ck("at least one populated block was checked", checked > 0, str(checked))
+    print("D. exceptions keep unattributed history, nothing inferred")
     ck("unassigned selections are reported as a count", isinstance(bl.get("unassigned_n"), int))
     ck("the registry window bounding attribution is stated", bool(bl.get("window_note")))
     ck("no lane is claimed without a registry join", "provably" in str(bl.get("note", "")))
