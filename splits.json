@@ -33,15 +33,15 @@
    "kill_bar": "none",
    "status": "OPEN",
    "closed_utc": null,
-   "plays": 228,
-   "resulted": 222,
+   "plays": 227,
+   "resulted": 221,
    "W": 136,
-   "L": 84,
+   "L": 83,
    "P": 2,
-   "units": 31.83,
-   "u_per_play": 0.143,
-   "true_close_value_pct": -1.44,
-   "true_close_n": 220
+   "units": 32.83,
+   "u_per_play": 0.149,
+   "true_close_value_pct": -1.46,
+   "true_close_n": 219
   },
   {
    "id": "hr_routed",
@@ -794,7 +794,7 @@
  "prophetx_tripwire": {
   "rule": "next 30 forward ProphetX-priced plays at or below 0.00u/play = PAUSE LIVE and review early",
   "resulted": 30,
-  "u_per_play": -0.161,
+  "u_per_play": -0.1,
   "status": "PAUSE LIVE"
  },
  "gaps": {
@@ -816,5 +816,5 @@
   "liq_evening": 0
  },
  "resulted_rule": "resulted = result W, L or P with a unit value (pushes count as 0u); liquidity artifacts excluded; pending and ungraded plays do not count",
- "updated_utc": "2026-12-25T01:10:13Z"
+ "updated_utc": "2026-12-25T01:15:09Z"
 }
