@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 25, 7:43 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 35.
+Updated Fri Dec 25, 7:50 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 36.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 25 7:50AM | NCAAF | Marshall vs Central Michigan | moneyline: Marshall | kalshi | $74k | -163 |  |  | +0.0c |  | pending |
 | Dec 25 7:20AM | NFL | Cincinnati Bengals @ Indianapolis Colts | spread: CIN -7.5 (7.5) | novig | $33k | -104 |  |  | +0.0c | yes | pending |
 | Dec 25 5:33AM | NFL | Los Angeles Rams @ Seattle Seahawks | spread: SEA -3.5 (-3.5) | novig | $81k | -100 | ✅ kalshi |  | +0.0c | yes | pending |
 | Dec 25 4:01AM | NFL | Cincinnati Bengals @ Indianapolis Colts | moneyline: CIN (0) | novig | $28k | -355 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 21 6:40PM | NBA | Philadelphia 76ers @ Charlotte Hornets | moneyline: PHI (0) | novig | $41k | -115 | ✅ kalshi,prophetx |  | +0.0c | yes | L |
 | Dec 21 6:35PM | NFL | New England Patriots @ Kansas City Chiefs | total: Over 36.5 (36.5) | novig | $33k | -108 | ✅ kalshi |  | +0.0c | yes | W |
 | Dec 21 6:30PM | NBA | New York vs Cleveland: Total Points | total: Over 219.5 points | kalshi | $31k | -100 | ✅ prophetx | ❌ | +1.0c |  | L |
-| Dec 21 6:30PM | NBA | New York vs Cleveland: Spread | spread: Cleveland wins by over 2.5 points | kalshi | $164k | -100 | ✅ novig | ❌ | -1.0c |  | W |
