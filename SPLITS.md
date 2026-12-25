@@ -1,11 +1,11 @@
-# Paper splits (updated 2026-12-25T01:15:09Z)
+# Paper splits (updated 2026-12-25T01:10:13Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
 | Split | Type | Start | W-L-P | Units | u/play | True close % | Status |
 |---|---|---|---|---|---|---|---|
 | Phase-1 live filter (paper view) | a-priori | 2026-10-26 | 43-52-0 | -15.05 | -0.158 | -2.45 | CLOSED |
-| Phase-1 control group | control | 2026-10-26 | 136-83-2 | +32.83 | +0.149 | -1.46 | OPEN |
+| Phase-1 control group | control | 2026-10-26 | 136-84-2 | +31.83 | +0.143 | -1.44 | OPEN |
 | Hard Rock-priced, routed | a-priori | 2026-10-26 | 144-138-0 | -9.38 | -0.033 | -0.74 | OPEN |
 | Fade Hard Rock-priced | scan | 2026-10-26 | 144-138-0 | -4.29 | -0.015 | -0.74 | CLOSED |
 | PM-global-priced, routed | a-priori | 2026-10-26 | 0-0-0 | +0.00 |  |  | OPEN |
@@ -48,7 +48,7 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 
 **Closed by decision:** Liquidity spreads: Closed by Peter, Oct 27, on Muse's complete-log read: 191 resulted, -32.15u (-0.17/play), negative in every time block and every lead window.
 
-**ProphetX tripwire:** 30/30 resulted, -0.100u/play - PAUSE LIVE.
+**ProphetX tripwire:** 30/30 resulted, -0.161u/play - PAUSE LIVE.
 
 **Price gaps (measurement only):** {"gaps": 30, "per_day": 2.7, "edge_pct_median": 0.745, "edge_pct_p90": 1.94, "size_est_median_upper_bound": 2207.5, "seen_once_share": 0.63, "lifetime_min_median": 0.0, "lived_10min_plus": 7, "with_200_both_legs_upper_bound": 24, "scan_sec_median": 97.0}
 
