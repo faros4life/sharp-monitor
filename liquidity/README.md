@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 25, 1:53 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 28.
+Updated Fri Dec 25, 2:00 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 29.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 25 2:00AM | NBA | San Antonio Spurs @ New York Knicks | moneyline: SAS (0) | novig | $44k | -190 | ✅ kalshi | ✅ | +0.0c |  | pending |
 | Dec 25 1:43AM | NCAAF | James Madison vs Pittsburgh | moneyline: James Madison | kalshi | $118k | -213 | ✅ novig |  | +0.0c |  | pending |
 | Dec 25 1:20AM | NBA | Denver Nuggets @ Golden State Warriors | moneyline: DEN (0) | novig | $26k | -178 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
 | Dec 25 1:03AM | NCAAF | Virginia vs Northwestern | moneyline: Northwestern | kalshi | $78k | -122 |  |  | +0.0c | yes | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 21 6:06PM | NBA | Philadelphia vs Charlotte: Spread | spread: NOT Philadelphia wins by over 1.5 points | kalshi | $52k | -104 |  |  | -1.0c | yes | W |
 | Dec 21 5:55PM | NHL | Carolina vs Vegas: Total Goals | total: Over 6.5 goals scored | kalshi | $41k | +108 | ✅ novig,prophetx |  | -1.0c | yes | L |
 | Dec 21 5:40PM | NBA | Chicago vs Miami: Spread | spread: Miami wins by over 7.5 points | kalshi | $41k | -104 | ✅ novig |  | +0.0c |  | L |
-| Dec 21 5:40PM | NHL | Utah vs Vancouver: Spread | spread: NOT Utah wins by over 1.5 goals | kalshi | $49k | +104 | ✅ novig |  | +0.0c | yes | W |
