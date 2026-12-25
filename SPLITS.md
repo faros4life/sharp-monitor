@@ -1,4 +1,4 @@
-# Paper splits (updated 2026-12-25T04:35:08Z)
+# Paper splits (updated 2026-12-25T05:09:44Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
@@ -17,10 +17,10 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 | Tier 2 core (paper) | tier | 2026-10-27 | 31-29-0 | -2.57 | -0.043 | -3.00 | CLOSED |
 | Evening sends, ex-Hard Rock | scan | 2026-10-26 | 35-26-0 | +4.20 | +0.069 | -1.37 | OPEN |
 | Muted midday (11 AM-2 PM ET) | scan | 2026-10-26 | 225-196-0 | +3.81 | +0.009 | -0.78 | OPEN |
-| Liquidity totals, no sharp agree | scan | 2026-10-22 | 454-456-0 | -20.10 | -0.022 |  | OPEN |
-| Liquidity vs sharp (oppose) | scan | 2026-10-22 | 360-320-0 | -9.45 | -0.014 |  | CLOSED |
-| Liquidity spreads | scan | 2026-10-22 | 948-870-0 | -24.86 | -0.014 |  | CLOSED (by decision, 2026-10-27) |
-| Liquidity overnight (12-5 AM ET) | scan | 2026-10-26 | 343-223-2 | +3.05 | +0.005 |  | CLOSED |
+| Liquidity totals, no sharp agree | scan | 2026-10-22 | 442-442-0 | -17.81 | -0.020 |  | OPEN |
+| Liquidity vs sharp (oppose) | scan | 2026-10-22 | 355-300-0 | +5.51 | +0.008 |  | CLOSED |
+| Liquidity spreads | scan | 2026-10-22 | 927-839-0 | -13.26 | -0.008 |  | CLOSED (by decision, 2026-10-27) |
+| Liquidity overnight (12-5 AM ET) | scan | 2026-10-26 | 342-223-2 | +2.18 | +0.004 |  | CLOSED |
 | Liquidity evening (5-8 PM ET) | scan | 2026-10-26 | 594-508-0 | -41.40 | -0.038 |  | CLOSED |
 | NBA liquidity totals (lane) | scan | 2026-10-28 | 184-159-0 | +18.32 | +0.053 |  | OPEN |
 | NBA liquidity totals - unders | scan | 2026-10-28 | 102-88-0 | +11.19 | +0.059 |  | OPEN |
@@ -32,7 +32,7 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 | DOGS spreads only (paper) | scan | 2026-12-09 | 18-24-0 | -3.91 | -0.093 |  | CLOSED |
 | Liquidity overs $25-50k (paper) | scan | 2026-12-09 | 32-31-0 | -0.23 | -0.004 |  | CLOSED |
 
-**All-history reference (every resulted play in the feed, not forward; read only):** Tier 2 core (paper) 31-29-0, -2.57u (-0.043/play); Evening sends, ex-Hard Rock 35-26-0, +4.20u (+0.069/play); Muted midday (11 AM-2 PM ET) 225-196-0, +3.81u (+0.009/play); Liquidity overnight (12-5 AM ET) 350-227-2, +4.67u (+0.008/play); Liquidity evening (5-8 PM ET) 599-517-0, -46.78u (-0.042/play)
+**All-history reference (every resulted play in the feed, not forward; read only):** Tier 2 core (paper) 31-29-0, -2.57u (-0.043/play); Evening sends, ex-Hard Rock 35-26-0, +4.20u (+0.069/play); Muted midday (11 AM-2 PM ET) 225-196-0, +3.81u (+0.009/play); Liquidity overnight (12-5 AM ET) 342-223-2, +2.18u (+0.004/play); Liquidity evening (5-8 PM ET) 594-508-0, -41.40u (-0.038/play)
 
 **Muted midday (11 AM-2 PM ET): breakdowns** (resulted plays only)
 
