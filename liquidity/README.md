@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 25, 8:34 AM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 39.
+Updated Fri Dec 25, 8:40 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 40.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 25 8:40AM | NFL | Los Angeles R vs Seattle: Total Points | total: Over 38.5 points | kalshi | $57k | -108 |  |  | +0.0c |  | pending |
 | Dec 25 8:34AM | NBA | Miami vs Boston: Spread | spread: Boston wins by over 6.5 points | kalshi | $29k | -100 | ✅ novig |  | +0.0c |  | pending |
 | Dec 25 8:13AM | NHL | Pittsburgh vs Carolina | moneyline: Carolina | kalshi | $49k | -317 |  |  | +0.0c |  | pending |
 | Dec 25 8:13AM | NCAAF | Illinois vs North Carolina | moneyline: North Carolina | kalshi | $126k | -245 | ✅ novig |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 21 7:17PM | NBA | Portland Trail Blazers at Brooklyn Nets | spread: Portland Trail Blazers -9.5 (-9.5) | prophetx | $30k | -103 | ✅ novig |  | +0.0c |  | L |
 | Dec 21 7:17PM | NBA | Toronto vs Washington | moneyline: Toronto | kalshi | $34k | -108 |  |  | +1.0c | yes | L |
 | Dec 21 7:10PM | NHL | Montreal vs Columbus | moneyline: Montreal | kalshi | $25k | -156 | ✅ novig |  | +0.0c | yes | L |
-| Dec 21 7:07PM | NBA | Indiana vs Los Angeles L: Spread | spread: Los Angeles L wins by over 10.5 points | kalshi | $27k | +108 |  |  | +1.0c |  | L |
