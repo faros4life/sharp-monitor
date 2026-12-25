@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 25, 2:15 PM ET. This run: 0 new, 1 not confirmed, 2 pending. Open alerts: 55.
+Updated Fri Dec 25, 2:20 PM ET. This run: 1 new, 0 not confirmed, 3 pending. Open alerts: 56.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 25 2:20PM | NFL | Buffalo Bills at Denver Broncos | moneyline: Buffalo Bills | prophetx | $34k | -162 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 25 2:10PM | NFL | Buffalo Bills at Denver Broncos | total: under 52.5 (52.5) | prophetx | $27k | +102 | ✅ novig |  | -0.5c |  | pending |
 | Dec 25 2:10PM | NCAAF | Minnesota vs UCF | moneyline: UCF | kalshi | $70k | -156 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 25 1:40PM | NFL | Buffalo Bills @ Denver Broncos | moneyline: DEN (0) | novig | $247k | +156 |  |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 22 7:00AM | NHL | St. Louis vs Tampa Bay: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $27k | -122 | ✅ novig |  | +3.0c | yes | W |
 | Dec 22 6:21AM | NCAAF | UTSA vs Air Force | moneyline: Air Force | kalshi | $40k | -300 |  |  | +0.0c |  | W |
 | Dec 22 4:11AM | NBA | Toronto Raptors @ Washington Wizards | moneyline: WAS (0) | novig | $27k | -111 |  | ✅ | -4.5c | yes | W |
-| Dec 22 3:28AM | NCAAF | Delaware vs Miami (OH) | moneyline: Delaware | kalshi | $61k | -122 |  |  | +10.0c | yes | L |
