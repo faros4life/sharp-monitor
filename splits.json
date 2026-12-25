@@ -33,15 +33,15 @@
    "kill_bar": "none",
    "status": "OPEN",
    "closed_utc": null,
-   "plays": 227,
-   "resulted": 221,
-   "W": 136,
+   "plays": 226,
+   "resulted": 220,
+   "W": 135,
    "L": 83,
    "P": 2,
-   "units": 32.83,
-   "u_per_play": 0.149,
-   "true_close_value_pct": -1.46,
-   "true_close_n": 219
+   "units": 31.99,
+   "u_per_play": 0.145,
+   "true_close_value_pct": -1.5,
+   "true_close_n": 218
   },
   {
    "id": "hr_routed",
@@ -117,15 +117,15 @@
    "kill_bar": ">= 30 resulted at <= -0.1u/play -> CLOSED",
    "status": "OPEN",
    "closed_utc": null,
-   "plays": 303,
-   "resulted": 297,
-   "W": 158,
+   "plays": 302,
+   "resulted": 296,
+   "W": 157,
    "L": 135,
    "P": 4,
-   "units": 4.16,
-   "u_per_play": 0.014,
-   "true_close_value_pct": -0.98,
-   "true_close_n": 293
+   "units": 3.32,
+   "u_per_play": 0.011,
+   "true_close_value_pct": -1.01,
+   "true_close_n": 292
   },
   {
    "id": "combined",
@@ -180,15 +180,15 @@
    "kill_bar": ">= 30 resulted at <= -0.1u/play -> CLOSED",
    "status": "OPEN",
    "closed_utc": null,
-   "plays": 1791,
-   "resulted": 1671,
-   "W": 894,
-   "L": 777,
+   "plays": 1787,
+   "resulted": 1669,
+   "W": 893,
+   "L": 776,
    "P": 0,
-   "units": 9.56,
+   "units": 9.68,
    "u_per_play": 0.006,
    "true_close_value_pct": -1.22,
-   "true_close_n": 1638
+   "true_close_n": 1636
   },
   {
    "id": "fade_1224",
@@ -201,15 +201,15 @@
    "kill_bar": ">= 30 resulted at <= -0.1u/play -> CLOSED",
    "status": "CLOSED",
    "closed_utc": "2026-11-03T06:00:21Z",
-   "plays": 211,
-   "resulted": 211,
-   "W": 117,
+   "plays": 210,
+   "resulted": 210,
+   "W": 116,
    "L": 94,
    "P": 0,
-   "units": -19.4,
-   "u_per_play": -0.092,
-   "true_close_value_pct": -0.97,
-   "true_close_n": 210
+   "units": -18.4,
+   "u_per_play": -0.088,
+   "true_close_value_pct": -1.0,
+   "true_close_n": 209
   },
   {
    "id": "tier2_core",
@@ -794,7 +794,7 @@
  "prophetx_tripwire": {
   "rule": "next 30 forward ProphetX-priced plays at or below 0.00u/play = PAUSE LIVE and review early",
   "resulted": 30,
-  "u_per_play": -0.039,
+  "u_per_play": -0.037,
   "status": "PAUSE LIVE"
  },
  "gaps": {
@@ -816,5 +816,5 @@
   "liq_evening": 0
  },
  "resulted_rule": "resulted = result W, L or P with a unit value (pushes count as 0u); liquidity artifacts excluded; pending and ungraded plays do not count",
- "updated_utc": "2026-12-25T01:59:58Z"
+ "updated_utc": "2026-12-25T02:04:48Z"
 }
