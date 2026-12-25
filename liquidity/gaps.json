@@ -2,38 +2,6 @@
  "note": "PAPER ONLY (Oct 25; persistence added Oct 26): opposite sides of the same game/market/line on two different exchanges whose combined cost after fees is under $1 (Kalshi/Novig/ProphetX; Polymarket here is the global book, excluded). edge_pct = locked profit per $ staked at first sight; max/last_edge_pct while open. size_est = smaller leg's near-price depth (UPPER BOUND). first/last_seen_utc, scans_seen, lifetime_min = how long the gap stayed open (scan-interval resolution; a 1-scan gap may be a feed artifact). scan_sec = seconds from run start to this save, the most the two legs' reads can be apart. Measurement only: never alerted, never bet.",
  "gaps": [
   {
-   "seen_utc": "2026-12-11T19:31:50Z",
-   "league": "NCAAF",
-   "game": "South Dakota vs Tarleton St.: Total Points",
-   "market": "total",
-   "line": 65.5,
-   "edge_pct": 0.67,
-   "total_cost": 0.9933,
-   "size_est": 0,
-   "legs": [
-    {
-     "book": "kalshi",
-     "side": "Over 65.5 points",
-     "price": 0.36,
-     "cost_after_fee": 0.3761
-    },
-    {
-     "book": "prophetx",
-     "side": "under 65.5 (65.5)",
-     "price": 0.6124,
-     "cost_after_fee": 0.6172
-    }
-   ],
-   "first_seen_utc": "2026-12-11T19:31:50Z",
-   "last_seen_utc": "2026-12-11T19:55:09Z",
-   "scans_seen": 4,
-   "max_edge_pct": 0.98,
-   "scan_sec": 56,
-   "lifetime_min": 23,
-   "last_edge_pct": 0.98,
-   "last_size_est": 0
-  },
-  {
    "seen_utc": "2026-12-12T01:11:51Z",
    "league": "NBA",
    "game": "Minnesota Timberwolves @ Phoenix Suns",
