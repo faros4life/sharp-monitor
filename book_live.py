@@ -599,6 +599,29 @@ def novig_place(outcome_id, limit_cost, qty, label="", ttl_ms=None, key=""):
             "contracts": 0, "avg_cost": None, "fills_read": False, "sent_to_runner": True, "resting": bool(ttl_ms)}
 
 
+NV_CANCEL_WORKFLOW = "novig-cancel-order.yml"
+
+
+def novig_cancel(client_id, order_id):
+    """Ask the home PC to pull ONE resting Novig order (Dec 26, Peter: a bid rests "until 30 minutes before game starts or pin
+    moves"). `order_id` is NOVIG'S id from the runner's result row, `client_id` the id we placed it under; the runner refuses
+    unless both name the same order it placed, and it can only ever call the one-order route - never Novig's cancel-all.
+    NOT behind the Novig submission pause or the preflight: a cancel only removes exposure, so it must still work when submissions are
+    paused or the bot is switched off. Returns {"status": "sent"} when the request was handed over - that is NOT a cancel. The
+    order is cancelled only when the runner's row reads CANCELED; until then the caller asks again."""
+    oid = str(order_id or "")
+    if not client_id or not (16 <= len(oid) <= 64) or not all(c.isalnum() or c == "-" for c in oid):
+        return {"status": "refused", "reason": "no Novig order id to cancel"}
+    if not _dispatch_token():
+        return {"status": "refused", "reason": "no dispatch credential for the home runner (NOVIG_DISPATCH_TOKEN)"}
+    try:
+        _gh("POST", f"https://api.github.com/repos/{NV_REPO}/actions/workflows/{NV_CANCEL_WORKFLOW}/dispatches",
+            {"ref": "main", "inputs": {"order_id": oid, "client_id": str(client_id)}}, tok=_dispatch_token())
+    except Exception as ex:
+        return {"status": "error", "reason": f"cancel request unclear ({type(ex).__name__}); asked again next pass"}
+    return {"status": "sent"}
+
+
 def novig_results():
     """The home runner's order results (list of dicts, newest last); None if unreadable."""
     try:

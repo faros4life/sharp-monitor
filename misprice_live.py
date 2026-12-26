@@ -9,8 +9,11 @@ variables; Peter flips them) AND LIVE_ONLY_LANE names misprice. The rules are th
 same hook lines and prices, same size. What is different with real money:
   venue     Novig only, sent through book_live.novig_place: STOP switch, daily stop, $415 order cap and home PC, unchanged
   price     snapped to Novig's half-point grid, never worse than the alert price; nothing past -130
-  bids      10 minutes each, re-posted while Pinnacle's edge is still 2%+; Novig bids cannot be cancelled from here, so
-            "pulled" = not re-posted. Last bid ends 30 minutes before the start.
+  bids      Dec 26 (Peter: "make it rest until 30 minutes before game starts or pin moves"): ONE bid rests until 30 minutes
+            before the start. Every pass re-reads Pinnacle; when the edge at our price is under 2% the bid is CANCELLED on
+            Novig (book_live.novig_cancel -> the home PC, one order by id) and goes back up only if the edge returns.
+            It is also cancelled when the bot is switched off or pauses itself: off means nothing of ours is resting.
+            (Before Dec 26 the home PC had no cancel, so a bid lived 10 minutes and "pulled" meant "not re-posted".)
   one game  one bet per game; a game Peter already holds on Novig or logged by hand is left alone, before and during
   limits    10 plays a day, $2,600 a day, off after -$1,000 of graded losses until EXEC_MISPRICE_RESUME=<date> is set
   unknown   an order whose fate cannot be read freezes that game and tells Peter - never sent again
@@ -38,7 +41,8 @@ LANE, TAG = "misprice", "[MISPRICE]"
 OUT, COPY = "registry/misprice_live.json", "muse_transfers/misprice_live.json"
 UNIT, MAX_PLAYS, DAILY_RISK, LOSS_PAUSE = ex.MISPRICE_UNIT, ex.MISPRICE_MAX_PLAYS, ex.MISPRICE_DAILY_RISK, -1000.0
 CAP_P, GRID, MIN_EDGE, STOP_MIN = 0.565, 0.005, 0.02, 30     # -130 = 56.52%: the highest grid price not worse than it
-BID_MS, HOOK_MS, MIN_MS = 600000, 300000, 300000
+BID_MS, HOOK_MS, MIN_MS = 600000, 300000, 300000      # BID_MS only marks the resting order in plan(); work() sets its real life
+REST_MAX_MS, BLIND_PASSES, PULL_TELL = 86400000, 2, 4        # the home PC refuses a ttl over 24h; passes without Pinnacle before pulling; unconfirmed pulls before CHECK NOVIG
 MIN_USD, MIN_HOOK_USD = 5.0, 10.0
 RUN_BUDGET_S, WAIT_ROW_S = 720, 110
 T0 = time.time()
@@ -329,7 +333,10 @@ def sync(play, venue, now):
     for o in play["orders"]:
         if o.get("ended"):
             continue
-        late = now > ee.ts(o["ends"]) + timedelta(minutes=25)
+        # Dec 26: a bid now rests for hours, so "25 minutes past its end" would leave an order the home PC NEVER confirmed
+        # unfrozen all afternoon. One with no row on the home PC's record keeps the old clock (10 minutes + 25).
+        unseen = (o.get("cid") not in by) if by is not None else not o.get("confirmed")
+        late = now > (min(ee.ts(o["ends"]), ee.ts(o["utc"]) + timedelta(milliseconds=BID_MS)) if unseen else ee.ts(o["ends"])) + timedelta(minutes=25)
         if o["state"] in ("sending", "unknown"):      # a run died mid-send, or GitHub's answer was unclear
             play["state"], play["why"] = "frozen", "an order may or may not have reached Novig"
         elif by is None:
@@ -379,6 +386,47 @@ def tell_frozen(play):
         tg(f"{TAG} CHECK NOVIG - {play['why']}\n{bet_at(a, play['orders'][-1]['line'])}\n{when(a)}\nThe bot will not send anything else on this game.")
 
 
+def pull(play, by, screen, now, force=None):
+    """Cancel this game's resting bid when Pinnacle's edge at OUR price is gone - or, with `force`, whatever Pinnacle says
+    (switched off / paused). Asked again every pass until the home PC's row reads the order ended; sync() then ends it and
+    work() re-bids only on a 2%+ edge. Never touches an order whose fate is unknown, and never a filled quantity."""
+    a = play["a"]
+    live = [o for o in play["orders"] if not o.get("ended") and o.get("state") == "sent" and o.get("cid")]
+    if not live or play["state"] == "frozen":
+        return
+    for o in live:
+        why = force
+        if not why:
+            e = mp.pin_edge(a, play["mt"], play["sd"], o["line"], o["p"], screen)
+            if e is None:
+                o["blind"] = o.get("blind", 0) + 1
+                why = "Pinnacle could not be read" if o["blind"] >= BLIND_PASSES else None
+            else:
+                o["blind"] = 0
+                why = f"edge {100 * e:+.1f}%" if e < MIN_EDGE else None
+        if not why:
+            if o.get("pulls") and not force:
+                o["pulls"] = 0                          # the edge came back before the cancel landed: leave the bid up
+            continue
+        row = (by or {}).get(o["cid"]) or {}
+        if str(row.get("status") or "").upper() in ("FILLED", "CANCELED", "CANCELLED", "REJECTED", "REFUSED"):
+            continue                                    # already over; sync() ends it
+        if not row.get("order_id"):
+            play["events"] = (play.get("events") or []) + [[iso(now), "pull waiting: Novig's order id not read yet"]]
+            continue
+        res = book_live.novig_cancel(o["cid"], row["order_id"])
+        o["pulls"], o["pull_utc"] = o.get("pulls", 0) + 1, o.get("pull_utc") or iso(now)
+        play["events"] = ((play.get("events") or []) + [[iso(now), f"pull ({why}): {res.get('status')}"]])[-60:]
+        if o["pulls"] == 1 and not force and not play.get("told_pull"):
+            play["told_pull"] = True
+            tg(f"{TAG} BOT PULLED THE BID - {'Pinnacle moved, the edge is under 2% now' if why.startswith('edge') else why}\n{bet_at(a, o['line'])}\n{when(a)}\n"
+               "It bids again if the edge comes back. You do nothing.")
+        if o["pulls"] == PULL_TELL and not o.get("told_stuck"):
+            o["told_stuck"] = True
+            tg(f"{TAG} CHECK NOVIG - the bot asked {PULL_TELL} times and the bid is still up\n{bet_at(a, o['line'])} at {pct(o['p'])}\n{when(a)}\n"
+               f"Cancel it in the Novig app ({why}). The bot keeps asking.")
+
+
 def close(play, state, why, msg=True):
     play["state"], play["why"] = state, why
     a, f = play["a"], filled_usd(play)
@@ -387,7 +435,7 @@ def close(play, state, why, msg=True):
 
 
 def work(store, play, novig, screen, positions, notes, now, venue_ok=True):
-    """The next round for one game: nothing while an order is still working; re-post only on Pinnacle's current edge."""
+    """The next round for one game: nothing while an order is still working (pull() watches that one); bid only on Pinnacle's current edge."""
     a = play["a"]
     left_ms = (ee.ts(a["start_utc"]) - timedelta(minutes=STOP_MIN) - now).total_seconds() * 1000
     if any(not o.get("ended") for o in play["orders"]):
@@ -441,7 +489,7 @@ def work(store, play, novig, screen, positions, notes, now, venue_ok=True):
     if not orders:
         return
     for o in orders:
-        o["ms"] = int(min(o["ms"], left_ms))
+        o["ms"] = int(min(left_ms, REST_MAX_MS)) if o["ms"] == BID_MS else int(min(o["ms"], left_ms))   # the bid rests to T-30; a hook take stays short
         why = send_order(store, play, o, datetime.now(timezone.utc))
         if why:
             if not play["orders"]:
@@ -597,6 +645,7 @@ def main():
     alerts = json.load(open("alerts.json")).get("alerts") or []
     live = [p for p in store["plays"].values() if any(not o.get("ended") for o in p["orders"])
             and now < ee.ts(p["a"]["start_utc"]) + timedelta(days=3)]
+    venue = (None, None)
     if live:
         if any(now > ee.ts(o["ends"]) for p in live if p["state"] != "frozen" for o in p["orders"] if not o.get("ended")) and book_live._dispatch_token():
             if ask_status():
@@ -615,6 +664,9 @@ def main():
         print(f"misprice bot: grading skipped ({type(e).__name__})")
     paused = pause_state(store, now)
     fresh = []
+    if off or paused:                        # off means nothing of ours is resting: a bid that now lives for hours is pulled
+        for p in live:
+            pull(p, venue[0], None, now, force="the bot is off" if off else "the bot paused itself")
     if not off:
         book_live.set_exposure(day(store, now)[1])
         px_live.set_bot_orders([])           # the bot's ProphetX orders: none - only this lane may bet, and only on Novig
@@ -640,6 +692,7 @@ def main():
             positions, notes, screen = ex.novig_positions(), registry.manual_notes(), fresh_screen(now)
             try:
                 for p in todo:
+                    pull(p, venue[0], screen, now)
                     work(store, p, novig, screen, positions, notes, datetime.now(timezone.utc))
             except Stop as e:
                 tg(f"{TAG} BOT STOPPED THIS RUN - {e}. Check Novig.")
