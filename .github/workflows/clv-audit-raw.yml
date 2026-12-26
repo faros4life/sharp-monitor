@@ -1,0 +1,41 @@
+name: clv-audit-raw
+# Manual only (Dec 26, Peter: "Independently audit CLV from scratch"). Read-only, cache-only, zero credits: no OddsPapi or
+# Odds API key is in the environment, so no paid call is possible. Output goes to the private store; counts in this log.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: clv-audit-raw
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q cryptography
+      - name: Restore the Pinnacle history from permanent storage (read only)
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+          HCACHE_DIR: frcache
+        run: python -u frstore.py restore --mode full
+      - name: Restore shared OddsPapi history cache (read only)
+        uses: actions/cache/restore@v4
+        with:
+          path: hcache
+          key: hcache-audit-${{ github.run_id }}
+          restore-keys: hcache-
+      - name: Audit (counts only in this log)
+        env:
+          TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          ODDSPAPI_KEY: ""
+          ODDSPAPI_FREE_KEY: ""
+          HCACHE_DIR: frcache
+        run: python -u clv_audit_raw.py
