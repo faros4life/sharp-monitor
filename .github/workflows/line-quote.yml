@@ -1,0 +1,27 @@
+name: line-quote
+# Manual only (Dec 25, Peter: "Find me best odds for bengals at -7 or better"). One read of one game's lines. No order code.
+on:
+  workflow_dispatch:
+    inputs:
+      team: {required: true, type: string}
+      sport: {required: true, type: string, default: "NFL"}
+      line: {required: true, type: string}
+permissions:
+  contents: read
+jobs:
+  quote:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /*
+            !/*/
+          sparse-checkout-cone-mode: false
+      - env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          LQ_TEAM: ${{ inputs.team }}
+          LQ_SPORT: ${{ inputs.sport }}
+          LQ_LINE: ${{ inputs.line }}
+        run: python3 -u line_quote.py
