@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 26, 6:04 PM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 112.
+Updated Sat Dec 26, 6:10 PM ET. This run: 1 new, 1 not confirmed, 1 pending. Open alerts: 113.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 26 6:10PM | NFL | Tennessee vs Las Vegas: Total Points | total: NOT Over 51.5 points | kalshi | $52k | +104 |  |  | +0.0c |  | pending |
 | Dec 26 5:50PM | NFL | Jacksonville Jaguars @ Dallas Cowboys | moneyline: JAX (0) | novig | $29k | -194 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
 | Dec 26 5:45PM | NHL | Vancouver vs Calgary: Total Goals | total: Over 6.5 goals scored | kalshi | $30k | -100 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 26 5:40PM | NHL | Detroit vs Nashville | moneyline: Nashville | kalshi | $42k | -117 | ✅ novig,prophetx |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 23 5:08PM | NCAAF | UTSA vs Air Force: Total Points | total: Over 52.5 points | kalshi | $25k | -104 |  |  | +0.0c | yes | L |
 | Dec 23 5:08PM | NCAAF | Stanford vs Oregon St.: Total Points | total: NOT Over 65.5 points | kalshi | $64k | -108 | ✅ novig |  | -3.0c | yes | L |
 | Dec 23 4:51PM | NCAAF | Stanford vs Oregon St.: Spread | spread: Oregon St. wins by over 1.5 points | kalshi | $32k | +104 |  |  | +1.0c | yes | L |
-| Dec 23 4:42PM | NCAAF | Stanford @ Oregon State | spread: ORST -1.5 (-1.5) | novig | $30k | +104 |  |  | +1.0c | yes | W |
