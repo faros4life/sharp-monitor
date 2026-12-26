@@ -1,19 +1,19 @@
-# Paper splits (updated 2026-12-26T03:49:44Z)
+# Paper splits (updated 2026-12-26T04:04:59Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
 | Split | Type | Start | W-L-P | Units | u/play | True close % | Status |
 |---|---|---|---|---|---|---|---|
 | Phase-1 live filter (paper view) | a-priori | 2026-10-26 | 44-51-0 | -13.13 | -0.138 | -2.40 | CLOSED |
-| Phase-1 control group | control | 2026-10-26 | 132-83-2 | +29.35 | +0.135 | -1.54 | OPEN |
+| Phase-1 control group | control | 2026-10-26 | 132-82-2 | +30.35 | +0.141 | -1.51 | OPEN |
 | Hard Rock-priced, routed | a-priori | 2026-10-26 | 140-135-0 | -10.02 | -0.036 | -0.75 | OPEN |
 | Fade Hard Rock-priced | scan | 2026-10-26 | 140-135-0 | -3.30 | -0.012 | -0.75 | CLOSED |
 | PM-global-priced, routed | a-priori | 2026-10-26 | 0-0-0 | +0.00 |  |  | OPEN |
-| Unders only | scan | 2026-10-26 | 155-135-4 | +1.71 | +0.006 | -0.97 | OPEN |
+| Unders only | scan | 2026-10-26 | 154-135-4 | +0.78 | +0.003 | -0.96 | OPEN |
 | Combined filter | scan | 2026-10-26 | 170-173-4 | -23.53 | -0.068 | -1.76 | OPEN |
 | Priced -125 or worse | scan | 2026-10-26 | 28-28-1 | -6.09 | -0.107 | -2.68 | CLOSED |
 | College basketball | scan | 2026-10-26 | 855-755-0 | -2.62 | -0.002 | -1.19 | OPEN |
-| Fade alerts sent 12-24h out | scan | 2026-10-26 | 114-95-0 | -15.40 | -0.074 | -1.03 | CLOSED |
+| Fade alerts sent 12-24h out | scan | 2026-10-26 | 113-93-0 | -16.44 | -0.080 | -0.99 | CLOSED |
 | Tier 2 core (paper) | tier | 2026-10-27 | 31-29-0 | -2.57 | -0.043 | -3.00 | CLOSED |
 | Evening sends, ex-Hard Rock | scan | 2026-10-26 | 33-27-0 | +1.54 | +0.026 | -1.42 | OPEN |
 | Muted midday (11 AM-2 PM ET) | scan | 2026-10-26 | 219-194-0 | +0.54 | +0.001 | -0.78 | OPEN |
@@ -48,7 +48,7 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 
 **Closed by decision:** Liquidity spreads: Closed by Peter, Oct 27, on Muse's complete-log read: 191 resulted, -32.15u (-0.17/play), negative in every time block and every lead window.
 
-**ProphetX tripwire:** 30/30 resulted, +0.046u/play - passed.
+**ProphetX tripwire:** 30/30 resulted, +0.108u/play - passed.
 
 **Price gaps (measurement only):** {"gaps": 27, "per_day": 2.5, "edge_pct_median": 0.74, "edge_pct_p90": 1.94, "size_est_median_upper_bound": 5244, "seen_once_share": 0.7, "lifetime_min_median": 0, "lived_10min_plus": 4, "with_200_both_legs_upper_bound": 26, "scan_sec_median": 99}
 
