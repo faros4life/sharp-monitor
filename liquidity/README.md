@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 26, 5:55 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 47.
+Updated Sat Dec 26, 6:00 AM ET. This run: 0 new, 1 not confirmed, 0 pending. Open alerts: 47.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 26 5:45AM | NBA | Charlotte Hornets @ Atlanta Hawks | moneyline: ATL (0) | novig | $38k | -199 | ✅ kalshi |  | +0.0c |  | pending |
+| Dec 26 5:45AM | NBA | Charlotte Hornets @ Atlanta Hawks | moneyline: ATL (0) | novig | $38k | -199 | ✅ kalshi |  | +0.0c | yes | pending |
 | Dec 26 5:45AM | NFL | Cincinnati vs Indianapolis: Spread | spread: Cincinnati wins by over 9.5 points | kalshi | $165k | -100 | ✅ novig |  | +0.0c |  | pending |
 | Dec 26 4:50AM | NFL | Tennessee vs Las Vegas: Spread | spread: NOT Las Vegas wins by over 2.5 points | kalshi | $40k | +117 |  |  | +0.0c |  | pending |
 | Dec 26 2:25AM | NBA | Portland Trail Blazers @ Washington Wizards | moneyline: POR (0) | novig | $51k | -213 | ✅ kalshi |  | +0.0c | yes | pending |
@@ -19,7 +19,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 26 1:24AM | NFL | Jacksonville vs Dallas | moneyline: Jacksonville | kalshi | $190k | -194 | ✅ novig,prophetx |  | +0.0c | yes | pending |
 | Dec 26 12:54AM | NBA | Indiana vs Utah | moneyline: Indiana | kalshi | $48k | -138 |  |  | +0.0c |  | pending |
 | Dec 26 12:44AM | NFL | Arizona vs New Orleans: Spread | spread: NOT New Orleans wins by over 6.5 points | kalshi | $51k | -104 | ✅ novig |  | +0.0c |  | pending |
-| Dec 26 12:10AM | NBA | Detroit vs Chicago | moneyline: Detroit | kalshi | $30k | -156 | ✅ novig |  | -1.0c | yes | pending |
+| Dec 26 12:10AM | NBA | Detroit vs Chicago | moneyline: Detroit | kalshi | $30k | -156 | ✅ novig |  | -2.0c | yes | pending |
 | Dec 25 11:40PM | NBA | Memphis Grizzlies @ Los Angeles Clippers | moneyline: MEM (0) | novig | $26k | -300 | ✅ kalshi |  | +1.5c | yes | pending |
 | Dec 25 9:50PM | NFL | Washington Commanders @ Minnesota Vikings | total: Over 42.5 (42.5) | novig | $35k | -108 | ✅ kalshi |  | +0.0c | yes | pending |
 | Dec 25 9:40PM | NBA | Denver Nuggets @ Golden State Warriors | moneyline: GSW (0) | novig | $85k | +144 |  | ✅ | +1.5c |  | L |
