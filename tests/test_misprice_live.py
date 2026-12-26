@@ -227,6 +227,55 @@ ok("the cancel request itself fails: nothing breaks, it is asked again next pass
 n0 = len(CANC); r = book_live.novig_cancel("cid", ""); r2 = book_live.novig_cancel("cid", "a/b" * 8); r3 = book_live.novig_cancel("", "x" * 20)
 ok("novig_cancel refuses an empty or malformed id before anything is sent", [x["status"] for x in (r, r2, r3)] == ["refused"] * 3 and len(CANC) == n0, (r, r2, r3))
 EDGE["v"] = .04
+# Dec 26 (Peter: "It could take offer prophetx what doesn't fill goes to novig")
+PXS = []
+def pxc(al_, mt, sd, line, price, teams):
+    w = W.get("px") or {}
+    if w.get("raise"): raise OSError("x")
+    lv = [{"american": am_, "american_after_fee": m.bc.after_fee(am_, m.bc.PX_FEE), "dollars": d, "strike_id": f"s{am_}"} for am_, d in w.get("levels", [])]
+    return {"status": w.get("status", "ok"), "exact_line": w.get("exact", True), "buy_levels": sorted(lv, key=lambda x: -x["american"])}
+def pxp(strike, limit, stake, label=""):
+    w = W.get("px") or {}; PXS.append({"strike": strike, "limit": limit, "stake": stake, "label": label})
+    if w.get("mode") == "refused": return {"status": "refused", "reason": "paused: USER STOP (send GO to resume)"}
+    if w.get("mode") == "error": return {"status": "error", "reason": "submit_order unclear"}
+    f = round(stake * w.get("fill", 1.0), 2)
+    return {"status": "placed", "order_id": f"px{len(PXS)}", "filled_stake": f if w.get("mode") != "unread" else 0.0, "avg_price": limit, "fills_read": w.get("mode") != "unread"}
+m.bc.px_check = pxc; m.px_live.place = pxp
+def px(alert_am=-118, **w):
+    PXS.clear(); EDGE["v"] = .04; reset(px=w); BOOK[5.5] = []; return al(bet="Over 6 (%+d)" % alert_am, pr=alert_am, book="prophetx", game="New York Islanders @ Boston Bruins", sport="NHL")
+a = px(levels=[(-116, 5000)]); m.PX_ON = False; run([a])
+ok("EXEC_MISPRICE_PX off: ProphetX is never touched, Novig bid as before", not PXS and len(SENT) == 1, (PXS, SENT))
+m.PX_ON = True; a = px(levels=[(-116, 5000)]); run([a]); o = P()[0]["orders"][0]
+ok("ProphetX offers the whole unit at the alert price: ONE fill-or-kill there, nothing sent to Novig", len(PXS) == 1 and not SENT and P()[0]["state"] == "filled", (PXS, SENT, P()[0]["state"]))
+ok("sized to win $200 after ProphetX's fee, at the level's price", PXS[0]["limit"] == -116 and near(PXS[0]["stake"] * 100 / 116, 200, 1) and o["p_net"] > o["p"] and PXS[0]["strike"] == "s-116", PXS)
+ok("message: FILLED first, on PROPHETX, full bet", len(MSG) == 1 and MSG[0].startswith("[MISPRICE] FILLED $") and "PROPHETX" in MSG[0] and "full bet" in MSG[0], MSG)
+ok("the one-unit ledger holds exactly the fill", len(legs()) == 1 and near(float(legs()[0].get("filled_stake") or legs()[0].get("matched_stake") or 0), PXS[0]["stake"], 1) or legs()[0].get("terminal_verified") is True, legs())
+ok("a ProphetX order row is on file for Muse and the tracker", DB["reg"]["orders"][-1]["live_order"]["book"] == "prophetx" and DB["reg"]["orders"][-1]["source"] == "misprice")
+n = len(PXS); later(5); run([]); run([]); ok("later runs: nothing more sent anywhere", len(PXS) == n and not SENT)
+a = px(levels=[(-116, 100)]); run([a]); q = SENT[0]; o = P()[0]["orders"]
+u = sum(m.share_of(x["count"], x["p"]) for x in o)
+ok("ProphetX has $100 of it: that is taken, the BALANCE goes to Novig as the resting bid", len(PXS) == 1 and near(PXS[0]["stake"], 100, 1) and len(SENT) == 1 and q["tif"] == "GTT", (PXS, SENT))
+ok("both orders together are one unit or less, and the Novig part is under a full unit", .97 < u <= 1 + 1e-9 and m.share_of(int(q["qty"]) / 100, float(q["price"])) < .7, (u, q))
+ok("two messages: the ProphetX fill, then BOT HAS IT with the NOVIG balance only", "PROPHETX" in MSG[0] and "goes to Novig" in MSG[0] and "BOT HAS IT" in MSG[1] and f"Risk ${int(q['qty']) * float(q['price']) / 100:,.0f}" in MSG[1], MSG)
+a = px(levels=[(-125, 5000)]); run([a]); ok("ProphetX only worse than the alert price after fee: not taken, full bid to Novig", not PXS and len(SENT) == 1 and near(m.share_of(int(SENT[0]["qty"]) / 100, float(SENT[0]["price"])), 1, .02), (PXS, SENT))
+a = px(levels=[(-116, 5000)], exact=False); run([a]); ok("ProphetX does not list the alert line: not taken (no hook lines there)", not PXS and len(SENT) == 1)
+a = px(levels=[(-116, 5000)], status="game_not_on_prophetx"); run([a]); ok("game not on ProphetX: Novig only", not PXS and len(SENT) == 1)
+a = px(levels=[(-116, 5000)], **{"raise": True}); run([a]); ok("ProphetX unreadable: Novig only, nothing breaks", not PXS and len(SENT) == 1)
+a = px(alert_am=-140, levels=[(-135, 5000)]); run([a]); ok("never past -130 after the fee, whatever the alert said", not PXS, PXS)
+a = px(levels=[(-116, 5000)]); EDGE["v"] = .01; run([a]); ok("Pinnacle edge under 2% at ProphetX's price: not taken", not PXS, PXS)
+a = px(levels=[(-116, 5000)], fill=0.0); run([a]); ok("fill-or-kill matched nothing: the whole unit goes to Novig, the ledger let ProphetX go", len(PXS) == 1 and len(SENT) == 1 and near(m.share_of(int(SENT[0]["qty"]) / 100, float(SENT[0]["price"])), 1, .02) and "PROPHETX" not in MSG[0], (SENT, MSG))
+a = px(levels=[(-116, 5000)], mode="refused"); run([a]); ok("ProphetX refuses before sending (STOP, daily stop): nothing held, Novig gets the full bid", len(PXS) == 1 and len(SENT) == 1 and len(P()[0]["orders"]) == 1, P()[0]["orders"])
+for md in ("unread", "error"):
+    a = px(levels=[(-116, 5000)], mode=md); run([a]); later(5); run([]); run([])
+    ok(f"ProphetX {md}: CHECK PROPHETX once, the game is frozen, NOTHING goes to Novig, the unit stays held", len(PXS) == 1 and not SENT and P()[0]["state"] == "frozen" and sum("CHECK PROPHETX" in x for x in MSG) == 1 and near(m.used(P()[0]), 1, .02), (SENT, MSG, P()[0]["state"]))
+a = px(levels=[(-116, 5000)]); W["positions"] = [{"marketId": "zz", "qty": 500, "game": "New York Islanders @ Boston Bruins"}]; run([a])
+ok("a game Peter already holds: ProphetX is not touched either", not PXS and not SENT and "BOT DID NOT BET" in MSG[-1], MSG)
+a = px(levels=[(-116, 5000)]); W["stop"] = None; lk = m.ex.only_lane; m.ex.only_lane = lambda: "none"; run([a]); m.ex.only_lane = lk
+ok("lane lock not naming misprice: no ProphetX order", not PXS, PXS)
+import clv_basis
+ok("ProphetX's fee is the per-trade one, and it reproduces Peter's Dec 26 ticket ($236 at 54.75% -> $2.67)", m.PX_TRADE_FEE == clv_basis.PX_PER_TRADE_COEF and near(236 * (m.px_net(.5475) / .5475 - 1), 2.67, .02), m.px_net(.5475))
+ok("the daily stop sees the bot's own ProphetX orders", m.px_ids({"plays": {"a": {"orders": [{"px_id": "px9"}, {"cid": "n"}]}}}) == ["px9"])
+m.PX_ON = False; EDGE["v"] = .04
 src = {p for p in os.listdir(".") if p.endswith(".py") and not p.startswith("test_") and p != "book_live.py" and "novig_place(" in open(p, encoding="utf-8").read()}
 print("callers of novig_place:", sorted(src))
 print("sample messages:\n" + "\n---\n".join(MSG[-2:])); print(f"{f} failed"); sys.exit(1 if f else 0)

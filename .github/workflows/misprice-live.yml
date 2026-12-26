@@ -39,6 +39,7 @@ jobs:
         env:
           EXEC_LIVE: ${{ vars.EXEC_LIVE }}
           EXEC_MISPRICE_LIVE: ${{ vars.EXEC_MISPRICE_LIVE || 'off' }}
+          EXEC_MISPRICE_PX: ${{ vars.EXEC_MISPRICE_PX || 'off' }}      # Dec 26: ProphetX take first, the rest to Novig. Peter flips it.
           EXEC_MISPRICE_RESUME: ${{ vars.EXEC_MISPRICE_RESUME }}
           EXEC_MISPRICE_DAILY_RISK: ${{ vars.EXEC_MISPRICE_DAILY_RISK || '2600' }}
           EXEC_MISPRICE_MAX_PLAYS: ${{ vars.EXEC_MISPRICE_MAX_PLAYS || '10' }}
