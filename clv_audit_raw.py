@@ -149,6 +149,9 @@ def reread(b, rec, f, pm, mkmap, start, lg, entry):
              overround=round(1 / held[1] + 1 / oth[1] - 1, 5), held_tick=iso(held[0]), other_tick=iso(oth[0]),
              older_min=round((start - min(held[0], oth[0])).total_seconds() / 60, 2),
              newer_min=round((start - max(held[0], oth[0])).total_seconds() / 60, 2))
+    for mins in (2, 5, 30):                                       # the same line shortly before: a jump would mean in-play ticks
+        e2 = two(pm, mid, a, bb, start - timedelta(minutes=mins), False)
+        o[f"p_m{mins}"] = round(e2[0] if heldA else 1 - e2[0], 5) if e2 else None
     le = two(pm, mid, a, bb, start, False)                       # the ledger's "at or before" reading
     o["p_at_or_before"] = round(le[0] if heldA else 1 - le[0], 5) if le else None
     o["tick_exactly_at_start"] = any(t[0] == start for t in ticks(pm, mid, a) + ticks(pm, mid, bb))
