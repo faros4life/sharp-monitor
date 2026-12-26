@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 26, 8:04 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 53.
+Updated Sat Dec 26, 8:09 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 54.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 26 8:09AM | NCAAF | Virginia @ Northwestern | moneyline: UVA (0) | novig | $28k | +133 |  |  | +0.0c |  | pending |
 | Dec 26 7:50AM | NHL | Toronto vs Montreal: Spread | spread: NOT Montreal wins by over 1.5 goals | kalshi | $28k | -156 | ✅ novig |  | +0.0c |  | pending |
 | Dec 26 7:50AM | NHL | New York I vs Boston: Spread | spread: NOT Boston wins by over 1.5 goals | kalshi | $25k | -223 | ✅ novig |  | +0.0c |  | pending |
 | Dec 26 7:30AM | NFL | Arizona vs New Orleans | moneyline: New Orleans | kalshi | $636k | -270 | ✅ novig,prophetx |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 22 5:50PM | NHL | St. Louis Blues @ Tampa Bay Lightning | moneyline: TBL (0) | novig | $25k | -223 | ✅ kalshi,prophetx |  | +0.0c | yes | L |
 | Dec 22 5:45PM | NHL | New Jersey Devils @ New York Rangers | moneyline: NJD (0) | novig | $31k | -144 | ✅ kalshi |  | +0.5c | yes | L |
 | Dec 22 5:45PM | NHL | Winnipeg vs Nashville: Spread | spread: NOT Nashville wins by over 1.5 goals | kalshi | $33k | -178 | ✅ novig |  | +0.0c | yes | W |
-| Dec 22 5:35PM | NCAAF | UTSA @ Air Force | moneyline: AFA (0) | novig | $29k | -308 |  |  | -0.5c | yes | L |
