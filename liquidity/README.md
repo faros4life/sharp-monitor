@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 26, 4:35 PM ET. This run: 2 new, 0 not confirmed, 0 pending. Open alerts: 112.
+Updated Sat Dec 26, 4:41 PM ET. This run: 0 new, 0 not confirmed, 3 pending. Open alerts: 112.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -11,13 +11,13 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 26 4:35PM | NFL | Cleveland Browns @ Baltimore Ravens | moneyline: BAL (0) | novig | $67k | -153 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
-| Dec 26 4:35PM | NBA | Indiana vs Utah: Spread | spread: NOT Indiana wins by over 2.5 points | kalshi | $30k | -108 | ✅ novig | ✅ | +0.0c |  | pending |
+| Dec 26 4:35PM | NBA | Indiana vs Utah: Spread | spread: NOT Indiana wins by over 2.5 points | kalshi | $30k | -108 | ✅ novig | ✅ | -1.0c |  | pending |
 | Dec 26 4:20PM | NFL | Cincinnati Bengals @ Indianapolis Colts | spread: CIN -9.5 (9.5) | novig | $69k | -102 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 26 4:20PM | NHL | Pittsburgh vs Carolina: Spread | spread: Carolina wins by over 1.5 goals | kalshi | $28k | -127 | ✅ novig |  | +0.0c |  | pending |
 | Dec 26 4:04PM | NBA | Phoenix vs Dallas: Spread | spread: NOT Dallas wins by over 2.5 points | kalshi | $52k | -104 |  | ✅ | +0.0c |  | pending |
 | Dec 26 4:04PM | NBA | Memphis vs Los Angeles C: Spread | spread: NOT Memphis wins by over 9.5 points | kalshi | $46k | -108 | ✅ novig |  | +0.0c |  | pending |
 | Dec 26 4:04PM | NBA | Detroit vs Chicago: Spread | spread: NOT Detroit wins by over 4.5 points | kalshi | $42k | -100 |  | ❌ | +0.0c |  | pending |
-| Dec 26 3:55PM | NBA | Phoenix Suns @ Dallas Mavericks | moneyline: DAL (0) | novig | $33k | -127 | ✅ kalshi,prophetx | ❌ | +0.5c |  | pending |
+| Dec 26 3:55PM | NBA | Phoenix Suns @ Dallas Mavericks | moneyline: DAL (0) | novig | $33k | -127 | ✅ kalshi,prophetx | ❌ | +1.0c |  | pending |
 | Dec 26 3:55PM | NBA | Memphis vs Los Angeles C: Total Points | total: NOT Over 222.5 points | kalshi | $26k | -113 |  | ❌ | +0.0c |  | pending |
 | Dec 26 3:30PM | NHL | Columbus vs Washington: Spread | spread: NOT Washington wins by over 1.5 goals | kalshi | $32k | -150 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 26 3:10PM | NFL | Washington Commanders at Minnesota Vikings | moneyline: Minnesota Vikings | prophetx | $102k | -305 | ✅ kalshi,novig |  | +0.3c |  | pending |
