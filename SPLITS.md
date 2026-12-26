@@ -1,22 +1,22 @@
-# Paper splits (updated 2026-12-26T01:54:56Z)
+# Paper splits (updated 2026-12-26T02:04:46Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
 | Split | Type | Start | W-L-P | Units | u/play | True close % | Status |
 |---|---|---|---|---|---|---|---|
 | Phase-1 live filter (paper view) | a-priori | 2026-10-26 | 44-51-0 | -13.13 | -0.138 | -2.40 | CLOSED |
-| Phase-1 control group | control | 2026-10-26 | 134-83-2 | +31.14 | +0.142 | -1.55 | OPEN |
-| Hard Rock-priced, routed | a-priori | 2026-10-26 | 141-135-0 | -9.11 | -0.033 | -0.74 | OPEN |
-| Fade Hard Rock-priced | scan | 2026-10-26 | 141-135-0 | -4.30 | -0.016 | -0.74 | CLOSED |
+| Phase-1 control group | control | 2026-10-26 | 132-83-2 | +29.35 | +0.135 | -1.54 | OPEN |
+| Hard Rock-priced, routed | a-priori | 2026-10-26 | 140-135-0 | -10.02 | -0.036 | -0.75 | OPEN |
+| Fade Hard Rock-priced | scan | 2026-10-26 | 140-135-0 | -3.30 | -0.012 | -0.75 | CLOSED |
 | PM-global-priced, routed | a-priori | 2026-10-26 | 0-0-0 | +0.00 |  |  | OPEN |
-| Unders only | scan | 2026-10-26 | 157-135-4 | +3.44 | +0.012 | -1.00 | OPEN |
-| Combined filter | scan | 2026-10-26 | 173-173-4 | -20.92 | -0.060 | -1.80 | OPEN |
+| Unders only | scan | 2026-10-26 | 155-135-4 | +1.71 | +0.006 | -0.97 | OPEN |
+| Combined filter | scan | 2026-10-26 | 170-173-4 | -23.53 | -0.068 | -1.76 | OPEN |
 | Priced -125 or worse | scan | 2026-10-26 | 28-28-1 | -6.09 | -0.107 | -2.68 | CLOSED |
-| College basketball | scan | 2026-10-26 | 863-757-0 | +2.47 | +0.002 | -1.20 | OPEN |
-| Fade alerts sent 12-24h out | scan | 2026-10-26 | 115-95-0 | -16.40 | -0.078 | -1.02 | CLOSED |
+| College basketball | scan | 2026-10-26 | 856-756-0 | -2.71 | -0.002 | -1.19 | OPEN |
+| Fade alerts sent 12-24h out | scan | 2026-10-26 | 114-95-0 | -15.40 | -0.074 | -1.03 | CLOSED |
 | Tier 2 core (paper) | tier | 2026-10-27 | 31-29-0 | -2.57 | -0.043 | -3.00 | CLOSED |
-| Evening sends, ex-Hard Rock | scan | 2026-10-26 | 34-27-0 | +2.34 | +0.038 | -1.39 | OPEN |
-| Muted midday (11 AM-2 PM ET) | scan | 2026-10-26 | 220-195-0 | +0.45 | +0.001 | -0.77 | OPEN |
+| Evening sends, ex-Hard Rock | scan | 2026-10-26 | 33-27-0 | +1.54 | +0.026 | -1.42 | OPEN |
+| Muted midday (11 AM-2 PM ET) | scan | 2026-10-26 | 220-194-0 | +1.45 | +0.004 | -0.77 | OPEN |
 | Liquidity totals, no sharp agree | scan | 2026-10-22 | 445-443-0 | -15.67 | -0.018 |  | OPEN |
 | Liquidity vs sharp (oppose) | scan | 2026-10-22 | 357-300-0 | +7.49 | +0.011 |  | CLOSED |
 | Liquidity spreads | scan | 2026-10-22 | 934-842-0 | -9.57 | -0.005 |  | CLOSED (by decision, 2026-10-27) |
@@ -32,7 +32,7 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 | DOGS spreads only (paper) | scan | 2026-12-09 | 18-24-0 | -3.91 | -0.093 |  | CLOSED |
 | Liquidity overs $25-50k (paper) | scan | 2026-12-09 | 32-31-0 | -0.23 | -0.004 |  | CLOSED |
 
-**All-history reference (every resulted play in the feed, not forward; read only):** Tier 2 core (paper) 31-29-0, -2.57u (-0.043/play); Evening sends, ex-Hard Rock 34-27-0, +2.34u (+0.038/play); Muted midday (11 AM-2 PM ET) 220-195-0, +0.45u (+0.001/play); Liquidity overnight (12-5 AM ET) 346-224-2, +3.45u (+0.006/play); Liquidity evening (5-8 PM ET) 594-509-0, -42.40u (-0.038/play)
+**All-history reference (every resulted play in the feed, not forward; read only):** Tier 2 core (paper) 31-29-0, -2.57u (-0.043/play); Evening sends, ex-Hard Rock 33-27-0, +1.54u (+0.026/play); Muted midday (11 AM-2 PM ET) 220-194-0, +1.45u (+0.004/play); Liquidity overnight (12-5 AM ET) 346-224-2, +3.45u (+0.006/play); Liquidity evening (5-8 PM ET) 594-509-0, -42.40u (-0.038/play)
 
 **Muted midday (11 AM-2 PM ET): breakdowns** (resulted plays only)
 
@@ -41,16 +41,16 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 | Book | hardrockbet | 121-93-0, +14.57u (+0.068/play), n=214 | 121-93-0, +14.57u (+0.068/play), n=214 |
 | Book | novig | 41-37-0, +1.67u (+0.021/play), n=78 | 41-37-0, +1.67u (+0.021/play), n=78 |
 | Book | kalshi | 22-23-0, -5.02u (-0.112/play), n=45 | 22-23-0, -5.02u (-0.112/play), n=45 |
-| Book | prophetx | 36-42-0, -10.77u (-0.138/play), n=78 | 36-42-0, -10.77u (-0.138/play), n=78 |
+| Book | prophetx | 36-41-0, -9.77u (-0.127/play), n=77 | 36-41-0, -9.77u (-0.127/play), n=77 |
 | Market | total over | 46-33-0, +8.02u (+0.102/play), n=79 | 46-33-0, +8.02u (+0.102/play), n=79 |
-| Market | spread | 117-100-0, +3.00u (+0.014/play), n=217 | 117-100-0, +3.00u (+0.014/play), n=217 |
+| Market | spread | 117-99-0, +4.00u (+0.019/play), n=216 | 117-99-0, +4.00u (+0.019/play), n=216 |
 | Market | total under | 57-62-0, -10.57u (-0.089/play), n=119 | 57-62-0, -10.57u (-0.089/play), n=119 |
 
 **Closed by decision:** Liquidity spreads: Closed by Peter, Oct 27, on Muse's complete-log read: 191 resulted, -32.15u (-0.17/play), negative in every time block and every lead window.
 
-**ProphetX tripwire:** 30/30 resulted, +0.111u/play - passed.
+**ProphetX tripwire:** 30/30 resulted, +0.046u/play - passed.
 
-**Price gaps (measurement only):** {"gaps": 28, "per_day": 2.5, "edge_pct_median": 0.745, "edge_pct_p90": 1.94, "size_est_median_upper_bound": 4672.5, "seen_once_share": 0.68, "lifetime_min_median": 0.0, "lived_10min_plus": 5, "with_200_both_legs_upper_bound": 26, "scan_sec_median": 97.0}
+**Price gaps (measurement only):** {"gaps": 27, "per_day": 2.5, "edge_pct_median": 0.74, "edge_pct_p90": 1.94, "size_est_median_upper_bound": 5244, "seen_once_share": 0.7, "lifetime_min_median": 0, "lived_10min_plus": 4, "with_200_both_legs_upper_bound": 26, "scan_sec_median": 99}
 
 **Counting rules:** resulted = W, L or P with a unit value (pushes count, at 0u); liquidity artifacts excluded; pending/ungraded plays don't count. Times are America/New_York (DST-aware). Lead = start minus alert time. Streams: SENT (pushed), MUTED (logged, never pushed), LIVE (phase-1 subset of SENT), LIQ-MAIN, LIQ-EXTRA; paper = never bet. ALL PLAYS = every resulted play in a stream; GRADED ERA = Oct 20+ only.
 
