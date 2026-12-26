@@ -2,38 +2,6 @@
  "note": "PAPER ONLY (Oct 25; persistence added Oct 26): opposite sides of the same game/market/line on two different exchanges whose combined cost after fees is under $1 (Kalshi/Novig/ProphetX; Polymarket here is the global book, excluded). edge_pct = locked profit per $ staked at first sight; max/last_edge_pct while open. size_est = smaller leg's near-price depth (UPPER BOUND). first/last_seen_utc, scans_seen, lifetime_min = how long the gap stayed open (scan-interval resolution; a 1-scan gap may be a feed artifact). scan_sec = seconds from run start to this save, the most the two legs' reads can be apart. Measurement only: never alerted, never bet.",
  "gaps": [
   {
-   "seen_utc": "2026-12-12T19:23:13Z",
-   "league": "NHL",
-   "game": "Vegas Golden Knights @ Toronto Maple Leafs",
-   "market": "moneyline",
-   "line": null,
-   "edge_pct": 0.52,
-   "total_cost": 0.9948,
-   "size_est": 23261,
-   "legs": [
-    {
-     "book": "novig",
-     "side": "VGK (0)",
-     "price": 0.555,
-     "cost_after_fee": 0.555
-    },
-    {
-     "book": "prophetx",
-     "side": "Toronto Maple Leafs",
-     "price": 0.4348,
-     "cost_after_fee": 0.4398
-    }
-   ],
-   "first_seen_utc": "2026-12-12T19:23:13Z",
-   "last_seen_utc": "2026-12-12T20:15:11Z",
-   "scans_seen": 8,
-   "max_edge_pct": 0.52,
-   "scan_sec": 155,
-   "lifetime_min": 52,
-   "last_edge_pct": 0.52,
-   "last_size_est": 18726
-  },
-  {
    "seen_utc": "2026-12-12T23:52:21Z",
    "league": "NHL",
    "game": "Edmonton Oilers @ Ottawa Senators",
