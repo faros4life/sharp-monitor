@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Dec 26, 12:34 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 43.
+Updated Sat Dec 26, 12:40 AM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 44.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 26 12:40AM | NFL | Arizona vs New Orleans: Spread | spread: NOT New Orleans wins by over 6.5 points | kalshi | $51k | -104 | ✅ novig |  | +0.0c |  | pending |
 | Dec 26 12:10AM | NBA | Detroit vs Chicago | moneyline: Detroit | kalshi | $30k | -156 | ✅ novig |  | +0.0c |  | pending |
 | Dec 25 11:40PM | NBA | Memphis Grizzlies @ Los Angeles Clippers | moneyline: MEM (0) | novig | $26k | -300 | ✅ kalshi |  | +0.5c |  | pending |
 | Dec 25 9:50PM | NFL | Washington Commanders @ Minnesota Vikings | total: Over 42.5 (42.5) | novig | $35k | -108 | ✅ kalshi |  | +0.0c | yes | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 22 1:26PM | NCAAF | Toledo vs Georgia Southern: Spread | spread: Georgia Southern wins by over 11.5 points | kalshi | $27k | +104 |  |  | +6.0c | yes | L |
 | Dec 22 12:46PM | NCAAF | Delaware vs Miami (OH): Spread | spread: NOT Delaware wins by over 3.5 points | kalshi | $70k | -100 |  | ❌ | -2.0c | yes | W |
 | Dec 22 12:20PM | NCAAF | Delaware @ Miami Ohio | spread: M-OH +3.5 (3.5) | novig | $27k | -102 |  | ❌ | -1.5c |  | pending |
-| Dec 22 12:20PM | NHL | San Jose vs Seattle: Spread | spread: NOT San Jose wins by over 1.5 goals | kalshi | $26k | -213 | ✅ novig |  | +0.0c |  | L |
