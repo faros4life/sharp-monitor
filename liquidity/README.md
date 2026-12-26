@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Fri Dec 25, 9:30 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 52.
+Updated Fri Dec 25, 9:35 PM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 53.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 25 9:04PM | NBA | Portland vs Washington | moneyline: Portland | kalshi | $64k | -223 | ✅ novig |  | +0.0c |  | pending |
+| Dec 25 9:35PM | NFL | Cincinnati Bengals at Indianapolis Colts | moneyline: Cincinnati Bengals | prophetx | $25k | -380 | ✅ kalshi,novig |  | +0.0c |  | pending |
+| Dec 25 9:04PM | NBA | Portland vs Washington | moneyline: Portland | kalshi | $64k | -223 | ✅ novig |  | -1.0c |  | pending |
 | Dec 25 8:55PM | NBA | Denver vs Golden State | moneyline: Golden State | kalshi | $206k | +150 | ✅ novig,prophetx | ✅ | +1.0c |  | pending |
 | Dec 25 8:45PM | NBA | Denver vs Golden State: Spread | spread: Denver wins by over 4.5 points | kalshi | $37k | -104 | ✅ novig |  | -4.0c | yes | pending |
 | Dec 25 8:45PM | NBA | Phoenix vs Dallas | moneyline: Dallas | kalshi | $56k | -150 | ✅ novig |  | +1.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 22 12:10PM | NHL | New Jersey vs New York R: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $40k | -108 | ✅ novig,prophetx |  | -1.0c |  | W |
 | Dec 22 12:00PM | NHL | Toronto vs Detroit: Spread | spread: NOT Detroit wins by over 1.5 goals | kalshi | $41k | -186 | ✅ novig |  | -2.0c | yes | L |
 | Dec 22 11:50AM | NCAAF | Delaware vs Miami (OH): Spread | spread: Delaware wins by over 3.5 points | kalshi | $58k | +104 | ✅ novig | ✅ | +4.0c | yes | L |
-| Dec 22 11:26AM | NHL | Calgary vs Dallas: Spread | spread: NOT Dallas wins by over 1.5 goals | kalshi | $28k | -127 | ✅ novig |  | -1.0c |  | L |
