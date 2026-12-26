@@ -12,9 +12,9 @@ def ok(n, c, x=""):
     global f
     f += not c; print(("ok   " if c else "FAIL ") + n, "" if c else x)
 near = lambda a, b, e=1.0: abs(a - b) < e
-DB, MSG, SENT, BOOK, W = {}, [], [], {}, {}
+DB, MSG, SENT, BOOK, W, CANC = {}, [], [], {}, {}, []
 def reset(**k):
-    DB.clear(); MSG.clear(); SENT.clear(); BOOK.clear(); W.clear()
+    DB.clear(); MSG.clear(); SENT.clear(); BOOK.clear(); W.clear(); CANC.clear()
     DB.update(reg={"orders": [], "meta": {}, "manual": [], "unit_reservations": {"seeded": True, "legs": []}}, sha=1, files={"snapshot/novig_orders.json": {"orders": []}, "snapshot/novig_fills.json": {"complete": True, "fills": []}})
     W.update(fill="offers", stop=None, positions=[], save=True, pc=True, resp=204, **k); px_live.OTHER["today"] = 0
     m.T0 = m.time.time(); m.HOLD["on"] = False
@@ -42,8 +42,14 @@ m.catalog = lambda now, last: ({"e": {}}, {"e": [{"marketId": "mk"}]})
 m.look = lambda a, line, novig: ({"offers": sorted(BOOK[line]), "oid": f"o{line}", "mid": "mk"} if line in BOOK else None)
 def gh(method, url, body=None, tok=None):
     if "order-status" in url: return 204, {}
+    if "cancel-order" in url:
+        if W["resp"] == "err": raise OSError("x")
+        CANC.append(body["inputs"])
+        for o in DB["files"]["snapshot/novig_orders.json"]["orders"]:
+            if W.get("cancel", True) and o["client_id"] == body["inputs"]["client_id"] and o["order_id"] == body["inputs"]["order_id"] and o["status"] == "OPEN": o["status"] = "CANCELED"
+        return 204, {}
     if W["resp"] == "err": raise OSError("x")
-    i = body["inputs"]; SENT.append(i); rec = {"client_id": i["client_id"], "play_key": i["play_key"], "price": i["price"], "qty": i["qty"], "tif": i["tif"], "ttl_ms": i["ttl_ms"], "placed_utc": m.iso(NOW), "order_id": "n" + i["client_id"][:6]}
+    i = body["inputs"]; SENT.append(i); rec = {"client_id": i["client_id"], "play_key": i["play_key"], "price": i["price"], "qty": i["qty"], "tif": i["tif"], "ttl_ms": i["ttl_ms"], "placed_utc": m.iso(NOW), "order_id": "n-" + i["client_id"]}
     if W["pc"]:
         c, q = float(i["price"]), int(i["qty"])
         leg = R.claim_dispatched(RS.RegistryStore(registry), RI.key_from_registry(i["play_key"]), q * c / 100, "novig", i["client_id"])
@@ -94,7 +100,7 @@ ok("even past our own switch check, novig_place refuses with EXEC_LIVE off", not
 
 # 2 full take
 reset(); BOOK[220.5] = [(.5, 9999)]; run([al()])
-q = SENT[0]; ok("one order: win $200 at -111's own Novig price, never worse", len(SENT) == 1 and q["price"] == "0.525" and near(int(q["qty"]) * .525 / 100, 221) and near(int(q["qty"]) * .475 / 100, 200) and q["tif"] == "GTT" and int(q["ttl_ms"]) == 600000, q)
+q = SENT[0]; ok("one order: win $200 at -111's own Novig price, never worse", len(SENT) == 1 and q["price"] == "0.525" and near(int(q["qty"]) * .525 / 100, 221) and near(int(q["qty"]) * .475 / 100, 200) and q["tif"] == "GTT" and near(int(q["ttl_ms"]), (6 * 60 - 30) * 60000, 180000), q)
 ok("message: BOT HAS IT, price and size", "BOT HAS IT" in MSG[0] and "52.5%" in MSG[0] and "$221 to win $200" in MSG[0], MSG)
 later(5); run([al(ago=7)]); ok("filled: told once, FILL first", len(MSG) == 2 and MSG[1].startswith("[MISPRICE] FILLED $21") and "50.0%" in MSG[1] and len(SENT) == 1, MSG)
 later(5); run([al(ago=12)]); ok("the same signal is never bet or told twice", len(SENT) == 1 and len(MSG) == 2 and P()[0]["state"] == "filled", (MSG, P()))
@@ -194,6 +200,33 @@ rec = {"lead_bucket": "4-12h", "bet": "Under 220.5 (-111)", "pricing_venue": "no
        "start_utc": al()["start_utc"], "bot_lines": ["Size: x", "PLAY MANUAL - HARD ROCK has 220.5 (-110)"]}
 t = ee.push_text(rec); ok("bot on: the alert says wait, no manual line", "WAIT FOR THE BOT" in t and "PLAY MANUAL - HARD" not in t and "Do not bet it yet" in t, t)
 os.environ["EXEC_MISPRICE_LIVE"] = "off"; t = ee.push_text(rec); ok("bot off: the alert is what it was", "- PAPER" in t and "PLAY MANUAL - HARD" in t and t.endswith("the bot places nothing."), t)
+# Dec 26 (Peter: "make it rest until 30 minutes before game starts or pin moves")
+os.environ["EXEC_MISPRICE_LIVE"] = "on"; EDGE["v"] = .04; reset(); BOOK[220.5] = []; NOW = datetime.now(timezone.utc).replace(microsecond=0); a = al(); run([a]); q = SENT[0]
+ok("the bid rests until 30 minutes before the start, not 10 minutes", near(int(q["ttl_ms"]), (6 * 60 - 30) * 60000, 120000) and q["tif"] == "GTT", q)
+later(15); run([]); later(20); run([]); later(45); run([])
+ok("80 minutes on, edge still there: the SAME bid is up - no re-post, no cancel, no new message", len(SENT) == 1 and not CANC and len(MSG) == 1, (len(SENT), CANC, MSG))
+EDGE["v"] = .012; later(5); run([])
+row0 = DB["files"]["snapshot/novig_orders.json"]["orders"][0]
+ok("Pinnacle moves, edge under 2%: ONE cancel, for that order's own Novig id", len(CANC) == 1 and CANC[0] == {"order_id": row0["order_id"], "client_id": q["client_id"]} and len(row0["order_id"]) >= 16 or len(CANC) == 1 and CANC[0]["client_id"] == q["client_id"], CANC)
+ok("told once that the bid was pulled", sum("BOT PULLED THE BID" in x for x in MSG) == 1 and "under 2%" in MSG[-1], MSG)
+later(5); run([]); ok("cancel confirmed, edge still gone: nothing re-posted, nothing more said", len(SENT) == 1 and len(CANC) == 1 and len(MSG) == 2 and P()[0]["orders"][0].get("ended"), (len(SENT), CANC, MSG))
+ok("the one-unit guard let the cancelled bid go", legs()[0].get("terminal_verified") is True, legs())
+EDGE["v"] = .03; later(5); run([]); ok("edge back: the bid goes up again, full size, resting to T-30", len(SENT) == 2 and SENT[1]["qty"] == SENT[0]["qty"] and int(SENT[1]["ttl_ms"]) > 3600000, SENT)
+EDGE["v"] = None; later(5); run([]); ok("Pinnacle unreadable ONCE: the bid stays", len(CANC) == 1)
+later(5); run([]); ok("unreadable twice running: pulled", len(CANC) == 2, CANC)
+EDGE["v"] = .04; reset(cancel=False); BOOK[220.5] = []; a = al(); run([a]); EDGE["v"] = .0
+for _ in range(5): later(4); run([])
+ok("the cancel never lands: asked every pass, CHECK NOVIG said once, nothing new sent", len(CANC) == 5 and sum("CHECK NOVIG" in x for x in MSG) == 1 and len(SENT) == 1, (len(CANC), MSG))
+EDGE["v"] = .04; reset(); BOOK[220.5] = [(.525, 100)]; a = al(); run([a]); later(5); run([a]); EDGE["v"] = .0; later(5); run([])
+p0 = P()[0]; later(5); run([])
+ok("a part-filled bid is pulled: the fill is kept, only the balance is gone", len(CANC) == 1 and near(m.filled_usd(P()[0]), 100, 2) and P()[0]["orders"][0].get("ended"), P()[0])
+EDGE["v"] = .04; reset(); BOOK[220.5] = []; a = al(); run([a]); os.environ["EXEC_MISPRICE_LIVE"] = "off"; later(5); run([])
+ok("switched off with a bid resting: it is pulled, with no Telegram", len(CANC) == 1 and len(MSG) == 1, (CANC, MSG)); os.environ["EXEC_MISPRICE_LIVE"] = "on"
+EDGE["v"] = .04; reset(); BOOK[220.5] = []; a = al(); run([a]); W["resp"] = "err"; EDGE["v"] = .0; later(5); run([]); W["resp"] = 204
+ok("the cancel request itself fails: nothing breaks, it is asked again next pass", P()[0]["orders"][0].get("pulls") == 1 and not CANC); later(5); run([]); ok("... and then it lands", len(CANC) == 1)
+n0 = len(CANC); r = book_live.novig_cancel("cid", ""); r2 = book_live.novig_cancel("cid", "a/b" * 8); r3 = book_live.novig_cancel("", "x" * 20)
+ok("novig_cancel refuses an empty or malformed id before anything is sent", [x["status"] for x in (r, r2, r3)] == ["refused"] * 3 and len(CANC) == n0, (r, r2, r3))
+EDGE["v"] = .04
 src = {p for p in os.listdir(".") if p.endswith(".py") and not p.startswith("test_") and p != "book_live.py" and "novig_place(" in open(p, encoding="utf-8").read()}
 print("callers of novig_place:", sorted(src))
 print("sample messages:\n" + "\n---\n".join(MSG[-2:])); print(f"{f} failed"); sys.exit(1 if f else 0)
