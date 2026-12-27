@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 27, 9:10 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 65.
+Updated Sun Dec 27, 9:14 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 65.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -11,7 +11,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 27 9:00AM | NBA | Utah Jazz @ Sacramento Kings | moneyline: UTA (0) | novig | $29k | -120 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
-| Dec 27 8:00AM | NFL | Carolina Panthers @ Pittsburgh Steelers | spread: PIT +2.5 (2.5) | novig | $31k | +117 |  |  | +0.5c |  | pending |
+| Dec 27 8:00AM | NFL | Carolina Panthers @ Pittsburgh Steelers | spread: PIT +2.5 (2.5) | novig | $31k | +117 |  |  | +1.0c |  | pending |
 | Dec 27 7:45AM | NFL | New York G vs Detroit | moneyline: Detroit | kalshi | $916k | -257 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 27 6:50AM | NFL | Jacksonville vs Dallas | moneyline: Dallas | kalshi | $694k | +170 | ✅ prophetx |  | +1.0c |  | pending |
 | Dec 27 6:04AM | NFL | New England vs New York J: Spread | spread: New York J wins by over 2.5 points | kalshi | $59k | -113 | ✅ novig |  | +0.0c | yes | pending |
@@ -26,7 +26,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 27 1:10AM | NFL | Los Angeles Chargers @ Miami Dolphins | moneyline: LAC (0) | novig | $117k | -203 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
 | Dec 27 12:20AM | NBA | Charlotte Hornets @ Miami Heat | moneyline: MIA (0) | novig | $28k | -344 | ✅ kalshi |  | +0.5c | yes | pending |
 | Dec 27 12:20AM | NBA | Portland vs Detroit | moneyline: Detroit | kalshi | $50k | -138 | ✅ novig |  | +0.0c | yes | pending |
-| Dec 26 11:21PM | NBA | Indiana Pacers @ Denver Nuggets | moneyline: DEN (0) | novig | $38k | -365 | ✅ kalshi |  | +0.5c | yes | pending |
+| Dec 26 11:21PM | NBA | Indiana Pacers @ Denver Nuggets | moneyline: DEN (0) | novig | $38k | -365 | ✅ kalshi |  | +0.0c | yes | pending |
 | Dec 26 11:21PM | NFL | Cleveland Browns @ Baltimore Ravens | spread: BAL -2.5 (-2.5) | novig | $44k | -122 | ✅ kalshi |  | +0.0c | yes | pending |
 | Dec 26 11:16PM | NFL | Carolina Panthers @ Pittsburgh Steelers | moneyline: CAR (0) | novig | $55k | -147 | ✅ kalshi |  | +0.0c | yes | pending |
 | Dec 26 11:11PM | NBA | Milwaukee Bucks @ Orlando Magic | moneyline: ORL (0) | novig | $30k | -285 | ✅ kalshi |  | -0.5c | yes | pending |
@@ -67,7 +67,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 26 5:00PM | NHL | Tampa Bay vs Florida: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $26k | -122 | ✅ novig |  | +0.0c |  | W |
 | Dec 26 4:55PM | NFL | Washington Commanders @ Minnesota Vikings | total: Under 42.5 (42.5) | novig | $36k | -111 | ✅ kalshi | ✅ | -0.5c |  | W |
 | Dec 26 4:50PM | NFL | Washington Commanders @ Minnesota Vikings | spread: WSH +7.5 (-7.5) | novig | $63k | -115 | ✅ kalshi |  | +0.0c |  | W |
-| Dec 26 4:35PM | NFL | Cleveland Browns @ Baltimore Ravens | moneyline: BAL (0) | novig | $67k | -153 | ✅ kalshi,prophetx |  | -0.5c | yes | pending |
+| Dec 26 4:35PM | NFL | Cleveland Browns @ Baltimore Ravens | moneyline: BAL (0) | novig | $67k | -153 | ✅ kalshi,prophetx |  | -1.0c | yes | pending |
 | Dec 26 4:35PM | NBA | Indiana vs Utah: Spread | spread: NOT Indiana wins by over 2.5 points | kalshi | $30k | -108 | ✅ novig | ✅ | +0.0c |  | L |
 | Dec 26 4:20PM | NFL | Cincinnati Bengals @ Indianapolis Colts | spread: CIN -9.5 (9.5) | novig | $69k | -102 | ✅ kalshi |  | +0.0c |  | W |
 | Dec 26 4:20PM | NHL | Pittsburgh vs Carolina: Spread | spread: Carolina wins by over 1.5 goals | kalshi | $28k | -127 | ✅ novig |  | +0.0c | yes | W |
