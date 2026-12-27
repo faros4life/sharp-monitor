@@ -1,6 +1,94 @@
 {
  "moves": [
   {
+   "alerted_utc": "2026-12-27T12:00:33Z",
+   "bar": true,
+   "best_price": 0.55,
+   "best_price_book": "novig",
+   "book": "novig",
+   "close_price": 0.55,
+   "clv_cents": 0.0,
+   "date": "2026-12-28",
+   "dir": "RAISE",
+   "ex_stats": {
+    "openInterest": 0.0,
+    "volume": 0.0
+   },
+   "first_play": true,
+   "game": "West Florida @ Tarleton State",
+   "key": "novig|{\"market_id\": \"01a2b4de-4d9f-70c0-975a-7eb4a02c328e\", \"outcome_id\": \"01a2b4de-4d9f-70c0-975a-7edde163be87\"}",
+   "lead_min": 2219,
+   "league": "NCAAB",
+   "league_x": 0.44,
+   "line": 143.5,
+   "market": "total",
+   "normal_4h": 184,
+   "now": 623,
+   "other_side_now": 346,
+   "paper_only": true,
+   "price": 0.55,
+   "price_american": -122,
+   "ref": {
+    "market_id": "01a2b4de-4d9f-70c0-975a-7eb4a02c328e",
+    "outcome_id": "01a2b4de-4d9f-70c0-975a-7edde163be87"
+   },
+   "result": null,
+   "side": "UNDER",
+   "side_label": "Under 143.5 (143.5)",
+   "side_raw": "UNDER",
+   "start_utc": "2026-12-29T01:00:00Z",
+   "teams": [
+    "West Florida",
+    "Tarleton State"
+   ],
+   "units_flat": null,
+   "x": 3.39
+  },
+  {
+   "alerted_utc": "2026-12-27T12:00:33Z",
+   "bar": false,
+   "best_price": 0.2735,
+   "best_price_book": "kalshi",
+   "book": "novig",
+   "close_price": 0.28,
+   "clv_cents": 0.0,
+   "date": "2026-12-28",
+   "dir": "DROP",
+   "ex_stats": {
+    "openInterest": 1.0,
+    "volume": 1.0
+   },
+   "first_play": true,
+   "game": "West Florida @ Tarleton State",
+   "key": "novig|{\"market_id\": \"01a2aff5-85e8-7f83-adf2-7faff5d92ac4\", \"outcome_id\": \"01a2aff5-85e8-7f83-adf2-7fc0e72d19d7\"}",
+   "lead_min": 2219,
+   "league": "NCAAB",
+   "league_x": 0.04,
+   "line": null,
+   "market": "moneyline",
+   "normal_4h": 1039,
+   "now": 406,
+   "other_side_now": 362,
+   "paper_only": true,
+   "price": 0.28,
+   "price_american": 257,
+   "ref": {
+    "market_id": "01a2aff5-85e8-7f83-adf2-7faff5d92ac4",
+    "outcome_id": "01a2aff5-85e8-7f83-adf2-7fc0e72d19d7"
+   },
+   "result": null,
+   "side": "West Florida",
+   "side_label": "West Florida (0)",
+   "side_raw": 0,
+   "start_utc": "2026-12-29T01:00:00Z",
+   "teams": [
+    "West Florida",
+    "Tarleton State"
+   ],
+   "units_flat": null,
+   "x": 0.39
+  },
+  {
    "alerted_utc": "2026-12-27T11:40:31Z",
    "bar": false,
    "best_price": 0.49,
@@ -31,6 +119,8 @@
    "other_side_now": 896,
    "paper_only": true,
    "price": 0.49,
+   "price_after_15m": 0.5,
+   "price_after_15m_book": "novig",
    "price_american": 104,
    "ref": {
     "market_id": "01a2b51b-d9a6-71f1-b502-2baba532f1d9",
@@ -41,6 +131,7 @@
    "side_label": "GWEB +28.5 (-28.5)",
    "side_raw": null,
    "start_utc": "2026-12-29T00:00:00Z",
+   "still_actionable": false,
    "teams": [
     "Gardner-Webb",
     "Kentucky"
@@ -79,6 +170,8 @@
    "other_side_now": 803,
    "paper_only": true,
    "price": 0.635,
+   "price_after_15m": 0.635,
+   "price_after_15m_book": "novig",
    "price_american": -174,
    "ref": {
     "market_id": "01a2b51b-d9a6-71f1-b502-2baba532f1d9",
@@ -89,6 +182,7 @@
    "side_label": "UK -28.5 (-28.5)",
    "side_raw": 1,
    "start_utc": "2026-12-29T00:00:00Z",
+   "still_actionable": true,
    "teams": [
     "Gardner-Webb",
     "Kentucky"
@@ -127,6 +221,8 @@
    "other_side_now": 1174,
    "paper_only": true,
    "price": 0.755,
+   "price_after_15m": 0.795,
+   "price_after_15m_book": "novig",
    "price_american": -308,
    "ref": {
     "market_id": "01a2aff5-85e8-7f83-adf2-7faff5d92ac4",
@@ -137,6 +233,7 @@
    "side_label": "TAR (0)",
    "side_raw": 1,
    "start_utc": "2026-12-29T01:00:00Z",
+   "still_actionable": false,
    "teams": [
     "West Florida",
     "Tarleton State"
@@ -341,8 +438,8 @@
    "best_price": 0.51,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.51,
-   "clv_cents": 0.0,
+   "close_price": 0.5,
+   "clv_cents": -1.0,
    "date": "2026-12-28",
    "dir": "DROP",
    "ex_stats": {
@@ -545,8 +642,8 @@
    "best_price": 0.5075,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.51,
-   "clv_cents": -1.0,
+   "close_price": 0.52,
+   "clv_cents": 0.0,
    "date": "2026-12-28",
    "dir": "DROP",
    "ex_stats": {
@@ -1201,8 +1298,8 @@
    "best_price": 0.505,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.51,
-   "clv_cents": 0.5,
+   "close_price": 0.5,
+   "clv_cents": -0.5,
    "date": "2026-12-28",
    "dir": "RAISE",
    "ex_stats": {
