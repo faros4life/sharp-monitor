@@ -1,19 +1,19 @@
-# Paper splits (updated 2026-12-27T23:29:57Z)
+# Paper splits (updated 2026-12-27T23:34:40Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
 | Split | Type | Start | W-L-P | Units | u/play | True close % | Status |
 |---|---|---|---|---|---|---|---|
-| Phase-1 live filter (paper view) | a-priori | 2026-10-26 | 43-49-0 | -12.01 | -0.131 | -2.36 | CLOSED |
-| Phase-1 control group | control | 2026-10-26 | 132-80-2 | +32.44 | +0.152 | -1.50 | OPEN |
-| Hard Rock-priced, routed | a-priori | 2026-10-26 | 141-133-0 | -7.27 | -0.027 | -0.79 | OPEN |
-| Fade Hard Rock-priced | scan | 2026-10-26 | 141-133-0 | -6.49 | -0.024 | -0.79 | CLOSED |
+| Phase-1 live filter (paper view) | a-priori | 2026-10-26 | 43-50-0 | -13.01 | -0.140 | -2.42 | CLOSED |
+| Phase-1 control group | control | 2026-10-26 | 133-80-2 | +33.22 | +0.155 | -1.51 | OPEN |
+| Hard Rock-priced, routed | a-priori | 2026-10-26 | 141-134-0 | -8.27 | -0.030 | -0.76 | OPEN |
+| Fade Hard Rock-priced | scan | 2026-10-26 | 141-134-0 | -5.43 | -0.020 | -0.76 | CLOSED |
 | PM-global-priced, routed | a-priori | 2026-10-26 | 0-0-0 | +0.00 |  |  | OPEN |
-| Unders only | scan | 2026-10-26 | 156-133-4 | +4.70 | +0.016 | -0.93 | OPEN |
-| Combined filter | scan | 2026-10-26 | 170-172-4 | -22.45 | -0.065 | -1.65 | OPEN |
-| Priced -125 or worse | scan | 2026-10-26 | 28-28-1 | -6.09 | -0.107 | -2.68 | CLOSED |
-| College basketball | scan | 2026-10-26 | 832-728-0 | +4.61 | +0.003 | -1.17 | OPEN |
-| Fade alerts sent 12-24h out | scan | 2026-10-26 | 113-93-0 | -16.60 | -0.081 | -0.83 | CLOSED |
+| Unders only | scan | 2026-10-26 | 156-134-4 | +3.70 | +0.013 | -0.96 | OPEN |
+| Combined filter | scan | 2026-10-26 | 170-173-4 | -23.45 | -0.068 | -1.67 | OPEN |
+| Priced -125 or worse | scan | 2026-10-26 | 29-28-1 | -5.31 | -0.092 | -2.68 | CLOSED |
+| College basketball | scan | 2026-10-26 | 829-726-0 | +3.78 | +0.002 | -1.16 | OPEN |
+| Fade alerts sent 12-24h out | scan | 2026-10-26 | 113-94-0 | -15.54 | -0.075 | -0.79 | CLOSED |
 | Tier 2 core (paper) | tier | 2026-10-27 | 30-27-0 | -1.45 | -0.025 | -2.97 | CLOSED |
 | Evening sends, ex-Hard Rock | scan | 2026-10-26 | 34-28-0 | +1.53 | +0.025 | -1.23 | OPEN |
 | Muted midday (11 AM-2 PM ET) | scan | 2026-10-26 | 215-187-0 | +4.29 | +0.011 | -0.84 | OPEN |
