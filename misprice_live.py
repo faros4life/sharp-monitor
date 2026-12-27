@@ -21,7 +21,7 @@ same hook lines and prices, same size. What is different with real money:
             against the same one unit; the balance goes to Novig exactly as before.
   one game  one bet per game; a game Peter already holds on Novig or logged by hand is left alone, before and during
   size      Dec 27 (Peter: "Change all bot plays to risk 250."): every play RISKS $250 at any price (was: to win 200 / risk 200)
-  limits    10 plays a day, $2,600 a day, off after -$1,000 of graded losses until EXEC_MISPRICE_RESUME=<date> is set
+  limits    10 plays a day, $2,600 a day, off after -$2,500 of graded losses (Dec 27, Peter: "Yes move it to 2500"; was -$1,000) until EXEC_MISPRICE_RESUME=<date> is set
   unknown   an order whose fate cannot be read freezes that game and tells Peter - never sent again
   no doubles  the play is written to the private store BEFORE it is sent; if that write fails nothing is sent
 Every signal ends in one Telegram: BOT HAS IT, or BOT DID NOT BET with the reason. Public log: counts only."""
@@ -45,7 +45,8 @@ import registry
 
 LANE, TAG = "misprice", "[MISPRICE]"
 OUT, COPY = "registry/misprice_live.json", "muse_transfers/misprice_live.json"
-UNIT, MAX_PLAYS, DAILY_RISK, LOSS_PAUSE = ex.MISPRICE_UNIT, ex.MISPRICE_MAX_PLAYS, ex.MISPRICE_DAILY_RISK, -1000.0
+UNIT, MAX_PLAYS, DAILY_RISK, LOSS_PAUSE = ex.MISPRICE_UNIT, ex.MISPRICE_MAX_PLAYS, ex.MISPRICE_DAILY_RISK, -2500.0
+LOSS_SLACK = 25.0     # a full $250 play fills at $249-and-change (whole contracts), so ten straight losses read about -$2,499: that IS the -$2,500
 CAP_P, GRID, MIN_EDGE, STOP_MIN = 0.565, 0.005, 0.02, 30     # -130 = 56.52%: the highest grid price not worse than it
 BID_MS, HOOK_MS, MIN_MS = 600000, 300000, 300000      # BID_MS only marks the resting order in plan(); work() sets its real life
 REST_MAX_MS, BLIND_PASSES, PULL_TELL = 86400000, 2, 4        # the home PC refuses a ttl over 24h; passes without Pinnacle before pulling; unconfirmed pulls before CHECK NOVIG
@@ -667,20 +668,20 @@ def grade_all(store, finals, now):
 
 
 def pause_state(store, now):
-    """Why no new money may go out, or None. -$1,000 of graded results since the last restart latches it off."""
+    """Why no new money may go out, or None. -$2,500 of graded results since the last restart latches it off."""
     res = (os.environ.get("EXEC_MISPRICE_RESUME") or "").strip()
     pa = store.get("paused_at")
     if pa and re.fullmatch(r"\d{4}-\d\d-\d\d", res) and res >= et_day(ee.ts(pa)) and res != store.get("resumed_with"):
         store.update(paused_at=None, count_from=iso(now), resumed_with=res)
-        tg(f"{TAG} BOT BACK ON - you cleared the loss pause. The -$1,000 count starts again from zero.")
+        tg(f"{TAG} BOT BACK ON - you cleared the loss pause. The -${-LOSS_PAUSE:,.0f} count starts again from zero.")
     if not store.get("paused_at"):
         cum = sum(p["profit"] for p in store["plays"].values() if p.get("graded_utc") and p["graded_utc"] > (store.get("count_from") or ""))
-        if cum <= LOSS_PAUSE:
+        if cum <= LOSS_PAUSE + LOSS_SLACK:
             store["paused_at"] = iso(now)
             tg(f"{TAG} BOT PAUSED ITSELF - down ${-cum:,.0f}\nNo new bets until you turn it back on: set the GitHub variable "
                f"EXEC_MISPRICE_RESUME to that day's date, like {et_day(now)}.")
     if store.get("paused_at"):
-        return "the -$1,000 loss pause is on"
+        return f"the -${-LOSS_PAUSE:,.0f} loss pause is on"
     old = [p for p in store["plays"].values() if filled_usd(p) and not p.get("graded_utc") and now > ee.ts(p["a"]["start_utc"]) + timedelta(hours=36)]
     if old:
         return "an old bet has no final score yet, so the loss count is not known"

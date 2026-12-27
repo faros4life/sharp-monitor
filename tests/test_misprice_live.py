@@ -183,11 +183,14 @@ def bets(k, r):
     global NOW
     NOW = datetime.now(timezone.utc).replace(microsecond=0); FIN["r"] = None
     run([al(game=f"{t} @ Miami Heat", ago=1) for t in T[:k]]); later(5); run([]); later(60 * 10); FIN["r"] = r; run([])
-reset(); BOOK[220.5] = [(.525, 9999)]; bets(5, "L"); st = DB["files"][m.OUT]
-ok("five losses: paused itself past -$1,000, told once", st.get("paused_at") and sum("PAUSED ITSELF" in x for x in MSG) == 1 and near(sum(p["profit"] for p in P()), -5 * 250, 5), (MSG[-2:], [p.get("profit") for p in P()]))
+reset(); BOOK[220.5] = [(.525, 9999)]; bets(9, "L"); st = DB["files"][m.OUT]
+ok("Dec 27 (Peter: \"Yes move it to 2500\"): nine straight losses, about -$2,250, do NOT pause it", m.LOSS_PAUSE == -2500 and not st.get("paused_at") and not any("PAUSED ITSELF" in x for x in MSG), [p.get("profit") for p in P()])
+reset(); BOOK[220.5] = [(.525, 9999)]; bets(10, "L"); st = DB["files"][m.OUT]
+ok("ten losses: paused itself at -$2,500 (a full play fills a few cents under $250), told once", st.get("paused_at") and sum("PAUSED ITSELF" in x for x in MSG) == 1 and near(sum(p["profit"] for p in P()), -10 * 250, 10), (MSG[-2:], [p.get("profit") for p in P()]))
 n = len(SENT); run([al(game="Orlando Magic @ Miami Heat", ago=1)]); ok("paused: next signal refused with the reason", len(SENT) == n and "loss pause" in MSG[-1], MSG[-1])
 os.environ["EXEC_MISPRICE_RESUME"] = m.et_day(NOW - timedelta(days=1)); run([]); ok("an old date does not restart it", DB["files"][m.OUT].get("paused_at"))
-os.environ["EXEC_MISPRICE_RESUME"] = m.et_day(NOW); run([al(game="Utah Jazz @ Miami Heat", ago=1)]); ok("his date restarts it, count from zero", len(SENT) == n + 1 and any("BACK ON" in x for x in MSG), MSG[-3:]); os.environ.pop("EXEC_MISPRICE_RESUME")
+os.environ["EXEC_MISPRICE_RESUME"] = m.et_day(NOW); run([al(game="Utah Jazz @ Miami Heat", ago=1)]); ok("his date restarts it, count from zero - and the day's 10-play limit, already used by those ten, still holds", len(SENT) == n and any("BACK ON" in x for x in MSG) and not DB["files"][m.OUT].get("paused_at") and "10 plays already today" in MSG[-1], MSG[-3:])
+later(24 * 60); run([al(game="Phoenix Suns @ Miami Heat", ago=1)]); ok("next day, pause cleared: it bets again", len(SENT) == n + 1, MSG[-2:]); os.environ.pop("EXEC_MISPRICE_RESUME")
 reset(); BOOK[220.5] = [(.525, 9999)]; bets(1, "W"); ok("a win at 52.5% on $250 risked pays $226", near(P()[0]["profit"], 226, 1), P()[0].get("profit"))
 
 # 9 turned off with a bid out: still followed, nothing new
