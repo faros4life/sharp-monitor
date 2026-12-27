@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 27, 2:46 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 55.
+Updated Sun Dec 27, 2:51 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 55.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -50,7 +50,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 26 6:45PM | NHL | Vancouver vs Calgary | moneyline: Calgary | kalshi | $53k | -163 | ✅ novig,prophetx |  | -1.0c | yes | W |
 | Dec 26 6:34PM | NHL | Vancouver Canucks @ Calgary Flames | moneyline: CGY (0) | novig | $61k | -163 | ✅ kalshi,prophetx |  | -1.5c | yes | W |
 | Dec 26 6:10PM | NFL | Tennessee vs Las Vegas: Total Points | total: NOT Over 51.5 points | kalshi | $52k | +104 |  |  | +1.0c |  | pending |
-| Dec 26 5:50PM | NFL | Jacksonville Jaguars @ Dallas Cowboys | moneyline: JAX (0) | novig | $29k | -194 | ✅ kalshi,prophetx |  | -2.5c | yes | pending |
+| Dec 26 5:50PM | NFL | Jacksonville Jaguars @ Dallas Cowboys | moneyline: JAX (0) | novig | $29k | -194 | ✅ kalshi,prophetx |  | -3.0c | yes | pending |
 | Dec 26 5:45PM | NHL | Vancouver vs Calgary: Total Goals | total: Over 6.5 goals scored | kalshi | $30k | -100 | ✅ novig,prophetx |  | +0.0c | yes | L |
 | Dec 26 5:40PM | NHL | Detroit vs Nashville | moneyline: Nashville | kalshi | $42k | -117 | ✅ novig,prophetx |  | -1.0c | yes | W |
 | Dec 26 5:06PM | NFL | San Francisco 49ers @ Kansas City Chiefs | moneyline: SF (0) | novig | $26k | -147 | ✅ kalshi,prophetx |  | -0.5c | yes | pending |
