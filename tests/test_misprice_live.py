@@ -100,9 +100,9 @@ ok("even past our own switch check, novig_place refuses with EXEC_LIVE off", not
 
 # 2 full take
 reset(); BOOK[220.5] = [(.5, 9999)]; run([al()])
-q = SENT[0]; ok("one order: win $200 at -111's own Novig price, never worse", len(SENT) == 1 and q["price"] == "0.525" and near(int(q["qty"]) * .525 / 100, 221) and near(int(q["qty"]) * .475 / 100, 200) and q["tif"] == "GTT" and near(int(q["ttl_ms"]), (6 * 60 - 30) * 60000, 180000), q)
-ok("message: BOT HAS IT, price and size", "BOT HAS IT" in MSG[0] and "52.5%" in MSG[0] and "$221 to win $200" in MSG[0], MSG)
-later(5); run([al(ago=7)]); ok("filled: told once, FILL first", len(MSG) == 2 and MSG[1].startswith("[MISPRICE] FILLED $21") and "50.0%" in MSG[1] and len(SENT) == 1, MSG)
+q = SENT[0]; ok("one order: RISK $250 (Dec 27) at -111's own Novig price, never worse", len(SENT) == 1 and q["price"] == "0.525" and near(int(q["qty"]) * .525 / 100, 250) and near(int(q["qty"]) * .475 / 100, 226) and q["tif"] == "GTT" and near(int(q["ttl_ms"]), (6 * 60 - 30) * 60000, 180000), q)
+ok("message: BOT HAS IT, price and size", "BOT HAS IT" in MSG[0] and "52.5%" in MSG[0] and "Risk $250 to win $226" in MSG[0], MSG)
+later(5); run([al(ago=7)]); ok("filled: told once, FILL first", len(MSG) == 2 and MSG[1].startswith("[MISPRICE] FILLED $238") and "50.0%" in MSG[1] and len(SENT) == 1, MSG)
 later(5); run([al(ago=12)]); ok("the same signal is never bet or told twice", len(SENT) == 1 and len(MSG) == 2 and P()[0]["state"] == "filled", (MSG, P()))
 ok("the one-unit ledger ends with one settled leg", len(legs()) == 1 and legs()[0].get("terminal_verified") is True, legs())
 ok("an order row is on file for Muse and the tracker", DB["reg"]["orders"][0]["source"] == "misprice" and DB["reg"]["orders"][0]["live_rest"]["status"] == "placed")
@@ -112,7 +112,7 @@ reset(); BOOK[220.5] = [(.525, 100)]; NOW = datetime.now(timezone.utc).replace(m
 ok("part fill told, bid still working, nothing doubled", len(SENT) == 1 and "FILLED $100" in MSG[1] and "still open" in MSG[1], MSG)
 BOOK[220.5] = []; end(); later(6); EDGE["v"] = .01; run([]); ok("edge under 2%: bid not put back", len(SENT) == 1 and P()[0]["state"] == "bidding", P())
 EDGE["v"] = None; run([]); ok("Pinnacle unreadable: bid not put back", len(SENT) == 1)
-EDGE["v"] = .03; later(5); run([]); r2 = SENT[-1]; ok("edge back: only the balance is re-bid", len(SENT) == 2 and near(int(r2["qty"]) * .525 / 100, 121, 1.5), r2)
+EDGE["v"] = .03; later(5); run([]); r2 = SENT[-1]; ok("edge back: only the balance is re-bid", len(SENT) == 2 and near(int(r2["qty"]) * .525 / 100, 150, 1.5), r2)
 tot = sum(int(x["qty"]) for x in SENT) * .525 / 100
 ok("three quiet runs with the bid up: no new order", [run([]) for _ in range(3)] == [0, 0, 0] and len(SENT) == 2)
 end(); NOW = ee.ts(a["start_utc"]) - timedelta(minutes=32); run([]); ok("inside the last 35 minutes: no new bid, one closing message", len(SENT) == 2 and "DONE - $100 filled" in MSG[-1], MSG[-1])
@@ -184,11 +184,11 @@ def bets(k, r):
     NOW = datetime.now(timezone.utc).replace(microsecond=0); FIN["r"] = None
     run([al(game=f"{t} @ Miami Heat", ago=1) for t in T[:k]]); later(5); run([]); later(60 * 10); FIN["r"] = r; run([])
 reset(); BOOK[220.5] = [(.525, 9999)]; bets(5, "L"); st = DB["files"][m.OUT]
-ok("five losses: paused itself past -$1,000, told once", st.get("paused_at") and sum("PAUSED ITSELF" in x for x in MSG) == 1 and near(sum(p["profit"] for p in P()), -5 * 221, 5), (MSG[-2:], [p.get("profit") for p in P()]))
+ok("five losses: paused itself past -$1,000, told once", st.get("paused_at") and sum("PAUSED ITSELF" in x for x in MSG) == 1 and near(sum(p["profit"] for p in P()), -5 * 250, 5), (MSG[-2:], [p.get("profit") for p in P()]))
 n = len(SENT); run([al(game="Orlando Magic @ Miami Heat", ago=1)]); ok("paused: next signal refused with the reason", len(SENT) == n and "loss pause" in MSG[-1], MSG[-1])
 os.environ["EXEC_MISPRICE_RESUME"] = m.et_day(NOW - timedelta(days=1)); run([]); ok("an old date does not restart it", DB["files"][m.OUT].get("paused_at"))
 os.environ["EXEC_MISPRICE_RESUME"] = m.et_day(NOW); run([al(game="Utah Jazz @ Miami Heat", ago=1)]); ok("his date restarts it, count from zero", len(SENT) == n + 1 and any("BACK ON" in x for x in MSG), MSG[-3:]); os.environ.pop("EXEC_MISPRICE_RESUME")
-reset(); BOOK[220.5] = [(.525, 9999)]; bets(1, "W"); ok("a win at 52.5% pays $200", near(P()[0]["profit"], 200, 1), P()[0].get("profit"))
+reset(); BOOK[220.5] = [(.525, 9999)]; bets(1, "W"); ok("a win at 52.5% on $250 risked pays $226", near(P()[0]["profit"], 226, 1), P()[0].get("profit"))
 
 # 9 turned off with a bid out: still followed, nothing new
 NOW = datetime.now(timezone.utc).replace(microsecond=0)
@@ -247,7 +247,7 @@ a = px(levels=[(-116, 5000)]); m.PX_ON = False; run([a])
 ok("EXEC_MISPRICE_PX off: ProphetX is never touched, Novig bid as before", not PXS and len(SENT) == 1, (PXS, SENT))
 m.PX_ON = True; a = px(levels=[(-116, 5000)]); run([a]); o = P()[0]["orders"][0]
 ok("ProphetX offers the whole unit at the alert price: ONE fill-or-kill there, nothing sent to Novig", len(PXS) == 1 and not SENT and P()[0]["state"] == "filled", (PXS, SENT, P()[0]["state"]))
-ok("sized to win $200 after ProphetX's fee, at the level's price", PXS[0]["limit"] == -116 and near(PXS[0]["stake"] * 100 / 116, 200, 1) and o["p_net"] > o["p"] and PXS[0]["strike"] == "s-116", PXS)
+ok("ProphetX take risks the same flat $250", PXS[0]["limit"] == -116 and near(PXS[0]["stake"], 250, .01) and o["p_net"] > o["p"] and PXS[0]["strike"] == "s-116", PXS)
 ok("message: FILLED first, on PROPHETX, full bet", len(MSG) == 1 and MSG[0].startswith("[MISPRICE] FILLED $") and "PROPHETX" in MSG[0] and "full bet" in MSG[0], MSG)
 ok("the one-unit ledger holds exactly the fill", len(legs()) == 1 and near(float(legs()[0].get("filled_stake") or legs()[0].get("matched_stake") or 0), PXS[0]["stake"], 1) or legs()[0].get("terminal_verified") is True, legs())
 ok("a ProphetX order row is on file for Muse and the tracker", DB["reg"]["orders"][-1]["live_order"]["book"] == "prophetx" and DB["reg"]["orders"][-1]["source"] == "misprice")
@@ -276,6 +276,9 @@ import clv_basis
 ok("ProphetX's fee is the per-trade one, and it reproduces Peter's Dec 26 ticket ($236 at 54.75% -> $2.67)", m.PX_TRADE_FEE == clv_basis.PX_PER_TRADE_COEF and near(236 * (m.px_net(.5475) / .5475 - 1), 2.67, .02), m.px_net(.5475))
 ok("the daily stop sees the bot's own ProphetX orders", m.px_ids({"plays": {"a": {"orders": [{"px_id": "px9"}, {"cid": "n"}]}}}) == ["px9"])
 m.PX_ON = False; EDGE["v"] = .04
+EDGE["v"] = .04; reset(); BOOK[220.5] = []; run([al(bet="Under 220.5 (+120)", pr=120)]); q = SENT[0]
+ok("Dec 27 (Peter: \"Change all bot plays to risk 250.\"): plus money risks $250 too, and the unit is 250", m.UNIT == 250 and near(int(q["qty"]) * float(q["price"]) / 100, 250, 1.5) and m.risk_full(.3) == m.risk_full(.56) == 250, q)
+ok("ten plays fit under the day's risk limit", m.MAX_PLAYS * m.UNIT <= m.DAILY_RISK, (m.MAX_PLAYS, m.DAILY_RISK))
 src = {p for p in os.listdir(".") if p.endswith(".py") and not p.startswith("test_") and p != "book_live.py" and "novig_place(" in open(p, encoding="utf-8").read()}
 print("callers of novig_place:", sorted(src))
 print("sample messages:\n" + "\n---\n".join(MSG[-2:])); print(f"{f} failed"); sys.exit(1 if f else 0)

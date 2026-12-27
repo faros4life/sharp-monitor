@@ -1298,7 +1298,7 @@ R1 = {"risk": 0.0, "keys": set(), "known": False}
 # Dec 24 (Peter: "size is to win 200 if - and risk 200 if +", "10 max plays"): the MISPRICE bot. Its orders are built and sent by
 # misprice_live.py (own workflow, Novig only), never by this file; the numbers live here with every other lane's.
 MISPRICE_LIVE = (os.environ.get("EXEC_MISPRICE_LIVE") or "off").strip().lower() == "on"   # money switch (repo variable; Peter flips it)
-MISPRICE_UNIT = 200.0
+MISPRICE_UNIT = 250.0     # Dec 27 (Peter: "Change all bot plays to risk 250."): every play RISKS $250, minus or plus money (was to win 200 / risk 200)
 MISPRICE_DAILY_RISK = float(os.environ.get("EXEC_MISPRICE_DAILY_RISK", "") or "2600")   # 10 plays at -130
 MISPRICE_MAX_PLAYS = int(os.environ.get("EXEC_MISPRICE_MAX_PLAYS", "") or "10")
 

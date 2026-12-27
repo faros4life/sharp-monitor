@@ -20,6 +20,7 @@ same hook lines and prices, same size. What is different with real money:
             fill-or-kill through px_live.place - its STOP switch, daily stop and $415 cap unchanged. What it fills counts
             against the same one unit; the balance goes to Novig exactly as before.
   one game  one bet per game; a game Peter already holds on Novig or logged by hand is left alone, before and during
+  size      Dec 27 (Peter: "Change all bot plays to risk 250."): every play RISKS $250 at any price (was: to win 200 / risk 200)
   limits    10 plays a day, $2,600 a day, off after -$1,000 of graded losses until EXEC_MISPRICE_RESUME=<date> is set
   unknown   an order whose fate cannot be read freezes that game and tells Peter - never sent again
   no doubles  the play is written to the private store BEFORE it is sent; if that write fails nothing is sent
@@ -51,6 +52,12 @@ REST_MAX_MS, BLIND_PASSES, PULL_TELL = 86400000, 2, 4        # the home PC refus
 MIN_USD, MIN_HOOK_USD = 5.0, 10.0
 RUN_BUDGET_S, WAIT_ROW_S = 720, 110
 T0 = time.time()
+def risk_full(p):
+    """Dollars risked for one whole play. Dec 27 (Peter: "Change all bot plays to risk 250."): a flat $250 at ANY price - no
+    longer "to win 200 at minus money". The paper lane (misprice_paper.risk_full) keeps its own $200 rule and history."""
+    return UNIT
+
+
 PX_ON = (os.environ.get("EXEC_MISPRICE_PX") or "off").strip().lower() == "on"     # ProphetX take: repo variable, Peter flips it
 PX_CAP_AM = -130
 PX_TRADE_FEE = 0.025      # ProphetX since Dec 10: 0.025 x payout x p x (1-p) on every trade, win or lose (= clv_basis.PX_PER_TRADE_COEF;
@@ -109,11 +116,11 @@ def limits(a):
 
 def count_for(share, p):
     """Whole $1 payouts for this share of the unit at price p, rounded DOWN."""
-    return int(share * mp.risk_full(p) / p + 1e-9)
+    return int(share * risk_full(p) / p + 1e-9)
 
 
 def share_of(count, p):
-    return count * p / mp.risk_full(p)
+    return count * p / risk_full(p)
 
 
 def look(a, line, novig):
@@ -134,7 +141,7 @@ def offered(m, limit, want):
     for p, d in m["offers"]:
         if p > limit + 1e-6 or s >= want:
             break
-        s += d / mp.risk_full(p)
+        s += d / risk_full(p)
     return min(s, want)
 
 
@@ -184,13 +191,13 @@ def px_take(store, play, share, screen, now):
     e = mp.pin_edge(a, play["mt"], play["sd"], line, px_net(mp.prob(buy[0]["american"])), screen)
     if e is not None and e < MIN_EDGE:
         return note(f"edge {100 * e:+.1f}%")
-    strike, limit, stake = ex.px_limit({"thr": thr, "buy": buy}, round(share * mp.risk_full(mp.prob(buy[0]["american_after_fee"])), 2))
+    strike, limit, stake = ex.px_limit({"thr": thr, "buy": buy}, round(share * risk_full(mp.prob(buy[0]["american_after_fee"])), 2))
     if not strike or limit is None:
         return note("nothing to take")
     pd = mp.prob(int(limit))
     pl = px_net(pd)                                              # the worst price this order can fill at, after the fee
     pd = mp.prob(int(limit))                                     # the price ProphetX shows: the one-unit guard and the size use this one
-    stake = round(min(stake, share * mp.risk_full(pd)), 2)       # never more than the share at THAT price
+    stake = round(min(stake, share * risk_full(pd)), 2)       # never more than the share at THAT price
     if stake < MIN_HOOK_USD:
         return note("under $10 offered")
     o = {"venue": "prophetx", "line": line, "p": round(pd, 5), "p_net": round(pl, 5), "hook": "alert line", "count": stake / pd, "oid": strike, "ms": 0, "limit_am": int(limit),
@@ -543,7 +550,7 @@ def work(store, play, novig, screen, positions, notes, now, venue_ok=True):
         return
     left = 1 - used(play)
     first = not play["orders"]
-    if left * mp.risk_full(play["lims"][0][1]) < MIN_USD:
+    if left * risk_full(play["lims"][0][1]) < MIN_USD:
         play["state"], play["why"] = "filled", "full bet"
         return
     if left_ms < MIN_MS:
@@ -564,7 +571,7 @@ def work(store, play, novig, screen, positions, notes, now, venue_ok=True):
         if play["state"] == "frozen":
             return tell_frozen(play)
         left, first = 1 - used(play), not play["orders"]
-        if left * mp.risk_full(play["lims"][0][1]) < MIN_USD:
+        if left * risk_full(play["lims"][0][1]) < MIN_USD:
             play["state"], play["why"] = "filled", "full bet"
             return
     lims = [tuple(x) for x in play["lims"]]
@@ -683,7 +690,7 @@ def pause_state(store, now):
 def day(store, now):
     d = et_day(now)
     ps = [p for p in store["plays"].values() if p["day"] == d and (p["orders"] or p["state"] in OPEN)]
-    return len(ps), sum(at_risk(p) or (0 if p["orders"] else mp.risk_full(p["lims"][0][1])) for p in ps)
+    return len(ps), sum(at_risk(p) or (0 if p["orders"] else risk_full(p["lims"][0][1])) for p in ps)
 
 
 def one_game(x, y):
@@ -726,7 +733,7 @@ def take_signal(store, a, now, paused):
            else "the bet could not be read" if not lims or not play["key"]
            else "the price is worse than -130" if lims[0][1] > CAP_P + 1e-9
            else f"10 plays already today" if n >= MAX_PLAYS
-           else "the day's risk limit is reached" if risk + mp.risk_full(lims[0][1]) > DAILY_RISK else None)
+           else "the day's risk limit is reached" if risk + risk_full(lims[0][1]) > DAILY_RISK else None)
     if why:
         refuse(store, play, why)
     return play

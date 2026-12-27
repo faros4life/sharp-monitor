@@ -96,6 +96,11 @@ for x in LIQ:
         tb = lm.split_teams(gg)
         if not tb or not all(any(lm.toks(p, lg) & lm.toks(q, lg) for q in tb) for p in ta):
             continue
+        # Dec 27: "New England Patriots @ New York Jets" was read as the twin of "Arizona Cardinals @ New Orleans Saints" -
+        # BOTH of its teams overlap New Orleans on the token "new" and neither touches Arizona. A twin needs each team
+        # to land on a DIFFERENT team of the other game; the matcher under test was right to say "not the same play".
+        if len(ta) != 2 or not any(lm.toks(ta[0], lg) & lm.toks(tb[j], lg) and lm.toks(ta[1], lg) & lm.toks(tb[1 - j], lg) for j in (0, 1)):
+            continue
         i = [j for j in (0, 1) if lm.toks(str(x["side"]), lg) & lm.toks(tb[j], lg)]
         if len(i) == 1:
             cands.append((gg, tb, i[0]))
