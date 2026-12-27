@@ -34,14 +34,14 @@
    "status": "OPEN",
    "closed_utc": null,
    "plays": 221,
-   "resulted": 213,
-   "W": 131,
+   "resulted": 214,
+   "W": 132,
    "L": 80,
    "P": 2,
-   "units": 31.56,
-   "u_per_play": 0.148,
-   "true_close_value_pct": -1.51,
-   "true_close_n": 211
+   "units": 32.44,
+   "u_per_play": 0.152,
+   "true_close_value_pct": -1.5,
+   "true_close_n": 212
   },
   {
    "id": "hr_routed",
@@ -118,14 +118,14 @@
    "status": "OPEN",
    "closed_utc": null,
    "plays": 304,
-   "resulted": 292,
+   "resulted": 293,
    "W": 156,
-   "L": 132,
+   "L": 133,
    "P": 4,
-   "units": 5.7,
-   "u_per_play": 0.02,
+   "units": 4.7,
+   "u_per_play": 0.016,
    "true_close_value_pct": -0.93,
-   "true_close_n": 288
+   "true_close_n": 289
   },
   {
    "id": "combined",
@@ -139,14 +139,14 @@
    "status": "OPEN",
    "closed_utc": null,
    "plays": 358,
-   "resulted": 345,
+   "resulted": 346,
    "W": 170,
-   "L": 171,
+   "L": 172,
    "P": 4,
-   "units": -21.45,
-   "u_per_play": -0.062,
+   "units": -22.45,
+   "u_per_play": -0.065,
    "true_close_value_pct": -1.65,
-   "true_close_n": 340
+   "true_close_n": 341
   },
   {
    "id": "worse_125",
@@ -506,12 +506,12 @@
    "status": "CLOSED",
    "closed_utc": "2026-10-30T05:00:15Z",
    "plays": 651,
-   "resulted": 641,
-   "W": 345,
+   "resulted": 642,
+   "W": 346,
    "L": 296,
    "P": 0,
-   "units": -0.89,
-   "u_per_play": -0.001,
+   "units": 0.09,
+   "u_per_play": 0.0,
    "true_close_value_pct": null,
    "true_close_n": 0
   },
@@ -526,13 +526,13 @@
    "kill_bar": ">= 30 resulted at <= -0.1u/play -> CLOSED",
    "status": "CLOSED",
    "closed_utc": "2026-10-27T10:00:00Z",
-   "plays": 1785,
-   "resulted": 1759,
-   "W": 926,
+   "plays": 1786,
+   "resulted": 1762,
+   "W": 929,
    "L": 833,
    "P": 0,
-   "units": -4.06,
-   "u_per_play": -0.002,
+   "units": -1.69,
+   "u_per_play": -0.001,
    "true_close_value_pct": null,
    "true_close_n": 0,
    "closed_note": "Closed by Peter, Oct 27, on Muse's complete-log read: 191 resulted, -32.15u (-0.17/play), negative in every time block and every lead window."
@@ -781,12 +781,12 @@
    "status": "CLOSED",
    "closed_utc": "2026-12-18T19:46:24Z",
    "plays": 71,
-   "resulted": 66,
-   "W": 33,
+   "resulted": 67,
+   "W": 34,
    "L": 33,
    "P": 0,
-   "units": -1.19,
-   "u_per_play": -0.018,
+   "units": -0.21,
+   "u_per_play": -0.003,
    "true_close_value_pct": null,
    "true_close_n": 0
   }
@@ -816,5 +816,5 @@
   "liq_evening": 0
  },
  "resulted_rule": "resulted = result W, L or P with a unit value (pushes count as 0u); liquidity artifacts excluded; pending and ungraded plays do not count",
- "updated_utc": "2026-12-27T21:25:26Z"
+ "updated_utc": "2026-12-27T21:40:37Z"
 }
