@@ -7,6 +7,7 @@ SW = ("EXEC_LIVE", "EXEC_MISPRICE_LIVE", "EXEC_NOVIG_SUBMIT", "EXEC_UNIT_LEDGER"
 for k in SW: os.environ[k] = "on"
 os.environ.update(NOVIG_DISPATCH_TOKEN="t", NOVIG_READ_TOKEN="t", REGISTRY_TOKEN="t", EXEC_DAILY_STOP="3000"); os.environ.pop("EXEC_ONLY_LANE", None); os.environ.pop("EXEC_MISPRICE_RESUME", None)
 import px_live, book_live, registry, misprice_live as m, misprice_paper as mp, exec_evidence as ee, review_unit_reservation as R, review_store_registry as RS, review_integration as RI
+m.lm.ET = timezone(timedelta(hours=6 - datetime.now(timezone.utc).hour), "ET")      # Dec 28: always a 6 AM "today" - a run after ~2 PM ET crossed midnight mid-test
 f = 0
 def ok(n, c, x=""):
     global f
@@ -236,7 +237,7 @@ PXS = []
 def pxc(al_, mt, sd, line, price, teams):
     w = W.get("px") or {}
     if w.get("raise"): raise OSError("x")
-    lv = [{"american": am_, "american_after_fee": m.bc.after_fee(am_, m.bc.PX_FEE), "dollars": d, "strike_id": f"s{am_}"} for am_, d in w.get("levels", [])]
+    lv = [{"american": am_, "american_after_fee": m.bc.px_after_fee(am_), "dollars": d, "strike_id": f"s{am_}"} for am_, d in w.get("levels", [])]
     return {"status": w.get("status", "ok"), "exact_line": w.get("exact", True), "buy_levels": sorted(lv, key=lambda x: -x["american"])}
 def pxp(strike, limit, stake, label=""):
     w = W.get("px") or {}; PXS.append({"strike": strike, "limit": limit, "stake": stake, "label": label})
@@ -245,7 +246,7 @@ def pxp(strike, limit, stake, label=""):
     f = round(stake * w.get("fill", 1.0), 2)
     return {"status": "placed", "order_id": f"px{len(PXS)}", "filled_stake": f if w.get("mode") != "unread" else 0.0, "avg_price": limit, "fills_read": w.get("mode") != "unread"}
 m.bc.px_check = pxc; m.px_live.place = pxp
-def px(alert_am=-118, **w):
+def px(alert_am=-119, **w):
     PXS.clear(); EDGE["v"] = .04; reset(px=w); BOOK[5.5] = []; return al(bet="Over 6 (%+d)" % alert_am, pr=alert_am, book="prophetx", game="New York Islanders @ Boston Bruins", sport="NHL")
 a = px(levels=[(-116, 5000)]); m.PX_ON = False; run([a])
 ok("EXEC_MISPRICE_PX off: ProphetX is never touched, Novig bid as before", not PXS and len(SENT) == 1, (PXS, SENT))

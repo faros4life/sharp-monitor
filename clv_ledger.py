@@ -294,7 +294,11 @@ def eff_dec(b):
         return am_to_dec(b["price_af"])
     if b.get("price") not in (None, ""):
         d = am_to_dec(b["price"])
-        return 1 + (d - 1) * 0.98 if b.get("book") == "ProphetX" else d   # ProphetX: 2% fee on winnings
+        if b.get("book") == "ProphetX":   # 2% of winnings before Dec 10, 0.025 x p x (1-p) per trade since
+            if str(b.get("placed") or b.get("first_seen") or "")[:10] >= "2026-12-10":
+                return 1 / (1 / d * (1 + 0.025 * (1 - 1 / d)))
+            return 1 + (d - 1) * 0.98
+        return d
     return None
 
 
@@ -2244,6 +2248,18 @@ def main():
             snap["result"] = b["result"]
         for _f in apply_settled_amounts(snap, b):
             PROV["settled_amount_" + _f] += 1
+        # Dec 28 (Peter: "Fix it all"): a Novig take's fee is now in the tracker's stake. A row already scored without it is
+        # re-priced once against the SAME stored close; the close itself is never touched.
+        if b.get("nv_fee") and b.get("stake") and b.get("to_pay") and snap.get("nv_fee") != b["nv_fee"]:
+            snap.update(stake=b["stake"], to_pay=b["to_pay"], nv_fee=b["nv_fee"])
+            _d = eff_dec(snap)
+            for _c, _p in (("clv", "close_p"), ("clv_v2", "close_p_v2")):
+                if _d and rec.get(_c) is not None and rec.get(_p) is not None:
+                    rec.setdefault(_c + "_before_nv_fee", rec[_c])
+                    rec[_c] = round(rec[_p] * _d - 1, 4)
+            if _d and rec.get("eff_am") is not None:
+                rec["eff_am"] = dec_to_am(_d)
+            PROV["novig_fee_applied"] += 1
         # Stage 3 (Peter, Nov 13): capture profit so ROI is computable at all. The snapshot has
         # always taken stake and to_pay but never profit, so profit summed to zero across the
         # whole ledger and any ROI figure built from it was a fabricated +0.00% - which is how the

@@ -62,7 +62,7 @@ def risk_full(p):
 
 PX_ON = (os.environ.get("EXEC_MISPRICE_PX") or "off").strip().lower() == "on"     # ProphetX take: repo variable, Peter flips it
 PX_CAP_AM = -130
-PX_TRADE_FEE = 0.025      # ProphetX since Dec 10: 0.025 x payout x p x (1-p) on every trade, win or lose (= clv_basis.PX_PER_TRADE_COEF;
+PX_TRADE_FEE = sm.PX_TAKER      # ProphetX since Dec 10: 0.025 x payout x p x (1-p) on every trade, win or lose (= clv_basis.PX_PER_TRADE_COEF;
                           # Peter's own Dec 26 ticket: $236 at 54.75% paid a $2.67 fee). Net price = p x (1 + 0.025 x (1 - p)).
 px_net = lambda p: p * (1 + PX_TRADE_FEE * (1 - p))
 HOLD = {"on": False}      # an order is not on the home PC's record yet: another dispatch could push it out of GitHub's one-job queue

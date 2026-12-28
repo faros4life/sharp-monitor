@@ -503,15 +503,18 @@ def _p2am(p):
 #   ProphetX prices NHL on a maker/taker SCALE (0.035 taker), everything else as 2% of winnings.
 #   Novig charges 0.06 to TAKE a live or futures straight; pre-game straights are free both sides.
 # Both default off, so a caller that passes no league and no live flag gets exactly today's answer.
-PX_NHL_TAKER = 0.035
 NOVIG_LIVE_TAKER = 0.06
 # Dec 28 (Peter: "Odds screen and bot need to know and my alerts"): since Dec 1 Novig charges 0.03 x p x (1-p) per $1 of
 # payout to TAKE a pre-game price. It is inside the wallet debit, never a fee line. Measured from wallet-balance drops against
 # our own fills: every plain take Dec 1-28 matches, resting fills paid 0, takes through Nov 30 paid 0.
 NOVIG_TAKER = float(os.environ.get("NOVIG_FEE", "") or "0.03")
 TAKER_FEE["novig"] = NOVIG_TAKER
-# Alerts logged before the fix keep the price they were recorded and graded at (results are not restated).
-NOVIG_FEE_FROM = 1798486200     # 2026-12-28 19:30 UTC
+# Dec 28 (Peter: "Fix it all"): logged alerts are graded on the fee the venue really charged on that day.
+NOVIG_FEE_FROM = 1796083200     # 2026-12-01 00:00 UTC
+# ProphetX since Dec 10: 0.025 x p x (1-p) per $1 of payout on EVERY trade, win or lose, NHL included (Peter's Dec 26 NHL
+# ticket: $236 at 54.75% paid $2.67). It was 2% of winnings before that.
+PX_TAKER = float(os.environ.get("PX_TRADE_FEE", "") or "0.025")
+PX_FEE_FROM = 1796919247        # 2026-12-10 16:14:07 UTC, the first trade charged this way (clv_basis.PX_PER_TRADE_FROM)
 
 
 def novig_net(p):
@@ -531,8 +534,8 @@ def _is_nhl(league):
 
 def _coef(book, league, live):
     """The taker coefficient, or None when this book/league takes the win-fee path instead."""
-    if book == "prophetx" and _is_nhl(league):
-        return PX_NHL_TAKER
+    if book == "prophetx":
+        return PX_TAKER
     if book == "novig" and live:
         return NOVIG_LIVE_TAKER
     return None
@@ -558,9 +561,13 @@ def net(price, book, league=None, live=False):
 
 
 def net_log(e):
-    """net() for a LOGGED alert or its fade side: Novig rows from before NOVIG_FEE_FROM stay as recorded."""
-    if e.get("book") == "novig" and (e.get("t") or 0) < NOVIG_FEE_FROM:
-        return e["price"]
+    """net() for a LOGGED alert or its fade side, on the fee in force when it was logged."""
+    b, t, price = e.get("book"), e.get("t") or 0, e["price"]
+    if b == "novig" and t < NOVIG_FEE_FROM:
+        return price
+    if b == "prophetx" and t < PX_FEE_FROM and price is not None:
+        w = (100 / abs(price) if price < 0 else price / 100) * (1 - WIN_FEE[b])
+        return -100 / w if w < 1 else w * 100
     return net(e["price"], e.get("book"))
 
 
@@ -604,8 +611,9 @@ def bet_size(price, book):
     p = float(price)
     risk, win = (UNIT, UNIT * p / 100) if p > 0 else (UNIT * abs(p) / 100, UNIT)
     s = f"Bet: risk ${risk:,.0f} to win ${win:,.0f}"
-    fee = WIN_FEE.get(book, 0)
-    return s + (f" (nets ${win * (1 - fee):,.0f} after {nm(book)} fee)" if fee else "")
+    c = am_to_prob(p)
+    fee = PX_TAKER * c * (1 - c) * (risk + win) if book == "prophetx" else 0
+    return s + (f" (nets ${win - fee:,.0f} after {nm(book)} fee)" if fee else "")
 
 
 def too_juiced(price):

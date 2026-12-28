@@ -33,6 +33,7 @@ import sharp_monitor as sm
 FORWARD_FROM = "2026-12-24T15:30:00Z"
 OUT, COPY = "paper/misprice_bot.json", "muse_transfers/misprice_bot.json"
 UNIT, CAP_AM, MIN_EDGE, STOP_MIN = 200.0, -130, 0.02, 30
+BOT_RISK = 250.0     # what the ALERT tells Peter: the live bot's flat risk (executor.MISPRICE_UNIT); the paper record keeps UNIT
 # probability per half point, used ONLY to re-read Pinnacle's fair at our line while a bid rests (never to set a price)
 STEP = {("NBA", "spread"): .0206, ("NBA", "total"): .0116, ("NCAAB", "spread"): .015, ("NCAAB", "total"): .0116,
         ("NFL", "spread"): .015, ("NFL", "total"): .0116, ("NCAAF", "spread"): .015, ("NCAAF", "total"): .0116,
@@ -155,7 +156,7 @@ def extra_lines(a, screen=None):
     mt, sd, opts = options(a)
     if not opts:
         return []
-    r = risk_full(opts[0][1])
+    r = BOT_RISK
     out = [f"Size: risk ${r:,.0f} to win ${r * (1 / opts[0][1] - 1):,.0f}"]
     if len(opts) > 1:
         f = (lambda x: f"{x:+g}") if mt == "spread" else (lambda x: f"{x:g}")

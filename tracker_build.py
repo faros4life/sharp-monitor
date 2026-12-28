@@ -780,6 +780,28 @@ def read_pmus(since):
     return op, se
 
 
+NOVIG_FEE_MS = 1796083200000   # Dec 1, 2026 00:00 UTC: Novig's 0.03 take fee starts
+
+
+def novig_take_fees(fills):
+    """{(wallet, marketId, outcomeId): dollars of take fee}. Novig records a fill's cost WITHOUT its fee, though the wallet is
+    debited for both. A fill within 30 seconds of its order (the order id carries its creation time) was a take and paid
+    0.03 x payout x p x (1-p); a later fill was a resting bid being hit and paid nothing. Checked Dec 28 against every clean
+    wallet-balance change since Dec 1: 134 of 135 to within 3 cents."""
+    out = {}
+    for f in fills or []:
+        try:
+            made = int(str(f["orderId"]).replace("-", "")[:12], 16)
+            pay, cost, ts = float(f["qty"]) / 100, float(f["cost"]), float(f["ts"])
+            if ts < NOVIG_FEE_MS or not 0 <= ts - made < 30000 or not 0 < cost < pay:
+                continue
+            k = (f.get("wallet"), f.get("marketId"), f.get("outcomeId"))
+            out[k] = out.get(k, 0.0) + 0.03 * cost * (1 - cost / pay)
+        except (KeyError, TypeError, ValueError):
+            continue
+    return out
+
+
 def read_novig():
     import executor as ex
     import liquidity_monitor as lm
@@ -792,6 +814,11 @@ def read_novig():
         except Exception:
             pass
     op = []
+    import registry
+    fl, why = registry.read_json("snapshot/novig_fills.json")
+    if not isinstance(fl, dict) or not fl.get("fills"):
+        raise RuntimeError(f"Novig fills unreadable ({why})")     # keep the rows already stored: never drop the fee for one run
+    fees = novig_take_fees(fl["fills"])
     pos = snap.get("positions") or []
     ev_by, mk_by = {}, {}
     if pos:
@@ -804,7 +831,8 @@ def read_novig():
             pass
     for p in pos:
         qty = (num(p.get("qty")) or 0) / 100   # Novig qty = payout in cents (qty 40000 = $400 to pay)
-        cost = num(p.get("cost")) or 0
+        nv_fee = round(fees.get((p.get("wallet"), p.get("marketId"), p.get("outcomeId")), 0.0), 2)
+        cost = (num(p.get("cost")) or 0) + nv_fee      # what left the wallet
         game, side, league, start = "", "", None, None
         try:
             mk = mk_by.get(p.get("marketId")) or lm.get(f"{lm.NOVIG}/v3/public/catalog/markets/{p.get('marketId')}")
@@ -826,13 +854,14 @@ def read_novig():
             pass
         op.append({"id": f"nv|{p.get('marketId')}|{p.get('outcomeId')}", "book": "Novig", "game": game, "bet": side,
                    "league": league, "source": "bot" if p.get("wallet") == "sub" else None, "wallet": p.get("wallet"),
-                   "stake": round(cost, 2), "to_pay": round(qty, 2), "price": p_to_american(cost / qty) if qty and cost else None})
+                   "nv_fee": nv_fee or None, "stake": round(cost, 2), "to_pay": round(qty, 2), "price": p_to_american(cost / qty) if qty and cost else None})
     se = []
     for r in snap.get("settled") or []:   # Nov 1: Novig's own settled numbers, written by the home PC
         res = {"WIN": "W", "LOSS": "L", "PUSH": "P"}.get(r.get("result"))
         if not res:
             continue
-        cost, pay = num(r.get("cost")) or 0, num(r.get("payout")) or 0
+        nv_fee = round(fees.get((r.get("wallet"), r.get("marketId"), r.get("outcomeId")), 0.0), 2)
+        cost, pay = (num(r.get("cost")) or 0) + nv_fee, num(r.get("payout")) or 0
         qty = (num(r.get("qty")) or 0) / 100   # Nov 2: Novig qty = payout in cents if it won (known for losses too)
         tp_ = pay if res != "L" else (qty or None)
         st = r.get("start")
@@ -842,9 +871,9 @@ def read_novig():
                    "bet": r.get("label") or "", "league": lm.N_LEAGUE.get(str(r.get("league") or "").upper().strip()),
                    "source": "bot" if r.get("wallet") == "sub" else None,   # main wallet: the bot ledger decides
                    "wallet": r.get("wallet"),
-                   "stake": round(cost, 2), "to_pay": round(tp_, 2) if tp_ else None,
+                   "nv_fee": nv_fee or None, "stake": round(cost, 2), "to_pay": round(tp_, 2) if tp_ else None,
                    "price": p_to_american(cost / tp_) if tp_ and cost and res in ("W", "L") else None, "result": res,
-                   "profit": round(num(r.get("pnl")) if num(r.get("pnl")) is not None else pay - cost, 2),
+                   "profit": round(num(r.get("pnl")) - nv_fee if num(r.get("pnl")) is not None else pay - cost, 2),
                    "settled": iso(tparse(r.get("settledTs"))), "game_start": st, "site": True})
     LOG["novig"] = f"ok {len(op)} open {len(se)} settled (snapshot {age:.0f} min old)"
     return op, se

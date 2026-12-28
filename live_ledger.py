@@ -81,11 +81,16 @@ def units(am, res):
     return 100 / -am if am < 0 else am / 100
 
 
-def net_dec(book, dec):
-    """After-fee decimal from the repo's fee model (clv_std via clv_scorecard); the raw decimal if the venue is unknown."""
+def net_dec(book, dec, coef=None, t=None):
+    """After-fee decimal from the repo's fee model (clv_std via clv_scorecard); the raw decimal if the venue is unknown.
+    Dec 28: `coef` = the Novig fee the fill really paid (novig_fee_coefs); a ProphetX play from Dec 10 on uses its per-trade fee."""
     try:
+        import clv_basis
         import clv_scorecard as sc
-        return sc.cs.net_dec(sc.cs.canon(book), dec)
+        c = sc.cs.canon(book)
+        if c == "prophetx" and str(t or "") >= clv_basis.PX_PER_TRADE_FROM:
+            return clv_basis.px_per_trade(dec)
+        return sc.cs.net_dec(c, dec, coef=coef if c == "novig.us" else None)
     except Exception:
         return dec
 
@@ -270,6 +275,29 @@ def novig_fill_clients():
     return idx
 
 
+def novig_fee_coefs():
+    """{bot clientId: Novig fee coefficient its fills really paid} - 0.03 for a take since Dec 1, 0 for a resting fill, a
+    stake-weighted mix when an order did both. Empty when the fills cannot be read (rows then grade as before)."""
+    if "coef" in _NV_FILLS:
+        return _NV_FILLS["coef"]
+    out = {}
+    try:
+        import registry
+        import tracker_build as tb
+        tot = {}
+        for f in (registry.read_json("snapshot/novig_fills.json")[0] or {}).get("fills") or []:
+            if f.get("clientId"):
+                c = float(f["cost"])
+                t = tot.setdefault(str(f["clientId"]), [0.0, 0.0])
+                t[0] += c
+                t[1] += c if tb.novig_take_fees([f]) else 0.0
+        out = {k: 0.03 * b / a for k, (a, b) in tot.items() if a}
+    except Exception:
+        out = {}
+    _NV_FILLS["coef"] = out
+    return out
+
+
 def novig_outcome(row_id):
     """The outcomeId of a Novig tracker row id (nv|<marketId>|<outcomeId>), else None."""
     p = str(row_id or "").split("|")
@@ -314,8 +342,10 @@ def account(L, bets, clv=None, alerts=None, start=START_UTC, nv_fills=None):
             if not prev or (ok and not prev["ok"]):
                 # Nov 18: carry the EXECUTION-TIME fee off the registry row. Absent on every
                 # historical fill, which is what preserves their original treatment.
+                nvc = novig_fee_coefs() if nv_fills is None and str(lo.get("book") or "").lower().startswith("novig") else {}
+                nvc = nvc.get(str(lo.get("client_id")), nvc.get(str(lo.get("order_id"))))
                 p["legs"][lid] = {"ok": ok, "am": am, "w": w, "how": how, "book": lo.get("book"),
-                                  "fee_coef": lo.get("fee_coef"), "fee_model": lo.get("fee_model"),
+                                  "fee_coef": lo.get("fee_coef") if nvc is None else nvc, "fee_model": lo.get("fee_model"),
                                   "fee_maker": bool(lo.get("fee_maker"))}
             p["order_ids"].add(norm_ref(lo.get("order_id")))
             if lo.get("client_id"):
@@ -457,7 +487,7 @@ def account(L, bets, clv=None, alerts=None, start=START_UTC, nv_fills=None):
         if prices:
             dec = sum((1 + (100 / -a if a < 0 else a / 100)) * wt for a, wt in prices) / sum(wt for _a, wt in prices)
             am = am_of(dec)
-            nets = [(net_dec(l["book"], 1 + (100 / -l["am"] if l["am"] < 0 else l["am"] / 100)), l["w"])
+            nets = [(net_dec(l["book"], 1 + (100 / -l["am"] if l["am"] < 0 else l["am"] / 100), l.get("fee_coef"), p["t"]), l["w"])
                     for l in filled if l["am"] is not None]
             am_net = am_of(sum(d * wt for d, wt in nets) / sum(wt for _d, wt in nets))
         if am is None and rows and ev != "E4 game settlement (row ownership unresolved)":

@@ -77,7 +77,16 @@ PX_ACCESS = os.environ.get("PROPHETX_ACCESS_KEY", "")
 PX_SECRET = os.environ.get("PROPHETX_SECRET_KEY", "")
 PX_TOURNAMENTS = {"NHL": 234, "NFL": 31, "NCAAF": 27653, "NBA": 132, "MLB": 109, "NCAAB": 648}
 _PX = {"token": None, "events": {}, "markets": {}, "logged_shape": False}
-PX_FEE = float(os.environ.get("PX_FEE", "") or "0.02")   # ProphetX takes 2% of winnings
+PX_FEE = float(os.environ.get("PX_TRADE_FEE", "") or "0.025")   # ProphetX since Dec 10: coef x p x (1-p) per $1 of payout, every trade
+
+
+def px_after_fee(american):
+    """American price after ProphetX's per-trade fee (same schedule as sharp_monitor.PX_TAKER)."""
+    if american is None:
+        return None
+    p = am_to_prob(american)
+    p += PX_FEE * p * (1 - p)
+    return round(100 * (1 - p) / p) if p < 0.5 else round(-100 * p / (1 - p))
 
 
 def after_fee(american, fee):
@@ -244,17 +253,17 @@ def px_check(al, mtype, side, line, price, teams):
         mk, levels, pline = cands[0]
     else:
         mk, levels, pline = min(cands, key=lambda c: abs((c[2] if c[2] is not None else 1e9) - line))
-    lv = sorted(({"american": int(x["price"]), "american_after_fee": after_fee(int(x["price"]), PX_FEE),
+    lv = sorted(({"american": int(x["price"]), "american_after_fee": px_after_fee(int(x["price"])),
                   "dollars": round(float(x.get("value") or 0)), "strike_id": x.get("strike_id"),
                   "to_win": round(float(x.get("quantity") or 0))} for x in levels if x.get("price") is not None),
                 key=lambda x: -x["american"])   # best price first (higher American = better for the bettor)
     best = lv[0] if lv else None
-    # compare AFTER ProphetX's 2% fee on winnings
+    # compare AFTER ProphetX's per-trade fee
     at_or_better = sum(x["dollars"] for x in lv if price is not None and x["american_after_fee"] >= price)
     return {"status": "ok", "market_name": mk.get("name"), "prophetx_line": pline, "alert_line": line,
             "exact_line": (line is None) or (pline is not None and abs(pline - line) < 1e-9),
             "alert_price": price, "best_price_american": best["american_after_fee"] if best else None,
-            "best_price_american_displayed": best["american"] if best else None, "fee_on_winnings": PX_FEE,
+            "best_price_american_displayed": best["american"] if best else None, "taker_fee_coef": PX_FEE,
             "dollars_at_best": best["dollars"] if best else 0,
             "dollars_at_alert_price_or_better": round(at_or_better), "buy_levels": lv[:10]}
 
@@ -727,11 +736,11 @@ def run():
     with open(OUT_FILE, "w") as f:
         json.dump({"note": ("Exchange book check (FLAG ONLY) for sharp-monitor phone alerts with 2h+ lead. latest/first = "
                             "Novig (public order books, no key); prophetx_latest/prophetx_first = ProphetX (read-only key; prices are AFTER its "
-                            "2%% fee on winnings, displayed price kept as best_price_american_displayed): "
+                            "0.025 x P x (1-P) trade fee, displayed price kept as best_price_american_displayed): "
                             "best_price_american, dollars_at_best and dollars_at_alert_price_or_better = amount you could bet "
                             "at the alert price or better, buy_levels = the ladder. kalshi_latest/_first and polymarket_latest/_first: "
                             "same fields (public books, no key), prices AFTER taker fees (Kalshi 0.07, Polymarket global 0.03 x P x (1-P) per contract unless gamma marks the market zero-fee; "
-                            "displayed price kept as best_price_american_displayed). Novig pregame: no fee. hardrock_latest/_first: Hard Rock sportsbook price and line via The Odds API "
+                            "displayed price kept as best_price_american_displayed). Novig: raw prices, before its 0.03 x P x (1-P) take fee. hardrock_latest/_first: Hard Rock sportsbook price and line via The Odds API "
                             "(no order book; refreshed every 30 min). best_now = best gettable price across the books, plus total "
                             "dollars at the alert price or better on books with the exact line. Novig fields: best_price = cheapest cost to BUY the alert side now (0-1, with American); "
                             "dollars_at_alert_price_or_better = dollars you could buy at the alert's price or better on the "

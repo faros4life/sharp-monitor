@@ -52,7 +52,7 @@ m.work_rest(r, A, None, S(-1, 103, -115), now); ok("put back when the edge retur
 m.work_rest(r, A, None, S(-1, 103, -115), ee.ts(A["start_utc"]) - timedelta(minutes=29)); ok("ends 30 min before the start", r["state"] == "part filled, rest expired")
 class F: result_named = staticmethod(lambda *a: "W")
 ok("graded at each leg's own price", m.grade(r, F) and near(r["profit"], sum(g["dollars"] * (1 / g["p"] - 1) for g in r["legs"]), .05) and r["risk"] <= 223)
-x = m.extra_lines(A, S(-1, 103, -115, [1.5, -105])); ok("alert lines: size, hook, Hard Rock manual", x[0] == "Size: risk $228 to win $200" and "+2.5" in x[1] and x[2] == "PLAY MANUAL - HARD ROCK has +1.5 (-105)", x)
+x = m.extra_lines(A, S(-1, 103, -115, [1.5, -105])); ok("alert lines: size, hook, Hard Rock manual", x[0] == "Size: risk $250 to win $219" and "+2.5" in x[1] and x[2] == "PLAY MANUAL - HARD ROCK has +1.5 (-105)", x)
 ok("Hard Rock worse than our price: not shown", len(m.extra_lines(A, S(-1, 103, -115, [1.5, -115]))) == 2)
 src = open("misprice_paper.py").read(); ok("no path to an order", "import executor" not in src and "book_live" not in src and "place(" not in src)
 R = {"lead_bucket": "4-12h", "bet": A["bet"], "pricing_venue": "novig", "alert_price": -111, "alert_price_after_fee": -111, "edge_pct": 5.6, "start_utc": A["start_utc"],

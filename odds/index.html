@@ -193,11 +193,10 @@ document.addEventListener("click",e=>{
 });
 document.getElementById("q").addEventListener("input",e=>{Q=e.target.value;render()});
 // Nov 9 (Peter: "quote including fees"): every price is shown AFTER the book's fee, same math as the bot (sharp_monitor.net):
-// ProphetX 2% of winnings (NHL: 0.035 taker); Kalshi 0.07 and Polymarket US 0.06 taker on the contract cost; Novig 0.03 taker since Dec 1 (Dec 28 fix; a resting bid pays none); Hard Rock: none.
-const WINFEE={prophetx:0.02},TAKER={kalshi:0.07,polymarket_us:0.06,novig:0.03};
+// ProphetX 0.025 taker on every trade since Dec 10; Kalshi 0.07 and Polymarket US 0.06 taker on the contract cost; Novig 0.03 taker since Dec 1 (Dec 28 fix; a resting bid pays none); Hard Rock: none.
+const TAKER={prophetx:0.025,kalshi:0.07,polymarket_us:0.06,novig:0.03};
 const am2p=a=>a>0?100/(a+100):-a/(-a+100),p2am=p=>{p=Math.min(Math.max(p,1e-6),1-1e-6);return p<0.5?100*(1-p)/p:-100*p/(1-p)};
-function netPx(b,lg,px){if(px==null)return px;let k=b==="prophetx"&&lg==="NHL"?0.035:null;
-  if(k==null){const f=WINFEE[b];if(f){const w=(px<0?100/-px:px/100)*(1-f);return Math.round(w<1?-100/w:w*100)}k=TAKER[b]||0}
+function netPx(b,lg,px){if(px==null)return px;const k=TAKER[b]||0;
   if(k){const c=am2p(px);return Math.round(p2am(c+k*c*(1-c)))}return px}
 function feeAdj(gs){for(const g of gs){if(g.fx)continue;g.fx=1;for(const b in g.books){if(b===D.sharp)continue;const B=g.books[b];
   for(const mk in B)for(const sd in B[mk]){const v=B[mk][sd];if(Array.isArray(v))v[1]=netPx(b,g.lg,v[1]);else B[mk][sd]=netPx(b,g.lg,v)}}}}
