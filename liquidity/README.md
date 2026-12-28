@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 28, 12:08 PM ET. This run: 0 new, 1 not confirmed, 2 pending. Open alerts: 53.
+Updated Mon Dec 28, 12:12 PM ET. This run: 0 new, 1 not confirmed, 3 pending. Open alerts: 53.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -12,7 +12,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 28 12:02PM | NHL | Los Angeles Kings @ Vancouver Canucks | moneyline: LAK (0) | novig | $32k | -217 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
 | Dec 28 12:02PM | NFL | New York Giants @ Detroit Lions | spread: DET -7.5 (-7.5) | novig | $65k | +115 | ✅ kalshi | ✅ | +0.0c |  | pending |
-| Dec 28 12:02PM | NCAAF | Army vs Virginia Tech: Total Points | total: NOT Over 41.5 points | kalshi | $72k | -113 |  | ✅ | +1.0c |  | pending |
+| Dec 28 12:02PM | NCAAF | Army vs Virginia Tech: Total Points | total: NOT Over 41.5 points | kalshi | $72k | -113 |  | ✅ | +2.0c |  | pending |
 | Dec 28 12:02PM | NCAAF | Army vs Virginia Tech: Spread | spread: NOT Army wins by over 6.5 points | kalshi | $92k | -108 |  | ❌ | +0.0c |  | pending |
 | Dec 28 11:58AM | NCAAF | Army @ Virginia Tech | spread: ARMY -6.5 (6.5) | novig | $30k | +104 | ✅ kalshi | ✅ | +0.0c |  | pending |
 | Dec 28 11:58AM | NHL | San Jose vs Winnipeg | moneyline: Winnipeg | kalshi | $29k | -127 | ✅ novig,prophetx |  | +0.0c |  | pending |
@@ -23,7 +23,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 28 10:58AM | NBA | New Orleans Pelicans @ Toronto Raptors | moneyline: TOR (0) | novig | $28k | -163 | ✅ kalshi,prophetx | ❌ | -0.5c | yes | pending |
 | Dec 28 10:37AM | NFL | New York Giants @ Detroit Lions | spread: DET -6.5 (-6.5) | novig | $95k | -113 | ✅ kalshi | ✅ | +0.5c |  | pending |
 | Dec 28 10:27AM | NHL | Vegas vs Minnesota: Spread | spread: NOT Minnesota wins by over 1.5 goals | kalshi | $36k | -186 | ✅ novig |  | +0.0c |  | pending |
-| Dec 28 10:00AM | NCAAF | Duke @ Arizona | spread: ARIZ -10.5 (-10.5) | novig | $30k | +106 | ✅ kalshi |  | +3.0c |  | pending |
+| Dec 28 10:00AM | NCAAF | Duke @ Arizona | spread: ARIZ -10.5 (-10.5) | novig | $30k | +106 | ✅ kalshi |  | +3.5c |  | pending |
 | Dec 28 10:00AM | NCAAF | Duke vs Arizona: Spread | spread: Arizona wins by over 10.5 points | kalshi | $66k | +104 | ✅ novig |  | +3.0c |  | pending |
 | Dec 28 9:54AM | NCAAF | Army @ Virginia Tech | spread: ARMY -3.5 (3.5) | novig | $77k | -102 | ✅ kalshi | ✅ | +1.5c |  | pending |
 | Dec 28 9:44AM | NCAAF | East Carolina @ South Carolina | moneyline: SC (0) | novig | $30k | -506 | ✅ kalshi |  | +0.0c |  | pending |
