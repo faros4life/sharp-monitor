@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 28, 3:10 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 28.
+Updated Mon Dec 28, 3:15 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 28.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 28 2:50AM | NCAAF | Army @ Virginia Tech | moneyline: ARMY (0) | novig | $30k | -170 | ✅ kalshi,prophetx | ✅ | +0.5c |  | pending |
+| Dec 28 2:50AM | NCAAF | Army @ Virginia Tech | moneyline: ARMY (0) | novig | $30k | -170 | ✅ kalshi,prophetx | ✅ | +0.0c |  | pending |
 | Dec 28 2:33AM | NBA | Golden State Warriors @ Phoenix Suns | moneyline: PHX (0) | novig | $26k | -344 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 28 1:30AM | NHL | Edmonton vs Washington | moneyline: Washington | kalshi | $28k | -144 |  |  | +0.0c |  | pending |
 | Dec 28 12:35AM | NBA | New Orleans Pelicans @ Toronto Raptors | moneyline: NOP (0) | novig | $29k | +167 |  |  | +1.0c | yes | pending |
