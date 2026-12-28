@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 27, 9:10 PM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 55.
+Updated Sun Dec 27, 9:17 PM ET. This run: 0 new, 0 not confirmed, 3 pending. Open alerts: 54.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 3016-2294 (-11.73u flat) | rule met: 1881-1368
+**Record:** 3017-2294 (-11.26u flat) | rule met: 1882-1368
 
-**Fade (paper, betting against the print):** 2294-3016 (-216.44u flat, after fees)
+**Fade (paper, betting against the print):** 2294-3017 (-217.44u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -120,7 +120,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 26 9:40PM | NBA | Milwaukee vs Orlando | moneyline: Orlando | kalshi | $49k | -285 | ✅ novig |  | +1.0c | yes | W |
 | Dec 26 8:55PM | NFL | Cleveland vs Baltimore: Spread | spread: NOT Baltimore wins by over 3.5 points | kalshi | $164k | -127 |  |  | +1.0c | yes | W |
 | Dec 26 8:55PM | NBA | Indiana vs Denver | moneyline: Denver | kalshi | $94k | -355 | ✅ novig |  | +4.0c |  | pending |
-| Dec 26 8:55PM | NBA | Atlanta vs San Antonio | moneyline: San Antonio | kalshi | $65k | -213 | ✅ novig |  | -4.0c |  | pending |
+| Dec 26 8:55PM | NBA | Atlanta vs San Antonio | moneyline: San Antonio | kalshi | $65k | -213 | ✅ novig |  | -4.0c |  | W |
 | Dec 26 8:25PM | NFL | New England Patriots @ New York Jets | moneyline: NYJ (0) | novig | $26k | -130 | ✅ prophetx |  | +0.0c | yes | W |
 | Dec 26 8:25PM | NHL | Utah vs Los Angeles: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $26k | -122 | ✅ novig |  | +1.0c | yes | W |
 | Dec 26 8:21PM | NFL | San Francisco vs Kansas City: Total Points | total: Over 47.5 points | kalshi | $59k | +104 | ✅ novig |  | +1.0c | yes | L |
