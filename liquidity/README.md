@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 28, 2:05 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 26.
+Updated Mon Dec 28, 2:10 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 26.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -11,7 +11,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 28 1:30AM | NHL | Edmonton vs Washington | moneyline: Washington | kalshi | $28k | -144 |  |  | +0.0c |  | pending |
-| Dec 28 12:35AM | NBA | New Orleans Pelicans @ Toronto Raptors | moneyline: NOP (0) | novig | $29k | +167 |  |  | +0.0c | yes | pending |
+| Dec 28 12:35AM | NBA | New Orleans Pelicans @ Toronto Raptors | moneyline: NOP (0) | novig | $29k | +167 |  |  | +1.0c | yes | pending |
 | Dec 28 12:15AM | NCAAF | Army vs Virginia Tech: Spread | spread: NOT Army wins by over 3.5 points | kalshi | $35k | +108 |  | ❌ | +0.0c | yes | pending |
 | Dec 28 12:15AM | NCAAF | East Carolina vs South Carolina | moneyline: South Carolina | kalshi | $228k | -525 | ✅ novig |  | +0.0c |  | pending |
 | Dec 28 12:05AM | NCAAF | Army vs Virginia Tech: Spread | spread: Army wins by over 3.5 points | kalshi | $27k | -113 | ✅ novig | ✅ | +0.0c |  | pending |
