@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Sun Dec 27, 9:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 50.
+Updated Sun Dec 27, 9:56 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 49.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 3021-2296 (-9.79u flat) | rule met: 1886-1369
+**Record:** 3021-2297 (-10.79u flat) | rule met: 1886-1370
 
-**Fade (paper, betting against the print):** 2296-3021 (-218.99u flat, after fees)
+**Fade (paper, betting against the print):** 2297-3021 (-217.33u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -27,7 +27,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 27 5:50PM | NHL | Dallas vs Montreal | moneyline: Montreal | kalshi | $27k | +108 | ✅ prophetx |  | -3.0c | yes | W |
 | Dec 27 5:45PM | NBA | Portland Trail Blazers @ Detroit Pistons | moneyline: DET (0) | novig | $27k | -111 | ✅ prophetx | ❌ | +1.0c | yes | pending |
 | Dec 27 5:45PM | NFL | Jacksonville vs Dallas: Total Points | total: Over 56.5 points | kalshi | $149k | -108 | ✅ novig | ✅ | +0.0c |  | pending |
-| Dec 27 5:45PM | NHL | Ottawa vs New York I | moneyline: Ottawa | kalshi | $43k | -186 | ✅ novig,prophetx |  | +0.0c |  | pending |
+| Dec 27 5:45PM | NHL | Ottawa vs New York I | moneyline: Ottawa | kalshi | $43k | -186 | ✅ novig,prophetx |  | +0.0c |  | L |
 | Dec 27 5:35PM | NBA | Washington Wizards @ Cleveland Cavaliers | spread: CLE -10.5 (-10.5) | novig | $25k | +104 | ✅ kalshi | ❌ | +1.0c |  | W |
 | Dec 27 5:35PM | NBA | Atlanta Hawks @ San Antonio Spurs | moneyline: SAS (0) | novig | $31k | -156 | ✅ kalshi,prophetx | ❌ | +2.5c | yes | pending |
 | Dec 27 5:20PM | NBA | Brooklyn vs New York: Total Points | total: NOT Over 212.5 points | kalshi | $29k | -100 | ✅ prophetx | ✅ | +0.0c |  | L |
