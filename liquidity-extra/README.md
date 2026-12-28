@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 28, 9:20 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 12.
+Updated Mon Dec 28, 9:30 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 12.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,9 +10,9 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 28 12:50AM | NCAAB | West Florida vs Tarleton St. | moneyline: Tarleton St. | kalshi | $29k | -300 |  |  | +2.0c |  | pending |
+| Dec 28 12:50AM | NCAAB | West Florida vs Tarleton St. | moneyline: Tarleton St. | kalshi | $29k | -300 |  |  | +4.0c |  | pending |
 | Dec 28 12:40AM | NCAAB | San Diego St. vs UCLA | moneyline: UCLA | kalshi | $174k | -426 |  |  | +0.0c |  | pending |
-| Dec 28 12:40AM | NCAAB | NC St. vs Miami (FL) | moneyline: Miami | kalshi | $159k | -488 |  |  | +1.0c |  | pending |
+| Dec 28 12:40AM | NCAAB | NC St. vs Miami (FL) | moneyline: Miami | kalshi | $159k | -488 |  |  | +0.0c |  | pending |
 | Dec 23 5:50PM | NCAAB | Marquette vs Butler: Point Total | total: Over 144.5 points | kalshi | $32k | -108 |  | ❌ | +0.0c |  | W |
 | Dec 23 12:20PM | NCAAB | NJIT vs Wagner | moneyline: Wagner | kalshi | $49k | -203 | ✅ novig | ✅ | +1.0c |  | W |
 | Dec 23 2:20AM | NCAAB | St. John's vs Seton Hall | moneyline: St. John's | kalshi | $26k | -335 |  |  | -2.0c |  | W |
