@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 28, 3:28 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 64.
+Updated Mon Dec 28, 3:32 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 64.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -11,7 +11,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 28 3:23PM | NBA | Golden State vs Phoenix: Spread | spread: NOT Phoenix wins by over 9.5 points | kalshi | $44k | -104 | ✅ novig |  | +0.0c |  | pending |
-| Dec 28 2:07PM | NHL | Tampa Bay Lightning @ Carolina Hurricanes | moneyline: CAR (0) | novig | $26k | -217 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
+| Dec 28 2:07PM | NHL | Tampa Bay Lightning @ Carolina Hurricanes | moneyline: CAR (0) | novig | $26k | -217 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
 | Dec 28 1:28PM | NHL | Detroit vs Buffalo: Total Goals | total: Over 6.5 goals scored | kalshi | $40k | +113 |  |  | +0.0c |  | pending |
 | Dec 28 1:13PM | NBA | Cleveland vs Boston: Spread | spread: NOT Boston wins by over 10.5 points | kalshi | $51k | -108 |  |  | +1.0c |  | pending |
 | Dec 28 1:02PM | NHL | Detroit vs Buffalo: Spread | spread: NOT Buffalo wins by over 1.5 goals | kalshi | $33k | -203 | ✅ novig |  | +0.0c |  | pending |
@@ -28,7 +28,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 28 11:58AM | NCAAF | Army @ Virginia Tech | spread: ARMY -6.5 (6.5) | novig | $30k | +104 | ✅ kalshi | ✅ | -0.5c |  | pending |
 | Dec 28 11:58AM | NHL | San Jose vs Winnipeg | moneyline: Winnipeg | kalshi | $29k | -127 | ✅ novig,prophetx |  | +1.0c |  | pending |
 | Dec 28 11:53AM | NHL | Nashville vs Florida: Spread | spread: NOT Florida wins by over 1.5 goals | kalshi | $27k | -156 | ✅ novig |  | +0.0c |  | pending |
-| Dec 28 11:32AM | NFL | New York Giants @ Detroit Lions | total: Over 50.5 (50.5) | novig | $30k | -104 | ✅ kalshi |  | -0.5c | yes | pending |
+| Dec 28 11:32AM | NFL | New York Giants @ Detroit Lions | total: Over 50.5 (50.5) | novig | $30k | -104 | ✅ kalshi |  | +0.0c | yes | pending |
 | Dec 28 11:32AM | NHL | Tampa Bay vs Carolina: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $42k | -127 | ✅ novig |  | +1.0c | yes | pending |
 | Dec 28 11:22AM | NFL | New York Giants @ Detroit Lions | spread: NYG +7.5 (-7.5) | novig | $77k | -117 |  | ❌ | +0.0c |  | pending |
 | Dec 28 10:58AM | NBA | New Orleans Pelicans @ Toronto Raptors | moneyline: TOR (0) | novig | $28k | -163 | ✅ kalshi,prophetx | ❌ | -0.5c | yes | pending |
