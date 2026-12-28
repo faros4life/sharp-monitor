@@ -14,6 +14,10 @@
     "openInterest": 0.0,
     "volume": 0.0
    },
+   "ex_stats_close": {
+    "openInterest": 0.0,
+    "volume": 0.0
+   },
    "first_play": true,
    "game": "Campbell @ Mississippi State",
    "key": "novig|{\"market_id\": \"01a2b949-bb33-7fa2-8c55-b2828b24090c\", \"outcome_id\": \"01a2b949-bb33-7fa2-8c55-b29586c629bc\"}",
@@ -27,6 +31,8 @@
    "other_side_now": 101,
    "paper_only": true,
    "price": 0.51,
+   "price_after_15m": 0.51,
+   "price_after_15m_book": "novig",
    "price_american": -104,
    "ref": {
     "market_id": "01a2b949-bb33-7fa2-8c55-b2828b24090c",
@@ -37,6 +43,7 @@
    "side_label": "MSST -20.5 (-20.5)",
    "side_raw": null,
    "start_utc": "2026-12-29T00:30:00Z",
+   "still_actionable": true,
    "teams": [
     "Campbell",
     "Mississippi State"
@@ -119,6 +126,8 @@
    "other_side_now": 707,
    "paper_only": true,
    "price": 0.49,
+   "price_after_15m": 0.495,
+   "price_after_15m_book": "novig",
    "price_american": 104,
    "ref": {
     "market_id": "01a2b4ec-0aee-7040-a995-7288fe0ac8af",
@@ -129,6 +138,7 @@
    "side_label": "Under 140.5 (140.5)",
    "side_raw": "UNDER",
    "start_utc": "2026-12-29T00:00:00Z",
+   "still_actionable": false,
    "teams": [
     "Jackson State",
     "Ole Miss"
@@ -292,11 +302,15 @@
    "best_price": 0.51,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.51,
-   "clv_cents": 0.0,
+   "close_price": 0.49,
+   "clv_cents": -2.0,
    "date": "2026-12-28",
    "dir": "DROP",
    "ex_stats": {
+    "openInterest": 0.0,
+    "volume": 0.0
+   },
+   "ex_stats_close": {
     "openInterest": 0.0,
     "volume": 0.0
    },
@@ -313,6 +327,8 @@
    "other_side_now": 940,
    "paper_only": true,
    "price": 0.51,
+   "price_after_15m": 0.49,
+   "price_after_15m_book": "novig",
    "price_american": -104,
    "ref": {
     "market_id": "01a2b7c7-a528-7353-9163-727004233700",
@@ -323,6 +339,7 @@
    "side_label": "STET +11.5 (-11.5)",
    "side_raw": 0,
    "start_utc": "2026-12-29T00:30:00Z",
+   "still_actionable": true,
    "teams": [
     "Stetson",
     "Central Arkansas"
@@ -1174,9 +1191,9 @@
     "volume_fp": 67.56
    },
    "ex_stats_close": {
-    "open_interest_fp": 67.56,
+    "open_interest_fp": 75.56,
     "volume_24h_fp": 67.56,
-    "volume_fp": 67.56
+    "volume_fp": 75.56
    },
    "first_play": false,
    "game": "Jackson St. vs Ole Miss: Spread",
@@ -1217,8 +1234,8 @@
    "best_price": 0.5,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.51,
-   "clv_cents": 1.0,
+   "close_price": 0.49,
+   "clv_cents": -1.0,
    "date": "2026-12-28",
    "dir": "RAISE",
    "ex_stats": {
@@ -1319,8 +1336,8 @@
    "best_price": 0.505,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.505,
-   "clv_cents": 0.0,
+   "close_price": 0.51,
+   "clv_cents": 0.5,
    "date": "2026-12-28",
    "dir": "DROP",
    "ex_stats": {
@@ -2649,8 +2666,8 @@
    "best_price": 0.4673,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.525,
-   "clv_cents": 5.0,
+   "close_price": 0.53,
+   "clv_cents": 5.5,
    "date": "2026-12-28",
    "dir": "DROP",
    "ex_stats": {
@@ -2751,8 +2768,8 @@
    "best_price": 0.4673,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.525,
-   "clv_cents": 4.5,
+   "close_price": 0.53,
+   "clv_cents": 5.0,
    "date": "2026-12-28",
    "dir": "RAISE",
    "ex_stats": {
@@ -2917,7 +2934,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 378.99,
-    "volume_24h_fp": 397.99,
+    "volume_24h_fp": 404.99,
     "volume_fp": 404.99
    },
    "first_play": false,
@@ -2970,7 +2987,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 378.99,
-    "volume_24h_fp": 397.99,
+    "volume_24h_fp": 404.99,
     "volume_fp": 404.99
    },
    "first_play": false,
@@ -3377,8 +3394,8 @@
    "best_price": 0.515,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.505,
-   "clv_cents": -1.0,
+   "close_price": 0.51,
+   "clv_cents": -0.5,
    "date": "2026-12-28",
    "dir": "RAISE",
    "ex_stats": {
@@ -4963,8 +4980,8 @@
    "best_price": 0.6463,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.615,
-   "clv_cents": -4.5,
+   "close_price": 0.6,
+   "clv_cents": -6.0,
    "date": "2026-12-28",
    "dir": "RAISE",
    "ex_stats": {
@@ -5116,8 +5133,8 @@
    "best_price": 0.495,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.54,
-   "clv_cents": 4.5,
+   "close_price": 0.535,
+   "clv_cents": 4.0,
    "date": "2026-12-28",
    "dir": "RAISE",
    "ex_stats": {
