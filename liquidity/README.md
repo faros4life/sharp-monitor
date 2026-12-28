@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 28, 5:04 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 29.
+Updated Mon Dec 28, 5:10 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 30.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 28 5:10AM | NBA | Minnesota Timberwolves @ Denver Nuggets | moneyline: DEN (0) | novig | $28k | -199 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 28 3:40AM | NCAAF | Army vs Virginia Tech: Total Points | total: NOT Over 44.5 points | kalshi | $30k | -113 |  |  | +0.0c |  | pending |
 | Dec 28 2:50AM | NCAAF | Army @ Virginia Tech | moneyline: ARMY (0) | novig | $30k | -170 | ✅ kalshi,prophetx | ✅ | -0.5c |  | pending |
 | Dec 28 2:33AM | NBA | Golden State Warriors @ Phoenix Suns | moneyline: PHX (0) | novig | $26k | -344 | ✅ kalshi |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 26 10:51AM | NCAAF | James Madison at Pittsburgh | moneyline: James Madison | prophetx | $32k | -290 | ✅ kalshi,novig | ✅ | +3.7c | yes | W |
 | Dec 26 10:51AM | NCAAF | Illinois vs North Carolina: Spread | spread: NOT North Carolina wins by over 7.5 points | kalshi | $114k | -100 | ✅ novig | ❌ | -3.0c | yes | W |
 | Dec 26 10:40AM | NCAAF | Marshall vs Central Michigan: Spread | spread: Marshall wins by over 4.5 points | kalshi | $45k | -104 |  |  | +7.0c | yes | W |
-| Dec 26 10:40AM | NCAAF | James Madison vs Pittsburgh: Total Points | total: NOT Over 49.5 points | kalshi | $29k | -104 | ✅ novig,prophetx | ✅ | +4.0c | yes | W |
