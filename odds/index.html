@@ -54,7 +54,25 @@ td a{color:inherit;text-decoration:underline;text-decoration-color:var(--dim);te
 </header>
 <main id="out"><div class="empty">Loading odds…</div></main>
 <script>
+// Dec 27: the page is served from Pages but its data came only from raw.githubusercontent.com - a
+// second host, so a second way to fail. Peter's phone rendered the page and then stuck on
+// "couldn't load - retrying": it could reach github.io but not raw. ALT is the same-origin copy
+// board-page.yml now ships in the artifact. Raw stays FIRST because it carries whatever the monitor
+// last committed, while the Pages copy is only as new as the last board-page run (~10 min) - the
+// fallback buys reach, not freshness.
 const SRC="https://raw.githubusercontent.com/faros4life/sharp-monitor/main/odds_screen.json";
+const ALT="../odds_screen.json";
+async function fetchFeed(){
+  let last=null;
+  for(const u of [SRC,ALT]){
+    try{
+      const r=await fetch(u+(u.includes("?")?"&":"?")+"t="+Date.now(),{cache:"no-store"});
+      if(!r.ok)throw new Error(r.status);
+      return await r.json();
+    }catch(e){last=e}
+  }
+  throw last;
+}
 const ss={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let D=null,LG=ss.get("os_lg")||"All",MK=ss.get("os_mk")||"s",T25=ss.get("os_t25")==="1",Q="";
 const MKS=[["s","Spread"],["t","Total"],["m","Moneyline"]];
@@ -185,9 +203,7 @@ function feeAdj(gs){for(const g of gs){if(g.fx)continue;g.fx=1;for(const b in g.
   for(const mk in B)for(const sd in B[mk]){const v=B[mk][sd];if(Array.isArray(v))v[1]=netPx(b,g.lg,v[1]);else B[mk][sd]=netPx(b,g.lg,v)}}}}
 async function load(){
   try{
-    const r=await fetch(SRC+"?t="+Date.now(),{cache:"no-store"});
-    if(!r.ok)throw new Error(r.status);
-    const nd=await r.json();
+    const nd=await fetchFeed();
     if(D)for(const lg in LIVE){if(!(nd.sports&&nd.sports[lg]>LIVE[lg])){nd.games=nd.games.filter(g=>g.lg!==lg).concat(D.games.filter(g=>g.lg===lg))}else delete LIVE[lg]}
     D=nd;feeAdj(D.games);
     document.getElementById("upd").textContent="updated "+new Date(D.updated_utc).toLocaleTimeString("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"2-digit"})+" ET"+(D.credits_left!=null?" · "+Number(D.credits_left).toLocaleString()+" credits":"");

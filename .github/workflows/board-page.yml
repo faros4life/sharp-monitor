@@ -65,6 +65,23 @@ jobs:
         run: if [ -f tracker/index.html ]; then mkdir -p site/tracker && cp tracker/index.html site/tracker/index.html; else echo 'tracker page not built yet'; fi
       - name: Odds screen page
         run: mkdir -p site/odds && cp odds/index.html site/odds/index.html
+      # Dec 27 (Peter's phone): the odds screen rendered from Pages and then sat on "couldn't load -
+      # retrying" with no rows. The page loaded, so the device reached github.io fine; what it could
+      # not reach was raw.githubusercontent.com, the OTHER host the page had to call for its data.
+      # Shipping the feed in this artifact gives the page a same-origin copy to fall back to, on the
+      # host the browser has already proved it can reach. Same shape as the /dash/ 404 below: Pages
+      # serves the ACTIONS artifact, so a file at the repo root is not served unless it is copied in.
+      # Guarded and continue-on-error for the same reason as the pages below - the odds screen must
+      # never be the thing that stops the board publishing.
+      - name: Include the odds feed in the Pages artifact
+        continue-on-error: true
+        run: |
+          if [ -f odds_screen.json ]; then
+            cp odds_screen.json site/odds_screen.json
+            echo "odds feed included: $(wc -c < site/odds_screen.json) bytes"
+          else
+            echo "no odds_screen.json committed; nothing to include"
+          fi
       # Nov 12 (Peter: "i want to see it at alltimes is everything running"). Reads only this
       # repo's own Actions history - no venue calls, no Gmail, no registry, no orders - so it can
       # never be the thing that breaks a betting run. continue-on-error so a health page failure
