@@ -28,6 +28,7 @@ from datetime import datetime, timedelta, timezone
 
 import book_check as bc
 import liquidity_monitor as lm
+import sharp_monitor as sm
 
 OUT = "muse_transfers/exec_evidence.json"
 LOOKBACK_H = 3          # alerts first seen up to 3h after they were sent (lag is recorded, never hidden)
@@ -132,8 +133,9 @@ def fix_dollars(books, net):
         k = LEVEL_PRICE.get(b)
         if net is None or not k or r.get("status") != "ok" or not isinstance(r.get("buy_levels"), list):
             continue
+        cost = (lambda v: sm.net(v, "novig")) if b == "novig" else (lambda v: v)      # Dec 28: Novig's reader shows raw prices
         r["dollars_at_alert_price_or_better"] = round(sum(x.get("dollars") or 0 for x in r["buy_levels"]
-                                                          if at_or_better(x.get(k), net)))
+                                                          if at_or_better(cost(x.get(k)), net)))
     return books
 
 

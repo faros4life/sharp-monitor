@@ -9,7 +9,7 @@ def ok(n, c):
 ok("even money", e.at_or_better(-100, 100) and e.at_or_better(100, -100))
 ok("worse is worse", not e.at_or_better(-117, -113) and not e.at_or_better(-142, -126) and not e.at_or_better(-113, -111))
 ok("better is better", e.at_or_better(-106, -108) and e.at_or_better(105, -105))
-b = e.fix_dollars({"novig": {"status": "ok", "buy_levels": [{"american": -100, "dollars": 500}, {"american": -110, "dollars": 900}],
+b = e.fix_dollars({"novig": {"status": "ok", "buy_levels": [{"american": 104, "dollars": 500}, {"american": -100, "dollars": 900}],
     "dollars_at_alert_price_or_better": 0}, "prophetx": {"status": "ok", "buy_levels": [{"american": 102, "american_after_fee": 100, "dollars": 70}]}}, 100)
 ok("ladder recounted", b["novig"]["dollars_at_alert_price_or_better"] == 500 and b["prophetx"]["dollars_at_alert_price_or_better"] == 70)
 r = {"alert_price": -123, "alert_price_after_fee": -126, "pricing_venue": "prophetx",

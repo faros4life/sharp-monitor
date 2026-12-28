@@ -42,6 +42,7 @@ import misprice_paper as mp
 import novig_reconcile as nvr
 import px_live
 import registry
+import sharp_monitor as sm
 
 LANE, TAG = "misprice", "[MISPRICE]"
 OUT, COPY = "registry/misprice_live.json", "muse_transfers/misprice_live.json"
@@ -109,9 +110,17 @@ def alert_limit(a, p):
     return snap(p)
 
 
+def take_cap(a, p):
+    """Dec 28: the worst Novig price the bot may TAKE where it may BID `p`. A take pays Novig's fee and a resting bid does not.
+    A Novig alert's `p` is the price Novig showed, and its after-fee cost is the alert's own after-fee price, so it is taken as
+    shown; any other venue's `p` is an after-fee price, so the offer must be cheaper by the fee. Never past -130 after the fee."""
+    return min(p if a.get("book_key") == "novig" else snap(sm.novig_gross(p)), snap(sm.novig_gross(mp.prob(PX_CAP_AM))))
+
+
 def limits(a):
-    """(market, side, [(line, limit, name)]) - the paper bot's lines at prices Novig accepts."""
-    mt, sd, opts = mp.options(a)
+    """(market, side, [(line, limit, name)]) - the paper bot's lines at prices Novig accepts. These are BID prices (no fee);
+    take_cap() is the lower price for taking. A Novig alert is read at the price it showed."""
+    mt, sd, opts = mp.options(dict(a, price_after_fee=a["price"]) if a.get("book_key") == "novig" and a.get("price") is not None else a)
     return mt, sd, [(ln, alert_limit(a, p) if i == 0 else min(snap(p), CAP_P), nm) for i, (ln, p, nm) in enumerate(opts)]
 
 
@@ -146,23 +155,33 @@ def offered(m, limit, want):
     return min(s, want)
 
 
-def plan(lims, seen, left):
+def plan(lims, seen, left, a=None):
     """Orders for one round, sizes adding to `left` or less: hook offers first (what the first listed line cannot fill now), then
-    ONE order on the first listed line for all the rest - it takes every offer at the limit and rests the balance."""
+    ONE order on the first listed line for all the rest - it takes every offer inside take_cap and rests the balance. An offer
+    too dear once Novig's fee is added is not taken: the bid then sits one step under it, where it rests free."""
+    a = a or {"book_key": "novig"}
     listed = [(ln, p, nm, seen[ln]) for ln, p, nm in lims if seen.get(ln)]
     if not listed:
         return []
     out, (hl, hp, hn, hm) = [], listed[0]
-    need = left - offered(hm, hp, left)
+    cap = take_cap(a, hp)
+    need = left - offered(hm, cap, left)
     for ln, p, nm, m in listed[1:]:
+        p = take_cap(a, p)
         c = count_for(offered(m, p, need), p) if need > 1e-6 else 0
         if c * p >= MIN_HOOK_USD:
-            out.append({"line": ln, "p": p, "hook": nm, "count": c, "oid": m["oid"], "ms": HOOK_MS})
+            out.append({"line": ln, "p": p, "hook": nm, "count": c, "oid": m["oid"], "ms": HOOK_MS, "takes": True})
             need -= share_of(c, p)
             left -= share_of(c, p)
+    best = hm["offers"][0][0] if hm["offers"] else 9
+    takes = best <= cap + 1e-6
+    if takes:
+        hp = min(hp, cap)
+    elif best <= hp + 1e-6:
+        hp = round(best - GRID, 3)
     c = count_for(left, hp)
     if c * hp >= MIN_USD:
-        out.append({"line": hl, "p": hp, "hook": hn, "count": c, "oid": hm["oid"], "ms": BID_MS})
+        out.append({"line": hl, "p": hp, "hook": hn, "count": c, "oid": hm["oid"], "ms": BID_MS, "takes": takes})
     return out
 
 
@@ -363,7 +382,7 @@ def order_row(play, o):
             "latency_s": round((ee.ts(o["utc"]) - ee.ts(a["alert_utc"])).total_seconds()),
             "live_rest": {"status": "placed", "order_id": o["cid"], "book": "novig", "asked_stake": round(o["count"] * o["p"], 2),
                           "filled_stake": None, "avg_price": None, "limit": mp.am(o["p"]), "resting": True, "expires_utc": o["ends"],
-                          "submitted_utc": o["utc"], "client_id": o["intent"], "intent": False, **ex.fee_meta("novig", maker=True)}}
+                          "submitted_utc": o["utc"], "client_id": o["intent"], "intent": False, **ex.fee_meta("novig", maker=not o.get("takes"))}}
 
 
 def send_order(store, play, o, now):
@@ -482,8 +501,9 @@ def sync(play, venue, now):
         q, usd = sum(n for _, n, _ in news), sum(u for _, _, u in news)
         p = usd * 100 / q if q else 0
         left = max(0.0, 1 - sum(share_of(o["count"], o["p"]) * (o.get("filled_qty") or 0) / (o["count"] * 100.0) for o in play["orders"]))
+        fee = " before Novig's take fee" if any(o.get("takes") for o, _, _ in news) else ""
         lines = " / ".join(dict.fromkeys(bet_at(a, o["line"]) for o, _, _ in news))
-        tg(f"{TAG} FILLED ${usd:,.0f} to win ${q / 100 - usd:,.0f} at {pct(p)}\n{lines} on Novig\n{when(a)}\n"
+        tg(f"{TAG} FILLED ${usd:,.0f} to win ${q / 100 - usd:,.0f} at {pct(p)}{fee}\n{lines} on Novig\n{when(a)}\n"
            + (f"In so far: ${filled_usd(play):,.0f}. {100 * left:.0f}% of the bet is still open." if left > .03 else "That is the full bet."))
     tell_frozen(play)
 
@@ -606,9 +626,20 @@ def work(store, play, novig, screen, positions, notes, now, venue_ok=True):
         if first:
             return refuse(store, play, h)
         return close(play, "ended", f"Stopped bidding: {h}.")
-    orders = plan(lims, seen, left)
+    orders = plan(lims, seen, left, a)
     if not orders:
         return
+    if orders[-1].get("takes"):               # a take costs the fee: Pinnacle's edge must still be 2% with it
+        e = mp.pin_edge(a, play["mt"], play["sd"], orders[-1]["line"], sm.novig_net(orders[-1]["p"]), screen)
+        if e is not None and e < MIN_EDGE:
+            play["events"] = (play["events"] + [[iso(now), f"no take: edge {100 * e:+.1f}% after Novig's fee"]])[-60:]
+            orders = [dict(o, takes=False) for o in plan(lims, {ln: (dict(m, offers=[]) if m else m) for ln, m in seen.items()}, left, a)]
+            low = (seen[orders[-1]["line"]]["offers"] if orders else [])
+            if low and low[0][0] <= orders[-1]["p"] + 1e-6:      # bid one step under the offer, where it rests and pays nothing
+                p = round(low[0][0] - GRID, 3)
+                orders[-1].update(p=p, count=count_for(left, p))
+            if not orders:
+                return
     for o in orders:
         o["ms"] = int(min(left_ms, REST_MAX_MS)) if o["ms"] == BID_MS else int(min(o["ms"], left_ms))   # the bid rests to T-30; a hook take stays short
         why = send_order(store, play, o, datetime.now(timezone.utc))
@@ -648,6 +679,14 @@ def refuse(store, play, why):
 
 
 # ------------------------------------------------------------------------------------------------- the day, the pause
+def leg(o):
+    """One filled order for grading. A Novig take left the wallet at the fill cost PLUS the fee, so both count."""
+    p = o.get("p_net") or o["filled_usd"] * 100 / o["filled_qty"]
+    if not o.get("takes"):
+        return {"line": o["line"], "p": p, "dollars": o["filled_usd"]}
+    return {"line": o["line"], "p": sm.novig_net(p), "dollars": round(o["filled_usd"] * sm.novig_net(p) / p, 2)}
+
+
 def grade_all(store, finals, now):
     n = 0
     for play in store["plays"].values():
@@ -656,8 +695,7 @@ def grade_all(store, finals, now):
         if now < ee.ts(play["a"]["start_utc"]) + timedelta(hours=3):
             continue
         r = dict(play["a"], market=play["mt"], side=play["sd"],
-                 legs=[{"line": o["line"], "p": o.get("p_net") or o["filled_usd"] * 100 / o["filled_qty"], "dollars": o["filled_usd"]}
-                       for o in play["orders"] if o.get("filled_qty")])
+                 legs=[leg(o) for o in play["orders"] if o.get("filled_qty")])
         try:
             if mp.grade(r, finals):
                 play.update(graded_utc=iso(now), profit=r["profit"], results=[g["result"] for g in r["legs"]])

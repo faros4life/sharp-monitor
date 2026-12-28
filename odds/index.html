@@ -175,7 +175,7 @@ function render(){
     html+=`</table></div>`;
   }
   out.innerHTML=html||`<div class="empty">No games${q?` matching “${Q.replace(/[<>&]/g,"")}”`:""} in view.</div>`;
-  out.innerHTML+=`<div class="note">Prices are after each book's fee. Green = best VALUE on that side: price vs ${N[sharp]||"Pinnacle"} no-vig fair, taking the line into account; within 1% it goes to the better number. % = edge vs fair on every price: plain = OBSERVED (Pinnacle's own number), ≈ = CONVERTED (Pinnacle's line moved to that number with the half-point table). Reference only, not a signal: on our replay, beating fair did not win, and ≈ figures read high. Underlined prices open that game on the book. NFL and college football: next 7 days; other sports: next 48 hours; each sport refreshes on the monitor's poll.</div>`;
+  out.innerHTML+=`<div class="note">Prices are after each book's fee for TAKING the price (a resting Novig bid pays none). Green = best VALUE on that side: price vs ${N[sharp]||"Pinnacle"} no-vig fair, taking the line into account; within 1% it goes to the better number. % = edge vs fair on every price: plain = OBSERVED (Pinnacle's own number), ≈ = CONVERTED (Pinnacle's line moved to that number with the half-point table). Reference only, not a signal: on our replay, beating fair did not win, and ≈ figures read high. Underlined prices open that game on the book. NFL and college football: next 7 days; other sports: next 48 hours; each sport refreshes on the monitor's poll.</div>`;
 }
 function chips(){
   const lgs=["All",...[...new Set(D.games.map(g=>g.lg))]];
@@ -193,8 +193,8 @@ document.addEventListener("click",e=>{
 });
 document.getElementById("q").addEventListener("input",e=>{Q=e.target.value;render()});
 // Nov 9 (Peter: "quote including fees"): every price is shown AFTER the book's fee, same math as the bot (sharp_monitor.net):
-// ProphetX 2% of winnings (NHL: 0.035 taker); Kalshi 0.07 and Polymarket US 0.06 taker on the contract cost; Hard Rock/Novig pre-game: none.
-const WINFEE={prophetx:0.02},TAKER={kalshi:0.07,polymarket_us:0.06};
+// ProphetX 2% of winnings (NHL: 0.035 taker); Kalshi 0.07 and Polymarket US 0.06 taker on the contract cost; Novig 0.03 taker since Dec 1 (Dec 28 fix; a resting bid pays none); Hard Rock: none.
+const WINFEE={prophetx:0.02},TAKER={kalshi:0.07,polymarket_us:0.06,novig:0.03};
 const am2p=a=>a>0?100/(a+100):-a/(-a+100),p2am=p=>{p=Math.min(Math.max(p,1e-6),1-1e-6);return p<0.5?100*(1-p)/p:-100*p/(1-p)};
 function netPx(b,lg,px){if(px==null)return px;let k=b==="prophetx"&&lg==="NHL"?0.035:null;
   if(k==null){const f=WINFEE[b];if(f){const w=(px<0?100/-px:px/100)*(1-f);return Math.round(w<1?-100/w:w*100)}k=TAKER[b]||0}

@@ -28,6 +28,7 @@ import book_check as bc
 import exec_evidence as ee
 import line_value as lv
 import liquidity_monitor as lm
+import sharp_monitor as sm
 
 FORWARD_FROM = "2026-12-24T15:30:00Z"
 OUT, COPY = "paper/misprice_bot.json", "muse_transfers/misprice_bot.json"
@@ -98,10 +99,12 @@ def ladder(a, line, novig):
     return [(float(x["price"]), float(x["dollars"])) for x in r.get("buy_levels") or []]
 
 
-def take(levels, limit, left):
-    """Legs (prob, dollars, share of unit) bought at the limit or better until `left` of the unit is used."""
+def take(levels, limit, left, fee=False):
+    """Legs (prob, dollars, share of unit) bought at the limit or better until `left` of the unit is used. fee=True (Dec 28):
+    these are TAKES, so each price counts after Novig's fee; a resting bid being hit pays none."""
     legs = []
     for p, d in sorted(levels or []):
+        p = sm.novig_net(p) if fee else p
         if p > limit + 1e-3 or left <= 1e-6:
             break
         f = min(left, d / risk_full(p))
@@ -156,7 +159,7 @@ def extra_lines(a, screen=None):
     out = [f"Size: risk ${r:,.0f} to win ${r * (1 / opts[0][1] - 1):,.0f}"]
     if len(opts) > 1:
         f = (lambda x: f"{x:+g}") if mt == "spread" else (lambda x: f"{x:g}")
-        out.append("If that line is gone: " + ", or ".join(f"{f(l)} at {100 * m:.1f}% or lower ({am(m):+d})" for l, m, _ in opts[1:]))
+        out.append("If that line is gone: " + ", or ".join(f"{f(l)} at {100 * m:.1f}% or lower ({am(m):+d})" for l, m in ((l, sm.novig_gross(m)) for l, m, _ in opts[1:])))
     h = hard_rock(a, mt, sd, opts, screen)
     if h:
         out.append(f"PLAY MANUAL - HARD ROCK has {h['line']:+g} ({h['price']:+d})" if mt == "spread" else
@@ -176,7 +179,7 @@ def open_order(a, novig, screen, now):
     for ln, mx, nm in opts:
         lad = ladder(a, ln, novig)
         listed[ln] = lad
-        got, r["left"] = take(lad, mx, r["left"])
+        got, r["left"] = take(lad, mx, r["left"], fee=True)
         r["legs"] += [{"how": "take", "line": ln, "hook": nm, "p": p, "dollars": d, "share": round(f, 4), "utc": now} for p, d, f in got]
         if r["left"] <= 1e-6:
             break
@@ -184,7 +187,9 @@ def open_order(a, novig, screen, now):
     r["hard_rock"] = hard_rock(a, mt, sd, opts, screen)
     home = next(((l, m, n) for l, m, n in opts if listed.get(l) is not None), None)
     if r["left"] > 1e-6 and home:
-        r["rest"] = {"line": home[0], "p": round(int(home[1] / .005 + 1e-6) * .005, 3),   # Novig takes half-point prices only: 52.6% goes in at 52.5%
+        nv = a.get("book_key") == "novig"          # a Novig alert is bid at the price Novig showed, as before
+        top = round(prob(a["price"]) / .005) * .005 if nv and home[2] == "alert line" else sm.novig_gross(home[1]) if nv else home[1]
+        r["rest"] = {"line": home[0], "p": round(int(top / .005 + 1e-6) * .005, 3),   # Novig takes half-point prices only: 52.6% goes in at 52.5%
                      "hook": home[2], "up": True}
         r["events"].append([now, "rest"])
     r["state"] = "resting" if r["rest"] else ("filled" if r["legs"] else "waiting for the line")

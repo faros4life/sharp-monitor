@@ -482,7 +482,7 @@ def edge_price(fair):
 
 
 # Fees on winnings by book (ProphetX keeps 2% of a win). Every comparison, edge, cap, floor and grade uses the
-# after-fee price; the alert text still shows the price on the book's screen. Kalshi/Novig/Hard Rock: no win fee.
+# after-fee price; the alert text still shows the price on the book's screen. Kalshi/Novig (take fees below)/Hard Rock: no win fee.
 WIN_FEE = {"prophetx": float(os.environ.get("PX_FEE", "") or "0.02")}
 # Taker fees charged on the buy, per $1 contract = coef x P x (1 - P) (Oct 25: Kalshi + Polymarket US added)
 TAKER_FEE = {"kalshi": float(os.environ.get("KALSHI_FEE", "") or "0.07"),
@@ -505,6 +505,24 @@ def _p2am(p):
 # Both default off, so a caller that passes no league and no live flag gets exactly today's answer.
 PX_NHL_TAKER = 0.035
 NOVIG_LIVE_TAKER = 0.06
+# Dec 28 (Peter: "Odds screen and bot need to know and my alerts"): since Dec 1 Novig charges 0.03 x p x (1-p) per $1 of
+# payout to TAKE a pre-game price. It is inside the wallet debit, never a fee line. Measured from wallet-balance drops against
+# our own fills: every plain take Dec 1-28 matches, resting fills paid 0, takes through Nov 30 paid 0.
+NOVIG_TAKER = float(os.environ.get("NOVIG_FEE", "") or "0.03")
+TAKER_FEE["novig"] = NOVIG_TAKER
+# Alerts logged before the fix keep the price they were recorded and graded at (results are not restated).
+NOVIG_FEE_FROM = 1798486200     # 2026-12-28 19:30 UTC
+
+
+def novig_net(p):
+    """Cost after Novig's take fee, implied probability in and out. A RESTING fill pays no fee: do not use it there."""
+    return p + NOVIG_TAKER * p * (1 - p)
+
+
+def novig_gross(p):
+    """The Novig price to look for so that taking it costs `p` after the fee."""
+    k = NOVIG_TAKER
+    return p if not k else ((1 + k) - math.sqrt((1 + k) ** 2 - 4 * k * p)) / (2 * k)
 
 
 def _is_nhl(league):
@@ -537,6 +555,13 @@ def net(price, book, league=None, live=False):
         c = am_to_prob(price)
         return _p2am(c + k * c * (1 - c))
     return price
+
+
+def net_log(e):
+    """net() for a LOGGED alert or its fade side: Novig rows from before NOVIG_FEE_FROM stay as recorded."""
+    if e.get("book") == "novig" and (e.get("t") or 0) < NOVIG_FEE_FROM:
+        return e["price"]
+    return net(e["price"], e.get("book"))
 
 
 def gross(price, book, league=None, live=False):
@@ -958,7 +983,7 @@ def grade(e):
     if e["kind"] == "tot":
         v = (c - e["pt"]) if e["side"] == "Over" else (e["pt"] - c)
         return v, f"{v:+g} pts"
-    v = (c / am_to_prob(net(e["price"], e.get("book"))) - 1) * 100   # % edge of your after-fee price vs closing fair odds
+    v = (c / am_to_prob(net_log(e)) - 1) * 100   # % edge of your after-fee price vs closing fair odds
     return v, f"{v:+.1f}%"
 
 
@@ -1117,7 +1142,7 @@ def units(e, r):
         return -1.0
     if r == "P":
         return 0.0
-    p = float(net(e["price"], e.get("book")))
+    p = float(net_log(e))
     return 100 / abs(p) if p < 0 else p / 100
 
 
@@ -1230,7 +1255,7 @@ def closing_reads(st, n):
                 e["cl_skip"] = "Pinnacle had no comparable number for this play"
                 continue
             p = d["p"]
-            ev_close = ev_pct(p, net(e["price"], e.get("book")))
+            ev_close = ev_pct(p, net_log(e))
             # PROVISIONAL by construction: this is a read 20-30 minutes before start, not the
             # close. Measured against the certified historical close it runs 0.61 pt optimistic on
             # average and up to 6.4 pt out on a single play, so conv_pts == 0 here means "same
@@ -1553,7 +1578,7 @@ def write_alerts_file(st, n):
             "start_utc": e["start"], "game": e["game"], "sport": e["sport"], "bet": describe(e),
             "book": nm(e["book"]), "book_key": e["book"], "kind": e["kind"],
             "alert_utc": datetime.fromtimestamp(e["t"], timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if e.get("t") else None,
-            "price": e["price"], "price_after_fee": round(net(e["price"], e["book"])),
+            "price": e["price"], "price_after_fee": round(net_log(e)),
             "point": e.get("pt"),
             # Nov 26 (Peter, live-feed integrity): provider timestamps and quote ages at the alert. Logging only.
             "quote_recv_utc": e.get("q_recv"), "quote_pin_utc": e.get("q_pin_lu"), "quote_book_utc": e.get("q_book_lu"),
@@ -1570,8 +1595,8 @@ def write_alerts_file(st, n):
         res = e.get("res")
         row.update({"fade_book": f["book"] if f else None, "fade_point": f["pt"] if f else None,
                     "fade_price": f["price"] if f else None,
-                    "fade_price_after_fee": round(net(f["price"], f["book"])) if f else None,
-                    "fade_units": (round(units({"price": f["price"], "book": f["book"]},
+                    "fade_price_after_fee": round(net_log(dict(f, t=e.get("t")))) if f else None,
+                    "fade_units": (round(units({"price": f["price"], "book": f["book"], "t": e.get("t")},
                                                {"W": "L", "L": "W", "P": "P"}[res["r"]]), 2)
                                    if (f and res and res["r"] in ("W", "L", "P")) else None)})
     first_text, first_why = {}, {}
@@ -1630,7 +1655,7 @@ def write_alerts_file(st, n):
         every.append({
             "sent_et": datetime.fromtimestamp(e["t"], ET).strftime("%Y-%m-%d %H:%M"), "start_utc": e["start"],
             "game": e["game"], "sport": e["sport"], "bet": describe(e), "book": nm(e["book"]), "price": e["price"],
-            "price_after_fee": round(net(e["price"], e["book"])),
+            "price_after_fee": round(net_log(e)),
             "alert_text": e.get("text"), "why": e.get("why"), "grade": e.get("grade"), "score": e.get("score"),
             "edge_pct": e.get("evp"), "confirmed_by": e.get("cby", []), "late": bool(e.get("late")),
             "minutes_before_start": e.get("lead"), "repeat": e["repeat"], "pushed_to_phone": e["pushed"],
@@ -1735,7 +1760,7 @@ def _parse_bet(kind, bet):
     return m.group(1), (0.0 if m.group(2) == "PK" else float(m.group(2)))
 
 
-def _close_from(kind, side, pt, price, book, clv):
+def _close_from(kind, side, pt, price, book, clv, t=None):
     """grade() inverted: the sharp closing number from the published clv text."""
     try:
         v = float(str(clv).split()[0].rstrip("%"))
@@ -1745,7 +1770,7 @@ def _close_from(kind, side, pt, price, book, clv):
         if kind in ("spr", "rl"):
             return round(pt - v, 2)
         return round(pt + v if side == "Over" else pt - v, 2)
-    return am_to_prob(net(price, book)) * (1 + v / 100)
+    return am_to_prob(net_log({"price": price, "book": book, "t": t})) * (1 + v / 100)
 
 
 def restore_state(st):
@@ -1794,7 +1819,8 @@ def restore_state(st):
                  "score": a.get("score"), "grade": a.get("grade"), "restored": True,
                  "fade": ({"book": a["fade_book"], "pt": a.get("fade_point"), "price": a["fade_price"]}
                           if a.get("fade_book") and a.get("fade_price") is not None else None)}
-            e["close"] = _close_from(e["kind"], side, e["pt"], e["price"], e["book"], a.get("clv"))
+            e["close"] = _close_from(e["kind"], side, e["pt"], e["price"], e["book"], a.get("clv"),
+                                     parse_iso(a["alert_utc"]).timestamp() if a.get("alert_utc") else None)
             if a.get("alert_utc"):
                 e["t"] = parse_iso(a["alert_utc"]).timestamp()
             if a.get("minutes_before_start") is not None:

@@ -20,7 +20,8 @@ def am(d):
 def net(book, dec):
     """After the venue's fee; None when the fee is not known (then only the shown price is printed)."""
     try:
-        return float(clv_std.net_dec(US.get(book, book), dec))
+        import sharp_monitor as sm
+        return float(clv_std.net_dec(US.get(book, book), dec, coef=sm.NOVIG_TAKER if book == "novig" else None))
     except Exception:
         return None
 

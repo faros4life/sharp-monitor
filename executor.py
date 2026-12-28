@@ -10674,9 +10674,8 @@ def fee_meta(book, maker=False):
             return {"fee_model": "fixed" if not maker else "maker_unverified",
                     "fee_maker": bool(maker), "fee_coef": None if maker else bc.TAKER_COEF["kalshi"]}
         if b in ("novig", "novig.us"):
-            # Pre-game straights are free on BOTH sides; a LIVE or futures take is 0.06. This row cannot
-            # see live-ness, so it records nothing numeric and lets the venue model decide.
-            return {"fee_model": "fixed", "fee_maker": bool(maker), "fee_coef": 0.0}
+            # Dec 28: a pre-game TAKE has paid 0.03 since Dec 1 (sharp_monitor.NOVIG_TAKER); a resting fill pays none.
+            return {"fee_model": "fixed", "fee_maker": bool(maker), "fee_coef": 0.0 if maker else 0.03}
         if b == "prophetx":
             return {"fee_model": "px_win_fee", "fee_maker": bool(maker), "fee_coef": None}
     except Exception:

@@ -6,7 +6,7 @@ import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) if "__
 import catch_window as cw
 now = datetime(2026, 12, 3, 23, 20, tzinfo=timezone.utc); tip = now + timedelta(minutes=40)
 sig = {"id": "NBA|A @ B|tot|Under|220.5", "src": "alert", "label": "NBA", "game": "A @ B", "kind": "tot", "side": "Under",
-       "point": 220.5, "start": cw.iso(tip), "alert_af": -110}
+       "point": 220.5, "start": cw.iso(tip), "alert_af": -114}   # -110 on Novig costs about -113 to take
 def ev(pin_u, pin_o, nv_u, pin_pt=220.5):
     return [{"away_team": "A", "home_team": "B", "commence_time": cw.iso(tip), "bookmakers": [
         {"key": "pinnacle", "markets": [{"key": "totals", "outcomes": [{"name": "Over", "point": pin_pt, "price": pin_o}, {"name": "Under", "point": pin_pt, "price": pin_u}]}]},
