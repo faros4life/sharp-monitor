@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 28, 8:04 AM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 31.
+Updated Mon Dec 28, 8:10 AM ET. This run: 2 new, 0 not confirmed, 0 pending. Open alerts: 33.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,10 +10,12 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 28 8:10AM | NHL | San Jose vs Winnipeg: Spread | spread: NOT Winnipeg wins by over 1.5 goals | kalshi | $27k | -194 |  |  | +0.0c |  | pending |
+| Dec 28 8:10AM | NHL | Nashville vs Florida | moneyline: Florida | kalshi | $105k | -163 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 28 7:02AM | NHL | Vegas vs Minnesota | moneyline: Minnesota | kalshi | $27k | -138 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 28 5:13AM | NBA | Minnesota Timberwolves @ Denver Nuggets | moneyline: DEN (0) | novig | $28k | -199 | ✅ kalshi |  | -0.5c | yes | pending |
 | Dec 28 3:40AM | NCAAF | Army vs Virginia Tech: Total Points | total: NOT Over 44.5 points | kalshi | $30k | -113 |  |  | +0.0c | yes | pending |
-| Dec 28 2:50AM | NCAAF | Army @ Virginia Tech | moneyline: ARMY (0) | novig | $30k | -170 | ✅ kalshi,prophetx | ✅ | -0.5c | yes | pending |
+| Dec 28 2:50AM | NCAAF | Army @ Virginia Tech | moneyline: ARMY (0) | novig | $30k | -170 | ✅ kalshi,prophetx | ✅ | +0.0c | yes | pending |
 | Dec 28 2:33AM | NBA | Golden State Warriors @ Phoenix Suns | moneyline: PHX (0) | novig | $26k | -344 | ✅ kalshi |  | -2.0c | yes | pending |
 | Dec 28 1:30AM | NHL | Edmonton vs Washington | moneyline: Washington | kalshi | $28k | -144 |  |  | +0.0c |  | pending |
 | Dec 28 12:35AM | NBA | New Orleans Pelicans @ Toronto Raptors | moneyline: NOP (0) | novig | $29k | +167 |  |  | +0.5c | yes | pending |
@@ -65,7 +67,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 27 1:57PM | NBA | Minnesota vs Golden State | moneyline: Golden State | kalshi | $67k | -100 | ✅ novig,prophetx |  | +2.0c | yes | W |
 | Dec 27 1:52PM | NFL | San Francisco 49ers @ Kansas City Chiefs | spread: KC +2.5 (2.5) | novig | $80k | +102 | ✅ kalshi |  | +2.0c |  | W |
 | Dec 27 1:52PM | NBA | Portland vs Detroit | moneyline: Portland | kalshi | $290k | +113 | ✅ prophetx |  | +1.0c |  | L |
-| Dec 27 1:41PM | NCAAF | Duke vs Arizona | moneyline: Arizona | kalshi | $108k | -270 | ✅ novig |  | +4.0c | yes | pending |
+| Dec 27 1:41PM | NCAAF | Duke vs Arizona | moneyline: Arizona | kalshi | $108k | -270 | ✅ novig |  | +5.0c | yes | pending |
 | Dec 27 1:30PM | NFL | Tennessee Titans @ Las Vegas Raiders | moneyline: TEN (0) | novig | $50k | +147 |  |  | +2.0c | yes | L |
 | Dec 27 1:22PM | NFL | Tennessee vs Las Vegas: Spread | spread: Las Vegas wins by over 2.5 points | kalshi | $100k | -122 |  |  | -3.0c | yes | W |
 | Dec 27 1:16PM | NFL | San Francisco 49ers at Kansas City Chiefs | moneyline: Kansas City Chiefs | prophetx | $31k | +136 |  |  | +6.7c | yes | W |
@@ -208,5 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 26 11:10AM | NHL | Winnipeg vs Minnesota | moneyline: Minnesota | kalshi | $94k | -203 | ✅ novig,prophetx |  | +2.0c | yes | L |
 | Dec 26 11:01AM | NHL | New Jersey vs Buffalo | moneyline: New Jersey | kalshi | $36k | -133 | ✅ novig |  | +2.0c |  | L |
 | Dec 26 10:56AM | NHL | Tampa Bay vs Florida: Total Goals | total: NOT Over 5.5 goals scored | kalshi | $31k | +122 |  |  | -1.0c | yes | W |
-| Dec 26 10:51AM | NCAAF | James Madison at Pittsburgh | moneyline: James Madison | prophetx | $32k | -290 | ✅ kalshi,novig | ✅ | +3.7c | yes | W |
-| Dec 26 10:51AM | NCAAF | Illinois vs North Carolina: Spread | spread: NOT North Carolina wins by over 7.5 points | kalshi | $114k | -100 | ✅ novig | ❌ | -3.0c | yes | W |
