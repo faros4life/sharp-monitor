@@ -1,4 +1,4 @@
-# Paper splits (updated 2026-12-28T04:11:14Z)
+# Paper splits (updated 2026-12-28T04:16:11Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
@@ -18,8 +18,8 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 | Evening sends, ex-Hard Rock | scan | 2026-10-26 | 32-29-0 | -1.11 | -0.018 | -0.81 | OPEN |
 | Muted midday (11 AM-2 PM ET) | scan | 2026-10-26 | 214-184-0 | +6.62 | +0.017 | -0.83 | OPEN |
 | Liquidity totals, no sharp agree | scan | 2026-10-22 | 443-438-0 | -12.47 | -0.014 |  | OPEN |
-| Liquidity vs sharp (oppose) | scan | 2026-10-22 | 355-297-0 | +7.46 | +0.011 |  | CLOSED |
-| Liquidity spreads | scan | 2026-10-22 | 943-837-0 | +7.65 | +0.004 |  | CLOSED (by decision, 2026-10-27) |
+| Liquidity vs sharp (oppose) | scan | 2026-10-22 | 356-297-0 | +8.38 | +0.013 |  | CLOSED |
+| Liquidity spreads | scan | 2026-10-22 | 945-837-0 | +9.49 | +0.005 |  | CLOSED (by decision, 2026-10-27) |
 | Liquidity overnight (12-5 AM ET) | scan | 2026-10-26 | 351-222-2 | +8.43 | +0.015 |  | CLOSED |
 | Liquidity evening (5-8 PM ET) | scan | 2026-10-26 | 597-503-0 | -35.89 | -0.033 |  | CLOSED |
 | NBA liquidity totals (lane) | scan | 2026-10-28 | 188-162-0 | +18.98 | +0.054 |  | OPEN |
@@ -28,7 +28,7 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 | NBA liquidity totals - lead 4-12h | scan | 2026-10-28 | 90-74-0 | +12.98 | +0.079 |  | OPEN |
 | NBA liquidity totals - $25-50k prints | scan | 2026-10-28 | 139-102-0 | +32.01 | +0.133 |  | ELIGIBLE at next review |
 | NBA liquidity totals - evacuation | scan | 2026-10-28 | 55-54-0 | -0.76 | -0.007 |  | CLOSED |
-| NBA liquidity, price -129..-105 | scan | 2026-10-28 | 216-198-0 | -3.81 | -0.009 |  | OPEN |
+| NBA liquidity, price -129..-105 | scan | 2026-10-28 | 218-199-0 | -2.97 | -0.007 |  | OPEN |
 | DOGS spreads only (paper) | scan | 2026-12-09 | 19-27-0 | -5.90 | -0.128 |  | CLOSED |
 | Liquidity overs $25-50k (paper) | scan | 2026-12-09 | 36-35-0 | -0.55 | -0.008 |  | CLOSED |
 
