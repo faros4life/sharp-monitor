@@ -24,4 +24,4 @@ jobs:
       - name: Replay
         env:
           REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
-        run: python -u research_ev_replay.py /tmp/hist
+        run: python -u research_gap_replay.py /tmp/hist
