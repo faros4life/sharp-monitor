@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 28, 9:35 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 60.
+Updated Mon Dec 28, 9:40 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 60.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,10 +10,10 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 28 9:04PM | NHL | Los Angeles vs Vancouver | moneyline: Los Angeles | kalshi | $50k | -223 | ✅ novig,prophetx |  | +0.0c |  | pending |
+| Dec 28 9:04PM | NHL | Los Angeles vs Vancouver | moneyline: Los Angeles | kalshi | $50k | -223 | ✅ novig,prophetx |  | +0.0c | yes | pending |
 | Dec 28 9:04PM | NBA | San Antonio vs Memphis | moneyline: San Antonio | kalshi | $39k | -178 | ✅ novig |  | +0.0c |  | pending |
 | Dec 28 8:44PM | NCAAF | East Carolina vs South Carolina: Spread | spread: NOT South Carolina wins by over 13.5 points | kalshi | $34k | +108 |  |  | +0.0c | yes | pending |
-| Dec 28 8:33PM | NBA | Milwaukee vs Oklahoma City | moneyline: Oklahoma City | kalshi | $101k | -456 | ✅ novig |  | +0.0c |  | pending |
+| Dec 28 8:33PM | NBA | Milwaukee vs Oklahoma City | moneyline: Oklahoma City | kalshi | $101k | -456 | ✅ novig |  | +1.0c |  | pending |
 | Dec 28 8:03PM | NCAAF | Oklahoma St. vs Clemson: Spread | spread: Clemson wins by over 2.5 points | kalshi | $27k | -113 |  |  | +1.0c | yes | pending |
 | Dec 28 7:40PM | NBA | Los Angeles C vs Indiana | moneyline: Indiana | kalshi | $49k | -233 | ✅ novig |  | +1.0c | yes | pending |
 | Dec 28 7:33PM | NBA | Minnesota Timberwolves @ Denver Nuggets | total: Under 229.5 (229.5) | novig | $32k | -100 |  | ❌ | +0.0c | yes | pending |
@@ -21,7 +21,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 28 6:50PM | NHL | Detroit vs Buffalo: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $36k | -117 | ✅ novig |  | +0.0c |  | pending |
 | Dec 28 6:36PM | NHL | Tampa Bay vs Carolina: Total Goals | total: Over 5.5 goals scored | kalshi | $58k | -133 |  |  | +0.0c |  | pending |
 | Dec 28 6:36PM | NBA | Cleveland vs Boston: Spread | spread: Boston wins by over 9.5 points | kalshi | $28k | -104 |  |  | +0.0c |  | pending |
-| Dec 28 6:36PM | NHL | Los Angeles vs Vancouver: Spread | spread: NOT Los Angeles wins by over 1.5 goals | kalshi | $73k | -122 | ✅ novig |  | +0.0c |  | pending |
+| Dec 28 6:36PM | NHL | Los Angeles vs Vancouver: Spread | spread: NOT Los Angeles wins by over 1.5 goals | kalshi | $73k | -122 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 28 6:36PM | NBA | New Orleans vs Toronto: Spread | spread: NOT Toronto wins by over 4.5 points | kalshi | $65k | -104 | ✅ novig | ✅ | -2.0c |  | pending |
 | Dec 28 6:26PM | NHL | Detroit vs Buffalo | moneyline: Buffalo | kalshi | $54k | -117 | ✅ novig |  | +0.0c |  | pending |
 | Dec 28 5:31PM | NHL | Nashville vs Florida: Total Goals | total: Over 6.5 goals scored | kalshi | $27k | +104 |  |  | +1.0c |  | pending |
@@ -33,7 +33,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 28 1:02PM | NHL | Detroit vs Buffalo: Spread | spread: NOT Buffalo wins by over 1.5 goals | kalshi | $33k | -203 | ✅ novig |  | +2.0c |  | pending |
 | Dec 28 12:52PM | NCAAF | Army vs Virginia Tech: Spread | spread: Army wins by over 6.5 points | kalshi | $58k | -100 | ✅ novig,prophetx | ✅ | -6.0c | yes | W |
 | Dec 28 12:52PM | NHL | Detroit vs Buffalo | moneyline: Detroit | kalshi | $101k | +122 |  |  | +2.0c |  | pending |
-| Dec 28 12:38PM | NHL | Los Angeles vs Vancouver: Total Goals | total: Over 6.5 goals scored | kalshi | $37k | +117 | ✅ novig |  | +0.0c |  | pending |
+| Dec 28 12:38PM | NHL | Los Angeles vs Vancouver: Total Goals | total: Over 6.5 goals scored | kalshi | $37k | +117 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 28 12:32PM | NCAAF | Army @ Virginia Tech | spread: VT +6.5 (6.5) | novig | $42k | -106 |  | ❌ | +0.5c | yes | L |
 | Dec 28 12:18PM | NHL | Vegas Golden Knights @ Minnesota Wild | moneyline: MIN (0) | novig | $26k | -141 | ✅ kalshi,prophetx |  | +2.0c | yes | W |
 | Dec 28 12:18PM | NHL | Vegas vs Chicago | moneyline: Vegas | kalshi | $37k | -163 |  |  | +0.0c |  | pending |
