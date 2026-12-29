@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 28, 11:01 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 40.
+Updated Mon Dec 28, 11:07 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 40.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -15,11 +15,11 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 28 10:10PM | NBA | Milwaukee Bucks @ Oklahoma City Thunder | moneyline: OKC (0) | novig | $27k | -506 | ✅ kalshi |  | +0.5c |  | pending |
 | Dec 28 10:10PM | NBA | Philadelphia vs Sacramento | moneyline: Philadelphia | kalshi | $50k | -270 | ✅ novig |  | +1.0c |  | pending |
 | Dec 28 9:04PM | NHL | Los Angeles vs Vancouver | moneyline: Los Angeles | kalshi | $50k | -223 | ✅ novig,prophetx |  | +0.0c |  | pending |
-| Dec 28 9:04PM | NBA | San Antonio vs Memphis | moneyline: San Antonio | kalshi | $39k | -178 | ✅ novig |  | +0.0c |  | pending |
+| Dec 28 9:04PM | NBA | San Antonio vs Memphis | moneyline: San Antonio | kalshi | $39k | -178 | ✅ novig |  | +1.0c |  | pending |
 | Dec 28 8:44PM | NCAAF | East Carolina vs South Carolina: Spread | spread: NOT South Carolina wins by over 13.5 points | kalshi | $34k | +108 |  |  | +0.0c | yes | pending |
 | Dec 28 8:33PM | NBA | Milwaukee vs Oklahoma City | moneyline: Oklahoma City | kalshi | $101k | -456 | ✅ novig |  | +2.0c | yes | pending |
 | Dec 28 8:03PM | NCAAF | Oklahoma St. vs Clemson: Spread | spread: Clemson wins by over 2.5 points | kalshi | $27k | -113 |  |  | +1.0c | yes | pending |
-| Dec 28 7:40PM | NBA | Los Angeles C vs Indiana | moneyline: Indiana | kalshi | $49k | -233 | ✅ novig |  | +1.0c | yes | pending |
+| Dec 28 7:40PM | NBA | Los Angeles C vs Indiana | moneyline: Indiana | kalshi | $49k | -233 | ✅ novig |  | +2.0c | yes | pending |
 | Dec 28 7:33PM | NBA | Minnesota Timberwolves @ Denver Nuggets | total: Under 229.5 (229.5) | novig | $32k | -100 |  | ❌ | +0.0c | yes | pending |
 | Dec 28 7:33PM | NHL | Los Angeles vs Vancouver: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $42k | -122 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 28 6:50PM | NHL | Detroit vs Buffalo: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $36k | -117 | ✅ novig |  | +0.0c |  | L |
