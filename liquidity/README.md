@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 29, 3:20 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 35.
+Updated Tue Dec 29, 3:25 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 35.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -31,10 +31,10 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 28 10:10PM | NBA | Philadelphia vs Sacramento | moneyline: Philadelphia | kalshi | $50k | -270 | ✅ novig |  | +3.0c |  | pending |
 | Dec 28 9:04PM | NHL | Los Angeles vs Vancouver | moneyline: Los Angeles | kalshi | $50k | -223 | ✅ novig,prophetx |  | +0.0c |  | W |
 | Dec 28 9:04PM | NBA | San Antonio vs Memphis | moneyline: San Antonio | kalshi | $39k | -178 | ✅ novig |  | +0.0c |  | pending |
-| Dec 28 8:44PM | NCAAF | East Carolina vs South Carolina: Spread | spread: NOT South Carolina wins by over 13.5 points | kalshi | $34k | +108 |  |  | -2.0c | yes | pending |
+| Dec 28 8:44PM | NCAAF | East Carolina vs South Carolina: Spread | spread: NOT South Carolina wins by over 13.5 points | kalshi | $34k | +108 |  |  | -1.0c | yes | pending |
 | Dec 28 8:33PM | NBA | Milwaukee vs Oklahoma City | moneyline: Oklahoma City | kalshi | $101k | -456 | ✅ novig |  | +3.0c | yes | pending |
 | Dec 28 8:03PM | NCAAF | Oklahoma St. vs Clemson: Spread | spread: Clemson wins by over 2.5 points | kalshi | $27k | -113 |  |  | +2.0c | yes | pending |
-| Dec 28 7:40PM | NBA | Los Angeles C vs Indiana | moneyline: Indiana | kalshi | $49k | -233 | ✅ novig |  | +2.0c | yes | pending |
+| Dec 28 7:40PM | NBA | Los Angeles C vs Indiana | moneyline: Indiana | kalshi | $49k | -233 | ✅ novig |  | +1.0c | yes | pending |
 | Dec 28 7:33PM | NBA | Minnesota Timberwolves @ Denver Nuggets | total: Under 229.5 (229.5) | novig | $32k | -100 |  | ❌ | +0.0c | yes | W |
 | Dec 28 7:33PM | NHL | Los Angeles vs Vancouver: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $42k | -122 | ✅ novig |  | +0.0c | yes | W |
 | Dec 28 6:50PM | NHL | Detroit vs Buffalo: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $36k | -117 | ✅ novig |  | +0.0c |  | L |
@@ -72,7 +72,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 28 10:00AM | NCAAF | Duke @ Arizona | spread: ARIZ -10.5 (-10.5) | novig | $30k | +106 | ✅ kalshi |  | +3.5c |  | L |
 | Dec 28 10:00AM | NCAAF | Duke vs Arizona: Spread | spread: Arizona wins by over 10.5 points | kalshi | $66k | +104 | ✅ novig |  | +8.0c |  | L |
 | Dec 28 9:54AM | NCAAF | Army @ Virginia Tech | spread: ARMY -3.5 (3.5) | novig | $77k | -102 | ✅ kalshi | ✅ | +1.5c |  | W |
-| Dec 28 9:44AM | NCAAF | East Carolina @ South Carolina | moneyline: SC (0) | novig | $30k | -506 | ✅ kalshi |  | +1.5c | yes | pending |
+| Dec 28 9:44AM | NCAAF | East Carolina @ South Carolina | moneyline: SC (0) | novig | $30k | -506 | ✅ kalshi |  | +1.0c | yes | pending |
 | Dec 28 9:24AM | NCAAF | Houston vs Oregon | moneyline: Oregon | kalshi | $97k | -170 | ✅ novig |  | +1.0c | yes | pending |
 | Dec 28 9:14AM | NHL | Vegas vs Minnesota: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $32k | -117 | ✅ novig |  | +1.0c |  | L |
 | Dec 28 9:14AM | NCAAF | Oklahoma St. vs Clemson | moneyline: Clemson | kalshi | $99k | -127 | ✅ novig |  | +3.0c | yes | pending |
