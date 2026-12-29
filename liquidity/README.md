@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 28, 7:10 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 56.
+Updated Mon Dec 28, 7:16 PM ET. This run: 0 new, 1 not confirmed, 4 pending. Open alerts: 56.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -14,7 +14,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 28 6:36PM | NHL | Tampa Bay vs Carolina: Total Goals | total: Over 5.5 goals scored | kalshi | $58k | -133 |  |  | +0.0c |  | pending |
 | Dec 28 6:36PM | NBA | Cleveland vs Boston: Spread | spread: Boston wins by over 9.5 points | kalshi | $28k | -104 |  |  | +0.0c |  | pending |
 | Dec 28 6:36PM | NHL | Los Angeles vs Vancouver: Spread | spread: NOT Los Angeles wins by over 1.5 goals | kalshi | $73k | -122 | ✅ novig |  | +0.0c |  | pending |
-| Dec 28 6:36PM | NBA | New Orleans vs Toronto: Spread | spread: NOT Toronto wins by over 4.5 points | kalshi | $65k | -104 | ✅ novig | ✅ | -1.0c |  | pending |
+| Dec 28 6:36PM | NBA | New Orleans vs Toronto: Spread | spread: NOT Toronto wins by over 4.5 points | kalshi | $65k | -104 | ✅ novig | ✅ | -2.0c |  | pending |
 | Dec 28 6:26PM | NHL | Detroit vs Buffalo | moneyline: Buffalo | kalshi | $54k | -117 | ✅ novig |  | +0.0c |  | pending |
 | Dec 28 5:31PM | NHL | Nashville vs Florida: Total Goals | total: Over 6.5 goals scored | kalshi | $27k | +104 |  |  | +1.0c |  | pending |
 | Dec 28 5:01PM | NHL | Nashville Predators @ Florida Panthers | moneyline: FLA (0) | novig | $35k | -163 | ✅ kalshi,prophetx |  | -0.5c | yes | pending |
