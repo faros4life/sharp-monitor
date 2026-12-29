@@ -2,38 +2,6 @@
  "note": "PAPER ONLY (Oct 25; persistence added Oct 26): opposite sides of the same game/market/line on two different exchanges whose combined cost after fees is under $1 (Kalshi/Novig/ProphetX; Polymarket here is the global book, excluded). edge_pct = locked profit per $ staked at first sight; max/last_edge_pct while open. size_est = smaller leg's near-price depth (UPPER BOUND). first/last_seen_utc, scans_seen, lifetime_min = how long the gap stayed open (scan-interval resolution; a 1-scan gap may be a feed artifact). scan_sec = seconds from run start to this save, the most the two legs' reads can be apart. Measurement only: never alerted, never bet.",
  "gaps": [
   {
-   "seen_utc": "2026-12-15T05:00:46Z",
-   "league": "NCAAB",
-   "game": "Alabama @ South Florida",
-   "market": "moneyline",
-   "line": null,
-   "edge_pct": 51.31,
-   "total_cost": 0.6609,
-   "size_est": 548,
-   "legs": [
-    {
-     "book": "novig",
-     "side": "USF (0)",
-     "price": 0.295,
-     "cost_after_fee": 0.295
-    },
-    {
-     "book": "kalshi",
-     "side": "Alabama St.",
-     "price": 0.35,
-     "cost_after_fee": 0.3659
-    }
-   ],
-   "first_seen_utc": "2026-12-15T05:00:46Z",
-   "last_seen_utc": "2026-12-15T08:10:27Z",
-   "scans_seen": 20,
-   "max_edge_pct": 51.31,
-   "scan_sec": 262,
-   "lifetime_min": 190,
-   "last_edge_pct": 46.86,
-   "last_size_est": 414
-  },
-  {
    "seen_utc": "2026-12-15T09:00:26Z",
    "league": "NCAAB",
    "game": "Alabama @ South Florida",
@@ -1883,13 +1851,13 @@
     }
    ],
    "first_seen_utc": "2026-12-29T06:20:32Z",
-   "last_seen_utc": "2026-12-29T08:00:51Z",
-   "scans_seen": 11,
+   "last_seen_utc": "2026-12-29T08:10:38Z",
+   "scans_seen": 12,
    "max_edge_pct": 9.7,
    "scan_sec": 135,
-   "lifetime_min": 100,
-   "last_edge_pct": 8.74,
-   "last_size_est": 124
+   "lifetime_min": 110,
+   "last_edge_pct": 7.55,
+   "last_size_est": 136
   },
   {
    "seen_utc": "2026-12-29T06:30:28Z",
@@ -1915,13 +1883,13 @@
     }
    ],
    "first_seen_utc": "2026-12-29T06:30:28Z",
-   "last_seen_utc": "2026-12-29T08:00:51Z",
-   "scans_seen": 10,
+   "last_seen_utc": "2026-12-29T08:10:38Z",
+   "scans_seen": 11,
    "max_edge_pct": 8.4,
    "scan_sec": 151,
-   "lifetime_min": 90,
-   "last_edge_pct": 6.0,
-   "last_size_est": 174
+   "lifetime_min": 100,
+   "last_edge_pct": 6.83,
+   "last_size_est": 57
   },
   {
    "seen_utc": "2026-12-29T06:40:42Z",
@@ -2039,13 +2007,13 @@
     }
    ],
    "first_seen_utc": "2026-12-29T07:40:41Z",
-   "last_seen_utc": "2026-12-29T07:50:39Z",
-   "scans_seen": 2,
+   "last_seen_utc": "2026-12-29T08:10:38Z",
+   "scans_seen": 3,
    "max_edge_pct": 7.89,
    "scan_sec": 169,
-   "lifetime_min": 10,
+   "lifetime_min": 30,
    "last_edge_pct": 7.89,
-   "last_size_est": 77
+   "last_size_est": 66
   }
  ]
 }
