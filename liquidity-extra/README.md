@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 29, 10:30 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 20.
+Updated Tue Dec 29, 10:40 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 21.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 29 10:40AM | NCAAB | Drake vs Indiana St. | moneyline: Drake | kalshi | $27k | -170 |  | ❌ | +0.0c |  | pending |
 | Dec 29 10:20AM | NCAAB | Northern Iowa vs Belmont | moneyline: Belmont | kalshi | $29k | -245 |  |  | +0.0c |  | pending |
 | Dec 29 10:20AM | NCAAB | Illinois St. vs Evansville | moneyline: Illinois St. | kalshi | $33k | -257 | ✅ prophetx |  | +0.0c |  | pending |
 | Dec 29 8:20AM | NCAAB | Iona vs Merrimack | moneyline: Merrimack | kalshi | $27k | -178 |  |  | +0.0c | yes | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 14 1:20AM | NCAAB | California Baptist vs UC Davis | moneyline: UC Davis | kalshi | $29k | -150 |  |  | -4.0c |  | W |
 | Dec 13 3:40PM | NCAAB | Texas St. vs North Texas | moneyline: NOT Texas St. | kalshi | $52k | +163 |  | ❌ | +0.0c |  | L |
 | Dec 13 12:40PM | NCAAB | Radford vs Virginia Tech: Point Total | total: NOT Over 141.5 points | kalshi | $60k | -113 |  | ✅ | +0.0c |  | W |
-| Dec 13 12:30PM | NCAAB | Pepperdine vs Sacramento St. | moneyline: Pepperdine | kalshi | $51k | -163 |  | ❌ | +0.0c |  | W |
