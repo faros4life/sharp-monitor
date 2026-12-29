@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 29, 3:06 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 34.
+Updated Tue Dec 29, 3:20 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 35.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 29 2:54AM | NBA | Orlando Magic @ Charlotte Hornets | moneyline: CHA (0) | novig | $25k | -108 | ✅ kalshi |  | +0.0c |  | pending |
+| Dec 29 3:20AM | NBA | Miami Heat @ Dallas Mavericks | moneyline: MIA (0) | novig | $26k | -113 |  |  | +0.0c |  | pending |
+| Dec 29 2:54AM | NBA | Orlando Magic @ Charlotte Hornets | moneyline: CHA (0) | novig | $25k | -108 | ✅ kalshi |  | +0.0c | yes | pending |
 | Dec 29 2:43AM | NCAAF | Louisville vs Auburn | moneyline: Auburn | kalshi | $126k | -400 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 29 2:33AM | NCAAF | Oklahoma St. vs Clemson: Spread | spread: NOT Clemson wins by over 3.5 points | kalshi | $31k | -117 |  |  | +0.0c |  | pending |
 | Dec 29 2:33AM | NCAAF | East Carolina vs South Carolina: Spread | spread: NOT South Carolina wins by over 14.5 points | kalshi | $32k | -113 | ✅ novig |  | +0.0c |  | pending |
@@ -30,10 +31,10 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 28 10:10PM | NBA | Philadelphia vs Sacramento | moneyline: Philadelphia | kalshi | $50k | -270 | ✅ novig |  | +3.0c |  | pending |
 | Dec 28 9:04PM | NHL | Los Angeles vs Vancouver | moneyline: Los Angeles | kalshi | $50k | -223 | ✅ novig,prophetx |  | +0.0c |  | W |
 | Dec 28 9:04PM | NBA | San Antonio vs Memphis | moneyline: San Antonio | kalshi | $39k | -178 | ✅ novig |  | +0.0c |  | pending |
-| Dec 28 8:44PM | NCAAF | East Carolina vs South Carolina: Spread | spread: NOT South Carolina wins by over 13.5 points | kalshi | $34k | +108 |  |  | -1.0c | yes | pending |
+| Dec 28 8:44PM | NCAAF | East Carolina vs South Carolina: Spread | spread: NOT South Carolina wins by over 13.5 points | kalshi | $34k | +108 |  |  | -2.0c | yes | pending |
 | Dec 28 8:33PM | NBA | Milwaukee vs Oklahoma City | moneyline: Oklahoma City | kalshi | $101k | -456 | ✅ novig |  | +3.0c | yes | pending |
 | Dec 28 8:03PM | NCAAF | Oklahoma St. vs Clemson: Spread | spread: Clemson wins by over 2.5 points | kalshi | $27k | -113 |  |  | +2.0c | yes | pending |
-| Dec 28 7:40PM | NBA | Los Angeles C vs Indiana | moneyline: Indiana | kalshi | $49k | -233 | ✅ novig |  | +1.0c | yes | pending |
+| Dec 28 7:40PM | NBA | Los Angeles C vs Indiana | moneyline: Indiana | kalshi | $49k | -233 | ✅ novig |  | +2.0c | yes | pending |
 | Dec 28 7:33PM | NBA | Minnesota Timberwolves @ Denver Nuggets | total: Under 229.5 (229.5) | novig | $32k | -100 |  | ❌ | +0.0c | yes | W |
 | Dec 28 7:33PM | NHL | Los Angeles vs Vancouver: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $42k | -122 | ✅ novig |  | +0.0c | yes | W |
 | Dec 28 6:50PM | NHL | Detroit vs Buffalo: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $36k | -117 | ✅ novig |  | +0.0c |  | L |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 26 8:21PM | NBA | Charlotte vs Miami | moneyline: Miami | kalshi | $64k | -376 | ✅ novig |  | +0.0c |  | L |
 | Dec 26 8:15PM | NHL | Vegas vs San Jose: Spread | spread: NOT Vegas wins by over 1.5 goals | kalshi | $30k | -163 |  |  | +0.0c |  | W |
 | Dec 26 8:05PM | NFL | Arizona Cardinals @ New Orleans Saints | moneyline: NO (0) | novig | $26k | -264 | ✅ kalshi,prophetx |  | +5.0c | yes | W |
-| Dec 26 8:05PM | NBA | Washington vs Cleveland | moneyline: Cleveland | kalshi | $72k | -488 | ✅ novig |  | -5.0c |  | W |
