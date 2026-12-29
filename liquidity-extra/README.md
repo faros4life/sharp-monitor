@@ -1,16 +1,16 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 29, 2:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 21.
+Updated Tue Dec 29, 3:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 20.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 892-472 (-11.49u flat) | rule met: 248-125
+**Record:** 893-472 (-11.30u flat) | rule met: 248-125
 
-**Fade (paper, betting against the print):** 472-892 (+6.42u flat, after fees)
+**Fade (paper, betting against the print):** 472-893 (+5.42u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 29 11:10AM | NCAAB | Virginia @ Clemson | moneyline: UVA (0) | novig | $37k | -525 |  |  | +0.5c |  | pending |
+| Dec 29 11:10AM | NCAAB | Virginia @ Clemson | moneyline: UVA (0) | novig | $37k | -525 |  |  | +0.5c |  | W |
 | Dec 29 10:40AM | NCAAB | Drake vs Indiana St. | moneyline: Drake | kalshi | $27k | -170 |  | ❌ | +1.0c | yes | pending |
 | Dec 29 10:20AM | NCAAB | Northern Iowa vs Belmont | moneyline: Belmont | kalshi | $29k | -245 |  |  | +0.0c | yes | pending |
 | Dec 29 10:20AM | NCAAB | Illinois St. vs Evansville | moneyline: Illinois St. | kalshi | $33k | -257 | ✅ prophetx |  | +1.0c | yes | pending |
@@ -24,7 +24,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 28 7:20PM | NCAAB | Virginia vs Clemson | moneyline: Virginia | kalshi | $34k | -456 |  |  | +2.0c |  | W |
 | Dec 28 12:50AM | NCAAB | West Florida vs Tarleton St. | moneyline: Tarleton St. | kalshi | $29k | -300 |  |  | +2.0c |  | W |
 | Dec 28 12:40AM | NCAAB | San Diego St. vs UCLA | moneyline: UCLA | kalshi | $174k | -426 |  |  | +0.0c |  | pending |
-| Dec 28 12:40AM | NCAAB | NC St. vs Miami (FL) | moneyline: Miami | kalshi | $159k | -488 |  |  | -4.0c |  | pending |
+| Dec 28 12:40AM | NCAAB | NC St. vs Miami (FL) | moneyline: Miami | kalshi | $159k | -488 |  |  | -3.0c |  | pending |
 | Dec 23 5:50PM | NCAAB | Marquette vs Butler: Point Total | total: Over 144.5 points | kalshi | $32k | -108 |  | ❌ | +0.0c |  | W |
 | Dec 23 12:20PM | NCAAB | NJIT vs Wagner | moneyline: Wagner | kalshi | $49k | -203 | ✅ novig | ✅ | +1.0c |  | W |
 | Dec 23 2:20AM | NCAAB | St. John's vs Seton Hall | moneyline: St. John's | kalshi | $26k | -335 |  |  | -2.0c |  | W |
