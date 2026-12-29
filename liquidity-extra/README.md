@@ -1,18 +1,19 @@
 # Liquidity alerts (paper)
 
-Updated Mon Dec 28, 10:10 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 14.
+Updated Mon Dec 28, 10:17 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 14.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 894-476 (-14.44u flat) | rule met: 249-126
+**Record:** 895-476 (-14.10u flat) | rule met: 249-126
 
-**Fade (paper, betting against the print):** 476-894 (+12.10u flat, after fees)
+**Fade (paper, betting against the print):** 476-895 (+11.10u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 28 10:17PM | NCAAB | Stonehill vs Dartmouth | moneyline: Dartmouth | kalshi | $144k | -317 |  |  | +0.0c |  | pending |
 | Dec 28 8:20PM | NCAAB | UIC vs Murray St.: Spread | spread: NOT Murray St. wins by over 12.5 points | kalshi | $25k | -117 |  |  | -2.0c |  | pending |
 | Dec 28 7:20PM | NCAAB | Virginia vs Clemson | moneyline: Virginia | kalshi | $34k | -456 |  |  | +1.0c |  | pending |
-| Dec 28 12:50AM | NCAAB | West Florida vs Tarleton St. | moneyline: Tarleton St. | kalshi | $29k | -300 |  |  | +2.0c |  | pending |
+| Dec 28 12:50AM | NCAAB | West Florida vs Tarleton St. | moneyline: Tarleton St. | kalshi | $29k | -300 |  |  | +2.0c |  | W |
 | Dec 28 12:40AM | NCAAB | San Diego St. vs UCLA | moneyline: UCLA | kalshi | $174k | -426 |  |  | +0.0c |  | pending |
 | Dec 28 12:40AM | NCAAB | NC St. vs Miami (FL) | moneyline: Miami | kalshi | $159k | -488 |  |  | +0.0c |  | pending |
 | Dec 23 5:50PM | NCAAB | Marquette vs Butler: Point Total | total: Over 144.5 points | kalshi | $32k | -108 |  | ❌ | +0.0c |  | W |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 13 8:30AM | NCAAB | Texas St. vs North Texas | moneyline: Texas St. | kalshi | $26k | -163 |  | ✅ | +1.0c |  | W |
 | Dec 13 8:20AM | NCAAB | UCLA vs Washington | moneyline: UCLA | kalshi | $48k | -426 | ✅ prophetx |  | +0.0c |  | W |
 | Dec 13 2:40AM | NCAAB | UCLA @ Washington | moneyline: UCLA (0) | novig | $27k | -413 | ✅ kalshi |  | +0.5c |  | W |
-| Dec 13 2:40AM | NCAAB | LSU @ Houston | moneyline: HOU (0) | novig | $29k | -545 | ✅ kalshi |  | +0.0c |  | L |
