@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 29, 10:10 AM ET. This run: 0 new, 0 not confirmed, 3 pending. Open alerts: 18.
+Updated Tue Dec 29, 10:20 AM ET. This run: 2 new, 1 not confirmed, 0 pending. Open alerts: 20.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 29 10:20AM | NCAAB | Northern Iowa vs Belmont | moneyline: Belmont | kalshi | $29k | -245 |  |  | +0.0c |  | pending |
+| Dec 29 10:20AM | NCAAB | Illinois St. vs Evansville | moneyline: Illinois St. | kalshi | $33k | -257 | ✅ prophetx |  | +0.0c |  | pending |
 | Dec 29 8:20AM | NCAAB | Iona vs Merrimack | moneyline: Merrimack | kalshi | $27k | -178 |  |  | +0.0c | yes | pending |
 | Dec 29 2:30AM | NCAAB | San Diego State @ UCLA | moneyline: UCLA (0) | novig | $28k | -426 |  |  | +0.0c | yes | pending |
 | Dec 29 2:30AM | NCAAB | Northwestern St. vs Stephen F. Austin | moneyline: Stephen F. Austin | kalshi | $27k | -285 |  |  | +1.0c | yes | pending |
@@ -208,5 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 13 3:40PM | NCAAB | Texas St. vs North Texas | moneyline: NOT Texas St. | kalshi | $52k | +163 |  | ❌ | +0.0c |  | L |
 | Dec 13 12:40PM | NCAAB | Radford vs Virginia Tech: Point Total | total: NOT Over 141.5 points | kalshi | $60k | -113 |  | ✅ | +0.0c |  | W |
 | Dec 13 12:30PM | NCAAB | Pepperdine vs Sacramento St. | moneyline: Pepperdine | kalshi | $51k | -163 |  | ❌ | +0.0c |  | W |
-| Dec 13 12:20PM | NCAAB | USC vs Texas Tech | moneyline: Texas Tech | kalshi | $51k | -233 | ✅ novig |  | +1.0c |  | L |
-| Dec 13 10:50AM | NCAAB | East Carolina vs Appalachian St. | moneyline: Appalachian St. | kalshi | $28k | -213 | ✅ novig | ❌ | +0.0c |  | W |
