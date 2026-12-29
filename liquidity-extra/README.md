@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 29, 6:00 PM ET. This run: 0 new, 1 not confirmed, 2 pending. Open alerts: 22.
+Updated Tue Dec 29, 6:10 PM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 23.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,12 +10,13 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 29 6:10PM | NCAAB | Denver vs Colorado: Spread | spread: Colorado wins by over 13.5 points | kalshi | $54k | -117 |  | ✅ | +0.0c |  | pending |
 | Dec 29 5:20PM | NCAAB | Quinnipiac vs Rider | moneyline: Quinnipiac | kalshi | $71k | -270 | ✅ novig,prophetx | ✅ | +0.0c |  | pending |
 | Dec 29 5:20PM | NCAAB | Fresno St. vs UC Irvine | moneyline: UC Irvine | kalshi | $131k | -567 | ✅ prophetx |  | +0.0c |  | pending |
 | Dec 29 5:20PM | NCAAB | Coppin St. vs UMBC | moneyline: UMBC | kalshi | $99k | -270 | ✅ novig |  | +0.0c |  | pending |
 | Dec 29 11:10AM | NCAAB | Virginia @ Clemson | moneyline: UVA (0) | novig | $37k | -525 |  |  | +0.5c |  | W |
 | Dec 29 10:40AM | NCAAB | Drake vs Indiana St. | moneyline: Drake | kalshi | $27k | -170 |  | ❌ | +1.0c | yes | pending |
-| Dec 29 10:20AM | NCAAB | Northern Iowa vs Belmont | moneyline: Belmont | kalshi | $29k | -245 |  |  | +0.0c | yes | pending |
+| Dec 29 10:20AM | NCAAB | Northern Iowa vs Belmont | moneyline: Belmont | kalshi | $29k | -245 |  |  | +1.0c | yes | pending |
 | Dec 29 10:20AM | NCAAB | Illinois St. vs Evansville | moneyline: Illinois St. | kalshi | $33k | -257 | ✅ prophetx |  | +1.0c | yes | pending |
 | Dec 29 8:20AM | NCAAB | Iona vs Merrimack | moneyline: Merrimack | kalshi | $27k | -178 |  |  | -2.0c | yes | pending |
 | Dec 29 2:30AM | NCAAB | San Diego State @ UCLA | moneyline: UCLA (0) | novig | $28k | -426 |  |  | +0.0c | yes | pending |
@@ -23,7 +24,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 29 12:40AM | NCAAB | Maine vs Brown | moneyline: Brown | kalshi | $151k | -456 |  |  | +0.0c |  | pending |
 | Dec 29 12:40AM | NCAAB | Columbia vs University at Albany | moneyline: Columbia vs University | kalshi | $127k | -270 |  |  | +1.0c |  | pending |
 | Dec 28 10:20PM | NCAAB | Stonehill vs Dartmouth | moneyline: Dartmouth | kalshi | $144k | -317 |  |  | -2.0c |  | L |
-| Dec 28 8:20PM | NCAAB | UIC vs Murray St.: Spread | spread: NOT Murray St. wins by over 12.5 points | kalshi | $25k | -117 |  |  | +1.0c |  | pending |
+| Dec 28 8:20PM | NCAAB | UIC vs Murray St.: Spread | spread: NOT Murray St. wins by over 12.5 points | kalshi | $25k | -117 |  |  | +0.0c |  | pending |
 | Dec 28 7:20PM | NCAAB | Virginia vs Clemson | moneyline: Virginia | kalshi | $34k | -456 |  |  | +2.0c |  | W |
 | Dec 28 12:50AM | NCAAB | West Florida vs Tarleton St. | moneyline: Tarleton St. | kalshi | $29k | -300 |  |  | +2.0c |  | W |
 | Dec 28 12:40AM | NCAAB | San Diego St. vs UCLA | moneyline: UCLA | kalshi | $174k | -426 |  |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 14 10:30AM | NCAAB | Queens University vs Sacred Heart: Spread | spread: NOT Queens University wins by over 7.5 points | kalshi | $38k | -122 |  |  | +1.0c |  | W |
 | Dec 14 9:30AM | NCAAB | Northwestern State @ UT Martin | moneyline: UTM (0) | novig | $26k | -413 |  |  | +0.0c |  | W |
 | Dec 14 9:30AM | NCAAB | Queens University @ Sacred Heart | moneyline: QUOC (0) | novig | $31k | -239 |  |  | +1.5c |  | W |
-| Dec 14 1:20AM | NCAAB | Northwestern St. vs Tennessee-Martin | moneyline: Tennessee | kalshi | $28k | -426 |  |  | -54.0c | yes | L |
