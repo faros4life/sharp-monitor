@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 30, 3:59 PM ET. This run: 3 new, 1 not confirmed, 0 pending. Open alerts: 53.
+Updated Wed Dec 30, 4:03 PM ET. This run: 3 new, 1 not confirmed, 0 pending. Open alerts: 53.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,15 +10,15 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 30 3:59PM | NHL | Seattle Kraken at Vancouver Canucks | moneyline: Seattle Kraken | prophetx | $26k | -109 | ✅ kalshi,novig |  | +0.0c |  | pending |
-| Dec 30 3:59PM | NHL | Seattle Kraken @ Vancouver Canucks | moneyline: SEA (0) | novig | $28k | -108 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
-| Dec 30 3:59PM | NCAAF | USC vs Ole Miss | moneyline: Ole Miss | kalshi | $355k | -156 | ✅ novig |  | +0.0c |  | pending |
+| Dec 30 4:03PM | NHL | Seattle Kraken at Vancouver Canucks | moneyline: Seattle Kraken | prophetx | $26k | -110 | ✅ kalshi,novig |  | +0.0c |  | pending |
+| Dec 30 4:03PM | NHL | Seattle Kraken @ Vancouver Canucks | moneyline: SEA (0) | novig | $28k | -111 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
+| Dec 30 4:03PM | NCAAF | USC vs Ole Miss | moneyline: Ole Miss | kalshi | $355k | -156 | ✅ novig |  | +0.0c |  | pending |
 | Dec 30 3:20PM | NHL | Washington vs New York I: Spread | spread: NOT Washington wins by over 1.5 goals | kalshi | $27k | -194 | ✅ novig |  | -1.0c |  | pending |
 | Dec 30 3:20PM | NBA | Boston vs Chicago: Spread | spread: NOT Boston wins by over 12.5 points | kalshi | $26k | -100 | ✅ novig | ❌ | +0.0c | yes | pending |
 | Dec 30 3:20PM | NHL | Washington vs New York I | moneyline: Washington | kalshi | $104k | -138 | ✅ novig,prophetx |  | +0.0c | yes | pending |
 | Dec 30 3:10PM | NCAAF | Florida vs Nebraska | moneyline: Florida | kalshi | $156k | -122 | ✅ novig |  | +1.0c |  | pending |
 | Dec 30 2:53PM | NHL | Seattle vs Vancouver | moneyline: Seattle | kalshi | $65k | -104 | ✅ prophetx |  | +1.0c | yes | pending |
-| Dec 30 2:18PM | NHL | Buffalo Sabres @ Florida Panthers | moneyline: FLA (0) | novig | $118k | -174 | ✅ kalshi,prophetx |  | +1.0c | yes | pending |
+| Dec 30 2:18PM | NHL | Buffalo Sabres @ Florida Panthers | moneyline: FLA (0) | novig | $118k | -174 | ✅ kalshi,prophetx |  | +0.5c | yes | pending |
 | Dec 30 1:50PM | NHL | Edmonton Oilers at Boston Bruins | moneyline: Edmonton Oilers | prophetx | $28k | -128 | ✅ kalshi,novig |  | +0.4c |  | pending |
 | Dec 30 1:50PM | NHL | Buffalo vs Florida: Spread | spread: NOT Florida wins by over 1.5 goals | kalshi | $51k | -150 | ✅ novig |  | +0.0c |  | pending |
 | Dec 30 1:12PM | NHL | Seattle vs Vancouver: Total Goals | total: Over 6.5 goals scored | kalshi | $29k | -100 | ✅ novig |  | +0.0c | yes | pending |
