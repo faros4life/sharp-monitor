@@ -1,26 +1,27 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 30, 4:00 PM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 34.
+Updated Wed Dec 30, 4:10 PM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 33.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 891-475 (-16.45u flat) | rule met: 248-126
+**Record:** 892-476 (-17.27u flat) | rule met: 248-127
 
-**Fade (paper, betting against the print):** 475-891 (+13.48u flat, after fees)
+**Fade (paper, betting against the print):** 476-892 (+13.53u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 30 4:10PM | NCAAB | St. John's vs Providence | moneyline: St. John's | kalshi | $30k | -156 | ✅ prophetx |  | +0.0c |  | pending |
 | Dec 30 3:40PM | NCAAB | Seton Hall vs DePaul: Spread | spread: NOT DePaul wins by over 5.5 points | kalshi | $41k | -108 | ✅ novig |  | +0.0c |  | pending |
 | Dec 30 3:30PM | NCAAB | Colorado State @ Wisconsin | moneyline: WIS (0) | novig | $30k | -545 | ✅ kalshi |  | +0.0c |  | pending |
-| Dec 30 3:30PM | NCAAB | Tennessee Tech @ Wofford | moneyline: TNTC (0) | novig | $25k | -456 |  | ❌ | -0.5c |  | pending |
+| Dec 30 3:30PM | NCAAB | Tennessee Tech @ Wofford | moneyline: TNTC (0) | novig | $25k | -456 |  | ❌ | +0.0c |  | pending |
 | Dec 30 3:20PM | NCAAB | Seton Hall vs DePaul: Point Total | total: NOT Over 129.5 points | kalshi | $26k | -108 |  |  | +0.0c |  | pending |
 | Dec 30 2:50PM | NCAAB | Lindenwood vs SIU Edwardsville | moneyline: SIU Edwardsville | kalshi | $26k | -233 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 30 11:50AM | NCAAB | VCU vs St. Bonaventure | moneyline: VCU | kalshi | $28k | -245 | ✅ novig |  | +0.0c | yes | pending |
-| Dec 30 11:30AM | NCAAB | Temple vs Rice | moneyline: Temple | kalshi | $29k | -113 | ✅ novig |  | +0.0c |  | pending |
+| Dec 30 11:30AM | NCAAB | Temple vs Rice | moneyline: Temple | kalshi | $29k | -113 | ✅ novig |  | +0.0c |  | L |
 | Dec 30 10:41AM | NCAAB | Milwaukee vs Detroit Mercy | moneyline: Milwaukee | kalshi | $33k | -138 |  | ❌ | +1.0c |  | pending |
 | Dec 30 9:40AM | NCAAB | Tennessee Tech vs Wofford | moneyline: Tennessee Tech | kalshi | $27k | -567 |  | ✅ | -2.0c |  | pending |
 | Dec 30 9:40AM | NCAAB | Chattanooga vs Western Carolina | moneyline: Western Carolina | kalshi | $32k | -138 |  |  | +1.0c |  | W |
-| Dec 30 9:31AM | NCAAB | Stetson @ Little Rock | moneyline: LR (0) | novig | $30k | -344 | ✅ kalshi |  | -1.0c | yes | pending |
+| Dec 30 9:31AM | NCAAB | Stetson @ Little Rock | moneyline: LR (0) | novig | $30k | -344 | ✅ kalshi |  | -1.5c | yes | pending |
 | Dec 30 9:31AM | NCAAB | La Salle @ Dayton | moneyline: DAY (0) | novig | $31k | -525 | ✅ kalshi |  | -1.0c |  | pending |
 | Dec 30 9:31AM | NCAAB | Richmond @ George Mason | moneyline: George Mason (0) | novig | $34k | -365 | ✅ kalshi,prophetx |  | +0.5c |  | pending |
 | Dec 30 9:31AM | NCAAB | Boston University @ Loyola Maryland | moneyline: BU (0) | novig | $26k | -545 | ✅ kalshi |  | -2.5c |  | pending |
@@ -32,7 +33,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 30 8:30AM | NCAAB | California vs North Carolina | moneyline: North Carolina | kalshi | $40k | -213 |  |  | -1.0c |  | pending |
 | Dec 30 1:50AM | NCAAB | Rhode Island vs Saint Joseph's | moneyline: Saint Joseph's | kalshi | $29k | -257 |  |  | -1.0c |  | pending |
 | Dec 30 1:40AM | NCAAB | Stanford vs Notre Dame | moneyline: Notre Dame | kalshi | $38k | -233 |  |  | +1.0c |  | W |
-| Dec 30 1:30AM | NCAAB | Boston University vs Loyola Maryland | moneyline: Boston University | kalshi | $30k | -567 |  |  | -3.0c |  | pending |
+| Dec 30 1:30AM | NCAAB | Boston University vs Loyola Maryland | moneyline: Boston University | kalshi | $30k | -567 |  |  | -3.0c |  | W |
 | Dec 30 1:00AM | NCAAB | Morehead St. vs Tennessee-Martin | moneyline: Tennessee | kalshi | $26k | -488 |  |  | +0.0c |  | pending |
 | Dec 30 12:50AM | NCAAB | Saint Louis vs Fordham | moneyline: Saint Louis | kalshi | $27k | -223 |  |  | -2.0c |  | pending |
 | Dec 29 10:20PM | NCAAB | La Salle vs Dayton | moneyline: Dayton | kalshi | $51k | -488 |  |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 16 2:30AM | NCAAB | South Alabama vs Arkansas St. | moneyline: Arkansas St. | kalshi | $27k | -270 |  |  | +2.0c |  | W |
 | Dec 16 2:30AM | NCAAB | UNC Asheville vs Queens University | moneyline: Queens University | kalshi | $25k | -400 |  |  | -4.0c |  | W |
 | Dec 16 2:30AM | NCAAB | San Francisco vs Texas St. | moneyline: Texas St. | kalshi | $30k | -376 |  |  | +0.0c |  | L |
-| Dec 16 2:30AM | NCAAB | Portland vs Utah | moneyline: Utah | kalshi | $33k | -567 |  |  | +1.0c | yes | W |
