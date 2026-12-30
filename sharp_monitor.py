@@ -1066,7 +1066,7 @@ def espn_scoreboard(sport, day, extra=None):
         for ev in data.get("events", []):
             comp = (ev.get("competitions") or [{}])[0]
             ty = (comp.get("status") or ev.get("status") or {}).get("type", {})
-            g = {"done": bool(ty.get("completed")),
+            g = {"done": bool(ty.get("completed")), "start": ev.get("date"),
                  "so": "so" in str(ty.get("shortDetail", "")).lower().split("/")}
             for c in comp.get("competitors", []):
                 t = c.get("team", {})

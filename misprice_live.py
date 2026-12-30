@@ -81,9 +81,9 @@ def tag(a):
 # Dec 30 (Peter: "Let's fix it and move it to bot"): BM1's NFL totals are a second SIGNAL for this bot, not a second bot - same
 # switches, order path, one-game rule, 10 plays / $2,600 a day and loss pause ("Share them"). Different for BM1 only:
 #   price  the exchange's own number and price at the alert, whatever the edge (Peter: "Exchange price at the alert")
-#   size   $100 a play ("$100 for the first 30"): BM1_RISK / UNIT of the unit. It does not grow by itself.
+#   size   $200 a play (Dec 30, Peter: "Make it 200"; was $100): BM1_RISK / UNIT of the unit. It does not grow by itself.
 #   pulls  the resting bid is pulled when Pinnacle has moved a full point against us since the first look, not at a 2% edge
-BM1_RISK, BM1_SLIP = 100.0, 0.01
+BM1_RISK, BM1_SLIP = 200.0, 0.01
 BM1_ON = (os.environ.get("EXEC_BM1_BOT") or "off").strip().lower() == "on"
 
 
@@ -371,7 +371,8 @@ def held(a, mids, positions, notes, ours=0):
     q = sum(int(x.get("qty") or 0) for x in positions if x.get("marketId") in mids or same_game(x.get("game"), a))
     if q > ours + 1:
         return "you already have a Novig bet on this game"
-    if any(same_game(n.get("game"), a) and n.get("source") != LANE for n in notes if isinstance(n, dict)):
+    import manual_over               # Dec 30 (Peter): a game that is over never blocks a new play
+    if any(same_game(n.get("game"), a) and n.get("source") != LANE and not manual_over.over(n) for n in notes if isinstance(n, dict)):
         return "you already logged a bet on this game"
     return None
 

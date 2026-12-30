@@ -942,7 +942,9 @@ def read_manual(M):
             if _sent_iso:
                 d = dict(d, _sent=_sent_iso)   # inert for _apply_manual; read by tracker_build
             notes.append(d)
-            _apply_manual(d, MANUAL_HELD)
+    import manual_over                             # Dec 30 (Peter): a game that is over never blocks a new play
+    for d in manual_over.live_notes(notes):
+        _apply_manual(d, MANUAL_HELD)
     _mirror_manual(notes, partial)
     _mirror_manual_board(M)
     # Nov 12 (Peter): the caller must be able to tell a fully-read window from a gap. `partial` is
@@ -985,10 +987,12 @@ def manual_holds(M):
         if registry.enabled() and registry.manual_complete():
             stored = registry.manual_notes()
             if stored is not None:                 # None = unreadable, NEVER an empty window
-                for n in stored:
+                import manual_over                 # Dec 30 (Peter): a game that is over never blocks a new play
+                live = manual_over.live_notes(stored)
+                for n in live:
                     _apply_manual(n, MANUAL_HELD)
                 MANUAL.update(ok=True, src="store")
-                LOG.append(f"manual holds: store ({len(stored)} notes, {len(MANUAL_HELD)} keys)")
+                LOG.append(f"manual holds: store ({len(stored)} notes, {len(MANUAL_HELD)} keys, {len(stored) - len(live)} on finished games)")
                 return True
     except Exception as ex:
         LOG.append(f"manual holds: store unusable ({str(ex)[:40]}) - falling back to Gmail")

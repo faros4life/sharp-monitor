@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """BM1 AT THE EXCHANGES' OWN NUMBER (Dec 30, 2026). Peter: "Let's fix it and move it to bot"; "Exchange price at the alert";
-"Let's see the data make the smartest play"; "$100 for the first 30"; "Share them" (daily limits with the MISPRICE bot).
+"Let's see the data make the smartest play"; "Make it 200" (a play; was $100); "Share them" (daily limits with the MISPRICE bot).
 
 A BM1 trigger (board_move.py, rules unchanged) is a Hard Rock number. The exchanges are often on another main number, and the
 old bot rule - Hard Rock's exact number or nothing - passed on most plays. The moment BM1 flags, the watcher calls signal():

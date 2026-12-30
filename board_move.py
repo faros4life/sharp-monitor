@@ -648,8 +648,9 @@ def manual_holds():
         notes = registry.manual_notes()
         if notes is None:
             return None
+        import manual_over           # Dec 30 (Peter): a game that is over never blocks a new play
         held = {}
-        for n in notes:
+        for n in manual_over.live_notes(notes):
             d = n if isinstance(n, dict) else None
             if d is None:
                 try:

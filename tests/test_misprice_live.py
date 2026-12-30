@@ -287,7 +287,7 @@ ok("ten plays fit under the day's risk limit", m.MAX_PLAYS * m.UNIT <= m.DAILY_R
 src = {p for p in os.listdir(".") if p.endswith(".py") and not p.startswith("test_") and p != "book_live.py" and "novig_place(" in open(p, encoding="utf-8").read()}
 print("callers of novig_place:", sorted(src))
 print("sample messages:\n" + "\n---\n".join(MSG[-2:])); print(f"{f} failed"); 
-# 9 BM1 (Dec 30): NFL totals at the exchange's own number, $100, shared limits, own switch
+# 9 BM1 (Dec 30): NFL totals at the exchange's own number, $200, shared limits, own switch
 import bm1_signal as bs
 NG = "Green Bay Packers @ Chicago Bears"
 def flag(side="UNDER", line=44.0, lg="NFL", mk="total", h=6):
@@ -305,13 +305,13 @@ def base():
     global NOW
     NOW = datetime.now(timezone.utc).replace(microsecond=0); reset(); EDGE["v"] = -.01; m.BM1_ON = True
 base(); s0 = fire(evt(nv=[("Under", 43.5, -108)])); BOOK[43.5] = [(.52, 40)]; run([])
-ok("BM1 bot: $100 at the alert price, under a 2% edge, rests to T-30", len(SENT) == 1 and W["woke"] == 1 and near(int(SENT[0]["qty"]) * float(SENT[0]["price"]) / 100, 100, 1.5) and SENT[0]["price"] == "0.520" and int(SENT[0]["ttl_ms"]) > 3e6 and MSG[0].startswith("[BM1] BOT HAS IT") and "Risk $100" in MSG[0], (SENT, MSG))
-later(5); run([]); ok("BM1 bot: part fill told against the $100", "[BM1] FILLED $40" in MSG[1] and "60% of the bet is still open" in MSG[1] and len(SENT) == 1, MSG)
+ok("BM1 bot: $200 at the alert price, under a 2% edge, rests to T-30", len(SENT) == 1 and W["woke"] == 1 and near(int(SENT[0]["qty"]) * float(SENT[0]["price"]) / 100, 200, 1.5) and SENT[0]["price"] == "0.520" and int(SENT[0]["ttl_ms"]) > 3e6 and MSG[0].startswith("[BM1] BOT HAS IT") and "Risk $200" in MSG[0], (SENT, MSG))
+later(5); run([]); ok("BM1 bot: part fill told against the $200", "[BM1] FILLED $40" in MSG[1] and "80% of the bet is still open" in MSG[1] and len(SENT) == 1, MSG)
 EDGE["v"] = -.015; run([]); ok("BM1: a small Pinnacle move leaves the bid up", not CANC)
 EDGE["v"] = -.03; run([]); ok("BM1: a full point against us pulls it", len(CANC) == 1 and "Pinnacle moved against it" in MSG[-1], (CANC, MSG))
 later(5); run([]); ok("BM1: and nothing goes back up", len(SENT) == 1)
 base(); fire(evt(nv=[("Under", 43.5, -108)])); BOOK[43.5] = [(.52, 9999)]; run([]); later(5); run([]); n = len(SENT)
-ok("BM1: full bet is $100, never more", n == 1 and "That is the full bet" in MSG[-1] and P()[0]["state"] == "filled", (SENT, MSG))
+ok("BM1: full bet is $200, never more", n == 1 and near(int(SENT[0]["qty"]) * .52 / 100, 200, 1.5) and "That is the full bet" in MSG[-1] and P()[0]["state"] == "filled", (SENT, MSG))
 run([al("Under 44 (-108)", -108, game=NG, sport="NFL")]); ok("one bet per game across both signals", len(SENT) == 1 and "BOT DID NOT BET" in MSG[-1], MSG)
 base(); m.BM1_ON = False; fire(evt(nv=[("Under", 43.5, -108)])); BOOK[43.5] = [(.52, 9999)]; run([]); run([])
 ok("BM1 switch off: one Telegram to play it by hand, no order", not SENT and len(MSG) == 1 and MSG[0].startswith("[BM1] PLAY MANUAL") and "Under 43.5 on Novig" in MSG[0] and "(-108)" in MSG[0], MSG)
@@ -336,5 +336,10 @@ base(); fire(evt(px=[("Under", 43.5, -108)])); BOOK[43.5] = []; run([]); c_ = 1 
 ok("a ProphetX price rests on Novig at the same total cost, no fee taken off the bid", c_ - .005 - 1e-6 <= p_ <= c_ + .003, (p_, c_))
 base(); fire(evt(nv=[("Under", 43.5, -108)])); BOOK[43.5] = [(.52, 40)]; run([])
 ok("a Novig price: takes what is there, the balance rests at that price with no fee off it", len(SENT) == 1 and SENT[0]["price"] == "0.520" and SENT[0]["tif"] == "GTT", SENT)
+import manual_over as mo
+base(); fire(evt(nv=[("Under", 43.5, -108)])); BOOK[43.5] = [(.52, 9999)]; DB["reg"]["manual"] = [{"game": NG, "bet": "Over 41 (-110)", "sport": "NFL", "_sent": m.iso(NOW)}]
+o_ = mo.over; mo.over = lambda n, now=None: True; run([]); ok("a hand-logged bet on a FINISHED game does not block", len(SENT) == 1 and "BOT HAS IT" in MSG[0], MSG)
+base(); fire(evt(nv=[("Under", 43.5, -108)])); BOOK[43.5] = [(.52, 9999)]; DB["reg"]["manual"] = [{"game": NG, "bet": "Over 41 (-110)", "sport": "NFL", "_sent": m.iso(NOW)}]
+mo.over = lambda n, now=None: False; run([]); ok("a bet still open does", not SENT and "you already logged a bet on this game" in MSG[0], MSG); mo.over = o_
 ok("the watcher never stops for this", bs.record(flag(), NOW, lambda p, q: 1 / 0, "s") is None)
 sys.exit(1 if f else 0)
