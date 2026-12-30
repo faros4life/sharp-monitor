@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 30, 9:31 AM ET. This run: 6 new, 0 not confirmed, 3 pending. Open alerts: 26.
+Updated Wed Dec 30, 9:40 AM ET. This run: 2 new, 0 not confirmed, 1 pending. Open alerts: 28.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 30 9:40AM | NCAAB | Tennessee Tech vs Wofford | moneyline: Tennessee Tech | kalshi | $27k | -567 |  | ✅ | +0.0c |  | pending |
+| Dec 30 9:40AM | NCAAB | Chattanooga vs Western Carolina | moneyline: Western Carolina | kalshi | $32k | -138 |  |  | +0.0c |  | pending |
 | Dec 30 9:31AM | NCAAB | Stetson @ Little Rock | moneyline: LR (0) | novig | $30k | -344 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 30 9:31AM | NCAAB | La Salle @ Dayton | moneyline: DAY (0) | novig | $31k | -525 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 30 9:31AM | NCAAB | Richmond @ George Mason | moneyline: George Mason (0) | novig | $34k | -365 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
@@ -18,7 +20,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 30 9:31AM | NCAAB | The Citadel vs UNC Greensboro | moneyline: UNC Greensboro | kalshi | $34k | -270 |  |  | +0.0c |  | pending |
 | Dec 30 8:30AM | NCAAB | Tulane vs UAB | moneyline: UAB | kalshi | $27k | -186 |  |  | +0.0c | yes | pending |
 | Dec 30 8:30AM | NCAAB | Richmond vs George Mason | moneyline: George Mason | kalshi | $30k | -355 | ✅ novig |  | +0.0c |  | pending |
-| Dec 30 8:30AM | NCAAB | Furman vs VMI | moneyline: Furman | kalshi | $41k | -245 |  |  | +0.0c | yes | pending |
+| Dec 30 8:30AM | NCAAB | Furman vs VMI | moneyline: Furman | kalshi | $41k | -245 |  |  | -1.0c | yes | pending |
 | Dec 30 8:30AM | NCAAB | California vs North Carolina | moneyline: North Carolina | kalshi | $40k | -213 |  |  | +0.0c |  | pending |
 | Dec 30 1:50AM | NCAAB | Rhode Island vs Saint Joseph's | moneyline: Saint Joseph's | kalshi | $29k | -257 |  |  | +1.0c |  | pending |
 | Dec 30 1:40AM | NCAAB | Stanford vs Notre Dame | moneyline: Notre Dame | kalshi | $38k | -233 |  |  | -1.0c |  | pending |
@@ -208,5 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 15 7:20PM | NCAAB | Florida A&M vs Saint Louis: Point Total | total: Over 158.5 points | kalshi | $30k | -108 |  |  | +1.0c |  | L |
 | Dec 15 6:50PM | NCAAB | Campbell vs Duke: Spread | spread: NOT Duke wins by over 32.5 points | kalshi | $29k | -127 |  | ✅ | +0.0c |  | W |
 | Dec 15 6:20PM | NCAAB | Campbell vs Duke: Point Total | total: NOT Over 150.5 points | kalshi | $29k | -113 |  |  | +1.0c |  | W |
-| Dec 15 6:10PM | NCAAB | North Carolina @ North Carolina State | moneyline: NCSU (0) | novig | $25k | -122 |  | ❌ | -0.5c | yes | W |
-| Dec 15 6:10PM | NCAAB | NC St. vs North Carolina | moneyline: NC St. | kalshi | $65k | -122 | ✅ prophetx | ✅ | +0.0c | yes | L |
