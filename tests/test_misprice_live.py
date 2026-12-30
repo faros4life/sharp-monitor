@@ -341,5 +341,7 @@ base(); fire(evt(nv=[("Under", 43.5, -108)])); BOOK[43.5] = [(.52, 9999)]; DB["r
 o_ = mo.over; mo.over = lambda n, now=None: True; run([]); ok("a hand-logged bet on a FINISHED game does not block", len(SENT) == 1 and "BOT HAS IT" in MSG[0], MSG)
 base(); fire(evt(nv=[("Under", 43.5, -108)])); BOOK[43.5] = [(.52, 9999)]; DB["reg"]["manual"] = [{"game": NG, "bet": "Over 41 (-110)", "sport": "NFL", "_sent": m.iso(NOW)}]
 mo.over = lambda n, now=None: False; run([]); ok("a bet still open does", not SENT and "you already logged a bet on this game" in MSG[0], MSG); mo.over = o_
+Y = lambda n: open(f".github/workflows/{n}.yml").read()
+ok("one BM1 switch: EXEC_BM1_LIVE runs this bot, the old lane can never read it on", "EXEC_BM1_BOT: ${{ vars.EXEC_BM1_LIVE || 'off' }}" in Y("misprice-live") and all("vars.EXEC_BM1_LIVE" not in Y(n) for n in ("executor-dry-run", "board-move")))
 ok("the watcher never stops for this", bs.record(flag(), NOW, lambda p, q: 1 / 0, "s") is None)
 sys.exit(1 if f else 0)

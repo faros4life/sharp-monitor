@@ -41,7 +41,7 @@ jobs:
           REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
           TRACKER_PASSPHRASE: ${{ secrets.TRACKER_PASSPHRASE }}   # Dec 10: the 30-play ROI warning reads actual stakes (decrypted in the job only)
           BM_LIVE: ${{ vars.BM_LIVE }}
-          EXEC_BM1_LIVE: ${{ vars.EXEC_BM1_LIVE || 'on' }}   # Dec 7 7:25 AM (Peter: "I didn't want this off. I want it in"): the bot bets triggers at fair or better; Hard Rock-only stays a manual push
+          EXEC_BM1_LIVE: 'off'   # Dec 30: no hand-off to the old executor lane; bm1_signal.py hands plays to misprice-live.yml.   # Dec 7 7:25 AM (Peter: "I didn't want this off. I want it in"): the bot bets triggers at fair or better; Hard Rock-only stays a manual push
           BM_MINUTES: ${{ inputs.minutes || '330' }}
           BM_PHASE: ${{ inputs.phase || 'watch' }}
           BM_ANY_HOUR: ${{ inputs.any_hour || '1' }}   # Dec 8 (Peter): 24/7 - scheduled and hand-off runs have no input, so the default applies

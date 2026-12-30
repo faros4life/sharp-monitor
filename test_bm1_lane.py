@@ -112,9 +112,9 @@ ex.BM1.update(risk=0.0, keys=set(), known=False)
 
 # 5 wiring in the executor
 ok("Dec 14: BM1 totals 300 to win, NHL moneylines 100", ex.BM1_UNIT == 300.0 and ex.unit_for("bm1") == 300.0 and ex.BM1_NHL_ML_UNIT == 100.0)
-ok("ON by Peter's ruling (Dec 6 11:50; again Dec 7 7:25 AM 'I want it in') in both workflows",
-   "EXEC_BM1_LIVE: ${{ vars.EXEC_BM1_LIVE || 'on' }}" in open(".github/workflows/executor-dry-run.yml").read()
-   and "EXEC_BM1_LIVE: ${{ vars.EXEC_BM1_LIVE || 'on' }}" in open(".github/workflows/board-move.yml").read())
+ok("Dec 30: the old lane is retired - off in both workflows; BM1 runs in misprice-live.yml",
+   "EXEC_BM1_LIVE: 'off'" in open(".github/workflows/executor-dry-run.yml").read()
+   and "EXEC_BM1_LIVE: 'off'" in open(".github/workflows/board-move.yml").read())
 ok("the code default is still OFF (a run without the workflow places nothing)",
    'BM1_LIVE = (os.environ.get("EXEC_BM1_LIVE") or "off")' in SRC)
 ok("cap 10 and risk 2500 by default", ex.BM1_MAX_PLAYS == 10 and ex.BM1_DAILY_RISK == 2500.0)
@@ -139,7 +139,7 @@ ok("rest: BM1 skips every book but Novig inside the venue loop",
 
 # 6 the watcher hand-off
 ok("watcher reads the bot switch", 'BOT = (os.environ.get("EXEC_BM1_LIVE")' in BSRC
-   and "EXEC_BM1_LIVE: ${{ vars.EXEC_BM1_LIVE || 'on' }}" in open(".github/workflows/board-move.yml").read())
+   and "EXEC_BM1_LIVE: 'off'" in open(".github/workflows/board-move.yml").read())
 k = BSRC.index("elif BOT:")
 ok("bot hand-off comes after the holds and before the manual alert path",
    BSRC.index('row["status"] = "held_other_side"') < k < BSRC.index("elif not LIVE:") < BSRC.index("push(row)\n"))
