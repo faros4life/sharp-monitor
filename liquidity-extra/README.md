@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 30, 3:40 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 35.
+Updated Wed Dec 30, 3:50 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 35.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -12,8 +12,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 30 3:40PM | NCAAB | Seton Hall vs DePaul: Spread | spread: NOT DePaul wins by over 5.5 points | kalshi | $41k | -108 | ✅ novig |  | +0.0c |  | pending |
 | Dec 30 3:30PM | NCAAB | Colorado State @ Wisconsin | moneyline: WIS (0) | novig | $30k | -545 | ✅ kalshi |  | +0.0c |  | pending |
-| Dec 30 3:30PM | NCAAB | Tennessee Tech @ Wofford | moneyline: TNTC (0) | novig | $25k | -456 |  | ❌ | +0.0c |  | pending |
-| Dec 30 3:20PM | NCAAB | Seton Hall vs DePaul: Point Total | total: NOT Over 129.5 points | kalshi | $26k | -108 |  |  | -1.0c |  | pending |
+| Dec 30 3:30PM | NCAAB | Tennessee Tech @ Wofford | moneyline: TNTC (0) | novig | $25k | -456 |  | ❌ | -0.5c |  | pending |
+| Dec 30 3:20PM | NCAAB | Seton Hall vs DePaul: Point Total | total: NOT Over 129.5 points | kalshi | $26k | -108 |  |  | +0.0c |  | pending |
 | Dec 30 2:50PM | NCAAB | Lindenwood vs SIU Edwardsville | moneyline: SIU Edwardsville | kalshi | $26k | -233 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 30 11:50AM | NCAAB | VCU vs St. Bonaventure | moneyline: VCU | kalshi | $28k | -245 | ✅ novig |  | -1.0c | yes | pending |
 | Dec 30 11:30AM | NCAAB | Temple vs Rice | moneyline: Temple | kalshi | $29k | -113 | ✅ novig |  | +0.0c |  | pending |
