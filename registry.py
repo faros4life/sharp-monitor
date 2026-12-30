@@ -34,6 +34,7 @@ SAFETY. Nothing here can place or price a bet. It is a store.
 import base64
 import json
 import os
+import random
 import time
 import urllib.error
 import urllib.request
@@ -287,24 +288,33 @@ def _commit(merge, tries=4):
 
 
 
-def put_json(path, obj, message="health update", tries=3):
+def put_json(path, obj, message="health update", tries=6):
     """Dec 10 (Peter, lane health): write ONE small JSON document at `path` in the registry repo (overwrite), e.g. the
     BM1 watcher's 5-minute window and the lane-health heartbeat. Never the order registry itself (PATH is refused) -
-    those writes keep their own merge and reservation rules. True only when GitHub confirms the write."""
+    those writes keep their own merge and reservation rules. True only when GitHub confirms the write.
+    Dec 29 (Peter: "Yes"): over 100 saves an hour share this repo and three back-to-back tries lost the race 25-30 times a
+    day. It now waits between tries (random, so two jobs do not collide again; about 13 seconds at most in all) and a save
+    that still fails prints the HTTP codes it got - codes only, never content."""
     if not enabled() or not path or path == PATH:
         return False
     url = f"{API}/repos/{REPO}/contents/{path}"
     content = base64.b64encode(json.dumps(obj, separators=(",", ":"), sort_keys=True).encode()).decode()
-    for _ in range(tries):
+    codes = []
+    for n in range(tries):
+        if n:
+            time.sleep(min(0.5 * 2 ** (n - 1), 4) * random.uniform(0.5, 1.0))
         st, r = _call("GET", url)
         sha = r.get("sha") if st == 200 and isinstance(r, dict) else None
         if st not in (200, 404):
+            codes.append(f"read {st}")
             continue
         body = {"message": message, "branch": os.environ.get("REGISTRY_BRANCH") or "main", "content": content,
                 **({"sha": sha} if sha else {})}
         st2, _ = _call("PUT", url, body)
         if st2 in (200, 201):
             return True
+        codes.append(f"write {st2}")
+    print(f"registry save failed after {tries} tries: {', '.join(codes)}", flush=True)
     return False
 
 
