@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 29, 11:45 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 48.
+Updated Tue Dec 29, 11:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 46.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 2984-2248 (+3.85u flat) | rule met: 1888-1332
+**Record:** 2985-2249 (+3.35u flat) | rule met: 1889-1333
 
-**Fade (paper, betting against the print):** 2248-2984 (-236.02u flat, after fees)
+**Fade (paper, betting against the print):** 2249-2985 (-235.83u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -21,7 +21,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 29 7:25PM | NBA | New Orleans vs Detroit | moneyline: Detroit | kalshi | $63k | -335 | ✅ novig |  | +1.0c | yes | pending |
 | Dec 29 7:00PM | NCAAF | Houston @ Oregon | spread: ORE -6.5 (-6.5) | novig | $32k | -102 | ✅ kalshi | ✅ | +2.0c | yes | pending |
 | Dec 29 6:46PM | NBA | Chicago Bulls at Atlanta Hawks | spread: Chicago Bulls +6 (+6) | prophetx | $30k | -107 |  | ❌ | +0.0c |  | W |
-| Dec 29 6:36PM | NHL | St. Louis vs Colorado: Spread | spread: NOT Colorado wins by over 1.5 goals | kalshi | $52k | -133 | ✅ novig |  | +0.0c |  | pending |
+| Dec 29 6:36PM | NHL | St. Louis vs Colorado: Spread | spread: NOT Colorado wins by over 1.5 goals | kalshi | $52k | -133 | ✅ novig |  | +0.0c |  | L |
 | Dec 29 6:25PM | NBA | Milwaukee Bucks @ Oklahoma City Thunder | spread: OKC -12.5 (-12.5) | novig | $27k | -102 | ✅ kalshi | ✅ | +0.5c | yes | L |
 | Dec 29 6:25PM | NBA | Milwaukee vs Oklahoma City: Spread | spread: Oklahoma City wins by over 12.5 points | kalshi | $30k | -104 | ✅ novig | ✅ | -3.0c | yes | L |
 | Dec 29 5:55PM | NBA | Orlando vs Charlotte: Total Points | total: Over 203.5 points | kalshi | $42k | -113 |  | ✅ | -1.0c | yes | L |
@@ -44,7 +44,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 29 3:17PM | NBA | Orlando Magic at Charlotte Hornets | moneyline: Orlando Magic | prophetx | $28k | +103 | ✅ kalshi,novig |  | +0.5c |  | L |
 | Dec 29 3:17PM | NHL | New Jersey Devils @ Utah Mammoth | moneyline: UTA (0) | novig | $30k | -115 | ✅ kalshi,prophetx |  | -0.5c | yes | pending |
 | Dec 29 3:17PM | NCAAF | Penn St. vs Kentucky: Spread | spread: NOT Kentucky wins by over 3.5 points | kalshi | $25k | -104 | ✅ novig |  | +10.0c | yes | pending |
-| Dec 29 3:01PM | NHL | St. Louis vs Colorado | moneyline: Colorado | kalshi | $36k | -194 | ✅ novig |  | +1.0c | yes | pending |
+| Dec 29 3:01PM | NHL | St. Louis vs Colorado | moneyline: Colorado | kalshi | $36k | -194 | ✅ novig |  | +1.0c | yes | W |
 | Dec 29 2:51PM | NHL | Philadelphia vs Seattle: Spread | spread: Philadelphia wins by over 1.5 goals | kalshi | $27k | +203 |  |  | +0.0c | yes | pending |
 | Dec 29 2:17PM | NCAAF | Oklahoma St. vs Clemson: Spread | spread: Clemson wins by over 5.5 points | kalshi | $110k | +104 |  | ✅ | +2.0c |  | L |
 | Dec 29 2:07PM | NHL | Nashville vs Tampa Bay | moneyline: Nashville | kalshi | $61k | +108 |  |  | +0.0c | yes | W |
