@@ -1,4 +1,4 @@
-# Paper splits (updated 2026-12-30T05:32:27Z)
+# Paper splits (updated 2026-12-30T05:26:47Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
@@ -17,11 +17,11 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 | Tier 2 core (paper) | tier | 2026-10-27 | 30-26-0 | -0.62 | -0.011 | -2.58 | CLOSED |
 | Evening sends, ex-Hard Rock | scan | 2026-10-26 | 33-29-0 | -0.29 | -0.005 | -0.90 | OPEN |
 | Muted midday (11 AM-2 PM ET) | scan | 2026-10-26 | 198-177-0 | -1.07 | -0.003 | -0.72 | OPEN |
-| Liquidity totals, no sharp agree | scan | 2026-10-22 | 413-408-0 | -13.37 | -0.016 |  | OPEN |
+| Liquidity totals, no sharp agree | scan | 2026-10-22 | 412-408-0 | -14.26 | -0.017 |  | OPEN |
 | Liquidity vs sharp (oppose) | scan | 2026-10-22 | 351-279-0 | +20.19 | +0.032 |  | CLOSED |
-| Liquidity spreads | scan | 2026-10-22 | 923-816-0 | +10.53 | +0.006 |  | CLOSED (by decision, 2026-10-27) |
+| Liquidity spreads | scan | 2026-10-22 | 922-815-0 | +11.06 | +0.006 |  | CLOSED (by decision, 2026-10-27) |
 | Liquidity overnight (12-5 AM ET) | scan | 2026-10-26 | 347-220-2 | +7.16 | +0.013 |  | CLOSED |
-| Liquidity evening (5-8 PM ET) | scan | 2026-10-26 | 582-487-0 | -35.17 | -0.033 |  | CLOSED |
+| Liquidity evening (5-8 PM ET) | scan | 2026-10-26 | 581-487-0 | -35.64 | -0.033 |  | CLOSED |
 | NBA liquidity totals (lane) | scan | 2026-10-28 | 163-141-0 | +15.46 | +0.051 |  | OPEN |
 | NBA liquidity totals - unders | scan | 2026-10-28 | 87-74-0 | +10.09 | +0.063 |  | OPEN |
 | NBA liquidity totals - no sharp tag | scan | 2026-10-28 | 78-66-0 | +8.16 | +0.057 |  | OPEN |
@@ -29,10 +29,10 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 | NBA liquidity totals - $25-50k prints | scan | 2026-10-28 | 126-89-0 | +32.45 | +0.151 |  | ELIGIBLE at next review |
 | NBA liquidity totals - evacuation | scan | 2026-10-28 | 47-44-0 | +1.32 | +0.015 |  | CLOSED |
 | NBA liquidity, price -129..-105 | scan | 2026-10-28 | 198-188-0 | -10.66 | -0.028 |  | OPEN |
-| DOGS spreads only (paper) | scan | 2026-12-09 | 21-30-0 | -6.62 | -0.130 |  | CLOSED |
+| DOGS spreads only (paper) | scan | 2026-12-09 | 21-29-0 | -5.62 | -0.112 |  | CLOSED |
 | Liquidity overs $25-50k (paper) | scan | 2026-12-09 | 38-40-0 | -3.49 | -0.045 |  | CLOSED |
 
-**All-history reference (every resulted play in the feed, not forward; read only):** Tier 2 core (paper) 30-26-0, -0.62u (-0.011/play); Evening sends, ex-Hard Rock 33-29-0, -0.29u (-0.005/play); Muted midday (11 AM-2 PM ET) 198-177-0, -1.07u (-0.003/play); Liquidity overnight (12-5 AM ET) 347-220-2, +7.16u (+0.013/play); Liquidity evening (5-8 PM ET) 582-487-0, -35.17u (-0.033/play)
+**All-history reference (every resulted play in the feed, not forward; read only):** Tier 2 core (paper) 30-26-0, -0.62u (-0.011/play); Evening sends, ex-Hard Rock 33-29-0, -0.29u (-0.005/play); Muted midday (11 AM-2 PM ET) 198-177-0, -1.07u (-0.003/play); Liquidity overnight (12-5 AM ET) 347-220-2, +7.16u (+0.013/play); Liquidity evening (5-8 PM ET) 581-487-0, -35.64u (-0.033/play)
 
 **Muted midday (11 AM-2 PM ET): breakdowns** (resulted plays only)
 
