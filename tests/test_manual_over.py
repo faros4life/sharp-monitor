@@ -21,6 +21,11 @@ ok("bet placed in play: that game counts", mo.over(note(placed="2026-12-18T21:00
 ok("bet placed after that game ended: not over", not mo.over(note(placed="2026-12-19T10:00:00-05:00", _sent="2026-12-19T15:00:00Z"), NOW))
 ok("game still on: not over", not mo.over(note(), datetime(2026, 12, 19, 1, tzinfo=timezone.utc)) if B.update({("NBA", "2026-12-18"): [G("2026-12-19T00:00Z", False)]}) is None else 0)
 B[("NBA", "2026-12-18")] = [G("2026-12-19T00:00Z")]
+B[("NBA", "2026-12-18")] = [G("2026-12-19T00:00Z", False)]
+ok("started the day before, no final read: over", mo.over(note(), datetime(2026, 12, 19, 15, tzinfo=timezone.utc)))
+ok("the same evening it is still on: not over", not mo.over(note(), datetime(2026, 12, 19, 3, tzinfo=timezone.utc)))
+ok("names that differ but both nicknames match", mo.over(note(game="GSW Warriors @ TOR Raptors"), NOW))
+B[("NBA", "2026-12-18")] = [G("2026-12-19T00:00Z")]
 ok("no time, no sport, one team, parlay: keeps blocking", not any(mo.over(n, NOW) for n in (note(placed=None, _sent=None), note(sport=None), note(game="Warriors"), note(game="2-leg parlay: Golden State Warriors @ Toronto Raptors"))))
 ok("another game's teams: not over", not mo.over(note(game="Golden State Warriors @ Utah Jazz"), NOW))
 CALLS.clear(); mo.over(note(game="A @ B"), NOW); ok("looks at the bet's own days only", len({d for _, d in CALLS}) == 5, CALLS)

@@ -6,6 +6,8 @@ A hand-logged bet names two teams and no date, so for its whole 5-day window it 
 note re-sent later started those 5 days again (Dec 30: seven finished games, one of them "holding" that night's rematch).
 over(note) is True only when ESPN shows a COMPLETED game between those two teams that started after the bet was placed (4 hours'
 grace for a bet made in play), within the bet's own horizon: 9 days for football, 4 for the rest.
+Dec 30, 9:34 AM (Peter: "If the start game time was the day before just clean them out"): a game that STARTED on an earlier ET
+day is over too, whether or not a final was read. Names are tried in full first, then by nickname when both teams match.
 Anything else - no time on the note, no sport, teams not matched, scores not readable, game still on - is False: the bet keeps
 blocking, exactly as before. Free scores only; nothing here places or prices a bet."""
 import re
@@ -52,9 +54,11 @@ def over(n, now=None):
             for extra in [None] + sm.ESPN_MORE.get(lg, []):
                 for g in sm.espn_scoreboard(lg, day, extra):
                     st = _t(g.get("start"))
-                    if not g.get("done") or not st or st < t - GRACE:
+                    if not st or st < t - GRACE:
                         continue
-                    if any(sm.team_match(two[i], g["away"]) and sm.team_match(two[1 - i], g["home"]) for i in (0, 1)):
+                    if not g.get("done") and st.astimezone(sm.ET).date() >= now.astimezone(sm.ET).date():
+                        continue
+                    if any(m(two[i], g["away"]) and m(two[1 - i], g["home"]) for m in (sm.team_match, sm.mascot_match) for i in (0, 1)):
                         return True
     except Exception:
         return False
