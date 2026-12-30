@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 30, 1:40 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 31.
+Updated Wed Dec 30, 1:50 PM ET. This run: 0 new, 1 not confirmed, 2 pending. Open alerts: 31.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -18,7 +18,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 30 9:31AM | NCAAB | Stetson @ Little Rock | moneyline: LR (0) | novig | $30k | -344 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 30 9:31AM | NCAAB | La Salle @ Dayton | moneyline: DAY (0) | novig | $31k | -525 | ✅ kalshi |  | +0.0c |  | pending |
 | Dec 30 9:31AM | NCAAB | Richmond @ George Mason | moneyline: George Mason (0) | novig | $34k | -365 | ✅ kalshi,prophetx |  | +0.5c |  | pending |
-| Dec 30 9:31AM | NCAAB | Boston University @ Loyola Maryland | moneyline: BU (0) | novig | $26k | -545 | ✅ kalshi |  | -3.5c |  | pending |
+| Dec 30 9:31AM | NCAAB | Boston University @ Loyola Maryland | moneyline: BU (0) | novig | $26k | -545 | ✅ kalshi |  | -2.5c |  | pending |
 | Dec 30 9:31AM | NCAAB | Stetson vs Little Rock | moneyline: Little Rock | kalshi | $51k | -335 |  |  | +1.0c |  | pending |
 | Dec 30 9:31AM | NCAAB | The Citadel vs UNC Greensboro | moneyline: UNC Greensboro | kalshi | $34k | -270 |  |  | +0.0c |  | pending |
 | Dec 30 8:30AM | NCAAB | Tulane vs UAB | moneyline: UAB | kalshi | $27k | -186 |  |  | -1.0c | yes | pending |
