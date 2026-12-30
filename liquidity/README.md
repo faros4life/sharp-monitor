@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 30, 3:05 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 46.
+Updated Wed Dec 30, 3:10 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 47.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,8 +10,9 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 30 2:53PM | NHL | Seattle vs Vancouver | moneyline: Seattle | kalshi | $65k | -104 | ✅ prophetx |  | +0.0c |  | pending |
-| Dec 30 2:18PM | NHL | Buffalo Sabres @ Florida Panthers | moneyline: FLA (0) | novig | $118k | -174 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
+| Dec 30 3:10PM | NCAAF | Florida vs Nebraska | moneyline: Florida | kalshi | $156k | -122 | ✅ novig |  | +0.0c |  | pending |
+| Dec 30 2:53PM | NHL | Seattle vs Vancouver | moneyline: Seattle | kalshi | $65k | -104 | ✅ prophetx |  | +0.0c | yes | pending |
+| Dec 30 2:18PM | NHL | Buffalo Sabres @ Florida Panthers | moneyline: FLA (0) | novig | $118k | -174 | ✅ kalshi,prophetx |  | +0.5c | yes | pending |
 | Dec 30 1:50PM | NHL | Edmonton Oilers at Boston Bruins | moneyline: Edmonton Oilers | prophetx | $28k | -128 | ✅ kalshi,novig |  | +0.4c |  | pending |
 | Dec 30 1:50PM | NHL | Buffalo vs Florida: Spread | spread: NOT Florida wins by over 1.5 goals | kalshi | $51k | -150 | ✅ novig |  | +0.0c |  | pending |
 | Dec 30 1:12PM | NHL | Seattle vs Vancouver: Total Goals | total: Over 6.5 goals scored | kalshi | $29k | -100 | ✅ novig |  | +0.0c | yes | pending |
@@ -37,8 +38,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 30 2:21AM | NBA | New Orleans Pelicans @ Detroit Pistons | moneyline: DET (0) | novig | $39k | -335 | ✅ kalshi |  | +2.0c | yes | pending |
 | Dec 30 2:17AM | NBA | Philadelphia 76ers @ Phoenix Suns | moneyline: PHX (0) | novig | $31k | -133 | ✅ kalshi |  | +4.0c |  | pending |
 | Dec 30 12:53AM | NFL | Baltimore Ravens @ Cincinnati Bengals | moneyline: CIN (0) | novig | $248k | -506 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
-| Dec 30 12:32AM | NBA | Houston vs Golden State | moneyline: Houston | kalshi | $64k | -257 | ✅ novig |  | +2.0c |  | pending |
-| Dec 30 12:21AM | NBA | Philadelphia vs Phoenix | moneyline: Phoenix | kalshi | $48k | -144 | ✅ novig |  | +3.0c |  | pending |
+| Dec 30 12:32AM | NBA | Houston vs Golden State | moneyline: Houston | kalshi | $64k | -257 | ✅ novig |  | +3.0c |  | pending |
+| Dec 30 12:21AM | NBA | Philadelphia vs Phoenix | moneyline: Phoenix | kalshi | $48k | -144 | ✅ novig |  | +2.0c |  | pending |
 | Dec 30 12:11AM | NFL | Baltimore vs Cincinnati | moneyline: Cincinnati | kalshi | $121k | -525 | ✅ novig,prophetx |  | +0.0c | yes | pending |
 | Dec 29 11:32PM | NBA | Boston Celtics @ Chicago Bulls | moneyline: BOS (0) | novig | $28k | -488 | ✅ kalshi |  | +1.0c | yes | pending |
 | Dec 29 10:20PM | NBA | New York vs Utah | moneyline: New York | kalshi | $54k | -186 | ✅ novig |  | +1.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 27 7:32PM | NCAAF | Duke @ Arizona | moneyline: ARIZ (0) | novig | $25k | -317 | ✅ kalshi,prophetx |  | +5.0c | yes | W |
 | Dec 27 7:23PM | NBA | Indiana Pacers at Denver Nuggets | moneyline: Denver Nuggets | prophetx | $26k | -455 | ✅ kalshi,novig | ✅ | +0.0c |  | W |
 | Dec 27 6:23PM | NBA | Philadelphia 76ers at Los Angeles Clippers | spread: Philadelphia 76ers -9.5 (-9.5) | prophetx | $33k | -103 |  |  | +6.5c | yes | L |
-| Dec 27 5:50PM | NFL | Jacksonville Jaguars at Dallas Cowboys | moneyline: Dallas Cowboys | prophetx | $29k | +164 | ✅ novig |  | +2.1c | yes | L |
