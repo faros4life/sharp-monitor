@@ -35,3 +35,8 @@ jobs:
           PROPHETX_ACCESS_KEY: ${{ secrets.PROPHETX_ACCESS_KEY }}   # read-only market data, never orders
           PROPHETX_SECRET_KEY: ${{ secrets.PROPHETX_SECRET_KEY }}
         run: python -u nhl_gap_paper.py
+      - name: BM1 at the exchange number - grade (paper, Dec 30)
+        if: always()
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+        run: python -u bm1_signal.py

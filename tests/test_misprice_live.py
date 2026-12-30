@@ -286,4 +286,40 @@ ok("Dec 27 (Peter: \"Change all bot plays to risk 250.\"): plus money risks $250
 ok("ten plays fit under the day's risk limit", m.MAX_PLAYS * m.UNIT <= m.DAILY_RISK, (m.MAX_PLAYS, m.DAILY_RISK))
 src = {p for p in os.listdir(".") if p.endswith(".py") and not p.startswith("test_") and p != "book_live.py" and "novig_place(" in open(p, encoding="utf-8").read()}
 print("callers of novig_place:", sorted(src))
-print("sample messages:\n" + "\n---\n".join(MSG[-2:])); print(f"{f} failed"); sys.exit(1 if f else 0)
+print("sample messages:\n" + "\n---\n".join(MSG[-2:])); print(f"{f} failed"); 
+# 9 BM1 (Dec 30): NFL totals at the exchange's own number, $100, shared limits, own switch
+import bm1_signal as bs
+NG = "Green Bay Packers @ Chicago Bears"
+def flag(side="UNDER", line=44.0, lg="NFL", mk="total", h=6):
+    return {"utc": m.iso(NOW - timedelta(minutes=1)), "event_id": "e", "gd": ["e", mk, side], "game": NG, "league": lg, "market": mk, "side": side, "line": line,
+            "bet": f"{side.title()} {line:g} (-110)", "fair_price": -120, "start_utc": m.iso(NOW + timedelta(hours=h))}
+def evt(px=None, nv=None, key="totals"):
+    return {"bookmakers": [{"key": b, "markets": [{"key": key, "outcomes": [{"name": n, "price": p, **({"point": l} if l is not None else {})} for n, l, p in q]}]} for b, q in (("prophetx", px), ("novig", nv), ("kalshi", [("Under", 60, 500)])) if q]}
+r = flag(); Q = lambda e, x=r: bs.pick(x, bs.quotes(x, e))
+ok("BM1: Hard Rock's own number wins, best price after fees", Q(evt([("Under", 44, -108)], [("Under", 44, -107), ("Over", 44, -105)]))[3] == "novig" and Q(evt([("Under", 45.5, -110)], [("Under", 44, -112)]))[0] == 44)
+ok("BM1: else the number best for the bet, then price", Q(evt([("Under", 43.5, -105)], [("Under", 42.5, 110)]))[:2] == (43.5, -105) and Q(evt([("Over", 45.5, -105)], [("Over", 46.5, 110)]), flag("OVER"))[0] == 45.5)
+ok("BM1: only ProphetX and Novig, none = no bet", Q(evt()) is None)
+def fire(e, x=None, **k):
+    return bs.record(x or flag(**k), NOW, lambda p, q: (e, 1), "s", lambda: W.__setitem__("woke", W.get("woke", 0) + 1))
+def base():
+    global NOW
+    NOW = datetime.now(timezone.utc).replace(microsecond=0); reset(); EDGE["v"] = -.01; m.BM1_ON = True
+base(); s0 = fire(evt(nv=[("Under", 43.5, -108)])); BOOK[43.5] = [(.52, 40)]; run([])
+ok("BM1 bot: $100 at the alert price, under a 2% edge, rests to T-30", len(SENT) == 1 and W["woke"] == 1 and near(int(SENT[0]["qty"]) * float(SENT[0]["price"]) / 100, 100, 1.5) and SENT[0]["price"] == "0.520" and int(SENT[0]["ttl_ms"]) > 3e6 and MSG[0].startswith("[BM1] BOT HAS IT") and "Risk $100" in MSG[0], (SENT, MSG))
+later(5); run([]); ok("BM1 bot: part fill told against the $100", "[BM1] FILLED $40" in MSG[1] and "60% of the bet is still open" in MSG[1] and len(SENT) == 1, MSG)
+EDGE["v"] = -.015; run([]); ok("BM1: a small Pinnacle move leaves the bid up", not CANC)
+EDGE["v"] = -.03; run([]); ok("BM1: a full point against us pulls it", len(CANC) == 1 and "Pinnacle moved against it" in MSG[-1], (CANC, MSG))
+later(5); run([]); ok("BM1: and nothing goes back up", len(SENT) == 1)
+base(); fire(evt(nv=[("Under", 43.5, -108)])); BOOK[43.5] = [(.52, 9999)]; run([]); later(5); run([]); n = len(SENT)
+ok("BM1: full bet is $100, never more", n == 1 and "That is the full bet" in MSG[-1] and P()[0]["state"] == "filled", (SENT, MSG))
+run([al("Under 44 (-108)", -108, game=NG, sport="NFL")]); ok("one bet per game across both signals", len(SENT) == 1 and "BOT DID NOT BET" in MSG[-1], MSG)
+base(); m.BM1_ON = False; fire(evt(nv=[("Under", 43.5, -108)])); BOOK[43.5] = [(.52, 9999)]; run([]); run([])
+ok("BM1 switch off: one Telegram to play it by hand, no order", not SENT and len(MSG) == 1 and MSG[0].startswith("[BM1] PLAY MANUAL") and "Under 43.5 on Novig" in MSG[0] and "(-108)" in MSG[0], MSG)
+base(); fire(evt(nv=[("Under", 43.5, -108)])); BOOK[43.5] = []; run([]); m.BM1_ON = False; run([]); ok("BM1 switched off later: its bid comes down", len(CANC) == 1); later(5); run([]); ok("and the play is closed", P()[0]["state"] == "ended" and len(SENT) == 1, P())
+base(); fire(evt(nv=[("Under", 220.5, -108)]), flag(lg="NBA", line=220.5)); run([]); ok("other markets: recorded, silent, no order", not SENT and not MSG and not W.get("woke") and len(DB["files"][bs.OUT]["signals"]) == 1)
+base(); fire(evt(nv=[("Under", 43.5, -108)])); BOOK[43.5] = [(.52, 9999)]; later(31); run([]); ok("a signal over 30 minutes old is not bet", not SENT and not MSG)
+base(); W["positions"] = None; fire(evt(nv=[("Under", 43.5, -108)])); BOOK[43.5] = [(.52, 9999)]; run([]); ok("Novig positions unreadable: BM1 does not bet either", not SENT and "BOT DID NOT BET" in MSG[-1], MSG)
+base(); fire(evt(nv=[("Under", 43.5, -108)])); NOW += timedelta(hours=10); FIN["r"] = "W"; bs.grade(NOW); g = DB["files"][bs.GRADED]["results"]
+ok("paper record graded after fees", len(g) == 1 and list(g.values())[0]["result"] == "W" and .88 < list(g.values())[0]["units"] < .93, g)
+ok("the watcher never stops for this", bs.record(flag(), NOW, lambda p, q: 1 / 0, "s") is None)
+sys.exit(1 if f else 0)

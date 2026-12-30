@@ -960,6 +960,8 @@ def run(minutes):
                 append_row(row)
                 print(f"  {LANE} flag: {lg} {row['market']} -> {row['status']}", flush=True)
                 git_sync(f"{LANE}: flag recorded ({lg} {row['market']}, {row['status']})")
+                import bm1_signal                            # Dec 30 (Peter): the same play at the exchanges' own number
+                bm1_signal.record(row, datetime.now(timezone.utc), odds_get, SPORT[lg], wake_bot)
                 if row["status"] == "to_bot":
                     wake_executor()
         still = {gkey(r) for r in rows if tp(r.get("start_utc")) and now < tp(r["start_utc"])}
@@ -1356,6 +1358,12 @@ def wake_executor():
     """Run the executor now rather than at its next scheduled pass: the fair price is minutes old at best."""
     r = subprocess.run(["gh", "workflow", "run", "executor-dry-run.yml", "--ref", "main"], capture_output=True, text=True)
     print(f"{LANE}: executor {'woken' if r.returncode == 0 else 'NOT woken (its schedule will pick it up)'}", flush=True)
+
+
+def wake_bot():
+    """The MISPRICE bot's job also bets (or, switched off, announces) BM1's NFL totals: run it now, not at its next pass."""
+    r = subprocess.run(["gh", "workflow", "run", "misprice-live.yml", "--ref", "main"], capture_output=True, text=True)
+    print(f"{LANE}: bot {'woken' if r.returncode == 0 else 'NOT woken (its schedule will pick it up)'}", flush=True)
 
 
 def dispatch_next():

@@ -66,8 +66,37 @@ PX_TRADE_FEE = sm.PX_TAKER      # ProphetX since Dec 10: 0.025 x payout x p x (1
                           # Peter's own Dec 26 ticket: $236 at 54.75% paid a $2.67 fee). Net price = p x (1 + 0.025 x (1 - p)).
 px_net = lambda p: p * (1 + PX_TRADE_FEE * (1 - p))
 HOLD = {"on": False}      # an order is not on the home PC's record yet: another dispatch could push it out of GitHub's one-job queue
-KEEP = ("alert_utc", "game", "bet", "sport", "start_utc", "kind", "book_key", "price", "price_after_fee", "edge_pct")
+KEEP = ("src", "hr_bet", "alert_utc", "game", "bet", "sport", "start_utc", "kind", "book_key", "price", "price_after_fee", "edge_pct")
 OPEN = ("waiting", "bidding")
+
+
+def src(a):
+    return "BM1" if a.get("src") == "BM1" else "MISPRICE"
+
+
+def tag(a):
+    return f"[{src(a)}]"
+
+
+# Dec 30 (Peter: "Let's fix it and move it to bot"): BM1's NFL totals are a second SIGNAL for this bot, not a second bot - same
+# switches, order path, one-game rule, 10 plays / $2,600 a day and loss pause ("Share them"). Different for BM1 only:
+#   price  the exchange's own number and price at the alert, whatever the edge (Peter: "Exchange price at the alert")
+#   size   $100 a play ("$100 for the first 30"): BM1_RISK / UNIT of the unit. It does not grow by itself.
+#   pulls  the resting bid is pulled when Pinnacle has moved a full point against us since the first look, not at a 2% edge
+BM1_RISK, BM1_SLIP = 100.0, 0.01
+BM1_ON = (os.environ.get("EXEC_BM1_BOT") or "off").strip().lower() == "on"
+
+
+def full(play):
+    """The whole bet, as a share of the $250 unit every size below is counted in."""
+    return BM1_RISK / UNIT if src(play["a"]) == "BM1" else 1.0
+
+
+def min_edge(play):
+    """The Pinnacle edge under which nothing is bid or left up. BM1: one point under its first reading (None = not read yet)."""
+    if src(play["a"]) != "BM1":
+        return MIN_EDGE
+    return play["edge0"] - BM1_SLIP if play.get("edge0") is not None else -9.0
 
 
 def on(name):
@@ -209,7 +238,7 @@ def px_take(store, play, share, screen, now):
     if not buy:
         return note("nothing offered at the alert price")
     e = mp.pin_edge(a, play["mt"], play["sd"], line, px_net(mp.prob(buy[0]["american"])), screen)
-    if e is not None and e < MIN_EDGE:
+    if e is not None and e < min_edge(play):
         return note(f"edge {100 * e:+.1f}%")
     strike, limit, stake = ex.px_limit({"thr": thr, "buy": buy}, round(share * risk_full(mp.prob(buy[0]["american_after_fee"])), 2))
     if not strike or limit is None:
@@ -239,7 +268,7 @@ def px_take(store, play, share, screen, now):
         void(o, play, "store write failed before sending")
         raise Stop("the bot's record could not be saved")
     px_live.set_bot_orders(px_ids(store))
-    res = px_live.place(strike, int(limit), stake, f"{a['sport']} {a['game']} | {TAG} {bet_at(a, line)} {int(limit):+d}")
+    res = px_live.place(strike, int(limit), stake, f"{a['sport']} {a['game']} | {tag(a)} {bet_at(a, line)} {int(limit):+d}")
     if res.get("status") == "refused":                            # refused before anything was sent
         play["orders"].remove(o)
         void(o, play, res.get("reason"))
@@ -261,7 +290,7 @@ def px_take(store, play, share, screen, now):
         print("misprice bot: ProphetX leg not settled in the one-unit guard - it keeps its full hold")
         o["unsettled"] = True
     try:
-        registry.put_rows([{"key": f"{LANE}|{play['key']}", "source": LANE, "journal": True, "decided_utc": o["utc"], "start_utc": a["start_utc"],
+        registry.put_rows([{"key": f"{LANE}|{play['key']}", "source": LANE, "signal": src(a), "journal": True, "decided_utc": o["utc"], "start_utc": a["start_utc"],
                             "alert_price_after_fee": a.get("price_after_fee"),
                             "latency_s": round((ee.ts(o["utc"]) - ee.ts(a["alert_utc"])).total_seconds()),
                             "live_order": {"status": "placed", "order_id": o["px_id"], "book": "prophetx", "asked_stake": stake, "filled_stake": f,
@@ -271,8 +300,8 @@ def px_take(store, play, share, screen, now):
         print(f"misprice bot: ProphetX order row not stored ({type(e).__name__})")
     note(f"filled {100 * f / stake:.0f}% of the order")
     if f > 0:
-        left = max(0.0, 1 - used(play))
-        tg(f"{TAG} FILLED ${f:,.0f} to win ${f * (1 / pl - 1):,.0f} at {pct(pl)} after fee\n{bet_at(a, line)} on PROPHETX\n{when(a)}\n"
+        left = max(0.0, 1 - used(play) / full(play))
+        tg(f"{tag(a)} FILLED ${f:,.0f} to win ${f * (1 / pl - 1):,.0f} at {pct(pl)} after fee\n{bet_at(a, line)} on PROPHETX\n{when(a)}\n"
            + (f"{100 * left:.0f}% of the bet is still open - that goes to Novig as a bid." if left > .03 else "That is the full bet."))
 
 
@@ -377,7 +406,7 @@ def wait_row(cid, secs=None):
 
 def order_row(play, o):
     a = play["a"]
-    return {"key": f"{LANE}|{play['key']}", "source": LANE, "journal": True, "decided_utc": o["utc"], "start_utc": a["start_utc"],
+    return {"key": f"{LANE}|{play['key']}", "source": LANE, "signal": src(a), "journal": True, "decided_utc": o["utc"], "start_utc": a["start_utc"],
             "alert_price_after_fee": a.get("price_after_fee"),
             "latency_s": round((ee.ts(o["utc"]) - ee.ts(a["alert_utc"])).total_seconds()),
             "live_rest": {"status": "placed", "order_id": o["cid"], "book": "novig", "asked_stake": round(o["count"] * o["p"], 2),
@@ -409,7 +438,7 @@ def send_order(store, play, o, now):
         play["orders"].remove(o)
         void(o, play, "store write failed before sending")
         raise Stop("the bot's record could not be saved")
-    label = f"{a['sport']} {a['game']} | {TAG} {bet_at(a, o['line'])} {mp.am(o['p']):+d}"
+    label = f"{a['sport']} {a['game']} | {tag(a)} {bet_at(a, o['line'])} {mp.am(o['p']):+d}"
     res = book_live.novig_place(o["oid"], o["p"], o["count"] * 100, label, o["ms"], play["key"])
     if res.get("status") == "refused":       # refused before anything left this machine
         play["orders"].remove(o)
@@ -500,10 +529,10 @@ def sync(play, venue, now):
     if news:
         q, usd = sum(n for _, n, _ in news), sum(u for _, _, u in news)
         p = usd * 100 / q if q else 0
-        left = max(0.0, 1 - sum(share_of(o["count"], o["p"]) * (o.get("filled_qty") or 0) / (o["count"] * 100.0) for o in play["orders"]))
+        left = max(0.0, 1 - sum(share_of(o["count"], o["p"]) * (o.get("filled_qty") or 0) / (o["count"] * 100.0) for o in play["orders"]) / full(play))
         fee = " before Novig's take fee" if any(o.get("takes") for o, _, _ in news) else ""
         lines = " / ".join(dict.fromkeys(bet_at(a, o["line"]) for o, _, _ in news))
-        tg(f"{TAG} FILLED ${usd:,.0f} to win ${q / 100 - usd:,.0f} at {pct(p)}{fee}\n{lines} on Novig\n{when(a)}\n"
+        tg(f"{tag(a)} FILLED ${usd:,.0f} to win ${q / 100 - usd:,.0f} at {pct(p)}{fee}\n{lines} on Novig\n{when(a)}\n"
            + (f"In so far: ${filled_usd(play):,.0f}. {100 * left:.0f}% of the bet is still open." if left > .03 else "That is the full bet."))
     tell_frozen(play)
 
@@ -512,7 +541,7 @@ def tell_frozen(play):
     a = play["a"]
     if play["state"] == "frozen" and not play.get("told_frozen"):
         play["told_frozen"] = True
-        tg(f"{TAG} CHECK {'PROPHETX' if 'ProphetX' in str(play.get('why')) else 'NOVIG'} - {play['why']}\n{bet_at(a, play['orders'][-1]['line'])}\n{when(a)}\nThe bot will not send anything else on this game.")
+        tg(f"{tag(a)} CHECK {'PROPHETX' if 'ProphetX' in str(play.get('why')) else 'NOVIG'} - {play['why']}\n{bet_at(a, play['orders'][-1]['line'])}\n{when(a)}\nThe bot will not send anything else on this game.")
 
 
 def pull(play, by, screen, now, force=None):
@@ -532,7 +561,7 @@ def pull(play, by, screen, now, force=None):
                 why = "Pinnacle could not be read" if o["blind"] >= BLIND_PASSES else None
             else:
                 o["blind"] = 0
-                why = f"edge {100 * e:+.1f}%" if e < MIN_EDGE else None
+                why = f"edge {100 * e:+.1f}%" if e < min_edge(play) else None
         if not why:
             if o.get("pulls") and not force:
                 o["pulls"] = 0                          # the edge came back before the cancel landed: leave the bid up
@@ -548,11 +577,11 @@ def pull(play, by, screen, now, force=None):
         play["events"] = ((play.get("events") or []) + [[iso(now), f"pull ({why}): {res.get('status')}"]])[-60:]
         if o["pulls"] == 1 and not force and not play.get("told_pull"):
             play["told_pull"] = True
-            tg(f"{TAG} BOT PULLED THE BID - {'Pinnacle moved, the edge is under 2% now' if why.startswith('edge') else why}\n{bet_at(a, o['line'])}\n{when(a)}\n"
+            tg(f"{tag(a)} BOT PULLED THE BID - {('Pinnacle moved against it' if src(a) == 'BM1' else 'Pinnacle moved, the edge is under 2% now') if why.startswith('edge') else why}\n{bet_at(a, o['line'])}\n{when(a)}\n"
                "It bids again if the edge comes back. You do nothing.")
         if o["pulls"] == PULL_TELL and not o.get("told_stuck"):
             o["told_stuck"] = True
-            tg(f"{TAG} CHECK NOVIG - the bot asked {PULL_TELL} times and the bid is still up\n{bet_at(a, o['line'])} at {pct(o['p'])}\n{when(a)}\n"
+            tg(f"{tag(a)} CHECK NOVIG - the bot asked {PULL_TELL} times and the bid is still up\n{bet_at(a, o['line'])} at {pct(o['p'])}\n{when(a)}\n"
                f"Cancel it in the Novig app ({why}). The bot keeps asking.")
 
 
@@ -560,7 +589,7 @@ def close(play, state, why, msg=True):
     play["state"], play["why"] = state, why
     a, f = play["a"], filled_usd(play)
     if msg:
-        tg(f"{TAG} DONE - " + (f"${f:,.0f} filled, the rest did not" if f else "NOT FILLED") + f"\n{a['bet'].split(' (')[0]}\n{when(a)}\n{why}")
+        tg(f"{tag(a)} DONE - " + (f"${f:,.0f} filled, the rest did not" if f else "NOT FILLED") + f"\n{a['bet'].split(' (')[0]}\n{when(a)}\n{why}")
 
 
 def work(store, play, novig, screen, positions, notes, now, venue_ok=True):
@@ -569,7 +598,7 @@ def work(store, play, novig, screen, positions, notes, now, venue_ok=True):
     left_ms = (ee.ts(a["start_utc"]) - timedelta(minutes=STOP_MIN) - now).total_seconds() * 1000
     if any(not o.get("ended") for o in play["orders"]):
         return
-    left = 1 - used(play)
+    left = full(play) - used(play)
     first = not play["orders"]
     if left * risk_full(play["lims"][0][1]) < MIN_USD:
         play["state"], play["why"] = "filled", "full bet"
@@ -583,6 +612,8 @@ def work(store, play, novig, screen, positions, notes, now, venue_ok=True):
         return refuse(store, play, "your home PC is not answering") if first else None
     if novig is None or time.time() - T0 > RUN_BUDGET_S:
         return
+    if src(a) == "BM1" and play.get("edge0") is None:
+        play["edge0"] = mp.pin_edge(a, play["mt"], play["sd"], play["lims"][0][0], play["lims"][0][1], screen)
     if PX_ON and first and not play.get("px_tried"):
         h = held(a, set(play.get("mids") or []), positions, notes, 0)
         if h:
@@ -591,7 +622,7 @@ def work(store, play, novig, screen, positions, notes, now, venue_ok=True):
         px_take(store, play, left, screen, now)
         if play["state"] == "frozen":
             return tell_frozen(play)
-        left, first = 1 - used(play), not play["orders"]
+        left, first = full(play) - used(play), not play["orders"]
         if left * risk_full(play["lims"][0][1]) < MIN_USD:
             play["state"], play["why"] = "filled", "full bet"
             return
@@ -603,21 +634,21 @@ def work(store, play, novig, screen, positions, notes, now, venue_ok=True):
         if h:
             f = f"{h['line']:+g}" if play["mt"] == "spread" else f"{h['line']:g}"
             play["state"], play["why"] = "manual", "Hard Rock"
-            tg(f"{TAG} PLAY MANUAL - HARD ROCK has {f} ({h['price']:+d})\n{a['bet'].split(' (')[0]}\n{when(a)}\n"
+            tg(f"{tag(a)} PLAY MANUAL - HARD ROCK has {f} ({h['price']:+d})\n{a['bet'].split(' (')[0]}\n{when(a)}\n"
                f"Novig does not list it. The bot is leaving this game to you.")
         elif first and not play.get("told"):
             play["told"] = True
-            tg(f"{TAG} BOT IS WAITING - Novig does not list this yet\n{a['bet'].split(' (')[0]}\n{when(a)}\nIt bids the moment the line is up. You do nothing.")
+            tg(f"{tag(a)} BOT IS WAITING - Novig does not list this yet\n{a['bet'].split(' (')[0]}\n{when(a)}\nIt bids the moment the line is up. You do nothing.")
         return
     ids = next((v for v in novig[1].values() if any(x.get("marketId") == seen[home[0]]["mid"] for x in v)), [])
     play["mids"] = sorted(set(play.get("mids") or []) | {x.get("marketId") for x in ids})
     e = mp.pin_edge(a, play["mt"], play["sd"], home[0], home[1], screen)
-    if (e is None and not first) or (e is not None and e < MIN_EDGE):
+    if (e is None and not first) or (e is not None and e < min_edge(play)):
         play["events"].append([iso(now), "no bid: " + ("Pinnacle not readable" if e is None else f"edge {100 * e:+.1f}%")])
         play["events"] = play["events"][-60:]
         if first and not play.get("told"):
             play["told"] = True
-            tg(f"{TAG} BOT IS WAITING - Pinnacle moved, the edge is under 2% now\n{a['bet'].split(' (')[0]}\n{when(a)}\nIt bids if the edge comes back. You do nothing.")
+            tg(f"{tag(a)} BOT IS WAITING - {'Pinnacle moved against it' if src(a) == 'BM1' else 'Pinnacle moved, the edge is under 2% now'}\n{a['bet'].split(' (')[0]}\n{when(a)}\nIt bids if the edge comes back. You do nothing.")
         return
     h = held(a, set(play["mids"]), positions, notes, sum(o.get("filled_qty") or 0 for o in play["orders"] if o.get("venue") != "prophetx"))
     if h:
@@ -631,7 +662,7 @@ def work(store, play, novig, screen, positions, notes, now, venue_ok=True):
         return
     if orders[-1].get("takes"):               # a take costs the fee: Pinnacle's edge must still be 2% with it
         e = mp.pin_edge(a, play["mt"], play["sd"], orders[-1]["line"], sm.novig_net(orders[-1]["p"]), screen)
-        if e is not None and e < MIN_EDGE:
+        if e is not None and e < min_edge(play):
             play["events"] = (play["events"] + [[iso(now), f"no take: edge {100 * e:+.1f}% after Novig's fee"]])[-60:]
             orders = [dict(o, takes=False) for o in plan(lims, {ln: (dict(m, offers=[]) if m else m) for ln, m in seen.items()}, left, a)]
             low = (seen[orders[-1]["line"]]["offers"] if orders else [])
@@ -664,7 +695,7 @@ def work(store, play, novig, screen, positions, notes, now, venue_ok=True):
         tot = sum(o["count"] * o["p"] for o in nv)
         win = sum(o["count"] * (1 - o["p"]) for o in nv)
         sure = all(o.get("confirmed") for o in nv)
-        tg(f"{TAG} " + ("BOT HAS IT - you do nothing" if sure else "BOT SENT IT - your home PC has not confirmed it yet. Do not bet it yourself.") + f"\n{bet_at(a, n['line'])} on Novig at {pct(n['p'])} or better\nRisk ${tot:,.0f} to win ${win:,.0f}\n"
+        tg(f"{tag(a)} " + ("BOT HAS IT - you do nothing" if sure else "BOT SENT IT - your home PC has not confirmed it yet. Do not bet it yourself.") + f"\n{bet_at(a, n['line'])} on Novig at {pct(n['p'])} or better\nRisk ${tot:,.0f} to win ${win:,.0f}\n"
            f"{when(a)}\nIt takes what is there and bids for the rest. Fills follow.")
 
 
@@ -674,7 +705,7 @@ def refuse(store, play, why):
     play["state"], play["why"] = "refused", why
     mine = why.startswith("you already") or "already on this game" in why
     p = 1 / ee._dec(a["price_after_fee"] if a.get("price_after_fee") is not None else a["price"])
-    tg(f"{TAG} BOT DID NOT BET - {why}\n{a['bet'].split(' (')[0]}\n{when(a)}"
+    tg(f"{tag(a)} BOT DID NOT BET - {why}\n{a['bet'].split(' (')[0]}\n{when(a)}"
        + ("" if mine else f"\nPLAY MANUAL if you want it: {pct(p)} or better."))
 
 
@@ -729,7 +760,7 @@ def pause_state(store, now):
 def day(store, now):
     d = et_day(now)
     ps = [p for p in store["plays"].values() if p["day"] == d and (p["orders"] or p["state"] in OPEN)]
-    return len(ps), sum(at_risk(p) or (0 if p["orders"] else risk_full(p["lims"][0][1])) for p in ps)
+    return len(ps), sum(at_risk(p) or (0 if p["orders"] else full(p) * risk_full(p["lims"][0][1])) for p in ps)
 
 
 def one_game(x, y):
@@ -740,7 +771,7 @@ def one_game(x, y):
 
 def new_signals(alerts, store, now):
     """MISPRICE signals (the ones Peter's phone gets) not yet handled, oldest first; one per game + market, as the alert."""
-    done = [p["a"] for p in store["plays"].values()]
+    done = [p["a"] for p in store["plays"].values() if src(p["a"]) != "BM1"]
     out = []
     for a in sorted((x for x in alerts if isinstance(x, dict)), key=lambda x: str(x.get("alert_utc") or "")):
         t, st = ee.ts(a.get("alert_utc")), ee.ts(a.get("start_utc"))
@@ -761,7 +792,7 @@ def take_signal(store, a, now, paused):
     n, risk = day(store, now)
     other = any(one_game(p["a"], a) and (p["orders"] or p["state"] in OPEN + ("manual",))
                 for p in store["plays"].values())
-    store["plays"][f"{a['alert_utc']}|{a['game']}|{a['bet']}"] = play
+    store["plays"][sig_id(a)] = play
     try:
         play["mt"], play["sd"], lims = limits(a)
         play["key"] = ex.derive_key(a)
@@ -772,10 +803,55 @@ def take_signal(store, a, now, paused):
            else "the bet could not be read" if not lims or not play["key"]
            else "the price is worse than -130" if lims[0][1] > CAP_P + 1e-9
            else f"10 plays already today" if n >= MAX_PLAYS
-           else "the day's risk limit is reached" if risk + risk_full(lims[0][1]) > DAILY_RISK else None)
+           else "the day's risk limit is reached" if risk + full(play) * risk_full(lims[0][1]) > DAILY_RISK else None)
     if why:
         refuse(store, play, why)
     return play
+
+
+def bm1_fresh(store, now):
+    """BM1 live-market signals not handled yet: at most 30 minutes old and more than 30 minutes before the start."""
+    try:
+        import bm1_signal
+        sigs = bm1_signal.live_signals()
+    except Exception as e:
+        print(f"misprice bot: BM1 signals unreadable ({type(e).__name__})")
+        return []
+    out = []
+    for a in sigs:
+        t, st = ee.ts(a.get("alert_utc")), ee.ts(a.get("start_utc"))
+        if t and st and t <= now and (now - t).total_seconds() <= ee.PUSH_MAX_LAG_S and st - now > timedelta(minutes=STOP_MIN) \
+                and bm1_id(a) not in (store.get("bm1_told") or {}) and sig_id(a) not in store["plays"]:
+            out.append(a)
+    return out
+
+
+def sig_id(a):
+    return f"{a['alert_utc']}|{a['game']}|{a['bet']}"
+
+
+def bm1_id(a):
+    return f"{a['game']}|{a['start_utc'][:10]}|{a['side']}"
+
+
+def bm1_text(a):
+    p = 1 / ee._dec(a["price"])
+    return (f"[BM1] PLAY MANUAL - the bot is off\nBet: {a['bet'].split(' (')[0]} on {'ProphetX' if a['book_key'] == 'prophetx' else 'Novig'}\n"
+            f"Take it at {pct(p)} or better - don't chase worse\n{when(a)}\n"
+            f"Hard Rock had {a.get('hr_bet')}. NFL totals only. Not proven yet.")
+
+
+def bm1_tell(store, now):
+    """Bot switch off: one Telegram per signal, written down before it is sent. Returns how many."""
+    n = 0
+    for a in bm1_fresh(store, now):
+        store.setdefault("bm1_told", {})[bm1_id(a)] = iso(now)
+        if not save(store):
+            print("misprice bot: BM1 notice not sent - its record could not be saved")
+            return n
+        tg(bm1_text(a))
+        n += 1
+    return n
 
 
 def ask_status():
@@ -798,6 +874,10 @@ def main():
             return 1
         store = {}
     store.setdefault("plays", {})
+    if off or not BM1_ON:
+        k = bm1_tell(store, now)
+        if k:
+            print(f"misprice bot: {k} BM1 notice(s), bot not betting BM1")
     if off and not any(p["state"] in OPEN or (filled_usd(p) and not p.get("graded_utc")) for p in store["plays"].values()):
         print(f"misprice bot: OFF ({off}); nothing to follow")
         return 0
@@ -831,13 +911,14 @@ def main():
         book_live.set_exposure(day(store, now)[1])
         px_live.set_bot_orders(px_ids(store))   # the bot's ProphetX orders = this lane's own takes (none while EXEC_MISPRICE_PX is off)
         fresh = new_signals(alerts, store, now)
+        fresh += bm1_fresh(store, now) if BM1_ON else []
         for a in fresh:
             take_signal(store, a, now, paused)
         todo = [p for p in store["plays"].values() if p["state"] in OPEN]
         if fresh and not save(store):
             print("misprice bot: store not writable - nothing sent")
             for a in fresh:
-                tg(f"{TAG} BOT DID NOT BET - its record could not be saved\n{a['bet'].split(' (')[0]}\n{when(a)}\nPLAY MANUAL if you want it.")
+                tg(f"{tag(a)} BOT DID NOT BET - its record could not be saved\n{a['bet'].split(' (')[0]}\n{when(a)}\nPLAY MANUAL if you want it.")
             return 1
         if todo and paused:
             for p in todo:
@@ -852,7 +933,12 @@ def main():
             positions, notes, screen = ex.novig_positions(), registry.manual_notes(), fresh_screen(now)
             try:
                 for p in todo:
-                    pull(p, venue[0], screen, now)
+                    bm1_off = src(p["a"]) == "BM1" and not BM1_ON       # its own switch: off means its bid comes down
+                    pull(p, venue[0], screen, now, force="BM1 is switched off" if bm1_off else None)
+                    if bm1_off:
+                        if not any(not o.get("ended") for o in p["orders"]):
+                            close(p, "ended", "Stopped: BM1 is switched off.")
+                        continue
                     work(store, p, novig, screen, positions, notes, datetime.now(timezone.utc))
             except Stop as e:
                 tg(f"{TAG} BOT STOPPED THIS RUN - {e}. Check Novig.")
