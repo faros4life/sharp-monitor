@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 30, 12:30 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 31.
+Updated Wed Dec 30, 12:40 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 31.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -26,7 +26,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 30 8:30AM | NCAAB | Furman vs VMI | moneyline: Furman | kalshi | $41k | -245 |  |  | -1.0c | yes | pending |
 | Dec 30 8:30AM | NCAAB | California vs North Carolina | moneyline: North Carolina | kalshi | $40k | -213 |  |  | -1.0c |  | pending |
 | Dec 30 1:50AM | NCAAB | Rhode Island vs Saint Joseph's | moneyline: Saint Joseph's | kalshi | $29k | -257 |  |  | +1.0c |  | pending |
-| Dec 30 1:40AM | NCAAB | Stanford vs Notre Dame | moneyline: Notre Dame | kalshi | $38k | -233 |  |  | -1.0c |  | pending |
+| Dec 30 1:40AM | NCAAB | Stanford vs Notre Dame | moneyline: Notre Dame | kalshi | $38k | -233 |  |  | +0.0c |  | pending |
 | Dec 30 1:30AM | NCAAB | Boston University vs Loyola Maryland | moneyline: Boston University | kalshi | $30k | -567 |  |  | -1.0c |  | pending |
 | Dec 30 1:00AM | NCAAB | Morehead St. vs Tennessee-Martin | moneyline: Tennessee | kalshi | $26k | -488 |  |  | +0.0c |  | pending |
 | Dec 30 12:50AM | NCAAB | Saint Louis vs Fordham | moneyline: Saint Louis | kalshi | $27k | -223 |  |  | -2.0c |  | pending |
