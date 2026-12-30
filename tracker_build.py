@@ -1047,7 +1047,8 @@ def read_manual_and_bot():
         win = (stake * 100 / abs(pr) if pr and pr < 0 else stake * pr / 100 if pr else None) if stake else None
         return {"id": man_id(d.get("book"), d.get("game"), d.get("bet")), "book": d.get("book") or "manual",
                 "game": d.get("game") or "", "bet": d.get("bet") or "", "league": (d.get("sport") or "").upper() or None,
-                "price": pr, "stake": stake, "to_pay": round(stake + win, 2) if win else None, "placed": sent,
+                "price": pr, "stake": stake, "to_pay": round(stake + win, 2) if win else None,
+                "placed": note_placed(d, sent), "_sent": sent, "_src": str(d.get("source") or ""),
                 "source": "Peter (Hard Rock note" + (", est. stake)" if est else ")")}
 
     # Nov 12 (Peter, "move anything you need away from gmail"). MEASURED: the four venue reads in
@@ -1211,13 +1212,93 @@ def man_id(book, game, bet):
     return "mn|" + hashlib.sha1("\x1f".join([n(book) or "manual", n(game), n(bet)]).encode()).hexdigest()[:12]
 
 
+def note_placed(d, sent):
+    """Dec 30: when the bet was PLACED. A note re-sent later (Muse's guard re-sends any note older than the store's
+    10-day window) carries the original time in "placed"; dating the row by the re-send moved 10 finished bets onto
+    the same teams' NEXT game and wiped their grades. The note's own time is used only when it is EARLIER than the
+    send time; a missing, unreadable or later one changes nothing. No zone = ET; a bare date = noon ET."""
+    t, s = tparse(d.get("placed")), tparse(sent)
+    if not t or not s:
+        return sent
+    if t.tzinfo is None:
+        t = t.replace(hour=12 if len(str(d.get("placed")).strip()) <= 10 else t.hour, tzinfo=ET)
+    return iso(t.astimezone(timezone.utc)) if t < s else sent
+
+
+def resent(b):
+    """A note that reached us 6 h or more after the bet it describes."""
+    t, s = tparse(b.get("placed")), tparse(b.get("_sent"))
+    return bool(t and s and s - t >= timedelta(hours=6))
+
+
+PIN = ("game_start", "teams", "teams_final", "g_state", "g_detail", "status", "score", "expired")
+
+
+def man_resends(bets, man):
+    """Dec 30: re-sent notes only. (1) A re-send that adds the odds to the text ("Over 225.5" -> "Over 225.5 (+100)")
+    is the row already on file, not a second bet. (2) A re-send of the BOT's own exchange fill is not Peter's bet - the
+    venue's feed already has it. Returns the notes to use; ungraded copies made by earlier builds are removed."""
+    out = []
+    for b in man:
+        if resent(b):
+            bare = man_id(b.get("book"), b.get("game"), re.sub(r"\s*\([+-]\d{3,}\)\s*$", "", b.get("bet") or ""))
+            if b.get("_src", "").lower().startswith("bot") and b.get("book") in EXCH_BOOKS:
+                for k in {b["id"], bare}:
+                    if k in bets and not bets[k].get("result"):
+                        bets.pop(k)
+                continue
+            if bare != b["id"] and bare in bets and not bets[bare].get("price"):
+                if not (bets.get(b["id"]) or {}).get("result"):
+                    bets.pop(b["id"], None)
+                b = {**b, "id": bare}
+        out.append(b)
+    return out
+
+
+def heal_pins(bets, notes, fetch=None):
+    """Dec 30: a re-sent note's row belongs to the first game between its two teams after the bet was placed. A row
+    pinned to another game (36 h+ away) is put back on its own and its wrong grade, if any, is dropped so the final
+    score below grades it. Each row is checked once (pin_ok); no game found = left alone, three tries. Returns
+    (games read, rows moved)."""
+    todo = []
+    for b in notes:
+        r = bets.get(b["id"])
+        if r and r.get("league") and r.get("pin_ok") != b["placed"] and (r.get("pin_try") or 0) < 3 and "parlay" not in (b.get("game") or "").lower():
+            todo.append((r, b["placed"], tparse(b["placed"])))
+    days = collections.defaultdict(set)
+    for r, _, t in todo:
+        for k in range(9 if r["league"] in ("NFL", "NCAAF") else 3):
+            days[r["league"]].add((t.astimezone(ET) + timedelta(days=k)).replace(hour=12, minute=0, second=0, microsecond=0))
+    was, games, moved = LOG.get("espn"), [], 0
+    for lg, dd in days.items():
+        games += (fetch or espn_games)(sorted(x for x in dd if x <= datetime.now(ET) + timedelta(days=1)), leagues=(lg,))
+    if was is not None:
+        LOG["espn"] = was
+    for r, placed, t in todo:
+        bt = toks(r.get("game")) - WEAK
+        own = [g for g in games if g["league"] == r["league"] and len(g["teams"]) == 2 and tparse(g.get("start"))
+               and tparse(g["start"]) >= t - timedelta(hours=8) and all(x["toks"] & bt for x in g["teams"])]
+        if not own:
+            r["pin_try"] = (r.get("pin_try") or 0) + 1
+            continue
+        g = min(own, key=lambda x: tparse(x["start"]))
+        gs = tparse(r.get("game_start"))
+        if not gs or abs((gs - tparse(g["start"])).total_seconds()) > 36 * 3600:
+            for f in PIN + (() if r.get("site") else ("result", "profit", "settled", "site")):
+                r.pop(f, None)
+            r["game_start"] = g["start"]
+            moved += 1
+        r["placed"], r["pin_ok"] = placed, placed
+    return games, moved
+
+
 def man_collapse(man):
     """Collapse re-sends of the same note within one run. A real stake always beats an invented
     one, and between two real notes the newer wins - so a correction can never be overwritten by
     the older guess, whatever order IMAP hands them to us in."""
     best = {}
     for b in man:
-        rank = (0 if ", est. stake)" in (b.get("source") or "") else 1, b.get("placed") or "")
+        rank = (0 if ", est. stake)" in (b.get("source") or "") else 1, b.get("_sent") or b.get("placed") or "")
         if best.get(b["id"], ((-1, ""),))[0] < rank:
             best[b["id"]] = (rank, b)
     return [v[1] for v in best.values()]
@@ -1912,7 +1993,10 @@ def main():
     # Nov 5 (Peter: the tracker showed a $200 loss on a $10 bet, and two rows for one play).
     # Collapse re-sent notes, then move any row still under the old line-hash id onto the stable
     # one so the "stake added later" branch below can correct it instead of a duplicate appearing.
-    man = man_collapse(man)
+    man = man_collapse(man_resends(bets, man))
+    _again = [dict(b) for b in man if resent(b)]
+    for b in man:
+        b.pop("_sent", None), b.pop("_src", None)
     _retired = man_migrate(bets, man)
     LOG["man_rows"] = f"{len(man)} after collapse" + (f", retired {len(_retired)}" if _retired else "")
     open_ids = set()
@@ -1925,7 +2009,7 @@ def main():
         if prev.get("result"):
             if b["id"].startswith("mn|") and b.get("stake") and prev.get("stake") != b["stake"]:   # stake added later
                 r = prev["result"]
-                prev.update(stake=b["stake"], to_pay=b.get("to_pay"), source=b.get("source"),
+                prev.update(stake=b["stake"], to_pay=b.get("to_pay"), source=b.get("source"), price=prev.get("price") or b.get("price"),
                             profit=round((b["to_pay"] - b["stake"]) if r == "W" and b.get("to_pay") else (-b["stake"] if r == "L" else 0.0), 2))
             elif b["id"].startswith("mn|") and b.get("to_pay") and not prev.get("to_pay") and prev.get("stake") == b.get("stake"):
                 # Nov 10: the note's price was unparsed (bare "-120"), so the row was graded without a payout. Same stake,
@@ -2012,6 +2096,13 @@ def main():
         g = match_game(b, games, near) if near or b.get("site") is False else None   # Nov 3: graded by us -> its placed-date game
         if g:
             attach(b, g)
+    try:
+        _g, _m = heal_pins(bets, _again)
+        games += _g
+        LOG["resent_notes"] = f"ok {len(_again)} re-sent, {_m} put back on their own game"
+    except Exception as e:
+        LOG["resent_notes"] = f"failed ({type(e).__name__})"
+    print(f"re-sent notes: {LOG['resent_notes']}", flush=True)
     # bets that left the open list without a site settlement (Novig, manual): grade from the final score
     nm = [0, 0]
     for k, b in list(bets.items()):
