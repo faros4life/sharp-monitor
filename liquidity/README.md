@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 30, 8:20 AM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 33.
+Updated Wed Dec 30, 8:24 AM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 33.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -93,7 +93,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 29 9:11AM | NHL | Philadelphia vs Seattle: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $59k | -113 | ✅ novig,prophetx |  | -1.0c |  | W |
 | Dec 29 9:06AM | NHL | Dallas vs Ottawa | moneyline: Ottawa | kalshi | $33k | -138 | ✅ novig |  | +1.0c | yes | W |
 | Dec 29 9:06AM | NCAAF | Penn St. vs Kentucky | moneyline: Kentucky | kalshi | $127k | -186 | ✅ novig |  | -11.0c | yes | pending |
-| Dec 29 8:20AM | NCAAF | Miami Florida @ Utah | moneyline: UTAH (0) | novig | $47k | -100 |  |  | +0.0c | yes | pending |
+| Dec 29 8:20AM | NCAAF | Miami Florida @ Utah | moneyline: UTAH (0) | novig | $47k | -100 |  |  | -0.5c | yes | pending |
 | Dec 29 8:20AM | NHL | Vegas vs Chicago: Spread | spread: NOT Vegas wins by over 1.5 goals | kalshi | $34k | -163 | ✅ novig |  | +1.0c |  | L |
 | Dec 29 8:20AM | NHL | Nashville vs Tampa Bay: Spread | spread: NOT Tampa Bay wins by over 1.5 goals | kalshi | $37k | -194 | ✅ novig |  | +3.0c |  | W |
 | Dec 29 6:47AM | NHL | Toronto vs Anaheim: Spread | spread: NOT Anaheim wins by over 1.5 goals | kalshi | $27k | -223 | ✅ novig |  | +2.0c |  | W |
