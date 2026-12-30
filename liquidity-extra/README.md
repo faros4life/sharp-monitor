@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 29, 7:01 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 23.
+Updated Tue Dec 29, 7:10 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 24.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 29 7:10PM | NCAAB | Yale vs San Francisco | moneyline: San Francisco | kalshi | $47k | -233 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 29 6:10PM | NCAAB | Denver vs Colorado: Spread | spread: Colorado wins by over 13.5 points | kalshi | $54k | -117 |  | ✅ | +1.0c |  | pending |
 | Dec 29 5:20PM | NCAAB | Quinnipiac vs Rider | moneyline: Quinnipiac | kalshi | $71k | -270 | ✅ novig,prophetx | ✅ | +0.0c |  | pending |
 | Dec 29 5:20PM | NCAAB | Fresno St. vs UC Irvine | moneyline: UC Irvine | kalshi | $131k | -567 | ✅ prophetx |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 14 6:00PM | NCAAB | Arizona St. vs Oregon St. | moneyline: Oregon St. | kalshi | $30k | +104 | ✅ prophetx |  | +0.0c |  | W |
 | Dec 14 10:30AM | NCAAB | Queens University vs Sacred Heart: Spread | spread: NOT Queens University wins by over 7.5 points | kalshi | $38k | -122 |  |  | +1.0c |  | W |
 | Dec 14 9:30AM | NCAAB | Northwestern State @ UT Martin | moneyline: UTM (0) | novig | $26k | -413 |  |  | +0.0c |  | W |
-| Dec 14 9:30AM | NCAAB | Queens University @ Sacred Heart | moneyline: QUOC (0) | novig | $31k | -239 |  |  | +1.5c |  | W |
