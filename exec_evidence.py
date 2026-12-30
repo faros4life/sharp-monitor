@@ -319,7 +319,7 @@ def late_under_text(a, edge, odds, h="read"):
         rd = ts(h.get("read_utc"))
         there = h["line"] > line or (h["line"] == line and _dec(h["price"]) >= _dec(odds) - PRICE_TOL)
         now_s = (f"Hard Rock now: Under {h['line']:g} ({h['price']:+.0f})" + (f" at {rd.astimezone(lm.ET):%-I:%M %p}" if rd else "")
-                 + (" - still there" if there else " - MOVED, skip unless it comes back"))
+                 + (" - check it, these can go in minutes" if there else " - MOVED, skip unless it comes back"))
     at, st = ts(a["alert_utc"]), ts(a["start_utc"])
     return (f"LATE UNDER - PAPER\n"
             f"Bet: {play} at Hard Rock\n"

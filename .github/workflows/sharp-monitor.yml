@@ -50,9 +50,11 @@ jobs:
           # Dec 6 (Peter: "we are doing it now"): a pass every minute - see monitor_loop.sh
           # Dec 24 (Peter: "DO IT WE HAVE THE CREDITS"): a pass every 30 SECONDS. The Odds API refreshes exchanges every 20 s
           # and books every 60 s before a game. Last pass still starts at +240 s, so the run ends when it always did.
-          MIN_INTERVAL_MIN: "0.5"
-          MONITOR_GAP_S: "30"
-          MONITOR_PASSES: "9"
+          # Dec 29 (Peter: "We have the credits"): every 20 SECONDS, and the last pass starts at +260 s instead of +240 s, so the
+          # unwatched gap between two runs shrinks from about a minute to about 40 s. poll_interval_min() still caps the spend.
+          MIN_INTERVAL_MIN: "0.33"
+          MONITOR_GAP_S: "20"
+          MONITOR_PASSES: "14"
           GH_TOKEN: ${{ github.token }}
           EXEC_L1_NBA_UNDERS_PAPER: ${{ vars.EXEC_L1_NBA_UNDERS_PAPER || 'on' }}   # Dec 18: NBA unders labelled PAPER
         run: bash monitor_loop.sh
