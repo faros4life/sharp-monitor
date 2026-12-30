@@ -826,12 +826,27 @@ def bm1_fresh(store, now):
     return out
 
 
+def bm1_split(sigs, now):
+    """(Peter's by hand at Hard Rock, the exchange plays). A play no exchange prices is never the bot's."""
+    import bm1_signal
+    home = now >= ee.ts(bm1_signal.HR_FROM)
+    hr = [a for a in sigs if a.get("hr_best") and home]
+    return hr, [a for a in sigs if a not in hr and a.get("price") is not None]
+
+
 def sig_id(a):
     return f"{a['alert_utc']}|{a['game']}|{a['bet']}"
 
 
 def bm1_id(a):
     return f"{a['game']}|{a['start_utc'][:10]}|{a['side']}"
+
+
+def bm1_hr_text(a):
+    x = f"{int(a['price_after_fee']):+d} after fees" if a.get("price") is not None else "not listed"
+    return (f"[BM1] PLAY MANUAL - HARD ROCK HAS THE BEST PRICE\nBet: {a['hr_bet'].split(' (')[0]} at Hard Rock\n"
+            f"Take it at {int(a['hr_price']):+d} or better - don't chase worse\n{when(a)}\n"
+            f"Best exchange price: {x}. The bot is leaving this one to you.")
 
 
 def bm1_text(a):
@@ -841,15 +856,17 @@ def bm1_text(a):
             f"Hard Rock had {a.get('hr_bet')}. NFL totals only. Not proven yet.")
 
 
-def bm1_tell(store, now):
-    """Bot switch off: one Telegram per signal, written down before it is sent. Returns how many."""
+def bm1_tell(store, now, bot=False):
+    """One Telegram per play Peter bets by hand: Hard Rock's best prices always, the exchange plays while the bot switch is off.
+    Written down before it is sent. Returns how many."""
     n = 0
-    for a in bm1_fresh(store, now):
+    hr, ex_ = bm1_split(bm1_fresh(store, now), now)
+    for a in hr + ([] if bot else ex_):
         store.setdefault("bm1_told", {})[bm1_id(a)] = iso(now)
         if not save(store):
             print("misprice bot: BM1 notice not sent - its record could not be saved")
             return n
-        tg(bm1_text(a))
+        tg(bm1_hr_text(a) if a in hr else bm1_text(a))
         n += 1
     return n
 
@@ -874,10 +891,9 @@ def main():
             return 1
         store = {}
     store.setdefault("plays", {})
-    if off or not BM1_ON:
-        k = bm1_tell(store, now)
-        if k:
-            print(f"misprice bot: {k} BM1 notice(s), bot not betting BM1")
+    k = bm1_tell(store, now, bot=BM1_ON and not off)
+    if k:
+        print(f"misprice bot: {k} BM1 notice(s) for a play by hand")
     if off and not any(p["state"] in OPEN or (filled_usd(p) and not p.get("graded_utc")) for p in store["plays"].values()):
         print(f"misprice bot: OFF ({off}); nothing to follow")
         return 0
@@ -911,7 +927,7 @@ def main():
         book_live.set_exposure(day(store, now)[1])
         px_live.set_bot_orders(px_ids(store))   # the bot's ProphetX orders = this lane's own takes (none while EXEC_MISPRICE_PX is off)
         fresh = new_signals(alerts, store, now)
-        fresh += bm1_fresh(store, now) if BM1_ON else []
+        fresh += bm1_split(bm1_fresh(store, now), now)[1] if BM1_ON else []
         for a in fresh:
             take_signal(store, a, now, paused)
         todo = [p for p in store["plays"].values() if p["state"] in OPEN]

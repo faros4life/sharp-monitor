@@ -292,7 +292,7 @@ import bm1_signal as bs
 NG = "Green Bay Packers @ Chicago Bears"
 def flag(side="UNDER", line=44.0, lg="NFL", mk="total", h=6):
     return {"utc": m.iso(NOW - timedelta(minutes=1)), "event_id": "e", "gd": ["e", mk, side], "game": NG, "league": lg, "market": mk, "side": side, "line": line,
-            "bet": f"{side.title()} {line:g} (-110)", "fair_price": -120, "start_utc": m.iso(NOW + timedelta(hours=h))}
+            "bet": f"{side.title()} {line:g} (-110)", "hr_price": -110, "fair_price": -120, "start_utc": m.iso(NOW + timedelta(hours=h))}
 def evt(px=None, nv=None, key="totals"):
     return {"bookmakers": [{"key": b, "markets": [{"key": key, "outcomes": [{"name": n, "price": p, **({"point": l} if l is not None else {})} for n, l, p in q]}]} for b, q in (("prophetx", px), ("novig", nv), ("kalshi", [("Under", 60, 500)])) if q]}
 r = flag(); Q = lambda e, x=r: bs.pick(x, bs.quotes(x, e))
@@ -321,5 +321,20 @@ base(); fire(evt(nv=[("Under", 43.5, -108)])); BOOK[43.5] = [(.52, 9999)]; later
 base(); W["positions"] = None; fire(evt(nv=[("Under", 43.5, -108)])); BOOK[43.5] = [(.52, 9999)]; run([]); ok("Novig positions unreadable: BM1 does not bet either", not SENT and "BOT DID NOT BET" in MSG[-1], MSG)
 base(); fire(evt(nv=[("Under", 43.5, -108)])); NOW += timedelta(hours=10); FIN["r"] = "W"; bs.grade(NOW); g = DB["files"][bs.GRADED]["results"]
 ok("paper record graded after fees", len(g) == 1 and list(g.values())[0]["result"] == "W" and .88 < list(g.values())[0]["units"] < .93, g)
+bs.HR_FROM = "2020-01-01T00:00:00Z"
+base(); fire(evt(nv=[("Under", 44, -112)])); BOOK[43.5] = BOOK[44.5] = BOOK[44.0] = [(.52, 9999)]; run([]); run([])
+ok("Hard Rock best at the same number: one message by hand, the bot leaves it", not SENT and len(MSG) == 1 and "HARD ROCK HAS THE BEST PRICE" in MSG[0] and "Under 44 at Hard Rock" in MSG[0] and "-110" in MSG[0], MSG)
+base(); fire(evt()); run([]); ok("no exchange price: by hand at Hard Rock", not SENT and len(MSG) == 1 and "not listed" in MSG[0], MSG)
+base(); fire(evt(nv=[("Under", 44, 102)])); BOOK[44.0] = [(.49, 9999)]; run([]); ok("exchange better: the bot bets it", len(SENT) == 1 and "BOT HAS IT" in MSG[0], (SENT, MSG))
+base(); fire(evt(nv=[("Under", 43.5, -125)])); BOOK[43.5] = [(.55, 9999)]; run([]); ok("a different number is not compared: the bot bets it", len(SENT) == 1, MSG)
+base(); m.BM1_ON = False; fire(evt(nv=[("Under", 44, -112)])); run([]); ok("bot off: still the Hard Rock message, once", len(MSG) == 1 and "HARD ROCK HAS" in MSG[0], MSG)
+bs.HR_FROM = "2099-01-01T00:00:00Z"
+base(); fire(evt(nv=[("Under", 44, -112)])); BOOK[44.0] = [(.52, 9999)]; run([]); ok("before he is home the bot bets it", len(SENT) == 1 and "BOT HAS IT" in MSG[0], (SENT, MSG))
+base(); fire(evt()); run([]); ok("before he is home, no exchange price: nothing sent", not SENT and not MSG, MSG)
+# Dec 30 (Peter: "what ever is not filled at the price it will rest bid on novig and price it with no fees")
+base(); fire(evt(px=[("Under", 43.5, -108)])); BOOK[43.5] = []; run([]); c_ = 1 / bs.dec(m.sm.net(-108, "prophetx", "NFL")); p_ = float(SENT[0]["price"])
+ok("a ProphetX price rests on Novig at the same total cost, no fee taken off the bid", c_ - .005 - 1e-6 <= p_ <= c_ + .003, (p_, c_))
+base(); fire(evt(nv=[("Under", 43.5, -108)])); BOOK[43.5] = [(.52, 40)]; run([])
+ok("a Novig price: takes what is there, the balance rests at that price with no fee off it", len(SENT) == 1 and SENT[0]["price"] == "0.520" and SENT[0]["tif"] == "GTT", SENT)
 ok("the watcher never stops for this", bs.record(flag(), NOW, lambda p, q: 1 / 0, "s") is None)
 sys.exit(1 if f else 0)

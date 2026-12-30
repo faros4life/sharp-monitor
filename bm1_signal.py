@@ -11,6 +11,9 @@ That is the Dec 30 re-grade's rule (41-31, +4.8% on these two venues; 95% range 
 Every market is recorded and graded at that number and price (paper/bm1_exchange.json, results in ..._graded.json).
 LIVE markets are NFL totals only: 22-11-2 at Hard Rock's price this season, 7-4 on the no-lag rows, break-even last season.
 Last season's core test lost 25.5% on NBA totals and 19.5% on NHL totals; NHL moneylines are 12-9, -7.9% this season.
+HARD ROCK BEST (Dec 30, Peter: "But if it's the best price I can do manual"): in a live market, when Hard Rock has the SAME
+number at a better price than either exchange after fees, or no exchange has a price, he bets it by hand and the bot does not.
+From HR_FROM only: he has no Hard Rock in California until then.
 misprice_live.py turns a live-market signal into a bet, or - bot switch off - into one Telegram. Log: counts only."""
 import json
 import sys
@@ -20,6 +23,17 @@ OUT, GRADED = "paper/bm1_exchange.json", "paper/bm1_exchange_graded.json"
 BOOKS = ("prophetx", "novig")
 LIVE = {("NFL", "total")}
 KIND = {"total": "tot", "moneyline": "ml"}
+
+
+HR_FROM = "2027-01-01T05:00:00Z"      # Jan 1, midnight ET
+
+
+def hr_best(row, q):
+    """Is Hard Rock the bet? The same number only: prices on two different numbers are not compared."""
+    if q is None:
+        return True
+    same = row["market"] != "total" or q[0] == float(row["line"])
+    return same and dec(row["hr_price"]) > dec(q[2]) + 1e-9
 
 
 def dec(a):
@@ -64,7 +78,7 @@ def signal(row, q, now):
             "start_utc": row["start_utc"], "kind": KIND[row["market"]], "market": row["market"], "side": row["side"], "line": ln,
             "bet": f"{nm} ({raw:+d})", "book_key": book, "price": raw, "price_after_fee": round(net),
             "hr_bet": row["bet"], "hr_fair": row.get("fair_price"), "same_number": row["market"] != "total" or ln == float(row["line"]),
-            "live_market": (row["league"], row["market"]) in LIVE}
+            "hr_price": row["hr_price"], "hr_best": hr_best(row, q), "live_market": (row["league"], row["market"]) in LIVE}
 
 
 def record(row, now, get, sport_key, wake=None):
@@ -81,7 +95,8 @@ def record(row, now, get, sport_key, wake=None):
                 return None
             store = {"spec": __doc__}
         s = signal(row, q, now) if q else {"src": "BM1", "no_price": True, "alert_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "game": row["game"],
-                                           "sport": row["league"], "start_utc": row["start_utc"], "hr_bet": row["bet"], "live_market": False}
+                                           "sport": row["league"], "start_utc": row["start_utc"], "hr_bet": row["bet"], "hr_price": row["hr_price"], "hr_best": True,
+                                           "side": row["side"], "bet": row["bet"], "live_market": (row["league"], row["market"]) in LIVE}
         store.setdefault("signals", {})["|".join(map(str, row["gd"]))] = s
         store["updated_utc"] = s["alert_utc"]
         ok = registry.put_json(OUT, store, message="BM1 at the exchange number")
@@ -98,7 +113,7 @@ def live_signals():
     """Live-market signals for the bot, oldest first; [] when the store cannot be read (nothing is ever bet on a guess)."""
     import registry
     d, _ = registry.read_json(OUT)
-    return sorted((s for s in ((d or {}).get("signals") or {}).values() if s.get("live_market") and s.get("price") is not None),
+    return sorted((s for s in ((d or {}).get("signals") or {}).values() if s.get("live_market")),
                   key=lambda s: s["alert_utc"])
 
 
