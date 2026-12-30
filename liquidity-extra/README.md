@@ -1,19 +1,19 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 30, 12:00 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 14.
+Updated Wed Dec 30, 12:10 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 13.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 886-475 (-18.50u flat) | rule met: 247-126
+**Record:** 887-475 (-18.06u flat) | rule met: 248-126
 
-**Fade (paper, betting against the print):** 475-886 (+18.48u flat, after fees)
+**Fade (paper, betting against the print):** 475-887 (+17.48u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 29 10:20PM | NCAAB | La Salle vs Dayton | moneyline: Dayton | kalshi | $51k | -488 |  |  | +2.0c |  | pending |
-| Dec 29 10:20PM | NCAAB | Colorado St. vs Wisconsin | moneyline: Wisconsin | kalshi | $28k | -488 |  |  | +1.0c |  | pending |
+| Dec 29 10:20PM | NCAAB | Colorado St. vs Wisconsin | moneyline: Wisconsin | kalshi | $28k | -488 |  |  | +2.0c |  | pending |
 | Dec 29 10:10PM | NCAAB | Oregon vs Ohio St. | moneyline: Ohio St. | kalshi | $26k | -456 |  |  | +0.0c |  | pending |
-| Dec 29 7:10PM | NCAAB | Yale vs San Francisco | moneyline: San Francisco | kalshi | $47k | -233 | ✅ novig,prophetx |  | +0.0c |  | pending |
+| Dec 29 7:10PM | NCAAB | Yale vs San Francisco | moneyline: San Francisco | kalshi | $47k | -233 | ✅ novig,prophetx |  | +0.0c |  | W |
 | Dec 29 6:10PM | NCAAB | Denver vs Colorado: Spread | spread: Colorado wins by over 13.5 points | kalshi | $54k | -117 |  | ✅ | +0.0c |  | L |
 | Dec 29 5:20PM | NCAAB | Quinnipiac vs Rider | moneyline: Quinnipiac | kalshi | $71k | -270 | ✅ novig,prophetx | ✅ | +0.0c |  | W |
 | Dec 29 5:20PM | NCAAB | Fresno St. vs UC Irvine | moneyline: UC Irvine | kalshi | $131k | -567 | ✅ prophetx |  | +0.0c |  | W |
