@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 29, 9:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 96.
+Updated Tue Dec 29, 9:04 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 96.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -35,7 +35,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 29 3:56PM | NCAAF | Houston vs Oregon: Total Points | total: NOT Over 59.5 points | kalshi | $99k | -100 | ✅ novig |  | -1.0c | yes | pending |
 | Dec 29 3:51PM | NCAAF | Houston @ Oregon | spread: ORE -5.5 (-5.5) | novig | $45k | -108 | ✅ kalshi,prophetx | ✅ | +0.0c |  | pending |
 | Dec 29 3:37PM | NCAAF | Houston vs Oregon: Total Points | total: NOT Over 60.5 points | kalshi | $99k | -104 | ✅ novig,prophetx |  | +0.0c | yes | pending |
-| Dec 29 3:22PM | NCAAF | Houston vs Oregon: Spread | spread: Oregon wins by over 5.5 points | kalshi | $148k | +104 |  | ✅ | +7.0c |  | pending |
+| Dec 29 3:22PM | NCAAF | Houston vs Oregon: Spread | spread: Oregon wins by over 5.5 points | kalshi | $148k | +104 |  | ✅ | +7.0c | yes | pending |
 | Dec 29 3:17PM | NBA | Orlando Magic at Charlotte Hornets | moneyline: Orlando Magic | prophetx | $28k | +103 | ✅ kalshi,novig |  | +0.5c |  | pending |
 | Dec 29 3:17PM | NHL | New Jersey Devils @ Utah Mammoth | moneyline: UTA (0) | novig | $30k | -115 | ✅ kalshi,prophetx |  | -0.5c | yes | pending |
 | Dec 29 3:17PM | NCAAF | Penn St. vs Kentucky: Spread | spread: NOT Kentucky wins by over 3.5 points | kalshi | $25k | -104 | ✅ novig |  | +10.0c | yes | pending |
