@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 30, 1:40 AM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 15.
+Updated Wed Dec 30, 1:50 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 16.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 30 1:50AM | NCAAB | Rhode Island vs Saint Joseph's | moneyline: Saint Joseph's | kalshi | $29k | -257 |  |  | +0.0c |  | pending |
 | Dec 30 1:40AM | NCAAB | Stanford vs Notre Dame | moneyline: Notre Dame | kalshi | $38k | -233 |  |  | +0.0c |  | pending |
 | Dec 30 1:30AM | NCAAB | Boston University vs Loyola Maryland | moneyline: Boston University | kalshi | $30k | -567 |  |  | +0.0c |  | pending |
 | Dec 30 1:00AM | NCAAB | Morehead St. vs Tennessee-Martin | moneyline: Tennessee | kalshi | $26k | -488 |  |  | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 15 8:50AM | NCAAB | Milwaukee vs Little Rock | moneyline: Little Rock | kalshi | $27k | -170 |  |  | +1.0c |  | W |
 | Dec 15 1:30AM | NCAAB | UC San Diego vs St. Thomas | moneyline: St. Thomas | kalshi | $34k | -223 |  |  | +2.0c |  | W |
 | Dec 15 1:20AM | NCAAB | Siena vs Monmouth | moneyline: Siena | kalshi | $28k | -245 |  |  | +3.0c |  | W |
-| Dec 15 1:20AM | NCAAB | Northern Kentucky vs East Tennessee St. | moneyline: East Tennessee St. | kalshi | $27k | -300 |  |  | +3.0c |  | W |
