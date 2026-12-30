@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 30, 8:20 AM ET. This run: 0 new, 0 not confirmed, 4 pending. Open alerts: 16.
+Updated Wed Dec 30, 8:30 AM ET. This run: 4 new, 0 not confirmed, 0 pending. Open alerts: 20.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,10 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 30 8:30AM | NCAAB | Tulane vs UAB | moneyline: UAB | kalshi | $27k | -186 |  |  | +0.0c |  | pending |
+| Dec 30 8:30AM | NCAAB | Richmond vs George Mason | moneyline: George Mason | kalshi | $30k | -355 | ✅ novig |  | +0.0c |  | pending |
+| Dec 30 8:30AM | NCAAB | Furman vs VMI | moneyline: Furman | kalshi | $41k | -245 |  |  | +0.0c |  | pending |
+| Dec 30 8:30AM | NCAAB | California vs North Carolina | moneyline: North Carolina | kalshi | $40k | -213 |  |  | +0.0c |  | pending |
 | Dec 30 1:50AM | NCAAB | Rhode Island vs Saint Joseph's | moneyline: Saint Joseph's | kalshi | $29k | -257 |  |  | +1.0c |  | pending |
 | Dec 30 1:40AM | NCAAB | Stanford vs Notre Dame | moneyline: Notre Dame | kalshi | $38k | -233 |  |  | -1.0c |  | pending |
 | Dec 30 1:30AM | NCAAB | Boston University vs Loyola Maryland | moneyline: Boston University | kalshi | $30k | -567 |  |  | +0.0c |  | pending |
@@ -206,7 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 15 4:20PM | NCAAB | Siena vs Monmouth: Spread | spread: Siena wins by over 6.5 points | kalshi | $65k | -122 |  | ✅ | -2.0c |  | L |
 | Dec 15 3:00PM | NCAAB | Clemson vs South Carolina | moneyline: South Carolina | kalshi | $25k | -163 | ✅ novig,prophetx | ❌ | +2.0c |  | L |
 | Dec 15 11:20AM | NCAAB | Pacific vs New Mexico St. | moneyline: New Mexico St. | kalshi | $33k | -122 |  |  | +3.0c |  | W |
-| Dec 15 9:30AM | NCAAB | Drake vs Evansville | moneyline: Drake | kalshi | $50k | -156 |  |  | +0.0c |  | W |
-| Dec 15 8:50AM | NCAAB | Milwaukee vs Little Rock | moneyline: Little Rock | kalshi | $27k | -170 |  |  | +1.0c |  | W |
-| Dec 15 1:30AM | NCAAB | UC San Diego vs St. Thomas | moneyline: St. Thomas | kalshi | $34k | -223 |  |  | +2.0c |  | W |
-| Dec 15 1:20AM | NCAAB | Siena vs Monmouth | moneyline: Siena | kalshi | $28k | -245 |  |  | +3.0c |  | W |
