@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 30, 8:50 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 20.
+Updated Wed Dec 30, 9:00 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 20.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,9 +10,9 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 30 8:30AM | NCAAB | Tulane vs UAB | moneyline: UAB | kalshi | $27k | -186 |  |  | +0.0c |  | pending |
+| Dec 30 8:30AM | NCAAB | Tulane vs UAB | moneyline: UAB | kalshi | $27k | -186 |  |  | +0.0c | yes | pending |
 | Dec 30 8:30AM | NCAAB | Richmond vs George Mason | moneyline: George Mason | kalshi | $30k | -355 | ✅ novig |  | +0.0c |  | pending |
-| Dec 30 8:30AM | NCAAB | Furman vs VMI | moneyline: Furman | kalshi | $41k | -245 |  |  | +0.0c |  | pending |
+| Dec 30 8:30AM | NCAAB | Furman vs VMI | moneyline: Furman | kalshi | $41k | -245 |  |  | +0.0c | yes | pending |
 | Dec 30 8:30AM | NCAAB | California vs North Carolina | moneyline: North Carolina | kalshi | $40k | -213 |  |  | +0.0c |  | pending |
 | Dec 30 1:50AM | NCAAB | Rhode Island vs Saint Joseph's | moneyline: Saint Joseph's | kalshi | $29k | -257 |  |  | +1.0c |  | pending |
 | Dec 30 1:40AM | NCAAB | Stanford vs Notre Dame | moneyline: Notre Dame | kalshi | $38k | -233 |  |  | -1.0c |  | pending |
