@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 29, 9:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 17.
+Updated Tue Dec 29, 10:00 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 15.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 897-476 (-13.84u flat) | rule met: 249-126
+**Record:** 898-477 (-14.48u flat) | rule met: 250-126
 
-**Fade (paper, betting against the print):** 476-897 (+10.39u flat, after fees)
+**Fade (paper, betting against the print):** 477-898 (+11.91u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -18,10 +18,10 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 29 11:10AM | NCAAB | Virginia @ Clemson | moneyline: UVA (0) | novig | $37k | -525 |  |  | +0.5c |  | W |
 | Dec 29 10:40AM | NCAAB | Drake vs Indiana St. | moneyline: Drake | kalshi | $27k | -170 |  | ❌ | +0.0c | yes | L |
 | Dec 29 10:20AM | NCAAB | Northern Iowa vs Belmont | moneyline: Belmont | kalshi | $29k | -245 |  |  | +1.0c | yes | L |
-| Dec 29 10:20AM | NCAAB | Illinois St. vs Evansville | moneyline: Illinois St. | kalshi | $33k | -257 | ✅ prophetx |  | +1.0c | yes | pending |
+| Dec 29 10:20AM | NCAAB | Illinois St. vs Evansville | moneyline: Illinois St. | kalshi | $33k | -257 | ✅ prophetx |  | +1.0c | yes | W |
 | Dec 29 8:20AM | NCAAB | Iona vs Merrimack | moneyline: Merrimack | kalshi | $27k | -178 |  |  | -2.0c | yes | W |
 | Dec 29 2:30AM | NCAAB | San Diego State @ UCLA | moneyline: UCLA (0) | novig | $28k | -426 |  |  | -1.0c | yes | pending |
-| Dec 29 2:30AM | NCAAB | Northwestern St. vs Stephen F. Austin | moneyline: Stephen F. Austin | kalshi | $27k | -285 |  |  | +4.0c | yes | pending |
+| Dec 29 2:30AM | NCAAB | Northwestern St. vs Stephen F. Austin | moneyline: Stephen F. Austin | kalshi | $27k | -285 |  |  | +4.0c | yes | L |
 | Dec 29 12:40AM | NCAAB | Maine vs Brown | moneyline: Brown | kalshi | $151k | -456 |  |  | +0.0c |  | W |
 | Dec 29 12:40AM | NCAAB | Columbia vs University at Albany | moneyline: Columbia vs University | kalshi | $127k | -270 |  |  | +1.0c |  | W |
 | Dec 28 10:20PM | NCAAB | Stonehill vs Dartmouth | moneyline: Dartmouth | kalshi | $144k | -317 |  |  | -2.0c |  | L |
