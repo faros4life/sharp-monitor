@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 30, 11:40 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 43.
+Updated Wed Dec 30, 11:49 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 43.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -24,7 +24,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 30 7:21AM | NHL | Buffalo vs Florida: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $26k | -100 | ✅ novig |  | +0.0c |  | pending |
 | Dec 30 6:46AM | NHL | Edmonton vs Boston: Spread | spread: NOT Edmonton wins by over 1.5 goals | kalshi | $26k | -213 | ✅ novig |  | -1.0c |  | pending |
 | Dec 30 5:40AM | NFL | Baltimore vs Cincinnati: Spread | spread: NOT Cincinnati wins by over 10.5 points | kalshi | $196k | +108 |  |  | +0.0c |  | pending |
-| Dec 30 3:40AM | NBA | Washington Wizards @ Toronto Raptors | moneyline: TOR (0) | novig | $25k | -264 | ✅ kalshi |  | -0.5c | yes | pending |
+| Dec 30 3:40AM | NBA | Washington Wizards @ Toronto Raptors | moneyline: TOR (0) | novig | $25k | -264 | ✅ kalshi |  | +0.0c | yes | pending |
 | Dec 30 3:13AM | NCAAF | Miami (FL) vs Utah: Spread | spread: NOT Miami (FL) wins by over 1.5 points | kalshi | $57k | -113 | ✅ novig |  | +0.0c | yes | pending |
 | Dec 30 2:21AM | NBA | Houston Rockets @ Golden State Warriors | moneyline: HOU (0) | novig | $39k | -239 | ✅ kalshi |  | +3.0c | yes | pending |
 | Dec 30 2:21AM | NBA | New Orleans Pelicans @ Detroit Pistons | moneyline: DET (0) | novig | $39k | -335 | ✅ kalshi |  | +0.0c | yes | pending |
