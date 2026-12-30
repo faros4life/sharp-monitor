@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Tue Dec 29, 11:40 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 51.
+Updated Tue Dec 29, 11:45 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 48.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 2983-2246 (+4.87u flat) | rule met: 1887-1330
+**Record:** 2984-2248 (+3.85u flat) | rule met: 1888-1332
 
-**Fade (paper, betting against the print):** 2246-2983 (-238.05u flat, after fees)
+**Fade (paper, betting against the print):** 2248-2984 (-236.02u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -31,7 +31,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 29 5:10PM | NCAAF | Oklahoma State @ Clemson | spread: CLEM -5.5 (-5.5) | novig | $85k | -106 | ✅ kalshi | ✅ | -0.5c |  | L |
 | Dec 29 5:06PM | NCAAF | Oklahoma St. vs Clemson: Total Points | total: NOT Over 49.5 points | kalshi | $32k | -113 |  |  | +1.0c |  | L |
 | Dec 29 5:01PM | NCAAF | Penn St. vs Kentucky | moneyline: Penn St. | kalshi | $206k | +150 |  |  | +8.0c | yes | pending |
-| Dec 29 4:36PM | NHL | New Jersey vs Utah: Spread | spread: NOT Utah wins by over 1.5 goals | kalshi | $54k | -223 | ✅ novig |  | +0.0c | yes | pending |
+| Dec 29 4:36PM | NHL | New Jersey vs Utah: Spread | spread: NOT Utah wins by over 1.5 goals | kalshi | $54k | -223 | ✅ novig |  | +0.0c | yes | L |
 | Dec 29 4:27PM | NCAAF | Louisville @ Auburn | moneyline: AUB (0) | novig | $62k | -426 | ✅ kalshi,prophetx |  | +0.5c | yes | pending |
 | Dec 29 4:17PM | NHL | San Jose vs Calgary: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $31k | -100 | ✅ novig,prophetx |  | +1.0c | yes | W |
 | Dec 29 4:11PM | NCAAF | Houston vs Oregon: Spread | spread: Oregon wins by over 6.5 points | kalshi | $103k | +104 |  | ✅ | +4.0c | yes | pending |
@@ -49,14 +49,14 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 29 2:17PM | NCAAF | Oklahoma St. vs Clemson: Spread | spread: Clemson wins by over 5.5 points | kalshi | $110k | +104 |  | ✅ | +2.0c |  | L |
 | Dec 29 2:07PM | NHL | Nashville vs Tampa Bay | moneyline: Nashville | kalshi | $61k | +108 |  |  | +0.0c | yes | W |
 | Dec 29 2:02PM | NCAAF | Oklahoma St. vs Clemson: Spread | spread: NOT Clemson wins by over 5.5 points | kalshi | $38k | -108 |  | ❌ | -2.0c |  | W |
-| Dec 29 1:52PM | NHL | New Jersey vs Utah: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $37k | -117 | ✅ novig | ✅ | +2.0c | yes | pending |
+| Dec 29 1:52PM | NHL | New Jersey vs Utah: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $37k | -117 | ✅ novig | ✅ | +2.0c | yes | L |
 | Dec 29 1:47PM | NCAAF | Oklahoma State @ Clemson | spread: CLEM -4.5 (-4.5) | novig | $46k | -104 |  | ✅ | +0.5c | yes | L |
 | Dec 29 1:47PM | NCAAF | East Carolina vs South Carolina: Spread | spread: South Carolina wins by over 14.5 points | kalshi | $117k | -104 | ✅ novig,prophetx |  | +0.0c | yes | L |
 | Dec 29 1:47PM | NBA | Chicago vs Atlanta | moneyline: Atlanta | kalshi | $102k | -194 | ✅ novig,prophetx | ✅ | +0.0c | yes | W |
 | Dec 29 1:42PM | NCAAF | East Carolina vs South Carolina: Total Points | total: NOT Over 48.5 points | kalshi | $28k | -108 | ✅ novig | ❌ | -1.0c | yes | L |
 | Dec 29 1:32PM | NBA | Milwaukee vs Oklahoma City: Spread | spread: NOT Oklahoma City wins by over 12.5 points | kalshi | $29k | -104 |  | ❌ | +2.0c | yes | W |
 | Dec 29 1:17PM | NCAAF | Oklahoma St. vs Clemson: Spread | spread: Clemson wins by over 3.5 points | kalshi | $204k | -104 | ✅ novig | ✅ | +4.0c | yes | L |
-| Dec 29 1:17PM | NHL | New Jersey vs Utah | moneyline: Utah | kalshi | $61k | -100 | ✅ prophetx |  | +4.0c |  | pending |
+| Dec 29 1:17PM | NHL | New Jersey vs Utah | moneyline: Utah | kalshi | $61k | -100 | ✅ prophetx |  | +4.0c |  | W |
 | Dec 29 1:12PM | NCAAF | East Carolina vs South Carolina: Total Points | total: Over 47.5 points | kalshi | $37k | -113 |  |  | +1.0c | yes | W |
 | Dec 29 1:07PM | NBA | Miami vs Dallas | moneyline: Dallas | kalshi | $54k | +117 | ✅ novig |  | -1.0c |  | W |
 | Dec 29 1:01PM | NCAAF | Oklahoma State @ Clemson | spread: CLEM -3.5 (-3.5) | novig | $36k | +108 | ✅ kalshi |  | +4.5c |  | L |
