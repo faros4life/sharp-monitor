@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 31, 4:30 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 25.
+Updated Thu Dec 31, 4:40 PM ET. This run: 0 new, 0 not confirmed, 3 pending. Open alerts: 24.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 901-475 (-18.74u flat) | rule met: 254-127
+**Record:** 902-475 (-18.00u flat) | rule met: 254-127
 
-**Fade (paper, betting against the print):** 475-901 (+4.80u flat, after fees)
+**Fade (paper, betting against the print):** 475-902 (+3.80u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -28,7 +28,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 31 1:20AM | NCAAB | Troy vs Appalachian St. | moneyline: Appalachian St. | kalshi | $71k | -426 |  |  | -2.0c | yes | L |
 | Dec 31 1:20AM | NCAAB | Austin Peay vs Queens University | moneyline: Queens University | kalshi | $26k | -257 |  |  | +3.0c | yes | W |
 | Dec 31 1:20AM | NCAAB | North Carolina A&T vs Elon | moneyline: Elon | kalshi | $47k | -245 |  | ❌ | -1.0c | yes | L |
-| Dec 31 1:20AM | NCAAB | Arkansas St. vs James Madison | moneyline: James Madison | kalshi | $29k | -138 |  |  | -1.0c | yes | pending |
+| Dec 31 1:20AM | NCAAB | Arkansas St. vs James Madison | moneyline: James Madison | kalshi | $29k | -138 |  |  | -1.0c | yes | W |
 | Dec 30 11:30PM | NCAAB | Portland St. vs Montana St. | moneyline: Montana St. | kalshi | $37k | -285 |  |  | +1.0c | yes | pending |
 | Dec 30 11:30PM | NCAAB | UConn vs Butler | moneyline: UConn | kalshi | $51k | -355 |  |  | +1.0c | yes | pending |
 | Dec 30 11:30PM | NCAAB | Campbell vs UNC Wilmington | moneyline: UNC Wilmington | kalshi | $36k | -335 |  |  | -1.0c | yes | W |
