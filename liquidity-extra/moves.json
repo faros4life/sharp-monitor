@@ -1,6 +1,93 @@
 {
  "moves": [
   {
+   "alerted_utc": "2026-12-31T23:00:48Z",
+   "bar": false,
+   "best_price": 0.4874,
+   "best_price_book": "kalshi",
+   "book": "prophetx",
+   "close_price": 0.5025,
+   "clv_cents": 0.0,
+   "date": "2027-01-01",
+   "dir": "DROP",
+   "ex_stats": null,
+   "first_play": false,
+   "game": "Niagara at Sacred Heart",
+   "key": "prophetx|{\"line\": 3.5, \"px_event\": 1704884551, \"px_market\": 223, \"side\": \"0\"}",
+   "lead_min": 1199,
+   "league": "NCAAB",
+   "league_x": 0.08,
+   "line": 3.5,
+   "market": "spread",
+   "normal_4h": 205,
+   "now": 90,
+   "other_side_now": 179,
+   "paper_only": true,
+   "price": 0.5025,
+   "price_american": -101,
+   "ref": {
+    "line": 3.5,
+    "px_event": 1704884551,
+    "px_market": 223,
+    "side": "0"
+   },
+   "result": null,
+   "side": "Niagara",
+   "side_label": "Niagara +3.5 (+3.5)",
+   "side_raw": 0,
+   "start_utc": "2027-01-01T19:00:00Z",
+   "teams": [
+    "Niagara",
+    "Sacred Heart"
+   ],
+   "units_flat": null,
+   "x": 0.44
+  },
+  {
+   "alerted_utc": "2026-12-31T23:00:48Z",
+   "bar": false,
+   "best_price": 0.5275,
+   "best_price_book": "novig",
+   "book": "novig",
+   "close_price": 0.52,
+   "clv_cents": 0.0,
+   "date": "2027-01-01",
+   "dir": "DROP",
+   "ex_stats": {
+    "openInterest": 0.0,
+    "volume": 0.0
+   },
+   "first_play": false,
+   "game": "Saint Peter's @ Quinnipiac",
+   "key": "novig|{\"market_id\": \"01a2cd68-5aa1-7e20-9cdb-b36f52744269\", \"outcome_id\": \"01a2cd68-5aa1-7e20-9cdb-b37e16bd856f\"}",
+   "lead_min": 1199,
+   "league": "NCAAB",
+   "league_x": 0.02,
+   "line": -3.5,
+   "market": "spread",
+   "normal_4h": 132,
+   "now": 59,
+   "other_side_now": 129,
+   "paper_only": true,
+   "price": 0.52,
+   "price_american": -108,
+   "ref": {
+    "market_id": "01a2cd68-5aa1-7e20-9cdb-b36f52744269",
+    "outcome_id": "01a2cd68-5aa1-7e20-9cdb-b37e16bd856f"
+   },
+   "result": null,
+   "side": "Quinnipiac",
+   "side_label": "Quinnipiac -3.5 (-3.5)",
+   "side_raw": 1,
+   "start_utc": "2027-01-01T19:00:00Z",
+   "teams": [
+    "Saint Peter's",
+    "Quinnipiac"
+   ],
+   "units_flat": null,
+   "x": 0.45
+  },
+  {
    "alerted_utc": "2026-12-31T22:50:30Z",
    "bar": true,
    "best_price": 0.6865,
@@ -59,6 +146,11 @@
     "volume_24h_fp": 731.24,
     "volume_fp": 731.24
    },
+   "ex_stats_close": {
+    "open_interest_fp": 720.79,
+    "volume_24h_fp": 731.24,
+    "volume_fp": 731.24
+   },
    "first_play": true,
    "game": "Wan vs Yaneva",
    "key": "kalshi|KXWTAMATCH-26DEC31WANYAN|ml|0",
@@ -113,6 +205,8 @@
    "other_side_now": 252,
    "paper_only": true,
    "price": 0.5305,
+   "price_after_15m": 0.5225,
+   "price_after_15m_book": "novig",
    "price_american": -113,
    "ref": {
     "line": 135.5,
@@ -125,6 +219,7 @@
    "side_label": "under 135.5 (135.5)",
    "side_raw": "UNDER",
    "start_utc": "2027-01-01T19:00:00Z",
+   "still_actionable": true,
    "teams": [
     "Merrimack",
     "Manhattan"
@@ -156,6 +251,8 @@
    "other_side_now": 603,
    "paper_only": true,
    "price": 0.4975,
+   "price_after_15m": 0.5037,
+   "price_after_15m_book": "prophetx",
    "price_american": 101,
    "ref": {
     "line": 4.5,
@@ -168,6 +265,7 @@
    "side_label": "Sacred Heart -4.5 (-4.5)",
    "side_raw": 1,
    "start_utc": "2027-01-01T19:00:00Z",
+   "still_actionable": true,
    "teams": [
     "Niagara",
     "Sacred Heart"
@@ -181,8 +279,8 @@
    "best_price": 0.5673,
    "best_price_book": "kalshi",
    "book": "prophetx",
-   "close_price": 0.569,
-   "clv_cents": 0.0,
+   "close_price": 0.5349,
+   "clv_cents": -3.4,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -273,8 +371,8 @@
    "best_price": 0.4774,
    "best_price_book": "kalshi",
    "book": "prophetx",
-   "close_price": 0.4831,
-   "clv_cents": 0.0,
+   "close_price": 0.4808,
+   "clv_cents": -0.2,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -319,8 +417,8 @@
    "best_price": 0.4988,
    "best_price_book": "prophetx",
    "book": "novig",
-   "close_price": 0.5,
-   "clv_cents": -0.5,
+   "close_price": 0.495,
+   "clv_cents": -1.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -416,8 +514,8 @@
    "best_price": 0.4975,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.495,
-   "clv_cents": 0.5,
+   "close_price": 0.49,
+   "clv_cents": 0.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -467,8 +565,8 @@
    "best_price": 0.6865,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.68,
-   "clv_cents": 0.0,
+   "close_price": 0.695,
+   "clv_cents": 1.5,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -569,8 +667,8 @@
    "best_price": 0.6865,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.68,
-   "clv_cents": 0.0,
+   "close_price": 0.695,
+   "clv_cents": 1.5,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": {
@@ -671,8 +769,8 @@
    "best_price": 0.5474,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.545,
-   "clv_cents": -0.5,
+   "close_price": 0.55,
+   "clv_cents": 0.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -773,8 +871,8 @@
    "best_price": 0.4774,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.58,
-   "clv_cents": 12.0,
+   "close_price": 0.81,
+   "clv_cents": 35.0,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -783,9 +881,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 200.03,
-    "volume_24h_fp": 200.08,
-    "volume_fp": 200.08
+    "open_interest_fp": 212.35,
+    "volume_24h_fp": 212.4,
+    "volume_fp": 212.4
    },
    "first_play": false,
    "game": "Life Pacific vs San Diego St.: Point Total",
@@ -1094,8 +1192,8 @@
     "volume": 257.0
    },
    "ex_stats_close": {
-    "openInterest": 51414.0,
-    "volume": 51414.0
+    "openInterest": 52564.0,
+    "volume": 52564.0
    },
    "first_play": true,
    "game": "Merrimack @ Manhattan",
@@ -1189,8 +1287,8 @@
    "best_price": 0.642,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.635,
-   "clv_cents": 0.0,
+   "close_price": 0.64,
+   "clv_cents": 0.5,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -1198,8 +1296,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 51414.0,
-    "volume": 51414.0
+    "openInterest": 52564.0,
+    "volume": 52564.0
    },
    "first_play": true,
    "game": "Merrimack @ Manhattan",
@@ -1385,8 +1483,8 @@
    "best_price": 0.382,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.39,
-   "clv_cents": 1.5,
+   "close_price": 0.385,
+   "clv_cents": 1.0,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -1759,8 +1857,8 @@
    "best_price": 0.3659,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.5,
-   "clv_cents": 15.0,
+   "close_price": 0.8,
+   "clv_cents": 45.0,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -1769,9 +1867,9 @@
     "volume_fp": 2.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 502.77,
-    "volume_24h_fp": 55.64,
-    "volume_fp": 514.41
+    "open_interest_fp": 2452.49,
+    "volume_24h_fp": 2473.13,
+    "volume_fp": 2473.13
    },
    "first_play": false,
    "game": "Life Pacific vs San Diego St.: Spread",
@@ -2434,8 +2532,8 @@
    "best_price": 0.487,
    "best_price_book": "prophetx",
    "book": "novig",
-   "close_price": 0.505,
-   "clv_cents": 1.0,
+   "close_price": 0.5,
+   "clv_cents": 0.5,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -2485,8 +2583,8 @@
    "best_price": 0.5454,
    "best_price_book": "prophetx",
    "book": "novig",
-   "close_price": 0.54,
-   "clv_cents": -1.0,
+   "close_price": 0.525,
+   "clv_cents": -2.5,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -2844,8 +2942,8 @@
    "best_price": 0.2241,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.1905,
-   "clv_cents": -2.9,
+   "close_price": 0.1942,
+   "clv_cents": -2.6,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": null,
@@ -3475,6 +3573,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "North Florida",
    "side_label": "North Florida +8.5 (+8.5)",
    "side_raw": 0,
@@ -3680,7 +3779,9 @@
     "kalshi_side": "no",
     "market_ticker": "KXNCAAMBSPREAD-26DEC31BWSTHOW-HOW27"
    },
-   "result": null,
+   "result": "L",
+   "settle_tries": 1,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Bowie St.",
    "side_label": "NOT Howard wins by over 26.5 points",
    "side_raw": 0,
@@ -3690,7 +3791,7 @@
     "Bowie St.",
     "Howard"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 3.44
   },
   {
@@ -3750,8 +3851,8 @@
    "best_price": 0.74,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.735,
-   "clv_cents": -0.5,
+   "close_price": 0.74,
+   "clv_cents": 0.0,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -3829,6 +3930,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Northern Arizona",
    "side_label": "Northern Arizona -4 (-4)",
    "side_raw": 0,
@@ -3875,6 +3977,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Weber State",
    "side_label": "Weber State +4 (+4)",
    "side_raw": 1,
@@ -3921,6 +4024,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Portland State",
    "side_label": "Portland State +7 (+7)",
    "side_raw": 0,
@@ -4505,6 +4609,7 @@
     "outcome_id": "01a2c8d5-ea33-72c1-87fc-d2412016cc81"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "North Florida",
    "side_label": "UNF +6.5 (-6.5)",
    "side_raw": 0,
@@ -4556,6 +4661,7 @@
     "outcome_id": "01a2c8d5-ea33-72c1-87fc-d238fbf3c9ba"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Abilene Christian",
    "side_label": "ACU -6.5 (-6.5)",
    "side_raw": 1,
@@ -4625,8 +4731,8 @@
    "best_price": 0.5275,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.495,
-   "clv_cents": -4.5,
+   "close_price": 0.49,
+   "clv_cents": -5.0,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": {
@@ -4727,8 +4833,8 @@
    "best_price": 0.645,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.64,
-   "clv_cents": -0.5,
+   "close_price": 0.63,
+   "clv_cents": -1.5,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": {
@@ -4806,6 +4912,7 @@
     "side": "UNDER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "under 152.5 (152.5)",
    "side_raw": "UNDER",
@@ -4911,7 +5018,9 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNCAAMBTOTAL-26DEC31BWSTHOW-145"
    },
-   "result": null,
+   "result": "W",
+   "settle_tries": 1,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "OVER",
    "side_label": "Over 144.5 points",
    "side_raw": "OVER",
@@ -4921,7 +5030,7 @@
     "Bowie St.",
     "Howard"
    ],
-   "units_flat": null,
+   "units_flat": 0.62,
    "x": 2.08
   },
   {
@@ -5111,6 +5220,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Charleston",
    "side_label": "Charleston -7.5 (-7.5)",
    "side_raw": 1,
@@ -5157,6 +5267,7 @@
     "side": "OVER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "over 167.5 (167.5)",
    "side_raw": "OVER",
@@ -5175,8 +5286,8 @@
    "best_price": 0.495,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.5,
-   "clv_cents": 0.5,
+   "close_price": 0.505,
+   "clv_cents": 1.0,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -5184,8 +5295,8 @@
     "volume": 742474.0
    },
    "ex_stats_close": {
-    "openInterest": 862337.0,
-    "volume": 1039267.0
+    "openInterest": 896653.0,
+    "volume": 1153829.0
    },
    "first_play": false,
    "game": "Cornell @ Gonzaga",
@@ -5260,7 +5371,9 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNCAAMBSPREAD-26DEC31SLCCLMB-CLMB46"
    },
-   "result": null,
+   "result": "W",
+   "settle_tries": 1,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Columbia",
    "side_label": "Columbia wins by over 45.5 points",
    "side_raw": 1,
@@ -5270,7 +5383,7 @@
     "Sarah Lawrence",
     "Columbia"
    ],
-   "units_flat": null,
+   "units_flat": 0.86,
    "x": 3.86
   },
   {
@@ -5279,8 +5392,8 @@
    "best_price": 0.64,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.62,
-   "clv_cents": -2.0,
+   "close_price": 0.625,
+   "clv_cents": -1.5,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -5547,6 +5660,7 @@
     "side": "UNDER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "under 167.5 (167.5)",
    "side_raw": "UNDER",
@@ -5593,7 +5707,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UNDER",
    "side_label": "under 143.5 (143.5)",
    "side_raw": "UNDER",
@@ -5716,8 +5830,8 @@
    "best_price": 0.655,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.62,
-   "clv_cents": -3.5,
+   "close_price": 0.625,
+   "clv_cents": -3.0,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -5869,8 +5983,8 @@
    "best_price": 0.475,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.47,
-   "clv_cents": -0.5,
+   "close_price": 0.465,
+   "clv_cents": -1.0,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -5920,8 +6034,8 @@
    "best_price": 0.535,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.54,
-   "clv_cents": 0.5,
+   "close_price": 0.545,
+   "clv_cents": 1.0,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -6157,6 +6271,7 @@
     "outcome_id": "01a2c8a6-b283-7a02-b651-a2287343ed5e"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 152.5 (152.5)",
    "side_raw": "UNDER",
@@ -6175,8 +6290,8 @@
    "best_price": 0.24,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.22,
-   "clv_cents": -2.0,
+   "close_price": 0.225,
+   "clv_cents": -1.5,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -6407,6 +6522,7 @@
     "outcome_id": "01a2c8a6-b2b5-7b62-a021-a0eda7b5a441"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 152.5 (152.5)",
    "side_raw": "UNDER",
@@ -6458,6 +6574,7 @@
     "outcome_id": "01a2c8a6-b2b5-7b62-a021-a0dec8715195"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 152.5 (152.5)",
    "side_raw": "OVER",
@@ -6510,7 +6627,9 @@
     "kalshi_side": "no",
     "market_ticker": "KXNCAAMBSPREAD-26DEC31REGUHAMP-HAMP41"
    },
-   "result": null,
+   "result": "W",
+   "settle_tries": 1,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Regent",
    "side_label": "NOT Hampton wins by over 40.5 points",
    "side_raw": 0,
@@ -6520,7 +6639,7 @@
     "Regent",
     "Hampton"
    ],
-   "units_flat": null,
+   "units_flat": 0.65,
    "x": 2.85
   },
   {
@@ -6563,7 +6682,9 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNCAAMBSPREAD-26DEC31REGUHAMP-HAMP41"
    },
-   "result": null,
+   "result": "L",
+   "settle_tries": 1,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Hampton",
    "side_label": "Hampton wins by over 40.5 points",
    "side_raw": 1,
@@ -6573,7 +6694,7 @@
     "Regent",
     "Hampton"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.29
   },
   {
@@ -6702,6 +6823,7 @@
     "side": "UNDER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "under 152.5 (152.5)",
    "side_raw": "UNDER",
@@ -6748,6 +6870,7 @@
     "side": "OVER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "over 146.5 (146.5)",
    "side_raw": "OVER",
@@ -6794,6 +6917,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "South Alabama",
    "side_label": "South Alabama +8.5 (+8.5)",
    "side_raw": 0,
@@ -7034,6 +7158,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "South Alabama",
    "side_label": "South Alabama",
    "side_raw": 0,
@@ -7266,6 +7391,7 @@
     "side": "OVER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "over 163.5 (163.5)",
    "side_raw": "OVER",
@@ -7312,6 +7438,7 @@
     "side": "UNDER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "under 163.5 (163.5)",
    "side_raw": "UNDER",
@@ -7519,7 +7646,9 @@
     "kalshi_side": "no",
     "market_ticker": "KXNCAAMBSPREAD-26DEC31REGUHAMP-HAMP36"
    },
-   "result": null,
+   "result": "W",
+   "settle_tries": 1,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Regent",
    "side_label": "NOT Hampton wins by over 35.5 points",
    "side_raw": 0,
@@ -7529,7 +7658,7 @@
     "Regent",
     "Hampton"
    ],
-   "units_flat": null,
+   "units_flat": 0.97,
    "x": 2.87
   },
   {
@@ -7649,6 +7778,7 @@
    },
    "first_play": false,
    "game": "West Georgia @ Lipscomb",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c899-7a58-7e82-916f-41d66b2e2a86\", \"outcome_id\": \"01a2c899-7a58-7e82-916f-41e4f11dc88e\"}",
    "lead_min": 279,
    "league": "NCAAB",
@@ -7667,8 +7797,9 @@
     "market_id": "01a2c899-7a58-7e82-916f-41d66b2e2a86",
     "outcome_id": "01a2c899-7a58-7e82-916f-41e4f11dc88e"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Lipscomb",
    "side_label": "Lipscomb -4.5 (-4.5)",
    "side_raw": 1,
@@ -7678,7 +7809,7 @@
     "West Georgia",
     "Lipscomb"
    ],
-   "units_flat": null,
+   "units_flat": 0.83,
    "x": 3.11
   },
   {
@@ -7721,7 +7852,9 @@
     "kalshi_side": "no",
     "market_ticker": "KXNCAAMBSPREAD-26DEC31SLCCLMB-CLMB46"
    },
-   "result": null,
+   "result": "L",
+   "settle_tries": 1,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Sarah Lawrence",
    "side_label": "NOT Columbia wins by over 45.5 points",
    "side_raw": 0,
@@ -7731,7 +7864,7 @@
     "Sarah Lawrence",
     "Columbia"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.16
   },
   {
@@ -7814,6 +7947,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Abilene Christian",
    "side_label": "Abilene Christian -8.5 (-8.5)",
    "side_raw": 1,
@@ -8114,6 +8248,7 @@
     "side": "UNDER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "under 152.5 (152.5)",
    "side_raw": "UNDER",
@@ -8500,6 +8635,7 @@
     "side": "OVER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "over 150.5 (150.5)",
    "side_raw": "OVER",
@@ -8546,6 +8682,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Portland State",
    "side_label": "Portland State +8.5 (+8.5)",
    "side_raw": 0,
@@ -8671,8 +8808,8 @@
     "volume": 134851.0
    },
    "ex_stats_close": {
-    "openInterest": 344879.0,
-    "volume": 348042.0
+    "openInterest": 345258.0,
+    "volume": 348421.0
    },
    "first_play": false,
    "game": "UC Santa Barbara @ California Baptist",
@@ -8778,6 +8915,7 @@
    },
    "first_play": false,
    "game": "Jacksonville @ UT Arlington",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c9ee-c6ee-7b32-abd2-cf6302e3d550\", \"outcome_id\": \"01a2c9ee-c6ee-7b32-abd2-cf8e29607994\"}",
    "lead_min": 309,
    "league": "NCAAB",
@@ -8796,8 +8934,9 @@
     "market_id": "01a2c9ee-c6ee-7b32-abd2-cf6302e3d550",
     "outcome_id": "01a2c9ee-c6ee-7b32-abd2-cf8e29607994"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Jacksonville",
    "side_label": "JAC +3.5 (-3.5)",
    "side_raw": 0,
@@ -8807,7 +8946,7 @@
     "Jacksonville",
     "UT Arlington"
    ],
-   "units_flat": null,
+   "units_flat": 0.9,
    "x": 4.49
   },
   {
@@ -8830,6 +8969,7 @@
    },
    "first_play": true,
    "game": "Jacksonville @ UT Arlington",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c9ee-c6ee-7b32-abd2-cf6302e3d550\", \"outcome_id\": \"01a2c9ee-c6ee-7b32-abd2-cf7a3533c64e\"}",
    "lead_min": 309,
    "league": "NCAAB",
@@ -8848,8 +8988,9 @@
     "market_id": "01a2c9ee-c6ee-7b32-abd2-cf6302e3d550",
     "outcome_id": "01a2c9ee-c6ee-7b32-abd2-cf7a3533c64e"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "UTA -3.5 (-3.5)",
    "side_label": "UTA -3.5 (-3.5)",
    "side_raw": null,
@@ -8859,7 +9000,7 @@
     "Jacksonville",
     "UT Arlington"
    ],
-   "units_flat": null,
+   "units_flat": 1.06,
    "x": 3.26
   },
   {
@@ -9029,8 +9170,8 @@
    "best_price": 0.5586,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.569,
-   "clv_cents": 1.5,
+   "close_price": 0.5652,
+   "clv_cents": 1.2,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": null,
@@ -9103,6 +9244,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Marshall",
    "side_label": "Marshall -8.5 (-8.5)",
    "side_raw": 1,
@@ -9298,7 +9440,9 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNCAAMBSPREAD-26DEC31REGUHAMP-HAMP46"
    },
-   "result": null,
+   "result": "L",
+   "settle_tries": 1,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Hampton",
    "side_label": "Hampton wins by over 45.5 points",
    "side_raw": 1,
@@ -9308,7 +9452,7 @@
     "Regent",
     "Hampton"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.4
   },
   {
@@ -9327,9 +9471,9 @@
     "volume_fp": 11.95
    },
    "ex_stats_close": {
-    "open_interest_fp": 535.6,
+    "open_interest_fp": 538.6,
     "volume_24h_fp": 535.6,
-    "volume_fp": 535.6
+    "volume_fp": 538.6
    },
    "first_play": true,
    "game": "Timofeeva vs Kostovic",
@@ -9398,6 +9542,7 @@
     "side": "UNDER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "under 159.5 (159.5)",
    "side_raw": "UNDER",
@@ -9444,6 +9589,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Florida International",
    "side_label": "Florida International +3 (+3)",
    "side_raw": 0,
@@ -9490,6 +9636,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "New Mexico State",
    "side_label": "New Mexico State -3 (-3)",
    "side_raw": 1,
@@ -9688,6 +9835,7 @@
     "outcome_id": "01a2c8a7-4e91-7ba2-b43b-610fe45f9cb2"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 167.5 (167.5)",
    "side_raw": "UNDER",
@@ -9739,6 +9887,7 @@
     "outcome_id": "01a2c8a7-4e91-7ba2-b43b-60ffb597e99b"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 167.5 (167.5)",
    "side_raw": "OVER",
@@ -10090,9 +10239,9 @@
     "volume_fp": 365.22
    },
    "ex_stats_close": {
-    "open_interest_fp": 5449.88,
-    "volume_24h_fp": 6147.200000000001,
-    "volume_fp": 6147.200000000001
+    "open_interest_fp": 5466.88,
+    "volume_24h_fp": 6166.88,
+    "volume_fp": 6167.35
    },
    "first_play": true,
    "game": "Zakharova vs Begu",
@@ -10143,9 +10292,9 @@
     "volume_fp": 136.62
    },
    "ex_stats_close": {
-    "open_interest_fp": 6375.66,
-    "volume_24h_fp": 6863.41,
-    "volume_fp": 6863.41
+    "open_interest_fp": 6400.17,
+    "volume_24h_fp": 6887.48,
+    "volume_fp": 6887.92
    },
    "first_play": true,
    "game": "Sasnovich vs Inglis",
@@ -10214,6 +10363,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Florida International",
    "side_label": "Florida International",
    "side_raw": 0,
@@ -10260,6 +10410,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "New Mexico State",
    "side_label": "New Mexico State",
    "side_raw": 1,
@@ -10658,7 +10809,7 @@
     "outcome_id": "01a2c8a1-3284-7971-8052-1c3b5b6bebba"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UNDER",
    "side_label": "Under 143.5 (143.5)",
    "side_raw": "UNDER",
@@ -10710,7 +10861,7 @@
     "outcome_id": "01a2c8a1-3284-7971-8052-1c26deabc76a"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "OVER",
    "side_label": "Over 143.5 (143.5)",
    "side_raw": "OVER",
@@ -10956,8 +11107,8 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 2135.9,
-    "volume_24h_fp": 2265.27,
-    "volume_fp": 2443.27
+    "volume_24h_fp": 2293.27,
+    "volume_fp": 2471.27
    },
    "first_play": false,
    "game": "UC Santa Barbara vs California Baptist: Point Total",
@@ -11289,6 +11440,7 @@
     "market_ticker": "KXNCAAMBSPREAD-26DEC31CSNSAC-CSN2"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Sacramento St.",
    "side_label": "NOT Cal State Northridge wins by over 1.5 points",
    "side_raw": 1,
@@ -11307,8 +11459,8 @@
    "best_price": 0.36,
    "best_price_book": "novig",
    "book": "kalshi",
-   "close_price": 0.39,
-   "clv_cents": 2.0,
+   "close_price": 0.38,
+   "clv_cents": 1.0,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -11360,8 +11512,8 @@
    "best_price": 0.5076,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.4673,
-   "clv_cents": -3.5,
+   "close_price": 0.4695,
+   "clv_cents": -3.3,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": null,
@@ -11434,6 +11586,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Montana State",
    "side_label": "Montana State -7 (-7)",
    "side_raw": 1,
@@ -11485,6 +11638,7 @@
     "outcome_id": "01a2c8a6-b2e6-7f03-bd4c-32d0d5230ad9"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Northern Arizona",
    "side_label": "NAU -4.5 (4.5)",
    "side_raw": 0,
@@ -11517,6 +11671,7 @@
    },
    "first_play": false,
    "game": "Jacksonville @ UT Arlington",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c896-0725-7760-96e7-d8e198e937d6\", \"outcome_id\": \"01a2c896-0725-7760-96e7-d9029d7c8b23\"}",
    "lead_min": 359,
    "league": "NCAAB",
@@ -11533,8 +11688,9 @@
     "market_id": "01a2c896-0725-7760-96e7-d8e198e937d6",
     "outcome_id": "01a2c896-0725-7760-96e7-d9029d7c8b23"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "UNDER",
    "side_label": "Under 146.5 (146.5)",
    "side_raw": "UNDER",
@@ -11543,7 +11699,7 @@
     "Jacksonville",
     "UT Arlington"
    ],
-   "units_flat": null,
+   "units_flat": 1.02,
    "x": 0.29
   },
   {
@@ -11566,6 +11722,7 @@
    },
    "first_play": false,
    "game": "West Georgia @ Lipscomb",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c899-1dc5-7d31-a99b-f22d42ce2aed\", \"outcome_id\": \"01a2c899-1dc5-7d31-a99b-f2394dd3b7e2\"}",
    "lead_min": 359,
    "league": "NCAAB",
@@ -11584,8 +11741,9 @@
     "market_id": "01a2c899-1dc5-7d31-a99b-f22d42ce2aed",
     "outcome_id": "01a2c899-1dc5-7d31-a99b-f2394dd3b7e2"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "OVER",
    "side_label": "Over 163.5 (163.5)",
    "side_raw": "OVER",
@@ -11595,7 +11753,7 @@
     "West Georgia",
     "Lipscomb"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.1
   },
   {
@@ -11685,7 +11843,9 @@
     "kalshi_side": "no",
     "market_ticker": "KXNCAAMBTOTAL-26DEC31SLCCLMB-148"
    },
-   "result": null,
+   "result": "L",
+   "settle_tries": 1,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "UNDER",
    "side_label": "NOT Over 147.5 points",
    "side_raw": "UNDER",
@@ -11695,7 +11855,7 @@
     "Sarah Lawrence",
     "Columbia"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.51
   },
   {
@@ -11714,9 +11874,9 @@
     "volume_fp": 3.22
    },
    "ex_stats_close": {
-    "open_interest_fp": 5449.88,
-    "volume_24h_fp": 6147.200000000001,
-    "volume_fp": 6147.200000000001
+    "open_interest_fp": 5466.88,
+    "volume_24h_fp": 6166.88,
+    "volume_fp": 6167.35
    },
    "first_play": true,
    "game": "Zakharova vs Begu",
@@ -11757,8 +11917,8 @@
    "best_price": 0.8016,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.825,
-   "clv_cents": 1.5,
+   "close_price": 0.82,
+   "clv_cents": 1.0,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": {
@@ -11910,8 +12070,8 @@
    "best_price": 0.5574,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.545,
-   "clv_cents": -1.5,
+   "close_price": 0.55,
+   "clv_cents": -1.0,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": {
@@ -12064,8 +12224,8 @@
    "best_price": 0.685,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.635,
-   "clv_cents": -5.0,
+   "close_price": 0.64,
+   "clv_cents": -4.5,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": {
@@ -12073,8 +12233,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 51414.0,
-    "volume": 51414.0
+    "openInterest": 52564.0,
+    "volume": 52564.0
    },
    "first_play": true,
    "game": "Merrimack @ Manhattan",
@@ -12245,6 +12405,7 @@
     "outcome_id": "01a2c8a6-b2b5-7b62-a021-a258bfd7d389"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "New Mexico State",
    "side_label": "NMSU -2.5 (-2.5)",
    "side_raw": 1,
@@ -12491,6 +12652,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Abilene Christian",
    "side_label": "Abilene Christian -8.5 (-8.5)",
    "side_raw": 1,
@@ -12642,6 +12804,7 @@
     "outcome_id": "01a2c8a6-b283-7a02-b651-a2111c5a518e"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 152.5 (152.5)",
    "side_raw": "OVER",
@@ -13194,6 +13357,7 @@
    },
    "first_play": false,
    "game": "West Georgia @ Lipscomb",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c899-1dc5-7d31-a99b-f22d42ce2aed\", \"outcome_id\": \"01a2c899-1dc5-7d31-a99b-f243c41c9a89\"}",
    "lead_min": 389,
    "league": "NCAAB",
@@ -13212,8 +13376,9 @@
     "market_id": "01a2c899-1dc5-7d31-a99b-f22d42ce2aed",
     "outcome_id": "01a2c899-1dc5-7d31-a99b-f243c41c9a89"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "UNDER",
    "side_label": "Under 163.5 (163.5)",
    "side_raw": "UNDER",
@@ -13223,7 +13388,7 @@
     "West Georgia",
     "Lipscomb"
    ],
-   "units_flat": null,
+   "units_flat": 1.0,
    "x": 4.67
   },
   {
@@ -13417,6 +13582,7 @@
     "side": "UNDER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "under 146.5 (146.5)",
    "side_raw": "UNDER",
@@ -13765,6 +13931,7 @@
     "outcome_id": "01a2c8a7-4e91-7ba2-b43b-619387bf6a90"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Cal State Northridge",
    "side_label": "CSN -1.5 (1.5)",
    "side_raw": 0,
@@ -13816,6 +13983,7 @@
     "outcome_id": "01a2c8a7-4e91-7ba2-b43b-618c7eaa1fa3"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Sacramento State",
    "side_label": "Sacramento State +1.5 (1.5)",
    "side_raw": 1,
@@ -13848,6 +14016,7 @@
    },
    "first_play": false,
    "game": "West Georgia @ Lipscomb",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c899-7a58-7e82-916f-41d66b2e2a86\", \"outcome_id\": \"01a2c899-7a58-7e82-916f-41e4f11dc88e\"}",
    "lead_min": 399,
    "league": "NCAAB",
@@ -13866,8 +14035,9 @@
     "market_id": "01a2c899-7a58-7e82-916f-41d66b2e2a86",
     "outcome_id": "01a2c899-7a58-7e82-916f-41e4f11dc88e"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Lipscomb",
    "side_label": "Lipscomb -4.5 (-4.5)",
    "side_raw": 1,
@@ -13877,7 +14047,7 @@
     "West Georgia",
     "Lipscomb"
    ],
-   "units_flat": null,
+   "units_flat": 0.82,
    "x": 0.08
   },
   {
@@ -14109,9 +14279,9 @@
     "volume_fp": 29.930000000000003
    },
    "ex_stats_close": {
-    "open_interest_fp": 1926.57,
-    "volume_24h_fp": 2003.92,
-    "volume_fp": 2004.07
+    "open_interest_fp": 1933.6499999999999,
+    "volume_24h_fp": 2010.2399999999998,
+    "volume_fp": 2011.1499999999999
    },
    "first_play": true,
    "game": "Burrage vs Day",
@@ -14670,7 +14840,7 @@
     "outcome_id": "01a2c8a1-3285-74a1-896e-44137d891cdb"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "MOST +15.5 (-15.5)",
    "side_label": "MOST +15.5 (-15.5)",
    "side_raw": null,
@@ -14722,7 +14892,7 @@
     "outcome_id": "01a2c8a1-3285-74a1-896e-440be3301b19"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Sam Houston State",
    "side_label": "SHSU -15.5 (-15.5)",
    "side_raw": 1,
@@ -14755,6 +14925,7 @@
    },
    "first_play": false,
    "game": "Louisiana Tech @ Coastal Carolina",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c896-0758-7513-9867-2067cfe34af7\", \"outcome_id\": \"01a2c896-0758-7513-9867-2070eb3e6a91\"}",
    "lead_min": 409,
    "league": "NCAAB",
@@ -14773,8 +14944,9 @@
     "market_id": "01a2c896-0758-7513-9867-2067cfe34af7",
     "outcome_id": "01a2c896-0758-7513-9867-2070eb3e6a91"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Coastal Carolina",
    "side_label": "CCU +1.5 (1.5)",
    "side_raw": 1,
@@ -14784,7 +14956,7 @@
     "Louisiana Tech",
     "Coastal Carolina"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.58
   },
   {
@@ -14807,6 +14979,7 @@
    },
    "first_play": false,
    "game": "Jacksonville @ UT Arlington",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c9ee-c6ee-7b32-abd2-cf9bb3c94efd\", \"outcome_id\": \"01a2c9ee-c6ee-7b32-abd2-cfbf4dfd41fe\"}",
    "lead_min": 409,
    "league": "NCAAB",
@@ -14825,8 +14998,9 @@
     "market_id": "01a2c9ee-c6ee-7b32-abd2-cf9bb3c94efd",
     "outcome_id": "01a2c9ee-c6ee-7b32-abd2-cfbf4dfd41fe"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Jacksonville",
    "side_label": "JAC +2.5 (-2.5)",
    "side_raw": 0,
@@ -14836,7 +15010,7 @@
     "Jacksonville",
     "UT Arlington"
    ],
-   "units_flat": null,
+   "units_flat": 0.98,
    "x": 7.05
   },
   {
@@ -14859,6 +15033,7 @@
    },
    "first_play": true,
    "game": "Jacksonville @ UT Arlington",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c9ee-c6ee-7b32-abd2-cf9bb3c94efd\", \"outcome_id\": \"01a2c9ee-c6ee-7b32-abd2-cfa90eede86a\"}",
    "lead_min": 409,
    "league": "NCAAB",
@@ -14877,8 +15052,9 @@
     "market_id": "01a2c9ee-c6ee-7b32-abd2-cf9bb3c94efd",
     "outcome_id": "01a2c9ee-c6ee-7b32-abd2-cfa90eede86a"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "UTA -2.5 (-2.5)",
    "side_label": "UTA -2.5 (-2.5)",
    "side_raw": null,
@@ -14888,7 +15064,7 @@
     "Jacksonville",
     "UT Arlington"
    ],
-   "units_flat": null,
+   "units_flat": 0.89,
    "x": 9.01
   },
   {
@@ -15648,6 +15824,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Northeastern",
    "side_label": "Northeastern",
    "side_raw": 0,
@@ -15694,6 +15871,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Portland State",
    "side_label": "Portland State",
    "side_raw": 0,
@@ -15740,6 +15918,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Marshall",
    "side_label": "Marshall",
    "side_raw": 1,
@@ -15786,6 +15965,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Abilene Christian",
    "side_label": "Abilene Christian",
    "side_raw": 1,
@@ -15811,6 +15991,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Louisiana at Georgia Southern",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704883781, \"px_market\": 219, \"side\": \"0\"}",
    "lead_min": 409,
    "league": "NCAAB",
@@ -15831,8 +16012,9 @@
     "px_market": 219,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Louisiana",
    "side_label": "Louisiana",
    "side_raw": 0,
@@ -15842,7 +16024,7 @@
     "Louisiana",
     "Georgia Southern"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.48
   },
   {
@@ -16208,6 +16390,7 @@
    },
    "first_play": false,
    "game": "Jacksonville @ UT Arlington",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c896-0725-7760-96e7-d9477039b496\", \"outcome_id\": \"01a2c896-0725-7760-96e7-d963c4189cb1\"}",
    "lead_min": 419,
    "league": "NCAAB",
@@ -16226,8 +16409,9 @@
     "market_id": "01a2c896-0725-7760-96e7-d9477039b496",
     "outcome_id": "01a2c896-0725-7760-96e7-d963c4189cb1"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "UNDER",
    "side_label": "Under 148.5 (148.5)",
    "side_raw": "UNDER",
@@ -16237,7 +16421,7 @@
     "Jacksonville",
     "UT Arlington"
    ],
-   "units_flat": null,
+   "units_flat": 0.98,
    "x": 4.47
   },
   {
@@ -16260,6 +16444,7 @@
    },
    "first_play": false,
    "game": "Jacksonville @ UT Arlington",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c896-0725-7760-96e7-d9477039b496\", \"outcome_id\": \"01a2c896-0725-7760-96e7-d95158fcd798\"}",
    "lead_min": 419,
    "league": "NCAAB",
@@ -16278,8 +16463,9 @@
     "market_id": "01a2c896-0725-7760-96e7-d9477039b496",
     "outcome_id": "01a2c896-0725-7760-96e7-d95158fcd798"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "OVER",
    "side_label": "Over 148.5 (148.5)",
    "side_raw": "OVER",
@@ -16289,7 +16475,7 @@
     "Jacksonville",
     "UT Arlington"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.22
   },
   {
@@ -16407,8 +16593,8 @@
    "best_price": 0.6855,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.7,
-   "clv_cents": 3.0,
+   "close_price": 0.71,
+   "clv_cents": 4.0,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -16488,6 +16674,7 @@
     "side": "UNDER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "under 159.5 (159.5)",
    "side_raw": "UNDER",
@@ -16513,6 +16700,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "West Georgia at Lipscomb",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 8.5, \"px_event\": 1704883891, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 429,
    "league": "NCAAB",
@@ -16533,8 +16721,9 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "West Georgia",
    "side_label": "West Georgia +8.5 (+8.5)",
    "side_raw": 0,
@@ -16544,7 +16733,7 @@
     "West Georgia",
     "Lipscomb"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.34
   },
   {
@@ -16758,6 +16947,7 @@
    },
    "first_play": false,
    "game": "Jacksonville @ UT Arlington",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c896-0725-7760-96e7-d8b9f94622e8\", \"outcome_id\": \"01a2c896-0725-7760-96e7-d8db40670a71\"}",
    "lead_min": 439,
    "league": "NCAAB",
@@ -16776,8 +16966,9 @@
     "market_id": "01a2c896-0725-7760-96e7-d8b9f94622e8",
     "outcome_id": "01a2c896-0725-7760-96e7-d8db40670a71"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "UNDER",
    "side_label": "Under 149.5 (149.5)",
    "side_raw": "UNDER",
@@ -16787,7 +16978,7 @@
     "Jacksonville",
     "UT Arlington"
    ],
-   "units_flat": null,
+   "units_flat": 1.04,
    "x": 3.07
   },
   {
@@ -16810,6 +17001,7 @@
    },
    "first_play": true,
    "game": "Jacksonville @ UT Arlington",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c896-0725-7760-96e7-d8b9f94622e8\", \"outcome_id\": \"01a2c896-0725-7760-96e7-d8cccba9fc35\"}",
    "lead_min": 439,
    "league": "NCAAB",
@@ -16828,8 +17020,9 @@
     "market_id": "01a2c896-0725-7760-96e7-d8b9f94622e8",
     "outcome_id": "01a2c896-0725-7760-96e7-d8cccba9fc35"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "OVER",
    "side_label": "Over 149.5 (149.5)",
    "side_raw": "OVER",
@@ -16839,7 +17032,7 @@
     "Jacksonville",
     "UT Arlington"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.47
   },
   {
@@ -16876,6 +17069,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "North Florida",
    "side_label": "North Florida",
    "side_raw": 0,
@@ -16901,6 +17095,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "West Georgia at Lipscomb",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704883891, \"px_market\": 219, \"side\": \"0\"}",
    "lead_min": 439,
    "league": "NCAAB",
@@ -16921,8 +17116,9 @@
     "px_market": 219,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "West Georgia",
    "side_label": "West Georgia",
    "side_raw": 0,
@@ -16932,7 +17128,7 @@
     "West Georgia",
     "Lipscomb"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.47
   },
   {
@@ -17165,6 +17361,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Cal State Northridge",
    "side_label": "Cal State Northridge -1 (-1)",
    "side_raw": 0,
@@ -17216,6 +17413,7 @@
     "outcome_id": "01a2c8a6-b2e6-7f03-bd4c-31412b4a726c"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 153.5 (153.5)",
    "side_raw": "OVER",
@@ -17846,6 +18044,7 @@
     "outcome_id": "01a2c8a6-b2e6-7f03-bd4c-32cc7be6ab41"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Weber State",
    "side_label": "WEB +4.5 (4.5)",
    "side_raw": 1,
@@ -18023,8 +18222,8 @@
     "volume": 146525.0
    },
    "ex_stats_close": {
-    "openInterest": 922121.0,
-    "volume": 980593.0
+    "openInterest": 935446.0,
+    "volume": 993918.0
    },
    "first_play": false,
    "game": "Connecticut @ Butler",
@@ -18128,6 +18327,7 @@
    },
    "first_play": true,
    "game": "West Georgia @ Lipscomb",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c899-7a58-7e82-916f-41742c620462\", \"outcome_id\": \"01a2c899-7a58-7e82-916f-419a682045f2\"}",
    "lead_min": 479,
    "league": "NCAAB",
@@ -18146,8 +18346,9 @@
     "market_id": "01a2c899-7a58-7e82-916f-41742c620462",
     "outcome_id": "01a2c899-7a58-7e82-916f-419a682045f2"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "WestGA +6.5 (-6.5)",
    "side_label": "WestGA +6.5 (-6.5)",
    "side_raw": null,
@@ -18157,7 +18358,7 @@
     "West Georgia",
     "Lipscomb"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 3.84
   },
   {
@@ -18307,6 +18508,7 @@
     "market_ticker": "KXNCAAMBTOTAL-26DEC31CSBUVU-154"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "NOT Over 153.5 points",
    "side_raw": "UNDER",
@@ -18414,7 +18616,9 @@
     "kalshi_side": "no",
     "market_ticker": "KXNCAAMBTOTAL-26DEC31SLCCLMB-142"
    },
-   "result": null,
+   "result": "L",
+   "settle_tries": 1,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "UNDER",
    "side_label": "NOT Over 141.5 points",
    "side_raw": "UNDER",
@@ -18424,7 +18628,7 @@
     "Sarah Lawrence",
     "Columbia"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.4
   },
   {
@@ -18612,6 +18816,7 @@
     "side": "OVER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "over 152.5 (152.5)",
    "side_raw": "OVER",
@@ -18688,8 +18893,8 @@
     "volume": 100576.0
    },
    "ex_stats_close": {
-    "openInterest": 344879.0,
-    "volume": 348042.0
+    "openInterest": 345258.0,
+    "volume": 348421.0
    },
    "first_play": true,
    "game": "UC Santa Barbara @ California Baptist",
@@ -18739,8 +18944,8 @@
     "volume": 100576.0
    },
    "ex_stats_close": {
-    "openInterest": 344879.0,
-    "volume": 348042.0
+    "openInterest": 345258.0,
+    "volume": 348421.0
    },
    "first_play": false,
    "game": "UC Santa Barbara @ California Baptist",
@@ -18972,6 +19177,7 @@
     "market_ticker": "KXNCAAMBTOTAL-26DEC31USAMRSH-148"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "NOT Over 147.5 points",
    "side_raw": "UNDER",
@@ -19025,6 +19231,7 @@
     "market_ticker": "KXNCAAMBSPREAD-26DEC31NECOFC-COFC8"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Charleston",
    "side_label": "Charleston wins by over 7.5 points",
    "side_raw": 1,
@@ -19077,7 +19284,9 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNCAAMBSPREAD-26DEC31SLCCLMB-CLMB41"
    },
-   "result": null,
+   "result": "W",
+   "settle_tries": 1,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Columbia",
    "side_label": "Columbia wins by over 40.5 points",
    "side_raw": 1,
@@ -19087,7 +19296,7 @@
     "Sarah Lawrence",
     "Columbia"
    ],
-   "units_flat": null,
+   "units_flat": 0.48,
    "x": 0.43
   },
   {
@@ -19124,6 +19333,7 @@
     "side": "OVER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "over 164.5 (164.5)",
    "side_raw": "OVER",
@@ -19277,6 +19487,7 @@
     "outcome_id": "01a2c8a6-b2b5-7b62-a021-9f86924132bd"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "MRSH -9.5 (-9.5)",
    "side_label": "MRSH -9.5 (-9.5)",
    "side_raw": null,
@@ -19305,9 +19516,9 @@
     "volume_fp": 47.68
    },
    "ex_stats_close": {
-    "open_interest_fp": 1975.87,
-    "volume_24h_fp": 2343.65,
-    "volume_fp": 2343.65
+    "open_interest_fp": 2342.2,
+    "volume_24h_fp": 2690.37,
+    "volume_fp": 2709.98
    },
    "first_play": false,
    "game": "Tennessee St. vs Southern Indiana: Spread",
@@ -19358,9 +19569,9 @@
     "volume_fp": 47.68
    },
    "ex_stats_close": {
-    "open_interest_fp": 1975.87,
-    "volume_24h_fp": 2343.65,
-    "volume_fp": 2343.65
+    "open_interest_fp": 2342.2,
+    "volume_24h_fp": 2690.37,
+    "volume_fp": 2709.98
    },
    "first_play": false,
    "game": "Tennessee St. vs Southern Indiana: Spread",
@@ -19754,6 +19965,7 @@
     "market_ticker": "KXNCAAMBSPREAD-26DEC31CSBUVU-UVU6"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Cal State Bakersfield",
    "side_label": "NOT Utah Valley wins by over 5.5 points",
    "side_raw": 0,
@@ -20010,6 +20222,7 @@
     "outcome_id": "01a2c8a8-883c-7e12-a54b-48900ca3e35c"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 150.5 (150.5)",
    "side_raw": "UNDER",
@@ -20061,6 +20274,7 @@
     "outcome_id": "01a2c8a8-883c-7e12-a54b-48846f8b25db"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 150.5 (150.5)",
    "side_raw": "OVER",
@@ -20251,9 +20465,9 @@
     "volume_fp": 304.68
    },
    "ex_stats_close": {
-    "open_interest_fp": 6788.59,
-    "volume_24h_fp": 6855.51,
-    "volume_fp": 6855.51
+    "open_interest_fp": 6879.32,
+    "volume_24h_fp": 6940.24,
+    "volume_fp": 6946.24
    },
    "first_play": true,
    "game": "UConn vs Butler: Point Total",
@@ -20329,6 +20543,7 @@
     "market_ticker": "KXNCAAMBTOTAL-26DEC31CSBUVU-151"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "NOT Over 150.5 points",
    "side_raw": "UNDER",
@@ -20382,6 +20597,7 @@
     "market_ticker": "KXNCAAMBTOTAL-26DEC31CSBUVU-151"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 150.5 points",
    "side_raw": "OVER",
@@ -20810,6 +21026,7 @@
     "market_ticker": "KXNCAAMBGAME-26DEC31UNFAC-AC"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Abilene Christian",
    "side_label": "Abilene Christian",
    "side_raw": 1,
@@ -21106,6 +21323,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Northeastern",
    "side_label": "Northeastern +8.5 (+8.5)",
    "side_raw": 0,
@@ -21655,6 +21873,7 @@
    },
    "first_play": false,
    "game": "Jacksonville @ UT Arlington",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c896-0725-7760-96e7-d8b9f94622e8\", \"outcome_id\": \"01a2c896-0725-7760-96e7-d8cccba9fc35\"}",
    "lead_min": 539,
    "league": "NCAAB",
@@ -21673,8 +21892,9 @@
     "market_id": "01a2c896-0725-7760-96e7-d8b9f94622e8",
     "outcome_id": "01a2c896-0725-7760-96e7-d8cccba9fc35"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "OVER",
    "side_label": "Over 149.5 (149.5)",
    "side_raw": "OVER",
@@ -21684,7 +21904,7 @@
     "Jacksonville",
     "UT Arlington"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 5.85
   },
   {
@@ -21917,9 +22137,9 @@
     "volume_fp": 191.87
    },
    "ex_stats_close": {
-    "open_interest_fp": 614.98,
-    "volume_24h_fp": 564.64,
-    "volume_fp": 618.5
+    "open_interest_fp": 621.98,
+    "volume_24h_fp": 565.64,
+    "volume_fp": 625.5
    },
    "first_play": true,
    "game": "Tennessee St. vs Southern Indiana",
@@ -22059,6 +22279,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Jacksonville at UT Arlington",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 153.5, \"px_event\": 1704883897, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 549,
    "league": "NCAAB",
@@ -22079,8 +22300,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "UNDER",
    "side_label": "under 153.5 (153.5)",
    "side_raw": "UNDER",
@@ -22090,7 +22312,7 @@
     "Jacksonville",
     "UT Arlington"
    ],
-   "units_flat": null,
+   "units_flat": 0.62,
    "x": 0.35
   },
   {
@@ -22288,7 +22510,9 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNCAAMBTOTAL-26DEC31SLCCLMB-148"
    },
-   "result": null,
+   "result": "W",
+   "settle_tries": 1,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "OVER",
    "side_label": "Over 147.5 points",
    "side_raw": "OVER",
@@ -22298,7 +22522,7 @@
     "Sarah Lawrence",
     "Columbia"
    ],
-   "units_flat": null,
+   "units_flat": 0.48,
    "x": 0.43
   },
   {
@@ -22317,9 +22541,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 535.6,
+    "open_interest_fp": 538.6,
     "volume_24h_fp": 535.6,
-    "volume_fp": 535.6
+    "volume_fp": 538.6
    },
    "first_play": true,
    "game": "Timofeeva vs Kostovic",
@@ -22370,9 +22594,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 6375.66,
-    "volume_24h_fp": 6863.41,
-    "volume_fp": 6863.41
+    "open_interest_fp": 6400.17,
+    "volume_24h_fp": 6887.48,
+    "volume_fp": 6887.92
    },
    "first_play": true,
    "game": "Sasnovich vs Inglis",
@@ -22423,9 +22647,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 1926.57,
-    "volume_24h_fp": 2003.92,
-    "volume_fp": 2004.07
+    "open_interest_fp": 1933.6499999999999,
+    "volume_24h_fp": 2010.2399999999998,
+    "volume_fp": 2011.1499999999999
    },
    "first_play": true,
    "game": "Burrage vs Day",
@@ -22546,6 +22770,7 @@
     "outcome_id": "01a2c8a7-4e91-7ba2-b43b-621b555540e9"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Sacramento State",
    "side_label": "Sacramento State +3.5 (3.5)",
    "side_raw": 1,
@@ -22726,8 +22951,8 @@
    "best_price": 0.6168,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.62,
-   "clv_cents": 2.0,
+   "close_price": 0.63,
+   "clv_cents": 3.0,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -22973,6 +23198,7 @@
     "market_ticker": "KXNCAAMBGAME-26DEC31CSNSAC-SAC"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Sacramento St.",
    "side_label": "Sacramento St.",
    "side_raw": 1,
@@ -23044,6 +23270,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Louisiana Tech at Coastal Carolina",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704883782, \"px_market\": 219, \"side\": \"0\"}",
    "lead_min": 558,
    "league": "NCAAB",
@@ -23064,8 +23291,9 @@
     "px_market": 219,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Louisiana Tech",
    "side_label": "Louisiana Tech",
    "side_raw": 0,
@@ -23075,7 +23303,7 @@
     "Louisiana Tech",
     "Coastal Carolina"
    ],
-   "units_flat": null,
+   "units_flat": 0.89,
    "x": 2.38
   },
   {
@@ -23168,6 +23396,7 @@
     "outcome_id": "01a2c8a6-b2b5-7b62-a021-9f9be47d81b2"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "South Alabama",
    "side_label": "USA +9.5 (-9.5)",
    "side_raw": 0,
@@ -23357,6 +23586,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "West Georgia at Lipscomb",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 168.5, \"px_event\": 1704883891, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 579,
    "league": "NCAAB",
@@ -23377,8 +23607,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "UNDER",
    "side_label": "under 168.5 (168.5)",
    "side_raw": "UNDER",
@@ -23388,7 +23619,7 @@
     "West Georgia",
     "Lipscomb"
    ],
-   "units_flat": null,
+   "units_flat": 0.45,
    "x": 3.92
   },
   {
@@ -23430,6 +23661,7 @@
     "outcome_id": "01a2c8d9-bcbb-7480-8876-3bd17165d9a7"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Abilene Christian",
    "side_label": "ACU -7.5 (-7.5)",
    "side_raw": 1,
@@ -23462,6 +23694,7 @@
    },
    "first_play": false,
    "game": "Jacksonville @ UT Arlington",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c896-0725-7760-96e7-d8b9f94622e8\", \"outcome_id\": \"01a2c896-0725-7760-96e7-d8db40670a71\"}",
    "lead_min": 579,
    "league": "NCAAB",
@@ -23480,8 +23713,9 @@
     "market_id": "01a2c896-0725-7760-96e7-d8b9f94622e8",
     "outcome_id": "01a2c896-0725-7760-96e7-d8db40670a71"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "UNDER",
    "side_label": "Under 149.5 (149.5)",
    "side_raw": "UNDER",
@@ -23491,7 +23725,7 @@
     "Jacksonville",
     "UT Arlington"
    ],
-   "units_flat": null,
+   "units_flat": 0.96,
    "x": 0.34
   },
   {
@@ -23801,6 +24035,7 @@
     "market_ticker": "KXNCAAMBGAME-26DEC31USAMRSH-MRSH"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Marshall",
    "side_label": "Marshall",
    "side_raw": 1,
@@ -23854,6 +24089,7 @@
     "market_ticker": "KXNCAAMBGAME-26DEC31NECOFC-COFC"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Charleston",
    "side_label": "Charleston",
    "side_raw": 1,
@@ -23946,6 +24182,7 @@
     "side": "UNDER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "under 160.5 (160.5)",
    "side_raw": "UNDER",
@@ -24309,6 +24546,7 @@
     "market_ticker": "KXNCAAMBSPREAD-26DEC31FIUNMSU-NMSU4"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Florida International",
    "side_label": "NOT New Mexico St. wins by over 3.5 points",
    "side_raw": 0,
@@ -24362,6 +24600,7 @@
     "market_ticker": "KXNCAAMBSPREAD-26DEC31CSNSAC-CSN2"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Sacramento St.",
    "side_label": "NOT Cal State Northridge wins by over 1.5 points",
    "side_raw": 1,
@@ -24415,6 +24654,7 @@
     "market_ticker": "KXNCAAMBSPREAD-26DEC31CSNSAC-CSN2"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Cal State Northridge",
    "side_label": "Cal State Northridge wins by over 1.5 points",
    "side_raw": 0,
@@ -24602,8 +24842,8 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 2135.9,
-    "volume_24h_fp": 2265.27,
-    "volume_fp": 2443.27
+    "volume_24h_fp": 2293.27,
+    "volume_fp": 2471.27
    },
    "first_play": false,
    "game": "UC Santa Barbara vs California Baptist: Point Total",
@@ -24655,8 +24895,8 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 2135.9,
-    "volume_24h_fp": 2265.27,
-    "volume_fp": 2443.27
+    "volume_24h_fp": 2293.27,
+    "volume_fp": 2471.27
    },
    "first_play": true,
    "game": "UC Santa Barbara vs California Baptist: Point Total",
@@ -25369,6 +25609,7 @@
     "market_ticker": "KXNCAAMBTOTAL-26DEC31USAMRSH-148"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "NOT Over 147.5 points",
    "side_raw": "UNDER",
@@ -25422,6 +25663,7 @@
     "market_ticker": "KXNCAAMBTOTAL-26DEC31USAMRSH-148"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 147.5 points",
    "side_raw": "OVER",
@@ -25475,6 +25717,7 @@
     "market_ticker": "KXNCAAMBTOTAL-26DEC31PRSTMTST-151"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "NOT Over 150.5 points",
    "side_raw": "UNDER",
@@ -25528,6 +25771,7 @@
     "market_ticker": "KXNCAAMBTOTAL-26DEC31NAUWEB-153"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "NOT Over 152.5 points",
    "side_raw": "UNDER",
@@ -25581,6 +25825,7 @@
     "market_ticker": "KXNCAAMBTOTAL-26DEC31NAUWEB-153"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 152.5 points",
    "side_raw": "OVER",
@@ -25634,6 +25879,7 @@
     "market_ticker": "KXNCAAMBTOTAL-26DEC31FIUNMSU-153"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "NOT Over 152.5 points",
    "side_raw": "UNDER",
@@ -25687,6 +25933,7 @@
     "market_ticker": "KXNCAAMBTOTAL-26DEC31FIUNMSU-153"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 152.5 points",
    "side_raw": "OVER",
@@ -26370,6 +26617,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "West Georgia at Lipscomb",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704883891, \"px_market\": 219, \"side\": \"1\"}",
    "lead_min": 599,
    "league": "NCAAB",
@@ -26390,8 +26638,9 @@
     "px_market": 219,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Lipscomb",
    "side_label": "Lipscomb",
    "side_raw": 1,
@@ -26401,7 +26650,7 @@
     "West Georgia",
     "Lipscomb"
    ],
-   "units_flat": null,
+   "units_flat": 0.45,
    "x": 3.19
   },
   {
@@ -26461,8 +26710,8 @@
    "best_price": 0.405,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.38,
-   "clv_cents": -2.5,
+   "close_price": 0.385,
+   "clv_cents": -2.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -26594,6 +26843,7 @@
     "outcome_id": "01a2c8d5-ea33-72c1-87fc-d2610ca3a5c4"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Abilene Christian",
    "side_label": "ACU -5.5 (-5.5)",
    "side_raw": 1,
@@ -26701,6 +26951,7 @@
     "market_ticker": "KXNCAAMBTOTAL-26DEC31CSNSAC-166"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 165.5 points",
    "side_raw": "OVER",
@@ -26931,6 +27182,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Abilene Christian",
    "side_label": "Abilene Christian -9.5 (-9.5)",
    "side_raw": 1,
@@ -27320,9 +27572,9 @@
     "volume_fp": 2295.54
    },
    "ex_stats_close": {
-    "open_interest_fp": 3829.5,
-    "volume_24h_fp": 4773.17,
-    "volume_fp": 4830.17
+    "open_interest_fp": 3994.43,
+    "volume_24h_fp": 4968.1,
+    "volume_fp": 4995.1
    },
    "first_play": false,
    "game": "UC Santa Barbara vs California Baptist: Spread",
@@ -27373,9 +27625,9 @@
     "volume_fp": 2295.54
    },
    "ex_stats_close": {
-    "open_interest_fp": 3829.5,
-    "volume_24h_fp": 4773.17,
-    "volume_fp": 4830.17
+    "open_interest_fp": 3994.43,
+    "volume_24h_fp": 4968.1,
+    "volume_fp": 4995.1
    },
    "first_play": false,
    "game": "UC Santa Barbara vs California Baptist: Spread",
@@ -27426,9 +27678,9 @@
     "volume_fp": 123.49
    },
    "ex_stats_close": {
-    "open_interest_fp": 24457.8,
-    "volume_24h_fp": 24978.16,
-    "volume_fp": 24978.16
+    "open_interest_fp": 24691.61,
+    "volume_24h_fp": 25297.27,
+    "volume_fp": 25297.27
    },
    "first_play": false,
    "game": "North Texas vs Wichita St.: Spread",
@@ -27479,9 +27731,9 @@
     "volume_fp": 259.02
    },
    "ex_stats_close": {
-    "open_interest_fp": 6788.59,
-    "volume_24h_fp": 6855.51,
-    "volume_fp": 6855.51
+    "open_interest_fp": 6879.32,
+    "volume_24h_fp": 6940.24,
+    "volume_fp": 6946.24
    },
    "first_play": true,
    "game": "UConn vs Butler: Point Total",
@@ -27716,6 +27968,7 @@
     "market_ticker": "KXNCAAMBTOTAL-26DEC31NECOFC-163"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "NOT Over 162.5 points",
    "side_raw": "UNDER",
@@ -27769,6 +28022,7 @@
     "market_ticker": "KXNCAAMBSPREAD-26DEC31NECOFC-COFC8"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Charleston",
    "side_label": "Charleston wins by over 7.5 points",
    "side_raw": 1,
@@ -28089,6 +28343,7 @@
     "outcome_id": "01a2c8d5-ea33-72c1-87fc-d2610ca3a5c4"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Abilene Christian",
    "side_label": "ACU -5.5 (-5.5)",
    "side_raw": 1,
@@ -28213,6 +28468,7 @@
    "ex_stats": null,
    "first_play": true,
    "game": "Jacksonville at UT Arlington",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 5.0, \"px_event\": 1704883897, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 639,
    "league": "NCAAB",
@@ -28233,8 +28489,9 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "UT Arlington",
    "side_label": "UT Arlington -5 (-5)",
    "side_raw": 1,
@@ -28244,7 +28501,7 @@
     "Jacksonville",
     "UT Arlington"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.14
   },
   {
@@ -28286,6 +28543,7 @@
     "outcome_id": "01a2c8a8-883c-7e12-a54b-485347c93aa1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 149.5 (149.5)",
    "side_raw": "OVER",
@@ -28471,6 +28729,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "West Georgia at Lipscomb",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704883891, \"px_market\": 219, \"side\": \"1\"}",
    "lead_min": 639,
    "league": "NCAAB",
@@ -28491,8 +28750,9 @@
     "px_market": 219,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Lipscomb",
    "side_label": "Lipscomb",
    "side_raw": 1,
@@ -28502,7 +28762,7 @@
     "West Georgia",
     "Lipscomb"
    ],
-   "units_flat": null,
+   "units_flat": 0.46,
    "x": 0.37
   },
   {
@@ -28652,6 +28912,7 @@
     "market_ticker": "KXNCAAMBSPREAD-26DEC31USAMRSH-MRSH9"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Marshall",
    "side_label": "Marshall wins by over 8.5 points",
    "side_raw": 1,
@@ -28790,9 +29051,9 @@
     "volume_fp": 259.02
    },
    "ex_stats_close": {
-    "open_interest_fp": 6788.59,
-    "volume_24h_fp": 6855.51,
-    "volume_fp": 6855.51
+    "open_interest_fp": 6879.32,
+    "volume_24h_fp": 6940.24,
+    "volume_fp": 6946.24
    },
    "first_play": true,
    "game": "UConn vs Butler: Point Total",
@@ -28921,6 +29182,7 @@
     "market_ticker": "KXNCAAMBSPREAD-26DEC31USAMRSH-MRSH9"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "South Alabama",
    "side_label": "NOT Marshall wins by over 8.5 points",
    "side_raw": 0,
@@ -28974,6 +29236,7 @@
     "market_ticker": "KXNCAAMBSPREAD-26DEC31UNFAC-AC8"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Abilene Christian",
    "side_label": "Abilene Christian wins by over 7.5 points",
    "side_raw": 1,
@@ -29027,6 +29290,7 @@
     "market_ticker": "KXNCAAMBSPREAD-26DEC31CSBUVU-UVU6"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Utah Valley",
    "side_label": "Utah Valley wins by over 5.5 points",
    "side_raw": 1,
@@ -29133,6 +29397,7 @@
     "outcome_id": "01a2c8d9-bcbb-7480-8876-3bef58b75dc9"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "North Florida",
    "side_label": "UNF +7.5 (-7.5)",
    "side_raw": 0,
@@ -29215,9 +29480,9 @@
     "volume_fp": 894.83
    },
    "ex_stats_close": {
-    "open_interest_fp": 7123.56,
-    "volume_24h_fp": 8596.36,
-    "volume_fp": 8685.36
+    "open_interest_fp": 7207.45,
+    "volume_24h_fp": 8793.4,
+    "volume_fp": 8882.4
    },
    "first_play": false,
    "game": "Utah Tech vs Idaho: Spread",
@@ -29429,9 +29694,9 @@
     "volume_fp": 1492.8899999999999
    },
    "ex_stats_close": {
-    "open_interest_fp": 3677.11,
-    "volume_24h_fp": 2556.7200000000003,
-    "volume_fp": 3777.88
+    "open_interest_fp": 3903.1000000000004,
+    "volume_24h_fp": 2782.71,
+    "volume_fp": 4003.87
    },
    "first_play": false,
    "game": "UC Santa Barbara vs California Baptist",
@@ -29482,9 +29747,9 @@
     "volume_fp": 191.87
    },
    "ex_stats_close": {
-    "open_interest_fp": 614.98,
-    "volume_24h_fp": 564.64,
-    "volume_fp": 618.5
+    "open_interest_fp": 621.98,
+    "volume_24h_fp": 565.64,
+    "volume_fp": 625.5
    },
    "first_play": false,
    "game": "Tennessee St. vs Southern Indiana",
@@ -29918,6 +30183,7 @@
     "market_ticker": "KXNCAAMBTOTAL-26DEC31UNFAC-162"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "NOT Over 161.5 points",
    "side_raw": "UNDER",
@@ -29971,6 +30237,7 @@
     "market_ticker": "KXNCAAMBTOTAL-26DEC31PRSTMTST-149"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "NOT Over 148.5 points",
    "side_raw": "UNDER",
@@ -30024,6 +30291,7 @@
     "market_ticker": "KXNCAAMBTOTAL-26DEC31PRSTMTST-149"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 148.5 points",
    "side_raw": "OVER",
@@ -30077,6 +30345,7 @@
     "market_ticker": "KXNCAAMBSPREAD-26DEC31NAUWEB-NAU3"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Weber St.",
    "side_label": "NOT Northern Arizona wins by over 2.5 points",
    "side_raw": 1,
@@ -30130,6 +30399,7 @@
     "market_ticker": "KXNCAAMBSPREAD-26DEC31NAUWEB-NAU3"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Northern Arizona",
    "side_label": "Northern Arizona wins by over 2.5 points",
    "side_raw": 0,
@@ -30183,6 +30453,7 @@
     "market_ticker": "KXNCAAMBSPREAD-26DEC31CSBUVU-UVU6"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Cal State Bakersfield",
    "side_label": "NOT Utah Valley wins by over 5.5 points",
    "side_raw": 0,
@@ -30830,6 +31101,7 @@
     "market_ticker": "KXNCAAMBGAME-26DEC31NAUWEB-WEB"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Weber St.",
    "side_label": "Weber St.",
    "side_raw": 1,
@@ -30883,6 +31155,7 @@
     "market_ticker": "KXNCAAMBGAME-26DEC31FIUNMSU-FIU"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Florida International",
    "side_label": "Florida International",
    "side_raw": 0,
@@ -31118,8 +31391,8 @@
     "volume": 100576.0
    },
    "ex_stats_close": {
-    "openInterest": 344879.0,
-    "volume": 348042.0
+    "openInterest": 345258.0,
+    "volume": 348421.0
    },
    "first_play": true,
    "game": "UC Santa Barbara @ California Baptist",
@@ -31187,6 +31460,7 @@
     "outcome_id": "01a2c8d5-ea33-72c1-87fc-d2ad06f9cbc4"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "North Florida",
    "side_label": "UNF +4.5 (-4.5)",
    "side_raw": 0,
@@ -31231,6 +31505,7 @@
     "outcome_id": "01a2c8d5-ea33-72c1-87fc-d2913710fa36"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Abilene Christian",
    "side_label": "ACU -4.5 (-4.5)",
    "side_raw": 1,
@@ -31262,6 +31537,7 @@
    },
    "first_play": true,
    "game": "West Georgia @ Lipscomb",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c899-7a58-7e82-916f-41742c620462\", \"outcome_id\": \"01a2c899-7a58-7e82-916f-419a682045f2\"}",
    "lead_min": 699,
    "league": "NCAAB",
@@ -31280,8 +31556,9 @@
     "market_id": "01a2c899-7a58-7e82-916f-41742c620462",
     "outcome_id": "01a2c899-7a58-7e82-916f-419a682045f2"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "WestGA +6.5 (-6.5)",
    "side_label": "WestGA +6.5 (-6.5)",
    "side_raw": null,
@@ -31291,7 +31568,7 @@
     "West Georgia",
     "Lipscomb"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.45
   },
   {
@@ -31441,6 +31718,7 @@
     "market_ticker": "KXNCAAMBSPREAD-26DEC31UNFAC-AC8"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "North Florida",
    "side_label": "NOT Abilene Christian wins by over 7.5 points",
    "side_raw": 0,
@@ -32777,8 +33055,8 @@
    "best_price": 0.8126,
    "best_price_book": "prophetx",
    "book": "kalshi",
-   "close_price": 0.79,
-   "clv_cents": -5.0,
+   "close_price": 0.8,
+   "clv_cents": -4.0,
    "date": "2026-12-31",
    "dir": "DROP",
    "ex_stats": {
@@ -32787,9 +33065,9 @@
     "volume_fp": 1492.8899999999999
    },
    "ex_stats_close": {
-    "open_interest_fp": 3677.11,
-    "volume_24h_fp": 2556.7200000000003,
-    "volume_fp": 3777.88
+    "open_interest_fp": 3903.1000000000004,
+    "volume_24h_fp": 2782.71,
+    "volume_fp": 4003.87
    },
    "first_play": false,
    "game": "UC Santa Barbara vs California Baptist",
@@ -32840,9 +33118,9 @@
     "volume_fp": 67.7
    },
    "ex_stats_close": {
-    "open_interest_fp": 2178.37,
-    "volume_24h_fp": 2179.37,
-    "volume_fp": 2196.9700000000003
+    "open_interest_fp": 2806.26,
+    "volume_24h_fp": 2807.26,
+    "volume_fp": 2824.8599999999997
    },
    "first_play": false,
    "game": "North Texas vs Wichita St.",
@@ -32893,9 +33171,9 @@
     "volume_fp": 8515.61
    },
    "ex_stats_close": {
-    "open_interest_fp": 19250.14,
-    "volume_24h_fp": 18775.08,
-    "volume_fp": 22791.05
+    "open_interest_fp": 19756.36,
+    "volume_24h_fp": 19264.37,
+    "volume_fp": 23297.27
    },
    "first_play": true,
    "game": "UConn vs Butler",
@@ -32946,9 +33224,9 @@
     "volume_fp": 8515.61
    },
    "ex_stats_close": {
-    "open_interest_fp": 19250.14,
-    "volume_24h_fp": 18775.08,
-    "volume_fp": 22791.05
+    "open_interest_fp": 19756.36,
+    "volume_24h_fp": 19264.37,
+    "volume_fp": 23297.27
    },
    "first_play": true,
    "game": "UConn vs Butler",
@@ -33343,6 +33621,7 @@
     "market_ticker": "KXNCAAMBGAME-26DEC31USAMRSH-MRSH"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Marshall",
    "side_label": "Marshall",
    "side_raw": 1,
@@ -33396,6 +33675,7 @@
     "market_ticker": "KXNCAAMBGAME-26DEC31PRSTMTST-MTST"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Montana St.",
    "side_label": "Montana St.",
    "side_raw": 1,
@@ -33449,6 +33729,7 @@
     "market_ticker": "KXNCAAMBGAME-26DEC31NECOFC-NE"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Northeastern",
    "side_label": "Northeastern",
    "side_raw": 0,
@@ -33502,6 +33783,7 @@
     "market_ticker": "KXNCAAMBGAME-26DEC31NECOFC-COFC"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Charleston",
    "side_label": "Charleston",
    "side_raw": 1,
@@ -33555,6 +33837,7 @@
     "market_ticker": "KXNCAAMBGAME-26DEC31FIUNMSU-NMSU"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "New Mexico St.",
    "side_label": "New Mexico St.",
    "side_raw": 1,
@@ -34728,6 +35011,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Louisiana Tech at Coastal Carolina",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704883782, \"px_market\": 219, \"side\": \"1\"}",
    "lead_min": 699,
    "league": "NCAAB",
@@ -34748,8 +35032,9 @@
     "px_market": 219,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Coastal Carolina",
    "side_label": "Coastal Carolina",
    "side_raw": 1,
@@ -34759,7 +35044,7 @@
     "Louisiana Tech",
     "Coastal Carolina"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.01
   },
   {
@@ -35026,9 +35311,9 @@
     "volume_fp": 47.68
    },
    "ex_stats_close": {
-    "open_interest_fp": 1975.87,
-    "volume_24h_fp": 2343.65,
-    "volume_fp": 2343.65
+    "open_interest_fp": 2342.2,
+    "volume_24h_fp": 2690.37,
+    "volume_fp": 2709.98
    },
    "first_play": false,
    "game": "Tennessee St. vs Southern Indiana: Spread",
@@ -35079,9 +35364,9 @@
     "volume_fp": 47.68
    },
    "ex_stats_close": {
-    "open_interest_fp": 1975.87,
-    "volume_24h_fp": 2343.65,
-    "volume_fp": 2343.65
+    "open_interest_fp": 2342.2,
+    "volume_24h_fp": 2690.37,
+    "volume_fp": 2709.98
    },
    "first_play": true,
    "game": "Tennessee St. vs Southern Indiana: Spread",
@@ -35586,7 +35871,9 @@
     "kalshi_side": "no",
     "market_ticker": "KXNCAAMBSPREAD-26DEC31BWSTHOW-HOW17"
    },
-   "result": null,
+   "result": "L",
+   "settle_tries": 1,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Bowie St.",
    "side_label": "NOT Howard wins by over 16.5 points",
    "side_raw": 0,
@@ -35596,7 +35883,7 @@
     "Bowie St.",
     "Howard"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.34
   },
   {
@@ -35679,6 +35966,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Cal State Northridge",
    "side_label": "Cal State Northridge",
    "side_raw": 0,
@@ -35706,8 +35994,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 51414.0,
-    "volume": 51414.0
+    "openInterest": 52564.0,
+    "volume": 52564.0
    },
    "first_play": true,
    "game": "Merrimack @ Manhattan",
@@ -35748,8 +36036,8 @@
    "best_price": 0.4,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.38,
-   "clv_cents": -2.0,
+   "close_price": 0.385,
+   "clv_cents": -1.5,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": {
@@ -35883,6 +36171,7 @@
     "outcome_id": "01a2c8a7-4e91-7ba2-b43b-61bd3682e9c8"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Sacramento State",
    "side_label": "Sacramento State -1.5 (-1.5)",
    "side_raw": 1,
@@ -35934,7 +36223,7 @@
     "outcome_id": "01a2c8a1-3284-7971-8052-1bcd8bcc4810"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "OVER",
    "side_label": "Over 141.5 (141.5)",
    "side_raw": "OVER",
@@ -36314,7 +36603,9 @@
     "kalshi_side": "no",
     "market_ticker": "KXNCAAMBSPREAD-26DEC31REGUHAMP-HAMP31"
    },
-   "result": null,
+   "result": "W",
+   "settle_tries": 1,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Regent",
    "side_label": "NOT Hampton wins by over 30.5 points",
    "side_raw": 0,
@@ -36324,7 +36615,7 @@
     "Regent",
     "Hampton"
    ],
-   "units_flat": null,
+   "units_flat": 1.05,
    "x": 0.47
   },
   {
@@ -36446,6 +36737,7 @@
    "ex_stats": null,
    "first_play": true,
    "game": "Louisiana at Georgia Southern",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704883781, \"px_market\": 219, \"side\": \"1\"}",
    "lead_min": 719,
    "league": "NCAAB",
@@ -36466,8 +36758,9 @@
     "px_market": 219,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Georgia Southern",
    "side_label": "Georgia Southern",
    "side_raw": 1,
@@ -36477,7 +36770,7 @@
     "Louisiana",
     "Georgia Southern"
    ],
-   "units_flat": null,
+   "units_flat": 0.88,
    "x": 0.46
   },
   {
@@ -36657,6 +36950,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Northeastern",
    "side_label": "Northeastern +8.5 (+8.5)",
    "side_raw": 0,
@@ -36682,6 +36976,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Louisiana Tech at Coastal Carolina",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 136.0, \"px_event\": 1704883782, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 729,
    "league": "NCAAB",
@@ -36702,8 +36997,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "UNDER",
    "side_label": "under 136 (136)",
    "side_raw": "UNDER",
@@ -36713,7 +37009,7 @@
     "Louisiana Tech",
     "Coastal Carolina"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 4.05
   },
   {
@@ -37106,6 +37402,7 @@
     "outcome_id": "01a2c8a4-daa4-7653-836a-5f0904151e67"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "NE +8.5 (-8.5)",
    "side_label": "NE +8.5 (-8.5)",
    "side_raw": null,
@@ -37152,7 +37449,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "OVER",
    "side_label": "over 141.5 (141.5)",
    "side_raw": "OVER",
@@ -37199,7 +37496,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UNDER",
    "side_label": "under 141.5 (141.5)",
    "side_raw": "UNDER",
@@ -37351,6 +37648,7 @@
     "outcome_id": "01a2c8a6-b2b5-7b62-a021-a258bfd7d389"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "New Mexico State",
    "side_label": "NMSU -2.5 (-2.5)",
    "side_raw": 1,
@@ -37402,7 +37700,7 @@
     "outcome_id": "01a2c8a1-3284-7971-8052-1c9ade635e0f"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UNDER",
    "side_label": "Under 146.5 (146.5)",
    "side_raw": "UNDER",
@@ -37454,7 +37752,7 @@
     "outcome_id": "01a2c8a1-3284-7971-8052-1c8ccb626878"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "OVER",
    "side_label": "Over 146.5 (146.5)",
    "side_raw": "OVER",
@@ -37487,6 +37785,7 @@
    },
    "first_play": false,
    "game": "West Georgia @ Lipscomb",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c899-7a58-7e82-916f-4201f099aada\", \"outcome_id\": \"01a2c899-7a58-7e82-916f-4215153b9fcf\"}",
    "lead_min": 739,
    "league": "NCAAB",
@@ -37505,8 +37804,9 @@
     "market_id": "01a2c899-7a58-7e82-916f-4201f099aada",
     "outcome_id": "01a2c899-7a58-7e82-916f-4215153b9fcf"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Lipscomb",
    "side_label": "Lipscomb -2.5 (-2.5)",
    "side_raw": 1,
@@ -37516,7 +37816,7 @@
     "West Georgia",
     "Lipscomb"
    ],
-   "units_flat": null,
+   "units_flat": 0.5,
    "x": 8.69
   },
   {
@@ -37642,9 +37942,9 @@
     "volume_fp": 66.51
    },
    "ex_stats_close": {
-    "open_interest_fp": 2178.37,
-    "volume_24h_fp": 2179.37,
-    "volume_fp": 2196.9700000000003
+    "open_interest_fp": 2806.26,
+    "volume_24h_fp": 2807.26,
+    "volume_fp": 2824.8599999999997
    },
    "first_play": false,
    "game": "North Texas vs Wichita St.",
@@ -38114,6 +38414,7 @@
     "outcome_id": "01a2c8d5-ea77-7db2-b1ce-6caa450e2d36"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 160.5 (160.5)",
    "side_raw": "UNDER",
@@ -38165,6 +38466,7 @@
     "outcome_id": "01a2c8d5-ea77-7db2-b1ce-6c9d08e9887f"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 160.5 (160.5)",
    "side_raw": "OVER",
@@ -38197,6 +38499,7 @@
    },
    "first_play": false,
    "game": "Jacksonville @ UT Arlington",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8ae-5852-7ec1-925e-0a13de4c19e5\", \"outcome_id\": \"01a2c8ae-5852-7ec1-925e-0a3f264a9c15\"}",
    "lead_min": 750,
    "league": "NCAAB",
@@ -38215,8 +38518,9 @@
     "market_id": "01a2c8ae-5852-7ec1-925e-0a13de4c19e5",
     "outcome_id": "01a2c8ae-5852-7ec1-925e-0a3f264a9c15"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "UNDER",
    "side_label": "Under 156.5 (156.5)",
    "side_raw": "UNDER",
@@ -38226,7 +38530,7 @@
     "Jacksonville",
     "UT Arlington"
    ],
-   "units_flat": null,
+   "units_flat": 0.47,
    "x": 7.76
   },
   {
@@ -38249,6 +38553,7 @@
    },
    "first_play": false,
    "game": "Jacksonville @ UT Arlington",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8ae-5852-7ec1-925e-0a13de4c19e5\", \"outcome_id\": \"01a2c8ae-5852-7ec1-925e-0a2a96590b5f\"}",
    "lead_min": 750,
    "league": "NCAAB",
@@ -38267,8 +38572,9 @@
     "market_id": "01a2c8ae-5852-7ec1-925e-0a13de4c19e5",
     "outcome_id": "01a2c8ae-5852-7ec1-925e-0a2a96590b5f"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "OVER",
    "side_label": "Over 156.5 (156.5)",
    "side_raw": "OVER",
@@ -38278,7 +38584,7 @@
     "Jacksonville",
     "UT Arlington"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 6.84
   },
   {
@@ -38415,6 +38721,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Northern Arizona",
    "side_label": "Northern Arizona -4 (-4)",
    "side_raw": 0,
@@ -38461,6 +38768,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Weber State",
    "side_label": "Weber State +4 (+4)",
    "side_raw": 1,
@@ -38507,6 +38815,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Portland State",
    "side_label": "Portland State +8.5 (+8.5)",
    "side_raw": 0,
@@ -38632,8 +38941,8 @@
     "volume": 54722.0
    },
    "ex_stats_close": {
-    "openInterest": 1012463.0,
-    "volume": 1375434.0
+    "openInterest": 1016254.0,
+    "volume": 1379225.0
    },
    "first_play": true,
    "game": "Utah Tech @ Idaho",
@@ -39159,6 +39468,7 @@
     "outcome_id": "01a2c8a4-daa4-7653-836a-5de566a29597"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 163.5 (163.5)",
    "side_raw": "UNDER",
@@ -39210,6 +39520,7 @@
     "outcome_id": "01a2c8a4-daa4-7653-836a-5dd31b4e068f"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 163.5 (163.5)",
    "side_raw": "OVER",
@@ -39242,6 +39553,7 @@
    },
    "first_play": false,
    "game": "Louisiana @ Georgia Southern",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c894-a343-76f0-865f-8db7f07d7bb3\", \"outcome_id\": \"01a2c894-a343-76f0-865f-8dd9cfc68104\"}",
    "lead_min": 759,
    "league": "NCAAB",
@@ -39260,8 +39572,9 @@
     "market_id": "01a2c894-a343-76f0-865f-8db7f07d7bb3",
     "outcome_id": "01a2c894-a343-76f0-865f-8dd9cfc68104"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "UNDER",
    "side_label": "Under 140.5 (140.5)",
    "side_raw": "UNDER",
@@ -39271,7 +39584,7 @@
     "Louisiana",
     "Georgia Southern"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.01
   },
   {
@@ -39294,6 +39607,7 @@
    },
    "first_play": false,
    "game": "Jacksonville @ UT Arlington",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8ae-5852-7ec1-925e-09ede16d804a\", \"outcome_id\": \"01a2c8ae-5852-7ec1-925e-0a0ffca3dc3d\"}",
    "lead_min": 759,
    "league": "NCAAB",
@@ -39312,8 +39626,9 @@
     "market_id": "01a2c8ae-5852-7ec1-925e-09ede16d804a",
     "outcome_id": "01a2c8ae-5852-7ec1-925e-0a0ffca3dc3d"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "UNDER",
    "side_label": "Under 155.5 (155.5)",
    "side_raw": "UNDER",
@@ -39323,7 +39638,7 @@
     "Jacksonville",
     "UT Arlington"
    ],
-   "units_flat": null,
+   "units_flat": 0.53,
    "x": 4.13
   },
   {
@@ -39367,6 +39682,7 @@
     "market_ticker": "KXNCAAMBSPREAD-26DEC31NECOFC-COFC8"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Northeastern",
    "side_label": "NOT Charleston wins by over 7.5 points",
    "side_raw": 0,
@@ -39420,6 +39736,7 @@
     "market_ticker": "KXNCAAMBSPREAD-26DEC31NAUWEB-NAU6"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Northern Arizona",
    "side_label": "Northern Arizona wins by over 5.5 points",
    "side_raw": 0,
@@ -39526,6 +39843,7 @@
     "market_ticker": "KXNCAAMBGAME-26DEC31NAUWEB-NAU"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Northern Arizona",
    "side_label": "Northern Arizona",
    "side_raw": 0,
@@ -39889,6 +40207,7 @@
     "outcome_id": "01a2be8d-33b6-79b3-aa75-5f40450d858f"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Weber State",
    "side_label": "WEB",
    "side_raw": 1,
@@ -39940,6 +40259,7 @@
     "outcome_id": "01a2be8d-3758-79a2-b13d-69770d9ad903"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Cal State Bakersfield",
    "side_label": "Cal State",
    "side_raw": 0,
@@ -39986,6 +40306,7 @@
     "side": "OVER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "over 164.5 (164.5)",
    "side_raw": "OVER",
@@ -40032,6 +40353,7 @@
     "side": "UNDER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "under 164.5 (164.5)",
    "side_raw": "UNDER",
@@ -40078,6 +40400,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Cal State Northridge",
    "side_label": "Cal State Northridge -2 (-2)",
    "side_raw": 0,
@@ -40124,6 +40447,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Sacramento State",
    "side_label": "Sacramento State +2 (+2)",
    "side_raw": 1,
@@ -40351,8 +40675,8 @@
     "volume": 174002.0
    },
    "ex_stats_close": {
-    "openInterest": 1196480.0,
-    "volume": 1270761.0
+    "openInterest": 1214603.0,
+    "volume": 1288884.0
    },
    "first_play": false,
    "game": "North Texas @ Wichita State",
@@ -40402,8 +40726,8 @@
     "volume": 174002.0
    },
    "ex_stats_close": {
-    "openInterest": 1196480.0,
-    "volume": 1270761.0
+    "openInterest": 1214603.0,
+    "volume": 1288884.0
    },
    "first_play": false,
    "game": "North Texas @ Wichita State",
@@ -40984,6 +41308,7 @@
     "outcome_id": "01a2c8a8-883c-7e12-a54b-4984b70eb82e"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "PRST +7.5 (-7.5)",
    "side_label": "PRST +7.5 (-7.5)",
    "side_raw": null,
@@ -41035,6 +41360,7 @@
     "outcome_id": "01a2c8a8-883c-7e12-a54b-497bf1b29a81"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "MTST -7.5 (-7.5)",
    "side_label": "MTST -7.5 (-7.5)",
    "side_raw": null,
@@ -41086,6 +41412,7 @@
     "outcome_id": "01a2c8a6-b283-7a02-b651-a07aab4f7aca"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Cal State Bakersfield",
    "side_label": "Cal State +5.5 (-5.5)",
    "side_raw": 0,
@@ -41137,6 +41464,7 @@
     "outcome_id": "01a2c8a6-b2b5-7b62-a021-9e4505adafe8"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 145.5 (145.5)",
    "side_raw": "UNDER",
@@ -41188,6 +41516,7 @@
     "outcome_id": "01a2c8a6-b2b5-7b62-a021-9e3a5c38a7aa"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 145.5 (145.5)",
    "side_raw": "OVER",
@@ -41239,6 +41568,7 @@
     "outcome_id": "01a2c8a6-b2e6-7f03-bd4c-32d0d5230ad9"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Northern Arizona",
    "side_label": "NAU -4.5 (4.5)",
    "side_raw": 0,
@@ -41290,6 +41620,7 @@
     "outcome_id": "01a2c8a6-b2e6-7f03-bd4c-32cc7be6ab41"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Weber State",
    "side_label": "WEB +4.5 (4.5)",
    "side_raw": 1,
@@ -41335,6 +41666,7 @@
     "outcome_id": "01a2c8a6-b2b5-7b62-a021-a1446f3740a0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 155.5 (155.5)",
    "side_raw": "UNDER",
@@ -41379,6 +41711,7 @@
     "outcome_id": "01a2c8a6-b2b5-7b62-a021-a13ec20df253"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 155.5 (155.5)",
    "side_raw": "OVER",
@@ -41410,6 +41743,7 @@
    },
    "first_play": false,
    "game": "Louisiana @ Georgia Southern",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c894-a375-7142-b439-c5e9e8891172\", \"outcome_id\": \"01a2c894-a375-7142-b439-c60e442e74d4\"}",
    "lead_min": 769,
    "league": "NCAAB",
@@ -41428,8 +41762,9 @@
     "market_id": "01a2c894-a375-7142-b439-c5e9e8891172",
     "outcome_id": "01a2c894-a375-7142-b439-c60e442e74d4"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Louisiana",
    "side_label": "UL +1.5 (-1.5)",
    "side_raw": 0,
@@ -41439,7 +41774,7 @@
     "Louisiana",
     "Georgia Southern"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.47
   },
   {
@@ -41462,6 +41797,7 @@
    },
    "first_play": true,
    "game": "Louisiana @ Georgia Southern",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c894-a375-7142-b439-c5e9e8891172\", \"outcome_id\": \"01a2c894-a375-7142-b439-c5faa218bab1\"}",
    "lead_min": 769,
    "league": "NCAAB",
@@ -41480,8 +41816,9 @@
     "market_id": "01a2c894-a375-7142-b439-c5e9e8891172",
     "outcome_id": "01a2c894-a375-7142-b439-c5faa218bab1"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "GASO -1.5 (-1.5)",
    "side_label": "GASO -1.5 (-1.5)",
    "side_raw": null,
@@ -41491,7 +41828,7 @@
     "Louisiana",
     "Georgia Southern"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.48
   },
   {
@@ -41514,6 +41851,7 @@
    },
    "first_play": false,
    "game": "Louisiana Tech @ Coastal Carolina",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c896-0758-7513-9867-2067cfe34af7\", \"outcome_id\": \"01a2c896-0758-7513-9867-208e57a49bf9\"}",
    "lead_min": 769,
    "league": "NCAAB",
@@ -41532,8 +41870,9 @@
     "market_id": "01a2c896-0758-7513-9867-2067cfe34af7",
     "outcome_id": "01a2c896-0758-7513-9867-208e57a49bf9"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Louisiana Tech",
    "side_label": "LT -1.5 (1.5)",
    "side_raw": 0,
@@ -41543,7 +41882,7 @@
     "Louisiana Tech",
     "Coastal Carolina"
    ],
-   "units_flat": null,
+   "units_flat": 1.02,
    "x": 0.22
   },
   {
@@ -41986,9 +42325,9 @@
     "volume_fp": 2295.54
    },
    "ex_stats_close": {
-    "open_interest_fp": 3829.5,
-    "volume_24h_fp": 4773.17,
-    "volume_fp": 4830.17
+    "open_interest_fp": 3994.43,
+    "volume_24h_fp": 4968.1,
+    "volume_fp": 4995.1
    },
    "first_play": false,
    "game": "UC Santa Barbara vs California Baptist: Spread",
@@ -42039,9 +42378,9 @@
     "volume_fp": 89.67
    },
    "ex_stats_close": {
-    "open_interest_fp": 1923.69,
-    "volume_24h_fp": 2048.99,
-    "volume_fp": 2048.99
+    "open_interest_fp": 1944.63,
+    "volume_24h_fp": 2069.93,
+    "volume_fp": 2069.93
    },
    "first_play": false,
    "game": "Cornell vs Gonzaga: Spread",
@@ -42223,6 +42562,7 @@
     "market_ticker": "KXNCAAMBSPREAD-26DEC31NAUWEB-NAU6"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Weber St.",
    "side_label": "NOT Northern Arizona wins by over 5.5 points",
    "side_raw": 1,
@@ -42241,8 +42581,8 @@
    "best_price": 0.215,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.2105,
-   "clv_cents": -1.4,
+   "close_price": 0.2083,
+   "clv_cents": -1.6,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": null,
@@ -42315,6 +42655,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Charleston",
    "side_label": "Charleston",
    "side_raw": 1,
@@ -42361,6 +42702,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Northern Arizona",
    "side_label": "Northern Arizona",
    "side_raw": 0,
@@ -42407,6 +42749,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Weber State",
    "side_label": "Weber State",
    "side_raw": 1,
@@ -42485,8 +42828,8 @@
     "volume": 141495.0
    },
    "ex_stats_close": {
-    "openInterest": 922121.0,
-    "volume": 980593.0
+    "openInterest": 935446.0,
+    "volume": 993918.0
    },
    "first_play": true,
    "game": "Connecticut @ Butler",
@@ -42664,6 +43007,7 @@
     "market_ticker": "KXNCAAMBSPREAD-26DEC31USAMRSH-MRSH9"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "South Alabama",
    "side_label": "NOT Marshall wins by over 8.5 points",
    "side_raw": 0,
@@ -42857,6 +43201,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Sacramento State",
    "side_label": "Sacramento State +1 (+1)",
    "side_raw": 1,
@@ -42903,7 +43248,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Sam Houston State",
    "side_label": "Sam Houston State -20.5 (-20.5)",
    "side_raw": 1,
@@ -43259,8 +43604,8 @@
    "best_price": 0.5026,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.4484,
-   "clv_cents": -4.9,
+   "close_price": 0.4587,
+   "clv_cents": -3.9,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": null,
@@ -43565,6 +43910,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Weber State",
    "side_label": "Weber State +3 (+3)",
    "side_raw": 1,
@@ -43611,6 +43957,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Charleston",
    "side_label": "Charleston -8.5 (-8.5)",
    "side_raw": 1,
@@ -43636,6 +43983,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Louisiana Tech at Coastal Carolina",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 1.0, \"px_event\": 1704883782, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 800,
    "league": "NCAAB",
@@ -43656,8 +44004,9 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Coastal Carolina",
    "side_label": "Coastal Carolina +1 (+1)",
    "side_raw": 1,
@@ -43667,7 +44016,7 @@
     "Louisiana Tech",
     "Coastal Carolina"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 3.6
   },
   {
@@ -44507,6 +44856,7 @@
     "side": "OVER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "over 155 (155)",
    "side_raw": "OVER",
@@ -44553,6 +44903,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Utah Valley",
    "side_label": "Utah Valley -6 (-6)",
    "side_raw": 1,
@@ -44599,6 +44950,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "South Alabama",
    "side_label": "South Alabama +9.5 (+9.5)",
    "side_raw": 0,
@@ -44645,6 +44997,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Marshall",
    "side_label": "Marshall -9.5 (-9.5)",
    "side_raw": 1,
@@ -44670,6 +45023,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Louisiana Tech at Coastal Carolina",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 1.0, \"px_event\": 1704883782, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 809,
    "league": "NCAAB",
@@ -44690,8 +45044,9 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Louisiana Tech",
    "side_label": "Louisiana Tech -1 (-1)",
    "side_raw": 0,
@@ -44701,7 +45056,7 @@
     "Louisiana Tech",
     "Coastal Carolina"
    ],
-   "units_flat": null,
+   "units_flat": 0.8,
    "x": 4.06
   },
   {
@@ -44857,8 +45212,8 @@
    "best_price": 0.4881,
    "best_price_book": "prophetx",
    "book": "novig",
-   "close_price": 0.5,
-   "clv_cents": 0.0,
+   "close_price": 0.49,
+   "clv_cents": -1.0,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -44866,8 +45221,8 @@
     "volume": 1300.0
    },
    "ex_stats_close": {
-    "openInterest": 23079.0,
-    "volume": 23079.0
+    "openInterest": 79952.0,
+    "volume": 79952.0
    },
    "first_play": false,
    "game": "Tennessee State @ Southern Indiana",
@@ -44908,8 +45263,8 @@
    "best_price": 0.53,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.525,
-   "clv_cents": -0.5,
+   "close_price": 0.515,
+   "clv_cents": -1.5,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -44917,8 +45272,8 @@
     "volume": 1300.0
    },
    "ex_stats_close": {
-    "openInterest": 23079.0,
-    "volume": 23079.0
+    "openInterest": 79952.0,
+    "volume": 79952.0
    },
    "first_play": false,
    "game": "Tennessee State @ Southern Indiana",
@@ -45196,6 +45551,7 @@
     "outcome_id": "01a2c8a6-b2b5-7b62-a021-a26457a42733"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Florida International",
    "side_label": "FIU +2.5 (-2.5)",
    "side_raw": 0,
@@ -45241,6 +45597,7 @@
     "outcome_id": "01a2c8a7-4e91-7ba2-b43b-60a51be5d79f"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 164.5 (164.5)",
    "side_raw": "UNDER",
@@ -45291,6 +45648,7 @@
     "outcome_id": "01a2c8a8-883c-7e12-a54b-486278dd6cda"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 149.5 (149.5)",
    "side_raw": "UNDER",
@@ -45323,6 +45681,7 @@
    },
    "first_play": false,
    "game": "Louisiana Tech @ Coastal Carolina",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c896-0758-7513-9867-2099457005f7\", \"outcome_id\": \"01a2c896-0758-7513-9867-20bb4f3bfc09\"}",
    "lead_min": 809,
    "league": "NCAAB",
@@ -45341,8 +45700,9 @@
     "market_id": "01a2c896-0758-7513-9867-2099457005f7",
     "outcome_id": "01a2c896-0758-7513-9867-20bb4f3bfc09"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Louisiana Tech",
    "side_label": "LT +1.5 (-1.5)",
    "side_raw": 0,
@@ -45352,7 +45712,7 @@
     "Louisiana Tech",
     "Coastal Carolina"
    ],
-   "units_flat": null,
+   "units_flat": 0.65,
    "x": 7.64
   },
   {
@@ -45375,6 +45735,7 @@
    },
    "first_play": true,
    "game": "West Georgia @ Lipscomb",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c899-1dc5-7d31-a99b-f257e785c697\", \"outcome_id\": \"01a2c899-1dc5-7d31-a99b-f2706a93c531\"}",
    "lead_min": 809,
    "league": "NCAAB",
@@ -45393,8 +45754,9 @@
     "market_id": "01a2c899-1dc5-7d31-a99b-f257e785c697",
     "outcome_id": "01a2c899-1dc5-7d31-a99b-f2706a93c531"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "UNDER",
    "side_label": "Under 164.5 (164.5)",
    "side_raw": "UNDER",
@@ -45404,7 +45766,7 @@
     "West Georgia",
     "Lipscomb"
    ],
-   "units_flat": null,
+   "units_flat": 1.0,
    "x": 0.07
   },
   {
@@ -45427,6 +45789,7 @@
    },
    "first_play": false,
    "game": "West Georgia @ Lipscomb",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c899-1dc5-7d31-a99b-f257e785c697\", \"outcome_id\": \"01a2c899-1dc5-7d31-a99b-f264efcc5f9c\"}",
    "lead_min": 809,
    "league": "NCAAB",
@@ -45445,8 +45808,9 @@
     "market_id": "01a2c899-1dc5-7d31-a99b-f257e785c697",
     "outcome_id": "01a2c899-1dc5-7d31-a99b-f264efcc5f9c"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "OVER",
    "side_label": "Over 164.5 (164.5)",
    "side_raw": "OVER",
@@ -45456,7 +45820,7 @@
     "West Georgia",
     "Lipscomb"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 3.44
   },
   {
@@ -45530,8 +45894,8 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 2135.9,
-    "volume_24h_fp": 2265.27,
-    "volume_fp": 2443.27
+    "volume_24h_fp": 2293.27,
+    "volume_fp": 2471.27
    },
    "first_play": false,
    "game": "UC Santa Barbara vs California Baptist: Point Total",
@@ -45582,9 +45946,9 @@
     "volume_fp": 2032.39
    },
    "ex_stats_close": {
-    "open_interest_fp": 3829.5,
-    "volume_24h_fp": 4773.17,
-    "volume_fp": 4830.17
+    "open_interest_fp": 3994.43,
+    "volume_24h_fp": 4968.1,
+    "volume_fp": 4995.1
    },
    "first_play": true,
    "game": "UC Santa Barbara vs California Baptist: Spread",
@@ -45635,9 +45999,9 @@
     "volume_fp": 472.2
    },
    "ex_stats_close": {
-    "open_interest_fp": 1131.51,
-    "volume_24h_fp": 1225.97,
-    "volume_fp": 1399.97
+    "open_interest_fp": 1138.95,
+    "volume_24h_fp": 1233.41,
+    "volume_fp": 1407.41
    },
    "first_play": true,
    "game": "Tennessee St. vs Southern Indiana: Point Total",
@@ -45741,9 +46105,9 @@
     "volume_fp": 104.83
    },
    "ex_stats_close": {
-    "open_interest_fp": 24457.8,
-    "volume_24h_fp": 24978.16,
-    "volume_fp": 24978.16
+    "open_interest_fp": 24691.61,
+    "volume_24h_fp": 25297.27,
+    "volume_fp": 25297.27
    },
    "first_play": false,
    "game": "North Texas vs Wichita St.: Spread",
@@ -45794,9 +46158,9 @@
     "volume_fp": 89.67
    },
    "ex_stats_close": {
-    "open_interest_fp": 1923.69,
-    "volume_24h_fp": 2048.99,
-    "volume_fp": 2048.99
+    "open_interest_fp": 1944.63,
+    "volume_24h_fp": 2069.93,
+    "volume_fp": 2069.93
    },
    "first_play": false,
    "game": "Cornell vs Gonzaga: Spread",
@@ -45978,6 +46342,7 @@
     "market_ticker": "KXNCAAMBTOTAL-26DEC31CSNSAC-166"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 165.5 points",
    "side_raw": "OVER",
@@ -46031,6 +46396,7 @@
     "market_ticker": "KXNCAAMBTOTAL-26DEC31CSBUVU-154"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 153.5 points",
    "side_raw": "OVER",
@@ -46413,7 +46779,9 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNCAAMBSPREAD-26DEC31REGUHAMP-HAMP36"
    },
-   "result": null,
+   "result": "L",
+   "settle_tries": 1,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Hampton",
    "side_label": "Hampton wins by over 35.5 points",
    "side_raw": 1,
@@ -46423,7 +46791,7 @@
     "Regent",
     "Hampton"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.45
   },
   {
@@ -46460,6 +46828,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Sacramento State",
    "side_label": "Sacramento State",
    "side_raw": 1,
@@ -46644,7 +47013,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "OVER",
    "side_label": "over 140.5 (140.5)",
    "side_raw": "OVER",
@@ -46691,7 +47060,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UNDER",
    "side_label": "under 140.5 (140.5)",
    "side_raw": "UNDER",
@@ -46768,8 +47137,8 @@
     "volume": 54722.0
    },
    "ex_stats_close": {
-    "openInterest": 1012463.0,
-    "volume": 1375434.0
+    "openInterest": 1016254.0,
+    "volume": 1379225.0
    },
    "first_play": false,
    "game": "Utah Tech @ Idaho",
@@ -46810,8 +47179,8 @@
    "best_price": 0.5,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.505,
-   "clv_cents": 0.5,
+   "close_price": 0.5,
+   "clv_cents": 0.0,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -47958,6 +48327,7 @@
     "market_ticker": "KXNCAAMBSPREAD-26DEC31UNFAC-AC8"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "North Florida",
    "side_label": "NOT Abilene Christian wins by over 7.5 points",
    "side_raw": 0,
@@ -48011,6 +48381,7 @@
     "market_ticker": "KXNCAAMBSPREAD-26DEC31PRSTMTST-MTST7"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Portland St.",
    "side_label": "NOT Montana St. wins by over 6.5 points",
    "side_raw": 0,
@@ -48064,6 +48435,7 @@
     "market_ticker": "KXNCAAMBSPREAD-26DEC31PRSTMTST-MTST7"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Montana St.",
    "side_label": "Montana St. wins by over 6.5 points",
    "side_raw": 1,
@@ -48117,6 +48489,7 @@
     "market_ticker": "KXNCAAMBSPREAD-26DEC31CSNSAC-CSN2"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Cal State Northridge",
    "side_label": "Cal State Northridge wins by over 1.5 points",
    "side_raw": 0,
@@ -48170,6 +48543,7 @@
     "market_ticker": "KXNCAAMBSPREAD-26DEC31CSBUVU-UVU6"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Utah Valley",
    "side_label": "Utah Valley wins by over 5.5 points",
    "side_raw": 1,
@@ -48387,7 +48761,9 @@
     "kalshi_side": "no",
     "market_ticker": "KXNCAAMBSPREAD-26DEC31REGUHAMP-HAMP36"
    },
-   "result": null,
+   "result": "W",
+   "settle_tries": 1,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Regent",
    "side_label": "NOT Hampton wins by over 35.5 points",
    "side_raw": 0,
@@ -48397,7 +48773,7 @@
     "Regent",
     "Hampton"
    ],
-   "units_flat": null,
+   "units_flat": 0.83,
    "x": 0.22
   },
   {
@@ -48494,6 +48870,7 @@
     "market_ticker": "KXNCAAMBGAME-26DEC31CSNSAC-CSN"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Cal State Northridge",
    "side_label": "Cal State Northridge",
    "side_raw": 0,
@@ -48591,6 +48968,7 @@
     "outcome_id": "01a2be8d-33b6-79b3-aa75-5f40450d858f"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Weber State",
    "side_label": "WEB",
    "side_raw": 1,
@@ -48729,6 +49107,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Cal State Bakersfield",
    "side_label": "Cal State Bakersfield +6 (+6)",
    "side_raw": 0,
@@ -49419,7 +49798,9 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNCAAMBTOTAL-26DEC31REGUHAMP-138"
    },
-   "result": null,
+   "result": "W",
+   "settle_tries": 1,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "OVER",
    "side_label": "Over 137.5 points",
    "side_raw": "OVER",
@@ -49429,7 +49810,7 @@
     "Regent",
     "Hampton"
    ],
-   "units_flat": null,
+   "units_flat": 0.67,
    "x": 2.41
   },
   {
@@ -49806,6 +50187,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Florida International",
    "side_label": "Florida International +4 (+4)",
    "side_raw": 0,
@@ -49852,6 +50234,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Montana State",
    "side_label": "Montana State -8.5 (-8.5)",
    "side_raw": 1,
@@ -49877,6 +50260,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Louisiana at Georgia Southern",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 139.5, \"px_event\": 1704883781, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 839,
    "league": "NCAAB",
@@ -49897,8 +50281,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "UNDER",
    "side_label": "under 139.5 (139.5)",
    "side_raw": "UNDER",
@@ -49908,7 +50293,7 @@
     "Louisiana",
     "Georgia Southern"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.43
   },
   {
@@ -50201,6 +50586,7 @@
     "outcome_id": "01a2c8a7-4e91-7ba2-b43b-60a51be5d79f"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 164.5 (164.5)",
    "side_raw": "UNDER",
@@ -50233,6 +50619,7 @@
    },
    "first_play": true,
    "game": "Louisiana @ Georgia Southern",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c894-a343-76f0-865f-8d884d0097fb\", \"outcome_id\": \"01a2c894-a343-76f0-865f-8da150965d6e\"}",
    "lead_min": 839,
    "league": "NCAAB",
@@ -50251,8 +50638,9 @@
     "market_id": "01a2c894-a343-76f0-865f-8d884d0097fb",
     "outcome_id": "01a2c894-a343-76f0-865f-8da150965d6e"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "UNDER",
    "side_label": "Under 139.5 (139.5)",
    "side_raw": "UNDER",
@@ -50262,7 +50650,7 @@
     "Louisiana",
     "Georgia Southern"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.3
   },
   {
@@ -50407,6 +50795,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "New Mexico State",
    "side_label": "New Mexico State",
    "side_raw": 1,
@@ -50499,6 +50888,7 @@
     "side": "OVER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "over 149.5 (149.5)",
    "side_raw": "OVER",
@@ -50545,6 +50935,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Northern Arizona",
    "side_label": "Northern Arizona -3 (-3)",
    "side_raw": 0,
@@ -50570,6 +50961,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Louisiana at Georgia Southern",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 139.5, \"px_event\": 1704883781, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 849,
    "league": "NCAAB",
@@ -50590,8 +50982,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "OVER",
    "side_label": "over 139.5 (139.5)",
    "side_raw": "OVER",
@@ -50601,7 +50994,7 @@
     "Louisiana",
     "Georgia Southern"
    ],
-   "units_flat": null,
+   "units_flat": 0.88,
    "x": 2.46
   },
   {
@@ -50694,6 +51087,7 @@
     "market_ticker": "KXNCAAMBTOTAL-26DEC31PRSTMTST-151"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "NOT Over 150.5 points",
    "side_raw": "UNDER",
@@ -50747,6 +51141,7 @@
     "market_ticker": "KXNCAAMBTOTAL-26DEC31PRSTMTST-151"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 150.5 points",
    "side_raw": "OVER",
@@ -50940,6 +51335,7 @@
     "side": "UNDER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "under 171.5 (171.5)",
    "side_raw": "UNDER",
@@ -51194,6 +51590,7 @@
     "market_ticker": "KXNCAAMBTOTAL-26DEC31UNFAC-162"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "NOT Over 161.5 points",
    "side_raw": "UNDER",
@@ -51247,6 +51644,7 @@
     "market_ticker": "KXNCAAMBTOTAL-26DEC31UNFAC-162"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 161.5 points",
    "side_raw": "OVER",
@@ -51293,6 +51691,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Utah Valley",
    "side_label": "Utah Valley",
    "side_raw": 1,
@@ -51434,6 +51833,7 @@
     "side": "OVER"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "over 171.5 (171.5)",
    "side_raw": "OVER",
@@ -51836,6 +52236,7 @@
     "outcome_id": "01a2c8a8-883c-7e12-a54b-4984b70eb82e"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "PRST +7.5 (-7.5)",
    "side_label": "PRST +7.5 (-7.5)",
    "side_raw": null,
@@ -51887,6 +52288,7 @@
     "outcome_id": "01a2c8a8-883c-7e12-a54b-497bf1b29a81"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "MTST -7.5 (-7.5)",
    "side_label": "MTST -7.5 (-7.5)",
    "side_raw": null,
@@ -51938,6 +52340,7 @@
     "outcome_id": "01a2c8d9-bcbb-7480-8876-3bef58b75dc9"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "North Florida",
    "side_label": "UNF +7.5 (-7.5)",
    "side_raw": 0,
@@ -51970,6 +52373,7 @@
    },
    "first_play": false,
    "game": "Louisiana Tech @ Coastal Carolina",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c896-0757-72b3-b833-e3acec2c58e6\", \"outcome_id\": \"01a2c896-0757-72b3-b833-e3c80345fef2\"}",
    "lead_min": 869,
    "league": "NCAAB",
@@ -51988,8 +52392,9 @@
     "market_id": "01a2c896-0757-72b3-b833-e3acec2c58e6",
     "outcome_id": "01a2c896-0757-72b3-b833-e3c80345fef2"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "UNDER",
    "side_label": "Under 136.5 (136.5)",
    "side_raw": "UNDER",
@@ -51999,7 +52404,7 @@
     "Louisiana Tech",
     "Coastal Carolina"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.15
   },
   {
@@ -52453,6 +52858,7 @@
     "outcome_id": "01a2c8a8-883c-7e12-a54b-486278dd6cda"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 149.5 (149.5)",
    "side_raw": "UNDER",
@@ -52582,9 +52988,9 @@
     "volume_fp": 57.44
    },
    "ex_stats_close": {
-    "open_interest_fp": 24457.8,
-    "volume_24h_fp": 24978.16,
-    "volume_fp": 24978.16
+    "open_interest_fp": 24691.61,
+    "volume_24h_fp": 25297.27,
+    "volume_fp": 25297.27
    },
    "first_play": false,
    "game": "North Texas vs Wichita St.: Spread",
@@ -52815,6 +53221,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Cal State Bakersfield",
    "side_label": "Cal State Bakersfield +6 (+6)",
    "side_raw": 0,
@@ -53452,6 +53859,7 @@
     "market_ticker": "KXNCAAMBTOTAL-26DEC31USAMRSH-146"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 145.5 points",
    "side_raw": "OVER",
@@ -53598,6 +54006,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "New Mexico State",
    "side_label": "New Mexico State -4 (-4)",
    "side_raw": 1,
@@ -53644,6 +54053,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Northeastern",
    "side_label": "Northeastern +7.5 (+7.5)",
    "side_raw": 0,
@@ -53671,8 +54081,8 @@
     "volume": 608144.0
    },
    "ex_stats_close": {
-    "openInterest": 862337.0,
-    "volume": 1039267.0
+    "openInterest": 896653.0,
+    "volume": 1153829.0
    },
    "first_play": true,
    "game": "Cornell @ Gonzaga",
@@ -53849,6 +54259,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Cal State Northridge",
    "side_label": "Cal State Northridge",
    "side_raw": 0,
@@ -53987,6 +54398,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Cal State Northridge",
    "side_label": "Cal State Northridge -1 (-1)",
    "side_raw": 0,
@@ -54481,6 +54893,7 @@
     "outcome_id": "01a2c8a8-883c-7e12-a54b-4825932bc210"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 147.5 (147.5)",
    "side_raw": "OVER",
@@ -54531,6 +54944,7 @@
     "outcome_id": "01a2c8a4-daa4-7653-836a-5e661ab420e4"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "COFC -7.5 (-7.5)",
    "side_label": "COFC -7.5 (-7.5)",
    "side_raw": null,
@@ -54582,6 +54996,7 @@
     "outcome_id": "01a2c8a6-b2b5-7b62-a021-a1172f7fd044"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 154.5 (154.5)",
    "side_raw": "UNDER",
@@ -54983,6 +55398,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Montana State",
    "side_label": "Montana State",
    "side_raw": 1,
@@ -55029,6 +55445,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Cal State Bakersfield",
    "side_label": "Cal State Bakersfield",
    "side_raw": 0,
@@ -55054,6 +55471,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Louisiana at Georgia Southern",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704883781, \"px_market\": 219, \"side\": \"1\"}",
    "lead_min": 919,
    "league": "NCAAB",
@@ -55074,8 +55492,9 @@
     "px_market": 219,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Georgia Southern",
    "side_label": "Georgia Southern",
    "side_raw": 1,
@@ -55085,7 +55504,7 @@
     "Louisiana",
     "Georgia Southern"
    ],
-   "units_flat": null,
+   "units_flat": 0.88,
    "x": 2.84
   },
   {
@@ -55273,6 +55692,7 @@
     "outcome_id": "01a2c8a6-b2b5-7b62-a021-a04b51063cfd"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 153.5 (153.5)",
    "side_raw": "OVER",
@@ -55305,6 +55725,7 @@
    },
    "first_play": false,
    "game": "Louisiana Tech @ Coastal Carolina",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c896-0758-7513-9867-2067cfe34af7\", \"outcome_id\": \"01a2c896-0758-7513-9867-208e57a49bf9\"}",
    "lead_min": 929,
    "league": "NCAAB",
@@ -55323,8 +55744,9 @@
     "market_id": "01a2c896-0758-7513-9867-2067cfe34af7",
     "outcome_id": "01a2c896-0758-7513-9867-208e57a49bf9"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Louisiana Tech",
    "side_label": "LT -1.5 (1.5)",
    "side_raw": 0,
@@ -55334,7 +55756,7 @@
     "Louisiana Tech",
     "Coastal Carolina"
    ],
-   "units_flat": null,
+   "units_flat": 1.04,
    "x": 2.14
   },
   {
@@ -55584,6 +56006,7 @@
     "outcome_id": "01a2be8d-326c-7ee0-a5e3-f700c1d2dd8a"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "North Florida",
    "side_label": "UNF (0)",
    "side_raw": 0,
@@ -55845,6 +56268,7 @@
     "outcome_id": "01a2c8a6-b2b5-7b62-a021-9efc7b17278f"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "MRSH -8.5 (-8.5)",
    "side_label": "MRSH -8.5 (-8.5)",
    "side_raw": null,
@@ -55952,6 +56376,7 @@
     "market_ticker": "KXNCAAMBTOTAL-26DEC31NAUWEB-153"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 152.5 points",
    "side_raw": "OVER",
@@ -56005,6 +56430,7 @@
     "market_ticker": "KXNCAAMBSPREAD-26DEC31USAMRSH-MRSH9"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Marshall",
    "side_label": "Marshall wins by over 8.5 points",
    "side_raw": 1,
@@ -56056,6 +56482,7 @@
     "outcome_id": "01a2c8a4-daa3-7890-8011-930dbd57d8e4"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 162.5 (162.5)",
    "side_raw": "OVER",
@@ -56271,6 +56698,7 @@
     "market_ticker": "KXNCAAMBTOTAL-26DEC31USAMRSH-146"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "NOT Over 145.5 points",
    "side_raw": "UNDER",
@@ -56324,6 +56752,7 @@
     "market_ticker": "KXNCAAMBTOTAL-26DEC31PRSTMTST-149"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "NOT Over 148.5 points",
    "side_raw": "UNDER",
@@ -56377,6 +56806,7 @@
     "market_ticker": "KXNCAAMBTOTAL-26DEC31PRSTMTST-149"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 148.5 points",
    "side_raw": "OVER",
@@ -56430,6 +56860,7 @@
     "market_ticker": "KXNCAAMBTOTAL-26DEC31NAUWEB-153"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "NOT Over 152.5 points",
    "side_raw": "UNDER",
@@ -56571,6 +57002,7 @@
    },
    "first_play": false,
    "game": "Louisiana Tech @ Coastal Carolina",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c896-0758-7513-9867-2067cfe34af7\", \"outcome_id\": \"01a2c896-0758-7513-9867-2070eb3e6a91\"}",
    "lead_min": 969,
    "league": "NCAAB",
@@ -56589,8 +57021,9 @@
     "market_id": "01a2c896-0758-7513-9867-2067cfe34af7",
     "outcome_id": "01a2c896-0758-7513-9867-2070eb3e6a91"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Coastal Carolina",
    "side_label": "CCU +1.5 (1.5)",
    "side_raw": 1,
@@ -56600,7 +57033,7 @@
     "Louisiana Tech",
     "Coastal Carolina"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.49
   },
   {
@@ -56744,6 +57177,7 @@
     "outcome_id": "01a2c8a6-b2e6-7f03-bd4c-3247f7b89ef4"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Northern Arizona",
    "side_label": "NAU -3.5 (3.5)",
    "side_raw": 0,
@@ -56795,6 +57229,7 @@
     "outcome_id": "01a2c8a6-b2e6-7f03-bd4c-3236ea9a6ba5"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Weber State",
    "side_label": "WEB +3.5 (3.5)",
    "side_raw": 1,
@@ -57059,7 +57494,9 @@
     "kalshi_side": "no",
     "market_ticker": "KXNCAAMBSPREAD-26DEC31BWSTHOW-HOW17"
    },
-   "result": null,
+   "result": "L",
+   "settle_tries": 1,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Bowie St.",
    "side_label": "NOT Howard wins by over 16.5 points",
    "side_raw": 0,
@@ -57069,7 +57506,7 @@
     "Bowie St.",
     "Howard"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.98
   },
   {
@@ -57111,6 +57548,7 @@
     "outcome_id": "01a2c8a4-daa4-7653-836a-5e71e898f040"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "NE +7.5 (-7.5)",
    "side_label": "NE +7.5 (-7.5)",
    "side_raw": null,
@@ -57301,6 +57739,7 @@
     "outcome_id": "01a2c8a7-4e91-7ba2-b43b-622f01683f4a"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Cal State Northridge",
    "side_label": "CSN -3.5 (3.5)",
    "side_raw": 0,
@@ -57502,6 +57941,7 @@
     "market_ticker": "KXNCAAMBSPREAD-26DEC31FIUNMSU-NMSU4"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "New Mexico St.",
    "side_label": "New Mexico St. wins by over 3.5 points",
    "side_raw": 1,
@@ -57742,6 +58182,7 @@
    },
    "first_play": true,
    "game": "Louisiana @ Georgia Southern",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c894-a375-7142-b439-c5e9e8891172\", \"outcome_id\": \"01a2c894-a375-7142-b439-c5faa218bab1\"}",
    "lead_min": 1019,
    "league": "NCAAB",
@@ -57760,8 +58201,9 @@
     "market_id": "01a2c894-a375-7142-b439-c5e9e8891172",
     "outcome_id": "01a2c894-a375-7142-b439-c5faa218bab1"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "GASO -1.5 (-1.5)",
    "side_label": "GASO -1.5 (-1.5)",
    "side_raw": null,
@@ -57771,7 +58213,7 @@
     "Louisiana",
     "Georgia Southern"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.0
   },
   {
@@ -57794,6 +58236,7 @@
    },
    "first_play": false,
    "game": "Jacksonville @ UT Arlington",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c896-d2db-7ee2-9364-67bef80e8082\", \"outcome_id\": \"01a2c896-d2db-7ee2-9364-67cafc862234\"}",
    "lead_min": 1019,
    "league": "NCAAB",
@@ -57812,8 +58255,9 @@
     "market_id": "01a2c896-d2db-7ee2-9364-67bef80e8082",
     "outcome_id": "01a2c896-d2db-7ee2-9364-67cafc862234"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "OVER",
    "side_label": "Over 154.5 (154.5)",
    "side_raw": "OVER",
@@ -57823,7 +58267,7 @@
     "Jacksonville",
     "UT Arlington"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.43
   },
   {
@@ -58188,6 +58632,7 @@
     "outcome_id": "01a2c8d9-bcbb-7480-8876-3bd17165d9a7"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Abilene Christian",
    "side_label": "ACU -7.5 (-7.5)",
    "side_raw": 1,
@@ -58400,6 +58845,7 @@
     "outcome_id": "01a2c8d9-bcbb-7480-8876-3b8f5af91eed"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 165.5 (165.5)",
    "side_raw": "UNDER",
@@ -58432,6 +58878,7 @@
    },
    "first_play": false,
    "game": "Louisiana @ Georgia Southern",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c894-a375-7142-b439-c5e9e8891172\", \"outcome_id\": \"01a2c894-a375-7142-b439-c60e442e74d4\"}",
    "lead_min": 1039,
    "league": "NCAAB",
@@ -58450,8 +58897,9 @@
     "market_id": "01a2c894-a375-7142-b439-c5e9e8891172",
     "outcome_id": "01a2c894-a375-7142-b439-c60e442e74d4"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Louisiana",
    "side_label": "UL +1.5 (-1.5)",
    "side_raw": 0,
@@ -58461,7 +58909,7 @@
     "Louisiana",
     "Georgia Southern"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.49
   },
   {
@@ -58559,6 +59007,7 @@
     "market_ticker": "KXNCAAMBSPREAD-26DEC31UNFAC-AC8"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Abilene Christian",
    "side_label": "Abilene Christian wins by over 7.5 points",
    "side_raw": 1,
@@ -59023,6 +59472,7 @@
     "outcome_id": "01a2c8a6-b2b5-7b62-a021-9e4505adafe8"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 145.5 (145.5)",
    "side_raw": "UNDER",
@@ -59074,6 +59524,7 @@
     "outcome_id": "01a2c8a6-b2b5-7b62-a021-9e3a5c38a7aa"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 145.5 (145.5)",
    "side_raw": "OVER",
@@ -59106,6 +59557,7 @@
    },
    "first_play": true,
    "game": "Louisiana @ Georgia Southern",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c894-a343-76f0-865f-8d884d0097fb\", \"outcome_id\": \"01a2c894-a343-76f0-865f-8da150965d6e\"}",
    "lead_min": 1049,
    "league": "NCAAB",
@@ -59124,8 +59576,9 @@
     "market_id": "01a2c894-a343-76f0-865f-8d884d0097fb",
     "outcome_id": "01a2c894-a343-76f0-865f-8da150965d6e"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "UNDER",
    "side_label": "Under 139.5 (139.5)",
    "side_raw": "UNDER",
@@ -59135,7 +59588,7 @@
     "Louisiana",
     "Georgia Southern"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 4.57
   },
   {
@@ -59158,6 +59611,7 @@
    },
    "first_play": false,
    "game": "Louisiana @ Georgia Southern",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c894-a343-76f0-865f-8d884d0097fb\", \"outcome_id\": \"01a2c894-a343-76f0-865f-8d9049214699\"}",
    "lead_min": 1049,
    "league": "NCAAB",
@@ -59176,8 +59630,9 @@
     "market_id": "01a2c894-a343-76f0-865f-8d884d0097fb",
     "outcome_id": "01a2c894-a343-76f0-865f-8d9049214699"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "OVER",
    "side_label": "Over 139.5 (139.5)",
    "side_raw": "OVER",
@@ -59187,7 +59642,7 @@
     "Louisiana",
     "Georgia Southern"
    ],
-   "units_flat": null,
+   "units_flat": 0.86,
    "x": 10.84
   },
   {
@@ -59231,6 +59686,7 @@
     "market_ticker": "KXNCAAMBSPREAD-26DEC31NAUWEB-NAU3"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Northern Arizona",
    "side_label": "Northern Arizona wins by over 2.5 points",
    "side_raw": 0,
@@ -59889,6 +60345,7 @@
     "market_ticker": "KXNCAAMBGAME-26DEC31NECOFC-NE"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Northeastern",
    "side_label": "Northeastern",
    "side_raw": 0,
@@ -59942,6 +60399,7 @@
     "market_ticker": "KXNCAAMBGAME-26DEC31FIUNMSU-NMSU"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "New Mexico St.",
    "side_label": "New Mexico St.",
    "side_raw": 1,
@@ -60209,6 +60667,7 @@
     "outcome_id": "01a2be8d-33b6-79b3-aa75-5f552afeed16"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Northern Arizona",
    "side_label": "NAU (0)",
    "side_raw": 0,
@@ -60305,6 +60764,7 @@
     "outcome_id": "01a2c8a6-b2b5-7b62-a021-9ff5a5f7f356"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "South Alabama",
    "side_label": "USA +6.5 (-6.5)",
    "side_raw": 0,
@@ -60336,6 +60796,7 @@
    },
    "first_play": true,
    "game": "Jacksonville @ UT Arlington",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c896-0725-7760-96e7-d9aac13a1b8d\", \"outcome_id\": \"01a2c896-0725-7760-96e7-d9c708a5eecf\"}",
    "lead_min": 1059,
    "league": "NCAAB",
@@ -60354,8 +60815,9 @@
     "market_id": "01a2c896-0725-7760-96e7-d9aac13a1b8d",
     "outcome_id": "01a2c896-0725-7760-96e7-d9c708a5eecf"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "UNDER",
    "side_label": "Under 151.5 (151.5)",
    "side_raw": "UNDER",
@@ -60365,7 +60827,7 @@
     "Jacksonville",
     "UT Arlington"
    ],
-   "units_flat": null,
+   "units_flat": 0.97,
    "x": 0.38
   },
   {
@@ -60384,6 +60846,7 @@
    },
    "first_play": true,
    "game": "West Georgia @ Lipscomb",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8a2-ec2e-7533-af61-7ed1d7c7edab\", \"outcome_id\": \"01a2c8a2-ec2e-7533-af61-7ef856c8469c\"}",
    "lead_min": 1059,
    "league": "NCAAB",
@@ -60400,8 +60863,9 @@
     "market_id": "01a2c8a2-ec2e-7533-af61-7ed1d7c7edab",
     "outcome_id": "01a2c8a2-ec2e-7533-af61-7ef856c8469c"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "UNDER",
    "side_label": "Under 161.5 (161.5)",
    "side_raw": "UNDER",
@@ -60410,7 +60874,7 @@
     "West Georgia",
     "Lipscomb"
    ],
-   "units_flat": null,
+   "units_flat": 1.01,
    "x": 25.04
   },
   {
@@ -61026,6 +61490,7 @@
    },
    "first_play": true,
    "game": "Louisiana Tech @ Coastal Carolina",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c896-0757-72b3-b833-e31eaf10c49f\", \"outcome_id\": \"01a2c896-0757-72b3-b833-e3223b85ec73\"}",
    "lead_min": 1069,
    "league": "NCAAB",
@@ -61044,8 +61509,9 @@
     "market_id": "01a2c896-0757-72b3-b833-e31eaf10c49f",
     "outcome_id": "01a2c896-0757-72b3-b833-e3223b85ec73"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "OVER",
    "side_label": "Over 137.5 (137.5)",
    "side_raw": "OVER",
@@ -61055,7 +61521,7 @@
     "Louisiana Tech",
     "Coastal Carolina"
    ],
-   "units_flat": null,
+   "units_flat": 1.01,
    "x": 0.46
   },
   {
@@ -61695,7 +62161,9 @@
     "kalshi_side": "no",
     "market_ticker": "KXNCAAMBSPREAD-26DEC31BWSTHOW-HOW21"
    },
-   "result": null,
+   "result": "L",
+   "settle_tries": 1,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Bowie St.",
    "side_label": "NOT Howard wins by over 20.5 points",
    "side_raw": 0,
@@ -61705,7 +62173,7 @@
     "Bowie St.",
     "Howard"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.56
   },
   {
@@ -61749,6 +62217,7 @@
     "market_ticker": "KXNCAAMBGAME-26DEC31UNFAC-UNF"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "North Florida",
    "side_label": "North Florida",
    "side_raw": 0,
@@ -62265,6 +62734,7 @@
     "outcome_id": "01a2c8a7-4e91-7ba2-b43b-61bd3682e9c8"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Sacramento State",
    "side_label": "Sacramento State -1.5 (-1.5)",
    "side_raw": 1,
@@ -62316,6 +62786,7 @@
     "outcome_id": "01a2c8d9-bf7e-7582-a4d1-a1ee07af23bd"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 150.5 (150.5)",
    "side_raw": "OVER",
@@ -62568,6 +63039,7 @@
    },
    "first_play": true,
    "game": "West Georgia @ Lipscomb",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2be56-2623-7461-8fa9-76d0f59e51cd\", \"outcome_id\": \"01a2be56-2623-7461-8fa9-76f2e285c64e\"}",
    "lead_min": 1089,
    "league": "NCAAB",
@@ -62586,8 +63058,9 @@
     "market_id": "01a2be56-2623-7461-8fa9-76d0f59e51cd",
     "outcome_id": "01a2be56-2623-7461-8fa9-76f2e285c64e"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "WestGA (0)",
    "side_label": "WestGA (0)",
    "side_raw": null,
@@ -62597,7 +63070,7 @@
     "West Georgia",
     "Lipscomb"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.21
   },
   {
@@ -62846,6 +63319,7 @@
     "outcome_id": "01a2c8a6-b2b5-7b62-a021-9f0b3aa10de5"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "South Alabama",
    "side_label": "USA +8.5 (-8.5)",
    "side_raw": 0,
@@ -62897,6 +63371,7 @@
     "outcome_id": "01a2c8a4-daa4-7653-836a-5d87d724aa29"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 160.5 (160.5)",
    "side_raw": "UNDER",
@@ -62948,6 +63423,7 @@
     "outcome_id": "01a2c8a6-b283-7a02-b651-a196cced8093"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Cal State Bakersfield",
    "side_label": "Cal State +2.5 (-2.5)",
    "side_raw": 0,
@@ -62999,6 +63475,7 @@
     "outcome_id": "01a2c8d9-bf7e-7582-a4d1-a1fb4ac9e786"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 150.5 (150.5)",
    "side_raw": "UNDER",
@@ -63050,6 +63527,7 @@
     "outcome_id": "01a2c8d9-bcbb-7480-8876-3b712921a493"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 165.5 (165.5)",
    "side_raw": "OVER",
@@ -63470,6 +63948,7 @@
     "outcome_id": "01a2c8a6-b283-7a02-b651-a28ab73ca794"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 155.5 (155.5)",
    "side_raw": "UNDER",
@@ -63520,7 +63999,7 @@
     "outcome_id": "01a2c8a1-3285-74a1-896e-44d5a4f85dde"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "MOST +14.5 (-14.5)",
    "side_label": "MOST +14.5 (-14.5)",
    "side_raw": null,
@@ -63553,6 +64032,7 @@
    },
    "first_play": true,
    "game": "Louisiana Tech @ Coastal Carolina",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c896-0757-72b3-b833-e377de4ee637\", \"outcome_id\": \"01a2c896-0757-72b3-b833-e399b3cada93\"}",
    "lead_min": 1119,
    "league": "NCAAB",
@@ -63569,8 +64049,9 @@
     "market_id": "01a2c896-0757-72b3-b833-e377de4ee637",
     "outcome_id": "01a2c896-0757-72b3-b833-e399b3cada93"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "UNDER",
    "side_label": "Under 135.5 (135.5)",
    "side_raw": "UNDER",
@@ -63579,7 +64060,7 @@
     "Louisiana Tech",
     "Coastal Carolina"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 5.56
   },
   {
@@ -64037,6 +64518,7 @@
     "outcome_id": "01a2c8a6-b2e6-7f03-bd4c-320b196fc0d3"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 158.5 (158.5)",
    "side_raw": "OVER",
@@ -64082,6 +64564,7 @@
     "outcome_id": "01a2c8a6-b283-7a02-b651-a2dec31649ef"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 157.5 (157.5)",
    "side_raw": "OVER",
@@ -64159,8 +64642,8 @@
     "volume": 1500.0
    },
    "ex_stats_close": {
-    "openInterest": 1196480.0,
-    "volume": 1270761.0
+    "openInterest": 1214603.0,
+    "volume": 1288884.0
    },
    "first_play": false,
    "game": "North Texas @ Wichita State",
@@ -64210,8 +64693,8 @@
     "volume": 1500.0
    },
    "ex_stats_close": {
-    "openInterest": 1196480.0,
-    "volume": 1270761.0
+    "openInterest": 1214603.0,
+    "volume": 1288884.0
    },
    "first_play": false,
    "game": "North Texas @ Wichita State",
@@ -64438,6 +64921,7 @@
     "outcome_id": "01a2c8d5-ea77-7db2-b1ce-6c0cad666b3c"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 161.5 (161.5)",
    "side_raw": "OVER",
@@ -64489,6 +64973,7 @@
     "outcome_id": "01a2c8a6-b2b5-7b62-a021-a054cc0dfeda"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 153.5 (153.5)",
    "side_raw": "UNDER",
@@ -64594,6 +65079,7 @@
     "outcome_id": "01a2c8a4-daa4-7653-836a-5edc6a90c289"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "NE +9.5 (-9.5)",
    "side_label": "NE +9.5 (-9.5)",
    "side_raw": null,
@@ -64728,6 +65214,7 @@
    },
    "first_play": true,
    "game": "Louisiana @ Georgia Southern",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c899-2a77-71f2-b552-3f7f59176430\", \"outcome_id\": \"01a2c899-2a77-71f2-b552-3f84981ba091\"}",
    "lead_min": 1169,
    "league": "NCAAB",
@@ -64746,8 +65233,9 @@
     "market_id": "01a2c899-2a77-71f2-b552-3f7f59176430",
     "outcome_id": "01a2c899-2a77-71f2-b552-3f84981ba091"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "OVER",
    "side_label": "Over 141.5 (141.5)",
    "side_raw": "OVER",
@@ -64757,7 +65245,7 @@
     "Louisiana",
     "Georgia Southern"
    ],
-   "units_flat": null,
+   "units_flat": 1.01,
    "x": 0.48
   },
   {
@@ -65118,7 +65606,9 @@
     "kalshi_side": "no",
     "market_ticker": "KXNCAAMBTOTAL-26DEC31BWSTHOW-142"
    },
-   "result": null,
+   "result": "L",
+   "settle_tries": 1,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "UNDER",
    "side_label": "NOT Over 141.5 points",
    "side_raw": "UNDER",
@@ -65128,7 +65618,7 @@
     "Bowie St.",
     "Howard"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.07
   },
   {
@@ -65272,6 +65762,7 @@
     "outcome_id": "01a2c8a6-b283-7a02-b651-a07aab4f7aca"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Cal State Bakersfield",
    "side_label": "Cal State +5.5 (-5.5)",
    "side_raw": 0,
@@ -65323,6 +65814,7 @@
     "outcome_id": "01a2c8a6-b283-7a02-b651-a06be054d1f5"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Utah Valley",
    "side_label": "Utah Valley -5.5 (-5.5)",
    "side_raw": 1,
@@ -65374,7 +65866,7 @@
     "outcome_id": "01a2c8a1-3284-7971-8052-1b979b4334a9"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "OVER",
    "side_label": "Over 144.5 (144.5)",
    "side_raw": "OVER",
@@ -65850,6 +66342,7 @@
     "outcome_id": "01a2c8a8-883c-7e12-a54b-47ab5652d61b"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 148.5 (148.5)",
    "side_raw": "UNDER",
@@ -65901,6 +66394,7 @@
     "outcome_id": "01a2c8a8-883c-7e12-a54b-479756c2a467"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 148.5 (148.5)",
    "side_raw": "OVER",
@@ -66050,6 +66544,7 @@
     "outcome_id": "01a2be8d-354d-7302-9fd9-d182e01a30a4"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Florida International",
    "side_label": "FIU (0)",
    "side_raw": 0,
@@ -66293,6 +66788,7 @@
    },
    "first_play": true,
    "game": "Jacksonville @ UT Arlington",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c896-0725-7760-96e7-d9aac13a1b8d\", \"outcome_id\": \"01a2c896-0725-7760-96e7-d9c708a5eecf\"}",
    "lead_min": 1229,
    "league": "NCAAB",
@@ -66311,8 +66807,9 @@
     "market_id": "01a2c896-0725-7760-96e7-d9aac13a1b8d",
     "outcome_id": "01a2c896-0725-7760-96e7-d9c708a5eecf"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "UNDER",
    "side_label": "Under 151.5 (151.5)",
    "side_raw": "UNDER",
@@ -66322,7 +66819,7 @@
     "Jacksonville",
     "UT Arlington"
    ],
-   "units_flat": null,
+   "units_flat": 0.97,
    "x": 3.49
   },
   {
@@ -66345,6 +66842,7 @@
    },
    "first_play": true,
    "game": "West Georgia @ Lipscomb",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c899-1dc5-7d31-a99b-f1cc71726252\", \"outcome_id\": \"01a2c899-1dc5-7d31-a99b-f1d12d5c734b\"}",
    "lead_min": 1229,
    "league": "NCAAB",
@@ -66363,8 +66861,9 @@
     "market_id": "01a2c899-1dc5-7d31-a99b-f1cc71726252",
     "outcome_id": "01a2c899-1dc5-7d31-a99b-f1d12d5c734b"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "OVER",
    "side_label": "Over 165.5 (165.5)",
    "side_raw": "OVER",
@@ -66374,7 +66873,7 @@
     "West Georgia",
     "Lipscomb"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.29
   },
   {
@@ -66499,6 +66998,7 @@
    },
    "first_play": true,
    "game": "Louisiana @ Georgia Southern",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c894-a343-76f0-865f-8c9008e0c036\", \"outcome_id\": \"01a2c894-a343-76f0-865f-8ca6f68b9876\"}",
    "lead_min": 1239,
    "league": "NCAAB",
@@ -66517,8 +67017,9 @@
     "market_id": "01a2c894-a343-76f0-865f-8c9008e0c036",
     "outcome_id": "01a2c894-a343-76f0-865f-8ca6f68b9876"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "OVER",
    "side_label": "Over 137.5 (137.5)",
    "side_raw": "OVER",
@@ -66528,7 +67029,7 @@
     "Louisiana",
     "Georgia Southern"
    ],
-   "units_flat": null,
+   "units_flat": 0.68,
    "x": 5.0
   },
   {
@@ -66621,6 +67122,7 @@
     "outcome_id": "01a2be8d-333d-7603-b7dd-d5f10b6c5a75"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "South Alabama",
    "side_label": "USA (0)",
    "side_raw": 0,
@@ -66672,6 +67174,7 @@
     "outcome_id": "01a2be8d-36d5-7a33-a2d9-d3b90a420878"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "NE (0)",
    "side_label": "NE (0)",
    "side_raw": null,
@@ -66723,6 +67226,7 @@
     "outcome_id": "01a2be8d-36d5-7a33-a2d9-d3a10ab2b3ed"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "COFC (0)",
    "side_label": "COFC (0)",
    "side_raw": null,
@@ -66884,6 +67388,7 @@
     "market_ticker": "KXNCAAMBGAME-26DEC31PRSTMTST-PRST"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Portland St.",
    "side_label": "Portland St.",
    "side_raw": 0,
@@ -66937,6 +67442,7 @@
     "market_ticker": "KXNCAAMBGAME-26DEC31PRSTMTST-MTST"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Montana St.",
    "side_label": "Montana St.",
    "side_raw": 1,
@@ -67140,6 +67646,7 @@
     "outcome_id": "01a2be8d-36d5-7a33-a2d9-d3a10ab2b3ed"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "COFC (0)",
    "side_label": "COFC (0)",
    "side_raw": null,
@@ -67404,6 +67911,7 @@
     "outcome_id": "01a2be8d-34c3-7aa0-8a31-305812e32902"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Sacramento State",
    "side_label": "Sacramento State (0)",
    "side_raw": 1,
@@ -67436,6 +67944,7 @@
    },
    "first_play": true,
    "game": "Jacksonville @ UT Arlington",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2be56-275c-7110-84f5-023df83d51d7\", \"outcome_id\": \"01a2be56-275c-7110-84f5-0254336fdd2f\"}",
    "lead_min": 1287,
    "league": "NCAAB",
@@ -67454,8 +67963,9 @@
     "market_id": "01a2be56-275c-7110-84f5-023df83d51d7",
     "outcome_id": "01a2be56-275c-7110-84f5-0254336fdd2f"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Jacksonville",
    "side_label": "JAC (0)",
    "side_raw": 0,
@@ -67465,7 +67975,7 @@
     "Jacksonville",
     "UT Arlington"
    ],
-   "units_flat": null,
+   "units_flat": 1.47,
    "x": 2.06
   },
   {
@@ -67851,8 +68361,8 @@
     "volume": 68236.0
    },
    "ex_stats_close": {
-    "openInterest": 922121.0,
-    "volume": 980593.0
+    "openInterest": 935446.0,
+    "volume": 993918.0
    },
    "first_play": true,
    "game": "Connecticut @ Butler",
@@ -67958,6 +68468,7 @@
    },
    "first_play": false,
    "game": "Louisiana Tech @ Coastal Carolina",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2be56-26c1-75f3-aee5-a807252ceb57\", \"outcome_id\": \"01a2be56-26c1-75f3-aee5-a82b99ba4fdb\"}",
    "lead_min": 1309,
    "league": "NCAAB",
@@ -67976,8 +68487,9 @@
     "market_id": "01a2be56-26c1-75f3-aee5-a807252ceb57",
     "outcome_id": "01a2be56-26c1-75f3-aee5-a82b99ba4fdb"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Louisiana Tech",
    "side_label": "LT (0)",
    "side_raw": 0,
@@ -67987,7 +68499,7 @@
     "Louisiana Tech",
     "Coastal Carolina"
    ],
-   "units_flat": null,
+   "units_flat": 0.92,
    "x": 2.04
   },
   {
@@ -68116,6 +68628,7 @@
    },
    "first_play": true,
    "game": "West Georgia @ Lipscomb",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2be56-2623-7461-8fa9-76d0f59e51cd\", \"outcome_id\": \"01a2be56-2623-7461-8fa9-76f2e285c64e\"}",
    "lead_min": 1319,
    "league": "NCAAB",
@@ -68134,8 +68647,9 @@
     "market_id": "01a2be56-2623-7461-8fa9-76d0f59e51cd",
     "outcome_id": "01a2be56-2623-7461-8fa9-76f2e285c64e"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "WestGA (0)",
    "side_label": "WestGA (0)",
    "side_raw": null,
@@ -68145,7 +68659,7 @@
     "West Georgia",
     "Lipscomb"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.44
   },
   {
@@ -68346,6 +68860,7 @@
     "outcome_id": "01a2be8d-354d-7302-9fd9-d17fd4563773"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "New Mexico State",
    "side_label": "NMSU (0)",
    "side_raw": 1,
@@ -68558,6 +69073,7 @@
     "outcome_id": "01a2be8d-360e-7141-9a54-1f65decf1252"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "MTST (0)",
    "side_label": "MTST (0)",
    "side_raw": null,
@@ -68590,6 +69106,7 @@
    },
    "first_play": true,
    "game": "Louisiana @ Georgia Southern",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2be56-2585-7250-a5a5-642f181e07e7\", \"outcome_id\": \"01a2be56-2585-7250-a5a5-6436cf16cf66\"}",
    "lead_min": 1339,
    "league": "NCAAB",
@@ -68608,8 +69125,9 @@
     "market_id": "01a2be56-2585-7250-a5a5-642f181e07e7",
     "outcome_id": "01a2be56-2585-7250-a5a5-6436cf16cf66"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "GASO (0)",
    "side_label": "GASO (0)",
    "side_raw": null,
@@ -68619,7 +69137,7 @@
     "Louisiana",
     "Georgia Southern"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.1
   },
   {
@@ -68770,7 +69288,9 @@
     "kalshi_side": "no",
     "market_ticker": "KXNCAAMBTOTAL-26DEC31BWSTHOW-142"
    },
-   "result": null,
+   "result": "L",
+   "settle_tries": 1,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "UNDER",
    "side_label": "NOT Over 141.5 points",
    "side_raw": "UNDER",
@@ -68780,7 +69300,7 @@
     "Bowie St.",
     "Howard"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.45
   },
   {
@@ -68877,6 +69397,7 @@
     "outcome_id": "01a2be8d-34c3-7aa0-8a31-30616c8f68b9"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Cal State Northridge",
    "side_label": "CSN (0)",
    "side_raw": 0,
@@ -68928,6 +69449,7 @@
     "outcome_id": "01a2be8d-3758-79a2-b13d-6963502499bb"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Utah Valley",
    "side_label": "Utah Valley (0)",
    "side_raw": 1,
@@ -68979,6 +69501,7 @@
     "outcome_id": "01a2be8d-326c-7ee0-a5e3-f6fbeb238ca7"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Abilene Christian",
    "side_label": "ACU (0)",
    "side_raw": 1,
@@ -69160,8 +69683,8 @@
    "best_price": 0.8,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.8,
-   "clv_cents": 0.0,
+   "close_price": 0.795,
+   "clv_cents": -0.5,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -69244,6 +69767,7 @@
     "outcome_id": "01a2be8d-333d-7603-b7dd-d5e62c59459f"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "MRSH (0)",
    "side_label": "MRSH (0)",
    "side_raw": null,
@@ -69331,6 +69855,7 @@
    },
    "first_play": true,
    "game": "Louisiana @ Georgia Southern",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2be56-2585-7250-a5a5-642f181e07e7\", \"outcome_id\": \"01a2be56-2585-7250-a5a5-644a97acf3e4\"}",
    "lead_min": 1409,
    "league": "NCAAB",
@@ -69349,8 +69874,9 @@
     "market_id": "01a2be56-2585-7250-a5a5-642f181e07e7",
     "outcome_id": "01a2be56-2585-7250-a5a5-644a97acf3e4"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Louisiana",
    "side_label": "UL (0)",
    "side_raw": 0,
@@ -69360,7 +69886,7 @@
     "Louisiana",
     "Georgia Southern"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.32
   },
   {
@@ -69383,6 +69909,7 @@
    },
    "first_play": true,
    "game": "Louisiana Tech @ Coastal Carolina",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2be56-26c1-75f3-aee5-a807252ceb57\", \"outcome_id\": \"01a2be56-26c1-75f3-aee5-a81ddfc66545\"}",
    "lead_min": 1409,
    "league": "NCAAB",
@@ -69401,8 +69928,9 @@
     "market_id": "01a2be56-26c1-75f3-aee5-a807252ceb57",
     "outcome_id": "01a2be56-26c1-75f3-aee5-a81ddfc66545"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Coastal Carolina",
    "side_label": "CCU (0)",
    "side_raw": 1,
@@ -69412,7 +69940,7 @@
     "Louisiana Tech",
     "Coastal Carolina"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.51
   },
   {
@@ -69800,6 +70328,7 @@
    },
    "first_play": true,
    "game": "Louisiana @ Georgia Southern",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2be56-2585-7250-a5a5-642f181e07e7\", \"outcome_id\": \"01a2be56-2585-7250-a5a5-6436cf16cf66\"}",
    "lead_min": 1429,
    "league": "NCAAB",
@@ -69818,8 +70347,9 @@
     "market_id": "01a2be56-2585-7250-a5a5-642f181e07e7",
     "outcome_id": "01a2be56-2585-7250-a5a5-6436cf16cf66"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "GASO (0)",
    "side_label": "GASO (0)",
    "side_raw": null,
@@ -69829,7 +70359,7 @@
     "Louisiana",
     "Georgia Southern"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.26
   },
   {
@@ -69960,6 +70490,7 @@
    },
    "first_play": true,
    "game": "Jacksonville @ UT Arlington",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2be56-275c-7110-84f5-023df83d51d7\", \"outcome_id\": \"01a2be56-275c-7110-84f5-02473a664f4b\"}",
    "lead_min": 1439,
    "league": "NCAAB",
@@ -69978,8 +70509,9 @@
     "market_id": "01a2be56-275c-7110-84f5-023df83d51d7",
     "outcome_id": "01a2be56-275c-7110-84f5-02473a664f4b"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "UTA (0)",
    "side_label": "UTA (0)",
    "side_raw": null,
@@ -69989,7 +70521,7 @@
     "Jacksonville",
     "UT Arlington"
    ],
-   "units_flat": null,
+   "units_flat": 0.6,
    "x": 2.5
   },
   {
@@ -70136,6 +70668,7 @@
     "outcome_id": "01a2be8d-360e-7141-9a54-1f7e3c77d300"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "PRST (0)",
    "side_label": "PRST (0)",
    "side_raw": null,
@@ -70222,6 +70755,7 @@
    },
    "first_play": true,
    "game": "West Georgia @ Lipscomb",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2be56-2623-7461-8fa9-76d0f59e51cd\", \"outcome_id\": \"01a2be56-2623-7461-8fa9-76e5e65f4380\"}",
    "lead_min": 1459,
    "league": "NCAAB",
@@ -70240,8 +70774,9 @@
     "market_id": "01a2be56-2623-7461-8fa9-76d0f59e51cd",
     "outcome_id": "01a2be56-2623-7461-8fa9-76e5e65f4380"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Lipscomb",
    "side_label": "Lipscomb (0)",
    "side_raw": 1,
@@ -70251,7 +70786,7 @@
     "West Georgia",
     "Lipscomb"
    ],
-   "units_flat": null,
+   "units_flat": 0.39,
    "x": 4.63
   },
   {
@@ -80268,6 +80803,7 @@
     "outcome_id": "01a2be8d-333d-7603-b7dd-d5f10b6c5a75"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "South Alabama",
    "side_label": "USA (0)",
    "side_raw": 0,
@@ -80319,6 +80855,7 @@
     "outcome_id": "01a2be8d-33b6-79b3-aa75-5f552afeed16"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Northern Arizona",
    "side_label": "NAU (0)",
    "side_raw": 0,
@@ -80370,6 +80907,7 @@
     "outcome_id": "01a2be8d-354d-7302-9fd9-d182e01a30a4"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Florida International",
    "side_label": "FIU (0)",
    "side_raw": 0,
@@ -80421,6 +80959,7 @@
     "outcome_id": "01a2be8d-354d-7302-9fd9-d17fd4563773"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "New Mexico State",
    "side_label": "NMSU (0)",
    "side_raw": 1,
@@ -80472,6 +81011,7 @@
     "outcome_id": "01a2be8d-360e-7141-9a54-1f7e3c77d300"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "PRST (0)",
    "side_label": "PRST (0)",
    "side_raw": null,
@@ -80523,6 +81063,7 @@
     "outcome_id": "01a2be8d-360e-7141-9a54-1f65decf1252"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "MTST (0)",
    "side_label": "MTST (0)",
    "side_raw": null,
@@ -80574,6 +81115,7 @@
     "outcome_id": "01a2be8d-3758-79a2-b13d-69770d9ad903"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Cal State Bakersfield",
    "side_label": "Cal State (0)",
    "side_raw": 0,
@@ -80625,6 +81167,7 @@
     "outcome_id": "01a2be8d-3758-79a2-b13d-6963502499bb"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Utah Valley",
    "side_label": "Utah Valley (0)",
    "side_raw": 1,
@@ -80657,6 +81200,7 @@
    },
    "first_play": true,
    "game": "Louisiana @ Georgia Southern",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2be56-2585-7250-a5a5-642f181e07e7\", \"outcome_id\": \"01a2be56-2585-7250-a5a5-644a97acf3e4\"}",
    "lead_min": 1799,
    "league": "NCAAB",
@@ -80675,8 +81219,9 @@
     "market_id": "01a2be56-2585-7250-a5a5-642f181e07e7",
     "outcome_id": "01a2be56-2585-7250-a5a5-644a97acf3e4"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Louisiana",
    "side_label": "UL (0)",
    "side_raw": 0,
@@ -80686,7 +81231,7 @@
     "Louisiana",
     "Georgia Southern"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.5
   },
   {
@@ -80709,6 +81254,7 @@
    },
    "first_play": true,
    "game": "Louisiana Tech @ Coastal Carolina",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2be56-26c1-75f3-aee5-a807252ceb57\", \"outcome_id\": \"01a2be56-26c1-75f3-aee5-a82b99ba4fdb\"}",
    "lead_min": 1799,
    "league": "NCAAB",
@@ -80727,8 +81273,9 @@
     "market_id": "01a2be56-26c1-75f3-aee5-a807252ceb57",
     "outcome_id": "01a2be56-26c1-75f3-aee5-a82b99ba4fdb"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Louisiana Tech",
    "side_label": "LT (0)",
    "side_raw": 0,
@@ -80738,7 +81285,7 @@
     "Louisiana Tech",
     "Coastal Carolina"
    ],
-   "units_flat": null,
+   "units_flat": 0.86,
    "x": 0.3
   },
   {
@@ -80761,6 +81308,7 @@
    },
    "first_play": true,
    "game": "Louisiana Tech @ Coastal Carolina",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2be56-26c1-75f3-aee5-a807252ceb57\", \"outcome_id\": \"01a2be56-26c1-75f3-aee5-a81ddfc66545\"}",
    "lead_min": 1799,
    "league": "NCAAB",
@@ -80779,8 +81327,9 @@
     "market_id": "01a2be56-26c1-75f3-aee5-a807252ceb57",
     "outcome_id": "01a2be56-26c1-75f3-aee5-a81ddfc66545"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Coastal Carolina",
    "side_label": "CCU (0)",
    "side_raw": 1,
@@ -80790,7 +81339,7 @@
     "Louisiana Tech",
     "Coastal Carolina"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.31
   },
   {
@@ -80813,6 +81362,7 @@
    },
    "first_play": true,
    "game": "Jacksonville @ UT Arlington",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2be56-275c-7110-84f5-023df83d51d7\", \"outcome_id\": \"01a2be56-275c-7110-84f5-0254336fdd2f\"}",
    "lead_min": 1799,
    "league": "NCAAB",
@@ -80831,8 +81381,9 @@
     "market_id": "01a2be56-275c-7110-84f5-023df83d51d7",
     "outcome_id": "01a2be56-275c-7110-84f5-0254336fdd2f"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Jacksonville",
    "side_label": "JAC (0)",
    "side_raw": 0,
@@ -80842,7 +81393,7 @@
     "Jacksonville",
     "UT Arlington"
    ],
-   "units_flat": null,
+   "units_flat": 1.5,
    "x": 0.36
   },
   {
@@ -80865,6 +81416,7 @@
    },
    "first_play": true,
    "game": "Jacksonville @ UT Arlington",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2be56-275c-7110-84f5-023df83d51d7\", \"outcome_id\": \"01a2be56-275c-7110-84f5-02473a664f4b\"}",
    "lead_min": 1799,
    "league": "NCAAB",
@@ -80883,8 +81435,9 @@
     "market_id": "01a2be56-275c-7110-84f5-023df83d51d7",
     "outcome_id": "01a2be56-275c-7110-84f5-02473a664f4b"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "UTA (0)",
    "side_label": "UTA (0)",
    "side_raw": null,
@@ -80894,7 +81447,7 @@
     "Jacksonville",
     "UT Arlington"
    ],
-   "units_flat": null,
+   "units_flat": 0.55,
    "x": 0.23
   },
   {
@@ -81996,8 +82549,8 @@
     "volume": 6201.0
    },
    "ex_stats_close": {
-    "openInterest": 922121.0,
-    "volume": 980593.0
+    "openInterest": 935446.0,
+    "volume": 993918.0
    },
    "first_play": true,
    "game": "Connecticut @ Butler",
@@ -85408,6 +85961,7 @@
     "outcome_id": "01a2be8d-36d5-7a33-a2d9-d3b90a420878"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "NE (0)",
    "side_label": "NE (0)",
    "side_raw": null,
@@ -86298,6 +86852,7 @@
     "outcome_id": "01a2be8d-326c-7ee0-a5e3-f700c1d2dd8a"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "North Florida",
    "side_label": "UNF (0)",
    "side_raw": 0,
@@ -89589,6 +90144,7 @@
     "outcome_id": "01a2be8d-34c3-7aa0-8a31-30616c8f68b9"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Cal State Northridge",
    "side_label": "CSN (0)",
    "side_raw": 0,
@@ -89640,6 +90196,7 @@
     "outcome_id": "01a2be8d-34c3-7aa0-8a31-305812e32902"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Sacramento State",
    "side_label": "Sacramento State (0)",
    "side_raw": 1,
@@ -91646,8 +92203,8 @@
    "best_price": 0.815,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.8,
-   "clv_cents": -1.5,
+   "close_price": 0.795,
+   "clv_cents": -2.0,
    "date": "2026-12-31",
    "dir": "DROP",
    "ex_stats": {
@@ -92924,6 +93481,7 @@
     "outcome_id": "01a2be8d-326c-7ee0-a5e3-f6fbeb238ca7"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Abilene Christian",
    "side_label": "ACU (0)",
    "side_raw": 1,
@@ -92975,6 +93533,7 @@
     "outcome_id": "01a2be8d-333d-7603-b7dd-d5e62c59459f"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "MRSH (0)",
    "side_label": "MRSH (0)",
    "side_raw": null,
@@ -93007,6 +93566,7 @@
    },
    "first_play": true,
    "game": "West Georgia @ Lipscomb",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2be56-2623-7461-8fa9-76d0f59e51cd\", \"outcome_id\": \"01a2be56-2623-7461-8fa9-76e5e65f4380\"}",
    "lead_min": 2149,
    "league": "NCAAB",
@@ -93025,8 +93585,9 @@
     "market_id": "01a2be56-2623-7461-8fa9-76d0f59e51cd",
     "outcome_id": "01a2be56-2623-7461-8fa9-76e5e65f4380"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2026-12-31T23:00:48Z",
    "side": "Lipscomb",
    "side_label": "Lipscomb (0)",
    "side_raw": 1,
@@ -93036,7 +93597,7 @@
     "West Georgia",
     "Lipscomb"
    ],
-   "units_flat": null,
+   "units_flat": 0.38,
    "x": 0.22
   },
   {
