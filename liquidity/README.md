@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 31, 6:43 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 39.
+Updated Thu Dec 31, 6:50 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 39.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -30,7 +30,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 30 9:02PM | NCAAF | Baylor vs Missouri: Spread | spread: NOT Missouri wins by over 2.5 points | kalshi | $25k | +108 |  |  | +0.0c | yes | pending |
 | Dec 30 8:37PM | NBA | Miami vs Oklahoma City | moneyline: Oklahoma City | kalshi | $46k | -133 | ✅ novig |  | -1.0c |  | pending |
 | Dec 30 8:32PM | NBA | Orlando vs Indiana | moneyline: Indiana | kalshi | $48k | -133 | ✅ novig |  | +0.0c |  | pending |
-| Dec 30 8:20PM | NCAAF | SMU @ UCLA | moneyline: UCLA (0) | novig | $27k | -300 | ✅ kalshi | ✅ | +3.0c | yes | pending |
+| Dec 30 8:20PM | NCAAF | SMU @ UCLA | moneyline: UCLA (0) | novig | $27k | -300 | ✅ kalshi | ✅ | +2.5c | yes | pending |
 | Dec 30 7:54PM | NBA | New York Knicks at Utah Jazz | spread: New York Knicks -5.5 (-5.5) | prophetx | $30k | -103 | ✅ kalshi |  | +1.9c |  | L |
 | Dec 30 7:54PM | NHL | Seattle vs Vancouver: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $25k | +104 |  |  | +3.0c |  | W |
 | Dec 30 7:21PM | NBA | Washington Wizards at Toronto Raptors | spread: Washington Wizards +7.5 (+7.5) | prophetx | $28k | -100 | ✅ novig |  | -0.5c |  | L |
