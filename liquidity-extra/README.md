@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 31, 5:00 AM ET. This run: 0 new, 0 not confirmed, 3 pending. Open alerts: 22.
+Updated Thu Dec 31, 5:10 AM ET. This run: 3 new, 0 not confirmed, 6 pending. Open alerts: 25.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,14 +10,17 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 31 5:10AM | NCAAB | South Alabama vs Marshall | moneyline: Marshall | kalshi | $38k | -376 |  |  | +0.0c |  | pending |
+| Dec 31 5:10AM | NCAAB | UC Santa Barbara vs California Baptist | moneyline: UC Santa Barbara | kalshi | $29k | -426 |  |  | +0.0c |  | pending |
+| Dec 31 5:10AM | NCAAB | Cal State Bakersfield vs Utah Valley | moneyline: Utah Valley | kalshi | $26k | -233 |  |  | +0.0c |  | pending |
 | Dec 31 2:30AM | NCAAB | UC Irvine vs Long Beach St. | moneyline: UC Irvine | kalshi | $26k | -456 |  |  | +0.0c | yes | pending |
 | Dec 31 2:30AM | NCAAB | Tennessee St. vs Southern Indiana | moneyline: Tennessee St. | kalshi | $25k | -355 |  |  | +0.0c | yes | pending |
 | Dec 31 2:30AM | NCAAB | Monmouth vs Stony Brook | moneyline: Stony Brook | kalshi | $33k | -317 |  |  | +0.0c | yes | pending |
-| Dec 31 1:30AM | NCAAB | North Texas vs Wichita St. | moneyline: Wichita St. | kalshi | $30k | -456 |  |  | +0.0c | yes | pending |
+| Dec 31 1:30AM | NCAAB | North Texas vs Wichita St. | moneyline: Wichita St. | kalshi | $30k | -456 |  |  | +1.0c | yes | pending |
 | Dec 31 1:20AM | NCAAB | Troy vs Appalachian St. | moneyline: Appalachian St. | kalshi | $71k | -426 |  |  | +0.0c | yes | pending |
 | Dec 31 1:20AM | NCAAB | Austin Peay vs Queens University | moneyline: Queens University | kalshi | $26k | -257 |  |  | +2.0c | yes | pending |
 | Dec 31 1:20AM | NCAAB | North Carolina A&T vs Elon | moneyline: Elon | kalshi | $47k | -245 |  | ❌ | +0.0c | yes | pending |
-| Dec 31 1:20AM | NCAAB | Arkansas St. vs James Madison | moneyline: James Madison | kalshi | $29k | -138 |  |  | +0.0c | yes | pending |
+| Dec 31 1:20AM | NCAAB | Arkansas St. vs James Madison | moneyline: James Madison | kalshi | $29k | -138 |  |  | +1.0c | yes | pending |
 | Dec 30 11:30PM | NCAAB | Portland St. vs Montana St. | moneyline: Montana St. | kalshi | $37k | -285 |  |  | +0.0c | yes | pending |
 | Dec 30 11:30PM | NCAAB | UConn vs Butler | moneyline: UConn | kalshi | $51k | -355 |  |  | +1.0c | yes | pending |
 | Dec 30 11:30PM | NCAAB | Campbell vs UNC Wilmington | moneyline: UNC Wilmington | kalshi | $36k | -335 |  |  | +1.0c | yes | pending |
@@ -207,6 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 18 12:50AM | NCAAB | Alabama St. vs Air Force | moneyline: Air Force | kalshi | $146k | -376 |  |  | +5.0c |  | W |
 | Dec 17 7:40PM | NCAAB | Green Bay vs North Dakota | moneyline: North Dakota | kalshi | $59k | -104 |  | ✅ | +1.0c |  | W |
 | Dec 17 6:10PM | NCAAB | Green Bay vs North Dakota | moneyline: Green Bay | kalshi | $32k | -104 |  | ✅ | -2.0c |  | L |
-| Dec 17 9:30AM | NCAAB | Nicholls @ Houston Christian | moneyline: HCU (0) | novig | $36k | -441 | ✅ kalshi |  | -1.0c | yes | W |
-| Dec 17 9:30AM | NCAAB | North Carolina A&T @ Howard | moneyline: HOW (0) | novig | $27k | -277 | ✅ kalshi |  | -0.5c | yes | W |
-| Dec 17 9:30AM | NCAAB | Illinois State @ Murray State | moneyline: MUR (0) | novig | $30k | -388 | ✅ kalshi |  | +0.0c |  | W |
