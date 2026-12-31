@@ -495,7 +495,7 @@ def nolag_row(ev, lg, key, side, e, p0, t0, h, behind, b, now, gd):
     try:
         import exchange_lag as el
         bdec = 1 + (float(bam) / 100 if float(bam) > 0 else 100 / -float(bam))
-        bnet = round(el.eff("novig.us" if bk == "novig" else bk, bdec, league=lg), 4)
+        bnet = round(el.eff({"novig": "novig.us", "polymarket_us": "polymarket.us"}.get(bk, bk), bdec, league=lg), 4)
     except Exception:
         pass
     return {"utc": iso(now), "lane": "BM1-NOLAG", "status": "paper_no_hr_lag", "league": lg, "event_id": ev["id"],

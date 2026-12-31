@@ -665,7 +665,7 @@ def board_exec_price(x, ex):
             same = x.get("line") is not None and any(abs(v - float(x["line"])) < 1e-9 for v in nums)
         except (TypeError, ValueError):
             continue
-        dec = bb.after_fee_dec(bk, pr, "NBA") if same else None
+        dec = bb.after_fee_dec(bk, pr, "NBA", when=x.get("alerted_utc")) if same else None
         if dec and dec >= fdec - 1e-9 and (best is None or dec > best[0]):
             best = (dec, bk)
     return (int(round(cl.dec_to_am(best[0]))), best[1]) if best else None

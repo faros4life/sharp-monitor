@@ -78,7 +78,7 @@ ok("a coefficient is IGNORED for ProphetX, whose fee is 2% of gains",
    sc.std_clv(CP, AM, "prophetx", fee_coef=0.5) == sc.std_clv(CP, AM, "prophetx"),
    "applying a taker coefficient to a win-fee venue would be a silent mis-grade")
 ok("ProphetX records no coefficient at all", ex.fee_meta("prophetx")["fee_coef"] is None)
-ok("ProphetX records its model by name", ex.fee_meta("prophetx")["fee_model"] == "px_win_fee")
+ok("ProphetX records its model by name", ex.fee_meta("prophetx")["fee_model"] == "px_trade_fee")
 
 # ---------------------------------------------------------------- 5. what gets RECORDED
 m = ex.fee_meta("polymarket_us")

@@ -66,8 +66,8 @@ ck("_net delegates to clv_std.net_dec", "cs.net_dec" in inspect.getsource(b._net
 n_novig = b._net("novig.us", -104, False)
 n_kalshi = b._net("kalshi", -104, False)
 n_px = b._net("prophetx", -104, False)
-ck("Novig pre-game straight is fee-free vs Kalshi taker", n_novig > n_kalshi, f"{n_novig} vs {n_kalshi}")
-ck("ProphetX taker sits between Novig and Kalshi", n_novig > n_px > n_kalshi, f"{n_px}")
+ck("Novig pre-game take is cheaper than Kalshi taker", n_novig > n_kalshi, f"{n_novig} vs {n_kalshi}")
+ck("ProphetX taker (0.025) is cheapest, then Novig (0.03), then Kalshi (0.07)", n_px > n_novig > n_kalshi, f"{n_px}")
 ck("maker never prices worse than taker at the same venue",
    b._net("kalshi", -104, True) >= b._net("kalshi", -104, False))
 # a venue clv_std refuses to price is unselectable, whatever its screen showed

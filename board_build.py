@@ -330,13 +330,16 @@ PMUS_FEE = pf.taker() # Polymarket US taker, from pmus_fee (the single source of
 # and is NOT bettable from the US; this is the same 0.03 that liquidity_monitor and book_check use.
 PM_GLOBAL_FEE = float(os.environ.get("PM_FEE", "") or "0.03")
 KALSHI_FEE = 0.07     # Kalshi taker
-NOVIG_LIVE = 0.06     # Novig charges nothing pre-game; 0.06 taker on live and futures
-PX_WIN_FEE = 0.02     # ProphetX: 2% of net gains per market, EXCEPT NHL
-PX_NHL_TAKER = 0.035  # ProphetX NHL runs on a taker schedule instead
+NOVIG_TAKE = 0.03     # Novig pre-game take since Dec 1
+NOVIG_LIVE = 0.06     # Novig 0.06 taker on live and futures
+PX_TRADE = 0.025      # ProphetX since Dec 10: per trade, win or lose, NHL included
+PX_WIN_FEE = 0.02     # ProphetX BEFORE Dec 10: 2% of net gains per market, EXCEPT NHL
+PX_NHL_TAKER = 0.035  # ProphetX NHL before Dec 10
+NOVIG_TAKE_FROM, PX_TRADE_FROM = "2026-12-01", "2026-12-10T16:14:07Z"   # = exchange_lag
 
 
-def after_fee_dec(book, p, league=None, live=False, coef=None):
-    """After-fee decimal for the board. `coef` overrides the venue's taker coefficient for callers that
+def after_fee_dec(book, p, league=None, live=False, coef=None, when=None):
+    """After-fee decimal for the board. `when` = the alert's own time, for an older one; None = today's fee. `coef` overrides the venue's taker coefficient for callers that
     must price on a basis other than the live one - executor.board_after_fee_floor uses it to hold the
     execution floor at its strictest basis while economics follow the accurate rate. One formula, one
     fee table; the override replaces a number, never the arithmetic."""
@@ -345,9 +348,10 @@ def after_fee_dec(book, p, league=None, live=False, coef=None):
     b = (book or "").lower()
     nhl = str(league or "").upper() in ("NHL", "ICEHOCKEY_NHL")
     if b == "prophetx":
-        if not nhl:
+        old = bool(when) and str(when) < PX_TRADE_FROM[:max(len(str(when)), 10)]
+        if old and not nhl:
             return 1 + (1 / p - 1) * (1 - PX_WIN_FEE)
-        f = PX_NHL_TAKER
+        f = PX_NHL_TAKER if old else PX_TRADE
     elif b == "kalshi":
         f = KALSHI_FEE
     elif b in ("polymarket_us", "polymarket.us"):
@@ -355,9 +359,9 @@ def after_fee_dec(book, p, league=None, live=False, coef=None):
     elif b in ("polymarket", "polymarket.global"):
         f = PM_GLOBAL_FEE          # the global CLOB: its own fee, never the US venue's
     elif b in ("novig", "novig.us"):
-        if not live:
-            return 1 / p          # free pre-game
-        f = NOVIG_LIVE
+        if not live and when and str(when) < NOVIG_TAKE_FROM:
+            return 1 / p          # free pre-game until Dec 1
+        f = NOVIG_LIVE if live else NOVIG_TAKE
     else:
         return 1 / p              # Hard Rock and anything unknown: vig is in the price
     if coef is not None:
@@ -375,7 +379,7 @@ def price_cell(r):
     if am is None and not pr:
         return '<span class="muted">—</span>'
     raw = f"{int(am):+d}" if am is not None else to_american(1 / pr)
-    af = after_fee_dec(x.get("book"), pr)
+    af = after_fee_dec(x.get("book"), pr, when=x.get("alerted_utc"))
     bk = BOOK_LABEL.get((x.get("book") or "").lower(), (x.get("book") or "").title())
     if not af:
         return f'<b>{raw}</b> <span class="muted">{e(bk)}</span>'

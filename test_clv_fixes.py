@@ -56,30 +56,28 @@ def main():
     # ---------------------------------------------------------------- 2. context
     print("\n2. CONTEXT PROPAGATION - league and live must reach eff()")
     d = 1.9091                      # -110
-    px_nba = cs.net_dec("prophetx", d, league="NBA")
-    px_nhl = cs.net_dec("prophetx", d, league="NHL")
+    OLD = "2026-11-20"              # Dec 31: ProphetX had its own NHL scale until Dec 10 and Novig was free until Dec 1
+    px_nba = cs.net_dec("prophetx", d, league="NBA", when=OLD)
+    px_nhl = cs.net_dec("prophetx", d, league="NHL", when=OLD)
     check("ProphetX NHL is priced differently from ProphetX NBA", px_nba != px_nhl,
           f"NBA {px_nba:.4f} vs NHL {px_nhl:.4f}")
     check("ProphetX NHL matches eff()'s NHL taker scale",
-          abs(px_nhl - el.eff("prophetx", d, False, False, "NHL")) < 1e-12)
+          abs(px_nhl - el.eff("prophetx", d, False, False, "NHL", when=OLD)) < 1e-12)
     nv_pre = cs.net_dec("novig", d, live=False)
     nv_live = cs.net_dec("novig", d, live=True)
-    check("Novig pre-game take is free", abs(nv_pre - d) < 1e-12, f"{nv_pre:.4f}")
+    check("Novig pre-game take pays 0.03 now and was free before Dec 1", abs(1 / nv_pre - (1 / d + 0.03 / d * (1 - 1 / d))) < 1e-9
+          and abs(cs.net_dec("novig", d, when=OLD) - d) < 1e-12, f"{nv_pre:.4f}")
     check("Novig LIVE take is not free", nv_live < d - 1e-6,
           f"live {nv_live:.4f} vs raw {d:.4f}, drag {(d - nv_live) / d * 100:.2f}%")
     check("net_clv carries the context too",
-          cs.net_clv(0.52, d, "prophetx", league="NHL") != cs.net_clv(0.52, d, "prophetx", league="NBA"))
-    # ProphetX alone, so the league actually drives the winning net price. With Novig in the set
-    # Novig wins both at 1.91 and the league is invisible - which is how the first version of this
-    # test failed while the code was right.
-    q = {"prophetx": 1.91}
-    nhl_b, nhl_n, _ = cs.best_net(q, "auto", league="NHL")
-    nba_b, nba_n, _ = cs.best_net(q, "auto", league="NBA")
-    check("best_net carries the context too", nhl_n != nba_n,
-          f"NHL {nhl_n:.4f} vs NBA {nba_n:.4f}")
-    check("defaults are unchanged, so no existing caller moves",
+          cs.net_clv(0.52, d, "novig", live=True) != cs.net_clv(0.52, d, "novig", live=False))
+    q = {"novig": 1.91}
+    _, live_n, _ = cs.best_net(q, "auto", live=True)
+    _, pre_n, _ = cs.best_net(q, "auto", live=False)
+    check("best_net carries the context too", live_n != pre_n, f"in-play {live_n:.4f} vs pre-game {pre_n:.4f}")
+    check("the default is today's fee, the same in both modules",
           abs(cs.net_dec("prophetx", d) - el.eff("prophetx", d)) < 1e-12
-          and abs(cs.net_dec("novig", d) - d) < 1e-12)
+          and abs(cs.net_dec("novig", d) - el.eff("novig.us", d)) < 1e-12)
 
     # ---------------------------------------------------------------- 3. close freshness
     print("\n3. CLOSE FRESHNESS - the moneyline path must obey the same limit as spreads/totals")

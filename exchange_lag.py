@@ -70,7 +70,7 @@ PX_NHL = {"taker": 0.035, "maker": 0.01}           # F(p) = a x (1-p) per traded
 TAKER = {"kalshi":        0.07,                    # schedule, Jul 7 2026, AND 32 live fills, median
                                                    # exactly 0.0700. Verified twice over.
          "polymarket.us": pf.LEGACY_TAKER,         # preserved pre-Nov-14 assumption; pmus_fee owns it
-         "novig.us":      0.0}                     # PRE-GAME straights only; see NOVIG_LIVE_TAKER.
+         "novig.us":      0.03}                    # Dec 31: pre-game takes since Dec 1 (measured, 134 of 135 wallet moves); 0 before. In-play: NOVIG_LIVE_TAKER.
 
 MAKER = {"polymarket.us": pf.LEGACY_MAKER,         # the OLD rebate assumption. pmus_fee owns it, and
                                                    # published schedule. +0.60% of the decimal at -110.
@@ -112,23 +112,29 @@ def _is_nhl(league):
     return str(league or "").strip().lower() in ("nhl", "icehockey_nhl", "hockey", "ice hockey")
 
 
-PX_FEE_MODEL = (os.environ.get("EXEC_PX_FEE_MODEL") or "gains2").strip().lower()   # "gains2" = current; "actual" = proposal
-PX_ACTUAL_COEF = 0.025
+# Dec 31 (Peter: "We need to fix this to make sure we are on the same page"): the fees each venue really charges, the same as
+# sharp_monitor.net(). `when` (ISO time of the bet) prices an OLDER bet on the fee in force that day; None = today's fee.
+NOVIG_TAKE_FROM = "2026-12-01"                     # sharp_monitor.NOVIG_FEE_FROM
+PX_TRADE_FROM = "2026-12-10T16:14:07Z"             # sharp_monitor.PX_FEE_FROM
+PX_ACTUAL_COEF = 0.025                             # ProphetX: coef x payout x p x (1-p) on every trade, win or lose, NHL included
 
 
-def eff(book, dec, maker=False, live=False, league=None, coef=None):
+def _before(when, start):
+    """True when the bet is known to predate this fee."""
+    w = str(when or "")
+    return bool(w) and w < start[:max(len(w), 10)]
+
+
+def eff(book, dec, maker=False, live=False, league=None, coef=None, when=None):
     """After-fee decimal: what $1 staked pays back.
 
-    league matters for ProphetX alone, which prices NHL on a maker/taker scale and everything else
-    as a 2% commission on gains. Pass it whenever the book might be ProphetX.
+    when = the bet's own time, for grading older bets: ProphetX was 2% of gains (NHL its own scale, which is all league
+    is for) until Dec 10, and a pre-game Novig take was free until Dec 1.
 
     maker=True prices us as the resting side - which is Peter's actual strategy, and on Polymarket
     US it pays a rebate, so eff() can come back ABOVE the raw price. live=True switches Novig to its
     in-game taker schedule. Both default False, so every existing caller keeps its old answer."""
-    if book == "prophetx" and PX_FEE_MODEL == "actual":
-        # Dec 16 PROPOSAL (Peter's approval needed - EXEC_PX_FEE_MODEL=actual turns it on): ProphetX's own settled record
-        # shows a per-trade fee of 0.025 x contracts x p x (1-p), win or lose, on every trade since Dec 10; before that the
-        # fee was 2% of gains as wallet rows (PX_WIN_FEE below). Standard form.
+    if book == "prophetx" and not _before(when, PX_TRADE_FROM):
         p = 1 / dec
         return 1 / (p * (1 + PX_ACTUAL_COEF * (1 - p)))
     if book == "prophetx" and not _is_nhl(league):
@@ -147,6 +153,8 @@ def eff(book, dec, maker=False, live=False, league=None, coef=None):
         f = TAKER.get(book)
         if book == "novig.us" and live:
             f = NOVIG_LIVE_TAKER
+        elif book == "novig.us" and _before(when, NOVIG_TAKE_FROM):
+            f = 0.0
     if coef is not None and not (book == "prophetx" and not _is_nhl(league)):
         # Nov 18 (Peter, forward CLV consistency): grade a fill on the coefficient that applied WHEN IT
         # EXECUTED, read off the recorded order row, instead of whatever the model says today. Only the

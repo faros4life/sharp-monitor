@@ -90,7 +90,7 @@ def net_dec(book, dec, coef=None, t=None):
         c = sc.cs.canon(book)
         if c == "prophetx" and str(t or "") >= clv_basis.PX_PER_TRADE_FROM:
             return clv_basis.px_per_trade(dec)
-        return sc.cs.net_dec(c, dec, coef=coef if c == "novig.us" else None)
+        return sc.cs.net_dec(c, dec, coef=coef if c == "novig.us" else None, when=t)
     except Exception:
         return dec
 

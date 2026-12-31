@@ -11,7 +11,7 @@ up = [{"units": -1.0 if i % 2 else 0.9} for i in range(75)] + [{"units": 0.9}] *
 assert RS.trend(up)[0] == "IMPROVING", RS.trend(up)
 dn = [{"units": 0.9}] * 75 + [{"units": -1.0}] * 25
 assert RS.trend(dn)[0] == "DETERIORATING"
-eff = lambda book, d: 1 + (d - 1) * 0.5          # a 50%-of-winnings fee, to see the re-pricing
+eff = lambda book, d, when=None: 1 + (d - 1) * 0.5          # a 50%-of-winnings fee, to see the re-pricing
 assert abs(RS.exec_units({"am": 100, "venue": "kalshi", "units": 1.0}, eff) - 0.5) < 1e-9
 assert RS.exec_units({"am": 100, "venue": "kalshi", "units": -1.0}, eff) == -1.0
 assert RS.exec_units({"am": None, "venue": "kalshi", "units": 1.0}, eff) is None

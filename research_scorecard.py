@@ -116,7 +116,7 @@ def exec_units(p, eff):
     if p.get("am") is None or not p.get("venue") or eff is None:
         return None
     try:
-        d = eff(str(p["venue"]).lower().replace("novig", "novig.us").replace("novig.us.us", "novig.us"), _dec(p["am"]))
+        d = eff(str(p["venue"]).lower().replace("novig", "novig.us").replace("novig.us.us", "novig.us"), _dec(p["am"]), when=p.get("ts"))
     except Exception:
         return None
     u = p.get("units") or 0.0

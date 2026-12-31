@@ -145,7 +145,7 @@ def _pick_rows(rows):
 # Venue fee models (CLV venue registry, verified): coefficient on p x (1 - p) per contract of $1 payout.
 # The fee RECORDED on the order at execution time (executor.fee_meta -> fee_coef) wins when present: a bet
 # taken at one schedule is not re-graded at another. None there means "use the venue model", never "no fee".
-VENUE_FEE = {"kalshi": 0.07, "polymarket_us": 0.06, "novig": 0.0}
+VENUE_FEE = {"kalshi": 0.07, "polymarket_us": 0.06, "novig": 0.03}
 PM_MAKER_REBATE = -0.0125
 
 
@@ -184,7 +184,7 @@ def exec_cost(p, coef):
 def executed(row, lo, venue, ex, runner=None):
     """(line, after-fee COST as implied probability, filled?) for the leg as it actually filled.
 
-    ProphetX: 2% of winnings (executor WIN_FEE) through book_check.after_fee, the gate's own conversion.
+    ProphetX: its per-trade fee (0.025, since Dec 10) through book_check.px_after_fee, the gate's own conversion.
     Novig: the fill is not on the bot's row; it is in the home runner's order journal, joined on the
     client id (novig_place returns it as the order id). Its ledger_leg carries the line.
     Kalshi / Polymarket US: the coefficient model above; the stored price format is unconfirmed until the
@@ -198,7 +198,7 @@ def executed(row, lo, venue, ex, runner=None):
             return line, None, None
         if abs(a) < 100:
             return line, None, None
-        return line, ex.american_to_prob(bc.after_fee(int(round(a)), ex.WIN_FEE.get(venue, 0))), None
+        return line, ex.american_to_prob(bc.px_after_fee(int(round(a)))), None
     if venue == "novig":
         rec = (runner or {}).get(str(lo.get("order_id") or lo.get("client_id") or ""))
         if not rec:

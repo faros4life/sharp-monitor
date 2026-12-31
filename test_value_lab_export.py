@@ -15,16 +15,16 @@ def row(key, src, alert, avg, book="prophetx", line=48.5, px_line=None, basis=No
     if basis: r["grade_basis"] = basis
     return r
 g = lambda rows: {r["game"]: r for r in V.build(rows, [], now=now)}
-out = g([row("NFL|TEN @ JAX|total|UNDER", "rules", -122, -120),
-         row("NFL|A @ B|total|OVER", "rules", -110, -110),
+out = g([row("NFL|TEN @ JAX|total|UNDER", "rules", -122, -119),
+         row("NFL|A @ B|total|OVER", "rules", -110, -109),
          row("NFL|C @ D|total|OVER", "rules", -110, -112),
-         row("dogs|NFL|E @ F|side|E", "dogs", 101, 101, line=-6.5),
+         row("dogs|NFL|E @ F|side|E", "dogs", 101, 102, line=-6.5),
          row("12k|NFL|G @ H|side|G", "12k", -105, -104, line=-3.5),
          row("NFL|I @ J|total|UNDER", "rules", -110, -111, book="kalshi")])
 ck("fill at the alert after fee: at or better", out["TEN @ JAX"]["grade"], "at or better")
 ck("Lane 1, ProphetX 2c worse after fee: permitted", out["A @ B"]["grade"], "permitted")
 ck("Lane 1, 4c worse: DEFECT", out["C @ D"]["grade"], "DEFECT")
-ck("DOGS +101 alert, +101 raw (-101 after fee): permitted", out["E @ F"]["grade"], "permitted")
+ck("DOGS +101 alert, +102 raw (-101 after fee): permitted", out["E @ F"]["grade"], "permitted")
 ck("12K 1c worse on ProphetX: permitted under the standard 2c (Nov 29)", out["G @ H"]["grade"], "permitted")
 ck("Kalshi now graded: -111 taker, zero tolerance off TOL_BOOKS -> DEFECT", out["I @ J"]["grade"], "DEFECT")
 ck("lanes from the key prefix", (out["E @ F"]["lane"], out["G @ H"]["lane"], out["TEN @ JAX"]["lane"]), ("DOGS", "12K", "LANE 1"))

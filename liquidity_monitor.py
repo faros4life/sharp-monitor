@@ -1023,19 +1023,18 @@ PX_ACCESS = os.environ.get("PROPHETX_ACCESS_KEY", "")
 PX_SECRET = os.environ.get("PROPHETX_SECRET_KEY", "")
 PX_TOURNAMENTS = {"NHL": 234, "NFL": 31, "NCAAF": 27653, "NBA": 132, "MLB": 109, "NCAAB": 648}
 _PXT = {"token": None}
-PX_FEE = float(os.environ.get("PX_FEE", "") or "0.02")   # ProphetX takes 2% of winnings: prices compared after the fee
 # Taker fees per contract = coef x P x (1 - P) (checked Oct 22, 2026): Kalshi 0.07 (schedule eff. Jul 7, 2026);
-# Polymarket global book 0.03 (Fee Structure V2, Mar 30, 2026). Novig pregame straights: no fee.
+# Polymarket global book 0.03 (Fee Structure V2, Mar 30, 2026). Dec 31: Novig 0.03 on a pre-game take (since Dec 1) and ProphetX
+# 0.025 on every trade (since Dec 10) - the same numbers sharp_monitor.net() charges.
 TAKER_COEF = {"kalshi": float(os.environ.get("KALSHI_FEE", "") or "0.07"),
-              "polymarket": float(os.environ.get("PM_FEE", "") or "0.03"), "novig": 0.0}
+              "polymarket": float(os.environ.get("PM_FEE", "") or "0.03"), 
+              "novig": float(os.environ.get("NOVIG_FEE", "") or "0.03"), "prophetx": float(os.environ.get("PX_TRADE_FEE", "") or "0.025")}
 
 
 def eff_cost(book, c):
     """Cost to buy one $1 contract after taker fees / fee on winnings (what you really pay per $1 of payout)."""
     if c is None or c <= 0 or c >= 1:
         return c
-    if book == "prophetx":
-        return round(1 / (1 + (1 - PX_FEE) * (1 - c) / c), 4)
     return round(c + TAKER_COEF.get(book, 0.0) * c * (1 - c), 4)
 
 

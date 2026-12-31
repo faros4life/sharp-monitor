@@ -59,12 +59,12 @@ import exchange_lag as el
 
 # Stamp this on every CLV figure (Peter, item 2: "record the fee-model version used").
 # Bump it whenever eff(), a coefficient, or the venue registry changes.
-FEE_MODEL = "2026-11-06.12"
+FEE_MODEL = "2026-12-31.1"
 # Each entry carries its VERIFICATION STATUS, not just its rate. Peter, Nov 6: "cant you check out
 # fills or the account" - so where his own exports could settle a coefficient, they were used, and
 # where they could not, that is stated rather than assumed.
 FEE_NOTES = {
-    "novig.us": "PRE-GAME straights: ZERO both sides, and that is where Lane 1 trades - verified "
+    "novig.us": "DEC 1 2026 ON: a pre-game TAKE pays 0.03 x C x p x (1-p); a resting fill is free. Before that: PRE-GAME straights: ZERO both sides, and that is where Lane 1 trades - verified "
                 "from 14 fills, mean drag -0.016%. But Novig is NOT flat zero, which is how this repo "
                 "has carried it. Their schedule (Peter, Nov 6): TAKING a live in-game or futures "
                 "straight costs 0.06 x C x p x (1-p), i.e. 2.78% of the decimal at -110, which we have "
@@ -172,9 +172,9 @@ def canon(book, strict=True):
     return None
 
 
-def net_dec(book, raw_dec, maker=False, league=None, live=False, coef=None):
-    """Effective decimal AFTER that venue's fee. Hard Rock and Novig return the raw price unchanged,
-    for different reasons: Novig charges nothing, Hard Rock's vig is already in the price.
+def net_dec(book, raw_dec, maker=False, league=None, live=False, coef=None, when=None):
+    """Effective decimal AFTER that venue's fee. Hard Rock returns the raw price: its vig is already in it. `when` = the
+    bet's own time, for an older bet (exchange_lag.eff); None = today's fee.
 
     maker=True prices us as the resting side. It is not merely cheaper: on Polymarket US the maker
     side is a REBATE, so net_dec can exceed the raw price. Peter's strategy is to post, so this is
@@ -190,7 +190,7 @@ def net_dec(book, raw_dec, maker=False, league=None, live=False, coef=None):
     # live or futures take was priced at zero instead of 0.06. Both are documented schedules that
     # eff() already implements - the context simply never reached it. Callers that know the league
     # must pass it; the defaults keep the pre-game, non-NHL behaviour every existing caller assumes.
-    return raw_dec if c == "hardrockbet" else el.eff(c, float(raw_dec), maker, live, league, coef)
+    return raw_dec if c == "hardrockbet" else el.eff(c, float(raw_dec), maker, live, league, coef, when)
 
 
 def net_clv(close_prob, raw_dec, book, maker=False, league=None, live=False, coef=None):
@@ -286,14 +286,14 @@ if __name__ == "__main__":
             continue
         print(f"  {VENUES[b][0]:18s} raw -110 -> net {am(net_dec(b, d)):+5d}   drag "
               f"{(d / net_dec(b, d) - 1) * 100:5.2f}%   auto={VENUES[b][1]}")
-    assert net_dec("hardrockbet", d) == d and net_dec("novig.us", d) == d
+    assert net_dec("hardrockbet", d) == d and net_dec("novig.us", d) < d and abs(net_dec("novig.us", d, maker=True) - d) < 1e-9
     assert net_dec("kalshi", d) < d and net_dec("prophetx", d) < d
-    q = {"novig": 1.91, "kalshi": 1.95, "hardrockbet_fl": 2.05}
+    q = {"novig": 1.91, "kalshi": 1.93, "hardrockbet_fl": 2.05}
     print(f"\n  quotes {q}")
     print(f"  best AUTO   (no Hard Rock): {best_net(q, 'auto')}")
     print(f"  best MANUAL (Hard Rock in): {best_net(q, 'manual')}")
     av, an, asrc = best_net(q, "auto")
-    assert av == "novig.us", f"Kalshi 1.95 must LOSE to Novig 1.91 after its fee, got {av}"
+    assert av == "novig.us", f"Kalshi 1.93 must LOSE to Novig 1.91 after its fee, got {av}"
     assert best_net(q, "manual")[0] == "hardrockbet"
     assert asrc == "novig", "the SOURCE spelling must survive beside the canonical key"
     print("  -> Kalshi's better RAW price loses on NET, as it must")

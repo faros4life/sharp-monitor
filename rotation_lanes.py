@@ -92,7 +92,7 @@ def exec_units(p):
     v = str(p["venue"]).lower()
     v = "novig.us" if v == "novig" else v
     try:
-        net = EL.eff(v, d)
+        net = EL.eff(v, d, when=p.get("ts"))
     except Exception:
         return None
     u = float(p["units"])

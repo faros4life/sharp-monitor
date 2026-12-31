@@ -1181,7 +1181,7 @@ def board_after_fee_floor(x):
         # production, which is the correction creating a bet. Economics still use the accurate rate;
         # only this floor is pinned. Every other venue is unaffected (coef stays None).
         fc = pf.floor_coef() if TRIGGER_BOOK.get(book) == "polymarket_us" else None
-        dec = bb.after_fee_dec(book, float(cost), x.get("league"), coef=fc)
+        dec = bb.after_fee_dec(book, float(cost), x.get("league"), coef=fc, when="2026-11-30")   # Dec 31: the floor stays on the pre-Dec fees it was approved on - today's bigger fee would only LOWER it. Economics use today's.
         if not dec or dec <= 1:
             return None, f"no after-fee price for {book}"
         import clv_ledger as _cl
@@ -4800,7 +4800,7 @@ def cents_worse(am, c):
     return w if w >= 100 else -(100 + (100 - w))
 
 
-WIN_FEE = {"prophetx": 0.02}   # fee on winnings: a ProphetX win nets 98% of the screen payout.
+WIN_FEE = {}   # no venue charges a fee on winnings any more: ProphetX has charged 0.025 x payout x p x (1-p) per trade since Dec 10.
 # NHL is NOT on this schedule - ProphetX prices NHL on a 0.035 taker scale. sharp_monitor.net()
 # carries that split; this table is used for the win-net display below, which is a non-NHL path.
 
@@ -5135,7 +5135,7 @@ def evaluate(p, now, evs_by, mks_by_event, pos, taken=None, held=None):
     full = [c for c in capped if c["avail"] >= stake_for(c["shown"])[0]]
     pick = (full or capped)[0]
     risk, win = stake_for(pick["shown"])
-    nets = round(win * (1 - WIN_FEE.get(pick["book"], 0)), 2)
+    nets = round(win - (0.025 * risk * win / (risk + win) if pick["book"] == "prophetx" and risk + win > 0 else 0), 2)   # ProphetX trade fee
     pxc = next((c for c in capped if c["book"] == "prophetx"), None)
     # Oct 28 (Peter): phase-1 live fills on the best after-fee price among the LIVE books
     # (ProphetX keeps its 2c; Novig gets the same 2c from Nov 11 - see TOL_BOOKS)
@@ -10681,7 +10681,7 @@ def fee_meta(book, maker=False):
             # Dec 28: a pre-game TAKE has paid 0.03 since Dec 1 (sharp_monitor.NOVIG_TAKER); a resting fill pays none.
             return {"fee_model": "fixed", "fee_maker": bool(maker), "fee_coef": 0.0 if maker else 0.03}
         if b == "prophetx":
-            return {"fee_model": "px_win_fee", "fee_maker": bool(maker), "fee_coef": None}
+            return {"fee_model": "px_trade_fee", "fee_maker": bool(maker), "fee_coef": None}
     except Exception:
         pass
     return {"fee_model": "unknown", "fee_maker": bool(maker), "fee_coef": None}
