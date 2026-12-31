@@ -1,4 +1,4 @@
-# Paper splits (updated 2026-12-31T05:08:13Z)
+# Paper splits (updated 2026-12-31T05:18:53Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
@@ -17,22 +17,22 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 | Tier 2 core (paper) | tier | 2026-10-27 | 31-26-0 | +0.17 | +0.003 | -2.82 | CLOSED |
 | Evening sends, ex-Hard Rock | scan | 2026-10-26 | 33-29-0 | -0.43 | -0.007 | -1.03 | OPEN |
 | Muted midday (11 AM-2 PM ET) | scan | 2026-10-26 | 199-180-0 | -3.28 | -0.009 | -0.74 | OPEN |
-| Liquidity totals, no sharp agree | scan | 2026-10-22 | 419-412-0 | -11.67 | -0.014 |  | OPEN |
-| Liquidity vs sharp (oppose) | scan | 2026-10-22 | 353-289-0 | +11.46 | +0.018 |  | CLOSED |
-| Liquidity spreads | scan | 2026-10-22 | 935-827-0 | +10.30 | +0.006 |  | CLOSED (by decision, 2026-10-27) |
-| Liquidity overnight (12-5 AM ET) | scan | 2026-10-26 | 353-223-2 | +7.10 | +0.012 |  | CLOSED |
-| Liquidity evening (5-8 PM ET) | scan | 2026-10-26 | 590-495-0 | -36.37 | -0.034 |  | CLOSED |
-| NBA liquidity totals (lane) | scan | 2026-10-28 | 163-142-0 | +14.46 | +0.047 |  | OPEN |
-| NBA liquidity totals - unders | scan | 2026-10-28 | 87-74-0 | +10.09 | +0.063 |  | OPEN |
-| NBA liquidity totals - no sharp tag | scan | 2026-10-28 | 78-66-0 | +8.16 | +0.057 |  | OPEN |
-| NBA liquidity totals - lead 4-12h | scan | 2026-10-28 | 75-63-0 | +9.21 | +0.067 |  | OPEN |
-| NBA liquidity totals - $25-50k prints | scan | 2026-10-28 | 126-90-0 | +31.45 | +0.146 |  | ELIGIBLE at next review |
-| NBA liquidity totals - evacuation | scan | 2026-10-28 | 47-44-0 | +1.32 | +0.015 |  | CLOSED |
-| NBA liquidity, price -129..-105 | scan | 2026-10-28 | 200-191-0 | -11.76 | -0.030 |  | OPEN |
+| Liquidity totals, no sharp agree | scan | 2026-10-22 | 406-404-0 | -16.04 | -0.020 |  | OPEN |
+| Liquidity vs sharp (oppose) | scan | 2026-10-22 | 338-285-0 | +4.79 | +0.008 |  | CLOSED |
+| Liquidity spreads | scan | 2026-10-22 | 913-807-0 | +10.60 | +0.006 |  | CLOSED (by decision, 2026-10-27) |
+| Liquidity overnight (12-5 AM ET) | scan | 2026-10-26 | 337-218-2 | +2.04 | +0.004 |  | CLOSED |
+| Liquidity evening (5-8 PM ET) | scan | 2026-10-26 | 575-477-0 | -26.87 | -0.026 |  | CLOSED |
+| NBA liquidity totals (lane) | scan | 2026-10-28 | 159-140-0 | +12.87 | +0.043 |  | OPEN |
+| NBA liquidity totals - unders | scan | 2026-10-28 | 86-72-0 | +11.17 | +0.071 |  | OPEN |
+| NBA liquidity totals - no sharp tag | scan | 2026-10-28 | 77-64-0 | +9.24 | +0.066 |  | OPEN |
+| NBA liquidity totals - lead 4-12h | scan | 2026-10-28 | 75-62-0 | +10.21 | +0.075 |  | OPEN |
+| NBA liquidity totals - $25-50k prints | scan | 2026-10-28 | 124-89-0 | +30.66 | +0.144 |  | ELIGIBLE at next review |
+| NBA liquidity totals - evacuation | scan | 2026-10-28 | 45-44-0 | -0.42 | -0.005 |  | CLOSED |
+| NBA liquidity, price -129..-105 | scan | 2026-10-28 | 194-188-0 | -14.09 | -0.037 |  | OPEN |
 | DOGS spreads only (paper) | scan | 2026-12-09 | 21-30-0 | -6.62 | -0.130 |  | CLOSED |
-| Liquidity overs $25-50k (paper) | scan | 2026-12-09 | 41-42-0 | -2.75 | -0.033 |  | CLOSED |
+| Liquidity overs $25-50k (paper) | scan | 2026-12-09 | 41-43-0 | -3.75 | -0.045 |  | CLOSED |
 
-**All-history reference (every resulted play in the feed, not forward; read only):** Tier 2 core (paper) 31-26-0, +0.17u (+0.003/play); Evening sends, ex-Hard Rock 33-29-0, -0.43u (-0.007/play); Muted midday (11 AM-2 PM ET) 199-180-0, -3.28u (-0.009/play); Liquidity overnight (12-5 AM ET) 353-223-2, +7.10u (+0.012/play); Liquidity evening (5-8 PM ET) 590-495-0, -36.37u (-0.034/play)
+**All-history reference (every resulted play in the feed, not forward; read only):** Tier 2 core (paper) 31-26-0, +0.17u (+0.003/play); Evening sends, ex-Hard Rock 33-29-0, -0.43u (-0.007/play); Muted midday (11 AM-2 PM ET) 199-180-0, -3.28u (-0.009/play); Liquidity overnight (12-5 AM ET) 337-218-2, +2.04u (+0.004/play); Liquidity evening (5-8 PM ET) 575-477-0, -26.87u (-0.026/play)
 
 **Muted midday (11 AM-2 PM ET): breakdowns** (resulted plays only)
 
