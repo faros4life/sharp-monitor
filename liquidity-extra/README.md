@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 31, 8:50 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 31.
+Updated Thu Dec 31, 9:00 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 31.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -23,7 +23,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 31 2:30AM | NCAAB | Tennessee St. vs Southern Indiana | moneyline: Tennessee St. | kalshi | $25k | -355 |  |  | +0.0c | yes | pending |
 | Dec 31 2:30AM | NCAAB | Monmouth vs Stony Brook | moneyline: Stony Brook | kalshi | $33k | -317 |  |  | +0.0c | yes | pending |
 | Dec 31 1:30AM | NCAAB | North Texas vs Wichita St. | moneyline: Wichita St. | kalshi | $30k | -456 |  |  | +1.0c | yes | pending |
-| Dec 31 1:20AM | NCAAB | Troy vs Appalachian St. | moneyline: Appalachian St. | kalshi | $71k | -426 |  |  | -1.0c | yes | pending |
+| Dec 31 1:20AM | NCAAB | Troy vs Appalachian St. | moneyline: Appalachian St. | kalshi | $71k | -426 |  |  | -2.0c | yes | pending |
 | Dec 31 1:20AM | NCAAB | Austin Peay vs Queens University | moneyline: Queens University | kalshi | $26k | -257 |  |  | +1.0c | yes | pending |
 | Dec 31 1:20AM | NCAAB | North Carolina A&T vs Elon | moneyline: Elon | kalshi | $47k | -245 |  | ❌ | +0.0c | yes | pending |
 | Dec 31 1:20AM | NCAAB | Arkansas St. vs James Madison | moneyline: James Madison | kalshi | $29k | -138 |  |  | +0.0c | yes | pending |
@@ -34,7 +34,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 30 9:20PM | NCAAB | Drexel vs William & Mary | moneyline: William & Mary | kalshi | $32k | -400 |  |  | +2.0c |  | pending |
 | Dec 30 8:40PM | NCAAB | IU Indy vs Northern Kentucky | moneyline: Northern Kentucky | kalshi | $58k | -525 |  |  | -47.0c | yes | L |
 | Dec 30 8:40PM | NCAAB | George Washington vs Loyola Chicago | moneyline: George Washington | kalshi | $27k | -245 |  |  | +23.0c | yes | W |
-| Dec 30 8:20PM | NCAAB | UC San Diego vs Cal State Fullerton | moneyline: Cal State Fullerton | kalshi | $29k | -213 |  |  | +1.0c |  | pending |
+| Dec 30 8:20PM | NCAAB | UC San Diego vs Cal State Fullerton | moneyline: Cal State Fullerton | kalshi | $29k | -213 |  |  | +3.0c |  | pending |
 | Dec 30 7:50PM | NCAAB | IU Indy vs Northern Kentucky | moneyline: IU Indy | kalshi | $26k | -144 |  |  | +5.0c | yes | W |
 | Dec 30 4:10PM | NCAAB | St. John's vs Providence | moneyline: St. John's | kalshi | $30k | -156 | ✅ prophetx |  | -1.0c |  | L |
 | Dec 30 3:40PM | NCAAB | Seton Hall vs DePaul: Spread | spread: NOT DePaul wins by over 5.5 points | kalshi | $41k | -108 | ✅ novig |  | +0.0c |  | L |
