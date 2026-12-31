@@ -1,15 +1,17 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 31, 12:23 AM ET. This run: 1 new, 0 not confirmed, 2 pending. Open alerts: 38.
+Updated Thu Dec 31, 12:30 AM ET. This run: 2 new, 0 not confirmed, 0 pending. Open alerts: 37.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 2881-2164 (+12.19u flat) | rule met: 1845-1284
+**Record:** 2882-2166 (+11.11u flat) | rule met: 1846-1286
 
-**Fade (paper, betting against the print):** 2164-2881 (-236.21u flat, after fees)
+**Fade (paper, betting against the print):** 2166-2882 (-235.08u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 31 12:30AM | NBA | Los Angeles Clippers @ Cleveland Cavaliers | moneyline: CLE (0) | novig | $25k | -488 | ✅ kalshi |  | +0.0c |  | pending |
+| Dec 31 12:30AM | NCAAF | Iowa vs Notre Dame | moneyline: Notre Dame | kalshi | $229k | -355 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 31 12:23AM | NBA | Denver Nuggets @ Minnesota Timberwolves | moneyline: DEN (0) | novig | $33k | -122 |  | ✅ | +0.0c |  | pending |
 | Dec 30 11:42PM | NBA | San Antonio Spurs @ Charlotte Hornets | moneyline: SAS (0) | novig | $26k | -344 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
 | Dec 30 11:30PM | NBA | Milwaukee Bucks @ Atlanta Hawks | moneyline: ATL (0) | novig | $53k | -400 | ✅ kalshi |  | +0.0c | yes | pending |
@@ -18,9 +20,9 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 30 9:57PM | NHL | Toronto vs Los Angeles: Spread | spread: NOT Los Angeles wins by over 1.5 goals | kalshi | $32k | -170 | ✅ novig |  | +0.0c |  | pending |
 | Dec 30 9:35PM | NCAAF | Florida vs Nebraska: Spread | spread: NOT Florida wins by over 2.5 points | kalshi | $30k | -100 |  |  | -2.0c | yes | pending |
 | Dec 30 9:35PM | NBA | Los Angeles L vs New Orleans | moneyline: Los Angeles L | kalshi | $242k | -525 | ✅ novig |  | +2.0c |  | pending |
-| Dec 30 9:24PM | NHL | Seattle Kraken @ Vancouver Canucks | total: Under 6.5 (6.5) | novig | $28k | -108 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
+| Dec 30 9:24PM | NHL | Seattle Kraken @ Vancouver Canucks | total: Under 6.5 (6.5) | novig | $28k | -108 | ✅ kalshi,prophetx |  | +0.0c |  | W |
 | Dec 30 9:02PM | NCAAF | Baylor vs Missouri: Spread | spread: NOT Missouri wins by over 2.5 points | kalshi | $25k | +108 |  |  | +1.0c | yes | pending |
-| Dec 30 8:37PM | NBA | Miami vs Oklahoma City | moneyline: Oklahoma City | kalshi | $46k | -133 | ✅ novig |  | -3.0c |  | pending |
+| Dec 30 8:37PM | NBA | Miami vs Oklahoma City | moneyline: Oklahoma City | kalshi | $46k | -133 | ✅ novig |  | -2.0c |  | pending |
 | Dec 30 8:32PM | NBA | Orlando vs Indiana | moneyline: Indiana | kalshi | $48k | -133 | ✅ novig |  | +0.0c |  | pending |
 | Dec 30 8:20PM | NCAAF | SMU @ UCLA | moneyline: UCLA (0) | novig | $27k | -300 | ✅ kalshi | ✅ | +1.5c | yes | pending |
 | Dec 30 7:54PM | NBA | New York Knicks at Utah Jazz | spread: New York Knicks -5.5 (-5.5) | prophetx | $30k | -103 | ✅ kalshi |  | +1.9c |  | L |
@@ -45,10 +47,10 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 30 5:23PM | NBA | Boston Celtics at Chicago Bulls | spread: Boston Celtics -12.5 (-12.5) | prophetx | $30k | -105 | ✅ kalshi | ✅ | -0.5c | yes | W |
 | Dec 30 5:03PM | NCAAF | Miami Florida @ Utah | moneyline: MIA (0) | novig | $52k | -100 |  | ❌ | +1.0c |  | L |
 | Dec 30 4:52PM | NCAAF | Miami Florida at Utah | moneyline: Utah | prophetx | $63k | -101 | ✅ kalshi,novig | ✅ | -1.5c | yes | W |
-| Dec 30 4:52PM | NCAAF | Baylor vs Missouri | moneyline: Baylor | kalshi | $347k | +133 |  |  | +0.0c |  | pending |
-| Dec 30 4:03PM | NHL | Seattle Kraken at Vancouver Canucks | moneyline: Seattle Kraken | prophetx | $26k | -110 | ✅ kalshi,novig |  | +0.7c |  | pending |
-| Dec 30 4:03PM | NHL | Seattle Kraken @ Vancouver Canucks | moneyline: SEA (0) | novig | $28k | -111 | ✅ kalshi,prophetx |  | +1.0c | yes | pending |
-| Dec 30 4:03PM | NCAAF | USC vs Ole Miss | moneyline: Ole Miss | kalshi | $355k | -156 | ✅ novig |  | +0.0c | yes | pending |
+| Dec 30 4:52PM | NCAAF | Baylor vs Missouri | moneyline: Baylor | kalshi | $347k | +133 |  |  | +1.0c |  | pending |
+| Dec 30 4:03PM | NHL | Seattle Kraken at Vancouver Canucks | moneyline: Seattle Kraken | prophetx | $26k | -110 | ✅ kalshi,novig |  | +0.7c |  | L |
+| Dec 30 4:03PM | NHL | Seattle Kraken @ Vancouver Canucks | moneyline: SEA (0) | novig | $28k | -111 | ✅ kalshi,prophetx |  | +1.0c | yes | L |
+| Dec 30 4:03PM | NCAAF | USC vs Ole Miss | moneyline: Ole Miss | kalshi | $355k | -156 | ✅ novig |  | +1.0c | yes | pending |
 | Dec 30 3:20PM | NHL | Washington vs New York I: Spread | spread: NOT Washington wins by over 1.5 goals | kalshi | $27k | -194 | ✅ novig |  | -1.0c |  | L |
 | Dec 30 3:20PM | NBA | Boston vs Chicago: Spread | spread: NOT Boston wins by over 12.5 points | kalshi | $26k | -100 | ✅ novig | ❌ | +0.0c | yes | L |
 | Dec 30 3:20PM | NHL | Washington vs New York I | moneyline: Washington | kalshi | $104k | -138 | ✅ novig,prophetx |  | +0.0c | yes | W |
@@ -208,5 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 28 12:02PM | NFL | New York Giants @ Detroit Lions | spread: DET -7.5 (-7.5) | novig | $65k | +115 | ✅ kalshi | ✅ | +2.0c | yes | L |
 | Dec 28 12:02PM | NCAAF | Army vs Virginia Tech: Total Points | total: NOT Over 41.5 points | kalshi | $72k | -113 |  | ✅ | +6.0c | yes | L |
 | Dec 28 12:02PM | NCAAF | Army vs Virginia Tech: Spread | spread: NOT Army wins by over 6.5 points | kalshi | $92k | -108 |  | ❌ | +5.0c |  | L |
-| Dec 28 11:58AM | NCAAF | Army @ Virginia Tech | spread: ARMY -6.5 (6.5) | novig | $30k | +104 | ✅ kalshi | ✅ | -0.5c |  | W |
-| Dec 28 11:58AM | NHL | San Jose vs Winnipeg | moneyline: Winnipeg | kalshi | $29k | -127 | ✅ novig,prophetx |  | +0.0c | yes | L |
