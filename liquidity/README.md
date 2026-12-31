@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 31, 3:08 PM ET. This run: 0 new, 1 not confirmed, 0 pending. Open alerts: 87.
+Updated Thu Dec 31, 3:12 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 87.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -45,7 +45,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 31 10:53AM | NHL | New York R vs Dallas: Spread | spread: NOT Dallas wins by over 1.5 goals | kalshi | $95k | -194 | ✅ novig |  | +1.0c |  | pending |
 | Dec 31 10:53AM | NHL | Colorado vs Utah | moneyline: Colorado | kalshi | $65k | -117 | ✅ novig,prophetx |  | +1.0c |  | pending |
 | Dec 31 10:33AM | NHL | Montreal vs Tampa Bay | moneyline: Montreal | kalshi | $43k | -108 | ✅ novig |  | -1.0c |  | pending |
-| Dec 31 10:00AM | NCAAF | USC vs Ole Miss: Spread | spread: Ole Miss wins by over 3.5 points | kalshi | $35k | -108 | ✅ novig |  | +10.0c | yes | pending |
+| Dec 31 10:00AM | NCAAF | USC vs Ole Miss: Spread | spread: Ole Miss wins by over 3.5 points | kalshi | $35k | -108 | ✅ novig |  | +11.0c | yes | pending |
 | Dec 31 9:55AM | NBA | Denver vs Minnesota | moneyline: Denver | kalshi | $40k | -113 |  | ✅ | +0.0c |  | pending |
 | Dec 31 9:34AM | NBA | New York Knicks @ Phoenix Suns | moneyline: NYK | novig | $42k | -127 | ✅ kalshi |  | -9.0c | yes | pending |
 | Dec 31 9:23AM | NFL | Baltimore vs Cincinnati: Total Points | total: Over 51.5 points | kalshi | $93k | -108 | ✅ novig |  | -1.0c |  | pending |
@@ -58,7 +58,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 31 8:01AM | NBA | Brooklyn Nets @ Sacramento Kings | moneyline: BKN | novig | $25k | -186 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
 | Dec 31 7:41AM | NCAAF | Baylor vs Missouri: Spread | spread: Missouri wins by over 2.5 points | kalshi | $31k | -113 |  |  | +5.0c | yes | pending |
 | Dec 31 7:20AM | NBA | Miami Heat @ Oklahoma City Thunder | moneyline: OKC | novig | $29k | -125 | ✅ kalshi | ❌ | -0.5c | yes | pending |
-| Dec 31 5:24AM | NCAAF | BYU vs Georgia: Spread | spread: Georgia wins by over 17.5 points | kalshi | $47k | +104 |  |  | +0.0c | yes | pending |
+| Dec 31 5:24AM | NCAAF | BYU vs Georgia: Spread | spread: Georgia wins by over 17.5 points | kalshi | $47k | +104 |  |  | +1.0c | yes | pending |
 | Dec 31 2:11AM | NCAAF | Texas vs Wake Forest | moneyline: Texas | kalshi | $432k | -156 | ✅ novig,prophetx |  | +1.0c | yes | pending |
 | Dec 31 1:01AM | NBA | Brooklyn vs Sacramento | moneyline: Brooklyn | kalshi | $60k | -178 | ✅ novig |  | +1.0c | yes | pending |
 | Dec 31 12:51AM | NBA | Orlando Magic @ Indiana Pacers | moneyline: IND (0) | novig | $28k | -133 | ✅ kalshi |  | -5.0c | yes | pending |
@@ -88,7 +88,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 30 7:00PM | NBA | Los Angeles C vs Cleveland | moneyline: Cleveland | kalshi | $39k | -456 | ✅ novig |  | -2.0c |  | pending |
 | Dec 30 6:43PM | NCAAF | Miami (FL) vs Utah: Total Points | total: Over 60.5 points | kalshi | $96k | -104 | ✅ novig | ❌ | +2.0c |  | L |
 | Dec 30 6:33PM | NHL | Buffalo vs Florida: Total Goals | total: Over 6.5 goals scored | kalshi | $26k | -104 | ✅ novig,prophetx |  | +0.0c | yes | L |
-| Dec 30 6:33PM | NCAAF | USC vs Ole Miss: Spread | spread: NOT Ole Miss wins by over 3.5 points | kalshi | $33k | -104 | ✅ novig |  | -12.0c | yes | pending |
+| Dec 30 6:33PM | NCAAF | USC vs Ole Miss: Spread | spread: NOT Ole Miss wins by over 3.5 points | kalshi | $33k | -104 | ✅ novig |  | -13.0c | yes | pending |
 | Dec 30 6:22PM | NBA | Washington Wizards at Toronto Raptors | spread: Toronto Raptors -8 (-8) | prophetx | $30k | -102 |  |  | -1.5c | yes | W |
 | Dec 30 6:18PM | NCAAF | SMU vs UCLA: Spread | spread: NOT UCLA wins by over 7.5 points | kalshi | $29k | +104 |  |  | -5.0c | yes | pending |
 | Dec 30 6:11PM | NBA | New Orleans vs Detroit: Total Points | total: Over 216.5 points | kalshi | $36k | -104 | ✅ novig | ❌ | +2.0c |  | L |
