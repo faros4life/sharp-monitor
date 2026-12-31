@@ -271,9 +271,20 @@ def push_text(r):
                else "Manual only - the bot places nothing."))
 
 
+GAME_LINE = re.compile(r"^.+ @ .+ \(.+\) - .+ ET\b")
+
+
+def game_first(text):
+    """Dec 31 (Peter: "Can you put the game on the top line"): the game line moves to the top; every other line keeps its order."""
+    rows = text.split("\n")
+    i = next((i for i, x in enumerate(rows) if GAME_LINE.match(x)), 0)
+    return "\n".join([rows[i], *rows[:i], *rows[i + 1:]])
+
+
 def telegram_only(text):
     import os
     import urllib.request
+    text = game_first(text)
     tg = False
     tok, chat = (os.environ.get("TELEGRAM_BOT_TOKEN") or "").strip(), (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
     if tok and chat:

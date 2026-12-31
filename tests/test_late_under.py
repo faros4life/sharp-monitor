@@ -28,5 +28,8 @@ Z = "2026-12-24T15:02:00Z"
 ok("same or better: says when it was read and to check it", all("check it, these can go in minutes" in T(h) and "still there" not in T(h) for h in ({"line": 148.0, "price": -110.0, "read_utc": Z}, {"line": 148.5, "price": -125.0, "read_utc": Z})))
 ok("moved (line or price)", all("MOVED" in T(h) for h in ({"line": 146.5, "price": -110.0, "read_utc": Z}, {"line": 148.0, "price": -125.0, "read_utc": None})))
 x = T(None); ok("text", "Under 148 at Hard Rock" in x and "-110 or better" in x and "fair: -115 (53.4%)" in x and "check before betting" in x and "PAPER" in x)
+g = e.game_first(x).split("\n")
+ok("the game is the top line, nothing lost", g[0].startswith("A Cats @ B Dogs (NCAAB) - Thu") and g[1].startswith("LATE UNDER") and sorted(g) == sorted(x.split("\n")))
+ok("no game in it: unchanged", e.game_first("BOT PAUSED ITSELF\nx") == "BOT PAUSED ITSELF\nx")
 print(T({"line": 148.0, "price": -110.0, "read_utc": Z}))
 sys.exit(1 if f else 0)
