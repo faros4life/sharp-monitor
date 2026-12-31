@@ -1,17 +1,17 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 31, 4:50 PM ET. This run: 0 new, 3 not confirmed, 0 pending. Open alerts: 24.
+Updated Thu Dec 31, 5:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 23.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 902-475 (-18.00u flat) | rule met: 254-127
+**Record:** 902-476 (-19.00u flat) | rule met: 254-127
 
-**Fade (paper, betting against the print):** 475-902 (+3.80u flat, after fees)
+**Fade (paper, betting against the print):** 476-902 (+8.08u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 31 12:50PM | NCAAB | Marquette vs Creighton | moneyline: Creighton | kalshi | $30k | -133 | ✅ novig,prophetx | ✅ | -2.0c | yes | pending |
-| Dec 31 9:30AM | NCAAB | Drexel @ William & Mary | moneyline: W&M | novig | $29k | -456 |  |  | +2.0c | yes | pending |
+| Dec 31 9:30AM | NCAAB | Drexel @ William & Mary | moneyline: W&M | novig | $29k | -456 |  |  | +2.0c | yes | L |
 | Dec 31 5:20AM | NCAAB | West Georgia vs Lipscomb | moneyline: Lipscomb | kalshi | $35k | -223 |  |  | -3.0c |  | pending |
 | Dec 31 5:20AM | NCAAB | Utah Tech vs Idaho | moneyline: Idaho | kalshi | $26k | -245 |  |  | +0.0c |  | pending |
 | Dec 31 5:20AM | NCAAB | North Florida vs Abilene Christian | moneyline: Abilene Christian | kalshi | $26k | -245 |  |  | +2.0c |  | pending |
