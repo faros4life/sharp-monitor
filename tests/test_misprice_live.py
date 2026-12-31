@@ -343,5 +343,6 @@ base(); fire(evt(nv=[("Under", 43.5, -108)])); BOOK[43.5] = [(.52, 9999)]; DB["r
 mo.over = lambda n, now=None: False; run([]); ok("a bet still open does", not SENT and "you already logged a bet on this game" in MSG[0], MSG); mo.over = o_
 Y = lambda n: open(f".github/workflows/{n}.yml").read()
 ok("one BM1 switch: EXEC_BM1_LIVE runs this bot, the old lane can never read it on", "EXEC_BM1_BOT: ${{ vars.EXEC_BM1_LIVE || 'off' }}" in Y("misprice-live") and all("vars.EXEC_BM1_LIVE" not in Y(n) for n in ("executor-dry-run", "board-move")))
+ok("the job carries BOTH ProphetX logins: prices and orders", all(f"{k}: ${{{{ secrets.{k} }}}}" in Y("misprice-live") for k in ("PROPHETX_ACCESS_KEY", "PROPHETX_SECRET_KEY", "PROPHETX_TRADE_ACCESS_KEY", "PROPHETX_TRADE_SECRET_KEY")))
 ok("the watcher never stops for this", bs.record(flag(), NOW, lambda p, q: 1 / 0, "s") is None)
 sys.exit(1 if f else 0)

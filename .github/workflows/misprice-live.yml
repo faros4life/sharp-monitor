@@ -53,7 +53,9 @@ jobs:
           NOVIG_READ_KEY_ID: ${{ secrets.NOVIG_READ_KEY_ID }}
           NOVIG_READ_KEY_PEM: ${{ secrets.NOVIG_READ_KEY_PEM }}
           NOVIG_TRADE_KEY_ID: ${{ secrets.NOVIG_TRADE_KEY_ID }}     # the ID only: the auto-place subaccount's positions
-          PROPHETX_TRADE_ACCESS_KEY: ${{ secrets.PROPHETX_TRADE_ACCESS_KEY }}   # the shared daily-stop check reads trades; this bot never orders there
+          PROPHETX_ACCESS_KEY: ${{ secrets.PROPHETX_ACCESS_KEY }}       # Dec 31: the price-reading login. Missing since Dec 26, so no ProphetX offer could ever be taken.
+          PROPHETX_SECRET_KEY: ${{ secrets.PROPHETX_SECRET_KEY }}
+          PROPHETX_TRADE_ACCESS_KEY: ${{ secrets.PROPHETX_TRADE_ACCESS_KEY }}   # trades (daily-stop read) and, with EXEC_MISPRICE_PX on, the ProphetX takes
           PROPHETX_TRADE_SECRET_KEY: ${{ secrets.PROPHETX_TRADE_SECRET_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}                     # the STOP / GO switch
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

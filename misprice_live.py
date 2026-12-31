@@ -1006,6 +1006,17 @@ def check():
         say("daily-stop read (ProphetX login)", bool(px_live.login()) and px_live.trades() is not None)
     except Exception as e:
         say("daily-stop read (ProphetX login)", False, type(e).__name__)
+    if PX_ON:                                                     # Dec 31: a different login from the one above; without it every ProphetX take was skipped
+        try:
+            scr = json.load(open("odds_screen.json"))
+            g = next(g for g in scr["games"] if ((g["books"].get("prophetx") or {}).get("t") or {}).get("Under") and g["lg"] in ("NFL", "NBA", "NHL") and ee.ts(g["start"]) > now + timedelta(hours=1))
+            ln = float(g["books"]["prophetx"]["t"]["Under"][0])
+            a = {"bet": f"Under {ln:g} (-110)", "sport": g["lg"], "game": f"{g['away']} @ {g['home']}", "start_utc": g["start"], "alert_utc": iso(now), "price": -110, "price_after_fee": -110, "book_key": "prophetx"}
+            mt, sd, _ = limits(a)
+            r = bc.px_check(a, mt, sd, ln, PX_CAP_AM, lm.split_teams(a["game"]))
+            say("ProphetX offers readable on a real game", r.get("status") == "ok", str(r.get("status")))
+        except Exception as e:
+            say("ProphetX offers readable on a real game", False, type(e).__name__)
     pos = ex.novig_positions()
     say("Novig positions fresh from the home PC", pos is not None, "" if pos is None else f"{len(pos)} open")
     n = registry.manual_notes()
