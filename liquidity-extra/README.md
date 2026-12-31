@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 31, 1:20 AM ET. This run: 4 new, 0 not confirmed, 1 pending. Open alerts: 19.
+Updated Thu Dec 31, 1:30 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 20.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Dec 31 1:30AM | NCAAB | North Texas vs Wichita St. | moneyline: Wichita St. | kalshi | $30k | -456 |  |  | +0.0c |  | pending |
 | Dec 31 1:20AM | NCAAB | Troy vs Appalachian St. | moneyline: Appalachian St. | kalshi | $71k | -426 |  |  | +0.0c |  | pending |
 | Dec 31 1:20AM | NCAAB | Austin Peay vs Queens University | moneyline: Queens University | kalshi | $26k | -257 |  |  | +0.0c |  | pending |
 | Dec 31 1:20AM | NCAAB | North Carolina A&T vs Elon | moneyline: Elon | kalshi | $47k | -245 |  | ❌ | +0.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 17 8:20AM | NCAAB | Middle Tennessee vs UAB | moneyline: UAB | kalshi | $34k | -213 |  |  | -1.0c |  | L |
 | Dec 17 5:10AM | NCAAB | Illinois St. vs Murray St. | moneyline: Murray St. | kalshi | $35k | -400 |  |  | +0.0c |  | W |
 | Dec 17 5:10AM | NCAAB | Idaho St. vs UC Davis | moneyline: UC Davis | kalshi | $26k | -213 |  |  | +0.0c |  | W |
-| Dec 17 1:20AM | NCAAB | Nicholls St. vs Houston Christian | moneyline: Houston Christian | kalshi | $26k | -400 |  |  | +0.0c | yes | W |
