@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 31, 4:10 PM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 30.
+Updated Thu Dec 31, 4:20 PM ET. This run: 0 new, 1 not confirmed, 1 pending. Open alerts: 26.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 898-473 (-17.62u flat) | rule met: 254-127
+**Record:** 900-475 (-19.10u flat) | rule met: 254-127
 
-**Fade (paper, betting against the print):** 473-898 (+3.10u flat, after fees)
+**Fade (paper, betting against the print):** 475-900 (+5.80u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -17,7 +17,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 31 5:20AM | NCAAB | North Florida vs Abilene Christian | moneyline: Abilene Christian | kalshi | $26k | -245 |  |  | +2.0c |  | pending |
 | Dec 31 5:20AM | NCAAB | Southern Utah vs Eastern Washington | moneyline: Eastern Washington | kalshi | $27k | -223 |  |  | +0.0c |  | pending |
 | Dec 31 5:20AM | NCAAB | Northeastern vs Charleston | moneyline: Charleston | kalshi | $29k | -300 |  |  | -2.0c |  | pending |
-| Dec 31 5:20AM | NCAAB | Florida Gulf Coast vs Central Arkansas | moneyline: Central Arkansas | kalshi | $41k | -285 |  |  | +0.0c |  | pending |
+| Dec 31 5:20AM | NCAAB | Florida Gulf Coast vs Central Arkansas | moneyline: Central Arkansas | kalshi | $41k | -285 |  |  | +0.0c |  | L |
 | Dec 31 5:10AM | NCAAB | South Alabama vs Marshall | moneyline: Marshall | kalshi | $38k | -376 |  |  | +0.0c |  | pending |
 | Dec 31 5:10AM | NCAAB | UC Santa Barbara vs California Baptist | moneyline: UC Santa Barbara | kalshi | $29k | -426 |  |  | -2.0c |  | pending |
 | Dec 31 5:10AM | NCAAB | Cal State Bakersfield vs Utah Valley | moneyline: Utah Valley | kalshi | $26k | -233 |  |  | +0.0c |  | pending |
@@ -27,13 +27,13 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 31 1:30AM | NCAAB | North Texas vs Wichita St. | moneyline: Wichita St. | kalshi | $30k | -456 |  |  | +0.0c | yes | pending |
 | Dec 31 1:20AM | NCAAB | Troy vs Appalachian St. | moneyline: Appalachian St. | kalshi | $71k | -426 |  |  | -2.0c | yes | L |
 | Dec 31 1:20AM | NCAAB | Austin Peay vs Queens University | moneyline: Queens University | kalshi | $26k | -257 |  |  | +3.0c | yes | pending |
-| Dec 31 1:20AM | NCAAB | North Carolina A&T vs Elon | moneyline: Elon | kalshi | $47k | -245 |  | ❌ | -1.0c | yes | pending |
+| Dec 31 1:20AM | NCAAB | North Carolina A&T vs Elon | moneyline: Elon | kalshi | $47k | -245 |  | ❌ | -1.0c | yes | L |
 | Dec 31 1:20AM | NCAAB | Arkansas St. vs James Madison | moneyline: James Madison | kalshi | $29k | -138 |  |  | -1.0c | yes | pending |
 | Dec 30 11:30PM | NCAAB | Portland St. vs Montana St. | moneyline: Montana St. | kalshi | $37k | -285 |  |  | +1.0c | yes | pending |
 | Dec 30 11:30PM | NCAAB | UConn vs Butler | moneyline: UConn | kalshi | $51k | -355 |  |  | +1.0c | yes | pending |
-| Dec 30 11:30PM | NCAAB | Campbell vs UNC Wilmington | moneyline: UNC Wilmington | kalshi | $36k | -335 |  |  | -1.0c | yes | pending |
+| Dec 30 11:30PM | NCAAB | Campbell vs UNC Wilmington | moneyline: UNC Wilmington | kalshi | $36k | -335 |  |  | -1.0c | yes | W |
 | Dec 30 9:30PM | NCAAB | Southern Miss vs Georgia St. | moneyline: Georgia St. | kalshi | $37k | -300 |  |  | -1.0c | yes | W |
-| Dec 30 9:20PM | NCAAB | Drexel vs William & Mary | moneyline: William & Mary | kalshi | $32k | -400 |  |  | +3.0c |  | pending |
+| Dec 30 9:20PM | NCAAB | Drexel vs William & Mary | moneyline: William & Mary | kalshi | $32k | -400 |  |  | +3.0c |  | W |
 | Dec 30 8:40PM | NCAAB | IU Indy vs Northern Kentucky | moneyline: Northern Kentucky | kalshi | $58k | -525 |  |  | -47.0c | yes | L |
 | Dec 30 8:40PM | NCAAB | George Washington vs Loyola Chicago | moneyline: George Washington | kalshi | $27k | -245 |  |  | +23.0c | yes | W |
 | Dec 30 8:20PM | NCAAB | UC San Diego vs Cal State Fullerton | moneyline: Cal State Fullerton | kalshi | $29k | -213 |  |  | +4.0c |  | pending |
