@@ -34,6 +34,7 @@ jobs:
           python-version: "3.12"
       - name: Record price and depth at signal time (read-only)
         env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}   # Dec 31: BEST CHOICE on a manual alert, 2 credits per alert (best_line.py)
           REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
           PROPHETX_ACCESS_KEY: ${{ secrets.PROPHETX_ACCESS_KEY }}   # read-only: login + markets, never orders
           PROPHETX_SECRET_KEY: ${{ secrets.PROPHETX_SECRET_KEY }}

@@ -33,6 +33,7 @@ import time
 import uuid
 from datetime import datetime, timedelta, timezone
 
+import best_line
 import book_check as bc
 import book_live
 import exec_evidence as ee
@@ -635,8 +636,8 @@ def work(store, play, novig, screen, positions, notes, now, venue_ok=True):
         if h:
             f = f"{h['line']:+g}" if play["mt"] == "spread" else f"{h['line']:g}"
             play["state"], play["why"] = "manual", "Hard Rock"
-            tg(f"{tag(a)} PLAY MANUAL - HARD ROCK has {f} ({h['price']:+d})\n{a['bet'].split(' (')[0]}\n{when(a)}\n"
-               f"Novig does not list it. The bot is leaving this game to you.")
+            tg(best_line.add(f"{tag(a)} PLAY MANUAL - HARD ROCK has {f} ({h['price']:+d})\n{a['bet'].split(' (')[0]}\n{when(a)}\n"
+               f"Novig does not list it. The bot is leaving this game to you.", a))
         elif first and not play.get("told"):
             play["told"] = True
             tg(f"{tag(a)} BOT IS WAITING - Novig does not list this yet\n{a['bet'].split(' (')[0]}\n{when(a)}\nIt bids the moment the line is up. You do nothing.")
@@ -706,8 +707,8 @@ def refuse(store, play, why):
     play["state"], play["why"] = "refused", why
     mine = why.startswith("you already") or "already on this game" in why
     p = 1 / ee._dec(a["price_after_fee"] if a.get("price_after_fee") is not None else a["price"])
-    tg(f"{tag(a)} BOT DID NOT BET - {why}\n{a['bet'].split(' (')[0]}\n{when(a)}"
-       + ("" if mine else f"\nPLAY MANUAL if you want it: {pct(p)} or better."))
+    note = f"{tag(a)} BOT DID NOT BET - {why}\n{a['bet'].split(' (')[0]}\n{when(a)}" + ("" if mine else f"\nPLAY MANUAL if you want it: {pct(p)} or better.")
+    tg(note if mine else best_line.add(note, a))
 
 
 # ------------------------------------------------------------------------------------------------- the day, the pause
@@ -867,7 +868,7 @@ def bm1_tell(store, now, bot=False):
         if not save(store):
             print("misprice bot: BM1 notice not sent - its record could not be saved")
             return n
-        tg(bm1_hr_text(a) if a in hr else bm1_text(a))
+        tg(best_line.add(bm1_hr_text(a), dict(a, bet=a["hr_bet"])) if a in hr else best_line.add(bm1_text(a), a))
         n += 1
     return n
 

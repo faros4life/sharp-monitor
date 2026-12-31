@@ -331,6 +331,11 @@ def late_under_text(a, edge, odds, h="read"):
 
 
 def late_under_notes(alerts, now):
+    for key, a, edge, odds in late_under_plays(alerts, now):
+        yield key, late_under_text(a, edge, odds)
+
+
+def late_under_plays(alerts, now):
     import math
     seen = set()
     for a in sorted((x for x in alerts if isinstance(x, dict)), key=lambda x: str(x.get("alert_utc") or "")):
@@ -354,14 +359,15 @@ def late_under_notes(alerts, now):
             continue
         if not (math.isfinite(edge) and edge > 0 and math.isfinite(odds) and abs(odds) >= 100):
             continue
-        yield key, late_under_text(a, edge, odds)
+        yield key, a, edge, odds
 
 
 def notify_late_unders(alerts, now, store, registry):
-    notes = dict(late_under_notes(alerts, now))
+    import best_line
+    notes = {k: (a, late_under_text(a, e, o)) for k, a, e, o in late_under_plays(alerts, now)}
     sent = store.setdefault("late_under_telegram", {})
     ok = True
-    for key, note in notes.items():
+    for key, (a, note) in notes.items():
         if key in sent:
             continue
         # Reserve before sending so retries cannot replay a notification.
@@ -369,7 +375,7 @@ def notify_late_unders(alerts, now, store, registry):
         if not registry.put_json(OUT, store, message="reserve LATE UNDER paper notice"):
             del sent[key]
             return False
-        sent[key]["delivered"] = telegram_only(note)
+        sent[key]["delivered"] = telegram_only(best_line.add(note, a))   # Dec 31 (Peter): the best value to take, first
         print("LATE UNDER Telegram:", "sent" if sent[key]["delivered"] else "delivery failed")
         ok = ok and sent[key]["delivered"]
     print(f"LATE UNDER Telegram enabled: {len(notes)} recent qualifying fixture(s)")

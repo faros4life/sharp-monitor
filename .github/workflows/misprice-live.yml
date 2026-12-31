@@ -38,6 +38,7 @@ jobs:
       - name: MISPRICE bot (real money only when Peter's switches are on)
         env:
           EXEC_LIVE: ${{ vars.EXEC_LIVE }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}   # Dec 31: BEST CHOICE on a play left to Peter (best_line.py); never read for an order
           EXEC_MISPRICE_LIVE: ${{ vars.EXEC_MISPRICE_LIVE || 'off' }}
           EXEC_MISPRICE_PX: ${{ vars.EXEC_MISPRICE_PX || 'off' }}      # Dec 26: ProphetX take first, the rest to Novig. Peter flips it.
           EXEC_BM1_BOT: ${{ vars.EXEC_BM1_LIVE || 'off' }}      # Dec 30: BM1 NFL totals through this bot, $200 a play. The ONE BM1 switch is the repo variable EXEC_BM1_LIVE; Peter turned it on Dec 30. Off = a Telegram only.

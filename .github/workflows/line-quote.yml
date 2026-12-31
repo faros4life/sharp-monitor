@@ -6,6 +6,7 @@ on:
       team: {required: true, type: string}
       sport: {required: true, type: string, default: "NFL"}
       line: {required: true, type: string}
+      best: {required: false, type: string, default: ""}   # a bet text such as "Under 158.5 (-110)": print best_line's choice instead
 permissions:
   contents: read
 jobs:
@@ -24,4 +25,7 @@ jobs:
           LQ_TEAM: ${{ inputs.team }}
           LQ_SPORT: ${{ inputs.sport }}
           LQ_LINE: ${{ inputs.line }}
-        run: python3 -u line_quote.py
+          BL_BET: ${{ inputs.best }}
+          BL_GAME: ${{ inputs.team }}
+        run: |
+          if [ -n "$BL_BET" ]; then python3 -u best_line.py; else python3 -u line_quote.py; fi
