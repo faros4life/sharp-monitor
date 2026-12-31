@@ -1,6 +1,50 @@
 {
  "moves": [
   {
+   "alerted_utc": "2026-12-31T03:50:37Z",
+   "bar": false,
+   "best_price": 0.515,
+   "best_price_book": "novig",
+   "book": "novig",
+   "close_price": 0.515,
+   "clv_cents": 0.0,
+   "date": "2026-12-31",
+   "dir": "DROP",
+   "ex_stats": {
+    "openInterest": 353181.0,
+    "volume": 353331.0
+   },
+   "first_play": false,
+   "game": "Louisiana Tech @ Coastal Carolina",
+   "key": "novig|{\"market_id\": \"01a2c896-0758-7513-9867-2067cfe34af7\", \"outcome_id\": \"01a2c896-0758-7513-9867-2070eb3e6a91\"}",
+   "lead_min": 969,
+   "league": "NCAAB",
+   "league_x": 0.89,
+   "line": 1.5,
+   "market": "spread",
+   "normal_4h": 2942,
+   "now": 1440,
+   "other_side_now": 1778,
+   "paper_only": true,
+   "price": 0.515,
+   "price_american": -106,
+   "ref": {
+    "market_id": "01a2c896-0758-7513-9867-2067cfe34af7",
+    "outcome_id": "01a2c896-0758-7513-9867-2070eb3e6a91"
+   },
+   "result": null,
+   "side": "Coastal Carolina",
+   "side_label": "CCU +1.5 (1.5)",
+   "side_raw": 1,
+   "start_utc": "2026-12-31T20:00:00Z",
+   "teams": [
+    "Louisiana Tech",
+    "Coastal Carolina"
+   ],
+   "units_flat": null,
+   "x": 0.49
+  },
+  {
    "alerted_utc": "2026-12-31T03:40:35Z",
    "bar": true,
    "best_price": 0.49,
@@ -102,6 +146,10 @@
     "openInterest": 232680.0,
     "volume": 232680.0
    },
+   "ex_stats_close": {
+    "openInterest": 232680.0,
+    "volume": 232680.0
+   },
    "first_play": false,
    "game": "Northern Arizona @ Weber State",
    "key": "novig|{\"market_id\": \"01a2c8a6-b2e6-7f03-bd4c-322f6375e9a0\", \"outcome_id\": \"01a2c8a6-b2e6-7f03-bd4c-3247f7b89ef4\"}",
@@ -146,6 +194,10 @@
     "openInterest": 232680.0,
     "volume": 232680.0
    },
+   "ex_stats_close": {
+    "openInterest": 232680.0,
+    "volume": 232680.0
+   },
    "first_play": true,
    "game": "Northern Arizona @ Weber State",
    "key": "novig|{\"market_id\": \"01a2c8a6-b2e6-7f03-bd4c-322f6375e9a0\", \"outcome_id\": \"01a2c8a6-b2e6-7f03-bd4c-3236ea9a6ba5\"}",
@@ -187,6 +239,11 @@
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 0.0
+   },
+   "ex_stats_close": {
     "open_interest_fp": 0.0,
     "volume_24h_fp": 0.0,
     "volume_fp": 0.0
@@ -236,6 +293,11 @@
     "volume_24h_fp": 0.0,
     "volume_fp": 0.0
    },
+   "ex_stats_close": {
+    "open_interest_fp": 0.0,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 0.0
+   },
    "first_play": true,
    "game": "Concordia (NE) vs North Dakota St.: Point Total",
    "key": "kalshi|{\"kalshi_side\": \"yes\", \"market_ticker\": \"KXNCAAMBTOTAL-26DEC31CUNENDSU-158\"}",
@@ -277,6 +339,11 @@
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
+    "open_interest_fp": 47.05,
+    "volume_24h_fp": 48.91,
+    "volume_fp": 48.91
+   },
+   "ex_stats_close": {
     "open_interest_fp": 47.05,
     "volume_24h_fp": 48.91,
     "volume_fp": 48.91
@@ -388,6 +455,8 @@
    "other_side_now": 2129,
    "paper_only": true,
    "price": 0.5,
+   "price_after_15m": 0.5175,
+   "price_after_15m_book": "kalshi",
    "price_american": -100,
    "ref": {
     "kalshi_side": "no",
@@ -398,6 +467,7 @@
    "side_label": "NOT Howard wins by over 16.5 points",
    "side_raw": 0,
    "start_utc": "2026-12-31T21:00:00Z",
+   "still_actionable": true,
    "teams": [
     "Bowie St.",
     "Howard"
@@ -1338,8 +1408,8 @@
     "volume": 1106.0
    },
    "ex_stats_close": {
-    "openInterest": 1106.0,
-    "volume": 1106.0
+    "openInterest": 2206.0,
+    "volume": 2356.0
    },
    "first_play": true,
    "game": "Eastern Kentucky @ West Florida",
@@ -1743,8 +1813,8 @@
     "volume": 72742.0
    },
    "ex_stats_close": {
-    "openInterest": 41042.0,
-    "volume": 72742.0
+    "openInterest": 42920.0,
+    "volume": 74620.0
    },
    "first_play": true,
    "game": "Southern Mississippi @ Georgia State",
@@ -1838,8 +1908,8 @@
    "best_price": 0.5175,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.5,
-   "clv_cents": 0.0,
+   "close_price": 0.49,
+   "clv_cents": -1.0,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -2247,8 +2317,8 @@
     "volume": 32773.0
    },
    "ex_stats_close": {
-    "openInterest": 32413.0,
-    "volume": 32773.0
+    "openInterest": 33913.0,
+    "volume": 34273.0
    },
    "first_play": true,
    "game": "South Alabama @ Marshall",
@@ -2289,8 +2359,8 @@
    "best_price": 0.51,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.515,
-   "clv_cents": 0.5,
+   "close_price": 0.51,
+   "clv_cents": 0.0,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -2298,8 +2368,8 @@
     "volume": 32773.0
    },
    "ex_stats_close": {
-    "openInterest": 32413.0,
-    "volume": 32773.0
+    "openInterest": 33913.0,
+    "volume": 34273.0
    },
    "first_play": true,
    "game": "South Alabama @ Marshall",
@@ -2654,8 +2724,8 @@
    "best_price": 0.5673,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.55,
-   "clv_cents": 0.0,
+   "close_price": 0.56,
+   "clv_cents": 1.0,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -2664,9 +2734,9 @@
     "volume_fp": 11.47
    },
    "ex_stats_close": {
-    "open_interest_fp": 28.47,
+    "open_interest_fp": 37.28,
     "volume_24h_fp": 28.47,
-    "volume_fp": 28.47
+    "volume_fp": 37.28
    },
    "first_play": true,
    "game": "Louisiana vs Georgia Southern: Spread",
@@ -2717,9 +2787,9 @@
     "volume_fp": 11.47
    },
    "ex_stats_close": {
-    "open_interest_fp": 28.47,
+    "open_interest_fp": 37.28,
     "volume_24h_fp": 28.47,
-    "volume_fp": 28.47
+    "volume_fp": 37.28
    },
    "first_play": false,
    "game": "Louisiana vs Georgia Southern: Spread",
@@ -3540,8 +3610,8 @@
    "best_price": 0.5075,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.505,
-   "clv_cents": -1.0,
+   "close_price": 0.515,
+   "clv_cents": 0.0,
    "date": "2026-12-31",
    "dir": "DROP",
    "ex_stats": {
@@ -4352,8 +4422,8 @@
    "best_price": 0.5,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.49,
-   "clv_cents": -1.0,
+   "close_price": 0.485,
+   "clv_cents": -1.5,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -4972,8 +5042,8 @@
     "volume": 97999.0
    },
    "ex_stats_close": {
-    "openInterest": 652220.0,
-    "volume": 721971.0
+    "openInterest": 658109.0,
+    "volume": 728959.0
    },
    "first_play": true,
    "game": "Charlotte @ Florida Atlantic",
@@ -5620,8 +5690,8 @@
    "best_price": 0.5474,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.52,
-   "clv_cents": -1.0,
+   "close_price": 0.51,
+   "clv_cents": -2.0,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -6779,8 +6849,8 @@
    "best_price": 0.2,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.19,
-   "clv_cents": -1.0,
+   "close_price": 0.195,
+   "clv_cents": -0.5,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -7233,8 +7303,8 @@
     "volume": 1500.0
    },
    "ex_stats_close": {
-    "openInterest": 46096.0,
-    "volume": 46096.0
+    "openInterest": 49996.0,
+    "volume": 49996.0
    },
    "first_play": false,
    "game": "North Texas @ Wichita State",
@@ -7284,8 +7354,8 @@
     "volume": 1500.0
    },
    "ex_stats_close": {
-    "openInterest": 46096.0,
-    "volume": 46096.0
+    "openInterest": 49996.0,
+    "volume": 49996.0
    },
    "first_play": false,
    "game": "North Texas @ Wichita State",
@@ -7386,8 +7456,8 @@
     "volume": 283585.0
    },
    "ex_stats_close": {
-    "openInterest": 244746.0,
-    "volume": 318032.0
+    "openInterest": 253796.0,
+    "volume": 327082.0
    },
    "first_play": false,
    "game": "Marquette @ Creighton",
@@ -8850,11 +8920,15 @@
    "best_price": 0.525,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.525,
-   "clv_cents": 0.0,
+   "close_price": 0.49,
+   "clv_cents": -3.5,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
+    "openInterest": 0.0,
+    "volume": 0.0
+   },
+   "ex_stats_close": {
     "openInterest": 0.0,
     "volume": 0.0
    },
@@ -8871,6 +8945,8 @@
    "other_side_now": 92,
    "paper_only": true,
    "price": 0.525,
+   "price_after_15m": 0.49,
+   "price_after_15m_book": "novig",
    "price_american": -111,
    "ref": {
     "market_id": "01a2c8a8-883c-7e12-a54b-4783fae05c3c",
@@ -8881,6 +8957,7 @@
    "side_label": "Under 148.5 (148.5)",
    "side_raw": "UNDER",
    "start_utc": "2026-12-31T21:00:00Z",
+   "still_actionable": true,
    "teams": [
     "Portland State",
     "Montana State"
@@ -8894,11 +8971,15 @@
    "best_price": 0.6,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.6,
-   "clv_cents": 0.0,
+   "close_price": 0.535,
+   "clv_cents": -6.5,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
+    "openInterest": 0.0,
+    "volume": 0.0
+   },
+   "ex_stats_close": {
     "openInterest": 0.0,
     "volume": 0.0
    },
@@ -8915,6 +8996,8 @@
    "other_side_now": 434,
    "paper_only": true,
    "price": 0.6,
+   "price_after_15m": 0.535,
+   "price_after_15m_book": "novig",
    "price_american": -150,
    "ref": {
     "market_id": "01a2c8a8-883c-7e12-a54b-4783fae05c3c",
@@ -8925,6 +9008,7 @@
    "side_label": "Over 148.5 (148.5)",
    "side_raw": "OVER",
    "start_utc": "2026-12-31T21:00:00Z",
+   "still_actionable": true,
    "teams": [
     "Portland State",
     "Montana State"
@@ -9188,8 +9272,8 @@
    "best_price": 0.35,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.35,
-   "clv_cents": 0.0,
+   "close_price": 0.345,
+   "clv_cents": -0.5,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -9198,7 +9282,7 @@
    },
    "ex_stats_close": {
     "openInterest": 138370.0,
-    "volume": 143370.0
+    "volume": 147970.0
    },
    "first_play": true,
    "game": "Northern Colorado @ Montana",
@@ -9248,8 +9332,8 @@
     "volume": 115844.0
    },
    "ex_stats_close": {
-    "openInterest": 244746.0,
-    "volume": 318032.0
+    "openInterest": 253796.0,
+    "volume": 327082.0
    },
    "first_play": false,
    "game": "Marquette @ Creighton",
@@ -9290,8 +9374,8 @@
    "best_price": 0.5075,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.505,
-   "clv_cents": -1.0,
+   "close_price": 0.515,
+   "clv_cents": 0.0,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -9452,8 +9536,8 @@
     "volume": 6507.0
    },
    "ex_stats_close": {
-    "openInterest": 25198.0,
-    "volume": 25198.0
+    "openInterest": 30274.0,
+    "volume": 30274.0
    },
    "first_play": true,
    "game": "Western Kentucky @ Kennesaw State",
@@ -9861,9 +9945,9 @@
     "volume_fp": 1457.9299999999998
    },
    "ex_stats_close": {
-    "open_interest_fp": 1064.6200000000001,
+    "open_interest_fp": 1067.6200000000001,
     "volume_24h_fp": 641.61,
-    "volume_fp": 1507.22
+    "volume_fp": 1510.22
    },
    "first_play": true,
    "game": "Portland St. vs Montana St.",
@@ -9914,9 +9998,9 @@
     "volume_fp": 1457.9299999999998
    },
    "ex_stats_close": {
-    "open_interest_fp": 1064.6200000000001,
+    "open_interest_fp": 1067.6200000000001,
     "volume_24h_fp": 641.61,
-    "volume_fp": 1507.22
+    "volume_fp": 1510.22
    },
    "first_play": true,
    "game": "Portland St. vs Montana St.",
@@ -9966,8 +10050,8 @@
     "volume": 6507.0
    },
    "ex_stats_close": {
-    "openInterest": 25198.0,
-    "volume": 25198.0
+    "openInterest": 30274.0,
+    "volume": 30274.0
    },
    "first_play": true,
    "game": "Western Kentucky @ Kennesaw State",
@@ -10163,8 +10247,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 82672.0,
-    "volume": 83022.0
+    "openInterest": 82822.0,
+    "volume": 89322.0
    },
    "first_play": true,
    "game": "Southeast Missouri State @ Eastern Illinois",
@@ -10205,8 +10289,8 @@
    "best_price": 0.195,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.19,
-   "clv_cents": -0.5,
+   "close_price": 0.195,
+   "clv_cents": 0.0,
    "date": "2026-12-31",
    "dir": "DROP",
    "ex_stats": {
@@ -10367,8 +10451,8 @@
     "volume": 13859.0
    },
    "ex_stats_close": {
-    "openInterest": 21833.0,
-    "volume": 25873.0
+    "openInterest": 23074.0,
+    "volume": 31352.0
    },
    "first_play": true,
    "game": "Cal State Northridge @ Sacramento State",
@@ -10418,8 +10502,8 @@
     "volume": 829.0
    },
    "ex_stats_close": {
-    "openInterest": 25789.0,
-    "volume": 26889.0
+    "openInterest": 26089.0,
+    "volume": 27489.0
    },
    "first_play": true,
    "game": "Jacksonville @ UT Arlington",
@@ -10719,8 +10803,8 @@
    "best_price": 0.485,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.525,
-   "clv_cents": 4.0,
+   "close_price": 0.53,
+   "clv_cents": 4.5,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -10728,8 +10812,8 @@
     "volume": 54065.0
    },
    "ex_stats_close": {
-    "openInterest": 244746.0,
-    "volume": 318032.0
+    "openInterest": 253796.0,
+    "volume": 327082.0
    },
    "first_play": false,
    "game": "Marquette @ Creighton",
@@ -10932,8 +11016,8 @@
     "volume": 4773.0
    },
    "ex_stats_close": {
-    "openInterest": 179565.0,
-    "volume": 184884.0
+    "openInterest": 291072.0,
+    "volume": 296391.0
    },
    "first_play": false,
    "game": "Louisiana Tech @ Coastal Carolina",
@@ -10984,9 +11068,9 @@
     "volume_fp": 117.01
    },
    "ex_stats_close": {
-    "open_interest_fp": 1195.1899999999998,
+    "open_interest_fp": 1199.35,
     "volume_24h_fp": 1195.1899999999998,
-    "volume_fp": 1195.1899999999998
+    "volume_fp": 1199.35
    },
    "first_play": true,
    "game": "Louisiana Tech vs Coastal Carolina",
@@ -11448,8 +11532,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 652220.0,
-    "volume": 721971.0
+    "openInterest": 658109.0,
+    "volume": 728959.0
    },
    "first_play": true,
    "game": "Charlotte @ Florida Atlantic",
@@ -11541,8 +11625,8 @@
    "best_price": 0.525,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.52,
-   "clv_cents": -0.5,
+   "close_price": 0.505,
+   "clv_cents": -2.0,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -11550,8 +11634,8 @@
     "volume": 2809.0
    },
    "ex_stats_close": {
-    "openInterest": 806964.0,
-    "volume": 841799.0
+    "openInterest": 1910562.0,
+    "volume": 1945397.0
    },
    "first_play": true,
    "game": "Louisiana @ Georgia Southern",
@@ -11809,8 +11893,8 @@
     "volume": 13859.0
    },
    "ex_stats_close": {
-    "openInterest": 21833.0,
-    "volume": 25873.0
+    "openInterest": 23074.0,
+    "volume": 31352.0
    },
    "first_play": true,
    "game": "Cal State Northridge @ Sacramento State",
@@ -11902,8 +11986,8 @@
    "best_price": 0.73,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.71,
-   "clv_cents": -2.0,
+   "close_price": 0.705,
+   "clv_cents": -2.5,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -11962,8 +12046,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 311549.0,
-    "volume": 311549.0
+    "openInterest": 312394.0,
+    "volume": 312394.0
    },
    "first_play": true,
    "game": "North Carolina A&T @ Elon",
@@ -12065,9 +12149,9 @@
     "volume_fp": 116.01
    },
    "ex_stats_close": {
-    "open_interest_fp": 1195.1899999999998,
+    "open_interest_fp": 1199.35,
     "volume_24h_fp": 1195.1899999999998,
-    "volume_fp": 1195.1899999999998
+    "volume_fp": 1199.35
    },
    "first_play": false,
    "game": "Louisiana Tech vs Coastal Carolina",
@@ -12263,8 +12347,8 @@
    "best_price": 0.505,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.49,
-   "clv_cents": -1.5,
+   "close_price": 0.5,
+   "clv_cents": -0.5,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -12272,8 +12356,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 806964.0,
-    "volume": 841799.0
+    "openInterest": 1910562.0,
+    "volume": 1945397.0
    },
    "first_play": true,
    "game": "Louisiana @ Georgia Southern",
@@ -12323,8 +12407,8 @@
     "volume": 1973.0
    },
    "ex_stats_close": {
-    "openInterest": 179565.0,
-    "volume": 184884.0
+    "openInterest": 291072.0,
+    "volume": 296391.0
    },
    "first_play": true,
    "game": "Louisiana Tech @ Coastal Carolina",
@@ -12444,7 +12528,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "over 157.5 (157.5)",
    "side_raw": "OVER",
@@ -12491,7 +12575,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "under 157.5 (157.5)",
    "side_raw": "UNDER",
@@ -12543,7 +12627,7 @@
     "outcome_id": "01a2c3b3-6cc9-7510-81ab-30fbb21f9c2b"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Colorado State",
    "side_label": "CSU +11.5 (-11.5)",
    "side_raw": 0,
@@ -12595,7 +12679,7 @@
     "outcome_id": "01a2c3a1-4c1d-7083-99a8-2fd65c089113"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 157.5 (157.5)",
    "side_raw": "OVER",
@@ -12647,7 +12731,7 @@
     "outcome_id": "01a2c3a1-4c1d-7083-99a8-312fc607f1f4"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Little Rock",
    "side_label": "LR -8.5 (-8.5)",
    "side_raw": 1,
@@ -12675,8 +12759,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 652220.0,
-    "volume": 721971.0
+    "openInterest": 658109.0,
+    "volume": 728959.0
    },
    "first_play": true,
    "game": "Charlotte @ Florida Atlantic",
@@ -12717,8 +12801,8 @@
    "best_price": 0.525,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.52,
-   "clv_cents": -0.5,
+   "close_price": 0.505,
+   "clv_cents": -2.0,
    "date": "2026-12-31",
    "dir": "DROP",
    "ex_stats": {
@@ -12726,8 +12810,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 806964.0,
-    "volume": 841799.0
+    "openInterest": 1910562.0,
+    "volume": 1945397.0
    },
    "first_play": true,
    "game": "Louisiana @ Georgia Southern",
@@ -12852,7 +12936,7 @@
     "outcome_id": "01a2c3a1-4c1d-7083-99a8-2fe0af320a01"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "Under 157.5 (157.5)",
    "side_raw": "UNDER",
@@ -12880,8 +12964,8 @@
     "volume": 829.0
    },
    "ex_stats_close": {
-    "openInterest": 25789.0,
-    "volume": 26889.0
+    "openInterest": 26089.0,
+    "volume": 27489.0
    },
    "first_play": true,
    "game": "Jacksonville @ UT Arlington",
@@ -13189,8 +13273,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 311549.0,
-    "volume": 311549.0
+    "openInterest": 312394.0,
+    "volume": 312394.0
    },
    "first_play": true,
    "game": "North Carolina A&T @ Elon",
@@ -13264,7 +13348,7 @@
     "outcome_id": "01a2c356-7794-7000-8635-dc925d77d220"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "Under 158.5 (158.5)",
    "side_raw": "UNDER",
@@ -13283,8 +13367,8 @@
    "best_price": 0.6,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.61,
-   "clv_cents": 1.0,
+   "close_price": 0.605,
+   "clv_cents": 0.5,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -13292,8 +13376,8 @@
     "volume": 600.0
    },
    "ex_stats_close": {
-    "openInterest": 398102.0,
-    "volume": 408252.0
+    "openInterest": 409202.0,
+    "volume": 419352.0
    },
    "first_play": true,
    "game": "Arkansas State @ James Madison",
@@ -13334,8 +13418,8 @@
    "best_price": 0.765,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.745,
-   "clv_cents": -2.0,
+   "close_price": 0.74,
+   "clv_cents": -2.5,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -13715,7 +13799,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Stetson",
    "side_label": "Stetson +8 (+8)",
    "side_raw": 0,
@@ -13762,7 +13846,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Little Rock",
    "side_label": "Little Rock -8 (-8)",
    "side_raw": 1,
@@ -13863,7 +13947,7 @@
     "outcome_id": "01a2c39e-f161-7961-a069-1f9b86944b52"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "Under 157.5 (157.5)",
    "side_raw": "UNDER",
@@ -13935,8 +14019,8 @@
    "best_price": 0.42,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.4,
-   "clv_cents": -2.0,
+   "close_price": 0.41,
+   "clv_cents": -1.0,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -13944,8 +14028,8 @@
     "volume": 400.0
    },
    "ex_stats_close": {
-    "openInterest": 398102.0,
-    "volume": 408252.0
+    "openInterest": 409202.0,
+    "volume": 419352.0
    },
    "first_play": true,
    "game": "Arkansas State @ James Madison",
@@ -14112,7 +14196,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "over 147.5 (147.5)",
    "side_raw": "OVER",
@@ -14159,7 +14243,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "under 147.5 (147.5)",
    "side_raw": "UNDER",
@@ -14276,8 +14360,8 @@
    "best_price": 0.83,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.815,
-   "clv_cents": -1.5,
+   "close_price": 0.81,
+   "clv_cents": -2.0,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -14857,7 +14941,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "over 148.5 (148.5)",
    "side_raw": "OVER",
@@ -14904,7 +14988,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "under 148.5 (148.5)",
    "side_raw": "UNDER",
@@ -15152,7 +15236,7 @@
     "outcome_id": "01a2c3b3-6cc9-7510-81ab-32432811088f"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "Under 147.5 (147.5)",
    "side_raw": "UNDER",
@@ -15251,7 +15335,7 @@
     "outcome_id": "01a2c39e-f161-7961-a069-202bf9438c02"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "South Florida",
    "side_label": "USF +3.5 (-3.5)",
    "side_raw": 0,
@@ -15715,7 +15799,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "over 145.5 (145.5)",
    "side_raw": "OVER",
@@ -15762,7 +15846,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "under 145.5 (145.5)",
    "side_raw": "UNDER",
@@ -15864,7 +15948,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Wisconsin",
    "side_label": "Wisconsin -10.5 (-10.5)",
    "side_raw": 1,
@@ -15911,7 +15995,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "over 157.5 (157.5)",
    "side_raw": "OVER",
@@ -16376,7 +16460,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "over 146.5 (146.5)",
    "side_raw": "OVER",
@@ -16876,7 +16960,7 @@
    },
    "ex_stats_close": {
     "openInterest": 138370.0,
-    "volume": 143370.0
+    "volume": 147970.0
    },
    "first_play": true,
    "game": "Northern Colorado @ Montana",
@@ -17264,7 +17348,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Xavier",
    "side_label": "Xavier -1 (-1)",
    "side_raw": 0,
@@ -17311,7 +17395,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Georgetown",
    "side_label": "Georgetown +1 (+1)",
    "side_raw": 1,
@@ -17657,7 +17741,7 @@
     "outcome_id": "01a2c39e-f194-74b1-bfe3-c80ec21e6026"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "Under 141.5 (141.5)",
    "side_raw": "UNDER",
@@ -18021,7 +18105,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "George Washington",
    "side_label": "George Washington",
    "side_raw": 0,
@@ -18117,7 +18201,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "over 147.5 (147.5)",
    "side_raw": "OVER",
@@ -18414,7 +18498,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "VCU",
    "side_label": "VCU -6 (-6)",
    "side_raw": 0,
@@ -18461,7 +18545,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "St. Bonaventure",
    "side_label": "St. Bonaventure +6 (+6)",
    "side_raw": 1,
@@ -18611,7 +18695,7 @@
     "outcome_id": "01a2c331-b992-7a33-8733-9217943d0f6b"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Louisville",
    "side_label": "LOU -1.5 (1.5)",
    "side_raw": 0,
@@ -18761,7 +18845,7 @@
     "outcome_id": "01a2c39e-f161-7961-a069-1fc62c0f0c11"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "Under 158.5 (158.5)",
    "side_raw": "UNDER",
@@ -18813,7 +18897,7 @@
     "outcome_id": "01a2c39e-f161-7961-a069-1fbe98899b66"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 158.5 (158.5)",
    "side_raw": "OVER",
@@ -19537,7 +19621,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Tulsa",
    "side_label": "Tulsa -4 (-4)",
    "side_raw": 1,
@@ -19640,7 +19724,7 @@
     "outcome_id": "01a2c331-9796-7221-9000-ab6125b57a54"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "GTWN +1.5 (1.5)",
    "side_label": "GTWN +1.5 (1.5)",
    "side_raw": null,
@@ -20202,7 +20286,7 @@
     "outcome_id": "01a2c3a1-4c1d-7083-99a8-3139d4c480c9"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Stetson",
    "side_label": "STET +8.5 (-8.5)",
    "side_raw": 0,
@@ -20673,7 +20757,7 @@
     "outcome_id": "01a2c331-b992-7a33-8733-9200d1fb71c3"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Virginia Tech",
    "side_label": "VT +1.5 (1.5)",
    "side_raw": 1,
@@ -20725,7 +20809,7 @@
     "outcome_id": "01a2c3a1-4c1d-7083-99a8-312fc607f1f4"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Little Rock",
    "side_label": "LR -8.5 (-8.5)",
    "side_raw": 1,
@@ -20934,7 +21018,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Little Rock",
    "side_label": "Little Rock",
    "side_raw": 1,
@@ -20981,7 +21065,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Tulsa",
    "side_label": "Tulsa",
    "side_raw": 1,
@@ -21033,7 +21117,7 @@
     "outcome_id": "01a2ba42-86ea-7c21-8c7e-6b216e64194e"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Stetson",
    "side_label": "STET (0)",
    "side_raw": 0,
@@ -21380,7 +21464,7 @@
     "outcome_id": "01a2c39c-004b-7de1-a61c-7c200d52270e"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "Under 146.5 (146.5)",
    "side_raw": "UNDER",
@@ -21717,8 +21801,8 @@
    "best_price": 0.775,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.745,
-   "clv_cents": -3.0,
+   "close_price": 0.74,
+   "clv_cents": -3.5,
    "date": "2026-12-31",
    "dir": "DROP",
    "ex_stats": {
@@ -22100,7 +22184,7 @@
     "outcome_id": "01a2c3a1-4c1d-7083-99a8-2f88e268396f"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "Under 155.5 (155.5)",
    "side_raw": "UNDER",
@@ -22149,7 +22233,7 @@
     "outcome_id": "01a2c3a1-4c1d-7083-99a8-2f7018c04535"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 155.5 (155.5)",
    "side_raw": "OVER",
@@ -22375,8 +22459,8 @@
    "best_price": 0.36,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.35,
-   "clv_cents": -1.0,
+   "close_price": 0.345,
+   "clv_cents": -1.5,
    "date": "2026-12-31",
    "dir": "DROP",
    "ex_stats": {
@@ -22385,7 +22469,7 @@
    },
    "ex_stats_close": {
     "openInterest": 138370.0,
-    "volume": 143370.0
+    "volume": 147970.0
    },
    "first_play": true,
    "game": "Northern Colorado @ Montana",
@@ -22435,8 +22519,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 652220.0,
-    "volume": 721971.0
+    "openInterest": 658109.0,
+    "volume": 728959.0
    },
    "first_play": true,
    "game": "Charlotte @ Florida Atlantic",
@@ -22486,8 +22570,8 @@
     "volume": 884.0
    },
    "ex_stats_close": {
-    "openInterest": 25198.0,
-    "volume": 25198.0
+    "openInterest": 30274.0,
+    "volume": 30274.0
    },
    "first_play": true,
    "game": "Western Kentucky @ Kennesaw State",
@@ -22732,8 +22816,8 @@
    "best_price": 0.54,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.515,
-   "clv_cents": -2.5,
+   "close_price": 0.51,
+   "clv_cents": -3.0,
    "date": "2026-12-31",
    "dir": "DROP",
    "ex_stats": {
@@ -22741,8 +22825,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 1106.0,
-    "volume": 1106.0
+    "openInterest": 2206.0,
+    "volume": 2356.0
    },
    "first_play": true,
    "game": "Eastern Kentucky @ West Florida",
@@ -22996,8 +23080,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 82672.0,
-    "volume": 83022.0
+    "openInterest": 82822.0,
+    "volume": 89322.0
    },
    "first_play": true,
    "game": "Southeast Missouri State @ Eastern Illinois",
@@ -23446,8 +23530,8 @@
    "best_price": 0.5275,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.49,
-   "clv_cents": -4.0,
+   "close_price": 0.5,
+   "clv_cents": -3.0,
    "date": "2026-12-31",
    "dir": "DROP",
    "ex_stats": {
@@ -23455,8 +23539,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 806964.0,
-    "volume": 841799.0
+    "openInterest": 1910562.0,
+    "volume": 1945397.0
    },
    "first_play": true,
    "game": "Louisiana @ Georgia Southern",
@@ -23506,8 +23590,8 @@
     "volume": 1973.0
    },
    "ex_stats_close": {
-    "openInterest": 179565.0,
-    "volume": 184884.0
+    "openInterest": 291072.0,
+    "volume": 296391.0
    },
    "first_play": true,
    "game": "Louisiana Tech @ Coastal Carolina",
@@ -23557,8 +23641,8 @@
     "volume": 1973.0
    },
    "ex_stats_close": {
-    "openInterest": 179565.0,
-    "volume": 184884.0
+    "openInterest": 291072.0,
+    "volume": 296391.0
    },
    "first_play": true,
    "game": "Louisiana Tech @ Coastal Carolina",
@@ -23608,8 +23692,8 @@
     "volume": 829.0
    },
    "ex_stats_close": {
-    "openInterest": 25789.0,
-    "volume": 26889.0
+    "openInterest": 26089.0,
+    "volume": 27489.0
    },
    "first_play": true,
    "game": "Jacksonville @ UT Arlington",
@@ -23659,8 +23743,8 @@
     "volume": 829.0
    },
    "ex_stats_close": {
-    "openInterest": 25789.0,
-    "volume": 26889.0
+    "openInterest": 26089.0,
+    "volume": 27489.0
    },
    "first_play": true,
    "game": "Jacksonville @ UT Arlington",
@@ -23803,8 +23887,8 @@
    "best_price": 0.2424,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.26,
-   "clv_cents": 0.0,
+   "close_price": 0.265,
+   "clv_cents": 0.5,
    "date": "2026-12-31",
    "dir": "DROP",
    "ex_stats": {
@@ -23914,8 +23998,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 311549.0,
-    "volume": 311549.0
+    "openInterest": 312394.0,
+    "volume": 312394.0
    },
    "first_play": true,
    "game": "North Carolina A&T @ Elon",
@@ -23956,8 +24040,8 @@
    "best_price": 0.815,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.815,
-   "clv_cents": 0.0,
+   "close_price": 0.81,
+   "clv_cents": -0.5,
    "date": "2026-12-31",
    "dir": "DROP",
    "ex_stats": {
@@ -24091,7 +24175,7 @@
     "outcome_id": "01a2ba42-8b1b-75c0-ba7f-db756ec6d702"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Louisville",
    "side_label": "LOU (0)",
    "side_raw": 0,
@@ -25041,7 +25125,7 @@
     "outcome_id": "01a2c39e-f161-7961-a069-202bf9438c02"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "South Florida",
    "side_label": "USF +3.5 (-3.5)",
    "side_raw": 0,
@@ -25093,7 +25177,7 @@
     "outcome_id": "01a2c39e-f161-7961-a069-2011396078e3"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "TLSA -3.5 (-3.5)",
    "side_label": "TLSA -3.5 (-3.5)",
    "side_raw": null,
@@ -25722,7 +25806,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "under 157.5 (157.5)",
    "side_raw": "UNDER",
@@ -25823,7 +25907,7 @@
     "outcome_id": "01a2c3b3-6cc9-7510-81ab-306a56ba2c0a"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "Under 148.5 (148.5)",
    "side_raw": "UNDER",
@@ -26395,7 +26479,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "South Florida",
    "side_label": "South Florida +4 (+4)",
    "side_raw": 0,
@@ -26866,7 +26950,7 @@
     "outcome_id": "01a2c3a1-4c1d-7083-99a8-2f53371aacbc"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "Under 158.5 (158.5)",
    "side_raw": "UNDER",
@@ -28171,8 +28255,8 @@
    "best_price": 0.425,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.4,
-   "clv_cents": -2.5,
+   "close_price": 0.41,
+   "clv_cents": -1.5,
    "date": "2026-12-31",
    "dir": "DROP",
    "ex_stats": {
@@ -28180,8 +28264,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 398102.0,
-    "volume": 408252.0
+    "openInterest": 409202.0,
+    "volume": 419352.0
    },
    "first_play": true,
    "game": "Arkansas State @ James Madison",
@@ -28767,7 +28851,7 @@
     "outcome_id": "01a2c39c-004b-7de1-a61c-7c198fb0e840"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 146.5 (146.5)",
    "side_raw": "OVER",
@@ -28849,8 +28933,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 311549.0,
-    "volume": 311549.0
+    "openInterest": 312394.0,
+    "volume": 312394.0
    },
    "first_play": true,
    "game": "North Carolina A&T @ Elon",
@@ -28891,8 +28975,8 @@
    "best_price": 0.26,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.235,
-   "clv_cents": -2.5,
+   "close_price": 0.24,
+   "clv_cents": -2.0,
    "date": "2026-12-31",
    "dir": "DROP",
    "ex_stats": {
@@ -29108,7 +29192,7 @@
    },
    "ex_stats_close": {
     "openInterest": 138370.0,
-    "volume": 143370.0
+    "volume": 147970.0
    },
    "first_play": true,
    "game": "Northern Colorado @ Montana",
@@ -29177,7 +29261,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Colorado State",
    "side_label": "Colorado State +10.5 (+10.5)",
    "side_raw": 0,
@@ -29278,7 +29362,7 @@
     "outcome_id": "01a2c331-9796-7221-9000-ab72da552fd5"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Xavier",
    "side_label": "XAV -1.5 (1.5)",
    "side_raw": 0,
@@ -29325,7 +29409,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Xavier",
    "side_label": "Xavier",
    "side_raw": 0,
@@ -29372,7 +29456,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Wisconsin",
    "side_label": "Wisconsin -11.5 (-11.5)",
    "side_raw": 1,
@@ -29571,7 +29655,7 @@
     "outcome_id": "01a2c39e-f194-74b1-bfe3-c949d8c7f368"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Loyola Chicago",
    "side_label": "Loyola Chicago +4.5 (4.5)",
    "side_raw": 1,
@@ -29672,7 +29756,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Loyola Chicago",
    "side_label": "Loyola Chicago +4 (+4)",
    "side_raw": 1,
@@ -30259,8 +30343,8 @@
     "volume": 884.0
    },
    "ex_stats_close": {
-    "openInterest": 25198.0,
-    "volume": 25198.0
+    "openInterest": 30274.0,
+    "volume": 30274.0
    },
    "first_play": true,
    "game": "Western Kentucky @ Kennesaw State",
@@ -30328,7 +30412,7 @@
     "outcome_id": "01a2c42c-9e5c-71c0-bf25-ffc0b5c7738f"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 154.5 (154.5)",
    "side_raw": "OVER",
@@ -30734,7 +30818,7 @@
     "outcome_id": "01a2c3b3-6cc9-7510-81ab-30ee71a71683"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Wisconsin",
    "side_label": "WIS -11.5 (-11.5)",
    "side_raw": 1,
@@ -31251,7 +31335,7 @@
     "outcome_id": "01a2c3b3-6cc9-7510-81ab-3270df56da2e"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "Under 149.5 (149.5)",
    "side_raw": "UNDER",
@@ -31303,7 +31387,7 @@
     "outcome_id": "01a2c3a1-4c1d-7083-99a8-31598be697f1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Little Rock",
    "side_label": "LR -6.5 (-6.5)",
    "side_raw": 1,
@@ -31514,7 +31598,7 @@
     "outcome_id": "01a2c3a1-4c1d-7083-99a8-2f4adabf4dad"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 158.5 (158.5)",
    "side_raw": "OVER",
@@ -31561,7 +31645,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "South Florida",
    "side_label": "South Florida +4 (+4)",
    "side_raw": 0,
@@ -32128,7 +32212,7 @@
     "outcome_id": "01a2c39e-f194-74b1-bfe3-c949d8c7f368"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Loyola Chicago",
    "side_label": "Loyola Chicago +4.5 (4.5)",
    "side_raw": 1,
@@ -32259,8 +32343,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 21833.0,
-    "volume": 25873.0
+    "openInterest": 23074.0,
+    "volume": 31352.0
    },
    "first_play": true,
    "game": "Cal State Northridge @ Sacramento State",
@@ -32310,8 +32394,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 21833.0,
-    "volume": 25873.0
+    "openInterest": 23074.0,
+    "volume": 31352.0
    },
    "first_play": true,
    "game": "Cal State Northridge @ Sacramento State",
@@ -32385,7 +32469,7 @@
     "outcome_id": "01a2c3a1-4c1d-7083-99a8-300f277cc359"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 159.5 (159.5)",
    "side_raw": "OVER",
@@ -32696,7 +32780,7 @@
     "outcome_id": "01a2c356-7794-7000-8635-dc925d77d220"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "Under 158.5 (158.5)",
    "side_raw": "UNDER",
@@ -32748,7 +32832,7 @@
     "outcome_id": "01a2c356-7794-7000-8635-dc88ddc198fb"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 158.5 (158.5)",
    "side_raw": "OVER",
@@ -33368,7 +33452,7 @@
     "outcome_id": "01a2c39e-f161-7961-a069-1edb3137b429"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "Under 156.5 (156.5)",
    "side_raw": "UNDER",
@@ -33420,7 +33504,7 @@
     "outcome_id": "01a2c39e-f161-7961-a069-1ec5caa04a08"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 156.5 (156.5)",
    "side_raw": "OVER",
@@ -33831,7 +33915,7 @@
     "outcome_id": "01a2c331-b992-7a33-8733-914d4a6b51d3"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 146.5 (146.5)",
    "side_raw": "OVER",
@@ -34145,7 +34229,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Virginia Tech",
    "side_label": "Virginia Tech",
    "side_raw": 1,
@@ -34500,7 +34584,7 @@
     "outcome_id": "01a2c39c-004b-7de1-a61c-7a4dc29d31ae"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "VCU",
    "side_label": "VCU -5.5 (5.5)",
    "side_raw": 0,
@@ -34808,7 +34892,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "VCU",
    "side_label": "VCU -6 (-6)",
    "side_raw": 0,
@@ -34855,7 +34939,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "St. Bonaventure",
    "side_label": "St. Bonaventure +6 (+6)",
    "side_raw": 1,
@@ -35550,8 +35634,8 @@
    "best_price": 0.74,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.71,
-   "clv_cents": -3.0,
+   "close_price": 0.705,
+   "clv_cents": -3.5,
    "date": "2026-12-31",
    "dir": "DROP",
    "ex_stats": {
@@ -35703,8 +35787,8 @@
    "best_price": 0.6,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.61,
-   "clv_cents": 1.0,
+   "close_price": 0.605,
+   "clv_cents": 0.5,
    "date": "2026-12-31",
    "dir": "DROP",
    "ex_stats": {
@@ -35712,8 +35796,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 398102.0,
-    "volume": 408252.0
+    "openInterest": 409202.0,
+    "volume": 419352.0
    },
    "first_play": true,
    "game": "Arkansas State @ James Madison",
@@ -36068,7 +36152,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "over 141.5 (141.5)",
    "side_raw": "OVER",
@@ -36115,7 +36199,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "under 141.5 (141.5)",
    "side_raw": "UNDER",
@@ -36162,7 +36246,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Colorado State",
    "side_label": "Colorado State +10.5 (+10.5)",
    "side_raw": 0,
@@ -36209,7 +36293,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "over 146.5 (146.5)",
    "side_raw": "OVER",
@@ -36256,7 +36340,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "under 146.5 (146.5)",
    "side_raw": "UNDER",
@@ -36902,7 +36986,7 @@
     "outcome_id": "01a2c331-9796-7221-9000-ab72da552fd5"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Xavier",
    "side_label": "XAV -1.5 (1.5)",
    "side_raw": 0,
@@ -36954,7 +37038,7 @@
     "outcome_id": "01a2c331-b992-7a33-8733-90c6c4e3cc2d"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "Under 147.5 (147.5)",
    "side_raw": "UNDER",
@@ -37006,7 +37090,7 @@
     "outcome_id": "01a2c331-b992-7a33-8733-90b7ede0667b"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 147.5 (147.5)",
    "side_raw": "OVER",
@@ -37058,7 +37142,7 @@
     "outcome_id": "01a2c39c-004b-7de1-a61c-7c200d52270e"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "Under 146.5 (146.5)",
    "side_raw": "UNDER",
@@ -37110,7 +37194,7 @@
     "outcome_id": "01a2c39c-004b-7de1-a61c-7c198fb0e840"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 146.5 (146.5)",
    "side_raw": "OVER",
@@ -37162,7 +37246,7 @@
     "outcome_id": "01a2c39e-f161-7961-a069-2011396078e3"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "TLSA -3.5 (-3.5)",
    "side_label": "TLSA -3.5 (-3.5)",
    "side_raw": null,
@@ -37214,7 +37298,7 @@
     "outcome_id": "01a2c39e-f161-7961-a069-1f9b86944b52"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "Under 157.5 (157.5)",
    "side_raw": "UNDER",
@@ -37266,7 +37350,7 @@
     "outcome_id": "01a2c39e-f161-7961-a069-1f8e9a11beeb"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 157.5 (157.5)",
    "side_raw": "OVER",
@@ -37318,7 +37402,7 @@
     "outcome_id": "01a2c39e-f194-74b1-bfe3-c7c05fdf9aeb"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 140.5 (140.5)",
    "side_raw": "OVER",
@@ -37370,7 +37454,7 @@
     "outcome_id": "01a2c3b3-6cc9-7510-81ab-30571593564a"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 148.5 (148.5)",
    "side_raw": "OVER",
@@ -37422,7 +37506,7 @@
     "outcome_id": "01a2c39e-f194-74b1-bfe3-c95e27f5ca18"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "George Washington",
    "side_label": "GW -4.5 (4.5)",
    "side_raw": 0,
@@ -37474,7 +37558,7 @@
     "outcome_id": "01a2c42c-9e5c-71c0-bf25-ffda5706d312"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "Under 154.5 (154.5)",
    "side_raw": "UNDER",
@@ -39200,7 +39284,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Wisconsin",
    "side_label": "Wisconsin",
    "side_raw": 1,
@@ -39247,7 +39331,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "St. Bonaventure",
    "side_label": "St. Bonaventure",
    "side_raw": 1,
@@ -39438,7 +39522,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Louisville",
    "side_label": "Louisville -2 (-2)",
    "side_raw": 0,
@@ -39485,7 +39569,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Virginia Tech",
    "side_label": "Virginia Tech +2 (+2)",
    "side_raw": 1,
@@ -39729,7 +39813,7 @@
     "outcome_id": "01a2c331-b992-7a33-8733-917a6a0a7a6c"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 148.5 (148.5)",
    "side_raw": "OVER",
@@ -39780,7 +39864,7 @@
     "outcome_id": "01a2c39e-f194-74b1-bfe3-c7d51aa197da"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "Under 140.5 (140.5)",
    "side_raw": "UNDER",
@@ -39832,7 +39916,7 @@
     "outcome_id": "01a2c42c-9e5c-71c0-bf25-ffc0b5c7738f"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 154.5 (154.5)",
    "side_raw": "OVER",
@@ -40497,7 +40581,7 @@
     "outcome_id": "01a2c331-b992-7a33-8733-915578c22544"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "Under 146.5 (146.5)",
    "side_raw": "UNDER",
@@ -40702,7 +40786,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "over 140.5 (140.5)",
    "side_raw": "OVER",
@@ -40749,7 +40833,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "under 140.5 (140.5)",
    "side_raw": "UNDER",
@@ -40796,7 +40880,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "George Washington",
    "side_label": "George Washington -4 (-4)",
    "side_raw": 0,
@@ -40843,7 +40927,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Loyola Chicago",
    "side_label": "Loyola Chicago +4 (+4)",
    "side_raw": 1,
@@ -40890,7 +40974,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Xavier",
    "side_label": "Xavier -3 (-3)",
    "side_raw": 0,
@@ -41236,7 +41320,7 @@
     "outcome_id": "01a2c3a1-4c1d-7083-99a8-31679cc2be45"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Stetson",
    "side_label": "STET +6.5 (-6.5)",
    "side_raw": 0,
@@ -41288,7 +41372,7 @@
     "outcome_id": "01a2c3a1-4c1d-7083-99a8-30179678296d"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "Under 159.5 (159.5)",
    "side_raw": "UNDER",
@@ -42085,7 +42169,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Loyola Chicago",
    "side_label": "Loyola Chicago",
    "side_raw": 1,
@@ -42132,7 +42216,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Xavier",
    "side_label": "Xavier",
    "side_raw": 0,
@@ -42179,7 +42263,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Georgetown",
    "side_label": "Georgetown",
    "side_raw": 1,
@@ -42226,7 +42310,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "South Florida",
    "side_label": "South Florida",
    "side_raw": 0,
@@ -42607,7 +42691,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "over 148.5 (148.5)",
    "side_raw": "OVER",
@@ -42654,7 +42738,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "under 155.5 (155.5)",
    "side_raw": "UNDER",
@@ -42701,7 +42785,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Little Rock",
    "side_label": "Little Rock -9.5 (-9.5)",
    "side_raw": 1,
@@ -42748,7 +42832,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "over 158.5 (158.5)",
    "side_raw": "OVER",
@@ -43976,7 +44060,7 @@
     "outcome_id": "01a2c3b3-6cc9-7510-81ab-32670b966593"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 149.5 (149.5)",
    "side_raw": "OVER",
@@ -45222,7 +45306,7 @@
     "outcome_id": "01a2ba42-8964-7612-8dce-eda483c973ab"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Xavier",
    "side_label": "XAV (0)",
    "side_raw": 0,
@@ -45274,7 +45358,7 @@
     "outcome_id": "01a2ba42-8b1b-75c0-ba7f-db756ec6d702"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Louisville",
    "side_label": "LOU (0)",
    "side_raw": 0,
@@ -45326,7 +45410,7 @@
     "outcome_id": "01a2ba42-8b1b-75c0-ba7f-db65b0de2061"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Virginia Tech",
    "side_label": "VT (0)",
    "side_raw": 1,
@@ -46021,7 +46105,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "over 158.5 (158.5)",
    "side_raw": "OVER",
@@ -46068,7 +46152,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "under 158.5 (158.5)",
    "side_raw": "UNDER",
@@ -46115,7 +46199,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "over 149.5 (149.5)",
    "side_raw": "OVER",
@@ -47248,8 +47332,9 @@
     "kalshi_side": "no",
     "market_ticker": "KXNCAAMBSPREAD-26DEC30GWLCHI-GW4"
    },
-   "result": null,
-   "settle_tries": 5,
+   "result": "L",
+   "settle_tries": 6,
+   "settled_utc": "2026-12-31T03:50:37Z",
    "side": "Loyola Chicago",
    "side_label": "NOT George Washington wins by over 3.5 points",
    "side_raw": 1,
@@ -47259,7 +47344,7 @@
     "George Washington",
     "Loyola Chicago"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.71
   },
   {
@@ -47303,8 +47388,9 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNCAAMBSPREAD-26DEC30GWLCHI-GW4"
    },
-   "result": null,
-   "settle_tries": 5,
+   "result": "W",
+   "settle_tries": 6,
+   "settled_utc": "2026-12-31T03:50:37Z",
    "side": "George Washington",
    "side_label": "George Washington wins by over 3.5 points",
    "side_raw": 0,
@@ -47314,7 +47400,7 @@
     "George Washington",
     "Loyola Chicago"
    ],
-   "units_flat": null,
+   "units_flat": 0.79,
    "x": 2.17
   },
   {
@@ -47516,7 +47602,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Colorado State",
    "side_label": "Colorado State",
    "side_raw": 0,
@@ -47815,7 +47901,7 @@
     "outcome_id": "01a2ba42-88cc-7a82-9ca8-4ea434e49af5"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Colorado State",
    "side_label": "CSU (0)",
    "side_raw": 0,
@@ -47867,7 +47953,7 @@
     "outcome_id": "01a2ba42-8a02-70f1-98f0-6ca879b627cb"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "VCU",
    "side_label": "VCU (0)",
    "side_raw": 0,
@@ -48438,7 +48524,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "under 148.5 (148.5)",
    "side_raw": "UNDER",
@@ -48485,7 +48571,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "under 158.5 (158.5)",
    "side_raw": "UNDER",
@@ -48532,7 +48618,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Georgetown",
    "side_label": "Georgetown +3 (+3)",
    "side_raw": 1,
@@ -49993,8 +50079,9 @@
     "kalshi_side": "no",
     "market_ticker": "KXNCAAMBTOTAL-26DEC30GWLCHI-142"
    },
-   "result": null,
-   "settle_tries": 5,
+   "result": "L",
+   "settle_tries": 6,
+   "settled_utc": "2026-12-31T03:50:37Z",
    "side": "UNDER",
    "side_label": "NOT Over 141.5 points",
    "side_raw": "UNDER",
@@ -50004,7 +50091,7 @@
     "George Washington",
     "Loyola Chicago"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.31
   },
   {
@@ -50048,8 +50135,9 @@
     "kalshi_side": "yes",
     "market_ticker": "KXNCAAMBTOTAL-26DEC30GWLCHI-142"
    },
-   "result": null,
-   "settle_tries": 5,
+   "result": "W",
+   "settle_tries": 6,
+   "settled_utc": "2026-12-31T03:50:37Z",
    "side": "OVER",
    "side_label": "Over 141.5 points",
    "side_raw": "OVER",
@@ -50059,7 +50147,7 @@
     "George Washington",
     "Loyola Chicago"
    ],
-   "units_flat": null,
+   "units_flat": 0.83,
    "x": 2.37
   },
   {
@@ -51610,7 +51698,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "under 149.5 (149.5)",
    "side_raw": "UNDER",
@@ -51954,7 +52042,7 @@
     "outcome_id": "01a2c39e-f161-7961-a069-20e6dbfafa9e"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "South Florida",
    "side_label": "USF +2.5 (-2.5)",
    "side_raw": 0,
@@ -52005,7 +52093,7 @@
     "outcome_id": "01a2c3a1-4c1d-7083-99a8-3067293321a8"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 161.5 (161.5)",
    "side_raw": "OVER",
@@ -54131,7 +54219,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Stetson",
    "side_label": "Stetson +9.5 (+9.5)",
    "side_raw": 0,
@@ -56346,7 +56434,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Little Rock",
    "side_label": "Little Rock",
    "side_raw": 1,
@@ -56393,7 +56481,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Georgetown",
    "side_label": "Georgetown",
    "side_raw": 1,
@@ -56739,7 +56827,7 @@
     "outcome_id": "01a2ba42-8789-7d62-9f10-7c141a8867bd"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "TLSA (0)",
    "side_label": "TLSA (0)",
    "side_raw": null,
@@ -56886,7 +56974,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Stetson",
    "side_label": "Stetson +9.5 (+9.5)",
    "side_raw": 0,
@@ -57492,7 +57580,7 @@
     "outcome_id": "01a2c39c-004b-7de1-a61c-7a4dc29d31ae"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "VCU",
    "side_label": "VCU -5.5 (5.5)",
    "side_raw": 0,
@@ -57544,7 +57632,7 @@
     "outcome_id": "01a2c39c-004b-7de1-a61c-7a3c4c43dc54"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "SBON +5.5 (5.5)",
    "side_label": "SBON +5.5 (5.5)",
    "side_raw": null,
@@ -57916,7 +58004,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Louisville",
    "side_label": "Louisville",
    "side_raw": 0,
@@ -58058,7 +58146,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Little Rock",
    "side_label": "Little Rock -9.5 (-9.5)",
    "side_raw": 1,
@@ -59184,7 +59272,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "George Washington",
    "side_label": "George Washington",
    "side_raw": 0,
@@ -59329,7 +59417,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "under 144.5 (144.5)",
    "side_raw": "UNDER",
@@ -59430,7 +59518,7 @@
     "outcome_id": "01a2c3a1-4c1d-7083-99a8-30ae719449dc"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Stetson",
    "side_label": "STET +7.5 (-7.5)",
    "side_raw": 0,
@@ -59482,7 +59570,7 @@
     "outcome_id": "01a2c3a1-4c1d-7083-99a8-3097eca00f5f"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Little Rock",
    "side_label": "LR -7.5 (-7.5)",
    "side_raw": 1,
@@ -60410,7 +60498,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "under 153.5 (153.5)",
    "side_raw": "UNDER",
@@ -60457,7 +60545,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "over 144.5 (144.5)",
    "side_raw": "OVER",
@@ -61927,7 +62015,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Colorado State",
    "side_label": "Colorado State +11.5 (+11.5)",
    "side_raw": 0,
@@ -62175,7 +62263,7 @@
     "outcome_id": "01a2c39c-004b-7de1-a61c-7be2d7ad3934"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 145.5 (145.5)",
    "side_raw": "OVER",
@@ -62222,7 +62310,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Colorado State",
    "side_label": "Colorado State +11.5 (+11.5)",
    "side_raw": 0,
@@ -62269,7 +62357,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Wisconsin",
    "side_label": "Wisconsin -11.5 (-11.5)",
    "side_raw": 1,
@@ -62419,7 +62507,7 @@
     "outcome_id": "01a2c3b3-6cc9-7510-81ab-30ee71a71683"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Wisconsin",
    "side_label": "WIS -11.5 (-11.5)",
    "side_raw": 1,
@@ -62625,7 +62713,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "over 145.5 (145.5)",
    "side_raw": "OVER",
@@ -63300,7 +63388,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Colorado State",
    "side_label": "Colorado State",
    "side_raw": 0,
@@ -63494,7 +63582,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Colorado State",
    "side_label": "Colorado State +9.5 (+9.5)",
    "side_raw": 0,
@@ -63747,7 +63835,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "VCU",
    "side_label": "VCU",
    "side_raw": 0,
@@ -63992,7 +64080,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "over 145.5 (145.5)",
    "side_raw": "OVER",
@@ -64039,7 +64127,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "under 145.5 (145.5)",
    "side_raw": "UNDER",
@@ -64086,7 +64174,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Stetson",
    "side_label": "Stetson +7.5 (+7.5)",
    "side_raw": 0,
@@ -64133,7 +64221,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Little Rock",
    "side_label": "Little Rock -7.5 (-7.5)",
    "side_raw": 1,
@@ -66239,7 +66327,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "VCU",
    "side_label": "VCU",
    "side_raw": 0,
@@ -66286,7 +66374,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Stetson",
    "side_label": "Stetson",
    "side_raw": 0,
@@ -67353,7 +67441,7 @@
     "outcome_id": "01a2ba42-8825-72a3-9286-29ea68e1c6c2"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Loyola Chicago",
    "side_label": "Loyola Chicago (0)",
    "side_raw": 1,
@@ -67405,7 +67493,7 @@
     "outcome_id": "01a2ba42-8964-7612-8dce-ed9b1eefd419"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "GTWN (0)",
    "side_label": "GTWN (0)",
    "side_raw": null,
@@ -67457,7 +67545,7 @@
     "outcome_id": "01a2ba42-8a02-70f1-98f0-6c9193116f51"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "SBON (0)",
    "side_label": "SBON (0)",
    "side_raw": null,
@@ -67563,7 +67651,7 @@
     "outcome_id": "01a2c39c-004b-7de1-a61c-7bf7d7761177"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "Under 145.5 (145.5)",
    "side_raw": "UNDER",
@@ -67615,7 +67703,7 @@
     "outcome_id": "01a2c3a1-4c1d-7083-99a8-2fe0af320a01"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "Under 157.5 (157.5)",
    "side_raw": "UNDER",
@@ -68089,7 +68177,7 @@
     "outcome_id": "01a2c39e-f161-7961-a069-1f52e862bc1b"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 155.5 (155.5)",
    "side_raw": "OVER",
@@ -68347,7 +68435,7 @@
     "outcome_id": "01a2c358-93cf-7872-a026-ece016cca1b1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "Under 154.5 (154.5)",
    "side_raw": "UNDER",
@@ -68392,7 +68480,7 @@
     "outcome_id": "01a2c39e-f161-7961-a069-204b5819fcd3"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "TLSA -6.5 (-6.5)",
    "side_label": "TLSA -6.5 (-6.5)",
    "side_raw": null,
@@ -68443,7 +68531,7 @@
     "outcome_id": "01a2c3b3-6cc9-7510-81ab-30fbb21f9c2b"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Colorado State",
    "side_label": "CSU +11.5 (-11.5)",
    "side_raw": 0,
@@ -68704,7 +68792,7 @@
     "outcome_id": "01a2c37c-a5fc-7023-9626-fd416f6e55b5"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 143.5 (143.5)",
    "side_raw": "OVER",
@@ -69060,7 +69148,7 @@
     "outcome_id": "01a2ba42-8789-7d62-9f10-7c141a8867bd"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "TLSA (0)",
    "side_label": "TLSA (0)",
    "side_raw": null,
@@ -69366,7 +69454,7 @@
     "outcome_id": "01a2ba42-8825-72a3-9286-29fba824fd4d"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "George Washington",
    "side_label": "GW (0)",
    "side_raw": 0,
@@ -69986,7 +70074,7 @@
     "outcome_id": "01a2c3ea-5d93-7b53-9d8a-cd0c31018b64"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 138.5 (138.5)",
    "side_raw": "OVER",
@@ -70835,7 +70923,7 @@
     "outcome_id": "01a2c331-9796-7221-9000-a9e4e53c1018"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 162.5 (162.5)",
    "side_raw": "OVER",
@@ -71265,7 +71353,7 @@
     "outcome_id": "01a2c39e-f194-74b1-bfe3-c88f70541501"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 145.5 (145.5)",
    "side_raw": "OVER",
@@ -71479,7 +71567,7 @@
     "outcome_id": "01a2ba42-8789-7d62-9f10-7c2b3823a50b"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "South Florida",
    "side_label": "USF (0)",
    "side_raw": 0,
@@ -72152,7 +72240,7 @@
     "outcome_id": "01a2c331-b992-7a33-8733-9297bac44cd9"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Virginia Tech",
    "side_label": "VT +3.5 (3.5)",
    "side_raw": 1,
@@ -73167,7 +73255,7 @@
     "outcome_id": "01a2c39e-f194-74b1-bfe3-c9b0c0d13565"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "George Washington",
    "side_label": "GW -6.5 (6.5)",
    "side_raw": 0,
@@ -74902,7 +74990,7 @@
     "outcome_id": "01a2c331-9796-7221-9000-a9e4e53c1018"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 162.5 (162.5)",
    "side_raw": "OVER",
@@ -75386,7 +75474,7 @@
     "outcome_id": "01a2ba42-86ea-7c21-8c7e-6b17dfd3fcc3"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Little Rock",
    "side_label": "LR (0)",
    "side_raw": 1,
@@ -77307,7 +77395,7 @@
     "outcome_id": "01a2ba42-88cc-7a82-9ca8-4e9a50a95e5a"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Wisconsin",
    "side_label": "WIS (0)",
    "side_raw": 1,
@@ -77884,7 +77972,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 149,
+   "settle_tries": 150,
    "side": "UNDER",
    "side_label": "under 154.5 (154.5)",
    "side_raw": "UNDER",
@@ -78039,7 +78127,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 149,
+   "settle_tries": 150,
    "side": "OVER",
    "side_label": "over 154.5 (154.5)",
    "side_raw": "OVER",
@@ -78139,7 +78227,7 @@
     "outcome_id": "01a2bf68-549e-7bf0-8a5c-0fcf0261a52d"
    },
    "result": null,
-   "settle_tries": 149,
+   "settle_tries": 150,
    "side": "OVER",
    "side_label": "Over 155.5 (155.5)",
    "side_raw": "OVER",
@@ -78405,7 +78493,7 @@
     "outcome_id": "01a2ba42-8964-7612-8dce-ed9b1eefd419"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "GTWN (0)",
    "side_label": "GTWN (0)",
    "side_raw": null,
@@ -80079,7 +80167,7 @@
     "outcome_id": "01a2ba42-8964-7612-8dce-eda483c973ab"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Xavier",
    "side_label": "XAV (0)",
    "side_raw": 0,
@@ -88899,7 +88987,7 @@
     "outcome_id": "01a2bf5a-b9d2-7f31-b262-732d64c85606"
    },
    "result": null,
-   "settle_tries": 149,
+   "settle_tries": 150,
    "side": "Kansas",
    "side_label": "KU -37.5 (-37.5)",
    "side_raw": 1,
@@ -89113,7 +89201,7 @@
     "outcome_id": "01a2beb5-fdad-7790-b92f-bb068c844a9e"
    },
    "result": null,
-   "settle_tries": 167,
+   "settle_tries": 168,
    "side": "Bethune Cookman",
    "side_label": "BCU +22.5 (-22.5)",
    "side_raw": 0,
@@ -89165,7 +89253,7 @@
     "outcome_id": "01a2beb5-fdad-7790-b92f-bafc54f0cce8"
    },
    "result": null,
-   "settle_tries": 167,
+   "settle_tries": 168,
    "side": "Cincinnati",
    "side_label": "CIN -22.5 (-22.5)",
    "side_raw": 1,
@@ -90408,7 +90496,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 167,
+   "settle_tries": 168,
    "side": "Bethune Cookman",
    "side_label": "Bethune Cookman +22.5 (+22.5)",
    "side_raw": 0,
@@ -90455,7 +90543,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 167,
+   "settle_tries": 168,
    "side": "Cincinnati",
    "side_label": "Cincinnati -22.5 (-22.5)",
    "side_raw": 1,
@@ -92850,7 +92938,7 @@
     "outcome_id": "01a2ba42-86ea-7c21-8c7e-6b216e64194e"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Stetson",
    "side_label": "STET (0)",
    "side_raw": 0,
@@ -92902,7 +92990,7 @@
     "outcome_id": "01a2ba42-88cc-7a82-9ca8-4ea434e49af5"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Colorado State",
    "side_label": "CSU (0)",
    "side_raw": 0,
@@ -94485,7 +94573,7 @@
     "outcome_id": "01a2ba42-86ea-7c21-8c7e-6b17dfd3fcc3"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Little Rock",
    "side_label": "LR (0)",
    "side_raw": 1,
@@ -94537,7 +94625,7 @@
     "outcome_id": "01a2ba42-8789-7d62-9f10-7c2b3823a50b"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "South Florida",
    "side_label": "USF (0)",
    "side_raw": 0,
@@ -94589,7 +94677,7 @@
     "outcome_id": "01a2ba42-8825-72a3-9286-29fba824fd4d"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "George Washington",
    "side_label": "GW (0)",
    "side_raw": 0,
@@ -94641,7 +94729,7 @@
     "outcome_id": "01a2ba42-8825-72a3-9286-29ea68e1c6c2"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Loyola Chicago",
    "side_label": "Loyola Chicago (0)",
    "side_raw": 1,
@@ -94693,7 +94781,7 @@
     "outcome_id": "01a2ba42-88cc-7a82-9ca8-4e9a50a95e5a"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Wisconsin",
    "side_label": "WIS (0)",
    "side_raw": 1,
@@ -94745,7 +94833,7 @@
     "outcome_id": "01a2ba42-8a02-70f1-98f0-6ca879b627cb"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "VCU",
    "side_label": "VCU (0)",
    "side_raw": 0,
@@ -94797,7 +94885,7 @@
     "outcome_id": "01a2ba42-8a02-70f1-98f0-6c9193116f51"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "SBON (0)",
    "side_label": "SBON (0)",
    "side_raw": null,
@@ -98178,7 +98266,7 @@
     "outcome_id": "01a2beb5-fdad-7790-b92f-b9d71ca3fc1f"
    },
    "result": null,
-   "settle_tries": 167,
+   "settle_tries": 168,
    "side": "OVER",
    "side_label": "Over 148.5 (148.5)",
    "side_raw": "OVER",
@@ -99260,7 +99348,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 167,
+   "settle_tries": 168,
    "side": "Bethune Cookman",
    "side_label": "Bethune Cookman +24.5 (+24.5)",
    "side_raw": 0,
@@ -100241,7 +100329,7 @@
     "outcome_id": "01a2ba42-8b1b-75c0-ba7f-db65b0de2061"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Virginia Tech",
    "side_label": "VT (0)",
    "side_raw": 1,
@@ -100847,7 +100935,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 149,
+   "settle_tries": 150,
    "side": "UNDER",
    "side_label": "under 156.5 (156.5)",
    "side_raw": "UNDER",
@@ -101154,7 +101242,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 149,
+   "settle_tries": 150,
    "side": "OVER",
    "side_label": "over 157.5 (157.5)",
    "side_raw": "OVER",
@@ -101810,7 +101898,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 167,
+   "settle_tries": 168,
    "side": "OVER",
    "side_label": "over 146.5 (146.5)",
    "side_raw": "OVER",
@@ -102401,7 +102489,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 149,
+   "settle_tries": 150,
    "side": "OVER",
    "side_label": "over 156.5 (156.5)",
    "side_raw": "OVER",
@@ -103051,7 +103139,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 149,
+   "settle_tries": 150,
    "side": "OVER",
    "side_label": "over 156.5 (156.5)",
    "side_raw": "OVER",
@@ -103446,7 +103534,7 @@
     "outcome_id": "01a2bf68-549e-7bf0-8a5c-0f666571106f"
    },
    "result": null,
-   "settle_tries": 149,
+   "settle_tries": 150,
    "side": "OVER",
    "side_label": "Over 157.5 (157.5)",
    "side_raw": "OVER",
@@ -104242,7 +104330,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 149,
+   "settle_tries": 150,
    "side": "New Orleans",
    "side_label": "New Orleans +37.5 (+37.5)",
    "side_raw": 0,
@@ -104900,7 +104988,7 @@
     "outcome_id": "01a2beb5-fdad-7790-b92f-bacad4100614"
    },
    "result": null,
-   "settle_tries": 167,
+   "settle_tries": 168,
    "side": "Cincinnati",
    "side_label": "CIN -23.5 (-23.5)",
    "side_raw": 1,
@@ -105192,7 +105280,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 149,
+   "settle_tries": 150,
    "side": "UNDER",
    "side_label": "under 157.5 (157.5)",
    "side_raw": "UNDER",
@@ -105393,7 +105481,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 149,
+   "settle_tries": 150,
    "side": "New Orleans",
    "side_label": "New Orleans +37.5 (+37.5)",
    "side_raw": 0,
@@ -105440,7 +105528,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 149,
+   "settle_tries": 150,
    "side": "Kansas",
    "side_label": "Kansas -37.5 (-37.5)",
    "side_raw": 1,
@@ -105639,7 +105727,7 @@
     "outcome_id": "01a2bf5a-b9d2-7f31-b262-733b493e59f5"
    },
    "result": null,
-   "settle_tries": 149,
+   "settle_tries": 150,
    "side": "New Orleans",
    "side_label": "New Orleans +37.5 (-37.5)",
    "side_raw": 0,
@@ -106721,7 +106809,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 149,
+   "settle_tries": 150,
    "side": "Kansas",
    "side_label": "Kansas -37.5 (-37.5)",
    "side_raw": 1,
@@ -107214,7 +107302,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 167,
+   "settle_tries": 168,
    "side": "OVER",
    "side_label": "over 144.5 (144.5)",
    "side_raw": "OVER",
@@ -107516,7 +107604,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 167,
+   "settle_tries": 168,
    "side": "OVER",
    "side_label": "over 144.5 (144.5)",
    "side_raw": "OVER",
@@ -109055,7 +109143,7 @@
     "outcome_id": "01a2beb5-fdad-7790-b92f-bacad4100614"
    },
    "result": null,
-   "settle_tries": 167,
+   "settle_tries": 168,
    "side": "Cincinnati",
    "side_label": "CIN -23.5 (-23.5)",
    "side_raw": 1,
@@ -116846,7 +116934,7 @@
     "outcome_id": "01a2beb5-fdad-7790-b92f-bada676a6d13"
    },
    "result": null,
-   "settle_tries": 167,
+   "settle_tries": 168,
    "side": "Bethune Cookman",
    "side_label": "BCU +23.5 (-23.5)",
    "side_raw": 0,
@@ -125963,7 +126051,7 @@
     "outcome_id": "01a2beb5-fdad-7790-b92f-ba1afcf60ecc"
    },
    "result": null,
-   "settle_tries": 167,
+   "settle_tries": 168,
    "side": "UNDER",
    "side_label": "Under 149.5 (149.5)",
    "side_raw": "UNDER",
