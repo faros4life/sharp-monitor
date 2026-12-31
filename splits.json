@@ -33,15 +33,15 @@
    "kill_bar": "none",
    "status": "OPEN",
    "closed_utc": null,
-   "plays": 222,
-   "resulted": 216,
-   "W": 130,
+   "plays": 223,
+   "resulted": 217,
+   "W": 131,
    "L": 84,
    "P": 2,
-   "units": 26.5,
-   "u_per_play": 0.123,
-   "true_close_value_pct": -1.64,
-   "true_close_n": 214
+   "units": 27.35,
+   "u_per_play": 0.126,
+   "true_close_value_pct": -1.65,
+   "true_close_n": 215
   },
   {
    "id": "hr_routed",
@@ -139,14 +139,14 @@
    "status": "OPEN",
    "closed_utc": null,
    "plays": 367,
-   "resulted": 359,
-   "W": 181,
+   "resulted": 360,
+   "W": 182,
    "L": 174,
    "P": 4,
-   "units": -16.1,
-   "u_per_play": -0.045,
+   "units": -15.2,
+   "u_per_play": -0.042,
    "true_close_value_pct": -1.7,
-   "true_close_n": 354
+   "true_close_n": 355
   },
   {
    "id": "worse_125",
@@ -181,14 +181,14 @@
    "status": "OPEN",
    "closed_utc": null,
    "plays": 1654,
-   "resulted": 1537,
+   "resulted": 1539,
    "W": 818,
-   "L": 719,
+   "L": 721,
    "P": 0,
-   "units": -0.46,
-   "u_per_play": -0.0,
-   "true_close_value_pct": -1.18,
-   "true_close_n": 1507
+   "units": -2.46,
+   "u_per_play": -0.002,
+   "true_close_value_pct": -1.19,
+   "true_close_n": 1509
   },
   {
    "id": "fade_1224",
@@ -254,7 +254,7 @@
    "kill_bar": ">= 30 resulted at <= -0.1u/play -> CLOSED",
    "status": "OPEN",
    "closed_utc": null,
-   "plays": 62,
+   "plays": 63,
    "resulted": 62,
    "W": 33,
    "L": 29,
@@ -264,7 +264,7 @@
    "true_close_value_pct": -1.03,
    "true_close_n": 61,
    "all_history": {
-    "plays": 62,
+    "plays": 63,
     "resulted": 62,
     "W": 33,
     "L": 29,
@@ -798,16 +798,16 @@
   "status": "passed"
  },
  "gaps": {
-  "gaps": 29,
-  "per_day": 2.1,
-  "edge_pct_median": 0.74,
+  "gaps": 28,
+  "per_day": 2.0,
+  "edge_pct_median": 0.745,
   "edge_pct_p90": 1.94,
-  "size_est_median_upper_bound": 4101,
-  "seen_once_share": 0.72,
-  "lifetime_min_median": 0,
-  "lived_10min_plus": 5,
-  "with_200_both_legs_upper_bound": 27,
-  "scan_sec_median": 99
+  "size_est_median_upper_bound": 4348.5,
+  "seen_once_share": 0.75,
+  "lifetime_min_median": 0.0,
+  "lived_10min_plus": 4,
+  "with_200_both_legs_upper_bound": 26,
+  "scan_sec_median": 99.0
  },
  "untimed": {
   "ntfy_evening": 0,
@@ -816,5 +816,5 @@
   "liq_evening": 0
  },
  "resulted_rule": "resulted = result W, L or P with a unit value (pushes count as 0u); liquidity artifacts excluded; pending and ungraded plays do not count",
- "updated_utc": "2026-12-31T04:47:37Z"
+ "updated_utc": "2026-12-31T05:03:16Z"
 }
