@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""BEST PRICE FOR ONE TEAM'S SPREAD, ALTERNATE LINES INCLUDED (Dec 25, 2026; Peter: "Find me best odds for bengals at -7 or
+"""BEST PRICE FOR ONE TEAM'S SPREAD OR ONE GAME'S TOTAL, ALTERNATE LINES INCLUDED (Dec 25, 2026; Peter: "Find me best odds for bengals at -7 or
 better"). Manual only. Reads one game once (a few Odds API credits); places, stores and sends nothing. Public prices only.
-LQ_TEAM = part of the team name, LQ_SPORT = NFL/NBA/..., LQ_LINE = the worst line wanted (-7 also shows -6.5, -6 ...)."""
+LQ_TEAM = part of the team name, LQ_SPORT = NFL/NBA/..., LQ_LINE = the worst line wanted (-7 also shows -6.5, -6 ...);
+u139.5 / o139.5 = the game total (u139.5 also shows 140, 140.5 ...)."""
 import os
 import sys
 from datetime import datetime, timezone
@@ -30,7 +31,9 @@ def net(book, dec):
 
 
 def rows(ev, team, line, span=4.0):
-    """[(line, book, shown dec, net dec or None, last_update)] for the team at `line` or up to `span` points better."""
+    """[(line, book, shown dec, net dec or None, last_update)] for the team (or Over / Under) at `line` or up to `span` points
+    better: a higher number for a team or an Under, a lower one for an Over."""
+    lo, hi = (line - span, line) if team.lower() == "over" else (line, line + span)
     out = {}
     for bk in ev.get("bookmakers") or []:
         for m in bk.get("markets") or []:
@@ -39,13 +42,21 @@ def rows(ev, team, line, span=4.0):
                     continue
                 p, d = float(o["point"]), float(o["price"])
                 k = (p, bk["key"])
-                if line <= p <= line + span and (k not in out or d > out[k][2]):
+                if lo <= p <= hi and (k not in out or d > out[k][2]):
                     out[k] = (p, bk["key"], d, net(bk["key"], d), m.get("last_update"))
-    return sorted(out.values(), key=lambda r: (r[0], -(r[3] or r[2])))
+    return sorted(out.values(), key=lambda r: (-r[0] if team.lower() == "over" else r[0], -(r[3] or r[2])))
+
+
+def want(text):
+    """('Over' | 'Under' | None, number) from '-7', 'u139.5', 'o 47'."""
+    s = text.strip().lower()
+    side = {"o": "Over", "u": "Under"}.get(s[:1])
+    return side, float(s.lstrip("overund ") if side else s)
 
 
 def main():
-    team, sport, line = os.environ["LQ_TEAM"].strip(), toa.SPORT[os.environ["LQ_SPORT"].strip().upper()], float(os.environ["LQ_LINE"])
+    team, sport = os.environ["LQ_TEAM"].strip(), toa.SPORT[os.environ["LQ_SPORT"].strip().upper()]
+    side, line = want(os.environ["LQ_LINE"])
     now = datetime.now(timezone.utc)
     evs = [e for e in toa._get(f"/sports/{sport}/events", {}) if team.lower() in (e["home_team"] + e["away_team"]).lower()
            and toa._tp(e["commence_time"]) > now]
@@ -53,10 +64,10 @@ def main():
         print("QUOTE no upcoming game found")
         return 1
     e = min(evs, key=lambda x: x["commence_time"])
-    ev = toa._get(f"/sports/{sport}/events/{e['id']}/odds", {"bookmakers": BOOKS, "markets": "spreads,alternate_spreads", "oddsFormat": "decimal"})
+    ev = toa._get(f"/sports/{sport}/events/{e['id']}/odds", {"bookmakers": BOOKS, "markets": "totals,alternate_totals" if side else "spreads,alternate_spreads", "oddsFormat": "decimal"})
     print(f"QUOTE {e['away_team']} @ {e['home_team']} {e['commence_time']} read {now:%H:%M}Z; books {[b['key'] for b in ev.get('bookmakers') or []]}")
-    for p, b, d, n, t in rows(ev, team, line):
-        print(f"QUOTE {p:+g} {b} shown {am(d):+d} net {f'{am(n):+d}' if n else 'n/a'} updated {t}")
+    for p, b, d, n, t in rows(ev, side or team, line):
+        print(f"QUOTE {f'{side} {p:g}' if side else f'{p:+g}'} {b} shown {am(d):+d} net {f'{am(n):+d}' if n else 'n/a'} updated {t}")
     print(f"QUOTE credits {toa.METER['credits']}")
     return 0
 
