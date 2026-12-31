@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 31, 2:22 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 38.
+Updated Thu Dec 31, 2:28 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 38.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -18,7 +18,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 31 12:30AM | NBA | Los Angeles Clippers @ Cleveland Cavaliers | moneyline: CLE (0) | novig | $25k | -488 | ✅ kalshi |  | +0.5c | yes | pending |
 | Dec 31 12:30AM | NCAAF | Iowa vs Notre Dame | moneyline: Notre Dame | kalshi | $229k | -355 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Dec 31 12:23AM | NBA | Denver Nuggets @ Minnesota Timberwolves | moneyline: DEN (0) | novig | $33k | -122 |  | ✅ | +0.0c | yes | pending |
-| Dec 30 11:42PM | NBA | San Antonio Spurs @ Charlotte Hornets | moneyline: SAS (0) | novig | $26k | -344 | ✅ kalshi,prophetx |  | +0.5c | yes | pending |
+| Dec 30 11:42PM | NBA | San Antonio Spurs @ Charlotte Hornets | moneyline: SAS (0) | novig | $26k | -344 | ✅ kalshi,prophetx |  | +0.0c | yes | pending |
 | Dec 30 11:30PM | NBA | Milwaukee Bucks @ Atlanta Hawks | moneyline: ATL (0) | novig | $53k | -400 | ✅ kalshi |  | +0.5c | yes | pending |
 | Dec 30 11:26PM | NFL | Baltimore vs Cincinnati: Total Points | total: NOT Over 51.5 points | kalshi | $84k | -100 | ✅ prophetx |  | +0.0c | yes | pending |
 | Dec 30 11:26PM | NCAAF | Baylor vs Missouri | moneyline: Missouri | kalshi | $669k | -133 |  |  | +1.0c |  | pending |
