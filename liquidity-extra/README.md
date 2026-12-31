@@ -1,19 +1,19 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 31, 5:20 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 24.
+Updated Thu Dec 31, 5:30 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 23.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 902-476 (-19.00u flat) | rule met: 254-127
+**Record:** 903-476 (-18.54u flat) | rule met: 254-127
 
-**Fade (paper, betting against the print):** 476-902 (+8.08u flat, after fees)
+**Fade (paper, betting against the print):** 476-903 (+7.08u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 31 5:20PM | NCAAB | Northern Colorado vs Montana | moneyline: Montana | kalshi | $40k | -203 | ✅ novig,prophetx |  | +0.0c |  | pending |
+| Dec 31 5:20PM | NCAAB | Northern Colorado vs Montana | moneyline: Montana | kalshi | $40k | -203 | ✅ novig,prophetx |  | +0.0c | yes | pending |
 | Dec 31 12:50PM | NCAAB | Marquette vs Creighton | moneyline: Creighton | kalshi | $30k | -133 | ✅ novig,prophetx | ✅ | -2.0c | yes | pending |
 | Dec 31 9:30AM | NCAAB | Drexel @ William & Mary | moneyline: W&M | novig | $29k | -456 |  |  | +2.0c | yes | L |
-| Dec 31 5:20AM | NCAAB | West Georgia vs Lipscomb | moneyline: Lipscomb | kalshi | $35k | -223 |  |  | -3.0c |  | pending |
+| Dec 31 5:20AM | NCAAB | West Georgia vs Lipscomb | moneyline: Lipscomb | kalshi | $35k | -223 |  |  | -3.0c |  | W |
 | Dec 31 5:20AM | NCAAB | Utah Tech vs Idaho | moneyline: Idaho | kalshi | $26k | -245 |  |  | +0.0c |  | pending |
 | Dec 31 5:20AM | NCAAB | North Florida vs Abilene Christian | moneyline: Abilene Christian | kalshi | $26k | -245 |  |  | +2.0c |  | pending |
 | Dec 31 5:20AM | NCAAB | Southern Utah vs Eastern Washington | moneyline: Eastern Washington | kalshi | $27k | -223 |  |  | +0.0c |  | pending |
@@ -31,7 +31,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 31 1:20AM | NCAAB | North Carolina A&T vs Elon | moneyline: Elon | kalshi | $47k | -245 |  | ❌ | -1.0c | yes | L |
 | Dec 31 1:20AM | NCAAB | Arkansas St. vs James Madison | moneyline: James Madison | kalshi | $29k | -138 |  |  | -1.0c | yes | W |
 | Dec 30 11:30PM | NCAAB | Portland St. vs Montana St. | moneyline: Montana St. | kalshi | $37k | -285 |  |  | +1.0c | yes | pending |
-| Dec 30 11:30PM | NCAAB | UConn vs Butler | moneyline: UConn | kalshi | $51k | -355 |  |  | +2.0c | yes | pending |
+| Dec 30 11:30PM | NCAAB | UConn vs Butler | moneyline: UConn | kalshi | $51k | -355 |  |  | +3.0c | yes | pending |
 | Dec 30 11:30PM | NCAAB | Campbell vs UNC Wilmington | moneyline: UNC Wilmington | kalshi | $36k | -335 |  |  | -1.0c | yes | W |
 | Dec 30 9:30PM | NCAAB | Southern Miss vs Georgia St. | moneyline: Georgia St. | kalshi | $37k | -300 |  |  | -1.0c | yes | W |
 | Dec 30 9:20PM | NCAAB | Drexel vs William & Mary | moneyline: William & Mary | kalshi | $32k | -400 |  |  | +3.0c |  | W |
