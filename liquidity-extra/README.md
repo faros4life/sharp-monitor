@@ -1,19 +1,19 @@
 # Liquidity alerts (paper)
 
-Updated Wed Dec 30, 10:30 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 19.
+Updated Wed Dec 30, 10:40 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 18.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 906-482 (-19.06u flat) | rule met: 252-130
+**Record:** 907-482 (-18.77u flat) | rule met: 252-130
 
-**Fade (paper, betting against the print):** 482-906 (+8.86u flat, after fees)
+**Fade (paper, betting against the print):** 482-907 (+7.86u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 30 9:30PM | NCAAB | Southern Miss vs Georgia St. | moneyline: Georgia St. | kalshi | $37k | -300 |  |  | -1.0c | yes | pending |
 | Dec 30 9:20PM | NCAAB | Drexel vs William & Mary | moneyline: William & Mary | kalshi | $32k | -400 |  |  | +0.0c |  | pending |
 | Dec 30 8:40PM | NCAAB | IU Indy vs Northern Kentucky | moneyline: Northern Kentucky | kalshi | $58k | -525 |  |  | -47.0c | yes | pending |
-| Dec 30 8:40PM | NCAAB | George Washington vs Loyola Chicago | moneyline: George Washington | kalshi | $27k | -245 |  |  | -20.0c | yes | pending |
+| Dec 30 8:40PM | NCAAB | George Washington vs Loyola Chicago | moneyline: George Washington | kalshi | $27k | -245 |  |  | +23.0c | yes | pending |
 | Dec 30 8:20PM | NCAAB | UC San Diego vs Cal State Fullerton | moneyline: Cal State Fullerton | kalshi | $29k | -213 |  |  | +1.0c |  | pending |
 | Dec 30 7:50PM | NCAAB | IU Indy vs Northern Kentucky | moneyline: IU Indy | kalshi | $26k | -144 |  |  | +5.0c | yes | pending |
 | Dec 30 4:10PM | NCAAB | St. John's vs Providence | moneyline: St. John's | kalshi | $30k | -156 | ✅ prophetx |  | -1.0c |  | L |
@@ -31,7 +31,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 30 9:31AM | NCAAB | La Salle @ Dayton | moneyline: DAY (0) | novig | $31k | -525 | ✅ kalshi |  | -2.0c |  | W |
 | Dec 30 9:31AM | NCAAB | Richmond @ George Mason | moneyline: George Mason (0) | novig | $34k | -365 | ✅ kalshi,prophetx |  | +0.5c |  | W |
 | Dec 30 9:31AM | NCAAB | Boston University @ Loyola Maryland | moneyline: BU (0) | novig | $26k | -545 | ✅ kalshi |  | -2.5c |  | W |
-| Dec 30 9:31AM | NCAAB | Stetson vs Little Rock | moneyline: Little Rock | kalshi | $51k | -335 |  |  | -3.0c |  | pending |
+| Dec 30 9:31AM | NCAAB | Stetson vs Little Rock | moneyline: Little Rock | kalshi | $51k | -335 |  |  | -3.0c |  | W |
 | Dec 30 9:31AM | NCAAB | The Citadel vs UNC Greensboro | moneyline: UNC Greensboro | kalshi | $34k | -270 |  |  | +1.0c |  | W |
 | Dec 30 8:30AM | NCAAB | Tulane vs UAB | moneyline: UAB | kalshi | $27k | -186 |  |  | -3.0c | yes | L |
 | Dec 30 8:30AM | NCAAB | Richmond vs George Mason | moneyline: George Mason | kalshi | $30k | -355 | ✅ novig |  | +1.0c |  | W |
