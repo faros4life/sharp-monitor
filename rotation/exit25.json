@@ -1,5 +1,5 @@
 {
- "saved_utc": "2026-12-30T20:16:36Z",
+ "saved_utc": "2026-12-31T20:34:16Z",
  "rule": "skip a lane the day its last 25 known games are negative (registration Amendment R1)",
  "lanes": {
   "RESTING BIDS (reg 2) - resting legs that filled": {
@@ -19,32 +19,32 @@
   },
   "EXCHANGE MISPRICE (reg 18)": {
    "games": 25,
-   "roi_last25": 0.2363,
+   "roi_last25": 0.1907,
    "exit": false
   },
-  "SOLO (reg 26)": {
+  "SHARP ALERTS - NBA unders": {
    "games": 25,
-   "roi_last25": 0.0484,
+   "roi_last25": -0.0218,
+   "exit": true
+  },
+  "SHARP ALERTS - sent to phone": {
+   "games": 25,
+   "roi_last25": 0.2683,
+   "exit": false
+  },
+  "BM1 - ALL TRIGGERS (Hard Rock trigger price; bet, held or skipped)": {
+   "games": 25,
+   "roi_last25": 0.2333,
+   "exit": false
+  },
+  "STEAM (reg 6) - sharp alerts, all graded": {
+   "games": 25,
+   "roi_last25": 0.3504,
    "exit": false
   },
   "12K v1 NFL SIGNAL - ALL TRIGGERS (legacy print-price grade; not the live v3 strategy)": {
    "games": 25,
    "roi_last25": 0.0458,
-   "exit": false
-  },
-  "SHARP ALERTS - NBA unders": {
-   "games": 25,
-   "roi_last25": -0.1747,
-   "exit": true
-  },
-  "BM1 - ALL TRIGGERS (Hard Rock trigger price; bet, held or skipped)": {
-   "games": 25,
-   "roi_last25": 0.2714,
-   "exit": false
-  },
-  "STEAM (reg 6) - sharp alerts, all graded": {
-   "games": 25,
-   "roi_last25": 0.0488,
    "exit": false
   },
   "STEAM HR OVERS (paper class)": {
@@ -69,17 +69,12 @@
   },
   "CBB KALSHI UNDERDOGS": {
    "games": 25,
-   "roi_last25": 0.3114,
+   "roi_last25": 0.1666,
    "exit": false
   },
   "CBB KALSHI UNDERDOGS - all signals (48-game variant)": {
    "games": 25,
-   "roi_last25": 0.1639,
-   "exit": false
-  },
-  "SHARP ALERTS - sent to phone": {
-   "games": 25,
-   "roi_last25": 0.0492,
+   "roi_last25": 0.0178,
    "exit": false
   },
   "LIQ - NBA UNDER, Kalshi-triggered": {
@@ -89,18 +84,23 @@
   },
   "LIQ-BOT (reg 9) - NBA totals, 4h+ lead": {
    "games": 25,
-   "roi_last25": -0.1681,
+   "roi_last25": -0.1704,
    "exit": true
   },
   "LIQ-SMALL (reg 13) - NBA totals, $25-50k prints": {
    "games": 25,
-   "roi_last25": 0.0804,
-   "exit": false
+   "roi_last25": -0.0016,
+   "exit": true
   },
   "PULL_FADE (reg 25)": {
    "games": 25,
-   "roi_last25": -0.6757,
+   "roi_last25": -0.5936,
    "exit": true
+  },
+  "SOLO (reg 26)": {
+   "games": 25,
+   "roi_last25": 0.0484,
+   "exit": false
   },
   "BOARD V4 (reg 7) - LIVE since 17 Nov": {
    "games": 25,
@@ -138,9 +138,9 @@
    "exit": true
   },
   "DOG BAND (reg 12)": {
-   "games": 23,
-   "roi_last25": 0.013,
-   "exit": false
+   "games": 24,
+   "roi_last25": -0.0292,
+   "exit": true
   }
  }
 }
