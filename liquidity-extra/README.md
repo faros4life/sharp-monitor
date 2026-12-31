@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 31, 6:20 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 31.
+Updated Thu Dec 31, 6:30 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 31.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -18,7 +18,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 31 5:20AM | NCAAB | Florida Gulf Coast vs Central Arkansas | moneyline: Central Arkansas | kalshi | $41k | -285 |  |  | +0.0c |  | pending |
 | Dec 31 5:10AM | NCAAB | South Alabama vs Marshall | moneyline: Marshall | kalshi | $38k | -376 |  |  | +0.0c |  | pending |
 | Dec 31 5:10AM | NCAAB | UC Santa Barbara vs California Baptist | moneyline: UC Santa Barbara | kalshi | $29k | -426 |  |  | -1.0c |  | pending |
-| Dec 31 5:10AM | NCAAB | Cal State Bakersfield vs Utah Valley | moneyline: Utah Valley | kalshi | $26k | -233 |  |  | +0.0c |  | pending |
+| Dec 31 5:10AM | NCAAB | Cal State Bakersfield vs Utah Valley | moneyline: Utah Valley | kalshi | $26k | -233 |  |  | -1.0c |  | pending |
 | Dec 31 2:30AM | NCAAB | UC Irvine vs Long Beach St. | moneyline: UC Irvine | kalshi | $26k | -456 |  |  | +0.0c | yes | pending |
 | Dec 31 2:30AM | NCAAB | Tennessee St. vs Southern Indiana | moneyline: Tennessee St. | kalshi | $25k | -355 |  |  | +0.0c | yes | pending |
 | Dec 31 2:30AM | NCAAB | Monmouth vs Stony Brook | moneyline: Stony Brook | kalshi | $33k | -317 |  |  | +0.0c | yes | pending |
