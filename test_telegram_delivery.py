@@ -109,6 +109,9 @@ check("and the unconfirmed branch exits before reaching it",
 check("ntfy has its own one-time token, so a retry cannot duplicate it", 'tok + "n"' in nr)
 check("an unreadable claim store still sends the ntfy copy", "(not registry.enabled()) or bool(registry.claim_token" in nr)
 check("a failed ntfy push releases its token for the next pass", "registry.release_token(_nt)" in nr)
+# Jan 1 2027: a 'pending' claim goes stale after NOTIFY_STALE_MIN and is re-won, so a delivered copy left
+# pending re-sent every ~15 min while Telegram was OFF. Delivered must be promoted to 'reported'.
+check("a delivered ntfy copy is marked reported, not left pending", 'registry.mark_handled([_nt], "reported")' in nr)
 
 print("\n7. Repeated unchanged snapshots cannot spam the phone")
 check("the report token hashes status, filled qty and cost",

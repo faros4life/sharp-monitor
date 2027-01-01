@@ -9818,6 +9818,12 @@ def novig_reports():
                     if _send_ntfy and not push(head.title(), msg, mirror=False):
                         if registry.enabled():
                             registry.release_token(_nt)   # not delivered: let the next pass retry
+                    elif _send_ntfy and registry.enabled():
+                        # Jan 1 2027: a delivered copy must be marked 'reported'. Left 'pending', the claim went
+                        # stale after NOTIFY_STALE_MIN and was re-won, so while Telegram is OFF (the Telegram
+                        # leg never confirms, the main claim is dropped every pass) one NOVIG FILLED reached
+                        # ntfy every ~15 min - about 90 repeats in 24h.
+                        registry.mark_handled([_nt], "reported")
             except Exception as ex:
                 LOG.append(f"novig report ntfy copy failed: {str(ex)[:40]}")
             if not _tg_ok:
