@@ -70,7 +70,7 @@ NET = lambda pr, book: round(m.sm.net(pr, book)) if book == "novig" else pr     
 def al(bet="Under 220.5 (-111)", pr=-111, kind="tot", book="novig", game=G, sport="NBA", h=6, ago=2):
     return {"alert_utc": m.iso(NOW - timedelta(minutes=ago)), "start_utc": m.iso(NOW + timedelta(hours=h)), "game": game, "bet": bet, "sport": sport, "kind": kind,
             "book_key": book, "price": pr, "price_after_fee": NET(pr, book), "edge_pct": 4.0, "sent_to_phone": True, "pricing_bettable": True}
-EDGE = {"v": 0.04}; mp.pin_edge = lambda *a: EDGE["v"]
+EDGE = {"v": 0.04}; PIN = mp.pin_edge; mp.pin_edge = lambda *a: EDGE["v"] if EDGE.get("fair") is None else EDGE["fair"] / a[4] - 1
 REAL = m.json.load
 class Clock(datetime):
     @classmethod
@@ -112,7 +112,7 @@ ok("an order row is on file for Muse and the tracker", DB["reg"]["orders"][0]["s
 # 3 partial, rest, pull, re-post, end
 reset(); BOOK[220.5] = [(.525, 100)]; NOW = datetime.now(timezone.utc).replace(microsecond=0); a = al(); run([a]); later(5); run([a])
 ok("part fill told, bid still working, nothing doubled", len(SENT) == 1 and "FILLED $100" in MSG[1] and "still open" in MSG[1], MSG)
-BOOK[220.5] = []; end(); later(6); EDGE["v"] = .01; run([]); ok("edge under 2%: bid not put back", len(SENT) == 1 and P()[0]["state"] == "bidding", P())
+BOOK[220.5] = []; end(); later(6)
 EDGE["v"] = None; run([]); ok("Pinnacle unreadable: bid not put back", len(SENT) == 1)
 EDGE["v"] = .03; later(5); run([]); r2 = SENT[-1]; ok("edge back: only the balance is re-bid", len(SENT) == 2 and near(int(r2["qty"]) * .525 / 100, 150, 1.5), r2)
 tot = sum(int(x["qty"]) for x in SENT) * .525 / 100
@@ -205,6 +205,13 @@ rec = {"lead_bucket": "4-12h", "bet": "Under 220.5 (-111)", "pricing_venue": "no
        "start_utc": al()["start_utc"], "bot_lines": ["Size: x", "PLAY MANUAL - HARD ROCK has 220.5 (-110)"]}
 t = ee.push_text(rec); ok("bot on: the alert says wait, no manual line", "WAIT FOR THE BOT" in t and "PLAY MANUAL - HARD" not in t and "Do not bet it yet" in t, t)
 os.environ["EXEC_MISPRICE_LIVE"] = "off"; t = ee.push_text(rec); ok("bot off: the alert is what it was", "- PAPER" in t and "PLAY MANUAL - HARD" in t and t.endswith("the bot places nothing."), t)
+# Dec 31 (Peter: "Ok fix it. Make sure a bid gets placed"): Jets @ Flames, Over 6 at -118, Novig lists 5.5 only, 1.6% at 56.5%
+EDGE["v"] = .04; EDGE["fair"] = .5738; J = {"a": dict(al(), sport="NHL"), "mt": "total", "sd": "OVER"}
+ok("1.6% at 56.5% bids 56.0%, 2% or more bids the alert price, BM1 keeps its own rule", m.worth(J, 5.5, .565, None) == .56 and m.worth(J, 5.5, .56, None) == .56 and m.worth({**J, "a": dict(J["a"], src="BM1")}, 5.5, .565, None) == .565)
+os.environ["EXEC_MISPRICE_LIVE"] = "on"; EDGE["fair"] = .52; reset(); BOOK[220.5] = []; NOW = datetime.now(timezone.utc).replace(microsecond=0); run([al()])
+ok("a new play with the edge under 2%: the bid still goes up, lower, and he is told", len(SENT) == 1 and SENT[0]["price"] == "0.505" and "BOT HAS IT" in MSG[-1] and "50.5%" in MSG[-1], (SENT, MSG))
+reset(); BOOK[220.5] = [(.51, 5000)]; run([al()]); ok("an offer above the lowered price is not taken", len(SENT) == 1 and SENT[0]["price"] == "0.505", SENT)
+EDGE["fair"] = None
 # Dec 26 (Peter: "make it rest until 30 minutes before game starts or pin moves")
 os.environ["EXEC_MISPRICE_LIVE"] = "on"; EDGE["v"] = .04; reset(); BOOK[220.5] = []; NOW = datetime.now(timezone.utc).replace(microsecond=0); a = al(); run([a]); q = SENT[0]
 ok("the bid rests until 30 minutes before the start, not 10 minutes", near(int(q["ttl_ms"]), (6 * 60 - 30) * 60000, 120000) and q["tif"] == "GTT", q)
@@ -213,10 +220,12 @@ ok("80 minutes on, edge still there: the SAME bid is up - no re-post, no cancel,
 EDGE["v"] = .012; later(5); run([])
 row0 = DB["files"]["snapshot/novig_orders.json"]["orders"][0]
 ok("Pinnacle moves, edge under 2%: ONE cancel, for that order's own Novig id", len(CANC) == 1 and CANC[0] == {"order_id": row0["order_id"], "client_id": q["client_id"]} and len(row0["order_id"]) >= 16 or len(CANC) == 1 and CANC[0]["client_id"] == q["client_id"], CANC)
-ok("told once that the bid was pulled", sum("BOT PULLED THE BID" in x for x in MSG) == 1 and "under 2%" in MSG[-1], MSG)
-later(5); run([]); ok("cancel confirmed, edge still gone: nothing re-posted, nothing more said", len(SENT) == 1 and len(CANC) == 1 and len(MSG) == 2 and P()[0]["orders"][0].get("ended"), (len(SENT), CANC, MSG))
+ok("told once that the bid was pulled", sum("BOT PULLED THE BID" in x for x in MSG) == 1 and "goes back up at a lower price" in MSG[-1], MSG)
+EDGE["fair"] = .525; later(5); run([]); ok("cancel confirmed: re-bid lower, where the 2% is kept, full size, nothing more said", len(SENT) == 2 and SENT[1]["price"] == "0.510" and near(int(SENT[1]["qty"]) * .51 / 100, 250, 1.5) and len(CANC) == 1 and len(MSG) == 2 and P()[0]["orders"][0].get("ended"), (SENT, CANC, MSG))
 ok("the one-unit guard let the cancelled bid go", legs()[0].get("terminal_verified") is True, legs())
-EDGE["v"] = .03; later(5); run([]); ok("edge back: the bid goes up again, full size, resting to T-30", len(SENT) == 2 and SENT[1]["qty"] == SENT[0]["qty"] and int(SENT[1]["ttl_ms"]) > 3600000, SENT)
+EDGE["fair"] = .529; later(5); run([]); ok("half a point better: the bid is left alone", len(CANC) == 1 and len(SENT) == 2, (CANC, SENT))
+EDGE["fair"] = .545; later(5); run([]); later(5); run([]); ok("edge all the way back: raised to the alert's price, full size, resting to T-30, silently", len(CANC) == 2 and len(SENT) == 3 and SENT[2]["price"] == SENT[0]["price"] and SENT[2]["qty"] == SENT[0]["qty"] and int(SENT[2]["ttl_ms"]) > 3600000 and len(MSG) == 2, (SENT, CANC, MSG))
+EDGE["fair"] = None; CANC.pop()
 EDGE["v"] = None; later(5); run([]); ok("Pinnacle unreadable ONCE: the bid stays", len(CANC) == 1)
 later(5); run([]); ok("unreadable twice running: pulled", len(CANC) == 2, CANC)
 EDGE["v"] = .04; reset(cancel=False); BOOK[220.5] = []; a = al(); run([a]); EDGE["v"] = .0

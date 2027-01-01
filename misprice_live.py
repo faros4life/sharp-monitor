@@ -50,6 +50,7 @@ OUT, COPY = "registry/misprice_live.json", "muse_transfers/misprice_live.json"
 UNIT, MAX_PLAYS, DAILY_RISK, LOSS_PAUSE = ex.MISPRICE_UNIT, ex.MISPRICE_MAX_PLAYS, ex.MISPRICE_DAILY_RISK, -2500.0
 LOSS_SLACK = 25.0     # a full $250 play fills at $249-and-change (whole contracts), so ten straight losses read about -$2,499: that IS the -$2,500
 CAP_P, GRID, MIN_EDGE, STOP_MIN = 0.565, 0.005, 0.02, 30     # -130 = 56.52%: the highest grid price not worse than it
+RAISE, LOW_P = 0.01, 0.05     # a low bid moves up when a full point more keeps the 2%; no bid under 5%
 BID_MS, HOOK_MS, MIN_MS = 600000, 300000, 300000      # BID_MS only marks the resting order in plan(); work() sets its real life
 REST_MAX_MS, BLIND_PASSES, PULL_TELL = 86400000, 2, 4        # the home PC refuses a ttl over 24h; passes without Pinnacle before pulling; unconfirmed pulls before CHECK NOVIG
 MIN_USD, MIN_HOOK_USD = 5.0, 10.0
@@ -138,6 +139,15 @@ def alert_limit(a, p):
         if 1 / g >= 1 / p - ee.PRICE_TOL:
             return g
     return snap(p)
+
+
+def worth(play, line, p, screen):
+    """Dec 31 (Peter: "Ok fix it. Make sure a bid gets placed"): the highest grid price, never above `p`, that leaves a MISPRICE bid
+    its 2% at Pinnacle's price now. Before this only `p` itself was tried, so a 1.6% edge there meant no bid at all. BM1 keeps its
+    own rule, and an unreadable Pinnacle changes nothing here (the callers decide)."""
+    a = play["a"]
+    e = mp.pin_edge(a, play["mt"], play["sd"], line, p, screen) if src(a) != "BM1" else None
+    return p if e is None or e >= MIN_EDGE else snap((1 + e) * p / (1 + MIN_EDGE))
 
 
 def take_cap(a, p):
@@ -564,6 +574,8 @@ def pull(play, by, screen, now, force=None):
             else:
                 o["blind"] = 0
                 why = f"edge {100 * e:+.1f}%" if e < min_edge(play) else None
+                if not why and o.get("top") and worth(play, o["line"], o["top"], screen) >= o["p"] + RAISE - 1e-9:
+                    why = "raise"                       # a bid that went up low: Pinnacle is back, so it may pay more again
         if not why:
             if o.get("pulls") and not force:
                 o["pulls"] = 0                          # the edge came back before the cancel landed: leave the bid up
@@ -577,10 +589,10 @@ def pull(play, by, screen, now, force=None):
         res = book_live.novig_cancel(o["cid"], row["order_id"])
         o["pulls"], o["pull_utc"] = o.get("pulls", 0) + 1, o.get("pull_utc") or iso(now)
         play["events"] = ((play.get("events") or []) + [[iso(now), f"pull ({why}): {res.get('status')}"]])[-60:]
-        if o["pulls"] == 1 and not force and not play.get("told_pull"):
+        if o["pulls"] == 1 and not force and why != "raise" and not play.get("told_pull"):
             play["told_pull"] = True
-            tg(f"{tag(a)} BOT PULLED THE BID - {('Pinnacle moved against it' if src(a) == 'BM1' else 'Pinnacle moved, the edge is under 2% now') if why.startswith('edge') else why}\n{bet_at(a, o['line'])}\n{when(a)}\n"
-               "It bids again if the edge comes back. You do nothing.")
+            tg(f"{tag(a)} BOT PULLED THE BID - {('Pinnacle moved against it' if src(a) == 'BM1' else 'Pinnacle moved') if why.startswith('edge') else why}\n{bet_at(a, o['line'])}\n{when(a)}\n"
+               + ("It bids again if the edge comes back. You do nothing." if src(a) == "BM1" else "It goes back up at a lower price that still has the 2% edge. You do nothing."))
         if o["pulls"] == PULL_TELL and not o.get("told_stuck"):
             o["told_stuck"] = True
             tg(f"{tag(a)} CHECK NOVIG - the bot asked {PULL_TELL} times and the bid is still up\n{bet_at(a, o['line'])} at {pct(o['p'])}\n{when(a)}\n"
@@ -606,7 +618,9 @@ def work(store, play, novig, screen, positions, notes, now, venue_ok=True):
         play["state"], play["why"] = "filled", "full bet"
         return
     if left_ms < MIN_MS:
-        return close(play, "ended", "The last bid ended 30 minutes before the start." if play["orders"] else "The line never came up on Novig at our price.")
+        return close(play, "ended", "The last bid ended 30 minutes before the start." if play["orders"] else
+                     "No bid went up: Pinnacle could not be read." if "Pinnacle not readable" in str((play.get("events") or [""])[-1]) else
+                     "No bid went up: the edge was gone." if "no bid" in str((play.get("events") or [""])[-1]) else "Novig never listed this line.")
     refused = [o for o in play["orders"] if o.get("refused")]
     if len(refused) >= 3:
         return close(play, "ended", f"Your home PC refused three orders ({refused[-1]['refused'][:80]}). PLAY MANUAL if you still want it.")
@@ -644,13 +658,20 @@ def work(store, play, novig, screen, positions, notes, now, venue_ok=True):
         return
     ids = next((v for v in novig[1].values() if any(x.get("marketId") == seen[home[0]]["mid"] for x in v)), [])
     play["mids"] = sorted(set(play.get("mids") or []) | {x.get("marketId") for x in ids})
-    e = mp.pin_edge(a, play["mt"], play["sd"], home[0], home[1], screen)
+    e, top = mp.pin_edge(a, play["mt"], play["sd"], home[0], home[1], screen), home[1]
+    if src(a) != "BM1" and e is not None:
+        low = [(ln, worth(play, ln, p, screen), nm) for ln, p, nm in lims]
+        mine = next(p for ln, p, _ in low if ln == home[0])
+        if mine < top:
+            play["events"] = (play["events"] + [[iso(now), f"edge {100 * e:+.1f}% at {100 * top:.1f}%: bidding {100 * mine:.1f}%"]])[-60:]
+            e = (1 + e) * top / mine - 1 if mine >= LOW_P else e
+        lims = [x for x in low if x[1] >= LOW_P] if mine >= LOW_P else lims
     if (e is None and not first) or (e is not None and e < min_edge(play)):
         play["events"].append([iso(now), "no bid: " + ("Pinnacle not readable" if e is None else f"edge {100 * e:+.1f}%")])
         play["events"] = play["events"][-60:]
         if first and not play.get("told"):
             play["told"] = True
-            tg(f"{tag(a)} BOT IS WAITING - {'Pinnacle moved against it' if src(a) == 'BM1' else 'Pinnacle moved, the edge is under 2% now'}\n{a['bet'].split(' (')[0]}\n{when(a)}\nIt bids if the edge comes back. You do nothing.")
+            tg(f"{tag(a)} BOT IS WAITING - {'Pinnacle moved against it' if src(a) == 'BM1' else 'the edge is gone'}\n{a['bet'].split(' (')[0]}\n{when(a)}\nIt bids if the edge comes back. You do nothing.")
         return
     h = held(a, set(play["mids"]), positions, notes, sum(o.get("filled_qty") or 0 for o in play["orders"] if o.get("venue") != "prophetx"))
     if h:
@@ -673,6 +694,8 @@ def work(store, play, novig, screen, positions, notes, now, venue_ok=True):
                 orders[-1].update(p=p, count=count_for(left, p))
             if not orders:
                 return
+    if src(a) != "BM1" and orders[-1]["line"] == home[0] and dict((x[0], x[1]) for x in lims).get(home[0], top) < top:
+        orders[-1]["top"] = top                # below the alert's price only because of the edge: may be raised (pull)
     for o in orders:
         o["ms"] = int(min(left_ms, REST_MAX_MS)) if o["ms"] == BID_MS else int(min(o["ms"], left_ms))   # the bid rests to T-30; a hook take stays short
         why = send_order(store, play, o, datetime.now(timezone.utc))
