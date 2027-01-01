@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 31, 7:40 PM ET. This run: 0 new, 1 not confirmed, 0 pending. Open alerts: 16.
+Updated Thu Dec 31, 7:50 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 16.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 31 7:20PM | TENNIS | Burrage vs Day | moneyline: Day | kalshi | $147k | -567 |  |  | -4.0c |  | pending |
+| Dec 31 7:20PM | TENNIS | Burrage vs Day | moneyline: Day | kalshi | $147k | -567 |  |  | -5.0c |  | pending |
 | Dec 31 5:20PM | NCAAB | Northern Colorado vs Montana | moneyline: Montana | kalshi | $40k | -203 | ✅ novig,prophetx |  | +0.0c | yes | pending |
 | Dec 31 12:50PM | NCAAB | Marquette vs Creighton | moneyline: Creighton | kalshi | $30k | -133 | ✅ novig,prophetx | ✅ | -2.0c | yes | W |
 | Dec 31 9:30AM | NCAAB | Drexel @ William & Mary | moneyline: W&M | novig | $29k | -456 |  |  | +2.0c | yes | L |
