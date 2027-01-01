@@ -1,18 +1,18 @@
 # Liquidity alerts (paper)
 
-Updated Fri Jan 1, 9:00 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 12.
+Updated Fri Jan 1, 9:10 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 11.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 921-480 (-16.70u flat) | rule met: 256-127
+**Record:** 922-480 (-16.20u flat) | rule met: 256-127
 
-**Fade (paper, betting against the print):** 480-921 (-2.22u flat, after fees)
+**Fade (paper, betting against the print):** 480-922 (-3.22u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Jan 1 3:00AM | TENNIS | Fils vs Fery | moneyline: Fils | kalshi | $58k | -400 |  |  | +0.0c |  | pending |
 | Dec 31 11:38PM | TENNIS | Teichmann vs Kawa | moneyline: Teichmann | kalshi | $253k | -525 |  |  | -12.0c |  | W |
-| Dec 31 11:20PM | TENNIS | Timofeeva vs Kostovic | moneyline: Timofeeva | kalshi | $91k | -186 |  |  | +11.0c |  | pending |
+| Dec 31 11:20PM | TENNIS | Timofeeva vs Kostovic | moneyline: Timofeeva | kalshi | $91k | -186 |  |  | +11.0c |  | W |
 | Dec 31 10:50PM | TENNIS | Kokkinis vs Bronzetti | moneyline: Bronzetti | kalshi | $104k | -567 |  |  | +9.0c |  | W |
 | Dec 31 9:50PM | TENNIS | Wan vs Yaneva | moneyline: Yaneva | kalshi | $29k | -400 |  |  | +13.0c |  | W |
 | Dec 31 9:40PM | NCAAB | Iona vs Siena | moneyline: Siena | kalshi | $35k | -335 |  |  | +1.0c |  | pending |
