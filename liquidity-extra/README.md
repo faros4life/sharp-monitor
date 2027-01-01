@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Fri Jan 1, 1:40 PM ET. This run: 3 new, 1 not confirmed, 1 pending. Open alerts: 16.
+Updated Fri Jan 1, 1:50 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 17.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,9 +10,10 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Jan 1 1:40PM | NCAAB | Merrimack at Manhattan | moneyline: Merrimack | prophetx | $38k | -184 | ✅ kalshi,novig |  | +0.0c |  | pending |
-| Jan 1 1:40PM | NCAAB | Saint Peter's vs Quinnipiac: Spread | spread: Quinnipiac wins by over 3.5 points | kalshi | $35k | -113 |  |  | +0.0c |  | pending |
-| Jan 1 1:40PM | NCAAB | Saint Peter's vs Quinnipiac | moneyline: Quinnipiac | kalshi | $47k | -170 | ✅ novig,prophetx |  | +0.0c |  | pending |
+| Jan 1 1:50PM | NCAAB | UNC Asheville vs USC Upstate | moneyline: UNC Asheville | kalshi | $32k | -100 |  | ✅ | +0.0c |  | pending |
+| Jan 1 1:40PM | NCAAB | Merrimack at Manhattan | moneyline: Merrimack | prophetx | $38k | -184 | ✅ kalshi,novig |  | +0.2c |  | pending |
+| Jan 1 1:40PM | NCAAB | Saint Peter's vs Quinnipiac: Spread | spread: Quinnipiac wins by over 3.5 points | kalshi | $35k | -113 |  |  | +1.0c |  | pending |
+| Jan 1 1:40PM | NCAAB | Saint Peter's vs Quinnipiac | moneyline: Quinnipiac | kalshi | $47k | -170 | ✅ novig,prophetx |  | +1.0c |  | pending |
 | Jan 1 11:30AM | NCAAB | Niagara vs Sacred Heart | moneyline: Sacred Heart | kalshi | $52k | -223 | ✅ novig | ✅ | +2.0c |  | pending |
 | Jan 1 9:50AM | NCAAB | Charleston Southern vs Longwood | moneyline: Longwood | kalshi | $39k | -156 |  |  | +3.0c |  | pending |
 | Jan 1 3:00AM | TENNIS | Fils vs Fery | moneyline: Fils | kalshi | $58k | -400 |  |  | +1.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 19 6:40AM | NCAAB | Rice vs Denver | moneyline: Rice | kalshi | $27k | -104 |  |  | -1.0c |  | L |
 | Dec 19 4:20AM | NCAAB | Monmouth @ Pennsylvania | moneyline: PENN (0) | novig | $27k | -376 |  |  | -2.0c |  | W |
 | Dec 19 3:10AM | NCAAB | Virginia Tech vs UCF | moneyline: Virginia Tech | kalshi | $53k | -127 |  |  | +7.0c |  | W |
-| Dec 19 2:30AM | NCAAB | UNC Greensboro vs East Tennessee St. | moneyline: East Tennessee St. | kalshi | $28k | -400 |  |  | +0.0c |  | W |
