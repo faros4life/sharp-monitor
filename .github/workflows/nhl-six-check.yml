@@ -15,4 +15,4 @@ jobs:
       - run: pip install -q cryptography
       - env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-        run: python3 -u nhl_six_check.py
+        run: python3 -u nhl_six_check.py 5.5   # the snapshot just AFTER the alert (they are 5 minutes apart)
