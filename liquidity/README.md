@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Fri Jan 1, 2:03 AM ET. This run: 1 new, 0 not confirmed, 1 pending. Open alerts: 30.
+Updated Fri Jan 1, 2:10 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 31.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Jan 1 2:10AM | NCAAF | BYU vs Georgia: Spread | spread: NOT Georgia wins by over 17.5 points | kalshi | $83k | -100 |  |  | +0.0c |  | pending |
 | Jan 1 2:03AM | NCAAF | Texas @ Wake Forest | spread: TEX -3.5 (3.5) | novig | $34k | -100 | ✅ kalshi |  | +0.0c |  | pending |
 | Jan 1 12:26AM | NFL | Washington vs Jacksonville | moneyline: Jacksonville | kalshi | $141k | -285 | ✅ novig,prophetx |  | +0.0c | yes | pending |
 | Jan 1 12:10AM | NFL | Kansas City vs Los Angeles C | moneyline: Kansas City | kalshi | $243k | -355 | ✅ novig,prophetx |  | +0.0c | yes | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 29 1:47PM | NCAAF | East Carolina vs South Carolina: Spread | spread: South Carolina wins by over 14.5 points | kalshi | $117k | -104 | ✅ novig,prophetx |  | +0.0c | yes | L |
 | Dec 29 1:47PM | NBA | Chicago vs Atlanta | moneyline: Atlanta | kalshi | $102k | -194 | ✅ novig,prophetx | ✅ | +0.0c | yes | W |
 | Dec 29 1:42PM | NCAAF | East Carolina vs South Carolina: Total Points | total: NOT Over 48.5 points | kalshi | $28k | -108 | ✅ novig | ❌ | -1.0c | yes | L |
-| Dec 29 1:32PM | NBA | Milwaukee vs Oklahoma City: Spread | spread: NOT Oklahoma City wins by over 12.5 points | kalshi | $29k | -104 |  | ❌ | +2.0c | yes | W |
