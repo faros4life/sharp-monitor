@@ -220,6 +220,27 @@ BUSY["n"] = 99; reset(); BOOK[220.5] = []; NOW = datetime.now(timezone.utc).repl
 later(2); run([]); ok("busy three times: refused, he is told to play it, in plain words", not SENT and len(MSG) == 1 and "the safety record stayed busy" in MSG[0] and "PLAY MANUAL" in MSG[0] and P()[0]["state"] == "refused", MSG)
 BUSY["n"] = 0; later(2); run([]); ok("once refused it is never bet later: he may have it", not SENT and P()[0]["state"] == "refused")
 m.ex._unit_ledger_guard = G0
+# Jan 1, 2027 (Peter: "I want the bot to do it"): his retry button
+def press(t):
+    os.environ["MP_RETRY"] = t
+    try: run([])
+    finally: os.environ.pop("MP_RETRY")
+TEAM = al()["game"].split(" @ ")[1].split()[-1]
+press("nosuchteam"); ok("a name that matches nothing sends nothing and says so", not SENT and "NOTHING TO TRY AGAIN" in MSG[-1], MSG)
+press(TEAM.lower()); ok("his button: the refused play goes up as a bid, once", len(SENT) == 1 and P()[0]["state"] == "bidding" and len(P()) == 1, (SENT, MSG, P()))
+press(TEAM); ok("pressed again with the bid up: nothing more is sent", len(SENT) == 1 and "already has or had that play" in MSG[-1], MSG)
+def refused_play():
+    BUSY["n"] = 99; m.ex._unit_ledger_guard = _busy; reset(); BOOK[220.5] = []
+    global NOW
+    NOW = datetime.now(timezone.utc).replace(microsecond=0); run([al()])
+    for _ in range(2): later(2); run([])
+    m.ex._unit_ledger_guard = G0; assert P()[0]["state"] == "refused"
+refused_play(); mp0, m.MAX_PLAYS = m.MAX_PLAYS, 0; press(TEAM); ok("the daily limit still applies to the button", not SENT and "plays already today" in MSG[-1], MSG); m.MAX_PLAYS = mp0
+refused_play(); EDGE["fair"] = .52; press(TEAM); ok("the price rule still applies: the bid goes up lower, at 2%", len(SENT) == 1 and SENT[0]["price"] == "0.505", SENT); EDGE["fair"] = None
+refused_play(); W["positions"] = None; press(TEAM); ok("positions unreadable: the button sends nothing", not SENT, (SENT, MSG)); W["positions"] = []
+refused_play(); os.environ["EXEC_MISPRICE_LIVE"] = "off"; press(TEAM); ok("switched off: the button does nothing", not SENT); os.environ["EXEC_MISPRICE_LIVE"] = "on"
+import glob
+ok("no other workflow or script presses it", not [f for f in glob.glob(".github/workflows/*.yml") + glob.glob("*.py") + glob.glob("*.sh") if f not in ("misprice_live.py", ".github/workflows/misprice-live.yml") and ("MP_RETRY" in open(f).read() or "inputs[retry]" in open(f).read())])
 # Dec 31 (Peter: "Ok fix it. Make sure a bid gets placed"): Jets @ Flames, Over 6 at -118, Novig lists 5.5 only, 1.6% at 56.5%
 EDGE["v"] = .04; EDGE["fair"] = .5738; J = {"a": dict(al(), sport="NHL"), "mt": "total", "sd": "OVER"}
 ok("1.6% at 56.5% bids 56.0%, 2% or more bids the alert price, BM1 keeps its own rule", m.worth(J, 5.5, .565, None) == .56 and m.worth(J, 5.5, .56, None) == .56 and m.worth({**J, "a": dict(J["a"], src="BM1")}, 5.5, .565, None) == .565)

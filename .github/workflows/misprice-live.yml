@@ -11,6 +11,9 @@ on:
   workflow_dispatch:
     inputs:
       check: {required: false, type: string, default: "0"}   # "1" = readiness check: reads everything, sends nothing
+      # Jan 1, 2027 (Peter: "I want the bot to do it"): HIS button. A team name puts a play the bot gave up on back to work, under every
+      # normal limit and check. Real money: only Peter runs it - never Claude, never another workflow.
+      retry: {required: false, type: string, default: "", description: "Team name - try a refused play again (real money)"}
 concurrency:
   group: misprice-live
   cancel-in-progress: false      # never kill a pass that may be mid-order
@@ -62,4 +65,5 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           CHECK: ${{ inputs.check }}
+          MP_RETRY: ${{ inputs.retry }}
         run: python -u misprice_live.py $([ "$CHECK" = "1" ] && echo --check)

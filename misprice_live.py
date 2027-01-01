@@ -815,6 +815,23 @@ def new_signals(alerts, store, now):
     return out
 
 
+def retry_signal(store, team, now):
+    """Jan 1, 2027 (Peter: "I want the bot to do it"): HIS button (misprice-live.yml, input `retry` = a team). One play the bot refused,
+    with no order ever recorded and more than 30 minutes to the start, is handed back as a new signal: take_signal() and work() then judge
+    it again under every limit, hold and price rule. Anything else is left alone, and he is told why."""
+    team = team.strip().lower()
+    m = [(k, p) for k, p in store["plays"].items() if team and team in p["a"]["game"].lower()
+         and ee.ts(p["a"]["start_utc"]) - now > timedelta(minutes=STOP_MIN)]
+    ok = [(k, p) for k, p in m if p["state"] == "refused" and not p["orders"]]
+    if len(ok) != 1 or len(m) != 1:
+        tg(f"{TAG} NOTHING TO TRY AGAIN - " + ("more than one play matches that name" if len(m) > 1 else "the bot already has or had that play"
+                                               if m else "no upcoming play the bot gave up on matches that name") + ". Nothing was sent.")
+        return []
+    k, p = ok[0]
+    del store["plays"][k]
+    return [p["a"]]
+
+
 def take_signal(store, a, now, paused):
     """Open a play for a new signal, or refuse it with the reason. Returns the play."""
     a = {k: a.get(k) for k in KEEP}
@@ -958,6 +975,10 @@ def main():
         px_live.set_bot_orders(px_ids(store))   # the bot's ProphetX orders = this lane's own takes (none while EXEC_MISPRICE_PX is off)
         fresh = new_signals(alerts, store, now)
         fresh += bm1_split(bm1_fresh(store, now), now)[1] if BM1_ON else []
+        if (os.environ.get("MP_RETRY") or "").strip():
+            again = retry_signal(store, os.environ["MP_RETRY"], now)
+            print(f"misprice bot: Peter's retry button, {len(again)} play(s) handed back")
+            fresh += again
         for a in fresh:
             take_signal(store, a, now, paused)
         todo = [p for p in store["plays"].values() if p["state"] in OPEN]
