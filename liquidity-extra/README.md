@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Fri Jan 1, 4:10 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 14.
+Updated Fri Jan 1, 4:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 13.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 923-482 (-17.65u flat) | rule met: 257-127
+**Record:** 924-482 (-17.22u flat) | rule met: 258-127
 
-**Fade (paper, betting against the print):** 482-923 (-2.28u flat, after fees)
+**Fade (paper, betting against the print):** 482-924 (-3.28u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -14,7 +14,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Jan 1 1:40PM | NCAAB | Merrimack at Manhattan | moneyline: Merrimack | prophetx | $38k | -184 | ✅ kalshi,novig |  | +0.2c |  | pending |
 | Jan 1 1:40PM | NCAAB | Saint Peter's vs Quinnipiac: Spread | spread: Quinnipiac wins by over 3.5 points | kalshi | $35k | -113 |  |  | +1.0c |  | L |
 | Jan 1 1:40PM | NCAAB | Saint Peter's vs Quinnipiac | moneyline: Quinnipiac | kalshi | $47k | -170 | ✅ novig,prophetx |  | +1.0c |  | W |
-| Jan 1 11:30AM | NCAAB | Niagara vs Sacred Heart | moneyline: Sacred Heart | kalshi | $52k | -223 | ✅ novig | ✅ | +2.0c |  | pending |
+| Jan 1 11:30AM | NCAAB | Niagara vs Sacred Heart | moneyline: Sacred Heart | kalshi | $52k | -223 | ✅ novig | ✅ | +2.0c |  | W |
 | Jan 1 9:50AM | NCAAB | Charleston Southern vs Longwood | moneyline: Longwood | kalshi | $39k | -156 |  |  | +3.0c |  | pending |
 | Jan 1 3:00AM | TENNIS | Fils vs Fery | moneyline: Fils | kalshi | $58k | -400 |  |  | +1.0c |  | pending |
 | Dec 31 11:38PM | TENNIS | Teichmann vs Kawa | moneyline: Teichmann | kalshi | $253k | -525 |  |  | -12.0c |  | W |
