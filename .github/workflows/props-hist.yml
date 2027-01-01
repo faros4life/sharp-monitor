@@ -1,0 +1,32 @@
+name: props-hist
+# Jan 1, 2027: NBA player props vs Pinnacle, history test (props_hist.py). Manual only. No order code, no alert.
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {required: true, type: string, default: "probe"}
+      from: {required: false, type: string, default: "2026-10-20"}
+      to: {required: false, type: string, default: "2026-12-31"}
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q boto3 cryptography
+      - run: python3 -u props_hist.py
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          PH_MODE: ${{ inputs.mode }}
+          PH_FROM: ${{ inputs.from }}
+          PH_TO: ${{ inputs.to }}
