@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 31, 9:30 PM ET. This run: 1 new, 1 not confirmed, 2 pending. Open alerts: 16.
+Updated Thu Dec 31, 9:40 PM ET. This run: 2 new, 0 not confirmed, 2 pending. Open alerts: 18.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,8 +10,10 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 31 9:30PM | TENNIS | Sobolieva vs Noha Akugue | moneyline: Noha Akugue | kalshi | $140k | -223 |  |  | +0.0c |  | pending |
-| Dec 31 9:20PM | TENNIS | Kudermetova vs Sramkova | moneyline: Sramkova | kalshi | $77k | -285 |  |  | -6.0c |  | pending |
+| Dec 31 9:40PM | NCAAB | Iona vs Siena | moneyline: Siena | kalshi | $35k | -335 |  |  | +0.0c |  | pending |
+| Dec 31 9:40PM | NCAAB | Fairfield vs Rider | moneyline: Fairfield | kalshi | $30k | -426 |  |  | +0.0c |  | pending |
+| Dec 31 9:30PM | TENNIS | Sobolieva vs Noha Akugue | moneyline: Noha Akugue | kalshi | $140k | -223 |  |  | -21.0c |  | pending |
+| Dec 31 9:20PM | TENNIS | Kudermetova vs Sramkova | moneyline: Sramkova | kalshi | $77k | -285 |  |  | -10.0c |  | pending |
 | Dec 31 8:40PM | TENNIS | Burrage vs Day | moneyline: Burrage | kalshi | $146k | -156 |  |  | -53.0c | yes | pending |
 | Dec 31 7:20PM | TENNIS | Burrage vs Day | moneyline: Day | kalshi | $147k | -567 |  |  | +8.0c |  | pending |
 | Dec 31 5:20PM | NCAAB | Northern Colorado vs Montana | moneyline: Montana | kalshi | $40k | -203 | ✅ novig,prophetx |  | +0.0c | yes | W |
@@ -208,5 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 18 5:40PM | NCAAB | Rhode Island vs Northeastern | moneyline: Rhode Island | kalshi | $34k | -186 |  |  | -8.0c | yes | W |
 | Dec 18 5:20PM | NCAAB | Alabama State @ Air Force | moneyline: AFA (0) | novig | $25k | -456 |  |  | +2.5c | yes | L |
 | Dec 18 4:00PM | NCAAB | High Point @ LSU | moneyline: LSU (0) | novig | $30k | -308 | ✅ kalshi |  | +1.5c | yes | W |
-| Dec 18 4:00PM | NCAAB | Northern Iowa @ Southern Illinois | moneyline: Southern Illinois (0) | novig | $27k | -317 | ✅ kalshi |  | +0.0c | yes | W |
-| Dec 18 4:00PM | NCAAB | Missouri @ Indiana | moneyline: IU (0) | novig | $34k | -388 | ✅ kalshi | ❌ | +0.5c | yes | W |
