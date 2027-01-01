@@ -1,6 +1,96 @@
 {
  "moves": [
   {
+   "alerted_utc": "2027-01-01T04:30:23Z",
+   "bar": true,
+   "best_price": 0.5574,
+   "best_price_book": "kalshi",
+   "book": "kalshi",
+   "close_price": 0.54,
+   "clv_cents": 0.0,
+   "date": "2027-01-01",
+   "dir": "RAISE",
+   "ex_stats": {
+    "open_interest_fp": 295.57,
+    "volume_24h_fp": 0.0,
+    "volume_fp": 295.57
+   },
+   "first_play": false,
+   "game": "Gardner-Webb vs Winthrop: Point Total",
+   "key": "kalshi|{\"kalshi_side\": \"no\", \"market_ticker\": \"KXNCAAMBTOTAL-27JAN01WEBBWIN-158\"}",
+   "lead_min": 870,
+   "league": "NCAAB",
+   "league_x": 1.53,
+   "line": 157.5,
+   "market": "total",
+   "normal_4h": 5460,
+   "now": 23958,
+   "other_side_now": 16227,
+   "paper_only": true,
+   "price": 0.54,
+   "price_american": -117,
+   "ref": {
+    "kalshi_side": "no",
+    "market_ticker": "KXNCAAMBTOTAL-27JAN01WEBBWIN-158"
+   },
+   "result": null,
+   "side": "UNDER",
+   "side_label": "NOT Over 157.5 points",
+   "side_raw": "UNDER",
+   "start_utc": "2027-01-01T19:00:00Z",
+   "teams": [
+    "Gardner-Webb",
+    "Winthrop"
+   ],
+   "units_flat": null,
+   "x": 4.39
+  },
+  {
+   "alerted_utc": "2027-01-01T04:30:23Z",
+   "bar": false,
+   "best_price": 0.6816,
+   "best_price_book": "novig",
+   "book": "kalshi",
+   "close_price": 0.68,
+   "clv_cents": 0.0,
+   "date": "2027-01-01",
+   "dir": "RAISE",
+   "ex_stats": {
+    "open_interest_fp": 19.86,
+    "volume_24h_fp": 11.43,
+    "volume_fp": 19.86
+   },
+   "first_play": true,
+   "game": "Gardner-Webb vs Winthrop",
+   "key": "kalshi|KXNCAAMBGAME-27JAN01WEBBWIN|ml|1",
+   "lead_min": 870,
+   "league": "NCAAB",
+   "league_x": 1.01,
+   "line": null,
+   "market": "moneyline",
+   "normal_4h": 21414,
+   "now": 44161,
+   "other_side_now": 16280,
+   "paper_only": true,
+   "price": 0.68,
+   "price_american": -213,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-27JAN01WEBBWIN-WIN"
+   },
+   "result": null,
+   "side": "Winthrop",
+   "side_label": "Winthrop",
+   "side_raw": 1,
+   "start_utc": "2027-01-01T19:00:00Z",
+   "teams": [
+    "Gardner-Webb",
+    "Winthrop"
+   ],
+   "units_flat": null,
+   "x": 2.06
+  },
+  {
    "alerted_utc": "2027-01-01T04:20:31Z",
    "bar": false,
    "best_price": 0.5075,
@@ -14,6 +104,11 @@
     "open_interest_fp": 220.26999999999998,
     "volume_24h_fp": 118.49,
     "volume_fp": 220.26999999999998
+   },
+   "ex_stats_close": {
+    "open_interest_fp": 477.74,
+    "volume_24h_fp": 220.26999999999998,
+    "volume_fp": 477.74
    },
    "first_play": true,
    "game": "UNC Asheville vs USC Upstate",
@@ -121,6 +216,8 @@
    "other_side_now": 18521,
    "paper_only": true,
    "price": 0.7,
+   "price_after_15m": 0.6964,
+   "price_after_15m_book": "novig",
    "price_american": -233,
    "ref": {
     "kalshi_side": "yes",
@@ -131,6 +228,7 @@
    "side_label": "Longwood",
    "side_raw": 1,
    "start_utc": "2027-01-01T22:00:00Z",
+   "still_actionable": true,
    "teams": [
     "Charleston Southern",
     "Longwood"
@@ -296,8 +394,8 @@
    "best_price": 0.4893,
    "best_price_book": "prophetx",
    "book": "kalshi",
-   "close_price": 0.48,
-   "clv_cents": -1.0,
+   "close_price": 0.49,
+   "clv_cents": 0.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -306,9 +404,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 0.0,
+    "open_interest_fp": 295.57,
     "volume_24h_fp": 0.0,
-    "volume_fp": 0.0
+    "volume_fp": 295.57
    },
    "first_play": false,
    "game": "Gardner-Webb vs Winthrop: Point Total",
@@ -359,9 +457,9 @@
     "volume_fp": 135.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 142.58,
-    "volume_24h_fp": 135.0,
-    "volume_fp": 142.58
+    "open_interest_fp": 189.97,
+    "volume_24h_fp": 142.58,
+    "volume_fp": 189.97
    },
    "first_play": false,
    "game": "Saint Peter's vs Quinnipiac: Spread",
@@ -458,9 +556,9 @@
     "volume_fp": 118.49
    },
    "ex_stats_close": {
-    "open_interest_fp": 220.26999999999998,
-    "volume_24h_fp": 118.49,
-    "volume_fp": 220.26999999999998
+    "open_interest_fp": 477.74,
+    "volume_24h_fp": 220.26999999999998,
+    "volume_fp": 477.74
    },
    "first_play": true,
    "game": "UNC Asheville vs USC Upstate",
@@ -511,9 +609,9 @@
     "volume_fp": 1022.46
    },
    "ex_stats_close": {
-    "open_interest_fp": 645.0,
+    "open_interest_fp": 732.04,
     "volume_24h_fp": 1022.46,
-    "volume_fp": 1022.46
+    "volume_fp": 1167.04
    },
    "first_play": false,
    "game": "Fairfield vs Rider: Spread",
@@ -759,8 +857,8 @@
    "best_price": 0.5772,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.575,
-   "clv_cents": 0.0,
+   "close_price": 0.56,
+   "clv_cents": -1.5,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -873,9 +971,9 @@
     "volume_fp": 374.53
    },
    "ex_stats_close": {
-    "open_interest_fp": 409.68,
+    "open_interest_fp": 413.2,
     "volume_24h_fp": 410.68,
-    "volume_fp": 411.68
+    "volume_fp": 415.2
    },
    "first_play": false,
    "game": "Presbyterian vs Radford",
@@ -1209,8 +1307,8 @@
    "best_price": 0.6168,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.59,
-   "clv_cents": -1.0,
+   "close_price": 0.58,
+   "clv_cents": -2.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -1262,8 +1360,8 @@
    "best_price": 0.5517,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5192,
-   "clv_cents": -2.6,
+   "close_price": 0.5261,
+   "clv_cents": -1.9,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -1416,8 +1514,8 @@
     "volume": 83422.0
    },
    "ex_stats_close": {
-    "openInterest": 32784.0,
-    "volume": 85373.0
+    "openInterest": 32820.0,
+    "volume": 85571.0
    },
    "first_play": false,
    "game": "Fairfield @ Rider",
@@ -1509,8 +1607,8 @@
    "best_price": 0.5823,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.565,
-   "clv_cents": -1.0,
+   "close_price": 0.555,
+   "clv_cents": -2.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -1761,8 +1859,8 @@
    "best_price": 0.6168,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.58,
-   "clv_cents": -2.0,
+   "close_price": 0.6,
+   "clv_cents": 0.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -1877,9 +1975,9 @@
     "volume_fp": 369.84
    },
    "ex_stats_close": {
-    "open_interest_fp": 409.68,
+    "open_interest_fp": 413.2,
     "volume_24h_fp": 410.68,
-    "volume_fp": 411.68
+    "volume_fp": 415.2
    },
    "first_play": false,
    "game": "Presbyterian vs Radford",
@@ -2226,9 +2324,9 @@
     "volume_fp": 636.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 645.0,
+    "open_interest_fp": 732.04,
     "volume_24h_fp": 1022.46,
-    "volume_fp": 1022.46
+    "volume_fp": 1167.04
    },
    "first_play": false,
    "game": "Fairfield vs Rider: Spread",
@@ -2279,9 +2377,9 @@
     "volume_fp": 246.98
    },
    "ex_stats_close": {
-    "open_interest_fp": 395.21,
+    "open_interest_fp": 532.05,
     "volume_24h_fp": 420.21,
-    "volume_fp": 420.21
+    "volume_fp": 557.05
    },
    "first_play": false,
    "game": "Drake vs Murray St.: Spread",
@@ -2481,8 +2579,8 @@
    "best_price": 0.4975,
    "best_price_book": "novig",
    "book": "kalshi",
-   "close_price": 0.49,
-   "clv_cents": 0.0,
+   "close_price": 0.5,
+   "clv_cents": 1.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -2534,8 +2632,8 @@
    "best_price": 0.7824,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.79,
-   "clv_cents": 2.0,
+   "close_price": 0.78,
+   "clv_cents": 1.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -2544,9 +2642,9 @@
     "volume_fp": 350.11
    },
    "ex_stats_close": {
-    "open_interest_fp": 743.8,
+    "open_interest_fp": 752.05,
     "volume_24h_fp": 1682.8400000000001,
-    "volume_fp": 1682.8400000000001
+    "volume_fp": 1691.0900000000001
    },
    "first_play": false,
    "game": "Iona vs Siena",
@@ -2597,9 +2695,9 @@
     "volume_fp": 49.39
    },
    "ex_stats_close": {
-    "open_interest_fp": 54.35,
+    "open_interest_fp": 57.49,
     "volume_24h_fp": 54.35,
-    "volume_fp": 54.35
+    "volume_fp": 57.49
    },
    "first_play": false,
    "game": "Saint Peter's vs Quinnipiac",
@@ -2696,9 +2794,9 @@
     "volume_fp": 150.98
    },
    "ex_stats_close": {
-    "open_interest_fp": 395.21,
+    "open_interest_fp": 532.05,
     "volume_24h_fp": 420.21,
-    "volume_fp": 420.21
+    "volume_fp": 557.05
    },
    "first_play": false,
    "game": "Drake vs Murray St.: Spread",
@@ -2988,8 +3086,8 @@
    "best_price": 0.5112,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.4878,
-   "clv_cents": -1.7,
+   "close_price": 0.4854,
+   "clv_cents": -2.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -3085,8 +3183,8 @@
    "best_price": 0.5824,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5595,
-   "clv_cents": -1.7,
+   "close_price": 0.5556,
+   "clv_cents": -2.1,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -3562,8 +3660,8 @@
    "best_price": 0.5375,
    "best_price_book": "kalshi",
    "book": "prophetx",
-   "close_price": 0.5074,
-   "clv_cents": -2.5,
+   "close_price": 0.5025,
+   "clv_cents": -3.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -3797,8 +3895,8 @@
    "best_price": 0.5075,
    "best_price_book": "kalshi",
    "book": "prophetx",
-   "close_price": 0.5146,
-   "clv_cents": 1.2,
+   "close_price": 0.5192,
+   "clv_cents": 1.7,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -4053,8 +4151,8 @@
     "volume": 25800.0
    },
    "ex_stats_close": {
-    "openInterest": 32784.0,
-    "volume": 85373.0
+    "openInterest": 32820.0,
+    "volume": 85571.0
    },
    "first_play": false,
    "game": "Fairfield @ Rider",
@@ -4146,8 +4244,8 @@
    "best_price": 0.7824,
    "best_price_book": "kalshi",
    "book": "prophetx",
-   "close_price": 0.7826,
-   "clv_cents": -0.7,
+   "close_price": 0.7849,
+   "clv_cents": -0.5,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": null,
@@ -4902,9 +5000,9 @@
     "volume_fp": 135.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 142.58,
-    "volume_24h_fp": 135.0,
-    "volume_fp": 142.58
+    "open_interest_fp": 189.97,
+    "volume_24h_fp": 142.58,
+    "volume_fp": 189.97
    },
    "first_play": false,
    "game": "Saint Peter's vs Quinnipiac: Spread",
@@ -4954,8 +5052,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 69881.0,
-    "volume": 70448.0
+    "openInterest": 70681.0,
+    "volume": 71248.0
    },
    "first_play": true,
    "game": "Saint Peter's @ Quinnipiac",
@@ -5005,8 +5103,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 69881.0,
-    "volume": 70448.0
+    "openInterest": 70681.0,
+    "volume": 71248.0
    },
    "first_play": false,
    "game": "Saint Peter's @ Quinnipiac",
@@ -5200,8 +5298,8 @@
    "best_price": 0.3659,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.35,
-   "clv_cents": 0.0,
+   "close_price": 0.36,
+   "clv_cents": 1.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -5343,8 +5441,8 @@
    "best_price": 0.5375,
    "best_price_book": "kalshi",
    "book": "prophetx",
-   "close_price": 0.5074,
-   "clv_cents": -2.8,
+   "close_price": 0.5025,
+   "clv_cents": -3.2,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": null,
@@ -5475,8 +5573,8 @@
    "best_price": 0.6757,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.66,
-   "clv_cents": 0.0,
+   "close_price": 0.65,
+   "clv_cents": -1.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -5873,8 +5971,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 69881.0,
-    "volume": 70448.0
+    "openInterest": 70681.0,
+    "volume": 71248.0
    },
    "first_play": false,
    "game": "Saint Peter's @ Quinnipiac",
@@ -5959,8 +6057,8 @@
    "best_price": 0.232,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.07,
-   "clv_cents": -15.0,
+   "close_price": 0.04,
+   "clv_cents": -18.0,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -5969,9 +6067,9 @@
     "volume_fp": 731.24
    },
    "ex_stats_close": {
-    "open_interest_fp": 186073.55,
-    "volume_24h_fp": 192637.96,
-    "volume_fp": 207890.47
+    "open_interest_fp": 210627.62999999998,
+    "volume_24h_fp": 207982.48,
+    "volume_fp": 256864.76
    },
    "first_play": true,
    "game": "Wan vs Yaneva",
@@ -6862,8 +6960,8 @@
    "best_price": 0.7851,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.785,
-   "clv_cents": 0.5,
+   "close_price": 0.78,
+   "clv_cents": 0.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -7066,8 +7164,8 @@
    "best_price": 0.3761,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.35,
-   "clv_cents": -1.0,
+   "close_price": 0.36,
+   "clv_cents": 0.0,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": {
@@ -7355,7 +7453,7 @@
     "outcome_id": "01a2cc24-9444-7761-8fed-17cdc6393191"
    },
    "result": null,
-   "settle_tries": 1,
+   "settle_tries": 2,
    "side": "Storm Hunter",
    "side_label": "S. Hunter",
    "side_raw": 0,
@@ -7402,7 +7500,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UC Santa Barbara",
    "side_label": "UC Santa Barbara -9 (-9)",
    "side_raw": 0,
@@ -7449,7 +7547,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "California Baptist",
    "side_label": "California Baptist +9 (+9)",
    "side_raw": 1,
@@ -7502,7 +7600,7 @@
     "outcome_id": "01a2cc24-932a-7c02-a940-dfccb0ccaedc"
    },
    "result": null,
-   "settle_tries": 8,
+   "settle_tries": 9,
    "side": "Olivia Gadecki",
    "side_label": "O. Gadecki",
    "side_raw": 0,
@@ -7960,7 +8058,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UC Santa Barbara",
    "side_label": "UC Santa Barbara -9.5 (-9.5)",
    "side_raw": 0,
@@ -7986,6 +8084,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Tennessee State at Southern Indiana",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 149.5, \"px_event\": 1704883801, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 489,
    "league": "NCAAB",
@@ -8006,8 +8105,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T04:30:23Z",
    "side": "OVER",
    "side_label": "over 149.5 (149.5)",
    "side_raw": "OVER",
@@ -8017,7 +8117,7 @@
     "Tennessee State",
     "Southern Indiana"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 3.95
   },
   {
@@ -8033,6 +8133,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Tennessee State at Southern Indiana",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 149.5, \"px_event\": 1704883801, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 489,
    "league": "NCAAB",
@@ -8053,8 +8154,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T04:30:23Z",
    "side": "UNDER",
    "side_label": "under 149.5 (149.5)",
    "side_raw": "UNDER",
@@ -8064,7 +8166,7 @@
     "Tennessee State",
     "Southern Indiana"
    ],
-   "units_flat": null,
+   "units_flat": 0.91,
    "x": 3.28
   },
   {
@@ -8248,7 +8350,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "California Baptist",
    "side_label": "California Baptist +9.5 (+9.5)",
    "side_raw": 1,
@@ -8379,6 +8481,7 @@
    },
    "first_play": false,
    "game": "Tennessee State @ Southern Indiana",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8b1-b31d-7241-bb11-a8fdcd760803\", \"outcome_id\": \"01a2c8b1-b31d-7241-bb11-a91bd997283c\"}",
    "lead_min": 499,
    "league": "NCAAB",
@@ -8397,8 +8500,9 @@
     "market_id": "01a2c8b1-b31d-7241-bb11-a8fdcd760803",
     "outcome_id": "01a2c8b1-b31d-7241-bb11-a91bd997283c"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T04:30:23Z",
    "side": "UNDER",
    "side_label": "Under 149.5 (149.5)",
    "side_raw": "UNDER",
@@ -8408,7 +8512,7 @@
     "Tennessee State",
     "Southern Indiana"
    ],
-   "units_flat": null,
+   "units_flat": 0.91,
    "x": 2.01
   },
   {
@@ -8927,7 +9031,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "OVER",
    "side_label": "over 139.5 (139.5)",
    "side_raw": "OVER",
@@ -8974,7 +9078,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UNDER",
    "side_label": "under 139.5 (139.5)",
    "side_raw": "UNDER",
@@ -9000,6 +9104,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Tennessee State at Southern Indiana",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 8.5, \"px_event\": 1704883801, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 509,
    "league": "NCAAB",
@@ -9020,8 +9125,9 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T04:30:23Z",
    "side": "Tennessee State",
    "side_label": "Tennessee State -8.5 (-8.5)",
    "side_raw": 0,
@@ -9031,7 +9137,7 @@
     "Tennessee State",
     "Southern Indiana"
    ],
-   "units_flat": null,
+   "units_flat": 0.9,
    "x": 8.49
   },
   {
@@ -9417,7 +9523,7 @@
     "outcome_id": "01a2cc24-940b-7e00-8d68-90b451f37939"
    },
    "result": null,
-   "settle_tries": 1,
+   "settle_tries": 2,
    "side": "Katarzyna Kawa",
    "side_label": "K. Kawa",
    "side_raw": 0,
@@ -9548,6 +9654,7 @@
    },
    "first_play": false,
    "game": "Tennessee State @ Southern Indiana",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8b1-b31d-7241-bb11-a8fdcd760803\", \"outcome_id\": \"01a2c8b1-b31d-7241-bb11-a90c1580293d\"}",
    "lead_min": 520,
    "league": "NCAAB",
@@ -9566,8 +9673,9 @@
     "market_id": "01a2c8b1-b31d-7241-bb11-a8fdcd760803",
     "outcome_id": "01a2c8b1-b31d-7241-bb11-a90c1580293d"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T04:30:23Z",
    "side": "OVER",
    "side_label": "Over 149.5 (149.5)",
    "side_raw": "OVER",
@@ -9577,7 +9685,7 @@
     "Tennessee State",
     "Southern Indiana"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.49
   },
   {
@@ -9783,7 +9891,7 @@
     "outcome_id": "01a2cc24-9496-7351-a38b-2fe4b3f2752e"
    },
    "result": null,
-   "settle_tries": 1,
+   "settle_tries": 2,
    "side": "Teodora Kostovic",
    "side_label": "Kostovic",
    "side_raw": 0,
@@ -9835,7 +9943,7 @@
     "outcome_id": "01a2cc40-66d8-71e0-ab25-f6eb1650bc8d"
    },
    "result": null,
-   "settle_tries": 15,
+   "settle_tries": 16,
    "side": "Anastasia Zakharova 1st Qualifying Round",
    "side_label": "A. Zakharova",
    "side_raw": 1,
@@ -11075,7 +11183,7 @@
     "outcome_id": "01a2cc24-92f4-77c2-9434-8e685a2a76a7"
    },
    "result": null,
-   "settle_tries": 8,
+   "settle_tries": 9,
    "side": "Noma Noha Akugue",
    "side_label": "N. Noha Akugue",
    "side_raw": 0,
@@ -11128,7 +11236,7 @@
     "outcome_id": "01a2cc24-92f4-77c2-9434-8e5ff6bc96ba"
    },
    "result": null,
-   "settle_tries": 8,
+   "settle_tries": 9,
    "side": "Anastasiya Sobolieva 1st Qualifying Round",
    "side_label": "A. Sobolieva",
    "side_raw": 1,
@@ -11181,7 +11289,7 @@
     "outcome_id": "01a2cc24-9362-7ef2-bf8b-e7c47f9b576f"
    },
    "result": null,
-   "settle_tries": 8,
+   "settle_tries": 9,
    "side": "Tahlia Kokkinis 1st Qualifying Round",
    "side_label": "T. Kokkinis",
    "side_raw": 1,
@@ -11441,7 +11549,7 @@
     "outcome_id": "01a2cc24-940b-7e00-8d68-90a964ca9836"
    },
    "result": null,
-   "settle_tries": 1,
+   "settle_tries": 2,
    "side": "Jil Teichmann 1st Qualifying Round",
    "side_label": "J. Teichmann",
    "side_raw": 1,
@@ -11460,8 +11568,8 @@
    "best_price": 0.325,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.33,
-   "clv_cents": 0.5,
+   "close_price": 0.335,
+   "clv_cents": 1.0,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": {
@@ -11899,7 +12007,7 @@
     "outcome_id": "01a2cc24-9444-7761-8fed-17bd986e5f73"
    },
    "result": null,
-   "settle_tries": 1,
+   "settle_tries": 2,
    "side": "Shuai Zhang 1st Qualifying Round",
    "side_label": "S. Zhang",
    "side_raw": 1,
@@ -11952,7 +12060,7 @@
     "outcome_id": "01a2cc24-9496-7351-a38b-2fde9c2ec74a"
    },
    "result": null,
-   "settle_tries": 1,
+   "settle_tries": 2,
    "side": "Maria Timofeeva 1st Qualifying Round",
    "side_label": "M. Timofeeva",
    "side_raw": 1,
@@ -12005,7 +12113,7 @@
     "outcome_id": "01a2cc24-932a-7c02-a940-dfb900a58fb7"
    },
    "result": null,
-   "settle_tries": 8,
+   "settle_tries": 9,
    "side": "Oleksandra Oliynykova 1st Qualifying Round",
    "side_label": "O. Oliynykova",
    "side_raw": 1,
@@ -12058,7 +12166,7 @@
     "outcome_id": "01a2cc24-939f-78f0-8e78-99143d68e835"
    },
    "result": null,
-   "settle_tries": 8,
+   "settle_tries": 9,
    "side": "Rebecca Sramkova",
    "side_label": "R. Sramkova",
    "side_raw": 0,
@@ -12111,7 +12219,7 @@
     "outcome_id": "01a2cc24-939f-78f0-8e78-9905ff3faaac"
    },
    "result": null,
-   "settle_tries": 8,
+   "settle_tries": 9,
    "side": "Polina Kudermetova 1st Qualifying Round",
    "side_label": "P. Kudermetova",
    "side_raw": 1,
@@ -12163,7 +12271,7 @@
     "outcome_id": "01a2cc24-91e0-7392-82bd-de3c1a1d47f1"
    },
    "result": null,
-   "settle_tries": 15,
+   "settle_tries": 16,
    "side": "Kayla Day",
    "side_label": "K. Day",
    "side_raw": 0,
@@ -12377,7 +12485,7 @@
     "outcome_id": "01a2cc24-9270-7452-b95d-4dc17dd39c77"
    },
    "result": null,
-   "settle_tries": 15,
+   "settle_tries": 16,
    "side": "Maddison Inglis",
    "side_label": "M. Inglis",
    "side_raw": 0,
@@ -12429,7 +12537,7 @@
     "outcome_id": "01a2cc24-9270-7452-b95d-4db81e9b983f"
    },
    "result": null,
-   "settle_tries": 15,
+   "settle_tries": 16,
    "side": "Aliaksandra Sasnovich 1st Qualifying Round",
    "side_label": "A. Sasnovich",
    "side_raw": 1,
@@ -12797,7 +12905,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Utah Tech",
    "side_label": "Utah Tech",
    "side_raw": 0,
@@ -12823,6 +12931,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Tennessee State at Southern Indiana",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704883801, \"px_market\": 219, \"side\": \"1\"}",
    "lead_min": 579,
    "league": "NCAAB",
@@ -12843,8 +12952,9 @@
     "px_market": 219,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T04:30:23Z",
    "side": "Southern Indiana",
    "side_label": "Southern Indiana",
    "side_raw": 1,
@@ -12854,7 +12964,7 @@
     "Tennessee State",
     "Southern Indiana"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 3.46
   },
   {
@@ -13043,7 +13153,7 @@
     "outcome_id": "01a2c8b3-515f-7123-8678-212ca1d0beb7"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UNDER",
    "side_label": "Under 154.5 (154.5)",
    "side_raw": "UNDER",
@@ -13095,7 +13205,7 @@
     "outcome_id": "01a2c8b3-515f-7123-8678-211a2f7e9930"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "OVER",
    "side_label": "Over 154.5 (154.5)",
    "side_raw": "OVER",
@@ -14990,7 +15100,7 @@
     "outcome_id": "01a2c8b4-2160-7af0-91d8-4217359a0882"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "California Baptist",
    "side_label": "California Baptist +9.5 (9.5)",
    "side_raw": 1,
@@ -15666,7 +15776,7 @@
     "market_ticker": "KXWTAMATCH-26DEC31TIMKOS-KOS"
    },
    "result": null,
-   "settle_tries": 1,
+   "settle_tries": 2,
    "side": "Kostovic",
    "side_label": "Kostovic",
    "side_raw": 1,
@@ -16287,7 +16397,7 @@
     "market_ticker": "KXWTAMATCH-26DEC31TEIKAW-KAW"
    },
    "result": null,
-   "settle_tries": 1,
+   "settle_tries": 2,
    "side": "Kawa",
    "side_label": "Kawa",
    "side_raw": 1,
@@ -16397,8 +16507,9 @@
     "kalshi_side": "yes",
     "market_ticker": "KXWTAMATCH-26DEC31KOKBRO-KOK"
    },
-   "result": null,
-   "settle_tries": 8,
+   "result": "L",
+   "settle_tries": 9,
+   "settled_utc": "2027-01-01T04:30:23Z",
    "side": "Kokkinis",
    "side_label": "Kokkinis",
    "side_raw": 0,
@@ -16408,7 +16519,7 @@
     "Kokkinis",
     "Bronzetti"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.02
   },
   {
@@ -16634,6 +16745,7 @@
    "ex_stats": null,
    "first_play": true,
    "game": "Tennessee State at Southern Indiana",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 149.5, \"px_event\": 1704883801, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 669,
    "league": "NCAAB",
@@ -16654,8 +16766,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T04:30:23Z",
    "side": "OVER",
    "side_label": "over 149.5 (149.5)",
    "side_raw": "OVER",
@@ -16665,7 +16778,7 @@
     "Tennessee State",
     "Southern Indiana"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.49
   },
   {
@@ -16756,7 +16869,7 @@
     "outcome_id": "01a2c8b3-515f-7123-8678-21ee144d6a61"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UNDER",
    "side_label": "Under 155.5 (155.5)",
    "side_raw": "UNDER",
@@ -19312,6 +19425,7 @@
    "best_price": 0.8303,
    "best_price_book": "kalshi",
    "book": "kalshi",
+   "close_frozen": true,
    "close_price": 0.93,
    "clv_cents": 11.0,
    "date": "2026-12-31",
@@ -20859,7 +20973,7 @@
     "outcome_id": "01a2c8b4-2160-7af0-91d8-41668d0e18c0"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UCSB -8.5 (8.5)",
    "side_label": "UCSB -8.5 (8.5)",
    "side_raw": null,
@@ -21649,7 +21763,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Idaho",
    "side_label": "Idaho",
    "side_raw": 1,
@@ -21675,6 +21789,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Tennessee State at Southern Indiana",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704883801, \"px_market\": 219, \"side\": \"0\"}",
    "lead_min": 739,
    "league": "NCAAB",
@@ -21695,8 +21810,9 @@
     "px_market": 219,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T04:30:23Z",
    "side": "Tennessee State",
    "side_label": "Tennessee State",
    "side_raw": 0,
@@ -21706,7 +21822,7 @@
     "Tennessee State",
     "Southern Indiana"
    ],
-   "units_flat": null,
+   "units_flat": 0.28,
    "x": 3.13
   },
   {
@@ -24149,8 +24265,8 @@
    "best_price": 0.6365,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.63,
-   "clv_cents": 1.0,
+   "close_price": 0.78,
+   "clv_cents": 16.0,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -24159,9 +24275,9 @@
     "volume_fp": 2.92
    },
    "ex_stats_close": {
-    "open_interest_fp": 14396.86,
-    "volume_24h_fp": 13032.86,
-    "volume_fp": 14561.8
+    "open_interest_fp": 25967.96,
+    "volume_24h_fp": 14561.8,
+    "volume_fp": 33677.19
    },
    "first_play": true,
    "game": "Teichmann vs Kawa",
@@ -25335,7 +25451,7 @@
     "outcome_id": "01a2c8b4-2160-7af0-91d8-4226b45d7de5"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UCSB -9.5 (9.5)",
    "side_label": "UCSB -9.5 (9.5)",
    "side_raw": null,
@@ -25387,7 +25503,7 @@
     "outcome_id": "01a2c8b4-2160-7af0-91d8-4217359a0882"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "California Baptist",
    "side_label": "California Baptist +9.5 (9.5)",
    "side_raw": 1,
@@ -25439,7 +25555,7 @@
     "outcome_id": "01a2c8b4-2160-7af0-91d8-43adc9285093"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UNDER",
    "side_label": "Under 142.5 (142.5)",
    "side_raw": "UNDER",
@@ -27677,8 +27793,8 @@
    "best_price": 0.325,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.33,
-   "clv_cents": 0.5,
+   "close_price": 0.335,
+   "clv_cents": 1.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -28105,9 +28221,9 @@
     "volume_fp": 2143.73
    },
    "ex_stats_close": {
-    "open_interest_fp": 18524.809999999998,
-    "volume_24h_fp": 18586.56,
-    "volume_fp": 19304.43
+    "open_interest_fp": 18525.690000000002,
+    "volume_24h_fp": 18624.7,
+    "volume_fp": 19305.31
    },
    "first_play": true,
    "game": "Chwalinska vs Bencic",
@@ -29047,8 +29163,8 @@
    "best_price": 0.705,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.65,
-   "clv_cents": -4.0,
+   "close_price": 0.52,
+   "clv_cents": -17.0,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -29057,9 +29173,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 12859.560000000001,
-    "volume_24h_fp": 3903.62,
-    "volume_fp": 21081.0
+    "open_interest_fp": 56103.759999999995,
+    "volume_24h_fp": 21093.29,
+    "volume_fp": 77612.1
    },
    "first_play": true,
    "game": "Timofeeva vs Kostovic",
@@ -29430,9 +29546,9 @@
     "volume_fp": 2143.44
    },
    "ex_stats_close": {
-    "open_interest_fp": 18524.809999999998,
-    "volume_24h_fp": 18586.56,
-    "volume_fp": 19304.43
+    "open_interest_fp": 18525.690000000002,
+    "volume_24h_fp": 18624.7,
+    "volume_fp": 19305.31
    },
    "first_play": true,
    "game": "Chwalinska vs Bencic",
@@ -29877,7 +29993,7 @@
     "outcome_id": "01a2c8b4-2160-7af0-91d8-439f403923e1"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "OVER",
    "side_label": "Over 142.5 (142.5)",
    "side_raw": "OVER",
@@ -30005,8 +30121,8 @@
    "best_price": 0.7147,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.7,
-   "clv_cents": 0.0,
+   "close_price": 0.71,
+   "clv_cents": 1.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -30015,9 +30131,9 @@
     "volume_fp": 480.21
    },
    "ex_stats_close": {
-    "open_interest_fp": 3857.7400000000002,
+    "open_interest_fp": 3861.95,
     "volume_24h_fp": 4200.3,
-    "volume_fp": 4335.719999999999
+    "volume_fp": 4339.929999999999
    },
    "first_play": true,
    "game": "Hurkacz vs Kym",
@@ -30445,9 +30561,9 @@
     "volume_fp": 480.21
    },
    "ex_stats_close": {
-    "open_interest_fp": 3857.7400000000002,
+    "open_interest_fp": 3861.95,
     "volume_24h_fp": 4200.3,
-    "volume_fp": 4335.719999999999
+    "volume_fp": 4339.929999999999
    },
    "first_play": true,
    "game": "Hurkacz vs Kym",
@@ -33600,7 +33716,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UNDER",
    "side_label": "under 143.5 (143.5)",
    "side_raw": "UNDER",
@@ -36306,8 +36422,8 @@
    "best_price": 0.7244,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.7,
-   "clv_cents": -1.0,
+   "close_price": 0.71,
+   "clv_cents": 0.0,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": {
@@ -36316,9 +36432,9 @@
     "volume_fp": 480.21
    },
    "ex_stats_close": {
-    "open_interest_fp": 3857.7400000000002,
+    "open_interest_fp": 3861.95,
     "volume_24h_fp": 4200.3,
-    "volume_fp": 4335.719999999999
+    "volume_fp": 4339.929999999999
    },
    "first_play": true,
    "game": "Hurkacz vs Kym",
@@ -38123,7 +38239,7 @@
     "outcome_id": "01a2c8b4-2160-7af0-91d8-4226b45d7de5"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UCSB -9.5 (9.5)",
    "side_label": "UCSB -9.5 (9.5)",
    "side_raw": null,
@@ -39730,9 +39846,9 @@
     "volume_fp": 480.21
    },
    "ex_stats_close": {
-    "open_interest_fp": 3857.7400000000002,
+    "open_interest_fp": 3861.95,
     "volume_24h_fp": 4200.3,
-    "volume_fp": 4335.719999999999
+    "volume_fp": 4339.929999999999
    },
    "first_play": true,
    "game": "Hurkacz vs Kym",
@@ -41731,7 +41847,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UC Santa Barbara",
    "side_label": "UC Santa Barbara",
    "side_raw": 0,
@@ -41878,7 +41994,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "OVER",
    "side_label": "over 143.5 (143.5)",
    "side_raw": "OVER",
@@ -41904,6 +42020,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Tennessee State at Southern Indiana",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 8.5, \"px_event\": 1704883801, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 1039,
    "league": "NCAAB",
@@ -41924,8 +42041,9 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T04:30:23Z",
    "side": "Southern Indiana",
    "side_label": "Southern Indiana +8.5 (+8.5)",
    "side_raw": 1,
@@ -41935,7 +42053,7 @@
     "Tennessee State",
     "Southern Indiana"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.45
   },
   {
@@ -41958,6 +42076,7 @@
    },
    "first_play": true,
    "game": "Tennessee State @ Southern Indiana",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8b1-b31d-7241-bb11-aa404fea3604\", \"outcome_id\": \"01a2c8b1-b31d-7241-bb11-aa63b723c54d\"}",
    "lead_min": 1039,
    "league": "NCAAB",
@@ -41976,8 +42095,9 @@
     "market_id": "01a2c8b1-b31d-7241-bb11-aa404fea3604",
     "outcome_id": "01a2c8b1-b31d-7241-bb11-aa63b723c54d"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T04:30:23Z",
    "side": "TNST -8.5 (8.5)",
    "side_label": "TNST -8.5 (8.5)",
    "side_raw": null,
@@ -41987,7 +42107,7 @@
     "Tennessee State",
     "Southern Indiana"
    ],
-   "units_flat": null,
+   "units_flat": 1.0,
    "x": 0.47
   },
   {
@@ -43411,9 +43531,9 @@
     "volume_fp": 2089.34
    },
    "ex_stats_close": {
-    "open_interest_fp": 18524.809999999998,
-    "volume_24h_fp": 18586.56,
-    "volume_fp": 19304.43
+    "open_interest_fp": 18525.690000000002,
+    "volume_24h_fp": 18624.7,
+    "volume_fp": 19305.31
    },
    "first_play": true,
    "game": "Chwalinska vs Bencic",
@@ -43464,9 +43584,9 @@
     "volume_fp": 2089.34
    },
    "ex_stats_close": {
-    "open_interest_fp": 18524.809999999998,
-    "volume_24h_fp": 18586.56,
-    "volume_fp": 19304.43
+    "open_interest_fp": 18525.690000000002,
+    "volume_24h_fp": 18624.7,
+    "volume_fp": 19305.31
    },
    "first_play": true,
    "game": "Chwalinska vs Bencic",
@@ -44884,7 +45004,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UC Santa Barbara",
    "side_label": "UC Santa Barbara -7.5 (-7.5)",
    "side_raw": 0,
@@ -44931,7 +45051,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "California Baptist",
    "side_label": "California Baptist +7.5 (+7.5)",
    "side_raw": 1,
@@ -45802,7 +45922,7 @@
     "outcome_id": "01a2c8b3-5190-75e3-b07e-7743da6fd752"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "IDHO -6.5 (-6.5)",
    "side_label": "IDHO -6.5 (-6.5)",
    "side_raw": null,
@@ -45854,7 +45974,7 @@
     "outcome_id": "01a2c8b4-2160-7af0-91d8-4156a993247c"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "California Baptist",
    "side_label": "California Baptist +8.5 (8.5)",
    "side_raw": 1,
@@ -45906,7 +46026,7 @@
     "outcome_id": "01a2c8b3-515f-7123-8678-21d6dcd72c65"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "OVER",
    "side_label": "Over 155.5 (155.5)",
    "side_raw": "OVER",
@@ -47488,7 +47608,7 @@
     "outcome_id": "01a2c8b3-515f-7123-8678-21ee144d6a61"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UNDER",
    "side_label": "Under 155.5 (155.5)",
    "side_raw": "UNDER",
@@ -47521,6 +47641,7 @@
    },
    "first_play": false,
    "game": "Tennessee State @ Southern Indiana",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8b1-b31d-7241-bb11-aa404fea3604\", \"outcome_id\": \"01a2c8b1-b31d-7241-bb11-aa51e03112b3\"}",
    "lead_min": 1099,
    "league": "NCAAB",
@@ -47539,8 +47660,9 @@
     "market_id": "01a2c8b1-b31d-7241-bb11-aa404fea3604",
     "outcome_id": "01a2c8b1-b31d-7241-bb11-aa51e03112b3"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T04:30:23Z",
    "side": "Southern Indiana",
    "side_label": "Southern Indiana +8.5 (8.5)",
    "side_raw": 1,
@@ -47550,7 +47672,7 @@
     "Tennessee State",
     "Southern Indiana"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.39
   },
   {
@@ -49567,7 +49689,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "California Baptist",
    "side_label": "California Baptist",
    "side_raw": 1,
@@ -49766,7 +49888,7 @@
     "outcome_id": "01a2bf9f-a30d-7ce0-b6ea-db4eff38b4a6"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "California Baptist",
    "side_label": "California Baptist",
    "side_raw": 1,
@@ -50434,7 +50556,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UNDER",
    "side_label": "under 137.5 (137.5)",
    "side_raw": "UNDER",
@@ -50460,6 +50582,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Tennessee State at Southern Indiana",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 151.0, \"px_event\": 1704883801, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 1130,
    "league": "NCAAB",
@@ -50480,8 +50603,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T04:30:23Z",
    "side": "OVER",
    "side_label": "over 151 (151)",
    "side_raw": "OVER",
@@ -50491,7 +50615,7 @@
     "Tennessee State",
     "Southern Indiana"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 3.98
   },
   {
@@ -50507,6 +50631,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Tennessee State at Southern Indiana",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 151.0, \"px_event\": 1704883801, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 1130,
    "league": "NCAAB",
@@ -50527,8 +50652,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T04:30:23Z",
    "side": "UNDER",
    "side_label": "under 151 (151)",
    "side_raw": "UNDER",
@@ -50538,7 +50664,7 @@
     "Tennessee State",
     "Southern Indiana"
    ],
-   "units_flat": null,
+   "units_flat": 0.71,
    "x": 2.47
   },
   {
@@ -51275,7 +51401,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Utah Tech",
    "side_label": "Utah Tech +6 (+6)",
    "side_raw": 0,
@@ -51322,7 +51448,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Idaho",
    "side_label": "Idaho -6 (-6)",
    "side_raw": 1,
@@ -51369,7 +51495,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "OVER",
    "side_label": "over 137.5 (137.5)",
    "side_raw": "OVER",
@@ -51416,7 +51542,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UNDER",
    "side_label": "under 137.5 (137.5)",
    "side_raw": "UNDER",
@@ -52282,6 +52408,7 @@
    },
    "first_play": false,
    "game": "Tennessee State @ Southern Indiana",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8b1-b31d-7241-bb11-a83ea52a1da3\", \"outcome_id\": \"01a2c8b1-b31d-7241-bb11-a8567c365bb9\"}",
    "lead_min": 1139,
    "league": "NCAAB",
@@ -52300,8 +52427,9 @@
     "market_id": "01a2c8b1-b31d-7241-bb11-a83ea52a1da3",
     "outcome_id": "01a2c8b1-b31d-7241-bb11-a8567c365bb9"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T04:30:23Z",
    "side": "UNDER",
    "side_label": "Under 148.5 (148.5)",
    "side_raw": "UNDER",
@@ -52311,7 +52439,7 @@
     "Tennessee State",
     "Southern Indiana"
    ],
-   "units_flat": null,
+   "units_flat": 1.05,
    "x": 3.55
   },
   {
@@ -52334,6 +52462,7 @@
    },
    "first_play": false,
    "game": "Tennessee State @ Southern Indiana",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8b1-b31d-7241-bb11-a83ea52a1da3\", \"outcome_id\": \"01a2c8b1-b31d-7241-bb11-a84faf7fb789\"}",
    "lead_min": 1139,
    "league": "NCAAB",
@@ -52352,8 +52481,9 @@
     "market_id": "01a2c8b1-b31d-7241-bb11-a83ea52a1da3",
     "outcome_id": "01a2c8b1-b31d-7241-bb11-a84faf7fb789"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T04:30:23Z",
    "side": "OVER",
    "side_label": "Over 148.5 (148.5)",
    "side_raw": "OVER",
@@ -52363,7 +52493,7 @@
     "Tennessee State",
     "Southern Indiana"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.56
   },
   {
@@ -54270,7 +54400,7 @@
     "outcome_id": "01a2c8b3-5190-75e3-b07e-7752f9dc260d"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Utah Tech",
    "side_label": "UTU +6.5 (-6.5)",
    "side_raw": 0,
@@ -54322,7 +54452,7 @@
     "outcome_id": "01a2c8b4-2160-7af0-91d8-4343c2948843"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UNDER",
    "side_label": "Under 139.5 (139.5)",
    "side_raw": "UNDER",
@@ -54374,7 +54504,7 @@
     "outcome_id": "01a2c8b4-2160-7af0-91d8-4338f0099612"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "OVER",
    "side_label": "Over 139.5 (139.5)",
    "side_raw": "OVER",
@@ -56414,7 +56544,7 @@
     "outcome_id": "01a2c8b4-2160-7af0-91d8-4252d895b2c2"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UCSB -10.5 (10.5)",
    "side_label": "UCSB -10.5 (10.5)",
    "side_raw": null,
@@ -56466,7 +56596,7 @@
     "outcome_id": "01a2c8b4-2160-7af0-91d8-4242b242f683"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "California Baptist",
    "side_label": "California Baptist +10.5 (10.5)",
    "side_raw": 1,
@@ -58445,7 +58575,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UC Santa Barbara",
    "side_label": "UC Santa Barbara -7.5 (-7.5)",
    "side_raw": 0,
@@ -58471,6 +58601,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Tennessee State at Southern Indiana",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 8.5, \"px_event\": 1704883801, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 1190,
    "league": "NCAAB",
@@ -58491,8 +58622,9 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T04:30:23Z",
    "side": "Southern Indiana",
    "side_label": "Southern Indiana +8.5 (+8.5)",
    "side_raw": 1,
@@ -58502,7 +58634,7 @@
     "Tennessee State",
     "Southern Indiana"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.78
   },
   {
@@ -58997,7 +59129,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "California Baptist",
    "side_label": "California Baptist +7.5 (+7.5)",
    "side_raw": 1,
@@ -60548,6 +60680,7 @@
    },
    "first_play": true,
    "game": "Tennessee State @ Southern Indiana",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8b1-b31d-7241-bb11-aa404fea3604\", \"outcome_id\": \"01a2c8b1-b31d-7241-bb11-aa63b723c54d\"}",
    "lead_min": 1220,
    "league": "NCAAB",
@@ -60566,8 +60699,9 @@
     "market_id": "01a2c8b1-b31d-7241-bb11-aa404fea3604",
     "outcome_id": "01a2c8b1-b31d-7241-bb11-aa63b723c54d"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T04:30:23Z",
    "side": "TNST -8.5 (8.5)",
    "side_label": "TNST -8.5 (8.5)",
    "side_raw": null,
@@ -60577,7 +60711,7 @@
     "Tennessee State",
     "Southern Indiana"
    ],
-   "units_flat": null,
+   "units_flat": 1.02,
    "x": 2.26
   },
   {
@@ -61216,7 +61350,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "California Baptist",
    "side_label": "California Baptist +8.5 (+8.5)",
    "side_raw": 1,
@@ -62935,6 +63069,7 @@
    },
    "first_play": false,
    "game": "Tennessee State @ Southern Indiana",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8b1-b31d-7241-bb11-aa404fea3604\", \"outcome_id\": \"01a2c8b1-b31d-7241-bb11-aa51e03112b3\"}",
    "lead_min": 1259,
    "league": "NCAAB",
@@ -62953,8 +63088,9 @@
     "market_id": "01a2c8b1-b31d-7241-bb11-aa404fea3604",
     "outcome_id": "01a2c8b1-b31d-7241-bb11-aa51e03112b3"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T04:30:23Z",
    "side": "Southern Indiana",
    "side_label": "Southern Indiana +8.5 (8.5)",
    "side_raw": 1,
@@ -62964,7 +63100,7 @@
     "Tennessee State",
     "Southern Indiana"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.12
   },
   {
@@ -64783,6 +64919,7 @@
    },
    "first_play": true,
    "game": "Tennessee State @ Southern Indiana",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8b1-b31d-7241-bb11-a92d050cc11f\", \"outcome_id\": \"01a2c8b1-b31d-7241-bb11-a9494993b9d1\"}",
    "lead_min": 1319,
    "league": "NCAAB",
@@ -64801,8 +64938,9 @@
     "market_id": "01a2c8b1-b31d-7241-bb11-a92d050cc11f",
     "outcome_id": "01a2c8b1-b31d-7241-bb11-a9494993b9d1"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T04:30:23Z",
    "side": "UNDER",
    "side_label": "Under 150.5 (150.5)",
    "side_raw": "UNDER",
@@ -64812,7 +64950,7 @@
     "Tennessee State",
     "Southern Indiana"
    ],
-   "units_flat": null,
+   "units_flat": 0.85,
    "x": 2.44
   },
   {
@@ -64963,7 +65101,7 @@
     "outcome_id": "01a2c8c8-4bd6-7e82-b057-c237e07e834d"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UCSB -12.5 (12.5)",
    "side_label": "UCSB -12.5 (12.5)",
    "side_raw": null,
@@ -68031,7 +68169,7 @@
     "outcome_id": "01a2bf9f-a299-7a20-98a4-fac34662b14e"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Utah Tech",
    "side_label": "UTU (0)",
    "side_raw": 0,
@@ -68830,7 +68968,7 @@
     "outcome_id": "01a2bf9f-a30d-7ce0-b6ea-db4eff38b4a6"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "California Baptist",
    "side_label": "California Baptist (0)",
    "side_raw": 1,
@@ -69807,7 +69945,7 @@
     "outcome_id": "01a2c8b4-2160-7af0-91d8-43cc4eb4ff06"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "OVER",
    "side_label": "Over 143.5 (143.5)",
    "side_raw": "OVER",
@@ -72100,7 +72238,7 @@
     "outcome_id": "01a2c8b4-2160-7af0-91d8-41ff13fe8287"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UCSB -7.5 (7.5)",
    "side_label": "UCSB -7.5 (7.5)",
    "side_raw": null,
@@ -75925,7 +76063,7 @@
     "outcome_id": "01a2bf9f-a299-7a20-98a4-faba920eac87"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "IDHO (0)",
    "side_label": "IDHO (0)",
    "side_raw": null,
@@ -76410,7 +76548,7 @@
     "outcome_id": "01a2bf9f-a30d-7ce0-b6ea-db58da638bae"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UCSB (0)",
    "side_label": "UCSB (0)",
    "side_raw": null,
@@ -77312,6 +77450,7 @@
    },
    "first_play": true,
    "game": "Tennessee State @ Southern Indiana",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2bf84-5a22-7fb1-8399-a989325150c9\", \"outcome_id\": \"01a2bf84-5a22-7fb1-8399-a9a71f88ef43\"}",
    "lead_min": 1719,
    "league": "NCAAB",
@@ -77330,8 +77469,9 @@
     "market_id": "01a2bf84-5a22-7fb1-8399-a989325150c9",
     "outcome_id": "01a2bf84-5a22-7fb1-8399-a9a71f88ef43"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T04:30:23Z",
    "side": "TNST (0)",
    "side_label": "TNST (0)",
    "side_raw": null,
@@ -77341,7 +77481,7 @@
     "Tennessee State",
     "Southern Indiana"
    ],
-   "units_flat": null,
+   "units_flat": 0.25,
    "x": 2.0
   },
   {
@@ -84649,6 +84789,7 @@
    },
    "first_play": true,
    "game": "Tennessee State @ Southern Indiana",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2bf84-5a22-7fb1-8399-a989325150c9\", \"outcome_id\": \"01a2bf84-5a22-7fb1-8399-a990191ffd50\"}",
    "lead_min": 2069,
    "league": "NCAAB",
@@ -84667,8 +84808,9 @@
     "market_id": "01a2bf84-5a22-7fb1-8399-a989325150c9",
     "outcome_id": "01a2bf84-5a22-7fb1-8399-a990191ffd50"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T04:30:23Z",
    "side": "Southern Indiana",
    "side_label": "Southern Indiana (0)",
    "side_raw": 1,
@@ -84678,7 +84820,7 @@
     "Tennessee State",
     "Southern Indiana"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.04
   },
   {
@@ -87733,7 +87875,7 @@
     "outcome_id": "01a2bf9f-a30d-7ce0-b6ea-db58da638bae"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "UCSB (0)",
    "side_label": "UCSB (0)",
    "side_raw": null,
@@ -98187,7 +98329,7 @@
     "outcome_id": "01a2bf9f-a299-7a20-98a4-faba920eac87"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "IDHO (0)",
    "side_label": "IDHO (0)",
    "side_raw": null,
@@ -98715,7 +98857,7 @@
     "outcome_id": "01a2bf9f-a299-7a20-98a4-fac34662b14e"
    },
    "result": null,
-   "settle_tries": 3,
+   "settle_tries": 4,
    "side": "Utah Tech",
    "side_label": "UTU (0)",
    "side_raw": 0,
@@ -99942,6 +100084,7 @@
    },
    "first_play": true,
    "game": "Tennessee State @ Southern Indiana",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2bf84-5a22-7fb1-8399-a989325150c9\", \"outcome_id\": \"01a2bf84-5a22-7fb1-8399-a9a71f88ef43\"}",
    "lead_min": 2459,
    "league": "NCAAB",
@@ -99960,8 +100103,9 @@
     "market_id": "01a2bf84-5a22-7fb1-8399-a989325150c9",
     "outcome_id": "01a2bf84-5a22-7fb1-8399-a9a71f88ef43"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T04:30:23Z",
    "side": "TNST (0)",
    "side_label": "TNST (0)",
    "side_raw": null,
@@ -99971,7 +100115,7 @@
     "Tennessee State",
     "Southern Indiana"
    ],
-   "units_flat": null,
+   "units_flat": 0.23,
    "x": 0.39
   },
   {
@@ -101089,6 +101233,7 @@
    },
    "first_play": true,
    "game": "Tennessee State @ Southern Indiana",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2bf84-5a22-7fb1-8399-a989325150c9\", \"outcome_id\": \"01a2bf84-5a22-7fb1-8399-a990191ffd50\"}",
    "lead_min": 2479,
    "league": "NCAAB",
@@ -101107,8 +101252,9 @@
     "market_id": "01a2bf84-5a22-7fb1-8399-a989325150c9",
     "outcome_id": "01a2bf84-5a22-7fb1-8399-a990191ffd50"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T04:30:23Z",
    "side": "Southern Indiana",
    "side_label": "Southern Indiana (0)",
    "side_raw": 1,
@@ -101118,7 +101264,7 @@
     "Tennessee State",
     "Southern Indiana"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.13
   },
   {

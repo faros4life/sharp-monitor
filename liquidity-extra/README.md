@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 31, 11:20 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 17.
+Updated Thu Dec 31, 11:30 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 17.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,10 +10,10 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 31 11:20PM | TENNIS | Timofeeva vs Kostovic | moneyline: Timofeeva | kalshi | $91k | -186 |  |  | +0.0c |  | pending |
+| Dec 31 11:20PM | TENNIS | Timofeeva vs Kostovic | moneyline: Timofeeva | kalshi | $91k | -186 |  |  | -13.0c |  | pending |
 | Dec 31 10:50PM | TENNIS | Kokkinis vs Bronzetti | moneyline: Bronzetti | kalshi | $104k | -567 |  |  | +9.0c |  | pending |
 | Dec 31 9:50PM | TENNIS | Wan vs Yaneva | moneyline: Yaneva | kalshi | $29k | -400 |  |  | +13.0c |  | pending |
-| Dec 31 9:40PM | NCAAB | Iona vs Siena | moneyline: Siena | kalshi | $35k | -335 |  |  | +2.0c |  | pending |
+| Dec 31 9:40PM | NCAAB | Iona vs Siena | moneyline: Siena | kalshi | $35k | -335 |  |  | +1.0c |  | pending |
 | Dec 31 9:40PM | NCAAB | Fairfield vs Rider | moneyline: Fairfield | kalshi | $30k | -426 |  |  | +0.0c |  | pending |
 | Dec 31 9:30PM | TENNIS | Sobolieva vs Noha Akugue | moneyline: Noha Akugue | kalshi | $140k | -223 |  |  | +27.0c |  | pending |
 | Dec 31 9:20PM | TENNIS | Kudermetova vs Sramkova | moneyline: Sramkova | kalshi | $77k | -285 |  |  | +8.0c | yes | pending |
