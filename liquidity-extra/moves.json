@@ -1,6 +1,94 @@
 {
  "moves": [
   {
+   "alerted_utc": "2027-01-01T01:50:29Z",
+   "bar": false,
+   "best_price": 0.5824,
+   "best_price_book": "prophetx",
+   "book": "prophetx",
+   "close_price": 0.5763,
+   "clv_cents": 0.0,
+   "date": "2027-01-01",
+   "dir": "RAISE",
+   "ex_stats": null,
+   "first_play": false,
+   "game": "Drake at Murray State",
+   "key": "prophetx|{\"line\": 17.5, \"px_event\": 1704884555, \"px_market\": 223, \"side\": \"0\"}",
+   "lead_min": 1150,
+   "league": "NCAAB",
+   "league_x": 0.42,
+   "line": 17.5,
+   "market": "spread",
+   "normal_4h": 187,
+   "now": 416,
+   "other_side_now": 437,
+   "paper_only": true,
+   "price": 0.5763,
+   "price_american": -136,
+   "ref": {
+    "line": 17.5,
+    "px_event": 1704884555,
+    "px_market": 223,
+    "side": "0"
+   },
+   "result": null,
+   "side": "Drake",
+   "side_label": "Drake +17.5 (+17.5)",
+   "side_raw": 0,
+   "start_utc": "2027-01-01T21:00:00Z",
+   "teams": [
+    "Drake",
+    "Murray State"
+   ],
+   "units_flat": null,
+   "x": 2.22
+  },
+  {
+   "alerted_utc": "2027-01-01T01:50:29Z",
+   "bar": false,
+   "best_price": 0.5075,
+   "best_price_book": "kalshi",
+   "book": "kalshi",
+   "close_price": 0.49,
+   "clv_cents": 0.0,
+   "date": "2027-01-01",
+   "dir": "RAISE",
+   "ex_stats": {
+    "open_interest_fp": 786.26,
+    "volume_24h_fp": 526.26,
+    "volume_fp": 799.26
+   },
+   "first_play": false,
+   "game": "Saint Peter's vs Quinnipiac: Point Total",
+   "key": "kalshi|{\"kalshi_side\": \"yes\", \"market_ticker\": \"KXNCAAMBTOTAL-27JAN01SPCQUIN-132\"}",
+   "lead_min": 1030,
+   "league": "NCAAB",
+   "league_x": 0.76,
+   "line": 131.5,
+   "market": "total",
+   "normal_4h": 6107,
+   "now": 12719,
+   "other_side_now": 14332,
+   "paper_only": true,
+   "price": 0.49,
+   "price_american": 104,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBTOTAL-27JAN01SPCQUIN-132"
+   },
+   "result": null,
+   "side": "OVER",
+   "side_label": "Over 131.5 points",
+   "side_raw": "OVER",
+   "start_utc": "2027-01-01T19:00:00Z",
+   "teams": [
+    "Saint Peter's",
+    "Quinnipiac"
+   ],
+   "units_flat": null,
+   "x": 2.08
+  },
+  {
    "alerted_utc": "2027-01-01T01:40:29Z",
    "bar": false,
    "best_price": 0.5475,
@@ -11,6 +99,10 @@
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
+    "openInterest": 20100.0,
+    "volume": 20100.0
+   },
+   "ex_stats_close": {
     "openInterest": 20100.0,
     "volume": 20100.0
    },
@@ -191,6 +283,11 @@
     "volume_24h_fp": 50.51,
     "volume_fp": 50.51
    },
+   "ex_stats_close": {
+    "open_interest_fp": 50.51,
+    "volume_24h_fp": 50.51,
+    "volume_fp": 50.51
+   },
    "first_play": true,
    "game": "Canisius vs Marist: Point Total",
    "key": "kalshi|{\"kalshi_side\": \"no\", \"market_ticker\": \"KXNCAAMBTOTAL-27JAN01CANMRST-129\"}",
@@ -270,8 +367,8 @@
    "best_price": 0.4988,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5305,
-   "clv_cents": 3.8,
+   "close_price": 0.4926,
+   "clv_cents": 0.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -288,6 +385,8 @@
    "other_side_now": 269,
    "paper_only": true,
    "price": 0.4926,
+   "price_after_15m": 0.4988,
+   "price_after_15m_book": "prophetx",
    "price_american": 103,
    "ref": {
     "line": 136.5,
@@ -300,6 +399,7 @@
    "side_label": "over 136.5 (136.5)",
    "side_raw": "OVER",
    "start_utc": "2027-01-01T22:00:00Z",
+   "still_actionable": true,
    "teams": [
     "UIC",
     "Belmont"
@@ -313,8 +413,8 @@
    "best_price": 0.4975,
    "best_price_book": "kalshi",
    "book": "prophetx",
-   "close_price": 0.5025,
-   "clv_cents": 0.0,
+   "close_price": 0.505,
+   "clv_cents": 0.3,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -331,6 +431,8 @@
    "other_side_now": 625,
    "paper_only": true,
    "price": 0.5025,
+   "price_after_15m": 0.5075,
+   "price_after_15m_book": "kalshi",
    "price_american": -101,
    "ref": {
     "line": 15.5,
@@ -343,6 +445,7 @@
    "side_label": "Drake +15.5 (+15.5)",
    "side_raw": 0,
    "start_utc": "2027-01-01T21:00:00Z",
+   "still_actionable": false,
    "teams": [
     "Drake",
     "Murray State"
@@ -356,8 +459,8 @@
    "best_price": 0.5375,
    "best_price_book": "kalshi",
    "book": "prophetx",
-   "close_price": 0.5305,
-   "clv_cents": -0.2,
+   "close_price": 0.5192,
+   "clv_cents": -1.3,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -374,6 +477,8 @@
    "other_side_now": 404,
    "paper_only": true,
    "price": 0.5327,
+   "price_after_15m": 0.5125,
+   "price_after_15m_book": "novig",
    "price_american": -114,
    "ref": {
     "line": 162.5,
@@ -386,6 +491,7 @@
    "side_label": "under 162.5 (162.5)",
    "side_raw": "UNDER",
    "start_utc": "2027-01-01T20:00:00Z",
+   "still_actionable": true,
    "teams": [
     "Iona",
     "Siena"
@@ -417,6 +523,8 @@
    "other_side_now": 289,
    "paper_only": true,
    "price": 0.4926,
+   "price_after_15m": 0.4774,
+   "price_after_15m_book": "kalshi",
    "price_american": 103,
    "ref": {
     "line": 7.5,
@@ -429,6 +537,7 @@
    "side_label": "Iona +7.5 (+7.5)",
    "side_raw": 0,
    "start_utc": "2027-01-01T20:00:00Z",
+   "still_actionable": true,
    "teams": [
     "Iona",
     "Siena"
@@ -442,8 +551,8 @@
    "best_price": 0.5772,
    "best_price_book": "kalshi",
    "book": "prophetx",
-   "close_price": 0.5833,
-   "clv_cents": 0.0,
+   "close_price": 0.5726,
+   "clv_cents": -1.1,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -460,6 +569,8 @@
    "other_side_now": 321,
    "paper_only": true,
    "price": 0.5833,
+   "price_after_15m": 0.5772,
+   "price_after_15m_book": "kalshi",
    "price_american": -140,
    "ref": {
     "line": 7.5,
@@ -472,6 +583,7 @@
    "side_label": "Siena -7.5 (-7.5)",
    "side_raw": 1,
    "start_utc": "2027-01-01T20:00:00Z",
+   "still_actionable": true,
    "teams": [
     "Iona",
     "Siena"
@@ -551,6 +663,8 @@
    "other_side_now": 480,
    "paper_only": true,
    "price": 0.5238,
+   "price_after_15m": 0.5175,
+   "price_after_15m_book": "novig",
    "price_american": -110,
    "ref": {
     "line": 0,
@@ -563,6 +677,7 @@
    "side_label": "UIC",
    "side_raw": 0,
    "start_utc": "2027-01-01T22:00:00Z",
+   "still_actionable": true,
    "teams": [
     "UIC",
     "Belmont"
@@ -576,8 +691,8 @@
    "best_price": 0.5075,
    "best_price_book": "kalshi",
    "book": "prophetx",
-   "close_price": 0.5025,
-   "clv_cents": 0.0,
+   "close_price": 0.5305,
+   "clv_cents": 2.8,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -622,8 +737,8 @@
    "best_price": 0.5125,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.495,
-   "clv_cents": -1.0,
+   "close_price": 0.5,
+   "clv_cents": -0.5,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -765,8 +880,8 @@
    "best_price": 0.5574,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.55,
-   "clv_cents": 0.0,
+   "close_price": 0.56,
+   "clv_cents": 1.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -1209,8 +1324,8 @@
    "best_price": 0.5075,
    "best_price_book": "kalshi",
    "book": "prophetx",
-   "close_price": 0.5025,
-   "clv_cents": 0.0,
+   "close_price": 0.505,
+   "clv_cents": 0.3,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": null,
@@ -1303,8 +1418,8 @@
    "best_price": 0.5411,
    "best_price_book": "prophetx",
    "book": "kalshi",
-   "close_price": 0.55,
-   "clv_cents": 0.0,
+   "close_price": 0.53,
+   "clv_cents": -2.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -1313,9 +1428,9 @@
     "volume_fp": 515.7
    },
    "ex_stats_close": {
-    "open_interest_fp": 523.26,
+    "open_interest_fp": 786.26,
     "volume_24h_fp": 526.26,
-    "volume_fp": 526.26
+    "volume_fp": 799.26
    },
    "first_play": true,
    "game": "Saint Peter's vs Quinnipiac: Point Total",
@@ -1819,8 +1934,8 @@
    "best_price": 0.8146,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.805,
-   "clv_cents": -0.5,
+   "close_price": 0.81,
+   "clv_cents": 0.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -1921,8 +2036,8 @@
    "best_price": 0.4975,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.5,
-   "clv_cents": 1.0,
+   "close_price": 0.495,
+   "clv_cents": 0.5,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -1972,8 +2087,8 @@
    "best_price": 0.3659,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.35,
-   "clv_cents": 0.0,
+   "close_price": 0.36,
+   "clv_cents": 1.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -2115,8 +2230,8 @@
    "best_price": 0.5375,
    "best_price_book": "kalshi",
    "book": "prophetx",
-   "close_price": 0.5305,
-   "clv_cents": -0.4,
+   "close_price": 0.5192,
+   "clv_cents": -1.6,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": null,
@@ -2247,8 +2362,8 @@
    "best_price": 0.6757,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.65,
-   "clv_cents": -1.0,
+   "close_price": 0.66,
+   "clv_cents": 0.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -3014,8 +3129,8 @@
    "best_price": 0.4988,
    "best_price_book": "prophetx",
    "book": "novig",
-   "close_price": 0.51,
-   "clv_cents": 0.5,
+   "close_price": 0.495,
+   "clv_cents": -1.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -3162,8 +3277,8 @@
    "best_price": 0.6865,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.685,
-   "clv_cents": 0.5,
+   "close_price": 0.695,
+   "clv_cents": 1.5,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -3264,8 +3379,8 @@
    "best_price": 0.6865,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.685,
-   "clv_cents": 0.5,
+   "close_price": 0.695,
+   "clv_cents": 1.5,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": {
@@ -3628,8 +3743,8 @@
    "best_price": 0.7851,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.78,
-   "clv_cents": 0.0,
+   "close_price": 0.77,
+   "clv_cents": -1.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -3832,8 +3947,8 @@
    "best_price": 0.3761,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.35,
-   "clv_cents": -1.0,
+   "close_price": 0.36,
+   "clv_cents": 0.0,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": {
@@ -3964,7 +4079,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UC Irvine",
    "side_label": "UC Irvine -9 (-9)",
    "side_raw": 0,
@@ -4011,7 +4126,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Long Beach State",
    "side_label": "Long Beach State +9 (+9)",
    "side_raw": 1,
@@ -4041,7 +4156,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 1044.1999999999998,
-    "volume_24h_fp": 1051.8899999999999,
+    "volume_24h_fp": 1053.23,
     "volume_fp": 1053.23
    },
    "first_play": true,
@@ -4083,8 +4198,8 @@
    "best_price": 0.382,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.375,
-   "clv_cents": 0.0,
+   "close_price": 0.38,
+   "clv_cents": 0.5,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -4134,8 +4249,8 @@
    "best_price": 0.5231,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5455,
-   "clv_cents": 2.9,
+   "close_price": 0.5475,
+   "clv_cents": 3.1,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": null,
@@ -4306,7 +4421,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Long Beach State",
    "side_label": "Long Beach State +9.5 (+9.5)",
    "side_raw": 1,
@@ -4554,7 +4669,7 @@
     "outcome_id": "01a2c8af-a874-7601-ae81-2586e50d8728"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Western Kentucky",
    "side_label": "WKU -1.5 (1.5)",
    "side_raw": 0,
@@ -4968,8 +5083,8 @@
    "best_price": 0.5367,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5,
-   "clv_cents": -3.0,
+   "close_price": 0.4926,
+   "clv_cents": -3.8,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": null,
@@ -5042,7 +5157,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "over 144.5 (144.5)",
    "side_raw": "OVER",
@@ -5089,7 +5204,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "under 144.5 (144.5)",
    "side_raw": "UNDER",
@@ -5294,7 +5409,7 @@
     "outcome_id": "01a2c8ad-d44a-7df1-86d3-1ead04a2da4d"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "Under 144.5 (144.5)",
    "side_raw": "UNDER",
@@ -5346,7 +5461,7 @@
     "outcome_id": "01a2c8ad-d44a-7df1-86d3-1e92eaeb67d3"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 144.5 (144.5)",
    "side_raw": "OVER",
@@ -5886,7 +6001,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "over 157.5 (157.5)",
    "side_raw": "OVER",
@@ -6180,7 +6295,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UC Irvine",
    "side_label": "UC Irvine -9.5 (-9.5)",
    "side_raw": 0,
@@ -6738,7 +6853,7 @@
     "outcome_id": "01a2c8ad-d44b-77f3-9f4b-e6d018d383db"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Northern Colorado",
    "side_label": "Northern Colorado +4.5 (-4.5)",
    "side_raw": 0,
@@ -6783,7 +6898,7 @@
     "outcome_id": "01a2c8ad-d44b-77f3-9f4b-e6cd2d8b5e61"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Montana",
    "side_label": "MONT -4.5 (-4.5)",
    "side_raw": 1,
@@ -6828,7 +6943,7 @@
     "outcome_id": "01a2c8af-a843-76d0-a4af-612b4c7c95b1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UCI -8.5 (8.5)",
    "side_label": "UCI -8.5 (8.5)",
    "side_raw": null,
@@ -6873,7 +6988,7 @@
     "outcome_id": "01a2c8af-a843-76d0-a4af-611b4a6521cb"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Long Beach State",
    "side_label": "LBSU +8.5 (8.5)",
    "side_raw": 1,
@@ -6924,7 +7039,7 @@
     "outcome_id": "01a2c8af-a843-76d0-a4af-6208c0aff521"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 157.5 (157.5)",
    "side_raw": "OVER",
@@ -8152,8 +8267,8 @@
    "best_price": 0.325,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.305,
-   "clv_cents": -2.0,
+   "close_price": 0.315,
+   "clv_cents": -1.0,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": {
@@ -8231,7 +8346,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Northern Colorado",
    "side_label": "Northern Colorado +5 (+5)",
    "side_raw": 0,
@@ -8278,7 +8393,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Montana",
    "side_label": "Montana -5 (-5)",
    "side_raw": 1,
@@ -8477,7 +8592,7 @@
     "outcome_id": "01a2c8ad-d44a-7df1-86d3-1f3b2b772eed"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Northern Colorado",
    "side_label": "Northern Colorado +5.5 (-5.5)",
    "side_raw": 0,
@@ -8893,7 +9008,7 @@
     "outcome_id": "01a2c8b1-7ef6-7bc1-8d0a-e4bb2c50320d"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "Under 151.5 (151.5)",
    "side_raw": "UNDER",
@@ -8945,7 +9060,7 @@
     "outcome_id": "01a2c8b1-7ef6-7bc1-8d0a-e4aea69cf3d7"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 151.5 (151.5)",
    "side_raw": "OVER",
@@ -9199,7 +9314,7 @@
     "outcome_id": "01a2c8af-a843-76d0-a4af-609b4fa39026"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UCI -9.5 (9.5)",
    "side_label": "UCI -9.5 (9.5)",
    "side_raw": null,
@@ -9805,7 +9920,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Charlotte",
    "side_label": "Charlotte",
    "side_raw": 0,
@@ -9950,7 +10065,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "over 143.5 (143.5)",
    "side_raw": "OVER",
@@ -9997,7 +10112,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "under 143.5 (143.5)",
    "side_raw": "UNDER",
@@ -10772,7 +10887,7 @@
     "outcome_id": "01a2c8af-a843-76d0-a4af-6211611fa80f"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "Under 157.5 (157.5)",
    "side_raw": "UNDER",
@@ -10824,7 +10939,7 @@
     "outcome_id": "01a2c8af-a843-76d0-a4af-6208c0aff521"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 157.5 (157.5)",
    "side_raw": "OVER",
@@ -10981,7 +11096,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "over 151.5 (151.5)",
    "side_raw": "OVER",
@@ -11284,7 +11399,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "under 157.5 (157.5)",
    "side_raw": "UNDER",
@@ -11331,7 +11446,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "over 142.5 (142.5)",
    "side_raw": "OVER",
@@ -11378,7 +11493,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "under 142.5 (142.5)",
    "side_raw": "UNDER",
@@ -11602,8 +11717,8 @@
     "volume": 134851.0
    },
    "ex_stats_close": {
-    "openInterest": 527601.0,
-    "volume": 570701.0
+    "openInterest": 529922.0,
+    "volume": 584562.0
    },
    "first_play": false,
    "game": "UC Santa Barbara @ California Baptist",
@@ -11677,7 +11792,7 @@
     "outcome_id": "01a2c8af-a843-76d0-a4af-608067eb60c7"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Long Beach State",
    "side_label": "LBSU +9.5 (9.5)",
    "side_raw": 1,
@@ -12270,9 +12385,9 @@
     "volume_fp": 11.95
    },
    "ex_stats_close": {
-    "open_interest_fp": 557.38,
-    "volume_24h_fp": 725.38,
-    "volume_fp": 1002.63
+    "open_interest_fp": 560.54,
+    "volume_24h_fp": 1002.63,
+    "volume_fp": 1005.79
    },
    "first_play": true,
    "game": "Timofeeva vs Kostovic",
@@ -12890,7 +13005,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 6766.69,
-    "volume_24h_fp": 3124.06,
+    "volume_24h_fp": 6812.7,
     "volume_fp": 6812.7
    },
    "first_play": true,
@@ -13422,7 +13537,7 @@
     "outcome_id": "01a2c8af-a842-7231-afc9-604b4d8d1789"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "Under 144.5 (144.5)",
    "side_raw": "UNDER",
@@ -13474,7 +13589,7 @@
     "outcome_id": "01a2c8af-a842-7231-afc9-603c67983866"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 144.5 (144.5)",
    "side_raw": "OVER",
@@ -13937,7 +14052,7 @@
    "ex_stats_close": {
     "open_interest_fp": 14474.72,
     "volume_24h_fp": 16912.86,
-    "volume_fp": 17100.86
+    "volume_fp": 17186.25
    },
    "first_play": false,
    "game": "UC Santa Barbara vs California Baptist: Point Total",
@@ -14310,9 +14425,9 @@
     "volume_fp": 48.3
    },
    "ex_stats_close": {
-    "open_interest_fp": 2364.36,
-    "volume_24h_fp": 2517.43,
-    "volume_fp": 2532.24
+    "open_interest_fp": 2421.36,
+    "volume_24h_fp": 2532.24,
+    "volume_fp": 2650.24
    },
    "first_play": true,
    "game": "Zhang vs Hunter",
@@ -14763,8 +14878,8 @@
    "best_price": 0.8016,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.805,
-   "clv_cents": -0.5,
+   "close_price": 0.81,
+   "clv_cents": 0.0,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": {
@@ -14814,8 +14929,8 @@
    "best_price": 0.35,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.325,
-   "clv_cents": -2.5,
+   "close_price": 0.32,
+   "clv_cents": -3.0,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": {
@@ -15121,8 +15236,8 @@
    "best_price": 0.7,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.7,
-   "clv_cents": 0.0,
+   "close_price": 0.695,
+   "clv_cents": -0.5,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": {
@@ -15412,7 +15527,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Charlotte",
    "side_label": "Charlotte -2 (-2)",
    "side_raw": 0,
@@ -15611,7 +15726,7 @@
     "outcome_id": "01a2c8b1-7ef6-7bc1-8d0a-e63a5f55bba6"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "CLT -1.5 (1.5)",
    "side_label": "CLT -1.5 (1.5)",
    "side_raw": null,
@@ -16144,7 +16259,7 @@
     "outcome_id": "01a2c8b1-7ef6-7bc1-8d0a-e56c9c2d243d"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 152.5 (152.5)",
    "side_raw": "OVER",
@@ -18205,8 +18320,8 @@
    "best_price": 0.7101,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.697,
-   "clv_cents": -0.9,
+   "close_price": 0.6875,
+   "clv_cents": -1.8,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": null,
@@ -18463,7 +18578,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Western Kentucky",
    "side_label": "Western Kentucky",
    "side_raw": 0,
@@ -18510,7 +18625,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Northern Colorado",
    "side_label": "Northern Colorado",
    "side_raw": 0,
@@ -19540,9 +19655,9 @@
     "volume_fp": 1.54
    },
    "ex_stats_close": {
-    "open_interest_fp": 3128.7700000000004,
+    "open_interest_fp": 3166.31,
     "volume_24h_fp": 3552.1400000000003,
-    "volume_fp": 3552.1400000000003
+    "volume_fp": 3629.6800000000003
    },
    "first_play": true,
    "game": "Sobolieva vs Noha Akugue",
@@ -19712,7 +19827,7 @@
     "outcome_id": "01a2c8af-a842-7231-afc9-615670d78017"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 147.5 (147.5)",
    "side_raw": "OVER",
@@ -19763,7 +19878,7 @@
     "outcome_id": "01a2c8af-a843-76d0-a4af-6248e60f9e10"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "Under 158.5 (158.5)",
    "side_raw": "UNDER",
@@ -19810,7 +19925,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Long Beach State",
    "side_label": "Long Beach State",
    "side_raw": 1,
@@ -20559,9 +20674,9 @@
     "volume_fp": 3.06
    },
    "ex_stats_close": {
-    "open_interest_fp": 2389.26,
+    "open_interest_fp": 3256.4300000000003,
     "volume_24h_fp": 2497.26,
-    "volume_fp": 2497.26
+    "volume_fp": 3364.4300000000003
    },
    "first_play": true,
    "game": "Kudermetova vs Sramkova",
@@ -20721,7 +20836,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 6766.69,
-    "volume_24h_fp": 3124.06,
+    "volume_24h_fp": 6812.7,
     "volume_fp": 6812.7
    },
    "first_play": true,
@@ -20773,9 +20888,9 @@
     "volume_fp": 7.62
    },
    "ex_stats_close": {
-    "open_interest_fp": 724.28,
+    "open_interest_fp": 777.55,
     "volume_24h_fp": 731.73,
-    "volume_fp": 731.73
+    "volume_fp": 785.0
    },
    "first_play": true,
    "game": "Kokkinis vs Bronzetti",
@@ -20849,7 +20964,7 @@
     "outcome_id": "01a2c8ad-d44a-7df1-86d3-1f2015e491ce"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Montana",
    "side_label": "MONT -5.5 (-5.5)",
    "side_raw": 1,
@@ -20901,7 +21016,7 @@
     "outcome_id": "01a2c8af-a874-7601-ae81-2586e50d8728"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Western Kentucky",
    "side_label": "WKU -1.5 (1.5)",
    "side_raw": 0,
@@ -20953,7 +21068,7 @@
     "outcome_id": "01a2c8af-a874-7601-ae81-2577473e597a"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Kennesaw State",
    "side_label": "KENN +1.5 (1.5)",
    "side_raw": 1,
@@ -21854,8 +21969,8 @@
    "best_price": 0.495,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.515,
-   "clv_cents": 2.0,
+   "close_price": 0.52,
+   "clv_cents": 2.5,
    "date": "2026-12-31",
    "dir": "DROP",
    "ex_stats": {
@@ -21863,8 +21978,8 @@
     "volume": 100576.0
    },
    "ex_stats_close": {
-    "openInterest": 527601.0,
-    "volume": 570701.0
+    "openInterest": 529922.0,
+    "volume": 584562.0
    },
    "first_play": true,
    "game": "UC Santa Barbara @ California Baptist",
@@ -21914,8 +22029,8 @@
     "volume": 100576.0
    },
    "ex_stats_close": {
-    "openInterest": 527601.0,
-    "volume": 570701.0
+    "openInterest": 529922.0,
+    "volume": 584562.0
    },
    "first_play": false,
    "game": "UC Santa Barbara @ California Baptist",
@@ -22362,7 +22477,7 @@
     "outcome_id": "01a2c8b1-7ef6-7bc1-8d0a-e600dd46b1bf"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "CLT -2.5 (2.5)",
    "side_label": "CLT -2.5 (2.5)",
    "side_raw": null,
@@ -22414,7 +22529,7 @@
     "outcome_id": "01a2c8b1-7ef6-7bc1-8d0a-e5f0aa938bcf"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Florida Atlantic",
    "side_label": "FAU +2.5 (2.5)",
    "side_raw": 1,
@@ -24216,8 +24331,8 @@
    "best_price": 0.325,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.305,
-   "clv_cents": -2.0,
+   "close_price": 0.315,
+   "clv_cents": -1.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -24295,7 +24410,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Florida Atlantic",
    "side_label": "Florida Atlantic +2 (+2)",
    "side_raw": 1,
@@ -24817,7 +24932,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "over 142.5 (142.5)",
    "side_raw": "OVER",
@@ -24869,7 +24984,7 @@
     "outcome_id": "01a2c8ad-d44a-7df1-86d3-1f0f9bd9e5dc"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "Under 146.5 (146.5)",
    "side_raw": "UNDER",
@@ -25290,7 +25405,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "over 143.5 (143.5)",
    "side_raw": "OVER",
@@ -25576,8 +25691,8 @@
    "best_price": 0.705,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.7,
-   "clv_cents": 1.0,
+   "close_price": 0.71,
+   "clv_cents": 2.0,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -25586,9 +25701,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 557.38,
-    "volume_24h_fp": 725.38,
-    "volume_fp": 1002.63
+    "open_interest_fp": 560.54,
+    "volume_24h_fp": 1002.63,
+    "volume_fp": 1005.79
    },
    "first_play": true,
    "game": "Timofeeva vs Kostovic",
@@ -25683,8 +25798,8 @@
    "best_price": 0.7147,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.4,
-   "clv_cents": -30.0,
+   "close_price": 0.45,
+   "clv_cents": -25.0,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -25693,9 +25808,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 138474.08000000002,
-    "volume_24h_fp": 170867.6,
-    "volume_fp": 226034.57
+    "open_interest_fp": 170055.91,
+    "volume_24h_fp": 225626.02000000002,
+    "volume_fp": 294653.38
    },
    "first_play": true,
    "game": "Burrage vs Day",
@@ -26011,9 +26126,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 2364.36,
-    "volume_24h_fp": 2517.43,
-    "volume_fp": 2532.24
+    "open_interest_fp": 2421.36,
+    "volume_24h_fp": 2532.24,
+    "volume_fp": 2650.24
    },
    "first_play": true,
    "game": "Zhang vs Hunter",
@@ -26054,8 +26169,8 @@
    "best_price": 0.6069,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.7,
-   "clv_cents": 11.0,
+   "close_price": 0.8,
+   "clv_cents": 21.0,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -26064,9 +26179,9 @@
     "volume_fp": 7.81
    },
    "ex_stats_close": {
-    "open_interest_fp": 13519.2,
+    "open_interest_fp": 32884.72,
     "volume_24h_fp": 13744.75,
-    "volume_fp": 13744.75
+    "volume_fp": 40276.58
    },
    "first_play": true,
    "game": "Oliynykova vs Gadecki",
@@ -26300,7 +26415,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Florida Atlantic",
    "side_label": "Florida Atlantic",
    "side_raw": 1,
@@ -26539,7 +26654,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 3500.59,
-    "volume_24h_fp": 3916.57,
+    "volume_24h_fp": 3944.55,
     "volume_fp": 3977.57
    },
    "first_play": true,
@@ -26969,7 +27084,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 3500.59,
-    "volume_24h_fp": 3916.57,
+    "volume_24h_fp": 3944.55,
     "volume_fp": 3977.57
    },
    "first_play": true,
@@ -27204,7 +27319,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "over 158.5 (158.5)",
    "side_raw": "OVER",
@@ -27354,7 +27469,7 @@
     "outcome_id": "01a2c8b1-7ef6-7bc1-8d0a-e63a5f55bba6"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "CLT -1.5 (1.5)",
    "side_label": "CLT -1.5 (1.5)",
    "side_raw": null,
@@ -27924,7 +28039,7 @@
    "ex_stats_close": {
     "open_interest_fp": 14474.72,
     "volume_24h_fp": 16912.86,
-    "volume_fp": 17100.86
+    "volume_fp": 17186.25
    },
    "first_play": false,
    "game": "UC Santa Barbara vs California Baptist: Point Total",
@@ -27977,7 +28092,7 @@
    "ex_stats_close": {
     "open_interest_fp": 14474.72,
     "volume_24h_fp": 16912.86,
-    "volume_fp": 17100.86
+    "volume_fp": 17186.25
    },
    "first_play": true,
    "game": "UC Santa Barbara vs California Baptist: Point Total",
@@ -30083,8 +30198,8 @@
    "best_price": 0.6561,
    "best_price_book": "kalshi",
    "book": "prophetx",
-   "close_price": 0.5833,
-   "clv_cents": -7.7,
+   "close_price": 0.5868,
+   "clv_cents": -7.3,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": null,
@@ -30157,7 +30272,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UC Irvine",
    "side_label": "UC Irvine -11.5 (-11.5)",
    "side_raw": 0,
@@ -30706,9 +30821,9 @@
     "volume_fp": 2295.54
    },
    "ex_stats_close": {
-    "open_interest_fp": 9750.9,
-    "volume_24h_fp": 9765.8,
-    "volume_fp": 11354.73
+    "open_interest_fp": 9979.62,
+    "volume_24h_fp": 10188.47,
+    "volume_fp": 11583.45
    },
    "first_play": false,
    "game": "UC Santa Barbara vs California Baptist: Spread",
@@ -30759,9 +30874,9 @@
     "volume_fp": 2295.54
    },
    "ex_stats_close": {
-    "open_interest_fp": 9750.9,
-    "volume_24h_fp": 9765.8,
-    "volume_fp": 11354.73
+    "open_interest_fp": 9979.62,
+    "volume_24h_fp": 10188.47,
+    "volume_fp": 11583.45
    },
    "first_play": false,
    "game": "UC Santa Barbara vs California Baptist: Spread",
@@ -32649,9 +32764,9 @@
     "volume_fp": 894.83
    },
    "ex_stats_close": {
-    "open_interest_fp": 8874.34,
+    "open_interest_fp": 10717.72,
     "volume_24h_fp": 10826.05,
-    "volume_fp": 10943.88
+    "volume_fp": 12787.26
    },
    "first_play": false,
    "game": "Utah Tech vs Idaho: Spread",
@@ -32811,7 +32926,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 3500.59,
-    "volume_24h_fp": 3916.57,
+    "volume_24h_fp": 3944.55,
     "volume_fp": 3977.57
    },
    "first_play": true,
@@ -32863,9 +32978,9 @@
     "volume_fp": 1492.8899999999999
    },
    "ex_stats_close": {
-    "open_interest_fp": 38018.01,
+    "open_interest_fp": 39830.09,
     "volume_24h_fp": 37798.979999999996,
-    "volume_fp": 39021.380000000005
+    "volume_fp": 40833.46
    },
    "first_play": false,
    "game": "UC Santa Barbara vs California Baptist",
@@ -33090,7 +33205,7 @@
     "outcome_id": "01a2c8af-a843-76d0-a4af-61581b2e25d4"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UCI -10.5 (10.5)",
    "side_label": "UCI -10.5 (10.5)",
    "side_raw": null,
@@ -34578,8 +34693,8 @@
    "best_price": 0.51,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.515,
-   "clv_cents": 0.5,
+   "close_price": 0.52,
+   "clv_cents": 1.0,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -34587,8 +34702,8 @@
     "volume": 100576.0
    },
    "ex_stats_close": {
-    "openInterest": 527601.0,
-    "volume": 570701.0
+    "openInterest": 529922.0,
+    "volume": 584562.0
    },
    "first_play": true,
    "game": "UC Santa Barbara @ California Baptist",
@@ -36218,7 +36333,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 3500.59,
-    "volume_24h_fp": 3916.57,
+    "volume_24h_fp": 3944.55,
     "volume_fp": 3977.57
    },
    "first_play": true,
@@ -36270,9 +36385,9 @@
     "volume_fp": 1492.8899999999999
    },
    "ex_stats_close": {
-    "open_interest_fp": 38018.01,
+    "open_interest_fp": 39830.09,
     "volume_24h_fp": 37798.979999999996,
-    "volume_fp": 39021.380000000005
+    "volume_fp": 40833.46
    },
    "first_play": false,
    "game": "UC Santa Barbara vs California Baptist",
@@ -38328,8 +38443,8 @@
    "best_price": 0.5001,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.4348,
-   "clv_cents": -6.0,
+   "close_price": 0.4274,
+   "clv_cents": -6.8,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": null,
@@ -40446,7 +40561,7 @@
     "outcome_id": "01a2c8b1-7ef6-7bc1-8d0a-e56c9c2d243d"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 152.5 (152.5)",
    "side_raw": "OVER",
@@ -40498,7 +40613,7 @@
     "outcome_id": "01a2c8af-a842-7231-afc9-6162f850e2ff"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "Under 147.5 (147.5)",
    "side_raw": "UNDER",
@@ -40550,7 +40665,7 @@
     "outcome_id": "01a2c8af-a843-76d0-a4af-6236a863eb13"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 158.5 (158.5)",
    "side_raw": "OVER",
@@ -42505,7 +42620,7 @@
     "outcome_id": "01a2c8ad-d44a-7df1-86d3-1f2015e491ce"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Montana",
    "side_label": "MONT -5.5 (-5.5)",
    "side_raw": 1,
@@ -42551,7 +42666,7 @@
     "outcome_id": "01a2c8af-a843-76d0-a4af-626de278d137"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 159.5 (159.5)",
    "side_raw": "OVER",
@@ -44178,7 +44293,7 @@
     "outcome_id": "01a2c8ad-d44a-7df1-86d3-1ed72d62a975"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "Under 145.5 (145.5)",
    "side_raw": "UNDER",
@@ -44230,7 +44345,7 @@
     "outcome_id": "01a2c8ad-d44a-7df1-86d3-1ecfcda7c203"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 145.5 (145.5)",
    "side_raw": "OVER",
@@ -44282,7 +44397,7 @@
     "outcome_id": "01a2c8b1-7ef6-7bc1-8d0a-e575a65f6d8c"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "Under 152.5 (152.5)",
    "side_raw": "UNDER",
@@ -44334,7 +44449,7 @@
     "outcome_id": "01a2c8af-a874-7601-ae81-2577473e597a"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Kennesaw State",
    "side_label": "KENN +1.5 (1.5)",
    "side_raw": 1,
@@ -44386,7 +44501,7 @@
     "outcome_id": "01a2c8af-a842-7231-afc9-6162f850e2ff"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "Under 147.5 (147.5)",
    "side_raw": "UNDER",
@@ -44438,7 +44553,7 @@
     "outcome_id": "01a2c8af-a842-7231-afc9-615670d78017"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 147.5 (147.5)",
    "side_raw": "OVER",
@@ -44488,7 +44603,7 @@
     "outcome_id": "01a2c8af-a843-76d0-a4af-62707c96bcb6"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "Under 159.5 (159.5)",
    "side_raw": "UNDER",
@@ -45682,9 +45797,9 @@
     "volume_fp": 2295.54
    },
    "ex_stats_close": {
-    "open_interest_fp": 9750.9,
-    "volume_24h_fp": 9765.8,
-    "volume_fp": 11354.73
+    "open_interest_fp": 9979.62,
+    "volume_24h_fp": 10188.47,
+    "volume_fp": 11583.45
    },
    "first_play": false,
    "game": "UC Santa Barbara vs California Baptist: Spread",
@@ -47680,8 +47795,8 @@
    "best_price": 0.5311,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.4975,
-   "clv_cents": -2.9,
+   "close_price": 0.4854,
+   "clv_cents": -4.1,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": null,
@@ -47726,8 +47841,8 @@
    "best_price": 0.6288,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5833,
-   "clv_cents": -4.1,
+   "close_price": 0.5798,
+   "clv_cents": -4.4,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": null,
@@ -47892,7 +48007,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "over 144.5 (144.5)",
    "side_raw": "OVER",
@@ -47939,7 +48054,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "under 144.5 (144.5)",
    "side_raw": "UNDER",
@@ -47986,7 +48101,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Charlotte",
    "side_label": "Charlotte -2 (-2)",
    "side_raw": 0,
@@ -48033,7 +48148,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Western Kentucky",
    "side_label": "Western Kentucky -1 (-1)",
    "side_raw": 0,
@@ -48775,7 +48890,7 @@
     "outcome_id": "01a2c8af-a843-76d0-a4af-61889ddae433"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UCI -11.5 (11.5)",
    "side_label": "UCI -11.5 (11.5)",
    "side_raw": null,
@@ -49339,7 +49454,7 @@
    "ex_stats_close": {
     "open_interest_fp": 14474.72,
     "volume_24h_fp": 16912.86,
-    "volume_fp": 17100.86
+    "volume_fp": 17186.25
    },
    "first_play": false,
    "game": "UC Santa Barbara vs California Baptist: Point Total",
@@ -49390,9 +49505,9 @@
     "volume_fp": 2032.39
    },
    "ex_stats_close": {
-    "open_interest_fp": 9750.9,
-    "volume_24h_fp": 9765.8,
-    "volume_fp": 11354.73
+    "open_interest_fp": 9979.62,
+    "volume_24h_fp": 10188.47,
+    "volume_fp": 11583.45
    },
    "first_play": true,
    "game": "UC Santa Barbara vs California Baptist: Spread",
@@ -50327,7 +50442,7 @@
     "side": "OVER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "over 141.5 (141.5)",
    "side_raw": "OVER",
@@ -50374,7 +50489,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "under 143.5 (143.5)",
    "side_raw": "UNDER",
@@ -50421,7 +50536,7 @@
     "side": "UNDER"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "under 151.5 (151.5)",
    "side_raw": "UNDER",
@@ -52401,7 +52516,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Montana",
    "side_label": "Montana",
    "side_raw": 1,
@@ -52502,7 +52617,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Kennesaw State",
    "side_label": "Kennesaw State +1 (+1)",
    "side_raw": 1,
@@ -53498,7 +53613,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Florida Atlantic",
    "side_label": "Florida Atlantic +2 (+2)",
    "side_raw": 1,
@@ -53942,7 +54057,7 @@
     "outcome_id": "01a2c8ad-d44a-7df1-86d3-1ed72d62a975"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "Under 145.5 (145.5)",
    "side_raw": "UNDER",
@@ -53994,7 +54109,7 @@
     "outcome_id": "01a2c8ad-d44a-7df1-86d3-1ecfcda7c203"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 145.5 (145.5)",
    "side_raw": "OVER",
@@ -54360,7 +54475,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UC Irvine",
    "side_label": "UC Irvine -8.5 (-8.5)",
    "side_raw": 0,
@@ -55718,7 +55833,7 @@
     "outcome_id": "01a2c8af-a843-76d0-a4af-6171341c4303"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Long Beach State",
    "side_label": "LBSU +11.5 (11.5)",
    "side_raw": 1,
@@ -56252,7 +56367,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Kennesaw State",
    "side_label": "Kennesaw State",
    "side_raw": 1,
@@ -56299,7 +56414,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UC Irvine",
    "side_label": "UC Irvine",
    "side_raw": 0,
@@ -58370,7 +58485,7 @@
     "outcome_id": "01a2c8af-a843-76d0-a4af-614c305bafa1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Long Beach State",
    "side_label": "LBSU +10.5 (10.5)",
    "side_raw": 1,
@@ -58845,7 +58960,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Montana",
    "side_label": "Montana",
    "side_raw": 1,
@@ -60697,7 +60812,7 @@
     "outcome_id": "01a2c8ad-d44b-77f3-9f4b-e70f852ad8e4"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Northern Colorado",
    "side_label": "Northern Colorado +3.5 (-3.5)",
    "side_raw": 0,
@@ -60749,7 +60864,7 @@
     "outcome_id": "01a2c8ad-d44b-77f3-9f4b-e6f0f1646995"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Montana",
    "side_label": "MONT -3.5 (-3.5)",
    "side_raw": 1,
@@ -61742,7 +61857,7 @@
     "outcome_id": "01a2c8af-a843-76d0-a4af-61889ddae433"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UCI -11.5 (11.5)",
    "side_label": "UCI -11.5 (11.5)",
    "side_raw": null,
@@ -61794,7 +61909,7 @@
     "outcome_id": "01a2c8af-a843-76d0-a4af-6171341c4303"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Long Beach State",
    "side_label": "LBSU +11.5 (11.5)",
    "side_raw": 1,
@@ -62925,7 +63040,7 @@
     "outcome_id": "01a2c8b1-7ef6-7bc1-8d0a-e4e4c9e3083a"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "Under 148.5 (148.5)",
    "side_raw": "UNDER",
@@ -64266,7 +64381,7 @@
    },
    "ex_stats_close": {
     "openInterest": 1181073.0,
-    "volume": 1413650.0
+    "volume": 1418555.0
    },
    "first_play": true,
    "game": "Utah Tech @ Idaho",
@@ -64394,7 +64509,7 @@
     "outcome_id": "01a2c8ea-c39a-71a1-bd11-243d440cdd48"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Kennesaw State",
    "side_label": "KENN -1.5 (-1.5)",
    "side_raw": 1,
@@ -66007,7 +66122,7 @@
     "outcome_id": "01a2befb-1197-7fa0-a2d6-5880545ed420"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Florida Atlantic",
    "side_label": "FAU (0)",
    "side_raw": 1,
@@ -67558,7 +67673,7 @@
     "outcome_id": "01a2c8ea-c39a-71a1-bd11-243d440cdd48"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Kennesaw State",
    "side_label": "KENN -1.5 (-1.5)",
    "side_raw": 1,
@@ -67982,7 +68097,7 @@
     "outcome_id": "01a2c8b1-7ef6-7bc1-8d0a-e5481a8b8363"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UNDER",
    "side_label": "Under 150.5 (150.5)",
    "side_raw": "UNDER",
@@ -68189,7 +68304,7 @@
     "outcome_id": "01a2c8b1-7ef6-7bc1-8d0a-e600dd46b1bf"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "CLT -2.5 (2.5)",
    "side_label": "CLT -2.5 (2.5)",
    "side_raw": null,
@@ -68870,7 +68985,7 @@
     "outcome_id": "01a2c8b1-7ef6-7bc1-8d0a-e53db532df5a"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "OVER",
    "side_label": "Over 150.5 (150.5)",
    "side_raw": "OVER",
@@ -69950,7 +70065,7 @@
     "outcome_id": "01a2befb-1287-7a81-8cd8-8b356f3ecf02"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Long Beach State",
    "side_label": "LBSU (0)",
    "side_raw": 1,
@@ -70482,7 +70597,7 @@
     "outcome_id": "01a2befb-1110-73d1-9359-b4719585d956"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Northern Colorado",
    "side_label": "Northern Colorado (0)",
    "side_raw": 0,
@@ -70747,7 +70862,7 @@
     "outcome_id": "01a2befb-121d-78e0-98ce-b24375655415"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Western Kentucky",
    "side_label": "WKU (0)",
    "side_raw": 0,
@@ -70853,7 +70968,7 @@
     "outcome_id": "01a2befb-1287-7a81-8cd8-8b48dfd4fb3b"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UCI (0)",
    "side_label": "UCI (0)",
    "side_raw": null,
@@ -71285,7 +71400,7 @@
     "outcome_id": "01a2befb-121d-78e0-98ce-b238c33f9aa4"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Kennesaw State",
    "side_label": "KENN (0)",
    "side_raw": 1,
@@ -72109,8 +72224,8 @@
    "best_price": 0.71,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.69,
-   "clv_cents": -2.0,
+   "close_price": 0.685,
+   "clv_cents": -2.5,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -72119,7 +72234,7 @@
    },
    "ex_stats_close": {
     "openInterest": 1181073.0,
-    "volume": 1413650.0
+    "volume": 1418555.0
    },
    "first_play": true,
    "game": "Utah Tech @ Idaho",
@@ -72838,7 +72953,7 @@
     "outcome_id": "01a2befb-1197-7fa0-a2d6-589622d763bd"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "CLT (0)",
    "side_label": "CLT (0)",
    "side_raw": null,
@@ -74123,7 +74238,7 @@
     "outcome_id": "01a2befb-1197-7fa0-a2d6-5880545ed420"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Florida Atlantic",
    "side_label": "FAU (0)",
    "side_raw": 1,
@@ -78409,7 +78524,7 @@
     "outcome_id": "01a2befb-1110-73d1-9359-b46ebbefac91"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Montana",
    "side_label": "MONT (0)",
    "side_raw": 1,
@@ -83982,7 +84097,7 @@
     "outcome_id": "01a2befb-1110-73d1-9359-b4719585d956"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Northern Colorado",
    "side_label": "Northern Colorado (0)",
    "side_raw": 0,
@@ -84034,7 +84149,7 @@
     "outcome_id": "01a2befb-1197-7fa0-a2d6-589622d763bd"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "CLT (0)",
    "side_label": "CLT (0)",
    "side_raw": null,
@@ -84086,7 +84201,7 @@
     "outcome_id": "01a2befb-121d-78e0-98ce-b24375655415"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Western Kentucky",
    "side_label": "WKU (0)",
    "side_raw": 0,
@@ -84138,7 +84253,7 @@
     "outcome_id": "01a2befb-1287-7a81-8cd8-8b48dfd4fb3b"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "UCI (0)",
    "side_label": "UCI (0)",
    "side_raw": null,
@@ -84190,7 +84305,7 @@
     "outcome_id": "01a2befb-1287-7a81-8cd8-8b356f3ecf02"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Long Beach State",
    "side_label": "LBSU (0)",
    "side_raw": 1,
@@ -90849,7 +90964,7 @@
     "outcome_id": "01a2befb-1110-73d1-9359-b46ebbefac91"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Montana",
    "side_label": "MONT (0)",
    "side_raw": 1,
@@ -92016,7 +92131,7 @@
     "outcome_id": "01a2befb-121d-78e0-98ce-b238c33f9aa4"
    },
    "result": null,
-   "settle_tries": 5,
+   "settle_tries": 6,
    "side": "Kennesaw State",
    "side_label": "KENN (0)",
    "side_raw": 1,
@@ -94334,8 +94449,8 @@
    "best_price": 0.725,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.69,
-   "clv_cents": -3.5,
+   "close_price": 0.685,
+   "clv_cents": -4.0,
    "date": "2026-12-31",
    "dir": "DROP",
    "ex_stats": {
@@ -94344,7 +94459,7 @@
    },
    "ex_stats_close": {
     "openInterest": 1181073.0,
-    "volume": 1413650.0
+    "volume": 1418555.0
    },
    "first_play": true,
    "game": "Utah Tech @ Idaho",
@@ -94871,7 +94986,7 @@
    },
    "ex_stats_close": {
     "openInterest": 1181073.0,
-    "volume": 1413650.0
+    "volume": 1418555.0
    },
    "first_play": true,
    "game": "Utah Tech @ Idaho",
