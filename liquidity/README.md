@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Fri Jan 1, 1:54 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 29.
+Updated Fri Jan 1, 2:00 AM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 30.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Jan 1 2:00AM | NCAAF | Texas @ Wake Forest | spread: TEX -3.5 (3.5) | novig | $34k | -100 | ✅ kalshi |  | +0.0c |  | pending |
 | Jan 1 12:26AM | NFL | Washington vs Jacksonville | moneyline: Jacksonville | kalshi | $141k | -285 | ✅ novig,prophetx |  | +0.0c | yes | pending |
 | Jan 1 12:10AM | NFL | Kansas City vs Los Angeles C | moneyline: Kansas City | kalshi | $243k | -355 | ✅ novig,prophetx |  | +0.0c | yes | pending |
 | Dec 31 11:55PM | NBA | Orlando vs Detroit | moneyline: Detroit | kalshi | $258k | -223 | ✅ novig |  | +1.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 29 1:47PM | NBA | Chicago vs Atlanta | moneyline: Atlanta | kalshi | $102k | -194 | ✅ novig,prophetx | ✅ | +0.0c | yes | W |
 | Dec 29 1:42PM | NCAAF | East Carolina vs South Carolina: Total Points | total: NOT Over 48.5 points | kalshi | $28k | -108 | ✅ novig | ❌ | -1.0c | yes | L |
 | Dec 29 1:32PM | NBA | Milwaukee vs Oklahoma City: Spread | spread: NOT Oklahoma City wins by over 12.5 points | kalshi | $29k | -104 |  | ❌ | +2.0c | yes | W |
-| Dec 29 1:17PM | NCAAF | Oklahoma St. vs Clemson: Spread | spread: Clemson wins by over 3.5 points | kalshi | $204k | -104 | ✅ novig | ✅ | +4.0c | yes | L |
