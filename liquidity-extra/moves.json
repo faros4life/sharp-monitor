@@ -1,13 +1,100 @@
 {
  "moves": [
   {
+   "alerted_utc": "2027-01-01T02:00:38Z",
+   "bar": false,
+   "best_price": 0.5112,
+   "best_price_book": "prophetx",
+   "book": "prophetx",
+   "close_price": 0.505,
+   "clv_cents": 0.0,
+   "date": "2027-01-01",
+   "dir": "RAISE",
+   "ex_stats": null,
+   "first_play": false,
+   "game": "Drake at Murray State",
+   "key": "prophetx|{\"line\": 17.5, \"px_event\": 1704884555, \"px_market\": 223, \"side\": \"1\"}",
+   "lead_min": 1139,
+   "league": "NCAAB",
+   "league_x": 0.5,
+   "line": -17.5,
+   "market": "spread",
+   "normal_4h": 229,
+   "now": 484,
+   "other_side_now": 582,
+   "paper_only": true,
+   "price": 0.505,
+   "price_american": -102,
+   "ref": {
+    "line": 17.5,
+    "px_event": 1704884555,
+    "px_market": 223,
+    "side": "1"
+   },
+   "result": null,
+   "side": "Murray State",
+   "side_label": "Murray State -17.5 (-17.5)",
+   "side_raw": 1,
+   "start_utc": "2027-01-01T21:00:00Z",
+   "teams": [
+    "Drake",
+    "Murray State"
+   ],
+   "units_flat": null,
+   "x": 2.11
+  },
+  {
+   "alerted_utc": "2027-01-01T02:00:38Z",
+   "bar": false,
+   "best_price": 0.5012,
+   "best_price_book": "prophetx",
+   "book": "novig",
+   "close_price": 0.505,
+   "clv_cents": 0.0,
+   "date": "2027-01-01",
+   "dir": "RAISE",
+   "ex_stats": {
+    "openInterest": 0.0,
+    "volume": 0.0
+   },
+   "first_play": true,
+   "game": "Fairfield @ Rider",
+   "key": "novig|{\"market_id\": \"01a2cd6d-abf5-79d2-81ca-1b16c7870df2\", \"outcome_id\": \"01a2cd6d-abf5-79d2-81ca-1b21b4b32cff\"}",
+   "lead_min": 1319,
+   "league": "NCAAB",
+   "league_x": 0.31,
+   "line": 139.5,
+   "market": "total",
+   "normal_4h": 149,
+   "now": 316,
+   "other_side_now": 287,
+   "paper_only": true,
+   "price": 0.505,
+   "price_american": -102,
+   "ref": {
+    "market_id": "01a2cd6d-abf5-79d2-81ca-1b16c7870df2",
+    "outcome_id": "01a2cd6d-abf5-79d2-81ca-1b21b4b32cff"
+   },
+   "result": null,
+   "side": "OVER",
+   "side_label": "Over 139.5 (139.5)",
+   "side_raw": "OVER",
+   "start_utc": "2027-01-02T00:00:00Z",
+   "teams": [
+    "Fairfield",
+    "Rider"
+   ],
+   "units_flat": null,
+   "x": 2.12
+  },
+  {
    "alerted_utc": "2027-01-01T01:50:29Z",
    "bar": false,
    "best_price": 0.5824,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5763,
-   "clv_cents": 0.0,
+   "close_price": 0.5633,
+   "clv_cents": -1.3,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -57,6 +144,11 @@
     "open_interest_fp": 786.26,
     "volume_24h_fp": 526.26,
     "volume_fp": 799.26
+   },
+   "ex_stats_close": {
+    "open_interest_fp": 801.7,
+    "volume_24h_fp": 799.26,
+    "volume_fp": 825.26
    },
    "first_play": false,
    "game": "Saint Peter's vs Quinnipiac: Point Total",
@@ -284,9 +376,9 @@
     "volume_fp": 50.51
    },
    "ex_stats_close": {
-    "open_interest_fp": 50.51,
+    "open_interest_fp": 58.51,
     "volume_24h_fp": 50.51,
-    "volume_fp": 50.51
+    "volume_fp": 75.21
    },
    "first_play": true,
    "game": "Canisius vs Marist: Point Total",
@@ -301,6 +393,8 @@
    "other_side_now": 6630,
    "paper_only": true,
    "price": 0.49,
+   "price_after_15m": 0.5075,
+   "price_after_15m_book": "kalshi",
    "price_american": 104,
    "ref": {
     "kalshi_side": "no",
@@ -311,6 +405,7 @@
    "side_label": "NOT Over 128.5 points",
    "side_raw": "UNDER",
    "start_utc": "2027-01-01T19:00:00Z",
+   "still_actionable": false,
    "teams": [
     "Canisius",
     "Marist"
@@ -342,6 +437,8 @@
    "other_side_now": 2041,
    "paper_only": true,
    "price": 0.2439,
+   "price_after_15m": 0.232,
+   "price_after_15m_book": "kalshi",
    "price_american": 310,
    "ref": {
     "line": 0,
@@ -354,6 +451,7 @@
    "side_label": "Iona",
    "side_raw": 0,
    "start_utc": "2027-01-01T20:00:00Z",
+   "still_actionable": true,
    "teams": [
     "Iona",
     "Siena"
@@ -413,8 +511,8 @@
    "best_price": 0.4975,
    "best_price_book": "kalshi",
    "book": "prophetx",
-   "close_price": 0.505,
-   "clv_cents": 0.3,
+   "close_price": 0.495,
+   "clv_cents": -0.7,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -459,8 +557,8 @@
    "best_price": 0.5375,
    "best_price_book": "kalshi",
    "book": "prophetx",
-   "close_price": 0.5192,
-   "clv_cents": -1.3,
+   "close_price": 0.5098,
+   "clv_cents": -2.3,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -880,8 +978,8 @@
    "best_price": 0.5574,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.56,
-   "clv_cents": 1.0,
+   "close_price": 0.555,
+   "clv_cents": 0.5,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -1033,8 +1131,8 @@
    "best_price": 0.7824,
    "best_price_book": "kalshi",
    "book": "prophetx",
-   "close_price": 0.7895,
-   "clv_cents": 0.0,
+   "close_price": 0.7872,
+   "clv_cents": -0.2,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": null,
@@ -1079,8 +1177,8 @@
    "best_price": 0.5751,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.569,
-   "clv_cents": 0.0,
+   "close_price": 0.5726,
+   "clv_cents": 0.4,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -1324,8 +1422,8 @@
    "best_price": 0.5075,
    "best_price_book": "kalshi",
    "book": "prophetx",
-   "close_price": 0.505,
-   "clv_cents": 0.3,
+   "close_price": 0.495,
+   "clv_cents": -0.7,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": null,
@@ -1418,8 +1516,8 @@
    "best_price": 0.5411,
    "best_price_book": "prophetx",
    "book": "kalshi",
-   "close_price": 0.53,
-   "clv_cents": -2.0,
+   "close_price": 0.52,
+   "clv_cents": -3.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -1428,9 +1526,9 @@
     "volume_fp": 515.7
    },
    "ex_stats_close": {
-    "open_interest_fp": 786.26,
-    "volume_24h_fp": 526.26,
-    "volume_fp": 799.26
+    "open_interest_fp": 801.7,
+    "volume_24h_fp": 799.26,
+    "volume_fp": 825.26
    },
    "first_play": true,
    "game": "Saint Peter's vs Quinnipiac: Point Total",
@@ -2097,9 +2195,9 @@
     "volume_fp": 130.25
    },
    "ex_stats_close": {
-    "open_interest_fp": 266.53000000000003,
+    "open_interest_fp": 529.9200000000001,
     "volume_24h_fp": 266.53000000000003,
-    "volume_fp": 266.53000000000003
+    "volume_fp": 529.9200000000001
    },
    "first_play": true,
    "game": "Parry vs Raducanu",
@@ -2140,8 +2238,8 @@
    "best_price": 0.1484,
    "best_price_book": "kalshi",
    "book": "prophetx",
-   "close_price": 0.1562,
-   "clv_cents": 0.5,
+   "close_price": 0.1515,
+   "clv_cents": 0.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -2230,8 +2328,8 @@
    "best_price": 0.5375,
    "best_price_book": "kalshi",
    "book": "prophetx",
-   "close_price": 0.5192,
-   "clv_cents": -1.6,
+   "close_price": 0.5098,
+   "clv_cents": -2.5,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": null,
@@ -2372,9 +2470,9 @@
     "volume_fp": 76.87
    },
    "ex_stats_close": {
-    "open_interest_fp": 266.53000000000003,
+    "open_interest_fp": 529.9200000000001,
     "volume_24h_fp": 266.53000000000003,
-    "volume_fp": 266.53000000000003
+    "volume_fp": 529.9200000000001
    },
    "first_play": true,
    "game": "Parry vs Raducanu",
@@ -2659,8 +2757,8 @@
    "best_price": 0.3921,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.4032,
-   "clv_cents": 0.0,
+   "close_price": 0.4,
+   "clv_cents": -0.3,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -2899,8 +2997,8 @@
    "best_price": 0.5225,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.5726,
-   "clv_cents": 4.2,
+   "close_price": 0.5868,
+   "clv_cents": 5.6,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -3277,8 +3375,8 @@
    "best_price": 0.6865,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.695,
-   "clv_cents": 1.5,
+   "close_price": 0.685,
+   "clv_cents": 0.5,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -3379,8 +3477,8 @@
    "best_price": 0.6865,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.695,
-   "clv_cents": 1.5,
+   "close_price": 0.685,
+   "clv_cents": 0.5,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": {
@@ -3743,8 +3841,8 @@
    "best_price": 0.7851,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.77,
-   "clv_cents": -1.0,
+   "close_price": 0.78,
+   "clv_cents": 0.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -3957,9 +4055,9 @@
     "volume_fp": 25.88
    },
    "ex_stats_close": {
-    "open_interest_fp": 266.53000000000003,
+    "open_interest_fp": 529.9200000000001,
     "volume_24h_fp": 266.53000000000003,
-    "volume_fp": 266.53000000000003
+    "volume_fp": 529.9200000000001
    },
    "first_play": true,
    "game": "Parry vs Raducanu",
@@ -4058,6 +4156,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "UC Irvine at Long Beach State",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 9.0, \"px_event\": 1704883800, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 250,
    "league": "NCAAB",
@@ -4078,8 +4177,9 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "UC Irvine",
    "side_label": "UC Irvine -9 (-9)",
    "side_raw": 0,
@@ -4089,7 +4189,7 @@
     "UC Irvine",
     "Long Beach State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.86
   },
   {
@@ -4105,6 +4205,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "UC Irvine at Long Beach State",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 9.0, \"px_event\": 1704883800, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 250,
    "league": "NCAAB",
@@ -4125,8 +4226,9 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Long Beach State",
    "side_label": "Long Beach State +9 (+9)",
    "side_raw": 1,
@@ -4136,7 +4238,7 @@
     "UC Irvine",
     "Long Beach State"
    ],
-   "units_flat": null,
+   "units_flat": 0.99,
    "x": 6.2
   },
   {
@@ -4155,9 +4257,9 @@
     "volume_fp": 210.81
    },
    "ex_stats_close": {
-    "open_interest_fp": 1044.1999999999998,
+    "open_interest_fp": 1054.1999999999998,
     "volume_24h_fp": 1053.23,
-    "volume_fp": 1053.23
+    "volume_fp": 1063.23
    },
    "first_play": true,
    "game": "Cobolli vs Rune",
@@ -4198,8 +4300,8 @@
    "best_price": 0.382,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.38,
-   "clv_cents": 0.5,
+   "close_price": 0.375,
+   "clv_cents": 0.0,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -4207,8 +4309,8 @@
     "volume": 39541.0
    },
    "ex_stats_close": {
-    "openInterest": 40332.0,
-    "volume": 40491.0
+    "openInterest": 40532.0,
+    "volume": 40691.0
    },
    "first_play": false,
    "game": "Storm Hunter @ Shuai Zhang 1st Qualifying Round",
@@ -4400,6 +4502,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "UC Irvine at Long Beach State",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 9.5, \"px_event\": 1704883800, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 299,
    "league": "NCAAB",
@@ -4420,8 +4523,9 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Long Beach State",
    "side_label": "Long Beach State +9.5 (+9.5)",
    "side_raw": 1,
@@ -4431,7 +4535,7 @@
     "UC Irvine",
     "Long Beach State"
    ],
-   "units_flat": null,
+   "units_flat": 0.98,
    "x": 2.03
   },
   {
@@ -4650,6 +4754,7 @@
    },
    "first_play": false,
    "game": "Western Kentucky @ Kennesaw State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8af-a874-7601-ae81-2566662bc0e6\", \"outcome_id\": \"01a2c8af-a874-7601-ae81-2586e50d8728\"}",
    "lead_min": 330,
    "league": "NCAAB",
@@ -4668,8 +4773,9 @@
     "market_id": "01a2c8af-a874-7601-ae81-2566662bc0e6",
     "outcome_id": "01a2c8af-a874-7601-ae81-2586e50d8728"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Western Kentucky",
    "side_label": "WKU -1.5 (1.5)",
    "side_raw": 0,
@@ -4679,7 +4785,7 @@
     "Western Kentucky",
     "Kennesaw State"
    ],
-   "units_flat": null,
+   "units_flat": 0.84,
    "x": 0.36
   },
   {
@@ -5136,6 +5242,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Northern Colorado at Montana",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 144.5, \"px_event\": 1704883803, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 349,
    "league": "NCAAB",
@@ -5156,8 +5263,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "OVER",
    "side_label": "over 144.5 (144.5)",
    "side_raw": "OVER",
@@ -5167,7 +5275,7 @@
     "Northern Colorado",
     "Montana"
    ],
-   "units_flat": null,
+   "units_flat": 0.99,
    "x": 2.43
   },
   {
@@ -5183,6 +5291,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Northern Colorado at Montana",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 144.5, \"px_event\": 1704883803, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 349,
    "league": "NCAAB",
@@ -5203,8 +5312,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "UNDER",
    "side_label": "under 144.5 (144.5)",
    "side_raw": "UNDER",
@@ -5214,7 +5324,7 @@
     "Northern Colorado",
     "Montana"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.86
   },
   {
@@ -5307,6 +5417,7 @@
     "outcome_id": "01a2c96b-b3d8-7c51-b0df-dc987738eb29"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 142.5 (142.5)",
    "side_raw": "UNDER",
@@ -5358,6 +5469,7 @@
     "outcome_id": "01a2c96b-b3d8-7c51-b0df-dc8edb575f5e"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 142.5 (142.5)",
    "side_raw": "OVER",
@@ -5390,6 +5502,7 @@
    },
    "first_play": false,
    "game": "Northern Colorado @ Montana",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8ad-d44a-7df1-86d3-1e85537c7523\", \"outcome_id\": \"01a2c8ad-d44a-7df1-86d3-1ead04a2da4d\"}",
    "lead_min": 349,
    "league": "NCAAB",
@@ -5408,8 +5521,9 @@
     "market_id": "01a2c8ad-d44a-7df1-86d3-1e85537c7523",
     "outcome_id": "01a2c8ad-d44a-7df1-86d3-1ead04a2da4d"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "UNDER",
    "side_label": "Under 144.5 (144.5)",
    "side_raw": "UNDER",
@@ -5419,7 +5533,7 @@
     "Northern Colorado",
     "Montana"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 3.57
   },
   {
@@ -5442,6 +5556,7 @@
    },
    "first_play": false,
    "game": "Northern Colorado @ Montana",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8ad-d44a-7df1-86d3-1e85537c7523\", \"outcome_id\": \"01a2c8ad-d44a-7df1-86d3-1e92eaeb67d3\"}",
    "lead_min": 349,
    "league": "NCAAB",
@@ -5460,8 +5575,9 @@
     "market_id": "01a2c8ad-d44a-7df1-86d3-1e85537c7523",
     "outcome_id": "01a2c8ad-d44a-7df1-86d3-1e92eaeb67d3"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "OVER",
    "side_label": "Over 144.5 (144.5)",
    "side_raw": "OVER",
@@ -5471,7 +5587,7 @@
     "Northern Colorado",
     "Montana"
    ],
-   "units_flat": null,
+   "units_flat": 0.99,
    "x": 5.83
   },
   {
@@ -5725,6 +5841,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Butler",
    "side_label": "Butler",
    "side_raw": 1,
@@ -5980,6 +6097,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Western Kentucky at Kennesaw State",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 157.5, \"px_event\": 1704883807, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 359,
    "league": "NCAAB",
@@ -6000,8 +6118,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "OVER",
    "side_label": "over 157.5 (157.5)",
    "side_raw": "OVER",
@@ -6011,7 +6130,7 @@
     "Western Kentucky",
     "Kennesaw State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.62
   },
   {
@@ -6274,6 +6393,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "UC Irvine at Long Beach State",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 9.5, \"px_event\": 1704883800, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 370,
    "league": "NCAAB",
@@ -6294,8 +6414,9 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "UC Irvine",
    "side_label": "UC Irvine -9.5 (-9.5)",
    "side_raw": 0,
@@ -6305,7 +6426,7 @@
     "UC Irvine",
     "Long Beach State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.45
   },
   {
@@ -6661,6 +6782,7 @@
     "outcome_id": "01a2cc40-66d8-71e0-ab25-f6eb1650bc8d"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Anastasia Zakharova 1st Qualifying Round",
    "side_label": "A. Zakharova",
    "side_raw": 1,
@@ -6836,6 +6958,7 @@
    },
    "first_play": false,
    "game": "Northern Colorado @ Montana",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8ad-d44b-77f3-9f4b-e6be18ec3037\", \"outcome_id\": \"01a2c8ad-d44b-77f3-9f4b-e6d018d383db\"}",
    "lead_min": 379,
    "league": "NCAAB",
@@ -6852,8 +6975,9 @@
     "market_id": "01a2c8ad-d44b-77f3-9f4b-e6be18ec3037",
     "outcome_id": "01a2c8ad-d44b-77f3-9f4b-e6d018d383db"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Northern Colorado",
    "side_label": "Northern Colorado +4.5 (-4.5)",
    "side_raw": 0,
@@ -6862,7 +6986,7 @@
     "Northern Colorado",
     "Montana"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.68
   },
   {
@@ -6881,6 +7005,7 @@
    },
    "first_play": false,
    "game": "Northern Colorado @ Montana",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8ad-d44b-77f3-9f4b-e6be18ec3037\", \"outcome_id\": \"01a2c8ad-d44b-77f3-9f4b-e6cd2d8b5e61\"}",
    "lead_min": 379,
    "league": "NCAAB",
@@ -6897,8 +7022,9 @@
     "market_id": "01a2c8ad-d44b-77f3-9f4b-e6be18ec3037",
     "outcome_id": "01a2c8ad-d44b-77f3-9f4b-e6cd2d8b5e61"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Montana",
    "side_label": "MONT -4.5 (-4.5)",
    "side_raw": 1,
@@ -6907,7 +7033,7 @@
     "Northern Colorado",
     "Montana"
    ],
-   "units_flat": null,
+   "units_flat": 0.8,
    "x": 3.77
   },
   {
@@ -6926,6 +7052,7 @@
    },
    "first_play": true,
    "game": "UC Irvine @ Long Beach State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8af-a843-76d0-a4af-610c10035eca\", \"outcome_id\": \"01a2c8af-a843-76d0-a4af-612b4c7c95b1\"}",
    "lead_min": 379,
    "league": "NCAAB",
@@ -6942,8 +7069,9 @@
     "market_id": "01a2c8af-a843-76d0-a4af-610c10035eca",
     "outcome_id": "01a2c8af-a843-76d0-a4af-612b4c7c95b1"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "UCI -8.5 (8.5)",
    "side_label": "UCI -8.5 (8.5)",
    "side_raw": null,
@@ -6952,7 +7080,7 @@
     "UC Irvine",
     "Long Beach State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 13.46
   },
   {
@@ -6971,6 +7099,7 @@
    },
    "first_play": false,
    "game": "UC Irvine @ Long Beach State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8af-a843-76d0-a4af-610c10035eca\", \"outcome_id\": \"01a2c8af-a843-76d0-a4af-611b4a6521cb\"}",
    "lead_min": 379,
    "league": "NCAAB",
@@ -6987,8 +7116,9 @@
     "market_id": "01a2c8af-a843-76d0-a4af-610c10035eca",
     "outcome_id": "01a2c8af-a843-76d0-a4af-611b4a6521cb"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Long Beach State",
    "side_label": "LBSU +8.5 (8.5)",
    "side_raw": 1,
@@ -6997,7 +7127,7 @@
     "UC Irvine",
     "Long Beach State"
    ],
-   "units_flat": null,
+   "units_flat": 1.04,
    "x": 5.02
   },
   {
@@ -7020,6 +7150,7 @@
    },
    "first_play": false,
    "game": "Western Kentucky @ Kennesaw State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8af-a843-76d0-a4af-61f083c58b38\", \"outcome_id\": \"01a2c8af-a843-76d0-a4af-6208c0aff521\"}",
    "lead_min": 379,
    "league": "NCAAB",
@@ -7038,8 +7169,9 @@
     "market_id": "01a2c8af-a843-76d0-a4af-61f083c58b38",
     "outcome_id": "01a2c8af-a843-76d0-a4af-6208c0aff521"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "OVER",
    "side_label": "Over 157.5 (157.5)",
    "side_raw": "OVER",
@@ -7049,7 +7181,7 @@
     "Western Kentucky",
     "Kennesaw State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.26
   },
   {
@@ -8267,8 +8399,8 @@
    "best_price": 0.325,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.315,
-   "clv_cents": -1.0,
+   "close_price": 0.31,
+   "clv_cents": -1.5,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": {
@@ -8325,6 +8457,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Northern Colorado at Montana",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 5.0, \"px_event\": 1704883803, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 409,
    "league": "NCAAB",
@@ -8345,8 +8478,9 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Northern Colorado",
    "side_label": "Northern Colorado +5 (+5)",
    "side_raw": 0,
@@ -8356,7 +8490,7 @@
     "Northern Colorado",
     "Montana"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 4.72
   },
   {
@@ -8372,6 +8506,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Northern Colorado at Montana",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 5.0, \"px_event\": 1704883803, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 409,
    "league": "NCAAB",
@@ -8392,8 +8527,9 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Montana",
    "side_label": "Montana -5 (-5)",
    "side_raw": 1,
@@ -8403,7 +8539,7 @@
     "Northern Colorado",
     "Montana"
    ],
-   "units_flat": null,
+   "units_flat": 0.85,
    "x": 5.46
   },
   {
@@ -8573,6 +8709,7 @@
    },
    "first_play": false,
    "game": "Northern Colorado @ Montana",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8ad-d44a-7df1-86d3-1f15887a56ac\", \"outcome_id\": \"01a2c8ad-d44a-7df1-86d3-1f3b2b772eed\"}",
    "lead_min": 409,
    "league": "NCAAB",
@@ -8591,8 +8728,9 @@
     "market_id": "01a2c8ad-d44a-7df1-86d3-1f15887a56ac",
     "outcome_id": "01a2c8ad-d44a-7df1-86d3-1f3b2b772eed"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Northern Colorado",
    "side_label": "Northern Colorado +5.5 (-5.5)",
    "side_raw": 0,
@@ -8602,7 +8740,7 @@
     "Northern Colorado",
     "Montana"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.35
   },
   {
@@ -8675,8 +8813,8 @@
     "volume": 14989.0
    },
    "ex_stats_close": {
-    "openInterest": 40332.0,
-    "volume": 40491.0
+    "openInterest": 40532.0,
+    "volume": 40691.0
    },
    "first_play": false,
    "game": "Storm Hunter @ Shuai Zhang 1st Qualifying Round",
@@ -8957,6 +9095,7 @@
     "outcome_id": "01a2cc24-91e0-7392-82bd-de3c1a1d47f1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Kayla Day",
    "side_label": "K. Day",
    "side_raw": 0,
@@ -8989,6 +9128,7 @@
    },
    "first_play": false,
    "game": "Charlotte @ Florida Atlantic",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8b1-7ef6-7bc1-8d0a-e49d6d4523a1\", \"outcome_id\": \"01a2c8b1-7ef6-7bc1-8d0a-e4bb2c50320d\"}",
    "lead_min": 419,
    "league": "NCAAB",
@@ -9007,8 +9147,9 @@
     "market_id": "01a2c8b1-7ef6-7bc1-8d0a-e49d6d4523a1",
     "outcome_id": "01a2c8b1-7ef6-7bc1-8d0a-e4bb2c50320d"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "UNDER",
    "side_label": "Under 151.5 (151.5)",
    "side_raw": "UNDER",
@@ -9018,7 +9159,7 @@
     "Charlotte",
     "Florida Atlantic"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.7
   },
   {
@@ -9041,6 +9182,7 @@
    },
    "first_play": false,
    "game": "Charlotte @ Florida Atlantic",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8b1-7ef6-7bc1-8d0a-e49d6d4523a1\", \"outcome_id\": \"01a2c8b1-7ef6-7bc1-8d0a-e4aea69cf3d7\"}",
    "lead_min": 419,
    "league": "NCAAB",
@@ -9059,8 +9201,9 @@
     "market_id": "01a2c8b1-7ef6-7bc1-8d0a-e49d6d4523a1",
     "outcome_id": "01a2c8b1-7ef6-7bc1-8d0a-e4aea69cf3d7"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "OVER",
    "side_label": "Over 151.5 (151.5)",
    "side_raw": "OVER",
@@ -9070,7 +9213,7 @@
     "Charlotte",
     "Florida Atlantic"
    ],
-   "units_flat": null,
+   "units_flat": 0.96,
    "x": 2.56
   },
   {
@@ -9166,6 +9309,7 @@
     "outcome_id": "01a2cc24-9270-7452-b95d-4dc17dd39c77"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Maddison Inglis",
    "side_label": "M. Inglis",
    "side_raw": 0,
@@ -9217,6 +9361,7 @@
     "outcome_id": "01a2cc24-9270-7452-b95d-4db81e9b983f"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Aliaksandra Sasnovich 1st Qualifying Round",
    "side_label": "A. Sasnovich",
    "side_raw": 1,
@@ -9263,6 +9408,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Connecticut",
    "side_label": "Connecticut -8.5 (-8.5)",
    "side_raw": 0,
@@ -9295,6 +9441,7 @@
    },
    "first_play": true,
    "game": "UC Irvine @ Long Beach State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8af-a843-76d0-a4af-6079171cf1ed\", \"outcome_id\": \"01a2c8af-a843-76d0-a4af-609b4fa39026\"}",
    "lead_min": 429,
    "league": "NCAAB",
@@ -9313,8 +9460,9 @@
     "market_id": "01a2c8af-a843-76d0-a4af-6079171cf1ed",
     "outcome_id": "01a2c8af-a843-76d0-a4af-609b4fa39026"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "UCI -9.5 (9.5)",
    "side_label": "UCI -9.5 (9.5)",
    "side_raw": null,
@@ -9324,7 +9472,7 @@
     "UC Irvine",
     "Long Beach State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.61
   },
   {
@@ -9899,6 +10047,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Charlotte at Florida Atlantic",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704883808, \"px_market\": 219, \"side\": \"0\"}",
    "lead_min": 440,
    "league": "NCAAB",
@@ -9919,8 +10068,9 @@
     "px_market": 219,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Charlotte",
    "side_label": "Charlotte",
    "side_raw": 0,
@@ -9930,7 +10080,7 @@
     "Charlotte",
     "Florida Atlantic"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.47
   },
   {
@@ -10044,6 +10194,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "UC Irvine at Long Beach State",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 143.5, \"px_event\": 1704883800, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 449,
    "league": "NCAAB",
@@ -10064,8 +10215,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "OVER",
    "side_label": "over 143.5 (143.5)",
    "side_raw": "OVER",
@@ -10075,7 +10227,7 @@
     "UC Irvine",
     "Long Beach State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.84
   },
   {
@@ -10091,6 +10243,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "UC Irvine at Long Beach State",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 143.5, \"px_event\": 1704883800, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 449,
    "league": "NCAAB",
@@ -10111,8 +10264,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "UNDER",
    "side_label": "under 143.5 (143.5)",
    "side_raw": "UNDER",
@@ -10122,7 +10276,7 @@
     "UC Irvine",
     "Long Beach State"
    ],
-   "units_flat": null,
+   "units_flat": 1.02,
    "x": 2.12
   },
   {
@@ -10868,6 +11022,7 @@
    },
    "first_play": false,
    "game": "Western Kentucky @ Kennesaw State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8af-a843-76d0-a4af-61f083c58b38\", \"outcome_id\": \"01a2c8af-a843-76d0-a4af-6211611fa80f\"}",
    "lead_min": 469,
    "league": "NCAAB",
@@ -10886,8 +11041,9 @@
     "market_id": "01a2c8af-a843-76d0-a4af-61f083c58b38",
     "outcome_id": "01a2c8af-a843-76d0-a4af-6211611fa80f"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "UNDER",
    "side_label": "Under 157.5 (157.5)",
    "side_raw": "UNDER",
@@ -10897,7 +11053,7 @@
     "Western Kentucky",
     "Kennesaw State"
    ],
-   "units_flat": null,
+   "units_flat": 1.0,
    "x": 3.49
   },
   {
@@ -10920,6 +11076,7 @@
    },
    "first_play": false,
    "game": "Western Kentucky @ Kennesaw State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8af-a843-76d0-a4af-61f083c58b38\", \"outcome_id\": \"01a2c8af-a843-76d0-a4af-6208c0aff521\"}",
    "lead_min": 469,
    "league": "NCAAB",
@@ -10938,8 +11095,9 @@
     "market_id": "01a2c8af-a843-76d0-a4af-61f083c58b38",
     "outcome_id": "01a2c8af-a843-76d0-a4af-6208c0aff521"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "OVER",
    "side_label": "Over 157.5 (157.5)",
    "side_raw": "OVER",
@@ -10949,7 +11107,7 @@
     "Western Kentucky",
     "Kennesaw State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 3.34
   },
   {
@@ -11075,6 +11233,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Charlotte at Florida Atlantic",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 151.5, \"px_event\": 1704883808, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 479,
    "league": "NCAAB",
@@ -11095,8 +11254,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "OVER",
    "side_label": "over 151.5 (151.5)",
    "side_raw": "OVER",
@@ -11106,7 +11266,7 @@
     "Charlotte",
     "Florida Atlantic"
    ],
-   "units_flat": null,
+   "units_flat": 0.96,
    "x": 2.07
   },
   {
@@ -11378,6 +11538,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Western Kentucky at Kennesaw State",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 157.5, \"px_event\": 1704883807, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 489,
    "league": "NCAAB",
@@ -11398,8 +11559,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "UNDER",
    "side_label": "under 157.5 (157.5)",
    "side_raw": "UNDER",
@@ -11409,7 +11571,7 @@
     "Western Kentucky",
     "Kennesaw State"
    ],
-   "units_flat": null,
+   "units_flat": 0.98,
    "x": 2.13
   },
   {
@@ -11425,6 +11587,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Northern Colorado at Montana",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 142.5, \"px_event\": 1704883803, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 489,
    "league": "NCAAB",
@@ -11445,8 +11608,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "OVER",
    "side_label": "over 142.5 (142.5)",
    "side_raw": "OVER",
@@ -11456,7 +11620,7 @@
     "Northern Colorado",
     "Montana"
    ],
-   "units_flat": null,
+   "units_flat": 0.96,
    "x": 2.87
   },
   {
@@ -11472,6 +11636,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Northern Colorado at Montana",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 142.5, \"px_event\": 1704883803, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 489,
    "league": "NCAAB",
@@ -11492,8 +11657,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "UNDER",
    "side_label": "under 142.5 (142.5)",
    "side_raw": "UNDER",
@@ -11503,7 +11669,7 @@
     "Northern Colorado",
     "Montana"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 27.6
   },
   {
@@ -11773,6 +11939,7 @@
    },
    "first_play": false,
    "game": "UC Irvine @ Long Beach State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8af-a843-76d0-a4af-6079171cf1ed\", \"outcome_id\": \"01a2c8af-a843-76d0-a4af-608067eb60c7\"}",
    "lead_min": 489,
    "league": "NCAAB",
@@ -11791,8 +11958,9 @@
     "market_id": "01a2c8af-a843-76d0-a4af-6079171cf1ed",
     "outcome_id": "01a2c8af-a843-76d0-a4af-608067eb60c7"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Long Beach State",
    "side_label": "LBSU +9.5 (9.5)",
    "side_raw": 1,
@@ -11802,7 +11970,7 @@
     "UC Irvine",
     "Long Beach State"
    ],
-   "units_flat": null,
+   "units_flat": 1.02,
    "x": 2.42
   },
   {
@@ -12385,9 +12553,9 @@
     "volume_fp": 11.95
    },
    "ex_stats_close": {
-    "open_interest_fp": 560.54,
-    "volume_24h_fp": 1002.63,
-    "volume_fp": 1005.79
+    "open_interest_fp": 561.3499999999999,
+    "volume_24h_fp": 1005.79,
+    "volume_fp": 1006.5999999999999
    },
    "first_play": true,
    "game": "Timofeeva vs Kostovic",
@@ -13004,9 +13172,9 @@
     "volume_fp": 860.91
    },
    "ex_stats_close": {
-    "open_interest_fp": 6766.69,
+    "open_interest_fp": 6771.450000000001,
     "volume_24h_fp": 6812.7,
-    "volume_fp": 6812.7
+    "volume_fp": 6817.46
    },
    "first_play": true,
    "game": "Teichmann vs Kawa",
@@ -13191,6 +13359,7 @@
     "market_ticker": "KXWTAMATCH-26DEC31ZAKBEG-BEG"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Begu",
    "side_label": "Begu",
    "side_raw": 1,
@@ -13244,7 +13413,9 @@
     "kalshi_side": "yes",
     "market_ticker": "KXWTAMATCH-26DEC31SASING-ING"
    },
-   "result": null,
+   "result": "L",
+   "settle_tries": 1,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Inglis",
    "side_label": "Inglis",
    "side_raw": 1,
@@ -13254,7 +13425,7 @@
     "Sasnovich",
     "Inglis"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.15
   },
   {
@@ -13518,6 +13689,7 @@
    },
    "first_play": false,
    "game": "UC Irvine @ Long Beach State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8af-a842-7231-afc9-602def05e1e7\", \"outcome_id\": \"01a2c8af-a842-7231-afc9-604b4d8d1789\"}",
    "lead_min": 519,
    "league": "NCAAB",
@@ -13536,8 +13708,9 @@
     "market_id": "01a2c8af-a842-7231-afc9-602def05e1e7",
     "outcome_id": "01a2c8af-a842-7231-afc9-604b4d8d1789"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "UNDER",
    "side_label": "Under 144.5 (144.5)",
    "side_raw": "UNDER",
@@ -13547,7 +13720,7 @@
     "UC Irvine",
     "Long Beach State"
    ],
-   "units_flat": null,
+   "units_flat": 0.9,
    "x": 3.01
   },
   {
@@ -13570,6 +13743,7 @@
    },
    "first_play": false,
    "game": "UC Irvine @ Long Beach State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8af-a842-7231-afc9-602def05e1e7\", \"outcome_id\": \"01a2c8af-a842-7231-afc9-603c67983866\"}",
    "lead_min": 519,
    "league": "NCAAB",
@@ -13588,8 +13762,9 @@
     "market_id": "01a2c8af-a842-7231-afc9-602def05e1e7",
     "outcome_id": "01a2c8af-a842-7231-afc9-603c67983866"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "OVER",
    "side_label": "Over 144.5 (144.5)",
    "side_raw": "OVER",
@@ -13599,7 +13774,7 @@
     "UC Irvine",
     "Long Beach State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 3.15
   },
   {
@@ -14425,9 +14600,9 @@
     "volume_fp": 48.3
    },
    "ex_stats_close": {
-    "open_interest_fp": 2421.36,
-    "volume_24h_fp": 2532.24,
-    "volume_fp": 2650.24
+    "open_interest_fp": 3484.66,
+    "volume_24h_fp": 2650.24,
+    "volume_fp": 3713.54
    },
    "first_play": true,
    "game": "Zhang vs Hunter",
@@ -14860,6 +15035,7 @@
     "market_ticker": "KXWTAMATCH-26DEC31ZAKBEG-ZAK"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Zakharova",
    "side_label": "Zakharova",
    "side_raw": 0,
@@ -15506,6 +15682,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Charlotte at Florida Atlantic",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 2.0, \"px_event\": 1704883808, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 559,
    "league": "NCAAB",
@@ -15526,8 +15703,9 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Charlotte",
    "side_label": "Charlotte -2 (-2)",
    "side_raw": 0,
@@ -15537,7 +15715,7 @@
     "Charlotte",
     "Florida Atlantic"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.45
   },
   {
@@ -15707,6 +15885,7 @@
    },
    "first_play": true,
    "game": "Charlotte @ Florida Atlantic",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8b1-7ef6-7bc1-8d0a-e61b06f65b53\", \"outcome_id\": \"01a2c8b1-7ef6-7bc1-8d0a-e63a5f55bba6\"}",
    "lead_min": 559,
    "league": "NCAAB",
@@ -15725,8 +15904,9 @@
     "market_id": "01a2c8b1-7ef6-7bc1-8d0a-e61b06f65b53",
     "outcome_id": "01a2c8b1-7ef6-7bc1-8d0a-e63a5f55bba6"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "CLT -1.5 (1.5)",
    "side_label": "CLT -1.5 (1.5)",
    "side_raw": null,
@@ -15736,7 +15916,7 @@
     "Charlotte",
     "Florida Atlantic"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.38
   },
   {
@@ -16240,6 +16420,7 @@
    },
    "first_play": false,
    "game": "Charlotte @ Florida Atlantic",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8b1-7ef6-7bc1-8d0a-e55eaa993ec4\", \"outcome_id\": \"01a2c8b1-7ef6-7bc1-8d0a-e56c9c2d243d\"}",
    "lead_min": 569,
    "league": "NCAAB",
@@ -16258,8 +16439,9 @@
     "market_id": "01a2c8b1-7ef6-7bc1-8d0a-e55eaa993ec4",
     "outcome_id": "01a2c8b1-7ef6-7bc1-8d0a-e56c9c2d243d"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "OVER",
    "side_label": "Over 152.5 (152.5)",
    "side_raw": "OVER",
@@ -16269,7 +16451,7 @@
     "Charlotte",
     "Florida Atlantic"
    ],
-   "units_flat": null,
+   "units_flat": 1.04,
    "x": 0.46
   },
   {
@@ -17312,6 +17494,7 @@
     "market_ticker": "KXWTAMATCH-26DEC31BURDAY-BUR"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Burrage",
    "side_label": "Burrage",
    "side_raw": 0,
@@ -18532,6 +18715,7 @@
     "side": "0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Connecticut",
    "side_label": "Connecticut",
    "side_raw": 0,
@@ -18557,6 +18741,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Western Kentucky at Kennesaw State",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704883807, \"px_market\": 219, \"side\": \"0\"}",
    "lead_min": 589,
    "league": "NCAAB",
@@ -18577,8 +18762,9 @@
     "px_market": 219,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Western Kentucky",
    "side_label": "Western Kentucky",
    "side_raw": 0,
@@ -18588,7 +18774,7 @@
     "Western Kentucky",
     "Kennesaw State"
    ],
-   "units_flat": null,
+   "units_flat": 0.94,
    "x": 2.68
   },
   {
@@ -18604,6 +18790,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Northern Colorado at Montana",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704883803, \"px_market\": 219, \"side\": \"0\"}",
    "lead_min": 589,
    "league": "NCAAB",
@@ -18624,8 +18811,9 @@
     "px_market": 219,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Northern Colorado",
    "side_label": "Northern Colorado",
    "side_raw": 0,
@@ -18635,7 +18823,7 @@
     "Northern Colorado",
     "Montana"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.21
   },
   {
@@ -19655,9 +19843,9 @@
     "volume_fp": 1.54
    },
    "ex_stats_close": {
-    "open_interest_fp": 3166.31,
-    "volume_24h_fp": 3552.1400000000003,
-    "volume_fp": 3629.6800000000003
+    "open_interest_fp": 3329.95,
+    "volume_24h_fp": 3629.6800000000003,
+    "volume_fp": 3793.32
    },
    "first_play": true,
    "game": "Sobolieva vs Noha Akugue",
@@ -19810,6 +19998,7 @@
    },
    "first_play": false,
    "game": "UC Irvine @ Long Beach State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8af-a842-7231-afc9-614d0b7f0305\", \"outcome_id\": \"01a2c8af-a842-7231-afc9-615670d78017\"}",
    "lead_min": 609,
    "league": "NCAAB",
@@ -19826,8 +20015,9 @@
     "market_id": "01a2c8af-a842-7231-afc9-614d0b7f0305",
     "outcome_id": "01a2c8af-a842-7231-afc9-615670d78017"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "OVER",
    "side_label": "Over 147.5 (147.5)",
    "side_raw": "OVER",
@@ -19836,7 +20026,7 @@
     "UC Irvine",
     "Long Beach State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 22.23
   },
   {
@@ -19859,6 +20049,7 @@
    },
    "first_play": false,
    "game": "Western Kentucky @ Kennesaw State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8af-a843-76d0-a4af-622b37440b08\", \"outcome_id\": \"01a2c8af-a843-76d0-a4af-6248e60f9e10\"}",
    "lead_min": 609,
    "league": "NCAAB",
@@ -19877,8 +20068,9 @@
     "market_id": "01a2c8af-a843-76d0-a4af-622b37440b08",
     "outcome_id": "01a2c8af-a843-76d0-a4af-6248e60f9e10"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "UNDER",
    "side_label": "Under 158.5 (158.5)",
    "side_raw": "UNDER",
@@ -19888,7 +20080,7 @@
     "Western Kentucky",
     "Kennesaw State"
    ],
-   "units_flat": null,
+   "units_flat": 0.92,
    "x": 2.17
   },
   {
@@ -19904,6 +20096,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "UC Irvine at Long Beach State",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704883800, \"px_market\": 219, \"side\": \"1\"}",
    "lead_min": 609,
    "league": "NCAAB",
@@ -19924,8 +20117,9 @@
     "px_market": 219,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Long Beach State",
    "side_label": "Long Beach State",
    "side_raw": 1,
@@ -19935,7 +20129,7 @@
     "UC Irvine",
     "Long Beach State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.48
   },
   {
@@ -20674,9 +20868,9 @@
     "volume_fp": 3.06
    },
    "ex_stats_close": {
-    "open_interest_fp": 3256.4300000000003,
-    "volume_24h_fp": 2497.26,
-    "volume_fp": 3364.4300000000003
+    "open_interest_fp": 4169.46,
+    "volume_24h_fp": 3364.4300000000003,
+    "volume_fp": 4440.92
    },
    "first_play": true,
    "game": "Kudermetova vs Sramkova",
@@ -20835,9 +21029,9 @@
     "volume_fp": 2.92
    },
    "ex_stats_close": {
-    "open_interest_fp": 6766.69,
+    "open_interest_fp": 6771.450000000001,
     "volume_24h_fp": 6812.7,
-    "volume_fp": 6812.7
+    "volume_fp": 6817.46
    },
    "first_play": true,
    "game": "Teichmann vs Kawa",
@@ -20889,7 +21083,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 777.55,
-    "volume_24h_fp": 731.73,
+    "volume_24h_fp": 785.0,
     "volume_fp": 785.0
    },
    "first_play": true,
@@ -20945,6 +21139,7 @@
    },
    "first_play": false,
    "game": "Northern Colorado @ Montana",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8ad-d44a-7df1-86d3-1f15887a56ac\", \"outcome_id\": \"01a2c8ad-d44a-7df1-86d3-1f2015e491ce\"}",
    "lead_min": 649,
    "league": "NCAAB",
@@ -20963,8 +21158,9 @@
     "market_id": "01a2c8ad-d44a-7df1-86d3-1f15887a56ac",
     "outcome_id": "01a2c8ad-d44a-7df1-86d3-1f2015e491ce"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Montana",
    "side_label": "MONT -5.5 (-5.5)",
    "side_raw": 1,
@@ -20974,7 +21170,7 @@
     "Northern Colorado",
     "Montana"
    ],
-   "units_flat": null,
+   "units_flat": 1.0,
    "x": 0.49
   },
   {
@@ -20997,6 +21193,7 @@
    },
    "first_play": false,
    "game": "Western Kentucky @ Kennesaw State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8af-a874-7601-ae81-2566662bc0e6\", \"outcome_id\": \"01a2c8af-a874-7601-ae81-2586e50d8728\"}",
    "lead_min": 649,
    "league": "NCAAB",
@@ -21015,8 +21212,9 @@
     "market_id": "01a2c8af-a874-7601-ae81-2566662bc0e6",
     "outcome_id": "01a2c8af-a874-7601-ae81-2586e50d8728"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Western Kentucky",
    "side_label": "WKU -1.5 (1.5)",
    "side_raw": 0,
@@ -21026,7 +21224,7 @@
     "Western Kentucky",
     "Kennesaw State"
    ],
-   "units_flat": null,
+   "units_flat": 1.11,
    "x": 2.12
   },
   {
@@ -21049,6 +21247,7 @@
    },
    "first_play": false,
    "game": "Western Kentucky @ Kennesaw State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8af-a874-7601-ae81-2566662bc0e6\", \"outcome_id\": \"01a2c8af-a874-7601-ae81-2577473e597a\"}",
    "lead_min": 649,
    "league": "NCAAB",
@@ -21067,8 +21266,9 @@
     "market_id": "01a2c8af-a874-7601-ae81-2566662bc0e6",
     "outcome_id": "01a2c8af-a874-7601-ae81-2577473e597a"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Kennesaw State",
    "side_label": "KENN +1.5 (1.5)",
    "side_raw": 1,
@@ -21078,7 +21278,7 @@
     "Western Kentucky",
     "Kennesaw State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.26
   },
   {
@@ -21324,6 +21524,7 @@
     "outcome_id": "01a2bf31-ec80-7a81-bf4f-09dc311b8bb7"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Butler",
    "side_label": "BUT",
    "side_raw": 1,
@@ -22458,6 +22659,7 @@
    },
    "first_play": true,
    "game": "Charlotte @ Florida Atlantic",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8b1-7ef6-7bc1-8d0a-e5ec075f071c\", \"outcome_id\": \"01a2c8b1-7ef6-7bc1-8d0a-e600dd46b1bf\"}",
    "lead_min": 679,
    "league": "NCAAB",
@@ -22476,8 +22678,9 @@
     "market_id": "01a2c8b1-7ef6-7bc1-8d0a-e5ec075f071c",
     "outcome_id": "01a2c8b1-7ef6-7bc1-8d0a-e600dd46b1bf"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "CLT -2.5 (2.5)",
    "side_label": "CLT -2.5 (2.5)",
    "side_raw": null,
@@ -22487,7 +22690,7 @@
     "Charlotte",
     "Florida Atlantic"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.35
   },
   {
@@ -22510,6 +22713,7 @@
    },
    "first_play": false,
    "game": "Charlotte @ Florida Atlantic",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8b1-7ef6-7bc1-8d0a-e5ec075f071c\", \"outcome_id\": \"01a2c8b1-7ef6-7bc1-8d0a-e5f0aa938bcf\"}",
    "lead_min": 679,
    "league": "NCAAB",
@@ -22528,8 +22732,9 @@
     "market_id": "01a2c8b1-7ef6-7bc1-8d0a-e5ec075f071c",
     "outcome_id": "01a2c8b1-7ef6-7bc1-8d0a-e5f0aa938bcf"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Florida Atlantic",
    "side_label": "FAU +2.5 (2.5)",
    "side_raw": 1,
@@ -22539,7 +22744,7 @@
     "Charlotte",
     "Florida Atlantic"
    ],
-   "units_flat": null,
+   "units_flat": 0.94,
    "x": 2.1
   },
   {
@@ -23612,6 +23817,7 @@
     "market_ticker": "KXNCAAMBTOTAL-26DEC31CONNBUT-144"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "NOT Over 143.5 points",
    "side_raw": "UNDER",
@@ -24331,8 +24537,8 @@
    "best_price": 0.325,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.315,
-   "clv_cents": -1.0,
+   "close_price": 0.31,
+   "clv_cents": -1.5,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -24389,6 +24595,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Charlotte at Florida Atlantic",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 2.0, \"px_event\": 1704883808, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 709,
    "league": "NCAAB",
@@ -24409,8 +24616,9 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Florida Atlantic",
    "side_label": "Florida Atlantic +2 (+2)",
    "side_raw": 1,
@@ -24420,7 +24628,7 @@
     "Charlotte",
     "Florida Atlantic"
    ],
-   "units_flat": null,
+   "units_flat": 0.81,
    "x": 0.46
   },
   {
@@ -24757,9 +24965,9 @@
     "volume_fp": 2143.73
    },
    "ex_stats_close": {
-    "open_interest_fp": 4359.37,
+    "open_interest_fp": 4609.54,
     "volume_24h_fp": 4662.1,
-    "volume_fp": 5138.99
+    "volume_fp": 5389.16
    },
    "first_play": true,
    "game": "Chwalinska vs Bencic",
@@ -24911,6 +25119,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "UC Irvine at Long Beach State",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 142.5, \"px_event\": 1704883800, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 719,
    "league": "NCAAB",
@@ -24931,8 +25140,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "OVER",
    "side_label": "over 142.5 (142.5)",
    "side_raw": "OVER",
@@ -24942,7 +25152,7 @@
     "UC Irvine",
     "Long Beach State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 11.48
   },
   {
@@ -24965,6 +25175,7 @@
    },
    "first_play": false,
    "game": "Northern Colorado @ Montana",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8ad-d44a-7df1-86d3-1ee3c44db330\", \"outcome_id\": \"01a2c8ad-d44a-7df1-86d3-1f0f9bd9e5dc\"}",
    "lead_min": 719,
    "league": "NCAAB",
@@ -24983,8 +25194,9 @@
     "market_id": "01a2c8ad-d44a-7df1-86d3-1ee3c44db330",
     "outcome_id": "01a2c8ad-d44a-7df1-86d3-1f0f9bd9e5dc"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "UNDER",
    "side_label": "Under 146.5 (146.5)",
    "side_raw": "UNDER",
@@ -24994,7 +25206,7 @@
     "Northern Colorado",
     "Montana"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 14.61
   },
   {
@@ -25384,6 +25596,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Northern Colorado at Montana",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 143.5, \"px_event\": 1704883803, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 729,
    "league": "NCAAB",
@@ -25404,8 +25617,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "OVER",
    "side_label": "over 143.5 (143.5)",
    "side_raw": "OVER",
@@ -25415,7 +25629,7 @@
     "Northern Colorado",
     "Montana"
    ],
-   "units_flat": null,
+   "units_flat": 0.76,
    "x": 2.1
   },
   {
@@ -25701,9 +25915,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 560.54,
-    "volume_24h_fp": 1002.63,
-    "volume_fp": 1005.79
+    "open_interest_fp": 561.3499999999999,
+    "volume_24h_fp": 1005.79,
+    "volume_fp": 1006.5999999999999
    },
    "first_play": true,
    "game": "Timofeeva vs Kostovic",
@@ -25798,8 +26012,8 @@
    "best_price": 0.7147,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.45,
-   "clv_cents": -25.0,
+   "close_price": 0.66,
+   "clv_cents": -4.0,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -25808,9 +26022,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 170055.91,
-    "volume_24h_fp": 225626.02000000002,
-    "volume_fp": 294653.38
+    "open_interest_fp": 190174.14,
+    "volume_24h_fp": 294653.38,
+    "volume_fp": 341069.94
    },
    "first_play": true,
    "game": "Burrage vs Day",
@@ -26073,9 +26287,9 @@
     "volume_fp": 2143.44
    },
    "ex_stats_close": {
-    "open_interest_fp": 4359.37,
+    "open_interest_fp": 4609.54,
     "volume_24h_fp": 4662.1,
-    "volume_fp": 5138.99
+    "volume_fp": 5389.16
    },
    "first_play": true,
    "game": "Chwalinska vs Bencic",
@@ -26116,8 +26330,8 @@
    "best_price": 0.6168,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.63,
-   "clv_cents": 3.0,
+   "close_price": 0.64,
+   "clv_cents": 4.0,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -26126,9 +26340,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 2421.36,
-    "volume_24h_fp": 2532.24,
-    "volume_fp": 2650.24
+    "open_interest_fp": 3484.66,
+    "volume_24h_fp": 2650.24,
+    "volume_fp": 3713.54
    },
    "first_play": true,
    "game": "Zhang vs Hunter",
@@ -26169,8 +26383,8 @@
    "best_price": 0.6069,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.8,
-   "clv_cents": 21.0,
+   "close_price": 0.89,
+   "clv_cents": 30.0,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -26179,9 +26393,9 @@
     "volume_fp": 7.81
    },
    "ex_stats_close": {
-    "open_interest_fp": 32884.72,
-    "volume_24h_fp": 13744.75,
-    "volume_fp": 40276.58
+    "open_interest_fp": 146505.34999999998,
+    "volume_24h_fp": 40276.58,
+    "volume_fp": 191428.09000000003
    },
    "first_play": true,
    "game": "Oliynykova vs Gadecki",
@@ -26394,6 +26608,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Charlotte at Florida Atlantic",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704883808, \"px_market\": 219, \"side\": \"1\"}",
    "lead_min": 738,
    "league": "NCAAB",
@@ -26414,8 +26629,9 @@
     "px_market": 219,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Florida Atlantic",
    "side_label": "Florida Atlantic",
    "side_raw": 1,
@@ -26425,7 +26641,7 @@
     "Charlotte",
     "Florida Atlantic"
    ],
-   "units_flat": null,
+   "units_flat": 1.25,
    "x": 2.17
   },
   {
@@ -27298,6 +27514,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Western Kentucky at Kennesaw State",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 158.5, \"px_event\": 1704883807, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 770,
    "league": "NCAAB",
@@ -27318,8 +27535,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "OVER",
    "side_label": "over 158.5 (158.5)",
    "side_raw": "OVER",
@@ -27329,7 +27547,7 @@
     "Western Kentucky",
     "Kennesaw State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.44
   },
   {
@@ -27450,6 +27668,7 @@
    },
    "first_play": true,
    "game": "Charlotte @ Florida Atlantic",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8b1-7ef6-7bc1-8d0a-e61b06f65b53\", \"outcome_id\": \"01a2c8b1-7ef6-7bc1-8d0a-e63a5f55bba6\"}",
    "lead_min": 770,
    "league": "NCAAB",
@@ -27468,8 +27687,9 @@
     "market_id": "01a2c8b1-7ef6-7bc1-8d0a-e61b06f65b53",
     "outcome_id": "01a2c8b1-7ef6-7bc1-8d0a-e63a5f55bba6"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "CLT -1.5 (1.5)",
    "side_label": "CLT -1.5 (1.5)",
    "side_raw": null,
@@ -27479,7 +27699,7 @@
     "Charlotte",
     "Florida Atlantic"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.16
   },
   {
@@ -30251,6 +30471,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "UC Irvine at Long Beach State",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 11.5, \"px_event\": 1704883800, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 799,
    "league": "NCAAB",
@@ -30271,8 +30492,9 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "UC Irvine",
    "side_label": "UC Irvine -11.5 (-11.5)",
    "side_raw": 0,
@@ -30282,7 +30504,7 @@
     "UC Irvine",
     "Long Beach State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.07
   },
   {
@@ -31006,6 +31228,7 @@
     "market_ticker": "KXNCAAMBTOTAL-26DEC31CONNBUT-144"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 143.5 points",
    "side_raw": "OVER",
@@ -32353,6 +32576,7 @@
     "market_ticker": "KXNCAAMBTOTAL-26DEC31CONNBUT-144"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "NOT Over 143.5 points",
    "side_raw": "UNDER",
@@ -33186,6 +33410,7 @@
    },
    "first_play": true,
    "game": "UC Irvine @ Long Beach State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8af-a843-76d0-a4af-6138d995f1aa\", \"outcome_id\": \"01a2c8af-a843-76d0-a4af-61581b2e25d4\"}",
    "lead_min": 869,
    "league": "NCAAB",
@@ -33204,8 +33429,9 @@
     "market_id": "01a2c8af-a843-76d0-a4af-6138d995f1aa",
     "outcome_id": "01a2c8af-a843-76d0-a4af-61581b2e25d4"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "UCI -10.5 (10.5)",
    "side_label": "UCI -10.5 (10.5)",
    "side_raw": null,
@@ -33215,7 +33441,7 @@
     "UC Irvine",
     "Long Beach State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.29
   },
   {
@@ -36517,6 +36743,7 @@
     "market_ticker": "KXNCAAMBGAME-26DEC31CONNBUT-CONN"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UConn",
    "side_label": "UConn",
    "side_raw": 0,
@@ -36571,6 +36798,7 @@
     "market_ticker": "KXNCAAMBGAME-26DEC31CONNBUT-BUT"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Butler",
    "side_label": "Butler",
    "side_raw": 1,
@@ -39474,6 +39702,7 @@
     "outcome_id": "01a2c852-cca3-7703-b3a2-367abf9a78c0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Connecticut",
    "side_label": "CONN -8.5 (8.5)",
    "side_raw": 0,
@@ -39992,9 +40221,9 @@
     "volume_fp": 2089.34
    },
    "ex_stats_close": {
-    "open_interest_fp": 4359.37,
+    "open_interest_fp": 4609.54,
     "volume_24h_fp": 4662.1,
-    "volume_fp": 5138.99
+    "volume_fp": 5389.16
    },
    "first_play": true,
    "game": "Chwalinska vs Bencic",
@@ -40045,9 +40274,9 @@
     "volume_fp": 2089.34
    },
    "ex_stats_close": {
-    "open_interest_fp": 4359.37,
+    "open_interest_fp": 4609.54,
     "volume_24h_fp": 4662.1,
-    "volume_fp": 5138.99
+    "volume_fp": 5389.16
    },
    "first_play": true,
    "game": "Chwalinska vs Bencic",
@@ -40542,6 +40771,7 @@
    },
    "first_play": false,
    "game": "Charlotte @ Florida Atlantic",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8b1-7ef6-7bc1-8d0a-e55eaa993ec4\", \"outcome_id\": \"01a2c8b1-7ef6-7bc1-8d0a-e56c9c2d243d\"}",
    "lead_min": 909,
    "league": "NCAAB",
@@ -40560,8 +40790,9 @@
     "market_id": "01a2c8b1-7ef6-7bc1-8d0a-e55eaa993ec4",
     "outcome_id": "01a2c8b1-7ef6-7bc1-8d0a-e56c9c2d243d"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "OVER",
    "side_label": "Over 152.5 (152.5)",
    "side_raw": "OVER",
@@ -40571,7 +40802,7 @@
     "Charlotte",
     "Florida Atlantic"
    ],
-   "units_flat": null,
+   "units_flat": 1.07,
    "x": 2.1
   },
   {
@@ -40594,6 +40825,7 @@
    },
    "first_play": false,
    "game": "UC Irvine @ Long Beach State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8af-a842-7231-afc9-614d0b7f0305\", \"outcome_id\": \"01a2c8af-a842-7231-afc9-6162f850e2ff\"}",
    "lead_min": 909,
    "league": "NCAAB",
@@ -40612,8 +40844,9 @@
     "market_id": "01a2c8af-a842-7231-afc9-614d0b7f0305",
     "outcome_id": "01a2c8af-a842-7231-afc9-6162f850e2ff"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "UNDER",
    "side_label": "Under 147.5 (147.5)",
    "side_raw": "UNDER",
@@ -40623,7 +40856,7 @@
     "UC Irvine",
     "Long Beach State"
    ],
-   "units_flat": null,
+   "units_flat": 0.63,
    "x": 4.43
   },
   {
@@ -40646,6 +40879,7 @@
    },
    "first_play": false,
    "game": "Western Kentucky @ Kennesaw State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8af-a843-76d0-a4af-622b37440b08\", \"outcome_id\": \"01a2c8af-a843-76d0-a4af-6236a863eb13\"}",
    "lead_min": 909,
    "league": "NCAAB",
@@ -40664,8 +40898,9 @@
     "market_id": "01a2c8af-a843-76d0-a4af-622b37440b08",
     "outcome_id": "01a2c8af-a843-76d0-a4af-6236a863eb13"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "OVER",
    "side_label": "Over 158.5 (158.5)",
    "side_raw": "OVER",
@@ -40675,7 +40910,7 @@
     "Western Kentucky",
     "Kennesaw State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.35
   },
   {
@@ -42601,6 +42836,7 @@
    },
    "first_play": false,
    "game": "Northern Colorado @ Montana",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8ad-d44a-7df1-86d3-1f15887a56ac\", \"outcome_id\": \"01a2c8ad-d44a-7df1-86d3-1f2015e491ce\"}",
    "lead_min": 939,
    "league": "NCAAB",
@@ -42619,8 +42855,9 @@
     "market_id": "01a2c8ad-d44a-7df1-86d3-1f15887a56ac",
     "outcome_id": "01a2c8ad-d44a-7df1-86d3-1f2015e491ce"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Montana",
    "side_label": "MONT -5.5 (-5.5)",
    "side_raw": 1,
@@ -42630,7 +42867,7 @@
     "Northern Colorado",
     "Montana"
    ],
-   "units_flat": null,
+   "units_flat": 0.96,
    "x": 2.06
   },
   {
@@ -42649,6 +42886,7 @@
    },
    "first_play": true,
    "game": "Western Kentucky @ Kennesaw State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8af-a843-76d0-a4af-6258eb5bfbfb\", \"outcome_id\": \"01a2c8af-a843-76d0-a4af-626de278d137\"}",
    "lead_min": 939,
    "league": "NCAAB",
@@ -42665,8 +42903,9 @@
     "market_id": "01a2c8af-a843-76d0-a4af-6258eb5bfbfb",
     "outcome_id": "01a2c8af-a843-76d0-a4af-626de278d137"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "OVER",
    "side_label": "Over 159.5 (159.5)",
    "side_raw": "OVER",
@@ -42675,7 +42914,7 @@
     "Western Kentucky",
     "Kennesaw State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.4
   },
   {
@@ -44242,6 +44481,7 @@
     "outcome_id": "01a2c852-cca3-7703-b3a2-366c9d3dab25"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Butler",
    "side_label": "BUT +8.5 (8.5)",
    "side_raw": 1,
@@ -44274,6 +44514,7 @@
    },
    "first_play": true,
    "game": "Northern Colorado @ Montana",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8ad-d44a-7df1-86d3-1eb1c6ed98b6\", \"outcome_id\": \"01a2c8ad-d44a-7df1-86d3-1ed72d62a975\"}",
    "lead_min": 949,
    "league": "NCAAB",
@@ -44292,8 +44533,9 @@
     "market_id": "01a2c8ad-d44a-7df1-86d3-1eb1c6ed98b6",
     "outcome_id": "01a2c8ad-d44a-7df1-86d3-1ed72d62a975"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "UNDER",
    "side_label": "Under 145.5 (145.5)",
    "side_raw": "UNDER",
@@ -44303,7 +44545,7 @@
     "Northern Colorado",
     "Montana"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.43
   },
   {
@@ -44326,6 +44568,7 @@
    },
    "first_play": true,
    "game": "Northern Colorado @ Montana",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8ad-d44a-7df1-86d3-1eb1c6ed98b6\", \"outcome_id\": \"01a2c8ad-d44a-7df1-86d3-1ecfcda7c203\"}",
    "lead_min": 949,
    "league": "NCAAB",
@@ -44344,8 +44587,9 @@
     "market_id": "01a2c8ad-d44a-7df1-86d3-1eb1c6ed98b6",
     "outcome_id": "01a2c8ad-d44a-7df1-86d3-1ecfcda7c203"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "OVER",
    "side_label": "Over 145.5 (145.5)",
    "side_raw": "OVER",
@@ -44355,7 +44599,7 @@
     "Northern Colorado",
     "Montana"
    ],
-   "units_flat": null,
+   "units_flat": 1.01,
    "x": 0.48
   },
   {
@@ -44378,6 +44622,7 @@
    },
    "first_play": false,
    "game": "Charlotte @ Florida Atlantic",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8b1-7ef6-7bc1-8d0a-e55eaa993ec4\", \"outcome_id\": \"01a2c8b1-7ef6-7bc1-8d0a-e575a65f6d8c\"}",
    "lead_min": 949,
    "league": "NCAAB",
@@ -44396,8 +44641,9 @@
     "market_id": "01a2c8b1-7ef6-7bc1-8d0a-e55eaa993ec4",
     "outcome_id": "01a2c8b1-7ef6-7bc1-8d0a-e575a65f6d8c"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "UNDER",
    "side_label": "Under 152.5 (152.5)",
    "side_raw": "UNDER",
@@ -44407,7 +44653,7 @@
     "Charlotte",
     "Florida Atlantic"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.31
   },
   {
@@ -44430,6 +44676,7 @@
    },
    "first_play": false,
    "game": "Western Kentucky @ Kennesaw State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8af-a874-7601-ae81-2566662bc0e6\", \"outcome_id\": \"01a2c8af-a874-7601-ae81-2577473e597a\"}",
    "lead_min": 949,
    "league": "NCAAB",
@@ -44448,8 +44695,9 @@
     "market_id": "01a2c8af-a874-7601-ae81-2566662bc0e6",
     "outcome_id": "01a2c8af-a874-7601-ae81-2577473e597a"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Kennesaw State",
    "side_label": "KENN +1.5 (1.5)",
    "side_raw": 1,
@@ -44459,7 +44707,7 @@
     "Western Kentucky",
     "Kennesaw State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.42
   },
   {
@@ -44482,6 +44730,7 @@
    },
    "first_play": true,
    "game": "UC Irvine @ Long Beach State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8af-a842-7231-afc9-614d0b7f0305\", \"outcome_id\": \"01a2c8af-a842-7231-afc9-6162f850e2ff\"}",
    "lead_min": 949,
    "league": "NCAAB",
@@ -44500,8 +44749,9 @@
     "market_id": "01a2c8af-a842-7231-afc9-614d0b7f0305",
     "outcome_id": "01a2c8af-a842-7231-afc9-6162f850e2ff"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "UNDER",
    "side_label": "Under 147.5 (147.5)",
    "side_raw": "UNDER",
@@ -44511,7 +44761,7 @@
     "UC Irvine",
     "Long Beach State"
    ],
-   "units_flat": null,
+   "units_flat": 0.63,
    "x": 0.13
   },
   {
@@ -44534,6 +44784,7 @@
    },
    "first_play": false,
    "game": "UC Irvine @ Long Beach State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8af-a842-7231-afc9-614d0b7f0305\", \"outcome_id\": \"01a2c8af-a842-7231-afc9-615670d78017\"}",
    "lead_min": 949,
    "league": "NCAAB",
@@ -44552,8 +44803,9 @@
     "market_id": "01a2c8af-a842-7231-afc9-614d0b7f0305",
     "outcome_id": "01a2c8af-a842-7231-afc9-615670d78017"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "OVER",
    "side_label": "Over 147.5 (147.5)",
    "side_raw": "OVER",
@@ -44563,7 +44815,7 @@
     "UC Irvine",
     "Long Beach State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.28
   },
   {
@@ -44586,6 +44838,7 @@
    },
    "first_play": true,
    "game": "Western Kentucky @ Kennesaw State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8af-a843-76d0-a4af-6258eb5bfbfb\", \"outcome_id\": \"01a2c8af-a843-76d0-a4af-62707c96bcb6\"}",
    "lead_min": 949,
    "league": "NCAAB",
@@ -44602,8 +44855,9 @@
     "market_id": "01a2c8af-a843-76d0-a4af-6258eb5bfbfb",
     "outcome_id": "01a2c8af-a843-76d0-a4af-62707c96bcb6"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "UNDER",
    "side_label": "Under 159.5 (159.5)",
    "side_raw": "UNDER",
@@ -44612,7 +44866,7 @@
     "Western Kentucky",
     "Kennesaw State"
    ],
-   "units_flat": null,
+   "units_flat": 0.86,
    "x": 0.22
   },
   {
@@ -46335,6 +46589,7 @@
     "outcome_id": "01a2bf31-ec80-7a81-bf4f-09dc311b8bb7"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Butler",
    "side_label": "BUT",
    "side_raw": 1,
@@ -47986,6 +48241,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "UC Irvine at Long Beach State",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 144.5, \"px_event\": 1704883800, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 989,
    "league": "NCAAB",
@@ -48006,8 +48262,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "OVER",
    "side_label": "over 144.5 (144.5)",
    "side_raw": "OVER",
@@ -48017,7 +48274,7 @@
     "UC Irvine",
     "Long Beach State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.45
   },
   {
@@ -48033,6 +48290,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "UC Irvine at Long Beach State",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 144.5, \"px_event\": 1704883800, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 989,
    "league": "NCAAB",
@@ -48053,8 +48311,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "UNDER",
    "side_label": "under 144.5 (144.5)",
    "side_raw": "UNDER",
@@ -48064,7 +48323,7 @@
     "UC Irvine",
     "Long Beach State"
    ],
-   "units_flat": null,
+   "units_flat": 1.0,
    "x": 2.11
   },
   {
@@ -48080,6 +48339,7 @@
    "ex_stats": null,
    "first_play": true,
    "game": "Charlotte at Florida Atlantic",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 2.0, \"px_event\": 1704883808, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 989,
    "league": "NCAAB",
@@ -48100,8 +48360,9 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Charlotte",
    "side_label": "Charlotte -2 (-2)",
    "side_raw": 0,
@@ -48111,7 +48372,7 @@
     "Charlotte",
     "Florida Atlantic"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 3.55
   },
   {
@@ -48127,6 +48388,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Western Kentucky at Kennesaw State",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 1.0, \"px_event\": 1704883807, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 989,
    "league": "NCAAB",
@@ -48147,8 +48409,9 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Western Kentucky",
    "side_label": "Western Kentucky -1 (-1)",
    "side_raw": 0,
@@ -48158,7 +48421,7 @@
     "Western Kentucky",
     "Kennesaw State"
    ],
-   "units_flat": null,
+   "units_flat": 0.85,
    "x": 3.03
   },
   {
@@ -48871,6 +49134,7 @@
    },
    "first_play": true,
    "game": "UC Irvine @ Long Beach State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8af-a843-76d0-a4af-616cfa593c17\", \"outcome_id\": \"01a2c8af-a843-76d0-a4af-61889ddae433\"}",
    "lead_min": 989,
    "league": "NCAAB",
@@ -48889,8 +49153,9 @@
     "market_id": "01a2c8af-a843-76d0-a4af-616cfa593c17",
     "outcome_id": "01a2c8af-a843-76d0-a4af-61889ddae433"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "UCI -11.5 (11.5)",
    "side_label": "UCI -11.5 (11.5)",
    "side_raw": null,
@@ -48900,7 +49165,7 @@
     "UC Irvine",
     "Long Beach State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 3.1
   },
   {
@@ -50421,6 +50686,7 @@
    "ex_stats": null,
    "first_play": true,
    "game": "UC Irvine at Long Beach State",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 141.5, \"px_event\": 1704883800, \"px_market\": 225, \"side\": \"OVER\"}",
    "lead_min": 1000,
    "league": "NCAAB",
@@ -50441,8 +50707,9 @@
     "px_market": 225,
     "side": "OVER"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "OVER",
    "side_label": "over 141.5 (141.5)",
    "side_raw": "OVER",
@@ -50452,7 +50719,7 @@
     "UC Irvine",
     "Long Beach State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.49
   },
   {
@@ -50468,6 +50735,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Northern Colorado at Montana",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 143.5, \"px_event\": 1704883803, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 1000,
    "league": "NCAAB",
@@ -50488,8 +50756,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "UNDER",
    "side_label": "under 143.5 (143.5)",
    "side_raw": "UNDER",
@@ -50499,7 +50768,7 @@
     "Northern Colorado",
     "Montana"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 7.5
   },
   {
@@ -50515,6 +50784,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Charlotte at Florida Atlantic",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 151.5, \"px_event\": 1704883808, \"px_market\": 225, \"side\": \"UNDER\"}",
    "lead_min": 1000,
    "league": "NCAAB",
@@ -50535,8 +50805,9 @@
     "px_market": 225,
     "side": "UNDER"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "UNDER",
    "side_label": "under 151.5 (151.5)",
    "side_raw": "UNDER",
@@ -50546,7 +50817,7 @@
     "Charlotte",
     "Florida Atlantic"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.29
   },
   {
@@ -52495,6 +52766,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Northern Colorado at Montana",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704883803, \"px_market\": 219, \"side\": \"1\"}",
    "lead_min": 1000,
    "league": "NCAAB",
@@ -52515,8 +52787,9 @@
     "px_market": 219,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Montana",
    "side_label": "Montana",
    "side_raw": 1,
@@ -52526,7 +52799,7 @@
     "Northern Colorado",
     "Montana"
    ],
-   "units_flat": null,
+   "units_flat": 0.53,
    "x": 0.45
   },
   {
@@ -52596,6 +52869,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Western Kentucky at Kennesaw State",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 1.0, \"px_event\": 1704883807, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 1009,
    "league": "NCAAB",
@@ -52616,8 +52890,9 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Kennesaw State",
    "side_label": "Kennesaw State +1 (+1)",
    "side_raw": 1,
@@ -52627,7 +52902,7 @@
     "Western Kentucky",
     "Kennesaw State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 3.57
   },
   {
@@ -53567,6 +53842,7 @@
     "side": "1"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Butler",
    "side_label": "Butler +8.5 (+8.5)",
    "side_raw": 1,
@@ -53592,6 +53868,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Charlotte at Florida Atlantic",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 2.0, \"px_event\": 1704883808, \"px_market\": 223, \"side\": \"1\"}",
    "lead_min": 1019,
    "league": "NCAAB",
@@ -53612,8 +53889,9 @@
     "px_market": 223,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Florida Atlantic",
    "side_label": "Florida Atlantic +2 (+2)",
    "side_raw": 1,
@@ -53623,7 +53901,7 @@
     "Charlotte",
     "Florida Atlantic"
    ],
-   "units_flat": null,
+   "units_flat": 0.86,
    "x": 2.21
   },
   {
@@ -54038,6 +54316,7 @@
    },
    "first_play": true,
    "game": "Northern Colorado @ Montana",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8ad-d44a-7df1-86d3-1eb1c6ed98b6\", \"outcome_id\": \"01a2c8ad-d44a-7df1-86d3-1ed72d62a975\"}",
    "lead_min": 1019,
    "league": "NCAAB",
@@ -54056,8 +54335,9 @@
     "market_id": "01a2c8ad-d44a-7df1-86d3-1eb1c6ed98b6",
     "outcome_id": "01a2c8ad-d44a-7df1-86d3-1ed72d62a975"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "UNDER",
    "side_label": "Under 145.5 (145.5)",
    "side_raw": "UNDER",
@@ -54067,7 +54347,7 @@
     "Northern Colorado",
     "Montana"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.13
   },
   {
@@ -54090,6 +54370,7 @@
    },
    "first_play": true,
    "game": "Northern Colorado @ Montana",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8ad-d44a-7df1-86d3-1eb1c6ed98b6\", \"outcome_id\": \"01a2c8ad-d44a-7df1-86d3-1ecfcda7c203\"}",
    "lead_min": 1019,
    "league": "NCAAB",
@@ -54108,8 +54389,9 @@
     "market_id": "01a2c8ad-d44a-7df1-86d3-1eb1c6ed98b6",
     "outcome_id": "01a2c8ad-d44a-7df1-86d3-1ecfcda7c203"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "OVER",
    "side_label": "Over 145.5 (145.5)",
    "side_raw": "OVER",
@@ -54119,7 +54401,7 @@
     "Northern Colorado",
     "Montana"
    ],
-   "units_flat": null,
+   "units_flat": 1.02,
    "x": 3.36
   },
   {
@@ -54454,6 +54736,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "UC Irvine at Long Beach State",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 8.5, \"px_event\": 1704883800, \"px_market\": 223, \"side\": \"0\"}",
    "lead_min": 1029,
    "league": "NCAAB",
@@ -54474,8 +54757,9 @@
     "px_market": 223,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "UC Irvine",
    "side_label": "UC Irvine -8.5 (-8.5)",
    "side_raw": 0,
@@ -54485,7 +54769,7 @@
     "UC Irvine",
     "Long Beach State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.57
   },
   {
@@ -55731,6 +56015,7 @@
     "outcome_id": "01a2c852-cca3-7703-b3a2-367abf9a78c0"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Connecticut",
    "side_label": "CONN -8.5 (8.5)",
    "side_raw": 0,
@@ -55782,6 +56067,7 @@
     "outcome_id": "01a2c852-cca3-7703-b3a2-366c9d3dab25"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Butler",
    "side_label": "BUT +8.5 (8.5)",
    "side_raw": 1,
@@ -55814,6 +56100,7 @@
    },
    "first_play": false,
    "game": "UC Irvine @ Long Beach State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8af-a843-76d0-a4af-616cfa593c17\", \"outcome_id\": \"01a2c8af-a843-76d0-a4af-6171341c4303\"}",
    "lead_min": 1049,
    "league": "NCAAB",
@@ -55832,8 +56119,9 @@
     "market_id": "01a2c8af-a843-76d0-a4af-616cfa593c17",
     "outcome_id": "01a2c8af-a843-76d0-a4af-6171341c4303"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Long Beach State",
    "side_label": "LBSU +11.5 (11.5)",
    "side_raw": 1,
@@ -55843,7 +56131,7 @@
     "UC Irvine",
     "Long Beach State"
    ],
-   "units_flat": null,
+   "units_flat": 0.8,
    "x": 2.89
   },
   {
@@ -56346,6 +56634,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Western Kentucky at Kennesaw State",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704883807, \"px_market\": 219, \"side\": \"1\"}",
    "lead_min": 1049,
    "league": "NCAAB",
@@ -56366,8 +56655,9 @@
     "px_market": 219,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Kennesaw State",
    "side_label": "Kennesaw State",
    "side_raw": 1,
@@ -56377,7 +56667,7 @@
     "Western Kentucky",
     "Kennesaw State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.01
   },
   {
@@ -56393,6 +56683,7 @@
    "ex_stats": null,
    "first_play": true,
    "game": "UC Irvine at Long Beach State",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704883800, \"px_market\": 219, \"side\": \"0\"}",
    "lead_min": 1049,
    "league": "NCAAB",
@@ -56413,8 +56704,9 @@
     "px_market": 219,
     "side": "0"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "UC Irvine",
    "side_label": "UC Irvine",
    "side_raw": 0,
@@ -56424,7 +56716,7 @@
     "UC Irvine",
     "Long Beach State"
    ],
-   "units_flat": null,
+   "units_flat": 0.21,
    "x": 2.16
   },
   {
@@ -58383,6 +58675,7 @@
     "outcome_id": "01a2c88f-8038-75b2-829b-3fb79c2b5349"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 143.5 (143.5)",
    "side_raw": "UNDER",
@@ -58434,6 +58727,7 @@
     "outcome_id": "01a2c88f-8038-75b2-829b-3fa2498a9c32"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 143.5 (143.5)",
    "side_raw": "OVER",
@@ -58466,6 +58760,7 @@
    },
    "first_play": false,
    "game": "UC Irvine @ Long Beach State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8af-a843-76d0-a4af-6138d995f1aa\", \"outcome_id\": \"01a2c8af-a843-76d0-a4af-614c305bafa1\"}",
    "lead_min": 1099,
    "league": "NCAAB",
@@ -58484,8 +58779,9 @@
     "market_id": "01a2c8af-a843-76d0-a4af-6138d995f1aa",
     "outcome_id": "01a2c8af-a843-76d0-a4af-614c305bafa1"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Long Beach State",
    "side_label": "LBSU +10.5 (10.5)",
    "side_raw": 1,
@@ -58495,7 +58791,7 @@
     "UC Irvine",
     "Long Beach State"
    ],
-   "units_flat": null,
+   "units_flat": 0.96,
    "x": 2.1
   },
   {
@@ -58939,6 +59235,7 @@
    "ex_stats": null,
    "first_play": false,
    "game": "Northern Colorado at Montana",
+   "graded_by": "espn",
    "key": "prophetx|{\"line\": 0, \"px_event\": 1704883803, \"px_market\": 219, \"side\": \"1\"}",
    "lead_min": 1099,
    "league": "NCAAB",
@@ -58959,8 +59256,9 @@
     "px_market": 219,
     "side": "1"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Montana",
    "side_label": "Montana",
    "side_raw": 1,
@@ -58970,7 +59268,7 @@
     "Northern Colorado",
     "Montana"
    ],
-   "units_flat": null,
+   "units_flat": 0.52,
    "x": 2.85
   },
   {
@@ -59893,6 +60191,7 @@
     "outcome_id": "01a2c863-4859-7023-adb3-81b5725f768e"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "UNDER",
    "side_label": "Under 144.5 (144.5)",
    "side_raw": "UNDER",
@@ -59944,6 +60243,7 @@
     "outcome_id": "01a2c863-4859-7023-adb3-81a1de9415b2"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "OVER",
    "side_label": "Over 144.5 (144.5)",
    "side_raw": "OVER",
@@ -60793,6 +61093,7 @@
    },
    "first_play": false,
    "game": "Northern Colorado @ Montana",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8ad-d44b-77f3-9f4b-e6eaa26939f7\", \"outcome_id\": \"01a2c8ad-d44b-77f3-9f4b-e70f852ad8e4\"}",
    "lead_min": 1159,
    "league": "NCAAB",
@@ -60811,8 +61112,9 @@
     "market_id": "01a2c8ad-d44b-77f3-9f4b-e6eaa26939f7",
     "outcome_id": "01a2c8ad-d44b-77f3-9f4b-e70f852ad8e4"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Northern Colorado",
    "side_label": "Northern Colorado +3.5 (-3.5)",
    "side_raw": 0,
@@ -60822,7 +61124,7 @@
     "Northern Colorado",
     "Montana"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.18
   },
   {
@@ -60845,6 +61147,7 @@
    },
    "first_play": false,
    "game": "Northern Colorado @ Montana",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8ad-d44b-77f3-9f4b-e6eaa26939f7\", \"outcome_id\": \"01a2c8ad-d44b-77f3-9f4b-e6f0f1646995\"}",
    "lead_min": 1159,
    "league": "NCAAB",
@@ -60863,8 +61166,9 @@
     "market_id": "01a2c8ad-d44b-77f3-9f4b-e6eaa26939f7",
     "outcome_id": "01a2c8ad-d44b-77f3-9f4b-e6f0f1646995"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Montana",
    "side_label": "MONT -3.5 (-3.5)",
    "side_raw": 1,
@@ -60874,7 +61178,7 @@
     "Northern Colorado",
     "Montana"
    ],
-   "units_flat": null,
+   "units_flat": 0.61,
    "x": 0.12
   },
   {
@@ -61838,6 +62142,7 @@
    },
    "first_play": true,
    "game": "UC Irvine @ Long Beach State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8af-a843-76d0-a4af-616cfa593c17\", \"outcome_id\": \"01a2c8af-a843-76d0-a4af-61889ddae433\"}",
    "lead_min": 1199,
    "league": "NCAAB",
@@ -61856,8 +62161,9 @@
     "market_id": "01a2c8af-a843-76d0-a4af-616cfa593c17",
     "outcome_id": "01a2c8af-a843-76d0-a4af-61889ddae433"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "UCI -11.5 (11.5)",
    "side_label": "UCI -11.5 (11.5)",
    "side_raw": null,
@@ -61867,7 +62173,7 @@
     "UC Irvine",
     "Long Beach State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.2
   },
   {
@@ -61890,6 +62196,7 @@
    },
    "first_play": false,
    "game": "UC Irvine @ Long Beach State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8af-a843-76d0-a4af-616cfa593c17\", \"outcome_id\": \"01a2c8af-a843-76d0-a4af-6171341c4303\"}",
    "lead_min": 1199,
    "league": "NCAAB",
@@ -61908,8 +62215,9 @@
     "market_id": "01a2c8af-a843-76d0-a4af-616cfa593c17",
     "outcome_id": "01a2c8af-a843-76d0-a4af-6171341c4303"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Long Beach State",
    "side_label": "LBSU +11.5 (11.5)",
    "side_raw": 1,
@@ -61919,7 +62227,7 @@
     "UC Irvine",
     "Long Beach State"
    ],
-   "units_flat": null,
+   "units_flat": 0.75,
    "x": 0.17
   },
   {
@@ -63023,6 +63331,7 @@
    },
    "first_play": false,
    "game": "Charlotte @ Florida Atlantic",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8b1-7ef6-7bc1-8d0a-e4caf4285984\", \"outcome_id\": \"01a2c8b1-7ef6-7bc1-8d0a-e4e4c9e3083a\"}",
    "lead_min": 1229,
    "league": "NCAAB",
@@ -63039,8 +63348,9 @@
     "market_id": "01a2c8b1-7ef6-7bc1-8d0a-e4caf4285984",
     "outcome_id": "01a2c8b1-7ef6-7bc1-8d0a-e4e4c9e3083a"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "UNDER",
    "side_label": "Under 148.5 (148.5)",
    "side_raw": "UNDER",
@@ -63049,7 +63359,7 @@
     "Charlotte",
     "Florida Atlantic"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.62
   },
   {
@@ -64490,6 +64800,7 @@
    },
    "first_play": false,
    "game": "Western Kentucky @ Kennesaw State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8ea-c39a-71a1-bd11-24287ac51e01\", \"outcome_id\": \"01a2c8ea-c39a-71a1-bd11-243d440cdd48\"}",
    "lead_min": 1239,
    "league": "NCAAB",
@@ -64508,8 +64819,9 @@
     "market_id": "01a2c8ea-c39a-71a1-bd11-24287ac51e01",
     "outcome_id": "01a2c8ea-c39a-71a1-bd11-243d440cdd48"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Kennesaw State",
    "side_label": "KENN -1.5 (-1.5)",
    "side_raw": 1,
@@ -64519,7 +64831,7 @@
     "Western Kentucky",
     "Kennesaw State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 15.61
   },
   {
@@ -66103,6 +66415,7 @@
    },
    "first_play": true,
    "game": "Charlotte @ Florida Atlantic",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2befb-1197-7fa0-a2d6-587bff942bc8\", \"outcome_id\": \"01a2befb-1197-7fa0-a2d6-5880545ed420\"}",
    "lead_min": 1249,
    "league": "NCAAB",
@@ -66121,8 +66434,9 @@
     "market_id": "01a2befb-1197-7fa0-a2d6-587bff942bc8",
     "outcome_id": "01a2befb-1197-7fa0-a2d6-5880545ed420"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Florida Atlantic",
    "side_label": "FAU (0)",
    "side_raw": 1,
@@ -66132,7 +66446,7 @@
     "Charlotte",
     "Florida Atlantic"
    ],
-   "units_flat": null,
+   "units_flat": 1.17,
    "x": 2.24
   },
   {
@@ -67654,6 +67968,7 @@
    },
    "first_play": false,
    "game": "Western Kentucky @ Kennesaw State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8ea-c39a-71a1-bd11-24287ac51e01\", \"outcome_id\": \"01a2c8ea-c39a-71a1-bd11-243d440cdd48\"}",
    "lead_min": 1299,
    "league": "NCAAB",
@@ -67672,8 +67987,9 @@
     "market_id": "01a2c8ea-c39a-71a1-bd11-24287ac51e01",
     "outcome_id": "01a2c8ea-c39a-71a1-bd11-243d440cdd48"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Kennesaw State",
    "side_label": "KENN -1.5 (-1.5)",
    "side_raw": 1,
@@ -67683,7 +67999,7 @@
     "Western Kentucky",
     "Kennesaw State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.38
   },
   {
@@ -68078,6 +68394,7 @@
    },
    "first_play": true,
    "game": "Charlotte @ Florida Atlantic",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8b1-7ef6-7bc1-8d0a-e52cb30e4704\", \"outcome_id\": \"01a2c8b1-7ef6-7bc1-8d0a-e5481a8b8363\"}",
    "lead_min": 1309,
    "league": "NCAAB",
@@ -68096,8 +68413,9 @@
     "market_id": "01a2c8b1-7ef6-7bc1-8d0a-e52cb30e4704",
     "outcome_id": "01a2c8b1-7ef6-7bc1-8d0a-e5481a8b8363"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "UNDER",
    "side_label": "Under 150.5 (150.5)",
    "side_raw": "UNDER",
@@ -68107,7 +68425,7 @@
     "Charlotte",
     "Florida Atlantic"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 6.84
   },
   {
@@ -68285,6 +68603,7 @@
    },
    "first_play": true,
    "game": "Charlotte @ Florida Atlantic",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8b1-7ef6-7bc1-8d0a-e5ec075f071c\", \"outcome_id\": \"01a2c8b1-7ef6-7bc1-8d0a-e600dd46b1bf\"}",
    "lead_min": 1319,
    "league": "NCAAB",
@@ -68303,8 +68622,9 @@
     "market_id": "01a2c8b1-7ef6-7bc1-8d0a-e5ec075f071c",
     "outcome_id": "01a2c8b1-7ef6-7bc1-8d0a-e600dd46b1bf"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "CLT -2.5 (2.5)",
    "side_label": "CLT -2.5 (2.5)",
    "side_raw": null,
@@ -68314,7 +68634,7 @@
     "Charlotte",
     "Florida Atlantic"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.46
   },
   {
@@ -68966,6 +69286,7 @@
    },
    "first_play": true,
    "game": "Charlotte @ Florida Atlantic",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2c8b1-7ef6-7bc1-8d0a-e52cb30e4704\", \"outcome_id\": \"01a2c8b1-7ef6-7bc1-8d0a-e53db532df5a\"}",
    "lead_min": 1349,
    "league": "NCAAB",
@@ -68984,8 +69305,9 @@
     "market_id": "01a2c8b1-7ef6-7bc1-8d0a-e52cb30e4704",
     "outcome_id": "01a2c8b1-7ef6-7bc1-8d0a-e53db532df5a"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "OVER",
    "side_label": "Over 150.5 (150.5)",
    "side_raw": "OVER",
@@ -68995,7 +69317,7 @@
     "Charlotte",
     "Florida Atlantic"
    ],
-   "units_flat": null,
+   "units_flat": 0.77,
    "x": 3.05
   },
   {
@@ -70046,6 +70368,7 @@
    },
    "first_play": true,
    "game": "UC Irvine @ Long Beach State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2befb-1287-7a81-8cd8-8b24d2105b01\", \"outcome_id\": \"01a2befb-1287-7a81-8cd8-8b356f3ecf02\"}",
    "lead_min": 1369,
    "league": "NCAAB",
@@ -70064,8 +70387,9 @@
     "market_id": "01a2befb-1287-7a81-8cd8-8b24d2105b01",
     "outcome_id": "01a2befb-1287-7a81-8cd8-8b356f3ecf02"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Long Beach State",
    "side_label": "LBSU (0)",
    "side_raw": 1,
@@ -70075,7 +70399,7 @@
     "UC Irvine",
     "Long Beach State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.16
   },
   {
@@ -70578,6 +70902,7 @@
    },
    "first_play": true,
    "game": "Northern Colorado @ Montana",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2befb-1110-73d1-9359-b451622540f0\", \"outcome_id\": \"01a2befb-1110-73d1-9359-b4719585d956\"}",
    "lead_min": 1399,
    "league": "NCAAB",
@@ -70596,8 +70921,9 @@
     "market_id": "01a2befb-1110-73d1-9359-b451622540f0",
     "outcome_id": "01a2befb-1110-73d1-9359-b4719585d956"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Northern Colorado",
    "side_label": "Northern Colorado (0)",
    "side_raw": 0,
@@ -70607,7 +70933,7 @@
     "Northern Colorado",
     "Montana"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.18
   },
   {
@@ -70843,6 +71169,7 @@
    },
    "first_play": true,
    "game": "Western Kentucky @ Kennesaw State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2befb-121d-78e0-98ce-b22e840a3ab9\", \"outcome_id\": \"01a2befb-121d-78e0-98ce-b24375655415\"}",
    "lead_min": 1409,
    "league": "NCAAB",
@@ -70861,8 +71188,9 @@
     "market_id": "01a2befb-121d-78e0-98ce-b22e840a3ab9",
     "outcome_id": "01a2befb-121d-78e0-98ce-b24375655415"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Western Kentucky",
    "side_label": "WKU (0)",
    "side_raw": 0,
@@ -70872,7 +71200,7 @@
     "Western Kentucky",
     "Kennesaw State"
    ],
-   "units_flat": null,
+   "units_flat": 0.9,
    "x": 2.2
   },
   {
@@ -70949,6 +71277,7 @@
    },
    "first_play": true,
    "game": "UC Irvine @ Long Beach State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2befb-1287-7a81-8cd8-8b24d2105b01\", \"outcome_id\": \"01a2befb-1287-7a81-8cd8-8b48dfd4fb3b\"}",
    "lead_min": 1419,
    "league": "NCAAB",
@@ -70967,8 +71296,9 @@
     "market_id": "01a2befb-1287-7a81-8cd8-8b24d2105b01",
     "outcome_id": "01a2befb-1287-7a81-8cd8-8b48dfd4fb3b"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "UCI (0)",
    "side_label": "UCI (0)",
    "side_raw": null,
@@ -70978,7 +71308,7 @@
     "UC Irvine",
     "Long Beach State"
    ],
-   "units_flat": null,
+   "units_flat": 0.23,
    "x": 2.3
   },
   {
@@ -71381,6 +71711,7 @@
    },
    "first_play": true,
    "game": "Western Kentucky @ Kennesaw State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2befb-121d-78e0-98ce-b22e840a3ab9\", \"outcome_id\": \"01a2befb-121d-78e0-98ce-b238c33f9aa4\"}",
    "lead_min": 1429,
    "league": "NCAAB",
@@ -71399,8 +71730,9 @@
     "market_id": "01a2befb-121d-78e0-98ce-b22e840a3ab9",
     "outcome_id": "01a2befb-121d-78e0-98ce-b238c33f9aa4"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Kennesaw State",
    "side_label": "KENN (0)",
    "side_raw": 1,
@@ -71410,7 +71742,7 @@
     "Western Kentucky",
     "Kennesaw State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.26
   },
   {
@@ -72308,6 +72640,7 @@
     "outcome_id": "01a2bf31-ec80-7a81-bf4f-09e9ecd4a4b6"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Connecticut",
    "side_label": "CONN (0)",
    "side_raw": 0,
@@ -72934,6 +73267,7 @@
    },
    "first_play": true,
    "game": "Charlotte @ Florida Atlantic",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2befb-1197-7fa0-a2d6-587bff942bc8\", \"outcome_id\": \"01a2befb-1197-7fa0-a2d6-589622d763bd\"}",
    "lead_min": 1519,
    "league": "NCAAB",
@@ -72952,8 +73286,9 @@
     "market_id": "01a2befb-1197-7fa0-a2d6-587bff942bc8",
     "outcome_id": "01a2befb-1197-7fa0-a2d6-589622d763bd"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "CLT (0)",
    "side_label": "CLT (0)",
    "side_raw": null,
@@ -72963,7 +73298,7 @@
     "Charlotte",
     "Florida Atlantic"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 2.09
   },
   {
@@ -74219,6 +74554,7 @@
    },
    "first_play": true,
    "game": "Charlotte @ Florida Atlantic",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2befb-1197-7fa0-a2d6-587bff942bc8\", \"outcome_id\": \"01a2befb-1197-7fa0-a2d6-5880545ed420\"}",
    "lead_min": 1609,
    "league": "NCAAB",
@@ -74237,8 +74573,9 @@
     "market_id": "01a2befb-1197-7fa0-a2d6-587bff942bc8",
     "outcome_id": "01a2befb-1197-7fa0-a2d6-5880545ed420"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Florida Atlantic",
    "side_label": "FAU (0)",
    "side_raw": 1,
@@ -74248,7 +74585,7 @@
     "Charlotte",
     "Florida Atlantic"
    ],
-   "units_flat": null,
+   "units_flat": 1.11,
    "x": 0.35
   },
   {
@@ -78505,6 +78842,7 @@
    },
    "first_play": true,
    "game": "Northern Colorado @ Montana",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2befb-1110-73d1-9359-b451622540f0\", \"outcome_id\": \"01a2befb-1110-73d1-9359-b46ebbefac91\"}",
    "lead_min": 1849,
    "league": "NCAAB",
@@ -78523,8 +78861,9 @@
     "market_id": "01a2befb-1110-73d1-9359-b451622540f0",
     "outcome_id": "01a2befb-1110-73d1-9359-b46ebbefac91"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Montana",
    "side_label": "MONT (0)",
    "side_raw": 1,
@@ -78534,7 +78873,7 @@
     "Northern Colorado",
     "Montana"
    ],
-   "units_flat": null,
+   "units_flat": 0.46,
    "x": 4.44
   },
   {
@@ -84078,6 +84417,7 @@
    },
    "first_play": true,
    "game": "Northern Colorado @ Montana",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2befb-1110-73d1-9359-b451622540f0\", \"outcome_id\": \"01a2befb-1110-73d1-9359-b4719585d956\"}",
    "lead_min": 1979,
    "league": "NCAAB",
@@ -84096,8 +84436,9 @@
     "market_id": "01a2befb-1110-73d1-9359-b451622540f0",
     "outcome_id": "01a2befb-1110-73d1-9359-b4719585d956"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Northern Colorado",
    "side_label": "Northern Colorado (0)",
    "side_raw": 0,
@@ -84107,7 +84448,7 @@
     "Northern Colorado",
     "Montana"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.36
   },
   {
@@ -84130,6 +84471,7 @@
    },
    "first_play": true,
    "game": "Charlotte @ Florida Atlantic",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2befb-1197-7fa0-a2d6-587bff942bc8\", \"outcome_id\": \"01a2befb-1197-7fa0-a2d6-589622d763bd\"}",
    "lead_min": 1979,
    "league": "NCAAB",
@@ -84148,8 +84490,9 @@
     "market_id": "01a2befb-1197-7fa0-a2d6-587bff942bc8",
     "outcome_id": "01a2befb-1197-7fa0-a2d6-589622d763bd"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "CLT (0)",
    "side_label": "CLT (0)",
    "side_raw": null,
@@ -84159,7 +84502,7 @@
     "Charlotte",
     "Florida Atlantic"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.5
   },
   {
@@ -84182,6 +84525,7 @@
    },
    "first_play": true,
    "game": "Western Kentucky @ Kennesaw State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2befb-121d-78e0-98ce-b22e840a3ab9\", \"outcome_id\": \"01a2befb-121d-78e0-98ce-b24375655415\"}",
    "lead_min": 1979,
    "league": "NCAAB",
@@ -84200,8 +84544,9 @@
     "market_id": "01a2befb-121d-78e0-98ce-b22e840a3ab9",
     "outcome_id": "01a2befb-121d-78e0-98ce-b24375655415"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Western Kentucky",
    "side_label": "WKU (0)",
    "side_raw": 0,
@@ -84211,7 +84556,7 @@
     "Western Kentucky",
     "Kennesaw State"
    ],
-   "units_flat": null,
+   "units_flat": 0.74,
    "x": 0.19
   },
   {
@@ -84234,6 +84579,7 @@
    },
    "first_play": true,
    "game": "UC Irvine @ Long Beach State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2befb-1287-7a81-8cd8-8b24d2105b01\", \"outcome_id\": \"01a2befb-1287-7a81-8cd8-8b48dfd4fb3b\"}",
    "lead_min": 1979,
    "league": "NCAAB",
@@ -84252,8 +84598,9 @@
     "market_id": "01a2befb-1287-7a81-8cd8-8b24d2105b01",
     "outcome_id": "01a2befb-1287-7a81-8cd8-8b48dfd4fb3b"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "UCI (0)",
    "side_label": "UCI (0)",
    "side_raw": null,
@@ -84263,7 +84610,7 @@
     "UC Irvine",
     "Long Beach State"
    ],
-   "units_flat": null,
+   "units_flat": 0.18,
    "x": 0.34
   },
   {
@@ -84286,6 +84633,7 @@
    },
    "first_play": true,
    "game": "UC Irvine @ Long Beach State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2befb-1287-7a81-8cd8-8b24d2105b01\", \"outcome_id\": \"01a2befb-1287-7a81-8cd8-8b356f3ecf02\"}",
    "lead_min": 1979,
    "league": "NCAAB",
@@ -84304,8 +84652,9 @@
     "market_id": "01a2befb-1287-7a81-8cd8-8b24d2105b01",
     "outcome_id": "01a2befb-1287-7a81-8cd8-8b356f3ecf02"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Long Beach State",
    "side_label": "LBSU (0)",
    "side_raw": 1,
@@ -84315,7 +84664,7 @@
     "UC Irvine",
     "Long Beach State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.5
   },
   {
@@ -86575,6 +86924,7 @@
     "outcome_id": "01a2bf31-ec80-7a81-bf4f-09e9ecd4a4b6"
    },
    "result": null,
+   "settle_tries": 1,
    "side": "Connecticut",
    "side_label": "CONN (0)",
    "side_raw": 0,
@@ -90945,6 +91295,7 @@
    },
    "first_play": true,
    "game": "Northern Colorado @ Montana",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2befb-1110-73d1-9359-b451622540f0\", \"outcome_id\": \"01a2befb-1110-73d1-9359-b46ebbefac91\"}",
    "lead_min": 2109,
    "league": "NCAAB",
@@ -90963,8 +91314,9 @@
     "market_id": "01a2befb-1110-73d1-9359-b451622540f0",
     "outcome_id": "01a2befb-1110-73d1-9359-b46ebbefac91"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "W",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Montana",
    "side_label": "MONT (0)",
    "side_raw": 1,
@@ -90974,7 +91326,7 @@
     "Northern Colorado",
     "Montana"
    ],
-   "units_flat": null,
+   "units_flat": 0.46,
    "x": 0.05
   },
   {
@@ -92112,6 +92464,7 @@
    },
    "first_play": true,
    "game": "Western Kentucky @ Kennesaw State",
+   "graded_by": "espn",
    "key": "novig|{\"market_id\": \"01a2befb-121d-78e0-98ce-b22e840a3ab9\", \"outcome_id\": \"01a2befb-121d-78e0-98ce-b238c33f9aa4\"}",
    "lead_min": 2159,
    "league": "NCAAB",
@@ -92130,8 +92483,9 @@
     "market_id": "01a2befb-121d-78e0-98ce-b22e840a3ab9",
     "outcome_id": "01a2befb-121d-78e0-98ce-b238c33f9aa4"
    },
-   "result": null,
-   "settle_tries": 6,
+   "result": "L",
+   "settle_tries": 7,
+   "settled_utc": "2027-01-01T02:00:38Z",
    "side": "Kennesaw State",
    "side_label": "KENN (0)",
    "side_raw": 1,
@@ -92141,7 +92495,7 @@
     "Western Kentucky",
     "Kennesaw State"
    ],
-   "units_flat": null,
+   "units_flat": -1.0,
    "x": 0.26
   },
   {
