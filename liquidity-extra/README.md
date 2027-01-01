@@ -1,17 +1,17 @@
 # Liquidity alerts (paper)
 
-Updated Fri Jan 1, 4:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 13.
+Updated Fri Jan 1, 5:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 11.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 924-482 (-17.22u flat) | rule met: 258-127
+**Record:** 926-482 (-16.41u flat) | rule met: 259-127
 
-**Fade (paper, betting against the print):** 482-924 (-3.28u flat, after fees)
+**Fade (paper, betting against the print):** 482-926 (-5.28u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Jan 1 1:50PM | NCAAB | UNC Asheville vs USC Upstate | moneyline: UNC Asheville | kalshi | $32k | -100 |  | ✅ | +0.0c |  | L |
-| Jan 1 1:40PM | NCAAB | Merrimack at Manhattan | moneyline: Merrimack | prophetx | $38k | -184 | ✅ kalshi,novig |  | +0.2c |  | pending |
+| Jan 1 1:40PM | NCAAB | Merrimack at Manhattan | moneyline: Merrimack | prophetx | $38k | -184 | ✅ kalshi,novig |  | +0.2c |  | W |
 | Jan 1 1:40PM | NCAAB | Saint Peter's vs Quinnipiac: Spread | spread: Quinnipiac wins by over 3.5 points | kalshi | $35k | -113 |  |  | +1.0c |  | L |
 | Jan 1 1:40PM | NCAAB | Saint Peter's vs Quinnipiac | moneyline: Quinnipiac | kalshi | $47k | -170 | ✅ novig,prophetx |  | +1.0c |  | W |
 | Jan 1 11:30AM | NCAAB | Niagara vs Sacred Heart | moneyline: Sacred Heart | kalshi | $52k | -223 | ✅ novig | ✅ | +2.0c |  | W |
@@ -21,7 +21,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 31 11:20PM | TENNIS | Timofeeva vs Kostovic | moneyline: Timofeeva | kalshi | $91k | -186 |  |  | +11.0c |  | W |
 | Dec 31 10:50PM | TENNIS | Kokkinis vs Bronzetti | moneyline: Bronzetti | kalshi | $104k | -567 |  |  | +9.0c |  | W |
 | Dec 31 9:50PM | TENNIS | Wan vs Yaneva | moneyline: Yaneva | kalshi | $29k | -400 |  |  | +13.0c |  | W |
-| Dec 31 9:40PM | NCAAB | Iona vs Siena | moneyline: Siena | kalshi | $35k | -335 |  |  | -1.0c |  | pending |
+| Dec 31 9:40PM | NCAAB | Iona vs Siena | moneyline: Siena | kalshi | $35k | -335 |  |  | -1.0c |  | W |
 | Dec 31 9:40PM | NCAAB | Fairfield vs Rider | moneyline: Fairfield | kalshi | $30k | -426 |  |  | +0.0c |  | pending |
 | Dec 31 9:30PM | TENNIS | Sobolieva vs Noha Akugue | moneyline: Noha Akugue | kalshi | $140k | -223 |  |  | +27.0c |  | W |
 | Dec 31 9:20PM | TENNIS | Kudermetova vs Sramkova | moneyline: Sramkova | kalshi | $77k | -285 |  |  | +8.0c | yes | W |
