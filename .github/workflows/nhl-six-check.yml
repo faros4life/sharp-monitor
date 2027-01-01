@@ -1,0 +1,18 @@
+name: nhl-six-check
+# Dec 31: one-off, manual only. Past hockey totals on 6 vs Pinnacle's own price on 6 (nhl_six_check.py). No order code.
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - run: pip install -q cryptography
+      - env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python3 -u nhl_six_check.py
