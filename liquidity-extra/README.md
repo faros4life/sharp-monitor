@@ -1,23 +1,23 @@
 # Liquidity alerts (paper)
 
-Updated Fri Jan 1, 1:00 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 16.
+Updated Fri Jan 1, 1:10 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 13.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 916-480 (-18.02u flat) | rule met: 256-127
+**Record:** 919-480 (-17.11u flat) | rule met: 256-127
 
-**Fade (paper, betting against the print):** 480-916 (+2.78u flat, after fees)
+**Fade (paper, betting against the print):** 480-919 (-0.22u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 31 11:38PM | TENNIS | Teichmann vs Kawa | moneyline: Teichmann | kalshi | $253k | -525 |  |  | -12.0c |  | pending |
 | Dec 31 11:20PM | TENNIS | Timofeeva vs Kostovic | moneyline: Timofeeva | kalshi | $91k | -186 |  |  | +11.0c |  | pending |
-| Dec 31 10:50PM | TENNIS | Kokkinis vs Bronzetti | moneyline: Bronzetti | kalshi | $104k | -567 |  |  | +9.0c |  | pending |
+| Dec 31 10:50PM | TENNIS | Kokkinis vs Bronzetti | moneyline: Bronzetti | kalshi | $104k | -567 |  |  | +9.0c |  | W |
 | Dec 31 9:50PM | TENNIS | Wan vs Yaneva | moneyline: Yaneva | kalshi | $29k | -400 |  |  | +13.0c |  | pending |
 | Dec 31 9:40PM | NCAAB | Iona vs Siena | moneyline: Siena | kalshi | $35k | -335 |  |  | +1.0c |  | pending |
 | Dec 31 9:40PM | NCAAB | Fairfield vs Rider | moneyline: Fairfield | kalshi | $30k | -426 |  |  | +0.0c |  | pending |
-| Dec 31 9:30PM | TENNIS | Sobolieva vs Noha Akugue | moneyline: Noha Akugue | kalshi | $140k | -223 |  |  | +27.0c |  | pending |
-| Dec 31 9:20PM | TENNIS | Kudermetova vs Sramkova | moneyline: Sramkova | kalshi | $77k | -285 |  |  | +8.0c | yes | pending |
+| Dec 31 9:30PM | TENNIS | Sobolieva vs Noha Akugue | moneyline: Noha Akugue | kalshi | $140k | -223 |  |  | +27.0c |  | W |
+| Dec 31 9:20PM | TENNIS | Kudermetova vs Sramkova | moneyline: Sramkova | kalshi | $77k | -285 |  |  | +8.0c | yes | W |
 | Dec 31 8:40PM | TENNIS | Burrage vs Day | moneyline: Burrage | kalshi | $146k | -156 |  |  | -53.0c | yes | L |
 | Dec 31 7:20PM | TENNIS | Burrage vs Day | moneyline: Day | kalshi | $147k | -567 |  |  | +8.0c |  | W |
 | Dec 31 5:20PM | NCAAB | Northern Colorado vs Montana | moneyline: Montana | kalshi | $40k | -203 | ✅ novig,prophetx |  | +0.0c | yes | W |
