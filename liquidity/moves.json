@@ -1,18 +1,109 @@
 {
  "moves": [
   {
+   "alerted_utc": "2027-01-01T07:32:02Z",
+   "bar": false,
+   "best_price": 0.5175,
+   "best_price_book": "novig",
+   "book": "novig",
+   "close_price": 0.51,
+   "clv_cents": 0.0,
+   "date": "2027-01-01",
+   "dir": "RAISE",
+   "ex_stats": {
+    "openInterest": 1859091.0,
+    "volume": 2048332.0
+   },
+   "first_play": false,
+   "game": "Iowa @ Notre Dame",
+   "key": "novig|{\"market_id\": \"01a2903e-5907-70e0-ba71-be091abb5a00\", \"outcome_id\": \"01a2903e-5907-70e0-ba71-be2f96785992\"}",
+   "lead_min": 568,
+   "league": "NCAAF",
+   "league_x": 2.05,
+   "line": 44.5,
+   "market": "total",
+   "normal_4h": 9683,
+   "now": 20003,
+   "other_side_now": 8286,
+   "paper_only": true,
+   "price": 0.51,
+   "price_american": -104,
+   "ref": {
+    "market_id": "01a2903e-5907-70e0-ba71-be091abb5a00",
+    "outcome_id": "01a2903e-5907-70e0-ba71-be2f96785992"
+   },
+   "result": null,
+   "side": "UNDER",
+   "side_label": "Under 44.5 (44.5)",
+   "side_raw": "UNDER",
+   "start_utc": "2027-01-01T17:00:00Z",
+   "teams": [
+    "Iowa",
+    "Notre Dame"
+   ],
+   "units_flat": null,
+   "x": 2.07
+  },
+  {
+   "alerted_utc": "2027-01-01T07:32:02Z",
+   "bar": false,
+   "best_price": 0.7547,
+   "best_price_book": "prophetx",
+   "book": "prophetx",
+   "close_price": 0.75,
+   "clv_cents": 0.0,
+   "date": "2027-01-01",
+   "dir": "RAISE",
+   "ex_stats": null,
+   "first_play": false,
+   "game": "Boston Celtics at Utah Jazz",
+   "key": "prophetx|{\"line\": 0, \"px_event\": 1704884616, \"px_market\": 219, \"side\": \"0\"}",
+   "lead_min": 1138,
+   "league": "NBA",
+   "league_x": 3.56,
+   "line": null,
+   "market": "moneyline",
+   "normal_4h": 6384,
+   "now": 13716,
+   "other_side_now": 2830,
+   "paper_only": true,
+   "price": 0.75,
+   "price_american": -300,
+   "ref": {
+    "line": 0,
+    "px_event": 1704884616,
+    "px_market": 219,
+    "side": "0"
+   },
+   "result": null,
+   "side": "Boston Celtics",
+   "side_label": "Boston Celtics",
+   "side_raw": 0,
+   "start_utc": "2027-01-02T02:30:00Z",
+   "teams": [
+    "Boston Celtics",
+    "Utah Jazz"
+   ],
+   "units_flat": null,
+   "x": 2.15
+  },
+  {
    "alerted_utc": "2027-01-01T07:27:23Z",
    "bar": false,
    "best_price": 0.4964,
    "best_price_book": "prophetx",
    "book": "novig",
-   "close_price": 0.49,
-   "clv_cents": 0.0,
+   "close_price": 0.485,
+   "clv_cents": -0.5,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": {
     "openInterest": 1500.0,
     "volume": 1500.0
+   },
+   "ex_stats_close": {
+    "openInterest": 19955.0,
+    "volume": 20105.0
    },
    "first_play": true,
    "game": "San Antonio Spurs @ Washington Wizards",
@@ -59,6 +150,11 @@
     "volume_24h_fp": 1549.08,
     "volume_fp": 1549.08
    },
+   "ex_stats_close": {
+    "open_interest_fp": 1555.9,
+    "volume_24h_fp": 1555.9,
+    "volume_fp": 1555.9
+   },
    "first_play": false,
    "game": "San Antonio vs Washington: Spread",
    "key": "kalshi|{\"kalshi_side\": \"no\", \"market_ticker\": \"KXNBASPREAD-27JAN01SASWAS-SAS14\"}",
@@ -103,6 +199,11 @@
     "open_interest_fp": 1549.08,
     "volume_24h_fp": 1549.08,
     "volume_fp": 1549.08
+   },
+   "ex_stats_close": {
+    "open_interest_fp": 1555.9,
+    "volume_24h_fp": 1555.9,
+    "volume_fp": 1555.9
    },
    "first_play": false,
    "game": "San Antonio vs Washington: Spread",
@@ -299,6 +400,8 @@
    "other_side_now": 6979,
    "paper_only": true,
    "price": 0.51,
+   "price_after_15m": 0.5175,
+   "price_after_15m_book": "novig",
    "price_american": -104,
    "ref": {
     "market_id": "01a2ce89-a14a-7331-b1c1-04a39bed2f39",
@@ -309,6 +412,7 @@
    "side_label": "Under 221.5 (221.5)",
    "side_raw": "UNDER",
    "start_utc": "2027-01-02T01:30:00Z",
+   "still_actionable": true,
    "teams": [
     "Dallas Mavericks",
     "Houston Rockets"
@@ -347,6 +451,8 @@
    "other_side_now": 2210,
    "paper_only": true,
    "price": 0.505,
+   "price_after_15m": 0.5125,
+   "price_after_15m_book": "novig",
    "price_american": -102,
    "ref": {
     "market_id": "01a2cef9-4dbe-7912-b361-9028077a1173",
@@ -357,6 +463,7 @@
    "side_label": "Under 227.5 (227.5)",
    "side_raw": "UNDER",
    "start_utc": "2027-01-02T01:00:00Z",
+   "still_actionable": true,
    "teams": [
     "Philadelphia 76ers",
     "Milwaukee Bucks"
@@ -564,8 +671,8 @@
    "best_price": 0.4916,
    "best_price_book": "prophetx",
    "book": "kalshi",
-   "close_price": 0.49,
-   "clv_cents": 0.0,
+   "close_price": 0.5,
+   "clv_cents": 1.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -762,8 +869,8 @@
    "best_price": 0.5254,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5215,
-   "clv_cents": 0.2,
+   "close_price": 0.5238,
+   "clv_cents": 0.5,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -951,8 +1058,8 @@
    "best_price": 0.606,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.6,
-   "clv_cents": 0.0,
+   "close_price": 0.6063,
+   "clv_cents": 0.6,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -1411,8 +1518,8 @@
    "best_price": 0.173,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.1681,
-   "clv_cents": -0.1,
+   "close_price": 0.1667,
+   "clv_cents": -0.3,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -1467,9 +1574,9 @@
     "volume_fp": 387336.57
    },
    "ex_stats_close": {
-    "open_interest_fp": 430985.39,
-    "volume_24h_fp": 418909.87,
-    "volume_fp": 542873.1
+    "open_interest_fp": 434294.94,
+    "volume_24h_fp": 426066.3,
+    "volume_fp": 546182.65
    },
    "first_play": false,
    "game": "Iowa vs Notre Dame: Spread",
@@ -1703,7 +1810,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 2135.8,
-    "volume_24h_fp": 2226.21,
+    "volume_24h_fp": 2266.21,
     "volume_fp": 2266.21
    },
    "first_play": false,
@@ -1756,7 +1863,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 2135.8,
-    "volume_24h_fp": 2226.21,
+    "volume_24h_fp": 2266.21,
     "volume_fp": 2266.21
    },
    "first_play": false,
@@ -1860,7 +1967,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 5804.69,
-    "volume_24h_fp": 5866.97,
+    "volume_24h_fp": 5870.97,
     "volume_fp": 5870.97
    },
    "first_play": true,
@@ -1913,7 +2020,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 5804.69,
-    "volume_24h_fp": 5866.97,
+    "volume_24h_fp": 5870.97,
     "volume_fp": 5870.97
    },
    "first_play": true,
@@ -1955,8 +2062,8 @@
    "best_price": 0.5425,
    "best_price_book": "novig",
    "book": "kalshi",
-   "close_price": 0.51,
-   "clv_cents": -2.0,
+   "close_price": 0.52,
+   "clv_cents": -1.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -2061,8 +2168,8 @@
    "best_price": 0.268,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.2597,
-   "clv_cents": -0.4,
+   "close_price": 0.2564,
+   "clv_cents": -0.7,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -2107,8 +2214,8 @@
    "best_price": 0.5025,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.495,
-   "clv_cents": 0.0,
+   "close_price": 0.5,
+   "clv_cents": 0.5,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -2168,9 +2275,9 @@
     "volume_fp": 10020.06
    },
    "ex_stats_close": {
-    "open_interest_fp": 19212.37,
-    "volume_24h_fp": 19367.34,
-    "volume_fp": 20319.15
+    "open_interest_fp": 19256.28,
+    "volume_24h_fp": 19445.4,
+    "volume_fp": 20363.06
    },
    "first_play": false,
    "game": "Los Angeles C vs Toronto",
@@ -2211,8 +2318,8 @@
    "best_price": 0.6865,
    "best_price_book": "novig",
    "book": "kalshi",
-   "close_price": 0.7,
-   "clv_cents": 2.0,
+   "close_price": 0.69,
+   "clv_cents": 1.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -2221,9 +2328,9 @@
     "volume_fp": 20683.37
    },
    "ex_stats_close": {
-    "open_interest_fp": 31814.86,
-    "volume_24h_fp": 32184.829999999998,
-    "volume_fp": 37004.29
+    "open_interest_fp": 31940.82,
+    "volume_24h_fp": 32744.03,
+    "volume_fp": 37130.25
    },
    "first_play": false,
    "game": "Orlando vs Detroit",
@@ -2274,9 +2381,9 @@
     "volume_fp": 20683.37
    },
    "ex_stats_close": {
-    "open_interest_fp": 31814.86,
-    "volume_24h_fp": 32184.829999999998,
-    "volume_fp": 37004.29
+    "open_interest_fp": 31940.82,
+    "volume_24h_fp": 32744.03,
+    "volume_fp": 37130.25
    },
    "first_play": false,
    "game": "Orlando vs Detroit",
@@ -2327,9 +2434,9 @@
     "volume_fp": 9156.42
    },
    "ex_stats_close": {
-    "open_interest_fp": 19212.37,
-    "volume_24h_fp": 19367.34,
-    "volume_fp": 20319.15
+    "open_interest_fp": 19256.28,
+    "volume_24h_fp": 19445.4,
+    "volume_fp": 20363.06
    },
    "first_play": false,
    "game": "Los Angeles C vs Toronto",
@@ -2772,9 +2879,9 @@
     "volume_fp": 7961.200000000001
    },
    "ex_stats_close": {
-    "open_interest_fp": 14114.98,
-    "volume_24h_fp": 13613.95,
-    "volume_fp": 16164.54
+    "open_interest_fp": 14238.529999999999,
+    "volume_24h_fp": 13748.81,
+    "volume_fp": 16288.09
    },
    "first_play": false,
    "game": "Philadelphia vs Milwaukee",
@@ -2924,9 +3031,9 @@
     "volume_fp": 22142.91
    },
    "ex_stats_close": {
-    "open_interest_fp": 40168.29,
-    "volume_24h_fp": 43430.89,
-    "volume_fp": 46849.81
+    "open_interest_fp": 40185.32,
+    "volume_24h_fp": 43855.78,
+    "volume_fp": 46866.84
    },
    "first_play": false,
    "game": "Boston vs Utah",
@@ -3069,7 +3176,7 @@
    },
    "ex_stats_close": {
     "openInterest": 420224.0,
-    "volume": 553227.0
+    "volume": 577405.0
    },
    "first_play": false,
    "game": "Boston Bruins @ Chicago Blackhawks",
@@ -3375,9 +3482,9 @@
     "volume_fp": 23699.66
    },
    "ex_stats_close": {
-    "open_interest_fp": 87264.92,
-    "volume_24h_fp": 89777.55,
-    "volume_fp": 98838.51000000001
+    "open_interest_fp": 91536.58,
+    "volume_24h_fp": 91738.48,
+    "volume_fp": 104292.81
    },
    "first_play": true,
    "game": "San Antonio vs Washington",
@@ -3525,9 +3632,9 @@
     "volume_fp": 20409.71
    },
    "ex_stats_close": {
-    "open_interest_fp": 40168.29,
-    "volume_24h_fp": 43430.89,
-    "volume_fp": 46849.81
+    "open_interest_fp": 40185.32,
+    "volume_24h_fp": 43855.78,
+    "volume_fp": 46866.84
    },
    "first_play": false,
    "game": "Boston vs Utah",
@@ -3619,8 +3726,8 @@
    "best_price": 0.2455,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.25,
-   "clv_cents": 1.0,
+   "close_price": 0.26,
+   "clv_cents": 2.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -3628,8 +3735,8 @@
     "volume": 4529.0
    },
    "ex_stats_close": {
-    "openInterest": 376015.0,
-    "volume": 494855.0
+    "openInterest": 346015.0,
+    "volume": 524855.0
    },
    "first_play": true,
    "game": "Los Angeles Clippers @ Toronto Raptors",
@@ -3670,8 +3777,8 @@
    "best_price": 0.7753,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.755,
-   "clv_cents": -1.5,
+   "close_price": 0.75,
+   "clv_cents": -2.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -3679,8 +3786,8 @@
     "volume": 4529.0
    },
    "ex_stats_close": {
-    "openInterest": 376015.0,
-    "volume": 494855.0
+    "openInterest": 346015.0,
+    "volume": 524855.0
    },
    "first_play": true,
    "game": "Los Angeles Clippers @ Toronto Raptors",
@@ -3772,8 +3879,8 @@
    "best_price": 0.5062,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5,
-   "clv_cents": 0.0,
+   "close_price": 0.5025,
+   "clv_cents": 0.2,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": null,
@@ -3920,9 +4027,9 @@
     "volume_fp": 2490.44
    },
    "ex_stats_close": {
-    "open_interest_fp": 14808.83,
-    "volume_24h_fp": 13383.1,
-    "volume_fp": 14910.44
+    "open_interest_fp": 14811.06,
+    "volume_24h_fp": 13433.640000000001,
+    "volume_fp": 14912.67
    },
    "first_play": false,
    "game": "New Jersey vs Anaheim",
@@ -4026,9 +4133,9 @@
     "volume_fp": 4339.39
    },
    "ex_stats_close": {
-    "open_interest_fp": 29147.3,
-    "volume_24h_fp": 26550.47,
-    "volume_fp": 30258.04
+    "open_interest_fp": 29148.3,
+    "volume_24h_fp": 26567.21,
+    "volume_fp": 30259.04
    },
    "first_play": true,
    "game": "Philadelphia vs San Jose",
@@ -4079,9 +4186,9 @@
     "volume_fp": 2490.44
    },
    "ex_stats_close": {
-    "open_interest_fp": 14808.83,
-    "volume_24h_fp": 13383.1,
-    "volume_fp": 14910.44
+    "open_interest_fp": 14811.06,
+    "volume_24h_fp": 13433.640000000001,
+    "volume_fp": 14912.67
    },
    "first_play": false,
    "game": "New Jersey vs Anaheim",
@@ -4376,9 +4483,9 @@
     "volume_fp": 3891.57
    },
    "ex_stats_close": {
-    "open_interest_fp": 9962.55,
-    "volume_24h_fp": 6815.04,
-    "volume_fp": 10137.150000000001
+    "open_interest_fp": 9965.78,
+    "volume_24h_fp": 6820.61,
+    "volume_fp": 10140.380000000001
    },
    "first_play": false,
    "game": "Boston vs Chicago",
@@ -4478,9 +4585,9 @@
     "volume_fp": 12419.13
    },
    "ex_stats_close": {
-    "open_interest_fp": 53420.4,
-    "volume_24h_fp": 49180.28999999999,
-    "volume_fp": 59263.21
+    "open_interest_fp": 53795.31,
+    "volume_24h_fp": 49263.29,
+    "volume_fp": 59638.12
    },
    "first_play": false,
    "game": "Florida vs Nashville",
@@ -4531,9 +4638,9 @@
     "volume_fp": 12419.13
    },
    "ex_stats_close": {
-    "open_interest_fp": 53420.4,
-    "volume_24h_fp": 49180.28999999999,
-    "volume_fp": 59263.21
+    "open_interest_fp": 53795.31,
+    "volume_24h_fp": 49263.29,
+    "volume_fp": 59638.12
    },
    "first_play": false,
    "game": "Florida vs Nashville",
@@ -4882,7 +4989,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 10226.83,
-    "volume_24h_fp": 9914.56,
+    "volume_24h_fp": 10345.56,
     "volume_fp": 10539.12
    },
    "first_play": false,
@@ -5291,8 +5398,8 @@
     "volume": 2658843.0
    },
    "ex_stats_close": {
-    "openInterest": 5145797.0,
-    "volume": 6112979.0
+    "openInterest": 5146772.0,
+    "volume": 6113954.0
    },
    "first_play": true,
    "game": "BYU @ Georgia",
@@ -5628,8 +5735,8 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 1312.59,
-    "volume_24h_fp": 1712.33,
-    "volume_fp": 1712.33
+    "volume_24h_fp": 1755.38,
+    "volume_fp": 1755.38
    },
    "first_play": false,
    "game": "Florida vs Nashville: Total Goals",
@@ -5670,8 +5777,8 @@
    "best_price": 0.3518,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.33,
-   "clv_cents": -1.5,
+   "close_price": 0.335,
+   "clv_cents": -1.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -5880,8 +5987,8 @@
    "best_price": 0.57,
    "best_price_book": "novig",
    "book": "kalshi",
-   "close_price": 0.57,
-   "clv_cents": -1.0,
+   "close_price": 0.56,
+   "clv_cents": -2.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -5942,8 +6049,8 @@
     "volume": 15126943.0
    },
    "ex_stats_close": {
-    "openInterest": 25722171.0,
-    "volume": 28288417.0
+    "openInterest": 25806141.0,
+    "volume": 28372387.0
    },
    "first_play": false,
    "game": "Iowa @ Notre Dame",
@@ -6351,8 +6458,8 @@
     "volume": 15085621.0
    },
    "ex_stats_close": {
-    "openInterest": 25722171.0,
-    "volume": 28288417.0
+    "openInterest": 25806141.0,
+    "volume": 28372387.0
    },
    "first_play": false,
    "game": "Iowa @ Notre Dame",
@@ -7575,8 +7682,8 @@
    "best_price": 0.5026,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5025,
-   "clv_cents": 0.5,
+   "close_price": 0.505,
+   "clv_cents": 0.8,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -8525,8 +8632,8 @@
     "volume": 6038881.0
    },
    "ex_stats_close": {
-    "openInterest": 11118464.0,
-    "volume": 13753082.0
+    "openInterest": 11259126.0,
+    "volume": 13914976.0
    },
    "first_play": false,
    "game": "Iowa @ Notre Dame",
@@ -8675,7 +8782,7 @@
    },
    "ex_stats_close": {
     "openInterest": 420224.0,
-    "volume": 553227.0
+    "volume": 577405.0
    },
    "first_play": false,
    "game": "Boston Bruins @ Chicago Blackhawks",
@@ -8918,8 +9025,8 @@
    "best_price": 0.245,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.25,
-   "clv_cents": 0.5,
+   "close_price": 0.26,
+   "clv_cents": 1.5,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": {
@@ -8927,8 +9034,8 @@
     "volume": 4529.0
    },
    "ex_stats_close": {
-    "openInterest": 376015.0,
-    "volume": 494855.0
+    "openInterest": 346015.0,
+    "volume": 524855.0
    },
    "first_play": true,
    "game": "Los Angeles Clippers @ Toronto Raptors",
@@ -8969,8 +9076,8 @@
    "best_price": 0.765,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.755,
-   "clv_cents": -1.0,
+   "close_price": 0.75,
+   "clv_cents": -1.5,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": {
@@ -8978,8 +9085,8 @@
     "volume": 4529.0
    },
    "ex_stats_close": {
-    "openInterest": 376015.0,
-    "volume": 494855.0
+    "openInterest": 346015.0,
+    "volume": 524855.0
    },
    "first_play": true,
    "game": "Los Angeles Clippers @ Toronto Raptors",
@@ -10176,9 +10283,9 @@
     "volume_fp": 2444.7799999999997
    },
    "ex_stats_close": {
-    "open_interest_fp": 14114.98,
-    "volume_24h_fp": 13613.95,
-    "volume_fp": 16164.54
+    "open_interest_fp": 14238.529999999999,
+    "volume_24h_fp": 13748.81,
+    "volume_fp": 16288.09
    },
    "first_play": true,
    "game": "Philadelphia vs Milwaukee",
@@ -10229,9 +10336,9 @@
     "volume_fp": 3730.63
    },
    "ex_stats_close": {
-    "open_interest_fp": 29147.3,
-    "volume_24h_fp": 26550.47,
-    "volume_fp": 30258.04
+    "open_interest_fp": 29148.3,
+    "volume_24h_fp": 26567.21,
+    "volume_fp": 30259.04
    },
    "first_play": false,
    "game": "Philadelphia vs San Jose",
@@ -10282,9 +10389,9 @@
     "volume_fp": 3327.2799999999997
    },
    "ex_stats_close": {
-    "open_interest_fp": 9962.55,
-    "volume_24h_fp": 6815.04,
-    "volume_fp": 10137.150000000001
+    "open_interest_fp": 9965.78,
+    "volume_24h_fp": 6820.61,
+    "volume_fp": 10140.380000000001
    },
    "first_play": false,
    "game": "Boston vs Chicago",
@@ -10572,8 +10679,8 @@
    "best_price": 0.495,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.5,
-   "clv_cents": 0.5,
+   "close_price": 0.505,
+   "clv_cents": 1.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -10581,8 +10688,8 @@
     "volume": 6169729.0
    },
    "ex_stats_close": {
-    "openInterest": 10010756.0,
-    "volume": 10871204.0
+    "openInterest": 10013156.0,
+    "volume": 10897926.0
    },
    "first_play": false,
    "game": "Texas @ Wake Forest",
@@ -10632,8 +10739,8 @@
     "volume": 5754511.0
    },
    "ex_stats_close": {
-    "openInterest": 11118464.0,
-    "volume": 13753082.0
+    "openInterest": 11259126.0,
+    "volume": 13914976.0
    },
    "first_play": false,
    "game": "Iowa @ Notre Dame",
@@ -10684,9 +10791,9 @@
     "volume_fp": 5021.88
    },
    "ex_stats_close": {
-    "open_interest_fp": 10764.81,
-    "volume_24h_fp": 6523.67,
-    "volume_fp": 11542.08
+    "open_interest_fp": 10767.81,
+    "volume_24h_fp": 6559.2,
+    "volume_fp": 11545.08
    },
    "first_play": false,
    "game": "Minnesota vs Pittsburgh",
@@ -12855,8 +12962,8 @@
     "volume": 13956281.0
    },
    "ex_stats_close": {
-    "openInterest": 25722171.0,
-    "volume": 28288417.0
+    "openInterest": 25806141.0,
+    "volume": 28372387.0
    },
    "first_play": true,
    "game": "Iowa @ Notre Dame",
@@ -12906,8 +13013,8 @@
     "volume": 13956281.0
    },
    "ex_stats_close": {
-    "openInterest": 25722171.0,
-    "volume": 28288417.0
+    "openInterest": 25806141.0,
+    "volume": 28372387.0
    },
    "first_play": true,
    "game": "Iowa @ Notre Dame",
@@ -13117,7 +13224,7 @@
    },
    "ex_stats_close": {
     "openInterest": 420224.0,
-    "volume": 553227.0
+    "volume": 577405.0
    },
    "first_play": false,
    "game": "Boston Bruins @ Chicago Blackhawks",
@@ -14525,8 +14632,8 @@
    "best_price": 0.675,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.66,
-   "clv_cents": -1.5,
+   "close_price": 0.665,
+   "clv_cents": -1.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -14534,8 +14641,8 @@
     "volume": 7373.0
    },
    "ex_stats_close": {
-    "openInterest": 307352.0,
-    "volume": 342693.0
+    "openInterest": 322510.0,
+    "volume": 357851.0
    },
    "first_play": false,
    "game": "Minnesota Wild @ Pittsburgh Penguins",
@@ -14850,8 +14957,8 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 1312.59,
-    "volume_24h_fp": 1712.33,
-    "volume_fp": 1712.33
+    "volume_24h_fp": 1755.38,
+    "volume_fp": 1755.38
    },
    "first_play": true,
    "game": "Florida vs Nashville: Total Goals",
@@ -14903,7 +15010,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 10226.83,
-    "volume_24h_fp": 9914.56,
+    "volume_24h_fp": 10345.56,
     "volume_fp": 10539.12
    },
    "first_play": false,
@@ -15353,8 +15460,8 @@
    "best_price": 0.465,
    "best_price_book": "novig",
    "book": "kalshi",
-   "close_price": 0.44,
-   "clv_cents": -1.0,
+   "close_price": 0.45,
+   "clv_cents": 0.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -15459,8 +15566,8 @@
    "best_price": 0.345,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.345,
-   "clv_cents": 0.0,
+   "close_price": 0.34,
+   "clv_cents": -0.5,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -15468,8 +15575,8 @@
     "volume": 7373.0
    },
    "ex_stats_close": {
-    "openInterest": 307352.0,
-    "volume": 342693.0
+    "openInterest": 322510.0,
+    "volume": 357851.0
    },
    "first_play": true,
    "game": "Minnesota Wild @ Pittsburgh Penguins",
@@ -16359,8 +16466,8 @@
    "best_price": 0.355,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.33,
-   "clv_cents": -2.5,
+   "close_price": 0.335,
+   "clv_cents": -2.0,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": {
@@ -16524,8 +16631,8 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 1312.59,
-    "volume_24h_fp": 1712.33,
-    "volume_fp": 1712.33
+    "volume_24h_fp": 1755.38,
+    "volume_fp": 1755.38
    },
    "first_play": false,
    "game": "Florida vs Nashville: Total Goals",
@@ -16935,9 +17042,9 @@
     "volume_fp": 3038.49
    },
    "ex_stats_close": {
-    "open_interest_fp": 40168.29,
-    "volume_24h_fp": 43430.89,
-    "volume_fp": 46849.81
+    "open_interest_fp": 40185.32,
+    "volume_24h_fp": 43855.78,
+    "volume_fp": 46866.84
    },
    "first_play": true,
    "game": "Boston vs Utah",
@@ -17145,9 +17252,9 @@
     "volume_fp": 4371.31
    },
    "ex_stats_close": {
-    "open_interest_fp": 31814.86,
-    "volume_24h_fp": 32184.829999999998,
-    "volume_fp": 37004.29
+    "open_interest_fp": 31940.82,
+    "volume_24h_fp": 32744.03,
+    "volume_fp": 37130.25
    },
    "first_play": true,
    "game": "Orlando vs Detroit",
@@ -18887,9 +18994,9 @@
     "volume_fp": 4985.88
    },
    "ex_stats_close": {
-    "open_interest_fp": 10764.81,
-    "volume_24h_fp": 6523.67,
-    "volume_fp": 11542.08
+    "open_interest_fp": 10767.81,
+    "volume_24h_fp": 6559.2,
+    "volume_fp": 11545.08
    },
    "first_play": false,
    "game": "Minnesota vs Pittsburgh",
@@ -18940,9 +19047,9 @@
     "volume_fp": 3692.69
    },
    "ex_stats_close": {
-    "open_interest_fp": 29147.3,
-    "volume_24h_fp": 26550.47,
-    "volume_fp": 30258.04
+    "open_interest_fp": 29148.3,
+    "volume_24h_fp": 26567.21,
+    "volume_fp": 30259.04
    },
    "first_play": true,
    "game": "Philadelphia vs San Jose",
@@ -18993,9 +19100,9 @@
     "volume_fp": 1483.6599999999999
    },
    "ex_stats_close": {
-    "open_interest_fp": 14808.83,
-    "volume_24h_fp": 13383.1,
-    "volume_fp": 14910.44
+    "open_interest_fp": 14811.06,
+    "volume_24h_fp": 13433.640000000001,
+    "volume_fp": 14912.67
    },
    "first_play": false,
    "game": "New Jersey vs Anaheim",
@@ -19046,9 +19153,9 @@
     "volume_fp": 1483.6599999999999
    },
    "ex_stats_close": {
-    "open_interest_fp": 14808.83,
-    "volume_24h_fp": 13383.1,
-    "volume_fp": 14910.44
+    "open_interest_fp": 14811.06,
+    "volume_24h_fp": 13433.640000000001,
+    "volume_fp": 14912.67
    },
    "first_play": true,
    "game": "New Jersey vs Anaheim",
@@ -19099,9 +19206,9 @@
     "volume_fp": 10017.92
    },
    "ex_stats_close": {
-    "open_interest_fp": 53420.4,
-    "volume_24h_fp": 49180.28999999999,
-    "volume_fp": 59263.21
+    "open_interest_fp": 53795.31,
+    "volume_24h_fp": 49263.29,
+    "volume_fp": 59638.12
    },
    "first_play": false,
    "game": "Florida vs Nashville",
@@ -19152,9 +19259,9 @@
     "volume_fp": 10017.92
    },
    "ex_stats_close": {
-    "open_interest_fp": 53420.4,
-    "volume_24h_fp": 49180.28999999999,
-    "volume_fp": 59263.21
+    "open_interest_fp": 53795.31,
+    "volume_24h_fp": 49263.29,
+    "volume_fp": 59638.12
    },
    "first_play": true,
    "game": "Florida vs Nashville",
@@ -20200,8 +20307,8 @@
    "best_price": 0.51,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.505,
-   "clv_cents": -0.5,
+   "close_price": 0.5,
+   "clv_cents": -1.0,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": {
@@ -20209,8 +20316,8 @@
     "volume": 6154520.0
    },
    "ex_stats_close": {
-    "openInterest": 10010756.0,
-    "volume": 10871204.0
+    "openInterest": 10013156.0,
+    "volume": 10897926.0
    },
    "first_play": false,
    "game": "Texas @ Wake Forest",
@@ -20413,8 +20520,8 @@
     "volume": 5736637.0
    },
    "ex_stats_close": {
-    "openInterest": 11118464.0,
-    "volume": 13753082.0
+    "openInterest": 11259126.0,
+    "volume": 13914976.0
    },
    "first_play": true,
    "game": "Iowa @ Notre Dame",
@@ -20464,8 +20571,8 @@
     "volume": 5736637.0
    },
    "ex_stats_close": {
-    "openInterest": 11118464.0,
-    "volume": 13753082.0
+    "openInterest": 11259126.0,
+    "volume": 13914976.0
    },
    "first_play": true,
    "game": "Iowa @ Notre Dame",
@@ -20613,8 +20720,8 @@
    "best_price": 0.465,
    "best_price_book": "novig",
    "book": "kalshi",
-   "close_price": 0.44,
-   "clv_cents": -1.0,
+   "close_price": 0.45,
+   "clv_cents": 0.0,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": {
@@ -20942,8 +21049,8 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 1312.59,
-    "volume_24h_fp": 1712.33,
-    "volume_fp": 1712.33
+    "volume_24h_fp": 1755.38,
+    "volume_fp": 1755.38
    },
    "first_play": true,
    "game": "Florida vs Nashville: Total Goals",
@@ -20995,7 +21102,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 10226.83,
-    "volume_24h_fp": 9914.56,
+    "volume_24h_fp": 10345.56,
     "volume_fp": 10539.12
    },
    "first_play": true,
@@ -21102,9 +21209,9 @@
     "volume_fp": 2444.7799999999997
    },
    "ex_stats_close": {
-    "open_interest_fp": 14114.98,
-    "volume_24h_fp": 13613.95,
-    "volume_fp": 16164.54
+    "open_interest_fp": 14238.529999999999,
+    "volume_24h_fp": 13748.81,
+    "volume_fp": 16288.09
    },
    "first_play": true,
    "game": "Philadelphia vs Milwaukee",
@@ -21145,8 +21252,8 @@
    "best_price": 0.68,
    "best_price_book": "novig",
    "book": "kalshi",
-   "close_price": 0.7,
-   "clv_cents": -5.0,
+   "close_price": 0.69,
+   "clv_cents": -6.0,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": {
@@ -21155,9 +21262,9 @@
     "volume_fp": 4371.31
    },
    "ex_stats_close": {
-    "open_interest_fp": 31814.86,
-    "volume_24h_fp": 32184.829999999998,
-    "volume_fp": 37004.29
+    "open_interest_fp": 31940.82,
+    "volume_24h_fp": 32744.03,
+    "volume_fp": 37130.25
    },
    "first_play": true,
    "game": "Orlando vs Detroit",
@@ -21208,9 +21315,9 @@
     "volume_fp": 4985.88
    },
    "ex_stats_close": {
-    "open_interest_fp": 10764.81,
-    "volume_24h_fp": 6523.67,
-    "volume_fp": 11542.08
+    "open_interest_fp": 10767.81,
+    "volume_24h_fp": 6559.2,
+    "volume_fp": 11545.08
    },
    "first_play": false,
    "game": "Minnesota vs Pittsburgh",
@@ -21261,9 +21368,9 @@
     "volume_fp": 3692.69
    },
    "ex_stats_close": {
-    "open_interest_fp": 29147.3,
-    "volume_24h_fp": 26550.47,
-    "volume_fp": 30258.04
+    "open_interest_fp": 29148.3,
+    "volume_24h_fp": 26567.21,
+    "volume_fp": 30259.04
    },
    "first_play": false,
    "game": "Philadelphia vs San Jose",
@@ -21314,9 +21421,9 @@
     "volume_fp": 3318.77
    },
    "ex_stats_close": {
-    "open_interest_fp": 9962.55,
-    "volume_24h_fp": 6815.04,
-    "volume_fp": 10137.150000000001
+    "open_interest_fp": 9965.78,
+    "volume_24h_fp": 6820.61,
+    "volume_fp": 10140.380000000001
    },
    "first_play": false,
    "game": "Boston vs Chicago",
@@ -21367,9 +21474,9 @@
     "volume_fp": 3318.77
    },
    "ex_stats_close": {
-    "open_interest_fp": 9962.55,
-    "volume_24h_fp": 6815.04,
-    "volume_fp": 10137.150000000001
+    "open_interest_fp": 9965.78,
+    "volume_24h_fp": 6820.61,
+    "volume_fp": 10140.380000000001
    },
    "first_play": true,
    "game": "Boston vs Chicago",
@@ -21510,8 +21617,8 @@
    "best_price": 0.68,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.66,
-   "clv_cents": -2.0,
+   "close_price": 0.665,
+   "clv_cents": -1.5,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": {
@@ -21519,8 +21626,8 @@
     "volume": 7373.0
    },
    "ex_stats_close": {
-    "openInterest": 307352.0,
-    "volume": 342693.0
+    "openInterest": 322510.0,
+    "volume": 357851.0
    },
    "first_play": true,
    "game": "Minnesota Wild @ Pittsburgh Penguins",
@@ -21561,8 +21668,8 @@
    "best_price": 0.36,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.345,
-   "clv_cents": -1.5,
+   "close_price": 0.34,
+   "clv_cents": -2.0,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": {
@@ -21570,8 +21677,8 @@
     "volume": 7373.0
    },
    "ex_stats_close": {
-    "openInterest": 307352.0,
-    "volume": 342693.0
+    "openInterest": 322510.0,
+    "volume": 357851.0
    },
    "first_play": true,
    "game": "Minnesota Wild @ Pittsburgh Penguins",
@@ -21673,7 +21780,7 @@
    },
    "ex_stats_close": {
     "openInterest": 420224.0,
-    "volume": 553227.0
+    "volume": 577405.0
    },
    "first_play": true,
    "game": "Boston Bruins @ Chicago Blackhawks",
