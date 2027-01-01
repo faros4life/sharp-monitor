@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 31, 9:50 PM ET. This run: 1 new, 1 not confirmed, 0 pending. Open alerts: 19.
+Updated Thu Dec 31, 10:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 19.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -13,8 +13,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 31 9:50PM | TENNIS | Wan vs Yaneva | moneyline: Yaneva | kalshi | $29k | -400 |  |  | +0.0c |  | pending |
 | Dec 31 9:40PM | NCAAB | Iona vs Siena | moneyline: Siena | kalshi | $35k | -335 |  |  | +0.0c |  | pending |
 | Dec 31 9:40PM | NCAAB | Fairfield vs Rider | moneyline: Fairfield | kalshi | $30k | -426 |  |  | +0.0c |  | pending |
-| Dec 31 9:30PM | TENNIS | Sobolieva vs Noha Akugue | moneyline: Noha Akugue | kalshi | $140k | -223 |  |  | -8.0c |  | pending |
-| Dec 31 9:20PM | TENNIS | Kudermetova vs Sramkova | moneyline: Sramkova | kalshi | $77k | -285 |  |  | -17.0c |  | pending |
+| Dec 31 9:30PM | TENNIS | Sobolieva vs Noha Akugue | moneyline: Noha Akugue | kalshi | $140k | -223 |  |  | -1.0c |  | pending |
+| Dec 31 9:20PM | TENNIS | Kudermetova vs Sramkova | moneyline: Sramkova | kalshi | $77k | -285 |  |  | -23.0c |  | pending |
 | Dec 31 8:40PM | TENNIS | Burrage vs Day | moneyline: Burrage | kalshi | $146k | -156 |  |  | -53.0c | yes | pending |
 | Dec 31 7:20PM | TENNIS | Burrage vs Day | moneyline: Day | kalshi | $147k | -567 |  |  | +8.0c |  | pending |
 | Dec 31 5:20PM | NCAAB | Northern Colorado vs Montana | moneyline: Montana | kalshi | $40k | -203 | ✅ novig,prophetx |  | +0.0c | yes | W |
