@@ -1,6 +1,137 @@
 {
  "moves": [
   {
+   "alerted_utc": "2027-01-01T17:50:31Z",
+   "bar": true,
+   "best_price": 0.5277,
+   "best_price_book": "prophetx",
+   "book": "prophetx",
+   "close_price": 0.5215,
+   "clv_cents": 0.0,
+   "date": "2027-01-01",
+   "dir": "DROP",
+   "ex_stats": null,
+   "first_play": true,
+   "game": "Charleston Southern at Longwood",
+   "key": "prophetx|{\"line\": 5.0, \"px_event\": 1704884647, \"px_market\": 223, \"side\": \"0\"}",
+   "lead_min": 249,
+   "league": "NCAAB",
+   "league_x": 0.06,
+   "line": 5.0,
+   "market": "spread",
+   "normal_4h": 547,
+   "now": 45,
+   "other_side_now": 104,
+   "paper_only": true,
+   "price": 0.5215,
+   "price_american": -109,
+   "ref": {
+    "line": 5.0,
+    "px_event": 1704884647,
+    "px_market": 223,
+    "side": "0"
+   },
+   "result": null,
+   "side": "Charleston Southern",
+   "side_label": "Charleston Southern +5 (+5)",
+   "side_raw": 0,
+   "start_utc": "2027-01-01T22:00:00Z",
+   "teams": [
+    "Charleston Southern",
+    "Longwood"
+   ],
+   "units_flat": null,
+   "x": 0.08
+  },
+  {
+   "alerted_utc": "2027-01-01T17:50:31Z",
+   "bar": true,
+   "best_price": 0.53,
+   "best_price_book": "prophetx",
+   "book": "prophetx",
+   "close_price": 0.5238,
+   "clv_cents": 0.0,
+   "date": "2027-01-01",
+   "dir": "DROP",
+   "ex_stats": null,
+   "first_play": false,
+   "game": "Charleston Southern at Longwood",
+   "key": "prophetx|{\"line\": 5.0, \"px_event\": 1704884647, \"px_market\": 223, \"side\": \"1\"}",
+   "lead_min": 249,
+   "league": "NCAAB",
+   "league_x": 0.13,
+   "line": -5.0,
+   "market": "spread",
+   "normal_4h": 440,
+   "now": 104,
+   "other_side_now": 45,
+   "paper_only": true,
+   "price": 0.5238,
+   "price_american": -110,
+   "ref": {
+    "line": 5.0,
+    "px_event": 1704884647,
+    "px_market": 223,
+    "side": "1"
+   },
+   "result": null,
+   "side": "Longwood",
+   "side_label": "Longwood -5 (-5)",
+   "side_raw": 1,
+   "start_utc": "2027-01-01T22:00:00Z",
+   "teams": [
+    "Charleston Southern",
+    "Longwood"
+   ],
+   "units_flat": null,
+   "x": 0.24
+  },
+  {
+   "alerted_utc": "2027-01-01T17:50:31Z",
+   "bar": false,
+   "best_price": 0.2838,
+   "best_price_book": "kalshi",
+   "book": "kalshi",
+   "close_price": 0.27,
+   "clv_cents": 0.0,
+   "date": "2027-01-02",
+   "dir": "RAISE",
+   "ex_stats": {
+    "open_interest_fp": 364.47,
+    "volume_24h_fp": 181.59,
+    "volume_fp": 417.96999999999997
+   },
+   "first_play": true,
+   "game": "Missouri vs Arkansas",
+   "key": "kalshi|KXNCAAMBGAME-27JAN02MIZZARK|ml|0",
+   "lead_min": 1629,
+   "league": "NCAAB",
+   "league_x": 0.72,
+   "line": null,
+   "market": "moneyline",
+   "normal_4h": 7268,
+   "now": 14704,
+   "other_side_now": 42580,
+   "paper_only": true,
+   "price": 0.27,
+   "price_american": 270,
+   "ref": {
+    "kalshi_side": "yes",
+    "market_ticker": "KXNCAAMBGAME-27JAN02MIZZARK-MIZZ"
+   },
+   "result": null,
+   "side": "Missouri",
+   "side_label": "Missouri",
+   "side_raw": 0,
+   "start_utc": "2027-01-02T21:00:00Z",
+   "teams": [
+    "Missouri",
+    "Arkansas"
+   ],
+   "units_flat": null,
+   "x": 2.02
+  },
+  {
    "alerted_utc": "2027-01-01T17:40:32Z",
    "bar": false,
    "best_price": 0.5175,
@@ -51,11 +182,15 @@
    "best_price": 0.2708,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.265,
-   "clv_cents": 0.0,
+   "close_price": 0.275,
+   "clv_cents": 1.0,
    "date": "2027-01-02",
    "dir": "RAISE",
    "ex_stats": {
+    "openInterest": 26368.0,
+    "volume": 26618.0
+   },
+   "ex_stats_close": {
     "openInterest": 26368.0,
     "volume": 26618.0
    },
@@ -120,6 +255,8 @@
    "other_side_now": 1171,
    "paper_only": true,
    "price": 0.755,
+   "price_after_15m": 0.7605,
+   "price_after_15m_book": "novig",
    "price_american": -308,
    "ref": {
     "market_id": "01a2c8d9-e648-7f03-ae69-ddbd356ddf7a",
@@ -130,6 +267,7 @@
    "side_label": "UCSB",
    "side_raw": null,
    "start_utc": "2027-01-02T21:00:00Z",
+   "still_actionable": true,
    "teams": [
     "UC Santa Barbara",
     "UC Riverside"
@@ -168,6 +306,8 @@
    "other_side_now": 2078,
    "paper_only": true,
    "price": 0.5,
+   "price_after_15m": 0.5075,
+   "price_after_15m_book": "novig",
    "price_american": -100,
    "ref": {
     "market_id": "01a2c8d9-ea6c-74b3-895e-f8cb2b4f6a91",
@@ -178,6 +318,7 @@
    "side_label": "FUR",
    "side_raw": 1,
    "start_utc": "2027-01-02T21:00:00Z",
+   "still_actionable": true,
    "teams": [
     "Tennessee Tech",
     "Furman"
@@ -216,6 +357,8 @@
    "other_side_now": 1880,
    "paper_only": true,
    "price": 0.55,
+   "price_after_15m": 0.5574,
+   "price_after_15m_book": "novig",
    "price_american": -122,
    "ref": {
     "market_id": "01a2c86c-0aeb-7341-9a5c-8875331ed78e",
@@ -226,6 +369,7 @@
    "side_label": "DREX",
    "side_raw": 0,
    "start_utc": "2027-01-02T19:00:00Z",
+   "still_actionable": true,
    "teams": [
     "Drexel",
     "Hampton"
@@ -264,6 +408,8 @@
    "other_side_now": 1009,
    "paper_only": true,
    "price": 0.71,
+   "price_after_15m": 0.7162,
+   "price_after_15m_book": "novig",
    "price_american": -245,
    "ref": {
     "market_id": "01a2c86c-0de2-7da2-be5e-8700df0300fb",
@@ -274,6 +420,7 @@
    "side_label": "UAB",
    "side_raw": 1,
    "start_utc": "2027-01-02T19:00:00Z",
+   "still_actionable": true,
    "teams": [
     "East Carolina",
     "UAB"
@@ -287,8 +434,8 @@
    "best_price": 0.7753,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.77,
-   "clv_cents": 0.0,
+   "close_price": 0.775,
+   "clv_cents": 0.5,
    "date": "2027-01-02",
    "dir": "RAISE",
    "ex_stats": {
@@ -296,8 +443,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 0.0,
-    "volume": 0.0
+    "openInterest": 3100.0,
+    "volume": 3100.0
    },
    "first_play": true,
    "game": "Rutgers @ Purdue",
@@ -312,6 +459,8 @@
    "other_side_now": 1559,
    "paper_only": true,
    "price": 0.77,
+   "price_after_15m": 0.7802,
+   "price_after_15m_book": "novig",
    "price_american": -335,
    "ref": {
     "market_id": "01a2c7fe-1c70-72a3-9900-0eed583bec0b",
@@ -322,6 +471,7 @@
    "side_label": "PUR",
    "side_raw": 1,
    "start_utc": "2027-01-02T17:00:00Z",
+   "still_actionable": false,
    "teams": [
     "Rutgers",
     "Purdue"
@@ -449,9 +599,9 @@
     "volume_fp": 1294.6399999999999
    },
    "ex_stats_close": {
-    "open_interest_fp": 1194.6000000000001,
-    "volume_24h_fp": 950.48,
-    "volume_fp": 1299.6399999999999
+    "open_interest_fp": 1200.83,
+    "volume_24h_fp": 955.48,
+    "volume_fp": 1305.87
    },
    "first_play": false,
    "game": "Georgia vs Ole Miss",
@@ -502,9 +652,9 @@
     "volume_fp": 1787.63
    },
    "ex_stats_close": {
-    "open_interest_fp": 5357.59,
+    "open_interest_fp": 5367.64,
     "volume_24h_fp": 4814.95,
-    "volume_fp": 5501.21
+    "volume_fp": 5511.26
    },
    "first_play": false,
    "game": "Texas Tech vs Cincinnati",
@@ -555,9 +705,9 @@
     "volume_fp": 1787.63
    },
    "ex_stats_close": {
-    "open_interest_fp": 5357.59,
+    "open_interest_fp": 5367.64,
     "volume_24h_fp": 4814.95,
-    "volume_fp": 5501.21
+    "volume_fp": 5511.26
    },
    "first_play": false,
    "game": "Texas Tech vs Cincinnati",
@@ -658,8 +808,8 @@
     "volume": 51667.0
    },
    "ex_stats_close": {
-    "openInterest": 51667.0,
-    "volume": 51667.0
+    "openInterest": 51849.0,
+    "volume": 51849.0
    },
    "first_play": true,
    "game": "Alabama @ Mississippi State",
@@ -857,8 +1007,8 @@
     "volume": 71682.0
    },
    "ex_stats_close": {
-    "openInterest": 72701.0,
-    "volume": 75584.0
+    "openInterest": 73676.0,
+    "volume": 76559.0
    },
    "first_play": false,
    "game": "Charleston Southern @ Longwood",
@@ -899,8 +1049,8 @@
    "best_price": 0.5075,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.49,
-   "clv_cents": -1.0,
+   "close_price": 0.495,
+   "clv_cents": -0.5,
    "date": "2027-01-02",
    "dir": "RAISE",
    "ex_stats": {
@@ -908,8 +1058,8 @@
     "volume": 23314.0
    },
    "ex_stats_close": {
-    "openInterest": 51667.0,
-    "volume": 51667.0
+    "openInterest": 51849.0,
+    "volume": 51849.0
    },
    "first_play": true,
    "game": "Alabama @ Mississippi State",
@@ -959,8 +1109,8 @@
     "volume": 71682.0
    },
    "ex_stats_close": {
-    "openInterest": 72701.0,
-    "volume": 75584.0
+    "openInterest": 73676.0,
+    "volume": 76559.0
    },
    "first_play": false,
    "game": "Charleston Southern @ Longwood",
@@ -1052,8 +1202,8 @@
    "best_price": 0.7359,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.725,
-   "clv_cents": -0.5,
+   "close_price": 0.73,
+   "clv_cents": 0.0,
    "date": "2027-01-02",
    "dir": "RAISE",
    "ex_stats": {
@@ -1154,8 +1304,8 @@
    "best_price": 0.792,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.785,
-   "clv_cents": -1.0,
+   "close_price": 0.79,
+   "clv_cents": -0.5,
    "date": "2027-01-02",
    "dir": "RAISE",
    "ex_stats": {
@@ -1214,8 +1364,8 @@
     "volume": 96806.0
    },
    "ex_stats_close": {
-    "openInterest": 222528.0,
-    "volume": 319726.0
+    "openInterest": 244296.0,
+    "volume": 341494.0
    },
    "first_play": true,
    "game": "Texas Tech @ Cincinnati",
@@ -1256,8 +1406,8 @@
    "best_price": 0.286,
    "best_price_book": "novig",
    "book": "kalshi",
-   "close_price": 0.29,
-   "clv_cents": 1.0,
+   "close_price": 0.28,
+   "clv_cents": 0.0,
    "date": "2027-01-02",
    "dir": "RAISE",
    "ex_stats": {
@@ -1267,7 +1417,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 1508.47,
-    "volume_24h_fp": 1128.8600000000001,
+    "volume_24h_fp": 1155.51,
     "volume_fp": 1830.2400000000002
    },
    "first_play": false,
@@ -1462,8 +1612,8 @@
    "best_price": 0.7556,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.75,
-   "clv_cents": 0.0,
+   "close_price": 0.755,
+   "clv_cents": 0.5,
    "date": "2027-01-02",
    "dir": "RAISE",
    "ex_stats": {
@@ -1513,8 +1663,8 @@
    "best_price": 0.5075,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.49,
-   "clv_cents": -1.5,
+   "close_price": 0.485,
+   "clv_cents": -2.0,
    "date": "2027-01-02",
    "dir": "RAISE",
    "ex_stats": {
@@ -2444,8 +2594,8 @@
     "volume": 81536.0
    },
    "ex_stats_close": {
-    "openInterest": 222528.0,
-    "volume": 319726.0
+    "openInterest": 244296.0,
+    "volume": 341494.0
    },
    "first_play": true,
    "game": "Texas Tech @ Cincinnati",
@@ -2486,8 +2636,8 @@
    "best_price": 0.6618,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.66,
-   "clv_cents": 0.5,
+   "close_price": 0.665,
+   "clv_cents": 1.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -2495,8 +2645,8 @@
     "volume": 23411.0
    },
    "ex_stats_close": {
-    "openInterest": 23695.0,
-    "volume": 23695.0
+    "openInterest": 26725.0,
+    "volume": 26725.0
    },
    "first_play": false,
    "game": "Jil Teichmann @ Maria Timofeeva Qualification",
@@ -2639,8 +2789,8 @@
    "best_price": 0.8399,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.835,
-   "clv_cents": -1.0,
+   "close_price": 0.83,
+   "clv_cents": -1.5,
    "date": "2027-01-02",
    "dir": "RAISE",
    "ex_stats": {
@@ -2690,8 +2840,8 @@
    "best_price": 0.632,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.62,
-   "clv_cents": -0.5,
+   "close_price": 0.615,
+   "clv_cents": -1.0,
    "date": "2027-01-02",
    "dir": "RAISE",
    "ex_stats": {
@@ -2741,8 +2891,8 @@
    "best_price": 0.2941,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.245,
-   "clv_cents": -4.5,
+   "close_price": 0.255,
+   "clv_cents": -3.5,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -3302,8 +3452,8 @@
    "best_price": 0.2528,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.26,
-   "clv_cents": 1.0,
+   "close_price": 0.27,
+   "clv_cents": 2.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -3709,8 +3859,8 @@
     "volume": 174205.0
    },
    "ex_stats_close": {
-    "openInterest": 379891.0,
-    "volume": 422242.0
+    "openInterest": 388562.0,
+    "volume": 430913.0
    },
    "first_play": false,
    "game": "UIC @ Belmont",
@@ -3751,8 +3901,8 @@
    "best_price": 0.5125,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.52,
-   "clv_cents": 1.5,
+   "close_price": 0.515,
+   "clv_cents": 1.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -3760,8 +3910,8 @@
     "volume": 1011404.0
    },
    "ex_stats_close": {
-    "openInterest": 1068409.0,
-    "volume": 1532033.0
+    "openInterest": 1069369.0,
+    "volume": 1548013.0
    },
    "first_play": false,
    "game": "Merrimack @ Manhattan",
@@ -3811,8 +3961,8 @@
     "volume": 868628.0
    },
    "ex_stats_close": {
-    "openInterest": 3203114.0,
-    "volume": 4411887.0
+    "openInterest": 3446714.0,
+    "volume": 4657957.0
    },
    "first_play": true,
    "game": "Gardner-Webb @ Winthrop",
@@ -3853,8 +4003,8 @@
    "best_price": 0.6168,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.62,
-   "clv_cents": 2.0,
+   "close_price": 0.63,
+   "clv_cents": 3.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -3916,9 +4066,9 @@
     "volume_fp": 264.7
    },
    "ex_stats_close": {
-    "open_interest_fp": 2866.46,
+    "open_interest_fp": 3281.12,
     "volume_24h_fp": 2916.59,
-    "volume_fp": 2916.59
+    "volume_fp": 3331.25
    },
    "first_play": false,
    "game": "UNC Asheville vs USC Upstate: Point Total",
@@ -4107,8 +4257,8 @@
    "best_price": 0.5375,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.5455,
-   "clv_cents": 0.2,
+   "close_price": 0.5392,
+   "clv_cents": -0.4,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -4153,8 +4303,8 @@
    "best_price": 0.4975,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.505,
-   "clv_cents": 1.0,
+   "close_price": 0.495,
+   "clv_cents": 0.0,
    "date": "2027-01-02",
    "dir": "RAISE",
    "ex_stats": {
@@ -4664,8 +4814,8 @@
    "best_price": 0.5112,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.505,
-   "clv_cents": 0.0,
+   "close_price": 0.5025,
+   "clv_cents": -0.3,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -5177,8 +5327,8 @@
    "best_price": 0.5037,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.537,
-   "clv_cents": 4.0,
+   "close_price": 0.5,
+   "clv_cents": 0.3,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -5269,8 +5419,8 @@
    "best_price": 0.5275,
    "best_price_book": "kalshi",
    "book": "prophetx",
-   "close_price": 0.5215,
-   "clv_cents": 0.0,
+   "close_price": 0.5146,
+   "clv_cents": -0.7,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -5519,8 +5669,8 @@
    "best_price": 0.6183,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5763,
-   "clv_cents": -3.6,
+   "close_price": 0.5215,
+   "clv_cents": -9.1,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -5565,8 +5715,8 @@
    "best_price": 0.4735,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.4739,
-   "clv_cents": 0.7,
+   "close_price": 0.5238,
+   "clv_cents": 5.7,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -5611,8 +5761,8 @@
    "best_price": 0.494,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.4695,
-   "clv_cents": -1.8,
+   "close_price": 0.4608,
+   "clv_cents": -2.7,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": null,
@@ -5812,8 +5962,8 @@
     "volume": 60067.0
    },
    "ex_stats_close": {
-    "openInterest": 1034455.0,
-    "volume": 1321528.0
+    "openInterest": 1052353.0,
+    "volume": 1339426.0
    },
    "first_play": false,
    "game": "Niagara @ Sacred Heart",
@@ -6517,8 +6667,8 @@
    "best_price": 0.5025,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.49,
-   "clv_cents": -0.5,
+   "close_price": 0.495,
+   "clv_cents": 0.0,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -6526,8 +6676,8 @@
     "volume": 458.0
    },
    "ex_stats_close": {
-    "openInterest": 51667.0,
-    "volume": 51667.0
+    "openInterest": 51849.0,
+    "volume": 51849.0
    },
    "first_play": true,
    "game": "Alabama @ Mississippi State",
@@ -6925,8 +7075,8 @@
    "best_price": 0.6122,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.595,
-   "clv_cents": -1.0,
+   "close_price": 0.59,
+   "clv_cents": -1.5,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -6976,8 +7126,8 @@
    "best_price": 0.5873,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.575,
-   "clv_cents": -0.5,
+   "close_price": 0.57,
+   "clv_cents": -1.0,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -7435,8 +7585,8 @@
    "best_price": 0.286,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.27,
-   "clv_cents": -1.0,
+   "close_price": 0.275,
+   "clv_cents": -0.5,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -7444,8 +7594,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 0.0,
-    "volume": 0.0
+    "openInterest": 24887.0,
+    "volume": 25037.0
    },
    "first_play": true,
    "game": "Missouri @ Arkansas",
@@ -8149,8 +8299,8 @@
    "best_price": 0.3659,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.39,
-   "clv_cents": -2.5,
+   "close_price": 0.395,
+   "clv_cents": -2.0,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -8200,8 +8350,8 @@
    "best_price": 0.6267,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.63,
-   "clv_cents": 0.0,
+   "close_price": 0.635,
+   "clv_cents": 0.5,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -8353,8 +8503,8 @@
    "best_price": 0.5973,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.59,
-   "clv_cents": 0.0,
+   "close_price": 0.595,
+   "clv_cents": 0.5,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -8761,8 +8911,8 @@
    "best_price": 0.5025,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.505,
-   "clv_cents": 1.0,
+   "close_price": 0.495,
+   "clv_cents": 0.0,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -8812,8 +8962,8 @@
    "best_price": 0.7535,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.725,
-   "clv_cents": -2.5,
+   "close_price": 0.73,
+   "clv_cents": -2.0,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -8863,8 +9013,8 @@
    "best_price": 0.6171,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.605,
-   "clv_cents": -0.5,
+   "close_price": 0.615,
+   "clv_cents": 0.5,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -8914,8 +9064,8 @@
    "best_price": 0.5275,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.505,
-   "clv_cents": -1.5,
+   "close_price": 0.53,
+   "clv_cents": 1.0,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -9220,8 +9370,8 @@
    "best_price": 0.4122,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.405,
-   "clv_cents": 0.0,
+   "close_price": 0.41,
+   "clv_cents": 0.5,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -9475,8 +9625,8 @@
    "best_price": 0.3417,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.335,
-   "clv_cents": 0.0,
+   "close_price": 0.34,
+   "clv_cents": 0.5,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -9526,8 +9676,8 @@
    "best_price": 0.6964,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.695,
-   "clv_cents": 0.5,
+   "close_price": 0.705,
+   "clv_cents": 1.5,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -9628,8 +9778,8 @@
    "best_price": 0.5624,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.57,
-   "clv_cents": 1.5,
+   "close_price": 0.61,
+   "clv_cents": 5.5,
    "date": "2027-01-02",
    "dir": "RAISE",
    "ex_stats": {
@@ -9781,8 +9931,8 @@
    "best_price": 0.281,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.265,
-   "clv_cents": -1.0,
+   "close_price": 0.275,
+   "clv_cents": 0.0,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -9832,8 +9982,8 @@
    "best_price": 0.7824,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.77,
-   "clv_cents": -1.0,
+   "close_price": 0.775,
+   "clv_cents": -0.5,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -9841,8 +9991,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 0.0,
-    "volume": 0.0
+    "openInterest": 3100.0,
+    "volume": 3100.0
    },
    "first_play": true,
    "game": "Rutgers @ Purdue",
@@ -9892,8 +10042,8 @@
     "volume": 67795.0
    },
    "ex_stats_close": {
-    "openInterest": 222528.0,
-    "volume": 319726.0
+    "openInterest": 244296.0,
+    "volume": 341494.0
    },
    "first_play": true,
    "game": "Texas Tech @ Cincinnati",
@@ -9985,8 +10135,8 @@
    "best_price": 0.5624,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.565,
-   "clv_cents": 1.0,
+   "close_price": 0.57,
+   "clv_cents": 1.5,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -10036,8 +10186,8 @@
    "best_price": 0.6952,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.665,
-   "clv_cents": -3.0,
+   "close_price": 0.68,
+   "clv_cents": -1.5,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -10681,8 +10831,8 @@
     "volume": 18800.0
    },
    "ex_stats_close": {
-    "openInterest": 1034455.0,
-    "volume": 1321528.0
+    "openInterest": 1052353.0,
+    "volume": 1339426.0
    },
    "first_play": false,
    "game": "Niagara @ Sacred Heart",
@@ -10774,8 +10924,8 @@
    "best_price": 0.4371,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.43,
-   "clv_cents": 0.0,
+   "close_price": 0.425,
+   "clv_cents": -0.5,
    "date": "2027-01-02",
    "dir": "RAISE",
    "ex_stats": {
@@ -10825,8 +10975,8 @@
    "best_price": 0.8489,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.835,
-   "clv_cents": -1.0,
+   "close_price": 0.84,
+   "clv_cents": -0.5,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -10876,8 +11026,8 @@
    "best_price": 0.5375,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.51,
-   "clv_cents": -3.5,
+   "close_price": 0.525,
+   "clv_cents": -2.0,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -11237,8 +11387,8 @@
    "best_price": 0.494,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.4695,
-   "clv_cents": -1.8,
+   "close_price": 0.4608,
+   "clv_cents": -2.7,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -11283,8 +11433,8 @@
    "best_price": 0.5254,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5098,
-   "clv_cents": -0.9,
+   "close_price": 0.5122,
+   "clv_cents": -0.7,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": null,
@@ -11384,8 +11534,8 @@
     "volume": 872.0
    },
    "ex_stats_close": {
-    "openInterest": 644547.0,
-    "volume": 674449.0
+    "openInterest": 653566.0,
+    "volume": 685268.0
    },
    "first_play": false,
    "game": "UNC Asheville @ South Carolina Upstate",
@@ -11426,8 +11576,8 @@
    "best_price": 0.5624,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.535,
-   "clv_cents": -2.0,
+   "close_price": 0.52,
+   "clv_cents": -3.5,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -11687,8 +11837,8 @@
    "best_price": 0.7802,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.75,
-   "clv_cents": -2.5,
+   "close_price": 0.755,
+   "clv_cents": -2.0,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -11738,8 +11888,8 @@
    "best_price": 0.5389,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5025,
-   "clv_cents": -3.0,
+   "close_price": 0.4975,
+   "clv_cents": -3.5,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -11876,8 +12026,8 @@
    "best_price": 0.4263,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.3876,
-   "clv_cents": -3.3,
+   "close_price": 0.3623,
+   "clv_cents": -5.8,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -12657,8 +12807,8 @@
    "best_price": 0.5618,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.4785,
-   "clv_cents": -7.7,
+   "close_price": 0.4739,
+   "clv_cents": -8.2,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -12754,8 +12904,8 @@
    "best_price": 0.5474,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.59,
-   "clv_cents": 6.0,
+   "close_price": 0.61,
+   "clv_cents": 8.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -12764,9 +12914,9 @@
     "volume_fp": 73.52
    },
    "ex_stats_close": {
-    "open_interest_fp": 184.54,
+    "open_interest_fp": 346.3,
     "volume_24h_fp": 193.54,
-    "volume_fp": 193.54
+    "volume_fp": 355.3
    },
    "first_play": true,
    "game": "Westminster (UT) vs Utah St.: Point Total",
@@ -12807,8 +12957,8 @@
    "best_price": 0.5275,
    "best_price_book": "kalshi",
    "book": "prophetx",
-   "close_price": 0.5,
-   "clv_cents": -2.6,
+   "close_price": 0.4926,
+   "clv_cents": -3.4,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -13877,8 +14027,8 @@
    "best_price": 0.3557,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.355,
-   "clv_cents": 0.0,
+   "close_price": 0.35,
+   "clv_cents": -0.5,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -13928,8 +14078,8 @@
    "best_price": 0.5474,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.5,
-   "clv_cents": -6.0,
+   "close_price": 0.525,
+   "clv_cents": -3.5,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -14030,8 +14180,8 @@
    "best_price": 0.726,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.72,
-   "clv_cents": 0.0,
+   "close_price": 0.715,
+   "clv_cents": -0.5,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -14234,8 +14384,8 @@
    "best_price": 0.4122,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.41,
-   "clv_cents": 0.5,
+   "close_price": 0.415,
+   "clv_cents": 1.0,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -14495,8 +14645,8 @@
    "best_price": 0.5673,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.55,
-   "clv_cents": -2.0,
+   "close_price": 0.545,
+   "clv_cents": -2.5,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -14597,8 +14747,8 @@
    "best_price": 0.4874,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.485,
-   "clv_cents": -2.5,
+   "close_price": 0.48,
+   "clv_cents": -3.0,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -14648,8 +14798,8 @@
    "best_price": 0.4675,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.48,
-   "clv_cents": 2.0,
+   "close_price": 0.485,
+   "clv_cents": 2.5,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -14699,8 +14849,8 @@
    "best_price": 0.8303,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.835,
-   "clv_cents": 0.5,
+   "close_price": 0.83,
+   "clv_cents": 0.0,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -15209,8 +15359,8 @@
    "best_price": 0.5574,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.555,
-   "clv_cents": -1.0,
+   "close_price": 0.56,
+   "clv_cents": -0.5,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -15515,8 +15665,8 @@
    "best_price": 0.2528,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.24,
-   "clv_cents": -1.5,
+   "close_price": 0.235,
+   "clv_cents": -2.0,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -15668,8 +15818,8 @@
    "best_price": 0.4572,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.465,
-   "clv_cents": -2.0,
+   "close_price": 0.47,
+   "clv_cents": -1.5,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -15719,8 +15869,8 @@
    "best_price": 0.4371,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.43,
-   "clv_cents": -1.5,
+   "close_price": 0.435,
+   "clv_cents": -1.0,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -16076,8 +16226,8 @@
    "best_price": 0.7728,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.76,
-   "clv_cents": -1.5,
+   "close_price": 0.755,
+   "clv_cents": -2.0,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -16085,8 +16235,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 0.0,
-    "volume": 0.0
+    "openInterest": 24887.0,
+    "volume": 25037.0
    },
    "first_play": true,
    "game": "Missouri @ Arkansas",
@@ -16280,8 +16430,8 @@
    "best_price": 0.6659,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.655,
-   "clv_cents": -1.0,
+   "close_price": 0.66,
+   "clv_cents": -0.5,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -16433,8 +16583,8 @@
    "best_price": 0.6568,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.655,
-   "clv_cents": 0.5,
+   "close_price": 0.65,
+   "clv_cents": 0.0,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -16790,8 +16940,8 @@
    "best_price": 0.4975,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.51,
-   "clv_cents": 1.5,
+   "close_price": 0.505,
+   "clv_cents": 1.0,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -17045,8 +17195,8 @@
    "best_price": 0.3147,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.28,
-   "clv_cents": -3.5,
+   "close_price": 0.295,
+   "clv_cents": -2.0,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -17096,8 +17246,8 @@
    "best_price": 0.792,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.785,
-   "clv_cents": -1.0,
+   "close_price": 0.79,
+   "clv_cents": -0.5,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -17606,8 +17756,8 @@
    "best_price": 0.8293,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.8,
-   "clv_cents": -2.5,
+   "close_price": 0.81,
+   "clv_cents": -1.5,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -17963,8 +18113,8 @@
    "best_price": 0.6463,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.62,
-   "clv_cents": -2.5,
+   "close_price": 0.64,
+   "clv_cents": -0.5,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -18167,8 +18317,8 @@
    "best_price": 0.632,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.62,
-   "clv_cents": -0.5,
+   "close_price": 0.615,
+   "clv_cents": -1.0,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -18218,8 +18368,8 @@
    "best_price": 0.726,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.735,
-   "clv_cents": 1.5,
+   "close_price": 0.73,
+   "clv_cents": 1.0,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -18278,8 +18428,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 0.0,
-    "volume": 0.0
+    "openInterest": 3100.0,
+    "volume": 3100.0
    },
    "first_play": true,
    "game": "Rutgers @ Purdue",
@@ -18431,8 +18581,8 @@
     "volume": 66800.0
    },
    "ex_stats_close": {
-    "openInterest": 222528.0,
-    "volume": 319726.0
+    "openInterest": 244296.0,
+    "volume": 341494.0
    },
    "first_play": true,
    "game": "Texas Tech @ Cincinnati",
@@ -18833,8 +18983,8 @@
    "best_price": 0.5075,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.495,
-   "clv_cents": -0.5,
+   "close_price": 0.51,
+   "clv_cents": 1.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -18842,8 +18992,8 @@
     "volume": 12149.0
    },
    "ex_stats_close": {
-    "openInterest": 492834.0,
-    "volume": 545910.0
+    "openInterest": 494814.0,
+    "volume": 547910.0
    },
    "first_play": false,
    "game": "Presbyterian @ Radford",
@@ -19255,8 +19405,8 @@
    "best_price": 0.5175,
    "best_price_book": "kalshi",
    "book": "prophetx",
-   "close_price": 0.5074,
-   "clv_cents": -0.5,
+   "close_price": 0.5122,
+   "clv_cents": 0.0,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": null,
@@ -19354,8 +19504,8 @@
    "best_price": 0.5411,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5098,
-   "clv_cents": -2.5,
+   "close_price": 0.5122,
+   "clv_cents": -2.3,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -19409,8 +19559,8 @@
     "volume": 872.0
    },
    "ex_stats_close": {
-    "openInterest": 644547.0,
-    "volume": 674449.0
+    "openInterest": 653566.0,
+    "volume": 685268.0
    },
    "first_play": false,
    "game": "UNC Asheville @ South Carolina Upstate",
@@ -19917,8 +20067,8 @@
    "best_price": 0.5175,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.49,
-   "clv_cents": -2.0,
+   "close_price": 0.495,
+   "clv_cents": -1.5,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -19926,8 +20076,8 @@
     "volume": 99279.0
    },
    "ex_stats_close": {
-    "openInterest": 1068409.0,
-    "volume": 1532033.0
+    "openInterest": 1069369.0,
+    "volume": 1548013.0
    },
    "first_play": false,
    "game": "Merrimack @ Manhattan",
@@ -20277,8 +20427,8 @@
    "best_price": 0.4875,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.505,
-   "clv_cents": 2.5,
+   "close_price": 0.51,
+   "clv_cents": 3.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -20286,8 +20436,8 @@
     "volume": 94174.0
    },
    "ex_stats_close": {
-    "openInterest": 1326512.0,
-    "volume": 1458552.0
+    "openInterest": 1338219.0,
+    "volume": 1470259.0
    },
    "first_play": true,
    "game": "Drake @ Murray State",
@@ -20381,8 +20531,8 @@
    "best_price": 0.6659,
    "best_price_book": "kalshi",
    "book": "prophetx",
-   "close_price": 0.6241,
-   "clv_cents": -5.3,
+   "close_price": 0.6479,
+   "clv_cents": -2.9,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -20480,8 +20630,8 @@
    "best_price": 0.6816,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.697,
-   "clv_cents": 0.9,
+   "close_price": 0.6923,
+   "clv_cents": 0.5,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": null,
@@ -20679,8 +20829,8 @@
    "best_price": 0.4624,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.463,
-   "clv_cents": -0.6,
+   "close_price": 0.4717,
+   "clv_cents": 0.2,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -20734,8 +20884,8 @@
     "volume": 44321.0
    },
    "ex_stats_close": {
-    "openInterest": 386106.0,
-    "volume": 424746.0
+    "openInterest": 386424.0,
+    "volume": 425064.0
    },
    "first_play": false,
    "game": "Saint Peter's @ Quinnipiac",
@@ -20929,8 +21079,8 @@
    "best_price": 0.5075,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.49,
-   "clv_cents": -1.0,
+   "close_price": 0.485,
+   "clv_cents": -1.5,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -20980,8 +21130,8 @@
    "best_price": 0.5474,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.53,
-   "clv_cents": -1.0,
+   "close_price": 0.535,
+   "clv_cents": -0.5,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -21184,8 +21334,8 @@
    "best_price": 0.2201,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.24,
-   "clv_cents": 2.5,
+   "close_price": 0.245,
+   "clv_cents": 3.0,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -21286,8 +21436,8 @@
    "best_price": 0.2424,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.245,
-   "clv_cents": -1.0,
+   "close_price": 0.25,
+   "clv_cents": -0.5,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -21683,8 +21833,8 @@
    "best_price": 0.4874,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.48,
-   "clv_cents": 1.0,
+   "close_price": 0.47,
+   "clv_cents": 0.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -21693,9 +21843,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 184.54,
+    "open_interest_fp": 346.3,
     "volume_24h_fp": 193.54,
-    "volume_fp": 193.54
+    "volume_fp": 355.3
    },
    "first_play": true,
    "game": "Westminster (UT) vs Utah St.: Point Total",
@@ -21745,8 +21895,8 @@
     "volume": 458.0
    },
    "ex_stats_close": {
-    "openInterest": 51667.0,
-    "volume": 51667.0
+    "openInterest": 51849.0,
+    "volume": 51849.0
    },
    "first_play": true,
    "game": "Alabama @ Mississippi State",
@@ -21787,8 +21937,8 @@
    "best_price": 0.5411,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5475,
-   "clv_cents": 1.3,
+   "close_price": 0.5434,
+   "clv_cents": 0.8,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -22032,8 +22182,8 @@
    "best_price": 0.5411,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.537,
-   "clv_cents": 0.2,
+   "close_price": 0.5,
+   "clv_cents": -3.5,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": null,
@@ -22387,8 +22537,8 @@
    "best_price": 0.6072,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.595,
-   "clv_cents": -0.5,
+   "close_price": 0.59,
+   "clv_cents": -1.0,
    "date": "2027-01-02",
    "dir": "RAISE",
    "ex_stats": {
@@ -22489,8 +22639,8 @@
    "best_price": 0.4269,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.43,
-   "clv_cents": 0.0,
+   "close_price": 0.425,
+   "clv_cents": -0.5,
    "date": "2027-01-02",
    "dir": "DROP",
    "ex_stats": {
@@ -22956,8 +23106,8 @@
    "best_price": 0.5624,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.5455,
-   "clv_cents": -1.8,
+   "close_price": 0.5392,
+   "clv_cents": -2.4,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": null,
@@ -23012,9 +23162,9 @@
     "volume_fp": 181.41
    },
    "ex_stats_close": {
-    "open_interest_fp": 18194.77,
-    "volume_24h_fp": 18101.95,
-    "volume_fp": 18214.129999999997
+    "open_interest_fp": 19681.449999999997,
+    "volume_24h_fp": 18214.129999999997,
+    "volume_fp": 19700.809999999998
    },
    "first_play": true,
    "game": "Gardner-Webb vs Winthrop",
@@ -23055,8 +23205,8 @@
    "best_price": 0.3417,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.385,
-   "clv_cents": 5.0,
+   "close_price": 0.365,
+   "clv_cents": 3.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -23064,8 +23214,8 @@
     "volume": 4033.0
    },
    "ex_stats_close": {
-    "openInterest": 109330.0,
-    "volume": 137242.0
+    "openInterest": 114768.0,
+    "volume": 147336.0
    },
    "first_play": true,
    "game": "Charleston Southern @ Longwood",
@@ -23115,8 +23265,8 @@
     "volume": 9079.0
    },
    "ex_stats_close": {
-    "openInterest": 4083263.0,
-    "volume": 4418448.0
+    "openInterest": 4221750.0,
+    "volume": 4556935.0
    },
    "first_play": false,
    "game": "Gardner-Webb @ Winthrop",
@@ -23310,8 +23460,8 @@
    "best_price": 0.5075,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.48,
-   "clv_cents": -2.0,
+   "close_price": 0.485,
+   "clv_cents": -1.5,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -23463,8 +23613,8 @@
    "best_price": 0.3352,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.38,
-   "clv_cents": 6.0,
+   "close_price": 0.37,
+   "clv_cents": 5.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -23473,9 +23623,9 @@
     "volume_fp": 199.56
    },
    "ex_stats_close": {
-    "open_interest_fp": 21739.7,
-    "volume_24h_fp": 23070.74,
-    "volume_fp": 23073.68
+    "open_interest_fp": 21748.43,
+    "volume_24h_fp": 23073.67,
+    "volume_fp": 23088.41
    },
    "first_play": false,
    "game": "Charleston Southern vs Longwood",
@@ -23516,8 +23666,8 @@
    "best_price": 0.5075,
    "best_price_book": "kalshi",
    "book": "prophetx",
-   "close_price": 0.5074,
-   "clv_cents": -0.2,
+   "close_price": 0.5122,
+   "clv_cents": 0.2,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -23562,8 +23712,8 @@
    "best_price": 0.5375,
    "best_price_book": "kalshi",
    "book": "prophetx",
-   "close_price": 0.5,
-   "clv_cents": -3.9,
+   "close_price": 0.4926,
+   "clv_cents": -4.7,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": null,
@@ -23608,8 +23758,8 @@
    "best_price": 0.5025,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.495,
-   "clv_cents": 0.0,
+   "close_price": 0.51,
+   "clv_cents": 1.5,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": {
@@ -23617,8 +23767,8 @@
     "volume": 11773.0
    },
    "ex_stats_close": {
-    "openInterest": 492834.0,
-    "volume": 545910.0
+    "openInterest": 494814.0,
+    "volume": 547910.0
    },
    "first_play": false,
    "game": "Presbyterian @ Radford",
@@ -23659,8 +23809,8 @@
    "best_price": 0.5175,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.51,
-   "clv_cents": 0.0,
+   "close_price": 0.495,
+   "clv_cents": -1.5,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -23668,8 +23818,8 @@
     "volume": 11773.0
    },
    "ex_stats_close": {
-    "openInterest": 492834.0,
-    "volume": 545910.0
+    "openInterest": 494814.0,
+    "volume": 547910.0
    },
    "first_play": false,
    "game": "Presbyterian @ Radford",
@@ -23860,8 +24010,8 @@
    "best_price": 0.5517,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5215,
-   "clv_cents": -2.4,
+   "close_price": 0.5413,
+   "clv_cents": -0.4,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -23906,8 +24056,8 @@
    "best_price": 0.5496,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5283,
-   "clv_cents": -1.5,
+   "close_price": 0.5392,
+   "clv_cents": -0.4,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -24012,8 +24162,8 @@
     "volume": 10866.0
    },
    "ex_stats_close": {
-    "openInterest": 3203114.0,
-    "volume": 4411887.0
+    "openInterest": 3446714.0,
+    "volume": 4657957.0
    },
    "first_play": false,
    "game": "Gardner-Webb @ Winthrop",
@@ -24064,9 +24214,9 @@
     "volume_fp": 68.74
    },
    "ex_stats_close": {
-    "open_interest_fp": 194.03,
+    "open_interest_fp": 194.04,
     "volume_24h_fp": 260.79,
-    "volume_fp": 260.79
+    "volume_fp": 260.8
    },
    "first_play": true,
    "game": "Westminster (UT) vs Utah St.: Spread",
@@ -24119,7 +24269,7 @@
    "ex_stats_close": {
     "open_interest_fp": 13671.59,
     "volume_24h_fp": 15572.4,
-    "volume_fp": 15572.4
+    "volume_fp": 15592.4
    },
    "first_play": false,
    "game": "UNC Asheville vs USC Upstate: Spread",
@@ -24160,8 +24310,8 @@
    "best_price": 0.5175,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.47,
-   "clv_cents": -3.0,
+   "close_price": 0.46,
+   "clv_cents": -4.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -24172,7 +24322,7 @@
    "ex_stats_close": {
     "open_interest_fp": 13671.59,
     "volume_24h_fp": 15572.4,
-    "volume_fp": 15572.4
+    "volume_fp": 15592.4
    },
    "first_play": false,
    "game": "UNC Asheville vs USC Upstate: Spread",
@@ -24427,7 +24577,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 394.47,
-    "volume_24h_fp": 780.28,
+    "volume_24h_fp": 899.95,
     "volume_fp": 899.95
    },
    "first_play": false,
@@ -24469,8 +24619,8 @@
    "best_price": 0.5772,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.61,
-   "clv_cents": 5.0,
+   "close_price": 0.59,
+   "clv_cents": 3.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -24585,9 +24735,9 @@
     "volume_fp": 28.28
    },
    "ex_stats_close": {
-    "open_interest_fp": 3877.11,
+    "open_interest_fp": 4009.05,
     "volume_24h_fp": 4057.51,
-    "volume_fp": 4057.51
+    "volume_fp": 4192.02
    },
    "first_play": false,
    "game": "Merrimack vs Manhattan: Spread",
@@ -24628,8 +24778,8 @@
    "best_price": 0.4675,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.463,
-   "clv_cents": -0.4,
+   "close_price": 0.4717,
+   "clv_cents": 0.4,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": null,
@@ -24674,8 +24824,8 @@
    "best_price": 0.6816,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.697,
-   "clv_cents": 0.9,
+   "close_price": 0.6923,
+   "clv_cents": 0.5,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -24720,8 +24870,8 @@
    "best_price": 0.5557,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.537,
-   "clv_cents": -1.2,
+   "close_price": 0.5392,
+   "clv_cents": -1.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -24766,8 +24916,8 @@
    "best_price": 0.4975,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.5556,
-   "clv_cents": 5.6,
+   "close_price": 0.5575,
+   "clv_cents": 5.8,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -25069,9 +25219,9 @@
     "volume_fp": 221.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 3411.32,
-    "volume_24h_fp": 4492.79,
-    "volume_fp": 4788.77
+    "open_interest_fp": 3495.07,
+    "volume_24h_fp": 4788.77,
+    "volume_fp": 4872.52
    },
    "first_play": false,
    "game": "Charleston Southern vs Longwood: Point Total",
@@ -25112,8 +25262,8 @@
    "best_price": 0.6028,
    "best_price_book": "prophetx",
    "book": "kalshi",
-   "close_price": 0.53,
-   "clv_cents": -6.0,
+   "close_price": 0.54,
+   "clv_cents": -5.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -25122,9 +25272,9 @@
     "volume_fp": 221.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 3411.32,
-    "volume_24h_fp": 4492.79,
-    "volume_fp": 4788.77
+    "open_interest_fp": 3495.07,
+    "volume_24h_fp": 4788.77,
+    "volume_fp": 4872.52
    },
    "first_play": false,
    "game": "Charleston Southern vs Longwood: Point Total",
@@ -25165,8 +25315,8 @@
    "best_price": 0.5175,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.49,
-   "clv_cents": -1.0,
+   "close_price": 0.51,
+   "clv_cents": 1.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -25175,9 +25325,9 @@
     "volume_fp": 52.94
    },
    "ex_stats_close": {
-    "open_interest_fp": 194.03,
+    "open_interest_fp": 194.04,
     "volume_24h_fp": 260.79,
-    "volume_fp": 260.79
+    "volume_fp": 260.8
    },
    "first_play": true,
    "game": "Westminster (UT) vs Utah St.: Spread",
@@ -25325,9 +25475,9 @@
     "volume_fp": 166.65
    },
    "ex_stats_close": {
-    "open_interest_fp": 44586.66,
+    "open_interest_fp": 44885.16,
     "volume_24h_fp": 51410.28,
-    "volume_fp": 51410.28
+    "volume_fp": 51708.78
    },
    "first_play": false,
    "game": "Niagara vs Sacred Heart: Spread",
@@ -25526,9 +25676,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 44586.66,
+    "open_interest_fp": 44885.16,
     "volume_24h_fp": 51410.28,
-    "volume_fp": 51410.28
+    "volume_fp": 51708.78
    },
    "first_play": false,
    "game": "Niagara vs Sacred Heart: Spread",
@@ -25674,9 +25824,9 @@
     "volume_fp": 295.57
    },
    "ex_stats_close": {
-    "open_interest_fp": 5737.34,
+    "open_interest_fp": 5747.94,
     "volume_24h_fp": 6646.4,
-    "volume_fp": 6646.4
+    "volume_fp": 6671.0
    },
    "first_play": false,
    "game": "Gardner-Webb vs Winthrop: Point Total",
@@ -25727,9 +25877,9 @@
     "volume_fp": 19.86
    },
    "ex_stats_close": {
-    "open_interest_fp": 18194.77,
-    "volume_24h_fp": 18101.95,
-    "volume_fp": 18214.129999999997
+    "open_interest_fp": 19681.449999999997,
+    "volume_24h_fp": 18214.129999999997,
+    "volume_fp": 19700.809999999998
    },
    "first_play": true,
    "game": "Gardner-Webb vs Winthrop",
@@ -25780,9 +25930,9 @@
     "volume_fp": 220.26999999999998
    },
    "ex_stats_close": {
-    "open_interest_fp": 16706.03,
-    "volume_24h_fp": 25716.199999999997,
-    "volume_fp": 26272.190000000002
+    "open_interest_fp": 17852.489999999998,
+    "volume_24h_fp": 26262.190000000002,
+    "volume_fp": 27422.65
    },
    "first_play": true,
    "game": "UNC Asheville vs USC Upstate",
@@ -25823,8 +25973,8 @@
    "best_price": 0.6213,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.6377,
-   "clv_cents": 2.2,
+   "close_price": 0.6403,
+   "clv_cents": 2.5,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -25869,8 +26019,8 @@
    "best_price": 0.6964,
    "best_price_book": "novig",
    "book": "kalshi",
-   "close_price": 0.62,
-   "clv_cents": -8.0,
+   "close_price": 0.64,
+   "clv_cents": -6.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -25879,9 +26029,9 @@
     "volume_fp": 110.53
    },
    "ex_stats_close": {
-    "open_interest_fp": 21739.7,
-    "volume_24h_fp": 23070.74,
-    "volume_fp": 23073.68
+    "open_interest_fp": 21748.43,
+    "volume_24h_fp": 23073.67,
+    "volume_fp": 23088.41
    },
    "first_play": false,
    "game": "Charleston Southern vs Longwood",
@@ -25922,8 +26072,8 @@
    "best_price": 0.5323,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5902,
-   "clv_cents": 6.4,
+   "close_price": 0.5935,
+   "clv_cents": 6.7,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -25968,8 +26118,8 @@
    "best_price": 0.4975,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.4,
-   "clv_cents": -8.0,
+   "close_price": 0.43,
+   "clv_cents": -5.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -26084,9 +26234,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 5737.34,
+    "open_interest_fp": 5747.94,
     "volume_24h_fp": 6646.4,
-    "volume_fp": 6646.4
+    "volume_fp": 6671.0
    },
    "first_play": false,
    "game": "Gardner-Webb vs Winthrop: Point Total",
@@ -26137,9 +26287,9 @@
     "volume_fp": 135.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 9975.76,
+    "open_interest_fp": 10178.65,
     "volume_24h_fp": 12518.04,
-    "volume_fp": 12518.04
+    "volume_fp": 12953.2
    },
    "first_play": false,
    "game": "Saint Peter's vs Quinnipiac: Spread",
@@ -26236,9 +26386,9 @@
     "volume_fp": 118.49
    },
    "ex_stats_close": {
-    "open_interest_fp": 16706.03,
-    "volume_24h_fp": 25716.199999999997,
-    "volume_fp": 26272.190000000002
+    "open_interest_fp": 17852.489999999998,
+    "volume_24h_fp": 26262.190000000002,
+    "volume_fp": 27422.65
    },
    "first_play": true,
    "game": "UNC Asheville vs USC Upstate",
@@ -26291,7 +26441,7 @@
    "ex_stats_close": {
     "open_interest_fp": 2978.42,
     "volume_24h_fp": 3864.4,
-    "volume_fp": 3864.4
+    "volume_fp": 3868.34
    },
    "first_play": false,
    "game": "Fairfield vs Rider: Spread",
@@ -26395,9 +26545,9 @@
     "volume_fp": 9735.9
    },
    "ex_stats_close": {
-    "open_interest_fp": 14039.97,
+    "open_interest_fp": 14043.83,
     "volume_24h_fp": 19592.69,
-    "volume_fp": 19592.69
+    "volume_fp": 19596.55
    },
    "first_play": false,
    "game": "Canisius vs Marist: Point Total",
@@ -26438,8 +26588,8 @@
    "best_price": 0.5125,
    "best_price_book": "novig",
    "book": "kalshi",
-   "close_price": 0.51,
-   "clv_cents": 1.0,
+   "close_price": 0.5,
+   "clv_cents": 0.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -26448,9 +26598,9 @@
     "volume_fp": 9735.9
    },
    "ex_stats_close": {
-    "open_interest_fp": 14039.97,
+    "open_interest_fp": 14043.83,
     "volume_24h_fp": 19592.69,
-    "volume_fp": 19592.69
+    "volume_fp": 19596.55
    },
    "first_play": false,
    "game": "Canisius vs Marist: Point Total",
@@ -26546,8 +26696,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 162925.0,
-    "volume": 168348.0
+    "openInterest": 163725.0,
+    "volume": 194391.0
    },
    "first_play": true,
    "game": "Gardner-Webb @ Winthrop",
@@ -26598,9 +26748,9 @@
     "volume_fp": 60.38
    },
    "ex_stats_close": {
-    "open_interest_fp": 785.95,
+    "open_interest_fp": 1178.72,
     "volume_24h_fp": 795.22,
-    "volume_fp": 795.22
+    "volume_fp": 1187.99
    },
    "first_play": true,
    "game": "Canisius vs Marist: Spread",
@@ -26651,9 +26801,9 @@
     "volume_fp": 374.53
    },
    "ex_stats_close": {
-    "open_interest_fp": 2816.27,
-    "volume_24h_fp": 3303.42,
-    "volume_fp": 3361.49
+    "open_interest_fp": 2843.7,
+    "volume_24h_fp": 3360.49,
+    "volume_fp": 3388.92
    },
    "first_play": false,
    "game": "Presbyterian vs Radford",
@@ -27093,8 +27243,8 @@
    "best_price": 0.325,
    "best_price_book": "kalshi",
    "book": "prophetx",
-   "close_price": 0.3623,
-   "clv_cents": 4.0,
+   "close_price": 0.3425,
+   "clv_cents": 2.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -27440,8 +27590,8 @@
    "best_price": 0.5075,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.51,
-   "clv_cents": 2.0,
+   "close_price": 0.52,
+   "clv_cents": 3.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -27450,9 +27600,9 @@
     "volume_fp": 548.31
    },
    "ex_stats_close": {
-    "open_interest_fp": 6417.45,
+    "open_interest_fp": 6560.94,
     "volume_24h_fp": 8733.94,
-    "volume_fp": 8733.94
+    "volume_fp": 8877.43
    },
    "first_play": false,
    "game": "UIC vs Belmont: Spread",
@@ -27493,8 +27643,8 @@
    "best_price": 0.4874,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.45,
-   "clv_cents": -2.0,
+   "close_price": 0.44,
+   "clv_cents": -3.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -27503,9 +27653,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 295.64,
+    "open_interest_fp": 721.42,
     "volume_24h_fp": 295.64,
-    "volume_fp": 295.64
+    "volume_fp": 721.42
    },
    "first_play": true,
    "game": "Presbyterian vs Radford: Point Total",
@@ -27556,9 +27706,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 295.64,
+    "open_interest_fp": 721.42,
     "volume_24h_fp": 295.64,
-    "volume_fp": 295.64
+    "volume_fp": 721.42
    },
    "first_play": false,
    "game": "Presbyterian vs Radford: Point Total",
@@ -27599,8 +27749,8 @@
    "best_price": 0.4774,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.4,
-   "clv_cents": -6.0,
+   "close_price": 0.39,
+   "clv_cents": -7.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -27609,9 +27759,9 @@
     "volume_fp": 41.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 785.95,
+    "open_interest_fp": 1178.72,
     "volume_24h_fp": 795.22,
-    "volume_fp": 795.22
+    "volume_fp": 1187.99
    },
    "first_play": false,
    "game": "Canisius vs Marist: Spread",
@@ -27662,9 +27812,9 @@
     "volume_fp": 369.84
    },
    "ex_stats_close": {
-    "open_interest_fp": 2816.27,
-    "volume_24h_fp": 3303.42,
-    "volume_fp": 3361.49
+    "open_interest_fp": 2843.7,
+    "volume_24h_fp": 3360.49,
+    "volume_fp": 3388.92
    },
    "first_play": false,
    "game": "Presbyterian vs Radford",
@@ -27807,7 +27957,7 @@
    },
    "ex_stats_close": {
     "openInterest": 293271.0,
-    "volume": 327810.0
+    "volume": 328407.0
    },
    "first_play": false,
    "game": "Niagara @ Sacred Heart",
@@ -27858,7 +28008,7 @@
    },
    "ex_stats_close": {
     "openInterest": 293271.0,
-    "volume": 327810.0
+    "volume": 328407.0
    },
    "first_play": false,
    "game": "Niagara @ Sacred Heart",
@@ -28013,7 +28163,7 @@
    "ex_stats_close": {
     "open_interest_fp": 2978.42,
     "volume_24h_fp": 3864.4,
-    "volume_fp": 3864.4
+    "volume_fp": 3868.34
    },
    "first_play": false,
    "game": "Fairfield vs Rider: Spread",
@@ -28054,8 +28204,8 @@
    "best_price": 0.5751,
    "best_price_book": "prophetx",
    "book": "kalshi",
-   "close_price": 0.51,
-   "clv_cents": -5.0,
+   "close_price": 0.5,
+   "clv_cents": -6.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -28064,9 +28214,9 @@
     "volume_fp": 246.98
    },
    "ex_stats_close": {
-    "open_interest_fp": 7028.03,
+    "open_interest_fp": 9840.03,
     "volume_24h_fp": 7249.64,
-    "volume_fp": 7249.64
+    "volume_fp": 10161.64
    },
    "first_play": false,
    "game": "Drake vs Murray St.: Spread",
@@ -28117,9 +28267,9 @@
     "volume_fp": 167.32
    },
    "ex_stats_close": {
-    "open_interest_fp": 49850.64,
+    "open_interest_fp": 50113.64,
     "volume_24h_fp": 59465.93,
-    "volume_fp": 59465.93
+    "volume_fp": 59739.93
    },
    "first_play": false,
    "game": "Iona vs Siena: Spread",
@@ -28276,9 +28426,9 @@
     "volume_fp": 19.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 3877.11,
+    "open_interest_fp": 4009.05,
     "volume_24h_fp": 4057.51,
-    "volume_fp": 4057.51
+    "volume_fp": 4192.02
    },
    "first_play": false,
    "game": "Merrimack vs Manhattan: Spread",
@@ -28329,9 +28479,9 @@
     "volume_fp": 350.11
    },
    "ex_stats_close": {
-    "open_interest_fp": 5085.43,
-    "volume_24h_fp": 6448.3,
-    "volume_fp": 6519.01
+    "open_interest_fp": 5111.34,
+    "volume_24h_fp": 6516.5199999999995,
+    "volume_fp": 6544.92
    },
    "first_play": false,
    "game": "Iona vs Siena",
@@ -28382,9 +28532,9 @@
     "volume_fp": 49.39
    },
    "ex_stats_close": {
-    "open_interest_fp": 4218.9,
-    "volume_24h_fp": 3381.15,
-    "volume_fp": 4286.26
+    "open_interest_fp": 5461.34,
+    "volume_24h_fp": 4286.26,
+    "volume_fp": 5528.7
    },
    "first_play": false,
    "game": "Saint Peter's vs Quinnipiac",
@@ -28471,8 +28621,8 @@
    "best_price": 0.4874,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.5,
-   "clv_cents": 3.0,
+   "close_price": 0.51,
+   "clv_cents": 4.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -28481,9 +28631,9 @@
     "volume_fp": 150.98
    },
    "ex_stats_close": {
-    "open_interest_fp": 7028.03,
+    "open_interest_fp": 9840.03,
     "volume_24h_fp": 7249.64,
-    "volume_fp": 7249.64
+    "volume_fp": 10161.64
    },
    "first_play": false,
    "game": "Drake vs Murray St.: Spread",
@@ -28731,8 +28881,8 @@
     "volume": 13000.0
    },
    "ex_stats_close": {
-    "openInterest": 389486.0,
-    "volume": 406497.0
+    "openInterest": 390909.0,
+    "volume": 460549.0
    },
    "first_play": true,
    "game": "UNC Asheville @ South Carolina Upstate",
@@ -28773,8 +28923,8 @@
    "best_price": 0.5112,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.4425,
-   "clv_cents": -6.2,
+   "close_price": 0.431,
+   "clv_cents": -7.4,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -28926,9 +29076,9 @@
     "volume_fp": 799.26
    },
    "ex_stats_close": {
-    "open_interest_fp": 17225.95,
+    "open_interest_fp": 17460.64,
     "volume_24h_fp": 20735.99,
-    "volume_fp": 20735.99
+    "volume_fp": 21243.68
    },
    "first_play": false,
    "game": "Saint Peter's vs Quinnipiac: Point Total",
@@ -28978,8 +29128,8 @@
     "volume": 20100.0
    },
    "ex_stats_close": {
-    "openInterest": 379891.0,
-    "volume": 422242.0
+    "openInterest": 388562.0,
+    "volume": 430913.0
    },
    "first_play": false,
    "game": "UIC @ Belmont",
@@ -29892,8 +30042,8 @@
     "volume": 20100.0
    },
    "ex_stats_close": {
-    "openInterest": 379891.0,
-    "volume": 422242.0
+    "openInterest": 388562.0,
+    "volume": 430913.0
    },
    "first_play": false,
    "game": "UIC @ Belmont",
@@ -29980,8 +30130,8 @@
    "best_price": 0.5751,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5169,
-   "clv_cents": -5.2,
+   "close_price": 0.5146,
+   "clv_cents": -5.4,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -30077,8 +30227,8 @@
    "best_price": 0.4774,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.51,
-   "clv_cents": 1.0,
+   "close_price": 0.515,
+   "clv_cents": 1.5,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -30086,8 +30236,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 162925.0,
-    "volume": 168348.0
+    "openInterest": 163725.0,
+    "volume": 194391.0
    },
    "first_play": true,
    "game": "Gardner-Webb @ Winthrop",
@@ -30329,9 +30479,9 @@
     "volume_fp": 515.7
    },
    "ex_stats_close": {
-    "open_interest_fp": 17225.95,
+    "open_interest_fp": 17460.64,
     "volume_24h_fp": 20735.99,
-    "volume_fp": 20735.99
+    "volume_fp": 21243.68
    },
    "first_play": true,
    "game": "Saint Peter's vs Quinnipiac: Point Total",
@@ -30382,9 +30532,9 @@
     "volume_fp": 75.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 16205.03,
+    "open_interest_fp": 16422.24,
     "volume_24h_fp": 18330.95,
-    "volume_fp": 18330.95
+    "volume_fp": 18548.16
    },
    "first_play": false,
    "game": "Merrimack vs Manhattan: Point Total",
@@ -30680,8 +30830,8 @@
    "best_price": 0.5375,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.51,
-   "clv_cents": -1.0,
+   "close_price": 0.5,
+   "clv_cents": -2.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -30690,9 +30840,9 @@
     "volume_fp": 135.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 9975.76,
+    "open_interest_fp": 10178.65,
     "volume_24h_fp": 12518.04,
-    "volume_fp": 12518.04
+    "volume_fp": 12953.2
    },
    "first_play": false,
    "game": "Saint Peter's vs Quinnipiac: Spread",
@@ -30742,8 +30892,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 800598.0,
-    "volume": 964559.0
+    "openInterest": 802723.0,
+    "volume": 975550.0
    },
    "first_play": true,
    "game": "Saint Peter's @ Quinnipiac",
@@ -30793,8 +30943,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 800598.0,
-    "volume": 964559.0
+    "openInterest": 802723.0,
+    "volume": 975550.0
    },
    "first_play": false,
    "game": "Saint Peter's @ Quinnipiac",
@@ -30844,8 +30994,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 1151067.0,
-    "volume": 1209880.0
+    "openInterest": 1263891.0,
+    "volume": 1335126.0
    },
    "first_play": true,
    "game": "Fairfield @ Rider",
@@ -31326,9 +31476,9 @@
     "volume_fp": 19.7
    },
    "ex_stats_close": {
-    "open_interest_fp": 6417.45,
+    "open_interest_fp": 6560.94,
     "volume_24h_fp": 8733.94,
-    "volume_fp": 8733.94
+    "volume_fp": 8877.43
    },
    "first_play": false,
    "game": "UIC vs Belmont: Spread",
@@ -31369,8 +31519,8 @@
    "best_price": 0.4975,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.48,
-   "clv_cents": 0.0,
+   "close_price": 0.47,
+   "clv_cents": -1.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -31661,8 +31811,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 800598.0,
-    "volume": 964559.0
+    "openInterest": 802723.0,
+    "volume": 975550.0
    },
    "first_play": false,
    "game": "Saint Peter's @ Quinnipiac",
@@ -32139,8 +32289,8 @@
     "volume": 4027.0
    },
    "ex_stats_close": {
-    "openInterest": 1842667.0,
-    "volume": 2103842.0
+    "openInterest": 1845053.0,
+    "volume": 2106228.0
    },
    "first_play": true,
    "game": "UIC @ Belmont",
@@ -32181,8 +32331,8 @@
    "best_price": 0.6865,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.625,
-   "clv_cents": -5.5,
+   "close_price": 0.645,
+   "clv_cents": -3.5,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -32190,8 +32340,8 @@
     "volume": 4000.0
    },
    "ex_stats_close": {
-    "openInterest": 109330.0,
-    "volume": 137242.0
+    "openInterest": 114768.0,
+    "volume": 147336.0
    },
    "first_play": true,
    "game": "Charleston Southern @ Longwood",
@@ -32241,8 +32391,8 @@
     "volume": 13000.0
    },
    "ex_stats_close": {
-    "openInterest": 389486.0,
-    "volume": 406497.0
+    "openInterest": 390909.0,
+    "volume": 460549.0
    },
    "first_play": true,
    "game": "UNC Asheville @ South Carolina Upstate",
@@ -32283,8 +32433,8 @@
    "best_price": 0.6865,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.625,
-   "clv_cents": -5.5,
+   "close_price": 0.645,
+   "clv_cents": -3.5,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": {
@@ -32292,8 +32442,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 109330.0,
-    "volume": 137242.0
+    "openInterest": 114768.0,
+    "volume": 147336.0
    },
    "first_play": true,
    "game": "Charleston Southern @ Longwood",
@@ -32334,8 +32484,8 @@
    "best_price": 0.4975,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.455,
-   "clv_cents": -4.5,
+   "close_price": 0.475,
+   "clv_cents": -2.5,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -32343,8 +32493,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 1063398.0,
-    "volume": 1066721.0
+    "openInterest": 1110037.0,
+    "volume": 1347505.0
    },
    "first_play": true,
    "game": "Presbyterian @ Radford",
@@ -32385,8 +32535,8 @@
    "best_price": 0.5474,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.55,
-   "clv_cents": 0.0,
+   "close_price": 0.53,
+   "clv_cents": -2.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -32394,8 +32544,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 1063398.0,
-    "volume": 1066721.0
+    "openInterest": 1110037.0,
+    "volume": 1347505.0
    },
    "first_play": true,
    "game": "Presbyterian @ Radford",
@@ -32445,8 +32595,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 1290019.0,
-    "volume": 1454193.0
+    "openInterest": 1290626.0,
+    "volume": 1454800.0
    },
    "first_play": true,
    "game": "Niagara @ Sacred Heart",
@@ -32713,8 +32863,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 1290019.0,
-    "volume": 1454193.0
+    "openInterest": 1290626.0,
+    "volume": 1454800.0
    },
    "first_play": true,
    "game": "Niagara @ Sacred Heart",
@@ -32764,8 +32914,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 1151067.0,
-    "volume": 1209880.0
+    "openInterest": 1263891.0,
+    "volume": 1335126.0
    },
    "first_play": true,
    "game": "Fairfield @ Rider",
@@ -32815,8 +32965,8 @@
     "volume": 257.0
    },
    "ex_stats_close": {
-    "openInterest": 4112786.0,
-    "volume": 4147542.0
+    "openInterest": 4777591.0,
+    "volume": 4934276.0
    },
    "first_play": true,
    "game": "Merrimack @ Manhattan",
@@ -32919,8 +33069,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 4112786.0,
-    "volume": 4147542.0
+    "openInterest": 4777591.0,
+    "volume": 4934276.0
    },
    "first_play": true,
    "game": "Merrimack @ Manhattan",
@@ -33146,7 +33296,7 @@
     "outcome_id": "01a2cc24-9444-7761-8fed-17cdc6393191"
    },
    "result": null,
-   "settle_tries": 83,
+   "settle_tries": 84,
    "side": "Storm Hunter",
    "side_label": "S. Hunter",
    "side_raw": 0,
@@ -33297,7 +33447,7 @@
     "outcome_id": "01a2cc24-932a-7c02-a940-dfccb0ccaedc"
    },
    "result": null,
-   "settle_tries": 90,
+   "settle_tries": 91,
    "side": "Olivia Gadecki",
    "side_label": "O. Gadecki",
    "side_raw": 0,
@@ -35228,7 +35378,7 @@
     "outcome_id": "01a2cc24-940b-7e00-8d68-90b451f37939"
    },
    "result": null,
-   "settle_tries": 83,
+   "settle_tries": 84,
    "side": "Katarzyna Kawa",
    "side_label": "K. Kawa",
    "side_raw": 0,
@@ -35596,7 +35746,7 @@
     "outcome_id": "01a2cc24-9496-7351-a38b-2fe4b3f2752e"
    },
    "result": null,
-   "settle_tries": 83,
+   "settle_tries": 84,
    "side": "Teodora Kostovic",
    "side_label": "Kostovic",
    "side_raw": 0,
@@ -35648,7 +35798,7 @@
     "outcome_id": "01a2cc40-66d8-71e0-ab25-f6eb1650bc8d"
    },
    "result": null,
-   "settle_tries": 97,
+   "settle_tries": 98,
    "side": "Anastasia Zakharova 1st Qualifying Round",
    "side_label": "A. Zakharova",
    "side_raw": 1,
@@ -36551,8 +36701,8 @@
     "volume": 2027.0
    },
    "ex_stats_close": {
-    "openInterest": 1842667.0,
-    "volume": 2103842.0
+    "openInterest": 1845053.0,
+    "volume": 2106228.0
    },
    "first_play": true,
    "game": "UIC @ Belmont",
@@ -36593,8 +36743,8 @@
    "best_price": 0.5075,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.455,
-   "clv_cents": -6.5,
+   "close_price": 0.475,
+   "clv_cents": -4.5,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": {
@@ -36602,8 +36752,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 1063398.0,
-    "volume": 1066721.0
+    "openInterest": 1110037.0,
+    "volume": 1347505.0
    },
    "first_play": true,
    "game": "Presbyterian @ Radford",
@@ -36653,8 +36803,8 @@
     "volume": 1700.0
    },
    "ex_stats_close": {
-    "openInterest": 386106.0,
-    "volume": 424746.0
+    "openInterest": 386424.0,
+    "volume": 425064.0
    },
    "first_play": true,
    "game": "Saint Peter's @ Quinnipiac",
@@ -36888,7 +37038,7 @@
     "outcome_id": "01a2cc24-92f4-77c2-9434-8e685a2a76a7"
    },
    "result": null,
-   "settle_tries": 90,
+   "settle_tries": 91,
    "side": "Noma Noha Akugue",
    "side_label": "N. Noha Akugue",
    "side_raw": 0,
@@ -36941,7 +37091,7 @@
     "outcome_id": "01a2cc24-92f4-77c2-9434-8e5ff6bc96ba"
    },
    "result": null,
-   "settle_tries": 90,
+   "settle_tries": 91,
    "side": "Anastasiya Sobolieva 1st Qualifying Round",
    "side_label": "A. Sobolieva",
    "side_raw": 1,
@@ -36994,7 +37144,7 @@
     "outcome_id": "01a2cc24-9362-7ef2-bf8b-e7c47f9b576f"
    },
    "result": null,
-   "settle_tries": 90,
+   "settle_tries": 91,
    "side": "Tahlia Kokkinis 1st Qualifying Round",
    "side_label": "T. Kokkinis",
    "side_raw": 1,
@@ -37254,7 +37404,7 @@
     "outcome_id": "01a2cc24-940b-7e00-8d68-90a964ca9836"
    },
    "result": null,
-   "settle_tries": 83,
+   "settle_tries": 84,
    "side": "Jil Teichmann 1st Qualifying Round",
    "side_label": "J. Teichmann",
    "side_raw": 1,
@@ -37273,8 +37423,8 @@
    "best_price": 0.325,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.32,
-   "clv_cents": -0.5,
+   "close_price": 0.325,
+   "clv_cents": 0.0,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": {
@@ -37282,8 +37432,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 4083263.0,
-    "volume": 4418448.0
+    "openInterest": 4221750.0,
+    "volume": 4556935.0
    },
    "first_play": true,
    "game": "Gardner-Webb @ Winthrop",
@@ -37712,7 +37862,7 @@
     "outcome_id": "01a2cc24-9444-7761-8fed-17bd986e5f73"
    },
    "result": null,
-   "settle_tries": 83,
+   "settle_tries": 84,
    "side": "Shuai Zhang 1st Qualifying Round",
    "side_label": "S. Zhang",
    "side_raw": 1,
@@ -37765,7 +37915,7 @@
     "outcome_id": "01a2cc24-9496-7351-a38b-2fde9c2ec74a"
    },
    "result": null,
-   "settle_tries": 83,
+   "settle_tries": 84,
    "side": "Maria Timofeeva 1st Qualifying Round",
    "side_label": "M. Timofeeva",
    "side_raw": 1,
@@ -37818,7 +37968,7 @@
     "outcome_id": "01a2cc24-932a-7c02-a940-dfb900a58fb7"
    },
    "result": null,
-   "settle_tries": 90,
+   "settle_tries": 91,
    "side": "Oleksandra Oliynykova 1st Qualifying Round",
    "side_label": "O. Oliynykova",
    "side_raw": 1,
@@ -37871,7 +38021,7 @@
     "outcome_id": "01a2cc24-939f-78f0-8e78-99143d68e835"
    },
    "result": null,
-   "settle_tries": 90,
+   "settle_tries": 91,
    "side": "Rebecca Sramkova",
    "side_label": "R. Sramkova",
    "side_raw": 0,
@@ -37924,7 +38074,7 @@
     "outcome_id": "01a2cc24-939f-78f0-8e78-9905ff3faaac"
    },
    "result": null,
-   "settle_tries": 90,
+   "settle_tries": 91,
    "side": "Polina Kudermetova 1st Qualifying Round",
    "side_label": "P. Kudermetova",
    "side_raw": 1,
@@ -37976,7 +38126,7 @@
     "outcome_id": "01a2cc24-91e0-7392-82bd-de3c1a1d47f1"
    },
    "result": null,
-   "settle_tries": 97,
+   "settle_tries": 98,
    "side": "Kayla Day",
    "side_label": "K. Day",
    "side_raw": 0,
@@ -38190,7 +38340,7 @@
     "outcome_id": "01a2cc24-9270-7452-b95d-4dc17dd39c77"
    },
    "result": null,
-   "settle_tries": 97,
+   "settle_tries": 98,
    "side": "Maddison Inglis",
    "side_label": "M. Inglis",
    "side_raw": 0,
@@ -38242,7 +38392,7 @@
     "outcome_id": "01a2cc24-9270-7452-b95d-4db81e9b983f"
    },
    "result": null,
-   "settle_tries": 97,
+   "settle_tries": 98,
    "side": "Aliaksandra Sasnovich 1st Qualifying Round",
    "side_label": "A. Sasnovich",
    "side_raw": 1,
@@ -44002,8 +44152,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 1151067.0,
-    "volume": 1209880.0
+    "openInterest": 1263891.0,
+    "volume": 1335126.0
    },
    "first_play": true,
    "game": "Fairfield @ Rider",
@@ -44044,8 +44194,8 @@
    "best_price": 0.35,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.385,
-   "clv_cents": 3.5,
+   "close_price": 0.365,
+   "clv_cents": 1.5,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": {
@@ -44053,8 +44203,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 109330.0,
-    "volume": 137242.0
+    "openInterest": 114768.0,
+    "volume": 147336.0
    },
    "first_play": true,
    "game": "Charleston Southern @ Longwood",
@@ -44104,8 +44254,8 @@
     "volume": 2027.0
    },
    "ex_stats_close": {
-    "openInterest": 1842667.0,
-    "volume": 2103842.0
+    "openInterest": 1845053.0,
+    "volume": 2106228.0
    },
    "first_play": true,
    "game": "UIC @ Belmont",
@@ -44146,8 +44296,8 @@
    "best_price": 0.5574,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.55,
-   "clv_cents": -1.0,
+   "close_price": 0.53,
+   "clv_cents": -3.0,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": {
@@ -44155,8 +44305,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 1063398.0,
-    "volume": 1066721.0
+    "openInterest": 1110037.0,
+    "volume": 1347505.0
    },
    "first_play": true,
    "game": "Presbyterian @ Radford",
@@ -44309,8 +44459,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 4112786.0,
-    "volume": 4147542.0
+    "openInterest": 4777591.0,
+    "volume": 4934276.0
    },
    "first_play": true,
    "game": "Merrimack @ Manhattan",
@@ -44360,8 +44510,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 4083263.0,
-    "volume": 4418448.0
+    "openInterest": 4221750.0,
+    "volume": 4556935.0
    },
    "first_play": true,
    "game": "Gardner-Webb @ Winthrop",
@@ -50958,8 +51108,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 1151067.0,
-    "volume": 1209880.0
+    "openInterest": 1263891.0,
+    "volume": 1335126.0
    },
    "first_play": true,
    "game": "Fairfield @ Rider",
@@ -53386,8 +53536,8 @@
     "volume": 2027.0
    },
    "ex_stats_close": {
-    "openInterest": 1842667.0,
-    "volume": 2103842.0
+    "openInterest": 1845053.0,
+    "volume": 2106228.0
    },
    "first_play": true,
    "game": "UIC @ Belmont",
@@ -53488,8 +53638,8 @@
     "volume": 13000.0
    },
    "ex_stats_close": {
-    "openInterest": 389486.0,
-    "volume": 406497.0
+    "openInterest": 390909.0,
+    "volume": 460549.0
    },
    "first_play": true,
    "game": "UNC Asheville @ South Carolina Upstate",
@@ -53530,8 +53680,8 @@
    "best_price": 0.325,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.32,
-   "clv_cents": -0.5,
+   "close_price": 0.325,
+   "clv_cents": 0.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -53539,8 +53689,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 4083263.0,
-    "volume": 4418448.0
+    "openInterest": 4221750.0,
+    "volume": 4556935.0
    },
    "first_play": true,
    "game": "Gardner-Webb @ Winthrop",
@@ -59142,8 +59292,8 @@
     "volume": 13000.0
    },
    "ex_stats_close": {
-    "openInterest": 389486.0,
-    "volume": 406497.0
+    "openInterest": 390909.0,
+    "volume": 460549.0
    },
    "first_play": true,
    "game": "UNC Asheville @ South Carolina Upstate",
@@ -59193,8 +59343,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 386106.0,
-    "volume": 424746.0
+    "openInterest": 386424.0,
+    "volume": 425064.0
    },
    "first_play": true,
    "game": "Saint Peter's @ Quinnipiac",
@@ -67693,8 +67843,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 1290019.0,
-    "volume": 1454193.0
+    "openInterest": 1290626.0,
+    "volume": 1454800.0
    },
    "first_play": true,
    "game": "Niagara @ Sacred Heart",
@@ -68653,8 +68803,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 4112786.0,
-    "volume": 4147542.0
+    "openInterest": 4777591.0,
+    "volume": 4934276.0
    },
    "first_play": true,
    "game": "Merrimack @ Manhattan",
@@ -68704,8 +68854,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 386106.0,
-    "volume": 424746.0
+    "openInterest": 386424.0,
+    "volume": 425064.0
    },
    "first_play": true,
    "game": "Saint Peter's @ Quinnipiac",
@@ -69462,8 +69612,8 @@
     "volume": 0.0
    },
    "ex_stats_close": {
-    "openInterest": 1290019.0,
-    "volume": 1454193.0
+    "openInterest": 1290626.0,
+    "volume": 1454800.0
    },
    "first_play": true,
    "game": "Niagara @ Sacred Heart",

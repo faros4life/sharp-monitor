@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Fri Jan 1, 12:40 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 13.
+Updated Fri Jan 1, 12:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 13.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -11,7 +11,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Jan 1 11:30AM | NCAAB | Niagara vs Sacred Heart | moneyline: Sacred Heart | kalshi | $52k | -223 | ✅ novig | ✅ | +2.0c |  | pending |
-| Jan 1 9:50AM | NCAAB | Charleston Southern vs Longwood | moneyline: Longwood | kalshi | $39k | -156 |  |  | +1.0c |  | pending |
+| Jan 1 9:50AM | NCAAB | Charleston Southern vs Longwood | moneyline: Longwood | kalshi | $39k | -156 |  |  | +3.0c |  | pending |
 | Jan 1 3:00AM | TENNIS | Fils vs Fery | moneyline: Fils | kalshi | $58k | -400 |  |  | +1.0c |  | pending |
 | Dec 31 11:38PM | TENNIS | Teichmann vs Kawa | moneyline: Teichmann | kalshi | $253k | -525 |  |  | -12.0c |  | W |
 | Dec 31 11:20PM | TENNIS | Timofeeva vs Kostovic | moneyline: Timofeeva | kalshi | $91k | -186 |  |  | +11.0c |  | W |
