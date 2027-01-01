@@ -2,36 +2,6 @@
  "note": "PAPER ONLY (Oct 25; persistence added Oct 26): opposite sides of the same game/market/line on two different exchanges whose combined cost after fees is under $1 (Kalshi/Novig/ProphetX; Polymarket here is the global book, excluded). edge_pct = locked profit per $ staked at first sight; max/last_edge_pct while open. size_est = smaller leg's near-price depth (UPPER BOUND). first/last_seen_utc, scans_seen, lifetime_min = how long the gap stayed open (scan-interval resolution; a 1-scan gap may be a feed artifact). scan_sec = seconds from run start to this save, the most the two legs' reads can be apart. Measurement only: never alerted, never bet.",
  "gaps": [
   {
-   "seen_utc": "2026-12-18T16:20:27Z",
-   "league": "NCAAB",
-   "game": "New Mexico vs UC Irvine: Point Total",
-   "market": "total",
-   "line": 149.5,
-   "edge_pct": 0.74,
-   "total_cost": 0.9927,
-   "size_est": 592,
-   "legs": [
-    {
-     "book": "kalshi",
-     "side": "NOT Over 149.5 points",
-     "price": 0.48,
-     "cost_after_fee": 0.4975
-    },
-    {
-     "book": "prophetx",
-     "side": "over 149.5 (149.5)",
-     "price": 0.4902,
-     "cost_after_fee": 0.4952
-    }
-   ],
-   "first_seen_utc": "2026-12-18T16:20:27Z",
-   "last_seen_utc": "2026-12-18T16:20:27Z",
-   "scans_seen": 1,
-   "max_edge_pct": 0.74,
-   "scan_sec": 163,
-   "lifetime_min": 0
-  },
-  {
    "seen_utc": "2026-12-19T05:50:33Z",
    "league": "NCAAB",
    "game": "Bowling Green @ Akron",
@@ -5659,13 +5629,13 @@
     }
    ],
    "first_seen_utc": "2027-01-01T05:00:35Z",
-   "last_seen_utc": "2027-01-01T16:10:36Z",
-   "scans_seen": 66,
+   "last_seen_utc": "2027-01-01T16:20:28Z",
+   "scans_seen": 67,
    "max_edge_pct": 3.14,
    "scan_sec": 106,
-   "lifetime_min": 670,
+   "lifetime_min": 680,
    "last_edge_pct": 2.6,
-   "last_size_est": 1549
+   "last_size_est": 1416
   },
   {
    "seen_utc": "2027-01-01T15:10:31Z",
@@ -5691,11 +5661,11 @@
     }
    ],
    "first_seen_utc": "2027-01-01T15:10:31Z",
-   "last_seen_utc": "2027-01-01T16:10:36Z",
-   "scans_seen": 6,
+   "last_seen_utc": "2027-01-01T16:20:28Z",
+   "scans_seen": 7,
    "max_edge_pct": 2.05,
    "scan_sec": 111,
-   "lifetime_min": 60,
+   "lifetime_min": 70,
    "last_edge_pct": 2.05,
    "last_size_est": 748
   }
