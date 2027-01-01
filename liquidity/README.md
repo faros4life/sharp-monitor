@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Fri Jan 1, 12:20 PM ET. This run: 2 new, 0 not confirmed, 2 pending. Open alerts: 57.
+Updated Fri Jan 1, 12:23 PM ET. This run: 2 new, 1 not confirmed, 1 pending. Open alerts: 57.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,14 +10,14 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Jan 1 12:20PM | NHL | Florida Panthers @ Nashville Predators | spread: NSH +1.5 (1.5) | novig | $31k | -190 |  |  | +0.0c |  | pending |
-| Jan 1 12:20PM | NCAAF | Texas vs Wake Forest: Spread | spread: NOT Texas wins by over 3.5 points | kalshi | $259k | -108 | ✅ novig |  | +0.0c |  | pending |
+| Jan 1 12:23PM | NHL | Florida Panthers @ Nashville Predators | spread: NSH +1.5 (1.5) | novig | $31k | -190 |  |  | +0.0c |  | pending |
+| Jan 1 12:23PM | NCAAF | Texas vs Wake Forest: Spread | spread: NOT Texas wins by over 3.5 points | kalshi | $259k | -108 | ✅ novig |  | +0.0c |  | pending |
 | Jan 1 12:13PM | NHL | Chicago vs Dallas | moneyline: Dallas | kalshi | $25k | -285 |  |  | +0.0c |  | pending |
 | Jan 1 11:42AM | NHL | Vancouver vs Utah | moneyline: Utah | kalshi | $34k | -317 |  |  | -1.0c |  | pending |
 | Jan 1 11:11AM | NHL | New Jersey vs Anaheim: Total Goals | total: Over 6.5 goals scored | kalshi | $37k | -122 | ✅ novig,prophetx |  | +1.0c |  | pending |
 | Jan 1 11:11AM | NHL | Boston vs Chicago | moneyline: Chicago | kalshi | $73k | +122 |  |  | +0.0c |  | pending |
 | Jan 1 10:56AM | NHL | Boston vs Chicago: Spread | spread: NOT Boston wins by over 1.5 goals | kalshi | $38k | -203 | ✅ novig |  | +0.0c |  | pending |
-| Jan 1 10:24AM | NCAAF | Texas vs Wake Forest: Total Points | total: Over 46.5 points | kalshi | $59k | +113 |  | ✅ | +0.0c |  | pending |
+| Jan 1 10:24AM | NCAAF | Texas vs Wake Forest: Total Points | total: Over 46.5 points | kalshi | $59k | +113 |  | ✅ | +0.0c | yes | pending |
 | Jan 1 10:14AM | NCAAF | Iowa @ Notre Dame | total: Under 44.5 (44.5) | novig | $59k | -106 |  |  | -2.5c | yes | pending |
 | Jan 1 10:14AM | NHL | Florida vs Nashville: Total Goals | total: Over 6.5 goals scored | kalshi | $30k | +113 |  |  | +0.0c |  | pending |
 | Jan 1 10:14AM | NFL | Washington vs Jacksonville: Total Points | total: Over 43.5 points | kalshi | $105k | -104 | ✅ novig,prophetx |  | +0.0c |  | pending |
@@ -49,7 +49,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 31 8:44PM | NCAAF | Iowa @ Notre Dame | spread: IOWA +10.5 (-10.5) | novig | $27k | -111 | ✅ kalshi |  | -2.5c |  | pending |
 | Dec 31 8:44PM | NHL | Minnesota vs Pittsburgh: Spread | spread: NOT Minnesota wins by over 1.5 goals | kalshi | $28k | -138 | ✅ novig |  | -3.0c |  | pending |
 | Dec 31 8:44PM | NCAAF | Iowa vs Notre Dame: Spread | spread: NOT Notre Dame wins by over 10.5 points | kalshi | $75k | -108 | ✅ novig |  | -2.0c | yes | pending |
-| Dec 31 8:07PM | NHL | Boston vs Chicago | moneyline: Boston | kalshi | $30k | -138 | ✅ novig |  | -2.0c | yes | pending |
+| Dec 31 8:07PM | NHL | Boston vs Chicago | moneyline: Boston | kalshi | $30k | -138 | ✅ novig |  | -3.0c | yes | pending |
 | Dec 31 7:50PM | NBA | Los Angeles Lakers @ New Orleans Pelicans | total: Over 225.5 (225.5) | novig | $26k | -111 |  | ✅ | -2.0c |  | W |
 | Dec 31 7:30PM | NHL | Florida vs Nashville | moneyline: Florida | kalshi | $29k | -122 | ✅ novig |  | +2.0c |  | pending |
 | Dec 31 6:21PM | NHL | Winnipeg vs Calgary: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $36k | -117 |  | ✅ | +0.0c |  | L |
