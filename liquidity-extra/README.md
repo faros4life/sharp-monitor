@@ -1,18 +1,18 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 31, 11:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 18.
+Updated Thu Dec 31, 11:10 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 16.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 913-479 (-17.82u flat) | rule met: 256-127
+**Record:** 915-479 (-17.18u flat) | rule met: 256-127
 
-**Fade (paper, betting against the print):** 479-913 (+4.38u flat, after fees)
+**Fade (paper, betting against the print):** 479-915 (+2.38u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Dec 31 10:50PM | TENNIS | Kokkinis vs Bronzetti | moneyline: Bronzetti | kalshi | $104k | -567 |  |  | +9.0c |  | pending |
-| Dec 31 9:50PM | TENNIS | Wan vs Yaneva | moneyline: Yaneva | kalshi | $29k | -400 |  |  | +11.0c |  | pending |
-| Dec 31 9:40PM | NCAAB | Iona vs Siena | moneyline: Siena | kalshi | $35k | -335 |  |  | +1.0c |  | pending |
+| Dec 31 9:50PM | TENNIS | Wan vs Yaneva | moneyline: Yaneva | kalshi | $29k | -400 |  |  | +12.0c |  | pending |
+| Dec 31 9:40PM | NCAAB | Iona vs Siena | moneyline: Siena | kalshi | $35k | -335 |  |  | +2.0c |  | pending |
 | Dec 31 9:40PM | NCAAB | Fairfield vs Rider | moneyline: Fairfield | kalshi | $30k | -426 |  |  | +0.0c |  | pending |
 | Dec 31 9:30PM | TENNIS | Sobolieva vs Noha Akugue | moneyline: Noha Akugue | kalshi | $140k | -223 |  |  | +27.0c |  | pending |
 | Dec 31 9:20PM | TENNIS | Kudermetova vs Sramkova | moneyline: Sramkova | kalshi | $77k | -285 |  |  | +8.0c | yes | pending |
@@ -22,13 +22,13 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 31 12:50PM | NCAAB | Marquette vs Creighton | moneyline: Creighton | kalshi | $30k | -133 | ✅ novig,prophetx | ✅ | -2.0c | yes | W |
 | Dec 31 9:30AM | NCAAB | Drexel @ William & Mary | moneyline: W&M | novig | $29k | -456 |  |  | +2.0c | yes | L |
 | Dec 31 5:20AM | NCAAB | West Georgia vs Lipscomb | moneyline: Lipscomb | kalshi | $35k | -223 |  |  | -3.0c |  | W |
-| Dec 31 5:20AM | NCAAB | Utah Tech vs Idaho | moneyline: Idaho | kalshi | $26k | -245 |  |  | -2.0c |  | pending |
+| Dec 31 5:20AM | NCAAB | Utah Tech vs Idaho | moneyline: Idaho | kalshi | $26k | -245 |  |  | -2.0c |  | W |
 | Dec 31 5:20AM | NCAAB | North Florida vs Abilene Christian | moneyline: Abilene Christian | kalshi | $26k | -245 |  |  | +2.0c | yes | L |
 | Dec 31 5:20AM | NCAAB | Southern Utah vs Eastern Washington | moneyline: Eastern Washington | kalshi | $27k | -223 |  |  | +0.0c |  | W |
 | Dec 31 5:20AM | NCAAB | Northeastern vs Charleston | moneyline: Charleston | kalshi | $29k | -300 |  |  | -2.0c |  | W |
 | Dec 31 5:20AM | NCAAB | Florida Gulf Coast vs Central Arkansas | moneyline: Central Arkansas | kalshi | $41k | -285 |  |  | +0.0c |  | L |
 | Dec 31 5:10AM | NCAAB | South Alabama vs Marshall | moneyline: Marshall | kalshi | $38k | -376 |  |  | +0.0c |  | L |
-| Dec 31 5:10AM | NCAAB | UC Santa Barbara vs California Baptist | moneyline: UC Santa Barbara | kalshi | $29k | -426 |  |  | +1.0c |  | pending |
+| Dec 31 5:10AM | NCAAB | UC Santa Barbara vs California Baptist | moneyline: UC Santa Barbara | kalshi | $29k | -426 |  |  | +1.0c |  | W |
 | Dec 31 5:10AM | NCAAB | Cal State Bakersfield vs Utah Valley | moneyline: Utah Valley | kalshi | $26k | -233 |  |  | +0.0c |  | W |
 | Dec 31 2:30AM | NCAAB | UC Irvine vs Long Beach St. | moneyline: UC Irvine | kalshi | $26k | -456 |  |  | +0.0c | yes | W |
 | Dec 31 2:30AM | NCAAB | Tennessee St. vs Southern Indiana | moneyline: Tennessee St. | kalshi | $25k | -355 |  |  | +2.0c | yes | W |
