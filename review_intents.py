@@ -63,7 +63,7 @@ def _book_of(leg):
     return str(leg.get("actor") or "").rsplit(":", 1)[-1]
 
 
-def sweep(store, rows, exclude_cid=None, write=True, attempts=3):
+def sweep(store, rows, exclude_cid=None, write=True, attempts=None):
     """Add every unrepresented order row to a SEEDED ledger. Returns counts. Idempotent.
 
     `exclude_cid` is the attempt being judged right now: its own reservation is about to be made,
@@ -71,7 +71,12 @@ def sweep(store, rows, exclude_cid=None, write=True, attempts=3):
     import review_replay as RR
     cand, unreadable, _ = RR.backfill_candidates(rows or [])
     counts = {}
+    # Jan 1, 2027 (Celtics @ Jazz Under 225.5, refused and never bid): three attempts with no pause all landed inside one burst of
+    # bookkeeping commits. Same bounded, jittered wait as reserve(); every attempt re-reads the store and decides again.
+    attempts = R._CAS_ATTEMPTS if attempts is None else attempts
     for _attempt in range(max(1, int(attempts))):
+        if _attempt:
+            R._cas_pause(_attempt - 1)
         got = store.read()
         if not got or got[0] is None or got[1] is None:
             raise R.ExposureUnknown("reservation store unreadable - fail closed")

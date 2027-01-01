@@ -51,6 +51,18 @@ def seeded(legs=None):
 
 KEY = "NBA|DAL@DEN|side|UNDER"
 
+import review_intents as RI, review_replay as RR
+_c0 = RR.backfill_candidates
+RR.backfill_candidates = lambda rows: ([{"book": "novig", "order_id": "o1", "cid": "c1", "key": "NBA|X@Y|total|UNDER", "asked_stake": 100.0, "american": -110, "unit": 250.0}], [], None)
+sw = Store({"seeded": True, "legs": []}, lose=6)
+ok("Jan 1, 2027: the intent sweep outlasts a burst of 6 unrelated commits", RI.sweep(sw, [1])["added"] == 1 and len(SLEPT) == 6 and len(sw.state["legs"]) == 1)
+SLEPT.clear(); sw = Store({"seeded": True, "legs": []}, lose=999)
+try:
+    RI.sweep(sw, [1]); ok("a store that never settles still refuses", False)
+except R.ReservationRefused:
+    ok("a store that never settles still refuses, after a bounded number of tries", sw.writes == R._CAS_ATTEMPTS and not sw.state["legs"])
+RR.backfill_candidates = _c0
+
 
 def fresh(lose=0, legs=None):
     SLEPT.clear()

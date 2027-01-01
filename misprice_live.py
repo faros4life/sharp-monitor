@@ -701,7 +701,12 @@ def work(store, play, novig, screen, positions, notes, now, venue_ok=True):
         why = send_order(store, play, o, datetime.now(timezone.utc))
         if why:
             if not play["orders"]:
-                return refuse(store, play, why)
+                # Jan 1: the guard's record was busy. Nothing was reserved or sent, so the next run tries again, twice at most.
+                if "intent sweep failed (ReservationRefused)" in why and play.get("busy", 0) < 2:
+                    play["busy"] = play.get("busy", 0) + 1
+                    play["events"] = (play["events"] + [[iso(now), "guard record busy, nothing sent: trying again"]])[-60:]
+                    return
+                return refuse(store, play, "the safety record stayed busy" if "intent sweep failed (ReservationRefused)" in why else why)
             play["fails"] = play.get("fails", 0) + 1
             if play["fails"] >= 3:
                 close(play, "ended", f"The bid could not be put back up: {why}")

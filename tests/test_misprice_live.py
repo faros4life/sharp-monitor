@@ -205,6 +205,21 @@ rec = {"lead_bucket": "4-12h", "bet": "Under 220.5 (-111)", "pricing_venue": "no
        "start_utc": al()["start_utc"], "bot_lines": ["Size: x", "PLAY MANUAL - HARD ROCK has 220.5 (-110)"]}
 t = ee.push_text(rec); ok("bot on: the alert says wait, no manual line", "WAIT FOR THE BOT" in t and "PLAY MANUAL - HARD" not in t and "Do not bet it yet" in t, t)
 os.environ["EXEC_MISPRICE_LIVE"] = "off"; t = ee.push_text(rec); ok("bot off: the alert is what it was", "- PAPER" in t and "PLAY MANUAL - HARD" in t and t.endswith("the bot places nothing."), t)
+# Jan 1, 2027: the guard's record was busy for a moment (Celtics @ Jazz was refused for good)
+G0, BUSY = m.ex._unit_ledger_guard, {"n": 1}
+def _busy(*a, **k):
+    if BUSY["n"] > 0:
+        BUSY["n"] -= 1
+        raise RuntimeError("shared ledger: intent sweep failed (ReservationRefused) - refusing to submit against an incomplete ledger")
+    return G0(*a, **k)
+m.ex._unit_ledger_guard = _busy
+os.environ["EXEC_MISPRICE_LIVE"] = "on"; EDGE["v"] = .04; EDGE["fair"] = None; reset(); BOOK[220.5] = []; NOW = datetime.now(timezone.utc).replace(microsecond=0); run([al()])
+ok("record busy: nothing sent, nothing said, still trying", not SENT and not MSG and P()[0]["state"] == "waiting", (SENT, MSG, P()))
+later(2); run([]); ok("the next run sends the bid, once", len(SENT) == 1 and P()[0]["state"] == "bidding" and sum("BOT HAS IT" in x for x in MSG) == 1, (SENT, MSG))
+BUSY["n"] = 99; reset(); BOOK[220.5] = []; NOW = datetime.now(timezone.utc).replace(microsecond=0); run([al()]); later(2); run([]); ok("busy twice: still quiet", not SENT and not MSG)
+later(2); run([]); ok("busy three times: refused, he is told to play it, in plain words", not SENT and len(MSG) == 1 and "the safety record stayed busy" in MSG[0] and "PLAY MANUAL" in MSG[0] and P()[0]["state"] == "refused", MSG)
+BUSY["n"] = 0; later(2); run([]); ok("once refused it is never bet later: he may have it", not SENT and P()[0]["state"] == "refused")
+m.ex._unit_ledger_guard = G0
 # Dec 31 (Peter: "Ok fix it. Make sure a bid gets placed"): Jets @ Flames, Over 6 at -118, Novig lists 5.5 only, 1.6% at 56.5%
 EDGE["v"] = .04; EDGE["fair"] = .5738; J = {"a": dict(al(), sport="NHL"), "mt": "total", "sd": "OVER"}
 ok("1.6% at 56.5% bids 56.0%, 2% or more bids the alert price, BM1 keeps its own rule", m.worth(J, 5.5, .565, None) == .56 and m.worth(J, 5.5, .56, None) == .56 and m.worth({**J, "a": dict(J["a"], src="BM1")}, 5.5, .565, None) == .565)
