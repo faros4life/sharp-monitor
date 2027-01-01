@@ -72,6 +72,28 @@ def game_key(a):
     return f"{a.get('sport')}|{' '.join(sorted(lm.toks(a.get('game') or '', a.get('sport'))))}|{st.date() if st else ''}"
 
 
+def nba_reversals(alerts):
+    """Jan 1, 2027 (Peter: "Ok let me know"): NBA REVERSAL, paper only. NBA game totals with both pricing flags; when a fixture's SECOND
+    alert is the other side of its first, bet against that second alert: same number, at its recorded fade price after fees.
+    Yields (the second alert, the faded bet written as an alert). One per fixture. Nothing here bets or messages him."""
+    games = {}
+    for a in sorted((a for a in alerts if isinstance(a, dict)), key=lambda a: str(a.get("alert_utc") or "")):
+        side = str(a.get("bet") or "").split(" ")[0].lower()
+        if (a.get("sport") == "NBA" and a.get("kind") == "tot" and a.get("pricing_bettable") is True and a.get("executable_book") is True
+                and side in ("over", "under") and str(a.get("alert_utc") or "") < str(a.get("start_utc") or "")):
+            games.setdefault((a.get("game"), a["start_utc"]), []).append((side, a))
+    for v in games.values():
+        if len(v) < 2 or v[0][0] == v[1][0]:
+            continue
+        side, a = v[1]
+        if a.get("fade_price_after_fee") is None or a.get("fade_price") is None or a.get("fade_point") is None:
+            continue
+        other = "Under" if side == "over" else "Over"
+        yield a, dict(a, bet=f"{other} {float(a['fade_point']):g} ({a['fade_price']:+.0f})", price=a["fade_price"], book_key=a.get("fade_book"),
+                      price_after_fee=a["fade_price_after_fee"], edge_pct=None, sent_to_phone=False, fades=a["bet"],
+                      result={"W": "L", "L": "W", "P": "P"}.get(a.get("result")))
+
+
 def select(alerts, now, store):
     """New qualifying signals: [(series, alert, governing)] in alert order."""
     seen_games = {r["game_key"] for r in store.values() if r.get("series") == "CBB KALSHI UNDERDOGS"}
@@ -96,6 +118,10 @@ def select(alerts, now, store):
                 gov = not earlier and gk not in seen_games
                 seen_games.add(gk)
             out.append((series, a, gov, k))
+    for a, bet in nba_reversals(alerts):
+        t, st, k = ts(a["alert_utc"]), ts(a["start_utc"]), f"NBA REVERSAL|{a['alert_utc']}|{a['game']}|{bet['bet']}"
+        if st > now and t >= now - timedelta(hours=LOOKBACK_H) and k not in store:
+            out.append(("NBA REVERSAL", bet, True, k))
     return out
 
 
@@ -212,6 +238,7 @@ def record(series, a, gov, now, books):
             "alert_price": a.get("price"), "alert_price_after_fee": a.get("price_after_fee"), "edge_pct": a.get("edge_pct"),
             "quote_age_s": a.get("book_quote_age_s"), "sent_to_phone": bool(a.get("sent_to_phone")),
             **evidence(a, books), "result": None, "price_basis": "after-fee",
+            **({"fades": a["fades"]} if a.get("fades") else {}),
             **({"late_captured": True} if str(a["alert_utc"]) in LATE_CAPTURE else {})}
 
 
@@ -484,7 +511,9 @@ def grade(store, alerts):
     n = 0
     for r in store.values():
         if r.get("result") is None:
-            res = by.get((r["alert_utc"], r["game"], r["bet"]))
+            res = by.get((r["alert_utc"], r["game"], r.get("fades") or r["bet"]))
+            if r.get("fades"):
+                res = {"W": "L", "L": "W", "P": "P"}.get(res)
             if res in ("W", "L", "P"):
                 r["result"] = res
                 n += 1

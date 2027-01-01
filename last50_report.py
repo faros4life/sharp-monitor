@@ -278,6 +278,14 @@ def steam_class_rows(strategy):
 POLL30_FROM = "2026-12-24T18:09:00Z"      # Dec 24 (Peter: "DO IT WE HAVE THE CREDITS"): the feed went from 60- to 30-second checks
 
 
+def nba_reversal_rows():
+    """Jan 1, 2027: exec_evidence.nba_reversals over every sharp alert on file, graded at the recorded fade price after fees."""
+    import exec_evidence as ee
+    return [{"ts": str(b["alert_utc"]), "key": f"{b['game']}|{b['start_utc']}", "game": b.get("game"), "am": b["price_after_fee"], "res": b["result"],
+             "lg": "NBA", "kind": "tot", "book": b.get("book_key"), "clv": None, "bet": b["bet"], "lead_min": _lead_min(b.get("alert_utc"), b.get("start_utc"))}
+            for _, b in ee.nba_reversals(sharp_alerts()) if b["result"]]
+
+
 def college_over_rows():
     """Jan 1, 2027: exec_evidence's COLLEGE OVERS rule over every sharp alert on file, first qualifying alert per game."""
     import exec_evidence as ee
@@ -1346,6 +1354,8 @@ def main():
         (24, "ML_STAY (reg 24)", paper_certified(lane_rows("ml_stay")), "price is the logged probability"),
         (18, "EXCHANGE MISPRICE (reg 18)", paper_certified(misprice_rows()), "SENT, exchange-priced, edge >= +2% vs Pinnacle fair, from 3 Nov"),
         *([] if os.environ.get("ROTATION_EXPORT") else [
+            (None, "NBA REVERSAL (paper)", nba_reversal_rows(),
+             "second NBA total alert opposes the first: bet against the second; found Jan 1 in past data - only the forward record counts"),
             (None, "COLLEGE OVERS (phone alert)", college_over_rows(),
              "college Overs at Hard Rock priced better than Pinnacle's fair; found Jan 1 in past data - only the forward record counts"),
             (None, "LATE UNDER (phone alert)", late_under_rows(),
