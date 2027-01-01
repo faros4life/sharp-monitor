@@ -303,22 +303,26 @@ def telegram_only(text):
 LATE_UNDER_FROM = "2026-12-24T13:46:17Z"
 
 
-def hr_now(a, path="odds_screen.json"):
-    """Hard Rock's Under on the newest odds screen: {"line", "price", "read_utc"}, or None when it is not shown."""
+# Jan 1, 2027 (Peter: "Do it name it college overs"): the LATE UNDER layout for college basketball Overs. His hands only.
+COLLEGE_OVER_FROM = "2027-01-01T14:44:00Z"
+
+
+def hr_now(a, path="odds_screen.json", side="Under"):
+    """Hard Rock's Under (or Over) on the newest odds screen: {"line", "price", "read_utc"}, or None when it is not shown."""
     try:
         s = json.load(open(path))
         for g in s.get("games") or []:
             if f"{g.get('away')} @ {g.get('home')}" == a.get("game") and str(g.get("start"))[:10] == str(a.get("start_utc"))[:10]:
-                q = (((g.get("books") or {}).get("hardrockbet") or {}).get("t") or {}).get("Under")
+                q = (((g.get("books") or {}).get("hardrockbet") or {}).get("t") or {}).get(side)
                 return {"line": float(q[0]), "price": float(q[1]), "read_utc": s.get("updated_utc")} if q else None
     except Exception:
         pass
     return None
 
 
-def late_under_text(a, edge, odds, h="read"):
+def late_under_text(a, edge, odds, h="read", name="LATE UNDER - PLAY MANUAL", side="Under"):
     """Dec 24 (Peter: "yes"): the MISPRICE layout - the bet, the price to take, Pinnacle's fair, is it still there."""
-    h = hr_now(a) if h == "read" else h
+    h = hr_now(a, side=side) if h == "read" else h
     play = a["bet"].split(" (")[0]
     m = re.search(r"[\d.]+", play)
     line = float(m.group()) if m else None
@@ -328,17 +332,17 @@ def late_under_text(a, edge, odds, h="read"):
         now_s = "Hard Rock now: not on the screen - check before betting"
     else:
         rd = ts(h.get("read_utc"))
-        there = h["line"] > line or (h["line"] == line and _dec(h["price"]) >= _dec(odds) - PRICE_TOL)
-        now_s = (f"Hard Rock now: Under {h['line']:g} ({h['price']:+.0f})" + (f" at {rd.astimezone(lm.ET):%-I:%M %p}" if rd else "")
+        there = (h["line"] > line if side == "Under" else h["line"] < line) or (h["line"] == line and _dec(h["price"]) >= _dec(odds) - PRICE_TOL)
+        now_s = (f"Hard Rock now: {side} {h['line']:g} ({h['price']:+.0f})" + (f" at {rd.astimezone(lm.ET):%-I:%M %p}" if rd else "")
                  + (" - check it, these can go in minutes" if there else " - MOVED, skip unless it comes back"))
     at, st = ts(a["alert_utc"]), ts(a["start_utc"])
-    return (f"LATE UNDER - PAPER\n"
+    return (f"{name}\n"
             f"Bet: {play} at Hard Rock\n"
             f"Take it at {odds:+.0f} or better - don't chase worse\n"
             f"Pinnacle fair: {fair_am:+d} ({100 * fair:.1f}%) -> edge {edge:+.1f}%\n"
             f"{now_s}\n"
             f"{a['game']} ({a.get('sport') or '?'}) - {st.astimezone(lm.ET):%a %-I:%M %p ET}, {(st - at).total_seconds() / 3600:.1f}h out\n"
-            f"Manual only - the bot places nothing.")
+            f"You put this one in - the bot places nothing.")
 
 
 def late_under_notes(alerts, now):
@@ -373,23 +377,79 @@ def late_under_plays(alerts, now):
         yield key, a, edge, odds
 
 
+def college_over(a):
+    """(edge, odds) when this alert is a COLLEGE OVERS play: NCAAB game total, Over, priced at Hard Rock better than Pinnacle's
+    fair, before the start; else None. last50_report.college_over_rows grades with this same test."""
+    import math
+    if (a.get("kind") != "tot" or a.get("sport") != "NCAAB" or not a.get("game") or a.get("book_key") != "hardrockbet"
+            or a.get("pricing_bettable") is False or not str(a.get("bet") or "").lower().startswith("over ")
+            or not str(a.get("alert_utc") or "") < str(a.get("start_utc") or "")):
+        return None
+    try:
+        edge, odds = float(a["edge_pct"]), float(a["price_after_fee"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    return (edge, odds) if math.isfinite(edge) and edge > 0 and math.isfinite(odds) and abs(odds) >= 100 else None
+
+
+def college_over_plays(alerts, now):
+    """The first COLLEGE OVERS alert of each game, when it is new enough to send."""
+    seen = set()
+    for a in sorted((x for x in alerts if isinstance(x, dict)), key=lambda x: str(x.get("alert_utc") or "")):
+        q, at, start = college_over(a), ts(a.get("alert_utc")), ts(a.get("start_utc"))
+        if not q or not at or not start or at > now:
+            continue
+        key = f"{a['game']}|{str(a['start_utc'])[:10]}|tot"
+        if key in seen:
+            continue
+        seen.add(key)
+        if at < ts(COLLEGE_OVER_FROM) or now >= start or (now - at).total_seconds() > PUSH_MAX_LAG_S or a.get("result"):
+            continue
+        yield key, a, *q
+
+
 def notify_late_unders(alerts, now, store, registry):
+    return notify_manual(store, registry, "LATE UNDER", "late_under_telegram",
+                         {k: (a, late_under_text(a, e, o)) for k, a, e, o in late_under_plays(alerts, now)})
+
+
+def notify_college_overs(alerts, now, store, registry):
+    """Never the other side of a LATE UNDER already sent on the same game."""
+    under = store.get("late_under_telegram") or {}
+    return notify_manual(store, registry, "COLLEGE OVERS", "college_over_telegram",
+                         {k: (a, late_under_text(a, e, o, name="COLLEGE OVERS - PLAY MANUAL", side="Over"))
+                          for k, a, e, o in college_over_plays(alerts, now) if k not in under})
+
+
+def manual_note(note, a):
+    """The finished message. PLAY MANUAL = something to bet now: the best value on any book, or Hard Rock's own alert price still
+    up (the price these records are built on). Neither = NO PLAY, so the headline never asks for a bet that is gone."""
     import best_line
-    notes = {k: (a, late_under_text(a, e, o)) for k, a, e, o in late_under_plays(alerts, now)}
-    sent = store.setdefault("late_under_telegram", {})
+    full = best_line.add(note, a)
+    if "BEST CHOICE: PASS" not in full and "BEST CHOICE: no book" not in full:
+        return full.replace("PLAY MANUAL", "NO PLAY, THE PRICE IS GONE", 1) if "BEST CHOICE" not in full and " - MOVED" in full else full
+    if " - MOVED" in full or "not on the screen" in full:
+        return full.replace("PLAY MANUAL", "NO PLAY, THE PRICE IS GONE", 1)
+    head, _, rest = note.partition("\n")
+    return f"{head}\nBEST CHOICE: {a['bet'].split(' (')[0]} on Hard Rock\n\n{rest}"
+
+
+def notify_manual(store, registry, label, field, notes):
+    now = datetime.now(timezone.utc)
+    sent = store.setdefault(field, {})
     ok = True
     for key, (a, note) in notes.items():
         if key in sent:
             continue
         # Reserve before sending so retries cannot replay a notification.
         sent[key] = {"at": now.isoformat(), "delivered": None}
-        if not registry.put_json(OUT, store, message="reserve LATE UNDER paper notice"):
+        if not registry.put_json(OUT, store, message=f"reserve {label} notice"):
             del sent[key]
             return False
-        sent[key]["delivered"] = telegram_only(best_line.add(note, a))   # Dec 31 (Peter): the best value to take, first
-        print("LATE UNDER Telegram:", "sent" if sent[key]["delivered"] else "delivery failed")
+        sent[key]["delivered"] = telegram_only(manual_note(note, a))   # Dec 31 (Peter): the best value to take, first
+        print(f"{label} Telegram:", "sent" if sent[key]["delivered"] else "delivery failed")
         ok = ok and sent[key]["delivered"]
-    print(f"LATE UNDER Telegram enabled: {len(notes)} recent qualifying fixture(s)")
+    print(f"{label} Telegram enabled: {len(notes)} recent qualifying fixture(s)")
     return ok
 
 
@@ -448,6 +508,7 @@ def main():
         store = {}
     recs = store.setdefault("records", {})
     late_ok = notify_late_unders(alerts, now, store, registry)
+    late_ok = notify_college_overs(alerts, now, store, registry) and late_ok
     todo = select(alerts, now, recs)
     novig = None
     if todo:
@@ -497,6 +558,18 @@ def main():
     return 0 if ok and late_ok else 1
 
 
+def test_college_over():
+    """One labelled TEST message through the real COLLEGE OVERS text and sender. Records nothing."""
+    n = ts(COLLEGE_OVER_FROM) + timedelta(hours=1)
+    a = {"kind": "tot", "game": "TEST Away @ TEST Home", "sport": "NCAAB", "pricing_bettable": True, "book_key": "hardrockbet",
+         "alert_utc": n.strftime("%Y-%m-%dT%H:%M:%SZ"), "start_utc": (n + timedelta(hours=5)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+         "bet": "Over 148 (-110)", "price_after_fee": -110, "edge_pct": 2.0}
+    v = [late_under_text(x, e, o, name="COLLEGE OVERS - PLAY MANUAL", side="Over") for _, x, e, o in college_over_plays([a], n)]
+    ok = len(v) == 1 and telegram_only("TEST ONLY - NOT A REAL GAME, NOT A BET\n\n" + v[0])
+    print("COLLEGE OVERS test message " + ("delivered" if ok else "NOT DELIVERED"))
+    return 0 if ok else 1
+
+
 def test_late_under():
     """One labelled TEST message through the real LATE UNDER text and sender. Records nothing."""
     n = ts(LATE_UNDER_FROM) + timedelta(hours=1)
@@ -510,6 +583,8 @@ def test_late_under():
 
 
 if __name__ == "__main__":
+    if "--test-college-over" in sys.argv:
+        sys.exit(test_college_over())
     if "--test-late-under" in sys.argv:
         sys.exit(test_late_under())
     sys.exit(main())

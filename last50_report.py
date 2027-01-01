@@ -278,6 +278,22 @@ def steam_class_rows(strategy):
 POLL30_FROM = "2026-12-24T18:09:00Z"      # Dec 24 (Peter: "DO IT WE HAVE THE CREDITS"): the feed went from 60- to 30-second checks
 
 
+def college_over_rows():
+    """Jan 1, 2027: exec_evidence's COLLEGE OVERS rule over every sharp alert on file, first qualifying alert per game."""
+    import exec_evidence as ee
+    import steam_paper as sp
+    seen, out = set(), []
+    for x in sorted(sharp_alerts(), key=lambda a: str(a.get("alert_utc") or "")):
+        q = ee.college_over(x)
+        if not q or sp.gm_key(x) in seen:
+            continue
+        seen.add(sp.gm_key(x))
+        if x.get("result") in ("W", "L", "P"):
+            out.append({"ts": str(x["alert_utc"]), "key": sp.gm_key(x), "game": x.get("game"), "am": q[1], "res": x["result"], "lg": "NCAAB",
+                        "kind": "tot", "book": "hardrockbet", "clv": None, "bet": x.get("bet"), "lead_min": _lead_min(x.get("alert_utc"), x.get("start_utc"))})
+    return out
+
+
 def late_under_rows():
     """Dec 24: exec_evidence's LATE UNDER rule over every sharp alert on file (first signal per game + total, Hard Rock Under,
     edge > 0 vs Pinnacle fair, both pricing flags, pregame)."""
@@ -1330,6 +1346,8 @@ def main():
         (24, "ML_STAY (reg 24)", paper_certified(lane_rows("ml_stay")), "price is the logged probability"),
         (18, "EXCHANGE MISPRICE (reg 18)", paper_certified(misprice_rows()), "SENT, exchange-priced, edge >= +2% vs Pinnacle fair, from 3 Nov"),
         *([] if os.environ.get("ROTATION_EXPORT") else [
+            (None, "COLLEGE OVERS (phone alert)", college_over_rows(),
+             "college Overs at Hard Rock priced better than Pinnacle's fair; found Jan 1 in past data - only the forward record counts"),
             (None, "LATE UNDER (phone alert)", late_under_rows(),
              "Hard Rock Unders priced better than Pinnacle's fair; filter found Dec 24 in past data - only the forward record counts"),
             (None, "MISPRICE 4-12H (phone alert)", paper_certified([r for r in misprice_rows() if r["lead_min"] is not None
