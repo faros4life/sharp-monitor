@@ -1,16 +1,16 @@
 # Liquidity alerts (paper)
 
-Updated Fri Jan 1, 3:55 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 17.
+Updated Fri Jan 1, 4:00 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 16.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 922-480 (-16.20u flat) | rule met: 256-127
+**Record:** 922-481 (-17.20u flat) | rule met: 256-127
 
-**Fade (paper, betting against the print):** 480-922 (-3.22u flat, after fees)
+**Fade (paper, betting against the print):** 481-922 (-2.29u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Jan 1 1:50PM | NCAAB | UNC Asheville vs USC Upstate | moneyline: UNC Asheville | kalshi | $32k | -100 |  | ✅ | +0.0c |  | pending |
+| Jan 1 1:50PM | NCAAB | UNC Asheville vs USC Upstate | moneyline: UNC Asheville | kalshi | $32k | -100 |  | ✅ | +0.0c |  | L |
 | Jan 1 1:40PM | NCAAB | Merrimack at Manhattan | moneyline: Merrimack | prophetx | $38k | -184 | ✅ kalshi,novig |  | +0.2c |  | pending |
 | Jan 1 1:40PM | NCAAB | Saint Peter's vs Quinnipiac: Spread | spread: Quinnipiac wins by over 3.5 points | kalshi | $35k | -113 |  |  | +1.0c |  | pending |
 | Jan 1 1:40PM | NCAAB | Saint Peter's vs Quinnipiac | moneyline: Quinnipiac | kalshi | $47k | -170 | ✅ novig,prophetx |  | +1.0c |  | pending |
