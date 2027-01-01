@@ -1,6 +1,51 @@
 {
  "moves": [
   {
+   "alerted_utc": "2027-01-01T02:20:28Z",
+   "bar": false,
+   "best_price": 0.4874,
+   "best_price_book": "kalshi",
+   "book": "kalshi",
+   "close_price": 0.47,
+   "clv_cents": 0.0,
+   "date": "2027-01-01",
+   "dir": "RAISE",
+   "ex_stats": {
+    "open_interest_fp": 150.98,
+    "volume_24h_fp": 150.98,
+    "volume_fp": 150.98
+   },
+   "first_play": false,
+   "game": "Drake vs Murray St.: Spread",
+   "key": "kalshi|{\"kalshi_side\": \"no\", \"market_ticker\": \"KXNCAAMBSPREAD-27JAN01DRKEMURR-MURR16\"}",
+   "lead_min": 1120,
+   "league": "NCAAB",
+   "league_x": 0.76,
+   "line": 15.5,
+   "market": "spread",
+   "normal_4h": 6416,
+   "now": 14318,
+   "other_side_now": 10225,
+   "paper_only": true,
+   "price": 0.47,
+   "price_american": 113,
+   "ref": {
+    "kalshi_side": "no",
+    "market_ticker": "KXNCAAMBSPREAD-27JAN01DRKEMURR-MURR16"
+   },
+   "result": null,
+   "side": "Drake",
+   "side_label": "NOT Murray St. wins by over 15.5 points",
+   "side_raw": 0,
+   "start_utc": "2027-01-01T21:00:00Z",
+   "teams": [
+    "Drake",
+    "Murray St."
+   ],
+   "units_flat": null,
+   "x": 2.23
+  },
+  {
    "alerted_utc": "2027-01-01T02:10:32Z",
    "bar": true,
    "best_price": 0.5075,
@@ -50,11 +95,15 @@
    "best_price": 0.5724,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.565,
-   "clv_cents": 0.0,
+   "close_price": 0.56,
+   "clv_cents": -0.5,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
+    "openInterest": 98849.0,
+    "volume": 98849.0
+   },
+   "ex_stats_close": {
     "openInterest": 98849.0,
     "volume": 98849.0
    },
@@ -94,11 +143,15 @@
    "best_price": 0.6072,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.6,
-   "clv_cents": 0.0,
+   "close_price": 0.59,
+   "clv_cents": -1.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
+    "openInterest": 0.0,
+    "volume": 0.0
+   },
+   "ex_stats_close": {
     "openInterest": 0.0,
     "volume": 0.0
    },
@@ -138,11 +191,15 @@
    "best_price": 0.5275,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.52,
-   "clv_cents": 0.0,
+   "close_price": 0.525,
+   "clv_cents": 0.5,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
+    "openInterest": 147653.0,
+    "volume": 151392.0
+   },
+   "ex_stats_close": {
     "openInterest": 147653.0,
     "volume": 151392.0
    },
@@ -190,6 +247,10 @@
     "openInterest": 13000.0,
     "volume": 13000.0
    },
+   "ex_stats_close": {
+    "openInterest": 13000.0,
+    "volume": 13000.0
+   },
    "first_play": true,
    "game": "UNC Asheville @ South Carolina Upstate",
    "key": "novig|{\"market_id\": \"01a2c345-c51a-7372-91d5-94206fb60389\", \"outcome_id\": \"01a2c345-c51a-7372-91d5-943d21ce52a9\"}",
@@ -226,8 +287,8 @@
    "best_price": 0.5112,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.505,
-   "clv_cents": 0.0,
+   "close_price": 0.5074,
+   "clv_cents": 0.2,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -244,6 +305,8 @@
    "other_side_now": 582,
    "paper_only": true,
    "price": 0.505,
+   "price_after_15m": 0.5136,
+   "price_after_15m_book": "prophetx",
    "price_american": -102,
    "ref": {
     "line": 17.5,
@@ -256,6 +319,7 @@
    "side_label": "Murray State -17.5 (-17.5)",
    "side_raw": 1,
    "start_utc": "2027-01-01T21:00:00Z",
+   "still_actionable": false,
    "teams": [
     "Drake",
     "Murray State"
@@ -269,13 +333,17 @@
    "best_price": 0.5012,
    "best_price_book": "prophetx",
    "book": "novig",
-   "close_price": 0.505,
-   "clv_cents": 0.0,
+   "close_price": 0.53,
+   "clv_cents": 2.5,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
     "openInterest": 0.0,
     "volume": 0.0
+   },
+   "ex_stats_close": {
+    "openInterest": 542.0,
+    "volume": 542.0
    },
    "first_play": true,
    "game": "Fairfield @ Rider",
@@ -290,6 +358,8 @@
    "other_side_now": 287,
    "paper_only": true,
    "price": 0.505,
+   "price_after_15m": 0.5375,
+   "price_after_15m_book": "novig",
    "price_american": -102,
    "ref": {
     "market_id": "01a2cd6d-abf5-79d2-81ca-1b16c7870df2",
@@ -300,6 +370,7 @@
    "side_label": "Over 139.5 (139.5)",
    "side_raw": "OVER",
    "start_utc": "2027-01-02T00:00:00Z",
+   "still_actionable": false,
    "teams": [
     "Fairfield",
     "Rider"
@@ -313,8 +384,8 @@
    "best_price": 0.5824,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5633,
-   "clv_cents": -1.3,
+   "close_price": 0.5614,
+   "clv_cents": -1.5,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -370,7 +441,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 846.7,
-    "volume_24h_fp": 825.26,
+    "volume_24h_fp": 870.26,
     "volume_fp": 870.26
    },
    "first_play": false,
@@ -602,9 +673,9 @@
     "volume_fp": 50.51
    },
    "ex_stats_close": {
-    "open_interest_fp": 58.51,
+    "open_interest_fp": 77.11,
     "volume_24h_fp": 75.21,
-    "volume_fp": 75.21
+    "volume_fp": 93.81
    },
    "first_play": true,
    "game": "Canisius vs Marist: Point Total",
@@ -737,8 +808,8 @@
    "best_price": 0.4975,
    "best_price_book": "kalshi",
    "book": "prophetx",
-   "close_price": 0.4854,
-   "clv_cents": -1.7,
+   "close_price": 0.4902,
+   "clv_cents": -1.2,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -783,8 +854,8 @@
    "best_price": 0.5375,
    "best_price_book": "kalshi",
    "book": "prophetx",
-   "close_price": 0.4926,
-   "clv_cents": -4.0,
+   "close_price": 0.4831,
+   "clv_cents": -5.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -829,8 +900,8 @@
    "best_price": 0.4874,
    "best_price_book": "kalshi",
    "book": "prophetx",
-   "close_price": 0.4926,
-   "clv_cents": 0.0,
+   "close_price": 0.4854,
+   "clv_cents": -0.7,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -875,8 +946,8 @@
    "best_price": 0.5772,
    "best_price_book": "kalshi",
    "book": "prophetx",
-   "close_price": 0.5652,
-   "clv_cents": -1.8,
+   "close_price": 0.5633,
+   "clv_cents": -2.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -1018,8 +1089,8 @@
    "best_price": 0.5075,
    "best_price_book": "kalshi",
    "book": "prophetx",
-   "close_price": 0.5305,
-   "clv_cents": 2.8,
+   "close_price": 0.5327,
+   "clv_cents": 3.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -1163,11 +1234,15 @@
    "best_price": 0.5225,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.515,
-   "clv_cents": 0.0,
+   "close_price": 0.51,
+   "clv_cents": -0.5,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
+    "openInterest": 0.0,
+    "volume": 0.0
+   },
+   "ex_stats_close": {
     "openInterest": 0.0,
     "volume": 0.0
    },
@@ -1184,6 +1259,8 @@
    "other_side_now": 101,
    "paper_only": true,
    "price": 0.515,
+   "price_after_15m": 0.5175,
+   "price_after_15m_book": "kalshi",
    "price_american": -106,
    "ref": {
     "market_id": "01a2cd85-435d-7250-8991-55e004272945",
@@ -1194,6 +1271,7 @@
    "side_label": "Over 144.5 (144.5)",
    "side_raw": "OVER",
    "start_utc": "2027-01-01T19:00:00Z",
+   "still_actionable": true,
    "teams": [
     "UNC Asheville",
     "South Carolina Upstate"
@@ -1406,8 +1484,8 @@
    "best_price": 0.5751,
    "best_price_book": "prophetx",
    "book": "prophetx",
-   "close_price": 0.5595,
-   "clv_cents": -0.9,
+   "close_price": 0.5575,
+   "clv_cents": -1.1,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -1651,8 +1729,8 @@
    "best_price": 0.5075,
    "best_price_book": "kalshi",
    "book": "prophetx",
-   "close_price": 0.4854,
-   "clv_cents": -1.7,
+   "close_price": 0.4902,
+   "clv_cents": -1.2,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": null,
@@ -1745,8 +1823,8 @@
    "best_price": 0.5411,
    "best_price_book": "prophetx",
    "book": "kalshi",
-   "close_price": 0.52,
-   "clv_cents": -3.0,
+   "close_price": 0.51,
+   "clv_cents": -4.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -1756,7 +1834,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 846.7,
-    "volume_24h_fp": 825.26,
+    "volume_24h_fp": 870.26,
     "volume_fp": 870.26
    },
    "first_play": true,
@@ -1809,7 +1887,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 427.65,
-    "volume_24h_fp": 83.0,
+    "volume_24h_fp": 427.65,
     "volume_fp": 427.65
    },
    "first_play": false,
@@ -2424,9 +2502,9 @@
     "volume_fp": 130.25
    },
    "ex_stats_close": {
-    "open_interest_fp": 529.9200000000001,
+    "open_interest_fp": 532.9200000000001,
     "volume_24h_fp": 529.9200000000001,
-    "volume_fp": 529.9200000000001
+    "volume_fp": 532.9200000000001
    },
    "first_play": true,
    "game": "Parry vs Raducanu",
@@ -2557,8 +2635,8 @@
    "best_price": 0.5375,
    "best_price_book": "kalshi",
    "book": "prophetx",
-   "close_price": 0.4926,
-   "clv_cents": -4.2,
+   "close_price": 0.4831,
+   "clv_cents": -5.2,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": null,
@@ -2699,9 +2777,9 @@
     "volume_fp": 76.87
    },
    "ex_stats_close": {
-    "open_interest_fp": 529.9200000000001,
+    "open_interest_fp": 532.9200000000001,
     "volume_24h_fp": 529.9200000000001,
-    "volume_fp": 529.9200000000001
+    "volume_fp": 532.9200000000001
    },
    "first_play": true,
    "game": "Parry vs Raducanu",
@@ -3183,9 +3261,9 @@
     "volume_fp": 731.24
    },
    "ex_stats_close": {
-    "open_interest_fp": 1057.81,
+    "open_interest_fp": 1059.96,
     "volume_24h_fp": 1068.26,
-    "volume_fp": 1068.26
+    "volume_fp": 1070.4099999999999
    },
    "first_play": true,
    "game": "Wan vs Yaneva",
@@ -3226,8 +3304,8 @@
    "best_price": 0.5225,
    "best_price_book": "novig",
    "book": "prophetx",
-   "close_price": 0.5868,
-   "clv_cents": 5.6,
+   "close_price": 0.5833,
+   "clv_cents": 5.3,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -3410,8 +3488,8 @@
    "best_price": 0.4774,
    "best_price_book": "kalshi",
    "book": "prophetx",
-   "close_price": 0.463,
-   "clv_cents": -2.0,
+   "close_price": 0.4854,
+   "clv_cents": 0.2,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": null,
@@ -3757,8 +3835,8 @@
    "best_price": 0.4975,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.48,
-   "clv_cents": -2.0,
+   "close_price": 0.47,
+   "clv_cents": -3.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -3808,8 +3886,8 @@
    "best_price": 0.5474,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.54,
-   "clv_cents": -1.0,
+   "close_price": 0.555,
+   "clv_cents": 0.5,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -4172,8 +4250,8 @@
    "best_price": 0.2048,
    "best_price_book": "novig",
    "book": "novig",
-   "close_price": 0.2,
-   "clv_cents": 0.0,
+   "close_price": 0.205,
+   "clv_cents": 0.5,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": {
@@ -4284,9 +4362,9 @@
     "volume_fp": 25.88
    },
    "ex_stats_close": {
-    "open_interest_fp": 529.9200000000001,
+    "open_interest_fp": 532.9200000000001,
     "volume_24h_fp": 529.9200000000001,
-    "volume_fp": 529.9200000000001
+    "volume_fp": 532.9200000000001
    },
    "first_play": true,
    "game": "Parry vs Raducanu",
@@ -4486,9 +4564,9 @@
     "volume_fp": 210.81
    },
    "ex_stats_close": {
-    "open_interest_fp": 1054.1999999999998,
+    "open_interest_fp": 1077.6999999999998,
     "volume_24h_fp": 1063.23,
-    "volume_fp": 1063.23
+    "volume_fp": 1086.73
    },
    "first_play": true,
    "game": "Cobolli vs Rune",
@@ -4529,6 +4607,7 @@
    "best_price": 0.382,
    "best_price_book": "novig",
    "book": "novig",
+   "close_frozen": true,
    "close_price": 0.375,
    "clv_cents": 0.0,
    "date": "2026-12-31",
@@ -5646,7 +5725,7 @@
     "outcome_id": "01a2c96b-b3d8-7c51-b0df-dc987738eb29"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "UNDER",
    "side_label": "Under 142.5 (142.5)",
    "side_raw": "UNDER",
@@ -5698,7 +5777,7 @@
     "outcome_id": "01a2c96b-b3d8-7c51-b0df-dc8edb575f5e"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "OVER",
    "side_label": "Over 142.5 (142.5)",
    "side_raw": "OVER",
@@ -6070,7 +6149,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "Butler",
    "side_label": "Butler",
    "side_raw": 1,
@@ -6564,6 +6643,7 @@
    "best_price": 0.3863,
    "best_price_book": "kalshi",
    "book": "novig",
+   "close_frozen": true,
    "close_price": 0.385,
    "clv_cents": 0.5,
    "date": "2026-12-31",
@@ -6927,6 +7007,7 @@
    "best_price": 0.315,
    "best_price_book": "novig",
    "book": "novig",
+   "close_frozen": true,
    "close_price": 0.31,
    "clv_cents": -0.5,
    "date": "2026-12-31",
@@ -7011,7 +7092,7 @@
     "outcome_id": "01a2cc40-66d8-71e0-ab25-f6eb1650bc8d"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "Anastasia Zakharova 1st Qualifying Round",
    "side_label": "A. Zakharova",
    "side_raw": 1,
@@ -7956,8 +8037,8 @@
    "best_price": 0.5075,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.48,
-   "clv_cents": -4.0,
+   "close_price": 0.47,
+   "clv_cents": -5.0,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": {
@@ -8577,6 +8658,7 @@
    "best_price": 0.64,
    "best_price_book": "novig",
    "book": "novig",
+   "close_frozen": true,
    "close_price": 0.625,
    "clv_cents": -1.5,
    "date": "2026-12-31",
@@ -9033,6 +9115,7 @@
    "best_price": 0.655,
    "best_price_book": "novig",
    "book": "novig",
+   "close_frozen": true,
    "close_price": 0.63,
    "clv_cents": -2.5,
    "date": "2026-12-31",
@@ -9084,6 +9167,7 @@
    "best_price": 0.71,
    "best_price_book": "novig",
    "book": "novig",
+   "close_frozen": true,
    "close_price": 0.695,
    "clv_cents": -1.5,
    "date": "2026-12-31",
@@ -9324,7 +9408,7 @@
     "outcome_id": "01a2cc24-91e0-7392-82bd-de3c1a1d47f1"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "Kayla Day",
    "side_label": "K. Day",
    "side_raw": 0,
@@ -9538,7 +9622,7 @@
     "outcome_id": "01a2cc24-9270-7452-b95d-4dc17dd39c77"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "Maddison Inglis",
    "side_label": "M. Inglis",
    "side_raw": 0,
@@ -9590,7 +9674,7 @@
     "outcome_id": "01a2cc24-9270-7452-b95d-4db81e9b983f"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "Aliaksandra Sasnovich 1st Qualifying Round",
    "side_label": "A. Sasnovich",
    "side_raw": 1,
@@ -9637,7 +9721,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "Connecticut",
    "side_label": "Connecticut -8.5 (-8.5)",
    "side_raw": 0,
@@ -12772,6 +12856,7 @@
    "best_price": 0.31,
    "best_price_book": "novig",
    "book": "kalshi",
+   "close_frozen": true,
    "close_price": 0.3,
    "clv_cents": 0.0,
    "date": "2026-12-31",
@@ -13391,6 +13476,7 @@
    "best_price": 0.3761,
    "best_price_book": "kalshi",
    "book": "kalshi",
+   "close_frozen": true,
    "close_price": 0.38,
    "clv_cents": 2.0,
    "date": "2026-12-31",
@@ -14820,6 +14906,7 @@
    "best_price": 0.36,
    "best_price_book": "novig",
    "book": "kalshi",
+   "close_frozen": true,
    "close_price": 0.37,
    "clv_cents": 0.0,
    "date": "2026-12-31",
@@ -15438,8 +15525,8 @@
    "best_price": 0.5574,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.54,
-   "clv_cents": -2.0,
+   "close_price": 0.555,
+   "clv_cents": -0.5,
    "date": "2027-01-01",
    "dir": "DROP",
    "ex_stats": {
@@ -16442,9 +16529,9 @@
     "volume_fp": 363.53999999999996
    },
    "ex_stats_close": {
-    "open_interest_fp": 1057.81,
+    "open_interest_fp": 1059.96,
     "volume_24h_fp": 1068.26,
-    "volume_fp": 1068.26
+    "volume_fp": 1070.4099999999999
    },
    "first_play": true,
    "game": "Wan vs Yaneva",
@@ -17725,7 +17812,7 @@
     "market_ticker": "KXWTAMATCH-26DEC31BURDAY-BUR"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "Burrage",
    "side_label": "Burrage",
    "side_raw": 0,
@@ -18946,7 +19033,7 @@
     "side": "0"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "Connecticut",
    "side_label": "Connecticut",
    "side_raw": 0,
@@ -20064,8 +20151,8 @@
    "best_price": 0.6855,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.71,
-   "clv_cents": 4.0,
+   "close_price": 0.7,
+   "clv_cents": 3.0,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -20074,9 +20161,9 @@
     "volume_fp": 1.54
    },
    "ex_stats_close": {
-    "open_interest_fp": 10951.29,
-    "volume_24h_fp": 3793.32,
-    "volume_fp": 11420.810000000001
+    "open_interest_fp": 16602.53,
+    "volume_24h_fp": 13466.720000000001,
+    "volume_fp": 17647.9
    },
    "first_play": true,
    "game": "Sobolieva vs Noha Akugue",
@@ -21089,8 +21176,8 @@
    "best_price": 0.6267,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.37,
-   "clv_cents": -24.0,
+   "close_price": 0.27,
+   "clv_cents": -34.0,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -21099,9 +21186,9 @@
     "volume_fp": 3.06
    },
    "ex_stats_close": {
-    "open_interest_fp": 9631.57,
-    "volume_24h_fp": 4432.26,
-    "volume_fp": 10855.48
+    "open_interest_fp": 25493.129999999997,
+    "volume_24h_fp": 16720.7,
+    "volume_fp": 35397.71
    },
    "first_play": true,
    "game": "Kudermetova vs Sramkova",
@@ -21260,9 +21347,9 @@
     "volume_fp": 2.92
    },
    "ex_stats_close": {
-    "open_interest_fp": 6771.450000000001,
-    "volume_24h_fp": 6813.6,
-    "volume_fp": 6817.46
+    "open_interest_fp": 6839.290000000001,
+    "volume_24h_fp": 6817.46,
+    "volume_fp": 6885.3
    },
    "first_play": true,
    "game": "Teichmann vs Kawa",
@@ -21313,9 +21400,9 @@
     "volume_fp": 7.62
    },
    "ex_stats_close": {
-    "open_interest_fp": 777.55,
-    "volume_24h_fp": 785.0,
-    "volume_fp": 835.0
+    "open_interest_fp": 810.4,
+    "volume_24h_fp": 835.0,
+    "volume_fp": 867.85
    },
    "first_play": true,
    "game": "Kokkinis vs Bronzetti",
@@ -21755,7 +21842,7 @@
     "outcome_id": "01a2bf31-ec80-7a81-bf4f-09dc311b8bb7"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "Butler",
    "side_label": "BUT",
    "side_raw": 1,
@@ -22201,8 +22288,8 @@
    "best_price": 0.2424,
    "best_price_book": "kalshi",
    "book": "novig",
-   "close_price": 0.2,
-   "clv_cents": -4.5,
+   "close_price": 0.205,
+   "clv_cents": -4.0,
    "date": "2027-01-01",
    "dir": "RAISE",
    "ex_stats": {
@@ -24048,7 +24135,7 @@
     "market_ticker": "KXNCAAMBTOTAL-26DEC31CONNBUT-144"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "UNDER",
    "side_label": "NOT Over 143.5 points",
    "side_raw": "UNDER",
@@ -25197,7 +25284,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 4609.5599999999995,
-    "volume_24h_fp": 4912.27,
+    "volume_24h_fp": 4887.07,
     "volume_fp": 5389.18
    },
    "first_play": true,
@@ -26146,9 +26233,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 595.09,
-    "volume_24h_fp": 1006.5999999999999,
-    "volume_fp": 1051.76
+    "open_interest_fp": 604.09,
+    "volume_24h_fp": 1051.76,
+    "volume_fp": 1060.76
    },
    "first_play": true,
    "game": "Timofeeva vs Kostovic",
@@ -26243,8 +26330,8 @@
    "best_price": 0.7147,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.77,
-   "clv_cents": 7.0,
+   "close_price": 0.66,
+   "clv_cents": -4.0,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -26253,9 +26340,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 195613.88,
-    "volume_24h_fp": 341069.13,
-    "volume_fp": 364150.48
+    "open_interest_fp": 198861.9,
+    "volume_24h_fp": 364346.79000000004,
+    "volume_fp": 440011.33999999997
    },
    "first_play": true,
    "game": "Burrage vs Day",
@@ -26519,7 +26606,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 4609.5599999999995,
-    "volume_24h_fp": 4912.27,
+    "volume_24h_fp": 4887.07,
     "volume_fp": 5389.18
    },
    "first_play": true,
@@ -26561,8 +26648,8 @@
    "best_price": 0.6168,
    "best_price_book": "kalshi",
    "book": "kalshi",
-   "close_price": 0.63,
-   "clv_cents": 3.0,
+   "close_price": 0.64,
+   "clv_cents": 4.0,
    "date": "2026-12-31",
    "dir": "RAISE",
    "ex_stats": {
@@ -26571,9 +26658,9 @@
     "volume_fp": 0.0
    },
    "ex_stats_close": {
-    "open_interest_fp": 3503.66,
-    "volume_24h_fp": 3713.54,
-    "volume_fp": 3732.54
+    "open_interest_fp": 7445.09,
+    "volume_24h_fp": 3732.54,
+    "volume_fp": 7673.969999999999
    },
    "first_play": true,
    "game": "Zhang vs Hunter",
@@ -26614,6 +26701,7 @@
    "best_price": 0.6069,
    "best_price_book": "kalshi",
    "book": "kalshi",
+   "close_frozen": true,
    "close_price": 0.88,
    "clv_cents": 29.0,
    "date": "2026-12-31",
@@ -31459,7 +31547,7 @@
     "market_ticker": "KXNCAAMBTOTAL-26DEC31CONNBUT-144"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "OVER",
    "side_label": "Over 143.5 points",
    "side_raw": "OVER",
@@ -32807,7 +32895,7 @@
     "market_ticker": "KXNCAAMBTOTAL-26DEC31CONNBUT-144"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "UNDER",
    "side_label": "NOT Over 143.5 points",
    "side_raw": "UNDER",
@@ -36974,7 +37062,7 @@
     "market_ticker": "KXNCAAMBGAME-26DEC31CONNBUT-CONN"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "UConn",
    "side_label": "UConn",
    "side_raw": 0,
@@ -37029,7 +37117,7 @@
     "market_ticker": "KXNCAAMBGAME-26DEC31CONNBUT-BUT"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "Butler",
    "side_label": "Butler",
    "side_raw": 1,
@@ -39933,7 +40021,7 @@
     "outcome_id": "01a2c852-cca3-7703-b3a2-367abf9a78c0"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "Connecticut",
    "side_label": "CONN -8.5 (8.5)",
    "side_raw": 0,
@@ -40453,7 +40541,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 4609.5599999999995,
-    "volume_24h_fp": 4912.27,
+    "volume_24h_fp": 4887.07,
     "volume_fp": 5389.18
    },
    "first_play": true,
@@ -40506,7 +40594,7 @@
    },
    "ex_stats_close": {
     "open_interest_fp": 4609.5599999999995,
-    "volume_24h_fp": 4912.27,
+    "volume_24h_fp": 4887.07,
     "volume_fp": 5389.18
    },
    "first_play": true,
@@ -44712,7 +44800,7 @@
     "outcome_id": "01a2c852-cca3-7703-b3a2-366c9d3dab25"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "Butler",
    "side_label": "BUT +8.5 (8.5)",
    "side_raw": 1,
@@ -46820,7 +46908,7 @@
     "outcome_id": "01a2bf31-ec80-7a81-bf4f-09dc311b8bb7"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "Butler",
    "side_label": "BUT",
    "side_raw": 1,
@@ -54073,7 +54161,7 @@
     "side": "1"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "Butler",
    "side_label": "Butler +8.5 (+8.5)",
    "side_raw": 1,
@@ -56246,7 +56334,7 @@
     "outcome_id": "01a2c852-cca3-7703-b3a2-367abf9a78c0"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "Connecticut",
    "side_label": "CONN -8.5 (8.5)",
    "side_raw": 0,
@@ -56298,7 +56386,7 @@
     "outcome_id": "01a2c852-cca3-7703-b3a2-366c9d3dab25"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "Butler",
    "side_label": "BUT +8.5 (8.5)",
    "side_raw": 1,
@@ -58906,7 +58994,7 @@
     "outcome_id": "01a2c88f-8038-75b2-829b-3fb79c2b5349"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "UNDER",
    "side_label": "Under 143.5 (143.5)",
    "side_raw": "UNDER",
@@ -58958,7 +59046,7 @@
     "outcome_id": "01a2c88f-8038-75b2-829b-3fa2498a9c32"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "OVER",
    "side_label": "Over 143.5 (143.5)",
    "side_raw": "OVER",
@@ -60422,7 +60510,7 @@
     "outcome_id": "01a2c863-4859-7023-adb3-81b5725f768e"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "UNDER",
    "side_label": "Under 144.5 (144.5)",
    "side_raw": "UNDER",
@@ -60474,7 +60562,7 @@
     "outcome_id": "01a2c863-4859-7023-adb3-81a1de9415b2"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "OVER",
    "side_label": "Over 144.5 (144.5)",
    "side_raw": "OVER",
@@ -72871,7 +72959,7 @@
     "outcome_id": "01a2bf31-ec80-7a81-bf4f-09e9ecd4a4b6"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "Connecticut",
    "side_label": "CONN (0)",
    "side_raw": 0,
@@ -87155,7 +87243,7 @@
     "outcome_id": "01a2bf31-ec80-7a81-bf4f-09e9ecd4a4b6"
    },
    "result": null,
-   "settle_tries": 2,
+   "settle_tries": 3,
    "side": "Connecticut",
    "side_label": "CONN (0)",
    "side_raw": 0,

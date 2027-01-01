@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Thu Dec 31, 9:10 PM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 15.
+Updated Thu Dec 31, 9:20 PM ET. This run: 1 new, 0 not confirmed, 2 pending. Open alerts: 16.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,8 +10,9 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Dec 31 8:40PM | TENNIS | Burrage vs Day | moneyline: Burrage | kalshi | $146k | -156 |  |  | -37.0c | yes | pending |
-| Dec 31 7:20PM | TENNIS | Burrage vs Day | moneyline: Day | kalshi | $147k | -567 |  |  | -8.0c |  | pending |
+| Dec 31 9:20PM | TENNIS | Kudermetova vs Sramkova | moneyline: Sramkova | kalshi | $77k | -285 |  |  | +0.0c |  | pending |
+| Dec 31 8:40PM | TENNIS | Burrage vs Day | moneyline: Burrage | kalshi | $146k | -156 |  |  | -26.0c | yes | pending |
+| Dec 31 7:20PM | TENNIS | Burrage vs Day | moneyline: Day | kalshi | $147k | -567 |  |  | -19.0c |  | pending |
 | Dec 31 5:20PM | NCAAB | Northern Colorado vs Montana | moneyline: Montana | kalshi | $40k | -203 | ✅ novig,prophetx |  | +0.0c | yes | W |
 | Dec 31 12:50PM | NCAAB | Marquette vs Creighton | moneyline: Creighton | kalshi | $30k | -133 | ✅ novig,prophetx | ✅ | -2.0c | yes | W |
 | Dec 31 9:30AM | NCAAB | Drexel @ William & Mary | moneyline: W&M | novig | $29k | -456 |  |  | +2.0c | yes | L |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 18 4:00PM | NCAAB | Northern Iowa @ Southern Illinois | moneyline: Southern Illinois (0) | novig | $27k | -317 | ✅ kalshi |  | +0.0c | yes | W |
 | Dec 18 4:00PM | NCAAB | Missouri @ Indiana | moneyline: IU (0) | novig | $34k | -388 | ✅ kalshi | ❌ | +0.5c | yes | W |
 | Dec 18 4:00PM | NCAAB | Colorado State @ Nevada | moneyline: NEV (0) | novig | $26k | -194 | ✅ kalshi,prophetx |  | +0.0c |  | W |
-| Dec 18 1:00PM | NCAAB | New Mexico vs UC Irvine | moneyline: New Mexico | kalshi | $26k | -186 |  |  | +0.0c | yes | L |
