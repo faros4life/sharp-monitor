@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Fri Jan 1, 7:09 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 56.
+Updated Fri Jan 1, 7:14 PM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 56.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -18,7 +18,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Jan 1 4:04PM | NBA | Dallas vs Houston | moneyline: Houston | kalshi | $100k | -567 |  | ❌ | +1.0c | yes | pending |
 | Jan 1 3:54PM | NCAAF | Texas @ Wake Forest | spread: WAKE +3.5 (3.5) | novig | $35k | -115 |  |  | +0.5c | yes | pending |
 | Jan 1 3:23PM | NHL | Minnesota vs Pittsburgh: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $49k | -104 | ✅ novig,prophetx |  | +1.0c | yes | pending |
-| Jan 1 2:41PM | NBA | Boston vs Utah: Spread | spread: Boston wins by over 7.5 points | kalshi | $60k | -108 | ✅ novig | ✅ | +3.0c |  | pending |
+| Jan 1 2:41PM | NBA | Boston vs Utah: Spread | spread: Boston wins by over 7.5 points | kalshi | $60k | -108 | ✅ novig | ✅ | +4.0c |  | pending |
 | Jan 1 2:41PM | NCAAF | BYU vs Georgia: Total Points | total: NOT Over 48.5 points | kalshi | $82k | +104 |  |  | +0.0c |  | pending |
 | Jan 1 2:20PM | NCAAF | Texas vs Wake Forest: Total Points | total: Over 49.5 points | kalshi | $28k | -104 |  | ✅ | +0.0c | yes | pending |
 | Jan 1 2:10PM | NHL | New Jersey vs Anaheim: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $42k | +127 |  |  | +1.0c |  | W |
