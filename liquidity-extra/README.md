@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Sat Jan 2, 2:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 32.
+Updated Sat Jan 2, 2:30 PM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 31.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 925-481 (-15.54u flat) | rule met: 259-127
+**Record:** 926-481 (-15.20u flat) | rule met: 260-127
 
-**Fade (paper, betting against the print):** 481-925 (-8.71u flat, after fees)
+**Fade (paper, betting against the print):** 481-926 (-9.71u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -19,10 +19,10 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Jan 2 5:30AM | NCAAB | South Alabama vs Appalachian St. | moneyline: Appalachian St. | kalshi | $27k | -233 |  |  | -1.0c |  | pending |
 | Jan 2 5:30AM | NCAAB | Troy vs James Madison | moneyline: James Madison | kalshi | $49k | -456 |  | ❌ | +0.0c | yes | pending |
 | Jan 2 5:30AM | NCAAB | Miami (FL) vs Pittsburgh | moneyline: Miami (FL) | kalshi | $48k | -213 |  |  | -1.0c |  | pending |
-| Jan 2 5:30AM | NCAAB | Seton Hall vs Xavier | moneyline: Xavier | kalshi | $53k | -300 | ✅ novig |  | +0.0c |  | pending |
+| Jan 2 5:30AM | NCAAB | Seton Hall vs Xavier | moneyline: Xavier | kalshi | $53k | -300 | ✅ novig |  | +0.0c |  | W |
 | Jan 2 5:30AM | NCAAB | Eastern Michigan vs Miami (OH) | moneyline: Miami | kalshi | $42k | -335 |  |  | +0.0c |  | pending |
 | Jan 2 5:30AM | NCAAB | Chattanooga vs The Citadel | moneyline: Chattanooga | kalshi | $34k | -257 |  |  | +0.0c |  | pending |
-| Jan 2 5:30AM | NCAAB | Ball St. vs UMass | moneyline: UMass | kalshi | $27k | -376 |  |  | -1.0c | yes | pending |
+| Jan 2 5:30AM | NCAAB | Ball St. vs UMass | moneyline: UMass | kalshi | $27k | -376 |  |  | -7.0c | yes | pending |
 | Jan 2 2:30AM | NCAAB | Clemson vs NC St. | moneyline: NC St. | kalshi | $27k | -335 | ✅ novig |  | +0.0c | yes | pending |
 | Jan 2 2:20AM | NCAAB | Utah @ UCF | moneyline: UCF | novig | $26k | -545 |  |  | -1.5c |  | pending |
 | Jan 2 2:20AM | NCAAB | Georgia @ Ole Miss | moneyline: MISS | novig | $29k | -426 | ✅ kalshi | ✅ | -1.5c | yes | pending |
