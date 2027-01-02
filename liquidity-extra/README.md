@@ -1,15 +1,17 @@
 # Liquidity alerts (paper)
 
-Updated Sat Jan 2, 4:50 PM ET. This run: 0 new, 0 not confirmed, 5 pending. Open alerts: 22.
+Updated Sat Jan 2, 5:00 PM ET. This run: 2 new, 2 not confirmed, 1 pending. Open alerts: 23.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 941-485 (-13.98u flat) | rule met: 264-128
+**Record:** 942-485 (-13.59u flat) | rule met: 264-128
 
-**Fade (paper, betting against the print):** 485-941 (-14.37u flat, after fees)
+**Fade (paper, betting against the print):** 485-942 (-15.37u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Jan 2 5:00PM | NCAAB | Denver vs San Francisco | moneyline: San Francisco | kalshi | $127k | -376 | ✅ novig | ❌ | +0.0c |  | pending |
+| Jan 2 5:00PM | NCAAB | Delaware vs Liberty | moneyline: Liberty | kalshi | $47k | -400 | ✅ novig | ❌ | +0.0c |  | pending |
 | Jan 2 4:20PM | NCAAB | Indiana St. vs Illinois St.: Point Total | total: NOT Over 144.5 points | kalshi | $36k | -113 |  |  | +0.0c |  | pending |
 | Jan 2 4:20PM | NCAAB | Western Kentucky vs Jacksonville St. | moneyline: Western Kentucky | kalshi | $28k | -270 | ✅ novig |  | +0.0c |  | pending |
 | Jan 2 4:20PM | NCAAB | Southern Indiana vs Southeast Missouri St. | moneyline: Southeast Missouri St. | kalshi | $42k | -317 | ✅ prophetx | ❌ | +0.0c |  | pending |
@@ -37,7 +39,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Jan 2 2:20AM | NCAAB | Utah @ UCF | moneyline: UCF | novig | $26k | -545 |  |  | -1.5c |  | pending |
 | Jan 2 2:20AM | NCAAB | Georgia @ Ole Miss | moneyline: MISS | novig | $29k | -426 | ✅ kalshi | ✅ | -1.5c | yes | W |
 | Jan 2 2:10AM | NCAAB | Providence vs DePaul: Spread | spread: NOT DePaul wins by over 1.5 points | kalshi | $33k | -108 |  |  | +0.0c |  | W |
-| Jan 2 2:00AM | NCAAB | Buffalo vs Kent St. | moneyline: Kent St. | kalshi | $32k | -270 |  |  | +0.0c |  | pending |
+| Jan 2 2:00AM | NCAAB | Buffalo vs Kent St. | moneyline: Kent St. | kalshi | $32k | -270 |  |  | +0.0c |  | W |
 | Jan 2 1:30AM | NCAAB | Louisiana-Monroe vs Coastal Carolina | moneyline: Coastal Carolina | kalshi | $27k | -456 |  |  | -1.0c |  | W |
 | Jan 2 1:30AM | NCAAB | Mercyhurst vs New Haven | moneyline: Mercyhurst | kalshi | $26k | -170 |  |  | -2.0c |  | W |
 | Jan 2 12:50AM | NCAAB | West Virginia vs Kansas | moneyline: Kansas | kalshi | $26k | -355 | ✅ novig |  | +1.0c | yes | W |
@@ -208,5 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 20 3:50AM | NCAAB | Loyola Chicago vs Nevada | moneyline: Nevada | kalshi | $148k | -335 |  |  | -4.0c |  | W |
 | Dec 20 3:50AM | NCAAB | Kent St. vs Omaha | moneyline: Kent St. | kalshi | $161k | -456 |  |  | +0.0c |  | W |
 | Dec 20 3:50AM | NCAAB | Howard vs UTEP | moneyline: UTEP | kalshi | $147k | -317 |  |  | -4.0c |  | W |
-| Dec 20 3:50AM | NCAAB | Bethune-Cookman vs North Texas | moneyline: North Texas | kalshi | $161k | -525 |  |  | -1.0c |  | L |
-| Dec 20 3:40AM | NCAAB | Lehigh vs Florida International | moneyline: Florida International | kalshi | $154k | -488 |  |  | +1.0c |  | W |
