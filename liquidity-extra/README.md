@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Jan 2, 5:01 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 22.
+Updated Sat Jan 2, 5:10 AM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 22.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Jan 2 2:30AM | NCAAB | Clemson vs NC St. | moneyline: NC St. | kalshi | $27k | -335 | ✅ novig |  | +0.0c |  | pending |
+| Jan 2 2:30AM | NCAAB | Clemson vs NC St. | moneyline: NC St. | kalshi | $27k | -335 | ✅ novig |  | +0.0c | yes | pending |
 | Jan 2 2:20AM | NCAAB | Utah @ UCF | moneyline: UCF | novig | $26k | -545 |  |  | -0.5c |  | pending |
 | Jan 2 2:20AM | NCAAB | Georgia @ Ole Miss | moneyline: MISS | novig | $29k | -426 | ✅ kalshi | ✅ | +0.0c | yes | pending |
 | Jan 2 2:10AM | NCAAB | Providence vs DePaul: Spread | spread: NOT DePaul wins by over 1.5 points | kalshi | $33k | -108 |  |  | +0.0c |  | pending |
