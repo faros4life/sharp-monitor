@@ -1,15 +1,16 @@
 # Liquidity alerts (paper)
 
-Updated Sat Jan 2, 3:00 PM ET. This run: 0 new, 0 not confirmed, 7 pending. Open alerts: 32.
+Updated Sat Jan 2, 3:10 PM ET. This run: 1 new, 6 not confirmed, 0 pending. Open alerts: 30.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 927-481 (-14.60u flat) | rule met: 260-127
+**Record:** 929-482 (-15.00u flat) | rule met: 260-127
 
-**Fade (paper, betting against the print):** 481-927 (-10.71u flat, after fees)
+**Fade (paper, betting against the print):** 482-929 (-10.53u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Jan 2 3:10PM | NCAAB | St. Bonaventure vs Saint Louis | moneyline: Saint Louis | kalshi | $60k | -456 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Jan 2 2:40PM | NCAAB | North Carolina vs Boston College | moneyline: Boston College | kalshi | $56k | -113 | ✅ novig | ✅ | +0.0c |  | pending |
 | Jan 2 2:40PM | NCAAB | Saint Joseph's vs George Washington | moneyline: George Washington | kalshi | $26k | -317 | ✅ novig |  | +0.0c |  | pending |
 | Jan 2 12:10PM | NCAAB | Louisiana vs Georgia St. | moneyline: Georgia St. | kalshi | $26k | -245 |  |  | -1.0c |  | pending |
@@ -18,19 +19,19 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Jan 2 8:10AM | NCAAB | Middle Tennessee vs Kennesaw St. | moneyline: Kennesaw St. | kalshi | $25k | -213 | ✅ novig |  | +0.0c |  | pending |
 | Jan 2 5:40AM | NCAAB | Eastern Kentucky vs Queens University | moneyline: Queens University | kalshi | $78k | -567 |  |  | +1.0c | yes | pending |
 | Jan 2 5:30AM | NCAAB | Western Michigan vs Akron | moneyline: Akron | kalshi | $42k | -400 | ✅ novig |  | -1.0c |  | pending |
-| Jan 2 5:30AM | NCAAB | South Alabama vs Appalachian St. | moneyline: Appalachian St. | kalshi | $27k | -233 |  |  | -1.0c |  | pending |
+| Jan 2 5:30AM | NCAAB | South Alabama vs Appalachian St. | moneyline: Appalachian St. | kalshi | $27k | -233 |  |  | -1.0c |  | L |
 | Jan 2 5:30AM | NCAAB | Troy vs James Madison | moneyline: James Madison | kalshi | $49k | -456 |  | ❌ | +0.0c | yes | pending |
 | Jan 2 5:30AM | NCAAB | Miami (FL) vs Pittsburgh | moneyline: Miami (FL) | kalshi | $48k | -213 |  |  | -1.0c |  | pending |
 | Jan 2 5:30AM | NCAAB | Seton Hall vs Xavier | moneyline: Xavier | kalshi | $53k | -300 | ✅ novig |  | +0.0c |  | W |
 | Jan 2 5:30AM | NCAAB | Eastern Michigan vs Miami (OH) | moneyline: Miami | kalshi | $42k | -335 |  |  | +0.0c |  | pending |
-| Jan 2 5:30AM | NCAAB | Chattanooga vs The Citadel | moneyline: Chattanooga | kalshi | $34k | -257 |  |  | +0.0c |  | pending |
-| Jan 2 5:30AM | NCAAB | Ball St. vs UMass | moneyline: UMass | kalshi | $27k | -376 |  |  | +2.0c | yes | pending |
+| Jan 2 5:30AM | NCAAB | Chattanooga vs The Citadel | moneyline: Chattanooga | kalshi | $34k | -257 |  |  | +0.0c |  | W |
+| Jan 2 5:30AM | NCAAB | Ball St. vs UMass | moneyline: UMass | kalshi | $27k | -376 |  |  | +4.0c | yes | pending |
 | Jan 2 2:30AM | NCAAB | Clemson vs NC St. | moneyline: NC St. | kalshi | $27k | -335 | ✅ novig |  | +0.0c | yes | pending |
 | Jan 2 2:20AM | NCAAB | Utah @ UCF | moneyline: UCF | novig | $26k | -545 |  |  | -1.5c |  | pending |
 | Jan 2 2:20AM | NCAAB | Georgia @ Ole Miss | moneyline: MISS | novig | $29k | -426 | ✅ kalshi | ✅ | -1.5c | yes | pending |
 | Jan 2 2:10AM | NCAAB | Providence vs DePaul: Spread | spread: NOT DePaul wins by over 1.5 points | kalshi | $33k | -108 |  |  | +0.0c |  | pending |
 | Jan 2 2:00AM | NCAAB | Buffalo vs Kent St. | moneyline: Kent St. | kalshi | $32k | -270 |  |  | +0.0c |  | pending |
-| Jan 2 1:30AM | NCAAB | Louisiana-Monroe vs Coastal Carolina | moneyline: Coastal Carolina | kalshi | $27k | -456 |  |  | -1.0c |  | pending |
+| Jan 2 1:30AM | NCAAB | Louisiana-Monroe vs Coastal Carolina | moneyline: Coastal Carolina | kalshi | $27k | -456 |  |  | -1.0c |  | W |
 | Jan 2 1:30AM | NCAAB | Mercyhurst vs New Haven | moneyline: Mercyhurst | kalshi | $26k | -170 |  |  | -2.0c |  | W |
 | Jan 2 12:50AM | NCAAB | West Virginia vs Kansas | moneyline: Kansas | kalshi | $26k | -355 | ✅ novig |  | +1.0c | yes | pending |
 | Jan 2 12:50AM | NCAAB | Rutgers vs Purdue | moneyline: Purdue | kalshi | $26k | -355 | ✅ novig |  | +1.0c |  | W |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 19 6:50PM | NCAAB | Clemson @ Cincinnati | moneyline: CIN (0) | novig | $26k | -300 | ✅ kalshi |  | +0.0c | yes | W |
 | Dec 19 6:40PM | NCAAB | George Washington vs San Francisco | moneyline: George Washington | kalshi | $34k | -525 |  |  | -30.0c | yes | W |
 | Dec 19 5:50PM | NCAAB | Villanova vs Creighton | moneyline: Creighton | kalshi | $34k | -233 | ✅ novig |  | +0.0c |  | W |
-| Dec 19 5:20PM | NCAAB | Old Dominion vs South Alabama | moneyline: Old Dominion | kalshi | $43k | -133 | ✅ novig,prophetx | ✅ | +0.0c |  | W |
