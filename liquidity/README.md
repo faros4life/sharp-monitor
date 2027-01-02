@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Jan 2, 12:10 PM ET. This run: 2 new, 1 not confirmed, 2 pending. Open alerts: 99.
+Updated Sat Jan 2, 12:20 PM ET. This run: 1 new, 0 not confirmed, 3 pending. Open alerts: 100.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,11 +10,12 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Jan 2 12:20PM | NHL | Toronto vs San Jose: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $34k | -113 | ✅ novig |  | +0.0c |  | pending |
 | Jan 2 12:10PM | NHL | Montreal vs Florida: Spread | spread: NOT Florida wins by over 1.5 goals | kalshi | $74k | -186 | ✅ novig |  | +0.0c |  | pending |
 | Jan 2 12:10PM | NFL | Minnesota vs New York J | moneyline: Minnesota | kalshi | $148k | -186 | ✅ novig |  | +0.0c |  | pending |
 | Jan 2 12:04PM | NHL | New Jersey vs Los Angeles: Total Goals | total: NOT Over 6.5 goals scored | kalshi | $46k | -104 | ✅ novig,prophetx |  | +0.0c |  | pending |
 | Jan 2 11:52AM | NHL | Colorado vs Vegas | moneyline: Vegas | kalshi | $66k | +122 |  |  | +0.0c |  | pending |
-| Jan 2 11:47AM | NCAAF | Memphis vs Louisiana Tech: Spread | spread: NOT Memphis wins by over 14.5 points | kalshi | $27k | -104 |  | ❌ | +0.0c |  | pending |
+| Jan 2 11:47AM | NCAAF | Memphis vs Louisiana Tech: Spread | spread: NOT Memphis wins by over 14.5 points | kalshi | $27k | -104 |  | ❌ | -1.0c | yes | pending |
 | Jan 2 11:37AM | NCAAF | Oklahoma vs Wisconsin: Spread | spread: NOT Wisconsin wins by over 3.5 points | kalshi | $39k | -113 |  | ✅ | +0.0c | yes | pending |
 | Jan 2 11:15AM | NHL | New York I vs Seattle: Spread | spread: NOT New York I wins by over 1.5 goals | kalshi | $25k | -213 | ✅ novig |  | +0.0c |  | pending |
 | Jan 2 11:15AM | NHL | New York I vs Seattle | moneyline: New York I | kalshi | $46k | -122 | ✅ novig,prophetx |  | +0.0c |  | pending |
@@ -50,13 +51,13 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Jan 2 4:11AM | NHL | Colorado vs Vegas | moneyline: Colorado | kalshi | $29k | -122 | ✅ novig |  | +0.0c | yes | pending |
 | Jan 2 4:06AM | NFL | New Orleans vs Atlanta | moneyline: Atlanta | kalshi | $129k | +117 |  |  | +0.0c |  | pending |
 | Jan 2 3:50AM | NFL | Indianapolis vs Cleveland | moneyline: Cleveland | kalshi | $121k | -270 | ✅ novig |  | +0.0c |  | pending |
-| Jan 2 2:30AM | NBA | Boston Celtics @ Portland Trail Blazers | moneyline: POR | novig | $31k | +117 | ✅ kalshi |  | +4.0c | yes | pending |
-| Jan 2 2:23AM | NBA | Brooklyn Nets @ Golden State Warriors | moneyline: GSW | novig | $30k | -277 | ✅ kalshi |  | -0.5c | yes | pending |
+| Jan 2 2:30AM | NBA | Boston Celtics @ Portland Trail Blazers | moneyline: POR | novig | $31k | +117 | ✅ kalshi |  | +3.5c | yes | pending |
+| Jan 2 2:23AM | NBA | Brooklyn Nets @ Golden State Warriors | moneyline: GSW | novig | $30k | -277 | ✅ kalshi |  | -1.5c | yes | pending |
 | Jan 2 2:23AM | NBA | Los Angeles Lakers @ Chicago Bulls | moneyline: LAL | novig | $39k | -277 | ✅ kalshi,prophetx |  | -0.5c | yes | pending |
 | Jan 2 2:23AM | NCAAF | Ohio @ North Dakota State | moneyline: NDSU | novig | $28k | -344 | ✅ kalshi | ❌ | -3.0c | yes | pending |
 | Jan 2 2:23AM | NCAAF | Memphis @ Louisiana Tech | moneyline: MEM | novig | $31k | -506 | ✅ kalshi,prophetx | ✅ | +0.5c |  | pending |
 | Jan 2 1:51AM | NFL | Detroit vs Chicago | moneyline: Chicago | kalshi | $1,723k | -223 | ✅ novig,prophetx |  | +0.0c | yes | pending |
-| Jan 2 1:51AM | NBA | Cleveland vs Charlotte | moneyline: Cleveland | kalshi | $30k | -138 | ✅ novig |  | -6.0c | yes | pending |
+| Jan 2 1:51AM | NBA | Cleveland vs Charlotte | moneyline: Cleveland | kalshi | $30k | -138 | ✅ novig |  | -5.0c | yes | pending |
 | Jan 2 1:36AM | NFL | New York G vs Dallas: Total Points | total: NOT Over 53.5 points | kalshi | $36k | -104 | ✅ novig |  | +1.0c | yes | pending |
 | Jan 2 12:50AM | NFL | New Orleans vs Atlanta: Spread | spread: NOT New Orleans wins by over 2.5 points | kalshi | $41k | -108 |  |  | +0.0c |  | pending |
 | Jan 2 12:50AM | NFL | Pittsburgh vs Tennessee | moneyline: Pittsburgh | kalshi | $141k | -138 |  |  | +0.0c |  | pending |
@@ -64,13 +65,13 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Jan 2 12:20AM | NCAAF | Oklahoma vs Wisconsin: Spread | spread: NOT Oklahoma wins by over 1.5 points | kalshi | $39k | -108 |  | ✅ | +12.0c | yes | pending |
 | Jan 2 12:13AM | NBA | Boston vs Portland | moneyline: Portland | kalshi | $29k | +127 |  |  | +6.0c | yes | pending |
 | Jan 1 11:51PM | NBA | Boston vs Portland | moneyline: Boston | kalshi | $45k | -138 | ✅ novig |  | -7.0c | yes | pending |
-| Jan 1 11:47PM | NBA | Utah Jazz @ Oklahoma City Thunder | moneyline: OKC | novig | $31k | -506 | ✅ kalshi |  | +2.0c | yes | pending |
-| Jan 1 11:20PM | NBA | Utah vs Oklahoma City | moneyline: Oklahoma City | kalshi | $37k | -525 | ✅ novig |  | +2.0c |  | pending |
+| Jan 1 11:47PM | NBA | Utah Jazz @ Oklahoma City Thunder | moneyline: OKC | novig | $31k | -506 | ✅ kalshi |  | +1.5c | yes | pending |
+| Jan 1 11:20PM | NBA | Utah vs Oklahoma City | moneyline: Oklahoma City | kalshi | $37k | -525 | ✅ novig |  | +1.0c |  | pending |
 | Jan 1 11:20PM | NBA | Dallas vs Atlanta | moneyline: Atlanta | kalshi | $85k | -186 | ✅ novig |  | +3.0c |  | pending |
 | Jan 1 10:40PM | NCAAF | Oklahoma vs Wisconsin | moneyline: Oklahoma | kalshi | $112k | -113 | ✅ novig | ❌ | -15.0c | yes | pending |
 | Jan 1 10:33PM | NBA | Miami Heat @ New Orleans Pelicans | moneyline: MIA | novig | $26k | -213 | ✅ kalshi |  | +2.5c | yes | pending |
 | Jan 1 10:01PM | NFL | Kansas City Chiefs @ Los Angeles Chargers | spread: LAC +7.5 (7.5) | novig | $43k | -111 | ✅ kalshi |  | +0.5c | yes | pending |
-| Jan 1 9:30PM | NBA | Brooklyn vs Golden State | moneyline: Golden State | kalshi | $64k | -300 | ✅ novig |  | -1.0c |  | pending |
+| Jan 1 9:30PM | NBA | Brooklyn vs Golden State | moneyline: Golden State | kalshi | $64k | -300 | ✅ novig |  | -2.0c |  | pending |
 | Jan 1 9:24PM | NBA | Los Angeles L vs Chicago | moneyline: Los Angeles L | kalshi | $48k | -257 |  |  | +1.0c |  | pending |
 | Jan 1 8:53PM | NBA | Sacramento vs Phoenix | moneyline: Phoenix | kalshi | $62k | -567 |  |  | +1.0c |  | pending |
 | Jan 1 8:53PM | NBA | Miami vs New Orleans | moneyline: Miami | kalshi | $64k | -213 | ✅ novig |  | +3.0c |  | pending |
@@ -125,7 +126,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Jan 1 3:52AM | NBA | Los Angeles Clippers @ Toronto Raptors | moneyline: TOR | novig | $31k | -300 | ✅ kalshi |  | +2.5c |  | W |
 | Jan 1 3:52AM | NFL | Kansas City Chiefs @ Los Angeles Chargers | moneyline: KC | novig | $45k | -355 | ✅ kalshi,prophetx |  | -0.5c |  | pending |
 | Jan 1 3:52AM | NCAAF | Ohio vs North Dakota St. | moneyline: North Dakota St. | kalshi | $114k | -335 | ✅ novig |  | -2.0c | yes | pending |
-| Jan 1 3:52AM | NCAAF | Iowa St. vs LSU | moneyline: LSU | kalshi | $112k | -233 | ✅ novig,prophetx |  | +2.0c | yes | pending |
+| Jan 1 3:52AM | NCAAF | Iowa St. vs LSU | moneyline: LSU | kalshi | $112k | -233 | ✅ novig,prophetx |  | +1.0c | yes | pending |
 | Jan 1 2:20AM | NBA | Boston Celtics @ Utah Jazz | moneyline: BOS | novig | $30k | -308 | ✅ kalshi | ✅ | +1.0c | yes | W |
 | Jan 1 2:20AM | NBA | Philadelphia 76ers @ Milwaukee Bucks | moneyline: PHI | novig | $26k | -525 | ✅ kalshi |  | -1.0c | yes | W |
 | Jan 1 2:10AM | NCAAF | BYU vs Georgia: Spread | spread: NOT Georgia wins by over 17.5 points | kalshi | $83k | -100 |  |  | -3.0c | yes | W |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 31 12:51AM | NBA | Orlando Magic @ Indiana Pacers | moneyline: IND (0) | novig | $28k | -133 | ✅ kalshi |  | -5.0c | yes | L |
 | Dec 31 12:51AM | NCAAF | Iowa @ Notre Dame | moneyline: ND (0) | novig | $45k | -355 | ✅ kalshi,prophetx |  | +1.0c | yes | W |
 | Dec 31 12:40AM | NCAAF | Florida vs Nebraska: Spread | spread: Florida wins by over 2.5 points | kalshi | $27k | -113 | ✅ novig |  | -8.0c | yes | L |
-| Dec 31 12:30AM | NBA | Los Angeles Clippers @ Cleveland Cavaliers | moneyline: CLE (0) | novig | $25k | -488 | ✅ kalshi |  | -3.0c | yes | W |
