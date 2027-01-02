@@ -1,5 +1,5 @@
 {
- "saved_utc": "2027-01-01T20:53:02Z",
+ "saved_utc": "2027-01-02T18:58:06Z",
  "rule": "skip a lane the day its last 25 known games are negative (registration Amendment R1)",
  "lanes": {
   "RESTING BIDS (reg 2) - resting legs that filled": {
@@ -17,40 +17,40 @@
    "roi_last25": null,
    "exit": false
   },
-  "EXCHANGE MISPRICE (reg 18)": {
-   "games": 25,
-   "roi_last25": 0.1153,
-   "exit": false
-  },
-  "SHARP ALERTS - sent to phone": {
-   "games": 25,
-   "roi_last25": -0.0264,
-   "exit": true
-  },
   "12K v1 NFL SIGNAL - ALL TRIGGERS (legacy print-price grade; not the live v3 strategy)": {
    "games": 25,
    "roi_last25": 0.0463,
    "exit": false
   },
-  "STEAM PX SPREADS (paper class)": {
-   "games": 0,
-   "roi_last25": null,
+  "ML_STAY (reg 24)": {
+   "games": 25,
+   "roi_last25": 0.036,
+   "exit": false
+  },
+  "EXCHANGE MISPRICE (reg 18)": {
+   "games": 25,
+   "roi_last25": 0.1153,
+   "exit": false
+  },
+  "STEAM (reg 6) - sharp alerts, all graded": {
+   "games": 25,
+   "roi_last25": -0.0265,
+   "exit": true
+  },
+  "SOLO (reg 26)": {
+   "games": 25,
+   "roi_last25": 0.016,
+   "exit": false
+  },
+  "BM1 - ALL TRIGGERS (Hard Rock trigger price; bet, held or skipped)": {
+   "games": 25,
+   "roi_last25": 0.063,
    "exit": false
   },
   "STEAM HR OVERS (paper class)": {
    "games": 0,
    "roi_last25": null,
    "exit": false
-  },
-  "BM1 - ALL TRIGGERS (Hard Rock trigger price; bet, held or skipped)": {
-   "games": 25,
-   "roi_last25": 0.083,
-   "exit": false
-  },
-  "STEAM (reg 6) - sharp alerts, all graded": {
-   "games": 25,
-   "roi_last25": -0.1697,
-   "exit": true
   },
   "STEAM HR UNDERS (paper class)": {
    "games": 0,
@@ -62,9 +62,14 @@
    "roi_last25": null,
    "exit": false
   },
+  "STEAM PX SPREADS (paper class)": {
+   "games": 0,
+   "roi_last25": null,
+   "exit": false
+  },
   "CBB KALSHI UNDERDOGS": {
    "games": 25,
-   "roi_last25": 0.1626,
+   "roi_last25": 0.0895,
    "exit": false
   },
   "CBB KALSHI UNDERDOGS - all signals (48-game variant)": {
@@ -72,9 +77,14 @@
    "roi_last25": 0.0165,
    "exit": false
   },
+  "SHARP ALERTS - sent to phone": {
+   "games": 25,
+   "roi_last25": 0.1161,
+   "exit": false
+  },
   "SHARP ALERTS - NBA unders": {
    "games": 25,
-   "roi_last25": -0.1772,
+   "roi_last25": -0.2565,
    "exit": true
   },
   "LIQ - NBA UNDER, Kalshi-triggered": {
@@ -89,18 +99,13 @@
   },
   "LIQ-SMALL (reg 13) - NBA totals, $25-50k prints": {
    "games": 25,
-   "roi_last25": -0.0055,
+   "roi_last25": -0.0062,
    "exit": true
   },
   "PULL_FADE (reg 25)": {
    "games": 25,
-   "roi_last25": -0.4942,
+   "roi_last25": -0.5601,
    "exit": true
-  },
-  "SOLO (reg 26)": {
-   "games": 25,
-   "roi_last25": 0.0484,
-   "exit": false
   },
   "BOARD V4 (reg 7) - LIVE since 17 Nov": {
    "games": 25,
@@ -116,11 +121,6 @@
    "games": 0,
    "roi_last25": null,
    "exit": false
-  },
-  "ML_STAY (reg 24)": {
-   "games": 25,
-   "roi_last25": -0.0248,
-   "exit": true
   },
   "HR1 - LIVE MANUAL PLAYS (from 2026-11-18)": {
    "games": 0,
