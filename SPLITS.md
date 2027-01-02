@@ -1,4 +1,4 @@
-# Paper splits (updated 2027-01-02T15:07:49Z)
+# Paper splits (updated 2027-01-02T15:12:53Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
