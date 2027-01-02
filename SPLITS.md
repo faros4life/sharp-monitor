@@ -1,4 +1,4 @@
-# Paper splits (updated 2027-01-02T04:09:41Z)
+# Paper splits (updated 2027-01-02T04:04:33Z)
 
 Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kill bar: 30+ resulted at -0.10u/play or worse closes a split.
 
@@ -18,8 +18,8 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 | Evening sends, ex-Hard Rock | scan | 2026-10-26 | 33-29-0 | -0.43 | -0.007 | -1.27 | OPEN |
 | Muted midday (11 AM-2 PM ET) | scan | 2026-10-26 | 204-183-0 | -2.09 | -0.005 | -0.98 | OPEN |
 | Liquidity totals, no sharp agree | scan | 2026-10-22 | 409-404-0 | -13.02 | -0.016 |  | OPEN |
-| Liquidity vs sharp (oppose) | scan | 2026-10-22 | 337-287-0 | +1.29 | +0.002 |  | CLOSED |
-| Liquidity spreads | scan | 2026-10-22 | 917-806-0 | +11.62 | +0.007 |  | CLOSED (by decision, 2026-10-27) |
+| Liquidity vs sharp (oppose) | scan | 2026-10-22 | 337-286-0 | +2.29 | +0.004 |  | CLOSED |
+| Liquidity spreads | scan | 2026-10-22 | 916-806-0 | +10.71 | +0.006 |  | CLOSED (by decision, 2026-10-27) |
 | Liquidity overnight (12-5 AM ET) | scan | 2026-10-26 | 342-212-2 | +10.19 | +0.018 |  | CLOSED |
 | Liquidity evening (5-8 PM ET) | scan | 2026-10-26 | 577-483-0 | -33.06 | -0.031 |  | CLOSED |
 | NBA liquidity totals (lane) | scan | 2026-10-28 | 156-138-0 | +11.94 | +0.041 |  | OPEN |
@@ -28,7 +28,7 @@ Units only, 1u flat after fees. Promotions happen only at scheduled reviews. Kil
 | NBA liquidity totals - lead 4-12h | scan | 2026-10-28 | 72-61-0 | +8.32 | +0.063 |  | OPEN |
 | NBA liquidity totals - $25-50k prints | scan | 2026-10-28 | 122-88-0 | +29.66 | +0.141 |  | ELIGIBLE at next review |
 | NBA liquidity totals - evacuation | scan | 2026-10-28 | 44-43-0 | -0.35 | -0.004 |  | CLOSED |
-| NBA liquidity, price -129..-105 | scan | 2026-10-28 | 200-188-0 | -9.01 | -0.023 |  | OPEN |
+| NBA liquidity, price -129..-105 | scan | 2026-10-28 | 199-188-0 | -9.92 | -0.026 |  | OPEN |
 | DOGS spreads only (paper) | scan | 2026-12-09 | 22-33-0 | -8.54 | -0.155 |  | CLOSED |
 | Liquidity overs $25-50k (paper) | scan | 2026-12-09 | 46-46-0 | -1.95 | -0.021 |  | CLOSED |
 
