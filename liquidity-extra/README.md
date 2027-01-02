@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Sat Jan 2, 4:40 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 23.
+Updated Sat Jan 2, 4:50 PM ET. This run: 0 new, 0 not confirmed, 5 pending. Open alerts: 22.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 941-484 (-12.98u flat) | rule met: 264-128
+**Record:** 941-485 (-13.98u flat) | rule met: 264-128
 
-**Fade (paper, betting against the print):** 484-941 (-16.66u flat, after fees)
+**Fade (paper, betting against the print):** 485-941 (-14.37u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -44,7 +44,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Jan 2 12:50AM | NCAAB | Rutgers vs Purdue | moneyline: Purdue | kalshi | $26k | -355 | ✅ novig |  | +1.0c |  | W |
 | Jan 2 12:10AM | NCAAB | Elon vs William & Mary | moneyline: William & Mary | kalshi | $30k | -426 |  |  | -3.0c |  | W |
 | Jan 1 11:00PM | NCAAB | New Hampshire vs UMass Lowell | moneyline: UMass Lowell | kalshi | $35k | -335 |  |  | -4.0c |  | W |
-| Jan 1 8:20PM | NCAAB | USC vs Indiana | moneyline: Indiana | kalshi | $29k | -270 |  |  | +0.0c |  | pending |
+| Jan 1 8:20PM | NCAAB | USC vs Indiana | moneyline: Indiana | kalshi | $29k | -270 |  |  | +0.0c |  | L |
 | Jan 1 8:20PM | NCAAB | Georgia vs Ole Miss | moneyline: Ole Miss | kalshi | $26k | -400 |  |  | +0.0c |  | W |
 | Jan 1 1:50PM | NCAAB | UNC Asheville vs USC Upstate | moneyline: UNC Asheville | kalshi | $32k | -100 |  | ✅ | +0.0c |  | L |
 | Jan 1 1:40PM | NCAAB | Merrimack at Manhattan | moneyline: Merrimack | prophetx | $38k | -184 | ✅ kalshi,novig |  | +0.2c |  | W |
