@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Jan 2, 5:20 PM ET. This run: 1 new, 1 not confirmed, 0 pending. Open alerts: 24.
+Updated Sat Jan 2, 5:30 PM ET. This run: 0 new, 0 not confirmed, 4 pending. Open alerts: 24.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,7 +10,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Jan 2 5:20PM | NCAAB | North Florida vs Tarleton St. | moneyline: Tarleton St. | kalshi | $58k | -488 |  |  | +0.0c |  | pending |
+| Jan 2 5:20PM | NCAAB | North Florida vs Tarleton St. | moneyline: Tarleton St. | kalshi | $58k | -488 |  |  | -14.0c |  | pending |
 | Jan 2 5:00PM | NCAAB | Denver vs San Francisco | moneyline: San Francisco | kalshi | $127k | -376 | ✅ novig | ❌ | +0.0c |  | pending |
 | Jan 2 5:00PM | NCAAB | Delaware vs Liberty | moneyline: Liberty | kalshi | $47k | -400 | ✅ novig | ❌ | +0.0c |  | pending |
 | Jan 2 4:20PM | NCAAB | Indiana St. vs Illinois St.: Point Total | total: NOT Over 144.5 points | kalshi | $36k | -113 |  |  | +0.0c |  | pending |
