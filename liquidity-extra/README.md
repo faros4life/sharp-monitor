@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Jan 2, 12:00 PM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 34.
+Updated Sat Jan 2, 12:10 PM ET. This run: 1 new, 0 not confirmed, 0 pending. Open alerts: 35.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,11 +10,12 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Jan 2 12:10PM | NCAAB | Louisiana vs Georgia St. | moneyline: Georgia St. | kalshi | $26k | -245 |  |  | +0.0c |  | pending |
 | Jan 2 11:30AM | NCAAB | Rutgers vs Purdue: Spread | spread: Purdue wins by over 8.5 points | kalshi | $30k | -108 |  |  | +0.0c | yes | pending |
 | Jan 2 9:30AM | NCAAB | VMI vs Western Carolina | moneyline: Western Carolina | kalshi | $25k | -335 |  | ✅ | +0.0c |  | pending |
 | Jan 2 8:10AM | NCAAB | Middle Tennessee vs Kennesaw St. | moneyline: Kennesaw St. | kalshi | $25k | -213 | ✅ novig |  | +0.0c |  | pending |
 | Jan 2 5:40AM | NCAAB | Eastern Kentucky vs Queens University | moneyline: Queens University | kalshi | $78k | -567 |  |  | +1.0c | yes | pending |
-| Jan 2 5:30AM | NCAAB | Western Michigan vs Akron | moneyline: Akron | kalshi | $42k | -400 | ✅ novig |  | +0.0c |  | pending |
+| Jan 2 5:30AM | NCAAB | Western Michigan vs Akron | moneyline: Akron | kalshi | $42k | -400 | ✅ novig |  | -1.0c |  | pending |
 | Jan 2 5:30AM | NCAAB | South Alabama vs Appalachian St. | moneyline: Appalachian St. | kalshi | $27k | -233 |  |  | -1.0c |  | pending |
 | Jan 2 5:30AM | NCAAB | Troy vs James Madison | moneyline: James Madison | kalshi | $49k | -456 |  | ❌ | +0.0c |  | pending |
 | Jan 2 5:30AM | NCAAB | Miami (FL) vs Pittsburgh | moneyline: Miami (FL) | kalshi | $48k | -213 |  |  | -1.0c |  | pending |
@@ -29,7 +30,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Jan 2 2:00AM | NCAAB | Buffalo vs Kent St. | moneyline: Kent St. | kalshi | $32k | -270 |  |  | +0.0c |  | pending |
 | Jan 2 1:30AM | NCAAB | Louisiana-Monroe vs Coastal Carolina | moneyline: Coastal Carolina | kalshi | $27k | -456 |  |  | -1.0c |  | pending |
 | Jan 2 1:30AM | NCAAB | Mercyhurst vs New Haven | moneyline: Mercyhurst | kalshi | $26k | -170 |  |  | -2.0c |  | pending |
-| Jan 2 12:50AM | NCAAB | West Virginia vs Kansas | moneyline: Kansas | kalshi | $26k | -355 | ✅ novig |  | +1.0c |  | pending |
+| Jan 2 12:50AM | NCAAB | West Virginia vs Kansas | moneyline: Kansas | kalshi | $26k | -355 | ✅ novig |  | +0.0c |  | pending |
 | Jan 2 12:50AM | NCAAB | Rutgers vs Purdue | moneyline: Purdue | kalshi | $26k | -355 | ✅ novig |  | +1.0c |  | pending |
 | Jan 2 12:10AM | NCAAB | Elon vs William & Mary | moneyline: William & Mary | kalshi | $30k | -426 |  |  | -3.0c |  | pending |
 | Jan 1 11:00PM | NCAAB | New Hampshire vs UMass Lowell | moneyline: UMass Lowell | kalshi | $35k | -335 |  |  | -4.0c |  | pending |
@@ -209,4 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 19 5:20PM | NCAAB | Old Dominion vs South Alabama | moneyline: Old Dominion | kalshi | $43k | -133 | ✅ novig,prophetx | ✅ | +0.0c |  | W |
 | Dec 19 5:10PM | NCAAB | North Florida vs UT Arlington | moneyline: UT Arlington | kalshi | $102k | -355 |  |  | +0.0c |  | L |
 | Dec 19 4:40PM | NCAAB | Nicholls St. vs Incarnate Word | moneyline: Incarnate Word | kalshi | $26k | -186 |  | ✅ | +0.0c |  | L |
-| Dec 19 4:00PM | NCAAB | Wyoming vs Portland | moneyline: Wyoming | kalshi | $74k | -488 | ✅ novig |  | -2.0c |  | W |
