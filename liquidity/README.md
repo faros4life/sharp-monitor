@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Jan 2, 5:24 AM ET. This run: 0 new, 0 not confirmed, 2 pending. Open alerts: 62.
+Updated Sat Jan 2, 5:30 AM ET. This run: 2 new, 0 not confirmed, 0 pending. Open alerts: 64.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Jan 2 5:30AM | NFL | Pittsburgh Steelers @ Tennessee Titans | spread: TEN +2.5 (2.5) | novig | $33k | +106 |  |  | +0.0c |  | pending |
+| Jan 2 5:30AM | NFL | Buffalo Bills @ Miami Dolphins | spread: MIA +16.5 (16.5) | novig | $31k | -106 | ✅ kalshi,prophetx |  | +0.0c |  | pending |
 | Jan 2 4:11AM | NHL | Colorado vs Vegas | moneyline: Colorado | kalshi | $29k | -122 | ✅ novig |  | +0.0c | yes | pending |
 | Jan 2 4:06AM | NFL | New Orleans vs Atlanta | moneyline: Atlanta | kalshi | $129k | +117 |  |  | +0.0c |  | pending |
 | Jan 2 3:50AM | NFL | Indianapolis vs Cleveland | moneyline: Cleveland | kalshi | $121k | -270 | ✅ novig |  | +0.0c |  | pending |
@@ -31,12 +33,12 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Jan 1 11:20PM | NBA | Utah vs Oklahoma City | moneyline: Oklahoma City | kalshi | $37k | -525 | ✅ novig |  | +1.0c |  | pending |
 | Jan 1 11:20PM | NBA | Dallas vs Atlanta | moneyline: Atlanta | kalshi | $85k | -186 | ✅ novig |  | +2.0c |  | pending |
 | Jan 1 10:40PM | NCAAF | Oklahoma vs Wisconsin | moneyline: Oklahoma | kalshi | $112k | -113 | ✅ novig | ❌ | +0.0c |  | pending |
-| Jan 1 10:33PM | NBA | Miami Heat @ New Orleans Pelicans | moneyline: MIA | novig | $26k | -213 | ✅ kalshi |  | +2.5c | yes | pending |
+| Jan 1 10:33PM | NBA | Miami Heat @ New Orleans Pelicans | moneyline: MIA | novig | $26k | -213 | ✅ kalshi |  | +3.0c | yes | pending |
 | Jan 1 10:01PM | NFL | Kansas City Chiefs @ Los Angeles Chargers | spread: LAC +7.5 (7.5) | novig | $43k | -111 | ✅ kalshi |  | +0.0c | yes | pending |
 | Jan 1 9:30PM | NBA | Brooklyn vs Golden State | moneyline: Golden State | kalshi | $64k | -300 | ✅ novig |  | -1.0c |  | pending |
 | Jan 1 9:24PM | NBA | Los Angeles L vs Chicago | moneyline: Los Angeles L | kalshi | $48k | -257 |  |  | +1.0c |  | pending |
 | Jan 1 8:53PM | NBA | Sacramento vs Phoenix | moneyline: Phoenix | kalshi | $62k | -567 |  |  | +1.0c |  | pending |
-| Jan 1 8:53PM | NBA | Miami vs New Orleans | moneyline: Miami | kalshi | $64k | -213 | ✅ novig |  | +2.0c |  | pending |
+| Jan 1 8:53PM | NBA | Miami vs New Orleans | moneyline: Miami | kalshi | $64k | -213 | ✅ novig |  | +3.0c |  | pending |
 | Jan 1 8:32PM | NBA | Minnesota vs Indiana | moneyline: Minnesota | kalshi | $39k | -127 | ✅ novig |  | +1.0c |  | pending |
 | Jan 1 7:41PM | NBA | Philadelphia 76ers @ Milwaukee Bucks | spread: MIL +11.5 (11.5) | novig | $26k | -100 | ✅ kalshi | ✅ | -0.5c |  | L |
 | Jan 1 7:41PM | NBA | Boston Celtics @ Utah Jazz | total: Over 223.5 (223.5) | novig | $30k | -100 |  | ✅ | +1.5c |  | W |
@@ -208,5 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 30 5:50PM | NBA | Boston Celtics at Chicago Bulls | moneyline: Boston Celtics | prophetx | $31k | -540 | ✅ kalshi,novig | ✅ | +0.5c |  | W |
 | Dec 30 5:23PM | NBA | Boston Celtics at Chicago Bulls | spread: Boston Celtics -12.5 (-12.5) | prophetx | $30k | -105 | ✅ kalshi | ✅ | -0.5c | yes | W |
 | Dec 30 5:03PM | NCAAF | Miami Florida @ Utah | moneyline: MIA (0) | novig | $52k | -100 |  | ❌ | +1.0c |  | L |
-| Dec 30 4:52PM | NCAAF | Miami Florida at Utah | moneyline: Utah | prophetx | $63k | -101 | ✅ kalshi,novig | ✅ | -1.5c | yes | W |
-| Dec 30 4:52PM | NCAAF | Baylor vs Missouri | moneyline: Baylor | kalshi | $347k | +133 |  |  | -4.0c |  | L |
