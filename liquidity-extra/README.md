@@ -1,12 +1,12 @@
 # Liquidity alerts (paper)
 
-Updated Sat Jan 2, 3:40 PM ET. This run: 0 new, 0 not confirmed, 11 pending. Open alerts: 26.
+Updated Sat Jan 2, 3:46 PM ET. This run: 0 new, 11 not confirmed, 0 pending. Open alerts: 25.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 933-482 (-13.78u flat) | rule met: 261-127
+**Record:** 934-482 (-13.50u flat) | rule met: 262-127
 
-**Fade (paper, betting against the print):** 482-933 (-14.53u flat, after fees)
+**Fade (paper, betting against the print):** 482-934 (-15.53u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -33,7 +33,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Jan 2 2:00AM | NCAAB | Buffalo vs Kent St. | moneyline: Kent St. | kalshi | $32k | -270 |  |  | +0.0c |  | pending |
 | Jan 2 1:30AM | NCAAB | Louisiana-Monroe vs Coastal Carolina | moneyline: Coastal Carolina | kalshi | $27k | -456 |  |  | -1.0c |  | W |
 | Jan 2 1:30AM | NCAAB | Mercyhurst vs New Haven | moneyline: Mercyhurst | kalshi | $26k | -170 |  |  | -2.0c |  | W |
-| Jan 2 12:50AM | NCAAB | West Virginia vs Kansas | moneyline: Kansas | kalshi | $26k | -355 | ✅ novig |  | +1.0c | yes | pending |
+| Jan 2 12:50AM | NCAAB | West Virginia vs Kansas | moneyline: Kansas | kalshi | $26k | -355 | ✅ novig |  | +1.0c | yes | W |
 | Jan 2 12:50AM | NCAAB | Rutgers vs Purdue | moneyline: Purdue | kalshi | $26k | -355 | ✅ novig |  | +1.0c |  | W |
 | Jan 2 12:10AM | NCAAB | Elon vs William & Mary | moneyline: William & Mary | kalshi | $30k | -426 |  |  | -3.0c |  | pending |
 | Jan 1 11:00PM | NCAAB | New Hampshire vs UMass Lowell | moneyline: UMass Lowell | kalshi | $35k | -335 |  |  | -4.0c |  | W |
