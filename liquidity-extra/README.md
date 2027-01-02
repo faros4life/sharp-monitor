@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Jan 2, 2:10 AM ET. This run: 1 new, 0 not confirmed, 2 pending. Open alerts: 19.
+Updated Sat Jan 2, 2:20 AM ET. This run: 2 new, 0 not confirmed, 1 pending. Open alerts: 21.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -10,6 +10,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Jan 2 2:20AM | NCAAB | Utah @ UCF | moneyline: UCF | novig | $26k | -545 |  |  | +0.0c |  | pending |
+| Jan 2 2:20AM | NCAAB | Georgia @ Ole Miss | moneyline: MISS | novig | $29k | -426 | ✅ kalshi | ✅ | +0.0c |  | pending |
 | Jan 2 2:10AM | NCAAB | Providence vs DePaul: Spread | spread: NOT DePaul wins by over 1.5 points | kalshi | $33k | -108 |  |  | +0.0c |  | pending |
 | Jan 2 2:00AM | NCAAB | Buffalo vs Kent St. | moneyline: Kent St. | kalshi | $32k | -270 |  |  | +0.0c |  | pending |
 | Jan 2 1:30AM | NCAAB | Louisiana-Monroe vs Coastal Carolina | moneyline: Coastal Carolina | kalshi | $27k | -456 |  |  | +0.0c |  | pending |
@@ -208,5 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 19 1:00PM | NCAAB | Lindenwood vs Kansas City | moneyline: Kansas City | kalshi | $34k | -213 |  |  | +0.0c | yes | W |
 | Dec 19 11:20AM | NCAAB | West Virginia vs Wake Forest | moneyline: West Virginia | kalshi | $64k | -270 | ✅ novig |  | -1.0c |  | W |
 | Dec 19 11:20AM | NCAAB | Wisconsin vs Auburn | moneyline: Auburn | kalshi | $88k | -270 | ✅ novig |  | +0.0c |  | L |
-| Dec 19 11:20AM | NCAAB | Western Carolina vs Furman | moneyline: Furman | kalshi | $34k | -213 |  |  | +0.0c |  | W |
-| Dec 19 11:20AM | NCAAB | UNLV vs SMU | moneyline: SMU | kalshi | $46k | -270 |  |  | -1.0c |  | W |
