@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Jan 2, 11:10 AM ET. This run: 0 new, 2 not confirmed, 0 pending. Open alerts: 33.
+Updated Sat Jan 2, 11:14 AM ET. This run: 0 new, 2 not confirmed, 0 pending. Open alerts: 33.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -12,7 +12,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Jan 2 9:30AM | NCAAB | VMI vs Western Carolina | moneyline: Western Carolina | kalshi | $25k | -335 |  | ✅ | +0.0c |  | pending |
 | Jan 2 8:10AM | NCAAB | Middle Tennessee vs Kennesaw St. | moneyline: Kennesaw St. | kalshi | $25k | -213 | ✅ novig |  | +0.0c |  | pending |
-| Jan 2 5:40AM | NCAAB | Eastern Kentucky vs Queens University | moneyline: Queens University | kalshi | $78k | -567 |  |  | +1.0c |  | pending |
+| Jan 2 5:40AM | NCAAB | Eastern Kentucky vs Queens University | moneyline: Queens University | kalshi | $78k | -567 |  |  | +1.0c | yes | pending |
 | Jan 2 5:30AM | NCAAB | Western Michigan vs Akron | moneyline: Akron | kalshi | $42k | -400 | ✅ novig |  | +0.0c |  | pending |
 | Jan 2 5:30AM | NCAAB | South Alabama vs Appalachian St. | moneyline: Appalachian St. | kalshi | $27k | -233 |  |  | -1.0c |  | pending |
 | Jan 2 5:30AM | NCAAB | Troy vs James Madison | moneyline: James Madison | kalshi | $49k | -456 |  | ❌ | +0.0c |  | pending |
