@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Jan 2, 2:40 PM ET. This run: 2 new, 0 not confirmed, 0 pending. Open alerts: 33.
+Updated Sat Jan 2, 2:50 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 33.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -24,7 +24,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Jan 2 5:30AM | NCAAB | Seton Hall vs Xavier | moneyline: Xavier | kalshi | $53k | -300 | ✅ novig |  | +0.0c |  | W |
 | Jan 2 5:30AM | NCAAB | Eastern Michigan vs Miami (OH) | moneyline: Miami | kalshi | $42k | -335 |  |  | +0.0c |  | pending |
 | Jan 2 5:30AM | NCAAB | Chattanooga vs The Citadel | moneyline: Chattanooga | kalshi | $34k | -257 |  |  | +0.0c |  | pending |
-| Jan 2 5:30AM | NCAAB | Ball St. vs UMass | moneyline: UMass | kalshi | $27k | -376 |  |  | +2.0c | yes | pending |
+| Jan 2 5:30AM | NCAAB | Ball St. vs UMass | moneyline: UMass | kalshi | $27k | -376 |  |  | +4.0c | yes | pending |
 | Jan 2 2:30AM | NCAAB | Clemson vs NC St. | moneyline: NC St. | kalshi | $27k | -335 | ✅ novig |  | +0.0c | yes | pending |
 | Jan 2 2:20AM | NCAAB | Utah @ UCF | moneyline: UCF | novig | $26k | -545 |  |  | -1.5c |  | pending |
 | Jan 2 2:20AM | NCAAB | Georgia @ Ole Miss | moneyline: MISS | novig | $29k | -426 | ✅ kalshi | ✅ | -1.5c | yes | pending |
