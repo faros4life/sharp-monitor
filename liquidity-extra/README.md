@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Sat Jan 2, 4:30 AM ET. This run: 0 new, 0 not confirmed, 1 pending. Open alerts: 22.
+Updated Sat Jan 2, 4:40 AM ET. This run: 0 new, 1 not confirmed, 0 pending. Open alerts: 22.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -12,13 +12,13 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Jan 2 2:30AM | NCAAB | Clemson vs NC St. | moneyline: NC St. | kalshi | $27k | -335 | ✅ novig |  | +0.0c |  | pending |
 | Jan 2 2:20AM | NCAAB | Utah @ UCF | moneyline: UCF | novig | $26k | -545 |  |  | -0.5c |  | pending |
-| Jan 2 2:20AM | NCAAB | Georgia @ Ole Miss | moneyline: MISS | novig | $29k | -426 | ✅ kalshi | ✅ | +0.0c |  | pending |
+| Jan 2 2:20AM | NCAAB | Georgia @ Ole Miss | moneyline: MISS | novig | $29k | -426 | ✅ kalshi | ✅ | +0.0c | yes | pending |
 | Jan 2 2:10AM | NCAAB | Providence vs DePaul: Spread | spread: NOT DePaul wins by over 1.5 points | kalshi | $33k | -108 |  |  | +0.0c |  | pending |
 | Jan 2 2:00AM | NCAAB | Buffalo vs Kent St. | moneyline: Kent St. | kalshi | $32k | -270 |  |  | +0.0c |  | pending |
 | Jan 2 1:30AM | NCAAB | Louisiana-Monroe vs Coastal Carolina | moneyline: Coastal Carolina | kalshi | $27k | -456 |  |  | +0.0c |  | pending |
 | Jan 2 1:30AM | NCAAB | Mercyhurst vs New Haven | moneyline: Mercyhurst | kalshi | $26k | -170 |  |  | -1.0c |  | pending |
 | Jan 2 12:50AM | NCAAB | West Virginia vs Kansas | moneyline: Kansas | kalshi | $26k | -355 | ✅ novig |  | +1.0c |  | pending |
-| Jan 2 12:50AM | NCAAB | Rutgers vs Purdue | moneyline: Purdue | kalshi | $26k | -355 | ✅ novig |  | +0.0c |  | pending |
+| Jan 2 12:50AM | NCAAB | Rutgers vs Purdue | moneyline: Purdue | kalshi | $26k | -355 | ✅ novig |  | +1.0c |  | pending |
 | Jan 2 12:10AM | NCAAB | Elon vs William & Mary | moneyline: William & Mary | kalshi | $30k | -426 |  |  | -2.0c |  | pending |
 | Jan 1 11:00PM | NCAAB | New Hampshire vs UMass Lowell | moneyline: UMass Lowell | kalshi | $35k | -335 |  |  | -10.0c |  | pending |
 | Jan 1 8:20PM | NCAAB | USC vs Indiana | moneyline: Indiana | kalshi | $29k | -270 |  |  | +0.0c |  | pending |
