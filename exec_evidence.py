@@ -328,6 +328,9 @@ def telegram_only(text):
 
 # Peter, Dec 24: LATE UNDER is a separate paper notification, no lead bucket filter.
 LATE_UNDER_FROM = "2026-12-24T13:46:17Z"
+# Jan 2, 2027 (Peter: "Ok do it"): only plays with an edge UNDER this go to his phone (35-11 +44.3%); 1% and up (35-29 +4.2%, last 50
+# flat) is paper, still graded by last50_report. Found looking back: the forward record of each group decides.
+LATE_UNDER_PHONE_BELOW = 1.0
 
 
 # Jan 1, 2027 (Peter: "Do it name it college overs"): the LATE UNDER layout for college basketball Overs. His hands only.
@@ -437,7 +440,7 @@ def college_over_plays(alerts, now):
 
 def notify_late_unders(alerts, now, store, registry):
     return notify_manual(store, registry, "LATE UNDER", "late_under_telegram",
-                         {k: (a, late_under_text(a, e, o)) for k, a, e, o in late_under_plays(alerts, now)})
+                         {k: (a, late_under_text(a, e, o)) for k, a, e, o in late_under_plays(alerts, now) if e < LATE_UNDER_PHONE_BELOW})
 
 
 def notify_college_overs(alerts, now, store, registry):

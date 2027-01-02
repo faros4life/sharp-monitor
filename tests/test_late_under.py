@@ -32,4 +32,16 @@ g = e.game_first(x).split("\n")
 ok("the game is the top line, nothing lost", g[0].startswith("A Cats @ B Dogs (NCAAB) - Thu") and g[1].startswith("LATE UNDER") and sorted(g) == sorted(x.split("\n")))
 ok("no game in it: unchanged", e.game_first("BOT PAUSED ITSELF\nx") == "BOT PAUSED ITSELF\nx")
 print(T({"line": 148.0, "price": -110.0, "read_utc": Z}))
+# Jan 2, 2027 (Peter: "Ok do it"): under 1% goes to the phone, 1% and up is paper, both are graded
+sent = {}; nm = e.notify_manual
+try:
+    e.notify_manual = lambda store, reg, label, field, notes: sent.update(notes) or True
+    for edge, want in ((0.1, 1), (0.99, 1), (1.0, 0), (2.6, 0)):
+        sent.clear(); e.notify_late_unders([dict(B, edge_pct=edge)], now, {}, None); ok(f"edge {edge}: {'phone' if want else 'paper only'}", len(sent) == want)
+    sent.clear(); e.notify_late_unders([dict(B, alert_utc="2026-12-24T14:58:00Z", edge_pct=1.5), dict(B, edge_pct=0.5)], now, {}, None)
+    ok("a later small-edge alert never revives a game whose first was 1%+", not sent)
+    L.sharp_alerts = lambda: [dict(B, result="W", edge_pct=0.5), dict(B, game="C @ D", result="L", edge_pct=1.0)]
+    ok("both groups still graded", [r["edge"] for r in L.late_under_rows()] == [0.5, 1.0])
+finally:
+    e.notify_manual = nm; L.sharp_alerts = o
 sys.exit(1 if f else 0)

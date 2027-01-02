@@ -317,7 +317,7 @@ def late_under_rows():
             out.append({"ts": at, "key": sp.gm_key(x), "game": x.get("game"),
                         "am": x.get("price_after_fee") if x.get("price_after_fee") is not None else x.get("price"),
                         "res": x["result"], "lg": x.get("sport"), "kind": x.get("kind"), "book": x.get("book_key"),
-                        "clv": None, "bet": x.get("bet"), "lead_min": _lead_min(x.get("alert_utc"), x.get("start_utc"))})
+                        "edge": float(x["edge_pct"]), "clv": None, "bet": x.get("bet"), "lead_min": _lead_min(x.get("alert_utc"), x.get("start_utc"))})
     return out
 
 
@@ -1360,6 +1360,10 @@ def main():
              "college Overs at Hard Rock priced better than Pinnacle's fair; found Jan 1 in past data - only the forward record counts"),
             (None, "LATE UNDER (phone alert)", late_under_rows(),
              "Hard Rock Unders priced better than Pinnacle's fair; filter found Dec 24 in past data - only the forward record counts"),
+            (None, "LATE UNDER edge under 1% (phone since Jan 2)", [r for r in late_under_rows() if r["edge"] < 1],
+             "the only LATE UNDERs on Peter's phone since Jan 2; split found in past data - only the forward record counts"),
+            (None, "LATE UNDER edge 1% or more (paper since Jan 2)", [r for r in late_under_rows() if r["edge"] >= 1],
+             "off Peter's phone since Jan 2, graded on paper; split found in past data - only the forward record counts"),
             (None, "MISPRICE 4-12H (phone alert)", paper_certified([r for r in misprice_rows() if r["lead_min"] is not None
                                                                     and 240 <= r["lead_min"] < 720]),
              "the Misprice signals Peter is alerted to; window chosen Dec 22 after seeing the data - forward record counts"),
