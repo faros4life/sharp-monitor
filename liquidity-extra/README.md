@@ -1,6 +1,6 @@
 # Liquidity alerts (paper)
 
-Updated Fri Jan 1, 10:10 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 11.
+Updated Fri Jan 1, 10:20 PM ET. This run: 0 new, 0 not confirmed, 0 pending. Open alerts: 11.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
@@ -11,7 +11,7 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Jan 1 8:20PM | NCAAB | USC vs Indiana | moneyline: Indiana | kalshi | $29k | -270 |  |  | +0.0c |  | pending |
-| Jan 1 8:20PM | NCAAB | Georgia vs Ole Miss | moneyline: Ole Miss | kalshi | $26k | -400 |  |  | +0.0c |  | pending |
+| Jan 1 8:20PM | NCAAB | Georgia vs Ole Miss | moneyline: Ole Miss | kalshi | $26k | -400 |  |  | +1.0c |  | pending |
 | Jan 1 1:50PM | NCAAB | UNC Asheville vs USC Upstate | moneyline: UNC Asheville | kalshi | $32k | -100 |  | ✅ | +0.0c |  | L |
 | Jan 1 1:40PM | NCAAB | Merrimack at Manhattan | moneyline: Merrimack | prophetx | $38k | -184 | ✅ kalshi,novig |  | +0.2c |  | W |
 | Jan 1 1:40PM | NCAAB | Saint Peter's vs Quinnipiac: Spread | spread: Quinnipiac wins by over 3.5 points | kalshi | $35k | -113 |  |  | +1.0c |  | L |
