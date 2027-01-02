@@ -68,6 +68,19 @@ ok("no stored copy yet -> the repo copy is used", ts.restore() == "repo" and bet
 write({"a": 1, "b": 2})
 ok("a run saves its state", ts.save(now=gt + 600) is True and set(REL["tracker-state"]) >= {"state.enc", "stamp.txt"})
 ok("...with a 30-minute restore slot", any(n.startswith("state-slot-") for n in REL["tracker-state"]))
+# Jan 2: --clobber deletes the asset first; one HTTP 500 must not leave the slot missing
+_fails, _real, _wait = [1], ts._gh, ts.UPLOAD_WAIT_S
+def _flaky(*args, check=True):
+    if args[:2] == ("release", "upload") and "state-slot-" in args[3] and _fails:
+        _fails.pop()
+        REL[args[2]].pop(os.path.basename(args[3]), None)
+        raise RuntimeError("gh release upload failed (1): HTTP 500")
+    return _real(*args, check=check)
+ts._gh, ts.UPLOAD_WAIT_S = _flaky, 0
+_slot = f"state-slot-{((gt + 700) // 1800) % 48:02d}.enc"
+ok("(Jan 2) a failed slot upload is retried and the slot still exists", ts.save(now=gt + 700) is True
+   and not _fails and _slot in REL["tracker-state"])
+ts._gh, ts.UPLOAD_WAIT_S = _real, _wait
 run("git", "checkout", "-q", "--", ts.STATE)              # a fresh run: checkout holds the OLDER repo copy
 ok("the next run starts from the NEWER stored copy", ts.restore() == "stored" and bets_of() == {"a": 1, "b": 2})
 REL["tracker-state"]["stamp.txt"] = str(gt - 60).encode()

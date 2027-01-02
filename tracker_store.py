@@ -170,6 +170,23 @@ def saved_at():
     return datetime.fromtimestamp(t, timezone.utc) if t else None
 
 
+UPLOAD_TRIES, UPLOAD_WAIT_S = 3, 5
+
+
+def _upload(path):
+    """Jan 2: `release upload --clobber` DELETES the old asset before uploading, so one HTTP 500 (Jan 1 15:58Z) left no
+    state-slot-31 at all: the 1530 restore point was lost and the off-site restore test failed for the next 24 hours.
+    A retry re-creates the asset; only a repeated failure is raised."""
+    for i in range(UPLOAD_TRIES):
+        try:
+            return _gh("release", "upload", TAG, path, "--clobber")
+        except RuntimeError as ex:
+            if i == UPLOAD_TRIES - 1:
+                raise
+            print(f"tracker state: upload of {os.path.basename(path)} failed, retrying ({str(ex)[:80]})")
+            time.sleep(UPLOAD_WAIT_S * (i + 1))
+
+
 def save(now=None):
     if not os.path.exists(STATE) or not readable(STATE):
         print("tracker state: nothing readable to save - stored copy left as it was")
@@ -185,9 +202,9 @@ def save(now=None):
         slot = os.path.join(td, f"state-slot-{(now // 1800) % 48:02d}.enc")
         shutil.copyfile(STATE, slot)
         open(os.path.join(td, "stamp.txt"), "w").write(str(now))
-        _gh("release", "upload", TAG, st, "--clobber")                 # the state first ...
-        _gh("release", "upload", TAG, slot, "--clobber")
-        _gh("release", "upload", TAG, os.path.join(td, "stamp.txt"), "--clobber")   # ... its stamp last
+        _upload(st)                                                    # the state first ...
+        _upload(slot)
+        _upload(os.path.join(td, "stamp.txt"))                         # ... its stamp last
     print(f"tracker state: saved to permanent storage (slot {(now // 1800) % 48:02d})")
     return True
 
