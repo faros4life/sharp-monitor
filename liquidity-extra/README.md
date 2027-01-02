@@ -1,15 +1,20 @@
 # Liquidity alerts (paper)
 
-Updated Sat Jan 2, 4:10 PM ET. This run: 2 new, 0 not confirmed, 6 pending. Open alerts: 24.
+Updated Sat Jan 2, 4:20 PM ET. This run: 5 new, 1 not confirmed, 0 pending. Open alerts: 27.
 
 New money ($25k+, 10% of the side, capped at $100k) that stayed on the next check. **Rule** = a second book has $10k+ on the same side and line. **Sharp** = a sharp-monitor alert agrees. **Market-movement CLV (exchange)** = cents the exchange price moved toward this side before the game.
 
-**Record:** 937-482 (-12.73u flat) | rule met: 264-127
+**Record:** 938-483 (-13.57u flat) | rule met: 264-128
 
-**Fade (paper, betting against the print):** 482-937 (-18.53u flat, after fees)
+**Fade (paper, betting against the print):** 483-938 (-17.64u flat, after fees)
 
 | Logged (ET) | League | Game | Bet | Book | New $ | Price | Rule | Sharp | Mkt-move CLV | Pulled | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Jan 2 4:20PM | NCAAB | Indiana St. vs Illinois St.: Point Total | total: NOT Over 144.5 points | kalshi | $36k | -113 |  |  | +0.0c |  | pending |
+| Jan 2 4:20PM | NCAAB | Western Kentucky vs Jacksonville St. | moneyline: Western Kentucky | kalshi | $28k | -270 | ✅ novig |  | +0.0c |  | pending |
+| Jan 2 4:20PM | NCAAB | Southern Indiana vs Southeast Missouri St. | moneyline: Southeast Missouri St. | kalshi | $42k | -317 | ✅ prophetx | ❌ | +0.0c |  | pending |
+| Jan 2 4:20PM | NCAAB | New Orleans vs Northwestern St. | moneyline: Northwestern St. | kalshi | $75k | -426 | ✅ novig |  | +0.0c |  | pending |
+| Jan 2 4:20PM | NCAAB | Incarnate Word vs Houston Christian | moneyline: Houston Christian | kalshi | $50k | -355 | ✅ novig | ✅ | +0.0c |  | pending |
 | Jan 2 4:10PM | NCAAB | SIU Edwardsville vs Western Illinois | moneyline: SIU Edwardsville | kalshi | $29k | -194 | ✅ novig |  | +0.0c |  | pending |
 | Jan 2 4:10PM | NCAAB | George Mason vs Rhode Island | moneyline: George Mason | kalshi | $38k | -213 | ✅ novig,prophetx | ✅ | +0.0c |  | pending |
 | Jan 2 3:10PM | NCAAB | St. Bonaventure vs Saint Louis | moneyline: Saint Louis | kalshi | $60k | -456 | ✅ novig,prophetx |  | +0.0c |  | pending |
@@ -18,8 +23,8 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Jan 2 12:10PM | NCAAB | Louisiana vs Georgia St. | moneyline: Georgia St. | kalshi | $26k | -245 |  |  | -1.0c |  | W |
 | Jan 2 11:30AM | NCAAB | Rutgers vs Purdue: Spread | spread: Purdue wins by over 8.5 points | kalshi | $30k | -108 |  |  | +0.0c | yes | W |
 | Jan 2 9:30AM | NCAAB | VMI vs Western Carolina | moneyline: Western Carolina | kalshi | $25k | -335 |  | ✅ | +0.0c |  | W |
-| Jan 2 8:10AM | NCAAB | Middle Tennessee vs Kennesaw St. | moneyline: Kennesaw St. | kalshi | $25k | -213 | ✅ novig |  | +0.0c |  | pending |
-| Jan 2 5:40AM | NCAAB | Eastern Kentucky vs Queens University | moneyline: Queens University | kalshi | $78k | -567 |  |  | +1.0c | yes | pending |
+| Jan 2 8:10AM | NCAAB | Middle Tennessee vs Kennesaw St. | moneyline: Kennesaw St. | kalshi | $25k | -213 | ✅ novig |  | +0.0c |  | L |
+| Jan 2 5:40AM | NCAAB | Eastern Kentucky vs Queens University | moneyline: Queens University | kalshi | $78k | -567 |  |  | +1.0c | yes | W |
 | Jan 2 5:30AM | NCAAB | Western Michigan vs Akron | moneyline: Akron | kalshi | $42k | -400 | ✅ novig |  | -1.0c |  | W |
 | Jan 2 5:30AM | NCAAB | South Alabama vs Appalachian St. | moneyline: Appalachian St. | kalshi | $27k | -233 |  |  | -1.0c |  | L |
 | Jan 2 5:30AM | NCAAB | Troy vs James Madison | moneyline: James Madison | kalshi | $49k | -456 |  | ❌ | +0.0c | yes | pending |
@@ -205,8 +210,3 @@ New money ($25k+, 10% of the side, capped at $100k) that stayed on the next chec
 | Dec 20 3:50AM | NCAAB | Howard vs UTEP | moneyline: UTEP | kalshi | $147k | -317 |  |  | -4.0c |  | W |
 | Dec 20 3:50AM | NCAAB | Bethune-Cookman vs North Texas | moneyline: North Texas | kalshi | $161k | -525 |  |  | -1.0c |  | L |
 | Dec 20 3:40AM | NCAAB | Lehigh vs Florida International | moneyline: Florida International | kalshi | $154k | -488 |  |  | +1.0c |  | W |
-| Dec 20 3:40AM | NCAAB | Idaho St. vs North Dakota St. | moneyline: North Dakota St. | kalshi | $128k | -317 |  |  | -2.0c |  | W |
-| Dec 20 2:30AM | NCAAB | Bethune Cookman @ North Texas | moneyline: UNT (0) | novig | $26k | -471 | ✅ kalshi |  | +0.5c |  | pending |
-| Dec 19 9:10PM | NCAAB | Baylor vs Washington | moneyline: Baylor | kalshi | $106k | -317 | ✅ prophetx | ❌ | -1.0c |  | W |
-| Dec 19 8:50PM | NCAAB | Clemson vs Cincinnati | moneyline: Cincinnati | kalshi | $53k | -300 | ✅ prophetx |  | +0.0c |  | W |
-| Dec 19 6:50PM | NCAAB | Clemson @ Cincinnati | moneyline: CIN (0) | novig | $26k | -300 | ✅ kalshi |  | +0.0c | yes | W |
